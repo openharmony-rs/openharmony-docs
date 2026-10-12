@@ -147,6 +147,15 @@ terminateSelf(): Promise&lt;void&gt;
 | -------- | -------- |
 | Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------- |
+| 16000011 | The context does not exist. |
+| 16000050 | Internal error. |
+
 **示例：**
 
 ```ts
@@ -203,6 +212,7 @@ startAbilityByType(type: string, wantParam: Record&lt;string, Object&gt;, abilit
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 16000011 | The context does not exist. |
 | 16000050  | Internal error.                                                                                         |
 
 **示例：**
