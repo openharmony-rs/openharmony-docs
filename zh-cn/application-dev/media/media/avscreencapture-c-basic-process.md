@@ -326,6 +326,8 @@ result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
 
 - 录屏取原始码流Surface模式：
 
+Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
+
 ``` C++
 result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
 ```
