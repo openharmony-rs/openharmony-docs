@@ -483,7 +483,7 @@ Allows an application to access APIs for fault management in the vehicle system.
 
 **Supported devices**: cars
 
-**Valid since**: 26.1.0
+**Valid since**: 26.0.1
 
 ## ohos.permission.vehicle.CONTROL_HVAC
 

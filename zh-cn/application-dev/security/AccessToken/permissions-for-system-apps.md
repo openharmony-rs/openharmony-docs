@@ -473,7 +473,7 @@
 
 ## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
 
-允许应用获取车机故障管理的接口。
+允许应用访问车机故障管理的接口。
 
 **权限级别**：system_basic
 
@@ -483,7 +483,7 @@
 
 **支持设备**：Car
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
 ## ohos.permission.vehicle.CONTROL_HVAC
 
