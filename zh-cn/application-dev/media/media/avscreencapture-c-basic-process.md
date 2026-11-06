@@ -411,7 +411,7 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
 
 Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器，应用在编码器输出回调中拿到已编码的码流 buffer 并写入封装器。音频仍通过 `OnBufferAvailable` 回调获取原始 buffer。
 
-1. 处理编码器输出 buffer 回调函数 OnNewOutputBuffer()
+1.处理编码器输出 buffer 回调函数 OnNewOutputBuffer()
 
 ```cpp
 // 编码器输出帧送入队列，由消费线程写封装器。
@@ -428,7 +428,7 @@ void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, v
 }
 ```
 
-2. 消费线程处理编码后的视频码流数据 ThreadVideoRunMethod()
+2.消费线程处理编码后的视频码流数据 ThreadVideoRunMethod()
 
 ```cpp
 // 从编码器输出队列取 buffer，写入封装器后释放。
@@ -472,7 +472,7 @@ void ThreadVideoRunMethod()
 }
 ```
 
-3. 处理音频原始码流数据回调函数 OnBufferAvailable()
+3.处理音频原始码流数据回调函数 OnBufferAvailable()
 
 ```cpp
 // 音频仍走原始 buffer 回调，与 buffer 模式一致。
@@ -508,7 +508,7 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
 }
 ```
 
-4. 获取编码器输入 Surface 并启动录屏 GetInputSurface()
+4.获取编码器输入 Surface 并启动录屏 GetInputSurface()
 
 ```cpp
 // 创建编码器，拿 Surface，交给录屏；启动编码器与封装器。
