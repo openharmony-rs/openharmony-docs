@@ -101,6 +101,16 @@ static unregisterApplicationShortcut(registrationId: int): void
 | 回调执行线程 | 在触发快捷键的UI实例所在的UI线程上同步执行。 | 无 |
 | Form渲染和Dynamic渲染容器 | 不支持调用该接口。 | 无 |
 
+### 禁止绑定的系统快捷键
+
+以下组合键注册后不会生效，会被系统快捷键拦截。
+
+- `Alt` + `F4`
+- `Alt` + `Shift` + `F4`
+- `Alt` + `TAB`
+- `Alt` + `Shift` + `TAB`
+- `Ctrl` + `Shift` + `ESC`
+
 ## 示例
 
 ### 示例1（注册和注销字符键快捷键）
