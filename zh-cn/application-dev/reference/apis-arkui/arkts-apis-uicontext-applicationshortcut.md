@@ -84,9 +84,12 @@ static unregisterApplicationShortcut(registrationId: int): void
 
 快捷键是对系统按键的响应，按键事件触发的逻辑详见[按键事件数据流](./ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
 
+按键事件的触发优先级从高到低依次为：系统快捷键 > [组件快捷键](./arkui-ts/ts-universal-events-keyboardshortcut.md) > 应用级快捷键 > onKeyEvent。高优先级的快捷键触发后，低优先级的快捷键和按键事件不再响应。
+
 | 场景 | 应用级快捷键处理逻辑 | 例子 |
 | -------- | -------- | -------- |
 | 快捷键生效范围 | 在应用内全局生效，不依赖于组件挂载或焦点状态。 | 无 |
+| 与组件快捷键的优先级 | 应用级快捷键优先级低于组件快捷键。如果同一组合键同时被组件快捷键和应用级快捷键匹配，则仅组件快捷键响应，应用级快捷键不触发。 | 无 |
 | 自定义组合键要求 | 控制键Ctrl、Shift、Alt及它们的组合加上热键的单个字符（可以通过键盘输入的字符）或[FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10)。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL], callback) |
 | 使用单个FunctionKey触发快捷键 | 单个FunctionKey，没有ModifierKey，可以绑定为快捷键。 | UIContext.registerApplicationShortcut(FunctionKey.F2, [], callback) |
 | 同一个快捷键多次注册 | 每次注册返回独立的注册标识符，均被保留，仅最近一次未注销的注册生效。 | 无 |
