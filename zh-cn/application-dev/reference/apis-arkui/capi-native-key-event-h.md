@@ -45,8 +45,8 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey) | OH_ArkUI_KeyboardShortcutKey | 定义键盘快捷键按键结构体，描述快捷键的按键类型和按键值。 |
-| [OH_ArkUI_ApplicationShortcutCallbackInfo](#oh_arkui_applicationshortcutcallbackinfo) | OH_ArkUI_ApplicationShortcutCallbackInfo | 定义应用级键盘快捷键触发时的回调信息。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md) | OH_ArkUI_KeyboardShortcutKey | 定义键盘快捷键按键结构体，描述快捷键的按键类型和按键值。应用可通过[OH_ArkUI_KeyboardShortcutKey_Create](#oh_arkui_keyboardshortcutkey_create)创建，通过[OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy)销毁。 |
+| [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md) | OH_ArkUI_ApplicationShortcutCallbackInfo | 定义应用级键盘快捷键触发时的回调信息。该对象仅在回调执行期间有效，回调返回后不可持有。 |
 
 ### 函数
 
@@ -1007,30 +1007,6 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, boo
 | 类型 | 说明 |
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 错误码。<br>        [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)成功。<br>        [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)event为空，或不是通过[OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create)创建的按键事件。 |
-
-## OH_ArkUI_KeyboardShortcutKey
-
-```c
-typedef struct OH_ArkUI_KeyboardShortcutKey OH_ArkUI_KeyboardShortcutKey
-```
-
-**描述：**
-
-定义键盘快捷键按键结构体，描述快捷键的按键类型和按键值。应用可通过[OH_ArkUI_KeyboardShortcutKey_Create](#oh_arkui_keyboardshortcutkey_create)创建，通过[OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy)销毁。
-
-**起始版本：** 26.1.0
-
-## OH_ArkUI_ApplicationShortcutCallbackInfo
-
-```c
-typedef struct OH_ArkUI_ApplicationShortcutCallbackInfo OH_ArkUI_ApplicationShortcutCallbackInfo
-```
-
-**描述：**
-
-定义应用级键盘快捷键触发时的回调信息。该对象仅在回调执行期间有效，回调返回后不可持有。
-
-**起始版本：** 26.1.0
 
 ## OH_ArkUI_ApplicationShortcutCallback
 

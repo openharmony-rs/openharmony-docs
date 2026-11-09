@@ -8,19 +8,19 @@
 
 开发者可以注册应用级的自定义组合键，快捷键在应用内全局生效，不局限于某个组件或页面。适用于需要通过键盘快速触发应用级操作的场景，可提升键盘操作效率。
 
-快捷键触发时，回调中可获取触发该快捷键的 UI 实例对应的[UIContext](arkts-apis-uicontext-uicontext.md)，便于在多实例场景下区分操作范围。
+快捷键触发时，回调中可获取触发该快捷键的UI实例对应的[UIContext](arkts-apis-uicontext-uicontext.md)，便于在多实例场景下区分操作范围。
 
 组件级快捷键请参考[组件快捷键事件](./arkui-ts/ts-universal-events-keyboardshortcut.md)。
 
->  **说明：**
->
-> - 从API版本26开始支持。
+> **说明：**
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
 > - 该接口不支持在Form渲染和Dynamic渲染容器中调用。
 
-## registerApplicationShortcut<sup>26+</sup>
+**起始版本：** 26.1.0
+
+## registerApplicationShortcut
 
 static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
 
@@ -28,9 +28,11 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 
 同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
 
+**起始版本：** 26.1.0
+
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API版本26开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -40,7 +42,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 | ----- | ------------------------------------- | ---- | ---------------------------------------- |
 | value | string \| [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10) | 是 | 热键的单个字符（可以通过键盘输入的字符）。必须搭配至少一个修饰键。 |
 | keys  | Array\<[ModifierKey](./arkui-ts/ts-appendix-enums.md#modifierkey10)> | 是 | 快捷键中的修饰键组合。 |
-| callback  | Callback\<[ApplicationShortcutCallbackInfo](#applicationshortcutcallbackinfo26)\> | 是    | 快捷键触发时的回调函数，回调参数包含触发该快捷键的UI实例对应的[UIContext](arkts-apis-uicontext-uicontext.md)。 |
+| callback  | Callback\<[ApplicationShortcutCallbackInfo](#applicationshortcutcallbackinfo)\> | 是    | 快捷键触发时的回调函数，回调参数包含触发该快捷键的UI实例对应的[UIContext](arkts-apis-uicontext-uicontext.md)。 |
 
 **返回值：**
 
@@ -48,15 +50,17 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 | -------- | -------- |
 | number | 本次快捷键绑定的唯一注册标识符（正整数）。返回0表示注册失败。 |
 
-## unregisterApplicationShortcut<sup>26+</sup>
+## unregisterApplicationShortcut
 
-static unregisterApplicationShortcut(registrationId: int): void
+static unregisterApplicationShortcut(registrationId: number): void
 
 注销指定注册标识符对应的应用级键盘快捷键绑定。仅移除该标识符对应的绑定，其他绑定不受影响。标识符不存在或已注销时，不执行任何操作。
 
+**起始版本：** 26.1.0
+
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API版本26开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -66,13 +70,15 @@ static unregisterApplicationShortcut(registrationId: int): void
 | ----- | ------------------------------------- | ---- | ---------------------------------------- |
 | registrationId | number | 是 | 注册快捷键时返回的注册标识符。 |
 
-## ApplicationShortcutCallbackInfo<sup>26+</sup>
+## ApplicationShortcutCallbackInfo
 
 应用级快捷键触发时的回调信息。
 
+**起始版本：** 26.1.0
+
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API版本26开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -80,7 +86,7 @@ static unregisterApplicationShortcut(registrationId: int): void
 | ----- | ----- | ----- |
 | uiContext | [UIContext](arkts-apis-uicontext-uicontext.md) | 触发应用级快捷键的UI实例对应的UIContext。 |
 
-## 快捷键使用注意事项
+### 快捷键使用注意事项
 
 快捷键是对系统按键的响应，按键事件触发的逻辑详见[按键事件数据流](./ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
 
@@ -114,7 +120,7 @@ static unregisterApplicationShortcut(registrationId: int): void
 
 ### 示例1（注册和注销字符键快捷键）
 
-该示例演示了注册Ctrl+Shift+S快捷键，在组件出现时注册、消失时注销。
+该示例通过[registerApplicationShortcut](#registerapplicationshortcut)和[unregisterApplicationShortcut](#unregisterapplicationshortcut)接口演示了注册Ctrl+Shift+S快捷键，在组件出现时注册、消失时注销。
 
 ```ts
 import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
@@ -151,7 +157,7 @@ struct ApplicationShortcutExample {
 
 ### 示例2（同一快捷键多次注册与按ID注销）
 
-该示例演示了同一快捷键Ctrl+S注册两次，按键时两个回调均触发；注销其中一个后，仅剩余回调触发。
+该示例通过[registerApplicationShortcut](#registerapplicationshortcut)和[unregisterApplicationShortcut](#unregisterapplicationshortcut)接口演示了同一快捷键Ctrl+S注册两次，按键时两个回调均触发；注销其中一个后，仅剩余回调触发。
 
 ```ts
 import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
