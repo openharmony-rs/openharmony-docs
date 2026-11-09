@@ -1151,7 +1151,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key
 
 **描述：**
 
-设置字符键的字符值。调用前需将按键类型设为[OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER](#oh_arkui_keyboardshortcutkeytype)。
+设置字符键的字符值。调用前需将按键类型设为OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER。
 
 **起始版本：** 26.1.0
 

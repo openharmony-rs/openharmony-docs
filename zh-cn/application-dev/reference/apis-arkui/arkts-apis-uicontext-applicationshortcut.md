@@ -88,7 +88,7 @@ static unregisterApplicationShortcut(registrationId: number): void
 
 ### 快捷键使用注意事项
 
-快捷键是对系统按键的响应，按键事件触发的逻辑详见[按键事件数据流](./ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
+快捷键是对系统按键的响应，按键事件触发的逻辑详见[按键事件数据流](../../ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
 
 按键事件的触发优先级从高到低依次为：[组件快捷键](./arkui-ts/ts-universal-events-keyboardshortcut.md) > 应用级快捷键 > onKeyEvent。高优先级的快捷键触发后，低优先级的快捷键和按键事件不再响应。
 
