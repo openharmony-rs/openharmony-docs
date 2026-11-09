@@ -33,7 +33,6 @@
 | [ArkUI_KeySourceType](#arkui_keysourcetype) | ArkUI_KeySourceType | 触发当前按键的输入设备类型。 |
 | [ArkUI_KeyIntension](#arkui_keyintension) | ArkUI_KeyIntension | 按键对应的意图。 |
 | [OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey) | OH_ArkUI_KeyboardShortcutModifierKey | 键盘快捷键支持的修饰键。位标志，可通过按位或运算组合。 |
-| [OH_ArkUI_KeyboardShortcutFunctionKey](#oh_arkui_keyboardshortcutfunctionkey) | OH_ArkUI_KeyboardShortcutFunctionKey | 键盘快捷键支持的功能键。 |
 | [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) | OH_ArkUI_KeyboardShortcutKeyType | 键盘快捷键支持的按键类型。 |
 
 ### 变量
@@ -85,8 +84,6 @@
 | [OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_gettype) | 获取键盘快捷键按键的类型。 |
 | [void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)](#oh_arkui_keyboardshortcutkey_setcharacter) | 设置字符键的字符值。 |
 | [char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getcharacter) | 获取字符键的字符值。 |
-| [void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey)](#oh_arkui_keyboardshortcutkey_setfunctionkey) | 设置功能键。 |
-| [OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getfunctionkey) | 获取功能键。 |
 | [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)](#oh_arkui_applicationshortcut_register) | 注册应用级键盘快捷键。 |
 | [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)](#oh_arkui_applicationshortcut_unregister) | 注销应用级键盘快捷键。 |
 | [ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) | 获取触发快捷键的UI实例对应的UI上下文句柄。 |
@@ -1071,44 +1068,10 @@ enum OH_ArkUI_KeyboardShortcutModifierKey
 
 | 枚举值 | 描述 |
 | -- | -- |
-| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE | 无修饰键。仅用于功能键场景。 |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE | 无修饰键。 |
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_CTRL | Ctrl键。 |
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT | Shift键。 |
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT | Alt键。 |
-
-## OH_ArkUI_KeyboardShortcutFunctionKey
-
-```c
-enum OH_ArkUI_KeyboardShortcutFunctionKey
-```
-
-**描述：**
-
-键盘快捷键支持的功能键。
-
-**起始版本：** 26.1.0
-
-| 枚举值 | 描述 |
-| -- | -- |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ESC | Esc键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F1 | F1键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F2 | F2键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F3 | F3键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F4 | F4键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F5 | F5键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F6 | F6键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F7 | F7键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F8 | F8键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F9 | F9键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F10 | F10键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F11 | F11键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_F12 | F12键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_TAB | Tab键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_UP | 上方向键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_DOWN | 下方向键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_LEFT | 左方向键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_DPAD_RIGHT | 右方向键。 |
-
 
 ## OH_ArkUI_KeyboardShortcutKeyType
 
@@ -1125,7 +1088,6 @@ enum OH_ArkUI_KeyboardShortcutKeyType
 | 枚举值 | 描述 |
 | -- | -- |
 | OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER | 字符键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY | 功能键。 |
 
 ## OH_ArkUI_KeyboardShortcutKey_Create()
 
@@ -1249,49 +1211,6 @@ char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKe
 | -- | -- |
 | char | 字符值。key为nullptr时返回'\\0'。 |
 
-## OH_ArkUI_KeyboardShortcutKey_SetFunctionKey()
-
-```c
-void OH_ArkUI_KeyboardShortcutKey_SetFunctionKey(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutFunctionKey functionKey)
-```
-
-**描述：**
-
-设置功能键。调用前需将按键类型设为[OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_FUNCTION_KEY](#oh_arkui_keyboardshortcutkeytype)。
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数项 | 描述 |
-| -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
-| [OH_ArkUI_KeyboardShortcutFunctionKey](#oh_arkui_keyboardshortcutfunctionkey) functionKey | [入参] 功能键。 |
-
-## OH_ArkUI_KeyboardShortcutKey_GetFunctionKey()
-
-```c
-OH_ArkUI_KeyboardShortcutFunctionKey OH_ArkUI_KeyboardShortcutKey_GetFunctionKey(const OH_ArkUI_KeyboardShortcutKey* key)
-```
-
-**描述：**
-
-获取功能键。
-
-**起始版本：** 26.1.0
-
-**参数：**
-
-| 参数项 | 描述 |
-| -- | -- |
-| const [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
-
-**返回：**
-
-| 类型 | 说明 |
-| -- | -- |
-| [OH_ArkUI_KeyboardShortcutFunctionKey](#oh_arkui_keyboardshortcutfunctionkey) | 功能键。key为nullptr时返回OH_ARKUI_KEYBOARD_SHORTCUT_FUNCTION_KEY_ESC。 |
-
 ## OH_ArkUI_ApplicationShortcut_Register()
 
 ```c
@@ -1309,7 +1228,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardSho
 | 参数项 | 描述 |
 | -- | -- |
 | const [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象，描述快捷键的按键类型和按键值。不能为空。 |
-| uint32_t modifierKeys | [入参] 修饰键组合，取值为[OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey)的按位或。功能键场景可为OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE。 |
+| uint32_t modifierKeys | [入参] 修饰键组合，取值为[OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey)的按位或。 |
 | void* userData | [入参] 用户自定义数据，回调时原样传回。该值不被拷贝，需在注销前保持有效。 |
 | [OH_ArkUI_ApplicationShortcutCallback](#oh_arkui_applicationshortcutcallback) callback | [入参] 快捷键触发时的回调函数。不能为空。 |
 | int32_t* registrationId | [出参] 用于接收注册标识符。不能为空。 |
