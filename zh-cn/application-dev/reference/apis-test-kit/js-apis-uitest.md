@@ -3006,7 +3006,7 @@ async function demo() {
 
 isReachable(): Promise\<boolean\>
 
-判断此控件是否可触达。若控件的中心点被层叠顺序中zIndex值更高的其他控件所覆盖，则该控件不可触达。
+判断此控件是否可触达。若控件的中心点被层叠顺序中[zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex)值更高的其他控件所覆盖，则该控件不可触达。
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
