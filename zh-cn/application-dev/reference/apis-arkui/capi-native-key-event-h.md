@@ -1008,7 +1008,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, boo
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 错误码。<br>        [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)成功。<br>        [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)event为空，或不是通过[OH_ArkUI_KeyEvent_Create](#oh_arkui_keyevent_create)创建的按键事件。 |
 
-## OH_ArkUI_ApplicationShortcutCallback
+### OH_ArkUI_ApplicationShortcutCallback
 
 ```c
 typedef void (*OH_ArkUI_ApplicationShortcutCallback)(
@@ -1030,7 +1030,7 @@ typedef void (*OH_ArkUI_ApplicationShortcutCallback)(
 | const [OH_ArkUI_ApplicationShortcutCallbackInfo](#oh_arkui_applicationshortcutcallbackinfo)* info | [出参] 快捷键触发时的回调信息对象。不能为空，可通过[OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取UI上下文。该对象仅在回调期间有效。 |
 | void* userData | [出参] 注册快捷键时传入的用户自定义数据。该值不被拷贝，需在注销前保持有效。 |
 
-## OH_ArkUI_KeyboardShortcutModifierKey
+### OH_ArkUI_KeyboardShortcutModifierKey
 
 ```c
 enum OH_ArkUI_KeyboardShortcutModifierKey
@@ -1049,7 +1049,7 @@ enum OH_ArkUI_KeyboardShortcutModifierKey
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT | Shift键。 |
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT | Alt键。 |
 
-## OH_ArkUI_KeyboardShortcutKeyType
+### OH_ArkUI_KeyboardShortcutKeyType
 
 ```c
 enum OH_ArkUI_KeyboardShortcutKeyType
@@ -1065,7 +1065,7 @@ enum OH_ArkUI_KeyboardShortcutKeyType
 | -- | -- |
 | OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER | 字符键。 |
 
-## OH_ArkUI_KeyboardShortcutKey_Create()
+### OH_ArkUI_KeyboardShortcutKey_Create()
 
 ```c
 OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)
@@ -1083,7 +1083,7 @@ OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)
 | -- | -- |
 | [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* | 成功返回按键对象指针，失败返回nullptr。 |
 
-## OH_ArkUI_KeyboardShortcutKey_Destroy()
+### OH_ArkUI_KeyboardShortcutKey_Destroy()
 
 ```c
 void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)
@@ -1101,7 +1101,7 @@ void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)
 | -- | -- |
 | [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)** key | [入参] 指向按键对象指针的指针。 |
 
-## OH_ArkUI_KeyboardShortcutKey_SetType()
+### OH_ArkUI_KeyboardShortcutKey_SetType()
 
 ```c
 void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_ArkUI_KeyboardShortcutKeyType type)
@@ -1120,7 +1120,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_
 | [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
 | [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) type | [入参] 按键类型。 |
 
-## OH_ArkUI_KeyboardShortcutKey_GetType()
+### OH_ArkUI_KeyboardShortcutKey_GetType()
 
 ```c
 OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)
@@ -1144,7 +1144,7 @@ OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_A
 | -- | -- |
 | [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) | 按键类型。key为nullptr时返回OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER。 |
 
-## OH_ArkUI_KeyboardShortcutKey_SetCharacter()
+### OH_ArkUI_KeyboardShortcutKey_SetCharacter()
 
 ```c
 void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)
@@ -1163,7 +1163,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key
 | [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
 | char character | [入参] 可通过键盘输入的单个字符。 |
 
-## OH_ArkUI_KeyboardShortcutKey_GetCharacter()
+### OH_ArkUI_KeyboardShortcutKey_GetCharacter()
 
 ```c
 char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)
@@ -1187,7 +1187,7 @@ char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKe
 | -- | -- |
 | char | 字符值。key为nullptr时返回'\\0'。 |
 
-## OH_ArkUI_ApplicationShortcut_Register()
+### OH_ArkUI_ApplicationShortcut_Register()
 
 ```c
 ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)
@@ -1215,7 +1215,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardSho
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 错误码。<br>        [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)成功。<br>        [ARKUI_ERROR_CODE_PARAM_INVALID](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)参数无效。<br>        [ARKUI_ERROR_CODE_INTERNAL_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)内部错误，如注册标识符耗尽。 |
 
-## OH_ArkUI_ApplicationShortcut_Unregister()
+### OH_ArkUI_ApplicationShortcut_Unregister()
 
 ```c
 ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)
@@ -1239,7 +1239,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)
 | -- | -- |
 | [ArkUI_ErrorCode](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode) | 错误码。<br>        [ARKUI_ERROR_CODE_NO_ERROR](capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)成功。 |
 
-## OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext()
+### OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext()
 
 ```c
 ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)
