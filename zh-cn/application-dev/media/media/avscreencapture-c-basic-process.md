@@ -320,6 +320,8 @@ result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
 
 Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
 
+<!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
+
 ``` C++
 result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
 ```
@@ -405,6 +407,8 @@ Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器
 
 处理编码器输出 buffer 回调函数 OnNewOutputBuffer()
 
+<!-- @[screenCapture_surface_AVCodecOutputBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/sample_callback.cpp) --> 
+
 ```cpp
 // 设置 OH_AVCodecOnNewOutputBuffer 回调函数，编码完成帧送入输出队列
 void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData) {
@@ -425,6 +429,8 @@ void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVB
 ```
 
 消费线程处理编码后的视频码流数据 ThreadVideoRunMethod()
+
+<!-- @[screenCapture_surface_ThreadVideoRun](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
 
 ```cpp
 // 开始录屏原始码流SurfaceMode。
@@ -471,6 +477,8 @@ void ThreadVideoRunMethod()
 
 处理音频原始码流数据回调函数 OnBufferAvailable()，音频仍走原始 buffer 回调，与 buffer 模式一致。
 
+<!-- @[screenCapture_surface_HandleAudioBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
+
 ```cpp
 void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
 {
@@ -510,8 +518,9 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
 
 获取编码器输入 Surface 并启动录屏 GetInputSurface()
 
+<!-- @[screenCapture_surface_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
+
 ```cpp
-// 创建编码器，拿 Surface，交给录屏；启动编码器与封装器。
 int GetInputSurface()
 {
     // 获取需要输入的Surface，以进行编码。
