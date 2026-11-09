@@ -14,7 +14,7 @@
 
 >  **说明：**
 >
-> - 从API version 26开始支持。
+> - 从API版本26开始支持。
 >
 > - 本模块接口仅可在Stage模型下使用。
 >
@@ -22,7 +22,7 @@
 
 ## registerApplicationShortcut<sup>26+</sup>
 
-static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): int
+static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
 
 注册应用级键盘快捷键。快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。
 
@@ -30,7 +30,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API version 26开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -46,7 +46,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 
 | 类型 | 说明 |
 | -------- | -------- |
-| int | 本次快捷键绑定的唯一注册标识符（正整数）。返回0表示注册失败。 |
+| number | 本次快捷键绑定的唯一注册标识符（正整数）。返回0表示注册失败。 |
 
 ## unregisterApplicationShortcut<sup>26+</sup>
 
@@ -56,7 +56,7 @@ static unregisterApplicationShortcut(registrationId: int): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API version 26开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -64,7 +64,7 @@ static unregisterApplicationShortcut(registrationId: int): void
 
 | 参数名   | 类型                                  | 必填   | 说明                                     |
 | ----- | ------------------------------------- | ---- | ---------------------------------------- |
-| registrationId | int | 是 | 注册快捷键时返回的注册标识符。 |
+| registrationId | number | 是 | 注册快捷键时返回的注册标识符。 |
 
 ## ApplicationShortcutCallbackInfo<sup>26+</sup>
 
@@ -72,7 +72,7 @@ static unregisterApplicationShortcut(registrationId: int): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API：** 从API version 26开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API版本26开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -117,7 +117,7 @@ static unregisterApplicationShortcut(registrationId: int): void
 该示例演示了注册Ctrl+Shift+S快捷键，在组件出现时注册、消失时注销。
 
 ```ts
-import { UIContext, ModifierKey } from '@kit.ArkUI';
+import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -154,7 +154,7 @@ struct ApplicationShortcutExample {
 该示例演示了同一快捷键Ctrl+S注册两次，按键时两个回调均触发；注销其中一个后，仅剩余回调触发。
 
 ```ts
-import { UIContext, ModifierKey } from '@kit.ArkUI';
+import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
 
 @Entry
 @Component
