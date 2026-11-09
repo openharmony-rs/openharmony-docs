@@ -3002,6 +3002,46 @@ async function demo() {
 }
 ```
 
+### isReachable<sup>26.1.0+</sup>
+
+isReachable(): Promise\<boolean\>
+
+判断此控件是否可触达。若控件的中心点被层叠顺序中zIndex值更高的其他控件所覆盖，则该控件不可触达。
+
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.Test.UiTest
+
+**返回值：**
+
+| 类型              | 说明                                  |
+| ----------------- | ------------------------------------- |
+| Promise\<boolean\> | Promise对象，返回控件是否可触达。true：可触达。false：不可触达。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[uitest测试框架错误码](errorcode-uitest.md)。
+
+| 错误码ID | 错误信息                               |
+| -------- | ---------------------------------------- |
+| 17000004 | The window or component is invisible or destroyed.           |
+
+**示例：**
+
+```ts
+// xxx.test.ets
+import { Component, Driver, ON } from '@kit.TestKit';
+
+async function demo() {
+  let driver: Driver = Driver.create();
+  let button: Component | null = await driver.findComponent(ON.type('Button'));
+  if (button) {
+    let reachable = await button.isReachable();
+    console.info(`button reachable: ${reachable}`);
+  }
+}
+```
+
 ## Driver<sup>9+</sup>
 
 Driver类为UiTest测试框架的总入口。提供控件匹配/查找、按键注入、坐标点击/滑动、截图等能力。通过[Driver.create()](#create9)创建实例。
