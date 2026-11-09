@@ -406,9 +406,13 @@ Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器
 处理编码器输出 buffer 回调函数 OnNewOutputBuffer()
 
 ```cpp
-// 编码器输出帧送入队列，由消费线程写封装器。
-void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData)
-{
+// 设置 OH_AVCodecOnNewOutputBuffer 回调函数，编码完成帧送入输出队列
+void SampleCallback::OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, void *userData) {
+    // 完成帧buffer对应的index，送入outIndexQueue队列
+    // 完成帧的数据buffer送入outBufferQueue队列
+    // 数据处理，请参考:
+    // - 释放编码帧
+    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== Video OnNewOutputBuffer");
     if (userData == nullptr) {
         return;
     }
@@ -423,10 +427,13 @@ void OnNewOutputBuffer(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *buffer, v
 消费线程处理编码后的视频码流数据 ThreadVideoRunMethod()
 
 ```cpp
+// 开始录屏原始码流SurfaceMode。
 // 从编码器输出队列取 buffer，写入封装器后释放。
 void ThreadVideoRunMethod()
 {
     while (g_scSurfaceIsRunning) {
+        OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ThreadVideoRunMethod g_scSurfaceIsRunning %{public}d",
+            g_scSurfaceIsRunning);
         if (!g_isStarted.load()) {
             return;
         }
@@ -440,20 +447,18 @@ void ThreadVideoRunMethod()
             continue;
         }
         CodecBufferInfo bufferInfo = g_encContext->outputBufferInfoQueue_.front();
-        g_encContext->outputBufferInfoQueue_.pop();
-        if (bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
-            lock.unlock();
-            break;
-        }
+        g_encContext->outputBufferInfoQueue_.pop();    
+             if (bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
+                lock.unlock();
+                 break;
+             }
         lock.unlock();
         if (bufferInfo.buffer != nullptr) {
-            // 时间戳重基准到 0，保证 mp4 起始 pts 为 0。
             if (g_lastFrameTimestampPts == 0) {
                 g_lastFrameTimestampPts = bufferInfo.attr.pts;
                 bufferInfo.attr.pts = 0;
             } else {
-                g_lastFrameEncodePts +=
-                    (bufferInfo.attr.pts - g_lastFrameTimestampPts) / MICROSECOND_PER_MILLISECOND;
+                g_lastFrameEncodePts += (bufferInfo.attr.pts - g_lastFrameTimestampPts) / MICROSECOND_PER_MILLISECOND;
                 g_lastFrameTimestampPts = bufferInfo.attr.pts;
                 bufferInfo.attr.pts = g_lastFrameEncodePts;
             }
@@ -464,10 +469,9 @@ void ThreadVideoRunMethod()
 }
 ```
 
-处理音频原始码流数据回调函数 OnBufferAvailable()
+处理音频原始码流数据回调函数 OnBufferAvailable()，音频仍走原始 buffer 回调，与 buffer 模式一致。
 
 ```cpp
-// 音频仍走原始 buffer 回调，与 buffer 模式一致。
 void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
 {
     int bufferLen = OH_AVBuffer_GetCapacity(buffer);
@@ -475,7 +479,7 @@ void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
     if (buf == nullptr) {
         return;
     }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable %{public}s", logMsg);
+    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== %{public}s", logMsg);
     size_t written = fwrite(buf, 1, bufferLen, file);
     if (written != bufferLen) {
         OH_LOG_ERROR(LOG_APP, "fwrite failed");
@@ -490,11 +494,15 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
     }
     OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable bufferType is %{public}d",
         bufferType);
-    // Surface 模式下不处理 VIDEO，视频 buffer 由编码器 Surface 直接消费。
-    if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
-        HandleAudioBuffer(buffer, g_innerFile, "inner audio");
+    if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
+        // 处理视频buffer，Surface 模式下不处理 VIDEO，视频 buffer 由编码器 Surface 直接消费。
+        HandleVideoBuffer(buffer);
+    } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
+        // 处理内录buffer。
+        HandleAudioBuffer(buffer, g_innerFile, "ScreenCapture OnBufferAvailable inner audio");
     } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC) {
-        HandleAudioBuffer(buffer, g_micFile, "mic audio");
+        // 处理麦克风buffer。
+        HandleAudioBuffer(buffer, g_micFile, "ScreenCapture OnBufferAvailable mic audio");
     }
     return;
 }
@@ -506,40 +514,45 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
 // 创建编码器，拿 Surface，交给录屏；启动编码器与封装器。
 int GetInputSurface()
 {
+    // 获取需要输入的Surface，以进行编码。
     OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
     const char *name = OH_AVCapability_GetName(capability);
     g_videoEnc = OH_VideoEncoder_CreateByName(name);
     g_muxer = std::make_unique<Muxer>();
     const std::string filePath = "data/storage/el2/base/files/";
-    g_surfaceOutputFd = open((filePath + "surface.mp4").c_str(), O_RDWR | O_CREAT, FILE_PERMISSION_FULL_ACCESS);
+    g_surfaceOutputFd = open((filePath + "surface.mp4").c_str(), O_RDWR | O_CREAT,
+        FILE_PERMISSION_FULL_ACCESS);
     g_muxer->Create(g_surfaceOutputFd);
     g_encContext = new CodecUserData;
     g_encContext->sampleInfo = &g_sampleInfo;
-    // 注册编码器异步回调，OnNewOutputBuffer 是拿到码流的关键。
+    // 配置异步回调，调用 OH_VideoEncoder_SetCallback 接口。
     OH_VideoEncoder_RegisterCallback(g_videoEnc,
-        {SampleCallback::OnError, SampleCallback::OnStreamChanged,
-         SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
-        g_encContext);
+                                     {SampleCallback::OnError, SampleCallback::OnStreamChanged,
+                                     SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
+                                     g_encContext);
     (void)SetFormat();
+    // 从视频编码器获取输入Surface。
     OHNativeWindow *nativeWindow;
     int result = OH_VideoEncoder_GetSurface(g_videoEnc, &nativeWindow);
     if (result != AV_ERR_OK) {
-        OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== OH_VideoEncoder_GetSurface ret=%{public}d", result);
+        OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started OH_VideoEncoder_GetSurface ret=%{public}d",
+            result);
         return result;
     }
     result = OH_VideoEncoder_Prepare(g_videoEnc);
     g_muxer->Config(g_sampleInfo);
     g_muxer->Start();
+    // 启动编码器。
     result = OH_VideoEncoder_Start(g_videoEnc);
     g_isStarted.store(true);
     g_scSurfaceIsRunning = true;
     g_lastFrameTimestampPts = 0;
     g_lastFrameEncodePts = 0;
     g_inputVideoThread = std::make_unique<std::thread>(ThreadVideoRunMethod);
-    // 指定 surface 启动录屏，视频数据直送编码器。
+    // 指定surface开始录屏。
     result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
     if (result != AV_SCREEN_CAPTURE_ERR_OK) {
-        OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== StartScreenCaptureWithSurface failed %{public}d", result);
+        OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started failed %{public}d", result);
         OH_AVScreenCapture_Release(g_avCapture);
         g_avCapture = nullptr;
         return result;
