@@ -324,16 +324,6 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
 ```
 
-- 录屏取原始码流Surface模式：
-
-Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
-
-<!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
-
-``` C++
-result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
-```
-
 ### 处理录屏数据
 
 根据音视频采集的参数不同，会生成不同数据流，包含视频流、内录的音频流、麦克风录制的音频流，开发者可根据场景进行不同的处理，如将码流流转到其他模块，实现共享桌面、视频直播等。
@@ -408,13 +398,6 @@ void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVSc
     return;
 }
 ```
-
-- 录屏取原始码流Surface模式：
-
-Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器，应用在编码器输出回调中拿到已编码的码流 buffer 并写入封装器。音频仍通过 `OnBufferAvailable` 回调获取原始 buffer。
-
-其中视频编码器的创建、输入 Surface 获取、回调注册及启停等示例代码，请参考[异步模式视频编码](../avcodec/video-encoding.md)
-
 
 ### 停止录屏
 
