@@ -118,10 +118,6 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 - **屏幕录制分享**：录制设备屏幕内容生成文件，供用户保存、回放或分享。适用于录屏助手、操作演示录制等。
 - **会议共享/投屏**：将屏幕或窗口内容以码流形式实时流转，用于线上会议屏幕共享、会议投屏。典型场景下可同步录制会议内容。
 - **短距投屏/屏幕镜像**：采集屏幕原始码流（推荐 Surface 模式），经视频编码器低时延编码后投递到邻近设备显示，实现有线投屏、无线投屏、屏幕镜像等。通常指 10 米以内的多个设备间进行屏幕编码投递。编码参数推荐参见[各类场景的视频编码基础参数配置](../avcodec/video-encoding-configuration-typical-scenarios.md)中"低时延短距投屏场景"部分；镜像屏/虚拟屏相关概念参见[屏幕管理开发术语](../../displaymanager/display-terminology.md)。
-- **直播推流**：采集屏幕原始码流，经过编码后推送到直播服务器，实现游戏直播、桌面直播等。
-- **在线教育/课程录制**：教师讲解时选择性录制特定窗口或矩形区域，减少干扰、聚焦教学内容。
-- **游戏录制/直播**：仅录制游戏窗口，让观众专注于游戏本身。
-- **教学演示/在线课程/会议记录**：通过窗口级录屏精准捕获特定窗口内容，避免全屏干扰。
 
 针对不同场景，开发者可结合以下能力进行精细化配置：
 - **窗口级录屏**：通过屏幕捕获 Picker 或指定窗口 ID 实现，详见[使用AVScreenCapture实现窗口级录屏](using-avscreencapture-for-file-with-window.md)。
@@ -135,18 +131,14 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
   - 客户端应用数量上限 4 个（如会议屏幕共享、会议投屏、后台听歌识曲、系统录屏同时存在）。
   - 单应用单模式（存为文件或存为码流）可创建实例上限 2 个。
 - **视频码率范围**：录屏写文件模式启动时会对视频编码参数进行规格校验，`videoBitrate` 取值范围为 [1, 30000000] bit/s，超出将导致启动失败。
-- **隐私保护**：录屏取码流场景启动时会弹出隐私保护弹框；安全图层不支持录制；不支持跨屏录制。
+- **隐私保护**：录屏取码流/存文件场景启动时会弹出隐私保护弹框；安全图层不支持录制；不支持跨屏录制。
 - **显示内容无变化**：当显示内容未发生变化时，系统不输出新的视频帧。
 - **虚拟扩展屏限制**：有内置屏的设备只能同时存在 1 个扩展屏幕；无内置屏的设备最多可同时存在 2 个扩展屏幕。
 
 ## 相关文档
 
 - [Media Kit简介](media-kit-intro.md)
-- [使用AVScreenCaptureRecorder录屏写文件(ArkTS)](using-avscreencapture-ArkTs.md)
 - [AVScreenCapture录屏基础流程](avscreencapture-c-basic-process.md)
-- [使用AVScreenCapture录屏写文件(C/C++)](using-avscreencapture-for-file.md)
-- [使用AVScreenCapture实现窗口级录屏(C/C++)](using-avscreencapture-for-file-with-window.md)
 - [AVScreenCapture录屏自定义场景](avscreencapture-c-custom-scenarios.md)
-- [屏幕录制支持矩形区域录制](video-supports-rectangular-area-recording.md)
 - [录屏常见问题](avscreencapture-faqs.md)
 - [录屏示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample)
