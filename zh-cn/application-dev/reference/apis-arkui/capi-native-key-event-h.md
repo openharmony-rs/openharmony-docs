@@ -1027,7 +1027,7 @@ typedef void (*OH_ArkUI_ApplicationShortcutCallback)(
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [OH_ArkUI_ApplicationShortcutCallbackInfo](#oh_arkui_applicationshortcutcallbackinfo)* info | [出参] 快捷键触发时的回调信息对象。不能为空，可通过[OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取UI上下文。该对象仅在回调期间有效。 |
+| const [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)* info | [出参] 快捷键触发时的回调信息对象。不能为空，可通过[OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取UI上下文。该对象仅在回调期间有效。 |
 | void* userData | [出参] 注册快捷键时传入的用户自定义数据。该值不被拷贝，需在注销前保持有效。 |
 
 ### OH_ArkUI_KeyboardShortcutModifierKey
@@ -1080,7 +1080,7 @@ OH_ArkUI_KeyboardShortcutKey* OH_ArkUI_KeyboardShortcutKey_Create(void)
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* | 成功返回按键对象指针，失败返回nullptr。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* | 成功返回按键对象指针，失败返回nullptr。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_Destroy()
 
@@ -1098,7 +1098,7 @@ void OH_ArkUI_KeyboardShortcutKey_Destroy(OH_ArkUI_KeyboardShortcutKey** key)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)** key | [入参] 指向按键对象指针的指针。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)** key | [入参] 指向按键对象指针的指针。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_SetType()
 
@@ -1116,7 +1116,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetType(OH_ArkUI_KeyboardShortcutKey* key, OH_
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [入参] 按键对象指针。 |
 | [OH_ArkUI_KeyboardShortcutKeyType](#oh_arkui_keyboardshortcutkeytype) type | [入参] 按键类型。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_GetType()
@@ -1135,7 +1135,7 @@ OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_A
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [入参] 按键对象指针。 |
 
 **返回：**
 
@@ -1159,7 +1159,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [入参] 按键对象指针。 |
 | char character | [入参] 可通过键盘输入的单个字符。 |
 
 ### OH_ArkUI_KeyboardShortcutKey_GetCharacter()
@@ -1178,7 +1178,7 @@ char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKe
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象指针。 |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [入参] 按键对象指针。 |
 
 **返回：**
 
@@ -1202,7 +1202,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardSho
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [OH_ArkUI_KeyboardShortcutKey](#oh_arkui_keyboardshortcutkey)* key | [入参] 按键对象，描述快捷键的按键类型和按键值。不能为空。 |
+| const [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)* key | [入参] 按键对象，描述快捷键的按键类型和按键值。不能为空。 |
 | uint32_t modifierKeys | [入参] 修饰键组合，取值为[OH_ArkUI_KeyboardShortcutModifierKey](#oh_arkui_keyboardshortcutmodifierkey)的按位或。 |
 | void* userData | [入参] 用户自定义数据，回调时原样传回。该值不被拷贝，需在注销前保持有效。 |
 | [OH_ArkUI_ApplicationShortcutCallback](#oh_arkui_applicationshortcutcallback) callback | [入参] 快捷键触发时的回调函数。不能为空。 |
@@ -1254,7 +1254,7 @@ ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const 
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [OH_ArkUI_ApplicationShortcutCallbackInfo](#oh_arkui_applicationshortcutcallbackinfo)* info | [入参] 回调信息对象指针。不能为空。 |
+| const [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)* info | [入参] 回调信息对象指针。不能为空。 |
 
 **返回：**
 
