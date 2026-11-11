@@ -3006,7 +3006,7 @@ async function demo() {
 
 isReachable(): Promise\<boolean\>
 
-判断此控件是否可触达。若控件的中心点被层叠顺序中[zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex)值更高的其他控件所覆盖，则该控件不可触达。
+检查此控件是否可触达，即控件是否可见、面积非零，且控件边界中心点未被同屏中层叠顺序中[zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex)值更高的其他控件遮挡。当zIndex值相同时，按控件树中后绘制的控件判定为上层。使用Promise异步回调。
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -3016,7 +3016,7 @@ isReachable(): Promise\<boolean\>
 
 | 类型              | 说明                                  |
 | ----------------- | ------------------------------------- |
-| Promise\<boolean\> | Promise对象，返回控件是否可触达。true：可触达。false：不可触达。 |
+| Promise\<boolean\> | Promise对象，返回控件是否可触达。true：可触达。false：被遮挡、不可见或面积为零。 |
 
 **错误码：**
 
@@ -3024,6 +3024,7 @@ isReachable(): Promise\<boolean\>
 
 | 错误码ID | 错误信息                               |
 | -------- | ---------------------------------------- |
+| 17000002 | The API does not support concurrent calls. |
 | 17000004 | The window or component is invisible or destroyed.           |
 
 **示例：**
