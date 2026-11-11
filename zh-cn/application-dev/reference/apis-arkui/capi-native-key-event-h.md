@@ -1246,7 +1246,7 @@ ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const 
 
 **描述：**
 
-获取触发快捷键的UI实例对应的UI上下文句柄。
+获取触发快捷键的UI实例对应的UI上下文句柄。该句柄的生命周期与[OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)一致。
 
 **起始版本：** 26.1.0
 
