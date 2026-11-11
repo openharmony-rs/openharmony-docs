@@ -82,9 +82,9 @@ static unregisterApplicationShortcut(registrationId: number): void
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-| 属性 | 类型 | 说明 |
-| ----- | ----- | ----- |
-| uiContext | [UIContext](arkts-apis-uicontext-uicontext.md) | 触发应用级快捷键的UI实例对应的UIContext。 |
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ----- | ----- | ----- | ----- | ----- |
+| uiContext | [UIContext](arkts-apis-uicontext-uicontext.md) | 是 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |
 
 ### 快捷键使用注意事项
 
