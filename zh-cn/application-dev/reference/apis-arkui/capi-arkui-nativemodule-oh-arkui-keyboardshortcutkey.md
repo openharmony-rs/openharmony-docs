@@ -20,3 +20,4 @@ typedef struct OH_ArkUI_KeyboardShortcutKey OH_ArkUI_KeyboardShortcutKey
 
 **所在头文件：** [native_key_event.h](capi-native-key-event-h.md)
 
+
