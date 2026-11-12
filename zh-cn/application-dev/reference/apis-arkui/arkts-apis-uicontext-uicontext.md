@@ -4930,7 +4930,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 
 > **说明：**
 >
-> - 该接口不支持在Form渲染和Dynamic渲染容器中调用。
+> 该接口不支持在Form渲染容器中调用。
 
 **起始版本：** 26.1.0
 
@@ -4970,7 +4970,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 | 修饰键Ctrl、Shift、Alt | 不区分左右键都响应。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL, ModifierKey.ALT], callback) |
 | value单个字符 | 不区分大小写都响应。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL], callback)<br>UIContext.registerApplicationShortcut('A', [ModifierKey.CTRL], callback) |
 | 回调执行线程 | 在触发快捷键的UI实例所在的UI线程上同步执行。 | 无 |
-| Form渲染和Dynamic渲染容器 | 不支持调用该接口。 | 无 |
+| Form渲染容器 | 不支持调用该接口。 | 无 |
 
 以下组合键注册后不会生效，会被系统快捷键拦截。
 
@@ -4981,6 +4981,8 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 - `Ctrl` + `Shift` + `ESC`
 
 **示例：**
+
+该示例演示了同一快捷键Ctrl+S注册两次，按键时两个回调均触发，并通过注册标识符分别注销。
 
 ```ts
 import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
@@ -4993,13 +4995,13 @@ struct MultiBindingExample {
   @State message: string = 'ready';
 
   aboutToAppear() {
-    // 第一次注册 Ctrl+S
+    // 第一次注册Ctrl+S
     this.firstId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
       (info: ApplicationShortcutCallbackInfo) => {
         console.info('first Ctrl+S triggered');
       });
 
-    // 第二次注册 Ctrl+S，两次注册均保留，按键时两个回调均触发
+    // 第二次注册Ctrl+S，两次注册均保留，按键时两个回调均触发
     this.secondId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
       (info: ApplicationShortcutCallbackInfo) => {
         console.info('second Ctrl+S triggered');
@@ -5061,20 +5063,6 @@ static unregisterApplicationShortcut(registrationId: number): void
 | ----- | ------------------------------------- | ---- | ---------------------------------------- |
 | registrationId | number | 是 | 注册快捷键时返回的注册标识符。 |
 
+**示例：**
+
 完整示例请参考[registerApplicationShortcut](#registerapplicationshortcut)的示例。
-
-## ApplicationShortcutCallbackInfo
-
-应用级快捷键触发时的回调信息。
-
-**起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-| 名称 | 类型 | 只读 | 可选 | 说明 |
-| ----- | ----- | ----- | ----- | ----- |
-| uiContext | [UIContext](#constructor) | 是 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |

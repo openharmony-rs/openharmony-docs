@@ -192,3 +192,19 @@ type OnOverlayBackPressCallback = () => boolean
 | 类型 | 说明 |
 | -------- | -------- |
 | boolean | 是否拦截返回事件。<br/>返回true表示拦截返回事件，事件不会向下层组件传递；返回false表示不拦截，事件将向下层组件透传。 |
+
+## ApplicationShortcutCallbackInfo
+
+应用级快捷键触发时的回调信息。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ----- | ----- | ----- | ----- | ----- |
+| uiContext | [UIContext](arkts-apis-uicontext-uicontext.md) | 是 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |
