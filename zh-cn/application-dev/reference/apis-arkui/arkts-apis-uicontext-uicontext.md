@@ -4930,7 +4930,15 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 
 > **说明：**
 >
-> 该接口不支持在Form渲染容器中调用。
+> 该接口不支持在[卡片](../../../form/formkit-overview.md)渲染容器中调用。
+
+以下组合键注册后不会生效，会被系统快捷键拦截。
+
+- `Alt` + `F4`
+- `Alt` + `Shift` + `F4`
+- `Alt` + `TAB`
+- `Alt` + `Shift` + `TAB`
+- `Ctrl` + `Shift` + `ESC`
 
 **起始版本：** 26.1.0
 
@@ -4946,7 +4954,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 | ----- | ------------------------------------- | ---- | ---------------------------------------- |
 | value | string \| [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10) | 是 | 热键的单个字符（可以通过键盘输入的字符）。必须搭配至少一个修饰键。 |
 | keys  | Array\<[ModifierKey](./arkui-ts/ts-appendix-enums.md#modifierkey10)> | 是 | 快捷键中的修饰键组合。 |
-| callback  | Callback\<[ApplicationShortcutCallbackInfo](#applicationshortcutcallbackinfo26100)\> | 是    | 快捷键触发时的回调函数，回调参数包含触发该快捷键的UI实例对应的[UIContext](#constructor)。 |
+| callback  | Callback\<[ApplicationShortcutCallbackInfo](./arkts-apis-uicontext-i.md#applicationshortcutcallbackinfo)\> | 是    | 快捷键触发时的回调函数，回调参数包含触发该快捷键的UI实例对应的[UIContext](#constructor)。 |
 
 **返回值：**
 
@@ -4970,15 +4978,9 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 | 修饰键Ctrl、Shift、Alt | 不区分左右键都响应。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL, ModifierKey.ALT], callback) |
 | value单个字符 | 不区分大小写都响应。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL], callback)<br>UIContext.registerApplicationShortcut('A', [ModifierKey.CTRL], callback) |
 | 回调执行线程 | 在触发快捷键的UI实例所在的UI线程上同步执行。 | 无 |
-| Form渲染容器 | 不支持调用该接口。 | 无 |
+| [卡片](../../../form/formkit-overview.md)渲染容器 | 不支持调用该接口。 | 无 |
 
 以下组合键注册后不会生效，会被系统快捷键拦截。
-
-- `Alt` + `F4`
-- `Alt` + `Shift` + `F4`
-- `Alt` + `TAB`
-- `Alt` + `Shift` + `TAB`
-- `Ctrl` + `Shift` + `ESC`
 
 **示例：**
 

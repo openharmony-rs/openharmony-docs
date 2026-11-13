@@ -350,9 +350,9 @@ enum OH_ArkUI_KeyboardShortcutModifierKey
 | 枚举值 | 描述 |
 | -- | -- |
 | OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_NONE | 无修饰键。仅可用于功能键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_CTRL | Ctrl键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT | Shift键。 |
-| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT | Alt键。 |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_CTRL = 1 | Ctrl键。 |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_SHIFT = 2 | Shift键。 |
+| OH_ARKUI_KEYBOARD_SHORTCUT_MODIFIER_ALT = 4 | Alt键。 |
 
 ### OH_ArkUI_KeyboardShortcutKeyType
 
@@ -368,7 +368,7 @@ enum OH_ArkUI_KeyboardShortcutKeyType
 
 | 枚举值 | 描述 |
 | -- | -- |
-| OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER | 字符键。 |
+| OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER = 0 | 字符键。 |
 
 ## 函数说明
 

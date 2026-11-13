@@ -108,3 +108,19 @@ Swiper子组件的信息，包含子组件的唯一标识符和索引，可通�
 | --------- | ---- | ----- | ---- | -----------------------|
 | uniqueId  | number | 否 | 否 | Swiper子组件的唯一标识符。   |
 | index     | number | 否 | 否 | Swiper子组件在Swiper中的索引，取值从0开始，最大值为Swiper子组件数量-1。 |
+
+## ApplicationShortcutCallbackInfo
+
+应用级快捷键触发时的回调信息。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | 否 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |
