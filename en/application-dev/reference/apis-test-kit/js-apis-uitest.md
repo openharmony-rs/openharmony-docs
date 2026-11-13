@@ -2619,7 +2619,7 @@ async function demo() {
 
 isReachable(): Promise\<boolean\>
 
-Checks whether this component is reachable, that is, whether the component is visible, has non-zero area, and the center point of the component bounds is not occluded by any other component with a higher [zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex) value in the stacking order on the same display. If two components have the same zIndex value, the one drawn later in the component tree is considered on top. This API uses a promise to return the result.
+Checks whether this component is reachable, that is, whether the component is visible, has non-zero area, and the center point of the component bounds is not occluded by any other component with a higher [zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex) value in the stacking order. If two components have the same zIndex value, the one drawn later in the component tree is considered on top. This API uses a promise to return the result.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
