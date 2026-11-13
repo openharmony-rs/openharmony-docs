@@ -71,6 +71,18 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
 
+### 实现原理
+
+当点击录制按钮时，关键过程如下：
+
+1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
+2. 配置录屏参数，包括音视频采集参数、录制文件参数（recorderInfo）和数据类型（dataType = OH_CAPTURE_FILE）。
+3. 设置状态回调和错误回调，感知录制状态。
+4. 调用OH_AVScreenCapture_Init()初始化实例。
+5. 调用OH_AVScreenCapture_StartScreenRecording()开始屏幕录制，系统内部完成编码封装并写入文件。
+
+当点击停止按钮时，调用OH_AVScreenCapture_StopScreenRecording()停止录制，随后调用OH_AVScreenCapture_Release()释放资源。
+
 使用AVScreenCapture时要明确其状态的变化，在创建实例后，调用对应的方法可以进入指定的状态实现对应的行为。
 
 在确定的状态下执行不合适的方法会导致AVScreenCapture发生错误，开发者需要在调用状态转换的方法前进行状态检查，避免程序运行异常。
@@ -220,6 +232,19 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 ## 录屏取码流
 
 录屏取码流方案需要将录屏的数据类型配置为OH_ORIGINAL_STREAM，通过回调将音视频原始码流回调给开发者。该方案支持Buffer和Surface两种模式，适用于桌面共享、视频直播等场景。
+
+### 实现原理
+
+当点击录制按钮时，关键过程如下：
+
+1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
+2. 配置音频采集参数（OH_AudioInfo）和视频采集参数（OH_VideoInfo）。
+3. 调用OH_AVScreenCapture_Init()初始化实例，数据类型配置为OH_ORIGINAL_STREAM。
+4. 设置数据回调（OnBufferAvailable）、状态回调（OnStateChange）、错误回调（OnError）和屏幕ID回调（OnDisplaySelected）。
+5. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()，Surface模式调用OH_AVScreenCapture_StartScreenCaptureWithSurface()（需传入视频编码器输入Surface获取的OHNativeWindow）。
+6. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过OnBufferAvailable回调获取。
+
+当点击停止按钮时，调用OH_AVScreenCapture_StopScreenCapture()停止录屏，随后调用OH_AVScreenCapture_Release()释放资源。
 
 ### 依赖导入
 
