@@ -144,6 +144,10 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |CollectStrategy|获取屏幕采集策略。<br> **起始版本：** 26.0.0|
     |SmartAutoFill|页面输入框内容智能填充。<br> **起始版本：** 26.0.0|
     |SmartAutoFillSwitch|订阅或取消订阅页面内容智能填充开关状态。<br> **使用规格**：仅允许智能填充应用（com.huawei.hms.textautofill）调用，非白名单应用调用将返回错误码34000002。<br> **起始版本：** 26.0.0|
+    |MagicPointerClick|灵动光标点选，识别鼠标点击命中的组件信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的智慧光标能力，否则返回错误码34000001。<br> **起始版本：** 26.0.0|
+    |MagicPointerAreaSelect|灵动光标框选，识别鼠标框选区域内的组件信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的智慧光标能力，否则返回错误码34000001。<br> **起始版本：** 26.0.0|
+    |SceneModel|调用场景分类模型。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等智慧光标能力项使用，单独请求无效。<br> **起始版本：** 26.0.0|
+    |FullScreenshot|获取全屏截图。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等智慧光标能力项使用，单独请求无效。<br> **起始版本：** 26.0.0|
 
   * groupId支持能力列表<br>
     按业务场景预设的一组能力集合。可统一订阅业务场景，如下：
@@ -156,6 +160,7 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |SmartEdge|Activity|获取基础服务的感知信息。|
     |CeliaMemory|Article|获取阅读场景的感知信息。|
     |SmartBar|SmartAutoFill|页面输入框内容智能填充。|
+    |MagicPointer||智慧光标悬停感知|
 
 ## OnscreenAwarenessOptions<sup>23+</sup>
 
@@ -463,6 +468,29 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
       console.error(`subscribe failed, Code: ${err.code}, message: ${err.message}`);
    }
    ```
+
+**MagicPointer（灵动光标悬停感知）示例**：
+
+需设置groupId为'MagicPointer'。订阅成功后，鼠标悬停命中页面组件时会触发回调，返回命中信息
+```ts
+import onScreen from "@ohos.multimodalAwareness.onScreen";
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+   groupId: 'MagicPointer'
+}
+
+try {
+  onScreen.subscribe(onscreenAwarenessCap, (info: onScreen.OnscreenAwarenessInfo[]) => {
+    if (info[0].items != undefined) {
+      for (const item of info[0].items) {
+        console.info(`MouseHover type: ${item.itemInfo.type}, componentId: ${item.itemInfo.componentId}, `
+          + `componentBounds: ${item.itemInfo.componentBounds}`);
+      }
+    }
+  });
+} catch (err) {
+  console.error(`subscribe failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
 
 ## onScreen.unsubscribe<sup>23+</sup>
 
@@ -894,6 +922,8 @@ apperceive接口支持的groupId能力列表，如下：
 |SmartEdge|Todo|获取待办场景的感知信息。|
 |SmartEdge|Activity|获取基础服务的感知信息。|
 |CeliaMemory|Article|获取阅读场景的感知信息。|
+|MagicPointer|MagicPointerClick|获取点选区域内的感知信息。|
+|MagicPointer|MagicPointerAreaSelect|获取框选区域内的感知信息。|
 
 **返回值：**
 
@@ -923,6 +953,38 @@ let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
 try {
   let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.apperceive(onscreenAwarenessCap);
   console.info(`apperceive resultCode: ${info[0].resultCode}`);
+} catch (err) {
+  console.error(`apperceive failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+**MagicPointerClick（点选）示例**：
+
+```ts
+import onScreen from "@ohos.multimodalAwareness.onScreen";
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  groupId: 'MagicPointer',
+  capList: [
+    'MagicPointerClick',
+    'SceneModel',        // 可选：返回场景分类标签（pageTags）
+    'FullScreenshot',    // 可选：返回全屏截图
+  ]
+}
+
+let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "MagicPointerClick": {
+      "windowId": 102,
+      "componentId": "235",
+      "componentBounds": "100,200,300,400"
+    }
+  }
+}
+
+try {
+  let info: onScreen.OnscreenAwarenessInfo[] =
+    await onScreen.apperceive(onscreenAwarenessCap, onscreenAwarenessOptions);
+  console.info(`apperceive click resultCode: ${info[0].resultCode}`);
 } catch (err) {
   console.error(`apperceive failed, Code: ${err.code}, message: ${err.message}`);
 }
