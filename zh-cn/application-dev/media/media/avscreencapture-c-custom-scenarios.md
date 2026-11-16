@@ -140,9 +140,20 @@ OH_AVScreenCapture_SkipPrivacyMode(capture, windowIdsSkipPrivacy.empty() ? nullp
 
 ## 设置捕获区域
 
-从API version 20开始支持设置捕获区域。
+从API version 20开始支持设置捕获区域。允许开发者自主选择录屏需要捕获的区域位置，并通过屏幕捕获ID和指定的捕获区域确定矩形录制区域。适用于在线教育、游戏直播等选择性录制场景，例如教师选择性地录制某个矩形区域使学生更加专注于教学内容，或玩家仅录制游戏界面本身。
 
-可以根据需要设置区域坐标和大小，使用[OH_AVScreenCapture_SetCaptureArea](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea)设置想要捕获的区域，如下方创建了一个从（0，0）为起点的宽100px，高100px的矩形区域。此接口在录屏开始前后都可以设置。
+功能开发前，开发者需要掌握以下基础概念：
+
+- **屏幕捕获ID（displayId）**：需要执行矩形区域录制的屏幕ID。
+- **捕获区域（area）**：依据需要设置区域坐标和尺寸，类型为OH_Rect，包括成员变量x、y、width、height。x、y分别为矩形区域起点的横坐标、纵坐标位置；width、height分别为矩形区域的宽度和高度。所有参数均为非负整数。
+
+可以根据需要设置区域坐标和大小，使用[OH_AVScreenCapture_SetCaptureArea](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea)设置想要捕获的区域，如下方创建了一个从（0，0）为起点的宽100px，高100px的矩形区域。此接口在录屏开始前后都可以设置，支持录制过程中更新录制区域。
+
+示例中的变量说明如下：
+
+- capture：指向[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)实例的指针。
+- regionDisplayId：需要捕获区域所在的屏幕ID。
+- region：需要捕获区域的坐标和宽高。
 
 <!-- @[screenCapture_buffer_setCaptureArea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
 
@@ -157,6 +168,13 @@ OH_AVScreenCapture_SetCaptureArea(capture, regionDisplayId, region);
 delete region;
 region = nullptr;
 ```
+
+> **注意**
+>
+> - 安全图层不支持录制。
+> - 不支持跨屏（一边在左边/一边在右边）录制。
+> - 如果区域位置设置失败，系统将按照上一次的区域进行捕获。建议开发者在设置区域时进行错误检查和处理，以确保捕获区域的准确性。
+> - 该接口设置的坐标和宽高不能为负数。
 
 ## 设置捕获光标
 
