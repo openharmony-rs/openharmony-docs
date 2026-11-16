@@ -82,9 +82,25 @@ config.captureMode = OH_CAPTURE_HOME_SCREEN;
 
 ### 录制指定窗口
 
-即[OH_CAPTURE_SPECIFIED_WINDOW](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)模式。
+即[OH_CAPTURE_SPECIFIED_WINDOW](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)模式。适用于教学演示、在线课程、会议记录及特定内容采集等场景，聚焦特定窗口内容，避免全屏干扰。
 
 应用需根据设备分辨率配置录屏的高度和宽度值并传入屏幕ID。
+
+实现窗口级录屏有以下两种方式：
+
+- **方式一（推荐）**：使用屏幕捕获Picker列表弹窗，选择期望录屏的窗口。通过[OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置弹出屏幕捕获Picker，启动录屏后用户可从已打开的应用窗口列表中选择目标窗口。从API version 20开始，支持在PC/2in1设备上弹出屏幕捕获Picker；从API version 23开始，支持在Phone/Tablet设备上弹出屏幕捕获Picker。
+
+<!-- @[screenCapture_createCaptureStrategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+// 通过弹出屏幕捕获Picker列表方式，选择已打开的应用窗口进行窗口级录屏。
+OH_AVScreenCapture_CaptureStrategy *strategy = OH_AVScreenCapture_CreateCaptureStrategy();
+OH_AVScreenCapture_StrategyForPickerPopUp(strategy, true);
+OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
+OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
+```
+
+- **方式二**：录屏某个指定窗口，需设置指定窗口ID。启动录屏后，系统会默认选中指定的窗口。
 
 若期望录制某个指定窗口，需要设置指定的窗口ID。该场景下，启动录屏后，系统会默认选中指定的窗口。
 
@@ -178,47 +194,41 @@ config.videoInfo.videoCapInfo.displayId = 0;
 
 ## 弹窗模式说明
 
-从API version 23开始，支持PC/2in1设备、Phone/Tablet设备通过[OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否统一弹出选择共享内容弹窗。
+窗口级录屏时，开发者可通过[OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户从已打开的应用窗口列表中选择期望录制的窗口。屏幕捕获Picker适用于教学演示、在线课程、会议记录等需要精准选择特定窗口的场景。
 
-**OH_AVScreenCapture_StrategyForPickerPopUp为true**
+从API version 20开始，支持在PC/2in1设备上设置弹出屏幕捕获Picker；从API version 23开始，支持PC/2in1设备、Phone/Tablet设备通过该接口控制是否统一弹出选择共享内容弹窗。
 
-代表设备录屏启动后统一弹出picker，无需指定录屏模式。
+**OH_AVScreenCapture_StrategyForPickerPopUp为true（推荐）**
 
-<!-- @[screenCapture_buffer_strategy_pickerPopUp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+代表设备录屏启动后统一弹出屏幕捕获Picker，无需指定录屏模式。用户可从Picker列表中选择期望录制的窗口，系统将根据用户选择自动配置窗口级录屏。
+
+<!-- @[screenCapture_createCaptureStrategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 创建CaptureStrategy对象。
-OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
-
-// 设置是否弹出屏幕捕获Picker。
-// 设置为true，代表录屏启动后统一弹出Picker。
+// 通过弹出屏幕捕获Picker列表方式，选择已打开的应用窗口进行窗口级录屏。
+OH_AVScreenCapture_CaptureStrategy *strategy = OH_AVScreenCapture_CreateCaptureStrategy();
 OH_AVScreenCapture_StrategyForPickerPopUp(strategy, true);
-
-// 设置CaptureStrategy到AVScreenCapture实例。
-OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
-
-// 释放CaptureStrategy对象。
+OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
 **OH_AVScreenCapture_StrategyForPickerPopUp为false**
 
-代表设备录屏启动后不弹出picker，仅弹出隐私保护弹窗，无需指定录屏模式。
+代表设备录屏启动后不弹出Picker，仅弹出隐私保护弹窗，无需指定录屏模式。此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式实现窗口级录屏。
 
-<!-- @[screenCapture_buffer_strategy_pickerPopUpFalse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[screenCapture_withWindow_forID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 创建CaptureStrategy对象。
+// 如果期望录制单个窗口，需传入单个窗口ID；如果期望同时录制多个窗口，需传入期望录制的窗口ID列表。
+g_missionIds = {g_windowId}; // 指定录制的窗口ID。
+config.videoInfo.videoCapInfo.missionIDs = g_missionIds.data();
+config.videoInfo.videoCapInfo.missionIDsLen = static_cast<int32_t>(g_missionIds.size());
+config.captureMode = OH_CAPTURE_SPECIFIED_WINDOW; // 设置录屏模式为录制指定窗口。
+
+// 设置为false，代表录屏启动后不弹出系统Picker，弹出隐私提示弹窗。
 OH_AVScreenCapture_CaptureStrategy* strategy = OH_AVScreenCapture_CreateCaptureStrategy();
-
-// 设置是否弹出屏幕捕获Picker。
-// 设置为false，代表录屏启动后统一不弹出Picker。
 OH_AVScreenCapture_StrategyForPickerPopUp(strategy, false);
-
-// 设置CaptureStrategy到AVScreenCapture实例。
-OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
-
-// 释放CaptureStrategy对象。
+OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 

@@ -625,6 +625,52 @@ OH_LOG_INFO(LOG_APP, "OH_AVScreenCapture_Release success");
 g_avCapture = nullptr;
 ```
 
+## 常见问题
+
+### 如何配置音频内录和音频外录
+
+内录和外录是指在录音设备中进行录音的两种不同方式。内录是使用设备内部的音频输入接口来录制声音，而外录则是通过外部麦克风或其他音频源连接到设备来录制声音。
+
+在[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)中，micCapInfo对应外录（麦克风）配置，innerCapInfo对应内录配置。内录参数为必填项，如果同时设置了内录和外录参数，两者的参数设置需保持一致。
+
+<!-- @[screenCapture_config_buffer_audio](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+// 录屏时获取麦克风，如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
+OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
+// 录屏时获取内录数据，内录参数必填。如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
+OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
+// 录屏音频输出规格配置。audioBitrate保证输出文件的比特率为设置的预期比特率，和audioSampleRate无强关联。
+// 为保证音频质量，此处音频比特率取值为128000。如果录屏内容以语音为主，不包含音乐、游戏音效等，可以降低为96000或48000。
+OH_AudioEncInfo audioEncInfo = {
+    .audioBitrate = 128000,
+    .audioCodecformat = OH_AAC_LC
+};
+OH_AudioInfo audioInfo = {
+    .micCapInfo = micCapInfo,
+    .innerCapInfo = innerCapInfo,
+    .audioEncInfo = audioEncInfo
+};
+// 可以单独设置麦克风开关。
+bool isMic = true;
+OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
+```
+
+### 如何减少录制文件的大小
+
+可以通过修改视频压缩标准或者降低屏幕录制的帧率来实现：
+
+- 使用H265（HEVC）替代H264（AVC），H265的压缩效率更高。
+- 通过调用[OH_AVScreenCapture_SetMaxVideoFrameRate](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmaxvideoframerate)将最高帧率设置为较低值，以降低录制的帧率。
+
+### 如何单独录制视频或者音频
+
+屏幕录制时，[OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md)中同时包含了音频录制参数（[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)）与视频录制参数（[OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md)）。如果只需录制音频，配置OH_AudioInfo即可；如果只需录制视频，配置OH_VideoInfo即可。
+
+> **说明：**
+>
+> AVScreenCapture在屏幕录制过程中无法动态调整参数。若要实现动态调整参数，可以通过配置编码器来完成（适用于录屏取码流场景）。
+
 ## 更多资源
 
 - API参考：详细的API描述请见[native_avscreen_capture.h](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md)。
