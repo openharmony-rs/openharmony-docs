@@ -4920,7 +4920,7 @@ struct Index {
 }
 ```
 
-## registerApplicationShortcut
+## registerApplicationShortcut<sup>26+</sup>
 
 static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
 
@@ -5045,7 +5045,7 @@ struct MultiBindingExample {
 }
 ```
 
-## unregisterApplicationShortcut
+## unregisterApplicationShortcut<sup>26+</sup>
 
 static unregisterApplicationShortcut(registrationId: number): void
 
