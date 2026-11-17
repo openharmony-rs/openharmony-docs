@@ -123,4 +123,4 @@ Swiper子组件的信息，包含子组件的唯一标识符和索引，可通�
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | 否 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |
+| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | 是 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |
