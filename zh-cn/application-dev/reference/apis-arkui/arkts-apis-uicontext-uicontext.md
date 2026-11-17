@@ -5078,7 +5078,7 @@ struct Index {
 }
 ```
 
-## registerApplicationShortcut<sup>26+</sup>
+## registerApplicationShortcut
 
 static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
 
@@ -5138,11 +5138,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 | 回调执行线程 | 在触发快捷键的UI实例所在的UI线程上同步执行。 | 无 |
 | [卡片](../../../form/formkit-overview.md)渲染容器 | 不支持调用该接口。 | 无 |
 
-以下组合键注册后不会生效，会被系统快捷键拦截。
-
 **示例：**
-
-该示例演示了同一快捷键Ctrl+S注册两次，按键时两个回调均触发，并通过注册标识符分别注销。
 
 ```ts
 import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
@@ -5203,7 +5199,7 @@ struct MultiBindingExample {
 }
 ```
 
-## unregisterApplicationShortcut<sup>26+</sup>
+## unregisterApplicationShortcut
 
 static unregisterApplicationShortcut(registrationId: number): void
 
