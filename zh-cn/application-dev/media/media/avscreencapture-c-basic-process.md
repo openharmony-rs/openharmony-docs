@@ -281,18 +281,15 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libnative_buffe
 g_avCapture = OH_AVScreenCapture_Create();
 ```
 
-### 配置音频采集参数
+### 配置录屏参数
 
-创建AVScreenCapture实例后，可设置屏幕录制所需要的音频参数[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)，包括内录、麦克风音频[OH_AudioCaptureInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audiocaptureinfo.md)和输出规格[OH_AudioEncInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioencinfo.md)。
+创建AVScreenCapture实例后，可设置屏幕录制所需要的参数，包括音频参数[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)、视频参数[OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md)和录屏配置信息[OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md)。配置麦克风需申请权限ohos.permission.MICROPHONE和[长时任务](../../task-management/continuous-task.md)，配置录屏宽高需[设置正确的视频宽高](../avcodec/obtain-supported-codecs.md#设置正确的视频宽高)。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
-如果配置了采集麦克风音频数据，需：
+> **说明：**
+>
+> 根据不同的录屏场景，可选择不同的录屏模式，详情见[录屏模式说明](avscreencapture-c-recording-mode-and-popup.md#录屏模式说明)。在PC/2in1设备上，不同录屏模式会有不同弹窗表现，详情见[弹窗模式说明](avscreencapture-c-recording-mode-and-popup.md#弹窗模式说明)。
 
-- 配置麦克风权限ohos.permission.MICROPHONE，配置方式请参见[向用户申请权限](../../security/AccessToken/request-user-authorization.md)。
-- 申请长时任务，申请方式请参见[申请长时任务](../../task-management/continuous-task.md)。
-
-内录音频信息必须设置，麦克风音频信息可按实际场景按需设置。如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
-
-<!-- @[screenCapture_config_buffer_audio](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[screenCapture_config_buffer_init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 // 录屏时获取麦克风，如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
@@ -313,15 +310,7 @@ OH_AudioInfo audioInfo = {
 // 可以单独设置麦克风开关。
 bool isMic = true;
 OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
-```
 
-### 配置视频采集参数
-
-录屏的视频采集信息[OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md)包含录屏输入规格配置[OH_VideoCaptureInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videocaptureinfo.md)和录屏输出规格配置[OH_VideoEncInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoencinfo.md)。配置录屏宽高时，需要[设置正确的视频宽高](../avcodec/obtain-supported-codecs.md#设置正确的视频宽高)。
-
-<!-- @[screenCapture_config_buffer_video](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
-``` C++
 // 获取屏幕信息。
 uint64_t displayId = 0;
 NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
@@ -352,21 +341,7 @@ OH_VideoInfo videoInfo = {
     .videoCapInfo = videoCapInfo,
     .videoEncInfo = videoEncInfo
 };
-```
 
-### 初始化AVScreenCapture实例配置
-
-AVScreenCapture实例的配置信息为[OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md)，录屏模式[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)包含OH_CAPTURE_HOME_SCREEN、OH_CAPTURE_SPECIFIED_SCREEN、OH_CAPTURE_SPECIFIED_WINDOW。
-
-配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
-
-> **说明：**
->
-> 根据不同的录屏场景，可选择不同的录屏模式，详情见[录屏模式说明](avscreencapture-c-recording-mode-and-popup.md#录屏模式说明)。在PC/2in1设备上，不同录屏模式会有不同弹窗表现，详情见[弹窗模式说明](avscreencapture-c-recording-mode-and-popup.md#弹窗模式说明)。
-
-<!-- @[screenCapture_config_buffer_init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
-``` C++
 // 初始化录屏，传入配置信息OH_AVScreenCaptureConfig。
 config = {
     .captureMode = OH_CAPTURE_HOME_SCREEN, // 录屏模式设置。
@@ -376,8 +351,6 @@ config = {
 };
 // 调用OH_AVScreenCapture_Init方法将配置项设置到OH_AVScreenCapture中。
 ```
-
-### 设置数据更新、状态切换、错误上报的回调
 
 回调函数主要用来监听录屏过程中的错误发生、音视频流生成和录屏状态变更等事件，详细内容请参考：错误回调[OH_AVScreenCaptureOnError](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencaptureonerror)、状态回调[OH_AVScreenCapture_SetStateCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)和获取数据回调[OH_AVScreenCapture_SetDataCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setdatacallback)。
 
@@ -755,52 +728,6 @@ if (result != AV_SCREEN_CAPTURE_ERR_BASE) {
 OH_LOG_INFO(LOG_APP, "OH_AVScreenCapture_Release success");
 g_avCapture = nullptr;
 ```
-
-## 常见问题
-
-### 如何配置音频内录和音频外录
-
-内录和外录是指在录音设备中进行录音的两种不同方式。内录是使用设备内部的音频输入接口来录制声音，而外录则是通过外部麦克风或其他音频源连接到设备来录制声音。
-
-在[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)中，micCapInfo对应外录（麦克风）配置，innerCapInfo对应内录配置。内录参数为必填项，如果同时设置了内录和外录参数，两者的参数设置需保持一致。
-
-<!-- @[screenCapture_config_buffer_audio](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
-``` C++
-// 录屏时获取麦克风，如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
-OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
-// 录屏时获取内录数据，内录参数必填。如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
-OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
-// 录屏音频输出规格配置。audioBitrate保证输出文件的比特率为设置的预期比特率，和audioSampleRate无强关联。
-// 为保证音频质量，此处音频比特率取值为128000。如果录屏内容以语音为主，不包含音乐、游戏音效等，可以降低为96000或48000。
-OH_AudioEncInfo audioEncInfo = {
-    .audioBitrate = 128000,
-    .audioCodecformat = OH_AAC_LC
-};
-OH_AudioInfo audioInfo = {
-    .micCapInfo = micCapInfo,
-    .innerCapInfo = innerCapInfo,
-    .audioEncInfo = audioEncInfo
-};
-// 可以单独设置麦克风开关。
-bool isMic = true;
-OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
-```
-
-### 如何减少录制文件的大小
-
-可以通过修改视频压缩标准或者降低屏幕录制的帧率来实现：
-
-- 使用H265（HEVC）替代H264（AVC），H265的压缩效率更高。
-- 通过调用[OH_AVScreenCapture_SetMaxVideoFrameRate](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmaxvideoframerate)将最高帧率设置为较低值，以降低录制的帧率。
-
-### 如何单独录制视频或者音频
-
-屏幕录制时，[OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md)中同时包含了音频录制参数（[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)）与视频录制参数（[OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md)）。如果只需录制音频，配置OH_AudioInfo即可；如果只需录制视频，配置OH_VideoInfo即可。
-
-> **说明：**
->
-> AVScreenCapture在屏幕录制过程中无法动态调整参数。若要实现动态调整参数，可以通过配置编码器来完成（适用于录屏取码流场景）。
 
 ## 更多资源
 
