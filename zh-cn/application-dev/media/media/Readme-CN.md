@@ -44,7 +44,6 @@
     - [录屏模式及弹窗模式](avscreencapture-c-basic-process.md)
     - [投屏场景配置]
     - [录屏常见问题](avscreencapture-faqs.md)
-    - [屏幕录制支持矩形区域录制](video-supports-rectangular-area-recording.md)
   - 媒体信息查询<!--media-info-c-->
     - [使用AVMetadataExtractor获取元数据(C/C++)](using-ndk-avmetadataextractor-for-media.md)
     - [使用AVImageGenerator获取视频帧(C/C++)](using-ndk-avimagegenerator-for-video.md)

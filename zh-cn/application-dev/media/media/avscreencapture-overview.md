@@ -148,4 +148,3 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 - [AVScreenCapture录屏基础流程](avscreencapture-c-basic-process.md)
 - [AVScreenCapture录屏自定义场景](avscreencapture-c-custom-scenarios.md)
 - [录屏常见问题](avscreencapture-faqs.md)
-- [录屏示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample)
