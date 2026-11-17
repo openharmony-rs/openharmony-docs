@@ -90,23 +90,7 @@ config.captureMode = OH_CAPTURE_HOME_SCREEN;
 
 应用需根据设备分辨率配置录屏的高度和宽度值并传入屏幕ID。
 
-实现窗口级录屏有以下两种方式：
-
-- **方式一（推荐）**：使用屏幕捕获Picker列表弹窗，选择期望录屏的窗口。通过[OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置弹出屏幕捕获Picker，启动录屏后用户可从已打开的应用窗口列表中选择目标窗口。从API version 20开始，支持在PC/2in1设备上弹出屏幕捕获Picker；从API version 23开始，支持在Phone/Tablet设备上弹出屏幕捕获Picker。
-
-<!-- @[screenCapture_createCaptureStrategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
-``` C++
-// 通过弹出屏幕捕获Picker列表方式，选择已打开的应用窗口进行窗口级录屏。
-OH_AVScreenCapture_CaptureStrategy *strategy = OH_AVScreenCapture_CreateCaptureStrategy();
-OH_AVScreenCapture_StrategyForPickerPopUp(strategy, true);
-OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
-OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
-```
-
-- **方式二**：录屏某个指定窗口，需设置指定窗口ID。启动录屏后，系统会默认选中指定的窗口。
-
-若期望录制某个指定窗口，需要设置指定的窗口ID。该场景下，启动录屏后，系统会默认选中指定的窗口。
+录屏某个指定窗口，需设置指定窗口ID。启动录屏后，系统会默认选中指定的窗口。
 
 <!-- @[SetPCSpecifiedWindowScreenConfigBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 

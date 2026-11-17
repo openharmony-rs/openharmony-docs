@@ -203,6 +203,10 @@ void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo
 result = OH_AVScreenCapture_StartScreenRecording(g_avCapture);
 ```
 
+### 处理录屏数据
+
+录屏存文件模式下，dataType配置为OH_CAPTURE_FILE，系统内部自动完成音视频编码、封装并写入文件，开发者无需手动处理buffer数据。录制结果通过状态回调[OH_AVScreenCapture_SetStateCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)感知录制状态变更，如录制开始、停止、被通话中断等。录制完成后，通过recorderInfo中配置的文件路径即可获取录屏文件，用于播放或分享。
+
 ### 停止录屏
 
 调用OH_AVScreenCapture_StopScreenRecording()方法停止录制。
@@ -222,12 +226,6 @@ result = OH_AVScreenCapture_StopScreenRecording(g_avCapture);
 ``` C++
 result = OH_AVScreenCapture_Release(g_avCapture);
 ```
-
-### 完整示例
-
-针对使用AVScreenCapture录屏存文件的完整示例代码可参考：
-
-- [ScreenCaptureSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample)
 
 ## 录屏取码流
 
@@ -283,7 +281,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 ### 配置录屏参数
 
-创建AVScreenCapture实例后，可设置屏幕录制所需要的参数，包括音频参数[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)、视频参数[OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md)和录屏配置信息[OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md)。配置麦克风需申请权限ohos.permission.MICROPHONE和[长时任务](../../task-management/continuous-task.md)，配置录屏宽高需[设置正确的视频宽高](../avcodec/obtain-supported-codecs.md#设置正确的视频宽高)。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
+创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏取码流时需将dataType配置为OH_ORIGINAL_STREAM，内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
 > **说明：**
 >
@@ -575,6 +573,8 @@ Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器
 
 创建视频编码器，从mime类型创建视频编码器实例。
 
+<!-- @[create_video_encoder2](https://gitcode.com/HarmonyOS_Samples/avscreen-capture-screen-record/blob/master/entry/src/main/cpp/CAVScreenCaptureToStream/VideoEncoder.cpp) --> 
+
 ``` C++
 int32_t VideoEncoder::Create(const std::string &videoCodecMime) {
     encoder_ = OH_VideoEncoder_CreateByMime(videoCodecMime.c_str());
@@ -586,6 +586,8 @@ int32_t VideoEncoder::Create(const std::string &videoCodecMime) {
 ```
 
 配置视频编码器，将配置信息写入format，通过`OH_VideoEncoder_Configure()`进行配置，注册回调函数，并获取输入Surface。
+
+<!-- @[config_video_encoder2](https://gitcode.com/HarmonyOS_Samples/avscreen-capture-screen-record/blob/master/entry/src/main/cpp/CAVScreenCaptureToStream/VideoEncoder.cpp) -->
 
 ``` C++
 int32_t VideoEncoder::Config(SampleInfo &sampleInfo, CodecUserData *codecUserData) {
@@ -619,6 +621,8 @@ int32_t VideoEncoder::Config(SampleInfo &sampleInfo, CodecUserData *codecUserDat
 ```
 
 创建并配置封装器，添加音频轨道和视频轨道。
+
+<!-- @[create_muxer2](https://gitcode.com/HarmonyOS_Samples/avscreen-capture-screen-record/blob/master/entry/src/main/cpp/CAVScreenCaptureToStream/Muxer.cpp) --> 
 
 ``` C++
 int32_t Muxer::Create(int32_t fd) {
@@ -658,6 +662,8 @@ int32_t Muxer::Config(SampleInfo &sampleInfo) {
 
 启动封装器和编码器，并将音视频编码器及封装器的数据处理子线程分离以进行数据处理。
 
+<!-- @[config_muxer2](https://gitcode.com/HarmonyOS_Samples/avscreen-capture-screen-record/blob/master/entry/src/main/cpp/CAVScreenCaptureToStream/Muxer.cpp) -->
+
 ``` C++
 void CAVScreenCaptureToStream::StartMuxerAndEncoder() {
     int32_t ret = muxer_->Start();
@@ -692,6 +698,8 @@ void CAVScreenCaptureToStream::StartMuxerAndEncoder() {
 ```
 
 启动录屏，传入编码器输入Surface，视频数据自动送入编码器。
+
+<!-- @[start_Screen_capture2](https://gitcode.com/HarmonyOS_Samples/avscreen-capture-screen-record/blob/master/entry/src/main/cpp/CAVScreenCaptureToStream/CAVScreenCaptureToStream.cpp) -->
 
 ``` C++
 int result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, sampleInfo_.window);
