@@ -276,7 +276,7 @@ LeakWatcherConfig对象类型，对象中包含多个用于内存泄漏监测的
 
 ## jsLeakWatcher.markLifecycleEnded
 
-markLifecycleEnded(obj: object): void;
+markLifecycleEnded(obj: object): void
 
 将对象标记为生命周期已结束的对象。如果开发者确定某个对象不再需要使用或引用，开发者在释放该对象之前使用此接口进行标记。当OOM故障发生时，如果导出的堆快照文件中某个对象的属性包含__ohosDfxJsLeakMarker属性，则说明该对象未被如期释放。
 
