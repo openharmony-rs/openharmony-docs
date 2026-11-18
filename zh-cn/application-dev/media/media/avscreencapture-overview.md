@@ -9,6 +9,10 @@ status: active
 # 录屏开发概述
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
+<!--Owner: @chenkun613227-->
+<!--Designer: @yxc2-->
+<!--Tester: @xdlinc-->
+<!--Adviser: @zzs911-->
 
 屏幕录制（Screen Capture）是 Media Kit 提供的核心能力之一，用于采集设备屏幕、窗口的图像以及设备内录、麦克风等音频源数据，并将采集到的音视频以**文件**或**原始码流**的形式输出，满足屏幕录制分享、会议共享、直播推流、在线教育等多样化场景需求。
 
@@ -25,7 +29,7 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 
 > **说明：**
 > - ArkTS 接口（AVScreenCaptureRecorder）当前仅支持录屏写文件，适用于以文件形式流转、分享屏幕内容的场景。
-> - C API（AVScreenCapture）能力更完整，除写文件外还支持输出原始码流（Buffer/Surface），便于将码流流转到其他模块做进一步处理（如编码、推流、桌面共享等）。详情可参考 [AVScreenCapture API 参考](../../reference/apis-media-kit/capi-avscreencapture.md)与 [AVScreenCaptureRecorder API 参考](../../reference/apis-media-kit/arkts-apis-media-AVScreenCaptureRecorder.md)。
+> - C API（AVScreenCapture）能力更完整，除写文件外还支持输出原始码流（Buffer/Surface），便于将码流流转到其他模块做进一步处理（如编码、推流、桌面共享等）。详情可参考 [AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md)与 [Interface (AVScreenCaptureRecorder)](../../reference/apis-media-kit/arkts-apis-media-AVScreenCaptureRecorder.md)。
 
 ## 权限申请
 

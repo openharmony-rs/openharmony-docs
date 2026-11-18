@@ -37,12 +37,11 @@
   - 录制<!--media-recording-c-->
     - [使用AVRecorder录制音频(C/C++)](using-ndk-avrecorder-for-audio-recording.md)
     - [使用AVRecorder录制视频(C/C++)](using-ndk-avrecorder-for-video-recording.md)
-  - 录屏
+  - 录屏<!--media-avscreencapture-c-->
     - [AVScreenCapture录屏开发概述](avscreencapture-overview.md)
     - [AVScreenCapture录屏基础流程](avscreencapture-c-basic-process.md)
     - [AVScreenCapture录屏自定义场景](avscreencapture-c-custom-scenarios.md)
-    - [录屏模式及弹窗模式](avscreencapture-c-basic-process.md)
-    - [投屏场景配置]
+    - [录屏模式及弹窗模式](avscreencapture-c-recording-mode-and-popup.md)
     - [录屏常见问题](avscreencapture-faqs.md)
   - 媒体信息查询<!--media-info-c-->
     - [使用AVMetadataExtractor获取元数据(C/C++)](using-ndk-avmetadataextractor-for-media.md)
