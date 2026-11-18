@@ -292,7 +292,7 @@ markLifecycleEnded(obj: object): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| obj | object | 是 | 需要标记为生命周期已结束的对象。<br>**说明**：非null值，非undefined值，非原始类型值|
+| obj | object | 是 | 需要标记为生命周期已结束的对象。<br>**说明**：非null值，非undefined值，非原始类型值。|
 
 **示例**：
 
