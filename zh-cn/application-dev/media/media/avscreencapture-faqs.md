@@ -101,11 +101,3 @@ OH_CAPTURE_FILE模式下生成的mp4文件可播放，但视频轨帧率远低�
 ### 解决措施
 
 可以申请长时任务解决，申请方式请参见[长时任务(ArkTS)](../../task-management/continuous-task.md)。
-
-## 如何单独录制视频或者音频
-
-屏幕录制时，[OH_AVScreenCaptureConfig](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencaptureconfig.md)中同时包含了音频录制参数（[OH_AudioInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-audioinfo.md)）与视频录制参数（[OH_VideoInfo](../../reference/apis-media-kit/capi-avscreencapture-oh-videoinfo.md)）。如果只需录制音频，配置OH_AudioInfo即可；如果只需录制视频，配置OH_VideoInfo即可。
-
-> **说明：**
->
-> AVScreenCapture在屏幕录制过程中无法动态调整参数。若要实现动态调整参数，可以通过配置编码器来完成（适用于录屏取码流场景）。

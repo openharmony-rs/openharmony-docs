@@ -59,37 +59,27 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 ## 录屏存文件
 
-录屏主要为主屏幕录屏功能。
+开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集设备内、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
 
-开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集设备内、麦克风等的音视频源数据。可以调用录屏模块获取音视频文件，然后通过文件的形式流转到其他模块进行播放或处理，达成文件形式分享屏幕内容的场景。
-
-录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。
-
-使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。
-
-本开发指导将以完成一次屏幕数据录制的过程为例，向开发者讲解如何使用AVScreenCapture进行录屏，详细的API声明请参考[AVScreenCapture API参考](../../reference/apis-media-kit/capi-avscreencapture.md)。
-
-如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
+录屏存文件方案需将数据类型配置为OH_CAPTURE_FILE，由系统内部完成编码封装并写入文件，适用于文件形式分享屏幕内容的场景。
 
 ### 实现原理
 
 当点击录制按钮时，关键过程如下：
 
 1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
-2. 配置录屏参数，包括音视频采集参数、录制文件参数（recorderInfo）和数据类型（dataType = OH_CAPTURE_FILE）。
-3. 设置状态回调和错误回调，感知录制状态。
-4. 调用OH_AVScreenCapture_Init()初始化实例。
-5. 调用OH_AVScreenCapture_StartScreenRecording()开始屏幕录制，系统内部完成编码封装并写入文件。
+2. 配置录屏参数，包括音视频采集参数、录制文件参数（recorderInfo）和数据类型（dataType = OH_CAPTURE_FILE），并设置状态回调和错误回调。
+3. 调用OH_AVScreenCapture_Init()初始化实例。
+4. 调用OH_AVScreenCapture_StartScreenRecording()开始屏幕录制，系统内部完成编码封装并写入文件。
+5. 录制完成后，通过recorderInfo中配置的文件路径获取录屏文件。
 
 当点击停止按钮时，调用OH_AVScreenCapture_StopScreenRecording()停止录制，随后调用OH_AVScreenCapture_Release()释放资源。
 
-使用AVScreenCapture时要明确其状态的变化，在创建实例后，调用对应的方法可以进入指定的状态实现对应的行为。
-
-在确定的状态下执行不合适的方法会导致AVScreenCapture发生错误，开发者需要在调用状态转换的方法前进行状态检查，避免程序运行异常。
+使用AVScreenCapture时要明确其状态的变化，在创建实例后，调用对应的方法可以进入指定的状态实现对应的行为。在确定的状态下执行不合适的方法会导致AVScreenCapture发生错误，开发者需要在调用状态转换的方法前进行状态检查，避免程序运行异常。
 
 ### 依赖导入
 
-**在 CMake 脚本中链接动态库**
+在CMake脚本中链接动态库：
 
 ``` C
 target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runtime.so libnative_display_manager.so)
@@ -115,6 +105,8 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
 
 ### 创建AVScreenCapture实例
 
+实例化对象，通过[OH_AVScreenCapture_Create](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)创建[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)。
+
 <!-- @[screenCapture_create_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
@@ -123,11 +115,11 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 ### 配置录屏参数
 
-创建AVScreenCapture实例g_avCapture后，可以设置录屏所需要的参数。
+创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏存文件时需将dataType配置为OH_CAPTURE_FILE，并配置录制文件参数（recorderInfo）指定输出文件路径。内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
-其中，录屏存文件时默认录制内录，麦克风可以动态开关，可以同时内外录制。
-
-同时，录屏存文件需要设置状态回调，感知录制状态。
+> **说明：**
+>
+> 根据不同的录屏场景，可选择不同的录屏模式，详情见[录屏模式说明](avscreencapture-c-recording-mode-and-popup.md#录屏模式说明)。在PC/2in1设备上，不同录屏模式会有不同弹窗表现，详情见[弹窗模式说明](avscreencapture-c-recording-mode-and-popup.md#弹窗模式说明)。
 
 <!-- @[screenCapture_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -195,7 +187,7 @@ void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo
 
 ### 启动录屏
 
-调用OH_AVScreenCapture_StartScreenRecording()方法开始进行录屏。
+调用[OH_AVScreenCapture_StartScreenRecording](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording)开始进行录屏，由系统内部完成编码封装并写入文件。
 
 <!-- @[screenCapture_startScreenRecording_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -209,7 +201,7 @@ result = OH_AVScreenCapture_StartScreenRecording(g_avCapture);
 
 ### 停止录屏
 
-调用OH_AVScreenCapture_StopScreenRecording()方法停止录制。
+调用[OH_AVScreenCapture_StopScreenRecording](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording)停止录制。
 
 <!-- @[screenCapture_stopScreenRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -219,7 +211,7 @@ result = OH_AVScreenCapture_StopScreenRecording(g_avCapture);
 
 ### 释放资源
 
-调用OH_AVScreenCapture_Release()方法销毁实例，释放资源。
+调用[OH_AVScreenCapture_Release](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放创建的OH_AVScreenCapture实例，需要在停止录屏后释放。
 
 <!-- @[screenCapture_releaseScreenRecording_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -229,20 +221,23 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 
 ## 录屏取码流
 
-录屏取码流方案需要将录屏的数据类型配置为OH_ORIGINAL_STREAM，通过回调将音视频原始码流回调给开发者。该方案支持Buffer和Surface两种模式，适用于桌面共享、视频直播等场景。
+开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集设备内、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
+
+录屏取码流方案需将数据类型配置为OH_ORIGINAL_STREAM，通过回调将音视频原始码流回调给开发者，支持Buffer和Surface两种模式，适用于桌面共享、视频直播等场景。
 
 ### 实现原理
 
 当点击录制按钮时，关键过程如下：
 
 1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
-2. 配置音频采集参数（OH_AudioInfo）和视频采集参数（OH_VideoInfo）。
-3. 调用OH_AVScreenCapture_Init()初始化实例，数据类型配置为OH_ORIGINAL_STREAM。
-4. 设置数据回调（OnBufferAvailable）、状态回调（OnStateChange）、错误回调（OnError）和屏幕ID回调（OnDisplaySelected）。
-5. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()，Surface模式调用OH_AVScreenCapture_StartScreenCaptureWithSurface()（需传入视频编码器输入Surface获取的OHNativeWindow）。
-6. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过OnBufferAvailable回调获取。
+2. 配置录屏参数，包括音视频采集参数、数据类型（dataType = OH_ORIGINAL_STREAM），设置数据回调（OnBufferAvailable）、状态回调（OnStateChange）、错误回调（OnError）和屏幕ID回调（OnDisplaySelected）。
+3. 调用OH_AVScreenCapture_Init()初始化实例。
+4. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()，Surface模式调用OH_AVScreenCapture_StartScreenCaptureWithSurface()（需传入视频编码器输入Surface获取的OHNativeWindow）。
+5. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过OnBufferAvailable回调获取。
 
 当点击停止按钮时，调用OH_AVScreenCapture_StopScreenCapture()停止录屏，随后调用OH_AVScreenCapture_Release()释放资源。
+
+使用AVScreenCapture时要明确其状态的变化，在创建实例后，调用对应的方法可以进入指定的状态实现对应的行为。在确定的状态下执行不合适的方法会导致AVScreenCapture发生错误，开发者需要在调用状态转换的方法前进行状态检查，避免程序运行异常。
 
 ### 依赖导入
 
@@ -281,7 +276,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 ### 配置录屏参数
 
-创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏取码流时需将dataType配置为OH_ORIGINAL_STREAM，内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
+创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏取码流时需将dataType配置为OH_ORIGINAL_STREAM。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
 > **说明：**
 >
@@ -290,64 +285,65 @@ g_avCapture = OH_AVScreenCapture_Create();
 <!-- @[screenCapture_config_buffer_init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 录屏时获取麦克风，如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
-OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
-// 录屏时获取内录数据，内录参数必填。如果同时设置了内录和麦克风音频信息，两者参数设置需保持一致。
-OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
-// 录屏音频输出规格配置。audioBitrate保证输出文件的比特率为设置的预期比特率，和audioSampleRate无强关联。
-// 为保证音频质量，此处音频比特率取值为128000。如果录屏内容以语音为主，不包含音乐、游戏音效等，可以降低为96000或48000。
-OH_AudioEncInfo audioEncInfo = {
-    .audioBitrate = 128000,
-    .audioCodecformat = OH_AAC_LC
-};
-OH_AudioInfo audioInfo = {
-    .micCapInfo = micCapInfo,
-    .innerCapInfo = innerCapInfo,
-    .audioEncInfo = audioEncInfo
-};
-// 可以单独设置麦克风开关。
-bool isMic = true;
-OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
+void SetConfig01(OH_AVScreenCaptureConfig &config)
+{
+    // 录屏时获取麦克风。
+    OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
+    // 录屏时获取内录数据。
+    OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
+    // 录屏音频输出规格配置。audioBitrate保证输出文件的比特率为设置的预期比特率，和audioSampleRate无强关联。
+    // 为保证音频质量，此处音频比特率取值为128000。如果录屏内容以语音为主，不包含音乐、游戏音效等，可以降低为96000或48000。
+    OH_AudioEncInfo audioEncInfo = {
+        .audioBitrate = 128000,
+        .audioCodecformat = OH_AAC_LC
+    };
+    OH_AudioInfo audioInfo = {
+        .micCapInfo = micCapInfo,
+        .innerCapInfo = innerCapInfo,
+        .audioEncInfo = audioEncInfo
+    };
+    // 可以单独设置麦克风开关。
+    bool isMic = true;
+    OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
+    // 获取屏幕信息。
+    uint64_t displayId = 0;
+    NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
 
-// 获取屏幕信息。
-uint64_t displayId = 0;
-NativeDisplayManager_ErrorCode ret = OH_NativeDisplayManager_GetDefaultDisplayId(&displayId);
+    NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
+    ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
+    if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
+        return;
+    }
+    int32_t screenWidth = displayInfo->width;
+    int32_t screenHeight = displayInfo->height;
+    OH_NativeDisplayManager_DestroyDisplay(displayInfo);
+    displayInfo = nullptr;
+    // 录屏输入规格配置。
+    OH_VideoCaptureInfo videoCapInfo = {
+        .videoFrameWidth = screenWidth,
+        .videoFrameHeight = screenHeight,
+        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+    };
+    // 录屏输出规格配置。
+    OH_VideoEncInfo videoEncInfo = {
+        .videoCodec = OH_H264,
+        .videoBitrate = 2000000,
+        .videoFrameRate = 30
+    };
 
-NativeDisplayManager_DisplayInfo* displayInfo = nullptr;
-ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
-if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
-    return;
+    OH_VideoInfo videoInfo = {
+        .videoCapInfo = videoCapInfo,
+        .videoEncInfo = videoEncInfo
+    };
+    // 初始化录屏，传入配置信息OH_AVScreenCaptureConfig。
+    config = {
+        .captureMode = OH_CAPTURE_HOME_SCREEN, // 录屏模式设置。
+        .dataType = OH_ORIGINAL_STREAM, // 录屏数据类型，原始码流。
+        .audioInfo = audioInfo,
+        .videoInfo = videoInfo
+    };
+    // 在StartScreenCapture_01()函数中调用OH_AVScreenCapture_Init方法将配置项设置到OH_AVScreenCapture中。
 }
-int32_t screenWidth = displayInfo->width;
-int32_t screenHeight = displayInfo->height;
-OH_NativeDisplayManager_DestroyDisplay(displayInfo);
-displayInfo = nullptr;
-// 录屏输入规格配置。
-OH_VideoCaptureInfo videoCapInfo = {
-    .videoFrameWidth = screenWidth,
-    .videoFrameHeight = screenHeight,
-    .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
-};
-// 录屏输出规格配置。
-OH_VideoEncInfo videoEncInfo = {
-    .videoCodec = OH_H264,
-    .videoBitrate = 2000000,
-    .videoFrameRate = 30
-};
-
-OH_VideoInfo videoInfo = {
-    .videoCapInfo = videoCapInfo,
-    .videoEncInfo = videoEncInfo
-};
-
-// 初始化录屏，传入配置信息OH_AVScreenCaptureConfig。
-config = {
-    .captureMode = OH_CAPTURE_HOME_SCREEN, // 录屏模式设置。
-    .dataType = OH_ORIGINAL_STREAM, // 录屏数据类型，原始码流。
-    .audioInfo = audioInfo,
-    .videoInfo = videoInfo
-};
-// 调用OH_AVScreenCapture_Init方法将配置项设置到OH_AVScreenCapture中。
 ```
 
 回调函数主要用来监听录屏过程中的错误发生、音视频流生成和录屏状态变更等事件，详细内容请参考：错误回调[OH_AVScreenCaptureOnError](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencaptureonerror)、状态回调[OH_AVScreenCapture_SetStateCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)和获取数据回调[OH_AVScreenCapture_SetDataCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setdatacallback)。
@@ -468,7 +464,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 
 ### 启动录屏
 
-启动录屏后，开始采集码流。通过回调[OH_AVScreenCapture_OnBufferAvailable](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable)来监听当前是否有码流的产生，通过回调[OH_AVScreenCapture_OnStateChange](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange)来监听启动状态的变更。在回调接口中，可以调用获取音频码流[OH_AVScreenCapture_AcquireAudioBuffer](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_acquireaudiobuffer)和获取视频码流[OH_AVScreenCapture_AcquireVideoBuffer](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_acquirevideobuffer)的接口来获取录屏的原始码流。
+启动录屏后，开始采集码流。通过回调[OH_AVScreenCapture_OnBufferAvailable](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable)来监听当前是否有码流的产生，通过回调[OH_AVScreenCapture_OnStateChange](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange)来监听启动状态的变更。
 
 录屏取原始码流支持Buffer和Surface两种模式：
 
@@ -573,7 +569,7 @@ Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器
 
 配置视频编码器参数（宽高、帧率、码率、像素格式等），通过`OH_VideoEncoder_Configure()`进行配置。
 
-<!-- @[screenCapture_SetFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[screenCapture_surface_SetFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 int SetFormat()
@@ -625,7 +621,7 @@ int SetFormat()
 
 获取编码器输入Surface，注册回调，创建并启动封装器和编码器，最后通过`OH_AVScreenCapture_StartScreenCaptureWithSurface`启动录屏。
 
-<!-- @[screenCapture_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+<!-- @[screenCapture_surface_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 int GetInputSurface()
@@ -682,7 +678,7 @@ int GetInputSurface()
 
 ### 停止录屏
 
-调用[OH_AVScreenCapture_StopScreenCapture](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture)后应用会停止录屏或屏幕共享，释放麦克风。
+调用[OH_AVScreenCapture_StopScreenCapture](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture)停止录屏。
 
 <!-- @[screenCapture_stopScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
