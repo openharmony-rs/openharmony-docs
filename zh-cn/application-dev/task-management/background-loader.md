@@ -2,7 +2,7 @@
 
 <!--Kit: Background Tasks Kit-->
 <!--Subsystem: ResourceSchedule-->
-<!--Owner: @xufu7-->
+<!--Owner: @loleo-->
 <!--Designer: @yangjia-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
