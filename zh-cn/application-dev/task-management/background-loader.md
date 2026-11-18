@@ -3,7 +3,7 @@
 <!--Kit: Background Tasks Kit-->
 <!--Subsystem: ResourceSchedule-->
 <!--Owner: @xufu7-->
-<!--Designer: @zhouben25-->
+<!--Designer: @yangjia-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
 
@@ -15,11 +15,18 @@
 
 应用通过本模块注册后台加载任务后，由系统的后台加载任务管理模块在空闲时段统一调度执行，应用本身无法决定任务的具体触发时机。其基本工作流程如下：
 
-1. 应用在主UIAbility的[onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)生命周期中，通过[Callee](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#callee)注册[ON_START](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#常量)和[ON_STOP](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#常量)回调函数，用于接收系统触发的任务开始与停止事件。Callee回调随主UIAbility生命周期存在，随其销毁自动释放，无需手动注销。
-2. 应用调用[registerTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderregistertask)接口注册后台加载任务，任务信息通过[TaskInfo](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#taskinfo)（包含目标abilityName和taskId）指定。注册后，应用还可通过[getTaskInfo](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloadergettaskinfo)查询任务信息，或通过[unregisterTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderunregistertask)取消注册。
-3. 系统后台加载任务管理模块统一决策何时执行后台加载任务，应用无法对触发时机进行干预。
-4. 系统在决策满足时拉起应用并触发ON_START回调，应用在ON_START回调中执行预先加载逻辑（如数据请求、缓存写入等），完成后调用[finishTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderfinishtask)接口通知系统任务结束，任务停止时系统触发ON_STOP回调。
-5. 任务执行受约束：单次执行最长30秒；执行期间禁止音频播放、音频录制、定位、操作闪光灯等可感知行为；若应用多次超时或存在可感知操作，系统将禁用该应用后续的后台加载任务调度。
+1. 应用在主UIAbility的[onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)生命周期中，通过[Callee.on](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#on)注册[ON_START](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#常量)和[ON_STOP](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#常量)回调函数，用于接收系统触发的任务开始与停止事件。Callee回调随主UIAbility生命周期存在，随其销毁自动释放，无需手动注销。
+2. 应用调用[registerTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderregistertask)接口注册后台加载任务，任务信息通过[TaskInfo](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#taskinfo)（包含目标abilityName和taskId）指定。注册时系统会检查应用是否持有用户可感知的敏感权限，若是则不允许注册。注册后，应用还可通过[getTaskInfo](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloadergettaskinfo)查询任务信息。
+3. 系统通知应用执行后台加载任务时，应用进程可能不存在，此时系统会先将应用预加载到`windowStageCreated`阶段，再执行后台加载任务。故后台加载任务依赖应用接入预加载到`windowStageCreated`能力。应用调用[registerTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderregistertask)注册后台任务，即表示应用同时使能了预加载到`windowStageCreated`能力。预加载详细介绍和适配方法见[应用预加载](../application-models/preload-application.md)。
+4. 系统后台加载任务管理模块统一决策何时执行后台加载任务，应用无法对触发时机进行干预。
+5. 系统在决策满足时拉起应用并触发`ON_START`回调，应用在ON_START回调中执行预先加载逻辑（如数据请求、缓存写入等），完成后调用[finishTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderfinishtask)接口通知系统任务结束。系统收到任务结束通知会立即管控应用进程，应用在调用`finishTask`后继续执行业务逻辑，可能会导致功能问题或异常。
+6. 如果超过单次执行最长时长，应用仍未调用`finishTask`接口通知任务结束，系统会触发`ON_STOP`回调，通知应用处理超时，并等待一小段时间后管控应用进程。应用收到`ON_STOP`通告后应立即停止相关操作，以防应用进程被管控而未完成业务逻辑导致功能问题或异常。
+7. 任务执行约束如下：
+   1. 单次执行最长30秒；
+   2. 执行期间禁止音频播放、音频录制、操作闪光灯等可感知行为；若执行期间触发了可感知行为，系统会强制应用所有进程退出；
+   3. 若应用多次超时或存在可感知操作，系统将禁用该应用后续的后台加载任务调度;
+   4. 应用进程在执行长短时任务期间，系统不调度应用执行后台加载任务；应用进程执行后台加载任务期间不允许执行长短时任务。
+8. 如果`ON_START`触发的应用后台加载任务的业务逻辑出现严重问题而需要关闭后台加载任务，应用须调用[unregisterTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderunregistertask)取消注册。在取消注册后台加载任务前，应用须调用[Callee.off](../apis-ability-kit/js-apis-app-ability-uiAbility.md#off)取消注册`ON_START`和`ON_STOP`回调。应用版本升级或重新安装后，系统自动取消注册后台加载任务，应用无须再取消注册。
 
 ![backgroundloader](figures/backgroundloader.png)
 
@@ -70,7 +77,7 @@
 
 ### 注册后台加载任务
 
-若未声明ohos.permission.KEEP_BACKGROUND_RUNNING权限，调用将抛出201错误；系统服务异常时抛出9700003错误；taskInfo参数不合法时抛出9700004错误。错误码详情请参见[workScheduler错误码](../reference/apis-backgroundtasks-kit/errorcode-workScheduler.md)。
+若未声明ohos.permission.KEEP_BACKGROUND_RUNNING权限，调用将抛出201错误；系统服务异常时抛出9710003错误；taskInfo参数不合法时抛出9710004错误。错误码详情请参见[backgroundLoader错误码](../reference/apis-backgroundtasks-kit/errorcode-backgroundLoader.md)。
 
 1. 注册后台加载任务。
 
@@ -102,6 +109,8 @@
      taskId: taskId
    };
    try {
+     this.callee.off(backgroundLoader.ON_START);
+     this.callee.off(backgroundLoader.ON_STOP);
      backgroundLoader.unregisterTask(taskInfo);
      hilog.info(DOMAIN, 'testTag', 'unregisterTask successes');
      return 'Success';
@@ -159,7 +168,7 @@
 
 > **说明：**
 >
-> - `-s 1901`：向ResourceSchedule系统服务发送命令（1901为该服务ID）。
+> - `-s 1901`：指向ResourceSchedule系统服务发送命令（1901为该服务ID）。
 > - `-a`：携带附加参数，需用引号包裹，格式为`backgroundLoader 包名 Ability名`，示例中的`com.example.myapplication`和`EntryAbility`需替换为实际值。
 
 ```shell

@@ -49,6 +49,7 @@
 - 错误码<!--background-tasks-arkts-errcode-->
   - [backgroundTaskManager错误码](errorcode-backgroundTaskMgr.md)
   - [backgroundProcessManager错误码](errorcode-backgroundProcessManager.md)
+  - [backgroundLoader错误码](errorcode-background-loader.md)
   <!--Del-->
   - [DeviceUsageStatistics错误码](errorcode-DeviceUsageStatistics.md)
   <!--DelEnd-->
