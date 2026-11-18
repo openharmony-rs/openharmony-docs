@@ -33,8 +33,8 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 
 - **麦克风权限**：当需要采集麦克风音频时，必须申请 `ohos.permission.MICROPHONE`。申请方式请参考[向用户申请授权](../../security/AccessToken/request-user-authorization.md)。
 - **长时任务**：使用麦克风录制时还需申请长时任务，避免设备休眠导致录制中断。申请方式请参考[申请长时任务](../../task-management/continuous-task.md)。
-- **熄屏不锁屏保持录制**（API version 22 起，PC/2in1 设备）：申请 `ohos.permission.TIMEOUT_SCREENOFF_DISABLE_LOCK`，可在屏幕熄灭但不锁屏的场景下继续录制。配置方式请参见[声明权限](../../security/AccessToken/declare-permissions.md)。
-- **自定义录屏免隐私弹窗**（API version 22 起，PC/2in1 设备）：申请 `ohos.permission.CUSTOM_SCREEN_RECORDING`，录制时不再弹出隐私告警弹窗。配置方式请参见[受限开放权限](../../security/AccessToken/restricted-permissions.md)。
+- **熄屏不锁屏保持录制**（API版本22 起，PC/2in1 设备）：申请 `ohos.permission.TIMEOUT_SCREENOFF_DISABLE_LOCK`，可在屏幕熄灭但不锁屏的场景下继续录制。配置方式请参见[声明权限](../../security/AccessToken/declare-permissions.md)。
+- **自定义录屏免隐私弹窗**（API版本22 起，PC/2in1 设备）：申请 `ohos.permission.CUSTOM_SCREEN_RECORDING`，录制时不再弹出隐私告警弹窗。配置方式请参见[受限开放权限](../../security/AccessToken/restricted-permissions.md)。
 - **媒体文件读写**：
   - 读取图片或视频文件时，优先使用媒体库 [Picker 选择媒体资源](../medialibrary/photoAccessHelper-photoviewpicker.md)。
   - 保存图片或视频文件时，优先使用 [安全控件保存媒体资源](../medialibrary/photoAccessHelper-savebutton.md)。
@@ -77,8 +77,8 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 > - 麦克风和内录共用一套音频输出参数（采样率、通道数、比特率）。
 
 音频输入参数（OH_AudioCaptureInfo）主要包括：
-- `audioSampleRate`：音频采样率，默认 48000。
-- `audioChannels`：音频通道数，默认 2。
+- `audioSampleRate`：音频采样率，如 48000Hz。
+- `audioChannels`：音频通道数，如 2。
 - `audioSource`：音频源，`OH_MIC`（麦克风）或 `OH_ALL_PLAYBACK`（内录）。
 
 音频输出规格（OH_AudioEncInfo）：
@@ -99,13 +99,13 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 视频编码输出规格（OH_VideoEncInfo）可配置：
 - `videoCodec`：视频编码格式，如 `OH_H264`。
 - `videoBitrate`：视频比特率，取值范围 [1, 30000000] bit/s，超出范围将导致启动失败。
-- `videoFrameRate`：视频帧率，如 30。
+- `videoFrameRate`：视频帧率，如 30fps。
 
 ### 码流输出（仅 C API）
 
 将采集到的音视频原始码流通过回调输出，便于流转到其他模块做进一步处理（如自定义编码、推流、桌面共享等）。支持两种模式：
 
-- **Buffer 模式**：通过 `OH_AVScreenCapture_SetDataCallback` 注册 `OnBufferAvailable` 回调，在回调中通过 `OH_AVScreenCapture_AcquireVideoBuffer` / `OH_AVScreenCapture_AcquireAudioBuffer` 获取原始码流 buffer。数据类型配置为 `OH_ORIGINAL_STREAM`，调用 `OH_AVScreenCapture_StartScreenCapture()` 启动。
+- **Buffer 模式**：通过 `OH_AVScreenCapture_SetDataCallback` 注册 `OnBufferAvailable` 回调，在回调中通过 `AcquireVideoBuffer` / `AcquireAudioBuffer` 获取原始码流 buffer。数据类型配置为 `OH_ORIGINAL_STREAM`，调用 `OH_AVScreenCapture_StartScreenCapture()` 启动。
 - **Surface 模式**：通过 `OH_AVScreenCapture_StartScreenCaptureWithSurface` 启动，将视频数据直接送入视频编码器输入 Surface（通过 `OH_VideoEncoder_GetSurface` 获取），应用在编码器输出回调中拿到已编码码流。音频仍通过 `OnBufferAvailable` 回调获取。
 
 > **说明：**
@@ -127,8 +127,8 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 - **短距投屏/屏幕镜像**：采集屏幕原始码流（推荐 Surface 模式），经视频编码器低时延编码后投递到邻近设备显示，实现有线投屏、无线投屏、屏幕镜像等。通常指 10 米以内的多个设备间进行屏幕编码投递。编码参数推荐参见[各类场景的视频编码基础参数配置](../avcodec/video-encoding-configuration-typical-scenarios.md)中"低时延短距投屏场景"部分；镜像屏/虚拟屏相关概念参见[屏幕管理开发术语](../../displaymanager/display-terminology.md)。
 
 针对不同场景，开发者可结合以下能力进行精细化配置：
-- **窗口级录屏**：通过屏幕捕获 Picker 或指定窗口 ID 实现，详见[使用AVScreenCapture实现窗口级录屏](using-avscreencapture-for-file-with-window.md)。
-- **矩形区域录制**（API version 20 起）：通过 `OH_AVScreenCapture_SetCaptureArea` 指定矩形捕获区域，详见[屏幕录制支持矩形区域录制](video-supports-rectangular-area-recording.md)。
+- **窗口级录屏**：通过屏幕捕获 Picker 或指定窗口 ID 实现。
+- **矩形区域录制**（API version 20 起）：通过 `OH_AVScreenCapture_SetCaptureArea` 指定矩形捕获区域。
 - **虚拟扩展屏录制**（API version 26.0.1 起）：创建虚拟扩展屏幕并对其内容进行录制。
 
 ## 约束与限制
