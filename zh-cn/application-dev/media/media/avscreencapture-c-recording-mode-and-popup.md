@@ -43,7 +43,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 **OH_AVScreenCapture_StrategyForPickerPopUp为false**
 
-代表设备录屏启动后不弹出Picker，仅弹出隐私保护弹窗，无需指定录屏模式。此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式实现窗口级录屏。
+代表设备录屏启动后不弹出Picker，仅弹出隐私保护弹窗，无需指定录屏模式。此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式录制某个窗口，或通过指定屏幕ID（displayId）配合OH_CAPTURE_SPECIFIED_SCREEN模式录制某个屏幕，详见下方[录制指定窗口](#录制指定窗口)和[录制指定屏幕](#录制指定屏幕)。
 
 <!-- @[screenCapture_withWindow_forID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -81,8 +81,6 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ## 录屏模式说明
 
-当不使用Picker时，通过[OH_AVScreenCapture_StrategyForPickerPopUp](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为false，开发者可通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)指定录屏模式，并传入具体的屏幕ID（displayId）或窗口ID（missionIds）来录屏。屏幕ID和窗口ID的获取方式请分别参考：[OH_NativeDisplayManager_CreateAllDisplays](../../reference/apis-arkui/capi-oh-display-manager-h.md#oh_nativedisplaymanager_createalldisplays)和[getWindowProperties](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)。
-
 ### 录制指定屏幕
 
 即[OH_CAPTURE_SPECIFIED_SCREEN](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)模式。
@@ -105,7 +103,8 @@ config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
 config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
 OH_NativeDisplayManager_DestroyDisplay(displayInfo);
 displayInfo = nullptr;
-// 设置录屏模式为OH_CAPTURE_SPECIFIED_SCREEN，传入屏幕ID。
+// 当不使用Picker时，通过OH_AVScreenCapture_StrategyForPickerPopUp设置为false，
+// 开发者可通过设置录屏模式为OH_CAPTURE_SPECIFIED_SCREEN，传入具体屏幕ID来录屏。
 config.captureMode = OH_CAPTURE_SPECIFIED_SCREEN;
 config.videoInfo.videoCapInfo.displayId = 0;
 ```
@@ -166,7 +165,8 @@ config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
 config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
 OH_NativeDisplayManager_DestroyDisplay(displayInfo);
 displayInfo = nullptr;
-// 设置录屏模式为OH_CAPTURE_SPECIFIED_WINDOW，传入屏幕ID。
+// 当不使用Picker时，通过OH_AVScreenCapture_StrategyForPickerPopUp设置为false，
+// 开发者可通过设置录屏模式为OH_CAPTURE_SPECIFIED_WINDOW，传入具体窗口ID来录屏。
 config.captureMode = OH_CAPTURE_SPECIFIED_WINDOW;
 config.videoInfo.videoCapInfo.displayId = 0;
 
