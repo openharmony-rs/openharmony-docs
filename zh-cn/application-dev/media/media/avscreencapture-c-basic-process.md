@@ -197,7 +197,7 @@ result = OH_AVScreenCapture_StartScreenRecording(g_avCapture);
 
 ### 处理录屏数据
 
-录屏存文件模式下，dataType配置为OH_CAPTURE_FILE，系统内部自动完成音视频编码、封装并写入文件，开发者无需手动处理buffer数据。录制结果通过状态回调[OH_AVScreenCapture_SetStateCallback()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)感知录制状态变更，如录制开始、停止、被通话中断等。录制完成后，通过recorderInfo中配置的文件路径即可获取录屏文件，用于播放或分享。
+录屏存文件模式下，dataType配置为OH_CAPTURE_FILE，系统内部自动完成音视频编码、封装并写入文件，开发者无需手动处理Buffer数据。录制结果通过状态回调[OH_AVScreenCapture_SetStateCallback()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)感知录制状态变更，如录制开始、停止、被通话中断等。录制完成后，通过recorderInfo中配置的文件路径即可获取录屏文件，用于播放或分享。
 
 ### 停止录屏
 
@@ -288,7 +288,7 @@ void SetConfig01(OH_AVScreenCaptureConfig &config)
     // 录屏时获取内录数据。
     OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
     // 录屏音频输出规格配置。audioBitrate保证输出文件的比特率为设置的预期比特率，和audioSampleRate无强关联。
-    // 为保证音频质量，此处音频比特率取值为128000。如果录屏内容以语音为主，不包含音乐、游戏音效等，可以降低为96000或48000。
+    // 为保证音频质量，此处音频比特率取值为128000bit/s。如果录屏内容以语音为主，不包含音乐、游戏音效等，可以降低为96000bit/s或48000bit/s。
     OH_AudioEncInfo audioEncInfo = {
         .audioBitrate = 128000,
         .audioCodecformat = OH_AAC_LC
@@ -466,21 +466,21 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 
 - 录屏取原始码流Buffer模式：
 
-<!-- @[screenCapture_startScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+  <!-- @[screenCapture_startScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
-``` C++
-result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
-```
+  ``` C++
+  result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
+  ```
 
 - 录屏取原始码流Surface模式：
 
-Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface()](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
+  Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface()](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
 
-<!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+  <!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
-``` C++
-result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
-```
+  ``` C++
+  result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
+  ```
 
 ### 处理录屏数据
 
@@ -488,189 +488,189 @@ result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWin
 
 - 录屏取原始码流Buffer模式：
 
-<!-- @[screenCapture_config_buffer_OnBufferAvailable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+  <!-- @[screenCapture_config_buffer_OnBufferAvailable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
-``` C++
-// 获取并处理音视频原始码流数据回调函数OnBufferAvailable()。
-void HandleVideoBuffer(OH_AVBuffer *buffer)
-{
-    OH_NativeBuffer *nativebuffer = OH_AVBuffer_GetNativeBuffer(buffer);
-    if (nativebuffer == nullptr) {
-        return;
-    }
-    int bufferLen = OH_AVBuffer_GetCapacity(buffer);
-    OH_AVCodecBufferAttr info;
-    int32_t ret = OH_AVBuffer_GetBufferAttr(buffer, &info);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture size %{public}d", info.size);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture bufferLen %{public}d", bufferLen);
+  ``` C++
+  // 获取并处理音视频原始码流数据回调函数OnBufferAvailable()。
+  void HandleVideoBuffer(OH_AVBuffer *buffer)
+  {
+      OH_NativeBuffer *nativebuffer = OH_AVBuffer_GetNativeBuffer(buffer);
+      if (nativebuffer == nullptr) {
+          return;
+      }
+      int bufferLen = OH_AVBuffer_GetCapacity(buffer);
+      OH_AVCodecBufferAttr info;
+      int32_t ret = OH_AVBuffer_GetBufferAttr(buffer, &info);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture size %{public}d", info.size);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture bufferLen %{public}d", bufferLen);
 
-    OH_NativeBuffer_Config config;
-    OH_NativeBuffer_GetConfig(nativebuffer, &config);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture height %{public}d width %{public}d",
-        config.height, config.width);
-    uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
-    if (buf == nullptr) {
-        return;
-    }
-    size_t written = fwrite(buf, 1, bufferLen, g_vFile);
-    if (written != bufferLen) {
-        OH_LOG_ERROR(LOG_APP, "fwrite failed");
-    }
-    OH_NativeBuffer_Unreference(nativebuffer);
-    buffer = nullptr;
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable Video");
-}
+      OH_NativeBuffer_Config config;
+      OH_NativeBuffer_GetConfig(nativebuffer, &config);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture height %{public}d width %{public}d",
+          config.height, config.width);
+      uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
+      if (buf == nullptr) {
+          return;
+      }
+      size_t written = fwrite(buf, 1, bufferLen, g_vFile);
+      if (written != bufferLen) {
+          OH_LOG_ERROR(LOG_APP, "fwrite failed");
+      }
+      OH_NativeBuffer_Unreference(nativebuffer);
+      buffer = nullptr;
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable Video");
+  }
 
-void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
-{
-    int bufferLen = OH_AVBuffer_GetCapacity(buffer);
-    uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
-    if (buf == nullptr) {
-        return;
-    }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable inner audio");
-    size_t written = fwrite(buf, 1, bufferLen, g_innerFile);
-    if (written != bufferLen) {
-        OH_LOG_ERROR(LOG_APP, "fwrite failed");
-    }
-}
+  void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
+  {
+      int bufferLen = OH_AVBuffer_GetCapacity(buffer);
+      uint8_t *buf = OH_AVBuffer_GetAddr(buffer);
+      if (buf == nullptr) {
+          return;
+      }
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable inner audio");
+      size_t written = fwrite(buf, 1, bufferLen, g_innerFile);
+      if (written != bufferLen) {
+          OH_LOG_ERROR(LOG_APP, "fwrite failed");
+      }
+  }
 
-void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVScreenCaptureBufferType bufferType,
-                       int64_t timestamp, void *userData)
-{
-    if (!g_isRunning) {
-        return;
-    }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable bufferType is %{public}d",
-        bufferType);
-    if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
-        // 处理视频buffer。
-        HandleVideoBuffer(buffer);
-    } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
-        // 处理内录buffer。
-        HandleAudioBuffer(buffer, g_innerFile, "ScreenCapture OnBufferAvailable inner audio");
-    } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC) {
-        // 处理麦克风buffer。
-        HandleAudioBuffer(buffer, g_micFile, "ScreenCapture OnBufferAvailable mic audio");
-    }
-    return;
-}
-```
+  void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVScreenCaptureBufferType bufferType,
+                         int64_t timestamp, void *userData)
+  {
+      if (!g_isRunning) {
+          return;
+      }
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable bufferType is %{public}d",
+          bufferType);
+      if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_VIDEO) {
+          // 处理视频buffer。
+          HandleVideoBuffer(buffer);
+      } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_INNER) {
+          // 处理内录buffer。
+          HandleAudioBuffer(buffer, g_innerFile, "ScreenCapture OnBufferAvailable inner audio");
+      } else if (bufferType == OH_SCREEN_CAPTURE_BUFFERTYPE_AUDIO_MIC) {
+          // 处理麦克风buffer。
+          HandleAudioBuffer(buffer, g_micFile, "ScreenCapture OnBufferAvailable mic audio");
+      }
+      return;
+  }
+  ```
 
 - 录屏取原始码流Surface模式：
 
-Surface 模式下，录屏视频数据通过 Surface 直接送入视频编码器，应用在编码器输出回调中拿到已编码的码流 buffer 并写入封装器。音频仍通过 `OnBufferAvailable` 回调获取原始 buffer。
+  Surface模式下，录屏视频数据通过Surface直接送入视频编码器，应用在编码器输出回调中拿到已编码的码流Buffer并写入封装器。音频仍通过`OnBufferAvailable`回调获取原始Buffer。
 
-视频处理的关键步骤如下：
+  视频处理的关键步骤如下：
 
-配置视频编码器参数（宽高、帧率、码率、像素格式等），通过`OH_VideoEncoder_Configure()`进行配置。
+  配置视频编码器参数（宽高、帧率、码率、像素格式等），通过`OH_VideoEncoder_Configure()`进行配置。
 
-<!-- @[screenCapture_surface_SetFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+  <!-- @[screenCapture_surface_SetFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
-``` C++
-int SetFormat()
-{
-    OH_AVFormat *format = OH_AVFormat_Create();
-    // 配置视频帧速率。
-    double frameRate = 30.0;
-    // 配置视频YUV值范围标志。
-    bool rangeFlag = false;
-    // 配置视频原色。
-    int32_t primary = static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT709);
-    // 配置传输特性。
-    int32_t transfer = static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
-    // 配置最大矩阵系数。
-    int32_t matrix = static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_IDENTITY);
-    // 配置编码Profile。
-    int32_t profile = static_cast<int32_t>(OH_AVCProfile::AVC_PROFILE_BASELINE);
-    // 配置编码比特率模式。
-    int32_t rateMode = static_cast<int32_t>(OH_VideoEncodeBitrateMode::CBR);
-    // 配置关键帧的间隔，单位为毫秒。
-    int32_t iFrameInterval = 23000;
-    // 配置所需的编码质量。只有在恒定质量模式下配置的编码器才支持此配置。
-    int32_t quality = 0;
-    // 配置比特率。
-    int64_t bitRate = 2000000;
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
-    g_sampleInfo.videoWidth = DEFAULT_WIDTH;
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
-    g_sampleInfo.videoHeight = DEFAULT_HEIGHT;
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, DEFAULT_PIXELFORMAT);
-    OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, frameRate);
-    g_sampleInfo.frameRate = frameRate;
-    g_sampleInfo.videoCodecMime = g_sampleInfo.codecMime.data();
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, rangeFlag);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, primary);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, transfer);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, matrix);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, iFrameInterval);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, profile);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, rateMode);
-    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitRate);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_QUALITY, quality);
-    int result = OH_VideoEncoder_Configure(g_videoEnc, format);
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== OH_VideoEncoder_Configure ret=%{public}d", result);
-    OH_AVFormat_Destroy(format);
-    return result;
-}
-```
+  ``` C++
+  int SetFormat()
+  {
+      OH_AVFormat *format = OH_AVFormat_Create();
+      // 配置视频帧速率。
+      double frameRate = 30.0;
+      // 配置视频YUV值范围标志。
+      bool rangeFlag = false;
+      // 配置视频原色。
+      int32_t primary = static_cast<int32_t>(OH_ColorPrimary::COLOR_PRIMARY_BT709);
+      // 配置传输特性。
+      int32_t transfer = static_cast<int32_t>(OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709);
+      // 配置最大矩阵系数。
+      int32_t matrix = static_cast<int32_t>(OH_MatrixCoefficient::MATRIX_COEFFICIENT_IDENTITY);
+      // 配置编码Profile。
+      int32_t profile = static_cast<int32_t>(OH_AVCProfile::AVC_PROFILE_BASELINE);
+      // 配置编码比特率模式。
+      int32_t rateMode = static_cast<int32_t>(OH_VideoEncodeBitrateMode::CBR);
+      // 配置关键帧的间隔，单位为毫秒（ms）。
+      int32_t iFrameInterval = 23000;
+      // 配置所需的编码质量。只有在恒定质量模式下配置的编码器才支持此配置。
+      int32_t quality = 0;
+      // 配置比特率。
+      int64_t bitRate = 2000000;
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, DEFAULT_WIDTH);
+      g_sampleInfo.videoWidth = DEFAULT_WIDTH;
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, DEFAULT_HEIGHT);
+      g_sampleInfo.videoHeight = DEFAULT_HEIGHT;
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_PIXEL_FORMAT, DEFAULT_PIXELFORMAT);
+      OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, frameRate);
+      g_sampleInfo.frameRate = frameRate;
+      g_sampleInfo.videoCodecMime = g_sampleInfo.codecMime.data();
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_RANGE_FLAG, rangeFlag);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_COLOR_PRIMARIES, primary);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_TRANSFER_CHARACTERISTICS, transfer);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_MATRIX_COEFFICIENTS, matrix);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_I_FRAME_INTERVAL, iFrameInterval);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_PROFILE, profile);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODE_BITRATE_MODE, rateMode);
+      OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitRate);
+      OH_AVFormat_SetIntValue(format, OH_MD_KEY_QUALITY, quality);
+      int result = OH_VideoEncoder_Configure(g_videoEnc, format);
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== OH_VideoEncoder_Configure ret=%{public}d", result);
+      OH_AVFormat_Destroy(format);
+      return result;
+  }
+  ```
 
-获取编码器输入Surface，注册回调，创建并启动封装器和编码器，最后通过`OH_AVScreenCapture_StartScreenCaptureWithSurface`启动录屏。
+  获取编码器输入Surface，注册回调，创建并启动封装器和编码器，最后通过`OH_AVScreenCapture_StartScreenCaptureWithSurface`启动录屏。
 
-<!-- @[screenCapture_surface_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
+  <!-- @[screenCapture_surface_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
-``` C++
-int GetInputSurface()
-{
-    // 获取需要输入的Surface，以进行编码。
-    OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
-    const char *name = OH_AVCapability_GetName(capability);
-    g_videoEnc = OH_VideoEncoder_CreateByName(name);
-    g_muxer = std::make_unique<Muxer>();
-    const std::string filePath = "data/storage/el2/base/files/";
-    g_surfaceOutputFd = open((filePath + "surface.mp4").c_str(), O_RDWR | O_CREAT,
-        FILE_PERMISSION_FULL_ACCESS);
-    g_muxer->Create(g_surfaceOutputFd);
-    g_encContext = new CodecUserData;
-    g_encContext->sampleInfo = &g_sampleInfo;
-    // 配置异步回调，调用 OH_VideoEncoder_SetCallback 接口。
-    OH_VideoEncoder_RegisterCallback(g_videoEnc,
-                                     {SampleCallback::OnError, SampleCallback::OnStreamChanged,
-                                     SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
-                                     g_encContext);
-    (void)SetFormat();
-    // 从视频编码器获取输入Surface。
-    OHNativeWindow *nativeWindow;
-    int result = OH_VideoEncoder_GetSurface(g_videoEnc, &nativeWindow);
-    if (result != AV_ERR_OK) {
-        OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started OH_VideoEncoder_GetSurface ret=%{public}d",
-            result);
-        return result;
-    }
-    result = OH_VideoEncoder_Prepare(g_videoEnc);
-    g_muxer->Config(g_sampleInfo);
-    g_muxer->Start();
-    // 启动编码器。
-    result = OH_VideoEncoder_Start(g_videoEnc);
-    g_isStarted.store(true);
-    g_scSurfaceIsRunning = true;
-    g_lastFrameTimestampPts = 0;
-    g_lastFrameEncodePts = 0;
-    g_inputVideoThread = std::make_unique<std::thread>(ThreadVideoRunMethod);
-    // 指定surface开始录屏。
-    result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
-    if (result != AV_SCREEN_CAPTURE_ERR_OK) {
-        OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started failed %{public}d", result);
-        OH_AVScreenCapture_Release(g_avCapture);
-        g_avCapture = nullptr;
-        return result;
-    }
-    OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started %{public}d", result);
-    return result;
-}
-```
+  ``` C++
+  int GetInputSurface()
+  {
+      // 获取需要输入的Surface，以进行编码。
+      OH_AVCapability *capability = OH_AVCodec_GetCapability(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true);
+      const char *name = OH_AVCapability_GetName(capability);
+      g_videoEnc = OH_VideoEncoder_CreateByName(name);
+      g_muxer = std::make_unique<Muxer>();
+      const std::string filePath = "data/storage/el2/base/files/";
+      g_surfaceOutputFd = open((filePath + "surface.mp4").c_str(), O_RDWR | O_CREAT,
+          FILE_PERMISSION_FULL_ACCESS);
+      g_muxer->Create(g_surfaceOutputFd);
+      g_encContext = new CodecUserData;
+      g_encContext->sampleInfo = &g_sampleInfo;
+      // 配置异步回调，调用OH_VideoEncoder_SetCallback接口。
+      OH_VideoEncoder_RegisterCallback(g_videoEnc,
+                                       {SampleCallback::OnError, SampleCallback::OnStreamChanged,
+                                       SampleCallback::OnNeedInputBuffer, SampleCallback::OnNewOutputBuffer},
+                                       g_encContext);
+      (void)SetFormat();
+      // 从视频编码器获取输入Surface。
+      OHNativeWindow *nativeWindow;
+      int result = OH_VideoEncoder_GetSurface(g_videoEnc, &nativeWindow);
+      if (result != AV_ERR_OK) {
+          OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started OH_VideoEncoder_GetSurface ret=%{public}d",
+              result);
+          return result;
+      }
+      result = OH_VideoEncoder_Prepare(g_videoEnc);
+      g_muxer->Config(g_sampleInfo);
+      g_muxer->Start();
+      // 启动编码器。
+      result = OH_VideoEncoder_Start(g_videoEnc);
+      g_isStarted.store(true);
+      g_scSurfaceIsRunning = true;
+      g_lastFrameTimestampPts = 0;
+      g_lastFrameEncodePts = 0;
+      g_inputVideoThread = std::make_unique<std::thread>(ThreadVideoRunMethod);
+      // 指定Surface开始录屏。
+      result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
+      if (result != AV_SCREEN_CAPTURE_ERR_OK) {
+          OH_LOG_ERROR(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started failed %{public}d", result);
+          OH_AVScreenCapture_Release(g_avCapture);
+          g_avCapture = nullptr;
+          return result;
+      }
+      OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture Started %{public}d", result);
+      return result;
+  }
+  ```
 
-音频仍通过`OnBufferAvailable`回调获取原始buffer，处理方式与Buffer模式一致，详见上方Buffer模式示例。编码器输出回调中已编码码流的处理逻辑（`ThreadVideoRunMethod`等）及完整的资源释放代码，请参考[录屏示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample)。
+  音频仍通过`OnBufferAvailable`回调获取原始Buffer，处理方式与Buffer模式一致，详见上方Buffer模式示例。编码器输出回调中已编码码流的处理逻辑（`ThreadVideoRunMethod`等）及完整的资源释放代码，请参考[录屏示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample)。
 
 ### 停止录屏
 
