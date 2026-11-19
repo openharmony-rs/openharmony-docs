@@ -115,7 +115,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 ### 配置录屏参数
 
-创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏存文件时需将dataType配置为OH_CAPTURE_FILE，并配置录制文件参数（recorderInfo）指定输出文件路径。内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
+创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏存文件时需将dataType配置为OH_CAPTURE_FILE，并配置录制文件参数recorderInfo。内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
 > **说明：**
 >
