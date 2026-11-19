@@ -39,7 +39,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 - **录屏取码流（OH_ORIGINAL_STREAM）**：连续的二进制数据包，无边界标记，不区分数据块。其存在形式为内存/网络传输中的瞬时状态，类似网络传输中的TCP流、摄像头实时视频流。生命周期为实时生成、实时消费、立即销毁。通过回调将音视频原始码流回调给开发者，适用于桌面共享、视频直播等场景。
 
-两种实现方案的优缺点及适用场景对比，请参见[录屏开发概述](avscreencapture-overview.md#输出方式)。
+两种实现方案的优缺点及适用场景对比，请参见[输出方式](avscreencapture-overview.md#输出方式)。
 
 ## 约束与限制
 
@@ -105,7 +105,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
 
 ### 创建AVScreenCapture实例
 
-实例化对象，通过[OH_AVScreenCapture_Create](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)创建[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)。
+实例化对象，通过[OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)创建[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)。
 
 <!-- @[screenCapture_create_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -115,7 +115,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 ### 配置录屏参数
 
-创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏存文件时需将dataType配置为OH_CAPTURE_FILE，并配置录制文件参数recorderInfo。内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
+创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏存文件时需将dataType配置为OH_CAPTURE_FILE，并配置录制文件参数（recorderInfo）指定输出文件路径。内录参数必填，麦克风可按需设置，两者同时设置时参数需一致。配置完成后通过[OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
 > **说明：**
 >
@@ -187,7 +187,7 @@ void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo
 
 ### 启动录屏
 
-调用[OH_AVScreenCapture_StartScreenRecording](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording)开始进行录屏，由系统内部完成编码封装并写入文件。
+调用[OH_AVScreenCapture_StartScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording)开始进行录屏，由系统内部完成编码封装并写入文件。
 
 <!-- @[screenCapture_startScreenRecording_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -197,11 +197,11 @@ result = OH_AVScreenCapture_StartScreenRecording(g_avCapture);
 
 ### 处理录屏数据
 
-录屏存文件模式下，dataType配置为OH_CAPTURE_FILE，系统内部自动完成音视频编码、封装并写入文件，开发者无需手动处理buffer数据。录制结果通过状态回调[OH_AVScreenCapture_SetStateCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)感知录制状态变更，如录制开始、停止、被通话中断等。录制完成后，通过recorderInfo中配置的文件路径即可获取录屏文件，用于播放或分享。
+录屏存文件模式下，dataType配置为OH_CAPTURE_FILE，系统内部自动完成音视频编码、封装并写入文件，开发者无需手动处理buffer数据。录制结果通过状态回调[OH_AVScreenCapture_SetStateCallback()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)感知录制状态变更，如录制开始、停止、被通话中断等。录制完成后，通过recorderInfo中配置的文件路径即可获取录屏文件，用于播放或分享。
 
 ### 停止录屏
 
-调用[OH_AVScreenCapture_StopScreenRecording](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording)停止录制。
+调用[OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording)停止录制。
 
 <!-- @[screenCapture_stopScreenRecording](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -211,7 +211,7 @@ result = OH_AVScreenCapture_StopScreenRecording(g_avCapture);
 
 ### 释放资源
 
-调用[OH_AVScreenCapture_Release](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放创建的OH_AVScreenCapture实例，需要在停止录屏后释放。
+调用[OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放创建的OH_AVScreenCapture实例，需要在停止录屏后释放。
 
 <!-- @[screenCapture_releaseScreenRecording_for_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -220,8 +220,6 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 ```
 
 ## 录屏取码流
-
-开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集设备内、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
 
 录屏取码流方案需将数据类型配置为OH_ORIGINAL_STREAM，通过回调将音视频原始码流回调给开发者，支持Buffer和Surface两种模式，适用于桌面共享、视频直播等场景。
 
@@ -266,7 +264,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libnative_buffe
 
 ### 创建AVScreenCapture实例
 
-实例化对象，通过[OH_AVScreenCapture_Create](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)创建[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)。
+实例化对象，通过[OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)创建[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)。
 
 <!-- @[screenCapture_create_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -276,7 +274,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 ### 配置录屏参数
 
-创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏取码流时需将dataType配置为OH_ORIGINAL_STREAM。配置完成后通过[OH_AVScreenCapture_Init](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
+创建AVScreenCapture实例后，可以设置录屏所需要的参数。录屏取码流时需将dataType配置为OH_ORIGINAL_STREAM。配置完成后通过[OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)将配置项设置到[OH_AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture-oh-avscreencapture.md)中。
 
 > **说明：**
 >
@@ -346,7 +344,7 @@ void SetConfig01(OH_AVScreenCaptureConfig &config)
 }
 ```
 
-回调函数主要用来监听录屏过程中的错误发生、音视频流生成和录屏状态变更等事件，详细内容请参考：错误回调[OH_AVScreenCaptureOnError](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencaptureonerror)、状态回调[OH_AVScreenCapture_SetStateCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)和获取数据回调[OH_AVScreenCapture_SetDataCallback](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setdatacallback)。
+回调函数主要用来监听录屏过程中的错误发生、音视频流生成和录屏状态变更等事件，详细内容请参考：错误回调[OH_AVScreenCaptureOnError()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencaptureonerror)、状态回调[OH_AVScreenCapture_SetStateCallback()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setstatecallback)和获取数据回调[OH_AVScreenCapture_SetDataCallback()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setdatacallback)。
 
 <!-- @[screenCapture_config_buffer_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -464,7 +462,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 
 ### 启动录屏
 
-启动录屏后，开始采集码流。通过回调[OH_AVScreenCapture_OnBufferAvailable](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable)来监听当前是否有码流的产生，通过回调[OH_AVScreenCapture_OnStateChange](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange)来监听启动状态的变更。
+启动录屏后，开始采集码流。通过回调[OH_AVScreenCapture_OnBufferAvailable()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable)来监听当前是否有码流的产生，通过回调[OH_AVScreenCapture_OnStateChange()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange)来监听启动状态的变更。
 
 录屏取原始码流支持Buffer和Surface两种模式：
 
@@ -478,7 +476,7 @@ result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
 
 - 录屏取原始码流Surface模式：
 
-Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
+Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface()](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
 
 <!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -678,7 +676,7 @@ int GetInputSurface()
 
 ### 停止录屏
 
-调用[OH_AVScreenCapture_StopScreenCapture](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture)停止录屏。
+调用[OH_AVScreenCapture_StopScreenCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture)停止录屏。
 
 <!-- @[screenCapture_stopScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -688,7 +686,7 @@ result = OH_AVScreenCapture_StopScreenCapture(g_avCapture);
 
 ### 释放资源
 
-调用[OH_AVScreenCapture_Release](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放创建的OH_AVScreenCapture实例，需要在停止录屏后释放。
+调用[OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放创建的OH_AVScreenCapture实例，需要在停止录屏后释放。
 
 <!-- @[screenCapture_releaseScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
