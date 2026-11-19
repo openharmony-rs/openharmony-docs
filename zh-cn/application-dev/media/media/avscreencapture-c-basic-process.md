@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# AVScreenCapture录屏基础流程
+# AVScreenCapture录屏基础流程(C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
@@ -25,7 +25,7 @@ status: active
 
 基础屏幕录制功能涉及到AVScreenCapture实例创建、音视频参数配置、回调设置、开始与停止、结果处理、资源释放等步骤。
 
-在此基础上，开发者可以根据视频录制、直播等特定场景进行更高级的设置，详情参见[AVScreenCapture录屏自定义场景](avscreencapture-c-custom-scenarios.md)。
+在此基础上，开发者可以根据视频录制、直播等特定场景进行更高级的设置，详情参见[AVScreenCapture录屏自定义场景(C/C++)](avscreencapture-c-custom-scenarios.md)。
 
 基础流程如下图所示：
 

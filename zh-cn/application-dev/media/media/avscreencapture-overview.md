@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# AVScreenCapture录屏开发概述
+# AVScreenCapture录屏开发概述(C/C++)
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @chenkun613227-->
@@ -149,6 +149,6 @@ Media Kit 提供两套录屏接口，分别面向不同语言与使用诉求：
 ## 相关文档
 
 - [Media Kit简介](media-kit-intro.md)
-- [AVScreenCapture录屏基础流程](avscreencapture-c-basic-process.md)
-- [AVScreenCapture录屏自定义场景](avscreencapture-c-custom-scenarios.md)
-- [录屏常见问题](avscreencapture-faqs.md)
+- [AVScreenCapture录屏基础流程(C/C++)](avscreencapture-c-basic-process.md)
+- [AVScreenCapture录屏自定义场景(C/C++)](avscreencapture-c-custom-scenarios.md)
+- [AVScreenCapture录屏常见问题(C/C++)](avscreencapture-faqs.md)
