@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# 录屏开发概述
+# AVScreenCapture录屏开发概述
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @chenkun613227-->
