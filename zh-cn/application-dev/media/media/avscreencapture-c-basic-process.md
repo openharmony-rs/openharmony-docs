@@ -35,7 +35,7 @@ status: active
 
 AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输出文件和原始码流两种不同形式的信息。
 
-- **录屏存文件（OH_CAPTURE_FILE）**：静态的存储容器，结构化存储单元（如：文件头 + 数据区 + 文件尾），具有明确的边界，通过文件系统标记起始和结束位置。其存在形式为存储介质中的持久实体，生命周期包括创建、写入、关闭和长期存储。由系统内部完成编码封装并写入文件，适用于文件形式分享屏幕内容的场景。
+- **录屏存文件（OH_CAPTURE_FILE）**：静态的存储容器，结构化存储单元（如：文件头+数据区+文件尾），具有明确的边界，通过文件系统标记起始和结束位置。其存在形式为存储介质中的持久实体，生命周期包括创建、写入、关闭和长期存储。由系统内部完成编码封装并写入文件，适用于文件形式分享屏幕内容的场景。
 
 - **录屏取码流（OH_ORIGINAL_STREAM）**：连续的二进制数据包，无边界标记，不区分数据块。其存在形式为内存/网络传输中的瞬时状态，类似网络传输中的TCP流、摄像头实时视频流。生命周期为实时生成、实时消费、立即销毁。通过回调将音视频原始码流回调给开发者，适用于桌面共享、视频直播等场景。
 
@@ -49,7 +49,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 - 当显示内容未发生变化时，系统不输出新的视频帧。
 
-- 开始录屏时正在通话中或者录屏过程中来电，录屏将自动停止。因通话中断的录屏会上报OH_SCREEN_CAPTURE_STATE_STOPPED_BY_CALL状态。
+- 正在通话中开始录屏或者录屏过程中来电，录屏将自动停止。因通话中断的录屏会上报OH_SCREEN_CAPTURE_STATE_STOPPED_BY_CALL状态。
 
 - 录屏过程中发生系统用户切换事件时，录屏将自动停止。因系统用户切换中断的录屏会上报OH_SCREEN_CAPTURE_STATE_STOPPED_BY_USER_SWITCHES状态。
 
@@ -59,7 +59,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 ## 录屏存文件
 
-开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集设备内、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
+开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集系统、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
 
 录屏存文件方案需将数据类型配置为OH_CAPTURE_FILE，由系统内部完成编码封装并写入文件，适用于文件形式分享屏幕内容的场景。
 
@@ -73,9 +73,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 4. 调用OH_AVScreenCapture_StartScreenRecording()开始屏幕录制，系统内部完成编码封装并写入文件。
 5. 录制完成后，通过recorderInfo中配置的文件路径获取录屏文件。
 
-当点击停止按钮时，调用OH_AVScreenCapture_StopScreenRecording()停止录制，随后调用OH_AVScreenCapture_Release()释放资源。
-
-使用AVScreenCapture时要明确其状态的变化，在创建实例后，调用对应的方法可以进入指定的状态实现对应的行为。在确定的状态下执行不合适的方法会导致AVScreenCapture发生错误，开发者需要在调用状态转换的方法前进行状态检查，避免程序运行异常。
+当点击“停止”按钮时，调用OH_AVScreenCapture_StopScreenRecording()停止录制，随后调用OH_AVScreenCapture_Release()释放资源。
 
 ### 依赖导入
 
@@ -128,7 +126,7 @@ g_avCapture = OH_AVScreenCapture_Create();
 ``` C++
 void SetConfig02(OH_AVScreenCaptureConfig &config, OH_RecorderInfo &recorderInfo)
 {
-    // 录屏时获取麦克风或者内录，内录参数必填，如果都设置了，内录和麦克风的参数设置需要一致。
+    // 录屏时如果要获取麦克风或者内录，内录参数必填。如果内录和麦克风都设置了，两者参数设置需要一致。
     OH_AudioCaptureInfo micCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_MIC};
 
     OH_AudioCaptureInfo innerCapInfo = {.audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK};
@@ -232,12 +230,10 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
 2. 配置录屏参数，包括音视频采集参数、数据类型（dataType = OH_ORIGINAL_STREAM），设置数据回调（OnBufferAvailable）、状态回调（OnStateChange）、错误回调（OnError）和屏幕ID回调（OnDisplaySelected）。
 3. 调用OH_AVScreenCapture_Init()初始化实例。
-4. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()，Surface模式调用OH_AVScreenCapture_StartScreenCaptureWithSurface()（需传入视频编码器输入Surface获取的OHNativeWindow）。
+4. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()。Surface模式需先传入视频编码器输入Surface获取的OHNativeWindow，再调用OH_AVScreenCapture_StartScreenCaptureWithSurface()。
 5. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过OnBufferAvailable回调获取。
 
 当点击停止按钮时，调用OH_AVScreenCapture_StopScreenCapture()停止录屏，随后调用OH_AVScreenCapture_Release()释放资源。
-
-使用AVScreenCapture时要明确其状态的变化，在创建实例后，调用对应的方法可以进入指定的状态实现对应的行为。在确定的状态下执行不合适的方法会导致AVScreenCapture发生错误，开发者需要在调用状态转换的方法前进行状态检查，避免程序运行异常。
 
 ### 依赖导入
 
