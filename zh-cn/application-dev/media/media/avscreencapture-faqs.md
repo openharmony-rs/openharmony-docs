@@ -6,7 +6,7 @@ doctype: faq
 status: active
 ---
 
-# 录屏常见问题
+# AVScreenCapture录屏常见问题(C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->

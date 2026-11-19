@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# AVScreenCapture录屏自定义场景
+# AVScreenCapture录屏自定义场景(C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->

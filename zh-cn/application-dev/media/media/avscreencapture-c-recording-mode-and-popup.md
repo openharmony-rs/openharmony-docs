@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# 录屏模式及弹窗模式
+# AVScreenCapture录屏模式及弹窗模式(C/C++)
 
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
