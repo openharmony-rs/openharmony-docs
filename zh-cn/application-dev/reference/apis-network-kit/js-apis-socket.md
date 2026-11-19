@@ -7167,6 +7167,11 @@ connect(options: TLSConnectOptions, callback: AsyncCallback\<void\>): void
 
 在TLSSocket上bind成功之后，进行通信连接，并创建和初始化TLS会话，实现建立连接过程，启动与服务器的TLS/SSL握手，实现数据传输功能，使用callback异步回调。需要注意options入参下secureOptions内的ca在API11及之前的版本为必填项，需填入服务端的ca证书(用于认证校验服务端的数字证书)，证书内容以"-----BEGIN CERTIFICATE-----"开头，以"-----END CERTIFICATE-----"结尾，自API12开始，为非必填项。
 
+> **注意：**
+>
+> 仅在设置certAlias时，需要申请ohos.permission.ACCESS_CERT_MANAGER权限，接口返回错误码201表示应用未具备所需的证书管理权限。
+> 若未申请ohos.permission.ACCESS_CERT_MANAGER权限，使用certAlias时，会返回错误码201。
+
 **系统能力**：SystemCapability.Communication.NetStack
 
 **参数：**
@@ -7178,8 +7183,11 @@ connect(options: TLSConnectOptions, callback: AsyncCallback\<void\>): void
 
 **错误码：**
 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Socket错误码](errorcode-net-socket.md)。
+
 | 错误码ID | 错误信息                                      |
 | ------- | -------------------------------------------- |
+| 201     | Permission verification failed.The application does not have the permission required to call the API. <br>适用版本：26.1.0+ |
 | 401     | Parameter error.                             |
 | 2303104 | Interrupted system call.                     |
 | 2303109 | Bad file number.                             |
@@ -7203,6 +7211,9 @@ connect(options: TLSConnectOptions, callback: AsyncCallback\<void\>): void
 | 2301211 | Socks5 failed to receive the message. <br>适用版本：18+                 |
 | 2301212 | Socks5 serialization error. <br>适用版本：18+                           |
 | 2301213 | Socks5 deserialization error. <br>适用版本：18+                         |
+| 2303604 | Certificate alias not found or the certificate is unavailable. <br>适用版本：26.1.0+ |
+| 2303605 | Certificate manager service error. <br>适用版本：26.1.0+ |
+| 2303606 | Access to the private key of the alias is denied. <br>适用版本：26.1.0+ |
 
 **示例：**
 
@@ -7362,6 +7373,11 @@ connect(options: TLSConnectOptions): Promise\<void\>
 
 在TLSSocket上bind成功之后，进行通信连接，并创建和初始化TLS会话，实现建立连接过程，启动与服务器的TLS/SSL握手，实现数据传输功能，该连接包括两种认证方式，单向认证与双向认证，使用Promise异步回调。需要注意options入参下secureOptions内的ca在API11及之前的版本为必填项，需填入服务端的ca证书(用于认证校验服务端的数字证书)，证书内容以"-----BEGIN CERTIFICATE-----"开头，以"-----END CERTIFICATE-----"结尾，自API12开始，为非必填项。
 
+> **注意：**
+>
+> 仅在设置certAlias时，需要申请ohos.permission.ACCESS_CERT_MANAGER权限，接口返回错误码201表示应用未具备所需的证书管理权限。
+> 若未申请ohos.permission.ACCESS_CERT_MANAGER权限，使用certAlias时，会返回错误码201。
+
 **系统能力**：SystemCapability.Communication.NetStack
 
 **参数：**
@@ -7378,8 +7394,11 @@ connect(options: TLSConnectOptions): Promise\<void\>
 
 **错误码：**
 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[Socket错误码](errorcode-net-socket.md)。
+
 | 错误码ID | 错误信息                                      |
 | ------- | -------------------------------------------- |
+| 201     | Permission verification failed.The application does not have the permission required to call the API. <br>适用版本：26.1.0+ |
 | 401     | Parameter error.                             |
 | 2303104 | Interrupted system call.                     |
 | 2303109 | Bad file number.                             |
@@ -7403,6 +7422,9 @@ connect(options: TLSConnectOptions): Promise\<void\>
 | 2301211 | Socks5 failed to receive the message. <br>适用版本：18+                 |
 | 2301212 | Socks5 serialization error. <br>适用版本：18+                           |
 | 2301213 | Socks5 deserialization error. <br>适用版本：18+                         |
+| 2303604 | Certificate alias not found or the certificate is unavailable. <br>适用版本：26.1.0+ |
+| 2303605 | Certificate manager service error. <br>适用版本：26.1.0+ |
+| 2303606 | Access to the private key of the alias is denied. <br>适用版本：26.1.0+ |
 
 **示例：**
 
@@ -8277,7 +8299,7 @@ TLS连接的操作。
 
 ## TLSSecureOptions<sup>9+</sup>
 
-TLS安全相关操作。当本地证书cert和私钥key不为空时，开启双向验证模式。cert和key其中一项为空时，开启单向验证模式。
+TLS安全相关操作。当本地证书cert和私钥key不为空时，开启双向验证模式。cert和key其中一项为空时，开启单向验证模式。上述规则仅适用于未设置certAlias的情况。设置certAlias后，系统使用该证书密钥别名对应的客户端证书和私钥，忽略cert、key和password配置项。客户端仅在服务端请求客户端证书时进行身份验证。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -8292,6 +8314,7 @@ TLS安全相关操作。当本地证书cert和私钥key不为空时，开启双�
 | signatureAlgorithms   | string                                                 | 否   | 是 | 通信过程中的签名算法，默认为"" 。              |
 | cipherSuite           | string                                                 | 否   | 是 | 通信过程中的加密套件，默认为"" 。              |
 | isBidirectionalAuthentication<sup>12+</sup>           | boolean                                                 | 否   | 是 | 用于设置双向认证，默认为false。true：设置双向认证；false：不设置双向认证。              |
+| certAlias | string | 否 | 是 | 证书密钥别名，默认值为undefined。长度为1～256字节，仅支持ASCII字符0x20～0x7E，传入空字符串、纯空格等非法值时会导致参数校验失败。<br/>- 设置后，系统通过[系统证书管理模块](../../security/DeviceCertificateKit/certManager-overview.md)获取当前应用的客户端证书，并使用其私钥完成TLS握手签名，私钥不导出给应用。<br/>- 优先级高于cert、key和password：未设置（或为undefined）时沿用三者原有配置；设置后三者被忽略，此时若别名不存在、对应证书不可用或无对应私钥的使用权限，会连接失败并返回错误，但不会回退到三者原有配置。<br/>- 仅用于[TLSSocket.connect()](#connect9-1)，不支持[TLSSocketServer.listen()](#listen10-3)，否则会抛参数错误。<br/>- 别名对应当前应用的[应用证书凭据](../../security/DeviceCertificateKit/certManager-private-credential-guidelines.md)，区分大小写，保留前后空格。<br/>- isBidirectionalAuthentication的取值不影响本参数生效。客户端凭据在连接建立时按本参数查找加载，连接建立后修改本属性或更新凭据均不影响当次连接；如需生效，请关闭当前连接并创建新的TLSSocket连接。<br/>**需要权限：** ohos.permission.ACCESS_CERT_MANAGER<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此属性仅可在Stage模型下使用。 |
 
 ## Protocol<sup>9+</sup>
 
