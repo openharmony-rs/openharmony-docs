@@ -13,7 +13,7 @@ status: active
 <!--Owner: @chenkun613227-->
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
-<!--Adviser: @zzs911-->
+<!--Adviser: @w_Machine_cc-->
 
 ## 录屏启动报错AV_SCREEN_CAPTURE_ERR_OPERATE_NOT_PERMIT
 
