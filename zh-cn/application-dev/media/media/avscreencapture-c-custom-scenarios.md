@@ -147,7 +147,7 @@ OH_AVScreenCapture_SkipPrivacyMode(capture, windowIdsSkipPrivacy.empty() ? nullp
 - **屏幕捕获ID（displayId）**：需要执行矩形区域录制的屏幕ID。
 - **捕获区域（area）**：依据需要设置的区域坐标和尺寸，类型为OH_Rect，包括成员变量x、y、width、height。x、y分别为矩形区域起点的横、纵坐标位置；width、height分别为矩形区域的宽度和高度。所有参数均为非负整数。
 
-可以根据需要设置区域坐标和大小，使用[OH_AVScreenCapture_SetCaptureArea()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea)设置想要捕获的区域，如下方创建了一个从(0，0)为起点的宽100px，高100px的矩形区域。此接口在录屏开始前后都可以设置，支持录制过程中更新录制区域。
+可以根据需要设置区域坐标和大小，使用[OH_AVScreenCapture_SetCaptureArea()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setcapturearea)设置想要捕获的区域，如下方创建了一个从（0, 0）为起点的宽100px，高100px的矩形区域。此接口在录屏开始前后都可以设置，并且支持录制过程中更新录制区域。
 
 示例中的变量说明如下：
 
