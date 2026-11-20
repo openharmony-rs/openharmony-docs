@@ -2065,6 +2065,8 @@ HTTP请求交互的详细信息。
 | isProxyConnection   | boolean                       | 否   | 否   | request请求过程中是否使用代理。true表示使用代理，false表示未使用代理。 |
 | isCacheHit          | boolean                       | 否   | 否   | request请求过程中是否命中本地缓存。true表示命中本地缓存，false表示未命中本地缓存。 |
 | redirectCount       | number                        | 否   | 否   | request请求过程中的重定向次数。                              |
+| sentTotalBytes | ArkTs-Dyn: number <br> ArkTs-Sta: long | 否 | 是 | request请求过程中实际发送的总字节数，包括请求行、请求头和请求体。仅统计本次请求（重定向各跳合并计算为一次请求），不包含连接复用期间其他请求的数据量。<br>取值范围：[0, 9223372036854775807]，单位为Byte。<br>在重定向场景下为各跳请求字节数之和。<br>当未发生实际网络传输（如缓存命中、拦截器短路）或无法获取时，返回0。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
+| receivedTotalBytes | ArkTs-Dyn: number <br> ArkTs-Sta: long | 否 | 是 | request请求过程中实际接收的总字节数，包括状态行、响应头和响应体。仅统计本次请求（重定向各跳合并计算为一次请求），不包含连接复用期间其他请求的数据量。<br>取值范围：[0, 9223372036854775807]，单位为Byte。<br>其中响应体按实际传输字节统计：压缩传输时为压缩后的字节数，不按解压后的响应体大小统计；分块传输时为去除分块编码开销后的响应体字节数。<br>在重定向场景下为各跳响应头字节数之和加最后一跳响应体字节数。<br>当未发生实际网络传输（如缓存命中、拦截器短路）或无法获取时，返回0。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## DataReceiveProgressInfo<sup>11+</sup>
 
