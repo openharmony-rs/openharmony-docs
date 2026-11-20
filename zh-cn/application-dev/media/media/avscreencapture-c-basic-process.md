@@ -276,7 +276,9 @@ g_avCapture = OH_AVScreenCapture_Create();
 
 > **说明：**
 >
-> 根据不同的录屏场景，可选择不同的录屏模式，详情见[录屏模式说明](avscreencapture-c-recording-mode-and-popup.md#录屏模式说明)。在PC/2in1设备上，不同录屏模式会有不同弹窗表现，详情见[弹窗模式说明](avscreencapture-c-recording-mode-and-popup.md#弹窗模式说明)。
+> - 根据不同的录屏场景，可选择不同的录屏模式，详情请参考[录屏模式说明](avscreencapture-c-recording-mode-and-popup.md#录屏模式说明)。
+>
+> - 在PC/2in1设备上，不同录屏模式会有不同弹窗表现，详情请参考[弹窗模式说明](avscreencapture-c-recording-mode-and-popup.md#弹窗模式说明)。
 
 <!-- @[screenCapture_config_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
