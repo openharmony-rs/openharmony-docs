@@ -97,6 +97,7 @@ import { systemSoundManager } from '@kit.AudioKit';
 | ERROR_TOO_MANY_FILES         | 20700005 | 文件个数超过限制错误。     |
 | ERROR_INSUFFICIENT_ROM       | 20700006 | ROM空间不足错误。     |
 | ERROR_INVALID_PARAM          | 20700007 | 参数非法错误。     |
+| ERROR_IO_ERROR               | 20700008 | I/O错误。     |
 
 ## ToneCustomizedType<sup>12+</sup>
 
@@ -2422,6 +2423,62 @@ systemSoundManagerInstance.openToneHaptics(context, hapticsUri).then((value: num
   console.info('Succeeded in doing openToneHaptics.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to openToneHaptics. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+### factoryReset
+
+factoryReset(): Promise&lt;void&gt;
+
+一键还原所有铃声和震动设置为出厂默认值，并删除自定义音频铃音（保留视频铃声）。
+
+还原范围包括：来电铃声、短信/通知提示音、闹钟铃声的当前选中URI，以及铃音振动设置。还原后各项恢复为出厂预置默认值，同时删除铃音库中通过
+[addCustomizedTone](#addcustomizedtone12)添加的自定义音频铃声，但保留视频铃声。
+
+> **说明：**
+>
+> - 还原过程在服务端原子执行，任一步骤失败将回滚已修改项并以错误码返回。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.SystemSound.Core
+
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[Ringtone错误码](./errorcode-audio-ringtone-sys.md)和[Media错误码](../apis-media-kit/errorcode-media.md)。
+
+| 错误码ID | 错误信息              |
+| -------- | --------------------- |
+| 201 |Permisson verification failed. The application does not have the permission required to call the API.|
+| 202 |Caller is not a system application.|
+| 20700002 |Parameter verification failed. Possible causes: 1. The type exceeds the valid range, please use the RingtoneType enum for input. 2. The ringtoneUri does not exist or is incorrectly formatted, please use the ringtoneUri returned by the [addCustomizedTone](#addcustomizedtone12).|
+| 5400103  |I/O error. The ringtone database access timed out or encountered an error. It is recommended to restart your phone.|
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { common } from '@kit.AbilityKit';
+
+// 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext。
+let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+let type: systemSoundManager.RingtoneType = systemSoundManager.RingtoneType.RINGTONE_TYPE_SIM_CARD_0;
+let systemRingtonePlayer: systemSoundManager.RingtonePlayer | null = null;
+let ringtoneUri = 'file://data/test.json'; // 需更改为目标铃音文件URI。
+
+let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
+systemSoundManagerInstance.getMockHapticRingtonePlayer(context, type, ringtoneUri).then((value: systemSoundManager.RingtonePlayer | null) => {
+  if (value != null) {
+    console.info('Succeeded in doing getMockHapticRingtonePlayer.');
+    systemRingtonePlayer = value;
+  }
+}).catch((err: BusinessError) => {
+  console.error(`Failed to getMockHapticRingtonePlayer. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 
