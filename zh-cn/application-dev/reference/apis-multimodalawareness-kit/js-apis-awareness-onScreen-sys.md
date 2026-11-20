@@ -144,10 +144,10 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |CollectStrategy|获取屏幕采集策略。<br> **起始版本：** 26.0.0|
     |SmartAutoFill|页面输入框内容智能填充。<br> **起始版本：** 26.0.0|
     |SmartAutoFillSwitch|订阅或取消订阅页面内容智能填充开关状态。<br> **使用规格**：仅允许智能填充应用（com.huawei.hms.textautofill）调用，非白名单应用调用将返回错误码34000002。<br> **起始版本：** 26.0.0|
-    |MagicPointerClick|灵动光标点选，获取点选区域内的感知信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的灵动光标能力，否则返回错误码34000001。<br> **起始版本：** 26.0.0|
-    |MagicPointerAreaSelect|灵动光标框选，获取框选区域内的感知信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的灵动光标能力，否则返回错误码34000001。<br> **起始版本：** 26.0.0|
-    |SceneModel|调用场景分类模型。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等灵动光标能力项使用，单独请求返回错误码34000001。<br> **起始版本：** 26.0.0|
-    |FullScreenshot|获取全屏截图。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等灵动光标能力项使用，单独请求返回错误码34000001。<br> **起始版本：** 26.0.0|
+    |MagicPointerClick|灵动光标点选，获取点选区域内的感知信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的灵动光标能力，否则返回错误码34000001。<br> **起始版本：** 26.1.0|
+    |MagicPointerAreaSelect|灵动光标框选，获取框选区域内的感知信息。<br> **使用规格**：仅在apperceive接口使用，且需先通过onScreen.subscribe订阅groupId为MagicPointer的灵动光标能力，否则返回错误码34000001。<br> **起始版本：** 26.1.0|
+    |SceneModel|调用场景分类模型。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等灵动光标能力项使用，单独请求返回错误码34000001。<br> **起始版本：** 26.1.0|
+    |FullScreenshot|获取全屏截图。<br> **使用规格**：在apperceive接口中配合MagicPointerClick、MagicPointerAreaSelect等灵动光标能力项使用，单独请求返回错误码34000001。<br> **起始版本：** 26.1.0|
 
   * groupId支持能力列表<br>
     按业务场景预设的一组能力集合。可统一订阅业务场景，如下：
