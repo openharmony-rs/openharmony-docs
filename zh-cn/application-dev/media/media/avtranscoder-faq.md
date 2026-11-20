@@ -11,7 +11,7 @@ status: active
 <!--Owner: @hanzhengshi-->
 <!--Designer: @yangde_dy-->
 <!--Tester: @xchaosioda-->
-<!--Adviser: @zzs911-->
+<!--Adviser: @w_Machine_cc-->
 
 ## 应用发送视频进行转码，音频编码格式为什么变化
 
