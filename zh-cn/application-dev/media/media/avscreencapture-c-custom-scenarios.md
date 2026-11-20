@@ -21,7 +21,7 @@ AVScreenCapture支持应用完成场景化的自定义配置，具体配置可�
 
 ### 蜂窝通话设置
 
-从API version 20开始支持蜂窝通话设置。
+从API版本20开始支持蜂窝通话设置。
 
 使用[OH_AVScreenCapture_StrategyForKeepCaptureDuringCall()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforkeepcaptureduringcall)设置蜂窝通话时是否保持录屏。
 
@@ -36,7 +36,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ### 设置B帧编码
 
-从API version 20开始支持设置B帧编码。
+从API版本20开始支持设置B帧编码。
 
 使用[OH_AVScreenCapture_StrategyForBFramesEncoding()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforbframesencoding)设置是否使用B帧编码，用于减小录制文件的大小。
 
@@ -51,9 +51,9 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ### 设置屏幕捕获Picker
 
-从API version 20开始，支持在PC/2in1设备上设置屏幕捕获Picker。
+从API版本20开始，支持在PC/2in1设备上设置屏幕捕获Picker。
 
-从API version 23开始，支持在Phone/Tablet设备上设置屏幕捕获Picker。
+从API版本23开始，支持在Phone/Tablet设备上设置屏幕捕获Picker。
 
 使用[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置是否弹出屏幕捕获Picker。
 
@@ -80,7 +80,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 ## 设置旋转适配
 
-从API version 20开始支持设置旋转适配。
+从API版本20开始支持设置旋转适配。
 
 使用[OH_AVScreenCapture_StrategyForCanvasFollowRotation()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforcanvasfollowrotation)，可设置录屏时是否自动跟随屏幕旋转。
 
@@ -115,7 +115,7 @@ OH_AVScreenCapture_SetMicrophoneEnabled(g_avCapture, isMic);
 
 ## 隐私设置
 
-从API version 20开始，支持使用[OH_AVScreenCapture_StrategyForPrivacyMaskMode()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforprivacymaskmode)设置录屏隐私窗口屏蔽模式。
+从API版本20开始，支持使用[OH_AVScreenCapture_StrategyForPrivacyMaskMode()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforprivacymaskmode)设置录屏隐私窗口屏蔽模式。
 
 <!-- @[screenCapture_buffer_strategy_privacyMaskMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -128,7 +128,7 @@ OH_AVScreenCapture_SetCaptureStrategy(capture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
-在API version 12时，支持使用[OH_AVScreenCapture_SkipPrivacyMode()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_skipprivacymode)设置录屏时的豁免隐私窗口。目前设置豁免隐私窗口需要传入所有隐私子窗口和主窗口ID，传空数组取消豁免隐私窗口。
+在API版本12时，支持使用[OH_AVScreenCapture_SkipPrivacyMode()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_skipprivacymode)设置录屏时的豁免隐私窗口。目前设置豁免隐私窗口需要传入所有隐私子窗口和主窗口ID，传空数组取消豁免隐私窗口。
 
 <!-- @[screenCapture_buffer_skipPrivacyMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -140,7 +140,7 @@ OH_AVScreenCapture_SkipPrivacyMode(capture, windowIdsSkipPrivacy.empty() ? nullp
 
 ## 设置捕获区域
 
-从API version 20开始支持设置捕获区域。允许开发者自主选择录屏需要捕获的区域位置，并通过屏幕捕获ID和指定的捕获区域确定矩形录制区域。适用于在线教育、游戏直播等选择性录制场景，例如教师录制某个矩形区域使学生更加专注于教学内容，或玩家仅录制游戏界面本身。
+从API版本20开始支持设置捕获区域。允许开发者自主选择录屏需要捕获的区域位置，并通过屏幕捕获ID和指定的捕获区域确定矩形录制区域。适用于在线教育、游戏直播等选择性录制场景，例如教师录制某个矩形区域使学生更加专注于教学内容，或玩家仅录制游戏界面本身。
 
 功能开发前，开发者需要掌握以下基础概念：
 
@@ -171,14 +171,14 @@ region = nullptr;
 
 > **注意**
 >
-> - 安全图层不支持录制。
-> - 不支持跨屏（一边在左边/一边在右边）录制。
+> - 安全图层不支持录制：安全图层指承载密码输入、支付确认等敏感内容的系统特殊图层，该图层不支持录制。
+> - 不支持跨屏录制：捕获区域不能横跨两个物理屏幕，设置时请确保矩形完全落在同一屏幕内。
 > - 如果区域位置设置失败，系统将按照上一次的区域进行捕获。建议开发者在设置区域时进行错误检查和处理，以确保捕获区域的准确性。
 > - 该接口设置的坐标和宽高不能为负数。
 
 ## 设置捕获光标
 
-从API version 15开始支持设置捕获光标。
+从API版本15开始支持设置捕获光标。
 
 使用[OH_AVScreenCapture_ShowCursor()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_showcursor)设置光标显示开关，开始录屏前后均可调用。
 
@@ -190,7 +190,7 @@ OH_AVScreenCapture_ShowCursor(g_avCapture, false);
 
 ## 设置最大帧率
 
-从API version 14开始支持设置最大帧率。
+从API版本14开始支持设置最大帧率。
 
 使用[OH_AVScreenCapture_SetMaxVideoFrameRate()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_setmaxvideoframerate)设置录屏时的最大帧率，需在录屏启动后被调用。
 

@@ -15,7 +15,8 @@ status: active
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
 
-系统提供三种录屏模式：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)，通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。同时系统提供弹窗模式，通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户选择录屏内容，详见[弹窗模式说明](#弹窗模式说明)。
+从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。
+同时系统提供弹窗模式，可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户选择录屏内容，详细内容请参考[弹窗模式说明](#弹窗模式说明)。
 
 推荐优先使用屏幕捕获Picker让用户选择录屏模式，无需开发者手动指定。通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为true后，启动录屏时系统会弹出选择共享内容弹窗，用户可从列表中选择录制主屏幕、指定屏幕或指定窗口，详细配置见[弹窗模式说明](#弹窗模式说明)。
 
@@ -25,9 +26,9 @@ status: active
 
 开发者可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户从已打开的应用窗口列表中选择期望录制的窗口。屏幕捕获Picker适用于教学演示、在线课程、会议记录等需要精准选择特定窗口的场景。
 
-从API version 20开始，支持在PC/2in1设备上设置弹出屏幕捕获Picker；从API version 23开始，支持PC/2in1设备、Phone/Tablet设备通过该接口控制是否统一弹出选择共享内容弹窗。
+从API版本20开始，支持在PC/2in1设备上设置弹出屏幕捕获Picker；从API版本23开始，支持PC/2in1设备、Phone/Tablet设备通过此接口控制是否统一弹出选择共享内容弹窗。
 
-**OH_AVScreenCapture_StrategyForPickerPopUp为true（推荐）**
+### OH_AVScreenCapture_StrategyForPickerPopUp为true（推荐）
 
 代表设备录屏启动后统一弹出屏幕捕获Picker，无需指定录屏模式。用户可从Picker列表中选择期望录制的窗口，系统将根据用户选择自动配置窗口级录屏。
 
@@ -41,7 +42,7 @@ OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
-**OH_AVScreenCapture_StrategyForPickerPopUp为false**
+### OH_AVScreenCapture_StrategyForPickerPopUp为false
 
 代表设备录屏启动后不弹出Picker，仅弹出隐私保护弹窗，无需指定录屏模式。此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式录制某个窗口，或通过指定屏幕ID（displayId）配合OH_CAPTURE_SPECIFIED_SCREEN模式录制某个屏幕，详见下方[录制指定窗口](#录制指定窗口)和[录制指定屏幕](#录制指定屏幕)。
 
@@ -63,7 +64,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 
 
-**OH_AVScreenCapture_StrategyForPickerPopUp为默认值**
+### OH_AVScreenCapture_StrategyForPickerPopUp为默认值
 
 对于PC/2in1设备、Phone/Tablet设备，录屏弹窗行为存在差异。
 
@@ -98,7 +99,7 @@ ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
 if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
     return;
 }
-// 根据设备分辨率在config中配置录屏的宽度、高度。
+// 根据设备分辨率在config中配置录屏的宽度（px）、高度（px）。
 config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
 config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
 OH_NativeDisplayManager_DestroyDisplay(displayInfo);
@@ -111,7 +112,6 @@ config.videoInfo.videoCapInfo.displayId = 0;
 
 
 
-<!--RP1--><!--RP1End-->
 
 ### 录制主屏幕
 
@@ -130,7 +130,7 @@ ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
 if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
     return;
 }
-// 根据设备分辨率在config中配置录屏的宽度、高度。
+// 根据设备分辨率在config中配置录屏的宽度（px）、高度（px）。
 config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
 config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
 OH_NativeDisplayManager_DestroyDisplay(displayInfo);
@@ -138,8 +138,6 @@ displayInfo = nullptr;
 // 设置录屏模式为OH_CAPTURE_HOME_SCREEN。
 config.captureMode = OH_CAPTURE_HOME_SCREEN;
 ```
-
-
 
 ### 录制指定窗口
 
@@ -160,7 +158,7 @@ ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
 if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
     return;
 }
-// 根据设备分辨率在config中配置录屏的宽度、高度。
+// 根据设备分辨率在config中配置录屏的宽度（px）、高度（px）。
 config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
 config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
 OH_NativeDisplayManager_DestroyDisplay(displayInfo);
@@ -170,15 +168,13 @@ displayInfo = nullptr;
 config.captureMode = OH_CAPTURE_SPECIFIED_WINDOW;
 config.videoInfo.videoCapInfo.displayId = 0;
 
-// (可选)若有期望录制的窗口，可传入单个窗口ID。
+// （可选）若有期望录制的窗口，可传入单个窗口ID。
 g_missionIds = {61}; // 表示弹出的Picker默认选中61号窗口。
 config.videoInfo.videoCapInfo.missionIDs = g_missionIds.data();
 config.videoInfo.videoCapInfo.missionIDsLen = static_cast<int32_t>(g_missionIds.size());
 
-// 在配置参数结束后执行"g_missionIds.clear()"。
+// 在配置参数结束后执行“g_missionIds.clear()”。
 ```
-
-<!--RP2--><!--RP2End-->
 
 若期望同时录制多个窗口，需要传入期望录制的窗口ID列表。
 
@@ -193,7 +189,7 @@ ret = OH_NativeDisplayManager_CreateDisplayById(displayId, &displayInfo);
 if (ret != DISPLAY_MANAGER_OK || !displayInfo) {
     return;
 }
-// 根据设备分辨率在config中配置录屏的宽度、高度。
+// 根据设备分辨率在config中配置录屏的宽度（px）、高度（px）。
 config.videoInfo.videoCapInfo.videoFrameWidth = displayInfo->width;
 config.videoInfo.videoCapInfo.videoFrameHeight = displayInfo->height;
 OH_NativeDisplayManager_DestroyDisplay(displayInfo);
@@ -207,7 +203,7 @@ g_missionIds2 = {60, 61}; // 表示期望同时录制60、61号窗口。
 config.videoInfo.videoCapInfo.missionIDs = g_missionIds2.data();
 config.videoInfo.videoCapInfo.missionIDsLen = static_cast<int32_t>(g_missionIds2.size());
 
-// 在配置参数结束后执行"g_missionIds2.clear()"。
+// 在配置参数结束后执行“g_missionIds2.clear()”。
 ```
 
 ### 录制虚拟扩展屏幕
