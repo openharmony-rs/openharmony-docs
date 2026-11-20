@@ -16,9 +16,7 @@ status: active
 <!--Adviser: @zzs911-->
 
 从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式，分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。
-同时系统提供弹窗模式，可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户选择录屏内容，详细内容请参考[弹窗模式说明](#弹窗模式说明)。
-
-推荐优先使用屏幕捕获Picker让用户选择录屏模式，无需开发者手动指定。通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为true后，启动录屏时系统会弹出选择共享内容弹窗，用户可从列表中选择录制主屏幕、指定屏幕或指定窗口，详细配置见[弹窗模式说明](#弹窗模式说明)。
+同时系统提供弹窗模式，通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker。推荐优先使用屏幕捕获Picker让用户选择录屏模式，无需开发者手动指定。通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为true后，启动录屏时系统会弹出选择共享内容弹窗，用户可从列表中选择录制主屏幕、指定屏幕或指定窗口，详细配置见[弹窗模式说明](#弹窗模式说明)。
 
 ![capture_specified_window](figures/capture_specified_window.png)
 

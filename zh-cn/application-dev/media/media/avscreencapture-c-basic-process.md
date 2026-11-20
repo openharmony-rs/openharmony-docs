@@ -39,7 +39,9 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 - **录屏取码流（OH_ORIGINAL_STREAM）**：连续的二进制数据包，无边界标记，不区分数据块。其存在形式为内存/网络传输中的瞬时状态，类似网络传输中的TCP流、摄像头实时视频流。生命周期为实时生成、实时消费、立即销毁。通过回调将音视频原始码流回调给开发者，适用于桌面共享、视频直播等场景。
 
-两种实现方案的优缺点及适用场景对比，请参见[输出方式](avscreencapture-overview.md#输出方式)。
+开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集系统、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
+
+两种实现方案的优缺点及适用场景对比，请参考录屏开发概述中的[输出方式](avscreencapture-overview.md#输出方式)部分。
 
 ## 约束与限制
 
@@ -59,13 +61,11 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 ## 录屏存文件
 
-开发者可以调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API接口，完成录屏，采集系统、麦克风等的音视频源数据。录屏模块和窗口（Window）、图形（Graphic）等模块协同完成整个视频采集的流程。使用AVScreenCapture录屏涉及到AVScreenCapture实例的创建、音视频采集参数的配置、采集的开始与停止、资源的释放等。如果配置了采集麦克风音频数据，需申请对应麦克风权限ohos.permission.MICROPHONE和长时任务。配置方式请参考[向用户申请权限](../../security/AccessToken/request-user-authorization.md)、[申请长时任务](../../task-management/continuous-task.md)。
-
 录屏存文件方案需将数据类型配置为OH_CAPTURE_FILE，由系统内部完成编码封装并写入文件，适用于文件形式分享屏幕内容的场景。
 
 ### 实现原理
 
-当点击录制按钮时，关键过程如下：
+当点击“录制”按钮时，关键过程如下：
 
 1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
 2. 配置录屏参数，包括音视频采集参数、录制文件参数（recorderInfo）和数据类型（dataType = OH_CAPTURE_FILE），并设置状态回调和错误回调。
@@ -225,7 +225,7 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 
 ### 实现原理
 
-当点击录制按钮时，关键过程如下：
+当点击“录制”按钮时，关键过程如下：
 
 1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
 2. 配置录屏参数，包括音视频采集参数、数据类型（dataType = OH_ORIGINAL_STREAM），设置数据回调（OnBufferAvailable）、状态回调（OnStateChange）、错误回调（OnError）和屏幕ID回调（OnDisplaySelected）。
@@ -233,7 +233,7 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 4. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()。Surface模式需先传入视频编码器输入Surface获取的OHNativeWindow，再调用OH_AVScreenCapture_StartScreenCaptureWithSurface()。
 5. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过OnBufferAvailable回调获取。
 
-当点击停止按钮时，调用OH_AVScreenCapture_StopScreenCapture()停止录屏，随后调用OH_AVScreenCapture_Release()释放资源。
+当点击“停止”按钮时，调用OH_AVScreenCapture_StopScreenCapture()停止录屏，随后调用OH_AVScreenCapture_Release()释放资源。
 
 ### 依赖导入
 
