@@ -15,7 +15,7 @@ status: active
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
 
-从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。
+从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式，分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。
 同时系统提供弹窗模式，可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户选择录屏内容，详细内容请参考[弹窗模式说明](#弹窗模式说明)。
 
 推荐优先使用屏幕捕获Picker让用户选择录屏模式，无需开发者手动指定。通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为true后，启动录屏时系统会弹出选择共享内容弹窗，用户可从列表中选择录制主屏幕、指定屏幕或指定窗口，详细配置见[弹窗模式说明](#弹窗模式说明)。
@@ -28,7 +28,7 @@ status: active
 
 从API版本20开始，支持在PC/2in1设备上设置弹出屏幕捕获Picker；从API版本23开始，支持PC/2in1设备、Phone/Tablet设备通过此接口控制是否统一弹出选择共享内容弹窗。
 
-### OH_AVScreenCapture_StrategyForPickerPopUp为true（推荐）
+### OH_AVScreenCapture_StrategyForPickerPopUp设为true（推荐）
 
 代表设备录屏启动后统一弹出屏幕捕获Picker，无需指定录屏模式。用户可从Picker列表中选择期望录制的窗口，系统将根据用户选择自动配置窗口级录屏。
 
@@ -42,7 +42,7 @@ OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
-### OH_AVScreenCapture_StrategyForPickerPopUp为false
+### OH_AVScreenCapture_StrategyForPickerPopUp设为false
 
 代表设备录屏启动后不弹出Picker，仅弹出隐私保护弹窗，无需指定录屏模式。此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式录制某个窗口，或通过指定屏幕ID（displayId）配合OH_CAPTURE_SPECIFIED_SCREEN模式录制某个屏幕，详见下方[录制指定窗口](#录制指定窗口)和[录制指定屏幕](#录制指定屏幕)。
 
@@ -64,7 +64,7 @@ OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 
 
 
-### OH_AVScreenCapture_StrategyForPickerPopUp为默认值
+### OH_AVScreenCapture_StrategyForPickerPopUp设为默认值
 
 对于PC/2in1设备、Phone/Tablet设备，录屏弹窗行为存在差异。
 
@@ -230,4 +230,5 @@ config.videoInfo.videoCapInfo.displayId = 0;
 > **说明：**
 >
 > - 无论[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为任何值，该模式下都不会弹出Picker。
+>
 > - 录制虚拟扩展屏幕时，扩展屏幕的显示模式受系统限制。针对有内置屏的设备，只能同时存在1个扩展屏幕；针对无内置屏的设备，最多可同时存在2个扩展屏幕。
