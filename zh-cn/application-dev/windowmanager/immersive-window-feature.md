@@ -88,13 +88,17 @@
   | -------- | -------- |
   | ![自由窗口的非沉浸式布局](figures/freeform-window-non-immersive-layout.png) | ![自由窗口的沉浸式布局](figures/freeform-window-immersive-layout.png)  |
 
-### 布局避让
+## 应用布局避让
 
-沉浸式布局状态下，窗口可布局区域与系统界面元素的显示区域可以重叠，此时为了避免状态栏、导航区域等系统界面元素交叉导致应用界面显示被遮挡，需要在组件布局时做额外的布局避让。
+沉浸式布局状态下，窗口可布局区域与系统界面元素的显示区域可以重叠，此时为了避免状态栏、导航区域等系统界面元素交叉导致应用界面显示被遮挡，需要应用内组件在布局时做额外的避让。
 
-窗口与系统界面元素显示的交叉区域称为**避让区域**，应用内通过布局避让，将关键显示组件避开避让区域显示，从而达到沉浸式效果。
+窗口与系统界面元素显示的交叉区域称为**避让区域**，应用内组件通过避让，将关键显示组件避开避让区域显示，从而达到沉浸式效果。
 
 系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示。
+
+避让区域提供两种表示方式：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)获取指定类型避让区域的原始形状（Rect），适用于需精确感知避让区形状和位置的场景；基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向（top/left/right/bottom）的聚合避让距离，适用于只关心方向距离的通用布局避让场景。
+
+### 布局避让方案
 
 系统提供两种避让方案，开发者可根据实际场景选择：
 
@@ -147,6 +151,28 @@ interface Rect {
 如下图，挖孔区域表示为 **[topRect, (x1, y1, w1, h1)]** ，底部导航区域表示为 **[bottomRect, (0, H-h2, W, h2)]** 。
 
 ![避让区域计算示例](figures/avoid-area-calculation-example.png)
+
+
+### 避让区域AvoidAreaInsets的计算方式
+
+避让区边衬[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示由于[避让区](#避让区域avoidarea的计算方式)的存在，窗口内容在上下左右四个方向上需要避让的距离，其数据结构如下所示：
+
+```txt
+interface AvoidAreaInsets {
+  top: number;
+  left: number;
+  right: number;
+  bottom: number;
+}
+```
+
+- 包含四个方向（top/left/right/bottom）的避让距离，单位为像素，取值限定为整数。
+
+- 避让区边衬的计算不包括[TYPE_KEYBOARD](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)类型的避让区。
+
+> **说明：**
+>
+> 与[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型分别返回Rect不同，AvoidAreaInsets将各类型避让区聚合为四个方向的距离值，不区分避让区来源，适用于只关心方向距离的通用布局避让场景。
 
 
 ## 窗口沉浸式布局适配方式
