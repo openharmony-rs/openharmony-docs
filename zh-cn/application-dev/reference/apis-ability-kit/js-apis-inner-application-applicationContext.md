@@ -1923,7 +1923,7 @@ export default class EntryAbility extends UIAbility {
 
 startSelfUIAbility(want: Want): Promise\<void>
 
-当前进程延迟退出期间，在当前进程启动一个自身UIAbility，启动成功后，当前进程不再退出。仅支持主线程调用。
+当前进程延迟退出期间，在当前进程启动一个自身UIAbility，启动成功后，当前进程不再退出。需先调用[ApplicationContext.enableDelayedProcessExit](#applicationcontextenabledelayedprocessexit)启用当前进程延迟退出功能。仅支持主线程调用。
 
 **起始版本**：26.0.0
 
@@ -1988,16 +1988,22 @@ struct Index {
               'pageName': 'IndexNew'  // 标记启动主页面
             }
           };
-          // 在延迟退出期间启动主界面
-          this.context.terminateSelf().then(() => {
-            // 设置延时2000 ms以确保主应用完全退出后再调用startSelfUIAbility接口。
-            setTimeout(() => {
-              this.context.getApplicationContext().startSelfUIAbility(newWant).then(() => {
-                hilog.info(0x0000, 'testTag', '启动主界面成功');
-              }).catch((error: BusinessError) => {
-                hilog.error(0x0000, 'testTag', `启动主界面失败, code: ${error.code}, error msg: ${error.message}`);
-              });
-            }, 2000);
+          const applicationContext = this.context.getApplicationContext();
+          applicationContext.enableDelayedProcessExit().then(() => {
+            this.context.terminateSelf().then(() => {
+              // 延时2000 ms，等待当前UIAbility退出后再启动主界面。
+              setTimeout(() => {
+                applicationContext.startSelfUIAbility(newWant).then(() => {
+                  hilog.info(0x0000, 'testTag', '启动主界面成功');
+                }).catch((error: BusinessError) => {
+                  hilog.error(0x0000, 'testTag', `启动主界面失败, code: ${error.code}, error msg: ${error.message}`);
+                });
+              }, 2000);
+            }).catch((error: BusinessError) => {
+              hilog.error(0x0000, 'testTag', `关闭当前界面失败, code: ${error.code}, error msg: ${error.message}`);
+            });
+          }).catch((error: BusinessError) => {
+            hilog.error(0x0000, 'testTag', `启用延迟退出失败, code: ${error.code}, error msg: ${error.message}`);
           });
         } catch (error) {
           hilog.error(0x0000, 'testTag', `启动主界面失败, code: ${error.code}, error msg: ${error.message}`);
