@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">启用挖孔避让后横竖屏的安全区域</title>
+  <desc id="desc">设备旋转后，原本位于顶部边缘的挖孔移到右侧边缘，安全区域随之调整。</desc>
+  <rect width="800" height="300" rx="16" fill="#f5f8fc"/>
+  <rect x="135" y="50" width="128" height="208" rx="14" fill="#c8ddf7" stroke="#344d65" stroke-width="2"/>
+  <rect x="380" y="85" width="291" height="137" rx="14" fill="#c8ddf7" stroke="#344d65" stroke-width="2"/>
+  <path d="M144 86H254V232H144Z M390 109H630V197H390Z" fill="#edf8f4"
+        stroke="#26736c" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="199" cy="68" r="9" fill="#24485e"/>
+  <circle cx="650" cy="153" r="9" fill="#24485e"/>
+  <path d="M179 246H219M501 211H549" stroke="#344d65" stroke-width="4" stroke-linecap="round"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#152b43">
+    <text x="199" y="33" font-size="20">竖屏</text>
+    <text x="526" y="64" font-size="20">横屏</text>
+    <text x="199" y="161" font-size="17">安全区域</text>
+    <text x="510" y="159" font-size="17">安全区域</text>
+    <text x="400" y="282" font-size="16">深色圆点表示摄像头挖孔，虚线表示调整后的安全区域边界</text>
+  </g>
+</svg>

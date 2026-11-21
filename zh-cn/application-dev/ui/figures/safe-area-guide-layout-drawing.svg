@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340"
+     role="img" aria-labelledby="title desc">
+  <title id="title">默认布局、绘制延伸和布局延伸</title>
+  <desc id="desc">三图并排。绘制延伸只补齐背景，布局延伸使父组件的布局边界和子内容的位置发生变化。</desc>
+  <rect width="820" height="340" rx="16" fill="#f5f8fc"/>
+  <g fill="#fff" stroke="#4e687c" stroke-width="2">
+    <rect x="40" y="62" width="214" height="217" rx="8"/>
+    <rect x="303" y="62" width="214" height="217" rx="8"/>
+    <rect x="566" y="62" width="214" height="217" rx="8"/>
+  </g>
+  <g fill="#cfe9e3">
+    <path d="M48 103H246V238H48Z"/>
+    <path d="M311 70H509V271H311Z"/>
+    <path d="M574 70H772V271H574Z"/>
+  </g>
+  <g stroke="#587892" stroke-width="1.5" stroke-dasharray="5 4">
+    <path d="M49 103H244M49 238H244M312 103H507M312 238H507M575 103H770M575 238H770"/>
+  </g>
+  <g fill="none" stroke="#26736c" stroke-width="2">
+    <rect x="50" y="106" width="194" height="129" rx="4"/>
+    <rect x="313" y="106" width="194" height="129" rx="4"/>
+    <rect x="576" y="72" width="192" height="197" rx="4"/>
+  </g>
+  <g fill="#254d68">
+    <rect x="86" y="128" width="122" height="32" rx="6"/>
+    <rect x="349" y="128" width="122" height="32" rx="6"/>
+    <rect x="612" y="93" width="122" height="32" rx="6"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <g fill="#152b43" font-size="20">
+      <text x="147" y="41">默认布局</text><text x="410" y="41">绘制延伸</text>
+      <text x="673" y="41">布局延伸</text>
+    </g>
+    <g fill="#fff" font-size="16">
+      <text x="147" y="149">子内容</text><text x="410" y="149">子内容</text>
+      <text x="673" y="115">子内容</text>
+    </g>
+    <text x="410" y="313" fill="#152b43" font-size="16">虚线表示原安全区域边界，绿色实线表示组件布局边界</text>
+  </g>
+</svg>

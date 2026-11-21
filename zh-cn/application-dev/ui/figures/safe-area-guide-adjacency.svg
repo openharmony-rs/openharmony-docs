@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" width="800" height="334"
+     role="img" aria-labelledby="title desc">
+  <title id="title">连续避让区与被普通内边距隔开的避让区</title>
+  <desc id="desc">左侧系统避让区和两层组件级避让区连续相接。右侧普通内边距隔开了外层避让区，延伸止于内层避让区。</desc>
+  <rect width="800" height="334" rx="16" fill="#f5f8fc"/>
+  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#152b43">
+    <text x="205" y="42" font-size="21">相邻区域可以累计</text>
+    <text x="595" y="42" font-size="21">普通内边距中断累计</text>
+    <rect x="51" y="65" width="308" height="218" rx="8" fill="#ffffff" stroke="#58738e"/>
+    <rect x="441" y="65" width="308" height="218" rx="8" fill="#ffffff" stroke="#58738e"/>
+    <path d="M52 74Q52 66 60 66H350Q358 66 358 74V107H52Z
+             M442 74Q442 66 450 66H740Q748 66 748 74V107H442Z" fill="#c8ddf7"/>
+    <path d="M52 107H358V146H52Z M442 107H748V146H442Z" fill="#9bd9d8"/>
+    <path d="M52 146H358V185H52Z M442 181H748V220H442Z" fill="#c3eddd"/>
+    <path d="M442 146H748V181H442Z" fill="#f3dabb"/>
+    <g font-size="17">
+      <text x="187" y="93">系统避让区</text><text x="577" y="93">系统避让区</text>
+      <text x="187" y="133">外层组件级避让区</text><text x="577" y="133">外层组件级避让区</text>
+      <text x="187" y="172">内层组件级避让区</text><text x="577" y="207">内层组件级避让区</text>
+      <text x="577" y="170">普通内边距</text>
+      <text x="187" y="240">内容所在区域</text><text x="577" y="256">内容所在区域</text>
+    </g>
+    <path d="M324 185V77m-6 6 6-6 6 6M714 220v-35m-6 6 6-6 6 6"
+          fill="none" stroke="#1c557c" stroke-width="3" stroke-linecap="round"/>
+    <text x="400" y="313" font-size="16">箭头表示从组件边缘向外可延伸的范围</text>
+  </g>
+</svg>

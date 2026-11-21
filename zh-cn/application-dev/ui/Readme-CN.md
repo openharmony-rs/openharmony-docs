@@ -137,6 +137,7 @@
       - [动态布局 (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
       - [容器断点 (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1-->
       - [选项卡 (Tabs)](arkts-navigation-tabs.md)<!--RP1End-->
+    - [安全区域延伸](arkts-layout-development-safearea-expand.md)
   - 列表与网格<!--arkts-list-and-grid-->
     - [列表与网格概述](arkts-list-grid-development-overview.md)
     - [创建列表 (List)](arkts-layout-development-create-list.md)
