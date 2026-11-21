@@ -79,12 +79,15 @@
 | setResult              | 支持，可通过set failed或cancel来阻止拖拽发起 | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd | 支持，不作为最终结果传递给onDragEnd  | 支持，作为最终结果传递给onDragEnd |
 | setDataLoadParams      | 支持 |—|—|—|—|
 | behavior               |—| 支持 | 支持 | 支持 | 支持 |
+| setDragWindowVisible   | 支持，拖拽发起时跳过发起动效，拖拽背板从第0帧开始不显示 | 支持 | 支持 | 不生效 |—|
 
 ## 拖拽背板图
 
 在拖拽移动过程中显示的背板图并非组件本身，而是表示用户拖动的数据，开发者可将其设定为任意可显示的图像。具体而言，onDragStart回调中返回的[CustomBuilder](../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8)或[DragItemInfo](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragiteminfo)的pixelMap字段可以用于设置拖拽移动过程中的背板图，而浮起图则默认采用组件本身的截图。[dragPreview](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md#dragpreview11)属性中设定的CustomBuilder或DragItemInfo的pixelMap字段可以用于配置浮起和拖拽过程的背板图。若开发者未配置背板图，系统将自动采用组件本身的截图作为拖拽和浮起时的背板图。
 
 拖拽背板图当前支持设置透明度、圆角、阴影和模糊，具体用法见[拖拽控制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-drag-drop.md)。
+
+拖拽过程中，还可以通过[DragEvent](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#dragevent7)的[setDragWindowVisible](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdragwindowvisible)接口控制拖拽背板的显示与隐藏，详见[拖拽背板显隐控制](#拖拽背板显隐控制)。
 
 ![pixelMap](figures/pixelMap.png)
 
@@ -790,6 +793,98 @@ export struct DropAnimationExample {
 ```
 
 ![executeDropAnimation](figures/executeDropAnimation.gif)
+
+### 拖拽背板显隐控制
+
+从API version 26.1.0开始，ArkUI提供了[setDragWindowVisible](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#setdragwindowvisible)接口，用于在拖拽过程中动态控制拖拽背板的显示与隐藏。典型应用场景：拖拽过程中需要突出显示目标区域而非背板本身、基于拖拽位置动态调整拖拽视觉效果等。
+
+该接口需要在[onDragStart](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)、[onDragEnter](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragenter)、[onDragMove](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragmove)回调中调用：
+
+1. 拖拽源组件在onDragStart回调中调用setDragWindowVisible(false)后，拖拽发起时跳过发起动效，拖拽背板从第0帧开始不显示。
+
+2. 拖拽点进入调用setDragWindowVisible(false)的组件范围后，拖拽背板立即隐藏；拖拽点离开该组件范围，或拖拽结束、取消时，拖拽背板自动恢复显示。
+
+3. 调用setDragWindowVisible(true)可立即恢复拖拽背板显示。
+
+以下示例实现在拖拽发起时隐藏拖拽背板，拖入目标组件时保持隐藏，离开目标组件范围后自动恢复显示：
+
+``` TypeScript
+import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
+
+@Entry
+@Component
+struct DragBackplaneVisibleSample {
+  @State statusText: string = '状态：等待拖拽';
+
+  private buildData(textValue: string): unifiedDataChannel.UnifiedData {
+    let plainText = new unifiedDataChannel.PlainText();
+    plainText.textContent = textValue;
+    plainText.abstract = textValue;
+    return new unifiedDataChannel.UnifiedData(plainText);
+  }
+
+  build() {
+    Column({ space: 12 }) {
+      Text(this.statusText)
+        .width('100%')
+        .fontSize(14)
+        .fontColor('#BF360C')
+
+      Column() {
+        Text('拖拽源')
+          .fontColor(Color.White)
+          .fontWeight(FontWeight.Medium)
+      }
+        .width(140)
+        .height(90)
+        .backgroundColor('#2E7D32')
+        .borderRadius(12)
+        .justifyContent(FlexAlign.Center)
+        .draggable(true)
+        .onDragStart((event: DragEvent) => {
+          // 拖拽发起时隐藏拖拽背板：跳过发起动效，拖拽背板从第0帧开始不显示
+          event.setDragWindowVisible(false);
+          event.setData(this.buildData('drag backplane visible test data'));
+          this.statusText = '状态：拖拽中，拖拽背板已隐藏';
+        })
+
+      Column() {
+        Text('拖拽目标')
+          .fontWeight(FontWeight.Medium)
+      }
+        .width('100%')
+        .height(120)
+        .backgroundColor('#FFE082')
+        .borderRadius(12)
+        .justifyContent(FlexAlign.Center)
+        .allowDrop([uniformTypeDescriptor.UniformDataType.TEXT])
+        .onDragEnter((event: DragEvent) => {
+          // 拖拽点进入目标组件范围，拖拽背板立即隐藏
+          event.setDragWindowVisible(false);
+          this.statusText = '状态：拖入目标区域，拖拽背板已隐藏';
+        })
+        .onDragLeave((event: DragEvent) => {
+          // 拖拽点离开目标组件范围，拖拽背板自动恢复显示
+          this.statusText = '状态：离开目标区域，拖拽背板已恢复显示';
+        })
+        .onDrop(() => {
+          // 拖拽结束，拖拽背板恢复默认可见
+          this.statusText = '状态：拖拽结束，拖拽背板恢复默认显示';
+        })
+    }
+    .width('100%')
+    .padding(16)
+  }
+}
+```
+
+**注意事项：**
+
+* 在[onDragLeave](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragleave)、[onDrop](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondrop)回调中调用该接口不生效。
+
+* 隐藏拖拽背板仅影响背板的视觉显示，不影响拖拽事件分发和数据传输。
+
+* 开发者未调用该接口设置是否可见时，系统默认显示拖拽背板。
 
 ### 处理大批量数据
 
