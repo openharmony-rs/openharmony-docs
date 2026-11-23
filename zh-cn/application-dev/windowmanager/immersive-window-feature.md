@@ -104,11 +104,11 @@
 
 - **精确避让方案**：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)获取指定类型避让区域的原始形状（Rect），适用于需要精确感知某类避让区形状和位置的场景，如异形屏挖孔需精准避让挖孔边界、不同避让区来源需分别处理的场景。
 
-- **方向聚合避让方案**：基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向（top/left/right/bottom）的聚合避让距离，适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
+- **避让区边衬方案**：基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向（top/left/right/bottom）的聚合避让距离，适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
 
 两种方案的选型建议如下：
 
-| 维度 | 精确避让方案（AvoidArea） | 方向聚合避让方案（AvoidAreaInsets） |
+| 维度 | 精确避让方案（AvoidArea） | 避让区边衬方案（AvoidAreaInsets） |
 | -------- | --------------------- | ---------------------- |
 | 获取接口 | [getWindowAvoidArea(type)](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9) | [getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets) |
 | 监听接口 | [on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9) | [onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange) |
@@ -249,7 +249,7 @@ interface AvoidAreaInsets {
    > 开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让高度+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。对控件顶部设置padding，实现对状态栏的避让；对底部设置padding，实现对底部导航区域的避让；对左右两侧设置padding，实现对挖孔区域的避让。
 
    - [精确避让方案](#精确避让方案)：适用于需要精确感知某类避让区形状和位置的场景。
-   - [方向聚合避让方案](#方向聚合避让方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
+   - [避让区边衬方案](#避让区边衬方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
    - [使用@Env响应式环境变量](#使用env响应式环境变量)：适用于希望由系统驱动避让区域动态更新的场景。
    - [旋转场景适配](#旋转场景适配)：旋转时窗口尺寸与避让区边衬回调不同步的进阶处理。
 
@@ -462,7 +462,7 @@ struct Index {
 }
 ```
 
-### 方向聚合避让方案
+### 避让区边衬方案
 
 适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
 
