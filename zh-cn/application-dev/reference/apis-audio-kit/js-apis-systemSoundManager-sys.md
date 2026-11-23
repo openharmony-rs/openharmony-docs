@@ -2450,14 +2450,14 @@ factoryReset(): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[Ringtone错误码](./errorcode-audio-ringtone-sys.md)和[Media错误码](../apis-media-kit/errorcode-media.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[系统声音错误码](#systemsounderror20)。
 
 | 错误码ID | 错误信息              |
 | -------- | --------------------- |
 | 201 |Permisson verification failed. The application does not have the permission required to call the API.|
-| 202 |Caller is not a system application.|
-| 20700002 |Parameter verification failed. Possible causes: 1. The type exceeds the valid range, please use the RingtoneType enum for input. 2. The ringtoneUri does not exist or is incorrectly formatted, please use the ringtoneUri returned by the [addCustomizedTone](#addcustomizedtone12).|
-| 5400103  |I/O error. The ringtone database access timed out or encountered an error. It is recommended to restart your phone.|
+| 202 |Permisson verification failed. A non-system application calls a system API.|
+| 20700003 |Unsupported operation.|
+| 27000008  |I/O error. |
 
 **示例：**
 
@@ -2465,21 +2465,12 @@ factoryReset(): Promise&lt;void&gt;
 import { BusinessError } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 
-// 请在组件内获取context，确保this.getUIContext().getHostContext()返回结果为UIAbilityContext。
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let type: systemSoundManager.RingtoneType = systemSoundManager.RingtoneType.RINGTONE_TYPE_SIM_CARD_0;
-let systemRingtonePlayer: systemSoundManager.RingtonePlayer | null = null;
-let ringtoneUri = 'file://data/test.json'; // 需更改为目标铃音文件URI。
-
 let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
-systemSoundManagerInstance.getMockHapticRingtonePlayer(context, type, ringtoneUri).then((value: systemSoundManager.RingtonePlayer | null) => {
-  if (value != null) {
-    console.info('Succeeded in doing getMockHapticRingtonePlayer.');
-    systemRingtonePlayer = value;
-  }
-}).catch((err: BusinessError) => {
-  console.error(`Failed to getMockHapticRingtonePlayer. Code: ${err.code}, message: ${err.message}`);
-});
+try {
+  systemSoundManagerInstance.factoryReset();
+} catch (err: BusinessError) {
+  console.error(`Failed to factoryReset. Code: ${err.code}, message: ${err.message}`);
+};
 ```
 
 ### getCurrentRingtoneAttribute<sup>20+</sup>
