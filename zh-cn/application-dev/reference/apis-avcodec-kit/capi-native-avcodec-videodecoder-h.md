@@ -92,6 +92,9 @@
 | [OH_AVBuffer *OH_VideoDecoder_GetInputBuffer(struct OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_getinputbuffer) | 获取可用输入缓冲区的实例。<br> 需要注意的是，此接口仅适用于同步模式。 |
 | [OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs)](#oh_videodecoder_queryoutputbuffer) | 查询下一个可用输出缓冲区的索引。<br> 通过[OH_VideoDecoder_GetOutputBuffer](#oh_videodecoder_getoutputbuffer)接口获取的缓冲区实例可以通过执行以下操作来显示或释放解码帧：<br> 1. 通过[OH_VideoDecoder_FreeOutputBuffer](#oh_videodecoder_freeoutputbuffer)接口将处理后的输出缓冲区返回到解码器。<br> 2. 通过[OH_VideoDecoder_RenderOutputBuffer](#oh_videodecoder_renderoutputbuffer)在输出surface上渲染。<br> 3. 通过[OH_VideoDecoder_RenderOutputBufferAtTime](#oh_videodecoder_renderoutputbufferattime)在指定时间内完成输出surface上渲染。<br> 需要注意的是，上述操作仅在同步模式下支持。 |
 | [OH_AVBuffer *OH_VideoDecoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_getoutputbuffer) | 获取可用输出缓冲区的实例。需要注意的是，此接口仅适用于同步模式。 |
+| [OH_AVCodecOnReclaim](#oh_avcodeconreclaim) | OH_AVCodec实例由于资源压力被系统回收，例如：硬件解码资源或内存占用率高。影响系统体验。该函数指针将被调用。调用该回调后，{@link OH_VideoDecoder_Destroy}可以正常调用。对编解码器的任何其他接口调用都返回{@link AV_ERR_RECLAIM}。用户收到回调后，需要及时释放业务对象。如果还需要解码，请重新创建解码器实例。 |
+| [OH_VideoDecoder_RegisterReclaimCallback](#oh_videodecoder_registerreclaimcallback) | 视频解码器注册回收回调函数，使应用能够在解码实例被系统回收时收到通知。该接口必须在{@link OH_VideoDecoder_Prepare}之前调用。注册成功后不允许重复注册，
+但在{@link OH_VideoDecoder_Reset}成功后允许重新注册。只有已注册回收回调的实例才会进入回收候选名单，并在实例被回收后回调通知。 |
 
 ## 函数说明
 
@@ -851,4 +854,55 @@ OH_AVBuffer *OH_VideoDecoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t 
 | -- | -- |
 | [OH_AVBuffer](capi-core-oh-avbuffer.md) * | 如果执行成功，则返回一个指向OH_AVBuffer实例的指针，否则返回NULL。 |
 
+### OH_AVCodecOnReclaim()
+
+```c
+typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData)
+```
+
+**描述**
+
+OH_AVCodec实例由于资源压力被系统回收，例如：硬件解码资源或内存占用率高。影响系统体验。该函数指针将被调用。调用该回调后，{@link OH_VideoDecoder_Destroy}可以正常调用。对编解码器的任何其他接口调用都返回{@link AV_ERR_RECLAIM}。用户收到回调后，需要及时释放业务对象。如果还需要解码，请重新创建解码器实例。
+
+**系统能力：** SystemCapability.Multimedia.Media.VideoDecoder
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [struct OH_AVCodec](capi-codecbase-oh-avcodec.md) *codec | [in] OH_AV编解码器实例。该值不能为NULL，在函数执行期间保证codec有效。 |
+| void *userData | [in] 用户用于执行回调的数据，该值可以为NULL。 |
+
+### OH_VideoDecoder_RegisterReclaimCallback()
+
+```c
+OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData);
+```
+
+**描述**
+
+视频解码器注册回收回调函数，使应用能够在解码实例被系统回收时收到通知。该接口必须在{@link OH_VideoDecoder_Prepare}之前调用。注册成功后不允许重复注册，
+但在{@link OH_VideoDecoder_Reset}成功后允许重新注册。只有已注册回收回调的实例才会进入回收候选名单，并在实例被回收后回调通知。
+
+**系统能力：** SystemCapability.Multimedia.Media.VideoDecoder
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| OH_AVCodec *codec | [in] 指向OH_AVCodec实例的指针。不允许为NULL。codec在执行期间必须有效。 |
+| OH_AVCodecOnReclaim onReclaim | [in] 回调函数。详情请参见{@link OH_AVCodecReclaimCallback}。该值不能为NULL。 |
+| void *userData | [in] 用户执行回调时使用的数据，该值可以为NULL。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | 接口执行成功返回{@link AV_ERR_OK}，否则返回错误码。详情请参见{@link OH_AVErrCode}。<br>不同返回值及其可能的原因如下：<br>{@link AV_ERR_RECLAIM}：实例已被系统回收。
+<br>{@link AV_ERR_INVALID_STATE}，在无效状态下调用了该接口。
+<br>{@link AV_ERR_INVALID_VAL}，错误原因：1. 输入的codec指针不是解码器实例或为空。2. 回调值为NULL。<br>{@link AV_ERR_OPERATE_NOT_PERMIT}：重复注册。 |
 
