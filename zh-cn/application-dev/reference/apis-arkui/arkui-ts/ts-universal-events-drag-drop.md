@@ -785,9 +785,9 @@ setDragWindowVisible(visible: boolean): void
 
 设置拖拽背板是否可见。
 
-在[onDragStart](#ondragstart)、[onDragEnter](#ondragenter)、[onDragMove](#ondragmove)回调中调用。调用本接口设置为false后，拖拽背板立即隐藏，不影响事件分发和数据传输；离开目标组件区域或者拖拽结束时，拖拽背板自动恢复显示。当开发者未调用该接口设置是否可见时，系统默认会显示拖拽背板。
+本接口需在[onDragStart()](#ondragstart)、[onDragEnter()](#ondragenter)、[onDragMove()](#ondragmove)回调中调用。在[onDragEnter()](#ondragenter)、[onDragMove()](#ondragmove)回调中设置为false后，拖拽背板立即隐藏，不影响事件分发和数据传输；拖拽点离开调用本接口的组件范围，或拖拽结束、取消时，拖拽背板自动恢复显示。在[onDragStart()](#ondragstart)回调中设置为false后，拖拽发起时跳过过渡动效（如缩放动效，多选聚拢动效），拖拽背板从第0帧开始不显示，拖拽点位于该组件范围期间保持隐藏。开发者未调用该接口设置是否可见时，系统默认会显示拖拽背板。
 
-在onDragStart回调中调用本接口并设置为false时，拖拽发起时跳过发起动效，拖拽背板从第0帧开始不显示；在[onDragLeave](#ondragleave)、[onDrop](#ondrop)回调中调用本接口不生效。
+关于拖拽背板显隐控制的详细使用方法，请参考开发指南[拖拽背板显隐控制](../../../ui/arkts-common-events-drag-event.md#拖拽背板显隐控制)。
 
 **起始版本：** 26.1.0
 
@@ -2001,79 +2001,3 @@ struct DragEventAutoHideSample {
 }
 ```
 ![autohide_drag.gif](figures/autohide_drag.gif)
-
-### 示例9（控制拖拽背板显隐）
-
-该示例通过DragEvent的[setDragWindowVisible](#setdragwindowvisible)方法控制拖拽背板的显示与隐藏：在onDragStart回调中隐藏拖拽背板，使拖拽发起时跳过发起动效、拖拽背板从第0帧开始不显示；在onDragEnter回调中隐藏拖拽背板，拖拽点离开目标组件范围后自动恢复显示。
-
-从API版本26.1.0开始，DragEvent新增setDragWindowVisible方法。
-
-```ts
-import { unifiedDataChannel, uniformTypeDescriptor } from '@kit.ArkData';
-
-@Entry
-@Component
-struct DragBackplaneVisibleSample {
-  @State statusText: string = '状态：等待拖拽';
-
-  private buildData(textValue: string): unifiedDataChannel.UnifiedData {
-    let plainText = new unifiedDataChannel.PlainText();
-    plainText.textContent = textValue;
-    plainText.abstract = textValue;
-    return new unifiedDataChannel.UnifiedData(plainText);
-  }
-
-  build() {
-    Column({ space: 12 }) {
-      Text(this.statusText)
-        .width('100%')
-        .fontSize(14)
-        .fontColor('#BF360C')
-
-      Column() {
-        Text('拖拽源')
-          .fontColor(Color.White)
-          .fontWeight(FontWeight.Medium)
-      }
-        .width(140)
-        .height(90)
-        .backgroundColor('#2E7D32')
-        .borderRadius(12)
-        .justifyContent(FlexAlign.Center)
-        .draggable(true)
-        .onDragStart((event: DragEvent) => {
-          // 拖拽发起时隐藏拖拽背板：跳过发起动效，拖拽背板从第0帧开始不显示
-          event.setDragWindowVisible(false);
-          event.setData(this.buildData('drag backplane visible test data'));
-          this.statusText = '状态：拖拽中，拖拽背板已隐藏';
-        })
-
-      Column() {
-        Text('拖拽目标')
-          .fontWeight(FontWeight.Medium)
-      }
-        .width('100%')
-        .height(120)
-        .backgroundColor('#FFE082')
-        .borderRadius(12)
-        .justifyContent(FlexAlign.Center)
-        .allowDrop([uniformTypeDescriptor.UniformDataType.TEXT])
-        .onDragEnter((event: DragEvent) => {
-          // 拖拽点进入目标组件范围，拖拽背板立即隐藏
-          event.setDragWindowVisible(false);
-          this.statusText = '状态：拖入目标区域，拖拽背板已隐藏';
-        })
-        .onDragLeave((event: DragEvent) => {
-          // 拖拽点离开目标组件范围，拖拽背板自动恢复显示
-          this.statusText = '状态：离开目标区域，拖拽背板已恢复显示';
-        })
-        .onDrop(() => {
-          // 拖拽结束，拖拽背板恢复默认可见
-          this.statusText = '状态：拖拽结束，拖拽背板恢复默认显示';
-        })
-    }
-    .width('100%')
-    .padding(16)
-  }
-}
-```
