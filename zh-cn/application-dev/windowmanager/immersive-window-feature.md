@@ -181,9 +181,9 @@ interface AvoidAreaInsets {
 
 - [隐藏系统界面元素](#隐藏系统界面元素实现沉浸式效果)，使应用内容布满整个窗口显示区域。
 
-- [适配沉浸式布局](#适配沉浸式布局实现沉浸式效果)，将应用内容拓展到整个窗口显示区域，通过[布局避让](#布局避让)避免重要组件与系统界面元素重叠。
+- [适配沉浸式布局](#适配沉浸式布局实现沉浸式效果)，将应用内容拓展到整个窗口显示区域，通过[布局避让](#应用布局避让)避免重要组件与系统界面元素重叠。
 
-### 隐藏系统界面元素实现沉浸式效果
+## 隐藏系统界面元素实现沉浸式效果
 
 可通过隐藏系统界面元素实现沉浸式效果，适用于游戏、电影等应用场景。例如，在相机大图页面隐藏状态栏以获得沉浸式的图片查看效果。
 
@@ -229,519 +229,518 @@ interface AvoidAreaInsets {
   }
   ```
 
-### 适配沉浸式布局实现沉浸式效果
+## 适配沉浸式布局实现沉浸式效果
 
 
 > **说明：**
 > 
 > 全局悬浮窗、模态窗口和系统窗口本身不具备获取避让区域的能力，如果需要在这些窗口中适配布局避让，需要使用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)接口使能避让区域能力后再进行布局避让。
 
+适配沉浸式布局的通用步骤如下：
+
 1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
 
-2. 获取并监听窗口避让区域，在避让区域更新时同时更新应用内布局。
-
-   根据场景需求选择以下方案：
-
-   - **精确避让方案**：适用于需要精确感知某类避让区形状和位置的场景，如异形屏挖孔需精准避让挖孔边界。
-
-     可以通过使用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)接口获取当前窗口避让区域。使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)接口监听避让区域的动态变化。
-
-     常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
-
-     <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets) -->
-     
-     ``` TypeScript
-     import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
-     import { hilog } from '@kit.PerformanceAnalysisKit';
-     import { window } from '@kit.ArkUI';
-     
-     const DOMAIN = 0x0000;
-     
-     export default class EntryAbility extends UIAbility {
-       // ...
-     
-       private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
-         try {
-           this.mainWindow = windowStage.getMainWindowSync();
-           AppStorage.setOrCreate('mainWindow', this.mainWindow);
-           await this.mainWindow.setWindowLayoutFullScreen(true);
-           this.initSafeArea(this.mainWindow);
-           this.mainWindow.on('avoidAreaChange', (option) => {
-             switch (option.type) {
-               // 监听状态栏避让区域
-               case window.AvoidAreaType.TYPE_SYSTEM: {
-                 const topHeight = Math.max(option.area.topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
-                 AppStorage.setOrCreate('topAvoidHeight', topHeight);
-                 break;
-               }
-               // 监听挖孔区避让区域
-               case window.AvoidAreaType.TYPE_CUTOUT: {
-                 this.handleCutoutAvoidArea(option.area);
-                 break;
-               }
-               // 监听底部导航区避让区域
-               case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR: {
-                 const bottomHeight = Math.max(option.area.bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
-                 AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-                 break;
-               }
-               default: {
-                 break;
-               }
-             }
-           });
-         } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
-         }
-       }
-     
-       private initSafeArea(win: window.Window): void {
-         try {
-           // 获取状态栏避让区域
-           const systemAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-           // 获取底部导航区避让区域
-           const navigationAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-           // 获取挖孔区避让区域
-           const cutoutAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
-     
-           AppStorage.setOrCreate('topAvoidHeight', systemAvoidArea.topRect.height);
-           AppStorage.setOrCreate('bottomAvoidHeight', navigationAvoidArea.bottomRect.height);
-           AppStorage.setOrCreate('leftAvoidWidth', 0);
-           AppStorage.setOrCreate('rightAvoidWidth', 0);
-           this.handleCutoutAvoidArea(cutoutAvoidArea);
-         } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
-         }
-       }
-     
-       private handleCutoutAvoidArea(cutoutAvoidArea: window.AvoidArea): void {
-         if (cutoutAvoidArea.topRect.height > 0) {
-           const topHeight = Math.max(AppStorage.get<number>('topAvoidHeight') ?? 0, cutoutAvoidArea.topRect.height);
-           AppStorage.setOrCreate('topAvoidHeight', topHeight);
-         }
-         if (cutoutAvoidArea.bottomRect.height > 0) {
-           const bottomHeight = Math.max(AppStorage.get<number>('bottomAvoidHeight') ?? 0, cutoutAvoidArea.bottomRect.height);
-           AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-         }
-         if (cutoutAvoidArea.leftRect.width > 0) {
-           AppStorage.setOrCreate('leftAvoidWidth', cutoutAvoidArea.leftRect.width);
-         }
-         if (cutoutAvoidArea.rightRect.width > 0) {
-           AppStorage.setOrCreate('rightAvoidWidth', cutoutAvoidArea.rightRect.width);
-         }
-        }
-      }
-      ```
-
-   - **方向聚合避让方案**：适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
-
-     可以通过使用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)接口获取当前窗口的避让区边衬。使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)接口监听避让区边衬的动态变化。
-
-     常见的触发避让区边衬回调的场景与精确避让方案一致。
-
-     <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets) -->
-     
-     ``` TypeScript
-     import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
-     import { hilog } from '@kit.PerformanceAnalysisKit';
-     import { window } from '@kit.ArkUI';
-
-     const DOMAIN = 0x0000;
-
-     export default class EntryAbility extends UIAbility {
-       // ...
-
-       private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
-         try {
-           this.mainWindow = windowStage.getMainWindowSync();
-           AppStorage.setOrCreate('mainWindow', this.mainWindow);
-           await this.mainWindow.setWindowLayoutFullScreen(true);
-           this.initAvoidAreaInsets(this.mainWindow);
-           const insetsCallback = () => {
-             const insets = this.mainWindow.getAvoidAreaInsets();
-             AppStorage.setOrCreate('topAvoidHeight', insets.top);
-             AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
-             AppStorage.setOrCreate('leftAvoidWidth', insets.left);
-             AppStorage.setOrCreate('rightAvoidWidth', insets.right);
-           }
-           this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
-         } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
-         }
-       }
-
-       private initAvoidAreaInsets(win: window.Window): void {
-         try {
-           const insets = win.getAvoidAreaInsets();
-           AppStorage.setOrCreate('topAvoidHeight', insets.top);
-           AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
-           AppStorage.setOrCreate('leftAvoidWidth', insets.left);
-           AppStorage.setOrCreate('rightAvoidWidth', insets.right);
-         } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to init avoid area insets. Cause: %{public}s', JSON.stringify(err));
-         }
-       }
-     }
-     ```
-
-   - 还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)来实现避让区域的获取和监听。
-
-     可通过响应式环境变量装饰器@Env(@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX))获取并监听当前窗口的避让区域信息。
-
-     当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
-
-     <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
-     
-     ``` TypeScript
-     import { window } from '@kit.ArkUI';
-     import { hilog } from '@kit.PerformanceAnalysisKit';
-     
-     const DOMAIN = 0x0000;
-     
-     @Entry
-     @Component
-     struct Index {
-       @Env(SystemProperties.WINDOW_AVOID_AREA) avoidAreasVp: window.UIEnvWindowAvoidAreaInfoVP;
-       @StorageProp('topAvoidHeight')
-       topAvoidHeight: number = 0;
-       @StorageProp('bottomAvoidHeight')
-       bottomAvoidHeight: number = 0;
-       @StorageProp('leftAvoidWidth')
-       leftAvoidWidth: number = 0;
-       @StorageProp('rightAvoidWidth')
-       rightAvoidWidth: number = 0;
-       @StorageLink('mainWindow')
-       mainWindow: window.Window | undefined = undefined;
-       // ...
-     }
-     ```
-
-3. 布局中的系统界面元素需要避让状态栏和导航区域，否则可能产生UI元素重叠等情况。
+2. 获取并监听窗口避让区域，并在布局中对避让区域进行避让。根据场景需求从以下方案中选择其一：
 
    > **说明：**
    >
    > 避让区域存在大小为0的情况，当获取到的避让区域为0时，开发者需注意针对性适配此时的页面区域和布局，避免贴边、内容裁剪等问题，以确保应用界面正常显示且具有良好的美观性。
+   >
+   > 开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让高度+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。对控件顶部设置padding，实现对状态栏的避让；对底部设置padding，实现对底部导航区域的避让；对左右两侧设置padding，实现对挖孔区域的避让。
 
-   开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让高度+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。对控件顶部设置padding，实现对状态栏的避让；对底部设置padding，实现对底部导航区域的避让；对左右两侧设置padding，实现对挖孔区域的避让。
+   - [精确避让方案](#精确避让方案)：适用于需要精确感知某类避让区形状和位置的场景。
+   - [方向聚合避让方案](#方向聚合避让方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
+   - [使用@Env响应式环境变量](#使用env响应式环境变量)：适用于希望由系统驱动避让区域动态更新的场景。
+   - [旋转场景适配](#旋转场景适配)：旋转时窗口尺寸与避让区边衬回调不同步的进阶处理。
 
-   - 避让使用getWindowAvoidArea接口获取到的避让区域的示例代码如下：
+### 精确避让方案
 
-      <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets) -->
-      
-      ``` TypeScript
-      import { window } from '@kit.ArkUI';
-      import { hilog } from '@kit.PerformanceAnalysisKit';
-      
-      const DOMAIN = 0x0000;
-      
-      @Entry
-      @Component
-      struct Index {
-        // ...
-        build() {
-          Column() {
-            // 避让顶部和挖孔区域
-            Row() {
-              Text('Top Container')
-                .fontSize(40)
-                .textAlign(TextAlign.Center)
-                .width('100%')
-            }
-            .backgroundColor('#2786d9')
-            .padding({
-              top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
-              bottom: 10,
-              // 避让挖孔区域
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
-      
-            Scroll() {
-              Column({ space: 12 }) {
-                Row() {
-                  Text(this.text)
-                    .fontSize(20)
-                }
-      
-                Divider()
-      
-                Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-                Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-                Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-                Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-                Text(`preferredOrientation: ${this.orientationText}`)
-                Text(this.statusText)
-                  .fontColor('#666666')
-      
-                Row({ space: 8 }) {
-                  Button('Auto Rotation')
-                    .layoutWeight(1)
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-                    })
-      
-                  Button('Portrait')
-                    .layoutWeight(1)
-                    .backgroundColor('#0A7A5A')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-                    })
-      
-                  Button('Landscape')
-                    .layoutWeight(1)
-                    .backgroundColor('#AD5C00')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-                    })
-                }
-                .width('100%')
-      
-                Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-                  .fontColor('#666666')
-              }
-              .width('100%')
-            }
-            .backgroundColor(Color.White)
-            .padding(20)
-            .borderRadius(15)
-            .width('80%')
-            .margin({
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
-            .layoutWeight(1)
-            // 避让底部和挖孔区域
-            Row() {
-              Text('Bottom Container')
-                .fontSize(40)
-                .textAlign(TextAlign.Center)
-                .width('100%')
-            }
-            .backgroundColor('#96dffa')
-            .padding({
-              top: 10,
-              bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
-              // 避让挖孔区域
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
+适用于需要精确感知某类避让区形状和位置的场景，如异形屏挖孔需精准避让挖孔边界。
+
+可以通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)接口获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)接口监听避让区域的动态变化。
+
+常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
+
+<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets) -->
+
+``` TypeScript
+import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { window } from '@kit.ArkUI';
+
+const DOMAIN = 0x0000;
+
+export default class EntryAbility extends UIAbility {
+  // ...
+
+  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
+    try {
+      this.mainWindow = windowStage.getMainWindowSync();
+      AppStorage.setOrCreate('mainWindow', this.mainWindow);
+      await this.mainWindow.setWindowLayoutFullScreen(true);
+      this.initSafeArea(this.mainWindow);
+      this.mainWindow.on('avoidAreaChange', (option) => {
+        switch (option.type) {
+          // 监听状态栏避让区域
+          case window.AvoidAreaType.TYPE_SYSTEM: {
+            const topHeight = Math.max(option.area.topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
+            AppStorage.setOrCreate('topAvoidHeight', topHeight);
+            break;
+          }
+          // 监听挖孔区避让区域
+          case window.AvoidAreaType.TYPE_CUTOUT: {
+            this.handleCutoutAvoidArea(option.area);
+            break;
+          }
+          // 监听底部导航区避让区域
+          case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR: {
+            const bottomHeight = Math.max(option.area.bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
+            AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
+            break;
+          }
+          default: {
+            break;
+          }
+        }
+      });
+    } catch (err) {
+      hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+    }
+  }
+
+  private initSafeArea(win: window.Window): void {
+    try {
+      // 获取状态栏避让区域
+      const systemAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
+      // 获取底部导航区避让区域
+      const navigationAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
+      // 获取挖孔区避让区域
+      const cutoutAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
+
+      AppStorage.setOrCreate('topAvoidHeight', systemAvoidArea.topRect.height);
+      AppStorage.setOrCreate('bottomAvoidHeight', navigationAvoidArea.bottomRect.height);
+      AppStorage.setOrCreate('leftAvoidWidth', 0);
+      AppStorage.setOrCreate('rightAvoidWidth', 0);
+      this.handleCutoutAvoidArea(cutoutAvoidArea);
+    } catch (err) {
+      hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
+    }
+  }
+
+  private handleCutoutAvoidArea(cutoutAvoidArea: window.AvoidArea): void {
+    if (cutoutAvoidArea.topRect.height > 0) {
+      const topHeight = Math.max(AppStorage.get<number>('topAvoidHeight') ?? 0, cutoutAvoidArea.topRect.height);
+      AppStorage.setOrCreate('topAvoidHeight', topHeight);
+    }
+    if (cutoutAvoidArea.bottomRect.height > 0) {
+      const bottomHeight = Math.max(AppStorage.get<number>('bottomAvoidHeight') ?? 0, cutoutAvoidArea.bottomRect.height);
+      AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
+    }
+    if (cutoutAvoidArea.leftRect.width > 0) {
+      AppStorage.setOrCreate('leftAvoidWidth', cutoutAvoidArea.leftRect.width);
+    }
+    if (cutoutAvoidArea.rightRect.width > 0) {
+      AppStorage.setOrCreate('rightAvoidWidth', cutoutAvoidArea.rightRect.width);
+    }
+  }
+}
+```
+
+获取避让区域后，在布局中通过padding避让状态栏、导航区域和挖孔区域，示例代码如下：
+
+<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+import { window } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
+
+@Entry
+@Component
+struct Index {
+  // ...
+  build() {
+    Column() {
+      // 避让顶部和挖孔区域
+      Row() {
+        Text('Top Container')
+          .fontSize(40)
+          .textAlign(TextAlign.Center)
+          .width('100%')
+      }
+      .backgroundColor('#2786d9')
+      .padding({
+        top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
+        bottom: 10,
+        // 避让挖孔区域
+        left: this.getUIContext().px2vp(this.leftAvoidWidth),
+        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      })
+
+      Scroll() {
+        Column({ space: 12 }) {
+          Row() {
+            Text(this.text)
+              .fontSize(20)
+          }
+
+          Divider()
+
+          Text(`topAvoidHeight: ${this.topAvoidHeight}`)
+          Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
+          Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
+          Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
+          Text(`preferredOrientation: ${this.orientationText}`)
+          Text(this.statusText)
+            .fontColor('#666666')
+
+          Row({ space: 8 }) {
+            Button('Auto Rotation')
+              .layoutWeight(1)
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
+              })
+
+            Button('Portrait')
+              .layoutWeight(1)
+              .backgroundColor('#0A7A5A')
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
+              })
+
+            Button('Landscape')
+              .layoutWeight(1)
+              .backgroundColor('#AD5C00')
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
+              })
           }
           .width('100%')
-          .height('100%')
-          .padding({
-            left: this.getUIContext().px2vp(this.leftAvoidWidth),
-            right: this.getUIContext().px2vp(this.rightAvoidWidth)
-          })
-          .alignItems(HorizontalAlign.Center)
-          .backgroundColor('#d5d5d5')
-          .justifyContent(FlexAlign.SpaceBetween)
+
+          Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
+            .fontColor('#666666')
         }
+        .width('100%')
       }
-      ```
+      .backgroundColor(Color.White)
+      .padding(20)
+      .borderRadius(15)
+      .width('80%')
+      .margin({
+        left: this.getUIContext().px2vp(this.leftAvoidWidth),
+        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      })
+      .layoutWeight(1)
 
-    - 避让使用@Env(SystemProperties.WINDOW_AVOID_AREA)获取到的避让区域的示例代码如下：
-
-      <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
-      
-      ``` TypeScript
-       // ...
-        build() {
-          Column() {
-            Row() {
-              Text('Top Container')
-                .fontSize(40)
-                .textAlign(TextAlign.Center)
-                .width('100%')
-            }
-            .backgroundColor('#2786d9')
-            .padding({
-              top: this.avoidAreasVp.statusBar.topRect.height + 10,
-              bottom: 10,
-              left: this.avoidAreasVp.cutout.leftRect.width,
-              right: this.avoidAreasVp.cutout.rightRect.width
-            })
-      
-            Scroll() {
-              Column({ space: 12 }) {
-                Row() {
-                  Text(this.text)
-                    .fontSize(20)
-                }
-      
-                Divider()
-      
-                Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-                Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-                Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-                Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-                Text(`preferredOrientation: ${this.orientationText}`)
-                Text(this.statusText)
-                  .fontColor('#666666')
-      
-                Row({ space: 8 }) {
-                  Button('Auto Rotation')
-                    .layoutWeight(1)
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-                    })
-      
-                  Button('Portrait')
-                    .layoutWeight(1)
-                    .backgroundColor('#0A7A5A')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-                    })
-      
-                  Button('Landscape')
-                    .layoutWeight(1)
-                    .backgroundColor('#AD5C00')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-                    })
-                }
-                .width('100%')
-      
-                Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-                  .fontColor('#666666')
-              }
-              .width('100%')
-            }
-            .backgroundColor(Color.White)
-            .padding(20)
-            .borderRadius(15)
-            .width('80%')
-            .margin({
-              left: this.avoidAreasVp.cutout.leftRect.width,
-              right: this.avoidAreasVp.cutout.rightRect.width
-            })
-            .layoutWeight(1)
-      
-            Row() {
-              Text('Bottom Container')
-                .fontSize(40)
-                .textAlign(TextAlign.Center)
-                .width('100%')
-            }
-            .backgroundColor('#96dffa')
-            .padding({
-              top: 10,
-              bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + 10,
-              left: this.avoidAreasVp.cutout.leftRect.width,
-              right: this.avoidAreasVp.cutout.rightRect.width
-            })
-          }
+      // 避让底部和挖孔区域
+      Row() {
+        Text('Bottom Container')
+          .fontSize(40)
+          .textAlign(TextAlign.Center)
           .width('100%')
-          .height('100%')
-          .padding({
-            left: this.avoidAreasVp.cutout.leftRect.width,
-            right: this.avoidAreasVp.cutout.rightRect.width
-          })
-          .alignItems(HorizontalAlign.Center)
-          .backgroundColor('#d5d5d5')
-          .justifyContent(FlexAlign.SpaceBetween)
-        }
       }
-      ```
+      .backgroundColor('#96dffa')
+      .padding({
+        top: 10,
+        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
+        // 避让挖孔区域
+        left: this.getUIContext().px2vp(this.leftAvoidWidth),
+        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      })
+    }
+    .width('100%')
+    .height('100%')
+    .padding({
+      left: this.getUIContext().px2vp(this.leftAvoidWidth),
+      right: this.getUIContext().px2vp(this.rightAvoidWidth)
+    })
+    .alignItems(HorizontalAlign.Center)
+    .backgroundColor('#d5d5d5')
+    .justifyContent(FlexAlign.SpaceBetween)
+  }
+}
+```
 
-    - 避让使用getAvoidAreaInsets接口获取到的避让区边衬的示例代码如下：
+### 方向聚合避让方案
 
-      与精确避让方案不同，避让区边衬返回的top/left/right/bottom已经是聚合后的方向距离，无需分别处理各类型避让区域。
+适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
 
-      <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets) -->
-      
-      ``` TypeScript
-      import { window } from '@kit.ArkUI';
+可以通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)接口获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)接口监听避让区边衬的动态变化。
 
-      @Entry
-      @Component
-      struct Index {
-        @StorageProp('topAvoidHeight')
-        topAvoidHeight: number = 0;
-        @StorageProp('bottomAvoidHeight')
-        bottomAvoidHeight: number = 0;
-        @StorageProp('leftAvoidWidth')
-        leftAvoidWidth: number = 0;
-        @StorageProp('rightAvoidWidth')
-        rightAvoidWidth: number = 0;
+常见的触发避让区边衬回调的场景与精确避让方案一致。
 
-        build() {
-          Column() {
-            // 避让顶部
-            Row() {
-              Text('Top Container')
-                .fontSize(40)
-                .textAlign(TextAlign.Center)
-                .width('100%')
-            }
-            .backgroundColor('#2786d9')
-            .padding({
-              top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
-              bottom: 10,
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
+<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
-            Scroll() {
-              Column({ space: 12 }) {
-                Row() {
-                  Text(this.text)
-                    .fontSize(20)
-                }
+``` TypeScript
+import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { window } from '@kit.ArkUI';
 
-                Divider()
+const DOMAIN = 0x0000;
 
-                Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-                Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-                Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-                Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-              }
-              .width('100%')
-            }
-            .backgroundColor(Color.White)
-            .padding(20)
-            .borderRadius(15)
-            .width('80%')
-            .margin({
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
-            .layoutWeight(1)
+export default class EntryAbility extends UIAbility {
+  // ...
 
-            // 避让底部
-            Row() {
-              Text('Bottom Container')
-                .fontSize(40)
-                .textAlign(TextAlign.Center)
-                .width('100%')
-            }
-            .backgroundColor('#96dffa')
-            .padding({
-              top: 10,
-              bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
-          }
+  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
+    try {
+      this.mainWindow = windowStage.getMainWindowSync();
+      AppStorage.setOrCreate('mainWindow', this.mainWindow);
+      await this.mainWindow.setWindowLayoutFullScreen(true);
+      this.initAvoidAreaInsets(this.mainWindow);
+      const insetsCallback = () => {
+        const insets = this.mainWindow.getAvoidAreaInsets();
+        AppStorage.setOrCreate('topAvoidHeight', insets.top);
+        AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
+        AppStorage.setOrCreate('leftAvoidWidth', insets.left);
+        AppStorage.setOrCreate('rightAvoidWidth', insets.right);
+      }
+      this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
+    } catch (err) {
+      hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
+    }
+  }
+
+  private initAvoidAreaInsets(win: window.Window): void {
+    try {
+      const insets = win.getAvoidAreaInsets();
+      AppStorage.setOrCreate('topAvoidHeight', insets.top);
+      AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
+      AppStorage.setOrCreate('leftAvoidWidth', insets.left);
+      AppStorage.setOrCreate('rightAvoidWidth', insets.right);
+    } catch (err) {
+      hilog.error(DOMAIN, 'testTag', 'Failed to init avoid area insets. Cause: %{public}s', JSON.stringify(err));
+    }
+  }
+}
+```
+
+与精确避让方案不同，避让区边衬返回的top/left/right/bottom已经是聚合后的方向距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
+
+<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+import { window } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct Index {
+  @StorageProp('topAvoidHeight')
+  topAvoidHeight: number = 0;
+  @StorageProp('bottomAvoidHeight')
+  bottomAvoidHeight: number = 0;
+  @StorageProp('leftAvoidWidth')
+  leftAvoidWidth: number = 0;
+  @StorageProp('rightAvoidWidth')
+  rightAvoidWidth: number = 0;
+
+  build() {
+    Column() {
+      // 避让顶部
+      Row() {
+        Text('Top Container')
+          .fontSize(40)
+          .textAlign(TextAlign.Center)
           .width('100%')
-          .height('100%')
-          .padding({
-            left: this.getUIContext().px2vp(this.leftAvoidWidth),
-            right: this.getUIContext().px2vp(this.rightAvoidWidth)
-          })
-          .alignItems(HorizontalAlign.Center)
-          .backgroundColor('#d5d5d5')
-          .justifyContent(FlexAlign.SpaceBetween)
-        }
       }
-      ```
+      .backgroundColor('#2786d9')
+      .padding({
+        top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
+        bottom: 10,
+        left: this.getUIContext().px2vp(this.leftAvoidWidth),
+        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      })
 
-4. 根据实际的UI界面显示或相关UI元素背景颜色等，还可以按需设置状态栏的文字颜色、背景色或设置导航区域的显示或隐藏，以使UI界面效果呈现和谐。状态栏和导航区域默认是透明的，透传的是应用界面的背景色。  
+      Scroll() {
+        Column({ space: 12 }) {
+          Row() {
+            Text(this.text)
+              .fontSize(20)
+          }
 
-   此例中UI颜色比较简单，故未对状态栏文字颜色、背景色进行设置，未对导航区域进行隐藏。
+          Divider()
 
-| 未适配沉浸式布局与避让区 | 适配沉浸式布局与避让区 |
-| -------- | -------- |
-| ![未适配沉浸式布局与避让区](figures/avoid-area-before-adaptation.png) | ![适配沉浸式布局与避让区](figures/avoid-area-after-adaptation.png)|
+          Text(`topAvoidHeight: ${this.topAvoidHeight}`)
+          Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
+          Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
+          Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
+        }
+        .width('100%')
+      }
+      .backgroundColor(Color.White)
+      .padding(20)
+      .borderRadius(15)
+      .width('80%')
+      .margin({
+        left: this.getUIContext().px2vp(this.leftAvoidWidth),
+        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      })
+      .layoutWeight(1)
+
+      // 避让底部
+      Row() {
+        Text('Bottom Container')
+          .fontSize(40)
+          .textAlign(TextAlign.Center)
+          .width('100%')
+      }
+      .backgroundColor('#96dffa')
+      .padding({
+        top: 10,
+        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
+        left: this.getUIContext().px2vp(this.leftAvoidWidth),
+        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      })
+    }
+    .width('100%')
+    .height('100%')
+    .padding({
+      left: this.getUIContext().px2vp(this.leftAvoidWidth),
+      right: this.getUIContext().px2vp(this.rightAvoidWidth)
+    })
+    .alignItems(HorizontalAlign.Center)
+    .backgroundColor('#d5d5d5')
+    .justifyContent(FlexAlign.SpaceBetween)
+  }
+}
+```
+
+### 使用@Env响应式环境变量
+
+还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)来实现避让区域的获取和监听。
+
+可通过响应式环境变量装饰器@Env（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。
+
+当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
+
+<!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+import { window } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
+
+@Entry
+@Component
+struct Index {
+  @Env(SystemProperties.WINDOW_AVOID_AREA) avoidAreasVp: window.UIEnvWindowAvoidAreaInfoVP;
+  @StorageProp('topAvoidHeight')
+  topAvoidHeight: number = 0;
+  @StorageProp('bottomAvoidHeight')
+  bottomAvoidHeight: number = 0;
+  @StorageProp('leftAvoidWidth')
+  leftAvoidWidth: number = 0;
+  @StorageProp('rightAvoidWidth')
+  rightAvoidWidth: number = 0;
+  @StorageLink('mainWindow')
+  mainWindow: window.Window | undefined = undefined;
+  // ...
+}
+```
+
+使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
+
+<!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+// ...
+build() {
+  Column() {
+    Row() {
+      Text('Top Container')
+        .fontSize(40)
+        .textAlign(TextAlign.Center)
+        .width('100%')
+    }
+    .backgroundColor('#2786d9')
+    .padding({
+      top: this.avoidAreasVp.statusBar.topRect.height + 10,
+      bottom: 10,
+      left: this.avoidAreasVp.cutout.leftRect.width,
+      right: this.avoidAreasVp.cutout.rightRect.width
+    })
+
+    Scroll() {
+      Column({ space: 12 }) {
+        Row() {
+          Text(this.text)
+            .fontSize(20)
+        }
+
+        Divider()
+
+        Text(`topAvoidHeight: ${this.topAvoidHeight}`)
+        Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
+        Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
+        Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
+        Text(`preferredOrientation: ${this.orientationText}`)
+        Text(this.statusText)
+          .fontColor('#666666')
+
+        Row({ space: 8 }) {
+          Button('Auto Rotation')
+            .layoutWeight(1)
+            .onClick(() => {
+              void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
+            })
+
+          Button('Portrait')
+            .layoutWeight(1)
+            .backgroundColor('#0A7A5A')
+            .onClick(() => {
+              void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
+            })
+
+          Button('Landscape')
+            .layoutWeight(1)
+            .backgroundColor('#AD5C00')
+            .onClick(() => {
+              void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
+            })
+        }
+        .width('100%')
+
+        Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
+          .fontColor('#666666')
+      }
+      .width('100%')
+    }
+    .backgroundColor(Color.White)
+    .padding(20)
+    .borderRadius(15)
+    .width('80%')
+    .margin({
+      left: this.avoidAreasVp.cutout.leftRect.width,
+      right: this.avoidAreasVp.cutout.rightRect.width
+    })
+    .layoutWeight(1)
+
+    Row() {
+      Text('Bottom Container')
+        .fontSize(40)
+        .textAlign(TextAlign.Center)
+        .width('100%')
+    }
+    .backgroundColor('#96dffa')
+    .padding({
+      top: 10,
+      bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + 10,
+      left: this.avoidAreasVp.cutout.leftRect.width,
+      right: this.avoidAreasVp.cutout.rightRect.width
+    })
+  }
+  .width('100%')
+  .height('100%')
+  .padding({
+    left: this.avoidAreasVp.cutout.leftRect.width,
+    right: this.avoidAreasVp.cutout.rightRect.width
+  })
+  .alignItems(HorizontalAlign.Center)
+  .backgroundColor('#d5d5d5')
+  .justifyContent(FlexAlign.SpaceBetween)
+}
+```
 
 ### 旋转场景适配
 
@@ -806,3 +805,12 @@ export default class EntryAbility extends UIAbility {
   }
 }
 ```
+
+3. 根据实际的UI界面显示或相关UI元素背景颜色等，还可以按需设置状态栏的文字颜色、背景色或设置导航区域的显示或隐藏，以使UI界面效果呈现和谐。状态栏和导航区域默认是透明的，透传的是应用界面的背景色。
+
+   此例中UI颜色比较简单，故未对状态栏文字颜色、背景色进行设置，未对导航区域进行隐藏。
+
+| 未适配沉浸式布局与避让区 | 适配沉浸式布局与避让区 |
+| -------- | -------- |
+| ![未适配沉浸式布局与避让区](figures/avoid-area-before-adaptation.png) | ![适配沉浸式布局与避让区](figures/avoid-area-after-adaptation.png)|
+
