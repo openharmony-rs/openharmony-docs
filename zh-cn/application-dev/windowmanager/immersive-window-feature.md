@@ -96,15 +96,15 @@
 
 系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示。
 
-避让区域提供两种表示方式：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)获取指定类型避让区域的原始形状（Rect），适用于需精确感知避让区形状和位置的场景；基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向（top/left/right/bottom）的聚合避让距离，适用于只关心方向距离的通用布局避让场景。
+避让区域提供两种表示方式：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型获取其原始形状（Rect），可精确感知避让区的位置、尺寸及来源类型，适用于需精确避让某类区域形状的场景；基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向需要避让的距离，适用于只关心避让距离的通用布局避让场景。
 
 ### 布局避让方案
 
 系统提供两种避让方案，开发者可根据实际场景选择：
 
-- **精确避让方案**：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)获取指定类型避让区域的原始形状（Rect），适用于需要精确感知某类避让区形状和位置的场景，如异形屏挖孔需精准避让挖孔边界、不同避让区来源需分别处理的场景。
+- **精确避让方案**：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型获取其原始形状（Rect），可精确感知避让区的位置、尺寸及来源类型，适用于需要精确避让某类区域形状的场景，如异形屏挖孔需精准避让挖孔边界、不同来源避让区需分别处理的场景。
 
-- **避让区边衬方案**：基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向（top/left/right/bottom）的聚合避让距离，适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
+- **避让区边衬方案**：基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向需要避让的距离，适用于只关心避让距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
 
 两种方案的选型建议如下：
 
@@ -112,10 +112,10 @@
 | -------- | --------------------- | ---------------------- |
 | 获取接口 | [getWindowAvoidArea(type)](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9) | [getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets) |
 | 监听接口 | [on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9) | [onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange) |
-| 返回数据 | 按避让区域类型的Rect（含left/top/width/height） | 四个方向的聚合距离值（top/left/right/bottom） |
+| 返回数据 | 按避让区域类型的Rect（含left/top/width/height） | 四个方向需要避让的距离 |
 | 触发粒度 | 按避让区域类型逐类触发，回调携带类型和区域信息 | 聚合触发，一次变化仅触发一次，回调不携带参数 |
-| 是否区分来源 | 是，可区分状态栏、挖孔、导航栏等不同来源 | 否，仅返回聚合后的方向距离 |
-| 适用场景 | 需精确避让某类区域形状的场景（如异形屏挖孔） | 只关心方向距离的通用布局避让场景 |
+| 是否区分来源 | 是，可区分状态栏、挖孔、导航栏等不同来源 | 否，仅返回各方向需要避让的距离 |
+| 适用场景 | 需精确避让某类区域形状或区分避让区来源的场景（如异形屏挖孔） | 只关心避让距离的通用布局避让场景 |
 
 ### 避让区域AvoidArea的计算方式
 
@@ -166,13 +166,13 @@ interface AvoidAreaInsets {
 }
 ```
 
-- 包含四个方向（top/left/right/bottom）的避让距离，单位为像素，取值限定为整数。
+- 包含四个方向的避让距离，单位为像素，取值限定为整数。
 
 - 避让区边衬的计算不包括[TYPE_KEYBOARD](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)类型的避让区。
 
 > **说明：**
 >
-> 与[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型分别返回Rect不同，AvoidAreaInsets将各类型避让区聚合为四个方向的距离值，不区分避让区来源，适用于只关心方向距离的通用布局避让场景。
+> 与[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型分别返回Rect不同，AvoidAreaInsets将各类型避让区聚合为四个方向的距离值，不区分避让区来源，适用于只关心避让距离的通用布局避让场景。
 
 
 ## 窗口沉浸式布局适配方式
@@ -255,7 +255,7 @@ interface AvoidAreaInsets {
 
 ### 精确避让方案
 
-适用于需要精确感知某类避让区形状和位置的场景，如异形屏挖孔需精准避让挖孔边界。
+基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型获取其原始形状（Rect），可精确感知避让区的位置、尺寸及来源类型，适用于需要精确避让某类区域形状的场景，如异形屏挖孔需精准避让挖孔边界。
 
 可以通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)接口获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)接口监听避让区域的动态变化。
 
@@ -279,22 +279,30 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('mainWindow', this.mainWindow);
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.initSafeArea(this.mainWindow);
+      // 精确避让方案：按避让区域类型逐类监听，回调携带类型和该类型的完整Rect（含left/top/width/height），
+      // 可精确感知避让区的位置、尺寸及来源类型，便于按来源分别处理。
       this.mainWindow.on('avoidAreaChange', (option) => {
         switch (option.type) {
-          // 监听状态栏避让区域
+          // 状态栏避让区域：完整存储其topRect，保留位置(top)与尺寸(height)
           case window.AvoidAreaType.TYPE_SYSTEM: {
-            const topHeight = Math.max(option.area.topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
+            const topRect = option.area.topRect;
+            AppStorage.setOrCreate('systemTopRect', topRect);
+            const topHeight = Math.max(topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
             AppStorage.setOrCreate('topAvoidHeight', topHeight);
             break;
           }
-          // 监听挖孔区避让区域
+          // 挖孔区避让区域：完整存储其leftRect/rightRect，保留挖孔的精确位置与尺寸
           case window.AvoidAreaType.TYPE_CUTOUT: {
+            AppStorage.setOrCreate('cutoutLeftRect', option.area.leftRect);
+            AppStorage.setOrCreate('cutoutRightRect', option.area.rightRect);
             this.handleCutoutAvoidArea(option.area);
             break;
           }
-          // 监听底部导航区避让区域
+          // 底部导航区避让区域：完整存储其bottomRect，保留位置(top)与尺寸(height)
           case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR: {
-            const bottomHeight = Math.max(option.area.bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
+            const bottomRect = option.area.bottomRect;
+            AppStorage.setOrCreate('navigationBottomRect', bottomRect);
+            const bottomHeight = Math.max(bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
             AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
             break;
           }
@@ -310,12 +318,19 @@ export default class EntryAbility extends UIAbility {
 
   private initSafeArea(win: window.Window): void {
     try {
+      // 精确避让方案：按避让区域类型分别获取，每个类型返回完整Rect，可精确感知避让区的位置与尺寸
       // 获取状态栏避让区域
       const systemAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
       // 获取底部导航区避让区域
       const navigationAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
       // 获取挖孔区避让区域
       const cutoutAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
+
+      // 完整存储各类型避让区的Rect，保留位置(left/top)与尺寸(width/height)
+      AppStorage.setOrCreate('systemTopRect', systemAvoidArea.topRect);
+      AppStorage.setOrCreate('navigationBottomRect', navigationAvoidArea.bottomRect);
+      AppStorage.setOrCreate('cutoutLeftRect', cutoutAvoidArea.leftRect);
+      AppStorage.setOrCreate('cutoutRightRect', cutoutAvoidArea.rightRect);
 
       AppStorage.setOrCreate('topAvoidHeight', systemAvoidArea.topRect.height);
       AppStorage.setOrCreate('bottomAvoidHeight', navigationAvoidArea.bottomRect.height);
@@ -391,6 +406,15 @@ struct Index {
           Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
           Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
           Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
+
+          Divider()
+
+          // 精确避让方案：按类型展示各避让区完整Rect的位置(left/top)与尺寸(width/height)
+          Text(`systemTopRect: left=${this.systemTopRect.left}, top=${this.systemTopRect.top}, width=${this.systemTopRect.width}, height=${this.systemTopRect.height}`)
+          Text(`navigationBottomRect: left=${this.navigationBottomRect.left}, top=${this.navigationBottomRect.top}, width=${this.navigationBottomRect.width}, height=${this.navigationBottomRect.height}`)
+          Text(`cutoutLeftRect: left=${this.cutoutLeftRect.left}, top=${this.cutoutLeftRect.top}, width=${this.cutoutLeftRect.width}, height=${this.cutoutLeftRect.height}`)
+          Text(`cutoutRightRect: left=${this.cutoutRightRect.left}, top=${this.cutoutRightRect.top}, width=${this.cutoutRightRect.width}, height=${this.cutoutRightRect.height}`)
+
           Text(`preferredOrientation: ${this.orientationText}`)
           Text(this.statusText)
             .fontColor('#666666')
@@ -515,7 +539,7 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-与精确避让方案不同，避让区边衬返回的top/left/right/bottom已经是聚合后的方向距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
+与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
 <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets) -->
 
