@@ -45,11 +45,13 @@ ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以�
 
 延伸按边计算。以顶部为例，先检查目标组件的顶边是否与避让区相接。如果相接，支持累计延伸的能力会沿这一侧继续向外查找，直到遇到间隔或到达窗口边界。设置了多条边时，每条边独立判定。
 
-图2中，内层容器、外层容器分别预留了一段顶部安全区内边距，外侧还有状态栏。左图中三段区域连续相接，内层内容可沿顶部使用这三段空间。右图在两层安全区内边距之间插入普通内边距，内层内容延伸到内层避让区后即停止。普通外边距或边框也可能在同一侧形成间隔。可通过[组件级避让区场景](#组件级避让区场景)复现这一差异。
+以目标组件为参照，图2中的祖父容器和父容器各设置四边等宽的安全区内边距。右组的父容器另加一圈普通内边距，用斜纹表示。
 
-**图2** 顶部避让区连续相接与被普通内边距隔开的对照
+**图2** 有无普通内边距时的顶部延伸前后对照
 
-![连续时延伸经过两层组件级避让区到达系统避让区，有间隔时延伸止于内层避让区](figures/safe-area-guide-adjacency.svg)
+[![左组无隔断，右组有普通内边距。两组各对照延伸前与延伸后。虚线表示延伸前的顶边，半透明填色表示新增范围。左组延伸到窗口顶边，右组止于父容器避让区。](figures/safe-area-guide-adjacency.svg)](figures/safe-area-guide-adjacency.svg)
+
+两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部区域连续相接，延伸可经过两层组件级避让区到达窗口顶边。右组的普通内边距隔开两层避让区，延伸止于父容器安全区内边距的上沿。边框或外边距若在该方向形成间隔，也会中断累计。可通过[组件级避让区场景](#组件级避让区场景)复现顶部隔断的效果。
 
 需要在从右到左的界面中保持语义一致时，优先按逻辑边设置方向。`START` 和 `END` 会随布局方向映射到物理边，顶部和底部仍分别使用 `TOP` 和 `BOTTOM`。
 
@@ -57,9 +59,21 @@ ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以�
 同一容器同时在同一物理边设置 `safeAreaPadding` 和 `safeAreaInset` 时，有效预留范围取两者的较大值。跨容器时，仍按相邻边的连续关系累计。
 <!--DelEnd-->
 
+### 正常布局
+
+以全屏主窗口为例，ArkUI 默认避让窗口顶部和底部的系统区域。目标组件在避让后的区域内布局，并在相应范围内绘制背景。
+
+**图3** 正常布局下的组件范围
+
+[![左侧为正视图，右侧为爆炸图。目标组件位于上下避让区之间，深绿色布局边框和浅绿色绘制填色重合。](figures/safearea-normal-layout.svg)](figures/safearea-normal-layout.svg)
+
 ### 布局安全区延伸
 
 使用 [ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20) 后，ArkUI 会把相邻且可延伸的区域纳入目标组件在相应方向上的布局。组件按延伸后的约束测量和定位，容器的子内容也会按其布局结果定位。
+
+**图4** 布局范围延伸后的组件
+
+[![左侧正视图显示深绿色布局边框和浅绿色绘制填色同时扩大。右侧爆炸图中，绘制层在布局层后方。](figures/safearea-layout-extension.svg)](figures/safearea-layout-extension.svg)
 
 - 对应维度使用 `LayoutPolicy.matchParent` 时，组件可在父容器约束允许的范围内使用新增空间。宽度和高度分开判断，例如仅延伸顶部和底部时，重点检查高度和纵向位置。
 - 固定尺寸组件保留原有尺寸，位置可能随父容器的对齐方式变化。具体表现取决于容器和延伸方向。
@@ -69,11 +83,11 @@ ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以�
 
 ### 绘制安全区延伸
 
-绘制安全区延伸调整可见范围。图3以同一容器为例，中间一列只扩大背景范围，右列通过布局延伸改变组件的布局边界和子内容位置。
+绘制安全区延伸调整可见范围。只延伸背景时，目标组件继续按原有范围测量和定位。
 
-**图3** 默认布局、绘制延伸与布局延伸的范围对照
+**图5** 绘制范围延伸后的组件
 
-![默认布局的背景和内容位于安全区域内，绘制延伸扩大背景范围，布局延伸改变组件和子内容的位置](figures/safe-area-guide-layout-drawing.svg)
+[![左侧正视图显示浅绿色绘制范围扩大，深绿色布局边框留在原位。右侧爆炸图中，绘制层在布局层后方。](figures/safe-area-guide-layout-drawing.svg)](figures/safe-area-guide-layout-drawing.svg)
 
 - **背景范围。** 使用 `background` 时，可以让背景占用相邻的避让区。自定义背景按扩大的背景区域布局，宿主及其前景仍按原有布局定位。
 - **滚动裁剪范围。** 使用 `clipContent(ContentClipMode.SAFE_AREA)` 时，滚动子项可以在经过避让区时继续显示。保留容器原有布局约束，便于让首尾项在正常位置停靠。滚动容器的背景需要单独设置。
@@ -167,11 +181,13 @@ struct Background {
 }
 ```
 
-**图4** 纯色和自定义图片背景延伸效果
+**图6** 纯色和自定义图片背景延伸效果
+
+点击图片可查看 720 × 1280 的真机原图。
 
 | 纯色背景 | 自定义图片背景 |
 | --- | --- |
-| ![纯色覆盖上下系统栏](figures/safe-area-guide-background-color.jpeg) | ![图片覆盖上下系统栏，前景按钮保持居中](figures/safe-area-guide-background-picture.jpeg) |
+| [![纯色覆盖上下系统栏](figures/safe-area-guide-background-color.jpeg)](figures/safe-area-guide-background-color.jpeg) | [![图片覆盖上下系统栏，前景按钮保持居中](figures/safe-area-guide-background-picture.jpeg)](figures/safe-area-guide-background-picture.jpeg) |
 
 #### 延伸视频画面
 
@@ -230,7 +246,7 @@ struct VideoArea {
 }
 ```
 
-**图5** 视频播放时的画面与控制区
+**图7** 视频播放时的画面与控制区
 
 ![视频画面覆盖窗口上下边缘，暂停按钮位于底部导航区域上方](figures/safearea-video.jpeg)
 
@@ -267,11 +283,13 @@ struct SystemArea {
 }
 ```
 
-**图6** 启用布局延伸前后的装饰层
+**图8** 启用布局延伸前后的装饰层
+
+点击图片可查看 720 × 1280 的真机原图。
 
 | 默认布局 | 向顶部和底部延伸 |
 | --- | --- |
-| ![渐变限制在安全区域内，上下系统栏为白色](figures/safe-area-guide-system-default.jpeg) | ![渐变延伸至上下系统栏，按钮保持居中](figures/safe-area-guide-system-extended.jpeg) |
+| [![渐变限制在安全区域内，上下系统栏为白色](figures/safe-area-guide-system-default.jpeg)](figures/safe-area-guide-system-default.jpeg) | [![渐变延伸至上下系统栏，按钮保持居中](figures/safe-area-guide-system-extended.jpeg)](figures/safe-area-guide-system-extended.jpeg) |
 
 #### 组件级避让区场景
 
@@ -322,7 +340,7 @@ struct AdjacentArea {
 }
 ```
 
-**图7** 组件级避让区连续时与插入普通内边距后的对照
+**图9** 组件级避让区连续时与插入普通内边距后的对照
 
 | 避让区连续 | 加入普通内边距 |
 | --- | --- |
@@ -361,7 +379,7 @@ struct NavigationBars {
 }
 ```
 
-**图8** Navigation 的标题栏、内容和底部工具栏
+**图10** Navigation 的标题栏、内容和底部工具栏
 
 ![顶部标题在状态栏下方，底部工具栏背景与导航区域衔接](figures/safe-area-guide-navigation.jpeg)
 
@@ -393,7 +411,7 @@ struct TabsArea {
 }
 ```
 
-**图9** 底部 TabBar 的背景延伸
+**图11** 底部 TabBar 的背景延伸
 
 ![淡绿色背景延伸到底边，页签文字在系统导航区域上方](figures/safe-area-guide-tabs.jpeg)
 
@@ -438,7 +456,7 @@ struct CustomTabs {
 }
 ```
 
-**图10** 自定义页签栏的背景延伸
+**图12** 自定义页签栏的背景延伸
 
 ![底部自定义页签的绿色背景延伸到系统导航区域，两个按钮保留在上方](figures/safearea-custom-tabs.jpeg)
 
@@ -499,7 +517,7 @@ struct Rolling {
 }
 ```
 
-**图11** 同一滚动位置的内容裁剪对照
+**图13** 同一滚动位置的内容裁剪对照
 
 | 按内容区裁剪 | 按安全区域裁剪 |
 | --- | --- |
@@ -609,7 +627,7 @@ struct Columns {
 }
 ```
 
-**图12** 图文分栏中的局部延伸
+**图14** 图文分栏中的局部延伸
 
 ![左栏的图片延伸至上下边缘，右栏的路线说明和操作按钮保持避让](figures/safe-area-guide-columns.jpeg)
 
@@ -641,17 +659,17 @@ struct Rotation {
 }
 ```
 
-**图13** 横竖屏下的背景延伸效果
+**图15** 横竖屏下的背景延伸效果
 
 | 竖屏 | 横屏 |
 | --- | --- |
 | ![竖屏背景覆盖系统区域，前景文字居中](figures/safe-area-guide-portrait.jpeg) | ![横屏背景覆盖系统区域，前景文字居中](figures/safe-area-guide-landscape.jpeg) |
 
-**图14** 启用挖孔避让后的横竖屏示意
+**图16** 启用挖孔避让后的横竖屏示意
 
 ![设备旋转后挖孔由顶部移至侧边，安全区域边界随之调整](figures/safe-area-guide-rotation.svg)
 
-图14为设备形态示意。实际避让范围取决于设备和窗口状态。
+图16为设备形态示意。实际避让范围取决于设备和窗口状态。
 
 ### 切换默认避让延伸行为
 
@@ -702,7 +720,7 @@ struct Strategy {
 }
 ```
 
-**图15** 应用默认裁剪策略前后的滚动效果
+**图17** 应用默认裁剪策略前后的滚动效果
 
 | 使用组件默认行为 | 应用列表安全区域裁剪策略 |
 | --- | --- |
