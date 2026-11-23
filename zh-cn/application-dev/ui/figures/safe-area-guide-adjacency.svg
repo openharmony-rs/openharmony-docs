@@ -1,27 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" width="800" height="334"
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360"
      role="img" aria-labelledby="title desc">
-  <title id="title">连续避让区与被普通内边距隔开的避让区</title>
-  <desc id="desc">左侧系统避让区和两层组件级避让区连续相接。右侧普通内边距隔开了外层避让区，延伸止于内层避让区。</desc>
-  <rect width="800" height="334" rx="16" fill="#f5f8fc"/>
-  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#152b43">
-    <text x="205" y="42" font-size="21">相邻区域可以累计</text>
-    <text x="595" y="42" font-size="21">普通内边距中断累计</text>
-    <rect x="51" y="65" width="308" height="218" rx="8" fill="#ffffff" stroke="#58738e"/>
-    <rect x="441" y="65" width="308" height="218" rx="8" fill="#ffffff" stroke="#58738e"/>
-    <path d="M52 74Q52 66 60 66H350Q358 66 358 74V107H52Z
-             M442 74Q442 66 450 66H740Q748 66 748 74V107H442Z" fill="#c8ddf7"/>
-    <path d="M52 107H358V146H52Z M442 107H748V146H442Z" fill="#9bd9d8"/>
-    <path d="M52 146H358V185H52Z M442 181H748V220H442Z" fill="#c3eddd"/>
-    <path d="M442 146H748V181H442Z" fill="#f3dabb"/>
-    <g font-size="17">
-      <text x="187" y="93">系统避让区</text><text x="577" y="93">系统避让区</text>
-      <text x="187" y="133">外层组件级避让区</text><text x="577" y="133">外层组件级避让区</text>
-      <text x="187" y="172">内层组件级避让区</text><text x="577" y="207">内层组件级避让区</text>
-      <text x="577" y="170">普通内边距</text>
-      <text x="187" y="240">内容所在区域</text><text x="577" y="256">内容所在区域</text>
+  <title id="title">按边累计相接的避让区域</title>
+  <desc id="desc">连续时可延伸经过内层和外层安全区内边距到达系统避让区。普通内边距隔开外层时，延伸止于内层。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #17364a; }
+      .head { font-size: 24px; font-weight: 600; }
+      .label { font-size: 21px; }
+      .hint { font-size: 18px; }
+      .outline,.layout,.original,.arrow { fill: none; stroke-width: 2; }
+      .outline { stroke: #6b8396; }
+      .layout { stroke: #19706b; }
+      .original { stroke: #547a98; stroke-dasharray: 6 4; }
+      .arrow { stroke: #245675; stroke-width: 3; marker-end: url(#arrow); }
+      .system { fill: #c7def5; }
+      .reserve { fill: #9ddad4; }
+      .inner { fill: #c6e9dc; }
+      .gap { fill: #f1d7a5; }
+      .content { fill: #ecf6f2; }
+      .control { fill: #1f5a72; }
+      .white { fill: #fff; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L9 5 1 9" fill="none" stroke="#245675" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#f5f8fc"/>
+  <g text-anchor="middle">
+    <text class="head" x="206" y="42">连续相接</text>
+    <text class="head" x="594" y="42">存在间隔</text>
+    <path class="white" d="M48 64H364V302H48ZM436 64H752V302H436Z"/>
+    <path class="system" d="M48 64H364V106H48ZM436 64H752V106H436Z"/>
+    <path class="reserve" d="M48 106H364V148H48ZM436 106H752V148H436Z"/>
+    <path class="inner" d="M48 148H364V190H48ZM436 190H752V232H436Z"/>
+    <path class="gap" d="M436 148H752V190H436Z"/>
+    <path class="outline" d="M48 64H364V302H48ZM436 64H752V302H436Z"/>
+    <path class="layout" d="M48 190H364M436 232H752"/>
+    <g class="label" style="font-size: 23px">
+      <text x="186" y="93">系统避让区</text><text x="574" y="93">系统避让区</text>
+      <text x="186" y="135">外层安全区内边距</text><text x="574" y="135">外层安全区内边距</text>
+      <text x="186" y="177">内层安全区内边距</text><text x="574" y="219">内层安全区内边距</text>
+      <text x="574" y="177">普通内边距</text>
+      <text x="186" y="254">内容区</text><text x="574" y="277">内容区</text>
     </g>
-    <path d="M324 185V77m-6 6 6-6 6 6M714 220v-35m-6 6 6-6 6 6"
-          fill="none" stroke="#1c557c" stroke-width="3" stroke-linecap="round"/>
-    <text x="400" y="313" font-size="16">箭头表示从组件边缘向外可延伸的范围</text>
+    <path class="arrow" d="M326 186V72"/>
+    <path class="arrow" d="M714 228V198"/>
+    <text class="hint" x="400" y="334">箭头从内容区顶边指向可延伸范围的终点</text>
   </g>
 </svg>

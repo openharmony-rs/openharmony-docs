@@ -1,20 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300"
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="294" viewBox="0 0 720 294"
      role="img" aria-labelledby="title desc">
-  <title id="title">启用挖孔避让后横竖屏的安全区域</title>
-  <desc id="desc">设备旋转后，原本位于顶部边缘的挖孔移到右侧边缘，安全区域随之调整。</desc>
-  <rect width="800" height="300" rx="16" fill="#f5f8fc"/>
-  <rect x="135" y="50" width="128" height="208" rx="14" fill="#c8ddf7" stroke="#344d65" stroke-width="2"/>
-  <rect x="380" y="85" width="291" height="137" rx="14" fill="#c8ddf7" stroke="#344d65" stroke-width="2"/>
-  <path d="M144 86H254V232H144Z M390 109H630V197H390Z" fill="#edf8f4"
-        stroke="#26736c" stroke-width="2" stroke-dasharray="6 4"/>
-  <circle cx="199" cy="68" r="9" fill="#24485e"/>
-  <circle cx="650" cy="153" r="9" fill="#24485e"/>
-  <path d="M179 246H219M501 211H549" stroke="#344d65" stroke-width="4" stroke-linecap="round"/>
-  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#152b43">
-    <text x="199" y="33" font-size="20">竖屏</text>
-    <text x="526" y="64" font-size="20">横屏</text>
-    <text x="199" y="161" font-size="17">安全区域</text>
-    <text x="510" y="159" font-size="17">安全区域</text>
-    <text x="400" y="282" font-size="16">深色圆点表示摄像头挖孔，虚线表示调整后的安全区域边界</text>
+  <title id="title">挖孔避让与窗口方向</title>
+  <desc id="desc">示意中竖屏挖孔位于顶部，横屏挖孔位于右侧，安全区域随之变化。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #17364a; }
+      .head { font-size: 24px; font-weight: 600; }
+      .label { font-size: 21px; }
+      .hint { font-size: 18px; }
+      .outline,.layout,.original,.arrow { fill: none; stroke-width: 2; }
+      .outline { stroke: #6b8396; }
+      .layout { stroke: #19706b; }
+      .original { stroke: #547a98; stroke-dasharray: 6 4; }
+      .arrow { stroke: #245675; stroke-width: 3; marker-end: url(#arrow); }
+      .system { fill: #c7def5; }
+      .reserve { fill: #9ddad4; }
+      .inner { fill: #c6e9dc; }
+      .gap { fill: #f1d7a5; }
+      .content { fill: #ecf6f2; }
+      .control { fill: #1f5a72; }
+      .white { fill: #fff; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L9 5 1 9" fill="none" stroke="#245675" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="720" height="294" rx="16" fill="#f5f8fc"/>
+  <g text-anchor="middle">
+    <text class="head" x="164" y="40">竖屏</text>
+    <text class="head" x="495" y="40">横屏</text>
+    <rect class="system" x="98" y="58" width="132" height="177" rx="12"/>
+    <rect class="system" x="334" y="70" width="322" height="153" rx="12"/>
+    <rect class="outline" x="98" y="58" width="132" height="177" rx="12"/>
+    <rect class="outline" x="334" y="70" width="322" height="153" rx="12"/>
+    <rect class="content" x="105" y="91" width="118" height="118"/>
+    <rect class="content" x="342" y="104" width="269" height="94"/>
+    <rect class="original" x="105" y="91" width="118" height="118"/>
+    <rect class="original" x="342" y="104" width="269" height="94"/>
+    <circle class="control" cx="164" cy="75" r="8"/>
+    <circle class="control" cx="634" cy="146" r="8"/>
+    <path d="M144 222H184M471 212H519" stroke="#47627b" stroke-width="4" stroke-linecap="round"/>
+    <text class="label" x="164" y="155">安全区域</text>
+    <text class="label" x="476" y="157">安全区域</text>
+    <text class="hint" x="360" y="268">圆点表示摄像头挖孔，虚线表示调整后的安全区域边界</text>
   </g>
 </svg>

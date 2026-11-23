@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340"
+     role="img" aria-labelledby="title desc">
+  <title id="title">窗口、安全区域与系统避让区</title>
+  <desc id="desc">以纵向全屏主窗口为例。顶端为状态栏，底端为导航区域，页面主要内容位于中间。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #17364a; }
+      .head { font-size: 24px; font-weight: 600; }
+      .label { font-size: 21px; }
+      .hint { font-size: 18px; }
+      .outline,.layout,.original,.arrow { fill: none; stroke-width: 2; }
+      .outline { stroke: #6b8396; }
+      .layout { stroke: #19706b; }
+      .original { stroke: #547a98; stroke-dasharray: 6 4; }
+      .arrow { stroke: #245675; stroke-width: 3; marker-end: url(#arrow); }
+      .system { fill: #c7def5; }
+      .reserve { fill: #9ddad4; }
+      .inner { fill: #c6e9dc; }
+      .gap { fill: #f1d7a5; }
+      .content { fill: #ecf6f2; }
+      .control { fill: #1f5a72; }
+      .white { fill: #fff; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L9 5 1 9" fill="none" stroke="#245675" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="720" height="340" rx="16" fill="#f5f8fc"/>
+  <rect class="white" x="113" y="28" width="224" height="284" rx="18"/>
+  <path class="system" d="M113 46A18 18 0 0 1 131 28H319A18 18 0 0 1 337 46V75H113Z
+                         M113 265H337V294A18 18 0 0 1 319 312H131A18 18 0 0 1 113 294Z"/>
+  <rect class="content" x="114" y="75" width="222" height="190"/>
+  <rect class="outline" x="113" y="28" width="224" height="284" rx="18"/>
+  <path class="original" d="M114 75H336M114 265H336"/>
+  <rect x="139" y="105" width="172" height="61" rx="7" fill="#a1d9e2"/>
+  <path d="M139 185H288M139 199H264" stroke="#50748a" stroke-width="4" stroke-linecap="round"/>
+  <rect class="control" x="139" y="219" width="80" height="25" rx="6"/>
+  <path d="M198 289H252" stroke="#47627b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M338 53H382M338 166H382M338 286H382" stroke="#6b8396" stroke-width="2"/>
+  <g class="label">
+    <text x="398" y="60">系统避让区（状态栏）</text>
+    <text x="398" y="173">安全区域</text>
+    <text x="398" y="293">系统避让区（底部导航区域）</text>
+  </g>
+</svg>

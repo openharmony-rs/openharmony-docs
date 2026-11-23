@@ -1,40 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340"
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360"
      role="img" aria-labelledby="title desc">
-  <title id="title">默认布局、绘制延伸和布局延伸</title>
-  <desc id="desc">三图并排。绘制延伸只补齐背景，布局延伸使父组件的布局边界和子内容的位置发生变化。</desc>
-  <rect width="820" height="340" rx="16" fill="#f5f8fc"/>
-  <g fill="#fff" stroke="#4e687c" stroke-width="2">
-    <rect x="40" y="62" width="214" height="217" rx="8"/>
-    <rect x="303" y="62" width="214" height="217" rx="8"/>
-    <rect x="566" y="62" width="214" height="217" rx="8"/>
+  <title id="title">默认布局、绘制延伸与布局延伸</title>
+  <desc id="desc">三图采用同一窗口和初始位置。中图背景扩大，宿主和子内容位置不变。右图宿主布局扩大，靠顶对齐的子内容随之上移。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #17364a; }
+      .head { font-size: 24px; font-weight: 600; }
+      .label { font-size: 21px; }
+      .hint { font-size: 18px; }
+      .outline,.layout,.original,.arrow { fill: none; stroke-width: 2; }
+      .outline { stroke: #6b8396; }
+      .layout { stroke: #19706b; }
+      .original { stroke: #547a98; stroke-dasharray: 6 4; }
+      .arrow { stroke: #245675; stroke-width: 3; marker-end: url(#arrow); }
+      .system { fill: #c7def5; }
+      .reserve { fill: #9ddad4; }
+      .inner { fill: #c6e9dc; }
+      .gap { fill: #f1d7a5; }
+      .content { fill: #ecf6f2; }
+      .control { fill: #1f5a72; }
+      .white { fill: #fff; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1L9 5 1 9" fill="none" stroke="#245675" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="16" fill="#f5f8fc"/>
+  <g text-anchor="middle">
+    <text class="head" x="136" y="42">默认布局</text>
+    <text class="head" x="400" y="42">绘制延伸</text>
+    <text class="head" x="664" y="42">布局延伸</text>
   </g>
-  <g fill="#cfe9e3">
-    <path d="M48 103H246V238H48Z"/>
-    <path d="M311 70H509V271H311Z"/>
-    <path d="M574 70H772V271H574Z"/>
+  <path class="white" d="M44 64H228V294H44ZM308 64H492V294H308ZM572 64H756V294H572Z"/>
+  <path class="content" d="M44 111H228V247H44ZM308 64H492V294H308ZM572 64H756V294H572Z"/>
+  <path class="outline" d="M44 64H228V294H44ZM308 64H492V294H308ZM572 64H756V294H572Z"/>
+  <path class="original" d="M44 110H228M44 248H228M308 110H492M308 248H492M572 110H756M572 248H756"/>
+  <path class="layout" d="M48 113H224V245H48ZM312 113H488V245H312ZM576 68H752V290H576Z"/>
+  <rect class="control" x="80" y="135" width="112" height="34" rx="6"/>
+  <rect class="control" x="344" y="135" width="112" height="34" rx="6"/>
+  <rect class="control" x="608" y="90" width="112" height="34" rx="6"/>
+  <g text-anchor="middle" class="hint">
+    <text class="white" x="136" y="158">子内容</text>
+    <text class="white" x="400" y="158">子内容</text>
+    <text class="white" x="664" y="113">子内容</text>
   </g>
-  <g stroke="#587892" stroke-width="1.5" stroke-dasharray="5 4">
-    <path d="M49 103H244M49 238H244M312 103H507M312 238H507M575 103H770M575 238H770"/>
-  </g>
-  <g fill="none" stroke="#26736c" stroke-width="2">
-    <rect x="50" y="106" width="194" height="129" rx="4"/>
-    <rect x="313" y="106" width="194" height="129" rx="4"/>
-    <rect x="576" y="72" width="192" height="197" rx="4"/>
-  </g>
-  <g fill="#254d68">
-    <rect x="86" y="128" width="122" height="32" rx="6"/>
-    <rect x="349" y="128" width="122" height="32" rx="6"/>
-    <rect x="612" y="93" width="122" height="32" rx="6"/>
-  </g>
-  <g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle">
-    <g fill="#152b43" font-size="20">
-      <text x="147" y="41">默认布局</text><text x="410" y="41">绘制延伸</text>
-      <text x="673" y="41">布局延伸</text>
-    </g>
-    <g fill="#fff" font-size="16">
-      <text x="147" y="149">子内容</text><text x="410" y="149">子内容</text>
-      <text x="673" y="115">子内容</text>
-    </g>
-    <text x="410" y="313" fill="#152b43" font-size="16">虚线表示原安全区域边界，绿色实线表示组件布局边界</text>
-  </g>
+  <path class="original" d="M67 327H101"/>
+  <text class="hint" x="111" y="333">原安全区域边界</text>
+  <path class="layout" d="M321 327H355"/>
+  <text class="hint" x="365" y="333">组件布局边界</text>
+  <rect class="content" x="565" y="317" width="33" height="19" stroke="#6b8396"/>
+  <text class="hint" x="608" y="333">背景可见范围</text>
 </svg>
