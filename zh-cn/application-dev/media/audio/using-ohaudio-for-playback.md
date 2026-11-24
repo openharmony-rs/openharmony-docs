@@ -319,33 +319,37 @@ if (result == AUDIOSTREAM_SUCCESS) {
 }
 ```
 
-### 相关实例
-
-针对OHAudio开发音频播放的相关实例请参考：[OHAudio录制和播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio)。
-
 ### 适配屏幕投射
 
-当应用需要将音频通过屏幕投射（如游戏直播、会议投播等场景）输出到远端设备时，开发者需要了解播放流[OH_AudioStream_Usage](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)与隐私类型[OH_AudioStream_PrivacyType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_privacytype)对投射行为的影响。
+> **注意：**
+>
+> 投射VoIP（Voice over IP，网络语音通话）类音频可能涉及通话内容等个人信息，开发者需要结合业务场景做好用户授权与隐私保护。
 
-构造播放音频流前，可以调用[OH_AudioStreamBuilder_SetRendererPrivacy()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setrendererprivacy)设置隐私类型。
+当应用需要将音频通过屏幕投射输出到远端设备时，需要关注音频流[OH_AudioStream_Usage](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)的用途与隐私类型[OH_AudioStream_PrivacyType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_privacytype)对录制和投射行为的影响。下文以使用OHAudio播放音频为例说明。
 
-默认情况下，屏幕投射只会投播媒体类音频（如`AUDIOSTREAM_USAGE_MUSIC`、`AUDIOSTREAM_USAGE_MOVIE`、`AUDIOSTREAM_USAGE_GAME`、`AUDIOSTREAM_USAGE_AUDIOBOOK`）。出于隐私保护，VoIP类音频（如`AUDIOSTREAM_USAGE_VOICE_COMMUNICATION`、`AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION`）默认不会被投射。如果需要投射VoIP类音频，开发者需要将隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`。
+从API版本12开始，可以调用[OH_AudioStreamBuilder_SetRendererPrivacy()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setrendererprivacy)设置隐私类型。需要在调用[OH_AudioStreamBuilder_GenerateRenderer()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer)创建输出音频流实例前完成设置，并检查返回值是否为`AUDIOSTREAM_SUCCESS`。
 
-默认情况下，`AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`不会阻止流被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频。如果将隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，会阻止流被其他应用录制。
+在默认隐私类型`AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`下：
 
-各隐私类型的录制和投射行为如下。
+- 屏幕投射只输出媒体类音频流，例如`AUDIOSTREAM_USAGE_MUSIC`、`AUDIOSTREAM_USAGE_MOVIE`、`AUDIOSTREAM_USAGE_GAME`、`AUDIOSTREAM_USAGE_AUDIOBOOK`。
+- 出于隐私保护，VoIP类音频流（例如`AUDIOSTREAM_USAGE_VOICE_COMMUNICATION`、`AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION`）不会被投射。
+- 音频流可以被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频流。
+
+从API版本21开始，如需投射VoIP类音频，开发者需要将隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`。设置后，VoIP类音频可以被投射，但音频流不可以被其他应用录制。
+
+各隐私类型的录制与投射行为如下。
 
 | 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
 | --- | --- | --- | --- |
-| `AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`（默认） | 是 | 是（不包含VoIP类音频） | 例如，`AUDIOSTREAM_USAGE_VOICE_COMMUNICATION`和`AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION`类型的音频流不会被屏幕投射。 |
-| `AUDIO_STREAM_PRIVACY_TYPE_PRIVATE` | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
-| `AUDIO_STREAM_PRIVACY_TYPE_SHARED` | 否 | 是（包含VoIP类音频） | 允许VoIP类音频流被屏幕投射，适用于游戏直播、语音通话投播、会议投播等场景。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。仅媒体类音频可被投射。第三方应用无法录制其他应用的VoIP类音频，VoIP类音频（如`AUDIOSTREAM_USAGE_VOICE_COMMUNICATION`、`AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION`）不会被投射。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PRIVATE | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED | 否 | 是 | 媒体类音频和VoIP类音频均可被投射。适用于游戏直播、语音通话投射、会议投射等场景。<br>从API版本21开始支持。 |
 
-典型场景及推荐配置：
+典型场景与推荐配置如下。使用`AUDIO_STREAM_PRIVACY_TYPE_SHARED`要求API版本21及以上；设置为该类型后，音频流将不可被其他应用录制。
 
-- 游戏直播：游戏本身的媒体音频默认可被投射，若游戏中同时存在语音通话音频需要一起投射，应将语音通话流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`。
-- 语音通话投播：将通话音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，允许通话音频通过屏幕投射输出到远端设备。
-- 会议投播：将会议音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，允许会议音频通过屏幕投射输出到远端设备。
+- 游戏直播：游戏自身的媒体类音频默认可被投射。若游戏内的语音通话音频需要一并投射，应将通话音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`。
+- 语音通话投射：将通话音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，通话音频即可通过屏幕投射输出到远端设备。
+- 会议投射：将会议音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，会议音频即可通过屏幕投射输出到远端设备。
 
 ## 注意事项
 
