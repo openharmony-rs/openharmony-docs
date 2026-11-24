@@ -1,7 +1,7 @@
 ---
 kits: ["Audio Kit / 音频服务"]
-description: "指导ArkTS开发者使用AudioRenderer播放PCM音频，包括创建渲染器、写入数据、状态监听等播放全流程。"
-keywords: [AudioRenderer, 音频播放, 音频渲染, 音频数据写入, StreamUsage, 音频采样率]
+description: "指导ArkTS开发者使用AudioRenderer播放PCM音频，包括创建渲染器、写入数据、状态监听等播放全流程及屏幕投射适配。"
+keywords: [AudioRenderer, 音频播放, 音频渲染, 音频数据写入, StreamUsage, 音频采样率, 屏幕投射, 隐私类型, AudioPrivacyType]
 doctype: guide
 status: active
 ---
@@ -286,6 +286,38 @@ AudioRenderer支持枚举类型[AudioSamplingRate](../../reference/apis-audio-ki
 
 若为减少重采样功耗，可使用采样率与输出设备采样率一致的输入音频。推荐使用48k采样率。
 
+### 适配屏幕投射
+
+> **注意：**
+>
+> 投射VoIP（Voice over IP，网络语音通话）类音频可能涉及通话内容等个人信息，开发者需要结合业务场景做好用户授权与隐私保护。
+
+当应用需要将音频通过屏幕投射输出到远端设备时，需要关注音频流[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)的用途与隐私类型[AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)对录制和投射行为的影响。下文以使用AudioRenderer播放音频为例说明。
+
+使用AudioRenderer时，可以通过[AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8)中的`privacyType`字段设置隐私类型。该字段为可选字段，默认值为`PRIVACY_TYPE_PUBLIC`，需要在调用[audio.createAudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8)创建实例时通过`options`参数进行配置。
+
+在默认隐私类型`PRIVACY_TYPE_PUBLIC`下：
+
+- 屏幕投射只输出媒体类音频流，例如`STREAM_USAGE_MUSIC`、`STREAM_USAGE_MOVIE`、`STREAM_USAGE_GAME`、`STREAM_USAGE_AUDIOBOOK`。
+- 出于隐私保护，VoIP类音频流（例如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`）不会被投射。
+- 音频流可以被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频流。
+
+从API版本21开始，如需投射VoIP类音频，开发者需要将隐私类型设置为`PRIVACY_TYPE_SHARED`。设置后，VoIP类音频可以被投射，但音频流不可以被其他应用录制。
+
+各隐私类型的录制与投射行为如下。
+
+| 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
+| --- | --- | --- | --- |
+| PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。仅媒体类音频可被投射。第三方应用无法录制其他应用的VoIP类音频，VoIP类音频（如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`）不会被投射。 |
+| PRIVACY_TYPE_PRIVATE | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
+| PRIVACY_TYPE_SHARED | 否 | 是 | 媒体类音频和VoIP类音频均可被投射。适用于游戏直播、语音通话投射、会议投射等场景。<br>从API版本21开始支持。 |
+
+典型场景与推荐配置如下。使用`PRIVACY_TYPE_SHARED`要求API版本21及以上；设置为该类型后，音频流将不可被其他应用录制。
+
+- 游戏直播：游戏自身的媒体类音频默认可被投射。若游戏内的语音通话音频需要一并投射，应将通话音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`。
+- 语音通话投射：将通话音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`，通话音频即可通过屏幕投射输出到远端设备。
+- 会议投射：将会议音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`，会议音频即可通过屏幕投射输出到远端设备。
+
 ### 完整示例
 
 下面展示了使用AudioRenderer渲染音频文件的示例代码。
@@ -471,27 +503,3 @@ async function release(context: common.UIAbilityContext) {
 ```
 
 当同优先级或高优先级音频流要使用输出设备时，当前音频流会被中断，应用可以自行响应中断事件并做出处理。具体的音频并发处理方式可参考[处理音频焦点事件](audio-playback-concurrency.md)。
-
-### 适配屏幕投射
-
-当应用需要将音频通过屏幕投射（如游戏直播、会议投播等场景）输出到远端设备时，开发者需要了解播放流[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)与隐私类型[AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)对投射行为的影响。
-
-使用AudioRenderer时，可以通过[AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8)中的`privacyType`设置隐私类型。
-
-默认情况下，屏幕投射只会投播媒体类音频（如`STREAM_USAGE_MUSIC`、`STREAM_USAGE_MOVIE`、`STREAM_USAGE_GAME`、`STREAM_USAGE_AUDIOBOOK`）。出于隐私保护，VoIP类音频（如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`）默认不会被投射。如果需要投射VoIP类音频，开发者需要将隐私类型设置为`PRIVACY_TYPE_SHARED`。
-
-默认情况下，`PRIVACY_TYPE_PUBLIC`不会阻止流被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频。如果将隐私类型设置为`PRIVACY_TYPE_SHARED`，会阻止流被其他应用录制。
-
-各隐私类型的录制和投射行为如下。
-
-| 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
-| --- | --- | --- | --- |
-| `PRIVACY_TYPE_PUBLIC`（默认） | 是 | 是（不包含VoIP类音频） | 例如，`STREAM_USAGE_VOICE_COMMUNICATION`和`STREAM_USAGE_VIDEO_COMMUNICATION`类型的音频流不会被屏幕投射。 |
-| `PRIVACY_TYPE_PRIVATE` | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
-| `PRIVACY_TYPE_SHARED` | 否 | 是（包含VoIP类音频） | 允许VoIP类音频流被屏幕投射，适用于游戏直播、语音通话投播、会议投播等场景。 |
-
-典型场景及推荐配置：
-
-- 游戏直播：游戏本身的媒体音频默认可被投射，若游戏中同时存在语音通话音频需要一起投射，应将语音通话流的隐私类型设置为`PRIVACY_TYPE_SHARED`。
-- 语音通话投播：将通话音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`，允许通话音频通过屏幕投射输出到远端设备。
-- 会议投播：将会议音频流的隐私类型设置为`PRIVACY_TYPE_SHARED`，允许会议音频通过屏幕投射输出到远端设备。
