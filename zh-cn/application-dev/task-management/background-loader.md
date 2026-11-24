@@ -109,8 +109,6 @@
      taskId: taskId
    };
    try {
-     this.callee.off(backgroundLoader.ON_START);
-     this.callee.off(backgroundLoader.ON_STOP);
      backgroundLoader.unregisterTask(taskInfo);
      hilog.info(DOMAIN, 'testTag', 'unregisterTask successes');
      return 'Success';
