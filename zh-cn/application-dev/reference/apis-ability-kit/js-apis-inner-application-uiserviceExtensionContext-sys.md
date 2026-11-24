@@ -154,7 +154,7 @@ terminateSelf(): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | ------- | -------- |
 | 16000011 | The context does not exist. |
-| 16000050 | Internal error. |
+| 16000050 | Internal error. Possible causes: 1. Connect to system service failed; 2.Send restart message to system service failed; 3.System service failed to communicate with dependency module. |
 
 **示例：**
 
