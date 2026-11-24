@@ -1,7 +1,7 @@
 ---
 kits: ["Media Kit / 媒体服务"]
 description: "介绍AVScreenCapture的录屏模式（指定屏幕、主屏幕、指定窗口、虚拟扩展屏幕）及弹窗模式的配置方法与行为差异。"
-keywords: [AVScreenCapture, 录屏模式, 弹窗模式, OH_CaptureMode, Picker]
+keywords: [AVScreenCapture, 录屏模式, 弹窗模式, 录制指定窗口, 虚拟扩展屏幕, Picker]
 doctype: guide
 status: active
 ---
