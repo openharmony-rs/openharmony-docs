@@ -91,7 +91,7 @@ Parameter error.
 **处理步骤**
 
 1. 检查ability name真实存在且使能。
-2. 检查ability是否是主uiability，ability name拼写是否正确；检查应用是否已安装。
+2. 检查ability是否是主UIAbility，ability name拼写是否正确；检查应用是否已安装。
 3. 检查task id取值是否在合法范围内。
 4. 检查task id指定的任务是否注册。
 
