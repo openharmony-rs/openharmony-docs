@@ -37,7 +37,7 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
 registerTask(taskInfo: TaskInfo): void
 
-注册后台加载任务，成功后会将任务添加到后台加载任务队列，满足触发条件后系统调度执行该任务。多次注册会覆盖原有任务，仅最后一次生效。建议在`uiability.onCreate`生命周期中通过`Callee`注册`ON_START`和`ON_STOP`之后再注册后台加载任务。应用如果持有用户可感知的敏感权限，则不允许注册。
+注册后台加载任务，成功后会将任务添加到后台加载任务队列，满足触发条件后系统调度执行该任务。多次注册会覆盖原有任务，仅最后一次生效。建议在`UIAbility.onCreate`生命周期中通过`Callee`注册`ON_START`和`ON_STOP`之后再注册后台加载任务。应用如果持有用户可感知的敏感权限，则不允许注册。
 
 **起始版本：**  26.1.0
 
