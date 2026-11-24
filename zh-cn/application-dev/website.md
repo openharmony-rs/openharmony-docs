@@ -3933,7 +3933,7 @@
           - [CloudDisk](reference/apis-core-file-kit/capi-clouddisk.md)
         - 头文件<!--core-file-headerfile-->
           - [oh_environment.h](reference/apis-core-file-kit/capi-oh-environment-h.md)
-          - [error_code.h](reference/apis-core-file-kit/capi-error-code-h.md)
+          - [error_code.h](reference/apis-core-file-kit/capi-fileio-error-code-h.md)
           - [oh_fileio.h](reference/apis-core-file-kit/capi-oh-fileio-h.md)
           - [oh_file_share.h](reference/apis-core-file-kit/capi-oh-file-share-h.md)
           - [oh_file_uri.h](reference/apis-core-file-kit/capi-oh-file-uri-h.md)

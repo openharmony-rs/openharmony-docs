@@ -90,7 +90,7 @@ Common()
 | [ProgressMask](arkts-arkui-common-comp-progressmask-c.md) | ProgressMask用于设置遮罩的进度、最大值和颜色。 |
 | [RawInputEventWrapper](arkts-arkui-common-comp-rawinputeventwrapper-c.md) | 原始输入事件包装器类。 |
 | [ReadonlyEnvKey](arkts-arkui-common-comp-readonlyenvkey-c.md) | 定义只读系统环境键。 |
-| [ReadonlySystemEnvKey](arkts-arkui-common-comp-readonlysystemenvkey-c.md) | 定义只读的系统环境变量Key，继承自[SystemEnvKey\<T\>](arkts-arkui-common-comp-systemenvkey-c.md)。 |
+| [ReadonlySystemEnvKey](arkts-arkui-common-comp-readonlysystemenvkey-c.md) | 定义只读的系统环境变量Key，继承自[SystemEnvKey\&lt;T\&gt;](arkts-arkui-common-comp-systemenvkey-c.md)。 |
 | [ScrollableCommonMethod](arkts-arkui-common-comp-scrollablecommonmethod-c.md) | CommonScrollableMethod |
 | [ScrollResult](arkts-arkui-common-comp-scrollresult-c.md) | [OnWillScrollCallback](arkts-arkui-common-comp-onwillscrollcallback-t.md)返回值对象。 |
 | [SystemEnvKey](arkts-arkui-common-comp-systemenvkey-c.md) | 系统环境变量Key对应的类型。 |
@@ -100,7 +100,7 @@ Common()
 | [TransitionEffect](arkts-arkui-common-comp-transitioneffect-c.md) | TransitionEffect以函数的形式指定转场效果。 |
 | [WrappedBuilder](arkts-arkui-common-comp-wrappedbuilder-c.md) | `WrappedBuilder`是`@Builder`函数的包装类，用于封装全局`@Builder`函数及其参数，实现按引用传递和动态调用。 |
 | [WritableEnvKey](arkts-arkui-common-comp-writableenvkey-c.md) | 定义可写的系统环境变量Key集合，用于通过@Env装饰器获取对应的系统环境变量。可通过[WithEnv](arkts-arkui-withenv-comp-attribute.md#withenv)中的env方法设置局部环境变量值以影响后代组件渲染，具体示例请参见[示例2（设置局部布局方向）](../../../reference/apis-arkui/arkui-ts/ts-container-with-env.md#示例2设置局部布局方向)。 |
-| [WritableSystemEnvKey](arkts-arkui-common-comp-writablesystemenvkey-c.md) | 定义可写的系统环境变量Key，继承自[SystemEnvKey\<T\>](arkts-arkui-common-comp-systemenvkey-c.md)。 |
+| [WritableSystemEnvKey](arkts-arkui-common-comp-writablesystemenvkey-c.md) | 定义可写的系统环境变量Key，继承自[SystemEnvKey\&lt;T\&gt;](arkts-arkui-common-comp-systemenvkey-c.md)。 |
 
 <!--Del-->
 ### 类（系统接口）
@@ -116,7 +116,7 @@ Common()
 | --- | --- |
 | [AccessibilityHoverEvent](arkts-arkui-common-comp-accessibilityhoverevent-i.md) | 无障碍悬浮事件对象，用于获取触发无障碍悬浮事件时的详细信息，包括无障碍悬浮动作类型（type）、手指相对于组件/窗口/屏幕的坐标（x、y、windowX、windowY、displayX、displayY、globalDisplayX、globalDisplayY）等属性。 |
 | [AlignRuleOption](arkts-arkui-common-comp-alignruleoption-i.md) | 相对布局组件中子组件的对齐规则。 |
-| [AnimatableArithmetic](arkts-arkui-common-comp-animatablearithmetic-i.md) | 该接口定义非number数据类型的动画运算规则。对非number类型的数据（如数组、结构体、颜色等）做动画，需要实现AnimatableArithmetic\<T\>接口中加法、减法、乘法和判断相等函数，使得该数据能参与动画的插值运算和识别该数据是否发生改变。即定义它们为实现了AnimatableArithmetic\<T\>接口的类型。 |
+| [AnimatableArithmetic](arkts-arkui-common-comp-animatablearithmetic-i.md) | 该接口定义非number数据类型的动画运算规则。对非number类型的数据（如数组、结构体、颜色等）做动画，需要实现AnimatableArithmetic\&lt;T\&gt;接口中加法、减法、乘法和判断相等函数，使得该数据能参与动画的插值运算和识别该数据是否发生改变。即定义它们为实现了AnimatableArithmetic\&lt;T\&gt;接口的类型。 |
 | [AnimateParam](arkts-arkui-common-comp-animateparam-i.md) | 动画效果相关参数。 |
 | [AreaChangeOptions](arkts-arkui-common-comp-areachangeoptions-i.md) | 区域变化相关的参数。 |
 | [AttributeModifier](arkts-arkui-common-comp-attributemodifier-i.md) | 开发者需要自定义class实现AttributeModifier接口。 |
@@ -9631,7 +9631,7 @@ struct Index {
 
 ### 示例19（根据触发方式弹出不同内容的菜单）
 
-该示例通过在[bindContextMenuWithResponse](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenuwithresponse)中传入CustomBuilderT<ResponseType>给目标组件绑定菜单，组件会在UI函数中返回弹出菜单的触发方式，开发者可根据返回的触发方式实现差异化显示。
+该示例通过在[bindContextMenuWithResponse](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenuwithresponse)中传入CustomBuilderT&lt;ResponseType&gt;给目标组件绑定菜单，组件会在UI函数中返回弹出菜单的触发方式，开发者可根据返回的触发方式实现差异化显示。
 
 从API version 23开始，新增了bindContextMenuWithResponse的接口。
 

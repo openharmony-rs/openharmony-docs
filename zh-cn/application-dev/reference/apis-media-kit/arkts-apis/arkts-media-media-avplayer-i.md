@@ -4788,8 +4788,6 @@ url?: string
 
 1. fd类型播放：fd://xx。
 
-![](../../../reference/apis-media-kit/figures/zh-cn_image_url.png)
-
 2. http网络播放：`http://xx`。
 3. https网络播放：`https://xx`。
 4. HLS网络播放路径：`http://xx`或者`https://xx`。

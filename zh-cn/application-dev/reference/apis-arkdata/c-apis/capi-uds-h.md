@@ -18,7 +18,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md) | OH_UDMF_VirtualFileCallbacks | 描述用于提供虚拟文件元数据和内容的回调。<br> <code>structSize</code>必须设置为<code>sizeof(OH_UDMF_VirtualFileCallbacks)</code>。 <code>onRead</code>为必选回调，<code>onStat</code>和<code>onCancel</code>为可选回调；所有文件必须预先声明大小。 不需要取消通知时，将<code>onCancel</code>设置为nullptr。 不同线程可能并发调用回调，回调不得无限期阻塞。 |
+| [OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md) | OH_UDMF_VirtualFileCallbacks | 描述用于提供虚拟文件元数据和内容的回调。<br> `structSize`必须设置为`sizeof(OH_UDMF_VirtualFileCallbacks)`。 `onRead`为必选回调，`onStat`和`onCancel`为可选回调；所有文件必须预先声明大小。 不需要取消通知时，将`onCancel`设置为nullptr。 不同线程可能并发调用回调，回调不得无限期阻塞。 |
 | [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md) | OH_UdsPlainText | 描述纯文本类型数据的统一数据结构。 |
 | [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md) | OH_UdsHyperlink | 描述超链接类型的统一数据结构。 |
 | [OH_UdsHtml](capi-udmf-oh-udshtml.md) | OH_UdsHtml | 描述超文本标记语言类型的统一数据结构。 |
@@ -43,7 +43,7 @@
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
 | [typedef OH_UDMF_VirtualItem* (\*OH_UDMF_VirtualFileOnStat)(void* context, const char* id)](#oh_udmf_virtualfileonstat) | OH_UDMF_VirtualFileOnStat | 需要获取虚拟文件元数据时调用。<br> 返回的节点必须由[OH_UDMF_CreateVirtualFileItem](capi-uds-h.md#oh_udmf_createvirtualfileitem)创建，其所有权将转移给UDMF，回调返回后不得销毁该节点。 |
-| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)](#oh_udmf_virtualfileonread) | OH_UDMF_VirtualFileOnRead | 需要读取虚拟文件数据时调用。<br> 回调最多将<code>length</code>字节写入<code>data</code>，并通过<code>bytesRead</code>返回实际写入字节数。 实际字节数可以小于<code>length</code>，也可以为零。 |
+| [typedef int (\*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)](#oh_udmf_virtualfileonread) | OH_UDMF_VirtualFileOnRead | 需要读取虚拟文件数据时调用。<br> 回调最多将`length`字节写入`data`，并通过`bytesRead`返回实际写入字节数。 实际字节数可以小于`length`，也可以为零。 |
 | [typedef int (\*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idList, uint32_t count)](#oh_udmf_virtualfileoncancel) | OH_UDMF_VirtualFileOnCancel | 取消虚拟文件操作时调用。 |
 | [typedef void (\*OH_UDMF_VirtualFileFinalize)(void* context)](#oh_udmf_virtualfilefinalize) | OH_UDMF_VirtualFileFinalize | 释放UDMF持有的用户上下文。<br> 引用该上下文的全部虚拟文件对象释放后，此回调仅执行一次。回调可能在任意线程执行。 |
 | [OH_UdsPlainText* OH_UdsPlainText_Create()](#oh_udsplaintext_create) | - | 创建纯文本类型[OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)指针及实例对象。当不再需要使用指针时，请使用[OH_UdsPlainText_Destroy](capi-uds-h.md#oh_udsplaintext_destroy)销毁实例对象，否则会导致内存泄漏。 |
@@ -106,8 +106,8 @@
 | [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)](#oh_udmf_destroyvirtualitem) | - | 销毁虚拟节点。 |
 | [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)](#oh_udmf_setvirtualfilesize) | - | 设置虚拟文件节点的文件大小。 |
 | [int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item)](#oh_udmf_clearvirtualfilesize) | - | 在构建过程中清除虚拟文件节点必须设置的文件大小。<br> 清除后，必须再次通过[OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize)设置非负文件大小，才能将节点添加到目录或用于创建 虚拟文件信息；stat回调不能替代此步骤。 |
-| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)](#oh_udmf_addvirtualitemchild) | - | 向虚拟目录添加子节点。<br> 此接口会复制<code>child</code>，调用方仍持有原节点的所有权。 |
-| [OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | 创建虚拟文件信息。<br> 此接口会复制节点树和回调表。<code>context</code>非nullptr时必须提供<code>finalize</code>。 接口执行成功后，UDMF持有该上下文，直到最后一个引用释放。 |
+| [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)](#oh_udmf_addvirtualitemchild) | - | 向虚拟目录添加子节点。<br> 此接口会复制`child`，调用方仍持有原节点的所有权。 |
+| [OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | 创建虚拟文件信息。<br> 此接口会复制节点树和回调表。`context`非nullptr时必须提供`finalize`。 接口执行成功后，UDMF持有该上下文，直到最后一个引用释放。 |
 | [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)](#oh_udmf_destroyvirtualfileinfo) | - | 销毁虚拟文件信息。<br> 虚拟文件信息已附加到文件Uri或统一数据记录时，回调状态会保持有效，直到相关引用全部释放。 |
 | [int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_VirtualFileInfo* info)](#oh_udmf_setfileurivirtualentry) | - | 为文件Uri附加虚拟文件信息。 |
 | [int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)](#oh_udmf_clearfileurivirtualentry) | - | 从文件Uri移除虚拟文件信息。 |
@@ -246,7 +246,7 @@ typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t 
 
 **描述：**
 
-需要读取虚拟文件数据时调用。<br> 回调最多将<code>length</code>字节写入<code>data</code>，并通过<code>bytesRead</code>返回实际写入字节数。 实际字节数可以小于<code>length</code>，也可以为零。
+需要读取虚拟文件数据时调用。<br> 回调最多将`length`字节写入`data`，并通过`bytesRead`返回实际写入字节数。 实际字节数可以小于`length`，也可以为零。
 
 <!--Device-typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)--><!--Device-typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t offset, uint32_t length, uint8_t* data, uint32_t* bytesRead)-End-->
 
@@ -263,7 +263,7 @@ typedef int (*OH_UDMF_VirtualFileOnRead)(void* context, const char* id, int64_t 
 | int64_t offset | [in] 读取偏移量，单位为字节。 |
 | uint32_t length | [in] 最大读取长度。 |
 | uint8_t* data | [out] UDMF提供的目标缓冲区，仅在回调执行期间有效。 |
-| uint32_t* bytesRead | [out] 实际写入<code>data</code>的字节数。 |
+| uint32_t* bytesRead | [out] 实际写入`data`的字节数。 |
 
 **返回值：**
 
@@ -298,7 +298,7 @@ typedef int (*OH_UDMF_VirtualFileOnCancel)(void* context, const char* const *idL
 | -- | -- |
 | void* context | [in] 通过[OH_UDMF_CreateVirtualFileInfo](capi-uds-h.md#oh_udmf_createvirtualfileinfo)传入的用户上下文。 |
 | const char* const *idList | [in] 被取消的虚拟文件标识列表。 该数组及其中的字符串仅在回调执行期间有效。 |
-| uint32_t count | [in] <code>idList</code>中的标识数量。 |
+| uint32_t count | [in] `idList`中的标识数量。 |
 
 **返回值：**
 
@@ -2230,7 +2230,7 @@ int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示设置成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示<code>item</code>无效、不是文件节点或<code>size</code>为负数。</li> </ul> |
+| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示设置成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示`item`无效、不是文件节点或`size`为负数。</li> </ul> |
 
 **参考：**
 
@@ -2263,7 +2263,7 @@ int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示清除成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示<code>item</code>无效或不是文件节点。</li> </ul> |
+| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示清除成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示`item`无效或不是文件节点。</li> </ul> |
 
 **参考：**
 
@@ -2278,7 +2278,7 @@ int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_Vi
 
 **描述：**
 
-向虚拟目录添加子节点。<br> 此接口会复制<code>child</code>，调用方仍持有原节点的所有权。
+向虚拟目录添加子节点。<br> 此接口会复制`child`，调用方仍持有原节点的所有权。
 
 <!--Device-int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)--><!--Device-int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)-End-->
 
@@ -2297,7 +2297,7 @@ int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_Vi
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示添加成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示节点无效、<code>directory</code>不是目录，或结果违反虚拟文件树约束。</li> </ul> |
+| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示添加成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示节点无效、`directory`不是目录，或结果违反虚拟文件树约束。</li> </ul> |
 
 **参考：**
 
@@ -2312,7 +2312,7 @@ OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem
 
 **描述：**
 
-创建虚拟文件信息。<br> 此接口会复制节点树和回调表。<code>context</code>非nullptr时必须提供<code>finalize</code>。 接口执行成功后，UDMF持有该上下文，直到最后一个引用释放。
+创建虚拟文件信息。<br> 此接口会复制节点树和回调表。`context`非nullptr时必须提供`finalize`。 接口执行成功后，UDMF持有该上下文，直到最后一个引用释放。
 
 <!--Device-OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)--><!--Device-OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)-End-->
 
@@ -2329,7 +2329,7 @@ OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem
 | [const OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* itemInfo | [in] 虚拟根节点，树中的每个文件都必须显式设置非负文件大小。 |
 | [const OH_UDMF_VirtualFileCallbacks](capi-udmf-oh-udmf-virtualfilecallbacks.md)* callbacks | [in] 虚拟文件回调。 |
 | void* context | [in] 传递给各回调的用户上下文。 |
-| [OH_UDMF_VirtualFileFinalize](capi-uds-h.md#oh_udmf_virtualfilefinalize) finalize | [in] 用于释放<code>context</code>的回调。 |
+| [OH_UDMF_VirtualFileFinalize](capi-uds-h.md#oh_udmf_virtualfilefinalize) finalize | [in] 用于释放`context`的回调。 |
 
 **返回值：**
 
@@ -2386,7 +2386,7 @@ int OH_UDMF_SetFileUriVirtualEntry(OH_UdsFileUri* fileUri, const OH_UDMF_Virtual
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示附加成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示<code>fileUri</code>或<code>info</code>无效。</li> </ul> |
+| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示附加成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示`fileUri`或`info`无效。</li> </ul> |
 
 **参考：**
 
@@ -2419,7 +2419,7 @@ int OH_UDMF_ClearFileUriVirtualEntry(OH_UdsFileUri* fileUri)
 
 | 类型 | 说明 |
 | -- | -- |
-| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示移除成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示<code>fileUri</code>无效。</li> </ul> |
+| int | 返回执行状态码。具体请参阅[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)。<ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) 表示移除成功。</li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) 表示`fileUri`无效。</li> </ul> |
 
 **参考：**
 

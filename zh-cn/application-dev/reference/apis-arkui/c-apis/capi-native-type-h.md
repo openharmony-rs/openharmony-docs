@@ -4,7 +4,7 @@
 
 提供NativeModule公共的类型定义。
 
-**引用文件：** <arkui/native_type.h>
+**引用文件：** &lt;arkui/native_type.h&gt;
 
 **库：** libace_ndk.z.so
 
@@ -46,7 +46,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [ArkUI_XComponentType](#arkui_xcomponenttype) | ArkUI_XComponentType | Enumerates the types of the <b><XComponent></b> component. |
+| [ArkUI_XComponentType](#arkui_xcomponenttype) | ArkUI_XComponentType | Enumerates the types of the <b>&lt;XComponent&gt;</b> component. |
 | [ArkUI_CopyOptions](#arkui_copyoptions) | ArkUI_CopyOptions | 定义文本复制粘贴模式枚举值。 |
 | [ArkUI_ShadowType](#arkui_shadowtype) | ArkUI_ShadowType | Enumerates the shadow types. |
 | [ArkUI_FocusWrapMode](#arkui_focuswrapmode) | ArkUI_FocusWrapMode | 组件走焦换行规则。Grid、List组件默认值为ARKUI_FOCUS_WRAP_MODE_DEFAULT。 |
@@ -398,7 +398,7 @@ enum ArkUI_XComponentType
 
 **描述：**
 
-Enumerates the types of the <b><XComponent></b> component.
+Enumerates the types of the <b>&lt;XComponent&gt;</b> component.
 
 <!--Device-ArkUI_XComponentType--><!--Device-ArkUI_XComponentType-End-->
 

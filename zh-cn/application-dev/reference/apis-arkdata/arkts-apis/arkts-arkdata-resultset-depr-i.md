@@ -572,7 +572,7 @@ columnCount: number
 columnNames: Array<string>
 ```
 
-columnNames: Array<string>
+columnNames: Array&lt;string&gt;
 
 获取结果集中所有列的名称。
 
@@ -584,7 +584,7 @@ columnNames: Array<string>
 
 **替代接口：** [columnNames](arkts-arkdata-relationalstore-resultset-i.md#columnnames)
 
-<!--Device-ResultSet-columnNames: Array<string>--><!--Device-ResultSet-columnNames: Array<string>-End-->
+<!--Device-ResultSet-columnNames: Array&lt;string&gt;--><!--Device-ResultSet-columnNames: Array&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 

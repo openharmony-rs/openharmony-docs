@@ -30,7 +30,7 @@ function showDialog(options: ShowDialogOptions, callback: AsyncCallback<ShowDial
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-promptAction-function showDialog(options: ShowDialogOptions, callback: AsyncCallback<ShowDialogSuccessResponse>): void--><!--Device-promptAction-function showDialog(options: ShowDialogOptions, callback: AsyncCallback<ShowDialogSuccessResponse>): void-End-->
+<!--Device-promptAction-function showDialog(options: ShowDialogOptions, callback: AsyncCallback&lt;ShowDialogSuccessResponse&gt;): void--><!--Device-promptAction-function showDialog(options: ShowDialogOptions, callback: AsyncCallback&lt;ShowDialogSuccessResponse&gt;): void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -50,7 +50,7 @@ function showDialog(options: ShowDialogOptions, callback: AsyncCallback<ShowDial
 
 **示例**
 
-showDialog(options: ShowDialogOptions, callback: AsyncCallback<ShowDialogSuccessResponse>):void
+showDialog(options: ShowDialogOptions, callback: AsyncCallback&lt;ShowDialogSuccessResponse&gt;):void
 
 创建并显示对话框，对话框响应结果使用callback异步回调返回。
 
@@ -228,7 +228,7 @@ function showDialog(options: ShowDialogOptions): Promise<ShowDialogSuccessRespon
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-promptAction-function showDialog(options: ShowDialogOptions): Promise<ShowDialogSuccessResponse>--><!--Device-promptAction-function showDialog(options: ShowDialogOptions): Promise<ShowDialogSuccessResponse>-End-->
+<!--Device-promptAction-function showDialog(options: ShowDialogOptions): Promise&lt;ShowDialogSuccessResponse&gt;--><!--Device-promptAction-function showDialog(options: ShowDialogOptions): Promise&lt;ShowDialogSuccessResponse&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -253,7 +253,7 @@ function showDialog(options: ShowDialogOptions): Promise<ShowDialogSuccessRespon
 
 **示例**
 
-showDialog(options: ShowDialogOptions): Promise<ShowDialogSuccessResponse>
+showDialog(options: ShowDialogOptions): Promise&lt;ShowDialogSuccessResponse&gt;
 
 创建并显示对话框，对话框通过Promise返回结果。
 

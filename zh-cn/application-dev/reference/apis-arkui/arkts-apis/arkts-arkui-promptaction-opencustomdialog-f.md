@@ -34,7 +34,7 @@ function openCustomDialog(options: CustomDialogOptions): Promise<number>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-promptAction-function openCustomDialog(options: CustomDialogOptions): Promise<number>--><!--Device-promptAction-function openCustomDialog(options: CustomDialogOptions): Promise<number>-End-->
+<!--Device-promptAction-function openCustomDialog(options: CustomDialogOptions): Promise&lt;number&gt;--><!--Device-promptAction-function openCustomDialog(options: CustomDialogOptions): Promise&lt;number&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -59,7 +59,7 @@ function openCustomDialog(options: CustomDialogOptions): Promise<number>
 
 **示例**
 
-openCustomDialog(options: CustomDialogOptions): Promise<number>
+openCustomDialog(options: CustomDialogOptions): Promise&lt;number&gt;
 
 打开自定义弹窗。通过Promise返回结果。
 

@@ -292,11 +292,11 @@ fontFeature?: ResourceStr
 
 设置文字特性效果，比如数字等宽的特性。
 
-格式为：normal | <feature-tag-value>
+格式为：normal | &lt;feature-tag-value&gt;
 
-<feature-tag-value>的格式为：<string> [ <integer> | on | off ]
+&lt;feature-tag-value&gt;的格式为：&lt;string&gt; [ &lt;integer&gt; | on | off ]
 
-<feature-tag-value>的个数可以有多个，中间用','隔开。
+&lt;feature-tag-value&gt;的个数可以有多个，中间用','隔开。
 
 例如，使用等宽数字的输入格式为："ss01" on。默认值为`undefined`。
 
@@ -438,7 +438,7 @@ onCopy?: Callback<string>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onCopy?: Callback<string>--><!--Device-SearchParams-onCopy?: Callback<string>-End-->
+<!--Device-SearchParams-onCopy?: Callback&lt;string&gt;--><!--Device-SearchParams-onCopy?: Callback&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -456,7 +456,7 @@ onCut?: Callback<string>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onCut?: Callback<string>--><!--Device-SearchParams-onCut?: Callback<string>-End-->
+<!--Device-SearchParams-onCut?: Callback&lt;string&gt;--><!--Device-SearchParams-onCut?: Callback&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -474,7 +474,7 @@ onDidDelete?: Callback<DeleteValue>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onDidDelete?: Callback<DeleteValue>--><!--Device-SearchParams-onDidDelete?: Callback<DeleteValue>-End-->
+<!--Device-SearchParams-onDidDelete?: Callback&lt;DeleteValue&gt;--><!--Device-SearchParams-onDidDelete?: Callback&lt;DeleteValue&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -492,7 +492,7 @@ onDidInsert?: Callback<InsertValue>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onDidInsert?: Callback<InsertValue>--><!--Device-SearchParams-onDidInsert?: Callback<InsertValue>-End-->
+<!--Device-SearchParams-onDidInsert?: Callback&lt;InsertValue&gt;--><!--Device-SearchParams-onDidInsert?: Callback&lt;InsertValue&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -510,7 +510,7 @@ onEditChange?: Callback<boolean>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onEditChange?: Callback<boolean>--><!--Device-SearchParams-onEditChange?: Callback<boolean>-End-->
+<!--Device-SearchParams-onEditChange?: Callback&lt;boolean&gt;--><!--Device-SearchParams-onEditChange?: Callback&lt;boolean&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -528,7 +528,7 @@ onSubmit?: Callback<string> | SearchSubmitCallback
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onSubmit?: Callback<string> | SearchSubmitCallback--><!--Device-SearchParams-onSubmit?: Callback<string> | SearchSubmitCallback-End-->
+<!--Device-SearchParams-onSubmit?: Callback&lt;string&gt; | SearchSubmitCallback--><!--Device-SearchParams-onSubmit?: Callback&lt;string&gt; | SearchSubmitCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -546,7 +546,7 @@ onWillDelete?: Callback<DeleteValue, boolean>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onWillDelete?: Callback<DeleteValue, boolean>--><!--Device-SearchParams-onWillDelete?: Callback<DeleteValue, boolean>-End-->
+<!--Device-SearchParams-onWillDelete?: Callback&lt;DeleteValue, boolean&gt;--><!--Device-SearchParams-onWillDelete?: Callback&lt;DeleteValue, boolean&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -564,7 +564,7 @@ onWillInsert?: Callback<InsertValue, boolean>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-SearchParams-onWillInsert?: Callback<InsertValue, boolean>--><!--Device-SearchParams-onWillInsert?: Callback<InsertValue, boolean>-End-->
+<!--Device-SearchParams-onWillInsert?: Callback&lt;InsertValue, boolean&gt;--><!--Device-SearchParams-onWillInsert?: Callback&lt;InsertValue, boolean&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

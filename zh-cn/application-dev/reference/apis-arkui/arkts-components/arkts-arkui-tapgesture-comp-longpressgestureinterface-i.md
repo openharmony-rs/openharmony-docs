@@ -14,7 +14,7 @@ interface LongPressGestureInterface extends GestureInterface<LongPressGestureInt
 
 **起始版本：** 7
 
-<!--Device-unnamed-interface LongPressGestureInterface extends GestureInterface<LongPressGestureInterface>--><!--Device-unnamed-interface LongPressGestureInterface extends GestureInterface<LongPressGestureInterface>-End-->
+<!--Device-unnamed-interface LongPressGestureInterface extends GestureInterface&lt;LongPressGestureInterface&gt;--><!--Device-unnamed-interface LongPressGestureInterface extends GestureInterface&lt;LongPressGestureInterface&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -24,7 +24,7 @@ interface LongPressGestureInterface extends GestureInterface<LongPressGestureInt
 (value?: { fingers?: number; repeat?: boolean; duration?: number }): LongPressGestureInterface
 ```
 
-创建长按手势对象。继承自[GestureInterface<T>](arkts-arkui-tapgesture-comp-gestureinterface-i.md)。
+创建长按手势对象。继承自[GestureInterface&lt;T&gt;](arkts-arkui-tapgesture-comp-gestureinterface-i.md)。
 
 当组件默认支持可拖拽时，如Text、TextInput、TextArea、HyperLink、Image和RichEditor等组件。长按手势与拖拽会出现冲突，事件优先级如下：
 
@@ -158,7 +158,7 @@ onActionCancel(event: Callback<GestureEvent>): LongPressGestureInterface
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-LongPressGestureInterface-onActionCancel(event: Callback<GestureEvent>): LongPressGestureInterface--><!--Device-LongPressGestureInterface-onActionCancel(event: Callback<GestureEvent>): LongPressGestureInterface-End-->
+<!--Device-LongPressGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): LongPressGestureInterface--><!--Device-LongPressGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): LongPressGestureInterface-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

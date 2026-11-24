@@ -8,11 +8,11 @@ interface AutoFinalizer<T>
 
 > **说明：** 
 > 
-> AutoFinalizer<T>需要和AutoFinalizerCleaner<T>一起使用，只实现该接口类没有任何功能。
+> AutoFinalizer&lt;T&gt;需要和AutoFinalizerCleaner&lt;T&gt;一起使用，只实现该接口类没有任何功能。
 
 **起始版本：** 22
 
-<!--Device-util-interface AutoFinalizer<T>--><!--Device-util-interface AutoFinalizer<T>-End-->
+<!--Device-util-interface AutoFinalizer&lt;T&gt;--><!--Device-util-interface AutoFinalizer&lt;T&gt;-End-->
 
 **系统能力：** SystemCapability.Utils.Lang
 

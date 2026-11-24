@@ -1,4 +1,4 @@
-# OHIPCParcel
+# OHIPCParcel（oh-nativebuffer）
 
 ```c
 typedef struct OHIPCParcel OHIPCParcel

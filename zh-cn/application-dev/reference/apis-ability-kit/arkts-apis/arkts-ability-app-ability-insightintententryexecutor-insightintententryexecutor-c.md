@@ -8,7 +8,7 @@ declare class InsightIntentEntryExecutor<T>
 
 **起始版本：** 20
 
-<!--Device-unnamed-declare class InsightIntentEntryExecutor<T>--><!--Device-unnamed-declare class InsightIntentEntryExecutor<T>-End-->
+<!--Device-unnamed-declare class InsightIntentEntryExecutor&lt;T&gt;--><!--Device-unnamed-declare class InsightIntentEntryExecutor&lt;T&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -32,7 +32,7 @@ onExecute(): Promise<insightIntent.IntentResult<T>>
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-InsightIntentEntryExecutor-onExecute(): Promise<insightIntent.IntentResult<T>>--><!--Device-InsightIntentEntryExecutor-onExecute(): Promise<insightIntent.IntentResult<T>>-End-->
+<!--Device-InsightIntentEntryExecutor-onExecute(): Promise&lt;insightIntent.IntentResult&lt;T&gt;&gt;--><!--Device-InsightIntentEntryExecutor-onExecute(): Promise&lt;insightIntent.IntentResult&lt;T&gt;&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -40,7 +40,7 @@ onExecute(): Promise<insightIntent.IntentResult<T>>
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;[insightIntent.IntentResult](arkts-ability-insightintent-intentresult-i.md)&lt;T&gt;&gt; | Promise对象。返回[insightIntent.IntentResult<T>](arkts-ability-insightintent-intentresult-i.md)对象，表示意图执行结果。 |
+| Promise&lt;[insightIntent.IntentResult](arkts-ability-insightintent-intentresult-i.md)&lt;T&gt;&gt; | Promise对象。返回[insightIntent.IntentResult&lt;T&gt;](arkts-ability-insightintent-intentresult-i.md)对象，表示意图执行结果。 |
 
 ## context
 

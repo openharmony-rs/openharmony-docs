@@ -38,7 +38,7 @@ getReceivingSurfaceId(callback: AsyncCallback<string>): void
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-getReceivingSurfaceId(callback: AsyncCallback<string>): void--><!--Device-ImageReceiver-getReceivingSurfaceId(callback: AsyncCallback<string>): void-End-->
+<!--Device-ImageReceiver-getReceivingSurfaceId(callback: AsyncCallback&lt;string&gt;): void--><!--Device-ImageReceiver-getReceivingSurfaceId(callback: AsyncCallback&lt;string&gt;): void-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -74,7 +74,7 @@ getReceivingSurfaceId(): Promise<string>
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-getReceivingSurfaceId(): Promise<string>--><!--Device-ImageReceiver-getReceivingSurfaceId(): Promise<string>-End-->
+<!--Device-ImageReceiver-getReceivingSurfaceId(): Promise&lt;string&gt;--><!--Device-ImageReceiver-getReceivingSurfaceId(): Promise&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -108,7 +108,7 @@ off(type: 'imageArrival', callback?: AsyncCallback<void>): void
 
 **起始版本：** 13
 
-<!--Device-ImageReceiver-off(type: 'imageArrival', callback?: AsyncCallback<void>): void--><!--Device-ImageReceiver-off(type: 'imageArrival', callback?: AsyncCallback<void>): void-End-->
+<!--Device-ImageReceiver-off(type: 'imageArrival', callback?: AsyncCallback&lt;void&gt;): void--><!--Device-ImageReceiver-off(type: 'imageArrival', callback?: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -141,7 +141,7 @@ on(type: 'imageArrival', callback: AsyncCallback<void>): void
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-on(type: 'imageArrival', callback: AsyncCallback<void>): void--><!--Device-ImageReceiver-on(type: 'imageArrival', callback: AsyncCallback<void>): void-End-->
+<!--Device-ImageReceiver-on(type: 'imageArrival', callback: AsyncCallback&lt;void&gt;): void--><!--Device-ImageReceiver-on(type: 'imageArrival', callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -184,7 +184,7 @@ readLatestImage(callback: AsyncCallback<Image>): void
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-readLatestImage(callback: AsyncCallback<Image>): void--><!--Device-ImageReceiver-readLatestImage(callback: AsyncCallback<Image>): void-End-->
+<!--Device-ImageReceiver-readLatestImage(callback: AsyncCallback&lt;Image&gt;): void--><!--Device-ImageReceiver-readLatestImage(callback: AsyncCallback&lt;Image&gt;): void-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -239,7 +239,7 @@ readLatestImage(): Promise<Image>
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-readLatestImage(): Promise<Image>--><!--Device-ImageReceiver-readLatestImage(): Promise<Image>-End-->
+<!--Device-ImageReceiver-readLatestImage(): Promise&lt;Image&gt;--><!--Device-ImageReceiver-readLatestImage(): Promise&lt;Image&gt;-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -292,7 +292,7 @@ readNextImage(callback: AsyncCallback<Image>): void
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-readNextImage(callback: AsyncCallback<Image>): void--><!--Device-ImageReceiver-readNextImage(callback: AsyncCallback<Image>): void-End-->
+<!--Device-ImageReceiver-readNextImage(callback: AsyncCallback&lt;Image&gt;): void--><!--Device-ImageReceiver-readNextImage(callback: AsyncCallback&lt;Image&gt;): void-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -347,7 +347,7 @@ readNextImage(): Promise<Image>
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-readNextImage(): Promise<Image>--><!--Device-ImageReceiver-readNextImage(): Promise<Image>-End-->
+<!--Device-ImageReceiver-readNextImage(): Promise&lt;Image&gt;--><!--Device-ImageReceiver-readNextImage(): Promise&lt;Image&gt;-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -398,7 +398,7 @@ release(callback: AsyncCallback<void>): void
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-release(callback: AsyncCallback<void>): void--><!--Device-ImageReceiver-release(callback: AsyncCallback<void>): void-End-->
+<!--Device-ImageReceiver-release(callback: AsyncCallback&lt;void&gt;): void--><!--Device-ImageReceiver-release(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -438,7 +438,7 @@ release(): Promise<void>
 
 **起始版本：** 9
 
-<!--Device-ImageReceiver-release(): Promise<void>--><!--Device-ImageReceiver-release(): Promise<void>-End-->
+<!--Device-ImageReceiver-release(): Promise&lt;void&gt;--><!--Device-ImageReceiver-release(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
@@ -490,7 +490,7 @@ setMemoryName(name: string): void
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [7900201](../errorcode-image.md#7900201-无效参数) | 参数无效。可能原因：<ol><li>name为空。</li> <li>过滤后name中无可视字符。</li> <li>name的长度超过255字节。</li> <li>请确保name参数包含可见ASCII字符。</li></ol> |
+| [7900201](../errorcode-image.md#7900201-无效参数) | 参数无效。可能原因：<br>1. name为空。<br>2. 过滤后name中无可视字符。<br>3. name的长度超过255字节。<br>4. 请确保name参数包含可见ASCII字符。 |
 
 **示例**
 

@@ -1,4 +1,4 @@
-# NativeWindow
+# NativeWindow（oh-nativeimage）
 
 ```c
 typedef struct NativeWindow OHNativeWindow

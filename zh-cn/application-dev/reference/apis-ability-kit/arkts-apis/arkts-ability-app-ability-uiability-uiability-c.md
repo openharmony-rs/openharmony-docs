@@ -79,7 +79,7 @@ UIAbility生命周期回调，当UIAbility侧滑返回时触发，根据返回�
 
 | 类型 | 说明 |
 | --- | --- |
-| boolean | The value <code>true</code> means that the UIAbility instance will be moved to the background and will not be destroyed, and <code>false</code> means that the UIAbility instance will be destroyed. |
+| boolean | The value `true` means that the UIAbility instance will be moved to the background and will not be destroyed, and `false` means that the UIAbility instance will be destroyed. |
 
 **示例**
 
@@ -113,7 +113,7 @@ UIAbility生命周期回调，在多设备协同场景下，协同方应用在�
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-UIAbility-onCollaborate(wantParam: Record<string, Object>): AbilityConstant.CollaborateResult--><!--Device-UIAbility-onCollaborate(wantParam: Record<string, Object>): AbilityConstant.CollaborateResult-End-->
+<!--Device-UIAbility-onCollaborate(wantParam: Record&lt;string, Object&gt;): AbilityConstant.CollaborateResult--><!--Device-UIAbility-onCollaborate(wantParam: Record&lt;string, Object&gt;): AbilityConstant.CollaborateResult-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -159,7 +159,7 @@ onContinue(wantParam: Record<string, Object>):AbilityConstant.OnContinueResult |
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onContinue(wantParam: Record<string, Object>):    AbilityConstant.OnContinueResult | Promise<AbilityConstant.OnContinueResult>--><!--Device-UIAbility-onContinue(wantParam: Record<string, Object>):    AbilityConstant.OnContinueResult | Promise<AbilityConstant.OnContinueResult>-End-->
+<!--Device-UIAbility-onContinue(wantParam: Record&lt;string, Object&gt;):    AbilityConstant.OnContinueResult | Promise&lt;AbilityConstant.OnContinueResult&gt;--><!--Device-UIAbility-onContinue(wantParam: Record&lt;string, Object&gt;):    AbilityConstant.OnContinueResult | Promise&lt;AbilityConstant.OnContinueResult&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -280,7 +280,7 @@ onDestroy(): void | Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onDestroy(): void | Promise<void>--><!--Device-UIAbility-onDestroy(): void | Promise<void>-End-->
+<!--Device-UIAbility-onDestroy(): void | Promise&lt;void&gt;--><!--Device-UIAbility-onDestroy(): void | Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -424,7 +424,7 @@ onDump(params: Array<string>): Array<string>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onDump(params: Array<string>): Array<string>--><!--Device-UIAbility-onDump(params: Array<string>): Array<string>-End-->
+<!--Device-UIAbility-onDump(params: Array&lt;string&gt;): Array&lt;string&gt;--><!--Device-UIAbility-onDump(params: Array&lt;string&gt;): Array&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -556,7 +556,7 @@ onPrepareToTerminate(): boolean
 
 | 类型 | 说明 |
 | --- | --- |
-| boolean | Whether to terminate the UIAbility. <br>The value <code>true</code> means that the termination process is canceled. <br>The value <code>false</code> means to continue terminating the UIAbility. |
+| boolean | Whether to terminate the UIAbility. <br>The value `true` means that the termination process is canceled. <br>The value `false` means to continue terminating the UIAbility. |
 
 **示例**
 
@@ -617,7 +617,7 @@ onPrepareToTerminateAsync(): Promise<boolean>
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onPrepareToTerminateAsync(): Promise<boolean>--><!--Device-UIAbility-onPrepareToTerminateAsync(): Promise<boolean>-End-->
+<!--Device-UIAbility-onPrepareToTerminateAsync(): Promise&lt;boolean&gt;--><!--Device-UIAbility-onPrepareToTerminateAsync(): Promise&lt;boolean&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -625,7 +625,7 @@ onPrepareToTerminateAsync(): Promise<boolean>
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;boolean&gt; | Promise used to return the result. <br>The value <code>true</code> means that the termination process is canceled. <br>The value <code>false</code> means to continue terminating the UIAbility. |
+| Promise&lt;boolean&gt; | Promise used to return the result. <br>The value `true` means that the termination process is canceled. <br>The value `false` means to continue terminating the UIAbility. |
 
 **示例**
 
@@ -662,7 +662,7 @@ onSaveState(reason: AbilityConstant.StateType, wantParam: Record<string, Object>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onSaveState(reason: AbilityConstant.StateType, wantParam: Record<string, Object>): AbilityConstant.OnSaveResult--><!--Device-UIAbility-onSaveState(reason: AbilityConstant.StateType, wantParam: Record<string, Object>): AbilityConstant.OnSaveResult-End-->
+<!--Device-UIAbility-onSaveState(reason: AbilityConstant.StateType, wantParam: Record&lt;string, Object&gt;): AbilityConstant.OnSaveResult--><!--Device-UIAbility-onSaveState(reason: AbilityConstant.StateType, wantParam: Record&lt;string, Object&gt;): AbilityConstant.OnSaveResult-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -707,7 +707,7 @@ onSaveStateAsync(stateType: AbilityConstant.StateType, wantParam: Record<string,
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onSaveStateAsync(stateType: AbilityConstant.StateType, wantParam: Record<string, Object>): Promise<AbilityConstant.OnSaveResult>--><!--Device-UIAbility-onSaveStateAsync(stateType: AbilityConstant.StateType, wantParam: Record<string, Object>): Promise<AbilityConstant.OnSaveResult>-End-->
+<!--Device-UIAbility-onSaveStateAsync(stateType: AbilityConstant.StateType, wantParam: Record&lt;string, Object&gt;): Promise&lt;AbilityConstant.OnSaveResult&gt;--><!--Device-UIAbility-onSaveStateAsync(stateType: AbilityConstant.StateType, wantParam: Record&lt;string, Object&gt;): Promise&lt;AbilityConstant.OnSaveResult&gt;-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -754,7 +754,7 @@ onShare(wantParam: Record<string, Object>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-UIAbility-onShare(wantParam: Record<string, Object>): void--><!--Device-UIAbility-onShare(wantParam: Record<string, Object>): void-End-->
+<!--Device-UIAbility-onShare(wantParam: Record&lt;string, Object&gt;): void--><!--Device-UIAbility-onShare(wantParam: Record&lt;string, Object&gt;): void-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.AbilityCore
 
