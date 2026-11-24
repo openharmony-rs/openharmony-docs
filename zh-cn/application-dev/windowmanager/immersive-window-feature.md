@@ -96,30 +96,19 @@
 
 系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示。
 
-避让区域提供两种表示方式：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型获取其原始形状（Rect），可精确感知避让区的位置、尺寸及来源类型，适用于需精确避让某类区域形状的场景；基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向需要避让的距离，适用于只关心避让距离的通用布局避让场景。
+系统提供两类避让相关数据用于布局避让：[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)表示按类型划分的窗口避让区域，由四个方向的[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)描述其范围；[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示窗口的避让区边衬，由于避让区的存在，描述窗口内容在上下左右四个方向上需要避让的距离。
 
 ### 布局避让方案
 
 系统提供两种避让方案，开发者可根据实际场景选择：
 
-- **精确避让方案**：基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型获取其原始形状（Rect），可精确感知避让区的位置、尺寸及来源类型，适用于需要精确避让某类区域形状的场景，如异形屏挖孔需精准避让挖孔边界、不同来源避让区需分别处理的场景。
+- **精确避让方案**：基于AvoidArea按避让区域类型分别获取和处理，可精确感知各避让区的位置、尺寸与来源。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
 
-- **避让区边衬方案**：基于[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)获取四个方向需要避让的距离，适用于只关心避让距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
-
-两种方案的选型建议如下：
-
-| 维度 | 精确避让方案（AvoidArea） | 避让区边衬方案（AvoidAreaInsets） |
-| -------- | --------------------- | ---------------------- |
-| 获取接口 | [getWindowAvoidArea(type)](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9) | [getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets) |
-| 监听接口 | [on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9) | [onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange) |
-| 返回数据 | 按避让区域类型的Rect（含left/top/width/height） | 四个方向需要避让的距离 |
-| 触发粒度 | 按避让区域类型逐类触发，回调携带类型和区域信息 | 聚合触发，一次变化仅触发一次，回调不携带参数 |
-| 是否区分来源 | 是，可区分状态栏、挖孔、导航栏等不同来源 | 否，仅返回各方向需要避让的距离 |
-| 适用场景 | 需精确避让某类区域形状或区分避让区来源的场景（如异形屏挖孔） | 只关心避让距离的通用布局避让场景 |
+- **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
 
 ### 避让区域AvoidArea的计算方式
 
-避让区域[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)的数据结构如下所示：
+避让区域的数据结构如下所示：
 
 ```txt
 interface AvoidArea {
@@ -155,7 +144,7 @@ interface Rect {
 
 ### 避让区域AvoidAreaInsets的计算方式
 
-避让区边衬[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示由于[避让区](#避让区域avoidarea的计算方式)的存在，窗口内容在上下左右四个方向上需要避让的距离，其数据结构如下所示：
+避让区边衬表示由于避让区的存在，窗口内容在上下左右四个方向上需要避让的距离，其数据结构如下所示：
 
 ```txt
 interface AvoidAreaInsets {
@@ -172,7 +161,7 @@ interface AvoidAreaInsets {
 
 > **说明：**
 >
-> 与[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型分别返回Rect不同，AvoidAreaInsets将各类型避让区聚合为四个方向的距离值，不区分避让区来源，适用于只关心避让距离的通用布局避让场景。
+> 与AvoidArea按避让区域类型分别返回Rect不同，AvoidAreaInsets将各类型避让区聚合为四个方向的距离值，不区分避让区来源，适用于只关心避让距离的通用布局避让场景。
 
 
 ## 窗口沉浸式布局适配方式
@@ -248,16 +237,14 @@ interface AvoidAreaInsets {
    >
    > 开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让高度+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。对控件顶部设置padding，实现对状态栏的避让；对底部设置padding，实现对底部导航区域的避让；对左右两侧设置padding，实现对挖孔区域的避让。
 
-   - [精确避让方案](#精确避让方案)：适用于需要精确感知某类避让区形状和位置的场景。
+   - [精确避让方案](#精确避让方案)：适用于需要精准避让挖孔区域的场景。
    - [避让区边衬方案](#避让区边衬方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
    - [使用@Env响应式环境变量](#使用env响应式环境变量)：适用于希望由系统驱动避让区域动态更新的场景。
    - [旋转场景适配](#旋转场景适配)：旋转时窗口尺寸与避让区边衬回调不同步的进阶处理。
 
 ### 精确避让方案
 
-基于[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)按避让区域类型获取其原始形状（Rect），可精确感知避让区的位置、尺寸及来源类型，适用于需要精确避让某类区域形状的场景，如异形屏挖孔需精准避让挖孔边界。
-
-可以通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)接口获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)接口监听避让区域的动态变化。
+通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。
 
 常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
@@ -279,36 +266,20 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('mainWindow', this.mainWindow);
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.initSafeArea(this.mainWindow);
-      // 精确避让方案：按避让区域类型逐类监听，回调携带类型和该类型的完整Rect（含left/top/width/height），
-      // 可精确感知避让区的位置、尺寸及来源类型，便于按来源分别处理。
+      // 精确避让方案：按避让区域类型逐类监听，回调携带类型和该类型的完整Rect，可精确感知避让区的位置与尺寸
       this.mainWindow.on('avoidAreaChange', (option) => {
         switch (option.type) {
-          // 状态栏避让区域：完整存储其topRect，保留位置(top)与尺寸(height)
-          case window.AvoidAreaType.TYPE_SYSTEM: {
-            const topRect = option.area.topRect;
-            AppStorage.setOrCreate('systemTopRect', topRect);
-            const topHeight = Math.max(topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
-            AppStorage.setOrCreate('topAvoidHeight', topHeight);
+          case window.AvoidAreaType.TYPE_SYSTEM:
+            AppStorage.setOrCreate('systemAvoidArea', option.area);
             break;
-          }
-          // 挖孔区避让区域：完整存储其leftRect/rightRect，保留挖孔的精确位置与尺寸
-          case window.AvoidAreaType.TYPE_CUTOUT: {
-            AppStorage.setOrCreate('cutoutLeftRect', option.area.leftRect);
-            AppStorage.setOrCreate('cutoutRightRect', option.area.rightRect);
-            this.handleCutoutAvoidArea(option.area);
+          case window.AvoidAreaType.TYPE_CUTOUT:
+            AppStorage.setOrCreate('cutoutAvoidArea', option.area);
             break;
-          }
-          // 底部导航区避让区域：完整存储其bottomRect，保留位置(top)与尺寸(height)
-          case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR: {
-            const bottomRect = option.area.bottomRect;
-            AppStorage.setOrCreate('navigationBottomRect', bottomRect);
-            const bottomHeight = Math.max(bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
-            AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
+          case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR:
+            AppStorage.setOrCreate('navigationAvoidArea', option.area);
             break;
-          }
-          default: {
+          default:
             break;
-          }
         }
       });
     } catch (err) {
@@ -318,44 +289,12 @@ export default class EntryAbility extends UIAbility {
 
   private initSafeArea(win: window.Window): void {
     try {
-      // 精确避让方案：按避让区域类型分别获取，每个类型返回完整Rect，可精确感知避让区的位置与尺寸
-      // 获取状态栏避让区域
-      const systemAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-      // 获取底部导航区避让区域
-      const navigationAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-      // 获取挖孔区避让区域
-      const cutoutAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
-
-      // 完整存储各类型避让区的Rect，保留位置(left/top)与尺寸(width/height)
-      AppStorage.setOrCreate('systemTopRect', systemAvoidArea.topRect);
-      AppStorage.setOrCreate('navigationBottomRect', navigationAvoidArea.bottomRect);
-      AppStorage.setOrCreate('cutoutLeftRect', cutoutAvoidArea.leftRect);
-      AppStorage.setOrCreate('cutoutRightRect', cutoutAvoidArea.rightRect);
-
-      AppStorage.setOrCreate('topAvoidHeight', systemAvoidArea.topRect.height);
-      AppStorage.setOrCreate('bottomAvoidHeight', navigationAvoidArea.bottomRect.height);
-      AppStorage.setOrCreate('leftAvoidWidth', 0);
-      AppStorage.setOrCreate('rightAvoidWidth', 0);
-      this.handleCutoutAvoidArea(cutoutAvoidArea);
+      // 按避让区域类型分别获取，每个类型返回完整Rect，保留位置与尺寸
+      AppStorage.setOrCreate('systemAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM));
+      AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
+      AppStorage.setOrCreate('navigationAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR));
     } catch (err) {
       hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
-    }
-  }
-
-  private handleCutoutAvoidArea(cutoutAvoidArea: window.AvoidArea): void {
-    if (cutoutAvoidArea.topRect.height > 0) {
-      const topHeight = Math.max(AppStorage.get<number>('topAvoidHeight') ?? 0, cutoutAvoidArea.topRect.height);
-      AppStorage.setOrCreate('topAvoidHeight', topHeight);
-    }
-    if (cutoutAvoidArea.bottomRect.height > 0) {
-      const bottomHeight = Math.max(AppStorage.get<number>('bottomAvoidHeight') ?? 0, cutoutAvoidArea.bottomRect.height);
-      AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-    }
-    if (cutoutAvoidArea.leftRect.width > 0) {
-      AppStorage.setOrCreate('leftAvoidWidth', cutoutAvoidArea.leftRect.width);
-    }
-    if (cutoutAvoidArea.rightRect.width > 0) {
-      AppStorage.setOrCreate('rightAvoidWidth', cutoutAvoidArea.rightRect.width);
     }
   }
 }
@@ -370,6 +309,10 @@ import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0x0000;
+const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
+const EMPTY_AVOID_AREA: window.AvoidArea = {
+  topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
+};
 
 @Entry
 @Component
@@ -377,7 +320,6 @@ struct Index {
   // ...
   build() {
     Column() {
-      // 避让顶部和挖孔区域
       Row() {
         Text('Top Container')
           .fontSize(40)
@@ -386,11 +328,10 @@ struct Index {
       }
       .backgroundColor('#2786d9')
       .padding({
-        top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
+        top: this.getUIContext().px2vp(this.topAvoid()) + 10,
         bottom: 10,
-        // 避让挖孔区域
-        left: this.getUIContext().px2vp(this.leftAvoidWidth),
-        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+        left: this.getUIContext().px2vp(this.leftAvoid()),
+        right: this.getUIContext().px2vp(this.rightAvoid())
       })
 
       Scroll() {
@@ -402,18 +343,10 @@ struct Index {
 
           Divider()
 
-          Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-          Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-          Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-          Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-
-          Divider()
-
-          // 精确避让方案：按类型展示各避让区完整Rect的位置(left/top)与尺寸(width/height)
-          Text(`systemTopRect: left=${this.systemTopRect.left}, top=${this.systemTopRect.top}, width=${this.systemTopRect.width}, height=${this.systemTopRect.height}`)
-          Text(`navigationBottomRect: left=${this.navigationBottomRect.left}, top=${this.navigationBottomRect.top}, width=${this.navigationBottomRect.width}, height=${this.navigationBottomRect.height}`)
-          Text(`cutoutLeftRect: left=${this.cutoutLeftRect.left}, top=${this.cutoutLeftRect.top}, width=${this.cutoutLeftRect.width}, height=${this.cutoutLeftRect.height}`)
-          Text(`cutoutRightRect: left=${this.cutoutRightRect.left}, top=${this.cutoutRightRect.top}, width=${this.cutoutRightRect.width}, height=${this.cutoutRightRect.height}`)
+          // 按类型独立展示各避让区Rect，可精确感知来源类型及其位置与尺寸
+          Text(`SYSTEM  top=${this.systemAvoidArea.topRect.height} left=${this.systemAvoidArea.leftRect.width}`)
+          Text(`CUTOUT  top=${this.cutoutAvoidArea.topRect.height} left=${this.cutoutAvoidArea.leftRect.width} right=${this.cutoutAvoidArea.rightRect.width}`)
+          Text(`NAV     bottom=${this.navigationAvoidArea.bottomRect.height}`)
 
           Text(`preferredOrientation: ${this.orientationText}`)
           Text(this.statusText)
@@ -441,9 +374,6 @@ struct Index {
               })
           }
           .width('100%')
-
-          Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-            .fontColor('#666666')
         }
         .width('100%')
       }
@@ -452,12 +382,11 @@ struct Index {
       .borderRadius(15)
       .width('80%')
       .margin({
-        left: this.getUIContext().px2vp(this.leftAvoidWidth),
-        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+        left: this.getUIContext().px2vp(this.leftAvoid()),
+        right: this.getUIContext().px2vp(this.rightAvoid())
       })
       .layoutWeight(1)
 
-      // 避让底部和挖孔区域
       Row() {
         Text('Bottom Container')
           .fontSize(40)
@@ -467,17 +396,16 @@ struct Index {
       .backgroundColor('#96dffa')
       .padding({
         top: 10,
-        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
-        // 避让挖孔区域
-        left: this.getUIContext().px2vp(this.leftAvoidWidth),
-        right: this.getUIContext().px2vp(this.rightAvoidWidth)
+        bottom: this.getUIContext().px2vp(this.bottomAvoid()) + 10,
+        left: this.getUIContext().px2vp(this.leftAvoid()),
+        right: this.getUIContext().px2vp(this.rightAvoid())
       })
     }
     .width('100%')
     .height('100%')
     .padding({
-      left: this.getUIContext().px2vp(this.leftAvoidWidth),
-      right: this.getUIContext().px2vp(this.rightAvoidWidth)
+      left: this.getUIContext().px2vp(this.leftAvoid()),
+      right: this.getUIContext().px2vp(this.rightAvoid())
     })
     .alignItems(HorizontalAlign.Center)
     .backgroundColor('#d5d5d5')
@@ -488,9 +416,7 @@ struct Index {
 
 ### 避让区边衬方案
 
-适用于只关心四个方向需避让多少距离的通用布局场景，如设置padding或margin避让、内容区域内缩等。
-
-可以通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)接口获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)接口监听避让区边衬的动态变化。
+通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。
 
 常见的触发避让区边衬回调的场景与精确避让方案一致。
 
@@ -631,11 +557,7 @@ struct Index {
 
 ### 使用@Env响应式环境变量
 
-还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)来实现避让区域的获取和监听。
-
-可通过响应式环境变量装饰器@Env（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。
-
-当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
+还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
 <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
 
