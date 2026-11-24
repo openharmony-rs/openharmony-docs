@@ -24,7 +24,7 @@
 7. 任务执行约束如下：
    1. 单次执行最长30秒；
    2. 执行期间禁止音频播放、音频录制、操作闪光灯等可感知行为；若执行期间触发了可感知行为，系统会强制应用所有进程退出；
-   3. 若应用多次超时或存在可感知操作，系统将禁用该应用后续的后台加载任务调度;
+   3. 若应用多次超时或存在可感知操作，系统将禁用该应用后续的后台加载任务调度；
    4. 应用进程在执行长短时任务期间，系统不调度应用执行后台加载任务；应用进程执行后台加载任务期间不允许执行长短时任务。
 8. 如果`ON_START`触发的应用后台加载任务的业务逻辑出现严重问题而需要关闭后台加载任务，应用须调用[unregisterTask](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundLoader.md#backgroundloaderunregistertask)取消注册。在取消注册后台加载任务前，应用须调用[Callee.off](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#off)取消注册`ON_START`和`ON_STOP`回调。应用版本升级或重新安装后，系统自动取消注册后台加载任务，应用无须再取消注册。
 
