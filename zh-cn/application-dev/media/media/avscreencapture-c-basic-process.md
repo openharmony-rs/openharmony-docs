@@ -505,7 +505,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
       int32_t ret = OH_AVBuffer_GetBufferAttr(buffer, &info);
       OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture size %{public}d", info.size);
       OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture bufferLen %{public}d", bufferLen);
-
+  
       OH_NativeBuffer_Config config;
       OH_NativeBuffer_GetConfig(nativebuffer, &config);
       OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture height %{public}d width %{public}d",
