@@ -459,17 +459,17 @@
 
 表示对应播放音频流是否支持被其他应用录制，以及是否允许通过屏幕投射的枚举。
 
-默认情况下，媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)）等可以被屏幕投射。VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）出于隐私保护不可以被屏幕投射。如需投射VoIP类音频，可以将隐私类型设置为PRIVACY_TYPE_SHARED。
+默认情况下，媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）等可以被屏幕投射。VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）出于隐私保护，默认情况下不可以被屏幕投射。如需投射VoIP类音频，开发者需要将隐私类型设置为PRIVACY_TYPE_SHARED。
 
-默认情况下，PRIVACY_TYPE_PUBLIC不会阻止流被其他应用录制；但是其他应用录制VoIP类的隐私流，还需要具备`ohos.permission.CAPTURE_VOICE_DOWNLINK_AUDIO`权限（当前仅限系统应用申请）。如果将隐私类型设置为PRIVACY_TYPE_SHARED，会阻止流被其他应用录制。
+默认情况下，PRIVACY_TYPE_PUBLIC不会阻止流被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频。如果将隐私类型设置为PRIVACY_TYPE_SHARED，会阻止流被其他应用录制。
 
 **系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
 
 | 名称                 | 值   | 说明                             |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC  | 0    | 默认值。表示音频流可以被其他应用录制。音频流可以被屏幕投射，但不包含隐私类型的流。|
+| PRIVACY_TYPE_PUBLIC  | 0    | 默认值。表示音频流可以被其他应用录制。音频流可以被屏幕投射，但不包含[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)和[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)等VoIP类音频。|
 | PRIVACY_TYPE_PRIVATE | 1    | 表示音频流不可以被其他应用录制或屏幕投射。 |
-| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | 表示音频流不可以被其他应用录制。音频流可以被屏幕投射，包含隐私类型的流。 <br/> 例如，在PRIVACY_TYPE_PUBLIC策略下，[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)类型音频流不会被屏幕投射。 <br/> 然而，在PRIVACY_TYPE_SHARED策略下，这些音频流将会允许被屏幕投射。|
+| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | 表示音频流不可以被其他应用录制。音频流可以被屏幕投射，包含VoIP类音频。 <br/> 例如，在PRIVACY_TYPE_PUBLIC策略下，[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)类型音频流不会被屏幕投射。 <br/> 然而，在PRIVACY_TYPE_SHARED策略下，这些音频流将会允许被屏幕投射。|
 
 ## ChannelBlendMode<sup>11+</sup>
 
