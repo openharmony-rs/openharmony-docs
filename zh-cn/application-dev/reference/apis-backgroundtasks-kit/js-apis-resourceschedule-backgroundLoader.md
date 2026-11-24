@@ -169,10 +169,10 @@ unregisterTask(taskInfo: TaskInfo): void
         backgroundLoader.unregisterTask(taskInfo);
     }
 
-    // 通知系统后台加载任务处理完成
+    // 通知系统后台加载任务处理完成，taskId和abilityName是注册时的值
     let taskInfo:  backgroundLoader.TaskInfo = {
-        taskId: parcelData.readInt(),
-        abilityName: parcelData.readString()
+        taskId: 1,
+        abilityName: 'EntryAbility'
     };
     backgroundLoader.finishTask(taskInfo);
     return new ReplyParcelable();
