@@ -469,7 +469,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 - 录屏取原始码流Buffer模式：
 
   <!-- @[screenCapture_startScreenCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
+  
   ``` C++
   result = OH_AVScreenCapture_StartScreenCapture(g_avCapture);
   ```
@@ -479,7 +479,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
   Surface模式下，通过[OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)启动录屏，需传入从视频编码器输入Surface获取的OHNativeWindow（通过[OH_VideoEncoder_GetSurface()](../../reference/apis-avcodec-kit/capi-native-avcodec-videoencoder-h.md#oh_videoencoder_getsurface)获取）。
 
   <!-- @[screenCapture_surface_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
+  
   ``` C++
   result = OH_AVScreenCapture_StartScreenCaptureWithSurface(g_avCapture, nativeWindow);
   ```
@@ -491,7 +491,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
 - 录屏取原始码流Buffer模式：
 
   <!-- @[screenCapture_config_buffer_OnBufferAvailable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
+  
   ``` C++
   // 获取并处理音视频原始码流数据回调函数OnBufferAvailable()。
   void HandleVideoBuffer(OH_AVBuffer *buffer)
@@ -522,7 +522,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
       buffer = nullptr;
       OH_LOG_INFO(LOG_APP, "==ScreenCaptureSample== ScreenCapture OnBufferAvailable Video");
   }
-
+  
   void HandleAudioBuffer(OH_AVBuffer *buffer, FILE *file, const char *logMsg)
   {
       int bufferLen = OH_AVBuffer_GetCapacity(buffer);
@@ -536,7 +536,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
           OH_LOG_ERROR(LOG_APP, "fwrite failed");
       }
   }
-
+  
   void OnBufferAvailable(OH_AVScreenCapture *capture, OH_AVBuffer *buffer, OH_AVScreenCaptureBufferType bufferType,
                          int64_t timestamp, void *userData)
   {
@@ -568,7 +568,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
   配置视频编码器参数（宽高、帧率、码率、像素格式等），通过OH_VideoEncoder_Configure()进行配置。
 
   <!-- @[screenCapture_surface_SetFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
+  
   ``` C++
   int SetFormat()
   {
@@ -620,7 +620,7 @@ void SetCallback(struct OH_AVScreenCapture *capture)
   获取编码器输入Surface，注册回调，创建并启动封装器和编码器，最后通过OH_AVScreenCapture_StartScreenCaptureWithSurface启动录屏。
 
   <!-- @[screenCapture_surface_GetInputSurface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
-
+  
   ``` C++
   int GetInputSurface()
   {
