@@ -24,13 +24,12 @@ import { process } from '@kit.ArkTS';
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
-
 | 名称             | 类型   | 只读 | 可选 | 说明             |
 | ---------------- | ------ | ---- | ---- | ---------------- |
-| uid              | number | 是   | 否   | 进程的用户标识。 |
-| pid              | number | 是   | 否   | 当前进程的pid。  |
-| tid<sup>8+</sup> | number | 是   | 否   | 当前线程的tid。  |
+| uid              | number | 是   | 否   | 进程的用户标识。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| pid              | number | 是   | 否   | 当前进程的pid。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| tid<sup>8+</sup> | number | 是   | 否   | 当前线程的tid。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| appuid            | number | 是   | 否   | 进程的应用标识（AppUid）。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。|
 
 
 ## EventListener
