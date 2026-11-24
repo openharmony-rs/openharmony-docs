@@ -1,6 +1,6 @@
 ---
 kits: ["Media Kit / 媒体服务"]
-description: "录屏开发概述，汇总AVScreenCapture与AVScreenCaptureRecorder的能力总览、权限申请、输入源、输出方式、典型场景、开发流程及约束限制，帮助开发者快速了解屏幕录制开发全貌。"
+description: "录屏开发概述（C/C++），汇总AVScreenCapture的能力总览、权限申请、输入源、输出方式、典型场景、开发流程及约束限制，帮助开发者快速了解屏幕录制开发全貌。"
 keywords: [AVScreenCapture, 屏幕录制, 录屏权限, 文件输出, 码流输出]
 doctype: guide
 status: active
@@ -20,18 +20,7 @@ status: active
 
 ## 能力总览
 
-Media Kit提供两套录屏接口，分别面向不同语言与使用诉求：
-
-| 接口形态 | 模块名称 | 适用语言 | 数据输出方式 | 典型用途 |
-| --- | --- | --- | --- | --- |
-| ArkTS接口 | AVScreenCaptureRecorder | ArkTS | 文件 | 屏幕录制并生成文件分享。 |
-| C API | AVScreenCapture（OH_AVScreenCapture） | C/C++ | 文件 + 原始码流 | 屏幕录制、会议共享、直播推流、桌面共享。 |
-
-> **说明：**
->
-> - ArkTS接口（AVScreenCaptureRecorder）当前仅支持录屏写文件，适用于以文件形式流转、分享屏幕内容的场景。
->
-> - C API（AVScreenCapture）能力更完整，除写文件外还支持输出原始码流（Buffer/Surface），便于将码流流转到其他模块做进一步处理（如编码、推流、桌面共享等）。详情可参考[AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md)与[AVScreenCaptureRecorder](../../reference/apis-media-kit/arkts-apis-media-AVScreenCaptureRecorder.md)。
+Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向C/C++开发者，支持将采集的音视频写入文件或输出原始码流（Buffer/Surface），便于将码流流转到其他模块做进一步处理（如编码、推流、桌面共享等），满足屏幕录制、会议共享、直播推流、桌面共享等需求。接口详情可参考[AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md)。
 
 ## 权限申请
 
@@ -56,7 +45,7 @@ Media Kit提供两套录屏接口，分别面向不同语言与使用诉求：
 
 ### 视频输入
 
-通过OH_CaptureMode（C API）或录屏参数配置选择视频采集目标，支持以下模式：
+通过OH_CaptureMode选择视频采集目标，支持以下模式：
 
 | 录屏模式 | 说明 | 适用设备 |
 | --- | --- | --- |
@@ -75,7 +64,7 @@ Media Kit提供两套录屏接口，分别面向不同语言与使用诉求：
 
 录屏支持同时采集两类音频源：
 
-- **内录（Inner Playback）**：设备内部播放的音频（系统音、应用音等）。**内录参数为必填项**。
+- **内录（Inner）**：设备内部播放的音频（系统音、应用音等）。**内录参数为必填项**。
 - **麦克风（MIC）**：外部声音。麦克风可在录制过程中动态开关，开启后可与内录同时工作。
 
 > **说明：**
@@ -97,21 +86,20 @@ Media Kit提供两套录屏接口，分别面向不同语言与使用诉求：
 
 ## 输出方式
 
-录屏采集的内容支持[文件输出](#文件输出)和[码流输出](#码流输出仅-c-api)两种输出方式。
+录屏采集的内容支持[文件输出](#文件输出)和[码流输出](#码流输出)两种输出方式。
 
 ### 文件输出
 
 将音视频数据编码封装后写入文件，生成的文件可直接播放或分享。
 
-- **ArkTS接口**：通过AVScreenCaptureRecordConfig.fd传入文件描述符，调用startRecording()开始录制，stopRecording()停止录制。支持的preset格式如SCREEN_RECORD_PRESET_H264_AAC_MP4。
-- **C API**：通过OH_AVScreenCaptureConfig.dataType = OH_CAPTURE_FILE并配置recorderInfo，调用OH_AVScreenCapture_StartScreenRecording()启动录制，OH_AVScreenCapture_StopScreenRecording()停止录制。
+通过OH_AVScreenCaptureConfig.dataType = OH_CAPTURE_FILE并配置recorderInfo，调用OH_AVScreenCapture_StartScreenRecording()启动录制，OH_AVScreenCapture_StopScreenRecording()停止录制。
 
 视频编码输出规格（OH_VideoEncInfo）可配置：
 - videoCodec：视频编码格式，如OH_H264。
 - videoBitrate：视频比特率，取值范围[1, 30000000] bit/s，超出范围将导致启动失败。
 - videoFrameRate：视频帧率，如30fps。
 
-### 码流输出（仅 C API）
+### 码流输出
 
 将采集到的音视频原始码流通过回调输出，便于流转到其他模块做进一步处理（如自定义编码、推流、桌面共享等）。支持两种模式：
 
@@ -119,6 +107,7 @@ Media Kit提供两套录屏接口，分别面向不同语言与使用诉求：
 - **Surface模式**：通过OH_AVScreenCapture_StartScreenCaptureWithSurface启动，将视频数据直接送入视频编码器输入Surface（通过OH_VideoEncoder_GetSurface获取），应用在编码器输出回调中拿到已编码码流。音频仍通过OnBufferAvailable回调获取。
 
 > **说明：**
+>
 > 当显示内容未发生变化时，系统不输出新的视频帧。
 
 两种实现方案对比如下：
