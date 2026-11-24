@@ -64,7 +64,7 @@ registerTask(taskInfo: TaskInfo): void
 | 9710003 | Background loader service operation failed. |
 | 9710004 | Parameter error. |
 | 9710005 | Background load failed. |
-| 9710006 | Backgound load prohibited. |
+| 9710006 | Background load prohibited. |
 
 **示例：**
 
