@@ -421,17 +421,15 @@ enum OH_AudioStream_PrivacyType
 
 用于标识对应播放音频流是否支持被其他应用录制，以及是否允许通过屏幕投射。
 
-默认情况下，媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](capi-native-audiostream-base-h.md#oh_audiostream_usage)）等可以被屏幕投射。VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)）出于隐私保护，默认情况下不可以被屏幕投射。如需投射VoIP类音频，开发者需要将隐私类型设置为AUDIO_STREAM_PRIVACY_TYPE_SHARED。
-
-默认情况下，AUDIO_STREAM_PRIVACY_TYPE_PUBLIC不会阻止流被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频。如果将隐私类型设置为AUDIO_STREAM_PRIVACY_TYPE_SHARED，会阻止流被其他应用录制。
+`AUDIO_STREAM_PRIVACY_TYPE_SHARED`从API version 21开始支持。
 
 **起始版本：** 12
 
 | 枚举项 | 描述 |
 | -- | -- |
-| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 默认值。表示音频流可以被其他应用录制。音频流可以被屏幕投射，但不包含[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)和[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)等VoIP类音频。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 默认值。表示音频流可以被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频。媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](capi-native-audiostream-base-h.md#oh_audiostream_usage)）可以被屏幕投射。VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)）出于隐私保护，默认情况下不可以被屏幕投射。 |
 | AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | 表示音频流不可以被其他应用录制或屏幕投射。 |
-| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | 表示音频流不可以被其他应用录制。音频流可以被屏幕投射，包含VoIP类音频。<br>     例如，在PRIVACY_TYPE_PUBLIC策略下，[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)类型音频流不会被屏幕投射。然而，在PRIVACY_TYPE_SHARED策略下，这些音频流将会允许被屏幕投射。<br>**起始版本：** 21 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | 表示音频流不可以被其他应用录制。媒体类音频和VoIP类音频可以被屏幕投射。<br>例如，在`AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`（默认值）隐私类型下，[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)类型音频流不会被屏幕投射。然而，设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`后，这些音频流可以被屏幕投射。<br>**起始版本：** 21 |
 
 ### OH_AudioData_Callback_Result
 
