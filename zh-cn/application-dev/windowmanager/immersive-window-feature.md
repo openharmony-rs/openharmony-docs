@@ -102,7 +102,7 @@
 
 系统提供两种避让方案，开发者可根据实际场景选择：
 
-- **精确避让方案**：基于AvoidArea按避让区域类型分别获取和处理，可精确感知各避让区的位置、尺寸与来源。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
+- **精确避让方案**：基于AvoidArea按避让区域类型分别获取，利用Rect的位置字段（top/left）精确计算四方向padding，可精确感知各避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
 
 - **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
 
@@ -127,17 +127,17 @@ interface Rect {
 }
 ```
 
-- 其中包含四组Rect信息，表示此类型的避让区域在相对于窗口中心点的方向和具体矩形区域位置。
+- 其中包含四组Rect信息，分别表示避让区域在窗口顶部、底部、左侧、右侧的矩形位置。
 
 - visible属性不代表任何系统UI的可见性，没有实际含义，**请避免使用此属性**。
 
-在避让区域的计算中，将窗口按照对角线分为四个三角形区域，当对应系统界面元素的位置（矩形中心点）落于某个方向上的三角形区域时，提供的避让区域将在对应的Rect中。如下图所示整个矩形为窗口区域，以窗口左上角为原点，水平向右为X轴正方向，垂直向下为Y轴正方向，窗口矩形的两条对角线将整个矩形划分为四个方向上的Rect区域，用以表示避让区域相对窗口的几何位置。
+避让区域的计算方式：将窗口按两条对角线划分为四个三角形区域，当系统界面元素（矩形中心点）落于某个方向的三角形区域时，对应的Rect即表示该方向的避让区域。如下图所示，整个矩形为窗口区域，以窗口左上角为原点，水平向右为X轴正方向，垂直向下为Y轴正方向。
 
 ![避让区域Rect位置示意](figures/avoid-area-rect-position.png)
 
 其中每个Rect为(X, Y, Width, Height)构成的四元组，表示以**窗口左上角为原点**的唯一矩形区域。
 
-如下图，挖孔区域表示为 **[topRect, (x1, y1, w1, h1)]** ，底部导航区域表示为 **[bottomRect, (0, H-h2, W, h2)]** 。
+如下图，挖孔区域表示为 **topRect（x1, y1, w1, h1）** ，底部导航区域表示为 **bottomRect（0, H-h2, W, h2）** 。
 
 ![避让区域计算示例](figures/avoid-area-calculation-example.png)
 
@@ -161,7 +161,7 @@ interface AvoidAreaInsets {
 
 > **说明：**
 >
-> 与AvoidArea按避让区域类型分别返回Rect不同，AvoidAreaInsets将各类型避让区聚合为四个方向的距离值，不区分避让区来源，适用于只关心避让距离的通用布局避让场景。
+> 与精确避让方案由开发者利用Rect位置字段自行计算padding不同，避让区边衬由系统聚合各类型避让区后直接返回四方向距离，开发者无需关心避让区来源与计算。
 
 
 ## 窗口沉浸式布局适配方式
@@ -235,7 +235,7 @@ interface AvoidAreaInsets {
    >
    > 避让区域存在大小为0的情况，当获取到的避让区域为0时，开发者需注意针对性适配此时的页面区域和布局，避免贴边、内容裁剪等问题，以确保应用界面正常显示且具有良好的美观性。
    >
-   > 开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让高度+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。对控件顶部设置padding，实现对状态栏的避让；对底部设置padding，实现对底部导航区域的避让；对左右两侧设置padding，实现对挖孔区域的避让。
+   > 开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让距离+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。
 
    - [精确避让方案](#精确避让方案)：适用于需要精准避让挖孔区域的场景。
    - [避让区边衬方案](#避让区边衬方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
@@ -244,7 +244,7 @@ interface AvoidAreaInsets {
 
 ### 精确避让方案
 
-通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。
+通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段（top/left）精确计算屏幕边缘到避让区内边缘的距离，实现精准避让。
 
 常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
@@ -266,7 +266,7 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('mainWindow', this.mainWindow);
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.initSafeArea(this.mainWindow);
-      // 精确避让方案：按避让区域类型逐类监听，回调携带类型和该类型的完整Rect，可精确感知避让区的位置与尺寸
+      // 精确避让方案：按避让区域类型监听，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
       this.mainWindow.on('avoidAreaChange', (option) => {
         switch (option.type) {
           case window.AvoidAreaType.TYPE_SYSTEM:
@@ -289,7 +289,7 @@ export default class EntryAbility extends UIAbility {
 
   private initSafeArea(win: window.Window): void {
     try {
-      // 按避让区域类型分别获取，每个类型返回完整Rect，保留位置与尺寸
+      // 按避让区域类型分别获取，每个类型返回完整AvoidArea，保留位置与尺寸
       AppStorage.setOrCreate('systemAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM));
       AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
       AppStorage.setOrCreate('navigationAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR));
@@ -300,18 +300,31 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-获取避让区域后，在布局中通过padding避让状态栏、导航区域和挖孔区域，示例代码如下：
+获取避让区域后，利用AvoidArea中各Rect的位置字段（top/left）精确计算四方向padding，避让状态栏、导航区域和挖孔区域，示例代码如下：
 
 <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-import { window } from '@kit.ArkUI';
+import { window, display } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0x0000;
 const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
 const EMPTY_AVOID_AREA: window.AvoidArea = {
   topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
+};
+
+// 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段（top/left）精确计算
+// 屏幕边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
+const extractPadding = (area: window.AvoidArea): window.AvoidAreaInsets => {
+  const w = display.getDefaultDisplaySync().width;
+  const h = display.getDefaultDisplaySync().height;
+  return {
+    top: area.topRect.height > 0 ? area.topRect.height + area.topRect.top : 0,
+    bottom: area.bottomRect.height > 0 ? h - area.bottomRect.top : 0,
+    left: area.leftRect.width > 0 ? area.leftRect.left + area.leftRect.width : 0,
+    right: area.rightRect.width > 0 ? w - area.rightRect.left : 0,
+  };
 };
 
 @Entry
@@ -343,10 +356,9 @@ struct Index {
 
           Divider()
 
-          // 按类型独立展示各避让区Rect，可精确感知来源类型及其位置与尺寸
-          Text(`SYSTEM  top=${this.systemAvoidArea.topRect.height} left=${this.systemAvoidArea.leftRect.width}`)
-          Text(`CUTOUT  top=${this.cutoutAvoidArea.topRect.height} left=${this.cutoutAvoidArea.leftRect.width} right=${this.cutoutAvoidArea.rightRect.width}`)
-          Text(`NAV     bottom=${this.navigationAvoidArea.bottomRect.height}`)
+          // 精确感知挖孔区域的位置与尺寸
+          Text(`CUTOUT leftRect: left=${this.cutoutAvoidArea.leftRect.left}, top=${this.cutoutAvoidArea.leftRect.top}, width=${this.cutoutAvoidArea.leftRect.width}, height=${this.cutoutAvoidArea.leftRect.height}`)
+          Text(`CUTOUT rightRect: left=${this.cutoutAvoidArea.rightRect.left}, top=${this.cutoutAvoidArea.rightRect.top}, width=${this.cutoutAvoidArea.rightRect.width}, height=${this.cutoutAvoidArea.rightRect.height}`)
 
           Text(`preferredOrientation: ${this.orientationText}`)
           Text(this.statusText)
