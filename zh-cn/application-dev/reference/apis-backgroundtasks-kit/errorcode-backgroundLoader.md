@@ -121,7 +121,7 @@ Background load failed.
 
 **错误信息**
 
-Backgound load prohibited.
+Background load prohibited.
 
 **错误描述**
 
