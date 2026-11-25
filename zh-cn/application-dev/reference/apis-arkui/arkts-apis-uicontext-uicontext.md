@@ -5141,7 +5141,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 **示例：**
 
 ```ts
-import { UIContext, ModifierKey, ApplicationShortcutCallbackInfo } from '@kit.ArkUI';
+import { UIContext, ModifierKey } from '@ohos.arkui.UIContext';
 
 @Entry
 @Component
@@ -5173,7 +5173,7 @@ struct MultiBindingExample {
           if (this.secondId > 0) {
             UIContext.unregisterApplicationShortcut(this.secondId);
             this.secondId = 0;
-            this.message = 'second unregistered, first still active';
+            this.message = 'second ApplicationShortcutCallback unregistered';
           }
         })
       Button('注销第一次注册')
@@ -5181,7 +5181,7 @@ struct MultiBindingExample {
           if (this.firstId > 0) {
             UIContext.unregisterApplicationShortcut(this.firstId);
             this.firstId = 0;
-            this.message = 'first unregistered';
+            this.message = 'first ApplicationShortcutCallback unregistered';
           }
         })
     }
