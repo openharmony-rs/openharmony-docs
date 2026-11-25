@@ -70,7 +70,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
 
 在调用API前建议通过[ARKWEB_MEMBER_MISSING](../reference/apis-arkweb/capi-arkweb-type-h.md#宏定义)校验该函数结构体是否有对应函数指针，避免SDK与设备ROM不匹配导致crash问题。[createWebMessagePorts()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#createwebmessageports)、[postWebMessage()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#postwebmessage)、[close()](../reference/apis-arkweb/capi-web-arkweb-webmessageportapi.md#close)需运行在UI线程。
 
-* 前端页面代码
+- 前端页面代码
   
   ```html
   <!-- entry/src/main/resources/rawfile/index.html -->
@@ -200,7 +200,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   </html>
   ```
 
-* ArkTS侧代码
+- ArkTS侧代码
 
   <!-- @[webview_and_native_modules_are_used_to_implement_complex_message_interaction_between_applications_and_h5_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/ets/pages/Index.ets) -->  
   
@@ -464,7 +464,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   }
   ```
 
-* Node-API侧暴露ArkTS接口
+- Node-API侧暴露ArkTS接口
 
   <!-- @[the_arkts_interface_is_exposed_on_the_node_api_side](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/types/libentry/Index.d.ts) -->
   
@@ -483,7 +483,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   export const postMessageThread: (webName: string) => void;
   ```
 
-* Node-API侧编译配置
+- Node-API侧编译配置
   <!-- @[cmake_lists](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/CMakeLists.txt) -->
   
   ``` Text
@@ -514,7 +514,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   target_link_libraries(entry PUBLIC libace_napi.z.so ${hilog-lib} libohweb.so)
   ```
 
-* Node-API层代码
+- Node-API层代码
 
   <!-- @[the_node_api_layer_code_for_the_data_channel_between_the_application_side_and_the_frontend_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/hello.cpp) -->
   
