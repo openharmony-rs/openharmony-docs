@@ -79,13 +79,13 @@ ToolBarV2({toolBarList: ToolBarV2Item\[], activatedIndex?: number, dividerModifi
 
 | 名称                           | 类型                                              | 只读 | 可选 | 说明                                                                                                                                                                                                                  |
 | ---------------------------- | ----------------------------------------------- | -- | -- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| content                      | [ToolBarV2ItemText](#toolbarv2itemtext)         | 否  | 否 | 工具栏子项的文本。<br />装饰器类型：@Trace                                                                                                                                                                                                           |
-| action                       | [ToolBarV2ItemAction](#toolbarv2itemaction)     | 否  | 是  | 工具栏子项点击事件。<br />默认无点击事件。<br />装饰器类型：@Trace                                                                                                                                                                                      |
-| icon                         | [ToolBarV2ItemIconType](#toolbarv2itemicontype) | 否  | 是 | 工具栏子项的图标。<br />默认不显示图标。<br />装饰器类型：@Trace                                                                                                                                                                                        |
-| state                        | [ToolBarV2ItemState](#toolbarv2itemstate)       | 否  | 是 | 工具栏子项的状态。<br />默认值：ToolBarV2ItemState.ENABLE。<br />装饰器类型：@Trace                                                                                                                                                                           |
-| accessibilityText     | [ResourceStr](ts-types.md#resourcestr)          | 否  | 是 | 工具栏子项的无障碍文本属性。当组件不包含文本属性时，屏幕朗读选中此组件时不播报，使用者无法清楚地知道当前选中了什么组件。为了解决此场景，开发人员可为不包含文字信息的组件设置无障碍文本，当屏幕朗读选中此组件时播报无障碍文本的内容，帮助屏幕朗读的使用者清楚地知道自己选中了什么组件。<br />默认值为当前项content属性内容。<br />装饰器类型：@Trace                                           |
-| accessibilityDescription | [ResourceStr](ts-types.md#resourcestr)          | 否  | 是 |  工具栏子项的无障碍描述。此描述用于向用户详细解释当前组件，开发人员应为组件的这一属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及其可能产生的后果。特别是当这些后果无法仅从组件的属性和无障碍文本中直接获知时。如果组件同时具备文本属性和无障碍说明属性，当组件被选中时，系统将首先播报组件的文本属性，随后播报无障碍说明属性的内容。<br />默认值：“单指双击即可执行”。<br />装饰器类型：@Trace                        |
-| accessibilityLevel  | string                                          | 否  | 是 | 工具栏子项无障碍重要性。用于控制当前项是否可被无障碍辅助服务所识别。<br />支持的值为：<br />"auto"：当前值转换为"yes"。<br />"yes"：当前组件可被无障碍辅助服务所识别。<br />"no"：当前组件不可被无障碍辅助服务所识别。<br />"no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br />默认值："auto"<br />装饰器类型：@Trace |
+| content                      | [ToolBarV2ItemText](#toolbarv2itemtext)         | 否  | 否 | 工具栏子项的文本。<br />**装饰器类型：** @Trace                                                                                                                                                                                                           |
+| action                       | [ToolBarV2ItemAction](#toolbarv2itemaction)     | 否  | 是  | 工具栏子项点击事件。<br />默认无点击事件。<br />**装饰器类型：** @Trace                                                                                                                                                                                      |
+| icon                         | [ToolBarV2ItemIconType](#toolbarv2itemicontype) | 否  | 是 | 工具栏子项的图标。<br />默认不显示图标。<br />**装饰器类型：** @Trace                                                                                                                                                                                        |
+| state                        | [ToolBarV2ItemState](#toolbarv2itemstate)       | 否  | 是 | 工具栏子项的状态。<br />默认值：ToolBarV2ItemState.ENABLE。<br />**装饰器类型：** @Trace                                                                                                                                                                           |
+| accessibilityText     | [ResourceStr](ts-types.md#resourcestr)          | 否  | 是 | 工具栏子项的无障碍文本属性。当组件不包含文本属性时，屏幕朗读选中此组件时不播报，使用者无法清楚地知道当前选中了什么组件。为了解决此场景，开发人员可为不包含文字信息的组件设置无障碍文本，当屏幕朗读选中此组件时播报无障碍文本的内容，帮助屏幕朗读的使用者清楚地知道自己选中了什么组件。<br />默认值为当前项content属性内容。<br />**装饰器类型：** @Trace                                           |
+| accessibilityDescription | [ResourceStr](ts-types.md#resourcestr)          | 否  | 是 |  工具栏子项的无障碍描述。此描述用于向用户详细解释当前组件，开发人员应为组件的这一属性提供较为详尽的文本说明，以协助用户理解即将执行的操作及其可能产生的后果。特别是当这些后果无法仅从组件的属性和无障碍文本中直接获知时。如果组件同时具备文本属性和无障碍说明属性，当组件被选中时，系统将首先播报组件的文本属性，随后播报无障碍说明属性的内容。<br />默认值：“单指双击即可执行”。<br />**装饰器类型：** @Trace                        |
+| accessibilityLevel  | string                                          | 否  | 是 | 工具栏子项无障碍重要性。用于控制当前项是否可被无障碍辅助服务所识别。<br />支持的值为：<br />"auto"：当前值转换为"yes"。<br />"yes"：当前组件可被无障碍辅助服务所识别。<br />"no"：当前组件不可被无障碍辅助服务所识别。<br />"no-hide-descendants"：当前组件及其所有子组件不可被无障碍辅助服务所识别。<br />默认值："auto"<br />**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -155,9 +155,9 @@ ToolBarV2Item的构造函数。
 
 | 名称                  | 类型                                                          | 只读 | 可选 | 说明                                                       |
 |:--------------------|:------------------------------------------------------------|:---|:---|:---------------------------------------------------------|
-| text                | [ResourceStr](ts-types.md#resourcestr)                      | 否  | 否  | 工具栏子项的文本。<br/>装饰器类型：@Trace                                                |
-| color               | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是  | 工具栏子项的文本的颜色。<br/>默认值：$r('sys.color.font_primary')<br/>装饰器类型：@Trace       |
-| activatedColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是  | 工具栏子项在激活态下文本的颜色。<br />默认值：$r('sys.color.font_emphasize')<br/>装饰器类型：@Trace |
+| text                | [ResourceStr](ts-types.md#resourcestr)                      | 否  | 否  | 工具栏子项的文本。<br/>**装饰器类型：** @Trace                                                |
+| color               | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是  | 工具栏子项的文本的颜色。<br/>默认值：$r('sys.color.font_primary')<br/>**装饰器类型：** @Trace       |
+| activatedColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是  | 工具栏子项在激活态下文本的颜色。<br />默认值：$r('sys.color.font_emphasize')<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -243,9 +243,9 @@ type ToolBarV2ItemAction = (index: number) => void
 
 | 名称                 | 类型                                                          | 只读 | 可选 | 说明                                                       |
 |:-------------------|:------------------------------------------------------------|:---|:---| :---------------------------------------------------------|
-| src                | [ResourceStr](ts-types.md#resourcestr)                      | 否  | 否 |  工具栏子项的图标。<br/>装饰器类型：@Trace                                                |
-| color              | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是 |  工具栏子项的图标的颜色。<br/>默认值：$r('sys.color.icon_primary')<br/>装饰器类型：@Trace       |
-| activatedColor     | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是 | 工具栏子项在激活态下图标的颜色。<br/>默认值：$r('sys.color.icon_emphasize')<br/>装饰器类型：@Trace |
+| src                | [ResourceStr](ts-types.md#resourcestr)                      | 否  | 否 |  工具栏子项的图标。<br/>**装饰器类型：** @Trace                                                |
+| color              | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是 |  工具栏子项的图标的颜色。<br/>默认值：$r('sys.color.icon_primary')<br/>**装饰器类型：** @Trace       |
+| activatedColor     | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否  | 是 | 工具栏子项在激活态下图标的颜色。<br/>默认值：$r('sys.color.icon_emphasize')<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -311,8 +311,8 @@ ToolBarV2SymbolGlyph定义Symbol图标的属性。
 
 | 名称        | 类型                                                                   | 只读 | 可选 | 说明                                                                                   |
 | :-------- | :------------------------------------------------------------------- |:---|:---|  :----------------------------------------------------------------------------------- |
-| normal    | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 否  | 工具栏symbol图标普通态样式。<br/>装饰器类型：@Trace   |
-| activated | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 是  | 工具栏symbol图标激活态样式。<br />默认值：fontColor：\$r('sys.color.icon\_emphasize')，fontSize：24vp。<br/>装饰器类型：@Trace |
+| normal    | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 否  | 工具栏symbol图标普通态样式。<br/>**装饰器类型：** @Trace   |
+| activated | [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否  | 是  | 工具栏symbol图标激活态样式。<br />默认值：fontColor：\$r('sys.color.icon\_emphasize')，fontSize：24vp。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -561,18 +561,18 @@ stateEffect(stateEffect: boolean): ToolBarV2Modifier
 
 | 名称                     | 类型                                              | 只读 | 可选 | 说明                                                                                                                                                                                                                  |
 | :----------------------- | :------------------------------------------------ | :--- | :--- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| builder                  | [CustomBuilder](ts-types.md#custombuilder8)       | 否   | 是   | 工具栏子项的自定义内容构造器。设置后，文本和图标不生效。<br />默认值：undefined。<br />值为undefined时，不使用自定义构造器，文本和图标正常生效。<br />装饰器类型：@Trace                                                                                                          |
-| placement                | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 工具栏子项的放置位置。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />装饰器类型：@Trace                                                                                                                              |
-| displayPriority          | number                                            | 否   | 是   | 工具栏子项在布局容器中的显示优先级。值越大优先级越高。工具栏空间不足时，显示优先级低的子项先被折叠至溢出菜单；值为0时该子项始终收纳至溢出菜单；值为负数或非有限值时按默认值处理。<br />取值范围：[0, +∞)。<br />默认值：1。<br />装饰器类型：@Trace                                                                                               |
-| activatedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 子项在激活态（[ACTIVATE](#toolbarv2itemstate)）下的背景色。当子项仅纯图标渲染时生效；当子项同时渲染图标与文本时该属性被忽略且不报错。未指定时默认透明，建议使用$r('sys.color.comp_background_emphasize')。<br />默认值：Color.Transparent。<br />装饰器类型：@Trace |
-| id                       | string                                            | 否   | 是   | 工具栏子项的唯一标识。<br />默认值：undefined。<br />值为undefined时，不设置唯一标识。<br />装饰器类型：@Trace                                                                                                                                                                        |
-| itemSize                 | [Size](../js-apis-arkui-graphics.md#size)          | 否   | 是   | 工具栏子项的尺寸（宽×高）。<br />水平方向：56vp（宽）× 48vp（高）；垂直方向：48vp（宽）× 56vp（高）。<br />默认值：主轴56vp × 交叉轴48vp。<br />装饰器类型：@Trace                                                              |
-| isShowSeparator          | boolean                                           | 否   | 是   | 是否在该子项后显示分割线。true表示在该子项后显示分割线（工具栏最后一个子项后不显示）；false表示在该子项后不显示分割线。<br />默认值：false。<br />装饰器类型：@Trace                                                                                          |
-| isShowText               | boolean                                           | 否   | 是   | 是否显示子项的文本内容。true表示显示子项的文本内容；false表示不显示content指定的文本，但content仍用于无障碍和溢出菜单识别。在纯图标显示的场景使用。<br />默认值：true。<br />装饰器类型：@Trace                                   |
-| titleConfigs             | [ToolBarV2TitleConfigs](#toolbarv2titleconfigs) | 否   | 是   | 高级工具栏标题配置。设置后，该子项仅作为标题的配置载体，不再作为普通子项渲染，仅在水平布局时生效；作为标题载体时仍需传入必填字段content，但该内容不渲染为子项文本。建议仅在一个子项上设置titleConfigs（多个同时设置时仅一个标题生效）。<br />默认值：undefined。<br />值为undefined时，该子项不渲染为标题。<br />装饰器类型：@Trace |
-| isShowOverflowMenu       | boolean                                           | 否   | 是   | 是否将该子项作为工具栏的溢出菜单按钮。true表示该子项作为溢出菜单按钮，当存在被折叠的子项时显示，点击后弹出溢出菜单；false表示不作为溢出菜单按钮。<br />该子项的icon为[ToolBarV2SymbolGlyph](#toolbarv2symbolglyph)时作为按钮图标，否则显示默认的更多图标。作为溢出菜单按钮时，该子项的action不生效。<br />建议仅在一个[ToolBarV2ItemPlacement](#toolbarv2itemplacement)为TRAILING的子项上设置。<br />默认值：false。<br />装饰器类型：@Trace |
-| groupID                  | string                                            | 否   | 是   | 分组标识。具有相同非空groupID的子项将作为一个可视分组渲染。分组级别的配置从数组中携带该groupID的第一个子项读取。<br />默认值：undefined。<br />值为undefined时，该子项不参与分组。<br />装饰器类型：@Trace                                                              |
-| groupStyle               | [ToolBarV2ItemGroupStyle](#toolbarv2itemgroupstyle) | 否   | 是   | 该子项所属分组的样式配置。相同groupID的第一个设置groupStyle的子项上的值生效，后续具有相同groupID的子项上的值将被忽略。<br />默认值：undefined。<br />值为undefined时，不设置分组样式配置。<br />装饰器类型：@Trace                                                                                  |
+| builder                  | [CustomBuilder](ts-types.md#custombuilder8)       | 否   | 是   | 工具栏子项的自定义内容构造器。设置后，文本和图标不生效。<br />默认值：undefined。<br />值为undefined时，不使用自定义构造器，文本和图标正常生效。<br />**装饰器类型：** @Trace                                                                                                          |
+| placement                | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 工具栏子项的放置位置。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />**装饰器类型：** @Trace                                                                                                                              |
+| displayPriority          | number                                            | 否   | 是   | 工具栏子项在布局容器中的显示优先级。值越大优先级越高。工具栏空间不足时，显示优先级低的子项先被折叠至溢出菜单；值为0时该子项始终收纳至溢出菜单；值为负数或非有限值时按默认值处理。<br />取值范围：[0, +∞)。<br />默认值：1。<br />**装饰器类型：** @Trace                                                                                               |
+| activatedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 子项在激活态（[ACTIVATE](#toolbarv2itemstate)）下的背景色。当子项仅纯图标渲染时生效；当子项同时渲染图标与文本时该属性被忽略且不报错。未指定时默认透明，建议使用$r('sys.color.comp_background_emphasize')。<br />默认值：Color.Transparent。<br />**装饰器类型：** @Trace |
+| id                       | string                                            | 否   | 是   | 工具栏子项的唯一标识。<br />默认值：undefined。<br />值为undefined时，不设置唯一标识。<br />**装饰器类型：** @Trace                                                                                                                                                                        |
+| itemSize                 | [Size](../js-apis-arkui-graphics.md#size)          | 否   | 是   | 工具栏子项的尺寸（宽×高）。<br />水平方向：56vp（宽）× 48vp（高）；垂直方向：48vp（宽）× 56vp（高）。<br />默认值：主轴56vp × 交叉轴48vp。<br />**装饰器类型：** @Trace                                                              |
+| isShowSeparator          | boolean                                           | 否   | 是   | 是否在该子项后显示分割线。true表示在该子项后显示分割线（工具栏最后一个子项后不显示）；false表示在该子项后不显示分割线。<br />默认值：false。<br />**装饰器类型：** @Trace                                                                                          |
+| isShowText               | boolean                                           | 否   | 是   | 是否显示子项的文本内容。true表示显示子项的文本内容；false表示不显示content指定的文本，但content仍用于无障碍和溢出菜单识别。在纯图标显示的场景使用。<br />默认值：true。<br />**装饰器类型：** @Trace                                   |
+| titleConfigs             | [ToolBarV2TitleConfigs](#toolbarv2titleconfigs) | 否   | 是   | 高级工具栏标题配置。设置后，该子项仅作为标题的配置载体，不再作为普通子项渲染，仅在水平布局时生效；作为标题载体时仍需传入必填字段content，但该内容不渲染为子项文本。建议仅在一个子项上设置titleConfigs（多个同时设置时仅一个标题生效）。<br />默认值：undefined。<br />值为undefined时，该子项不渲染为标题。<br />**装饰器类型：** @Trace |
+| isShowOverflowMenu       | boolean                                           | 否   | 是   | 是否将该子项作为工具栏的溢出菜单按钮。true表示该子项作为溢出菜单按钮，当存在被折叠的子项时显示，点击后弹出溢出菜单；false表示不作为溢出菜单按钮。<br />该子项的icon为[ToolBarV2SymbolGlyph](#toolbarv2symbolglyph)时作为按钮图标，否则显示默认的更多图标。作为溢出菜单按钮时，该子项的action不生效。<br />建议仅在一个[ToolBarV2ItemPlacement](#toolbarv2itemplacement)为TRAILING的子项上设置。<br />默认值：false。<br />**装饰器类型：** @Trace |
+| groupID                  | string                                            | 否   | 是   | 分组标识。具有相同非空groupID的子项将作为一个可视分组渲染。分组级别的配置从数组中携带该groupID的第一个子项读取。<br />默认值：undefined。<br />值为undefined时，该子项不参与分组。<br />**装饰器类型：** @Trace                                                              |
+| groupStyle               | [ToolBarV2ItemGroupStyle](#toolbarv2itemgroupstyle) | 否   | 是   | 该子项所属分组的样式配置。相同groupID的第一个设置groupStyle的子项上的值生效，后续具有相同groupID的子项上的值将被忽略。<br />默认值：undefined。<br />值为undefined时，不设置分组样式配置。<br />**装饰器类型：** @Trace                                                                                  |
 
 ### constructor
 
@@ -746,12 +746,12 @@ struct Index {
 
 | 名称      | 类型                                              | 只读 | 可选 | 说明                                                                                                                                                                        |
 | :-------- | :------------------------------------------------ | :--- | :--- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| content   | [ResourceStr](ts-types.md#resourcestr)            | 否   | 否   | 工具栏标题的文本内容。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不渲染标题。<br />装饰器类型：@Trace                                                                                                        |
-| subTitleContent | [ResourceStr](ts-types.md#resourcestr) | 否   | 是   | 标题下方显示的副标题文本内容。<br />默认值：undefined。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不显示副标题，标题回落为单行布局。|
-| placement | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 标题所在的区域。<br />默认值：ToolBarV2ItemPlacement.LEADING。<br />装饰器类型：@Trace |
-| visible   | boolean                                           | 否   | 是   | 是否显示标题。true表示显示；false表示不显示，且不占用布局空间。<br />默认值：true。<br />装饰器类型：@Trace                                                                    |
-| style     | [ToolBarV2TitleStyle](#toolbarv2titlestyle)       | 否   | 是   | 标题样式。<br />默认值：undefined。<br />值为undefined时，使用默认样式。<br />装饰器类型：@Trace                                                                              |
-| subTitleStyle | [ToolBarV2TitleStyle](#toolbarv2titlestyle) | 否   | 是   | 副标题的样式。<br />默认值：undefined。<br />值为undefined时，使用副标题默认样式：fontSize默认14fp、fontColor默认$r('sys.color.font_secondary')、fontWeight默认FontWeight.Regular；minLength对副标题不生效。<br />装饰器类型：@Trace |
+| content   | [ResourceStr](ts-types.md#resourcestr)            | 否   | 否   | 工具栏标题的文本内容。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不渲染标题。<br />**装饰器类型：** @Trace                                                                                                        |
+| subTitleContent | [ResourceStr](ts-types.md#resourcestr) | 否   | 是   | 标题下方显示的副标题文本内容。<br />默认值：undefined。<br />值为undefined、空字符串、纯空白字符串或资源解析失败时，不显示副标题，标题回落为单行布局。<br />**装饰器类型：** @Trace |
+| placement | [ToolBarV2ItemPlacement](#toolbarv2itemplacement) | 否   | 是   | 标题所在的区域。<br />默认值：ToolBarV2ItemPlacement.LEADING。<br />**装饰器类型：** @Trace |
+| visible   | boolean                                           | 否   | 是   | 是否显示标题。true表示显示；false表示不显示，且不占用布局空间。<br />默认值：true。<br />**装饰器类型：** @Trace                                                                    |
+| style     | [ToolBarV2TitleStyle](#toolbarv2titlestyle)       | 否   | 是   | 标题样式。<br />默认值：undefined。<br />值为undefined时，使用默认样式。<br />**装饰器类型：** @Trace                                                                              |
+| subTitleStyle | [ToolBarV2TitleStyle](#toolbarv2titlestyle) | 否   | 是   | 副标题的样式。<br />默认值：undefined。<br />值为undefined时，使用副标题默认样式：fontSize默认14fp、fontColor默认$r('sys.color.font_secondary')、fontWeight默认FontWeight.Regular；minLength对副标题不生效。<br />**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -828,10 +828,10 @@ ToolBarV2TitleConfigs的构造函数。
 
 | 名称       | 类型                                                          | 只读 | 可选 | 说明                                                                                                                         |
 | :--------- | :------------------------------------------------------------ | :--- | :--- | :--------------------------------------------------------------------------------------------------------------------------- |
-| fontSize   | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否   | 是   | 标题的字体大小。<br />默认单位：vp。<br />标题的字体大小默认值为20fp，副标题的字体大小默认值为14fp。<br />装饰器类型：@Trace                                                          |
-| fontColor  | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)   | 否   | 是   | 标题的字体颜色。<br />默认值：$r('sys.color.font_primary')。<br />装饰器类型：@Trace                                            |
-| fontWeight | [FontWeight](ts-appendix-enums.md#fontweight)                 | 否   | 是   | 标题的字体粗细。<br />标题的字体粗细默认值为FontWeight.Bold，副标题的字体粗细默认值为FontWeight.Regular。   <br />装饰器类型：@Trace                                                        |
-| minLength  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否   | 是   | 标题的最小宽度。<br />默认单位：vp。<br />工具栏空间不足时优先压缩标题宽度，最小压缩至该值。<br />默认值：48vp。<br />装饰器类型：@Trace        |
+| fontSize   | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否   | 是   | 标题的字体大小。<br />默认单位：vp。<br />标题的字体大小默认值为20fp，副标题的字体大小默认值为14fp。<br />**装饰器类型：** @Trace                                                          |
+| fontColor  | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)   | 否   | 是   | 标题的字体颜色。<br />默认值：$r('sys.color.font_primary')。<br />**装饰器类型：** @Trace                                            |
+| fontWeight | [FontWeight](ts-appendix-enums.md#fontweight)                 | 否   | 是   | 标题的字体粗细。<br />标题的字体粗细默认值为FontWeight.Bold，副标题的字体粗细默认值为FontWeight.Regular。   <br />**装饰器类型：** @Trace                                                        |
+| minLength  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否   | 是   | 标题的最小宽度。<br />默认单位：vp。<br />工具栏空间不足时优先压缩标题宽度，最小压缩至该值。<br />默认值：48vp。<br />**装饰器类型：** @Trace        |
 
 ### constructor
 
@@ -900,7 +900,7 @@ ToolBarV2TitleStyle的构造函数。
 
 ## ToolBarV2ResizeMode
 
-工具栏区域的弹性伸缩模式。
+工具栏区域的弹性伸缩模式，用于配置前导区域、主区域和尾随区域在空间变化时的伸缩策略。
 
 **起始版本：** 26.1.0
 
@@ -919,7 +919,7 @@ ToolBarV2TitleStyle的构造函数。
 
 ## ToolBarV2ResizeConfigsOptions
 
-工具栏弹性伸缩配置构造参数。
+工具栏弹性伸缩配置构造参数，用于构造ToolBarV2ResizeConfigs实例。
 
 **起始版本：** 26.1.0
 
@@ -937,7 +937,7 @@ ToolBarV2TitleStyle的构造函数。
 
 ## ToolBarV2ResizeConfigs
 
-工具栏各区域的弹性伸缩配置。
+工具栏各区域的弹性伸缩配置，可分别设置前导区域、主区域和尾随区域的伸缩模式。
 
 **起始版本：** 26.1.0
 
@@ -961,15 +961,15 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
-| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
-| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
 constructor(options?: ToolBarV2ResizeConfigsOptions)
 
-构造 ToolBarV2ResizeConfigs 实例。
+构造ToolBarV2ResizeConfigs实例。
 
 **起始版本：** 26.1.0
 
@@ -983,7 +983,7 @@ constructor(options?: ToolBarV2ResizeConfigsOptions)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | 否 | 构造参数。 |
+| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | 否 | 工具栏弹性伸缩配置构造参数。默认值：undefined，即不传入时使用各属性默认值。 |
 
 ## AdvancedToolBarV2Modifier
 
@@ -1254,14 +1254,14 @@ resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier
 
 | 名称             | 类型                                                            | 只读 | 可选 | 说明                                                                                                                       |
 | :--------------- | :-------------------------------------------------------------- | :--- | :--- | :------------------------------------------------------------------------------------------------------------------------- |
-| placement        | [ToolBarV2ItemPlacement](#toolbarv2itemplacement)              | 否   | 是   | 分组在工具栏中的放置位置。分组placement优先于分组内单个子项的placement。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />装饰器类型：@Trace |
-| space            | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组内子项之间的间距。<br />默认单位：vp。<br />默认值：0vp。<br />装饰器类型：@Trace                                                          |
-| backgroundColor  | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 分组容器的背景色。<br />默认值：$r('sys.color.comp_background_primary')。<br />装饰器类型：@Trace                          |
-| padding          | [ToolBarV2PaddingOptions](#toolbarv2paddingoptions)             | 否   | 是   | 分组容器的内边距。<br />默认值：undefined。<br />值为undefined时，默认为12vp。设置为负值时，默认为0vp。<br />装饰器类型：@Trace                                                        |
-| borderRadius     | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组容器的圆角半径。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，默认为工具栏交叉轴长度的一半。<br />装饰器类型：@Trace                                                      |
-| borderWidth      | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组容器的边框宽度。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，不设置分组边框宽度。<br />装饰器类型：@Trace                                                      |
-| borderColor      | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 分组容器的边框颜色。<br />默认值：undefined。<br />值为undefined时，不设置分组边框颜色。<br />装饰器类型：@Trace                                                      |
-| stateEffect      | boolean                                                         | 否   | 是   | 是否显示分组内子项的按压态效果。true表示显示按压态效果；false表示不显示按压态效果。<br />默认值：true。<br />装饰器类型：@Trace                                               |
+| placement        | [ToolBarV2ItemPlacement](#toolbarv2itemplacement)              | 否   | 是   | 分组在工具栏中的放置位置。分组placement优先于分组内单个子项的placement。<br />默认值：ToolBarV2ItemPlacement.MAIN。<br />**装饰器类型：** @Trace |
+| space            | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组内子项之间的间距。<br />默认单位：vp。<br />默认值：0vp。<br />**装饰器类型：** @Trace                                                          |
+| backgroundColor  | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 分组容器的背景色。<br />默认值：$r('sys.color.comp_background_primary')。<br />**装饰器类型：** @Trace                          |
+| padding          | [ToolBarV2PaddingOptions](#toolbarv2paddingoptions)             | 否   | 是   | 分组容器的内边距。<br />默认值：undefined。<br />值为undefined时，默认为12vp。设置为负值时，默认为0vp。<br />**装饰器类型：** @Trace                                                        |
+| borderRadius     | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组容器的圆角半径。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，默认为工具栏交叉轴长度的一半。<br />**装饰器类型：** @Trace                                                      |
+| borderWidth      | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组容器的边框宽度。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，不设置分组边框宽度。<br />**装饰器类型：** @Trace                                                      |
+| borderColor      | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 分组容器的边框颜色。<br />默认值：undefined。<br />值为undefined时，不设置分组边框颜色。<br />**装饰器类型：** @Trace                                                      |
+| stateEffect      | boolean                                                         | 否   | 是   | 是否显示分组内子项的按压态效果。true表示显示按压态效果；false表示不显示按压态效果。<br />默认值：true。<br />**装饰器类型：** @Trace                                               |
 
 ### constructor
 
@@ -1342,16 +1342,16 @@ ToolBarV2ItemGroupStyle的构造函数。
 
 | 名称                  | 类型                                                            | 只读 | 可选 | 说明                                                                                                                                                                                                                  |
 | :-------------------- | :-------------------------------------------------------------- | :--- | :--- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| padding               | [ToolBarV2PaddingOptions](#toolbarv2paddingoptions)             | 否   | 是   | 工具栏内边距。各边可独立设置。<br />默认值：undefined。<br />值为undefined时，默认为4vp。设置为负值时，默认为0vp。<br />装饰器类型：@Trace                                                                                                                                        |
-| backgroundColor       | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 工具栏背景色。<br />默认值：$r('sys.color.comp_background_primary')。<br />装饰器类型：@Trace                                                                                                                          |
-| backgroundBlurStyle   | [BlurStyle](ts-universal-attributes-background.md#blurstyle9)   | 否   | 是   | 工具栏背景模糊样式。<br />默认值：undefined。<br />值为undefined时，不设置背景模糊样式。<br />装饰器类型：@Trace                                                                                                                                                  |
-| groupSpace            | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组间距。表示分组之间、独立子项之间、分组与独立子项之间的间距。<br />默认单位：vp。<br />默认值：12vp，取值范围[8vp, 20vp]，超出范围时钳制到边界值。<br />装饰器类型：@Trace                                                                                                               |
-| itemSize              | [Size](../js-apis-arkui-graphics.md#size)                       | 否   | 是   | 工具栏子项的尺寸。<br />水平方向：56vp（宽）× 48vp（高）；垂直方向：48vp（宽）× 56vp（高）。<br />默认值：主轴56vp × 交叉轴48vp。<br />装饰器类型：@Trace                                                                 |
-| fontSize              | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 工具栏子项文本的字体大小。<br />默认单位：vp。<br />默认值：$r('sys.float.ohos_id_text_size_caption')。<br />装饰器类型：@Trace                                                                                                            |
-| borderWidth           | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 工具栏边框宽度。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，不设置工具栏边框宽度。<br />装饰器类型：@Trace                                                                                                                                                      |
-| borderColor           | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 工具栏边框颜色。<br />默认值：undefined。<br />值为undefined时，不设置工具栏边框颜色。<br />装饰器类型：@Trace                                                                                                                                                      |
-| borderRadius          | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 工具栏圆角半径。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，默认为工具栏交叉轴长度的一半。<br />装饰器类型：@Trace                                                                                                                                                      |
-| stateEffect           | boolean                                                         | 否   | 是   | 是否启用按压态效果。true表示启用按压态效果；false表示不启用按压态效果。<br />默认值：true。<br />装饰器类型：@Trace                                                                                                                                                       |
+| padding               | [ToolBarV2PaddingOptions](#toolbarv2paddingoptions)             | 否   | 是   | 工具栏内边距。各边可独立设置。<br />默认值：undefined。<br />值为undefined时，默认为4vp。设置为负值时，默认为0vp。<br />**装饰器类型：** @Trace                                                                                                                                        |
+| backgroundColor       | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 工具栏背景色。<br />默认值：$r('sys.color.comp_background_primary')。<br />**装饰器类型：** @Trace                                                                                                                          |
+| backgroundBlurStyle   | [BlurStyle](ts-universal-attributes-background.md#blurstyle9)   | 否   | 是   | 工具栏背景模糊样式。<br />默认值：undefined。<br />值为undefined时，不设置背景模糊样式。<br />**装饰器类型：** @Trace                                                                                                                                                  |
+| groupSpace            | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 分组间距。表示分组之间、独立子项之间、分组与独立子项之间的间距。<br />默认单位：vp。<br />默认值：12vp，取值范围[8vp, 20vp]，超出范围时钳制到边界值。<br />**装饰器类型：** @Trace                                                                                                               |
+| itemSize              | [Size](../js-apis-arkui-graphics.md#size)                       | 否   | 是   | 工具栏子项的尺寸。<br />水平方向：56vp（宽）× 48vp（高）；垂直方向：48vp（宽）× 56vp（高）。<br />默认值：主轴56vp × 交叉轴48vp。<br />**装饰器类型：** @Trace                                                                 |
+| fontSize              | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 工具栏子项文本的字体大小。<br />默认单位：vp。<br />默认值：$r('sys.float.ohos_id_text_size_caption')。<br />**装饰器类型：** @Trace                                                                                                            |
+| borderWidth           | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 工具栏边框宽度。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，不设置工具栏边框宽度。<br />**装饰器类型：** @Trace                                                                                                                                                      |
+| borderColor           | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)     | 否   | 是   | 工具栏边框颜色。<br />默认值：undefined。<br />值为undefined时，不设置工具栏边框颜色。<br />**装饰器类型：** @Trace                                                                                                                                                      |
+| borderRadius          | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | 否   | 是   | 工具栏圆角半径。<br />默认单位：vp。<br />默认值：undefined。<br />值为undefined时，默认为工具栏交叉轴长度的一半。<br />**装饰器类型：** @Trace                                                                                                                                                      |
+| stateEffect           | boolean                                                         | 否   | 是   | 是否启用按压态效果。true表示启用按压态效果；false表示不启用按压态效果。<br />默认值：true。<br />**装饰器类型：** @Trace                                                                                                                                                       |
 
 ### constructor
 
