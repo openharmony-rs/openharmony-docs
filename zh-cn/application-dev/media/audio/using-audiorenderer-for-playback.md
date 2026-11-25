@@ -300,7 +300,7 @@ AudioRenderer支持枚举类型[AudioSamplingRate](../../reference/apis-audio-ki
 
 - 屏幕投射只输出媒体类音频流，例如`STREAM_USAGE_MUSIC`、`STREAM_USAGE_MOVIE`、`STREAM_USAGE_GAME`、`STREAM_USAGE_AUDIOBOOK`。
 - 出于隐私保护，VoIP类音频流（例如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`）不会被投射。
-- 音频流可以被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频流。
+- 音频流可以被其他应用录制。但出于隐私保护，第三方应用无法录制其他应用的VoIP类音频流。
 
 从API版本21开始，如需投射VoIP类音频，开发者需要将隐私类型设置为`PRIVACY_TYPE_SHARED`。设置后，VoIP类音频可以被投射，但音频流不可以被其他应用录制。
 
@@ -308,7 +308,7 @@ AudioRenderer支持枚举类型[AudioSamplingRate](../../reference/apis-audio-ki
 
 | 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
 | --- | --- | --- | --- |
-| PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。仅媒体类音频可被投射。第三方应用无法录制其他应用的VoIP类音频，VoIP类音频（如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`）不会被投射。 |
+| PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。第三方应用可录制媒体类音频，无法录制VoIP类音频（如`STREAM_USAGE_VOICE_COMMUNICATION`、`STREAM_USAGE_VIDEO_COMMUNICATION`）。VoIP类音频不会被投射。 |
 | PRIVACY_TYPE_PRIVATE | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
 | PRIVACY_TYPE_SHARED | 否 | 是 | 媒体类音频和VoIP类音频均可被投射。适用于游戏直播、语音通话投射、会议投射等场景。<br>从API版本21开始支持。 |
 
