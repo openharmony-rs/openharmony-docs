@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "讲解基于主机的卡模拟HCE开发，包括前台后台刷卡、AID注册、APDU数据收发，以及基于安全单元的OFFHOST卡模拟配置。"
+keywords: [HCE, 卡模拟, NFC刷卡, APDU, AID, 前台刷卡, 后台刷卡, OFFHOST, 安全单元]
+doctype: guide
+status: active
+---
 # HCE卡模拟开发指南
 
 <!--Kit: Connectivity Kit-->
@@ -20,7 +27,7 @@
 安全单元模拟NFC卡片，和NFC读卡器完成NFC刷卡业务。要模拟的卡片通过应用配置到安全单元中，当电子设备触碰到NFC读卡器时，数据不经过设备CPU处理，而是直接发送到安全单元，完成刷卡。
 
 ## HCE应用刷卡的约束条件
-1. 基于刷卡安全性考虑，不论HCE应用是前台方式还是后台方式刷卡，均不支持电子设备在灭屏或熄屏状态下的HCE刷卡操作。<br>
+1. 基于刷卡安全性考虑，不论HCE应用是前台方式还是后台方式刷卡，都要求电子设备处于亮屏解锁状态。<br>
 2. 电子设备必须具备NFC控制器芯片，才支持HCE刷卡能力。对于是否具有NFC安全单元芯片，没有约束要求。<br>
 3. HCE应用程序需要声明NFC卡模拟权限，具体见示例。<br>
 
@@ -56,6 +63,7 @@ HCE应用开发者根据业务需要，可以选择实现前台刷卡或者后�
 5. HCE应用后台刷卡建议使用单独专用的HceAbility实现，以减少[onCreate](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)函数耗时。
 6. HceAbility的OnCreate函数中除了[hceService.on](../../reference/apis-connectivity-kit/js-apis-cardEmulation.md#on8)外，尽量减少其它操作。
 7. HceAbility的OnCreate函数中hceService.on要同步执行，不能异步执行，以免影响HCE通信时序。
+8. HCE后台刷卡只提供刷卡能力，不提供应用从后台拉起到前台能力。
 
 > **注意：**
 >
