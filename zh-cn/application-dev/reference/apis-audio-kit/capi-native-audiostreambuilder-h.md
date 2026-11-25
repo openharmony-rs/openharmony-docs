@@ -937,13 +937,13 @@ OH_AudioStream_Result OH_AudioStreamBuilder_SetOffloadAllowed(OH_AudioStreamBuil
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_AudioStreamBuilder](capi-ohaudio-oh-audiostreambuilderstruct.md)* builder | 指向[OH_AudioStreamBuilder_Create](capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_create)创建的构造器实例。 |
-| bool allowed | 输入参数，是否允许使用低功耗模式，默认值是true。 |
+| bool allowed | 输入参数，是否允许使用低功耗模式。true表示允许，false表示不允许。默认值是true。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：函数执行成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数无效。例如，builder为空指针或builder不是播放流类型。 |
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | AUDIOSTREAM_SUCCESS：接口调用成功。<br>         AUDIOSTREAM_ERROR_INVALID_PARAM：参数无效。例如，builder为空指针或builder不是播放流类型。 |
 
 ### OH_AudioStreamBuilder_SetPlaybackCaptureMode()
 
