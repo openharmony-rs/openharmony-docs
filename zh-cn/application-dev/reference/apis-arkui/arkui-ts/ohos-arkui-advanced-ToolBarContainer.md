@@ -87,7 +87,7 @@ ToolBarContainer组件，用于承载一个或多个浮动工具栏，支持停�
 | floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置，包括拖拽开关、可停靠热区、角热区类型和最小化配置。<br/>默认值：undefined，即使用默认悬浮行为。<br/>装饰器类型：@Trace |
 | controller | [ToolBarController](#toolbarcontroller) | 否 | 是 | 工具栏控制器，用于命令式切换状态、停靠和查询当前状态。<br/>默认值：undefined，即不传入控制器。需要主动控制工具栏时，应传入由开发者持有的控制器实例。 |
 | callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。<br/>装饰器类型：@Trace |
-| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 工具栏显隐控制器。<br/>默认值：undefined，即不控制工具栏显隐。<br/>装饰器类型：@Trace |
+| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 用于控制工具栏显隐的控制器。<br/>装饰器类型：@Trace |
 
 ### constructor
 
@@ -129,7 +129,7 @@ ToolBarConfigs的构造函数。
 | floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置。<br/>默认值：undefined，即使用默认悬浮行为。 |
 | controller | [ToolBarController](#toolbarcontroller) | 否 | 是 | 工具栏控制器。<br/>默认值：undefined，即不传入控制器。 |
 | callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。 |
-| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 工具栏显隐控制器。<br/>默认值：undefined，即不控制工具栏显隐。 |
+| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 用于控制工具栏显隐的控制器。 |
 
 ## ToolBarInitialParams
 
@@ -446,7 +446,7 @@ getDirection(): Axis
 
 ## ToolBarHideController
 
-工具栏显隐控制器。开发者持有控制器实例并传入[ToolBarConfigs](#toolbarconfigs)后，可通过该实例命令式控制工具栏显示或隐藏。
+工具栏显隐控制器。
 
 **起始版本：** 26.1.0
 
@@ -460,7 +460,7 @@ getDirection(): Axis
 
 getVisibility(): Visibility
 
-获取工具栏当前显隐状态。
+获取当前显隐状态。
 
 **起始版本：** 26.1.0
 
@@ -506,7 +506,7 @@ show(): void
 
 ## ToolBarScrollController
 
-跟随滚动事件控制工具栏显隐的控制器，继承自[ToolBarHideController](#toolbarhidecontroller)。除继承自父类的[getVisibility](#getvisibility)、[hide](#hide)、[show](#show)方法外，还提供`onWillScroll`、`onScrollStop`、`onScrollEdge`三个只读回调，可直接绑定到滚动组件的对应事件。
+跟随滚动事件控制工具栏显隐的控制器。
 
 **起始版本：** 26.1.0
 
@@ -531,17 +531,17 @@ show(): void
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>装饰器类型：@Trace |
-| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动工具栏显隐的滚动控制器。<br/>默认值：undefined。 |
-| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏或显示的滚动偏移阈值。<br/>默认值：56vp。<br/>单位：vp。 |
-| onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 滚动回调，驱动工具栏显隐。<br/>与List、Grid、WaterFlow、Scroll的onWillScroll属性类型一致，可直接传入。 |
-| onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 滚动停止回调，驱动工具栏显隐。<br/>与Scroll的onScrollStop属性类型一致，可直接传入。 |
-| onScrollEdge | [OnScrollEdgeCallback](ts-container-scroll.md#onscrolledgecallback18) | 是 | 否 | 滚动到边缘回调，驱动工具栏显隐。<br/>与Scroll的onScrollEdge属性类型一致，可直接传入。 |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动显隐的滚动控制器。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏/显示的滚动偏移阈值。<br/>默认值：56vp。 |
+| onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 驱动显隐的滚动回调。与通用滚动组件的onWillScroll回调匹配，可直接传它们的onWillScroll属性。 |
+| onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 驱动显隐的滚动停止回调。 |
+| onScrollEdge | [OnScrollEdgeCallback](ts-container-scroll.md#onscrolledgecallback18) | 是 | 否 | 驱动显隐的滚动边缘回调。 |
 
 ### constructor
 
 constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics)
 
-ToolBarScrollController的构造函数。
+构造 ToolBarScrollController 实例。
 
 **起始版本：** 26.1.0
 
@@ -556,8 +556,8 @@ ToolBarScrollController的构造函数。
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 初始隐藏模式。 |
-| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动工具栏显隐的滚动控制器。 |
-| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 触发隐藏或显示的滚动偏移阈值。 |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动显隐的滚动控制器。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 偏移阈值。 |
 
 ## ToolBarCallbacks
 
@@ -800,7 +800,7 @@ ToolBarContainerConfigs的构造函数。
 
 ## ToolBarHideMode
 
-工具栏滚动隐藏模式枚举。
+工具栏滚动隐藏模式。
 
 **起始版本：** 26.1.0
 
@@ -812,11 +812,11 @@ ToolBarContainerConfigs的构造函数。
 
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
-| DEFAULT | 0 | 不跟随滚动隐藏或显示工具栏。 |
+| DEFAULT | 0 | 不跟随滚动隐藏/显示。 |
 | SCROLL_UP | 1 | 内容向上滚动时隐藏工具栏。 |
 | SCROLL_DOWN | 2 | 内容向下滚动时隐藏工具栏。 |
-| SCROLL_UP_WITHMINI | 3 | 内容向上滚动时隐藏工具栏，并支持最小化。 |
-| SCROLL_DOWN_WITHMINI | 4 | 内容向下滚动时隐藏工具栏，并支持最小化。 |
+| SCROLL_UP_WITHMINI | 3 | 内容向上滚动时隐藏工具栏，并支持工具栏最小化态隐藏。 |
+| SCROLL_DOWN_WITHMINI | 4 | 内容向下滚动时隐藏工具栏，并支持工具栏最小化态隐藏。 |
 
 ## DockArea
 

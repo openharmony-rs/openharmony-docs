@@ -900,7 +900,7 @@ ToolBarV2TitleStyle的构造函数。
 
 ## ToolBarV2ResizeMode
 
-工具栏区域的弹性伸缩模式枚举。
+工具栏区域的弹性伸缩模式。
 
 **起始版本：** 26.1.0
 
@@ -913,13 +913,13 @@ ToolBarV2TitleStyle的构造函数。
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
 | NONE | 0 | 不启用弹性伸缩。 |
-| ENABLED | 1 | 区域两侧均可弹性伸缩。 |
+| ENABLED | 1 | 区域可伸缩的侧边全部使能弹性伸缩。 |
 | START_PREFERRED | 2 | 两侧都允许弹性伸缩时，优先使用起始侧。 |
 | END_PREFERRED | 3 | 两侧都允许弹性伸缩时，优先使用结束侧。 |
 
 ## ToolBarV2ResizeConfigsOptions
 
-用于构建ToolBarV2ResizeConfigs对象。
+工具栏弹性伸缩配置构造参数。
 
 **起始版本：** 26.1.0
 
@@ -969,7 +969,7 @@ ToolBarV2TitleStyle的构造函数。
 
 constructor(options?: ToolBarV2ResizeConfigsOptions)
 
-ToolBarV2ResizeConfigs的构造函数。
+构造 ToolBarV2ResizeConfigs 实例。
 
 **起始版本：** 26.1.0
 
@@ -983,11 +983,11 @@ ToolBarV2ResizeConfigs的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | 否 | 工具栏弹性伸缩配置信息。 |
+| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | 否 | 构造参数。 |
 
 ## AdvancedToolBarV2Modifier
 
-AdvancedToolBarV2Modifier是ToolBarV2的高级modifier，将布局属性、样式配置、弹性伸缩配置和溢出菜单样式合并至单个modifier类中，提供设置工具栏主轴长度（mainAxisLength）、交叉轴长度（crossAxisLength）、布局方向（direction）、样式配置（style）、弹性伸缩配置（resizeConfigs）、溢出菜单样式（overflowMenuStyle）的方法，方法支持链式调用。
+ToolBarV2的高级修饰符。合并布局属性、样式配置、和溢出菜单样式到单个修饰符类中。使用可链接的setter方法，这些方法接受原始配置对象。
 
 **起始版本：** 26.1.0
 
@@ -1168,13 +1168,13 @@ resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| configs | [ToolBarV2ResizeConfigs](#toolbarv2resizeconfigs) | 是 | 工具栏弹性伸缩配置对象。 |
+| configs | [ToolBarV2ResizeConfigs](#toolbarv2resizeconfigs) | 是 | 弹性伸缩配置对象。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | 返回该modifier对象，可用于链式调用其他方法。 |
+| [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | 返回用于链接的此修饰符。 |
 
 **示例：**
 
