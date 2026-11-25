@@ -197,8 +197,7 @@ interface AvoidAreaInsets {
   const DOMAIN = 0x0000;
   
   export default class EntryAbility extends UIAbility {
-      // ...
-  
+
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', async (err) => {
         if (err.code) {
@@ -214,7 +213,6 @@ interface AvoidAreaInsets {
         }
       });
     }
-    // ...
   }
   ```
 
@@ -579,8 +577,6 @@ struct Index {
   rightAvoidWidth: number = 0;
   @StorageLink('mainWindow')
   mainWindow: window.Window | undefined = undefined;
-  // ...
-}
 ```
 
 使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
@@ -588,7 +584,6 @@ struct Index {
 <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-// ...
 build() {
   Column() {
     Row() {
