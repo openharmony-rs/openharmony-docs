@@ -11,6 +11,8 @@
 
 从API版本26.1.0开始，证书管理命令行工具（certmgr）新增查询用户CA证书，支持按当前用户、所有用户级（GlobalUser）或两者同时查询已安装的用户CA证书，并可输出证书的PEM编码与哈希值。
 
+从API版本26.1.0开始，证书管理命令行工具（certmgr）新增卸载用户CA证书，支持通过证书文件或证书URI卸载已安装的用户CA证书。
+
 ## 命令行工具获取
 
 支持运行在OpenHarmony PC/2in1设备上的工具：该工具随系统预置，无需额外配置，可在终端窗口中直接执行certmgr命令。
@@ -22,6 +24,7 @@
 | -h            | 帮助命令，用于查询工具支持的命令信息。                         |
 | installUserCA | 安装用户CA证书。从API版本26.0.1开始支持。 |
 | findUserCA    | 查询用户CA证书。从API版本26.1.0开始支持。 |
+| uninstallUserCA | 卸载用户CA证书。从API版本26.1.0开始支持。 |
 
 ## 帮助命令（-h）
 
@@ -34,6 +37,9 @@ certmgr installUserCA -h
 
 # 查询findUserCA命令的参数信息
 certmgr findUserCA -h
+
+# 查询uninstallUserCA命令的参数信息
+certmgr uninstallUserCA -h
 ```
 
 ## 安装用户CA证书命令（installUserCA）
@@ -160,6 +166,51 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 - SHA-256 hash:/SHA-1 hash: 仅在指定-z时输出，十六进制大写，按证书 DER 编码计算。
 - pem: 及其后的PEM内容仅在指定-p时输出，PEM 内容本身自带换行。
 
+## 卸载用户CA证书命令（uninstallUserCA）
+
+卸载用户CA证书时，系统会拉起用户身份认证（PIN码认证）或管理员授权认证，认证通过后方可完成卸载<!--RP1--><!--RP1End-->。可通过证书文件（certFile）或证书URI（certURI）指定待卸载的证书，两者二选一。
+
+- **通过certFile卸载**：工具计算certFile的SHA-256，在已安装的用户CA证书中匹配对应证书进行卸载。指定`-g`参数时在所有用户级（GlobalUser）目录下匹配，未指定`-g`参数时在当前用户目录下匹配。
+- **通过certURI卸载**：直接卸载指定URI对应的证书。工具从URI中解析userId，若userId为0则进行管理员授权认证，若userId为当前用户则进行用户身份认证，否则提示无权限。
+
+**命令参数列表**
+
+| 参数             | 参数说明               |
+| ---------------- | ---------------------- |
+| -h               | 显示帮助信息。    |
+| -g               | 卸载所有用户级（GlobalUser）目录下的证书，默认卸载当前用户目录下的证书。仅在通过certFile卸载时生效，通过certURI卸载时忽略。可选项。 |
+| certFile         | 待卸载的CA证书文件路径，仅允许指定一个文件。支持PEM/DER格式，不支持P7B格式。支持管道输入。certFile与certURI二选一。 |
+| -i certURI       | 待卸载的CA证书URI，可从安装或查询命令的输出中获取。certFile与certURI二选一。 |
+
+> **说明：**
+>
+> - certFile与certURI不可同时指定，否则报错。
+> - 如果两者都未指定且无管道输入，同样报错。
+
+**示例**：
+
+```bash
+# 1. 通过证书文件卸载当前用户目录下的CA证书
+certmgr uninstallUserCA ca_cert.pem
+
+# 2. 通过证书文件卸载所有用户级（GlobalUser）目录下的CA证书
+certmgr uninstallUserCA -g ca_cert.pem
+
+# 3. 通过证书URI卸载CA证书
+certmgr uninstallUserCA -i "oh:t=c;o=xxx;u=100;a=0"
+
+# 4. 通过管道输入证书文件卸载
+cat ca_cert.pem | certmgr uninstallUserCA
+
+# 卸载成功时，输出被卸载的证书URI
+```
+
+> **说明：**
+>
+> - 通过certFile卸载时，系统会拉起身份认证界面（指定`-g`参数时为管理员授权认证，未指定时为PIN码认证），认证界面标题会根据设备系统语言进行本地化显示。
+> - 通过certURI卸载时，系统根据URI中的userId判断认证方式：userId为0时进行管理员授权认证，userId为当前用户时进行PIN码认证，userId为其他用户时提示无权限。
+> - `-g`参数仅在通过certFile卸载时生效，通过certURI卸载时忽略。
+
 ## 错误信息
 
 ### CM_CMD_ERR_PARAM_INVALID
@@ -170,6 +221,10 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 - `Unknown parameter: <param>`
 - `Multiple certificate files specified. Only one certificate file is allowed.`
 - `certFile is required when no pipe input`
+- `Missing value for -i parameter`
+- `Cannot specify both certFile and certURI. Please specify only one`
+- `Either certFile or certURI must be specified`
+- `Failed to parse userId from certURI`
 - `Install failed: Invalid argument`
 - `Invalid file size: <size>`
 - `No data from pipe input`
@@ -191,6 +246,8 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 8. `-c`参数的取值不是合法的整数。
 9. `findUserCA`同时指定了`-g`和`-gu`参数。
 10. `-n`参数指定的名称长度超过上限（256字节）。
+11. 卸载时certFile和certURI同时指定，或两者都未指定且无管道输入。
+12. 通过certURI卸载时，URI格式不正确，无法解析userId（需包含`;u=<userId>`字段）。
 
 **处理步骤**
 
@@ -204,6 +261,8 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 8. 检查`-c`参数是否为合法整数，例如`-c 0`或`-c 2`。
 9. `findUserCA`的`-g`与`-gu`互斥，请只保留其中一个参数。
 10. 缩短`-n`参数指定的名称长度后重试。
+11. 卸载时仅指定certFile或certURI中的一个，不可同时指定。如未指定两者且无管道输入，工具会报错提示。
+12. 通过certURI卸载时，确保URI格式正确且包含`;u=<userId>`字段（可从安装或查询命令的输出中获取URI）。
 
 ### CM_CMD_ERR_OPEN_FILE_FAIL
 
@@ -272,6 +331,8 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 
 即：当前用户不在`disableInstallGlobalUserCA_userList`中，且当`installGlobalUserCA_defaultConfig`为`disable`时当前用户在`enableInstallGlobalUserCA_userList`中，才允许安装。
 
+> **说明：** 卸载时`-g`参数不进行config策略校验，仅需管理员授权认证。通过certURI卸载时，若URI中的userId与当前用户不一致且不为0，会报`The current user does not have permission to uninstall this CA certificate`错误。
+
 ### CM_CMD_ERR_INTERNAL_ERROR
 
 Internal error，报错提示：`Install failed: Permission denied`
@@ -295,6 +356,20 @@ Internal error，报错提示：`Install failed: Permission denied`
 **处理步骤**
 
 重新执行命令，并在认证界面完成身份认证或管理员授权。
+
+### CM_CMD_ERR_CERT_NOT_FOUND
+
+未找到匹配证书，报错提示：`No matching user CA certificate found for the specified certFile`
+
+**可能原因**
+
+通过certFile卸载时，在当前用户或全局用户目录下未找到与指定certFile的SHA-256匹配的已安装用户CA证书。
+
+**处理步骤**
+
+1. 使用`certmgr findUserCA -z`查看已安装的用户CA证书及其SHA-256哈希值。
+2. 确认certFile与安装时使用的证书文件一致，或通过哈希值比对确认证书已安装。
+3. 如需卸载全局用户证书，确保使用`-g`参数指定在全局用户目录下查找。
 
 ### 查询失败（findUserCA）
 
