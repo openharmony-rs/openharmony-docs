@@ -1378,6 +1378,42 @@ doubleSided(value: Optional\<boolean>): T
 | -------- | -------- |
 | T | 返回当前组件，用于链式调用。 |
 
+## colorFilterEffect
+
+colorFilterEffect(filter: ColorFilter | undefined): T
+
+为组件添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。
+
+[ColorFilter](ts-types.md#colorfilter9)内为一个4x5的颜色变换矩阵。矩阵第一行表示R（红色）的向量值，第二行表示G（绿色）的向量值，第三行表示B（蓝色）的向量值，第四行表示A（透明度）的向量值，4行分别代表不同的RGBA的向量值。当矩阵对角线值为1，其余值为0时，保持组件原有色彩。
+
+如果输入的滤镜矩阵如下：
+
+![image-matrix-1](figures/image_matrix_1.png)
+
+像素点的颜色由R（红色）、G（绿色）、B（蓝色）、A（透明度）四个分量表示，各分量的取值范围均为[0, 255]。将分量记为[R, G, B, A]，经过上述4x5矩阵变换后的颜色分量为[R', G', B', A']：
+
+![image-matrix-2](figures/image_matrix_2.png)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型                                                         | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| filter | [ColorFilter](ts-types.md#colorfilter9) \| undefined          | 是   | 应用于组件的颜色滤镜。取值为由4x5颜色矩阵（20个数值）构造的[ColorFilter](ts-types.md#colorfilter9)对象。当filter为undefined时，清除颜色滤镜效果。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| T | 返回当前组件，用于链式调用。 |
+
 ## 示例
 
 ### 示例1（设置图片不同属性效果）
