@@ -102,7 +102,7 @@
 
 系统提供两种避让方案，开发者可根据实际场景选择：
 
-- **精确避让方案**：基于AvoidArea按避让区域类型分别获取，利用Rect的位置字段（top/left）精确计算四方向padding，可精确感知各避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
+- **精确避让方案**：基于AvoidArea按需只监听需要的避让区域类型，利用Rect的位置字段精确计算四方向padding，可精确感知避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
 
 - **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
 
@@ -244,7 +244,7 @@ interface AvoidAreaInsets {
 
 ### 精确避让方案
 
-通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段（top/left）精确计算屏幕边缘到避让区内边缘的距离，实现精准避让。
+通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
 
 常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
@@ -266,20 +266,10 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('mainWindow', this.mainWindow);
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.initSafeArea(this.mainWindow);
-      // 精确避让方案：按避让区域类型监听，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
+      // 精确避让方案：按需只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
       this.mainWindow.on('avoidAreaChange', (option) => {
-        switch (option.type) {
-          case window.AvoidAreaType.TYPE_SYSTEM:
-            AppStorage.setOrCreate('systemAvoidArea', option.area);
-            break;
-          case window.AvoidAreaType.TYPE_CUTOUT:
-            AppStorage.setOrCreate('cutoutAvoidArea', option.area);
-            break;
-          case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR:
-            AppStorage.setOrCreate('navigationAvoidArea', option.area);
-            break;
-          default:
-            break;
+        if (option.type === window.AvoidAreaType.TYPE_CUTOUT) {
+          AppStorage.setOrCreate('cutoutAvoidArea', option.area);
         }
       });
     } catch (err) {
@@ -289,10 +279,8 @@ export default class EntryAbility extends UIAbility {
 
   private initSafeArea(win: window.Window): void {
     try {
-      // 按避让区域类型分别获取，每个类型返回完整AvoidArea，保留位置与尺寸
-      AppStorage.setOrCreate('systemAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM));
+      // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
       AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
-      AppStorage.setOrCreate('navigationAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR));
     } catch (err) {
       hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
     }
@@ -300,12 +288,12 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-获取避让区域后，利用AvoidArea中各Rect的位置字段（top/left）精确计算四方向padding，避让状态栏、导航区域和挖孔区域，示例代码如下：
+获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四方向padding，避让挖孔区域，示例代码如下：
 
 <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-import { window, display } from '@kit.ArkUI';
+import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0x0000;
@@ -314,16 +302,14 @@ const EMPTY_AVOID_AREA: window.AvoidArea = {
   topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
 };
 
-// 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段（top/left）精确计算
-// 屏幕边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
-const extractPadding = (area: window.AvoidArea): window.AvoidAreaInsets => {
-  const w = display.getDefaultDisplaySync().width;
-  const h = display.getDefaultDisplaySync().height;
+// 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
+// 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
+const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
   return {
     top: area.topRect.height > 0 ? area.topRect.height + area.topRect.top : 0,
-    bottom: area.bottomRect.height > 0 ? h - area.bottomRect.top : 0,
+    bottom: area.bottomRect.height > 0 ? winHeight - area.bottomRect.top : 0,
     left: area.leftRect.width > 0 ? area.leftRect.left + area.leftRect.width : 0,
-    right: area.rightRect.width > 0 ? w - area.rightRect.left : 0,
+    right: area.rightRect.width > 0 ? winWidth - area.rightRect.left : 0,
   };
 };
 
@@ -341,10 +327,10 @@ struct Index {
       }
       .backgroundColor('#2786d9')
       .padding({
-        top: this.getUIContext().px2vp(this.topAvoid()) + 10,
+        top: this.getUIContext().px2vp(this.cutoutPadding().top) + 10,
         bottom: 10,
-        left: this.getUIContext().px2vp(this.leftAvoid()),
-        right: this.getUIContext().px2vp(this.rightAvoid())
+        left: this.getUIContext().px2vp(this.cutoutPadding().left),
+        right: this.getUIContext().px2vp(this.cutoutPadding().right)
       })
 
       Scroll() {
@@ -394,8 +380,8 @@ struct Index {
       .borderRadius(15)
       .width('80%')
       .margin({
-        left: this.getUIContext().px2vp(this.leftAvoid()),
-        right: this.getUIContext().px2vp(this.rightAvoid())
+        left: this.getUIContext().px2vp(this.cutoutPadding().left),
+        right: this.getUIContext().px2vp(this.cutoutPadding().right)
       })
       .layoutWeight(1)
 
@@ -408,16 +394,16 @@ struct Index {
       .backgroundColor('#96dffa')
       .padding({
         top: 10,
-        bottom: this.getUIContext().px2vp(this.bottomAvoid()) + 10,
-        left: this.getUIContext().px2vp(this.leftAvoid()),
-        right: this.getUIContext().px2vp(this.rightAvoid())
+        bottom: this.getUIContext().px2vp(this.cutoutPadding().bottom) + 10,
+        left: this.getUIContext().px2vp(this.cutoutPadding().left),
+        right: this.getUIContext().px2vp(this.cutoutPadding().right)
       })
     }
     .width('100%')
     .height('100%')
     .padding({
-      left: this.getUIContext().px2vp(this.leftAvoid()),
-      right: this.getUIContext().px2vp(this.rightAvoid())
+      left: this.getUIContext().px2vp(this.cutoutPadding().left),
+      right: this.getUIContext().px2vp(this.cutoutPadding().right)
     })
     .alignItems(HorizontalAlign.Center)
     .backgroundColor('#d5d5d5')
