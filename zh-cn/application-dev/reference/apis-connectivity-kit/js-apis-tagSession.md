@@ -11,11 +11,9 @@
 
 > **说明：**
 >
-> 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
-
-> **注意：**
+>- 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> 导入tag模块编辑器报错，在某个具体设备型号上能力可能超出工程默认设备定义的能力集范围，如需要使用此部分能力需额外配置自定义syscap，参考[syscap开发指南](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/syscap)。
+>- 导入tag模块编辑器报错，在某个具体设备型号上能力可能超出工程默认设备定义的能力集范围，如需要使用此部分能力需额外配置自定义syscap，参考[syscap开发指南](https://developer.huawei.com/consumer/cn/doc/harmonyos-references/syscap)。
 
 ## **导入模块**
 
@@ -124,6 +122,7 @@ import { tag } from '@kit.ConnectivityKit';
 // getXXX，可以是getIsoDep、getNdef、getMifareClassic...
 
 try {
+    // connect是同步接口存在耗时，实际调用时请按需处理
     tag.getIsoDep(tagInfo).connect(); 
     console.info("tag connect success");
 } catch (businessError) {
@@ -644,6 +643,7 @@ function tagSessionDemo() {
     // 如果没有连接，请先连接tag
     try {
         if (!tag.getIsoDep(tagInfo).isConnected()) {
+            // connect是同步接口存在耗时，实际调用时请按需处理
             tag.getIsoDep(tagInfo).connect();
         }
     } catch (businessError) {
@@ -708,6 +708,7 @@ function tagSessionDemo() {
     // 如果没有连接，请先连接tag
     try {
         if (!tag.getIsoDep(tagInfo).isConnected()) {
+            // connect是同步接口存在耗时，实际调用时请按需处理
             tag.getIsoDep(tagInfo).connect();
         }
     } catch (businessError) {
