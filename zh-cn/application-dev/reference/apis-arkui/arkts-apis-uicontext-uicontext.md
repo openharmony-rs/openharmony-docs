@@ -5141,7 +5141,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 **示例：**
 
 ```ts
-import { UIContext, ModifierKey } from '@ohos.arkui.UIContext';
+import { UIContext, ApplicationShortcutCallbackInfo } from '@ohos.arkui.UIContext';
 
 @Entry
 @Component

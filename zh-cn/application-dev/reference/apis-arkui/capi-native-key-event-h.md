@@ -1046,10 +1046,7 @@ ArkUI_ErrorCode OH_ArkUI_KeyEvent_SetScrollLockOn(ArkUI_UIInputEvent* event, boo
 ### OH_ArkUI_ApplicationShortcutCallback
 
 ```c
-typedef void (*OH_ArkUI_ApplicationShortcutCallback)(
-    const OH_ArkUI_ApplicationShortcutCallbackInfo* info,
-    void* userData
-)
+typedef void (*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationShortcutCallbackInfo* info, void* userData)
 ```
 
 **描述：**
