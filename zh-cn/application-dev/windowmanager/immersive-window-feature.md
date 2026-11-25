@@ -57,8 +57,7 @@
   const DOMAIN = 0x0000;
   
   export default class EntryAbility extends UIAbility {
-    // ...
-  
+
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', async (err) => {
         if (err.code) {
@@ -74,7 +73,6 @@
         }
       });
     }
-  // ...
   }
   ```
 
@@ -256,7 +254,6 @@ import { window } from '@kit.ArkUI';
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
-  // ...
 
   private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
     try {
@@ -314,7 +311,6 @@ const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: num
 @Entry
 @Component
 struct Index {
-  // ...
   build() {
     Column() {
       Row() {
@@ -426,7 +422,6 @@ import { window } from '@kit.ArkUI';
 const DOMAIN = 0x0000;
 
 export default class EntryAbility extends UIAbility {
-  // ...
 
   private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
     try {
@@ -435,7 +430,7 @@ export default class EntryAbility extends UIAbility {
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.initAvoidAreaInsets(this.mainWindow);
       const insetsCallback = () => {
-        const insets = this.mainWindow.getAvoidAreaInsets();
+        const insets = this.mainWindow!.getAvoidAreaInsets();
         AppStorage.setOrCreate('topAvoidHeight', insets.top);
         AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
         AppStorage.setOrCreate('leftAvoidWidth', insets.left);
@@ -467,6 +462,9 @@ export default class EntryAbility extends UIAbility {
 
 ``` TypeScript
 import { window } from '@kit.ArkUI';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN = 0x0000;
 
 @Entry
 @Component
@@ -479,7 +477,8 @@ struct Index {
   leftAvoidWidth: number = 0;
   @StorageProp('rightAvoidWidth')
   rightAvoidWidth: number = 0;
-
+  @StorageLink('mainWindow')
+  mainWindow: window.Window | undefined = undefined;
   build() {
     Column() {
       // 避让顶部
@@ -510,6 +509,35 @@ struct Index {
           Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
           Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
           Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
+          Text(`preferredOrientation: ${this.orientationText}`)
+          Text(this.statusText)
+            .fontColor('#666666')
+
+          Row({ space: 8 }) {
+            Button('Auto Rotation')
+              .layoutWeight(1)
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
+              })
+
+            Button('Portrait')
+              .layoutWeight(1)
+              .backgroundColor('#0A7A5A')
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
+              })
+
+            Button('Landscape')
+              .layoutWeight(1)
+              .backgroundColor('#AD5C00')
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
+              })
+          }
+          .width('100%')
+
+          Text('Insets test: rotate the app and observe whether avoid area insets change.')
+            .fontColor('#666666')
         }
         .width('100%')
       }
@@ -522,7 +550,6 @@ struct Index {
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
       })
       .layoutWeight(1)
-
       // 避让底部
       Row() {
         Text('Bottom Container')
@@ -584,100 +611,101 @@ struct Index {
 <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-build() {
-  Column() {
-    Row() {
-      Text('Top Container')
-        .fontSize(40)
-        .textAlign(TextAlign.Center)
-        .width('100%')
-    }
-    .backgroundColor('#2786d9')
-    .padding({
-      top: this.avoidAreasVp.statusBar.topRect.height + 10,
-      bottom: 10,
-      left: this.avoidAreasVp.cutout.leftRect.width,
-      right: this.avoidAreasVp.cutout.rightRect.width
-    })
-
-    Scroll() {
-      Column({ space: 12 }) {
-        Row() {
-          Text(this.text)
-            .fontSize(20)
-        }
-
-        Divider()
-
-        Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-        Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-        Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-        Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-        Text(`preferredOrientation: ${this.orientationText}`)
-        Text(this.statusText)
-          .fontColor('#666666')
-
-        Row({ space: 8 }) {
-          Button('Auto Rotation')
-            .layoutWeight(1)
-            .onClick(() => {
-              void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-            })
-
-          Button('Portrait')
-            .layoutWeight(1)
-            .backgroundColor('#0A7A5A')
-            .onClick(() => {
-              void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-            })
-
-          Button('Landscape')
-            .layoutWeight(1)
-            .backgroundColor('#AD5C00')
-            .onClick(() => {
-              void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-            })
-        }
-        .width('100%')
-
-        Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-          .fontColor('#666666')
+  build() {
+    Column() {
+      Row() {
+        Text('Top Container')
+          .fontSize(40)
+          .textAlign(TextAlign.Center)
+          .width('100%')
       }
-      .width('100%')
-    }
-    .backgroundColor(Color.White)
-    .padding(20)
-    .borderRadius(15)
-    .width('80%')
-    .margin({
-      left: this.avoidAreasVp.cutout.leftRect.width,
-      right: this.avoidAreasVp.cutout.rightRect.width
-    })
-    .layoutWeight(1)
+      .backgroundColor('#2786d9')
+      .padding({
+        top: this.avoidAreasVp.statusBar.topRect.height + 10,
+        bottom: 10,
+        left: this.avoidAreasVp.cutout.leftRect.width,
+        right: this.avoidAreasVp.cutout.rightRect.width
+      })
 
-    Row() {
-      Text('Bottom Container')
-        .fontSize(40)
-        .textAlign(TextAlign.Center)
+      Scroll() {
+        Column({ space: 12 }) {
+          Row() {
+            Text(this.text)
+              .fontSize(20)
+          }
+
+          Divider()
+
+          Text(`topAvoidHeight: ${this.topAvoidHeight}`)
+          Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
+          Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
+          Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
+          Text(`preferredOrientation: ${this.orientationText}`)
+          Text(this.statusText)
+            .fontColor('#666666')
+
+          Row({ space: 8 }) {
+            Button('Auto Rotation')
+              .layoutWeight(1)
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
+              })
+
+            Button('Portrait')
+              .layoutWeight(1)
+              .backgroundColor('#0A7A5A')
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
+              })
+
+            Button('Landscape')
+              .layoutWeight(1)
+              .backgroundColor('#AD5C00')
+              .onClick(() => {
+                void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
+              })
+          }
+          .width('100%')
+
+          Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
+            .fontColor('#666666')
+        }
         .width('100%')
+      }
+      .backgroundColor(Color.White)
+      .padding(20)
+      .borderRadius(15)
+      .width('80%')
+      .margin({
+        left: this.avoidAreasVp.cutout.leftRect.width,
+        right: this.avoidAreasVp.cutout.rightRect.width
+      })
+      .layoutWeight(1)
+
+      Row() {
+        Text('Bottom Container')
+          .fontSize(40)
+          .textAlign(TextAlign.Center)
+          .width('100%')
+      }
+      .backgroundColor('#96dffa')
+      .padding({
+        top: 10,
+        bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + 10,
+        left: this.avoidAreasVp.cutout.leftRect.width,
+        right: this.avoidAreasVp.cutout.rightRect.width
+      })
     }
-    .backgroundColor('#96dffa')
+    .width('100%')
+    .height('100%')
     .padding({
-      top: 10,
-      bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + 10,
       left: this.avoidAreasVp.cutout.leftRect.width,
       right: this.avoidAreasVp.cutout.rightRect.width
     })
+    .alignItems(HorizontalAlign.Center)
+    .backgroundColor('#d5d5d5')
+    .justifyContent(FlexAlign.SpaceBetween)
   }
-  .width('100%')
-  .height('100%')
-  .padding({
-    left: this.avoidAreasVp.cutout.leftRect.width,
-    right: this.avoidAreasVp.cutout.rightRect.width
-  })
-  .alignItems(HorizontalAlign.Center)
-  .backgroundColor('#d5d5d5')
-  .justifyContent(FlexAlign.SpaceBetween)
 }
 ```
 
