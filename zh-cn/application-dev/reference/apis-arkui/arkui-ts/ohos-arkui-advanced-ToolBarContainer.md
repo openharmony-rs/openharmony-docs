@@ -559,6 +559,42 @@ constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold
 | scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动显隐的滚动控制器。 |
 | hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 偏移阈值。 |
 
+**示例：**
+
+```ts
+import { ToolBarScrollController, ToolBarHideMode } from '@kit.ArkUI';
+
+@Entry
+@ComponentV2
+struct ToolBarScrollControllerExample {
+  private scroller: Scroller = new Scroller();
+  // 初始化 ToolBarScrollController，并传入业务内容的滚动控制器。
+  private scrollController: ToolBarScrollController =
+    new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
+
+  build() {
+    Column() {
+      // 开发者的 Scroll 组件上监听回调，并透传给 ToolBarContainer 的 hideController。
+      Scroll(this.scroller) {
+        // 开发者配置的组件内容。
+      }
+      .width('100%')
+      .layoutWeight(1)
+      .scrollBar(BarState.Auto)
+      .onWillScroll((xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource) => {
+        this.scrollController.onWillScroll(yOffset, scrollState, scrollSource);
+      })
+      .onScrollStop(() => {
+        this.scrollController.onScrollStop();
+      })
+      .onScrollEdge((edge: Edge) => {
+        this.scrollController.onScrollEdge(edge);
+      })
+    }
+  }
+}
+```
+
 ## ToolBarCallbacks
 
 定义单个工具栏的回调集合。所有回调均可选，未配置时不影响工具栏的状态切换、拖拽和停靠行为。
