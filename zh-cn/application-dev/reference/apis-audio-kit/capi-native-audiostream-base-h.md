@@ -416,9 +416,7 @@ enum OH_AudioStream_PrivacyType
 
 **描述**
 
-用于标识对应播放音频流是否支持被其他应用录制，以及是否允许通过屏幕投射。
-
-`AUDIO_STREAM_PRIVACY_TYPE_SHARED`从API version 21开始支持。
+用于标识播放音频流是否允许被其他应用录制、是否允许通过屏幕投射。
 
 **起始版本：** 12
 
