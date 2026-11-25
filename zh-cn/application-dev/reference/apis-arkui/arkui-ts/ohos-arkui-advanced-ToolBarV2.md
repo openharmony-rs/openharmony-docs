@@ -898,9 +898,96 @@ ToolBarV2TitleStyle的构造函数。
 | menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项之间的分割线样式。<br />默认值：{ strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }。     |
 | menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项分组的分割线样式。设置该属性且存在带groupID的收纳项时，溢出菜单项按工具栏子项的groupID分组渲染（MenuItemGroup），该样式作用于每个分组的顶部和底部分割线；未设置或没有带groupID的收纳项时，菜单项平铺显示，不显示分组分割线。<br />默认值：不设置，不显示分组分割线。                                                                |
 
+## ToolBarResizeMode
+
+工具栏区域的弹性伸缩模式枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| NONE | 0 | 不启用弹性伸缩。 |
+| ENABLED | 1 | 区域两侧均可弹性伸缩。 |
+| START_PREFERRED | 2 | 两侧都允许弹性伸缩时，优先使用起始侧。 |
+| END_PREFERRED | 3 | 两侧都允许弹性伸缩时，优先使用结束侧。 |
+
+## ToolBarResizeConfigsOptions
+
+用于构建ToolBarResizeConfigs对象。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| leading | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。 |
+| main | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。 |
+| trailing | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。 |
+
+## ToolBarResizeConfigs
+
+工具栏各区域的弹性伸缩配置。
+
+**起始版本：** 26.1.0
+
+**装饰器类型：** @ObservedV2
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### 属性
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| leading | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。<br/>装饰器类型：@Trace |
+| main | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。<br/>装饰器类型：@Trace |
+| trailing | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。<br/>装饰器类型：@Trace |
+
+### constructor
+
+constructor(options?: ToolBarResizeConfigsOptions)
+
+ToolBarResizeConfigs的构造函数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| options | [ToolBarResizeConfigsOptions](#toolbarresizeconfigsoptions) | 否 | 工具栏弹性伸缩配置信息。 |
+
 ## AdvancedToolBarV2Modifier
 
-AdvancedToolBarV2Modifier是ToolBarV2的高级modifier，将布局属性、样式配置和溢出菜单样式合并至单个modifier类中，提供设置工具栏主轴长度（mainAxisLength）、交叉轴长度（crossAxisLength）、布局方向（direction）、样式配置（style）、溢出菜单样式（overflowMenuStyle）的方法，方法支持链式调用。
+AdvancedToolBarV2Modifier是ToolBarV2的高级modifier，将布局属性、样式配置、弹性伸缩配置和溢出菜单样式合并至单个modifier类中，提供设置工具栏主轴长度（mainAxisLength）、交叉轴长度（crossAxisLength）、布局方向（direction）、样式配置（style）、弹性伸缩配置（resizeConfigs）、溢出菜单样式（overflowMenuStyle）的方法，方法支持链式调用。
 
 **起始版本：** 26.1.0
 
@@ -1062,6 +1149,36 @@ style(styleConfigs: ToolBarV2StyleConfigs): AdvancedToolBarV2Modifier
 | 类型                                                     | 说明                                       |
 | -------------------------------------------------------- | ------------------------------------------ |
 | [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | 返回该modifier对象，可用于链式调用其他方法。 |
+
+### resizeConfigs
+
+resizeConfigs(configs: ToolBarResizeConfigs): AdvancedToolBarV2Modifier
+
+设置工具栏各区域的弹性伸缩配置。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| configs | [ToolBarResizeConfigs](#toolbarresizeconfigs) | 是 | 工具栏弹性伸缩配置对象。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | 返回该modifier对象，可用于链式调用其他方法。 |
+
+**示例：**
+
+请参考[AdvancedToolBarV2Item](#advancedtoolbarv2item)接口的示例。
 
 ## ToolBarV2PaddingOptions
 

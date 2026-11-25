@@ -87,6 +87,7 @@ ToolBarContainer组件，用于承载一个或多个浮动工具栏，支持停�
 | floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置，包括拖拽开关、可停靠热区、角热区类型和最小化配置。<br/>默认值：undefined，即使用默认悬浮行为。<br/>装饰器类型：@Trace |
 | controller | [ToolBarController](#toolbarcontroller) | 否 | 是 | 工具栏控制器，用于命令式切换状态、停靠和查询当前状态。<br/>默认值：undefined，即不传入控制器。需要主动控制工具栏时，应传入由开发者持有的控制器实例。 |
 | callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。<br/>装饰器类型：@Trace |
+| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 工具栏显隐控制器。<br/>默认值：undefined，即不控制工具栏显隐。<br/>装饰器类型：@Trace |
 
 ### constructor
 
@@ -128,6 +129,7 @@ ToolBarConfigs的构造函数。
 | floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置。<br/>默认值：undefined，即使用默认悬浮行为。 |
 | controller | [ToolBarController](#toolbarcontroller) | 否 | 是 | 工具栏控制器。<br/>默认值：undefined，即不传入控制器。 |
 | callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。 |
+| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 工具栏显隐控制器。<br/>默认值：undefined，即不控制工具栏显隐。 |
 
 ## ToolBarInitialParams
 
@@ -442,6 +444,121 @@ getDirection(): Axis
 | ---- | ---- |
 | [Axis](ts-appendix-enums.md#axis) | 当前布局方向。 |
 
+## ToolBarHideController
+
+工具栏显隐控制器。开发者持有控制器实例并传入[ToolBarConfigs](#toolbarconfigs)后，可通过该实例命令式控制工具栏显示或隐藏。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### getVisibility
+
+getVisibility(): Visibility
+
+获取工具栏当前显隐状态。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [Visibility](ts-appendix-enums.md#visibility) | 当前显隐状态。 |
+
+### hide
+
+hide(): void
+
+隐藏工具栏。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### show
+
+show(): void
+
+显示工具栏。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## ToolBarScrollController
+
+跟随滚动事件控制工具栏显隐的控制器，继承自[ToolBarHideController](#toolbarhidecontroller)。除继承自父类的[getVisibility](#getvisibility)、[hide](#hide)、[show](#show)方法外，还提供`onWillScroll`、`onScrollStop`、`onScrollEdge`三个只读回调，可直接绑定到滚动组件的对应事件。
+
+**起始版本：** 26.1.0
+
+**装饰器类型：** @ObservedV2
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### 属性
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>装饰器类型：@Trace |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动工具栏显隐的滚动控制器。<br/>默认值：undefined。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏或显示的滚动偏移阈值。<br/>默认值：56vp。<br/>单位：vp。 |
+| onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 滚动回调，驱动工具栏显隐。<br/>与List、Grid、WaterFlow、Scroll的onWillScroll属性类型一致，可直接传入。 |
+| onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 滚动停止回调，驱动工具栏显隐。<br/>与Scroll的onScrollStop属性类型一致，可直接传入。 |
+| onScrollEdge | [OnScrollEdgeCallback](ts-container-scroll.md#onscrolledgecallback18) | 是 | 否 | 滚动到边缘回调，驱动工具栏显隐。<br/>与Scroll的onScrollEdge属性类型一致，可直接传入。 |
+
+### constructor
+
+constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics)
+
+ToolBarScrollController的构造函数。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 初始隐藏模式。 |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动工具栏显隐的滚动控制器。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 触发隐藏或显示的滚动偏移阈值。 |
+
 ## ToolBarCallbacks
 
 定义单个工具栏的回调集合。所有回调均可选，未配置时不影响工具栏的状态切换、拖拽和停靠行为。
@@ -680,6 +797,26 @@ ToolBarContainerConfigs的构造函数。
 | FIXED | 0 | 工具栏固定在当前位置，不响应拖拽和跟手，可通过[setDock](#setdock)调整停靠位置。 |
 | FLOATING | 1 | 工具栏处于浮动状态，可被拖拽。 |
 | MINIMIZED | 2 | 工具栏被最小化为悬浮球。 |
+
+## ToolBarHideMode
+
+工具栏滚动隐藏模式枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| DEFAULT | 0 | 不跟随滚动隐藏或显示工具栏。 |
+| SCROLL_UP | 1 | 内容向上滚动时隐藏工具栏。 |
+| SCROLL_DOWN | 2 | 内容向下滚动时隐藏工具栏。 |
+| SCROLL_UP_WITHMINI | 3 | 内容向上滚动时隐藏工具栏，并支持最小化。 |
+| SCROLL_DOWN_WITHMINI | 4 | 内容向下滚动时隐藏工具栏，并支持最小化。 |
 
 ## DockArea
 
