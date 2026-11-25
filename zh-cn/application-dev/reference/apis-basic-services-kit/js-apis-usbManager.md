@@ -69,7 +69,7 @@ getDevices(): Array&lt;Readonly&lt;USBDevice&gt;&gt;
 
 ```ts
 let devicesList: Array<usbManager.USBDevice> = usbManager.getDevices();
-console.info(`devicesList = ${devicesList}`);
+console.info(`devicesList = ${JSON.stringify(devicesList)}`);
 /*
   devicesList 返回的数据结构，此处提供一个简单的示例，如下
   [
@@ -936,7 +936,7 @@ async function usbSubmitTransfer() {
   let device: usbManager.USBDevice = devicesList?.[0];
   await usbManager.requestRight(device.name);
   if (!usbManager.hasRight(device.name)) {
-    console.info(`request right fail`);
+    console.error(`request right fail`);
     return;
   }
   let devicePipe: usbManager.USBDevicePipe = usbManager.connectDevice(device);
