@@ -11,23 +11,23 @@
 >
 > 以下仅介绍本模块特有错误码，通用错误码请参考[通用错误码说明文档](../errorcode-universal.md)。
 
-## 501 资源被其他线程占用，访问被拒绝
+## 501 无法调用接口
 
 **错误信息**
 
-Access denied because the resource is occupied by another thread.
+Resource unavailable.
 
 **错误描述**
 
-资源已被其他线程占用锁定，本次访问请求被拒绝。
+无法调用接口。
 
 **可能原因**
 
-当前资源正在被其他线程使用，无法完成操作。
+图片被跨线程传递，原对象无法调用接口。
 
 **处理步骤**
 
-确保同一组件/资源只在一个线程中使用。
+请检查图片并按指示操作重新解码。
 
 ## 62980096 操作失败
 
@@ -296,12 +296,12 @@ Failed to crop the image.
 
 **可能原因**
 
-1. 裁剪参数设置错误。
+1. 裁剪参数设置错误。例如，当解码接口同时传入desiredSize参数和desiredRegion参数时，没有同时设置cropAndScaleStrategy参数。
 2. 图片数据错误。
 
 **处理步骤**
 
-请检查图片数据或修改正确的裁剪参数。
+请检查图片数据或修改正确的裁剪参数。如果解码接口同时传入desiredSize参数和desiredRegion参数，需要同时设置[cropAndScaleStrategy](arkts-apis-image-e.md#cropandscalestrategy18)参数，具体情况根据缩放与裁剪的先后顺序，按需设置。
 
 ## 62980110 图片源数据错误
 

@@ -15,6 +15,10 @@
 ### 申请蓝牙权限
 需要申请权限ohos.permission.ACCESS_BLUETOOTH。如何配置和申请权限，请参考[声明权限](../../security/AccessToken/declare-permissions.md)和[向用户申请授权](../../security/AccessToken/request-user-authorization.md)。
 
+### 查询是否支持蓝牙
+
+调用[isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported)接口查询该设备是否支持蓝牙，支持后再进行后续步骤；不支持时，请勿使用相关接口。
+
 ### 导入所需API模块
 导入ble和错误码模块。
 ```ts
@@ -234,7 +238,7 @@ let advertisingParams: ble.AdvertisingParams = {
   advertisingSettings: setting,
   advertisingData: advData, // 注意: 广播报文长度不能超过31个字节
   advertisingResponse: advResponse, // 注意: 广播报文长度不能超过31个字节
-  duration: 0 // 可选参数，若大于0，则广播发送一段时间后，则会停止，但分配的广播资源还在，可重新启动发送
+  duration: 0 // 可选参数，若大于0，则广播发送一段时间后会停止，但分配的广播资源还在，可重新启动发送
 }
 
 let advHandle = 0xFF; // 定义广播标识
