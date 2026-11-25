@@ -35,14 +35,6 @@
 
 **超时强制加载**：超时阈值到期后仍未完成加载的组件，由框架在后续帧强制加载的兜底机制。timeout取正数（默认1000 ms）时在阈值内等待空闲完成、到期后强制加载，取0表示不等待，取负数（含正/负无穷大）表示永不超时；取值语义详见[CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)。
 
-## 接口说明
-
-本指南涉及的主要接口如下，完整参数说明、取值语义与示例详见对应API参考：
-
-| 接口 | 说明 |
-| ---- | ---- |
-| [enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement.md#enableasyncload)(options?: [CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)): void | 将当前自定义组件置为异步加载。 |
-
 ## 约束与限制
 
 - **调用时机与作用范围**：仅在组件构造期调用生效，即[\@ComponentInit](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentinit)装饰的函数内（组件构造函数尾部执行）；仅对当前自定义组件实例生效，未调用enableAsyncLoad的组件保持既有同步加载行为。
