@@ -528,17 +528,15 @@
 
 ## AudioPrivacyType<sup>10+</sup>
 
-表示对应播放音频流是否支持被其他应用录制，以及是否允许通过屏幕投射的枚举。
-
-`PRIVACY_TYPE_SHARED`从API version 21开始支持。
+播放音频流的隐私类型枚举，用于表示音频流是否允许被其他应用录制、是否允许通过屏幕投射。
 
 **系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
 
 | 名称                 | 值   | 说明                             |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC  | 0    | 默认值。表示音频流可以被其他应用录制，但第三方应用无法录制其他应用的VoIP类音频。媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）可以被屏幕投射。VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）出于隐私保护，默认情况下不可以被屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23|
-| PRIVACY_TYPE_PRIVATE | 1    | 表示音频流不可以被其他应用录制或屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
-| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | 表示音频流不可以被其他应用录制。媒体类音频和VoIP类音频可以被屏幕投射。<br>例如，在`PRIVACY_TYPE_PUBLIC`（默认值）隐私类型下，[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)类型音频流不会被屏幕投射。<br>然而，设置为`PRIVACY_TYPE_SHARED`后，这些音频流可以被屏幕投射。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 24|
+| PRIVACY_TYPE_PUBLIC | 0 | 默认值，表示音频流可以被其他应用录制，但第三方应用无法录制其中的VoIP类音频；媒体类音频（如 [STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）可以被屏幕投射，VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）出于隐私保护，默认不可以被屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| PRIVACY_TYPE_PRIVATE | 1 | 音频流不可以被其他应用录制，也不允许通过屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | 音频流不可以被其他应用录制。媒体类音频和VoIP类音频均可以被屏幕投射，其中VoIP类音频在 `PRIVACY_TYPE_PUBLIC` 下默认不可以被投射。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 24 |
 
 ## ChannelBlendMode<sup>11+</sup>
 
