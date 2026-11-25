@@ -1,6 +1,10 @@
 # 自定义组件异步加载（ArkTS-Sta）
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
+<!--Owner: @shiyu_huang_plus-->
+<!--Designer: @shiyu_huang_plus-->
+<!--Tester: @TerryTsao-->
+<!--Adviser: @zhang_yixin13-->
 
 页面转场、首帧渲染等对帧率敏感的场景下，构建耗时较长的自定义组件同步构建（[build函数](./arkts-static-create-component.md#build函数)执行）会占据主线程的帧内时间，导致丢帧卡顿。自定义组件异步加载（[enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement-static.md#enableasyncload)）将组件实际内容的构建从首个渲染帧推迟到之后的空闲时段执行，页面其余部分正常渲染，转场更流畅；加载完成前可显示占位组件，超时未完成时由框架通过强制加载进行兜底。
 
@@ -33,11 +37,11 @@
 
 ## 接口说明
 
+本指南涉及的主要接口如下，完整参数说明、取值语义与示例详见对应API参考：
+
 | 接口 | 说明 |
 | ---- | ---- |
-| [enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement-static.md#enableasyncload)(options?: [CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement-static.md#customcomponentasyncloadoptions)): void | 将当前自定义组件置为异步加载。options不传时，加载完成前不显示占位组件，超时阈值取默认值1000ms。 |
-
-配置项**placeholder**（占位组件）与**timeout**（超时阈值）的取值语义在[CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement-static.md#customcomponentasyncloadoptions)中声明。
+| [enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement-static.md#enableasyncload)(options?: [CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement-static.md#customcomponentasyncloadoptions)): void | 将当前自定义组件置为异步加载。 |
 
 ## 约束与限制
 
