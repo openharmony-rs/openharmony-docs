@@ -88,6 +88,8 @@ struct Index {
 }
 ```
 
+![image](figures/AsyncLoadBasic.gif)
+
 ### 配置占位组件，降低加载完成前的视觉空白
 
 未配置占位时，异步加载完成前组件位置不显示内容。配置占位组件后，加载期间显示占位（如加载提示、骨架样式），加载完成后自动替换为实际内容。
@@ -162,6 +164,8 @@ struct Index {
 }
 ```
 
+![image](figures/AsyncLoadPlaceholder.gif)
+
 ### 按内容特点选择超时策略
 
 超时阈值决定“空闲等待”与“强制完成”的平衡，按组件内容特点选择。超时计时自异步加载生效（组件在首个渲染帧注册异步加载）起算，至实际内容构建完成：
@@ -204,3 +208,5 @@ struct Index {
   }
 }
 ```
+
+![image](figures/AsyncLoadTimeout.gif)
