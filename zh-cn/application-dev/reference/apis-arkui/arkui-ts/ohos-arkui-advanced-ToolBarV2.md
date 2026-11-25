@@ -931,9 +931,9 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。 |
-| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。 |
-| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。 |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。 |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。 |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。 |
 
 ## ToolBarV2ResizeConfigs
 
@@ -961,9 +961,9 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>装饰器类型：@Trace |
-| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>装饰器类型：@Trace |
-| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>装饰器类型：@Trace |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
 
 ### constructor
 

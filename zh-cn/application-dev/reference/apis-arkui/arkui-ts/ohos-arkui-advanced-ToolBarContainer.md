@@ -530,9 +530,9 @@ show(): void
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>装饰器类型：@Trace |
+| hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>异常值按默认值处理。<br/>装饰器类型：@Trace |
 | scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动显隐的滚动控制器。 |
-| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏/显示的滚动偏移阈值。<br/>默认值：56vp。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏/显示的滚动偏移阈值。<br/>默认值：56vp。<br/>异常值按默认值处理。 |
 | onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 驱动显隐的滚动回调。与通用滚动组件的onWillScroll回调匹配，可直接传它们的onWillScroll属性。 |
 | onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 驱动显隐的滚动停止回调。 |
 | onScrollEdge | [OnScrollEdgeCallback](ts-container-scroll.md#onscrolledgecallback18) | 是 | 否 | 驱动显隐的滚动边缘回调。 |
