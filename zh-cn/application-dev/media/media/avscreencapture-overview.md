@@ -1,7 +1,7 @@
 ---
 kits: ["Media Kit / 媒体服务"]
 description: "录屏开发概述（C/C++），汇总AVScreenCapture的能力总览、权限申请、输入源、输出方式、典型场景、开发流程及约束限制，帮助开发者快速了解屏幕录制开发全貌。"
-keywords: [AVScreenCapture, 屏幕录制, 录屏权限, 文件输出, 码流输出]
+keywords: [AVScreenCapture, 屏幕录制, 录屏权限, 内录, 麦克风, 文件输出, 码流输出, 窗口级录屏, 会议投屏]
 doctype: guide
 status: active
 ---
