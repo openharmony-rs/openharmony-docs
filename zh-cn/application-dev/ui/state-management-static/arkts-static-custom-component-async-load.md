@@ -88,7 +88,7 @@ struct Index {
 }
 ```
 
-![image](figures/AsyncLoadBasic.gif)
+![image](../state-management/figures/AsyncLoadBasic.gif)
 
 ### 配置占位组件，降低加载完成前的视觉空白
 
@@ -164,7 +164,7 @@ struct Index {
 }
 ```
 
-![image](figures/AsyncLoadPlaceholder.gif)
+![image](../state-management/figures/AsyncLoadPlaceholder.gif)
 
 ### 按内容特点选择超时策略
 
@@ -209,4 +209,4 @@ struct Index {
 }
 ```
 
-![image](figures/AsyncLoadTimeout.gif)
+![image](../state-management/figures/AsyncLoadTimeout.gif)
