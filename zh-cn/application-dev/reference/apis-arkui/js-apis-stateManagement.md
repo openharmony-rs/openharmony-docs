@@ -2360,7 +2360,6 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 以下示例在\@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
@@ -2401,7 +2400,6 @@ struct HeavyComponent {
 
 以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 

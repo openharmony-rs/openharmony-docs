@@ -37,11 +37,11 @@
 
 ## 接口说明
 
+本指南涉及的主要接口如下，完整参数说明、取值语义与示例详见对应API参考：
+
 | 接口 | 说明 |
 | ---- | ---- |
-| [enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement.md#enableasyncload)(options?: [CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)): void | 将当前自定义组件置为异步加载。options不传时，加载完成前不显示占位组件，超时阈值取默认值1000ms。 |
-
-配置项**placeholder**（占位组件）与**timeout**（超时阈值）的取值语义在[CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)中声明。
+| [enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement.md#enableasyncload)(options?: [CustomComponentAsyncLoadOptions](../../reference/apis-arkui/js-apis-stateManagement.md#customcomponentasyncloadoptions)): void | 将当前自定义组件置为异步加载。 |
 
 ## 约束与限制
 
