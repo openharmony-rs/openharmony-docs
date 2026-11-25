@@ -561,39 +561,7 @@ constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold
 
 **示例：**
 
-```ts
-import { ToolBarScrollController, ToolBarHideMode } from '@kit.ArkUI';
-
-@Entry
-@ComponentV2
-struct ToolBarScrollControllerExample {
-  private scroller: Scroller = new Scroller();
-  // 初始化 ToolBarScrollController，并传入业务内容的滚动控制器。
-  private scrollController: ToolBarScrollController =
-    new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
-
-  build() {
-    Column() {
-      // 开发者的 Scroll 组件上监听回调，并透传给 ToolBarContainer 的 hideController。
-      Scroll(this.scroller) {
-        // 开发者配置的组件内容。
-      }
-      .width('100%')
-      .layoutWeight(1)
-      .scrollBar(BarState.Auto)
-      .onWillScroll((xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource) => {
-        this.scrollController.onWillScroll(yOffset, scrollState, scrollSource);
-      })
-      .onScrollStop(() => {
-        this.scrollController.onScrollStop();
-      })
-      .onScrollEdge((edge: Edge) => {
-        this.scrollController.onScrollEdge(edge);
-      })
-    }
-  }
-}
-```
+请参考[示例3](#示例3toolbarscrollcontroller滚动隐藏用法)。
 
 ## ToolBarCallbacks
 
@@ -1189,3 +1157,143 @@ struct ToolBarContainerSafeAreaExample {
 ```
 
 ![zh-cn_image_ToolBarContainer_example02](figures/image-toolbarcontainer-example02.gif)
+
+### 示例3（ToolBarScrollController滚动隐藏用法）
+
+该示例创建一个底部停靠的工具栏，并通过[ToolBarScrollController](#toolbarscrollcontroller)监听业务内容滚动。向上滚动时隐藏工具栏，向下滚动时显示工具栏，滚动到边缘时强制显示工具栏。
+
+```ts
+import {
+  ToolBarContainer,
+  ToolBarConfigs,
+  ToolBarState,
+  DockArea,
+  ToolBarScrollController,
+  ToolBarHideMode,
+  AdvancedToolBarV2Item,
+  ToolBarV2ItemText,
+  ToolBarV2SymbolGlyph,
+  ToolBarV2ItemPlacement,
+  SymbolGlyphModifier,
+  promptAction
+} from '@kit.ArkUI';
+
+@Entry
+@ComponentV2
+struct ToolBarScrollSample {
+  private scroller: Scroller = new Scroller();
+
+  // 初始化 ToolBarScrollController：SCROLL_UP 表示向上滚动隐藏、向下滚动显示。
+  private scrollController: ToolBarScrollController =
+    new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
+
+  private listItems: string[] = this.buildListItems();
+
+  // 工具栏配置：将 scrollController 作为 hideController 传入。
+  private toolbarConfig: ToolBarConfigs = new ToolBarConfigs({
+    toolBarList: [
+      new AdvancedToolBarV2Item({
+        content: new ToolBarV2ItemText({ text: 'Cut' }),
+        icon: new ToolBarV2SymbolGlyph({
+          normal: new SymbolGlyphModifier($r('sys.symbol.cut'))
+        }),
+        groupID: 'main',
+        placement: ToolBarV2ItemPlacement.MAIN,
+        action: () => {
+          promptAction.showToast({ message: 'Cut' });
+        }
+      }),
+      new AdvancedToolBarV2Item({
+        content: new ToolBarV2ItemText({ text: 'Copy' }),
+        icon: new ToolBarV2SymbolGlyph({
+          normal: new SymbolGlyphModifier($r('sys.symbol.paperplane'))
+        }),
+        groupID: 'main',
+        placement: ToolBarV2ItemPlacement.MAIN,
+        action: () => {
+          promptAction.showToast({ message: 'Copy' });
+        }
+      }),
+      new AdvancedToolBarV2Item({
+        content: new ToolBarV2ItemText({ text: 'Delete' }),
+        icon: new ToolBarV2SymbolGlyph({
+          normal: new SymbolGlyphModifier($r('sys.symbol.trash'))
+        }),
+        groupID: 'main',
+        placement: ToolBarV2ItemPlacement.MAIN,
+        action: () => {
+          promptAction.showToast({ message: 'Delete' });
+        }
+      })
+    ],
+    initialParams: {
+      dockArea: DockArea.BOTTOM,
+      state: ToolBarState.FLOATING
+    },
+    hideController: this.scrollController
+  });
+
+  private buildListItems(): string[] {
+    let items: string[] = [];
+    for (let i = 1; i <= 40; i++) {
+      items.push(`列表项 ${i}`);
+    }
+    return items;
+  }
+
+  build() {
+    Stack() {
+      ToolBarContainer({
+        toolbars: [this.toolbarConfig]
+      }) {
+        Column() {
+          Text('ToolBarScrollController Sample')
+            .fontSize(20)
+            .fontWeight(FontWeight.Bold)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .margin({ top: 16, bottom: 8 })
+          Text('向上滚动隐藏工具栏，向下滚动显示，滚动到边缘强制显示')
+            .fontSize(12)
+            .fontColor('#666666')
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .margin({ bottom: 8 })
+          // 开发者的 Scroll 组件上监听回调，并透传给 hideController。
+          Scroll(this.scroller) {
+            Column() {
+              ForEach(this.listItems, (item: string) => {
+                Text(item)
+                  .fontSize(14)
+                  .padding({ top: 16, bottom: 16, left: 16 })
+                  .width('100%')
+                  .backgroundColor('#FFFFFF')
+                  .borderRadius(8)
+                  .margin({ bottom: 8 })
+              }, (item: string) => item)
+            }
+            .padding({ left: 12, right: 12 })
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .scrollBar(BarState.Auto)
+          .onWillScroll((xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource) => {
+            this.scrollController.onWillScroll(yOffset, scrollState, scrollSource);
+          })
+          .onScrollStop(() => {
+            this.scrollController.onScrollStop();
+          })
+          .onScrollEdge((edge: Edge) => {
+            this.scrollController.onScrollEdge(edge);
+          })
+        }
+        .width('100%')
+        .height('100%')
+      }
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#F1F3F5')
+  }
+}
+```
