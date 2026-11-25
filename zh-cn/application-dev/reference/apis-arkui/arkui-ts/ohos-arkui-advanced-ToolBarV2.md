@@ -898,7 +898,7 @@ ToolBarV2TitleStyle的构造函数。
 | menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项之间的分割线样式。<br />默认值：{ strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }。     |
 | menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | 否   | 是   | 溢出菜单中菜单项分组的分割线样式。设置该属性且存在带groupID的收纳项时，溢出菜单项按工具栏子项的groupID分组渲染（MenuItemGroup），该样式作用于每个分组的顶部和底部分割线；未设置或没有带groupID的收纳项时，菜单项平铺显示，不显示分组分割线。<br />默认值：不设置，不显示分组分割线。                                                                |
 
-## ToolBarResizeMode
+## ToolBarV2ResizeMode
 
 工具栏区域的弹性伸缩模式枚举。
 
@@ -917,9 +917,9 @@ ToolBarV2TitleStyle的构造函数。
 | START_PREFERRED | 2 | 两侧都允许弹性伸缩时，优先使用起始侧。 |
 | END_PREFERRED | 3 | 两侧都允许弹性伸缩时，优先使用结束侧。 |
 
-## ToolBarResizeConfigsOptions
+## ToolBarV2ResizeConfigsOptions
 
-用于构建ToolBarResizeConfigs对象。
+用于构建ToolBarV2ResizeConfigs对象。
 
 **起始版本：** 26.1.0
 
@@ -931,11 +931,11 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| leading | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。 |
-| main | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。 |
-| trailing | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。 |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。 |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。 |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。 |
 
-## ToolBarResizeConfigs
+## ToolBarV2ResizeConfigs
 
 工具栏各区域的弹性伸缩配置。
 
@@ -961,15 +961,15 @@ ToolBarV2TitleStyle的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| leading | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。<br/>装饰器类型：@Trace |
-| main | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。<br/>装饰器类型：@Trace |
-| trailing | [ToolBarResizeMode](#toolbarresizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarResizeMode.NONE。<br/>装饰器类型：@Trace |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 前导区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>装饰器类型：@Trace |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 主区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>装饰器类型：@Trace |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | 否 | 是 | 尾随区域的伸缩配置。<br/>默认值：ToolBarV2ResizeMode.NONE。<br/>装饰器类型：@Trace |
 
 ### constructor
 
-constructor(options?: ToolBarResizeConfigsOptions)
+constructor(options?: ToolBarV2ResizeConfigsOptions)
 
-ToolBarResizeConfigs的构造函数。
+ToolBarV2ResizeConfigs的构造函数。
 
 **起始版本：** 26.1.0
 
@@ -983,7 +983,7 @@ ToolBarResizeConfigs的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| options | [ToolBarResizeConfigsOptions](#toolbarresizeconfigsoptions) | 否 | 工具栏弹性伸缩配置信息。 |
+| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | 否 | 工具栏弹性伸缩配置信息。 |
 
 ## AdvancedToolBarV2Modifier
 
@@ -1152,7 +1152,7 @@ style(styleConfigs: ToolBarV2StyleConfigs): AdvancedToolBarV2Modifier
 
 ### resizeConfigs
 
-resizeConfigs(configs: ToolBarResizeConfigs): AdvancedToolBarV2Modifier
+resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier
 
 设置工具栏各区域的弹性伸缩配置。
 
@@ -1168,7 +1168,7 @@ resizeConfigs(configs: ToolBarResizeConfigs): AdvancedToolBarV2Modifier
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| configs | [ToolBarResizeConfigs](#toolbarresizeconfigs) | 是 | 工具栏弹性伸缩配置对象。 |
+| configs | [ToolBarV2ResizeConfigs](#toolbarv2resizeconfigs) | 是 | 工具栏弹性伸缩配置对象。 |
 
 **返回值：**
 
