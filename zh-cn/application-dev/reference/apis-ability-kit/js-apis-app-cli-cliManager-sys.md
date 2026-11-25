@@ -58,6 +58,23 @@ import { cliManager } from '@kit.AbilityKit';
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
 
+## CancellationSignal
+
+可发送给CLI工具进程的取消信号枚举。取值与Linux信号值对齐。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| SIGINT | 2 | 中断信号。当未指定信号时，[cancelSession](#climanagercancelsession)默认发送该信号。 |
+| SIGTERM | 15 | 终止信号。 |
+
 ## cliManager.queryToolSummaries
 
 queryToolSummaries(): Promise\<Array\<ToolSummary>>
@@ -314,6 +331,78 @@ try {
   let error = err as BusinessError;
   hilog.error(0x0000, 'CliManager', 'execTool error, code: %{public}d, message: %{public}s',
     error.code, error.message);
+}
+```
+
+## cliManager.cancelSession
+
+cancelSession(sessionId: string, signal?: CancellationSignal): Promise\<void\>
+
+向运行中的CLI工具会话进程发送协作式取消信号。使用Promise异步回调。
+
+与强制结束进程的[clearSession](js-apis-app-cli-cliManager.md#climanagerclearsession)不同，本接口向工具进程发送指定信号（默认SIGINT），使工具有机会完成清理、落盘并回传部分结果后自行退出。
+
+> **说明：**
+>
+> 1. 会话仅限创建进程管理：只有创建该会话的进程可以调用本接口。
+> 2. 会话须处于RUNNING或SPAWNING状态，且对应工具（或其子命令）已在配置中声明cancelable，否则抛出错误码35600037。
+> 3. 本接口仅保证信号已投递：不等待工具退出，不改变会话状态与订阅关系。若工具收到取消信号后未退出，应调用[clearSession](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+**起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.EXEC_CLI_TOOL
+
+**系统能力**：SystemCapability.Ability.AgentRuntime.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| sessionId | string | 是 | 目标CLI工具进程的会话ID。 |
+| signal | [CancellationSignal](#cancellationsignal) | 否 | 发送的取消信号。仅允许传入[CancellationSignal](#cancellationsignal)的枚举成员，传入其他值将导致参数错误。默认值为SIGINT。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise\<void\> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 35600032 | The specified session does not exist or is not running. |
+| 35600037 | The tool does not support cancellation. |
+| 35600038 | Failed to send the signal to the tool process. |
+| 35600039 | The caller is not the session owner. |
+| 35600050 | System Error. 1. Connect to system service failed; 2. The system service failed to communicate with the dependent module. |
+
+**示例：**
+
+```ts
+import { cliManager } from '@kit.AbilityKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let sessionId: string = '123456';
+try {
+  // 向指定会话发送SIGTERM取消信号
+  cliManager.cancelSession(sessionId, cliManager.CancellationSignal.SIGTERM).then(() => {
+    hilog.info(0x0000, 'CliManager', 'cancelSession success.');
+  }).catch((error: BusinessError) => {
+    hilog.error(0x0000, 'CliManager', 'cancelSession failed, code: %{public}d, message: %{public}s',
+      error.code, error.message);
+  });
+} catch (error) {
+  hilog.error(0x0000, 'CliManager', 'cancelSession failed, error: %{public}s', JSON.stringify(error));
 }
 ```
 

@@ -2985,6 +2985,60 @@ No hook is registered; nothing to unregister.
 
 确认是否已注册Hook，仅在已注册Hook后调用取消注册接口。
 
+## 35600037 工具不支持取消
+
+**错误信息**
+
+The tool does not support cancellation.
+
+**错误描述**
+
+工具不支持取消。
+
+**可能原因**
+
+调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)取消会话时，目标工具（或其子命令）未在配置中声明cancelable。
+
+**处理步骤**
+
+检查工具（或子命令）配置，确认其已声明cancelable；若工具不支持协作式取消，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600038 向工具进程发送信号失败
+
+**错误信息**
+
+Failed to send the signal to the tool process.
+
+**错误描述**
+
+向工具进程发送取消信号失败。
+
+**可能原因**
+
+系统内部向目标工具进程发送取消信号时失败。
+
+**处理步骤**
+
+请稍后重试；若持续失败，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600039 调用方非会话所有者
+
+**错误信息**
+
+The caller is not the session owner.
+
+**错误描述**
+
+调用方非会话所有者。
+
+**可能原因**
+
+只有创建该会话的进程可以取消会话，当前调用方不是会话的创建进程。
+
+**处理步骤**
+
+确认sessionId对应的会话是否由当前进程创建，需由会话创建进程调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)。
+
 ## 35600050 偶发性报错
 
 **错误信息**
