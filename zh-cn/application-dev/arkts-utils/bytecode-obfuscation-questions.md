@@ -664,7 +664,7 @@ declare a2 {
 
 ```txt
 Error message: is not callable
-Stacktrace: Cannot get SourceMap info, dump raw stack: at anonymous (ads_service|@hw-ads/ohos-ads-model|1.0.1|src/main/ets/annotations/FieldType.ts:6:1。
+Stacktrace: Cannot get SourceMap info, dump raw stack: at anonymous (ads_service|@hw-ads/ohos-ads-model|1.0.1|src/main/ets/annotations/FieldType.ts:6:1
 ```
 
 ```js
@@ -712,7 +712,7 @@ person["myAge"] = 20;
 ```
 
 ``` TypeScript
-// file.ts
+// ExportInterface.ts
 // 混淆后
 const person = {
     myAge: 18
@@ -728,7 +728,7 @@ person["m"] = 20;
 
 ### 开启-enable-filename-obfuscation选项后，可能会出现的问题
 
-**案例一：报错为Error Failed to get a resolved OhmUrl for 'D:code/MyApplication/f12/library1/pages/d.ets' imported by 'undefined'**
+**案例一：报错为Error Failed to get a resolved OhmUrl for 'D:/code/MyApplication/f12/library1/pages/d.ets' imported by 'undefined'**
 
 工程的目录结构如下图所示，模块library1的外层还有目录"directory"，开启文件名混淆后，"directory" 被混淆为f12，导致路径找不到。
 
