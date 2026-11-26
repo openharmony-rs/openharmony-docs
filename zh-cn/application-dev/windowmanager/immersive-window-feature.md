@@ -88,13 +88,13 @@
 
 ## 应用布局避让
 
-沉浸式布局状态下，窗口可布局区域与系统界面元素的显示区域可以重叠，此时为了避免状态栏、导航区域等系统界面元素交叉导致应用界面显示被遮挡，需要应用内组件在布局时做额外的避让。
+沉浸式布局状态下，窗口可布局区域与系统界面元素的显示区域可能重叠，此时为了避免状态栏、导航区域等系统界面元素交叉导致应用界面显示被遮挡，需要应用内组件在布局时做额外的避让。
 
 窗口与系统界面元素显示的交叉区域称为**避让区域**，应用内组件通过避让，将关键显示组件避开避让区域显示，从而达到沉浸式效果。
 
 系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示。
 
-系统提供两类避让相关数据用于布局避让：[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)表示按类型划分的窗口避让区域，由四个方向的[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)描述其范围；[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示窗口的避让区边衬，由于避让区的存在，描述窗口内容在上下左右四个方向上需要避让的距离。
+系统提供两类避让相关数据用于布局避让：[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)表示按类型划分的窗口避让区域，由四个方向的[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)描述其范围；[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示窗口的避让区边衬，用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离。
 
 ### 布局避让方案
 
@@ -108,7 +108,7 @@
 
 避让区域的数据结构如下所示：
 
-```txt
+```typescript
 interface AvoidArea {
   visible: boolean;
   leftRect: Rect;
@@ -142,9 +142,9 @@ interface Rect {
 
 ### 避让区域AvoidAreaInsets的计算方式
 
-避让区边衬表示由于避让区的存在，窗口内容在上下左右四个方向上需要避让的距离，其数据结构如下所示：
+避让区边衬用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离，其数据结构如下所示：
 
-```txt
+```typescript
 interface AvoidAreaInsets {
   top: number;
   left: number;
@@ -773,7 +773,7 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-3. 根据实际的UI界面显示或相关UI元素背景颜色等，还可以按需设置状态栏的文字颜色、背景色或设置导航区域的显示或隐藏，以使UI界面效果呈现和谐。状态栏和导航区域默认是透明的，透传的是应用界面的背景色。
+根据实际的UI界面显示或相关UI元素背景颜色等，还可以按需设置状态栏的文字颜色、背景色或设置导航区域的显示或隐藏，以使UI界面效果呈现和谐。状态栏和导航区域默认是透明的，透传的是应用界面的背景色。
 
    此例中UI颜色比较简单，故未对状态栏文字颜色、背景色进行设置，未对导航区域进行隐藏。
 
