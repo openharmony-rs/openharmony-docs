@@ -1149,7 +1149,7 @@ void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key
 
 **描述：**
 
-设置字符键的字符值。调用前需将按键类型设为OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER。
+设置字符键的字符值。调用前需通过[OH_ArkUI_KeyboardShortcutKey_SetType](#oh_arkui_keyboardshortcutkey_settype)将按键类型设为OH_ARKUI_KEYBOARD_SHORTCUT_KEY_TYPE_CHARACTER。
 
 **起始版本：** 26.1.0
 
@@ -1182,7 +1182,7 @@ char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKe
 
 | 类型 | 说明 |
 | -- | -- |
-| char | 字符值。key为nullptr时返回'\\0'。 |
+| char | 字符值。key为nullptr时返回'\0'。 |
 
 ### OH_ArkUI_ApplicationShortcut_Register()
 
@@ -1220,7 +1220,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)
 
 **描述：**
 
-注销应用级键盘快捷键。必须在UI线程调用。仅移除该标识符对应的绑定，其他绑定不受影响。如果移除的是当前生效的绑定，则最近一次仍未注销的同快捷键绑定恢复生效。标识符不存在或已注销时，不执行任何操作。
+注销应用级键盘快捷键。必须在UI线程调用。仅移除该标识符对应的绑定，其他绑定不受影响，继续正常触发。标识符不存在或已注销时，不执行任何操作。
 
 **起始版本：** 26.1.0
 
