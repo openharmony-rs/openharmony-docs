@@ -1,7 +1,7 @@
 ---
 kits: ["Audio Kit / 音频服务"]
-description: "指导C/C++开发者使用OHAudio的OH_AudioRenderer播放PCM音频，涵盖低时延模式、声道布局、Audio Vivid、播放状态管理及屏幕投射适配。"
-keywords: [OHAudio, 音频播放, OH_AudioRenderer, 低时延播放, Audio Vivid, 声道布局, 屏幕投射, 隐私类型, OH_AudioStream_PrivacyType, OH_AudioStreamBuilder_SetRendererPrivacy]
+description: "指导C/C++开发者使用OHAudio的OH_AudioRenderer播放PCM音频，涵盖低时延模式、声道布局、Audio Vivid及播放状态管理。"
+keywords: [OHAudio, 音频播放, OH_AudioRenderer, 低时延播放, Audio Vivid, 声道布局]
 doctype: guide
 status: active
 ---
@@ -324,6 +324,10 @@ if (result == AUDIOSTREAM_SUCCESS) {
     // 数据回调恢复。
 }
 ```
+
+### 相关实例
+
+针对OHAudio开发音频播放的相关实例请参考：[OHAudio录制和播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio)。
 
 ### 适配屏幕投射
 
