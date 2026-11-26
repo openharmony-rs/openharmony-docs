@@ -2615,47 +2615,6 @@ async function demo() {
 }
 ```
 
-### isReachable<sup>26.1.0+</sup>
-
-isReachable(): Promise\<boolean\>
-
-Checks whether this component is reachable, that is, whether the component is visible, has non-zero area, and the center point of the component bounds is not occluded by any other component with a higher [zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex) value in the stacking order. If two components have the same zIndex value, the one drawn later in the component tree is considered on top. This API uses a promise to return the result.
-
-**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
-
-**System capability**: SystemCapability.Test.UiTest
-
-**Return value**
-
-| Type               | Description                                    |
-| ------------------ | ---------------------------------------------- |
-| Promise\<boolean\> | Promise used to return the result. The value **true** indicates that the component is reachable, and **false** indicates that the component is occluded, invisible, or zero-area. |
-
-**Error codes**
-
-For details about the error codes, see [UiTest Error Codes](errorcode-uitest.md).
-
-| ID| Error Message                                                    |
-| -------- | ------------------------------------------------------------ |
-| 17000002 | The API does not support concurrent calls.                   |
-| 17000004 | The window or component is invisible or destroyed.           |
-
-**Example**
-
-```ts
-// xxx.test.ets
-import { Component, Driver, ON } from '@kit.TestKit';
-
-async function demo() {
-  let driver: Driver = Driver.create();
-  let button: Component | null = await driver.findComponent(ON.type('Button'));
-  if (button) {
-    let reachable = await button.isReachable();
-    console.info(`button reachable: ${reachable}`);
-  }
-}
-```
-
 ## Driver<sup>9+</sup>
 
 The **Driver** class is the main entrance of the UiTest framework. This class provides APIs for features such as component matching/search, key injection, coordinate clicking/sliding, and screenshot. Call [Driver.create()](#create9) to create an instance.
