@@ -17,6 +17,8 @@ This module provides the capabilities of managing the system pasteboard to suppo
 
 This module provides APIs for system pasteboard management.
 
+Since API version 26.1.0, this module supports streaming file copy/paste: the copy side declares file metadata through [VirtualFileInfo](#virtualfileinfo) and registers an on-demand data callback ([onRead](#virtualfileinfo)), so a file can be copied without generating the complete file content in advance; the paste side obtains the file content directly through [getDataWithProgress](#getdatawithprogress15), or obtains the virtual file URI through [getPrimaryUri](#getprimaryuri) and reads the content on demand using [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md). In this process, the file content is fetched from the copy side on demand, avoiding loading a large file into the memory at once.
+
 ## Modules to Import
 
 ```ts
@@ -38,9 +40,232 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | MIMETYPE_TEXT_URI<sup>7+</sup> | string | 'text/uri'   | MIME type of the URI content.|
 | MIMETYPE_PIXELMAP<sup>9+</sup> | string | 'pixelMap'   | MIME type of the pixel map.|
 
+## VirtualItemType<sup>26.1.0+</sup>
+
+Enumerates the virtual item types.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Value| Description|
+| -------- | -------- | -------- |
+| FILE | 0 | Virtual file type. The **type** of [VirtualFileItem](#virtualfileitem) takes this value. |
+| DIR | 1 | Virtual directory type. The **type** of [VirtualDirItem](#virtualdiritem) takes this value. |
+
+## VirtualBaseItem<sup>26.1.0+</sup>
+
+Represents the base type of virtual file and virtual directory items.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+### Attributes
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Readonly| Optional| Description|
+| -------- | -------- | -------- | -------- | -------- |
+| name | string | No| No| File or directory name.|
+| type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type. The **type** of [VirtualFileItem](#virtualfileitem) is [FILE](#virtualitemtype), and the **type** of [VirtualDirItem](#virtualdiritem) is [DIR](#virtualitemtype).|
+| modifyTime | Date | No| No| Last modification time.|
+
+## VirtualFileItem<sup>26.1.0+</sup>
+
+Represents the metadata of a virtual file, inheriting from [VirtualBaseItem](#virtualbaseitem).
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+### Attributes
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Readonly| Optional| Description|
+| -------- | -------- | -------- | -------- | -------- |
+| id | string | No| No| Unique identifier of the virtual file. The copy side uses it in the [onStat](#virtualfileinfo), [onRead](#virtualfileinfo), and [onCancel](#virtualfileinfo) callbacks to locate the virtual file to process.|
+| type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type, which is fixed to [FILE](#virtualitemtype).|
+| size | long | No| Yes| File size, in bytes. This parameter is optional. If it is not specified, the copy side must return the file size in the [onStat](#virtualfileinfo) callback.|
+
+## VirtualDirItem<sup>26.1.0+</sup>
+
+Represents the metadata of a virtual directory, inheriting from [VirtualBaseItem](#virtualbaseitem). A directory tree can be described through nested **subItems**.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+### Attributes
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Readonly| Optional| Description|
+| -------- | -------- | -------- | -------- | -------- |
+| type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type, which is fixed to [DIR](#virtualitemtype).|
+| subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | No| Yes| Child items of the directory. This parameter is optional.|
+
+## VirtualFileOnStat<sup>26.1.0+</sup>
+
+type VirtualFileOnStat = (id: string) =&gt; Promise&lt;[VirtualFileItem](#virtualfileitem)&gt;
+
+Defines the callback used to obtain the metadata of a specified virtual file.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Mandatory| Description|
+| -------- | -------- | -------- | -------- |
+| id | string | Yes| Unique identifier of the virtual file to query.|
+
+## VirtualFileOnRead<sup>26.1.0+</sup>
+
+type VirtualFileOnRead = (id: string, offset: long, length: int) =&gt; Promise&lt;Uint8Array&gt;
+
+Defines the callback used to read the content of a specified virtual file on demand. When the paste side reads the file content, the pasteboard fetches data of the specified range from the copy side through this callback, implementing streaming read.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Mandatory| Description|
+| -------- | -------- | -------- | -------- |
+| id | string | Yes| Unique identifier of the virtual file to read.|
+| offset | long | Yes| Start position of the data to read, in bytes.|
+| length | int | Yes| Length of the data to read, in bytes.|
+
+## VirtualFileOnCancel<sup>26.1.0+</sup>
+
+type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&gt;
+
+Defines the callback used to cancel the operations of specified virtual files. When a paste operation is cancelled, the pasteboard notifies the copy side through this callback to stop reading the corresponding file data.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Mandatory| Description|
+| -------- | -------- | -------- | -------- |
+| idList | Array&lt;string&gt; | Yes| List of unique identifiers of the virtual files whose operations are to be cancelled.|
+
+## VirtualFileInfo<sup>26.1.0+</sup>
+
+Represents the virtual file information, used for streaming file copy. After passing a **VirtualFileInfo** object to [createData](#pasteboardcreatedata9) (the MIME type must be [MIMETYPE_TEXT_URI](#constants)), [createRecord](#pasteboardcreaterecord9), or [addEntry](#addentry14) and calling **setData**, the app completes a streaming file copy without putting the complete file content into the pasteboard.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+### Attributes
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.MiscServices.Pasteboard
+
+| Name| Type| Readonly| Optional| Description|
+| -------- | -------- | -------- | -------- | -------- |
+| itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | No| No| Metadata of the virtual file or virtual directory.|
+| onStat | [VirtualFileOnStat](#virtualfileonstat) | No| Yes| Callback invoked to obtain the metadata of a specified virtual file. This parameter is optional. If it is not specified and **itemInfo** is a [VirtualFileItem](#virtualfileitem), the file size must be specified through [size](#virtualfileitem) at copy time.|
+| onRead | [VirtualFileOnRead](#virtualfileonread) | No| No| Callback invoked to read the content of a specified virtual file on demand.|
+| onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | No| No| Callback invoked to cancel the operations of specified virtual files.|
+
+**Example 1:** Copying a single virtual file on the copy side.
+
+```ts
+import { pasteboard } from '@kit.BasicServicesKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Source data of the file to copy (in-memory data in this example; in practice, it can be data generated on demand, such as a network stream or database)
+let sourceData = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+
+let virtualFile: pasteboard.VirtualFileInfo = {
+  itemInfo: {
+    id: 'file_001',
+    name: 'demo.bin',
+    type: pasteboard.VirtualItemType.FILE,
+    size: sourceData.length,
+    modifyTime: new Date()
+  },
+  // On-demand read callback: invoked by the pasteboard when the paste side reads the file content
+  onRead: (id: string, offset: number, length: number) => {
+    return Promise.resolve(sourceData.slice(offset, offset + length));
+  },
+  // Cancel callback (optional)
+  onCancel: (idList: Array<string>) => {
+    console.info('virtual file cancelled: ' + idList.join(','));
+    return Promise.resolve();
+  }
+};
+
+let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualFile);
+let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
+systemPasteboard.setData(data).then(() => {
+  console.info('setData success');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to set PasteData. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+**Example 2:** Copying a virtual directory (containing sub-files and sub-directories) on the copy side.
+
+```ts
+import { pasteboard } from '@kit.BasicServicesKit';
+
+let fileData = new Uint8Array(1024);
+
+let virtualDir: pasteboard.VirtualFileInfo = {
+  itemInfo: {
+    name: 'docs',
+    type: pasteboard.VirtualItemType.DIR,
+    modifyTime: new Date(),
+    subItems: [
+      {
+        id: 'file_001',
+        name: 'a.txt',
+        type: pasteboard.VirtualItemType.FILE,
+        size: fileData.length,
+        modifyTime: new Date()
+      },
+      {
+        name: 'images',
+        type: pasteboard.VirtualItemType.DIR,
+        modifyTime: new Date(),
+        subItems: [
+          {
+            id: 'file_002',
+            name: 'b.jpg',
+            type: pasteboard.VirtualItemType.FILE,
+            size: 2048,
+            modifyTime: new Date()
+          }
+        ]
+      }
+    ]
+  },
+  onRead: (id: string, offset: number, length: number) => {
+    return Promise.resolve(fileData.slice(offset, offset + length));
+  },
+  onCancel: (idList: Array<string>) => {
+    return Promise.resolve();
+  }
+};
+
+let data: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualDir);
+let systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
+systemPasteboard.setData(data);
+```
+
 ## ValueType<sup>9+</sup>
 
-type ValueType = string | image.PixelMap | Want | ArrayBuffer
+type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 
 Enumerates the value types.
 
@@ -54,12 +279,13 @@ Enumerates the value types.
 | image.PixelMap | The value is of the [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) type.|
 | Want | The value is of the [Want](../apis-ability-kit/js-apis-app-ability-want.md) type.|
 | ArrayBuffer | The value is of the **ArrayBuffer** type.|
+| [VirtualFileInfo](#virtualfileinfo)<sup>26.1.0+</sup> | The value is of the [VirtualFileInfo](#virtualfileinfo) type. Since API version 26.1.0, a value of this type can be passed to [createData](#pasteboardcreatedata9), [createRecord](#pasteboardcreaterecord9), and [addEntry](#addentry14) (the MIME type must be [MIMETYPE_TEXT_URI](#constants)) to implement streaming file copy.|
 
 ## pasteboard.createData<sup>9+</sup>
 
 createData(mimeType: string, value: ValueType): PasteData
 
-Creates a **PasteData** object of the specified type and creates a **PasteData** instance based on the input MIME type and data content. After this API is called, the system verifies the MIME type, encapsulates the data content, and returns a **PasteData** object that can be used in subsequent pasteboard operations. The value of **mimeType** can contain a maximum of 1024 bytes, and the value type must match the MIME type. Use this method when you need to save data of a single type (such as plain text, HTML, or images) to the pasteboard. Use the defined constant types (for example, **MIMETYPE_TEXT_PLAIN**) for **mimeType**. If you need to pass data in a custom format, you can use a custom MIME type.
+Creates a **PasteData** object of the specified type and creates a **PasteData** instance based on the input MIME type and data content. After this API is called, the system verifies the MIME type, encapsulates the data content, and returns a **PasteData** object that can be used in subsequent pasteboard operations. The value of **mimeType** can contain a maximum of 1024 bytes, and the value type must match the MIME type. Use this method when you need to save data of a single type (such as plain text, HTML, or images) to the pasteboard. Use the defined constant types (for example, **MIMETYPE_TEXT_PLAIN**) for **mimeType**. If you need to pass data in a custom format, you can use a custom MIME type. Since API version 26.1.0, a value of the [VirtualFileInfo](#virtualfileinfo) type can be passed (the MIME type must be [MIMETYPE_TEXT_URI](#constants)) to implement streaming file copy.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -102,6 +328,30 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
   let dataText = 'hello';
   // Create a PasteData object of the plain text type.
   let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, dataText);
+  ```
+
+**Example 3:** Since API version 26.1.0, a **VirtualFileInfo** object can be passed to implement streaming file copy.
+
+  ```ts
+  // Source data generated on demand (in practice, it can be a network stream, database, or the like)
+  let sourceData = new Uint8Array([1, 2, 3, 4, 5]);
+  let virtualFile: pasteboard.VirtualFileInfo = {
+    itemInfo: {
+      id: 'file_001',
+      name: 'demo.bin',
+      type: pasteboard.VirtualItemType.FILE,
+      size: sourceData.length,
+      modifyTime: new Date()
+    },
+    onRead: (id: string, offset: number, length: number) => {
+      return Promise.resolve(sourceData.slice(offset, offset + length));
+    },
+    onCancel: (idList: Array<string>) => {
+      return Promise.resolve();
+    }
+  };
+  // Create a PasteData object for streaming file copy.
+  let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, virtualFile);
   ```
 
 ## pasteboard.createData<sup>14+</sup>
@@ -163,6 +413,7 @@ Creates a data record of the specified type and encapsulates the data record int
 
 - The created record takes effect only after being added to the [PasteData](#pastedata) object using [addRecord](#addrecord7).
 - The typical process is as follows: Use [createData](#pasteboardcreatedata9) to create a **PasteData** object, use **createRecord** to create a record, and then use **addRecord** to add the record.
+- Since API version 26.1.0, a URI-type record (the MIME type is [MIMETYPE_TEXT_URI](#constants)) with a value of the [VirtualFileInfo](#virtualfileinfo) type can be created to implement streaming file copy.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -688,7 +939,7 @@ console.info(`Succeeded in converting to text. Text: ${text}`);
 
 addEntry(type: string, value: ValueType): void
 
-Adds data of an extra type to **PasteDataRecord**. The MIME type added using this method is not the default type of **Record**. You can only use the [getData](#getdata14) API to read the corresponding data.
+Adds data of an extra type to **PasteDataRecord**. The MIME type added using this method is not the default type of **Record**. You can only use the [getData](#getdata14) API to read the corresponding data. Since API version 26.1.0, URI-type data (the MIME type is [MIMETYPE_TEXT_URI](#constants)) with a value of the [VirtualFileInfo](#virtualfileinfo) type can be added.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -989,7 +1240,7 @@ systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
 
 getPrimaryUri(): string
 
-Obtains the URI of the primary record.
+Obtains the URI of the primary record. Since API version 26.1.0, if the pasteboard data is copied through streaming file copy, this API returns the virtual file URI, based on which the paste side can use the APIs of [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md) (such as **openSync**, **readSync**, and **listFileSync**) to read the file content or directory structure on demand.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -3122,7 +3373,7 @@ systemPasteboard.getMimeTypes().then((data: Array<string>) => {
 
 getDataWithProgress(params: GetDataParams): Promise&lt;PasteData&gt;
 
-Obtains the pasteboard data and progress. This API uses a promise to return the result. Folders cannot be copied. For the copy operation of large files, you are advised to register a listener to track the copy progress and prevent long waiting time on the UI thread. You are also advised to set a proper destination path to ensure sufficient storage space. This method is applicable to the large file pasting scenario. In this scenario, you can use this callback to display the copy progress or monitor the copy process to cancel the operation when necessary.
+Obtains the pasteboard data and progress. This API uses a promise to return the result. Folders cannot be copied. For the copy operation of large files, you are advised to register a listener to track the copy progress and prevent long waiting time on the UI thread. You are also advised to set a proper destination path to ensure sufficient storage space. This method is applicable to the large file pasting scenario. In this scenario, you can use this callback to display the copy progress or monitor the copy process to cancel the operation when necessary. Since API version 26.1.0, if the pasteboard data is copied through streaming file copy, this API fetches the file content from the copy side on demand and writes it to the destination path specified by **destUri**.
 
 To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
 
