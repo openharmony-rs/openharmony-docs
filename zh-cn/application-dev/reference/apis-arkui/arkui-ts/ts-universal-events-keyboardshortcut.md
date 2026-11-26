@@ -56,7 +56,6 @@ keyboardShortcut(value: string | FunctionKey, keys: Array\<ModifierKey>, action?
 | 注销方式 | 通过传入空字符串取消绑定；绑定了多个快捷键的组件不能解除绑定。 | 通过[UIContext.unregisterApplicationShortcut](../arkts-apis-uicontext-uicontext.md#unregisterapplicationshortcut)按注册标识符注销，仅移除对应绑定，其他绑定不受影响。 |
 | 多次注册 | 同一组件同一组合键重复注册，后注册的覆盖先注册的。 | 同一快捷键多次注册均保留，按键时所有未注销绑定的回调均触发。 |
 | 回调参数 | 无回调参数，触发onClick或自定义action。 | 回调参数携带触发实例的[UIContext](../arkts-apis-uicontext-uicontext.md)。 |
-| 卡片渲染容器 | 支持组件级快捷键。 | 不支持调用应用级快捷键接口。 |
 
 组件级快捷键的注意事项如下：
 
