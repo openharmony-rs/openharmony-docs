@@ -2793,7 +2793,7 @@ avSession.offSystemCommonEvent();
 | networkId<sup>13+</sup> | string | 否  |是 | 播放设备的网络ID。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast|
 |isLegacy<sup>13+</sup> | boolean | 否 | 是 | 表示当前设备是否为旧版设备。 true表示是，false表示不是。 <br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
 |mediumTypes<sup>13+</sup>| number | 否  | 是  |用于发现设备的介质类型。<br>1：蓝牙低功耗（BLE），用于蓝牙设备的发现和连接。 <br> 2：受限应用协议（COAP），用于局域网内的设备发现。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast        |
-| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | HiPlay设备类型定义。 <br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本**： 24  |
+| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本**： 24  |
 | brMacAddress | string | 否 | 是  | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 26.1.0    |
 
 ## AVSessionDescriptor
