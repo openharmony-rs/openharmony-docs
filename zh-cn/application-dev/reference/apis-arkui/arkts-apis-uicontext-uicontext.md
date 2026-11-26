@@ -5135,32 +5135,6 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 >
 > 该接口不支持在[卡片](../../form/formkit-overview.md)渲染容器中调用。
 
-快捷键是对系统按键的响应，按键事件触发的逻辑详见[按键事件数据流](../../ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
-
-按键事件的触发优先级从高到低依次为：[组件快捷键](./arkui-ts/ts-universal-events-keyboardshortcut.md) > 应用级快捷键 > onKeyEvent。高优先级的快捷键触发后，低优先级的快捷键和按键事件不再响应。
-
-| 场景 | 应用级快捷键处理逻辑 | 例子 |
-| -------- | -------- | -------- |
-| 快捷键生效范围 | 在应用内全局生效，不依赖于组件挂载或焦点状态。 | 无 |
-| 与组件快捷键的优先级 | 应用级快捷键优先级低于组件快捷键。如果同一组合键同时被组件快捷键和应用级快捷键匹配，则仅组件快捷键响应，应用级快捷键不触发。 | 无 |
-| 自定义组合键要求 | 控制键Ctrl、Shift、Alt及它们的组合加上热键的单个字符（可以通过键盘输入的字符）或[FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10)。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL], callback) |
-| 同一个快捷键多次注册 | 每次注册返回独立的注册标识符，均被保留，按键时所有未注销绑定的回调均触发。 | 无 |
-| 注销当前生效的注册 | 仅移除该标识符对应的绑定，其他绑定不受影响，继续正常触发。 | 无 |
-| 注册标识符 | 在应用运行期间单调递增，注销后不复用。 | 无 |
-| 快捷键的响应 | keys键处于按下状态且value键触发down事件（长按会连续响应）。 | 无 |
-| 修饰键Ctrl、Shift、Alt | 不区分左右键都响应。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL, ModifierKey.ALT], callback) |
-| value单个字符 | 不区分大小写都响应。 | UIContext.registerApplicationShortcut('a', [ModifierKey.CTRL], callback)<br>UIContext.registerApplicationShortcut('A', [ModifierKey.CTRL], callback) |
-| 回调执行线程 | 在触发快捷键的UI实例所在的UI线程上同步执行。 | 无 |
-| [卡片](../../form/formkit-overview.md)渲染容器 | 不支持调用该接口。 | 无 |
-
-以下组合键注册后不会生效，会被系统快捷键拦截。
-
-- `Alt` + `F4`
-- `Alt` + `Shift` + `F4`
-- `Alt` + `TAB`
-- `Alt` + `Shift` + `TAB`
-- `Ctrl` + `Shift` + `ESC`
-
 **起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
