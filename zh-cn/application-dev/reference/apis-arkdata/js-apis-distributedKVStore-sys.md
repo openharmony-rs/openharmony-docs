@@ -30,7 +30,7 @@ import { distributedKVStore } from '@kit.ArkData';
 
 ## Options
 
-用于提供创建数据库的配置信息。本小节仅列出其中的系统接口字段，其他公开字段参见[Options](js-apis-distributedKVStore.md#options)。
+用于提供创建数据库的配置信息。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
