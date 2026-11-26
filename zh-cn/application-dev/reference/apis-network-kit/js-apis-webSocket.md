@@ -1575,6 +1575,16 @@ localServer.off('error');
 | pongTimeout<sup>21+</sup> | number | 否 | 是 | 自定义发起心跳检测后，超时断开时间，默认为30s。发起心跳检测后若pongTimeout时间未响应则断开连接。最大值：30000s，最小值：0s。pongTimeout须小于等于pingInterval。|
 | minSupportTlsProtocol | [TlsProtocol](#tlsprotocol) | 否 | 是 | 自定义支持的最低TLS协议版本。例如：设置该参数为TLS_V_1_1，则客户端可支持TLS协议版本有TLS1.1、TLS1.2、TLS1.3。<br/>**起始版本：** 26.0.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
 | supportOriginPort | boolean | 否 | 是 | Origin是WebSocket握手请求中的HTTP请求头字段，用于标识请求来源，服务端可据此进行来源校验。该参数用于控制Origin字段是否携带自定义端口号。默认值为false。设置为true时：<br/>- 调用[connect](#connect)接口后，若其第一个参数url中指定的协议为ws，且显式指定的端口号不是80，则Origin字段中会携带对应的端口；其他情况不携带端口号。<br/>- 调用[connect](#connect)接口后，若其第一个参数url中指定的协议为wss，且显式指定的端口号不是443，则Origin字段中会携带对应的端口号；其他情况不携带端口号。<br/>设置为false时，Origin字段不会携带端口号。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| serverName | string | 否 | 是 | TLS握手期间用于基于SNI选择服务端证书或站点的域名。支持在WSS通过IP和端口直连时指定业务域名，不改变URL指定的连接目标。该参数在调用WebSocket.connect时读取并生效；连接建立后修改该参数不会影响当前连接。若要使修改生效，需关闭当前连接后重新调用connect。仅对加密的WSS连接生效，明文WS连接会忽略该参数，也不会因此改写header中的Host（包括用户自定义的Host）。<br/>取值为非空的有效域名，移除末尾的一个点（如有）后，最大长度为127字节。默认值为undefined。未设置或取值无效时，WSS URL中的主机为域名则使用该域名作为SNI，主机为IP则不发送SNI。<br/>WSS连接配置有效的serverName时，该域名同时用于生成HTTP Host请求头，并优先于header中自定义的Host。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+
+**serverName使用说明：**
+
+- 域名由一个或多个以点（`.`）分隔的标签组成，每个标签长度为1～63字节，仅支持ASCII字母、数字和连字符（`-`），连字符不能位于标签首尾。支持单标签名称，不支持IP地址、URL、带端口的名称、通配符、下划线或空标签。
+- 校验前仅移除末尾的一个点。例如，`service.example.com.`按`service.example.com`处理。不会移除首尾空格或自动转换国际化域名；国际化域名需先转换为符合上述规则的Punycode形式。
+- 空字符串、超长或不符合域名规则的值会被忽略，按未设置serverName处理，不会截断使用，也不会仅因该字段无效而返回参数错误。连接是否成功仍取决于URL、网络和证书等条件。
+- WSS连接配置了有效的serverName时，SNI中始终只包含域名，不包含端口号。Host请求头使用该域名；连接端口为443时不附加端口，其他端口使用`域名:端口`形式。header中的自定义Host会被忽略，头字段名不区分大小写，例如`Host`、`HOST`和`hOsT`均按相同规则处理，其他自定义请求头不受影响。
+- serverName不改变URL中的路径，也不改变Origin的生成规则，Origin仍根据原URL和supportOriginPort配置生成。serverName不替代CA证书配置，也不关闭证书验证。
+
 
 ## ClientCert<sup>11+</sup>
 
