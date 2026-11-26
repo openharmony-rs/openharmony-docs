@@ -711,7 +711,7 @@ struct Index {
 
 ### 旋转场景适配
 
-窗口旋转时，窗口尺寸和避让区边衬会同时发生变化，分别通过[on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange9)和[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)回调通知。这两个回调是独立触发的，不保证同时完成。
+窗口旋转时，窗口尺寸和避让区边衬会同时发生变化，分别通过[on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange7)和[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)回调通知。这两个回调是独立触发的，不保证同时完成。
 
 如果开发者在尺寸变化回调中使用旧的避让区边衬进行布局，或在避让区边衬变化回调中使用旧的窗口尺寸进行布局，旋转过程中可能出现布局错乱，如内容溢出、避让不准等问题。
 
