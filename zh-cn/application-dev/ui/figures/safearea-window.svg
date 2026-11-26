@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" width="680" height="392" role="img" aria-labelledby="title desc" data-font-family="HarmonyOS Sans SC">
-  <title id="title">竖屏手机上的系统避让区与安全区域</title>
+  <title id="title">竖屏手机上的系统避让区域与安全区域</title>
   <desc id="desc">以全屏主窗口为例。状态栏和底部手势导航区域用暖色表示，页面安全区域位于两者之间。正文和操作位于安全区域内。</desc>
   <defs data-purpose="label-outlines">
     <path id="harmony-650-39" d="M293 746Q364.5 746 422.5 714.75Q480.5 683.5 514 626.75Q547.5 570 547.5 496.5Q547.5 440.5 527 390.75Q506.5 341 454 258L293.5 1H146.5L290.5 226Q309 253.5 314 260.5L326 277Q299 269.5 269.5 269.5Q202 269.5 149.5 299.25Q97 329 67.75 382.25Q38.5 435.5 38.5 503Q38.5 572.5 72.5 628.25Q106.5 684 165 715Q223.5 746 293 746ZM294 384.5Q327.5 384.5 353 399.75Q378.5 415 392.5 442.5Q406.5 470 406.5 505Q406.5 540.5 392.25 567.75Q378 595 352.5 610Q327 625 294 625Q260.5 625 235 609.5Q209.5 594 195.75 566.75Q182 539.5 182 504.5Q182 469 195.75 442Q209.5 415 235 399.75Q260.5 384.5 294 384.5Z" />
@@ -59,7 +59,6 @@
       <rect x="152" y="28" width="166" height="334" rx="20" />
     </clipPath>
   </defs>
-  <rect width="680" height="392" fill="#fff" />
   <path d="M325 60v40M325 111v33" stroke="#677e88" stroke-width="2.7" stroke-linecap="round" />
   <rect data-phone="portrait" x="145" y="21" width="180" height="348" rx="26" fill="#253740" />
   <g clip-path="url(#screen)">
@@ -100,12 +99,13 @@
   </g>
   <path class="guide" d="M326 42h56m-56 148h56m-56 161h56" />
   <g>
-    <g aria-label="系统避让区" data-label="系统避让区" fill="#1e3540" transform="translate(398.0000 43.0000) scale(0.0220000 -0.0220000)">
+    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#1e3540" transform="translate(398.0000 43.0000) scale(0.0220000 -0.0220000)">
       <use href="#harmony-630-7cfb" x="0" />
       <use href="#harmony-630-7edf" x="1000" />
       <use href="#harmony-630-907f" x="2000" />
       <use href="#harmony-630-8ba9" x="3000" />
       <use href="#harmony-630-533a" x="4000" />
+      <use href="#harmony-630-57df" x="5000" />
     </g>
     <g aria-label="顶部状态栏" data-label="顶部状态栏" fill="#536b77" transform="translate(398.0000 65.0000) scale(0.0160000 -0.0160000)">
       <use href="#harmony-400-9876" x="0" />
@@ -135,12 +135,13 @@
       <use href="#harmony-400-5e03" x="9000" />
       <use href="#harmony-400-5c40" x="10000" />
     </g>
-    <g aria-label="系统避让区" data-label="系统避让区" fill="#1e3540" transform="translate(398.0000 350.0000) scale(0.0220000 -0.0220000)">
+    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#1e3540" transform="translate(398.0000 350.0000) scale(0.0220000 -0.0220000)">
       <use href="#harmony-630-7cfb" x="0" />
       <use href="#harmony-630-7edf" x="1000" />
       <use href="#harmony-630-907f" x="2000" />
       <use href="#harmony-630-8ba9" x="3000" />
       <use href="#harmony-630-533a" x="4000" />
+      <use href="#harmony-630-57df" x="5000" />
     </g>
     <g aria-label="底部导航区域" data-label="底部导航区域" fill="#536b77" transform="translate(398.0000 372.0000) scale(0.0160000 -0.0160000)">
       <use href="#harmony-400-5e95" x="0" />

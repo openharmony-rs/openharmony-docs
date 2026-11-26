@@ -8,32 +8,34 @@
 
 ## 概述
 
-开发沉浸式页面时，需要同时处理画面的连续性、信息的可读性和操作的可达性。例如，在路线详情页中，封面可以延伸到状态栏下方，正文和保存按钮仍应避开可能发生遮挡或手势冲突的区域。对于滚动页面，可以让列表内容经过半透明工具栏下方，并让首尾项在停靠时完整显示。
+在全面屏设备上构建沉浸式页面，需要同时处理好内容避让与边缘延展。状态栏、底部导航区域和摄像头挖孔会占用部分窗口空间。正文、图标和交互控件需要避开这些位置，以免内容被遮挡或点击热区与系统响应冲突；背景或媒体画面如果也缩在这些边界以内，就会在屏幕边缘留下生硬的留白或色块断层。
 
-ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以在保留自动避让的基础上，为背景、特定组件或滚动内容使用相邻的避让区。背景延伸到系统栏下方后，应在明暗背景及不同窗口方向下检查系统图标的可读性，并确认页面的主要按钮仍可操作。
+在未开启窗口全屏布局时，ArkUI 默认将常规布局流中的组件约束在安全区域内，应用无需额外处理即可保证显示与交互正常。在此基础上，**安全区域延伸**允许页面保留默认避让，只让需要铺展的背景、组件或滚动内容在布局或绘制阶段进入邻接的避让区域，而不必接管整窗并自行计算各边避让矩形。
+
+ArkUI 将安全区域延伸分为全自动和半自动两类。基础场景下，颜色背景以及 Navigation、Tabs 等容器栏位在满足条件时会自动延伸，无需额外属性即可贴合边缘；进阶场景下，开发者可以通过声明式属性指定延伸边界、放宽滚动裁剪范围，或在容器内预留组件级避让区域，而跨节点树的邻接传递、重测与裁剪判断仍留在框架侧，业务代码不必维护复杂的避让状态。
 
 ## 使用场景
 
-当页面需保留系统栏，并由 ArkUI 处理内容的默认避让时，可按目标选择以下能力。
+设计页面时，先确定哪些内容需要持续可读或可操作，再决定哪些背景或组件可以延伸、要延伸到哪一条边。可利用的范围取决于窗口环境、组件的布局位置，以及目标边上的邻接关系。以下场景可以在同一页面组合使用。
 
-| 开发目标 | 建议用法 |
-| --- | --- |
-| 让页面背景或底部栏背景铺到窗口边缘，前景保持原位 | 使用 [background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)。 |
-| 让封面图、视频或分栏中的指定组件使用更大的布局区域 | 使用 [ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)。 |
-| 让列表滑过系统栏或悬浮栏下方，首尾仍在原有范围内停靠 | 保留列表布局，使用 [clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14) 调整内容裁剪范围。 |
+- **让背景和系统界面在视觉上连贯。** 页面底色、封面背景和应用栏位的背景可以延伸至状态栏或底部导航区域，正文和操作控件继续在安全区域内布局。对于通用容器，按[背景](#背景延伸场景)的颜色或自定义组件选择延伸方式。对于 Navigation 和 Tabs，优先利用[栏位各自的默认处理](#导航和页签场景)。
+- **在局部使用更多布局空间。** 封面图、视频或地图可以按所需方向延伸。按钮与正文可以留在原来的布局容器中。在[分栏页面](#分栏场景)中，可以只延伸地图所在的一栏，另一栏仍承载文字、列表和操作。
+- **处理应用内的悬浮内容。** 悬浮标题栏、底部输入区和操作栏也会占用页面空间。容器可以用 `safeAreaPadding` 为主体内容预留组件级避让区域。嵌套容器的避让区域连续邻接时，支持累计延伸的能力可沿同一方向利用多段空间，参见[组件级避让区域场景](#组件级避让区域场景)。
+- **延伸滚动内容的可见范围。** 阅读列表或聊天记录时，滚动子项可以经过半透明栏位及系统栏下方。滚动容器仍在避让后的区域内布局，首尾项按原有位置停靠。应按[滚动类组件场景](#滚动类组件场景)分别检查滚动时的可见效果和停靠后内容是否完整。
+- **适配不同窗口方向和形态。** 横竖屏、窗口尺寸或折叠状态改变后，同一组件与系统避让区域的邻接关系可能变化。设置延伸方向后，应在目标窗口形态下检查边缘覆盖、系统图标与背景的对比度，以及控件是否可操作。涉及挖孔的配置参见[屏幕旋转场景](#屏幕旋转场景)。
 
-需要让整个窗口参与全屏布局、隐藏系统栏或由应用自行处理窗口避让区时，使用窗口全屏布局方案。具体步骤参见[窗口沉浸式](../windowmanager/immersive-window-feature.md#适配沉浸式布局实现沉浸式效果)。
+上述场景以 ArkUI 处理默认避让为前提。如果业务需要让整个窗口参与全屏布局、控制系统栏显隐或自行处理窗口避让信息，参见[窗口沉浸式](../windowmanager/immersive-window-feature.md#适配沉浸式布局实现沉浸式效果)。
 
 ## 基本概念
 
-**避让区**是布局时为系统元素、硬件遮挡或组件边缘内容预留的区域。**安全区域**是避让后可用于布局的区域。同一窗口内，容器也可以为其子内容定义组件级安全区域。
+**避让区域**是布局时为系统元素、硬件遮挡或组件边缘内容预留的区域。**安全区域**是避让后可用于布局的区域。同一窗口内，容器也可以为其子内容定义组件级安全区域。
 
-**图1** 窗口范围、系统避让区与页面安全区域
+**图1** 窗口范围、系统避让区域与页面安全区域
 
-![窗口顶部和底部为系统避让区，页面内容默认在中间的安全区域内布局](figures/safearea-window.svg)
+[<img src="figures/safearea-window.png" width="680" alt="窗口顶部和底部为系统避让区域，页面内容默认在中间的安全区域内布局">](figures/safearea-window.png)
 
-- **系统避让区**由窗口环境提供。图1以全屏主窗口为例，顶部为状态栏，底部为导航区域。导航区域可表现为导航条或三键导航。启用挖孔避让后，摄像头挖孔所在的边也可以参与避让。软键盘弹出时，页面如何调整由[键盘避让模式](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)决定。
-- **组件级避让区**由容器为子内容预留。使用 [safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14) 时，子内容默认避开相应边上的预留空间，支持安全区域延伸的子组件可以按边利用该空间。需要普通布局留白时使用 `padding`。
+- **系统避让区域**由窗口环境提供。图1以全屏主窗口为例，顶部为状态栏，底部为导航区域。导航区域可表现为导航条或三键导航。启用挖孔避让后，摄像头挖孔所在的边也可以参与避让。软键盘弹出时，页面如何调整由[键盘避让模式](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)决定。
+- **组件级避让区域**由容器为子内容预留。使用 [safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14) 时，子内容默认避开相应边上的预留空间，支持安全区域延伸的子组件可以按边利用该空间。需要普通布局留白时使用 `padding`。
 
 <!--Del-->
 系统应用可以使用 [safeAreaInset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset) 在容器边缘放置工具栏或操作区，按实际占用尺寸为主体内容预留空间。该系统接口从 API version 26.1.0 开始支持，需使用包含相应声明的系统 SDK。
@@ -43,20 +45,20 @@ ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以�
 
 ### 延伸区域的判定规则
 
-延伸按边计算。以顶部为例，先检查目标组件的顶边是否与避让区相接。如果相接，支持累计延伸的能力会沿这一侧继续向外查找，直到遇到间隔或到达窗口边界。设置了多条边时，每条边独立判定。
+延伸按边独立判定。本文用**接壤**描述几何条件，即目标组件的边缘与避让区域在该方向上边界相接。用**邻接**描述由接壤建立的关系。支持累计延伸的能力会沿该方向追踪连续邻接的避让区域，直到遇到间隔或到达窗口边界。
 
 以目标组件为参照，图2中的祖父容器和父容器各设置四边等宽的安全区内边距。右组的父容器另加一圈普通内边距，用斜纹表示。
 
 **图2** 有无普通内边距时的顶部延伸前后对照
 
-[![左组无隔断，右组有普通内边距。两组各对照延伸前与延伸后。虚线表示延伸前的顶边，半透明填色表示新增范围。左组延伸到窗口顶边，右组止于父容器避让区。](figures/safe-area-guide-adjacency.svg)](figures/safe-area-guide-adjacency.svg)
+[<img src="figures/safe-area-guide-adjacency.png" width="800" alt="左组无隔断，右组有普通内边距。两组各对照延伸前与延伸后。虚线表示延伸前的顶边，半透明填色表示新增范围。左组延伸到窗口顶边，右组止于父容器避让区域。">](figures/safe-area-guide-adjacency.png)
 
-两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部区域连续相接，延伸可经过两层组件级避让区到达窗口顶边。右组的普通内边距隔开两层避让区，延伸止于父容器安全区内边距的上沿。边框或外边距若在该方向形成间隔，也会中断累计。可通过[组件级避让区场景](#组件级避让区场景)复现顶部隔断的效果。
+两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部避让区域依次接壤，形成连续邻接，延伸可经过两层组件级避让区域到达窗口顶边。右组的普通内边距隔开两层避让区域，延伸止于父容器安全区内边距的上沿。边框或外边距若在该方向形成间隔，也会中断累计。可通过[组件级避让区域场景](#组件级避让区域场景)复现顶部隔断的效果。
 
 需要在从右到左的界面中保持语义一致时，优先按逻辑边设置方向。`START` 和 `END` 会随布局方向映射到物理边，顶部和底部仍分别使用 `TOP` 和 `BOTTOM`。
 
 <!--Del-->
-同一容器同时在同一物理边设置 `safeAreaPadding` 和 `safeAreaInset` 时，有效预留范围取两者的较大值。跨容器时，仍按相邻边的连续关系累计。
+同一容器同时在同一物理边设置 `safeAreaPadding` 和 `safeAreaInset` 时，有效预留范围取两者的较大值。跨容器时，仍按同一方向上的邻接关系累计。
 <!--DelEnd-->
 
 ### 正常布局
@@ -65,21 +67,21 @@ ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以�
 
 **图3** 正常布局下的组件范围
 
-[![左侧为正视图，右侧为爆炸图。目标组件位于上下避让区之间，深绿色布局边框和浅绿色绘制填色重合。](figures/safearea-normal-layout.svg)](figures/safearea-normal-layout.svg)
+[<img src="figures/safearea-normal-layout.png" width="784" alt="左侧为正视图，右侧为爆炸图。目标组件位于上下避让区域之间，深绿色布局边框和浅绿色绘制填色重合。">](figures/safearea-normal-layout.png)
 
 ### 布局安全区延伸
 
-使用 [ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20) 后，ArkUI 会把相邻且可延伸的区域纳入目标组件在相应方向上的布局。组件按延伸后的约束测量和定位，容器的子内容也会按其布局结果定位。
+使用 [ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20) 后，ArkUI 会把邻接且可延伸的区域纳入目标组件在相应方向上的布局。组件按延伸后的约束测量和定位，容器的子内容也会按其布局结果定位。
 
 **图4** 布局范围延伸后的组件
 
-[![左侧正视图显示深绿色布局边框和浅绿色绘制填色同时扩大。右侧爆炸图中，绘制层在布局层后方。](figures/safearea-layout-extension.svg)](figures/safearea-layout-extension.svg)
+[<img src="figures/safearea-layout-extension.png" width="784" alt="左侧正视图显示深绿色布局边框和浅绿色绘制填色同时扩大。右侧爆炸图中，绘制层在布局层后方。">](figures/safearea-layout-extension.png)
 
 - 对应维度使用 `LayoutPolicy.matchParent` 时，组件可在父容器约束允许的范围内使用新增空间。宽度和高度分开判断，例如仅延伸顶部和底部时，重点检查高度和纵向位置。
 - 固定尺寸组件保留原有尺寸，位置可能随父容器的对齐方式变化。具体表现取决于容器和延伸方向。
 - 只需要移动装饰图时，将属性设置在装饰图上。按钮等交互控件可以作为其兄弟组件，继续由未延伸的容器布局。滚动容器中的子组件沿滚动方向延伸时还受容器约束。
 
-`LayoutSafeAreaType.SYSTEM` 是接口的枚举值。按该类型启用布局延伸时，连续的组件级安全区域也可以参与计算。避让区内的事件可能优先由系统响应，交互控件仍应放在适合操作的位置。
+`LayoutSafeAreaType.SYSTEM` 是接口的枚举值。按该类型启用布局延伸时，连续的组件级安全区域也可以参与计算。避让区域内的事件可能优先由系统响应，交互控件仍应放在适合操作的位置。
 
 ### 绘制安全区延伸
 
@@ -87,37 +89,37 @@ ArkUI 默认在安全区域内布局。使用安全区域延伸能力，可以�
 
 **图5** 绘制范围延伸后的组件
 
-[![左侧正视图显示浅绿色绘制范围扩大，深绿色布局边框留在原位。右侧爆炸图中，绘制层在布局层后方。](figures/safe-area-guide-layout-drawing.svg)](figures/safe-area-guide-layout-drawing.svg)
+[<img src="figures/safe-area-guide-layout-drawing.png" width="784" alt="左侧正视图显示浅绿色绘制范围扩大，深绿色布局边框留在原位。右侧爆炸图中，绘制层在布局层后方。">](figures/safe-area-guide-layout-drawing.png)
 
-- **背景范围。** 使用 `background` 时，可以让背景占用相邻的避让区。自定义背景按扩大的背景区域布局，宿主及其前景仍按原有布局定位。
-- **滚动裁剪范围。** 使用 `clipContent(ContentClipMode.SAFE_AREA)` 时，滚动子项可以在经过避让区时继续显示。保留容器原有布局约束，便于让首尾项在正常位置停靠。滚动容器的背景需要单独设置。
-- **父容器裁剪。** 当目标组件与避让区相接却仍有留白时，检查父容器是否在原边界裁剪子组件。滚动容器优先使用自身的内容裁剪接口。设置背景前也应核对该容器的[默认裁剪限制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明)。
+- **背景范围。** 使用 `background` 时，可以让背景占用邻接的避让区域。自定义背景按扩大的背景区域布局，宿主及其前景仍按原有布局定位。
+- **滚动裁剪范围。** 使用 `clipContent(ContentClipMode.SAFE_AREA)` 时，滚动子项可以在经过避让区域时继续显示。保留容器原有布局约束，便于让首尾项在正常位置停靠。滚动容器的背景需要单独设置。
+- **父容器裁剪。** 当目标组件与避让区域接壤却仍有留白时，检查父容器是否在原边界裁剪子组件。滚动容器优先使用自身的内容裁剪接口。设置背景前也应核对该容器的[默认裁剪限制](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明)。
 
 ## 能力范围
 
 ### 全自动延伸能力
 
-- 在 API version 20 及以后，`background` 传入颜色时，框架默认尝试向各条相接的边延伸。需要限定方向时可以配置 `ignoresLayoutSafeAreaEdges`。
-- Navigation 和 Tabs 从 API version 11 开始具有各自的默认安全区域配置。Navigation 的标题栏、工具栏和内容受栏的显示状态及布局模式约束。底部 Tabs 的 TabBar 可在相接时利用底部系统区域，固定栏高的条件参见[导航和页签场景](#导航和页签场景)。
+- 在 API version 20 及以后，`background` 传入颜色时，框架默认尝试向各条与避让区域接壤的边延伸。需要限定方向时可以配置 `ignoresLayoutSafeAreaEdges`。
+- Navigation 和 Tabs 从 API version 11 开始具有各自的默认安全区域配置。Navigation 的标题栏、工具栏和内容受栏的显示状态及布局模式约束。底部 Tabs 的 TabBar 可在与底部系统避让区域接壤时延伸背景，固定栏高的条件参见[导航和页签场景](#导航和页签场景)。
 
 ### 半自动延伸能力
 
 | 配置 | 作用 |
 | --- | --- |
-| `safeAreaPadding`（API version 14） | 按指定边和尺寸预留组件级避让区，可与布局、背景及滚动裁剪能力组合。 |
+| `safeAreaPadding`（API version 14） | 按指定边和尺寸预留组件级避让区域，可与布局、背景及滚动裁剪能力组合。 |
 | `ignoresLayoutSafeAreaEdges`（API version 20） | 指定背景延伸的边。自定义背景在未指定时使用原有范围。 |
-| `ignoreLayoutSafeArea`（API version 20） | 让指定组件在相邻避让区内参与测量和定位。 |
+| `ignoreLayoutSafeArea`（API version 20） | 让指定组件在邻接的避让区域内参与测量和定位。 |
 | `clipContent(ContentClipMode.SAFE_AREA)`（API version 14） | 调整支持该属性的滚动容器的子项裁剪范围。 |
 
 <!--Del-->
 系统应用还可以使用 `safeAreaInset`（API version 26.1.0），由边缘内容的实际占用大小决定主体内容的避让范围。
 <!--DelEnd-->
 
-需要统一应用的默认处理方式时，参见[切换默认避让延伸行为](#切换默认避让延伸行为)。维护已有工程时，可以保留 [expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) 处理系统避让区的绘制需要。需要使用组件级避让区时，根据目标选用背景、布局或滚动裁剪能力。
+需要统一应用的默认处理方式时，参见[切换默认避让延伸行为](#切换默认避让延伸行为)。维护已有工程时，可以保留 [expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) 处理系统避让区域的绘制需要。需要使用组件级避让区域时，根据目标选用背景、布局或滚动裁剪能力。
 
 ## 典型场景开发指导
 
-开发前先找出需要保持避让的正文和操作控件，再确定可以延伸的背景或内容，以及需要处理的边。运行时观察实际界面，并在适用的场景中验证滚动、点击和方向变化。以下示例使用 Stage 模型。
+开发前先找出需要保持避让的正文和操作控件，再确定可以延伸的背景或内容，以及需要处理的边。运行时观察实际界面，并在适用的场景中验证滚动、点击和方向变化。以下示例使用 Stage 模型。运行效果图采用统一显示比例，点击图片可查看设备原图。
 
 ### 背景延伸场景
 
@@ -183,11 +185,9 @@ struct Background {
 
 **图6** 纯色和自定义图片背景延伸效果
 
-点击图片可查看 720 × 1280 的真机原图。
-
 | 纯色背景 | 自定义图片背景 |
 | --- | --- |
-| [![纯色覆盖上下系统栏](figures/safe-area-guide-background-color.jpeg)](figures/safe-area-guide-background-color.jpeg) | [![图片覆盖上下系统栏，前景按钮保持居中](figures/safe-area-guide-background-picture.jpeg)](figures/safe-area-guide-background-picture.jpeg) |
+| [<img src="figures/safe-area-guide-background-color.jpeg" width="270" alt="纯色覆盖上下系统栏">](figures/safe-area-guide-background-color.jpeg) | [<img src="figures/safe-area-guide-background-picture.jpeg" width="270" alt="图片覆盖上下系统栏，前景按钮保持居中">](figures/safe-area-guide-background-picture.jpeg) |
 
 #### 延伸视频画面
 
@@ -248,14 +248,14 @@ struct VideoArea {
 
 **图7** 视频播放时的画面与控制区
 
-![视频画面覆盖窗口上下边缘，暂停按钮位于底部导航区域上方](figures/safearea-video.jpeg)
+[<img src="figures/safearea-video.jpeg" width="270" alt="视频画面覆盖窗口上下边缘，暂停按钮位于底部导航区域上方">](figures/safearea-video.jpeg)
 
-### 系统避让区场景
+### 系统避让区域场景
 
 在包含状态栏和底部导航区域的页面中，装饰色块可以延伸到上下两侧，前景操作仍留在安全区域内。
 
-1. 在同一 Stack 中放置装饰层和按钮。为装饰层的宽高设置 `LayoutPolicy.matchParent`。
-2. 仅对装饰层设置顶部、底部布局延伸。按钮继续由 Stack 居中布局。
+1. 在同一个 Stack 中放置具有渐变背景的 Column 和按钮。为 Column 的宽高设置 `LayoutPolicy.matchParent`。
+2. 仅对 Column 设置顶部、底部布局延伸。按钮继续由 Stack 居中布局。
 3. 点击按钮切换延伸状态。观察渐变层是否覆盖上下系统区域，按钮的纵向位置是否保持一致。
 
 ```ts
@@ -283,21 +283,19 @@ struct SystemArea {
 }
 ```
 
-**图8** 启用布局延伸前后的装饰层
-
-点击图片可查看 720 × 1280 的真机原图。
+**图8** 启用布局延伸前后的渐变背景覆盖范围
 
 | 默认布局 | 向顶部和底部延伸 |
 | --- | --- |
-| [![渐变限制在安全区域内，上下系统栏为白色](figures/safe-area-guide-system-default.jpeg)](figures/safe-area-guide-system-default.jpeg) | [![渐变延伸至上下系统栏，按钮保持居中](figures/safe-area-guide-system-extended.jpeg)](figures/safe-area-guide-system-extended.jpeg) |
+| [<img src="figures/safe-area-guide-system-default.jpeg" width="270" alt="渐变限制在安全区域内，上下系统栏为白色">](figures/safe-area-guide-system-default.jpeg) | [<img src="figures/safe-area-guide-system-extended.jpeg" width="270" alt="渐变延伸至上下系统栏，按钮保持居中">](figures/safe-area-guide-system-extended.jpeg) |
 
-#### 组件级避让区场景
+### 组件级避让区域场景
 
-当页面还需要为自定义标题或工具栏预留空间时，可以叠加组件级避让区。此例为两层 Stack 设置顶部安全区内边距，再观察内层蓝色装饰条的可延伸范围。
+当页面还需要为自定义标题或工具栏预留空间时，可以叠加组件级避让区域。此例为两层 Stack 设置顶部安全区内边距，再观察内层蓝色装饰条的可延伸范围。
 
 1. 分别为外层和内层 Stack 的顶部预留 36 vp 和 32 vp。只让蓝色装饰条向顶部延伸，文字和按钮保留默认避让。
-2. 运行后先观察连续状态。蓝条经过两段组件级避让区，并到达状态栏一侧的窗口边缘。
-3. 点击按钮，在内层普通内边距处增加 24 vp 间隔。观察蓝条止于内层避让区，外侧相隔的区域仍可见。
+2. 运行后先观察连续状态。蓝条经过两段组件级避让区域，并到达状态栏一侧的窗口边缘。
+3. 点击按钮，在内层普通内边距处增加 24 vp 间隔。观察蓝条止于内层避让区域，外侧相隔的区域仍可见。
 
 ```ts
 // AdjacentArea.ets
@@ -340,71 +338,103 @@ struct AdjacentArea {
 }
 ```
 
-**图9** 组件级避让区连续时与插入普通内边距后的对照
+**图9** 组件级避让区域连续时与插入普通内边距后的对照
 
-| 避让区连续 | 加入普通内边距 |
+| 避让区域连续 | 加入普通内边距 |
 | --- | --- |
-| ![蓝色装饰条延伸到顶部状态栏](figures/safearea-adjacent.jpeg) | ![蓝色装饰条止于内层避让区，顶部状态栏留白](figures/safearea-separated.jpeg) |
+| [<img src="figures/safearea-adjacent.jpeg" width="270" alt="蓝色装饰条延伸到顶部状态栏">](figures/safearea-adjacent.jpeg) | [<img src="figures/safearea-separated.jpeg" width="270" alt="蓝色装饰条止于内层避让区域，顶部状态栏留白">](figures/safearea-separated.jpeg) |
 
 ### 导航和页签场景
 
+标题栏、工具栏和页签栏的背景可以与系统栏形成连续的色带。下面三个示例分别使用 Navigation、Tabs 和自定义页签栏，便于看清系统导航区域、栏背景和栏内控件各自的位置。示例使用 [trail_map.svg](figures/safearea-trail-map.svg) 和 [coast.svg](figures/safe-area-guide-coast.svg)。将两张图分别保存为 `trail_map.svg` 和 `coast.svg`，放在 `entry/src/main/resources/base/media/` 中。
+
 #### 使用 Navigation
 
-Navigation 通常同时包含标题栏、内容和工具栏。先检查三者各自的布局和系统区域的衔接。
+路线详情页用 Navigation 管理标题栏和底部工具栏。示例给标题栏和工具栏设置可区分的背景色，正文使用浅色背景。运行后观察底部工具栏的绿色背景是否延伸到系统导航区域，并确认 Save route 仍位于安全区域内。
 
-1. 以 Navigation 作为页面主体，使用 `title` 和 `toolbarConfiguration` 设置顶部和底部操作区域，保留组件的默认安全区域配置。
-2. 运行后检查标题在状态栏下方，底部工具栏背景与导航区域衔接。
-3. 如果页面内容也需要向外布局，根据 [Navigation.ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#ignorelayoutsafearea12) 的约束隐藏相应栏，或将它设置为 `BarStyle.STACK`，再核对内容和交互位置。
+如果正文也需要向外布局，按 [Navigation.ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#ignorelayoutsafearea12) 的约束隐藏对应栏或将其设为 `BarStyle.STACK`，再核对内容和控件的位置。
 
 ```ts
 // NavigationBars.ets
 @Entry
 @Component
 struct NavigationBars {
+  @State saved: boolean = false;
+
   build() {
     Navigation() {
-      Column() {
-        Text('Trail notes').fontSize(28).fontWeight(FontWeight.Bold)
-        Text('Read the route before heading out.').margin({ top: 12 })
+      Column({ space: 14 }) {
+        Image($r('app.media.trail_map'))
+          .width('100%')
+          .height(270)
+          .objectFit(ImageFit.Cover)
+          .borderRadius(16)
+
+        Text('North Lookout').fontSize(28).fontWeight(FontWeight.Bold).fontColor('#153637')
+        Text('3.2 km · 55 min · Easy').fontSize(15).fontColor('#396261')
+        Text('Follow the boardwalk from the visitor centre to the coastal lookout.')
+          .fontSize(16)
+          .fontColor('#425A57')
       }
+      .alignItems(HorizontalAlign.Start)
+      .padding(20)
       .width('100%')
-      .padding(24)
     }
-    .title('Weekend trails')
+    .title('Coastal Reserve', { backgroundColor: '#B4DED5' })
     .titleMode(NavigationTitleMode.Mini)
-    .toolbarConfiguration([{ value: 'Routes' }, { value: 'Saved' }])
+    .toolbarConfiguration([{ value: this.saved ? 'Saved' : 'Save route',
+      action: () => { this.saved = !this.saved; } }], { backgroundColor: '#90C9BB' })
+    .backgroundColor('#F5F0E4')
     .width('100%')
     .height('100%')
   }
 }
 ```
 
-**图10** Navigation 的标题栏、内容和底部工具栏
+**图10** Navigation 底部工具栏与系统导航区域的衔接
 
-![顶部标题在状态栏下方，底部工具栏背景与导航区域衔接](figures/safe-area-guide-navigation.jpeg)
+[<img src="figures/safe-area-guide-navigation.jpeg" width="270" alt="绿色工具栏背景延伸到底部系统导航区域，工具栏文字在导航按键上方">](figures/safe-area-guide-navigation.jpeg)
 
 #### 使用底部 Tabs
 
-1. 将 `barPosition` 设置为 `BarPosition.End`，通过 `barBackgroundColor` 设置栏背景，保留 TabBar 的默认底部处理。
-2. 运行后观察页签文字仍位于底部导航区域上方，背景延伸到窗口底部。设置固定栏高前，请核对 [barHeight](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barheight) 在目标版本的延伸条件。
-3. 需要让页面内容进入 TabBar 下方时，根据 [barOverlap](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlap) 选择叠放模式，并检查 Tabs 和 TabContent 的裁剪。API version 26.1.0 起，`BarOverlapMode.SAFE_AREA_PADDING` 可将 TabBar 区域作为 TabContent 的安全区内边距。该模式会接管 TabContent 上相关属性的设置，详见接口说明。
+用 `BarPosition.End` 放置底部 TabBar，通过 `barBackgroundColor` 设置栏背景。页签文字和背景可以分别观察。文字在系统导航区域上方，背景沿邻接的底部边缘延伸。
+
+设置固定栏高时，检查 [barHeight](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barheight) 在目标版本的延伸条件。若页面内容也需要进入 TabBar 下方，根据 [barOverlap](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlap) 选择叠放方式，并检查组件的裁剪设置。从 API version 26.1.0 开始，`BarOverlapMode.SAFE_AREA_PADDING` 可将 TabBar 所在区域作为 TabContent 的安全区内边距，相关属性由该模式统一处理。
 
 ```ts
 // TabsArea.ets
 @Entry
 @Component
 struct TabsArea {
+  @Builder
+  route(title: string, detail: string) {
+    Column({ space: 14 }) {
+      Image($r('app.media.coast'))
+        .width('100%')
+        .height(260)
+        .objectFit(ImageFit.Cover)
+        .borderRadius(16)
+      Text(title).fontSize(28).fontWeight(FontWeight.Bold).fontColor('#173D3C')
+      Text(detail).fontSize(15).fontColor('#365B57')
+    }
+    .alignItems(HorizontalAlign.Start)
+    .padding(20)
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#F5F0E4')
+  }
+
   build() {
     Tabs({ barPosition: BarPosition.End }) {
       TabContent() {
-        Text('Explore trails').fontSize(28)
-      }.tabBar('Explore');
+        this.route('Explore the coast', 'Boardwalk and lookout routes')
+      }.tabBar('Explore')
 
       TabContent() {
-        Text('Saved trails').fontSize(28)
-      }.tabBar('Saved');
+        this.route('Your saved routes', 'North Lookout · 3.2 km')
+      }.tabBar('Saved')
     }
-    .barBackgroundColor('#D6F0EA')
+    .barBackgroundColor('#90C9BB')
     .width('100%')
     .height('100%')
   }
@@ -413,15 +443,11 @@ struct TabsArea {
 
 **图11** 底部 TabBar 的背景延伸
 
-![淡绿色背景延伸到底边，页签文字在系统导航区域上方](figures/safe-area-guide-tabs.jpeg)
+[<img src="figures/safe-area-guide-tabs.jpeg" width="270" alt="路线页面的底部 TabBar 使用绿色背景，页签文字留在系统导航区域上方">](figures/safe-area-guide-tabs.jpeg)
 
 #### 使用自定义底部页签
 
-页面使用自定义页签时，可将内容区和页签栏组织在一个 Column 中。
-
-1. 让内容区占用剩余空间，页签栏贴到安全区域底边。
-2. 在页签栏上通过 `background` 将背景延伸到底部。按钮按栏原有的布局定位。
-3. 点击页签，确认页面内容切换，两个页签按钮仍可操作。
+当页签栏由 Row 实现时，让该 Row 的底边与底部系统避让区域接壤。在 Row 上用 `background` 指定底部延伸，按钮继续在栏的安全区域内布局。点击 Explore 或 Saved，可以验证选中状态和页面内容是否正常切换。
 
 ```ts
 // CustomTabs.ets
@@ -430,98 +456,177 @@ struct TabsArea {
 struct CustomTabs {
   @State selected: string = 'Explore';
 
+  @Builder
+  tab(title: string) {
+    Button(title)
+      .width(108)
+      .fontColor(this.selected === title ? Color.White : '#123D38')
+      .backgroundColor(this.selected === title ? '#1E635A' : '#C4E6DD')
+      .onClick(() => { this.selected = title; })
+  }
+
   build() {
     Column() {
-      Column() {
-        Text(this.selected === 'Explore' ? 'Explore trails' : 'Saved trails')
+      Column({ space: 14 }) {
+        Image($r('app.media.trail_map'))
+          .width('100%')
+          .height(265)
+          .objectFit(ImageFit.Cover)
+          .borderRadius(16)
+        Text(this.selected === 'Explore' ? 'Explore routes' : 'Saved routes')
           .fontSize(28)
-          .fontWeight(FontWeight.Medium)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#173D3C')
+        Text(this.selected === 'Explore' ? 'Coastal Reserve' : 'North Lookout · 3.2 km')
+          .fontSize(15)
+          .fontColor('#365B57')
       }
+      .alignItems(HorizontalAlign.Start)
       .width('100%')
       .layoutWeight(1)
-      .justifyContent(FlexAlign.Center)
+      .padding(20)
 
       Row({ space: 16 }) {
-        Button('Explore').onClick(() => { this.selected = 'Explore'; })
-        Button('Saved').id('saved-tab').onClick(() => { this.selected = 'Saved'; })
+        this.tab('Explore')
+        this.tab('Saved')
       }
       .width('100%')
-      .height(64)
+      .height(68)
       .justifyContent(FlexAlign.Center)
-      .background('#D6F0EA', { ignoresLayoutSafeAreaEdges: [LayoutSafeAreaEdge.BOTTOM] })
+      .background('#90C9BB', { ignoresLayoutSafeAreaEdges: [LayoutSafeAreaEdge.BOTTOM] })
     }
     .width('100%')
     .height('100%')
+    .backgroundColor('#F5F0E4')
   }
 }
 ```
 
 **图12** 自定义页签栏的背景延伸
 
-![底部自定义页签的绿色背景延伸到系统导航区域，两个按钮保留在上方](figures/safearea-custom-tabs.jpeg)
+[<img src="figures/safearea-custom-tabs.jpeg" width="270" alt="Saved 页签处于选中状态，绿色栏背景延伸到底部导航区域">](figures/safearea-custom-tabs.jpeg)
 
 ### 滚动类组件场景
 
-阅读列表或聊天记录时，可以让滚动子项经过悬浮页眉或输入区下方。先为固定控件留出空间，再放宽滚动内容的可见范围。
+聊天页面中的消息会经过半透明会话标题栏和输入栏下方。第一条消息和最后一条消息停靠时仍需完整可读，输入控件也需保持可操作。
 
-1. 在外层 Stack 中叠放列表区域和悬浮页眉。给包住 List 的内层 Stack 设置 52 vp 的顶部 `safeAreaPadding`，与页眉高度一致。List 在避开页眉后的区域内布局。
-2. 在 List 上通过 `clipContent` 对照 `CONTENT_ONLY` 和 `SAFE_AREA`。需要背景延伸时，为容器单独设置背景。
-3. 滚动一段距离后点击按钮，在同一位置比较内容裁剪。再分别滚到两端，确认首项、末项能够完整停靠。用于聊天等页面时，可将悬浮控件换成半透明页眉或输入区，并保留其可点击范围。
+把 List 放在内层 Stack 中，通过顶部和底部的 `safeAreaPadding` 为标题栏和输入栏预留空间。两条栏作为外层 Stack 的兄弟组件叠放在列表上方。在 List 内切换 `CONTENT_ONLY` 与 `SAFE_AREA`，调整经过预留区域时消息的可见范围。
 
 ```ts
 // Rolling.ets
+interface TrailMessage {
+  id: number;
+  text: string;
+  mine: boolean;
+}
+
 @Entry
 @Component
 struct Rolling {
   @State extended: boolean = false;
-  private rows: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+  @State draft: string = '';
+  @State messages: TrailMessage[] = [
+    { id: 1, text: 'Can we try the coast trail this Saturday?', mine: false },
+    { id: 2, text: 'Yes. The north route looks good.', mine: true },
+    { id: 3, text: 'Is it easy to get there by bus?', mine: false },
+    { id: 4, text: 'Take the 8:15 to the visitor centre.', mine: true },
+    { id: 5, text: 'I can bring coffee and breakfast.', mine: false },
+    { id: 6, text: 'Great! I will download the route.', mine: true },
+    { id: 7, text: 'What is the distance?', mine: false },
+    { id: 8, text: '3.2 km from the centre to the lookout.', mine: true },
+    { id: 9, text: 'Let us stop by the boardwalk on the way.', mine: false },
+    { id: 10, text: 'The tide is low around 9:30.', mine: true },
+    { id: 11, text: 'The north end should be quiet then.', mine: false },
+    { id: 12, text: 'I am packing a windbreaker too.', mine: true },
+    { id: 13, text: 'Do we need to book anything?', mine: false },
+    { id: 14, text: 'The trail is open. No booking needed.', mine: true },
+    { id: 15, text: 'Perfect. See you at the bus stop.', mine: false },
+    { id: 16, text: 'See you at 8:10!', mine: true }
+  ];
+
+  private send(): void {
+    const text = this.draft.trim();
+    if (text.length > 0) {
+      this.messages = [...this.messages, { id: this.messages.length + 1, text: text, mine: true }];
+      this.draft = '';
+    }
+  }
 
   build() {
-    Stack({ alignContent: Alignment.Top }) {
+    Stack() {
       Stack() {
-        List({ space: 6 }) {
-          ForEach(this.rows, (row: number) => {
+        List({ space: 10 }) {
+          ForEach(this.messages, (message: TrailMessage) => {
             ListItem() {
-              Text('Trail ' + row)
-                .width('100%')
-                .height(56)
-                .padding({ left: 16 })
-                .backgroundColor(row % 2 === 0 ? '#DBF3ED' : '#DDEBFF')
-                .borderRadius(8)
+              Row({ space: 8 }) {
+                if (!message.mine) {
+                  Text('M')
+                    .width(30).height(30).textAlign(TextAlign.Center)
+                    .borderRadius(15).backgroundColor('#367779').fontColor(Color.White)
+                }
+                Text(message.text)
+                  .fontSize(15).fontColor('#173D45')
+                  .constraintSize({ maxWidth: '76%' })
+                  .padding({ left: 12, right: 12, top: 11, bottom: 11 })
+                  .backgroundColor(message.mine ? '#B8E2D7' : '#FFFFFF')
+                  .borderRadius(14)
+              }
+              .width('100%')
+              .padding({ left: 14, right: 14 })
+              .justifyContent(message.mine ? FlexAlign.End : FlexAlign.Start)
             }
-          }, (row: number) => row.toString())
+          }, (message: TrailMessage) => message.id.toString())
         }
-        .width('100%')
-        .height('100%')
+        .width('100%').height('100%')
         .clipContent(this.extended ? ContentClipMode.SAFE_AREA : ContentClipMode.CONTENT_ONLY)
       }
-      .width('100%')
-      .height('100%')
-      .safeAreaPadding({ top: 52, bottom: 24 })
+      .width('100%').height('100%')
+      .safeAreaPadding({ top: 62, bottom: 60 })
 
-      Row({ space: 12 }) {
-        Text('Routes').fontSize(20).fontWeight(FontWeight.Medium)
-        Button(this.extended ? 'SAFE_AREA' : 'CONTENT_ONLY')
-          .id('toggle')
-          .onClick(() => { this.extended = !this.extended; })
+      Column() {
+        Row({ space: 10 }) {
+          Text('M').width(38).height(38).textAlign(TextAlign.Center)
+            .borderRadius(19).backgroundColor('#367779').fontColor(Color.White)
+          Column({ space: 2 }) {
+            Text('Mina').fontSize(19).fontWeight(FontWeight.Medium).fontColor('#173D45')
+            Text('Weekend walk').fontSize(12).fontColor('#3C6264')
+          }.alignItems(HorizontalAlign.Start).layoutWeight(1)
+          Button(this.extended ? 'Clip: extended' : 'Clip: default')
+            .id('toggle')
+            .height(32).fontSize(12)
+            .backgroundColor('#256B64')
+            .onClick(() => { this.extended = !this.extended; })
+        }
+        .width('100%').height(62).padding({ left: 14, right: 14 })
+        .backgroundColor('#CEEAF6F5')
+
+        Blank()
+
+        Row({ space: 8 }) {
+          TextInput({ text: this.draft, placeholder: 'Message Mina' })
+            .layoutWeight(1).height(38)
+            .onChange((value: string) => { this.draft = value; })
+          Button('Send').height(36).backgroundColor('#256B64').onClick(() => this.send())
+        }
+        .width('100%').height(60).padding({ left: 14, right: 14 })
+        .backgroundColor('#CEEAF6F5')
       }
-      .width('100%')
-      .height(52)
-      .justifyContent(FlexAlign.Center)
-      .backgroundColor('#BDEDF8FA')
+      .width('100%').height('100%')
+      .hitTestBehavior(HitTestMode.Transparent)
     }
-    .width('100%')
-    .height('100%')
-    .background('#A5CCEA')
+    .width('100%').height('100%')
+    .background('#D9EAE9')
   }
 }
 ```
 
-**图13** 同一滚动位置的内容裁剪对照
+先滚动一段距离，再在同一滚动位置点击 Clip 切换裁剪模式。对比标题栏下方的消息气泡是否仍可见，然后分别滚到首尾，检查两端消息是否完整停靠。
+
+**图13** 聊天消息在相同滚动位置的裁剪对照
 
 | 按内容区裁剪 | 按安全区域裁剪 |
 | --- | --- |
-| ![列表子项在内容区边缘被裁剪](figures/safe-area-guide-scroll-content-only.jpeg) | ![列表子项经过预留区域时仍可见](figures/safe-area-guide-scroll-safe-area.jpeg) |
+| [<img src="figures/safe-area-guide-scroll-content-only.jpeg" width="270" alt="消息气泡在标题栏下边缘被裁剪">](figures/safe-area-guide-scroll-content-only.jpeg) | [<img src="figures/safe-area-guide-scroll-safe-area.jpeg" width="270" alt="消息气泡经过半透明标题栏下方时仍能看见">](figures/safe-area-guide-scroll-safe-area.jpeg) |
 
 <!--Del-->
 #### 使用动态尺寸的边缘操作区
@@ -583,43 +688,61 @@ struct Inset {
 
 | 操作区收起 | 操作区展开 |
 | --- | --- |
-| ![底部操作区只显示按钮](figures/safearea-inset-closed.jpeg) | ![操作区显示路线说明，滚动内容可经过操作区下方](figures/safe-area-guide-inset.jpeg) |
+| [<img src="figures/safearea-inset-closed.jpeg" width="270" alt="底部操作区只显示按钮">](figures/safearea-inset-closed.jpeg) | [<img src="figures/safe-area-guide-inset.jpeg" width="270" alt="操作区显示路线说明，滚动内容可经过操作区下方">](figures/safe-area-guide-inset.jpeg) |
 <!--DelEnd-->
 
 ### 分栏场景
 
-在图文分栏中，可以让图片栏铺到上下边缘，同时为说明文字和操作按钮保留安全区域。
+横屏路线详情页同时展示地图和路线说明。左栏地图需要连续覆盖窗口的上、下边缘，右栏的说明和保存按钮则需要避让系统栏。将布局延伸设置在左栏的 Image 上，右栏继续参与 Row 的常规布局。地图上的地名标签作为图像的兄弟组件，继续按左栏容器的安全区域定位。
 
-1. 使用 Row 放置图片栏和说明栏。在图片栏的 Stack 中放入本地图片。
-2. 对图片启用纵向布局延伸。说明栏和其子控件继续使用外部 Row 提供的布局约束。
-3. 运行后检查图片是否到达上下窗口边缘，说明和操作控件是否仍完整可见。
+从上面的导航示例复用 `trail_map.svg`，在横屏下运行。用右栏的 Map 按钮切换地图延伸范围，检查背景图是否只在左栏延伸，右栏的文字和保存按钮是否仍位于安全区域内。
 
 ```ts
 // Columns.ets
 @Entry
 @Component
 struct Columns {
+  @State extended: boolean = false;
+  @State saved: boolean = false;
+
   build() {
     Row() {
-      Stack() {
-        Image($r('app.media.coast'))
+      Stack({ alignContent: Alignment.TopStart }) {
+        Image($r('app.media.trail_map'))
           .width(LayoutPolicy.matchParent)
           .height(LayoutPolicy.matchParent)
           .objectFit(ImageFit.Cover)
-          .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM], [LayoutSafeAreaEdge.VERTICAL])
+          .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM],
+            this.extended ? [LayoutSafeAreaEdge.TOP, LayoutSafeAreaEdge.BOTTOM] : [])
+        Text('Coastal Reserve')
+          .fontSize(14).fontWeight(FontWeight.Medium).fontColor('#1C4C46')
+          .padding(10).backgroundColor('#EBF5EF').borderRadius(8)
+          .margin(14)
       }
-      .layoutWeight(1)
-      .height('100%');
+      .layoutWeight(3)
+      .height('100%')
 
       Column({ space: 12 }) {
-        Text('Coastal trail').fontSize(24).fontWeight(FontWeight.Bold)
-        Text('Follow the coast for 3 km.')
-        Button('Save route')
+        Text('ROUTE DETAILS').fontSize(12).fontColor('#436A62')
+        Text('North Lookout').fontSize(27).fontWeight(FontWeight.Bold).fontColor('#173D3C')
+        Text('3.2 km  ·  55 min  ·  Easy').fontSize(15).fontColor('#365B57')
+        Text('From the visitor centre, follow the boardwalk to the coastal lookout.')
+          .fontSize(15).fontColor('#435A54')
+        Button(this.saved ? 'Route saved' : 'Save route')
+          .id('save-route')
+          .backgroundColor('#256B64')
+          .onClick(() => { this.saved = !this.saved; })
+        Button(this.extended ? 'Map: extended' : 'Map: within safe area')
+          .id('map-toggle')
+          .backgroundColor('#D1E9E0').fontColor('#173D3C')
+          .onClick(() => { this.extended = !this.extended; })
       }
-      .layoutWeight(1)
+      .layoutWeight(2)
       .height('100%')
-      .padding(12)
+      .padding(20)
+      .alignItems(HorizontalAlign.Start)
       .justifyContent(FlexAlign.Center)
+      .backgroundColor('#F5F0E4')
     }
     .width('100%')
     .height('100%')
@@ -627,49 +750,72 @@ struct Columns {
 }
 ```
 
-**图14** 图文分栏中的局部延伸
+**图14** 横屏路线页中地图栏的局部延伸
 
-![左栏的图片延伸至上下边缘，右栏的路线说明和操作按钮保持避让](figures/safe-area-guide-columns.jpeg)
+| 地图在安全区域内布局 | 地图延伸到上下窗口边缘 |
+| --- | --- |
+| [<img src="figures/safearea-map-default.jpeg" width="480" alt="左侧地图在上下系统栏之间，右侧显示路线详情">](figures/safearea-map-default.jpeg) | [<img src="figures/safe-area-guide-columns.jpeg" width="480" alt="左侧地图延伸至上下系统栏，右侧路线说明和按钮位置保持避让">](figures/safe-area-guide-columns.jpeg) |
 
 ### 屏幕旋转场景
 
-屏幕方向改变后，系统栏和挖孔可能位于不同边。示例先配置窗口方向和挖孔避让，再检查背景能否随安全区域变化重新延伸。
+窗口方向改变后，ArkUI 会根据当前窗口的避让信息重新处理安全区域。地图背景继续向接壤的避让区域延伸，路线卡片按安全区域重新定位。卡片同时显示当前内容区域的尺寸，用于观察方向变化后的布局结果。
 
-1. 在工程 `module.json5` 的 `module.abilities` 数组中找到对应 UIAbility，将 `orientation` 设为 `auto_rotation`。具体取值参见[启动方向配置](../quick-start/module-configuration-file.md#abilities标签)。
-2. 需要避让摄像头挖孔时，在 `module.metadata` 数组中加入 `{ "name": "avoid_cutout", "value": "true" }`。配置规则参见[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)。
-3. 按下例设置背景和前景。分别在横竖屏下观察背景和文字。适配挖孔屏或折叠屏时，在目标设备的不同姿态下确认遮挡是否改变了有效边界，检查对应边附近的文字与按钮。
+- 在工程 `module.json5` 的 `module.abilities` 中将对应 UIAbility 的 `orientation` 设为 `auto_rotation`。具体取值参见[启动方向配置](../quick-start/module-configuration-file.md#abilities标签)。
+- 需要避让摄像头挖孔时，在 `module.metadata` 中加入 `{ "name": "avoid_cutout", "value": "true" }`。配置规则参见[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)。
+
+示例沿用 `trail_map.svg`。图15来自 RK 开发板在两种窗口方向下的直接取屏。测试时通过窗口 API 显式指定竖屏和横屏，以观察布局响应。旋转传感器和实体挖孔的避让表现应在对应设备上验证。
 
 ```ts
 // Rotation.ets
 @Entry
 @Component
 struct Rotation {
+  @State viewport: string = '';
+  @State saved: boolean = false;
+
+  @Builder
+  map() {
+    Image($r('app.media.trail_map'))
+      .syncLoad(true)
+      .width('100%').height('100%')
+      .objectFit(ImageFit.Cover)
+  }
+
   build() {
-    Stack({ alignContent: Alignment.Center }) {
-      Text('Rotate the device')
-        .fontSize(24)
-        .fontColor(Color.White)
-        .padding(16)
-        .backgroundColor('#223A54')
+    Stack({ alignContent: Alignment.BottomStart }) {
+      Column({ space: 8 }) {
+        Text('North Lookout').fontSize(25).fontWeight(FontWeight.Bold).fontColor('#183B39')
+        Text('Content  ' + this.viewport).fontSize(14).fontColor('#335D58').id('window-size')
+        Button(this.saved ? 'Route saved' : 'Save route')
+          .backgroundColor('#256B64')
+          .onClick(() => { this.saved = !this.saved; })
+      }
+      .alignItems(HorizontalAlign.Start)
+      .padding(16)
+      .margin(16)
+      .borderRadius(14)
+      .backgroundColor('#F7F3E8')
     }
-    .width('100%')
-    .height('100%')
-    .background('#166A80')
+    .width('100%').height('100%')
+    .background(this.map(), { ignoresLayoutSafeAreaEdges: [LayoutSafeAreaEdge.ALL] })
+    .onAreaChange((_, area) => {
+      this.viewport = Math.round(Number(area.width)) + ' × ' + Math.round(Number(area.height)) + ' vp';
+    })
   }
 }
 ```
 
-**图15** 横竖屏下的背景延伸效果
+**图15** RK 开发板竖屏和横屏的窗口布局
 
 | 竖屏 | 横屏 |
 | --- | --- |
-| ![竖屏背景覆盖系统区域，前景文字居中](figures/safe-area-guide-portrait.jpeg) | ![横屏背景覆盖系统区域，前景文字居中](figures/safe-area-guide-landscape.jpeg) |
+| [<img src="figures/safe-area-guide-portrait.jpeg" width="270" alt="竖屏实拍，路线卡片显示当前内容区域尺寸">](figures/safe-area-guide-portrait.jpeg) | [<img src="figures/safe-area-guide-landscape.jpeg" width="480" alt="横屏实拍，背景与路线卡片随窗口重新布局，卡片显示横屏内容区域尺寸">](figures/safe-area-guide-landscape.jpeg) |
 
-**图16** 启用挖孔避让后的横竖屏示意
+**图16** 摄像头挖孔随方向变化的避让原理示意
 
-![设备旋转后挖孔由顶部移至侧边，安全区域边界随之调整](figures/safe-area-guide-rotation.svg)
+[<img src="figures/safe-area-guide-rotation.png" width="760" alt="竖屏时挖孔位于顶部状态栏的避让区域内。切换到图示横屏方向后，右侧形成挖孔避让区域，安全区域右边界向内调整。">](figures/safe-area-guide-rotation.png)
 
-图16为设备形态示意。实际避让范围取决于设备和窗口状态。
+图16以启用挖孔避让的设备为例。实际避让区域取决于设备形态和窗口状态。
 
 ### 切换默认避让延伸行为
 
@@ -724,4 +870,4 @@ struct Strategy {
 
 | 使用组件默认行为 | 应用列表安全区域裁剪策略 |
 | --- | --- |
-| ![列表项在顶部内容边界处裁剪](figures/safe-area-guide-strategy-off.jpeg) | ![列表项经过顶部留白和状态栏下方时仍可见](figures/safe-area-guide-strategy-on.jpeg) |
+| [<img src="figures/safe-area-guide-strategy-off.jpeg" width="270" alt="列表项在顶部内容边界处裁剪">](figures/safe-area-guide-strategy-off.jpeg) | [<img src="figures/safe-area-guide-strategy-on.jpeg" width="270" alt="列表项经过顶部留白和状态栏下方时仍可见">](figures/safe-area-guide-strategy-on.jpeg) |
