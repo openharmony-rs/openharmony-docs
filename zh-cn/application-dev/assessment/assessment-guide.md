@@ -97,7 +97,7 @@
 <!-- @[import_module](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/IndexPage.ets) -->
 
 ``` TypeScript
-import { assessment } from '@kit.AutomaticSceneConfigurationKit';
+import { AssessmentConstants } from '../common/constants/AssessmentConstants';
 ```
 
 ### 开始评估
