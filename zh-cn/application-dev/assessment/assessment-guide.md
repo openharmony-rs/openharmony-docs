@@ -153,34 +153,36 @@ begin(context: common.UIAbilityContext, duration: number, allowedApps: string[])
 <!-- @[assessment_query](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets) -->
 
 ``` TypeScript
-queryActive(): boolean {
-  try {
-    const active: boolean = assessment.isActive();
-    Logger.info(`isActive result: ${active}`);
-    this.isActive = active;
-    return active;
-  } catch (error) {
-    const err: BusinessError = error as BusinessError;
-    Logger.error(`isActive failed, code: ${err.code}, message: ${err.message}`);
-    this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
-    return false;
+// ...
+  queryActive(): boolean {
+    try {
+      const active: boolean = assessment.isActive();
+      Logger.info(`isActive result: ${active}`);
+      this.isActive = active;
+      return active;
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.error(`isActive failed, code: ${err.code}, message: ${err.message}`);
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+      return false;
+    }
   }
-}
- 
-queryConfiguration(): void {
-  try {
-    const config: assessment.AssessmentConfig = assessment.getConfiguration();
-    Logger.info(`getConfiguration duration: ${config.duration}, allowedApps: ${config.allowedApps.join(',')}`);
-    this.queryDuration = config.duration;
-    this.queryApps = config.allowedApps.join(',');
-  } catch (error) {
-    const err: BusinessError = error as BusinessError;
-    Logger.error(`getConfiguration failed, code: ${err.code}, message: ${err.message}`);
-    this.queryDuration = AssessmentConstants.INVALID_DURATION;
-    this.queryApps = '';
-    this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+
+  queryConfiguration(): void {
+    try {
+      const config: assessment.AssessmentConfig = assessment.getConfiguration();
+      Logger.info(`getConfiguration duration: ${config.duration}, allowedApps: ${config.allowedApps.join(',')}`);
+      this.queryDuration = config.duration;
+      this.queryApps = config.allowedApps.join(',');
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.error(`getConfiguration failed, code: ${err.code}, message: ${err.message}`);
+      this.queryDuration = AssessmentConstants.INVALID_DURATION;
+      this.queryApps = '';
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+    }
   }
-}
+  // ...
 ```
 
 ### 结束评估
