@@ -175,13 +175,17 @@ struct Index {
 - **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载主要收益是避开首个渲染帧。
 - **负数**：永不超时，持续等待空闲完成——适合配合占位组件做长时间加载呈现（如骨架屏）的耗时较长的内容。等待持续至加载完成或组件销毁（如用户离开页面）为止：销毁时若仍未完成，框架取消后续构建并清理状态，不再继续加载、无残留显示。
 
-取值为0或负数的配置代码片段如下：
-
 ```ts
-// 不等待：组件在后续帧中被强制加载
+// 不配置timeout，默认1000 ms，适合大多数场景
+UIUtils.getCustomComponentContext(this).enableAsyncLoad();
+
+// 较小的正值：内容较轻、希望尽快稳定呈现的组件可适当调小
+UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: 500 });
+
+// 0：不等待空闲，组件在后续帧中被强制加载
 UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: 0 });
 
-// 永不超时：持续等待空闲完成，配合占位组件呈现
+// 负数：永不超时，持续等待空闲完成，配合占位组件呈现
 UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: -1 });
 ```
 
