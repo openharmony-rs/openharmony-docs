@@ -1,3 +1,19 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍Media Library Kit（媒体文件管理服务）的能力范围、亮点特征与框架原理，帮助开发者了解如何通过该Kit管理相册和媒体文件，快速构建图片与视频的展示及播放功能。"
+keywords:
+  - Media Library Kit
+  - 媒体文件管理服务
+  - 相册管理
+  - 媒体资源管理
+  - 图片视频管理
+  - photoAccessHelper
+  - 框架原理
+  - 能力范围
+doctype: guide
+status: active
+---
+
 # Media Library Kit 简介
 
 <!--Kit: Media Library Kit-->
