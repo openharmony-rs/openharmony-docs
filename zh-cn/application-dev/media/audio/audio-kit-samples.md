@@ -1,6 +1,6 @@
 ---
 kits: ["Audio Kit / 音频服务"]
-description: "按场景列出Audio Kit示例工程的名称、开发语言和实现能力，涵盖音频播放、音频录制、设备路由和音量管理等场景，支持跳转至对应的ArkTS或C/C++示例工程。"
+description: "按场景分类列出Audio Kit各示例工程的名称、开发语言与实现能力，涵盖ArkTS和C/C++两种语言，供开发者按需检索并跳转到对应示例代码工程。"
 keywords: [Audio Kit, 示例工程, 音频示例, 音频录制示例, 系统音频录制, 低时延录音, 设备路由示例, 音量管理示例, 示例代码, AudioSample, MIDI, 空间音频]
 doctype: guide
 status: active
