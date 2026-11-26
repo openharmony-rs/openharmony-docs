@@ -1213,22 +1213,6 @@ Allows an application to query the system for matching call records within a spe
 
 **Since**: 24
 
-## ohos.permission.GET_NETWORK_STATS
-
-Allows an application to query the traffic data of other applications.
-
-<!--RP81--><!--RP81End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Supported devices**: general devices
-
-**Since**: 10
-
-**Changelog**: **Enable via ACL** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available to system applications. Since API version 26.0.0, this permission is available to normal applications.
-
 ## ohos.permission.ACCESS_DLP_SERVICE
 
 Allows an application or a service to use the DLP to register or unregister the plugin for connecting the server.
