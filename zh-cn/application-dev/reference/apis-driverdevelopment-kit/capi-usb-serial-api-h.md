@@ -90,7 +90,7 @@ int32_t OH_UsbSerial_Open(uint64_t deviceId, uint8_t interfaceIndex, UsbSerial_D
 
 **描述**
 
-通过deviceId和interfaceIndex打开USB串口设备。该接口会建立与指定USB串口设备的连接，并返回设备句柄用于后续操作。设备使用完毕后或接口调用失败且dev输出参数已被赋值（不为空）时，请调用[OH_UsbSerial_Close](#oh_usbserial_close)关闭设备，否则可能导致设备资源无法正确释放。
+通过deviceId和interfaceIndex打开USB串口设备。该接口会建立与指定USB串口设备的连接，并返回设备句柄用于后续操作。使用完毕后或接口调用失败且dev输出参数已被赋值（不为空）时，请调用[OH_UsbSerial_Close](#oh_usbserial_close)关闭设备，否则可能导致设备资源无法正确释放。
 
 **需要权限：** ohos.permission.ACCESS_DDK_USB_SERIAL
 
