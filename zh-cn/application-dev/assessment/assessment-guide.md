@@ -335,33 +335,39 @@ export class ExamHardeningUtil {
 <!-- @[assessment_page_lifecycle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/ExamPage.ets) -->
 
 ``` TypeScript
-aboutToAppear(): void {
-  this.applyHardening();
-}
-
-aboutToDisappear(): void {
-  this.releaseHardening();
-}
-
-private applyHardening(): void {
-  const context: common.UIAbilityContext | undefined = this.getAbilityContext();
-  if (context === undefined) {
-    return;
+// ...
+  aboutToAppear(): void {
+    this.applyHardening();
+    // ...
   }
-  ExamHardeningUtil.applyHardening(context, this.setting).catch((error: BusinessError) => {
-    Logger.error(`applyHardening failed, code: ${error.code}, message: ${error.message}`);
-  })
-}
- 
-private releaseHardening(): void {
-  const context: common.UIAbilityContext | undefined = this.getAbilityContext();
-  if (context === undefined) {
-    return;
+
+  aboutToDisappear(): void {
+    // ...
+    this.releaseHardening();
   }
-  ExamHardeningUtil.releaseHardening(context, this.setting).catch((error: BusinessError) => {
-    Logger.error(`releaseHardening failed, code: ${error.code}, message: ${error.message}`);
-  });
-}
+  // ...
+  private applyHardening(): void {
+    const context: common.UIAbilityContext | undefined = this.getAbilityContext();
+    if (context === undefined) {
+      return;
+    }
+    ExamHardeningUtil.applyHardening(context, this.setting).catch((error: BusinessError) => {
+      Logger.error(`applyHardening failed, code: ${error.code}, message: ${error.message}`);
+    })
+    // ...
+  }
+
+  private releaseHardening(): void {
+    const context: common.UIAbilityContext | undefined = this.getAbilityContext();
+    if (context === undefined) {
+      return;
+    }
+    // ...
+    ExamHardeningUtil.releaseHardening(context, this.setting).catch((error: BusinessError) => {
+      Logger.error(`releaseHardening failed, code: ${error.code}, message: ${error.message}`);
+    });
+  }
+  // ...
 ```
 
 ## 调测验证
