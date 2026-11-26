@@ -2793,7 +2793,7 @@ avSession.offSystemCommonEvent();
 | networkId<sup>13+</sup> | string | 否  |是 | 播放设备的网络ID。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast|
 |isLegacy<sup>13+</sup> | boolean | 否 | 是 | 表示当前设备是否为旧版设备。 true表示是，false表示不是。 <br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
 |mediumTypes<sup>13+</sup>| number | 否  | 是  |用于发现设备的介质类型。<br>1：蓝牙低功耗（BLE），用于蓝牙设备的发现和连接。 <br> 2：受限应用协议（COAP），用于局域网内的设备发现。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast        |
-| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本**： 24  |
+| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本**： 24  |
 | brMacAddress | string | 否 | 是  | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 26.1.0    |
 
 ## AVSessionDescriptor
@@ -2832,7 +2832,7 @@ avSession.offSystemCommonEvent();
 | CATEGORY_ACTIVE     |  1   | 允许在系统控制入口显示的会话类别。 |
 | CATEGORY_NOT_ACTIVE |  2   | 禁止在系统控制入口显示的会话类别。 |
 | CATEGORY_ALL        |  3   | 所有会话类别。 |
-| CATEGORY_HIPLAY<sup>24+</sup> |  4   | 会话类别是HiPlay。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| CATEGORY_HIPLAY<sup>24+</sup> |  4   | 会话类别是HiPlay。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager |
 
 ## HiPlayDeviceInfo<sup>24+</sup>
 
@@ -2848,9 +2848,9 @@ HiPlay设备类型定义。
 
 | 名称      | 类型   | 只读 | 可选 | 说明         |
 | :-------- | :----- | :--- |:--- | :----------- |
-| supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。  |
-| castMode  | number | 否 | 是   | HiPlay 投播模式，设备级和应用级。  |
-| castUid  | number | 否 | 是   | HiPlay 当前投播uid。  |
+| supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播。  |
+| castMode  | number | 否 | 是   | HiPlay 投播模式，设备级和应用级。<br>1代表设备级投播，2代表应用级投播。  |
+| castUid  | number | 否 | 是   | HiPlay 当前投播uid。<br>取值限定为整数。  |
 
 ## ConnectionState
 
