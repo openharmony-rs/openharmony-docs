@@ -251,7 +251,7 @@ import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.Ab
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 
-const DOMAIN = 0x0000;
+const DOMAIN = 0xF811;
 
 export default class EntryAbility extends UIAbility {
 
@@ -268,7 +268,7 @@ export default class EntryAbility extends UIAbility {
         }
       });
     } catch (err) {
-      hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
     }
   }
 
@@ -277,7 +277,7 @@ export default class EntryAbility extends UIAbility {
       // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
       AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
     } catch (err) {
-      hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
     }
   }
 }
@@ -291,7 +291,9 @@ export default class EntryAbility extends UIAbility {
 import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0x0000;
+const DOMAIN = 0xF811;
+// 额外内边距：在避让区padding基础上增加的安全间距
+const EXTRA_PADDING: number = 10;
 const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
 const EMPTY_AVOID_AREA: window.AvoidArea = {
   topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
@@ -314,17 +316,17 @@ struct Index {
   build() {
     Column() {
       Row() {
-        Text('Top Container')
+        Text($r('app.string.top_container'))
           .fontSize(40)
           .textAlign(TextAlign.Center)
           .width('100%')
       }
-      .backgroundColor('#2786d9')
+      .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.getUIContext().px2vp(this.cutoutPadding().top) + 10,
-        bottom: 10,
-        left: this.getUIContext().px2vp(this.cutoutPadding().left),
-        right: this.getUIContext().px2vp(this.cutoutPadding().right)
+        top: this.getUIContext().px2vp(this.padding.top) + EXTRA_PADDING,
+        bottom: EXTRA_PADDING,
+        left: this.getUIContext().px2vp(this.padding.left),
+        right: this.getUIContext().px2vp(this.padding.right)
       })
 
       Scroll() {
@@ -342,25 +344,25 @@ struct Index {
 
           Text(`preferredOrientation: ${this.orientationText}`)
           Text(this.statusText)
-            .fontColor('#666666')
+            .fontColor($r('app.color.secondary_text_color'))
 
           Row({ space: 8 }) {
-            Button('Auto Rotation')
+            Button($r('app.string.auto_rotation'))
               .layoutWeight(1)
               .onClick(() => {
                 void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
               })
 
-            Button('Portrait')
+            Button($r('app.string.portrait'))
               .layoutWeight(1)
-              .backgroundColor('#0A7A5A')
+              .backgroundColor($r('app.color.portrait_button_background'))
               .onClick(() => {
                 void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
               })
 
-            Button('Landscape')
+            Button($r('app.string.landscape'))
               .layoutWeight(1)
-              .backgroundColor('#AD5C00')
+              .backgroundColor($r('app.color.landscape_button_background'))
               .onClick(() => {
                 void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
               })
@@ -374,33 +376,33 @@ struct Index {
       .borderRadius(15)
       .width('80%')
       .margin({
-        left: this.getUIContext().px2vp(this.cutoutPadding().left),
-        right: this.getUIContext().px2vp(this.cutoutPadding().right)
+        left: this.getUIContext().px2vp(this.padding.left),
+        right: this.getUIContext().px2vp(this.padding.right)
       })
       .layoutWeight(1)
 
       Row() {
-        Text('Bottom Container')
+        Text($r('app.string.bottom_container'))
           .fontSize(40)
           .textAlign(TextAlign.Center)
           .width('100%')
       }
-      .backgroundColor('#96dffa')
+      .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: 10,
-        bottom: this.getUIContext().px2vp(this.cutoutPadding().bottom) + 10,
-        left: this.getUIContext().px2vp(this.cutoutPadding().left),
-        right: this.getUIContext().px2vp(this.cutoutPadding().right)
+        top: EXTRA_PADDING,
+        bottom: this.getUIContext().px2vp(this.padding.bottom) + EXTRA_PADDING,
+        left: this.getUIContext().px2vp(this.padding.left),
+        right: this.getUIContext().px2vp(this.padding.right)
       })
     }
     .width('100%')
     .height('100%')
     .padding({
-      left: this.getUIContext().px2vp(this.cutoutPadding().left),
-      right: this.getUIContext().px2vp(this.cutoutPadding().right)
+      left: this.getUIContext().px2vp(this.padding.left),
+      right: this.getUIContext().px2vp(this.padding.right)
     })
     .alignItems(HorizontalAlign.Center)
-    .backgroundColor('#d5d5d5')
+    .backgroundColor($r('app.color.page_background'))
     .justifyContent(FlexAlign.SpaceBetween)
   }
 }
@@ -419,7 +421,7 @@ import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.Ab
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 
-const DOMAIN = 0x0000;
+const DOMAIN = 0xF811;
 
 export default class EntryAbility extends UIAbility {
 
@@ -429,16 +431,19 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('mainWindow', this.mainWindow);
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.initAvoidAreaInsets(this.mainWindow);
-      const insetsCallback = () => {
-        const insets = this.mainWindow!.getAvoidAreaInsets();
+      const insetsCallback = (): void => {
+        const insets: window.AvoidAreaInsets | undefined = this.mainWindow?.getAvoidAreaInsets();
+        if (!insets) {
+          return;
+        }
         AppStorage.setOrCreate('topAvoidHeight', insets.top);
         AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
         AppStorage.setOrCreate('leftAvoidWidth', insets.left);
         AppStorage.setOrCreate('rightAvoidWidth', insets.right);
-      }
+      };
       this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
     } catch (err) {
-      hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]', 'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
     }
   }
 
@@ -450,7 +455,7 @@ export default class EntryAbility extends UIAbility {
       AppStorage.setOrCreate('leftAvoidWidth', insets.left);
       AppStorage.setOrCreate('rightAvoidWidth', insets.right);
     } catch (err) {
-      hilog.error(DOMAIN, 'testTag', 'Failed to init avoid area insets. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]', 'Failed to init avoid area insets. Cause: %{public}s', JSON.stringify(err));
     }
   }
 }
@@ -464,7 +469,9 @@ export default class EntryAbility extends UIAbility {
 import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0x0000;
+const DOMAIN = 0xF811;
+// 额外内边距：在避让区边衬基础上增加的安全间距
+const EXTRA_PADDING: number = 10;
 
 @Entry
 @Component
@@ -483,15 +490,15 @@ struct Index {
     Column() {
       // 避让顶部
       Row() {
-        Text('Top Container')
+        Text($r('app.string.top_container'))
           .fontSize(40)
           .textAlign(TextAlign.Center)
           .width('100%')
       }
-      .backgroundColor('#2786d9')
+      .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
-        bottom: 10,
+        top: this.getUIContext().px2vp(this.topAvoidHeight) + EXTRA_PADDING,
+        bottom: EXTRA_PADDING,
         left: this.getUIContext().px2vp(this.leftAvoidWidth),
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
       })
@@ -511,33 +518,33 @@ struct Index {
           Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
           Text(`preferredOrientation: ${this.orientationText}`)
           Text(this.statusText)
-            .fontColor('#666666')
+            .fontColor($r('app.color.secondary_text_color'))
 
           Row({ space: 8 }) {
-            Button('Auto Rotation')
+            Button($r('app.string.auto_rotation'))
               .layoutWeight(1)
               .onClick(() => {
                 void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
               })
 
-            Button('Portrait')
+            Button($r('app.string.portrait'))
               .layoutWeight(1)
-              .backgroundColor('#0A7A5A')
+              .backgroundColor($r('app.color.portrait_button_background'))
               .onClick(() => {
                 void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
               })
 
-            Button('Landscape')
+            Button($r('app.string.landscape'))
               .layoutWeight(1)
-              .backgroundColor('#AD5C00')
+              .backgroundColor($r('app.color.landscape_button_background'))
               .onClick(() => {
                 void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
               })
           }
           .width('100%')
 
-          Text('Insets test: rotate the app and observe whether avoid area insets change.')
-            .fontColor('#666666')
+          Text($r('app.string.insets_test_hint'))
+            .fontColor($r('app.color.secondary_text_color'))
         }
         .width('100%')
       }
@@ -552,15 +559,15 @@ struct Index {
       .layoutWeight(1)
       // 避让底部
       Row() {
-        Text('Bottom Container')
+        Text($r('app.string.bottom_container'))
           .fontSize(40)
           .textAlign(TextAlign.Center)
           .width('100%')
       }
-      .backgroundColor('#96dffa')
+      .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: 10,
-        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
+        top: EXTRA_PADDING,
+        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + EXTRA_PADDING,
         left: this.getUIContext().px2vp(this.leftAvoidWidth),
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
       })
@@ -572,7 +579,7 @@ struct Index {
       right: this.getUIContext().px2vp(this.rightAvoidWidth)
     })
     .alignItems(HorizontalAlign.Center)
-    .backgroundColor('#d5d5d5')
+    .backgroundColor($r('app.color.page_background'))
     .justifyContent(FlexAlign.SpaceBetween)
   }
 }
