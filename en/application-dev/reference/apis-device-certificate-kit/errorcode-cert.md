@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=21b796b6b803277b82d9170dc5343255936619d8 translatedAt=2026-11-25T12:51:18.273Z pushedAt=2026-11-26T12:24:23.274Z nl=1 -->
 
 > **NOTE**
 >
@@ -28,7 +29,7 @@ The memory allocation failed.
 **Solution**
 
 1. Check whether the system is running properly.
-2. Check whether the service data is too long. 
+2. Check whether the service data is too long.
 
 ## 19020002 Runtime Error
 
@@ -201,7 +202,7 @@ The key cannot be used for digital signature.
 
 Check whether the certificate is correct.
 
-## 19030008 Incorrect Private Key Password
+## 19030008 Private Key Password May Be Incorrect
 
 **Error Message**
 
@@ -209,11 +210,11 @@ Maybe wrong password.
 
 **Description**
 
-The password for the private key is incorrect.
+The private key password may be incorrect.
 
 **Possible Causes**
 
-The password for the private key is incorrect.
+The private key password may be incorrect.
 
 **Solution**
 
@@ -465,13 +466,13 @@ The OCSP response data is in an incorrect format, cannot be parsed, or has expir
 
 **Solution**
 
-1. Check whether the OCSP response data is correct.
+Check whether the OCSP response data is correct.
 
 ## 19030022 OCSP Signature Verification Failure
 
 **Error Message**
 
-Failed to verify the OCSP signature. 
+Failed to verify the OCSP signature.
 
 **Description**
 

@@ -5,6 +5,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
+<!-- md-trans-meta sourceCommit=e8dc8c2cbbbe5f1b4dd8c002ca49bbe732647ae5 translatedAt=2026-11-25T13:43:15.747Z pushedAt=2026-11-26T12:24:23.417Z nl=1 -->
 
 ## Overview
 
@@ -98,17 +99,16 @@ enum OH_CaptureMode
 
 Enumerates the screen capture modes.
 
-Select a proper mode based on the recording requirements. Capturing the home screen is suitable for full-screen recording scenarios. Capturing a specified screen is suitable for scenarios where a specific screen is selected in a multi-screen environment. Capturing a specified window is suitable for scenarios where only a single app window is recorded.
-
 **System capability**: SystemCapability.Multimedia.Media.AVScreenCapture
 
 **Since**: 10
 
 | Enum Item| Description|
 | -- | -- |
-| OH_CAPTURE_HOME_SCREEN = 0 | Captures the home screen.|
-| OH_CAPTURE_SPECIFIED_SCREEN = 1 | Captures a specified screen. To use this mode, you need to specify **displayId** in **OH_AVScreenCaptureConfig**.|
-| OH_CAPTURE_SPECIFIED_WINDOW = 2 | Captures a specified window. To use this mode, you need to specify **windowId** in **OH_AVScreenCaptureConfig**.|
+| OH_CAPTURE_HOME_SCREEN = 0 | Records the home screen. This option is applicable to full-screen recording scenarios. |
+| OH_CAPTURE_SPECIFIED_SCREEN = 1 | Records the specified screen. Applicable to the scenario of selecting a specific screen in a multi-screen environment. To use this mode, specify the screen ID (displayId) in [OH_VideoCaptureInfo](capi-avscreencapture-oh-videocaptureinfo.md). |
+| OH_CAPTURE_SPECIFIED_WINDOW = 2 | Records the specified window. Applicable to the scenario of recording only a single application window. To use this mode, specify the window ID (missionIDs) in [OH_VideoCaptureInfo](capi-avscreencapture-oh-videocaptureinfo.md). |
+| OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN = 3 | Records the virtual extended screen. Creates a virtual extended screen and records its content.<br>**Since:** 26.0.1 |
 | OH_CAPTURE_INVAILD = -1 | Invalid mode.|
 
 ### OH_AudioCaptureSourceType
@@ -628,5 +628,5 @@ Called when a privacy protection event occurs during the running of the [OH_AVSc
 | Parameter| Description|
 | -- | -- |
 | [OH_AVScreenCapture](capi-avscreencapture-oh-avscreencapture.md)* capture | Pointer to the OH_AVScreenCapture instance.|
-| [OH_PrivacyProtectInfo](capi-avscreencapture-oh-privacyprotectinfo.md)* privacyProtect | Pointer to the privacy protection information. Pointer to the structure that contains the detailed information about the privacy protection event. This parameter is used to process the privacy protection callback event during screen recording.|
+| [OH_PrivacyProtectInfo](capi-avscreencapture-oh-privacyprotectinfo.md)* privacyProtect | Pointer to the privacy protection information, which points to the struct that contains the detailed information about the privacy protection event, which is used to process the privacy protection callback event during screen capture. |
 | void *userData | Pointer to the user-defined data carried in the function.|

@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=23a12558b10702b09c66bf2ed8d3141d9d476772 translatedAt=2026-11-13T03:37:45.648Z pushedAt=2026-11-13T10:43:50.436Z nl=1 -->
+<!-- md-trans-meta sourceCommit=68e0260fb02eb945dc97b41f92d2a072c251f94a translatedAt=2026-11-25T13:16:35.184Z pushedAt=2026-11-26T12:24:23.332Z nl=1 -->
 
 ## Overview
 
@@ -332,7 +332,7 @@ Obtains the MIME type of an image.
 | Name| Description|
 | -- | -- |
 | [OH_ImageSource_Info](capi-image-nativemodule-imagesource-info.md) *info | Pointer to an OH_ImageSource_Info object.|
-| [Image_MimeType](capi-image-nativemodule-image-string.md) *mimeType | Pointer to the MIME type.|
+| [Image_MimeType](capi-image-nativemodule-image-string.md) *mimetype | Pointer to the MIME type. |
 
 **Returns**
 
@@ -904,7 +904,7 @@ Creates the pointer to an OH_ImageSourceNative object based on a URI.
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>         **IMAGE_BAD_SOURCE**: The decoding data source is abnormal.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful. <br>**IMAGE_BAD_PARAMETER**: uri is a null pointer. |
 
 ### OH_ImageSourceNative_CreateFromFd()
 
@@ -929,7 +929,7 @@ Creates the pointer to an OH_ImageSourceNative object based on a file descriptor
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_BAD_PARAMETER**: A parameter is incorrect.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: The fd is invalid. |
 
 ### OH_ImageSourceNative_CreateFromData()
 
@@ -959,7 +959,7 @@ Resource management: The successfully created OH_ImageSourceNative object is hel
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>         **IMAGE_BAD_SOURCE**: The decoding data source is abnormal.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful. <br>**IMAGE_BAD_PARAMETER**: **data** is a null pointer, or **dataSize** is **0**. |
 
 ### OH_ImageSourceNative_CreateFromDataWithUserBuffer()
 
@@ -1106,7 +1106,7 @@ Resource management: The successfully created OH_PixelmapNative object is held b
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_BAD_PARAMETER**: A parameter is incorrect.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS: executed successfully.<br>IMAGE_BAD_PARAMETER: source is empty.<br>IMAGE_SOURCE_UNSUPPORTED_OPTIONS: unsupported option. For example, the image cannot be converted to the required pixel format. |
 
 ### OH_ImageSourceNative_CreatePixelmapUsingAllocator()
 
@@ -1174,7 +1174,7 @@ Resource management: The **resVecPixMap** array is provided by the caller. Once 
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>         **IMAGE_UNSUPPORTED_OPERATION**: The operation is not supported.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS: executed successfully. <br>IMAGE_BAD_PARAMETER: source, options, or resVecPixMap is null. |
 
 ### OH_ImageSourceNative_CreatePicture()
 
@@ -1310,7 +1310,7 @@ Obtains the value of an image property.<br> **value.data** obtained through this
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_BAD_PARAMETER**: A parameter is incorrect.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: **source**, **key**, or **value** is **null**.<br>**IMAGE_ALLOC_FAILED**: Memory allocation fails.<br>**IMAGE_COPY_FAILED**: Memory copy fails. |
 
 ### OH_ImageSourceNative_GetImagePropertyShort()
 
@@ -1451,7 +1451,7 @@ Resource management: This API does not allocate the buffer for property values. 
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, or **value** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the array or string type.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, **value**, or **size** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the array or string type. |
 
 ### OH_ImageSourceNative_GetImagePropertyString()
 
@@ -1521,13 +1521,13 @@ Obtains an image property value of the integer array type.
 | [OH_ImageSourceNative](capi-image-nativemodule-oh-imagesourcenative.md) *source | Pointer to ImageSource whose property is to be queried.|
 | [Image_String](capi-image-nativemodule-image-string.md) *key | Pointer to the property to be queried.|
 | int32_t *value | Pointer to the obtained property value. This is the output parameter. The caller is responsible for memory management and deallocation.|
-| size_t size | String length.|
+| size_t size | Size of the array. |
 
 **Returns**
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, or **value** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the integer array type.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, **value**, or **size** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the integer array type. |
 
 ### OH_ImageSourceNative_GetImagePropertyDoubleArray()
 
@@ -1565,7 +1565,7 @@ Obtains an image property value of the floating-point array type.
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, or **value** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the floating-point array type.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, **value**, or **size** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the floating-point array type. |
 
 ### OH_ImageSourceNative_GetImagePropertyBlob()
 
@@ -1603,7 +1603,7 @@ Obtains an image property value of the binary object type.
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, or **value** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the binary object type.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, **value**, or **size** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the binary object type. |
 
 ### OH_ImageSourceNative_ModifyImagePropertyShort()
 
@@ -1923,7 +1923,7 @@ Image_ErrorCode OH_ImageSourceNative_Release(OH_ImageSourceNative *source)
 
 Releases the pointer to an OH_ImageSourceNative object.
 
-Resource management: Objects successfully created by **OH_ImageSourceNative_CreateFromUri**, **OH_ImageSourceNative_CreateFromFd**, **OH_ImageSourceNative_CreateFromData**, **OH_ImageSourceNative_CreateFromDataWithUserBuffer**, or **OH_ImageSourceNative_CreateFromRawFile** must be released using this API when they are no longer needed. After release, they must not be passed to any API for reading image information, decoding, or reading or modifying properties. Releasing an ImageSource does not automatically release any OH_PixelmapNative, OH_PictureNative, or OH_ImageRawData objects. These objects must be released by calling their respective release APIs.
+Resource management: Objects successfully created by **OH_ImageSourceNative_CreateFromUri**, **OH_ImageSourceNative_CreateFromFd**, **OH_ImageSourceNative_CreateFromData**, **OH_ImageSourceNative_CreateFromDataWithUserBuffer**, or **OH_ImageSourceNative_CreateFromRawFile** must be released using this API when they are no longer needed. After release, they must not be passed to any API for reading image information, decoding, or reading or modifying properties. Releasing an ImageSource does not automatically release any **OH_PixelmapNative**, **OH_PictureNative**, or **OH_ImageRawData** objects. These objects must be released by calling their respective release APIs.
 
 **Since**: 12
 

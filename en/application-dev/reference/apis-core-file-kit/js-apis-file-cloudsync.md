@@ -5,7 +5,7 @@
 <!--Designer: @reminder2352-->
 <!--Tester: @zsyztt-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=cc1b47676eee26de6dfb56618584b714fd3922f9 translatedAt=2026-11-04T04:08:53.058Z pushedAt=2026-11-04T10:12:33.455Z nl=1 -->
+<!-- md-trans-meta sourceCommit=25582c22dcaab002052d45dac1b5c277e0e8c9c4 translatedAt=2026-11-25T12:41:14.799Z pushedAt=2026-11-26T12:24:23.230Z nl=1 -->
 
 The **cloudSync** module provides the device-cloud sync capabilities for applications. You can use the APIs to start or stop device-cloud sync and start or stop the download of images.
 
@@ -1051,7 +1051,6 @@ For details about the error codes, see [File Management Error Codes](errorcode-f
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
-import { fileUri } from '@kit.CoreFileKit';
 
 let fileCache = new cloudSync.CloudFileCache();
 

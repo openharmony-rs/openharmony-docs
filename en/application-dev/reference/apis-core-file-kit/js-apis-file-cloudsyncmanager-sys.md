@@ -5,7 +5,7 @@
 <!--Designer: @reminder2352-->
 <!--Tester: @zsyztt-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=cc1b47676eee26de6dfb56618584b714fd3922f9 translatedAt=2026-11-04T04:12:07.570Z pushedAt=2026-11-04T10:12:33.464Z nl=1 -->
+<!-- md-trans-meta sourceCommit=537457c317362655cd4915767b03828ac418846c translatedAt=2026-11-25T12:41:51.691Z pushedAt=2026-11-26T12:24:23.232Z nl=1 -->
 
 The **cloudSyncManager** module provides APIs for managing device-cloud sync for applications. You can use the APIs to enable or disable device-cloud sync, change the device-cloud sync switch for an application, notify cloud data changes, clear or retain cloud files when a cloud account exits, and perform full download.
 
@@ -751,7 +751,7 @@ For details about the error codes, see [File Management Error Codes](errorcode-f
 | 202      | Permission verification failed, application which is not a system application uses system API.                                                                                    |
 | 13600001 | IPC error. Possible causes: 1.IPC failed or timed out. 2.Failed to load the service.                                                                                              |
 | 13900010 | Try again.                                                                                                                                                                        |
-| 13900020 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.                                                                     |
+| 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.                                                                     |
 | 22400005 | Inner error. Possible causes: 1.Failed to access the database or execute the SQL statement. 2.System error, such as a null pointer, insufficient memory or a JS engine exception. |
 | 22400006 | The same task is already in progress.                                                                                                                                             |
 
@@ -993,7 +993,7 @@ Enumerates the reasons for migration stop.
   | 202 | The caller is not a system application. |
   | 13600001 | IPC error. Possible causes: 1. IPC failed or timed out. 2. Failed to load the service. |
   | 13900010 | Try again. |
-  | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameters are left unspecified. 2. The length of the input parameter exceeds the upper limit. 3. The input parameter contains an invalid bundleName. |
+  | 13900020 | Invalid argument. Possible causes: 1. Mandatory parameter are left unspecified. 2. The length of the input parameter exceeds the upper limit. 3. The input parameter contains an invalid bundleName. |
   | 22400005 | Inner error. Possible causes: 1. Failed to access the database or execute the SQL statement. 2. System error, such as a null pointer, insufficient memory or a JS engine exception. |
 
   **Example**
@@ -1049,7 +1049,7 @@ For details about the error codes, see [File Management Error Codes](errorcode-f
 | 201 | Permission verification failed. |
 | 202 | The caller is not a system application. |
 | 13900010 | Try again. |
-| 13900020 | Invalid argument. Possible causes: 1. Mandatory parameter are left unspecified. 2. The length of the input parameter exceeds the upper limit. 3. The input parameter contains an invalid bundleName. |
+| 13900020 | Invalid argument. Possible causes: 1. Mandatory parameter are left unspecified. 2. The length of the input parameter exceeds the upper limit. Maximum array length is 20. 3. The input parameter contains an invalid bundleName. |
 
 
 **Example**

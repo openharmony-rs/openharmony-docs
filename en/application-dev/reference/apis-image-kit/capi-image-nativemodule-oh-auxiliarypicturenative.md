@@ -1,14 +1,14 @@
 # OH_AuxiliaryPictureNative
-
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=79213852c1a278fd2c8d18b1a077b8eb603c4cd5 translatedAt=2026-08-03T03:58:59.074Z pushedAt=2026-08-04T04:04:44.729Z -->
+<!-- md-trans-meta sourceCommit=0a631a96c442ad2d1fc2ce3d55b862414dbd9a3d translatedAt=2026-11-25T13:05:54.392Z pushedAt=2026-11-26T12:24:23.313Z nl=1 -->
 
 ```c
+struct OH_AuxiliaryPictureNative
 typedef struct OH_AuxiliaryPictureNative OH_AuxiliaryPictureNative
 ```
 

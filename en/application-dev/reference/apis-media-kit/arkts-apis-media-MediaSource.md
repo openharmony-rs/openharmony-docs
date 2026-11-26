@@ -1,10 +1,11 @@
 # Interface (MediaSource)
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @wang-haizhou6-->
-<!--Designer: @HmQQQ-->
+<!--Owner: @chennotfound-->
+<!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=461bb42ce1e0e7435db5b6a625094ebb017fb551 translatedAt=2026-11-25T13:33:08.032Z pushedAt=2026-11-26T12:24:23.375Z nl=1 -->
 
 The MediaSource class defines the media data information, which is from [createMediaSourceWithUrl](arkts-apis-media-f.md#mediacreatemediasourcewithurl12).
 
@@ -124,3 +125,57 @@ Obtains the ID of a media source.
 | Type                           | Description                                                        |
 | ------------------------------- | ------------------------------------------------------------ |
 | string | ID of the media source. If the operation fails, an empty string is returned.|
+
+## setTrackSelectionFilter
+
+setTrackSelectionFilter(filter: TrackSelectionFilter): void
+
+Sets the track selection filter criteria for the MediaSource. After the user defines the track selection filter criteria for the MediaSource, the corresponding operations are performed based on the filter criteria first during playback or offline download of MediaSource data.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability:** SystemCapability.Multimedia.Media.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | ---- | -------------------- |
+| filter | [TrackSelectionFilter](arkts-apis-media-i.md#trackselectionfilter) | Yes | Track selection filter criteria for the streaming media to be pre-downloaded. |
+
+## setRetrieveKey
+
+setRetrieveKey(key: string): void
+
+Sets the matching string used by MediaSource during retrieval. After the resource corresponding to MediaSource is cached locally, when the resource is played again, the media resource URL provided by the Content Delivery Network may change, causing a match failure. This problem can be resolved by setting the matching string.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability:** SystemCapability.Multimedia.Media.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | ---- | -------------------- |
+| key | string | Yes | Key value set for MediaSource and used for matching in the local cache. |
+
+## getTrackSelectionFilter
+
+getTrackSelectionFilter(): TrackSelectionFilter | undefined
+
+Gets the configured track selection filter criteria.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Media.Core
+
+**Return value**
+
+| Type                            | Description                                                         |
+| ------------------------------- | ------------------------------------------------------------ |
+| [TrackSelectionFilter](arkts-apis-media-i.md#trackselectionfilter) \| undefined | The **TrackSelectionFilter** object if it exists; otherwise, **undefined**. |
