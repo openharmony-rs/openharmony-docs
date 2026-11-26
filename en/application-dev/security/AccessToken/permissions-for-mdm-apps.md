@@ -967,7 +967,7 @@ Allows an application to manage the driving habits of the driver under the curre
 
 ## ohos.permission.GET_NETWORK_STATS
 
-Allows an application to query the traffic data of other applications.
+Allows an application to query traffic data of other applications.
 
 <!--RP1--><!--RP1End-->
 
@@ -982,5 +982,5 @@ Allows an application to query the traffic data of other applications.
 
 **Since**: 10
 
-**Changelog**: **Enable via ACL** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available to system applications. Starting from API version 26.0.0, it is available to normal applications. Starting from API version 26.0.1, it is available to MDM applications.
+**Changelog**: **Certificate-based authorization** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available only to system applications. Starting from API version 26.0.0, it is available to normal applications. Starting from API version 26.0.1, it is available to MDM applications.
  
