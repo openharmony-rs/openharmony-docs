@@ -179,7 +179,7 @@ int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle 
 
 **描述**
 
-打开deviceId和interfaceIndex指定的设备。适用于需要与特定HID设备进行通信的场景，在使用完毕后调用[OH_Hid_Close](#oh_hid_close)释放设备资源。
+打开deviceId和interfaceIndex指定的设备。适用于需要与特定HID设备进行通信的场景。在使用完毕后，或接口调用失败且dev输出参数已被赋值（不为空）时，需由开发者调用[OH_Hid_Close](#oh_hid_close)释放设备资源，避免内存泄漏。
 
 **需要权限：** ohos.permission.ACCESS_DDK_HID
 
