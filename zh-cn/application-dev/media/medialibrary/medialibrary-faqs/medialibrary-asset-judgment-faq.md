@@ -1,16 +1,7 @@
 ---
 kits: ["Media Library Kit / 媒体文件管理服务"]
 description: "介绍判断媒体资源类型的方法，包括通过mimeType字段前缀区分图片和视频，以及通过URI中的关键字判断连拍图资源类型。"
-keywords:
-  - 判断媒体资源类型
-  - mimeType
-  - 图片视频判断
-  - 连拍图
-  - burst
-  - 连拍封面
-  - 连拍照片
-  - URI判断资源类型
-  - FAQ
+keywords: [判断媒体资源类型，图片视频判断，连拍图，连拍封面，连拍照片，URI判断资源类型]
 doctype: faq
 status: active
 ---
