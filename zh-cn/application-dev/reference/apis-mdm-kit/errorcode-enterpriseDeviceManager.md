@@ -1480,6 +1480,24 @@ allowableDuration取值超出允许范围。
 
 请检查allowableDuration取值，需大于0且小于等于86400000毫秒。
 
+## 9201059 动态USB管控能力未启用
+
+**错误信息**
+
+Failed to set the state because dynamic USB control is not enabled.
+
+**错误描述**
+
+设备管理应用在未启用动态USB管控的情况下调用依赖该能力的接口时，会产生此错误码。
+
+**可能原因**
+
+动态USB管控能力未启用。
+
+**处理步骤**
+
+先通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
+
 ## 9201065 DNS缓存不存在
 
 **错误信息**
