@@ -329,52 +329,6 @@ struct Index {
         right: this.getUIContext().px2vp(this.padding.right)
       })
 
-      Scroll() {
-        Column({ space: 12 }) {
-          Row() {
-            Text(this.text)
-              .fontSize(20)
-          }
-
-          Divider()
-
-          // 精确感知挖孔区域的位置与尺寸
-          Text(`CUTOUT leftRect: left=${this.cutoutAvoidArea.leftRect.left}, top=${this.cutoutAvoidArea.leftRect.top}, width=${this.cutoutAvoidArea.leftRect.width}, height=${this.cutoutAvoidArea.leftRect.height}`)
-          Text(`CUTOUT rightRect: left=${this.cutoutAvoidArea.rightRect.left}, top=${this.cutoutAvoidArea.rightRect.top}, width=${this.cutoutAvoidArea.rightRect.width}, height=${this.cutoutAvoidArea.rightRect.height}`)
-
-          Text(`preferredOrientation: ${this.orientationText}`)
-          Text(this.statusText)
-            .fontColor($r('app.color.secondary_text_color'))
-
-          Row({ space: 8 }) {
-            Button($r('app.string.auto_rotation'))
-              .layoutWeight(1)
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-              })
-
-            Button($r('app.string.portrait'))
-              .layoutWeight(1)
-              .backgroundColor($r('app.color.portrait_button_background'))
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-              })
-
-            Button($r('app.string.landscape'))
-              .layoutWeight(1)
-              .backgroundColor($r('app.color.landscape_button_background'))
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-              })
-          }
-          .width('100%')
-        }
-        .width('100%')
-      }
-      .backgroundColor(Color.White)
-      .padding(20)
-      .borderRadius(15)
-      .width('80%')
       .margin({
         left: this.getUIContext().px2vp(this.padding.left),
         right: this.getUIContext().px2vp(this.padding.right)
@@ -503,55 +457,6 @@ struct Index {
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
       })
 
-      Scroll() {
-        Column({ space: 12 }) {
-          Row() {
-            Text(this.text)
-              .fontSize(20)
-          }
-
-          Divider()
-
-          Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-          Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-          Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-          Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-          Text(`preferredOrientation: ${this.orientationText}`)
-          Text(this.statusText)
-            .fontColor($r('app.color.secondary_text_color'))
-
-          Row({ space: 8 }) {
-            Button($r('app.string.auto_rotation'))
-              .layoutWeight(1)
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-              })
-
-            Button($r('app.string.portrait'))
-              .layoutWeight(1)
-              .backgroundColor($r('app.color.portrait_button_background'))
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-              })
-
-            Button($r('app.string.landscape'))
-              .layoutWeight(1)
-              .backgroundColor($r('app.color.landscape_button_background'))
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-              })
-          }
-          .width('100%')
-
-          Text($r('app.string.insets_test_hint'))
-            .fontColor($r('app.color.secondary_text_color'))
-        }
-        .width('100%')
-      }
-      .backgroundColor(Color.White)
-      .padding(20)
-      .borderRadius(15)
-      .width('80%')
       .margin({
         left: this.getUIContext().px2vp(this.leftAvoidWidth),
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
@@ -595,7 +500,9 @@ struct Index {
 import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0x0000;
+const DOMAIN = 0xF811;
+// 额外内边距：在避让区padding基础上增加的安全间距
+const EXTRA_PADDING: number = 10;
 
 @Entry
 @Component
@@ -621,68 +528,19 @@ struct Index {
   build() {
     Column() {
       Row() {
-        Text('Top Container')
+        Text($r('app.string.top_container'))
           .fontSize(40)
           .textAlign(TextAlign.Center)
           .width('100%')
       }
-      .backgroundColor('#2786d9')
+      .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.avoidAreasVp.statusBar.topRect.height + 10,
-        bottom: 10,
+        top: this.avoidAreasVp.statusBar.topRect.height + EXTRA_PADDING,
+        bottom: EXTRA_PADDING,
         left: this.avoidAreasVp.cutout.leftRect.width,
         right: this.avoidAreasVp.cutout.rightRect.width
       })
 
-      Scroll() {
-        Column({ space: 12 }) {
-          Row() {
-            Text(this.text)
-              .fontSize(20)
-          }
-
-          Divider()
-
-          Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-          Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-          Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-          Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-          Text(`preferredOrientation: ${this.orientationText}`)
-          Text(this.statusText)
-            .fontColor('#666666')
-
-          Row({ space: 8 }) {
-            Button('Auto Rotation')
-              .layoutWeight(1)
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-              })
-
-            Button('Portrait')
-              .layoutWeight(1)
-              .backgroundColor('#0A7A5A')
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-              })
-
-            Button('Landscape')
-              .layoutWeight(1)
-              .backgroundColor('#AD5C00')
-              .onClick(() => {
-                void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-              })
-          }
-          .width('100%')
-
-          Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-            .fontColor('#666666')
-        }
-        .width('100%')
-      }
-      .backgroundColor(Color.White)
-      .padding(20)
-      .borderRadius(15)
-      .width('80%')
       .margin({
         left: this.avoidAreasVp.cutout.leftRect.width,
         right: this.avoidAreasVp.cutout.rightRect.width
@@ -690,15 +548,15 @@ struct Index {
       .layoutWeight(1)
 
       Row() {
-        Text('Bottom Container')
+        Text($r('app.string.bottom_container'))
           .fontSize(40)
           .textAlign(TextAlign.Center)
           .width('100%')
       }
-      .backgroundColor('#96dffa')
+      .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: 10,
-        bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + 10,
+        top: EXTRA_PADDING,
+        bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + EXTRA_PADDING,
         left: this.avoidAreasVp.cutout.leftRect.width,
         right: this.avoidAreasVp.cutout.rightRect.width
       })
@@ -710,7 +568,7 @@ struct Index {
       right: this.avoidAreasVp.cutout.rightRect.width
     })
     .alignItems(HorizontalAlign.Center)
-    .backgroundColor('#d5d5d5')
+    .backgroundColor($r('app.color.page_background'))
     .justifyContent(FlexAlign.SpaceBetween)
   }
 }
