@@ -190,16 +190,18 @@ queryConfiguration(): void {
 <!-- @[assessment_end](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets) -->
 
 ``` TypeScript
-end(context: common.UIAbilityContext): void {
-  try {
-    assessment.end(context);
-    Logger.info('end called');
-  } catch (error) {
-    const err: BusinessError = error as BusinessError;
-    Logger.error(`end failed, code: ${err.code}, message: ${err.message}`);
-    this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+// ...
+  end(context: common.UIAbilityContext): void {
+    try {
+      assessment.end(context);
+      Logger.info('end called');
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.error(`end failed, code: ${err.code}, message: ${err.message}`);
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+    }
   }
-}
+  // ...
 ```
 
 ## 应用必选适配
