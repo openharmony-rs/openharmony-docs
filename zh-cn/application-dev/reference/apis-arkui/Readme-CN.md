@@ -346,6 +346,9 @@
   - 导航与切换<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (系统接口)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
@@ -356,6 +359,9 @@
     <!--DelEnd-->
   - 按钮与选择<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (系统接口)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [ExtendableButton (可扩展的Button)](arkui-ts/ts-basic-components-extendablebutton.md)
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [ExtendableToggle (可扩展的Toggle)](arkui-ts/ts-basic-components-extendabletoggle.md)
