@@ -39,6 +39,8 @@ status: active
 - 使用低时延模式，需要通过[OH_AudioStreamManager_IsFastRecordingSupported()](../../reference/apis-audio-kit/capi-native-audio-stream-manager-h.md#oh_audiostreammanager_isfastrecordingsupported)查询当前流类型对应的输入设备是否支持。
 - 使用超低时延模式，需要通过`OH_AudioStreamManager_IsUltraFastRecordingSupported()`查询当前流类型对应的输入设备是否支持。
 
+录制流类型的选择方法请参考[选择合适的录制流类型](using-right-sourcetype-for-recording.md)。
+
 ### 多业务并发限制
 
 在以下场景中，即使设置了低时延模式，系统仍会使用普通模式：

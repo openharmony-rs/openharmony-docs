@@ -478,3 +478,8 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
        return result;
    }
    ```
+
+## 相关主题推荐
+
+- [实现后台录音](../audio/background-recording.md)
+- 如需直接处理PCM录音数据，可参考[推荐使用OHAudio开发音频录制功能(C/C++)](../audio/using-ohaudio-for-recording.md)。

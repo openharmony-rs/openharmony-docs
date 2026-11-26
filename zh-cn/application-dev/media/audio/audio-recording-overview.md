@@ -28,13 +28,15 @@ status: active
 
 - [AVRecorder](../media/using-avrecorder-for-recording.md)：用于音频录制的ArkTS/JS API，集成了音频采集、音频编码和媒体封装的功能。开发者可以直接调用设备硬件如麦克风录音，并生成m4a音频文件。
 
+- [AVRecorder（C/C++）](../media/using-ndk-avrecorder-for-audio-recording.md)：用于在Native层采集、编码和封装音频，适合直接生成本地音频文件的场景。
+
 ## 开发音频录制应用须知
 
 - 应用可以调用麦克风录制音频，但该行为属于隐私敏感行为，在调用麦克风前，需要先[向用户申请授权](../../security/AccessToken/request-user-authorization.md)：ohos.permission.MICROPHONE。
   
   如何管理麦克风静音状态，请参考[管理麦克风静音状态](mic-management.md)。
 
-- 如果需要持续录制或后台录制，请申请长时任务避免进入挂起（Suspend）状态。具体参考[长时任务(ArkTS)](../../task-management/continuous-task.md)。
+- 如果需要持续录制或后台录制，请申请长时任务避免进入挂起（Suspend）状态。任务申请方式请参考[长时任务(ArkTS)](../../task-management/continuous-task.md)，录音与长时任务的配合方式请参考[实现后台录音](background-recording.md)。
 - 录制需要在前台启动，启动后可以退后台。在后台启动录制将会失败。
 - 应用录制音频时需要使用合适的录制流类型，请参考[选择合适的录制流类型](using-right-sourcetype-for-recording.md)。
 - 如果需要判断麦克风是否被占用，请参考[判断麦克风是否被占用](audio-recording-stream-management.md#判断麦克风是否被占用)。
