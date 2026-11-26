@@ -6,7 +6,7 @@
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
 
-页面转场、首帧渲染等对帧率敏感的场景下，构建耗时较长的自定义组件同步构建（[build函数](./arkts-static-create-component.md#build函数)执行）会占据主线程的帧内时间，导致丢帧卡顿。自定义组件异步加载（[enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement-static.md#enableasyncload)）将组件实际内容的构建从首个渲染帧推迟到之后的空闲时段执行，页面其余部分正常渲染，转场更流畅；加载完成前可显示占位组件，超时未完成时由框架通过强制加载进行兜底。
+页面转场、首帧渲染等对帧率敏感的场景下，构建耗时较长的自定义组件同步构建（[build函数](./arkts-static-create-component.md#build函数)执行）会占据主线程的帧内时间，导致丢帧卡顿。自定义组件异步加载（[enableAsyncLoad](../../reference/apis-arkui/js-apis-stateManagement-static.md#enableasyncload)）将组件实际内容的构建从首帧推迟到之后的空闲时段执行，页面其余部分正常渲染，转场更流畅；加载完成前可显示占位组件，超时未完成时由框架通过强制加载进行兜底。
 
 在阅读本文档之前，建议先阅读[\@Component装饰器：自定义组件（ArkTS-Sta）](./arkts-static-create-component.md)和[自定义组件生命周期（ArkTS-Sta）](./arkts-static-custom-components-new-lifecycle.md)。
 
@@ -18,18 +18,18 @@
 
 ## 概述
 
-自定义组件默认同步加载：组件创建后，其[build函数](./arkts-static-create-component.md#build函数)在首个渲染帧内执行，实际内容与页面其余部分同帧构建呈现。当build函数构建耗时较长（如深层嵌套、大量子组件）时，会挤占帧内渲染预算，在页面转场等场景引起丢帧。
+自定义组件默认同步加载：组件创建后，其[build函数](./arkts-static-create-component.md#build函数)在首帧内执行，实际内容与页面其余部分同帧构建呈现。当build函数构建耗时较长（如深层嵌套、大量子组件）时，会挤占帧内渲染预算，在页面转场等场景引起丢帧。
 
 启用异步加载后，组件的实际内容构建被推迟，其工作方式如下：
 
-- **首帧不构建**：首个渲染帧不执行该组件的build函数，页面其余部分正常渲染；组件位置显示占位组件（已配置且可找到时）或不显示内容。
+- **首帧不构建**：首帧不执行该组件的build函数，页面其余部分正常渲染；组件位置显示占位组件（已配置且可找到时）或不显示内容。
 - **空闲分片构建**：实际内容在后续帧的空闲时段（IDLE）构建，以帧剩余时间为预算分片执行，不占用帧内渲染预算；页面持续空闲时，框架会自动调度后续空闲时段直至构建完成。
 - **超时强制兜底**：超过超时阈值（默认1000 ms）仍未完成时，框架在后续帧强制加载该组件（单帧强制加载的组件数量有上限），保证组件最终呈现。
 - **自动替换**：加载完成后，占位组件自动替换为实际内容，框架自动触发渲染更新，无需开发者干预。
 
 ## 基本概念
 
-**异步加载**：组件实际内容的构建推迟至首个渲染帧之后的空闲时段执行的加载方式。启用后，组件生命周期回调时序相应推迟（详见[约束与限制](#约束与限制)）。
+**异步加载**：组件实际内容的构建推迟至首帧之后的空闲时段执行的加载方式。启用后，组件生命周期回调时序相应推迟（详见[约束与限制](#约束与限制)）。
 
 **占位组件**：异步加载期间显示的临时组件，通过[PlaceholderOptions](../../reference/apis-arkui/arkts-apis-placeholderregister.md#placeholderoptions)配置：id指向经[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的占位模板，size为布局建议尺寸（数字单位为vp，越接近实际内容尺寸，替换时视觉跳动越小）。未配置占位时，加载完成前组件位置不显示内容。
 
@@ -42,7 +42,7 @@
 - **仅首次生效**：同一组件重复调用enableAsyncLoad无效，仅首次调用生效；重复调用会记录维测告警日志（可观察于hilog）。
 - **嵌套规则**：祖先自定义组件异步构建过程中创建的子组件，其enableAsyncLoad调用不生效——子组件随父组件同步构建，父组件的异步加载预算与超时兜底已覆盖其构建。
 - **占位模板要求**：占位模板须先通过[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册，且builder须为全局、无参、只读静态渲染的[\@Builder](../state-management/arkts-builder.md)({ isPlaceholder: true })函数（不得访问响应式状态、注册手势/动画/回调；动画组件如LoadingProgress不可用于占位模板），受限Builder要求详见[\@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)；占位模板注册表按UI实例隔离，注册结果对其他UI实例不可见。
-- **生命周期时序变化**：启用异步加载后，aboutToAppear/[\@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首个渲染帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[\@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme → \@ComponentBuilt → onDidBuild（onWillApplyTheme 先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
+- **生命周期时序变化**：启用异步加载后，aboutToAppear/[\@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[\@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme → \@ComponentBuilt → onDidBuild（onWillApplyTheme 先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
 - **测量回调**：[onMeasureSize](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onmeasuresize10)/[onPlaceChildren](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onplacechildren10)首次触发于加载完成后，占位期间不触发，占位子树不作为LayoutChild暴露。
 - **失败处理**：当前版本不处理异步加载失败场景，由超时强制加载机制兜底。
 
@@ -50,7 +50,7 @@
 
 ### 页面转场时避免重型组件阻塞首帧
 
-构建耗时较长的自定义组件启用异步加载后，页面首个渲染帧仅构建页面其余部分，组件内容在后续空闲时段完成，转场不丢帧。
+构建耗时较长的自定义组件启用异步加载后，页面首帧仅构建页面其余部分，组件内容在后续空闲时段完成，转场不丢帧。
 
 <!-- @[AsyncLoadBasicSta](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/AsyncLoad/entry/src/main/ets/pages/AsyncLoadBasic.ets) -->
 
@@ -168,11 +168,11 @@ struct Index {
 
 ### 按内容特点选择超时策略
 
-超时阈值决定“空闲等待”与“强制完成”的平衡，按组件内容特点选择。超时计时自异步加载生效（组件在首个渲染帧注册异步加载）起算，至实际内容构建完成：
+超时阈值决定“空闲等待”与“强制完成”的平衡，按组件内容特点选择。超时计时自异步加载生效（组件在首帧注册异步加载）起算，至实际内容构建完成：
 
 - **默认1000 ms**：适合大多数场景，兼顾转场流畅与呈现及时性。
 - **较小的正值**：内容较轻、希望尽快稳定呈现的组件，可适当调小。
-- **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载主要收益是避开首个渲染帧。
+- **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载主要收益是避开首帧。
 - **负数**：永不超时，持续等待空闲完成——适合配合占位组件做长时间加载呈现（如骨架屏）的耗时较长的内容。等待持续至加载完成或组件销毁（如用户离开页面）为止：销毁时若仍未完成，框架取消后续构建并清理状态，不再继续加载、无残留显示。
 
 ```ts
