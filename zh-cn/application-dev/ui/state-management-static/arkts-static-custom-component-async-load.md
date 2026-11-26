@@ -63,7 +63,7 @@ import { UIUtils, ComponentInit, ComponentV2, Entry, Column, Text } from '@kit.A
 struct HeavyComponent {
   @ComponentInit
   init() {
-    // 仅构造期调用生效：组件进入异步加载，首个渲染帧不构建实际内容
+    // 仅构造期调用生效：组件进入异步加载，首帧不构建实际内容
     UIUtils.getCustomComponentContext(this).enableAsyncLoad();
   }
 
@@ -81,7 +81,7 @@ struct HeavyComponent {
 struct Index {
   build() {
     Column() {
-      Text('页面其余内容首个渲染帧正常呈现')
+      Text('页面其余内容首帧正常呈现')
       HeavyComponent()
     }
   }
@@ -157,7 +157,7 @@ struct Index {
 
   build() {
     Column() {
-      Text('页面其余内容首个渲染帧正常呈现')
+      Text('页面其余内容首帧正常呈现')
       HeavyComponent()
     }
   }
@@ -175,6 +175,16 @@ struct Index {
 - **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载主要收益是避开首个渲染帧。
 - **负数**：永不超时，持续等待空闲完成——适合配合占位组件做长时间加载呈现（如骨架屏）的耗时较长的内容。等待持续至加载完成或组件销毁（如用户离开页面）为止：销毁时若仍未完成，框架取消后续构建并清理状态，不再继续加载、无残留显示。
 
+取值为0或负数的配置代码片段如下：
+
+```ts
+// 不等待：组件在后续帧中被强制加载
+UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: 0 });
+
+// 永不超时：持续等待空闲完成，配合占位组件呈现
+UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: -1 });
+```
+
 <!-- @[AsyncLoadTimeoutSta](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/AsyncLoad/entry/src/main/ets/pages/AsyncLoadTimeout.ets) -->
 
 ```ts
@@ -187,10 +197,6 @@ struct HeavyComponent {
   init() {
     // 3秒兜底：3秒内等待空闲分片构建，到期后强制加载
     UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: 3000 });
-    // 不等待：组件在后续帧中被强制加载
-    // UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: 0 });
-    // 永不超时：持续等待空闲完成，配合占位组件呈现
-    // UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: -1 });
   }
 
   build() {
