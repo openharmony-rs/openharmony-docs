@@ -37,7 +37,6 @@ Developers can determine whether an application is suitable for integrating the 
 ## Constraints
 * Currently, only phones are supported.
 * In developer mode, applications signed with a debug signature are not subject to system-side control restrictions. Developers can independently integrate, debug, and locally test the quick start feature.
-<!--RP1--><!--RP1End-->
 * After an application configures quick start, whether quick start is actually performed and the specific quick start timing are comprehensively determined by the system based on information such as user habits. Developers cannot intervene in this process.
 
 ## Implementation Principles
