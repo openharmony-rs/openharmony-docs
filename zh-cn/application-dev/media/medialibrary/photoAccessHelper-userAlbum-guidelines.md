@@ -1,3 +1,20 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍通过photoAccessHelper接口管理用户相册资源的方法，包括获取用户相册、重命名相册、向相册添加或移除图片和视频、获取相册中的媒体资源等操作。"
+keywords:
+  - 用户相册
+  - 获取用户相册
+  - getAlbums
+  - 重命名相册
+  - setAlbumName
+  - 添加图片视频到相册
+  - addAssets
+  - 移除相册资源
+  - removeAssets
+doctype: guide
+status: active
+---
+
 # 用户相册资源使用指导
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

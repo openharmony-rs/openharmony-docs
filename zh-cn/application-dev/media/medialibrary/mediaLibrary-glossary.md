@@ -1,3 +1,20 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "提供Media Library Kit相关术语的解释说明，涵盖PhotoAccessHelper、PhotoAsset、FetchOptions、FetchResult、MovingPhoto、MovingPhotoView、Picker等核心概念的定义和用途。"
+keywords:
+  - 术语
+  - PhotoAccessHelper
+  - PhotoAsset
+  - FetchOptions
+  - FetchResult
+  - MovingPhoto
+  - MovingPhotoView
+  - PhotoViewPicker
+  - Thumbnail
+doctype: glossary
+status: active
+---
+
 # Media Library Kit术语
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

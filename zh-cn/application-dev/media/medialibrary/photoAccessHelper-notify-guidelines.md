@@ -1,3 +1,20 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍通过photoAccessHelper监听媒体资源变更的方法，包括对指定PhotoAsset、Album注册监听、对所有PhotoAsset模糊监听及取消指定URI监听的开发流程。"
+keywords:
+  - 媒体资源变更通知
+  - registerChange
+  - 监听PhotoAsset
+  - 监听Album
+  - 模糊监听
+  - forChildUris
+  - 取消监听
+  - unRegisterChange
+  - DEFAULT_PHOTO_URI
+doctype: guide
+status: active
+---
+
 # 媒体资源变更通知相关指导
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

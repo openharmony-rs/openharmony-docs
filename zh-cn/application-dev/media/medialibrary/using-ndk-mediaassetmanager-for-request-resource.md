@@ -1,3 +1,20 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍如何使用C/C++接口MediaAssetManager请求媒体资源到目标沙箱路径，包括创建实例、设置请求回调和策略、请求图片资源及取消请求的完整流程。"
+keywords:
+  - MediaAssetManager
+  - C/C++
+  - 请求媒体资源
+  - OH_MediaAssetManager
+  - RequestImageForPath
+  - 取消请求
+  - CancelRequest
+  - Native开发
+  - media_asset_manager
+doctype: guide
+status: active
+---
+
 # 使用MediaAssetManager请求媒体资源(C/C++)
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

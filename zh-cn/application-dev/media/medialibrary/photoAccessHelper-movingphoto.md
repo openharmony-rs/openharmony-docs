@@ -1,3 +1,20 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍动态照片资源的访问与管理能力，包括使用安全控件保存动态照片、通过Picker或应用沙箱获取MovingPhoto对象、读取动态照片的图片和视频内容。"
+keywords:
+  - 动态照片
+  - MovingPhoto
+  - 保存动态照片
+  - requestMovingPhoto
+  - loadMovingPhoto
+  - 获取动态照片对象
+  - requestContent
+  - 读取动态照片资源
+  - 动态照片播放
+doctype: guide
+status: active
+---
+
 # 访问和管理动态照片资源
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
