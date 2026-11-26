@@ -42,8 +42,6 @@ keyboardShortcut(value: string | FunctionKey, keys: Array\<ModifierKey>, action?
 | -------- | -------- |
 | T | 返回当前组件，用于支持后续链式调用。 |
 
-## 快捷键使用注意事项
-
 快捷键是对系统按键的响应，优先于普通的按键事件`onKeyEvent`，按键事件触发的逻辑详见[按键事件数据流](../../../ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
 
 按键事件的触发优先级从高到低依次为：组件级快捷键 > 应用级快捷键 > onKeyEvent。高优先级的快捷键触发后，低优先级的快捷键和按键事件不再响应。
