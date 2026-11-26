@@ -198,7 +198,7 @@ function getRemoteDeviceId(): string | undefined {
       hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
       abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
         if (!connectResult.isConnected) {
-          hilog.info(0x0000, 'testTag', 'connect failed');
+          hilog.error(0x0000, 'testTag', 'connect failed');
           return;
         }
       }).catch(() => {
@@ -285,7 +285,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
     })
     abilityConnectionManager.on('receiveData',sessionId,(callbackInfo) => {
       let decoder = util.TextDecoder.create('utf-8');
-      let str = decoder.decodeWithStream(new Uint8Array(callbackInfo.data));
+      let str = decoder.decodeToString(new Uint8Array(callbackInfo.data));
       AppStorage.setOrCreate<string>('receiveMessage', str);
     })
   }
@@ -392,7 +392,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
 
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
   return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
@@ -409,7 +409,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
 1. 点击设备A应用的“连接”按钮，此时设备B上的应用被拉起。
 2. 点击设备A应用的“sendMessage”按钮，此时设备B上的应用会触发on()方法的回调，接收该字符串。
 3. 点击设备A应用的“sendData”按钮，此时设备B上的应用会触发on()方法的回调，接收该字节流。
-4. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发connect()接口的回调，将断连信息上报给双端应用。
+4. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发disconnect()接口的回调，将断连信息上报给双端应用。
 
 ## 常见问题
 
