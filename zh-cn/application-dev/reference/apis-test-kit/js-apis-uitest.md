@@ -3006,7 +3006,7 @@ async function demo() {
 
 isReachable(): Promise\<boolean\>
 
-检查此控件是否可触达，即控件是否可见、面积非零，且控件边界中心点未被层叠顺序中[zIndex](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md#zindex)值更高的其他控件遮挡。当zIndex值相同时，按控件树中后绘制的控件判定为上层。使用Promise异步回调。
+检查此控件是否可触达，即控件是否可见、面积非零、响应触摸测试，且控件边界中心点未被[层叠顺序](../apis-arkui/arkui-ts/ts-universal-attributes-z-order.md)中位于其上层的其他控件遮挡。使用Promise异步回调。
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -3016,7 +3016,7 @@ isReachable(): Promise\<boolean\>
 
 | 类型              | 说明                                  |
 | ----------------- | ------------------------------------- |
-| Promise\<boolean\> | Promise对象，返回控件是否可触达。true：可触达。false：被遮挡、不可见或面积为零。 |
+| Promise\<boolean\> | Promise对象，返回控件是否可触达。true：可触达。false：被遮挡、不可见、面积为零或不响应触摸测试。 |
 
 **错误码：**
 
