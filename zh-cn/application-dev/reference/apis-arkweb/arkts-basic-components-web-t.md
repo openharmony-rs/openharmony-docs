@@ -38,7 +38,7 @@ type OnAdsBlockedCallback = (details: AdsBlockedDetails) => void
 
 | 参数名               | 类型                                        | 必填   | 说明                         |
 | -------------------- | ----------------------------------------------- | ---- | -------------------------------- |
-| details | [AdsBlockedDetails](./arkts-basic-components-web-i.md#adsblockeddetails12) | 是    | 发生广告拦截时，广告资源信息。 |
+| details | [AdsBlockedDetails](./arkts-basic-components-web-i.md#adsblockeddetails12) | 是    | 发生广告过滤时，广告资源信息。 |
 
 ## OnSslErrorEventCallback<sup>12+</sup>
 
