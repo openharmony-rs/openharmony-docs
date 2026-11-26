@@ -109,41 +109,43 @@ import { AssessmentConstants } from '../common/constants/AssessmentConstants';
 <!-- @[assessment_begin](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets) -->
 
 ``` TypeScript
-// 评估过程回调
-private callback: assessment.IAssessmentCallback;
- 
-constructor() {
-  this.callback = {
-    onBegin: (error: assessment.AssessmentError): void => {
-      this.handleBegin(error);
-    },
-    onInterrupted: (info: assessment.AssessmentInterruptInfo): void => {
-      // 评估被中断，业务侧可根据中断原因码做相应处理，如保存答题记录
-      this.handleInterrupted(info);
-    },
-    onEnd: (): void => {
-      this.handleEnd();
-    }
-  };
-}
- 
-begin(context: common.UIAbilityContext, duration: number, allowedApps: string[]): void {
-  // 评估配置：最大时长1小时（3600000毫秒）；
-  // 评估期间允许运行包名为com.samples.assessment的应用
-  const config: assessment.AssessmentConfig = {
-    duration: duration,
-    allowedApps: allowedApps
-  };
-  this.duration = duration;
-  try {
-    assessment.begin(context, config, this.callback);
-    Logger.info(`begin called, duration: ${duration}, allowedApps: ${allowedApps.join(',')}`);
-  } catch (error) {
-    const err: BusinessError = error as BusinessError;
-    Logger.error(`begin failed, code: ${err.code}, message: ${err.message}`);
-    this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+// ...
+  // 评估过程回调
+  private callback: assessment.IAssessmentCallback;
+
+  constructor() {
+    this.callback = {
+      onBegin: (error: assessment.AssessmentError): void => {
+        this.handleBegin(error);
+      },
+      onInterrupted: (info: assessment.AssessmentInterruptInfo): void => {
+        // 评估被中断，业务侧可根据中断原因码做相应处理，如保存答题记录
+        this.handleInterrupted(info);
+      },
+      onEnd: (): void => {
+        this.handleEnd();
+      }
+    };
   }
-}
+
+  begin(context: common.UIAbilityContext, duration: number, allowedApps: string[]): void {
+    // 评估配置：最大时长1小时（3600000毫秒）；
+    // 评估期间允许运行包名为com.samples.assessment的应用
+    const config: assessment.AssessmentConfig = {
+      duration: duration,
+      allowedApps: allowedApps
+    };
+    this.duration = duration;
+    try {
+      assessment.begin(context, config, this.callback);
+      Logger.info(`begin called, duration: ${duration}, allowedApps: ${allowedApps.join(',')}`);
+    } catch (error) {
+      const err: BusinessError = error as BusinessError;
+      Logger.error(`begin failed, code: ${err.code}, message: ${err.message}`);
+      this.publishEvent(AssessmentConstants.EVENT_API_ERROR, err.code, err.message);
+    }
+  }
+  // ...
 ```
 
 ### 查询评估状态与配置
