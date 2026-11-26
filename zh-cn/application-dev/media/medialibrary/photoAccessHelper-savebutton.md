@@ -1,16 +1,7 @@
 ---
 kits: ["Media Library Kit / 媒体文件管理服务"]
 description: "介绍如何通过安全控件SaveButton或授权弹窗将图片、视频等媒体资源保存到图库，无需申请相册管理模块权限，并支持查询支持保存的资源格式。"
-keywords:
-  - 保存媒体库资源
-  - SaveButton
-  - 安全控件保存
-  - 弹窗授权保存
-  - MediaAssetChangeRequest
-  - 创建图片资源
-  - getSupportedPhotoFormats
-  - showAssetsCreationDialog
-  - 保存到图库
+keywords: [保存媒体库资源，SaveButton，安全控件保存，弹窗授权保存，MediaAssetChangeRequest，创建图片资源，getSupportedPhotoFormats，showAssetsCreationDialog，保存到图库]
 doctype: guide
 status: active
 ---
