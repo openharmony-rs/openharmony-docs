@@ -8278,16 +8278,8 @@ TLS连接的操作。
 | skipRemoteValidation<sup>12+</sup>  | boolean                         | 否   | 是 | 是否跳过对服务端进行证书认证，默认为false。true：跳过对服务端进行证书认证；false：不跳过对服务端进行证书认证。      |
 | proxy<sup>18+</sup>   | [ProxyOptions](#proxyoptions18) | 否   | 是  | 使用的代理信息，默认不使用代理。 |
 | timeout<sup>22+</sup>   | number | 否   | 是  | 连接超时时间，单位：ms，默认为0。传入值需为0-4294967295范围内的整数。TLSSocket连接在超时后会失败。 |
-| sslServerHostnameVerification | boolean | 否 | 是 | 是否校验SSL服务端主机名。设置为true需要校验SSL服务端主机名，设置为false时将完全忽略主机名校验。默认值为true。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
-| serverName | string | 否 | 是 | TLS握手期间用于基于SNI选择服务端证书或站点的域名。支持在IP直连时指定业务域名，不改变address指定的连接目标。该参数在调用TLSSocket.connect时读取并生效；连接建立后修改该参数不会影响当前连接。若要使修改生效，需关闭当前连接后重新调用connect。<br/>取值为非空的有效域名，移除末尾的一个点（如有）后，最大长度为253字节。默认值为undefined。未设置或取值无效时，目的地址为域名则使用该域名作为SNI，目的地址为IP则不发送SNI。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
-
-**serverName使用说明：**
-
-- 域名由一个或多个以点（`.`）分隔的标签组成，每个标签长度为1～63字节，仅支持ASCII字母、数字和连字符（`-`），连字符不能位于标签首尾。支持单标签名称，不支持IP地址、URL、带端口的名称、通配符、下划线或空标签。
-- 校验前仅移除末尾的一个点。例如，`service.example.com.`按`service.example.com`处理。不会移除首尾空格或自动转换国际化域名；国际化域名需先转换为符合上述规则的Punycode形式。
-- 空字符串、超长或不符合域名规则的值会被忽略，按未设置serverName处理，不会截断使用，也不会仅因该字段无效而返回参数错误。连接是否成功仍取决于地址、网络和证书等条件。
-- 当sslServerHostnameVerification为true时，使用有效的serverName校验服务端证书的主机名；serverName未设置或取值无效时，使用address中的连接地址校验。sslServerHostnameVerification为false时，不校验服务端证书的主机名。
-- 未指定ca时，系统按照serverName（未设置或取值无效时按照address）匹配并加载NetworkSecurityConfig中对应域名的信任锚；指定ca时，系统按上述域名匹配的信任锚仍会加载，传入的ca证书仅在系统信任锚的基础上追加，不会替换系统信任锚。serverName不改变证书校验开关；指定该参数不会使服务端证书自动受信任。
+| sslServerHostnameVerification | boolean | 否 | 是 | 是否校验SSL服务端主机名。<br/>设置为true时，客户端会校验服务端证书中的主机名与实际访问的主机名是否一致。校验依据：serverName参数有效时，以该域名进行校验；未设置或无效时，以address参数中的域名或IP地址进行校验。<br/>设置为false时将完全忽略主机名校验。<br/>默认值为false。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| serverName | string | 否 | 是 | TLS握手时的SNI（Server Name Indication）服务名称，仅支持域名，用于IP直连场景下显式指定SNI，供服务端选择相应的证书。<br/>- 设置后，TLS握手使用本参数作为SNI发送给服务端，系统也会按该域名查找用于验证服务端证书的可信CA配置。<br/>- 未设置时，address为域名则使用该域名作为SNI，address为IP地址则不携带SNI。<br/>- 本参数不会开启主机名校验，也不改变实际连接的目标地址。<br/>- 本参数在调用[TLSSocket.connect()](#connect9-1)时读取并生效。连接建立后修改该参数不会影响当前连接。若要使修改生效，需关闭当前连接后重新调用TLSSocket.connect()。<br/>- 取值非法（如IP地址、非法域名、超过253字节）时忽略该参数，按未设置处理。最大长度为253字节。默认值为undefined。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## TLSSecureOptions<sup>9+</sup>
 
