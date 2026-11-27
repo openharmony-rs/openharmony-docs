@@ -890,25 +890,9 @@ Allows an application to add, remove, or change all calendar events.
 
 **Changelog**: This permission is available only to system applications in API versions 9 to 19. From API version 20, it's also available to normal applications.
 
-## ohos.permission.vehicle.CAR_CONTROL
-
-Allows applications to query, set, and subscribe to the status information of the counterpart device through the vehicle head unit.
-
-<!--RP102--><!--RP102End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Supported devices**: cars
-
-**Since**: 26.0.1
-
 ## ohos.permission.vehicle.STEERINGWHEEL_INFO
 
 Allows an application to subscribe to and obtain the status information of the steering wheel counterpart.
-
-Before applying for this permission, you need to apply for ohos.permission.vehicle.CAR_CONTROL first.
 
 <!--RP102--><!--RP102End-->
 
@@ -924,8 +908,6 @@ Before applying for this permission, you need to apply for ohos.permission.vehic
 
 Allows an application to subscribe to and obtain the status information of the interior lighting counterpart component.
 
-Before applying for this permission, you must first apply for ohos.permission.vehicle.CAR_CONTROL.
-
 <!--RP102--><!--RP102End-->
 
 **Permission level**: system_basic
@@ -939,8 +921,6 @@ Before applying for this permission, you must first apply for ohos.permission.ve
 ## ohos.permission.vehicle.CONTROL_INTERIOR_LIGHT
 
 Allows an application to set the status of the interior light counterpart component.
-
-Before applying for this permission, you must first apply for `ohos.permission.vehicle.CAR_CONTROL`.
 
 <!--RP102--><!--RP102End-->
 
@@ -956,8 +936,6 @@ Before applying for this permission, you must first apply for `ohos.permission.v
 
 Allows an application to subscribe to and obtain the status information of the counterpart component of the driving information module.
 
-Before applying for this permission, apply for `ohos.permission.vehicle.CAR_CONTROL` first.
-
 <!--RP102--><!--RP102End-->
 
 **Permission level**: system_basic
@@ -972,8 +950,6 @@ Before applying for this permission, apply for `ohos.permission.vehicle.CAR_CONT
 
 Allows an application to subscribe to and obtain the status information of the accelerator pedal counterpart.
 
-Before applying for this permission, you must first apply for ohos.permission.vehicle.CAR_CONTROL.
-
 <!--RP102--><!--RP102End-->
 
 **Permission level**: system_basic
@@ -987,8 +963,6 @@ Before applying for this permission, you must first apply for ohos.permission.ve
 ## ohos.permission.vehicle.BRAKE_PEDAL_INFO
 
 Allows an application to subscribe to and obtain the status information of the brake pedal counterpart.
-
-Before applying for this permission, you need to apply for `ohos.permission.vehicle.CAR_CONTROL` first.
 
 <!--RP102--><!--RP102End-->
 
