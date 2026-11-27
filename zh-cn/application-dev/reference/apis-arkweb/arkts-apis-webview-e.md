@@ -479,9 +479,9 @@ WebviewController与Web组件的绑定状态。
 
 [NavigationThrottle](./arkts-apis-webview-NavigationThrottle.md)回调可执行的动作枚举。
 
-**系统能力：** SystemCapability.Web.Webview.Core
-
 **起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Web.Webview.Core
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

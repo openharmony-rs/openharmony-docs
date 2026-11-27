@@ -17,9 +17,9 @@
 | [willProcessResponse](#willprocessresponse) | 导航收到服务端响应头 | url、isMainFrame、statusCode、mimeType、contentDisposition |
 | [willFailRequest](#willfailrequest) | 导航失败（如网络断开、证书错误） | url、isMainFrame、errorCode、errorDescription |
 
+hasUserGesture、pageTransition、requestMethod、isRendererInitiated在willStartRequest阶段赋值，willRedirectRequest及之后阶段保持不变。
 每个回调返回一个[NavigationThrottleAction](./arkts-apis-webview-e.md#navigationthrottleaction)动作：
 
-- 返回PROCEED：允许导航继续，行为与未注册拦截器时一致。
 - 返回CANCEL：取消本次导航，页面保持当前文档。
 - 返回DEFER：挂起导航，应用稍后通过[DeferThrottleCallback](./arkts-apis-webview-DeferThrottleCallback.md)异步恢复或取消。
 
@@ -49,7 +49,7 @@ import { webview } from '@kit.ArkWeb';
 
 willStartRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航请求即将开始时回调。
+导航请求即将开始时触发callback异步回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -74,7 +74,7 @@ willStartRequest(info: NavigationInfo, callback: DeferThrottleCallback): Navigat
 
 willRedirectRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航被服务端重定向时回调。
+导航被服务端重定向时触发callback异步回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -99,7 +99,7 @@ willRedirectRequest(info: NavigationInfo, callback: DeferThrottleCallback): Navi
 
 willProcessResponse(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航收到服务端响应头时回调。
+导航收到服务端响应头时触发callback异步回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -124,7 +124,7 @@ willProcessResponse(info: NavigationInfo, callback: DeferThrottleCallback): Navi
 
 willFailRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航失败时回调。
+导航失败时触发callback异步回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
