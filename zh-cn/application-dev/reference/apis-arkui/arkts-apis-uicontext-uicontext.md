@@ -5133,7 +5133,7 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 
 > **说明：**
 >
-> 该接口不支持在[卡片](../../form/formkit-overview.md)渲染容器和[DynamicComponent](./arkui-ts/ts-container-dynamic-component-sys.md)中调用。
+> 该接口不支持在[卡片](../../form/formkit-overview.md)渲染容器<!--Del-->和[DynamicComponent](./arkui-ts/ts-container-dynamic-component-sys.md)<!--DelEnd-->中调用。
 
 **起始版本：** 26.1.0
 
