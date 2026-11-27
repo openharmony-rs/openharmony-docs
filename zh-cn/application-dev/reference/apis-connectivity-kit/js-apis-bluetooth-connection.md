@@ -348,7 +348,7 @@ try {
 
 cancelPairingDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 
-取消当前应用发起的与对端设备的配对。使用Callback异步回调。
+取消当前应用发起的与对端设备的配对。使用callback异步回调。
 
 本接口用于取消正在进行的配对流程，对端设备未处于配对中时调用本接口会失败。
 
@@ -391,7 +391,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     connection.cancelPairingDevice('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
-            console.error('cancelPairingDevice: errCode:' + err.code + ',errMessage' + err.message);
+            console.error('cancelPairingDevice: errCode:' + err.code + ',errMessage:' + err.message);
             return;
         }
         console.info('cancelPairingDevice');
@@ -455,8 +455,8 @@ try {
     connection.cancelPairingDevice('11:22:33:44:55:66').then(() => {
         console.info('cancelPairingDevice');
     }, (error: BusinessError) => {
-        console.error('cancelPairingDevice: errCode:' + error.code + ',errMessage' + error.message);
-    })
+        console.error('cancelPairingDevice: errCode:' + error.code + ',errMessage:' + error.message);
+    });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
