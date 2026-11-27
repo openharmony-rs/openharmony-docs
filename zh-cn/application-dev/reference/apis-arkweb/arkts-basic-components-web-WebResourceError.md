@@ -67,3 +67,27 @@ getErrorInfo(): string
 | 类型     | 说明           |
 | ------ | ------------ |
 | string | 返回加载资源的错误信息。 |
+
+## getCustomErrorCode
+
+ArkTS-Dyn: getCustomErrorCode(): number
+
+ArkTS-Sta: getCustomErrorCode(): int
+
+获取加载资源的自定义错误码。自定义错误码通过[WebSchemeHandlerResponse](arkts-apis-webview-WebSchemeHandlerResponse.md)的[setCustomErrorCode](arkts-apis-webview-WebSchemeHandlerResponse.md#setcustomerrorcode)设置，并通过[onErrorReceive](./arkts-basic-components-web-events.md#onerrorreceive)事件直接传递给应用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+
+**返回值：**
+
+| 类型   | 说明                         |
+| ------ | ---------------------------- |
+| ArkTS-Dyn: number<br>ArkTS-Sta: int | 返回加载资源的自定义错误码。 |
+
+**示例：**
+
+完整示例代码参考[onErrorReceive事件](./arkts-basic-components-web-events.md#onerrorreceive)。
