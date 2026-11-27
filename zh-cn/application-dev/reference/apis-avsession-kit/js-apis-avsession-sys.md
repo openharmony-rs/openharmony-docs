@@ -3317,7 +3317,9 @@ sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 发送通用事件命令。
 
 **ArkTS-Dyn起始版本：** 24
+
 **ArkTS-Sta起始版本：** 24
+
 **需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Manager
@@ -3374,9 +3376,11 @@ avSession.sendSystemCommonCommand('BYPASS_COMMAND', {
 
 onSystemCommonEvent(callback: EventProcess): void
 
-**ArkTS-Dyn起始版本：** 24
-**ArkTS-Sta起始版本：** 24
 监听系统通用事件命令回调。
+
+**ArkTS-Dyn起始版本：** 24
+
+**ArkTS-Sta起始版本：** 24
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -3411,11 +3415,13 @@ avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
 
 ## avSession.offSystemCommonEvent<sup>24+</sup>
 
-**ArkTS-Dyn起始版本：** 24
-**ArkTS-Sta起始版本：** 24
 offSystemCommonEvent(callback?: EventProcess): void
 
 取消注册通用事件回调监听。
+
+**ArkTS-Dyn起始版本：** 24
+
+**ArkTS-Sta起始版本：** 24
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
