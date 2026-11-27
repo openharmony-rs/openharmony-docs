@@ -9194,7 +9194,7 @@ Allows a system application to modify the delayed task parameters of specified a
 
 **Supported devices**: PCs/2-in-1 devices | cars | phones | tablets | TVs | wearables
 
-**Valid since**: 26.0.1
+**Valid since**: 26.1.0
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -9945,6 +9945,20 @@ With this permission, the system application can query daemon service informatio
 **Certificate-based authorization**: true
  
 **Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.SCAN_SIDELOAD_ABILITY
+ 
+Allows an application to initiate virus scanning for freely distributable applications.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
  
 **Valid since**: 26.1.0
 

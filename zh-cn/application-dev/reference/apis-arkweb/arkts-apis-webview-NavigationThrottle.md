@@ -18,6 +18,7 @@
 | [willFailRequest](#willfailrequest) | 导航失败（如网络断开、证书错误） | url、isMainFrame、errorCode、errorDescription |
 
 hasUserGesture、pageTransition、requestMethod、isRendererInitiated在willStartRequest阶段赋值，willRedirectRequest及之后阶段保持不变。
+
 每个回调返回一个[NavigationThrottleAction](./arkts-apis-webview-e.md#navigationthrottleaction)动作：
 
 - 返回CANCEL：取消本次导航，页面保持当前文档。

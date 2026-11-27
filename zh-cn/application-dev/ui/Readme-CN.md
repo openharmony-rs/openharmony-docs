@@ -6,6 +6,7 @@
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
 - [ArkUI简介](arkui-overview.md)
+- [ArkUI指南配套示例代码](arkui-kit-samples.md)
 - UI开发 (ArkTS声明式开发范式)<!--arkts-ui-development-->
   - [UI开发（ArkTS声明式开发范式）概述](arkts-ui-development-overview.md)
   - 学习UI范式基本语法<!--arkts-ui-paradigm-basic-syntax-->
@@ -22,6 +23,7 @@
         - [\@Reusable装饰器：V1组件复用](state-management/arkts-reusable.md)   
         - [\@ReusableV2装饰器：V2组件复用](state-management/arkts-new-reusableV2.md) 
         - [全局复用：集中化的组件回收与复用](state-management/arkts-global-reuse-pool.md)<!--RP7--><!--RP7End-->
+      - [自定义组件异步加载](state-management/arkts-custom-component-async-load.md)
       - 自定义组件冻结<!--arkts-component-freeze-->
         - [自定义组件冻结（V1）](state-management/arkts-custom-components-freeze.md)
         - [自定义组件冻结（V2）](state-management/arkts-custom-components-freezeV2.md)<!--RP8--><!--RP8End-->
@@ -228,6 +230,7 @@
       - [手势冲突处理](arkts-gesture-events-gesture-judge.md)
     - [支持统一拖拽](arkts-common-events-drag-event.md)
     - [支持焦点处理](arkts-common-events-focus-event.md)
+    - [管控Agent输入的交互事件](arkts-interaction-agent-input-control.md)
   - 使用动画<!--arkts-use-animation-->
     - [动画概述](arkts-animation.md)
     - 属性动画<!--arkts-animation-attribute-->
