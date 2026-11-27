@@ -2461,8 +2461,8 @@ factoryReset(): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息              |
 | -------- | --------------------- |
-| 201 |Permisson verification failed. The application does not have the permission required to call the API.|
-| 202 |Permisson verification failed. A non-system application calls a system API.|
+| 201 |Permission verification failed. The application does not have the permission required to call the API.|
+| 202 |Permission verification failed. A non-system application calls a system API.|
 | 20700003 |Unsupported operation.|
 | 27000008  |I/O error. |
 
