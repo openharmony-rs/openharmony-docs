@@ -5127,7 +5127,7 @@ struct Index {
 
 static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
 
-注册应用级键盘快捷键。快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。
+注册应用级快捷键。快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。
 
 同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
 
@@ -5222,7 +5222,7 @@ struct MultiBindingExample {
 
 static unregisterApplicationShortcut(registrationId: number): void
 
-注销指定注册标识符对应的应用级键盘快捷键绑定。仅移除该标识符对应的绑定，其他绑定不受影响。标识符不存在或已注销时，不执行任何操作。
+注销指定注册标识符对应的应用级快捷键绑定。仅移除该标识符对应的绑定，其他绑定不受影响。标识符不存在或已注销时，不执行任何操作。
 
 **起始版本：** 26.1.0
 

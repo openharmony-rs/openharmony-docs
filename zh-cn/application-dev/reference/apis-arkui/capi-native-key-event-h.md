@@ -45,8 +45,8 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md) | OH_ArkUI_KeyboardShortcutKey | 定义键盘快捷键按键结构体，描述快捷键的按键类型和按键值，用于应用级键盘快捷键的注册。<br>调用[OH_ArkUI_KeyboardShortcutKey_Create](#oh_arkui_keyboardshortcutkey_create)接口创建按键对象。<br>对象创建后，调用[OH_ArkUI_KeyboardShortcutKey_SetType](#oh_arkui_keyboardshortcutkey_settype)接口设置按键类型为字符键。<br>调用[OH_ArkUI_KeyboardShortcutKey_SetCharacter](#oh_arkui_keyboardshortcutkey_setcharacter)接口设置具体的字符值。<br>设置完成后，将按键对象传入[OH_ArkUI_ApplicationShortcut_Register](#oh_arkui_applicationshortcut_register)接口注册应用级快捷键。<br>使用完毕后，调用[OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy)接口销毁按键对象。 |
-| [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md) | OH_ArkUI_ApplicationShortcutCallbackInfo | 定义应用级键盘快捷键触发时的回调信息。该对象仅在回调执行期间有效，回调返回后不可持有。可通过[OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取触发快捷键的UI实例对应的UI上下文句柄。 |
+| [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md) | OH_ArkUI_KeyboardShortcutKey | 定义键盘快捷键按键结构体，描述快捷键的按键类型和按键值，用于应用级快捷键的注册。<br>调用[OH_ArkUI_KeyboardShortcutKey_Create](#oh_arkui_keyboardshortcutkey_create)接口创建按键对象。<br>对象创建后，调用[OH_ArkUI_KeyboardShortcutKey_SetType](#oh_arkui_keyboardshortcutkey_settype)接口设置按键类型为字符键。<br>调用[OH_ArkUI_KeyboardShortcutKey_SetCharacter](#oh_arkui_keyboardshortcutkey_setcharacter)接口设置具体的字符值。<br>设置完成后，将按键对象传入[OH_ArkUI_ApplicationShortcut_Register](#oh_arkui_applicationshortcut_register)接口注册应用级快捷键。<br>使用完毕后，调用[OH_ArkUI_KeyboardShortcutKey_Destroy](#oh_arkui_keyboardshortcutkey_destroy)接口销毁按键对象。 |
+| [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md) | OH_ArkUI_ApplicationShortcutCallbackInfo | 定义应用级快捷键触发时的回调信息。该对象仅在回调执行期间有效，回调返回后不可持有。可通过[OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext](#oh_arkui_applicationshortcutcallbackinfo_getuicontext)获取触发快捷键的UI实例对应的UI上下文句柄。 |
 
 ### 函数
 
@@ -84,8 +84,8 @@
 | [OH_ArkUI_KeyboardShortcutKeyType OH_ArkUI_KeyboardShortcutKey_GetType(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_gettype) | 获取键盘快捷键按键的类型。 |
 | [void OH_ArkUI_KeyboardShortcutKey_SetCharacter(OH_ArkUI_KeyboardShortcutKey* key, char character)](#oh_arkui_keyboardshortcutkey_setcharacter) | 设置字符键的字符值。 |
 | [char OH_ArkUI_KeyboardShortcutKey_GetCharacter(const OH_ArkUI_KeyboardShortcutKey* key)](#oh_arkui_keyboardshortcutkey_getcharacter) | 获取字符键的字符值。 |
-| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)](#oh_arkui_applicationshortcut_register) | 注册应用级键盘快捷键。 |
-| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)](#oh_arkui_applicationshortcut_unregister) | 注销应用级键盘快捷键。 |
+| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardShortcutKey* key, uint32_t modifierKeys, void* userData, OH_ArkUI_ApplicationShortcutCallback callback, int32_t* registrationId)](#oh_arkui_applicationshortcut_register) | 注册应用级快捷键。 |
+| [ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)](#oh_arkui_applicationshortcut_unregister) | 注销应用级快捷键。 |
 | [ArkUI_ContextHandle OH_ArkUI_ApplicationShortcutCallbackInfo_GetUIContext(const OH_ArkUI_ApplicationShortcutCallbackInfo* info)](#oh_arkui_applicationshortcutcallbackinfo_getuicontext) | 获取触发快捷键的UI实例对应的UI上下文句柄。 |
 
 ## 枚举类型说明
@@ -1051,7 +1051,7 @@ typedef void (*OH_ArkUI_ApplicationShortcutCallback)(const OH_ArkUI_ApplicationS
 
 **描述：**
 
-定义应用级键盘快捷键触发时的回调函数。回调在触发快捷键的UI实例所在的UI线程上同步执行。
+定义应用级快捷键触发时的回调函数。回调在触发快捷键的UI实例所在的UI线程上同步执行。
 
 **起始版本：** 26.1.0
 
@@ -1192,7 +1192,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Register(const OH_ArkUI_KeyboardSho
 
 **描述：**
 
-注册应用级键盘快捷键。必须在UI线程调用。快捷键在应用内全局生效，每次注册返回应用内唯一的注册标识符。同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。
+注册应用级快捷键。必须在UI线程调用。快捷键在应用内全局生效，每次注册返回应用内唯一的注册标识符。同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。
 
 **起始版本：** 26.1.0
 
@@ -1220,7 +1220,7 @@ ArkUI_ErrorCode OH_ArkUI_ApplicationShortcut_Unregister(int32_t registrationId)
 
 **描述：**
 
-注销应用级键盘快捷键。必须在UI线程调用。仅移除该标识符对应的绑定，其他绑定不受影响，继续正常触发。标识符不存在或已注销时，不执行任何操作。
+注销应用级快捷键。必须在UI线程调用。仅移除该标识符对应的绑定，其他绑定不受影响，继续正常触发。标识符不存在或已注销时，不执行任何操作。
 
 **起始版本：** 26.1.0
 
