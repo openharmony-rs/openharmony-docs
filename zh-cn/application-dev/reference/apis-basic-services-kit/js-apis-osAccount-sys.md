@@ -452,7 +452,7 @@ removeOsAccount(localId: number, callback: AsyncCallback&lt;void&gt;): void
 | -------- | ------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. |
+| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. <br>适用版本：24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -513,7 +513,7 @@ removeOsAccount(localId: number): Promise&lt;void&gt;
 | -------- | ------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. |
+| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. <br>适用版本：24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localId.    |
 | 12300003 | Account not found. |
@@ -1202,14 +1202,14 @@ createOsAccount(localName: string, type: OsAccountType, callback: AsyncCallback&
 | -------- | ------------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. |
+| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. <br>适用版本：24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localName or type. |
-| 12300004 | Local name already exists. |
+| 12300004 | Local name already exists. <br>适用版本：12+ |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>适用版本：24+ |
 
 **示例：**
 
@@ -1264,15 +1264,15 @@ createOsAccount(localName: string, type: OsAccountType, options?: CreateOsAccoun
 | -------- | ------------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. |
+| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. <br>适用版本：24+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid localName, type or options. |
-| 12300004 | Local name already exists. |
+| 12300004 | Local name already exists. <br>适用版本：12+ |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300015 | The short name already exists. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300015 | The short name already exists. <br>适用版本：12+ |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>适用版本：24+ |
 
 **示例：**
 
@@ -1324,15 +1324,15 @@ createOsAccountForDomain(type: OsAccountType, domainInfo: DomainAccountInfo, cal
 | -------- | ------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. |
-| 801 | Capability not supported.|
+| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. <br>适用版本：24+ |
+| 801 | Capability not supported. <br>适用版本：12+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type or domainInfo. |
 | 12300004 | Account already exists. |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>适用版本：24+ |
 
 **示例：**
 
@@ -1389,16 +1389,16 @@ createOsAccountForDomain(type: OsAccountType, domainInfo: DomainAccountInfo, opt
 | -------- | ------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. |
-| 801 | Capability not supported.|
+| 204 | Access denied due to user access control policy. Possible causes: <br/>1. The operation is restricted by the OS-account constraint. <br/>2. The required privilege for the operation has not been granted. <br>适用版本：24+ |
+| 801 | Capability not supported. <br>适用版本：12+ |
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid type, domainInfo or options. |
 | 12300004 | Account already exists. |
 | 12300005 | Multi-user not supported. |
 | 12300006 | Unsupported account type. |
 | 12300007 | The number of accounts has reached the upper limit. |
-| 12300015 | The short name already exists. |
-| 12300023 | The number of accounts of the specified type has reached the upper limit. |
+| 12300015 | The short name already exists. <br>适用版本：12+ |
+| 12300023 | The number of accounts of the specified type has reached the upper limit. <br>适用版本：24+ |
 
 **示例：**
 
@@ -3882,8 +3882,8 @@ getProperty(request: GetPropertyRequest, callback: AsyncCallback&lt;ExecutorProp
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid request. |
-| 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300003 | Account not found. <br>适用版本：12+ |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 
 **示例：**
 
@@ -3946,8 +3946,8 @@ getProperty(request: GetPropertyRequest): Promise&lt;ExecutorProperty&gt;
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid request. |
-| 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300003 | Account not found. <br>适用版本：12+ |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 
 **示例：**
 
@@ -4009,7 +4009,7 @@ getPropertyByCredentialId(credentialId: Uint8Array, keys: Array&lt;GetPropertyTy
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid keys. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 | 12300102 | The credential does not exist. |
 
 **示例：**
@@ -4194,9 +4194,9 @@ prepareRemoteAuth(remoteNetworkId: string): Promise&lt;void&gt;
 | 202 | Not system application.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid remoteNetworkId. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
-| 12300111 | Operation timeout. |
+| 12300090 | Cross-device capability not supported. <br>适用版本：20+ |
+| 12300091 | Cross-device communication failed. <br>适用版本：20+ |
+| 12300111 | Operation timeout. <br>适用版本：20+ |
 
 **示例：**
 
@@ -4258,10 +4258,10 @@ auth(challenge: Uint8Array, authType: AuthType, authTrustLevel: AuthTrustLevel, 
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid challenge, authType or authTrustLevel. |
-| 12300013 | Network exception. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300013 | Network exception. <br>适用版本：12+ |
+| 12300020 | Device hardware abnormal. <br>适用版本：20+ |
+| 12300090 | Cross-device capability not supported. <br>适用版本：20+ |
+| 12300091 | Cross-device communication failed. <br>适用版本：20+ |
 | 12300101 | The credential is incorrect. |
 | 12300102 | The credential does not exist. |
 | 12300105 | The trust level is not supported. |
@@ -4270,12 +4270,12 @@ auth(challenge: Uint8Array, authType: AuthType, authTrustLevel: AuthTrustLevel, 
 | 12300110 | The authentication is locked. |
 | 12300111 | The authentication time out. |
 | 12300112 | The authentication service is busy. |
-| 12300113 | The authentication service does not exist. |
-| 12300114 | The authentication service works abnormally. |
-| 12300117 | PIN is expired. |
-| 12300119 | Multi-factor authentication failed. |
-| 12300120 | The credentials are no longer valid. |
-| 12300211 | Server unreachable. |
+| 12300113 | The authentication service does not exist. <br>适用版本：12+ |
+| 12300114 | The authentication service works abnormally. <br>适用版本：12+ |
+| 12300117 | PIN is expired. <br>适用版本：12+ |
+| 12300119 | Multi-factor authentication failed. <br>适用版本：20+ |
+| 12300120 | The credentials are no longer valid. <br>适用版本：23+ |
+| 12300211 | Server unreachable. <br>适用版本：12+ |
 
 **示例：**
 
@@ -4337,9 +4337,9 @@ auth(challenge: Uint8Array, authType: AuthType, authTrustLevel: AuthTrustLevel, 
 | 12300002 | Invalid challenge, authType, authTrustLevel or options. |
 | 12300003 | Account not found. |
 | 12300013 | Network exception. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300020 | Device hardware abnormal. <br>适用版本：20+ |
+| 12300090 | Cross-device capability not supported. <br>适用版本：20+ |
+| 12300091 | Cross-device communication failed. <br>适用版本：20+ |
 | 12300101 | The credential is incorrect. |
 | 12300102 | The credential does not exist. |
 | 12300105 | The trust level is not supported. |
@@ -4351,8 +4351,8 @@ auth(challenge: Uint8Array, authType: AuthType, authTrustLevel: AuthTrustLevel, 
 | 12300113 | The authentication service does not exist. |
 | 12300114 | The authentication service works abnormally. |
 | 12300117 | PIN is expired. |
-| 12300119 | Multi-factor authentication failed. |
-| 12300120 | The credentials are no longer valid. |
+| 12300119 | Multi-factor authentication failed. <br>适用版本：20+ |
+| 12300120 | The credentials are no longer valid. <br>适用版本：23+ |
 | 12300211 | Server unreachable. |
 
 **示例：**
@@ -4416,11 +4416,11 @@ authUser(userId: number, challenge: Uint8Array, authType: AuthType, authTrustLev
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid challenge, authType or authTrustLevel. |
-| 12300003 | Account not found. |
-| 12300013 | Network exception. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300003 | Account not found. <br>适用版本：12+ |
+| 12300013 | Network exception. <br>适用版本：12+ |
+| 12300020 | Device hardware abnormal. <br>适用版本：20+ |
+| 12300090 | Cross-device capability not supported. <br>适用版本：20+ |
+| 12300091 | Cross-device communication failed. <br>适用版本：20+ |
 | 12300101 | The credential is incorrect. |
 | 12300102 | The credential does not exist. |
 | 12300105 | The trust level is not supported. |
@@ -4429,12 +4429,12 @@ authUser(userId: number, challenge: Uint8Array, authType: AuthType, authTrustLev
 | 12300110 | The authentication is locked. |
 | 12300111 | The authentication time out. |
 | 12300112 | The authentication service is busy. |
-| 12300113 | The authentication service does not exist. |
-| 12300114 | The authentication service works abnormally. |
-| 12300117 | PIN is expired. |
-| 12300119 | Multi-factor authentication failed. |
-| 12300120 | The credentials are no longer valid. |
-| 12300211 | Server unreachable. |
+| 12300113 | The authentication service does not exist. <br>适用版本：12+ |
+| 12300114 | The authentication service works abnormally. <br>适用版本：12+ |
+| 12300117 | PIN is expired. <br>适用版本：12+ |
+| 12300119 | Multi-factor authentication failed. <br>适用版本：20+ |
+| 12300120 | The credentials are no longer valid. <br>适用版本：23+ |
+| 12300211 | Server unreachable. <br>适用版本：12+ |
 
 **示例：**
 
@@ -5238,7 +5238,7 @@ static registerPlugin(plugin: DomainPlugin): void
 | -------- | --------------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 801 | Capability not supported.|
+| 801 | Capability not supported. <br>适用版本：18+ |
 | 12300201 | The domain plugin has been registered. |
 
 **示例：**
@@ -5291,7 +5291,7 @@ static unregisterPlugin(): void
 | -------- | --------------------------- |
 | 201 | Permission denied.|
 | 202 | Not system application.|
-| 801 | Capability not supported.|
+| 801 | Capability not supported. <br>适用版本：18+ |
 
 **示例：**
 
@@ -5482,7 +5482,7 @@ API版本10：ohos.permission.ACCESS_USER_AUTH_INTERNAL
 | 12300112 | The authentication service is busy. |
 | 12300113 | The account authentication service does not exist. |
 | 12300114 | The account authentication service works abnormally. |
-| 12300211 | Server unreachable. |
+| 12300211 | Server unreachable. <br>适用版本：11+ |
 
 **示例：**
 
@@ -5542,7 +5542,7 @@ API版本10：ohos.permission.ACCESS_USER_AUTH_INTERNAL
 | 12300112 | The authentication service is busy. |
 | 12300113 | The account authentication service does not exist. |
 | 12300114 | The account authentication service works abnormally. |
-| 12300211 | Server unreachable. |
+| 12300211 | Server unreachable. <br>适用版本：11+ |
 
 **示例：**
 
@@ -6194,8 +6194,8 @@ openSession(accountId?: number): Promise&lt;Uint8Array&gt;
 | 201 | Permission denied.|
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
-| 12300003 | Account not found. |
-| 12300008 | Restricted account. |
+| 12300003 | Account not found. <br>适用版本：12+ |
+| 12300008 | Restricted account. <br>适用版本：12+ |
 
 **示例：**
 
@@ -6243,17 +6243,17 @@ addCredential(credentialInfo: CredentialInfo, callback: IIdmCallback): void
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid credentialInfo, i.e. authType or authSubType. |
-| 12300003 | Account not found. |
-| 12300008 | Restricted account. |
-| 12300020 | Device hardware abnormal. |
-| 12300090 | Cross-device capability not supported. |
-| 12300091 | Cross-device communication failed. |
+| 12300003 | Account not found. <br>适用版本：12+ |
+| 12300008 | Restricted account. <br>适用版本：12+ |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
+| 12300090 | Cross-device capability not supported. <br>适用版本：23+ |
+| 12300091 | Cross-device communication failed. <br>适用版本：23+ |
 | 12300101 | The token is invalid. |
 | 12300106 | The authentication type is not supported. |
 | 12300109 | The authentication, enrollment, or update operation is canceled. |
 | 12300111 | The operation time out. |
 | 12300115 | The number of credentials reaches the upper limit. |
-| 12300116 | Credential complexity verification failed. |
+| 12300116 | Credential complexity verification failed. <br>适用版本：12+ |
 
 **示例：**
 
@@ -6316,13 +6316,13 @@ updateCredential(credentialInfo: CredentialInfo, callback: IIdmCallback): void
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid credentialInfo, i.e. authType or authSubType. |
-| 12300003 | Account not found. |
+| 12300003 | Account not found. <br>适用版本：12+ |
 | 12300101 | The token is invalid. |
 | 12300102 | The credential does not exist. |
 | 12300106 | The authentication type is not supported. |
 | 12300109 | The authentication, enrollment, or update operation is canceled. |
 | 12300111 | The operation time out. |
-| 12300116 | Credential complexity verification failed. |
+| 12300116 | Credential complexity verification failed. <br>适用版本：12+ |
 
 **示例：**
 
@@ -6393,9 +6393,9 @@ closeSession(accountId?: number): void
 | 201 | Permission denied.|
 | 202 | Not system application.|
 | 401 | Parameter error. Possible causes: Incorrect parameter types. |
-| 12300001 | The system service works abnormally. |
-| 12300003 | Account not found. |
-| 12300008 | Restricted account. |
+| 12300001 | The system service works abnormally. <br>适用版本：12+ |
+| 12300003 | Account not found. <br>适用版本：12+ |
+| 12300008 | Restricted account. <br>适用版本：12+ |
 
 **示例：**
 
@@ -6575,7 +6575,7 @@ getAuthInfo(callback: AsyncCallback&lt;Array&lt;EnrolledCredInfo&gt;&gt;): void
 | 201 | Permission denied.|
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 
 **示例：**
 
@@ -6624,7 +6624,7 @@ getAuthInfo(authType: AuthType, callback: AsyncCallback&lt;Array&lt;EnrolledCred
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 
 **示例：**
 
@@ -6679,7 +6679,7 @@ getAuthInfo(authType: AuthType): Promise&lt;Array&lt;EnrolledCredInfo&gt;&gt;
 | 202 | Not system application.|
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 
 **示例：**
 
@@ -6732,7 +6732,7 @@ getAuthInfo(options?: GetAuthInfoOptions): Promise&lt;Array&lt;EnrolledCredInfo&
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid options. |
 | 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 
 **示例：**
 
@@ -6790,7 +6790,7 @@ getEnrolledId(authType: AuthType, accountId?: number): Promise&lt;Uint8Array&gt;
 | 12300001 | The system service works abnormally. |
 | 12300002 | Invalid authType. |
 | 12300003 | Account not found. |
-| 12300020 | Device hardware abnormal. |
+| 12300020 | Device hardware abnormal. <br>适用版本：23+ |
 | 12300102 | The credential does not exist. |
 | 12300106 | The authentication type is not supported. |
 
