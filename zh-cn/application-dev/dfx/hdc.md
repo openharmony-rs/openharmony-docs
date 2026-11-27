@@ -2226,6 +2226,28 @@ Auth failed, cannt login the device.
 
 设备侧重新获取调试鉴权公钥文件。
 
+### E000011 设备侧额外鉴权失败
+
+**错误信息**
+
+Additiional authentication failed.
+当存在具体错误原因时，错误信息后会追加换行及具体原因
+
+**错误描述**
+
+hdc额外鉴权失败，客户端无法完成设备要求的额外身份认证
+
+**可能原因**
+
+1. jar包调用失败，如Java环境未安装、权限令牌过期或PKI服务不可达
+2. 未设置环境变量HDC_AUTH_TOOL_JAR或HDC_AUTH_SERVER_URL
+
+**处理步骤**
+
+1. 确认java命令可用，且jar文件存在
+2. 确认权限令牌已设置且在有效期内。
+3. 执行hdc kill命令后重新连接设备。
+
 ### E001000 tmode不支持设置USB调试
 
 **错误信息**
