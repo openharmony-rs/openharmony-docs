@@ -169,7 +169,7 @@ function getRemoteDeviceId(): string | undefined {
 }
 ```
 
-<!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 createSession(): void {
@@ -264,7 +264,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
 <!--RP1-->
 **ArkTS-Dyn示例：**
 
-<!-- @[abilityconnectionmanager_on](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/entryability/EntryAbility.ets) --> 
+<!-- @[abilityconnectionmanager_on](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
 ``` TypeScript
 registerSessionEvent(sessionId: number) {
@@ -293,7 +293,7 @@ registerSessionEvent(sessionId: number) {
 
 **ArkTS-Sta示例：**
 
-  <!-- @[sta_abilityconnectionmanager_on](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/ArkTS-Sta/StaticCollabSample/entry/src/main/ets/entryability/EntryAbility.ets) --> 
+  <!-- @[sta_abilityconnectionmanager_on](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/ArkTS-Sta/StaticCollabSample/entry/src/main/ets/entryability/EntryAbility.ets) -->
   
   ``` TypeScript
   registerSessionEvent(sessionId: int): void {
@@ -330,7 +330,7 @@ registerSessionEvent(sessionId: number) {
 
 应用连接成功后，开发者可在设备A或者设备B上调用sendMessage()方法给对端应用发送文本信息。
 
-<!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->  
+<!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
@@ -344,7 +344,7 @@ abilityConnectionManager.sendMessage(this.sessionId, 'message send success').the
 
 应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据。
 
-<!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
@@ -358,7 +358,7 @@ abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() =>
 
 业务协同完毕后需及时结束协同状态。若是后续短期内还有协同需要，可调用disconnect()方法断开应用间的连接，保留sessionId，以便下次继续使用该sessionId进行连接。若是短期无需使用协同业务，可直接调用destroyAbilityConnectionSession()接口销毁会话，此时会自动断开连接。
 
-<!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->  
+<!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 disconnectRemoteAbility(): void {
