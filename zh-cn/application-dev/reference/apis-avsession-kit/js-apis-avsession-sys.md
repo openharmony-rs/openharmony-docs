@@ -2029,6 +2029,67 @@ avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
 });
 ```
 
+## avSession.startCasting
+
+startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise\<void>
+
+启动投播，支持携带投播服务需要的部分扩展信息。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 该接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填 | 说明                                  |
+| -------- | ------------------------------------- | ---- | ------------------------------------- |
+| session      | [SessionToken](#sessiontoken) | 是   | 会话令牌。SessionToken表示单个token。 |
+| device | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)                        | 是   | 设备相关信息。 |
+| extraInfo | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 否   | 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 6600101  | Session service exception. |
+| 6600108 | Device connecting failed.       |
+
+**示例：**
+
+```ts
+
+let sessionId = 'xxx'; // sessionId需要通过avSession.createAVSession创建会话后获取。
+let myToken: avSession.SessionToken = {
+  sessionId: sessionId,
+}
+let myExtraInfo: avSession.ExtraInfo = {
+  key: 'xxx'
+}
+avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
+  let castDevice: avSession.OutputDeviceInfo = device;
+  console.info(`on deviceAvailable: ${device} `);
+  avSession.startCasting(myToken, castDevice, myExtraInfo).then(() => {
+    console.info('Succeeded in starting casting.');
+  });
+});
+```
+
 ## avSession.stopCasting<sup>10+</sup>
 
 stopCasting(session: SessionToken, callback: AsyncCallback\<void>): void
