@@ -3411,6 +3411,8 @@ avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
 
 ## avSession.offSystemCommonEvent<sup>24+</sup>
 
+**ArkTS-Dyn起始版本：** 24
+**ArkTS-Sta起始版本：** 24
 offSystemCommonEvent(callback?: EventProcess): void
 
 取消注册通用事件回调监听。
