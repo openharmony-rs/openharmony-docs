@@ -3,7 +3,7 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
+<!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiang1-->
 
 
