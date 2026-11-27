@@ -158,7 +158,7 @@ status: active
 
 **两种焦点管理方式**
 
-| | 音频流独立持有焦点 | 音频会话统一持有焦点 |
+| 对比项 | 音频流独立持有焦点 | 音频会话统一持有焦点 |
 |---|---|---|
 | 适用场景 | 仅需修改焦点策略，各音频流仍独立申请和释放焦点。 | 需要多条音频流连续播放，避免流切换时焦点释放导致漏音或其他应用音频恢复。 |
 | 典型场景 | 短视频结束后希望后台音乐自动恢复。 | 多个短视频滑动播放避免漏音、VoIP通话多流连贯。 |
@@ -175,7 +175,9 @@ status: active
 | [MUTE_WHEN_INTERRUPTED](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24) | 0x00000002 | 24 | 流静音，保持Running状态。 | 收到MUTE后静音，收到UNMUTE后自动恢复有声。 | 直播/视频等画面不能中断的场景。 |
 | [PAUSE_WHEN_INTERRUPTED](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audiosessionbehaviorflags24) | 0x00000004 | 26.0.0 | 流暂停。 | 收到PAUSE后暂停，收到RESUME后主动调start()恢复。 | 带进度条的音乐播放器等需要恢复到打断前位置的场景。 |
 
-> **注意**：两者不能共存，同时设置只有PAUSE_WHEN_INTERRUPTED生效。使用PAUSE_WHEN_INTERRUPTED时必须先调用[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景，否则配置不生效。使用MUTE_WHEN_INTERRUPTED时，录音流在通话中断静音期间不可手动调stop()/pause()，释放焦点后无法重新获取。
+> **注意**：
+>
+> 两者不能共存，同时设置只有PAUSE_WHEN_INTERRUPTED生效。使用PAUSE_WHEN_INTERRUPTED时必须先调用[setAudioSessionScene](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionscene20)设置场景，否则配置不生效。使用MUTE_WHEN_INTERRUPTED时，录音流在通话中断静音期间不可手动调stop()/pause()，释放焦点后无法重新获取。
 
 会话行为可通过以下两种方式配置：
 - 通过AudioSession的[setAudioSessionBehavior](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setaudiosessionbehavior24)设置，对会话内所有流生效。
@@ -344,11 +346,12 @@ async toggleStreamB() { // 切换流B的播放状态。
     }
   } else { // 流B未播放，用户要开始播放流B。
     if (this.appControl && this.currentMode === InterruptMode.SHARE_MODE && 
-    this.streamAPlaying) { // 流A正在播放，暂停流A。
+      this.streamAPlaying) { // 流A正在播放，暂停流A。
       await this.streamA.pausePlay(); // 主动暂停流A，后续可恢复，而非让系统停止流A导致不可恢复。
       this.streamAPausedByApp = true; // 标记流A是被应用管控暂停的，流B停止后需要自动恢复流A。
-      this.promptAction.showToast({ message: $r('app.string.app_control_stream_a_pause'),
-       duration: TOAST_DURATION });
+      this.promptAction.showToast({ 
+        message: $r('app.string.app_control_stream_a_pause'),
+        duration: TOAST_DURATION });
     }
     await this.streamB.startPlay(); // 开始流B的音频输出。
   }

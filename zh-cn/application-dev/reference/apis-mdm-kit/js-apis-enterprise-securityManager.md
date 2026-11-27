@@ -2855,6 +2855,220 @@ try {
 }
 ```
 
+## securityManager.setEnterpriseResetPolicy
+
+setEnterpriseResetPolicy(policy: EnterpriseResetPolicy): void
+
+设置企业设备复位策略，用于管控设备复位（恢复出厂设置）时的企业账号认证要求。策略设置后立即生效（热生效），可通过[getEnterpriseResetPolicy](#securitymanagergetenterpriseresetpolicy)查询当前策略，验证设置是否生效。
+
+> **说明：**
+>
+> 设置为ENTERPRISE_ACCOUNT_AUTH_ON后，用户通过“设置-系统-重置-恢复出厂设置-重置本机”菜单操作设备恢复出厂时需通过企业账号认证。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**设备行为差异：** 该接口仅在PC/2in1设备中可正常调用，在其他设备中返回801错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型     | 必填 | 说明                                                         |
+| ------ | -------- | ---- | ------------------------------------------------------------ |
+| policy | [EnterpriseResetPolicy](#enterpriseresetpolicy) | 是   | 企业设备复位策略。取值及含义请参见[EnterpriseResetPolicy](#enterpriseresetpolicy)：建议先通过[getEnterpriseResetPolicy](#securitymanagergetenterpriseresetpolicy)查询设备当前策略，再按企业安全要求设置。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+try {
+  // 开启企业账号认证，设备复位前需通过企业账号认证
+  securityManager.setEnterpriseResetPolicy(securityManager.EnterpriseResetPolicy.ENTERPRISE_ACCOUNT_AUTH_ON);
+  console.info('Succeeded in setting enterprise reset policy');
+
+  // 查询设置后的策略，验证是否生效
+  let policy: securityManager.EnterpriseResetPolicy = securityManager.getEnterpriseResetPolicy();
+  console.info(`Current enterprise reset policy: ${policy}`);
+} catch (err) {
+  console.error(`Failed to set enterprise reset policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getEnterpriseResetPolicy
+
+getEnterpriseResetPolicy(): EnterpriseResetPolicy
+
+查询当前的企业设备复位策略，即设备恢复出厂设置时是否要求企业账号认证。策略取值见[EnterpriseResetPolicy](#enterpriseresetpolicy)。企业可通过本接口进行策略审计和合规性检查，并校验已下发的策略是否生效。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型     | 说明                                                         |
+| -------- | ------------------------------------------------------------ |
+| [EnterpriseResetPolicy](#enterpriseresetpolicy) | 当前企业设备复位策略。各取值的含义请参见[EnterpriseResetPolicy](#enterpriseresetpolicy)。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+try {
+  let policy: securityManager.EnterpriseResetPolicy = securityManager.getEnterpriseResetPolicy();
+  console.info(`Succeeded in getting enterprise reset policy, policy: ${policy}`);
+} catch (err) {
+  console.error(`Failed to get enterprise reset policy. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## securityManager.getCredentialId
+
+getCredentialId(authToken: Uint8Array, allowableDuration: number): Promise&lt;bigint&gt;
+
+解析认证令牌，并获取用户凭据ID（如人脸、指纹ID等）。企业可通过本接口获取用户凭据ID，用于企业设备安全审计、身份核验等场景。使用Promise异步回调。
+
+> **说明：**
+>
+> 本接口返回的用户凭据ID为系统用户认证框架签发的数字ID，与[getUserExtendCredential](#securitymanagergetuserextendcredential)返回的用户扩展凭据信息中的credentialId（Uint8Array类型）含义不同，请注意区分。
+>
+> 用户凭据ID涉及用户的敏感信息，请遵循隐私合规要求，在告知用户并获得授权后使用，并对用户凭据ID进行加密存储和安全传输，避免泄露。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| authToken | Uint8Array | 是 | 认证令牌，用户通过人脸、指纹等认证成功后由[用户认证](../apis-user-authentication-kit/js-apis-useriam-userauth.md)模块签发。最大长度为1024字节。 |
+| allowableDuration | number | 是 | 解析认证令牌的有效时长，单位为毫秒。取值需大于0且小于等于86400000。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;bigint&gt; | Promise对象，返回用户凭据ID。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout. |
+| 9201057  | Invalid authentication token. |
+| 9201058  | The authentication token parsing duration is out of the allowed range. |
+
+**示例：**
+
+```ts
+import { userAuth } from '@kit.UserAuthenticationKit';
+import { securityManager } from '@kit.MDMKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// 先调用用户认证模块完成用户认证并获取authToken，再调用getCredentialId接口获取用户凭据ID。
+
+/**
+ * 步骤1：调用认证模块接口完成用户认证，获取authToken。
+ */
+function getAuthToken(): Promise<Uint8Array> {
+  return new Promise<Uint8Array>((resolve, reject) => {
+    try {
+      // 步骤1.1：设置认证参数。challenge为随机数，长度不超过32字节，用于防重放攻击。
+      const challenge: Uint8Array = cryptoFramework.createRandom().generateRandomSync(16).data;
+      const authParam: userAuth.AuthParam = {
+        challenge: challenge,
+        authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
+        authTrustLevel: userAuth.AuthTrustLevel.ATL3
+      };
+      // 步骤1.2：配置认证界面。
+      const widgetParam: userAuth.WidgetParam = {
+        title: '身份认证'
+      };
+      // 步骤1.3：获取认证对象。
+      const userAuthInstance: userAuth.UserAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
+      // 步骤1.4：订阅认证结果。
+      userAuthInstance.on('result', {
+        onResult: (result: userAuth.UserAuthResult) => {
+          userAuthInstance.off('result');
+          if (result.result === userAuth.UserAuthResultCode.SUCCESS && result.token !== undefined) {
+            resolve(result.token);
+          } else {
+            reject(new Error(`Authentication failed. result: ${result.result}`));
+          }
+        }
+      });
+      // 步骤1.5：启动认证。
+      userAuthInstance.start();
+    } catch (error) {
+      reject(error as BusinessError);
+    }
+  });
+}
+
+/**
+ * 步骤2：使用authToken调用getCredentialId获取用户凭据ID。
+ */
+async function queryCredentialId(): Promise<void> {
+  try {
+    // 步骤2.1：获取authToken。
+    const authToken: Uint8Array = await getAuthToken();
+    // 步骤2.2：设置allowableDuration并调用getCredentialId接口。allowableDuration单位为毫秒，取值范围(0, 86400000]。
+    const allowableDuration: number = 60000;
+    const credentialId: bigint = await securityManager.getCredentialId(authToken, allowableDuration);
+    // 步骤2.3：用户凭据ID涉及敏感信息，实际开发中请勿打印明文。
+    console.info('Succeeded in getting credentialId.');
+  } catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to get credentialId. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
 ## CertBlob
 
 证书信息。
@@ -3017,6 +3231,22 @@ try {
 | credentialId | Uint8Array | 否   | 否   | 指示凭据ID。       |
 | pluginInfo   | string     | 否   | 否   | 指示认证插件信息。 |
 
+## EnterpriseResetPolicy
+
+企业设备复位策略枚举。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称                      | 值 | 说明                                                         |
+| ------------------------- | -- | ------------------------------------------------------------ |
+| DEFAULT                   | 0  | 默认策略，使用系统默认的企业复位认证要求。                   |
+| ENTERPRISE_ACCOUNT_AUTH_ON | 1 | 企业账号认证开启，设备复位前需通过企业账号认证，未通过认证无法完成复位。 |
+| ENTERPRISE_ACCOUNT_AUTH_OFF | 2 | 企业账号认证关闭，设备复位时不要求通过企业账号认证。        |
+
 ## UnlockPolicy
 
 表示设备解锁策略。
@@ -3030,5 +3260,6 @@ try {
 | 名称                  | 值 | 说明                                       |
 | --------------------- | -- | ------------------------------------------ |
 | DEFAULT               | 0  | 系统内置认证方式单独解锁，使用系统内置的锁屏认证方式解锁设备。                         |
-| EXTENDED_AUTH_ONLY    | 1  | 三方自定义认证单独解锁，解锁设备时仅通过三方自定义认证方式进行身份验证，无需系统锁屏密码。                       |
-| EXTENDED_AUTH_REQUIRED | 2  | 三方自定义认证与系统内置认证融合解锁，解锁设备时需同时通过三方自定义认证方式和系统锁屏密码进行身份验证。           |
+| EXTENDED_AUTH_ONLY    | 1  | 三方自定义认证单独解锁，解锁设备时仅通过三方自定义认证方式进行身份验证，无需通过系统内置的锁屏认证方式。                       |
+| EXTENDED_AUTH_REQUIRED | 2  | 三方自定义认证与系统内置认证融合解锁，解锁设备时需同时通过三方自定义认证和系统内置认证进行身份验证。           |
+| EXTENDED_AUTH_OPTIONAL | 3  | 三方自定义认证与系统内置认证可选解锁，解锁设备时可选择通过三方自定义认证或系统内置认证其中一种方式进行身份验证。<br>**起始版本：** 26.1.0    |

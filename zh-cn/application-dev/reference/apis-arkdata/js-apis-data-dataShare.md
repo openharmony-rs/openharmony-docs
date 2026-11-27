@@ -10,7 +10,7 @@
 
 > **说明：** 
 >
-> - 本模块首批接口从<!--RP1-->API version 9<!--RP1End-->开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
 > - 本模块接口仅可在Stage模型下使用。
 
@@ -155,7 +155,7 @@ export default class EntryAbility extends UIAbility {
 
 | 名称       | 类型                                                          | 只读 | 可选 | 说明           |
 | ---------- | ----------------------------------------------------------- | ---- | ---- | -------------- |
-| type      | [DataProxyType](#dataproxytype20)                            | 否 | 否   | 数据代理操作的类型。 |
+| type      | [DataProxyType](#dataproxytype20)                            | 否 | 否   | 数据代理操作的类型，此字段取值不生效。 |
 | maxValueLength  | [DataProxyMaxValueLength](#dataproxymaxvaluelength)  | 否 | 是   | 设置共享配置的值允许的最大长度。如果未填写，默认为MAX_LENGTH_4K，即共享配置的值允许的最大长度为4096字节。<br>**起始版本：** 26.0.0 |
 
 ## DataProxyMaxValueLength
