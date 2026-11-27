@@ -3314,7 +3314,7 @@ aVCastController.offVideoSizeChange();
 
 sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 
-发送系统控制命令。系统会自动选择接收方。
+发送通用事件命令。
 
 **需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
@@ -3329,7 +3329,7 @@ sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 | 参数名  | 类型                                  | 必填 | 说明                                |
 | ------- | ------------------------------------- | ---- | ----------------------------------- |
 | command | string | 是   | 要发送的命令名称。 |
-| args | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 是   | 命令的参数信息。 |
+| args | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 是   |  事件参数。 |
 
 **返回值：**
 
