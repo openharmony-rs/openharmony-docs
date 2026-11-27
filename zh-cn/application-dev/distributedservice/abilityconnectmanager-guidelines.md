@@ -169,7 +169,7 @@ function getRemoteDeviceId(): string | undefined {
 }
 ```
 
-<!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
 
 ``` TypeScript
   createSession(): void {
@@ -267,56 +267,71 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
 <!-- @[abilityconnectionmanager_on](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/entryability/EntryAbility.ets) --> 
 
 ``` TypeScript
-registerSessionEvent(sessionId: number) {
-  abilityConnectionManager.on('connect',sessionId,(callbackInfo) => {
-    AppStorage.setOrCreate<boolean>('isConnected', true);
-    AppStorage.setOrCreate<string>('receiveMessage', 'connect success');
-  });
-  abilityConnectionManager.on('disconnect',sessionId,(callbackInfo) => {
-    abilityConnectionManager.destroyAbilityConnectionSession(sessionId)
-    AppStorage.setOrCreate<boolean>('isConnected', false);
-    AppStorage.setOrCreate<string>('receiveMessage', 'session disconnect');
-  })
-  abilityConnectionManager.on('receiveMessage',sessionId,(callbackInfo) => {
-    AppStorage.setOrCreate<string>('receiveMessage', callbackInfo.msg);
-    if (callbackInfo.msg == 'startStream') {
-      hilog.info(0x0000, 'testTag', 'startStream');
-    }
-  })
-  abilityConnectionManager.on('receiveData',sessionId,(callbackInfo) => {
-    let decoder = util.TextDecoder.create('utf-8');
-    let str = decoder.decodeToString(new Uint8Array(callbackInfo.data));
-    AppStorage.setOrCreate<string>('receiveMessage', str);
-  })
-}
+  registerSessionEvent(sessionId: number) {
+    abilityConnectionManager.on('connect',sessionId,(callbackInfo) => {
+      AppStorage.setOrCreate<boolean>('isConnected', true);
+      AppStorage.setOrCreate<string>('receiveMessage', 'connect success');
+    });
+    abilityConnectionManager.on('disconnect',sessionId,(callbackInfo) => {
+      abilityConnectionManager.destroyAbilityConnectionSession(sessionId)
+      AppStorage.setOrCreate<boolean>('isConnected', false);
+      AppStorage.setOrCreate<string>('receiveMessage', 'session disconnect');
+    })
+    abilityConnectionManager.on('receiveMessage',sessionId,(callbackInfo) => {
+      AppStorage.setOrCreate<string>('receiveMessage', callbackInfo.msg);
+      if (callbackInfo.msg == 'startStream') {
+        hilog.info(0x0000, 'testTag', 'startStream');
+      }
+    })
+    abilityConnectionManager.on('receiveData',sessionId,(callbackInfo) => {
+      let decoder = util.TextDecoder.create('utf-8');
+      let str = decoder.decodeWithStream(new Uint8Array(callbackInfo.data));
+      AppStorage.setOrCreate<string>('receiveMessage', str);
+    })
+  }
 ```
 
 **ArkTS-Sta示例：**
 
   <!-- @[sta_abilityconnectionmanager_on](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/ArkTS-Sta/StaticCollabSample/entry/src/main/ets/entryability/EntryAbility.ets) --> 
-  
-  ``` TypeScript
-  registerSessionEvent(sessionId: int): void {
-    hilog.info(0x0000, TAG, 'registerSessionEvent called');
+  ```ts
+  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
+  import { hilog } from '@kit.PerformanceAnalysisKit';
+  import { AppStorage } from '@kit.ArkUI';
+
+  function registerSessionEvent(sessionId: int): void {
+    hilog.info(0x0000, 'testTag', 'registerSessionEvent called');
     abilityConnectionManager.onConnect(sessionId, (callbackInfo: abilityConnectionManager.EventCallbackInfo) => {
-      hilog.info(0x0000, TAG, 'onConnect called');
-      hilog.info(0x0000, TAG, 'Session connected');
+      hilog.info(0x0000, 'testTag', 'onConnect called');
+      AppStorage.setOrCreate('receiveMessage', 'connect success');
+      hilog.info(0x0000, 'testTag', 'Session connected');
     });
-  
+
     abilityConnectionManager.onDisconnect(sessionId, (callbackInfo: abilityConnectionManager.EventCallbackInfo) => {
-      hilog.info(0x0000, TAG, 'onDisconnect called');
+      hilog.info(0x0000, 'testTag', 'onDisconnect called');
       abilityConnectionManager.destroyAbilityConnectionSession(sessionId);
-      hilog.info(0x0000, TAG, 'Session disconnected');
+      try {
+        AppStorage.setOrCreate('isConnected', false);
+        AppStorage.setOrCreate('receiveMessage', 'session disconnect');
+      } catch (err) {
+        hilog.error(0x0000, 'testTag', 'Error in onDisconnect');
+      }
+      hilog.info(0x0000, 'testTag', 'Session disconnected');
     });
-  
+
     abilityConnectionManager.onReceiveMessage(sessionId, (callbackInfo: abilityConnectionManager.EventCallbackInfo) => {
-      hilog.info(0x0000, TAG, 'onReceiveMessage message called');
+      hilog.info(0x0000, 'testTag', 'onReceiveMessage called');
       const msg = callbackInfo.msg !== undefined && callbackInfo.msg !== null ? callbackInfo.msg : '';
-      hilog.info(0x0000, TAG, 'Received message: ' + msg);
+      try {
+        AppStorage.setOrCreate('receiveMessage', msg);
+      } catch (err) {
+        hilog.error(0x0000, 'testTag', 'Error in onReceiveMessage');
+      }
+      hilog.info(0x0000, 'testTag', 'Received message: ' + msg);
     });
-  
+
     abilityConnectionManager.onReceiveData(sessionId, (callbackInfo: abilityConnectionManager.EventCallbackInfo) => {
-      hilog.info(0x0000, TAG, 'Received data');
+      hilog.info(0x0000, 'testTag', 'Received data');
     });
   }
   ```
@@ -330,7 +345,7 @@ registerSessionEvent(sessionId: number) {
 
 应用连接成功后，开发者可在设备A或者设备B上调用sendMessage()方法给对端应用发送文本信息。
 
-<!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->  
 
   ```ts
   import { abilityConnectionManager } from '@kit.DistributedServiceKit';
@@ -345,15 +360,19 @@ registerSessionEvent(sessionId: number) {
   ```
 
 **2.发送字节流数据**
-<!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
 
-``` TypeScript
-abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
-  hilog.info(0x0000, 'testTag', 'sendMessage success');
-}).catch((error: BusinessError) => {
-  hilog.error(0x0000, 'testTag', 'sendMessage failed');
-});
-```
+应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据。
+
+<!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
+
+  ```ts
+  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
+  import { hilog } from '@kit.PerformanceAnalysisKit';
+  import { util } from '@kit.ArkTS';
+
+  let textEncoder = util.TextEncoder.create("utf-8");
+  const arrayBuffer  = textEncoder.encodeInto("data send success");
+
   abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
     hilog.info(0x0000, 'testTag', 'sendData success');
   }).catch(() => {
@@ -365,7 +384,7 @@ abilityConnectionManager.sendMessage(this.sessionId, 'message send success').the
 
 业务协同完毕后需及时结束协同状态。若是后续短期内还有协同需要，可调用disconnect()方法断开应用间的连接，保留sessionId，以便下次继续使用该sessionId进行连接。若是短期无需使用协同业务，可直接调用destroyAbilityConnectionSession()接口销毁会话，此时会自动断开连接。
 
-<!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
+<!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->  
 
   ```ts
   import { abilityConnectionManager } from '@kit.DistributedServiceKit';
