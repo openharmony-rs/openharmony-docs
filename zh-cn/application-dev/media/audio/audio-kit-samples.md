@@ -28,7 +28,7 @@ status: active
 | 低时延录音 | [AudioCapturerSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCapturerSampleC) | C/C++ | 查询设备是否支持低时延录制，配置低时延模式并监听录制通路状态变化。 |
 | 系统音频录制 | [AudioCaptureSampleJS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS) | ArkTS | 使用AudioCapturer配置内录模式，确认用户授权和启动结果后，通过回调获取系统播放的PCM数据。 |
 | 系统音频录制 | [AudioCapturerSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCapturerSampleC) | C/C++ | 使用OHAudio配置内录模式，通过异步回调确认启动结果，并接收系统播放的PCM数据。 |
-| 后台录音长时任务 | [AudioVoIPCallSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC) | ArkTS | 参考工程中的ArkTS代码，申请和取消录音类型的长时任务，使前台启动的录音可在退至后台后持续运行。 |
+| 后台录音长时任务 | [AudioVoIPCallSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC) | ArkTS | 申请和取消录音类型的长时任务，使前台启动的录音可在退至后台后持续运行。 |
 | 音频录制与播放 | [OHAudio](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio) | C/C++ | 使用OHAudio实现音频录制和播放。 |
 
 ## 相关主题推荐
