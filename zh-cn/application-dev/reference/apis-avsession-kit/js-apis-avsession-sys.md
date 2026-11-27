@@ -3374,6 +3374,8 @@ avSession.sendSystemCommonCommand('BYPASS_COMMAND', {
 
 onSystemCommonEvent(callback: EventProcess): void
 
+**ArkTS-Dyn起始版本：** 24
+**ArkTS-Sta起始版本：** 24
 监听系统通用事件命令回调。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
