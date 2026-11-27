@@ -17,3 +17,4 @@
     - [启动应用命令（start）](cli-command-start.md)
     - [查询应用信息命令（public-dump）](cli-public-dump.md)
     - [剪贴板工具（ohos-pasteboard）](cli-command-pasteboard.md)
+    - [字体管理命令（ohos-fontManager）](cli-command-font-manager.md)
