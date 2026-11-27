@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=23b90a9f0d809e2f9c0564bfb86befaf8a00ba9e translatedAt=2026-11-13T02:20:44.623Z pushedAt=2026-11-13T09:44:30.416Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7d7be7746c79d99fc9a1c736eb28101a77efb468 translatedAt=2026-11-26T12:01:27.733Z pushedAt=2026-11-27T09:24:32.925Z nl=1 -->
 
 > **NOTE**
 >
@@ -412,7 +412,6 @@ Device connection error.
 Make sure that devices (for example, the mobile phone and the watch) are properly connected.
 <!--DelEnd-->
 
-<!--Del-->
 ## 1600022 Invalid Bundle Information
 
 **Error Message**
@@ -430,7 +429,6 @@ The specified bundle name does not exist.
 **Solution**
 
 Check whether the bundle information is correct.
-<!--DelEnd-->
 
 ## 1600023 NotificationSubscriberExtensionAbility Not Implemented
 
@@ -547,7 +545,7 @@ The notification is a third-party live view notification, a system live view not
 
 **Solution**
 
-Check whether the notification is third-party live view notification, system live view notification, or other types that cannot be deleted when you set the notification snooze.
+Check whether the notification is a third-party live view notification, a system live view notification, or another type that cannot be deleted when you set the notification snooze.
 <!--DelEnd-->
 
 ## 1600029 Failed to Find the ExtensionAbility for the Custom Extension Area of the Live View Widget

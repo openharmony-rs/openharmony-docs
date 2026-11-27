@@ -6,13 +6,15 @@
 <!--Designer: @autojuan-->
 <!--Tester: @tinygreyy-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=6ee5a5a175fe044c581693dd9f99b93f44abf3b8 translatedAt=2026-08-28T01:33:13.987Z pushedAt=2026-08-28T06:20:49.143Z -->
+<!-- md-trans-meta sourceCommit=3d3fdad68f337b7b5b18048c339ebc8c9292d736 translatedAt=2026-11-26T12:16:26.055Z pushedAt=2026-11-27T09:24:32.936Z nl=1 -->
 
 Creates an **AtomicServiceMenuBar** object based on the UI context of the current atomic service. The object is used to control the display of the menu function capsule in the upper right corner.
 
 > **NOTE**
 >
 > This component is supported since API version 23. Updates will be marked with a superscript to indicate their earliest API version.
+>
+> This module provides system APIs.
 
 ## Modules to Import
 
@@ -72,6 +74,7 @@ Sets the display state of the menu function capsule of the current atomic servic
 | ---- | ----------------------------- | ---- | -------------------- |
 | visible | boolean | Yes| Expected status of the menu function capsule. true: The menu function capsule is displayed. false: The menu function capsule is hidden.|
 
+
 ## Example
 
 ```ts
@@ -118,7 +121,6 @@ struct Index {
   }
 }
 ```
-
 After the **Hide menu function capsule** button is clicked, the menu function capsule is hidden.
 
 ![AtomicServiceMenuBarDemo01](figures/AtomicServiceMenuBarDemo01.png)

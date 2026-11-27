@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=c840b9a8f02f445d6c590b1f99e03469a633d5eb translatedAt=2026-11-13T02:26:33.764Z pushedAt=2026-11-13T09:44:30.435Z nl=1 -->
+<!-- md-trans-meta sourceCommit=63561ab332ff43063c1262d58fd7b8a65f8850cf translatedAt=2026-11-26T12:04:52.481Z pushedAt=2026-11-27T09:24:32.928Z nl=1 -->
 
 This module provides system APIs for notification management, including publishing a notification to a specified user, publishing and canceling proxy notifications, creating, obtaining, and removing [notification slots](../../notification/notification-glossary.md#notification-slot), setting and querying the enabled states of the notification, badge, and slot, setting and querying the Do Not Disturb time and Do Not Disturb mode configuration, managing [distributed notification](../../notification/notification-glossary.md#distributed-notification) collaboration, managing notification publishing permission control, obtaining active notification information, setting the [notification reminder method](../../notification/notification-glossary.md#notification-reminder-mode), subscribing to [system live view](../../notification/notification-glossary.md#system-live-view), registering notification verification callbacks, managing notification priority policies, and setting advanced functions such as [geofence](../../notification/notification-glossary.md#geofence), ringtone information, and silent reminder.
 
@@ -1511,6 +1511,127 @@ notificationManager.getSlotNumByBundle(bundle).then((data: number) => {
 });
 ```
 
+## notificationManager.setSlotFlagsByBundle
+
+setSlotFlagsByBundle(bundle: BundleOption, slotFlags: number, notificationType: NotificationType): Promise\<void\>
+
+Sets the notification reminder method switch for the notification type of the specified application. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Notification.Notification
+
+**Device behavior differences:** This API can be properly called on Phone and Tablet devices. If it is called on other device types, error code 801 is returned.
+
+**Required permissions:** ohos.permission.NOTIFICATION_CONTROLLER
+
+**System API:** This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------------ | ---- | ---------- |
+| bundle | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | Yes | Bundle information of the application. |
+| slotFlags | number | Yes | Notification reminder method switch.<br>- Bit 0: sound alert. The value **0** means to disable the feature, and **1** means the opposite.<br>- Bit 1: locking the screen. The value **0** means to disable the feature, and **1** means the opposite.<br>- Bit 2: banner. The value **0** means to disable the feature, and **1** means the opposite.<br>- Bit 3: turning on the screen. The value **0** means to disable the feature, and **1** means the opposite.<br>- Bit 4: vibration. The value **0** means to disable the feature, and **1** means the opposite.<br>- Bit 5: notification icon in the status bar. The value **0** means to disable the feature, and **1** means the opposite. |
+| notificationType | [NotificationType](#notificationtype) | Yes | Notification type. |
+
+**Return value**
+
+| Type      | Description        |
+|---------|-----------|
+| Promise\<void\> | Promise that returns no value. |
+
+**Error code:**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md), [Notification Error Codes](errorcode-notification.md), and [Bundle Error Codes](../../reference/apis-ability-kit/errorcode-bundle.md).
+
+| ID | Error Message                                  |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Not system application to call the interface. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 1600001  | Internal error.                          |
+| 1600002  | Marshalling or unmarshalling error.      |
+| 1600003  | Failed to connect to the service.        |
+| 17700001 | The specified bundle name was not found. |
+
+**Example**
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName', uid: 0 };
+let slotFlags: number = 1;
+let notificationType: notificationManager.NotificationType =
+    notificationManager.NotificationType.PRIORITY_NOTIFICATION;
+try {
+    notificationManager.setSlotFlagsByBundle(bundleOption, slotFlags, notificationType).then(() => {
+        console.info(`setSlotFlagsByBundle success`);
+    })
+} catch (e) {
+    let error: BusinessError = e as BusinessError
+    console.error(`setSlotFlagsByBundle failed, code is ${error.code}, message is ${error.message}`);
+}
+```
+
+## notificationManager.getSlotFlagsByBundle
+
+getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): Promise\<number\>
+
+Obtains the reminder method switch of a notification type in the specified application. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**System capability:** SystemCapability.Notification.Notification
+
+**Device behavior differences:** This API can be properly called on phones and tablets. If it is called on other device types, error code 801 is returned.
+
+**Required permissions:** ohos.permission.NOTIFICATION_CONTROLLER
+
+**System API:** This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------------ | ---- | ---------- |
+| bundle | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | Yes | Bundle information of the application. |
+| notificationType | [NotificationType](#notificationtype) | Yes | Notification type. |
+
+**Return value**
+
+| Type                                                        | Description                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------ |
+| Promise\<number\>| Promise used to return the notification reminder method switch. |
+
+**Error code**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md), [Notification Error Codes](errorcode-notification.md), and [Bundle Error Codes](../../reference/apis-ability-kit/errorcode-bundle.md).
+
+| ID | Error Message                                  |
+| -------- | ---------------------------------------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Not system application to call the interface. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
+| 1600001  | Internal error.                          |
+| 1600002  | Marshalling or unmarshalling error.      |
+| 1600003  | Failed to connect to the service.        |
+| 17700001 | The specified bundle name was not found. |
+
+**Example**
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName', uid: 0 };
+let notificationType: notificationManager.NotificationType =
+    notificationManager.NotificationType.PRIORITY_NOTIFICATION;
+try {
+    notificationManager.getSlotFlagsByBundle(bundleOption, notificationType).then((data: number) => {
+        console.info(`getSlotFlagsByBundle success data: ${data}`);
+    })
+} catch (e) {
+    let error: BusinessError = e as BusinessError
+    console.error(`getSlotFlagsByBundle failed, code is ${error.code}, message is ${error.message}`);
+}
+```
 
 ## notificationManager.getAllActiveNotifications
 
@@ -7178,7 +7299,7 @@ Different types correspond to different [SlotLevel](js-apis-notificationManager.
 
 | Name                               | Value    | Description                                                        |
 | ----------------------------------- | ------ | ------------------------------------------------------------ |
-| EMERGENCY_INFORMATION<sup>12+</sup> | 10     | Emergency event. **System API**: This is a system API.                              |
+| EMERGENCY_INFORMATION<sup>(deprecated)</sup> | 10     | Emergency event.<br>Supported since API version 12, deprecated since API version 26.1.0.<br>**System API**: This API is a system API.                               |
 
 
 ## NotificationControlFlagStatus<sup>12+</sup>
@@ -7464,6 +7585,23 @@ Describes the application notification strategy.
 | STATUS_USER_DEFINED | 1<<3 | Only user-defined.|
 | STATUS_APPLICATION_DEFINED | 1<<4 | Only application-defined.|
 | STATUS_ALL_PRIORITY | 1<<5 | All.|
+
+## NotificationType
+
+Describes the notification type.
+
+**Since:** 26.1.0
+
+**System capability**: SystemCapability.Notification.Notification
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+| Name                | Value | Description                             |
+| ------------------- | --- | --------------------------------- |
+| NOTIFICATION | 0 | Normal notification. |
+| PRIORITY_NOTIFICATION | 1 | Priority notification. |
 
 ## GroupInfo
 
