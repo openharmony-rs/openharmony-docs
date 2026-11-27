@@ -301,17 +301,13 @@ registerSessionEvent(sessionId: number) {
 
 <!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
-    hilog.info(0x0000, 'testTag', 'sendMessage success');
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'sendMessage failed');
-  });
-  ```
+``` TypeScript
+abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
+  hilog.info(0x0000, 'testTag', 'sendMessage success');
+}).catch((error: BusinessError) => {
+  hilog.error(0x0000, 'testTag', 'sendMessage failed');
+});
+```
 **2.发送字节流数据**
 
 应用连接成功后，开发者可在设备A或者设备B上调用sendData()方法给对端应用发送字节数据。
