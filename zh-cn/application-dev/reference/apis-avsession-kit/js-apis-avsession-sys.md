@@ -3486,7 +3486,7 @@ avSession.offSystemCommonEvent();
 
 播放设备的相关信息。
 
-| 名称       | 类型           | 必填 | 说明                   |
+| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 |  HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**ArkTS-Dyn起始版本**：24  <br>**ArkTS-Sta起始版本**：24  |
 | ---------- | -------------- | ---- | ---------------------- |
 | ipAddress | string | 否   | 播放设备的IP地址。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：10 <br>**ArkTS-Sta起始版本**：22    |
 | providerId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 播放设备提供商。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：10 <br>**ArkTS-Sta起始版本**：22   |
