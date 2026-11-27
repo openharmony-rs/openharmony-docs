@@ -1539,6 +1539,60 @@ try {
 };
 ```
 
+## securityManager.getEnterpriseReSignatureCertificates
+
+getEnterpriseReSignatureCertificates(accountId: number): Array&lt;ReSignatureCertificateInfo&gt;
+
+获取指定用户下企业重签名证书信息。本接口查询的是通过[installEnterpriseReSignatureCertificate](#securitymanagerinstallenterpriseresignaturecertificate24)接口安装到指定用户下的证书。如需卸载证书，请调用[uninstallEnterpriseReSignatureCertificate](#securitymanageruninstallenterpriseresignaturecertificate24)接口。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SECURITY
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型   | 必填 | 说明                                                         |
+| --------- | ------ | ---- | ------------------------------------------------------------ |
+| accountId | number | 是   | 用户ID，指定具体用户，取值范围：大于等于0。accountId可以通过@ohos.account.osAccount中的[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。 |
+
+**返回值：**
+
+| 类型   | 说明                 |
+| ------ | -------------------- |
+| Array&lt;[ReSignatureCertificateInfo](#resignaturecertificateinfo)&gt; | 返回指定用户下已安装的企业重签名证书信息列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200006  | The specified account ID is invalid. |
+| 9200016  | Service timeout. |
+
+**示例：**
+
+```ts
+import { securityManager } from '@kit.MDMKit';
+
+// 需根据实际情况进行替换
+let accountId: number = 100;
+try {
+  let result: Array<securityManager.ReSignatureCertificateInfo> =
+    securityManager.getEnterpriseReSignatureCertificates(accountId);
+  console.info(`Succeeded in getting enterprise re-signature certificates, result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get enterprise re-signature certificates. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## securityManager.setScreenWatermarkImage
 
 setScreenWatermarkImage(admin: Want, pixelMap: image.PixelMap): void
@@ -3263,3 +3317,19 @@ async function queryCredentialId(): Promise<void> {
 | EXTENDED_AUTH_ONLY    | 1  | 三方自定义认证单独解锁，解锁设备时仅通过三方自定义认证方式进行身份验证，无需通过系统内置的锁屏认证方式。                       |
 | EXTENDED_AUTH_REQUIRED | 2  | 三方自定义认证与系统内置认证融合解锁，解锁设备时需同时通过三方自定义认证和系统内置认证进行身份验证。           |
 | EXTENDED_AUTH_OPTIONAL | 3  | 三方自定义认证与系统内置认证可选解锁，解锁设备时可选择通过三方自定义认证或系统内置认证其中一种方式进行身份验证。<br>**起始版本：** 26.1.0    |
+
+## ReSignatureCertificateInfo
+
+企业重签名证书信息。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 参数名              | 类型     | 必填 | 说明                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ------ | -- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| certificateAlias | string | 是  | 证书别名。                                                                                                                                                                                                                                                                                                                         |
+| enterpriseName   | string | 是  | 企业名称。                                                                                                                                                                                                                                                                                                                         |
+| expirationTime   | number | 是  | 过期时间，自1970-01-01 00:00:00 UTC到证书[notAfter](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/js-apis-certmanager#certinfo)的毫秒级时间戳。可通过certutil -dump <证书名称>命令查看证书的[notAfter](https://developer.huawei.com/consumer/cn/doc/doccenter-references/api/js-apis-certmanager#certinfo)字段，即为“年/月/日 时：分：秒”格式的过期时间。 |
