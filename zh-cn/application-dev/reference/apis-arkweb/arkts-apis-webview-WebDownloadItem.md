@@ -290,7 +290,7 @@ ArkTS-Sta: getPercentComplete(): int
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: int | 下载完成的进度，100代表下载完成，-1代表进度未知。 |
+| ArkTS-Dyn: number<br>ArkTS-Sta: int | 下载的进度，100代表下载完成，-1代表进度未知。 |
 
 **示例：**
 

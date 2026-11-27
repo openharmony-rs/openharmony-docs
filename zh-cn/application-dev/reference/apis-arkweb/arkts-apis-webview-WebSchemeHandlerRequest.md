@@ -110,7 +110,7 @@ getReferrer(): string
 
 isMainFrame(): boolean
 
-判断资源请求是否为主Frame。
+判断资源请求是否为主框架。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -122,7 +122,7 @@ isMainFrame(): boolean
 
 | 类型     | 说明            |
 | ------ | ------------- |
-| boolean | 判断资源请求是否为主Frame，如果资源请求是主Frame则返回true，否则返回false。 |
+| boolean | 判断资源请求是否为主框架，如果资源请求是主框架则返回true，否则返回false。 |
 
 **示例：**
 
