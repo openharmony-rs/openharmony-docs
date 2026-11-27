@@ -2910,7 +2910,7 @@
             <!--DelEnd-->
             - [焦点事件](reference/apis-arkui/arkui-ts/ts-universal-focus-event.md)
             - [悬浮事件](reference/apis-arkui/arkui-ts/ts-universal-events-hover.md)
-            - [组件快捷键事件](reference/apis-arkui/arkui-ts/ts-universal-events-keyboardshortcut.md)
+            - [快捷键事件](reference/apis-arkui/arkui-ts/ts-universal-events-keyboardshortcut.md)
           - 交互事件分发控制<!--event-dispatch-control-->
             - [自定义事件拦截](reference/apis-arkui/arkui-ts/ts-universal-attributes-on-touch-intercept.md)
             - [自定义事件分发](reference/apis-arkui/arkui-ts/ts-universal-attributes-on-child-touch-test.md)

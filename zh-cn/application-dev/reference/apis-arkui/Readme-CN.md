@@ -175,7 +175,7 @@
       <!--DelEnd-->
       - [焦点事件](arkui-ts/ts-universal-focus-event.md)
       - [悬浮事件](arkui-ts/ts-universal-events-hover.md)
-      - [组件快捷键事件](arkui-ts/ts-universal-events-keyboardshortcut.md)
+      - [快捷键事件](arkui-ts/ts-universal-events-keyboardshortcut.md)
       - [键盘判断事件](arkui-ts/ts-universal-events-onneedsoftkeyboard.md)
     - 交互事件分发控制<!--event-dispatch-control-->
       - [自定义事件拦截](arkui-ts/ts-universal-attributes-on-touch-intercept.md)
