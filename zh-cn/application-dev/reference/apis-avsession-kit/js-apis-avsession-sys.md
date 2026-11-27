@@ -3316,6 +3316,8 @@ sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 
 发送通用事件命令。
 
+**ArkTS-Dyn起始版本：** 24
+**ArkTS-Sta起始版本：** 24
 **需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Manager
