@@ -2439,6 +2439,8 @@ factoryReset(): Promise&lt;void&gt;
 >
 > - 还原过程在服务端原子执行，任一步骤失败将回滚已修改项并以错误码返回。
 
+**需要权限：** ohos.permission.WRITE_RINGTONE
+
 **起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -2446,7 +2448,12 @@ factoryReset(): Promise&lt;void&gt;
 **系统接口：** 此接口为系统接口。
 
 **系统能力：** SystemCapability.Multimedia.SystemSound.Core
+  
+  **返回值：**
 
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| Promise&lt;void&gt; | Promise对象。无返回结果的Promise对象。 |
 
 **错误码：**
 
