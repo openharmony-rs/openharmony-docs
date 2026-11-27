@@ -61,7 +61,7 @@ enum ArkWeb_NetError
 | ARKWEB_ERR_INSUFFICIENT_RESOURCES = -12 | 没有足够的资源来完成操作。 |
 | ARKWEB_ERR_OUT_OF_MEMORY = -13 | 内存分配失败。 |
 | ARKWEB_ERR_UPLOAD_FILE_CHANGED = -14 | 文件上传失败，因为文件的修改时间与预期不同。 |
-| ARKWEB_ERR_SOCKET_NOT_CONNECTED = -15 | 套接字未连接。 |
+| ARKWEB_ERR_SOCKET_NOT_CONNECTED = -15 | socket未连接。 |
 | ARKWEB_ERR_FILE_EXISTS = -16 | 文件已存在。 |
 | ARKWEB_ERR_FILE_PATH_TOO_LONG = -17 | 文件路径或者文件名过长。 |
 | ARKWEB_ERR_FILE_NO_SPACE = -18 | 磁盘上剩余空间不足。 |
@@ -69,7 +69,7 @@ enum ArkWeb_NetError
 | ARKWEB_ERR_BLOCKED_BY_CLIENT = -20 | 客户端选择阻止该请求。 |
 | ARKWEB_ERR_NETWORK_CHANGED = -21 | 网络发生变化。 |
 | ARKWEB_ERR_BLOCKED_BY_ADMINISTRATOR = -22 | 请求被域管理员配置的URL阻止列表所阻止。 |
-| ARKWEB_ERR_SOCKET_CONNECTED = -23 | 套接字已连接。 |
+| ARKWEB_ERR_SOCKET_CONNECTED = -23 | socket已连接。 |
 | ARKWEB_ERR_UPLOAD_STREAM_REWIND_NOT_SUPPORTED = -25 | 由于重试或重定向，需要重新读取上传流，但上传流不支持该操作，因此上传失败。 |
 | ARKWEB_ERR_CONTEXT_SHUT_DOWN = -26 | 请求失败，因为URLRequestContext正在关闭或已经关闭。 |
 | ARKWEB_ERR_BLOCKED_BY_RESPONSE = -27 | 请求失败，因为响应不满足要求（例如“X-Frame-Options”和“Content Security Policy”检查以及“Cross Origin Resource Policy”）。 |

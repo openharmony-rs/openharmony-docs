@@ -525,7 +525,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | originalUrl   | string                         | 否 | 否    | 请求的原始url地址。 <br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
 | referrer   | string                            | 否 | 否    | referrer url地址。 <br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
 | isFatalError   | boolean                       | 否 | 否    | 是否是致命错误。致命错误会导致页面无法正常加载和渲染（如证书验证失败、协议错误），非致命错误只影响部分资源的加载（如图片加载失败）。<br>true表示致命错误，false表示非致命错误。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
-| isMainFrame   | boolean                        | 否 | 否    | 是否是主框架。<br>true表示主框架，false表示非主框架。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
+| isMainFrame   | boolean                        | 否 | 否    | 是否是主frame。<br>true表示主frame，false表示非主frame。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
 | certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | 证书链数据。  <br>**ArkTS-Dyn起始版本：** 20 <br> **ArkTS-Sta起始版本：** 23|
 
 ## OnClientAuthenticationEvent<sup>12+</sup>
@@ -866,7 +866,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## LoadCommittedDetails<sup>11+</sup>
 
-提供已提交跳转的网页详细信息，包括是否主框架、导航类型等。适用于需要监控页面导航行为的场景，提升导航状态管理的准确性和用户体验。
+提供已提交跳转的网页详细信息，包括是否主frame、导航类型等。适用于需要监控页面导航行为的场景，提升导航状态管理的准确性和用户体验。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -876,7 +876,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 | 名称             | 类型                                  | 只读 | 可选   | 说明                    |
 | -----------     | ------------------------------------ | ---- | -------|-------------- |
-| isMainFrame     | boolean                              | 否 | 否   | 是否是主框架。<br>true表示主框架，false表示非主框架。 |
+| isMainFrame     | boolean                              | 否 | 否   | 是否是主frame。<br>true表示主frame，false表示非主frame。 |
 | isSameDocument  | boolean                              | 否 | 否    | 是否在不更改文档的情况下进行的网页跳转。<br>true表示在不更改文档的情况下进行的网页跳转，false表示在更改文档的情况下进行的网页跳转。<br>同文档跳转示例：1.参考片段跳转；2.pushState或replaceState触发的跳转；3.同一页面历史跳转。  |
 | didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外在一些子文档跳转的场景，虽然没有实际替换已有节点，但是有一些属性发生了变更。  |
 | navigationType  | [WebNavigationType](./arkts-basic-components-web-e.md#webnavigationtype11)  | 否 | 否   | 网页跳转的类型。       |

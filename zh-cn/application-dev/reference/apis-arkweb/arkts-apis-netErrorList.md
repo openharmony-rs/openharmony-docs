@@ -55,7 +55,7 @@ ArkWeb的网络协议栈错误列表
 |ERR_BLOCKED_BY_CLIENT | -20 | 客户端已阻止该请求。 |
 |ERR_NETWORK_CHANGED | -21 | 网络发生变化。 |
 |ERR_BLOCKED_BY_ADMINISTRATOR | -22 | 被管理员阻止。|
-|ERR_SOCKET_CONNECTED | -23 | 套接字已经处于连接状态。|
+|ERR_SOCKET_CONNECTED | -23 | socket 已经处于连接状态。|
 |ERR_UPLOAD_STREAM_REWIND_NOT_SUPPORTED | -25 | 由于重试或重定向，需要重新读取上传流，但上传流不支持该操作，因此上传失败。 |
 |ERR_CONTEXT_SHUT_DOWN | -26 | 因为上下文已关闭导致请求失败。|
 |ERR_BLOCKED_BY_RESPONSE | -27 | 请求失败，因为响应不满足要求（例如“X-Frame-Options”和“Content Security Policy”检查以及“Cross Origin Resource Policy”）。|
