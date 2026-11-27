@@ -3563,15 +3563,11 @@ HiPlay设备类型定义。
 
 **系统接口：** 此接口为系统接口。
 
+| 名称      | 类型   | 只读 | 可选 | 说明         |
+| :-------- | :----- | :--- |:--- | :----------- |
 |  supportCastMode  | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播。  |
 | castMode  | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是   | HiPlay投播模式，设备级和应用级。<br>1代表设备级投播，2代表应用级投播。  |
 | castUid  | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是   | HiPlay当前投播uid。<br>取值限定为整数。  |
-
-| 名称      | 类型   | 只读 | 可选 | 说明         |
-| :-------- | :----- | :--- |:--- | :----------- |
-|  supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播。  |
-| castMode  | number | 否 | 是   | HiPlay投播模式，设备级和应用级。<br>1代表设备级投播，2代表应用级投播。  |
-| castUid  | number | 否 | 是   | HiPlay当前投播uid。<br>取值限定为整数。  |
 
 ## ConnectionState
 
