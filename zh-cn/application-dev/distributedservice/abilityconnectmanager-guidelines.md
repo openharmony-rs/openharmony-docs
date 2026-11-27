@@ -314,20 +314,13 @@ abilityConnectionManager.sendMessage(this.sessionId, 'message send success').the
 
 <!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) --> 
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { util } from '@kit.ArkTS';
-  
-  let textEncoder = util.TextEncoder.create("utf-8");
-  const arrayBuffer  = textEncoder.encodeInto("data send success");
-
-  abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
-    hilog.info(0x0000, 'testTag', 'sendData success');
-  }).catch(() => {
-    hilog.error(0x0000, 'testTag', 'sendData failed');
-  });
-  ```
+``` TypeScript
+abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
+  hilog.info(0x0000, 'testTag', 'sendData success');
+}).catch(() => {
+  hilog.error(0x0000, 'testTag', 'sendData failed');
+});
+```
 
 **结束协同**
 
