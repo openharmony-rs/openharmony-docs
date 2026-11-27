@@ -401,7 +401,7 @@
           if (event.type === TouchType.Down) {
             let selectionPanel: selectionManager.Panel | undefined = SelectionModel.getInstance().getSelectionPanel();
             if (selectionPanel !== undefined) {
-              selectionPanel.startMoving();   // 调用selectionManager提供的startMoving()接口可实现划词面板随鼠标拖动
+              selectionPanel.startMoving();   // 调用selectionManager提供的startMoving接口可实现划词面板随鼠标拖动
             }
           }
         })
