@@ -3,8 +3,8 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
 
 
 ## 简介
@@ -479,7 +479,7 @@ function registerSessionEvent(sessionId: number): void {
 3. 点击设备A应用的“sendData”按钮，此时设备B上的应用会触发on()方法的回调，接收该字节流。
 4. 点击设备A应用的“sendImage”按钮，此时设备B上的应用会触发on()方法的回调，接收该图片。
 5. 点击设备A应用的“启动传输流”按钮，此时设备B上的应用会触发on()方法的回调，接收传输流内容。
-6. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发connect()接口的回调，将断连信息上报给双端应用。
+6. 点击设备A或设备B应用的“disconnect”按钮，此时双端会断开连接，触发disconnect()接口的回调，将断连信息上报给双端应用。
 
 ## 常见问题
 
