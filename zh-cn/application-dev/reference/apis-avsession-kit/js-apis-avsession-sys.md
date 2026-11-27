@@ -2637,7 +2637,7 @@ struct Index {
 
 sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 
-发送通用事件命令
+发送通用事件命令。
 
 **需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
