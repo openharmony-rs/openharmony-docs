@@ -9134,7 +9134,7 @@
 
 **支持设备**：Car
 
-**起始版本**：26.1.0
+**起始版本**：26.0.1
 
 ## ohos.permission.AUTH_MODEL_DOWNLOAD
 
@@ -9220,7 +9220,7 @@
 
 **支持设备**：PC/2-in-1 | Car | Phone | Tablet | TV | Wearable
 
-**起始版本**：26.0.1
+**起始版本**：26.1.0
 
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
@@ -9382,7 +9382,7 @@
 
 ## ohos.permission.INSTALL_DEVELOPER_ID_BUNDLE
 
-允许应用安装自由分发的应用。
+允许应用安装本地安装的应用。
 
 **权限级别**：system_core
 
