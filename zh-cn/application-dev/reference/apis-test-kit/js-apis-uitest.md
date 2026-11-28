@@ -3012,6 +3012,10 @@ isReachable(): Promise\<boolean\>
 
 **系统能力**：SystemCapability.Test.UiTest
 
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
 **返回值：**
 
 | 类型              | 说明                                  |
