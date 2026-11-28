@@ -1110,8 +1110,8 @@ cloudSyncManager.getDowngradeDownloadTaskState(bundles).then((results: Array<clo
 
 | 名称              | 类型                                      | 只读 | 可选 | 说明                           |
 | ----------------- | ----------------------------------------- | ---- | ---- | ------------------------------ |
-| bundleName        | string                                    | 否   | 否   | 被校验云文件的应用包名。<br>长度小于1024字符。   |
-| triggerBundleName | string                                    | 否   | 否   | 触发云盘校验的应用包名。<br>长度小于1024字符。     |
+| bundleName        | string                                    | 否   | 否   | 被校验云文件的应用包名。<br>长度小于255字符。   |
+| triggerBundleName | string                                    | 否   | 否   | 触发云盘校验的应用包名。<br>长度小于255字符。     |
 | reason            | [CheckTriggerReason](#checktriggerreason) | 否   | 否   | 触发云盘校验的原因。         |
 
 ## cloudSyncManager.onCheckTrigger
@@ -1222,7 +1222,7 @@ triggerCloudCheck(userId: number, bundleName: string): Promise&lt;number&gt;
 | 参数名     | 类型   | 必填 | 说明           |
 | ---------- | ------ | ---- | -------------- |
 | userId     | number | 是   | 用户ID。<br>取值限定为整数，取值范围大于等于100，小于等于2147483647。 |
-| bundleName | string | 是   | 应用包名。长度小于1024字符。 |
+| bundleName | string | 是   | 应用包名。长度小于255字符。 |
 
 **返回值：**
 
