@@ -133,11 +133,10 @@ function customDialogBuilder(uiContext: UIContext) {
 @Component
 export struct PageLevelDialogBox {
   @State message: string = 'Hello World';
-  private uiContext: UIContext = this.getUIContext();
 
   @Builder
   customDialogComponent() {
-    customDialogBuilder(this.uiContext);
+    customDialogBuilder(this.getUIContext());
   }
 
   build() {
@@ -168,7 +167,6 @@ export struct PageLevelDialogBox {
     }
   }
 }
-
 ```
 
 <!-- @[next](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/DialogProject/entry/src/main/ets/pages/customdialog/pageleveldialogbox/Next.ets) -->
