@@ -8919,6 +8919,14 @@ ArkTS-Sta: setNavigationThrottle(throttle: NavigationThrottle | null): void
 
 设置NavigationThrottle，在四个导航阶段拦截Web组件的导航请求，由应用决策放行、取消或挂起。
 
+> **说明：**
+>
+> - 每个WebviewController至多一个生效的NavigationThrottle，重复调用本接口会替换旧实例，被替换的实例不再收到回调。
+>
+> - 本接口不影响[onOverrideUrlLoading](./arkts-basic-components-web-events.md#onoverrideurlloading12)。两者同时设置时，先回调onOverrideUrlLoading，其返回true（应用接管）时本次导航不再触发NavigationThrottle回调。
+>
+> - 需在WebviewController关联Web组件后调用，否则抛出错误码17100001。
+
 **系统能力：** SystemCapability.Web.Webview.Core
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -8932,14 +8940,6 @@ ArkTS-Sta: setNavigationThrottle(throttle: NavigationThrottle | null): void
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | throttle | ArkTS-Dyn: [NavigationThrottle](./arkts-apis-webview-NavigationThrottle.md)<br>ArkTS-Sta: [NavigationThrottle](./arkts-apis-webview-NavigationThrottle.md) \| null | 是 | 导航拦截器实例。ArkTS-Sta下传入null时清除当前设置的NavigationThrottle；ArkTS-Dyn下传入undefined或null时清除，清除后导航行为与未注册时一致。 |
-
-> **说明：**
->
-> - 每个WebviewController至多一个生效的NavigationThrottle，重复调用本接口会替换旧实例，被替换的实例不再收到回调。
->
-> - 本接口不影响[onOverrideUrlLoading](./arkts-basic-components-web-events.md#onoverrideurlloading12)。两者同时设置时，先回调onOverrideUrlLoading，其返回true（应用接管）时本次导航不再触发NavigationThrottle回调。
->
-> - 需在WebviewController关联Web组件后调用，否则抛出错误码17100001。
 
 **错误码：**
 
