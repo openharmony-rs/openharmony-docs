@@ -1490,6 +1490,20 @@ Allows an application to manage the printing system.
 
 **Since**: 24
 
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+
+Allows an application to use the multi-screen seamless show capability.
+
+With this permission, on the promise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.0
+
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
 Allows an application to install and load self-distributed plug-ins.

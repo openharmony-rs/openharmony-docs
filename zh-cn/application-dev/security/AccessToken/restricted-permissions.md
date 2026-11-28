@@ -1490,6 +1490,20 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：24
 
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+
+允许应用访问多屏贯穿显示的能力。
+
+获取此权限后，在车辆支持贯穿显示的基础上，应用可实现在中控屏幕和副驾驶屏幕上贯穿显示。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
+
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
 允许应用安装与加载自分发插件。
