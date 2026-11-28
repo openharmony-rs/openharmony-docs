@@ -2652,7 +2652,7 @@ sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 | 参数名  | 类型                                  | 必填 | 说明                                |
 | ------- | ------------------------------------- | ---- | ----------------------------------- |
 | command | string | 是   | 要发送的命令名称。 |
-| args | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 是   | 事件参数。 |
+| args | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 是   | 命令的参数信息。 |
 
 **返回值：**
 
@@ -2849,7 +2849,7 @@ HiPlay设备类型定义。
 
 | 名称      | 类型   | 只读 | 可选 | 说明         |
 | :-------- | :----- | :--- |:--- | :----------- |
-| supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播。  |
+| supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播，同时支持两种投播时取值为两者按位或（3）。  |
 | castMode  | number | 否 | 是   | HiPlay投播模式，设备级和应用级。<br>1代表设备级投播，2代表应用级投播。  |
 | castUid  | number | 否 | 是   | HiPlay当前投播uid。<br>取值限定为整数。  |
 
