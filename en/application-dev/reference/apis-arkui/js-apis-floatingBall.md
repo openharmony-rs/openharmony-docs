@@ -3,10 +3,15 @@
 <!--Subsystem: Window-->
 <!--Owner: @betafringe007-->
 <!--Designer: @taoweihua-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=494f31a35d1b25179fe202754d9ee44d527d8ab6 translatedAt=2026-11-27T03:35:57.182Z pushedAt=2026-11-27T08:31:27.907Z nl=1 -->
 
-This module provides essential functionalities for floating balls. It lets you check whether the device supports floating balls and create a controller to start, update, or stop them. This module is ideal for cross-application scenarios such as question search, bill records, product price comparison, order grabbing, and translation, as well as real-time market monitoring in financial apps. It displays content in a small window. The floating ball appears as a floating widget above other application, quickly showing important information.
+This module provides essential functionalities for floating balls. It lets you check whether the device supports floating balls and create a controller to start, update, or stop them.
+
+This module is ideal for cross-application scenarios such as question search, bill records, product price comparison, order grabbing, and translation, as well as real-time market monitoring in financial apps. It displays content in a small window. The floating ball appears as a floating widget above other applications, quickly showing important information.
+
+For the comparison and combined use of the floating ball and the float view, see [Comparison Between Floating Ball and Float View](../../windowmanager/window-type-overview.md#comparison-between-floating-ball-and-float-view).
 
 > **NOTE**
 >
@@ -15,14 +20,6 @@ This module provides essential functionalities for floating balls. It lets you c
 > - In versions earlier than OpenHarmony 7.0.0, the floating ball feature is supported only on tablets in non-[desktop mode](../../windowmanager/freeform-window-overview.md#desktop-mode) and on phones. Since OpenHarmony 7.0.0, the floating ball feature is supported only on phones, PCs/2-in-1 devices, and tablets.
 >
 > - For the system capability SystemCapability.Window.SessionManager, use [canIUse()](../common/js-apis-syscap.md#caniuse) to check whether the device supports this system capability and the corresponding APIs.
-
-**Comparison between the floating ball and float view**:
-
-- Similarities: Both the floating ball and [float view](js-apis-floatView.md) are special types of application auxiliary windows that can remain displayed on the foreground even after the application's main window and corresponding UIAbility transition to the background. They can be used to continue displaying the UI after the application transitions to the background.
-- Differences:
-  - They have different display forms: A floating ball is displayed as a small ball and is suitable for displaying key information. A float view is displayed as a small window with a relatively large display area, which can continuously display application content or provide shortcut operations.
-  - The floating ball can only be displayed on the edge, while the float view does not have this restriction.
-  - The floating ball template is fixed, and the UI cannot be customized for applications. The float view also has a template, and the float view is managed by the system and its UI is drawn in a unified manner. However, it provides a drawing area for applications to load specified page content.
 
 **Linkage with the float view**:
 

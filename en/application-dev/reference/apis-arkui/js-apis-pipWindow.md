@@ -3,10 +3,11 @@
 <!--Subsystem: Window-->
 <!--Owner: @betafringe007-->
 <!--Designer: @taoweihua-->
-<!--Tester: @qinliwen0417-->
+<!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=e7f5605f6c50830a2109e1386fcb776eab32e429 translatedAt=2026-11-27T03:41:21.524Z pushedAt=2026-11-28T01:25:44.625Z nl=1 -->
 
-This module provides basic APIs for manipulating Picture in Picture (PiP). For example, you can use the APIs to check whether the current device supports the PiP feature and create a PiP controller to start or stop a PiP window. In this way, users can continue watching videos in a small window while performing other operations, improving multitasking efficiency. It is applicable to video playback, video calls, and video conferences.
+This module provides basic APIs for manipulating Picture-in-Picture (PiP). For example, you can use the APIs to check whether the current device supports the PiP feature and create a PiP controller to start or stop a PiP window. In this way, users can continue watching videos in a small window while performing other operations, improving multitasking efficiency. It is applicable to video playback, video calls, and video conferences.
 
 > **NOTE**
 >
@@ -34,12 +35,12 @@ Checks whether the current device supports the PiP feature.
 
 | Type      | Description                                 |
 |----------|-------------------------------------|
-| boolean  | Check result for whether the PiP feature is supported. **true** if supported, **false** otherwise.|
+| boolean  | Whether the current device supports the PiP feature. **true** if supported, **false** otherwise. |
 
 **Example**
 
 ```ts
-let enable: boolean = PiPWindow.isPiPEnabled(); // Check whether the PiP window is supported.
+let enable: boolean = PiPWindow.isPiPEnabled(); // Obtain whether the current device supports the PiP feature.
 console.info('isPiPEnabled:' + enable);
 ```
 
@@ -276,7 +277,7 @@ Defines the parameters for creating a PiP controller.
 | contentHeight       | number                                                           | No | Yes| Height of the original content, in px. The value is a positive integer. It is used to determine the aspect ratio of the PiP window. When a **PiPController** is created using **typeNode** (that is, the **contentNode** parameter is passed using [PiPWindow.create()](#pipwindowcreate12)), the default value is **1080** if this parameter is not specified. When a **PiPController** is created without using **typeNode** (that is, the **contentNode** parameter is not passed using [PiPWindow.create()](#pipwindowcreate)), the default value is the height of [XComponent](arkui-ts/ts-basic-components-xcomponent.md) if this parameter is not specified.<br>**Atomic service API**: This API can be used in atomic services since API version 12.                                                            |
 | controlGroups<sup>12+</sup>       | Array<[PiPControlGroup](#pipcontrolgroup12)>                               | No| Yes | A list of optional component groups of the PiP controller. An application can configure whether to display these optional components. If this parameter is not set for the application, the panel displays basic components (such as the play/pause component of the video playback component group). If this parameter is set for the application, a maximum of three components can be selected. If more than three controls are selected, error code 401 is reported by the API.<br>**Atomic service API**: This API can be used in atomic services since API version 12.                                                                         |
 | customUIController<sup>12+</sup>      | [NodeController](js-apis-arkui-nodeController.md)           | No | Yes| Custom UI controller, which is used to implement the custom UI features on the PiP page. If this parameter is left empty, the custom UI features are not used by default.<br>**Atomic service API**: This API can be used in atomic services since API version 12.                                                                         |
-| localStorage<sup>17+</sup>      | [LocalStorage](../../ui/state-management/arkts-localstorage.md)           | No | Yes| A page-level UI state storage unit. In multi-instance scenarios, it can be used to track the UI state storage object of the main window instance. If no value is passed, you cannot retrieve the main window's UI storage object through the PiP window.<br>**Atomic service API**: This API can be used in atomic services since API version 17.                                                                         |
+| localStorage<sup>17+</sup>      | [LocalStorage](../../ui/state-management/arkts-localstorage.md)           | No | Yes| A page-level UI state storage unit. In multi-instance scenarios, it can be used to track the UI state storage object of the main window instance. If no value is passed, you cannot retrieve the main window's UI state storage object through the PiP window.<br>**Atomic service API**: This API can be used in atomic services since API version 17.                                                                         |
 | defaultWindowSizeType<sup>19+</sup>| number                                                                     | No  | Yes |  Size of the PiP window that the current application starts for the first time. The value range is [0, 2] and the value must be an integer.<br>**0**: no size is set. The PiP window is started based on the size before the PiP window of the previous application is closed.<br>**1**: small window.<br>**2**: large window.<br>If no value is passed, **0** is used.<br>**Atomic service API**: This API can be used in atomic services since API version 19.                                                                |
 | cornerAdsorptionEnabled<sup>22+</sup>| boolean                                                                     | No  | Yes |  Whether the PiP window automatically snaps to screen corners. When this feature is enabled, the screen is divided into four hot zones (top-left, top-right, bottom-left, and bottom-right). When the PiP window is displayed, it appears in the corresponding corner of the screen based on the position where it disappears last time. The user can drag the window freely, and once the user releases the window, it automatically snaps to the screen edge.<br>**true**: enables corner snapping.<br>**false**: disables corner snapping.<br>The default value is **true**.<br>**Device behavior differences**: This API can be properly called on phones and tablets. If it is called on other device types, it has no effect.<br>**Atomic service API**: This API can be used in atomic services since API version 22.                                                                |
 
@@ -660,6 +661,10 @@ Sets whether to automatically start the PiP window when the application's main w
 When automatic PiP window startup is enabled, if the application's main window is in the [multi-window floating window](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/multi-window-intro#floating-windows) state and is moved to the sidebar on the side, the PiP window will not be automatically started even though the main window has moved to the background.
 
 If the XComponent approach is used to implement PiP and the **Navigation** component is used for route management, the system caches the top stack information with the specified navigation ID upon the first call of **setAutoStartEnabled(true)**.
+
+> **NOTE**
+>
+> When a page with the same name is navigated, the cached page is reused. If the page name is the top of the cached **Navigation** stack, no navigation is performed. To navigate to a page with the same name, create a new instance of the page with the same name and set [launchMode](./arkui-ts/ts-basic-components-navigation.md#launchmode12) of [NavigationOptions](./arkui-ts/ts-basic-components-navigation.md#navigationoptions12) to **NEW_INSTANCE**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1197,7 +1202,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ------- | -------------------------------------------- |
 | 401     | Params error. Possible causes: Callback is already registered. |
 | 801   | Capability not supported. Failed to call the API due to limited device capabilities.                                                       |
-| 1300014    | PiP internal error.                                    |
+| 1300014    | PiP internal error. Possible cause: The PiP controller has been destroyed. |
 
 **Example**
 

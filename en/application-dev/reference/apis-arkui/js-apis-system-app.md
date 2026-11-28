@@ -5,8 +5,9 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3678c43a52b28e0c7392aa40b5205f2c85f70610 translatedAt=2026-11-27T03:49:18.307Z pushedAt=2026-11-28T04:01:51.112Z nl=1 -->
 
-> **NOTE**
+> **NOTE** 
 >
 > The initial APIs of this module are supported since API version 3. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
@@ -34,9 +35,9 @@ This API is deprecated since API version 9. You are advised to use [bundleManage
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [AppResponse](#appresponse) | Application response information.|
+| [AppResponse](#appresponse) | **AppResponse** information. |
 
 **Example**
 
@@ -156,7 +157,7 @@ static terminate(): void
 
 Terminates the current ability. In the stage model, this API has no effect.
 
-This API is deprecated since API version 7. You are advised to use [@ohos.ability.featureAbility](../apis-ability-kit/js-apis-ability-featureAbility.md) instead.
+Since API version 7, you are advised to use [@ohos.ability.featureAbility (FeatureAbility Module)](../apis-ability-kit/js-apis-ability-featureAbility.md) instead.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -246,7 +247,7 @@ Sets the maximum number of decoded images that can be cached in the memory to sp
 
 **setImageCacheCount** takes effect only when used in [onPageShow](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onpageshow) or [aboutToAppear](../apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear) on the page decorated by @Entry.
 
-The **setImageCacheCount**, **setImageRawDataCacheSize**, and **setImageFileCacheSize** APIs are not flexible and will not be further evolved in future developments. In light of this, consider using [ImageKnife](https://gitcode.com/openharmony-tpc/ImageKnife) for more complex scenarios.
+The **setImageCacheCount**, **setImageRawDataCacheSize**, and **setImageFileCacheSize** APIs are not flexible and will not be further evolved in future developments. In light of this, consider using [ImageKnife](https://gitcode.com/CPF-ApplicationTPC/ImageKnife) for more complex scenarios.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -359,7 +360,7 @@ import app, { AppResponse } from '@system.app';
 export default class OnC {
   onCreate() {
     app.setImageFileCacheSize(209715200);
-    // Set the upper limit of the image file cache to 200 MB. (200 × 1024 × 1024 B= 209715200 B = 200 MB).
+    // Set the upper limit of the image file cache to 200 MB. (200 × 1024 × 1024 B= 209715200 B = 200 MB). 
     console.info('Application onCreate');
   }
   onDestroy() {
@@ -396,7 +397,7 @@ You are advised to use [@ohos.window (Window)](arkts-apis-window.md) since API v
 
 | Name | Type                                                 | Mandatory| Description                                                        |
 | ------- | ----------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| options | [RequestFullWindowOptions](#requestfullwindowoptions) | No  | Duration for transition from the non-full window to the full window, in milliseconds. By default, the value is in direct proportion to the distance between the non-full window and the full window.|
+| options | [RequestFullWindowOptions](#requestfullwindowoptions) | No  | Duration for transition from a non-full window to a full window when the full window is requested, in milliseconds. By default, the value is in direct proportion to the distance between the non-full window and the full window.|
 
 **Example**
 
@@ -448,3 +449,4 @@ Defines the options of the **RequestFullWindow** API.
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | duration | number | Yes| Duration of an animation, in milliseconds.|
+
