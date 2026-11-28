@@ -36,7 +36,7 @@
 | isMainFrame | boolean | 否 | 否 | 导航是否发生在主框架。为false时表示子框架（iframe）导航，主框架文档不变。 |
 | hasUserGesture | boolean | 否 | 否 | 导航是否由用户手势（触摸、点击等真实手势）触发。通过JavaScript修改location.href等程序化跳转为false。在willStartRequest阶段首次有效，后续阶段保持不变。 |
 | isRedirect | boolean | 否 | 否 | 导航是否处于服务端重定向链中。在willStartRequest阶段首次有效，后续阶段保持不变。 |
-| requestMethod | string | 否 | 否 | 导航请求的HTTP方法，如`GET`、`POST`。在willStartRequest阶段首次有效；在willRedirectRequest阶段可能更新（如重定向可能改变方法）；后续阶段保持不变。 |
+| requestMethod | string | 否 | 否 | 导航请求的HTTP方法，如`GET`、`POST`。在willRedirectRequest阶段首次有效；在willRedirectRequest阶段可能更新（如重定向可能改变方法）；后续阶段保持不变。 |
 | isRendererInitiated | boolean | 否 | 否 | 导航是否由渲染进程发起。true表示由渲染进程发起（如点击链接或脚本重定向），false表示由浏览器进程发起（如通过API调用）。在willStartRequest阶段首次有效；后续阶段保持不变。 |
 | statusCode | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 响应的HTTP状态码，取值范围[100, 599]。在willRedirectRequest阶段为3xx重定向状态码（301/302/307/308），在willProcessResponse阶段为最终响应状态码；其余阶段保持之前阶段的取值，此前未赋值时为0。 |
 | mimeType | string | 否 | 否 | 响应的MIME类型（多用途互联网邮件扩展类型），如text/html、application/json。仅在willProcessResponse阶段有效，可用于下载类响应的判断。 |
