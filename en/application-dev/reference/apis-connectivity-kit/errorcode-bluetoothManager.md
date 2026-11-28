@@ -231,6 +231,43 @@ The user rejects the preprocessing operation.
 
 Perform the preprocessing operation again.
 
+## 2900018 Pairing Initiated by Another Application
+
+**Error Message**
+
+The pairing is initiated by another application and cannot be cancelled.
+
+**Description**
+
+The pairing of the device that the current application attempts to cancel was not initiated by the current application.
+
+**Possible Causes**
+
+The pairing is initiated by another application, and the current application has no permission to cancel it.
+
+**Solution**
+
+Only the pairing initiated by the current application can be cancelled. If the pairing initiated by another application needs to be cancelled, the application that initiates the pairing should perform the cancellation.
+
+## 2900019 Device Not in Pairing State
+
+**Error Message**
+
+The device is not in the pairing state.
+
+**Description**
+
+The peer device is currently not in the pairing state.
+
+**Possible Causes**
+
+1. The pairing process has been completed or cancelled.
+2. The peer device does not initiate or accept the pairing.
+
+**Solution**
+
+Confirm that the peer device is being paired, and then call the API to cancel the pairing.
+
 ## 2900099
 
 **Error Message**
