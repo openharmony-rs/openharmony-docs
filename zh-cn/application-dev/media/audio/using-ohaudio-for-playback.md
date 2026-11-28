@@ -299,10 +299,6 @@ int32_t MyOnWriteDataWithMetadata_New(
     OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(builder, metadataCallback, nullptr);
 ```
 
-### 相关实例
-
-针对OHAudio开发音频播放的相关实例请参考：[OHAudio录制和播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio)。
-
 ### 适配屏幕投射
 
 > **注意：**
@@ -313,7 +309,7 @@ int32_t MyOnWriteDataWithMetadata_New(
 
 媒体类音频默认不受隐私类型管控，通话、语音会议、游戏类语音等隐私场景的音频默认不会被捕获并投送到直播中；如果业务将隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，这些音频将会被投送到直播中。
 
-音频流[OH_AudioStream_Usage](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)的用途与隐私类型[OH_AudioStream_PrivacyType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_privacytype)会影响录制和投射行为。下文以使用OHAudio播放音频为例说明。
+音频流[OH_AudioStream_Usage](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)的用途与隐私类型[OH_AudioStream_PrivacyType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_privacytype)会影响两类行为：其他应用直接录制本应用播放的音频流（内录），以及音频随屏幕投射输出到远端设备。内录和投射在音频系统侧均按隐私类型进行管控。下文以使用OHAudio播放音频为例说明。
 
 从API版本12开始，可以调用[OH_AudioStreamBuilder_SetRendererPrivacy()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setrendererprivacy)设置隐私类型。需要在调用[OH_AudioStreamBuilder_GenerateRenderer()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer)创建输出音频流实例前完成设置，并检查返回值是否为`AUDIOSTREAM_SUCCESS`。媒体场景无需关注隐私类型，使用默认值`AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`即可。需要投射VoIP类音频的场景，将隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`；需要同时禁止音频被录制和投射的场景，设置为`AUDIO_STREAM_PRIVACY_TYPE_PRIVATE`。
 
@@ -337,6 +333,10 @@ int32_t MyOnWriteDataWithMetadata_New(
 - 游戏直播：游戏自身的媒体类音频默认可被投射。若游戏内的语音通话音频需要一并投射，应将通话音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`。
 - 语音通话投射：将通话音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，通话音频即可通过屏幕投射输出到远端设备。
 - 会议投射：将会议音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`，会议音频即可通过屏幕投射输出到远端设备。
+
+### 相关实例
+
+针对OHAudio开发音频播放的相关实例请参考：[OHAudio录制和播放](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio)。
 
 ## 注意事项
 
