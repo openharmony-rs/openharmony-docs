@@ -454,7 +454,7 @@ AudioRenderer支持枚举类型[AudioSamplingRate](../../reference/apis-audio-ki
 
 媒体类音频默认不受隐私类型管控，通话、语音会议、游戏类语音等隐私场景的音频默认不会被捕获并投送到直播中；如果业务将隐私类型设置为`PRIVACY_TYPE_SHARED`，这些音频将会被投送到直播中。
 
-音频流[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)的用途与隐私类型[AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)会影响录制和投射行为。下文以使用AudioRenderer播放音频为例说明。
+音频流[StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage)的用途与隐私类型[AudioPrivacyType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#audioprivacytype10)会影响两类行为：其他应用直接录制本应用播放的音频，以及音频随屏幕投射输出到远端设备。内录和投射在音频系统侧均按隐私类型进行管控。下文以使用AudioRenderer播放音频为例说明。
 
 使用AudioRenderer时，可以通过[AudioRendererOptions](../../reference/apis-audio-kit/arkts-apis-audio-i.md#audiorendereroptions8)中的`privacyType`字段设置隐私类型。该字段为可选字段，默认值为`PRIVACY_TYPE_PUBLIC`，需要在调用[audio.createAudioRenderer](../../reference/apis-audio-kit/arkts-apis-audio-f.md#audiocreateaudiorenderer8)创建实例时通过`options`参数进行配置。媒体场景无需关注`privacyType`字段，使用默认值即可。需要投射VoIP类音频的场景，将隐私类型设置为`PRIVACY_TYPE_SHARED`；需要同时禁止音频被录制和投射的场景，设置为`PRIVACY_TYPE_PRIVATE`。
 
