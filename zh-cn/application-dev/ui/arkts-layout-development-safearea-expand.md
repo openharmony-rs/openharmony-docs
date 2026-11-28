@@ -119,17 +119,19 @@ ArkUI 将安全区域延伸分为全自动和半自动两类。基础场景下�
 
 ## 典型场景开发指导
 
-开发前先找出需要保持避让的正文和操作控件，再确定可以延伸的背景或内容，以及需要处理的边。运行时观察实际界面，并在适用的场景中验证滚动、点击和方向变化。以下示例使用 Stage 模型。运行效果图采用统一显示比例，点击图片可查看设备原图。
+开发前先找出需要保持避让的正文和操作控件，再确定可以延伸的背景或内容，以及需要处理的边。运行时观察实际界面，并在适用的场景中验证滚动、点击和方向变化。以下示例使用 Stage 模型。请在 DevEco Studio 中打开 [SafeAreaExpand 示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/SafeAreaExpand)，选择 `default` 产品运行公开示例。移植代码时，将对应模块中的字符串、图片和视频资源一并复制到应用工程。运行效果图采用统一显示比例，点击图片可查看设备原图。
 
 ### 背景延伸场景
 
-#### 设置纯色或图片背景
+**设置纯色或图片背景**
 
 为路线详情页设置颜色或图片背景，使状态栏和底部导航区域与内容区域的背景连贯，同时保持前景按钮的位置。
 
 1. 将示例图片 [coast.svg](figures/safe-area-guide-coast.svg) 以文件名 `coast.svg` 保存到 `entry/src/main/resources/base/media/`。
 2. 在承载前景的 Stack 上调用 `background`。传入颜色时使用默认延伸，传入自定义构建函数时指定顶部和底部。示例对小型本地图片使用同步加载，以便在构建背景时取得图像。
 3. 运行后点击背景切换按钮。检查颜色和图片是否延伸到上下系统栏，按钮是否保持居中。
+
+<!-- @[safe_area_expand_background](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Background.ets) -->
 
 ```ts
 // Background.ets
@@ -153,9 +155,11 @@ struct Background {
 
   @Builder
   foreground() {
-    Button(this.usePicture ? 'Picture background' : 'Color background')
-      .id('toggle')
-      .onClick(() => { this.usePicture = !this.usePicture; })
+    Button(this.usePicture ? $r('app.string.background_picture') : $r('app.string.background_color'))
+      .id('background-toggle')
+      .onClick(() => {
+        this.usePicture = !this.usePicture;
+      })
   }
 
   build() {
@@ -189,13 +193,15 @@ struct Background {
 | --- | --- |
 | [<img src="figures/safe-area-guide-background-color.jpeg" width="270" alt="纯色覆盖上下系统栏">](figures/safe-area-guide-background-color.jpeg) | [<img src="figures/safe-area-guide-background-picture.jpeg" width="270" alt="图片覆盖上下系统栏，前景按钮保持居中">](figures/safe-area-guide-background-picture.jpeg) |
 
-#### 延伸视频画面
+**延伸视频画面**
 
 用于播放的 [Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md#video) 作为独立节点布局。播放控制区作为其兄弟组件，由外层容器保持避让。
 
-1. 将本地 MP4 文件放到 `entry/src/main/resources/rawfile/`，在示例中通过 `$rawfile('coast.mp4')` 引用。使用其他文件时相应修改文件名。预览图沿用上例的 `coast.svg`。
+1. 示例工程在 `entry/src/main/resources/rawfile/` 提供 `coast.mp4`。移植时将视频复制到对应的 `rawfile/` 目录，并通过 `$rawfile('coast.mp4')` 引用。预览图沿用上例的 `coast.svg`。
 2. 使用 `ignoreLayoutSafeArea` 扩大 Video 的布局范围。使用 `ImageFit.Cover` 铺满该范围时，素材和布局宽高比不同时可能裁掉部分画面。
 3. 关闭内置控制栏，用 `VideoController` 连接安全区域内的播放和暂停按钮。运行后确认画面延伸到系统栏下方，且按钮可正常操作。
+
+<!-- @[safe_area_expand_video_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/VideoArea.ets) -->
 
 ```ts
 // VideoArea.ets
@@ -217,15 +223,21 @@ struct VideoArea {
         .controls(false)
         .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM],
           [LayoutSafeAreaEdge.TOP, LayoutSafeAreaEdge.BOTTOM])
-        .onStart(() => { this.playing = true; })
-        .onPause(() => { this.playing = false; })
-        .onUpdate((event) => { this.elapsed = event?.time ?? 0; })
+        .onStart(() => {
+          this.playing = true;
+        })
+        .onPause(() => {
+          this.playing = false;
+        })
+        .onUpdate((event) => {
+          this.elapsed = event?.time ?? 0;
+        })
 
       Row({ space: 12 }) {
-        Text('Coastal trail · ' + Math.floor(this.elapsed) + ' s')
+        Text($r('app.string.video_time', Math.floor(this.elapsed)))
           .fontColor('#17364A')
           .id('playback-time')
-        Button(this.playing ? 'Pause' : 'Play')
+        Button(this.playing ? $r('app.string.video_pause') : $r('app.string.video_play'))
           .id('playback-toggle')
           .onClick(() => {
             if (this.playing) {
@@ -258,6 +270,8 @@ struct VideoArea {
 2. 仅对 Column 设置顶部、底部布局延伸。按钮继续由 Stack 居中布局。
 3. 点击按钮切换延伸状态。观察渐变层是否覆盖上下系统区域，按钮的纵向位置是否保持一致。
 
+<!-- @[safe_area_expand_system_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/SystemArea.ets) -->
+
 ```ts
 // SystemArea.ets
 @Entry
@@ -273,9 +287,11 @@ struct SystemArea {
         .linearGradient({ angle: 150, colors: [['#1469AE', 0], ['#74E1C5', 1]] })
         .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM],
           this.extend ? [LayoutSafeAreaEdge.TOP, LayoutSafeAreaEdge.BOTTOM] : [])
-      Button(this.extend ? 'Extended layout' : 'Default layout')
-        .id('toggle')
-        .onClick(() => { this.extend = !this.extend; })
+      Button(this.extend ? $r('app.string.system_extended') : $r('app.string.system_default'))
+        .id('system-toggle')
+        .onClick(() => {
+          this.extend = !this.extend;
+        })
     }
     .width('100%')
     .height('100%')
@@ -297,8 +313,12 @@ struct SystemArea {
 2. 运行后先观察连续状态。蓝条经过两段组件级避让区域，并到达状态栏一侧的窗口边缘。
 3. 点击按钮，在内层普通内边距处增加 24 vp 间隔。观察蓝条止于内层避让区域，外侧相隔的区域仍可见。
 
+<!-- @[safe_area_expand_adjacent_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/AdjacentArea.ets) -->
+
 ```ts
 // AdjacentArea.ets
+const ORDINARY_GAP: number = 24;
+
 @Entry
 @Component
 struct AdjacentArea {
@@ -315,10 +335,14 @@ struct AdjacentArea {
           .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM], [LayoutSafeAreaEdge.TOP])
 
         Column({ space: 12 }) {
-          Text('Extend toward the top').fontSize(22).fontWeight(FontWeight.Medium)
-          Button(this.addGap ? 'Remove the gap' : 'Add a 24 vp gap')
+          Text($r('app.string.adjacent_title'))
+            .fontSize(22)
+            .fontWeight(FontWeight.Medium)
+          Button(this.addGap ? $r('app.string.remove_gap') : $r('app.string.add_gap'))
             .id('toggle-gap')
-            .onClick(() => { this.addGap = !this.addGap; })
+            .onClick(() => {
+              this.addGap = !this.addGap;
+            })
         }
         .width('100%')
         .height(LayoutPolicy.matchParent)
@@ -326,7 +350,7 @@ struct AdjacentArea {
       }
       .width(LayoutPolicy.matchParent)
       .height(LayoutPolicy.matchParent)
-      .padding({ top: this.addGap ? 24 : 0 })
+      .padding({ top: this.addGap ? ORDINARY_GAP : 0 })
       .safeAreaPadding({ top: 32 })
       .backgroundColor('#F1D7A5')
     }
@@ -348,11 +372,13 @@ struct AdjacentArea {
 
 标题栏、工具栏和页签栏的背景可以与系统栏形成连续的色带。下面三个示例分别使用 Navigation、Tabs 和自定义页签栏，便于看清系统导航区域、栏背景和栏内控件各自的位置。示例使用 [trail_map.svg](figures/safearea-trail-map.svg) 和 [coast.svg](figures/safe-area-guide-coast.svg)。将两张图分别保存为 `trail_map.svg` 和 `coast.svg`，放在 `entry/src/main/resources/base/media/` 中。
 
-#### 使用 Navigation
+**使用 Navigation**
 
-路线详情页用 Navigation 管理标题栏和底部工具栏。示例给标题栏和工具栏设置可区分的背景色，正文使用浅色背景。运行后观察底部工具栏的绿色背景是否延伸到系统导航区域，并确认 Save route 仍位于安全区域内。
+路线详情页用 Navigation 管理标题栏和底部工具栏。示例给标题栏和工具栏设置可区分的背景色，正文使用浅色背景。运行后观察底部工具栏的绿色背景是否延伸到系统导航区域，并确认收藏路线按钮仍位于安全区域内。
 
 如果正文也需要向外布局，按 [Navigation.ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#ignorelayoutsafearea12) 的约束隐藏对应栏或将其设为 `BarStyle.STACK`，再核对内容和控件的位置。
+
+<!-- @[safe_area_expand_navigation_bars](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/NavigationBars.ets) -->
 
 ```ts
 // NavigationBars.ets
@@ -369,10 +395,16 @@ struct NavigationBars {
           .height(270)
           .objectFit(ImageFit.Cover)
           .borderRadius(16)
+          .id('navigation-map')
 
-        Text('North Lookout').fontSize(28).fontWeight(FontWeight.Bold).fontColor('#153637')
-        Text('3.2 km · 55 min · Easy').fontSize(15).fontColor('#396261')
-        Text('Follow the boardwalk from the visitor centre to the coastal lookout.')
+        Text($r('app.string.north_lookout'))
+          .fontSize(28)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#153637')
+        Text($r('app.string.route_stats'))
+          .fontSize(15)
+          .fontColor('#396261')
+        Text($r('app.string.route_intro'))
           .fontSize(16)
           .fontColor('#425A57')
       }
@@ -380,10 +412,14 @@ struct NavigationBars {
       .padding(20)
       .width('100%')
     }
-    .title('Coastal Reserve', { backgroundColor: '#B4DED5' })
+    .title($r('app.string.coastal_reserve'), { backgroundColor: '#B4DED5' })
     .titleMode(NavigationTitleMode.Mini)
-    .toolbarConfiguration([{ value: this.saved ? 'Saved' : 'Save route',
-      action: () => { this.saved = !this.saved; } }], { backgroundColor: '#90C9BB' })
+    .toolbarConfiguration([{
+      value: this.saved ? $r('app.string.saved') : $r('app.string.save_route'),
+      action: () => {
+        this.saved = !this.saved;
+      }
+    }], { backgroundColor: '#90C9BB' })
     .backgroundColor('#F5F0E4')
     .width('100%')
     .height('100%')
@@ -395,11 +431,13 @@ struct NavigationBars {
 
 [<img src="figures/safe-area-guide-navigation.jpeg" width="270" alt="绿色工具栏背景延伸到底部系统导航区域，工具栏文字在导航按键上方">](figures/safe-area-guide-navigation.jpeg)
 
-#### 使用底部 Tabs
+**使用底部 Tabs**
 
 用 `BarPosition.End` 放置底部 TabBar，通过 `barBackgroundColor` 设置栏背景。页签文字和背景可以分别观察。文字在系统导航区域上方，背景沿邻接的底部边缘延伸。
 
 设置固定栏高时，检查 [barHeight](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barheight) 在目标版本的延伸条件。若页面内容也需要进入 TabBar 下方，根据 [barOverlap](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlap) 选择叠放方式，并检查组件的裁剪设置。从 API version 26.1.0 开始，`BarOverlapMode.SAFE_AREA_PADDING` 可将 TabBar 所在区域作为 TabContent 的安全区内边距，相关属性由该模式统一处理。
+
+<!-- @[safe_area_expand_tabs_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/TabsArea.ets) -->
 
 ```ts
 // TabsArea.ets
@@ -407,15 +445,20 @@ struct NavigationBars {
 @Component
 struct TabsArea {
   @Builder
-  route(title: string, detail: string) {
+  route(title: ResourceStr, detail: ResourceStr) {
     Column({ space: 14 }) {
       Image($r('app.media.coast'))
         .width('100%')
         .height(260)
         .objectFit(ImageFit.Cover)
         .borderRadius(16)
-      Text(title).fontSize(28).fontWeight(FontWeight.Bold).fontColor('#173D3C')
-      Text(detail).fontSize(15).fontColor('#365B57')
+      Text(title)
+        .fontSize(28)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#173D3C')
+      Text(detail)
+        .fontSize(15)
+        .fontColor('#365B57')
     }
     .alignItems(HorizontalAlign.Start)
     .padding(20)
@@ -427,13 +470,16 @@ struct TabsArea {
   build() {
     Tabs({ barPosition: BarPosition.End }) {
       TabContent() {
-        this.route('Explore the coast', 'Boardwalk and lookout routes')
-      }.tabBar('Explore')
+        this.route($r('app.string.explore_coast'), $r('app.string.boardwalk_routes'))
+      }
+      .tabBar($r('app.string.explore'))
 
       TabContent() {
-        this.route('Your saved routes', 'North Lookout · 3.2 km')
-      }.tabBar('Saved')
+        this.route($r('app.string.your_saved_routes'), $r('app.string.saved_lookout'))
+      }
+      .tabBar($r('app.string.saved'))
     }
+    .id('route-tabs')
     .barBackgroundColor('#90C9BB')
     .width('100%')
     .height('100%')
@@ -445,24 +491,29 @@ struct TabsArea {
 
 [<img src="figures/safe-area-guide-tabs.jpeg" width="270" alt="路线页面的底部 TabBar 使用绿色背景，页签文字留在系统导航区域上方">](figures/safe-area-guide-tabs.jpeg)
 
-#### 使用自定义底部页签
+**使用自定义底部页签**
 
-当页签栏由 Row 实现时，让该 Row 的底边与底部系统避让区域接壤。在 Row 上用 `background` 指定底部延伸，按钮继续在栏的安全区域内布局。点击 Explore 或 Saved，可以验证选中状态和页面内容是否正常切换。
+当页签栏由 Row 实现时，让该 Row 的底边与底部系统避让区域接壤。在 Row 上用 `background` 指定底部延伸，按钮继续在栏的安全区域内布局。点击「探索」或「已收藏」，检查选中状态和页面内容是否随之切换。
+
+<!-- @[safe_area_expand_custom_tabs](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/CustomTabs.ets) -->
 
 ```ts
 // CustomTabs.ets
 @Entry
 @Component
 struct CustomTabs {
-  @State selected: string = 'Explore';
+  @State showSaved: boolean = false;
 
   @Builder
-  tab(title: string) {
+  tab(title: ResourceStr, savedTab: boolean) {
     Button(title)
+      .id(savedTab ? 'custom-saved' : 'custom-explore')
       .width(108)
-      .fontColor(this.selected === title ? Color.White : '#123D38')
-      .backgroundColor(this.selected === title ? '#1E635A' : '#C4E6DD')
-      .onClick(() => { this.selected = title; })
+      .fontColor(this.showSaved === savedTab ? Color.White : '#123D38')
+      .backgroundColor(this.showSaved === savedTab ? '#1E635A' : '#C4E6DD')
+      .onClick(() => {
+        this.showSaved = savedTab;
+      })
   }
 
   build() {
@@ -473,11 +524,11 @@ struct CustomTabs {
           .height(265)
           .objectFit(ImageFit.Cover)
           .borderRadius(16)
-        Text(this.selected === 'Explore' ? 'Explore routes' : 'Saved routes')
+        Text(!this.showSaved ? $r('app.string.explore_routes') : $r('app.string.saved_routes'))
           .fontSize(28)
           .fontWeight(FontWeight.Bold)
           .fontColor('#173D3C')
-        Text(this.selected === 'Explore' ? 'Coastal Reserve' : 'North Lookout · 3.2 km')
+        Text(!this.showSaved ? $r('app.string.coastal_reserve') : $r('app.string.saved_lookout'))
           .fontSize(15)
           .fontColor('#365B57')
       }
@@ -487,8 +538,8 @@ struct CustomTabs {
       .padding(20)
 
       Row({ space: 16 }) {
-        this.tab('Explore')
-        this.tab('Saved')
+        this.tab($r('app.string.explore'), false)
+        this.tab($r('app.string.saved'), true)
       }
       .width('100%')
       .height(68)
@@ -512,11 +563,13 @@ struct CustomTabs {
 
 把 List 放在内层 Stack 中，通过顶部和底部的 `safeAreaPadding` 为标题栏和输入栏预留空间。两条栏作为外层 Stack 的兄弟组件叠放在列表上方。在 List 内切换 `CONTENT_ONLY` 与 `SAFE_AREA`，调整经过预留区域时消息的可见范围。
 
+<!-- @[safe_area_expand_rolling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Rolling.ets) -->
+
 ```ts
 // Rolling.ets
 interface TrailMessage {
   id: number;
-  text: string;
+  text: ResourceStr;
   mine: boolean;
 }
 
@@ -526,22 +579,22 @@ struct Rolling {
   @State extended: boolean = false;
   @State draft: string = '';
   @State messages: TrailMessage[] = [
-    { id: 1, text: 'Can we try the coast trail this Saturday?', mine: false },
-    { id: 2, text: 'Yes. The north route looks good.', mine: true },
-    { id: 3, text: 'Is it easy to get there by bus?', mine: false },
-    { id: 4, text: 'Take the 8:15 to the visitor centre.', mine: true },
-    { id: 5, text: 'I can bring coffee and breakfast.', mine: false },
-    { id: 6, text: 'Great! I will download the route.', mine: true },
-    { id: 7, text: 'What is the distance?', mine: false },
-    { id: 8, text: '3.2 km from the centre to the lookout.', mine: true },
-    { id: 9, text: 'Let us stop by the boardwalk on the way.', mine: false },
-    { id: 10, text: 'The tide is low around 9:30.', mine: true },
-    { id: 11, text: 'The north end should be quiet then.', mine: false },
-    { id: 12, text: 'I am packing a windbreaker too.', mine: true },
-    { id: 13, text: 'Do we need to book anything?', mine: false },
-    { id: 14, text: 'The trail is open. No booking needed.', mine: true },
-    { id: 15, text: 'Perfect. See you at the bus stop.', mine: false },
-    { id: 16, text: 'See you at 8:10!', mine: true }
+    { id: 1, text: $r('app.string.chat_message_01'), mine: false },
+    { id: 2, text: $r('app.string.chat_message_02'), mine: true },
+    { id: 3, text: $r('app.string.chat_message_03'), mine: false },
+    { id: 4, text: $r('app.string.chat_message_04'), mine: true },
+    { id: 5, text: $r('app.string.chat_message_05'), mine: false },
+    { id: 6, text: $r('app.string.chat_message_06'), mine: true },
+    { id: 7, text: $r('app.string.chat_message_07'), mine: false },
+    { id: 8, text: $r('app.string.chat_message_08'), mine: true },
+    { id: 9, text: $r('app.string.chat_message_09'), mine: false },
+    { id: 10, text: $r('app.string.chat_message_10'), mine: true },
+    { id: 11, text: $r('app.string.chat_message_11'), mine: false },
+    { id: 12, text: $r('app.string.chat_message_12'), mine: true },
+    { id: 13, text: $r('app.string.chat_message_13'), mine: false },
+    { id: 14, text: $r('app.string.chat_message_14'), mine: true },
+    { id: 15, text: $r('app.string.chat_message_15'), mine: false },
+    { id: 16, text: $r('app.string.chat_message_16'), mine: true }
   ];
 
   private send(): void {
@@ -560,12 +613,17 @@ struct Rolling {
             ListItem() {
               Row({ space: 8 }) {
                 if (!message.mine) {
-                  Text('M')
-                    .width(30).height(30).textAlign(TextAlign.Center)
-                    .borderRadius(15).backgroundColor('#367779').fontColor(Color.White)
+                  Text($r('app.string.avatar_initial'))
+                    .width(30)
+                    .height(30)
+                    .textAlign(TextAlign.Center)
+                    .borderRadius(15)
+                    .backgroundColor('#367779')
+                    .fontColor(Color.White)
                 }
                 Text(message.text)
-                  .fontSize(15).fontColor('#173D45')
+                  .fontSize(15)
+                  .fontColor('#173D45')
                   .constraintSize({ maxWidth: '76%' })
                   .padding({ left: 12, right: 12, top: 11, bottom: 11 })
                   .backgroundColor(message.mine ? '#B8E2D7' : '#FFFFFF')
@@ -577,50 +635,77 @@ struct Rolling {
             }
           }, (message: TrailMessage) => message.id.toString())
         }
-        .width('100%').height('100%')
+        .width('100%')
+        .height('100%')
+        .id('chat-list')
         .clipContent(this.extended ? ContentClipMode.SAFE_AREA : ContentClipMode.CONTENT_ONLY)
       }
-      .width('100%').height('100%')
+      .width('100%')
+      .height('100%')
       .safeAreaPadding({ top: 62, bottom: 60 })
 
       Column() {
         Row({ space: 10 }) {
-          Text('M').width(38).height(38).textAlign(TextAlign.Center)
-            .borderRadius(19).backgroundColor('#367779').fontColor(Color.White)
+          Text($r('app.string.avatar_initial'))
+            .width(38)
+            .height(38)
+            .textAlign(TextAlign.Center)
+            .borderRadius(19)
+            .backgroundColor('#367779')
+            .fontColor(Color.White)
           Column({ space: 2 }) {
-            Text('Mina').fontSize(19).fontWeight(FontWeight.Medium).fontColor('#173D45')
-            Text('Weekend walk').fontSize(12).fontColor('#3C6264')
-          }.alignItems(HorizontalAlign.Start).layoutWeight(1)
-          Button(this.extended ? 'Clip: extended' : 'Clip: default')
-            .id('toggle')
-            .height(32).fontSize(12)
+            Text($r('app.string.contact_name'))
+              .fontSize(19)
+              .fontWeight(FontWeight.Medium)
+              .fontColor('#173D45')
+            Text($r('app.string.conversation_title'))
+              .fontSize(12)
+              .fontColor('#3C6264')
+          }
+          .alignItems(HorizontalAlign.Start)
+          .layoutWeight(1)
+          Button(this.extended ? $r('app.string.clip_extended') : $r('app.string.clip_default'))
+            .id('clip-toggle')
+            .height(32)
+            .fontSize(12)
             .backgroundColor('#256B64')
-            .onClick(() => { this.extended = !this.extended; })
+            .onClick(() => {
+              this.extended = !this.extended;
+            })
         }
-        .width('100%').height(62).padding({ left: 14, right: 14 })
+        .width('100%')
+        .height(62)
+        .padding({ left: 14, right: 14 })
         .backgroundColor('#CEEAF6F5')
 
         Blank()
 
         Row({ space: 8 }) {
-          TextInput({ text: this.draft, placeholder: 'Message Mina' })
-            .layoutWeight(1).height(38)
-            .onChange((value: string) => { this.draft = value; })
-          Button('Send').height(36).backgroundColor('#256B64').onClick(() => this.send())
+          TextInput({ text: this.draft, placeholder: $r('app.string.message_hint') })
+            .layoutWeight(1)
+            .height(38)
+            .onChange((value: string) => {
+              this.draft = value;
+            })
+          Button($r('app.string.send_message')).height(36).backgroundColor('#256B64').onClick(() => this.send())
         }
-        .width('100%').height(60).padding({ left: 14, right: 14 })
+        .width('100%')
+        .height(60)
+        .padding({ left: 14, right: 14 })
         .backgroundColor('#CEEAF6F5')
       }
-      .width('100%').height('100%')
+      .width('100%')
+      .height('100%')
       .hitTestBehavior(HitTestMode.Transparent)
     }
-    .width('100%').height('100%')
+    .width('100%')
+    .height('100%')
     .background('#D9EAE9')
   }
 }
 ```
 
-先滚动一段距离，再在同一滚动位置点击 Clip 切换裁剪模式。对比标题栏下方的消息气泡是否仍可见，然后分别滚到首尾，检查两端消息是否完整停靠。
+先滚动一段距离，再在同一滚动位置点击裁剪按钮切换模式。对比标题栏下方的消息气泡是否仍可见，然后分别滚到首尾，检查两端消息是否完整停靠。
 
 **图13** 聊天消息在相同滚动位置的裁剪对照
 
@@ -629,17 +714,19 @@ struct Rolling {
 | [<img src="figures/safe-area-guide-scroll-content-only.jpeg" width="270" alt="消息气泡在标题栏下边缘被裁剪">](figures/safe-area-guide-scroll-content-only.jpeg) | [<img src="figures/safe-area-guide-scroll-safe-area.jpeg" width="270" alt="消息气泡经过半透明标题栏下方时仍能看见">](figures/safe-area-guide-scroll-safe-area.jpeg) |
 
 <!--Del-->
-#### 使用动态尺寸的边缘操作区
+**使用动态尺寸的边缘操作区**
 
-系统应用需要让底部操作区按内容尺寸占用空间时，可以使用 `safeAreaInset`。使用包含该接口的系统 SDK 构建示例，并以系统应用运行。
+系统应用需要让底部操作区按内容尺寸占用空间时，可以使用 `safeAreaInset`。请选择示例工程的 `system` 产品，使用包含该接口的系统 SDK 构建，并使用设备认可的系统应用签名运行。
 
 1. 在宿主 Stack 上设置 `safeAreaInset({ bottom: ... })`，将底部操作区的构建函数交给宿主。主体 Scroll 使用扣除操作区后的布局空间。
-2. 将 Scroll 的裁剪模式设为 `ContentClipMode.SAFE_AREA`。运行后点击 Show route details，检查操作区随说明文字出现而增高，主体 Scroll 的底边随之上移。滑动内容，检查操作区保持固定，并观察内容从半透明区域下方经过的效果。
+2. 将 Scroll 的裁剪模式设为 `ContentClipMode.SAFE_AREA`。运行后点击「显示路线详情」，检查操作区随说明文字出现而增高，主体 Scroll 的底边随之上移。滑动内容，检查操作区保持固定，并观察内容从半透明区域下方经过的效果。
 3. 若同一宿主还设置了底部 `safeAreaPadding`，有效避让空间取两者的较大值。需要累计外层空间时，按边检查邻接条件。
+
+<!-- @[safe_area_expand_inset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/inset/src/main/ets/scenes/Inset.ets) -->
 
 ```ts
 // Inset.ets
-// 系统应用示例，使用包含 safeAreaInset 声明的系统 SDK 构建。
+// Build this example with the system SDK that provides safeAreaInset.
 @Entry
 @Component
 struct Inset {
@@ -649,11 +736,14 @@ struct Inset {
   @Builder
   actions() {
     Column({ space: 8 }) {
-      Button(this.showNote ? 'Hide route details' : 'Show route details')
+      Button(this.showNote ? $r('app.string.hide_route_details') : $r('app.string.show_route_details'))
         .id('toggle-details')
-        .onClick(() => { this.showNote = !this.showNote; })
+        .onClick(() => {
+          this.showNote = !this.showNote;
+        })
       if (this.showNote) {
-        Text('Distance: 3 km').fontColor('#17364A')
+        Text($r('app.string.route_distance'))
+          .fontColor('#17364A')
       }
     }
     .width('100%')
@@ -666,7 +756,7 @@ struct Inset {
       Scroll() {
         Column({ space: 10 }) {
           ForEach(this.rows, (item: number) => {
-            Text('Trail ' + item)
+            Text($r('app.string.trail_number', item))
               .width('100%')
               .height(50)
               .padding({ left: 16 })
@@ -677,6 +767,7 @@ struct Inset {
       }
       .width(LayoutPolicy.matchParent)
       .height(LayoutPolicy.matchParent)
+      .id('inset-scroll')
       .clipContent(ContentClipMode.SAFE_AREA)
     }
     .width('100%')
@@ -695,7 +786,9 @@ struct Inset {
 
 横屏路线详情页同时展示地图和路线说明。左栏地图需要连续覆盖窗口的上、下边缘，右栏的说明和保存按钮则需要避让系统栏。将布局延伸设置在左栏的 Image 上，右栏继续参与 Row 的常规布局。地图上的地名标签作为图像的兄弟组件，继续按左栏容器的安全区域定位。
 
-从上面的导航示例复用 `trail_map.svg`，在横屏下运行。用右栏的 Map 按钮切换地图延伸范围，检查背景图是否只在左栏延伸，右栏的文字和保存按钮是否仍位于安全区域内。
+从上面的导航示例复用 `trail_map.svg`，在横屏下运行。用右栏的地图按钮切换延伸范围，检查背景图是否只在左栏延伸，右栏的文字和保存按钮是否仍位于安全区域内。
+
+<!-- @[safe_area_expand_columns](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Columns.ets) -->
 
 ```ts
 // Columns.ets
@@ -712,30 +805,48 @@ struct Columns {
           .width(LayoutPolicy.matchParent)
           .height(LayoutPolicy.matchParent)
           .objectFit(ImageFit.Cover)
+          .id('route-map')
           .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM],
             this.extended ? [LayoutSafeAreaEdge.TOP, LayoutSafeAreaEdge.BOTTOM] : [])
-        Text('Coastal Reserve')
-          .fontSize(14).fontWeight(FontWeight.Medium).fontColor('#1C4C46')
-          .padding(10).backgroundColor('#EBF5EF').borderRadius(8)
+        Text($r('app.string.coastal_reserve'))
+          .fontSize(14)
+          .fontWeight(FontWeight.Medium)
+          .fontColor('#1C4C46')
+          .padding(10)
+          .backgroundColor('#EBF5EF')
+          .borderRadius(8)
           .margin(14)
       }
       .layoutWeight(3)
       .height('100%')
 
       Column({ space: 12 }) {
-        Text('ROUTE DETAILS').fontSize(12).fontColor('#436A62')
-        Text('North Lookout').fontSize(27).fontWeight(FontWeight.Bold).fontColor('#173D3C')
-        Text('3.2 km  ·  55 min  ·  Easy').fontSize(15).fontColor('#365B57')
-        Text('From the visitor centre, follow the boardwalk to the coastal lookout.')
-          .fontSize(15).fontColor('#435A54')
-        Button(this.saved ? 'Route saved' : 'Save route')
+        Text($r('app.string.route_details'))
+          .fontSize(12)
+          .fontColor('#436A62')
+        Text($r('app.string.north_lookout'))
+          .fontSize(27)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#173D3C')
+        Text($r('app.string.column_route_stats'))
+          .fontSize(15)
+          .fontColor('#365B57')
+        Text($r('app.string.column_route_intro'))
+          .fontSize(15)
+          .fontColor('#435A54')
+        Button(this.saved ? $r('app.string.route_saved') : $r('app.string.save_route'))
           .id('save-route')
           .backgroundColor('#256B64')
-          .onClick(() => { this.saved = !this.saved; })
-        Button(this.extended ? 'Map: extended' : 'Map: within safe area')
+          .onClick(() => {
+            this.saved = !this.saved;
+          })
+        Button(this.extended ? $r('app.string.map_extended') : $r('app.string.map_safe'))
           .id('map-toggle')
-          .backgroundColor('#D1E9E0').fontColor('#173D3C')
-          .onClick(() => { this.extended = !this.extended; })
+          .backgroundColor('#D1E9E0')
+          .fontColor('#173D3C')
+          .onClick(() => {
+            this.extended = !this.extended;
+          })
       }
       .layoutWeight(2)
       .height('100%')
@@ -765,30 +876,42 @@ struct Columns {
 
 示例沿用 `trail_map.svg`。图15来自 RK 开发板在两种窗口方向下的直接取屏。测试时通过窗口 API 显式指定竖屏和横屏，以观察布局响应。旋转传感器和实体挖孔的避让表现应在对应设备上验证。
 
+<!-- @[safe_area_expand_rotation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Rotation.ets) -->
+
 ```ts
 // Rotation.ets
 @Entry
 @Component
 struct Rotation {
-  @State viewport: string = '';
+  @State viewportWidth: number = 0;
+  @State viewportHeight: number = 0;
   @State saved: boolean = false;
 
   @Builder
   map() {
     Image($r('app.media.trail_map'))
       .syncLoad(true)
-      .width('100%').height('100%')
+      .width('100%')
+      .height('100%')
       .objectFit(ImageFit.Cover)
   }
 
   build() {
     Stack({ alignContent: Alignment.BottomStart }) {
       Column({ space: 8 }) {
-        Text('North Lookout').fontSize(25).fontWeight(FontWeight.Bold).fontColor('#183B39')
-        Text('Content  ' + this.viewport).fontSize(14).fontColor('#335D58').id('window-size')
-        Button(this.saved ? 'Route saved' : 'Save route')
+        Text($r('app.string.north_lookout'))
+          .fontSize(25)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#183B39')
+        Text($r('app.string.window_content', this.viewportWidth, this.viewportHeight))
+          .fontSize(14)
+          .fontColor('#335D58')
+          .id('window-size')
+        Button(this.saved ? $r('app.string.route_saved') : $r('app.string.save_route'))
           .backgroundColor('#256B64')
-          .onClick(() => { this.saved = !this.saved; })
+          .onClick(() => {
+            this.saved = !this.saved;
+          })
       }
       .alignItems(HorizontalAlign.Start)
       .padding(16)
@@ -796,10 +919,12 @@ struct Rotation {
       .borderRadius(14)
       .backgroundColor('#F7F3E8')
     }
-    .width('100%').height('100%')
+    .width('100%')
+    .height('100%')
     .background(this.map(), { ignoresLayoutSafeAreaEdges: [LayoutSafeAreaEdge.ALL] })
     .onAreaChange((_, area) => {
-      this.viewport = Math.round(Number(area.width)) + ' × ' + Math.round(Number(area.height)) + ' vp';
+      this.viewportWidth = Math.round(Number(area.width));
+      this.viewportHeight = Math.round(Number(area.height));
     })
   }
 }
@@ -821,9 +946,11 @@ struct Rotation {
 
 多个 List 需要统一采用安全区域裁剪时，从 API version 26.1.0 开始，可通过 [UIContext.applyDefaultImmersiveStrategy](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy) 在应用首次布局前设置默认行为。只调整一个列表时，可直接设置该 List 的 `clipContent`。List 的显式裁剪设置优先于应用默认策略。
 
-1. 在 EntryAbility 或应用首页的首次布局前调用接口。本例在首页启用 `ImmersiveStrategy.LIST_EXPAND_SAFE_AREA`。可用策略参见 [ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。
-2. 分别冷启动未应用策略与已应用策略的版本。在独立运行下例时，可修改 `useStrategy` 的初始值来完成两次对照。策略在首次布局开始后保持不变。
+1. 在首次布局前调用接口。示例通过独立的 `StrategyAbility` 加载策略页面，由页面在 `aboutToAppear` 中启用 `ImmersiveStrategy.LIST_EXPAND_SAFE_AREA`。可用策略参见 [ImmersiveStrategy](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。
+2. 参考[示例工程中的冷启动命令](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/README_zh.md#使用说明)，将 `strategy` 启动参数分别设为 `off` 和 `on`。每次启动前先停止应用，确保策略在首次布局前设置。
 3. 两次启动后分别滚动列表，观察顶部预留区域是否显示经过的列表项。
+
+<!-- @[safe_area_expand_strategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Strategy.ets) -->
 
 ```ts
 // Strategy.ets
@@ -846,7 +973,7 @@ struct Strategy {
       List({ scroller: this.scroller, space: 6 }) {
         ForEach(this.rows, (row: number) => {
           ListItem() {
-            Text('Trail ' + row)
+            Text($r('app.string.trail_number', row))
               .width('100%')
               .height(56)
               .padding({ left: 16 })
@@ -856,6 +983,7 @@ struct Strategy {
       }
       .width('100%')
       .height('100%')
+      .id('strategy-list')
       .onAppear(() => this.scroller.scrollToIndex(3))
     }
     .width('100%')
