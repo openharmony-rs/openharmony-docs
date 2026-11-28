@@ -331,8 +331,6 @@ cat ca_cert.pem | certmgr uninstallUserCA
 
 即：当前用户不在`disableInstallGlobalUserCA_userList`中，且当`installGlobalUserCA_defaultConfig`为`disable`时当前用户在`enableInstallGlobalUserCA_userList`中，才允许安装。
 
-> **说明：** 卸载时`-g`参数不进行config策略校验，仅需管理员授权认证。通过certURI卸载时，若URI中的userId与当前用户不一致且不为0，会报`The current user does not have permission to uninstall this CA certificate`错误。
-
 ### CM_CMD_ERR_INTERNAL_ERROR
 
 Internal error，报错提示：`Install failed: Permission denied`
