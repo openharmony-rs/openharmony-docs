@@ -5,7 +5,7 @@
 <!--Designer: @stupidb-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=eb42d3af46651a4af39014c1ed93b674b2caa070 translatedAt=2026-11-27T03:51:09.194Z pushedAt=2026-11-28T06:39:21.580Z nl=1 -->
+<!-- md-trans-meta sourceCommit=eb42d3af46651a4af39014c1ed93b674b2caa070 translatedAt=2026-11-27T03:51:09.194Z pushedAt=2026-11-28T07:01:03.944Z nl=1 -->
 
 Intended only for the **UIExtensionComponent** that has process isolation requirements, the **uiExtensionHost** module provides APIs for obtaining the host application window information and information about the component itself.
 
@@ -296,10 +296,10 @@ Sets whether to hide non-secure windows. This API uses a promise to return the r
 
 | ID| Error Message                                                    |
 | -------- | ------------------------------------------------------------ |
-| 202      | Permission verification failed. A non-system application calls a system API.<br>Applicable Versions: 12+ |
+| 202      | Permission verification failed. A non-system application calls a system API.<br>Applicable versions: 12+ |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
-| 1300002  | Abnormal state. Possible causes: <br> 1. Permission denied. Interface caller does not have permission "ohos.permission.ALLOW_SHOW_NON_SECURE_WINDOWS". <br> 2. The UIExtension window proxy is abnormal.<br>Applicable Versions: 12+ |
-| 1300003  | This window manager service works abnormally.<br>Applicable Versions: 12+ |
+| 1300002  | Abnormal state. Possible causes: <br> 1. Permission denied. Interface caller does not have permission "ohos.permission.ALLOW_SHOW_NON_SECURE_WINDOWS". <br> 2. The UIExtension window proxy is abnormal.<br>Applicable versions: 12+ |
+| 1300003  | This window manager service works abnormally.<br>Applicable versions: 12+ |
 
 **Example**
 
