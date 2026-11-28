@@ -192,7 +192,7 @@ OH_AVScreenCapture_SetMaxVideoFrameRate(g_avCapture, CAPTURE_VIDEO_FRAME_RATE);
 OH_AVScreenCapture_ResizeCanvas(g_avCapture, CANVAS_RESIZE_WIDTH, CANVAS_RESIZE_HEIGHT);
 ```
 
-## 设置内容过滤录屏声音和窗口
+## 设置录屏内容过滤声音和窗口
 
 选择录屏时要过滤的声音和窗口。
 
