@@ -1907,7 +1907,7 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
 
-具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management-static/arkts-static-custom-component-async-load.md)。
+具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management-static/arkts-static-custom-components-async-load.md)。
 
 **起始版本：** 26.1.0
 

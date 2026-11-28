@@ -14,7 +14,7 @@
 >
 > 自定义组件异步加载功能从API版本26.1.0开始支持。
 >
-> 本文仅适用于ArkTS-Sta（静态范式）；ArkTS-Dyn（动态范式）请参见[自定义组件异步加载](../state-management/arkts-custom-component-async-load.md)。
+> 本文仅适用于ArkTS-Sta（静态范式）；ArkTS-Dyn（动态范式）请参见[自定义组件异步加载](../state-management/arkts-custom-components-async-load.md)。
 
 ## 概述
 
