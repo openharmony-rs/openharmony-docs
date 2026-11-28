@@ -52,17 +52,14 @@
        return;
      }
      console.info('Succeeded in moving the window.');
-     if (!dialogWindowClass) {
-       console.error('dialogWindowClass is null');
+   });
+   
+   dialogWindowClass.resize(500, 500, (err) => {
+     if (err?.code) {
+       console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
        return;
      }
-     dialogWindowClass.resize(500, 500, (err) => {
-       if (err?.code) {
-         console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
-         return;
-       }
-       console.info('Succeeded in changing the window size.');
-     });
+     console.info('Succeeded in changing the window size.');
    });
    ```
 

@@ -36,20 +36,20 @@
    ``` TypeScript
    let floatWindowClass: window.Window | undefined = undefined;
    // ...
-   // 1.创建全局悬浮窗。
-   let context: common.UIAbilityContext | undefined = AppStorage.get<common.UIAbilityContext>('context');
-   let config: window.Configuration = {
-     name: 'floatWindow', windowType: window.WindowType.TYPE_FLOAT, ctx: context as common.BaseContext
-   };
-   window.createWindow(config, (err, data) => {
-     if (err?.code) {
-       console.error(`Failed to create the floatWindow. Cause code: ${err.code}, message: ${err.message}`);
-       return;
-     }
-     floatWindowClass = data;
-     console.info('Succeeded in creating the floatWindow. Data: ' + JSON.stringify(data));
-     // ...
-   });
+         // 1.创建全局悬浮窗。
+         let context: common.UIAbilityContext | undefined = AppStorage.get<common.UIAbilityContext>('context');
+         let config: window.Configuration = {
+           name: 'floatWindow', windowType: window.WindowType.TYPE_FLOAT, ctx: context as common.BaseContext
+         };
+         window.createWindow(config, (err, data) => {
+           if (err?.code) {
+             console.error(`Failed to create the floatWindow. Cause code: ${err.code}, message: ${err.message}`);
+             return;
+           }
+           floatWindowClass = data;
+           console.info('Succeeded in creating the floatWindow. Data: ' + JSON.stringify(data));
+           // ...
+         });
    ```
 
 2. 对全局悬浮窗进行属性设置等操作。  
@@ -66,17 +66,14 @@
        return;
      }
      console.info('Succeeded in moving the window.');
-     if (!floatWindowClass) {
-       console.error('float_windowClass is null');
+   });
+   
+   floatWindowClass.resize(600, 900, (err) => {
+     if (err?.code) {
+       console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
        return;
      }
-     floatWindowClass.resize(600, 900, (err) => {
-       if (err?.code) {
-         console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
-         return;
-       }
-       console.info('Succeeded in changing the window size.');
-     });
+     console.info('Succeeded in changing the window size.');
    });
    ```
 
