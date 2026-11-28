@@ -42,6 +42,9 @@ CLI调用过程中可能出现的异常及处理建议：
 
 应用内调用CLI的完整流程包括以下步骤：
 
+> **说明：**
+> 本节仅展示关键代码片段，完整示例代码请参见[启动应用命令（start）-应用内调用](cli-command-start.md#应用内调用)。
+
 1. **配置module.json5**：在[module.json5配置文件](../quick-start/module-configuration-file.md#配置文件示例)中声明`ohos.permission.CUSTOM_SANDBOX`权限和`PC/2in1`设备类型，详见[申请CLI访问权限](cli-permission-guide.md)。
 
     ```json5
