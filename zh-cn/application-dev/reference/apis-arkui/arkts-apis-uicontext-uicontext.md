@@ -5160,7 +5160,8 @@ static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<Mod
 **示例：**
 
 ```ts
-import { UIContext, ModifierKey } from '@kit.ArkUI';
+import { UIContext } from '@kit.ArkUI';
+import { ApplicationShortcutCallbackInfo } from '@ohos.arkui.UIContext';
 
 @Entry
 @Component
@@ -5172,13 +5173,13 @@ struct MultiBindingExample {
   aboutToAppear() {
     // 第一次注册Ctrl+S
     this.firstId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
-      (info) => {
+      (info: ApplicationShortcutCallbackInfo) => {
         console.info('first Ctrl+S triggered');
       });
 
     // 第二次注册Ctrl+S，两次注册均保留，按键时两个回调均触发
     this.secondId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
-      (info) => {
+      (info: ApplicationShortcutCallbackInfo) => {
         console.info('second Ctrl+S triggered');
       });
   }
