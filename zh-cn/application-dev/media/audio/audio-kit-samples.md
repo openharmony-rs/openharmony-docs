@@ -31,7 +31,7 @@ status: active
 | 后台录音长时任务 | [AudioVoIPCallSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC) | ArkTS | 申请和取消录音类型的长时任务，使前台启动的录音可在退至后台后持续运行。 |
 | 音频录制与播放 | [OHAudio](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio) | C/C++ | 使用OHAudio实现音频录制和播放。 |
 
-## 相关主题推荐
+## 相关资源
 
 - [Audio Kit简介](audio-kit-intro.md)
 - [音频播放开发概述](audio-playback-overview.md)
