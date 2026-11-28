@@ -35,7 +35,7 @@ this.getUIContext().getPromptAction().openCustomDialog({
     this.customDialogComponent();
   },
   levelMode: LevelMode.EMBEDDED, // 启用页面级弹出框
-  // ···
+  // ...
 })
 ```
 
