@@ -46,7 +46,7 @@
 
     - [Creating an Asynchronous Thread for AVTranscoder Video Transcoding (ArkTS)](avtranscoder-practice.md)
 
-    - [Screen Capture FAQs](avtranscoder-faq.md)<!--RP2--><!--RP2End-->
+    - [Transcoding FAQs](avtranscoder-faq.md)<!--RP2--><!--RP2End-->
 
 - Media Development (C/C++)<!--media-kit-dev--c-->
 
