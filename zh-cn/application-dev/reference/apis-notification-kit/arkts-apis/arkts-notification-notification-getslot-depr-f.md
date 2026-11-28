@@ -61,7 +61,7 @@ function getSlot(slotType: SlotType): Promise<NotificationSlot>
 
 **废弃版本：** 9
 
-**替代接口：** [getSlot](arkts-notification-notificationmanager-getslot-f.md#getslot-3)(slotType: SlotType)
+**替代接口：** [getSlot](arkts-notification-notificationmanager-getslot-f.md)(slotType: SlotType)
 
 <!--Device-notification-function getSlot(slotType: SlotType): Promise<NotificationSlot>--><!--Device-notification-function getSlot(slotType: SlotType): Promise<NotificationSlot>-End-->
 

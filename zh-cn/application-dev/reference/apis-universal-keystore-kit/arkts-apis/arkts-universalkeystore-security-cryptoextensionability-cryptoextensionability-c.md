@@ -881,8 +881,8 @@ CryptoExtensionAbility不支持以下模块的引用。
 | Ads Kit | [@ohos.advertising.AdsServiceExtensionAbility](../../apis-ads-kit/arkts-apis/arkts-ads-advertising-adsserviceextensionability.md) |
 | Ads Kit | [@ohos.advertising.AutoAdComponent](../../apis-ads-kit/arkts-apis/arkts-ads-advertising-autoadcomponent.md) |
 | Ads Kit | [@ohos.advertising](../../apis-ads-kit/arkts-apis/arkts-ads-advertising.md) |
-| Basic Services Kit | [ai.intelligentVoice](../../apis-basic-services-kit/arkts-apis/arkts-ai-intelligentvoice.md) |
-| Mind Spore Lite Kit | [ai.mindSporeLite](../../apis-mind-spore-lite-kit/arkts-apis/arkts-ai-mindsporelite.md) |
+| Basic Services Kit | ai.intelligentVoice |
+| Mind Spore Lite Kit | ai.mindSporeLite |
 | Form Kit | [@ohos.app.form.formAgent](../../apis-form-kit/arkts-apis/arkts-form-app-form-formagent.md) |
 | Form Kit | [@ohos.app.form.formBindingData](../../apis-form-kit/arkts-apis/arkts-form-app-form-formbindingdata.md) |
 | Form Kit | [@ohos.app.form.FormEditExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-formeditextensionability.md) |
@@ -952,23 +952,23 @@ CryptoExtensionAbility不支持以下模块的引用。
 | Location Kit | [@ohos.geolocation](../../apis-location-kit/arkts-apis/arkts-location-geolocation.md) |
 | Location Kit | [@ohos.geoLocationManager](../../apis-location-kit/arkts-apis/arkts-location-geolocationmanager.md) |
 | ArkUI | [@ohos.mediaquery](../../apis-arkui/arkts-apis/arkts-arkui-mediaquery.md) |
-| arkui | [mediaquery.static](../../apis-arkui/arkts-apis/arkts-mediaquery-static.md) |
+| arkui | mediaquery.static |
 | Audio Kit | [@ohos.multimedia.audio](../../apis-audio-kit/arkts-apis/arkts-audio-multimedia-audio.md) |
 | Audio Kit | [@ohos.multimedia.audioHaptic](../../apis-audio-kit/arkts-apis/arkts-audio-multimedia-audiohaptic.md) |
 | AVSession Kit | [@ohos.multimedia.avCastPicker](../../apis-avsession-kit/arkts-apis/arkts-avsession-multimedia-avcastpicker.md) |
 | AVSession Kit | [@ohos.multimedia.avCastPickerParam](../../apis-avsession-kit/arkts-apis/arkts-avsession-multimedia-avcastpickerparam.md) |
-| Avsession Kit | [multimedia.avCastPicker.static](../../apis-avsession-kit/arkts-apis/arkts-multimedia-avcastpicker-static.md) |
+| Avsession Kit | multimedia.avCastPicker.static |
 | AVSession Kit | [@ohos.multimedia.avInputCastPicker](../../apis-avsession-kit/arkts-apis/arkts-avsession-multimedia-avinputcastpicker.md) |
-| Avsession Kit | [multimedia.avInputCastPicker.static](../../apis-avsession-kit/arkts-apis/arkts-multimedia-avinputcastpicker-static.md) |
+| Avsession Kit | multimedia.avInputCastPicker.static |
 | AVSession Kit | [@ohos.multimedia.avsession](../../apis-avsession-kit/arkts-apis/arkts-avsession-multimedia-avsession.md) |
 | Audio Kit | [@ohos.multimedia.avVolumePanel](../../apis-audio-kit/arkts-apis/arkts-audio-multimedia-avvolumepanel.md) |
-| Audio Kit | [multimedia.avVolumePanel.static](../../apis-audio-kit/arkts-apis/arkts-multimedia-avvolumepanel-static.md) |
+| Audio Kit | multimedia.avVolumePanel.static |
 | Camera Kit | [@ohos.multimedia.camera](../../apis-camera-kit/arkts-apis/arkts-camera-multimedia-camera.md) |
 | Camera Kit | [@ohos.multimedia.cameraPicker](../../apis-camera-kit/arkts-apis/arkts-camera-multimedia-camerapicker.md) |
 | DRM Kit | [@ohos.multimedia.drm](../../apis-drm-kit/arkts-apis/arkts-drm-multimedia-drm.md) |
 | Image Kit | [@ohos.multimedia.image](../../apis-image-kit/arkts-apis/arkts-image-multimedia-image.md) |
 | Media Kit | [@ohos.multimedia.media](../../apis-media-kit/arkts-apis/arkts-media-multimedia-media.md) |
-| Media Library Kit | [multimedia.movingphotoview](../../apis-media-library-kit/arkts-apis/arkts-multimedia-movingphotoview.md) |
+| Media Library Kit | multimedia.movingphotoview |
 | Image Kit | [@ohos.multimedia.sendableImage](../../apis-image-kit/arkts-apis/arkts-image-multimedia-sendableimage.md) |
 | Audio Kit | [@ohos.multimedia.systemSoundManager](../../apis-audio-kit/arkts-apis/arkts-audio-multimedia-systemsoundmanager.md) |
 | Image Kit | [@ohos.multimedia.videoProcessingEngine](../../apis-image-kit/arkts-apis/arkts-image-multimedia-videoprocessingengine.md) |
@@ -991,9 +991,9 @@ CryptoExtensionAbility不支持以下模块的引用。
 | Basic Services Kit | [@ohos.pasteboard](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-pasteboard.md) |
 | ArkUI | [@ohos.PiPWindow](../../apis-arkui/arkts-apis/arkts-arkui-pipwindow.md) |
 | Basic Services Kit | [@ohos.scan](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-scan.md) |
-| Basic Services Kit | [screenLock](../../apis-basic-services-kit/arkts-apis/arkts-screenlock.md) |
+| Basic Services Kit | screenLock |
 | ArkUI | [@ohos.screenshot](../../apis-arkui/arkts-apis/arkts-arkui-screenshot.md) |
-| Basic Services Kit | [settings](../../apis-basic-services-kit/arkts-apis/arkts-settings.md) |
+| Basic Services Kit | settings |
 | Telephony Kit | [@ohos.telephony.call](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-call.md) |
 | Telephony Kit | [@ohos.telephony.data](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-data.md) |
 | Telephony Kit | [@ohos.telephony.esim](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-esim.md) |
@@ -1007,15 +1007,15 @@ CryptoExtensionAbility不支持以下模块的引用。
 | Basic Services Kit | [@ohos.WallpaperExtensionAbility](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-wallpaperextensionability.md) |
 | Ability Kit | [@ohos.wantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent.md) |
 | ArkWeb | [@ohos.web.netErrorList](../../apis-arkweb/arkts-apis/arkts-arkweb-web-neterrorlist.md) |
-| arkweb | [web.netErrorList.static](../../apis-arkweb/arkts-apis/arkts-web-neterrorlist-static.md) |
+| arkweb | web.netErrorList.static |
 | ArkWeb | [@ohos.web.WebNativeMessagingExtensionAbility](../../apis-arkweb/arkts-apis/arkts-arkweb-web-webnativemessagingextensionability.md) |
-| arkweb | [web.WebNativeMessagingExtensionAbility.static](../../apis-arkweb/arkts-apis/arkts-web-webnativemessagingextensionability-static.md) |
+| arkweb | web.WebNativeMessagingExtensionAbility.static |
 | ArkWeb | [@ohos.web.WebNativeMessagingExtensionContext](../../apis-arkweb/arkts-apis/arkts-arkweb-web-webnativemessagingextensioncontext.md) |
-| arkweb | [web.WebNativeMessagingExtensionContext.static](../../apis-arkweb/arkts-apis/arkts-web-webnativemessagingextensioncontext-static.md) |
+| arkweb | web.WebNativeMessagingExtensionContext.static |
 | ArkWeb | [@ohos.web.webNativeMessagingExtensionManager](../../apis-arkweb/arkts-apis/arkts-arkweb-web-webnativemessagingextensionmanager.md) |
-| arkweb | [web.webNativeMessagingExtensionManager.static](../../apis-arkweb/arkts-apis/arkts-web-webnativemessagingextensionmanager-static.md) |
+| arkweb | web.webNativeMessagingExtensionManager.static |
 | ArkWeb | [@ohos.web.webview](../../apis-arkweb/arkts-apis/arkts-arkweb-web-webview.md) |
-| arkweb | [web.webview.static](../../apis-arkweb/arkts-apis/arkts-web-webview-static.md) |
+| arkweb | web.webview.static |
 | Connectivity Kit | [@ohos.wifi](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-wifi.md) |
 | Connectivity Kit | [@ohos.wifiext](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-wifiext.md) |
 | Connectivity Kit | [@ohos.wifiManager](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-wifimanager.md) |

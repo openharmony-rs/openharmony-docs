@@ -62,7 +62,7 @@ dividerModifier?: DividerModifier
 
 定义分割线修饰符。
 
-**类型：** [DividerModifier](../../apis-default/arkts-apis/arkts-default-arkui-modifier.md)
+**类型：** DividerModifier
 
 **起始版本：** 18
 

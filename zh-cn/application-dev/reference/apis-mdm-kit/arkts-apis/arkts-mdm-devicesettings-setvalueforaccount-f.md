@@ -108,4 +108,4 @@ function setValueForAccount(item: SettingsItem, accountId: number, value: string
 
 **示例**
 
-参见 [setValueForAccount](#setvalueforaccount)
+参见 setValueForAccount

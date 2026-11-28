@@ -889,7 +889,7 @@ NODE_TEXT_AREA_BLUR_ON_SUBMIT
 
 **描述：**
 
-设置多行输入框在submit状态下，触发回车键是否失焦。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32：触发回车键后是否失焦。 0表示不失焦，1表示失焦。 当[NODE_TEXT_AREA_ENTER_KEY_TYPE](capi-native-node-h.md#arkui_nodeattributetype)为**ARKUI_ENTER_KEY_TYPE_NEW_LINE**时默认值0；其他回车键类型时默认值1。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32：触发回车键后是否失焦。0表示不失焦，1表示失焦。</li> </ul>
+设置多行输入框在submit状态下，触发回车键是否失焦。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32：触发回车键后是否失焦。 0表示不失焦，1表示失焦。 当[NODE_TEXT_AREA_ENTER_KEY_TYPE](capi-native-node-h.md)为**ARKUI_ENTER_KEY_TYPE_NEW_LINE**时默认值0；其他回车键类型时默认值1。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32：触发回车键后是否失焦。0表示不失焦，1表示失焦。</li> </ul>
 
 <!--Device-NODE_TEXT_AREA_BLUR_ON_SUBMIT--><!--Device-NODE_TEXT_AREA_BLUR_ON_SUBMIT-End-->
 

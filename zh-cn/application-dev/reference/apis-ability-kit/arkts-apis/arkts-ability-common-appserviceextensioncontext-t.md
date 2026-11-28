@@ -4,7 +4,7 @@
 export type AppServiceExtensionContext = _AppServiceExtensionContext.default
 ```
 
-[AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md)组件上下文，继承自Context。
+[AppServiceExtensionAbility](arkts-ability-app-ability-appserviceextensionability.md)组件上下文，继承自Context。
 
 **类型：** _AppServiceExtensionContext.default
 

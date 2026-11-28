@@ -1388,7 +1388,7 @@ on(type: 'navDestinationUpdateByUniqueId', navigationUniqueId: number, callback:
 
 **示例**
 
-通过[Navigation](../arkui-ts/ts-basic-components-navigation.md)的uniqueId，可以监听[NavDestination](../arkui-ts/ts-basic-components-navdestination.md)组件的状态变化。
+通过[Navigation](../arkts-components/arkts-arkui-navigation-comp.md)的uniqueId，可以监听[NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)组件的状态变化。
 
 ```TypeScript
 // Index.ets

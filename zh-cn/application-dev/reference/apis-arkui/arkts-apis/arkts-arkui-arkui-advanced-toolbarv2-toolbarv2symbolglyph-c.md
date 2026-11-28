@@ -52,7 +52,7 @@ activated?: SymbolGlyphModifier
 
 ToolBarV2激活图标的修饰符。
 
-**类型：** [SymbolGlyphModifier](../../apis-default/arkts-apis/arkts-default-arkui-modifier.md)
+**类型：** SymbolGlyphModifier
 
 **起始版本：** 18
 
@@ -74,7 +74,7 @@ normal: SymbolGlyphModifier
 
 ToolBarV2普通图标的修饰符。
 
-**类型：** [SymbolGlyphModifier](../../apis-default/arkts-apis/arkts-default-arkui-modifier.md)
+**类型：** SymbolGlyphModifier
 
 **起始版本：** 18
 
