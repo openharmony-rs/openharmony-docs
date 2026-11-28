@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:37:50.906Z pushedAt=2026-11-20T06:09:23.610Z nl=1 -->
+<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T01:00:04.840Z pushedAt=2026-11-28T01:26:14.259Z nl=1 -->
 
 This topic walks you through on how to create a certificate revocation list (CRL) instance, obtain CRL information, check whether a certificate has been revoked, and print the revocation date if the certificate has been revoked.
 
@@ -22,7 +22,7 @@ This topic walks you through on how to create a certificate revocation list (CRL
 
 3. Obtain CRL information.
 
-   This example demonstrates how to obtain the CRL version, CRL type, CRL issuer name, and string-type data of the CRL object. For more field retrieval APIs, see the API reference [X509CRL11+](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509crl11).
+   This example demonstrates how to obtain the CRL version, CRL type, CRL issuer name, and string-type data of the CRL object. For more field retrieval APIs, see the API reference [X509CRL](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509crl11).
 
 4. Create a **PublicKey** instance.
 

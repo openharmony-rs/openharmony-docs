@@ -1,11 +1,19 @@
-# Setting the Backward-Forward Cache
+---
+kits: ["ArkWeb Kit"]
+description: "Describes how to enable the Web component's back-forward cache (BFCache) before kernel initialization and set the number of cached pages and the retention time to accelerate back-and-forward browsing."
+keywords: [backward/forward cache, BFCache, enableBackForwardCache, setBackForwardCacheOptions, BackForwardCacheSupportedFeatures, BackForwardCacheOptions, initializeWebEngine, page snapshot]
+doctype: guide
+status: active
+---
+
+# Setting the Back-Forward Cache
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @aohui-->
 <!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=5668366a159f16539a2265dedf4ff5dbc382d638 translatedAt=2026-11-12T04:47:33.329Z pushedAt=2026-11-12T08:44:24.324Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0e25b28c87c9b8c7dcccc058748b237b4087e9a0 translatedAt=2026-11-27T08:32:03.704Z pushedAt=2026-11-28T02:46:10.550Z nl=1 -->
 
 The **Web** component provides the function of enabling and configuring the back-forward cache (BFCache), which can significantly improve the speed of returning to the previous web page, especially for users with poor network conditions.
 

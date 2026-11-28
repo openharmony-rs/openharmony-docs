@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:20:27.079Z pushedAt=2026-11-23T07:56:09.223Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:51:07.036Z pushedAt=2026-11-28T01:12:11.021Z nl=1 -->
 
 For details about the algorithm specifications, see [Symmetric Key Encryption and Decryption Algorithm Specifications: AES](crypto-encryption-decryption.md#aes).
 
@@ -56,13 +56,13 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12);
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -82,9 +82,9 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|GCM');
@@ -94,7 +94,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     gcmParams.authTag = await cipher.doFinal(null);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|GCM');
@@ -107,7 +107,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     }
     return decryptUpdate;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -115,7 +115,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -147,13 +147,13 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12);
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -173,9 +173,9 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|GCM');
@@ -185,7 +185,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     gcmParams.authTag = cipher.doFinalSync(null);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|GCM');
@@ -198,7 +198,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     }
     return decryptUpdate;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -206,7 +206,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -277,7 +277,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function genCcmParamsSpec() {
     let rand: cryptoFramework.Random = cryptoFramework.createRandom();
     let ivBlob: cryptoFramework.DataBlob = rand.generateRandomSync(7);
@@ -296,9 +296,9 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return ccmParamsSpec;
   }
-  
+
   let ccmParams = genCcmParamsSpec();
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|CCM');
@@ -308,7 +308,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     ccmParams.authTag = await cipher.doFinal(null);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|CCM');
@@ -316,7 +316,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptUpdate = await decoder.doFinal(cipherText);
     return decryptUpdate;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -324,7 +324,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -355,7 +355,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function genCcmParamsSpec() {
     let rand: cryptoFramework.Random = cryptoFramework.createRandom();
     let ivBlob: cryptoFramework.DataBlob = rand.generateRandomSync(7);
@@ -374,9 +374,9 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return ccmParamsSpec;
   }
-  
+
   let ccmParams = genCcmParamsSpec();
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|CCM');
@@ -386,7 +386,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     ccmParams.authTag = cipher.doFinalSync(null);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|CCM');
@@ -394,7 +394,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptUpdate = decoder.doFinalSync(cipherText);
     return decryptUpdate;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -402,7 +402,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -472,7 +472,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function genCcmAeadParamsSpec() {
     let nonce = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // 12 bytes
     let nonceValue = new Uint8Array(nonce);
@@ -485,9 +485,9 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return aeadParamsSpec;
   }
-  
+
     let aeadParams = genCcmAeadParamsSpec();
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|CCM');
@@ -495,7 +495,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     let encryptUpdate = await cipher.doFinal(plainText);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|CCM');
@@ -503,7 +503,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptUpdate = await decoder.doFinal(cipherText);
     return decryptUpdate;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -511,7 +511,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   export async function main() : Promise<string> {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -543,7 +543,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function genCcmAeadParamsSpec() {
     let nonce = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // 12 bytes
     let nonceValue = new Uint8Array(nonce);
@@ -556,9 +556,9 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return aeadParamsSpec;
   }
-  
+
     let aeadParams = genCcmAeadParamsSpec();
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|CCM');
@@ -566,7 +566,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     let encryptUpdate = cipher.doFinalSync(plainText);
     return encryptUpdate;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|CCM');
@@ -574,7 +574,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptUpdate = decoder.doFinalSync(cipherText);
     return decryptUpdate;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -582,7 +582,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   export function main() : string {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -599,7 +599,7 @@ If AES (CCM mode) decryption fails and returns error code 17630001, see [Failed 
         console.error('decrypt failed.');
         return 'fail';
       }
-      
+
     } catch (error) {
       let e: BusinessError = error as BusinessError;
       console.error(`AES CCM failed: errCode: ${e.code}, message: ${e.message}`);
@@ -639,13 +639,13 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genIvParamsSpec() {
     let ivBlob = generateRandom(16);
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
@@ -654,9 +654,9 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return ivParamsSpec;
   }
-  
+
   let iv = genIvParamsSpec();
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|CBC|PKCS7');
@@ -664,7 +664,7 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherData = await cipher.doFinal(plainText);
     return cipherData;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|CBC|PKCS7');
@@ -672,7 +672,7 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptData = await decoder.doFinal(cipherText);
     return decryptData;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -680,7 +680,7 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function aesCBC() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -711,13 +711,13 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genIvParamsSpec() {
     let ivBlob = generateRandom(16);
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
@@ -726,9 +726,9 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return ivParamsSpec;
   }
-  
+
   let iv = genIvParamsSpec();
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|CBC|PKCS7');
@@ -736,7 +736,7 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherData = cipher.doFinalSync(plainText);
     return cipherData;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|CBC|PKCS7');
@@ -744,7 +744,7 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptData = decoder.doFinalSync(cipherText);
     return decryptData;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -752,7 +752,7 @@ If AES (CBC mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -808,7 +808,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|ECB|PKCS7');
@@ -816,7 +816,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherData = await cipher.doFinal(plainText);
     return cipherData;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|ECB|PKCS7');
@@ -824,7 +824,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptData = await decoder.doFinal(cipherText);
     return decryptData;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -832,7 +832,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function aesECB() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -864,7 +864,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|ECB|PKCS7');
@@ -872,7 +872,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherData = cipher.doFinalSync(plainText);
     return cipherData;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|ECB|PKCS7');
@@ -880,7 +880,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptData = decoder.doFinalSync(cipherText);
     return decryptData;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -888,7 +888,7 @@ If AES (ECB mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function aesECBSync() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
@@ -963,13 +963,13 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12);
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -988,9 +988,9 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message in segments.
   async function encryptMessageUpdateBySegment(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|GCM|PKCS7');
@@ -1013,7 +1013,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherBlob: cryptoFramework.DataBlob = { data: cipherText };
     return cipherBlob;
   }
-  
+
   // Decrypt the message in segments.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|GCM|PKCS7');
@@ -1038,7 +1038,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptBlob: cryptoFramework.DataBlob = { data: decryptText };
     return decryptBlob;
   }
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -1046,12 +1046,12 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function aes() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
       let symKey = await genSymKeyByData(keyData);
-      let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // Assume the information totals 43 bytes, and after utf-8 decoding, it is also 43 bytes.
+      let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // assume the information totals 43 bytes, based on utf-8 encoding, also 43 bytes
       let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
       let encryptText = await encryptMessageUpdateBySegment(symKey, plainText);
       let decryptText = await decryptMessagePromise(symKey, encryptText);
@@ -1078,13 +1078,13 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genGcmParamsSpec() {
     let ivBlob = generateRandom(12);
     let arr = [1, 2, 3, 4, 5, 6, 7, 8]; // 8 bytes
@@ -1103,9 +1103,9 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     };
     return gcmParamsSpec;
   }
-  
+
   let gcmParams = genGcmParamsSpec();
-  
+
   // Encrypt the message in segments.
   function encryptMessageUpdateBySegment(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|GCM|PKCS7');
@@ -1128,7 +1128,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let cipherBlob: cryptoFramework.DataBlob = { data: cipherText };
     return cipherBlob;
   }
-  
+
   // Decrypt the message in segments.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|GCM|PKCS7');
@@ -1153,7 +1153,7 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     let decryptBlob: cryptoFramework.DataBlob = { data: decryptText };
     return decryptBlob;
   }
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let aesGenerator = cryptoFramework.createSymKeyGenerator('AES128');
@@ -1161,12 +1161,12 @@ If AES (GCM mode) decryption fails and returns error code 17630001, see [Failed 
     console.info('convertKeySync result: success.');
     return symKey;
   }
-  
+
   function main() {
     try {
       let keyData = new Uint8Array([83, 217, 231, 76, 28, 113, 23, 219, 250, 71, 209, 210, 205, 97, 32, 159]);
       let symKey = genSymKeyByData(keyData);
-      let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // Assume the information totals 43 bytes, and after UTF-8 decoding, it is also 43 bytes.
+      let message = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee'; // Assume the information totals 43 bytes, and it is also 43 bytes after UTF-8 encoding.
       let plainText: cryptoFramework.DataBlob = { data: new Uint8Array(buffer.from(message, 'utf-8').buffer) };
       let encryptText = encryptMessageUpdateBySegment(symKey, plainText);
       let decryptText = decryptMessage(symKey, encryptText);
@@ -1224,13 +1224,13 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genIvParamsSpec() {
     let ivBlob = generateRandom(16);
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
@@ -1239,9 +1239,9 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
     };
     return ivParamsSpec;
   }
-  
+
   let iv = genIvParamsSpec();
-  
+
   // Encrypt the message.
   async function encryptMessagePromise(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|XTS');
@@ -1249,7 +1249,7 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
     let cipherData = await cipher.doFinal(plainText);
     return cipherData;
   }
-  
+
   // Decrypt the message.
   async function decryptMessagePromise(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|XTS');
@@ -1257,7 +1257,7 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
     let decryptData = await decoder.doFinal(cipherText);
     return decryptData;
   }
-  
+
   export async function aesXTS() : Promise<string> {
     try {
       let symGenerator = cryptoFramework.createSymKeyGenerator('AES256')
@@ -1289,13 +1289,13 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { buffer } from '@kit.ArkTS';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function generateRandom(len: number) {
     let rand = cryptoFramework.createRandom();
     let generateRandSync = rand.generateRandomSync(len);
     return generateRandSync;
   }
-  
+
   function genIvParamsSpec() {
     let ivBlob = generateRandom(16);
     let ivParamsSpec: cryptoFramework.IvParamsSpec = {
@@ -1304,9 +1304,9 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
     };
     return ivParamsSpec;
   }
-  
+
   let iv = genIvParamsSpec();
-  
+
   // Encrypt the message.
   function encryptMessage(symKey: cryptoFramework.SymKey, plainText: cryptoFramework.DataBlob) {
     let cipher = cryptoFramework.createCipher('AES128|XTS');
@@ -1314,7 +1314,7 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
     let cipherData = cipher.doFinalSync(plainText);
     return cipherData;
   }
-  
+
   // Decrypt the message.
   function decryptMessage(symKey: cryptoFramework.SymKey, cipherText: cryptoFramework.DataBlob) {
     let decoder = cryptoFramework.createCipher('AES128|XTS');
@@ -1322,7 +1322,7 @@ Call [cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-archite
     let decryptData = decoder.doFinalSync(cipherText);
     return decryptData;
   }
-  
+
   export function aesXTS() : string {
     try {
       let symGenerator = cryptoFramework.createSymKeyGenerator('AES256')

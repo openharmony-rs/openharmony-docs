@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Introduces the Web component's smart word segmentation capability, enabling text entity recognition on H5 pages. Supports highlighting entities such as phone numbers, URLs, and email addresses, long-press preview of segmented words, and extended text selection menus to improve page interaction experience."
+keywords: [smart word segmentation, enableDataDetector, dataDetectorConfig, text recognition, segmentation highlighting, enableSelectedDataDetector, TextDataDetectorType]
+doctype: guide
+status: active
+---
+
 # Using Smart Text Data Detector
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @shulssins-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a40d54eb841d3251f24cd251233d70758a16c2e7 translatedAt=2026-09-21T02:04:33.710Z pushedAt=2026-09-21T10:23:50.030Z -->
+<!-- md-trans-meta sourceCommit=602ca68aa8050d3d8f505fe89a3cbd1b0173d03c translatedAt=2026-11-27T08:12:25.935Z pushedAt=2026-11-28T03:17:22.356Z nl=2 -->
 
 Since API version 20, ArkWeb provides the text segmentation and recognition feature on HTML5 pages, enabling segmented-text highlighting, long-press preview, and text-selection menus extension. To use this feature, set [enableDataDetector](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enabledatadetector20) to **true**. The default value is **false**.
 

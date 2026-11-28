@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=99672258e158c110c5ee74a166a44dafda8d8dee translatedAt=2026-10-30T03:50:37.421Z pushedAt=2026-10-30T07:29:01.437Z nl=1 -->
+<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:58:19.773Z pushedAt=2026-11-28T01:25:15.712Z nl=1 -->
 
 ## Linking Related Dynamic Libraries in the CMake Script
 ```txt
@@ -29,7 +29,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
    For details on how to generate an RSA asymmetric key pair, you can refer to the following example and understand it in conjunction with [Asymmetric Key Generation and Conversion Specifications: RSA](crypto-key-generation-conversion.md#rsa).
 
-2. Call [OH_CryptoAsymKeyGenerator_SetPassword](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_setpassword) and pass the encoded private key string and encoding password.
+2. Call [OH_CryptoAsymKeyGenerator_SetPassword](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_setpassword) and pass in the encoding password.
 
 3. Call [OH_CryptoAsymKeyGenerator_Convert](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeygenerator_convert) and pass **CRYPTO_PEM** and the encoded private key string to obtain the RSA key pair.
 

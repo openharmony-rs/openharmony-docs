@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:34:59.465Z pushedAt=2026-11-23T08:04:15.252Z nl=1 -->
+<!-- md-trans-meta sourceCommit=231a496090a72dd35dfe91945f0007ed07d9eb1e translatedAt=2026-11-28T00:57:29.157Z pushedAt=2026-11-28T01:24:48.347Z nl=1 -->
 
 Starting from API version 22, the algorithm library supports key derivation using this algorithm.
 

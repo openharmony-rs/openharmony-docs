@@ -1,4 +1,4 @@
-# Querying and Requesting Permissions to Control a Target Application
+# Querying and Applying for Permissions to Control Target Applications
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Security-->
@@ -6,7 +6,7 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ee3646b2ac8dc8dfc90ec5c9facb07df160a93db translatedAt=2026-11-20T03:32:09.892Z pushedAt=2026-11-20T06:10:27.011Z nl=1 -->
+<!-- md-trans-meta sourceCommit=278f15556f67d954ea0443ba05347425b2372a0f translatedAt=2026-11-28T01:00:56.572Z pushedAt=2026-11-28T06:00:01.617Z nl=1 -->
 
 Starting from API version 26.1.0, the Secure Access Fence Service provides the capability to query and request the control permission of a target application.
 
@@ -29,8 +29,10 @@ To call the APIs, request the `ohos.permission.CONTROL_DEVICE` permission. For d
 
 1. Import the module.
 
-   ```typescript
-   import { abilityToolAccessCtrl, common } from '@kit.AbilityKit';
+   <!-- @[import](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/AssetStoreKit/AssetStoreArkTS/entry/src/main/ets/operations/query_control_app_status.ets) -->
+
+   ``` TypeScript
+   import { abilityToolAccessCtrl } from '@kit.AbilityKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
 
@@ -84,12 +86,38 @@ To call the APIs, request the `ohos.permission.CONTROL_DEVICE` permission. For d
        console.error(`requestControlAppPermissionFromUser fail, code: ${err.code}, message: ${err.message}`);
      });
    ```
+5. Register a callback for simulated click results (optional).
 
-   > **NOTE**
-   >
-   > - 24010000: Invalid input parameter. Check whether `appInfo` is empty, whether `bundleName` is valid, and whether `context` is valid.
-   > - 24010001: System service exception. Retry later.
-   > - 24010002: Internal service error. Retry at intervals.
-   > - For the complete list of error codes, see [Secure Access Fence Service Error Codes](../../reference/apis-ability-kit/errorcode-abilityToolAccessCtrl.md).
+   After the control component performs a simulated click, to obtain the result of each click (success or failure, whether it is allowed, the reason, and so on), call [registerControlComponentResultCallback()](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#abilitytoolaccessctrlregistercontrolcomponentresultcallback) to register a callback. When the service ends, call [unregisterControlComponentResultCallback()](../../reference/apis-ability-kit/js-apis-abilityToolAccessCtrl.md#abilitytoolaccessctrlunregistercontrolcomponentresultcallback) to unregister and release resources.
 
-   <!--no_check-->
+   ```typescript
+   let callback: abilityToolAccessCtrl.ResultCallback = (result: abilityToolAccessCtrl.ControlComponentClickResult) => {
+     console.info(`code: ${result.code}, bundleName: ${result.appInfo.bundleName}`);
+     console.info(`componentId: ${result.componentId}, isAllowed: ${result.isAllowed}, reason: ${result.reason}`);
+   };
+   try {
+     abilityToolAccessCtrl.registerControlComponentResultCallback(callback);
+   } catch (err) {
+     let error = err as BusinessError;
+     console.error(`register fail, code: ${error.code}, message: ${error.message}`);
+   }
+
+   // Unregister the callback and release resources when the service ends.
+   try {
+     abilityToolAccessCtrl.unregisterControlComponentResultCallback();
+   } catch (err) {
+     let error = err as BusinessError;
+     console.error(`unregister fail, code: ${error.code}, message: ${error.message}`);
+   }
+   ```
+
+> **NOTE**
+>
+> - All the preceding APIs require the `ohos.permission.CONTROL_DEVICE` permission.
+> - Only one callback can be registered per process. Registering a callback again overwrites the previous one.
+> - 24010000: Invalid input parameter. Check whether `appInfo` is empty, whether `bundleName` is valid, whether `context` is valid, and whether the `callback` to be registered is valid.
+> - 24010001: System service exception. Retry later.
+> - 24010002: Internal service error. Retry at intervals.
+> - For the complete list of error codes, see [Secure Access Fence Service Error Codes](../../reference/apis-ability-kit/errorcode-abilityToolAccessCtrl.md).
+
+<!--no_check-->
