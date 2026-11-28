@@ -318,7 +318,6 @@ cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.<br>适用版本：10-26.0.1 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900001 | Service stopped.                         |
@@ -374,13 +373,12 @@ cancelPairingDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.<br>适用版本：10-26.0.1 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900018 | The pairing is initiated by another application and cannot be cancelled.<br>适用版本：26.1.0+ |
-|2900019 | The device is not in the pairing state.<br>适用版本：26.1.0+ |
+|2900018 | The pairing is initiated by another application and cannot be cancelled. |
+|2900019 | The device is not in the pairing state. |
 |2900099 | Operation failed.                        |
 
 **示例：**
@@ -391,13 +389,13 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
     connection.cancelPairingDevice('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
-            console.error('cancelPairingDevice: errCode:' + err.code + ',errMessage:' + err.message);
+            console.error(`cancelPairingDevice: errCode: ${err.code}, errMessage: ${err.message}`);
             return;
         }
         console.info('cancelPairingDevice');
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
 }
 ```
 
@@ -437,13 +435,12 @@ cancelPairingDevice(deviceId: string): Promise&lt;void&gt;
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
 |201 | Permission denied.                 |
-|202 | Non-system applications are not allowed to use system APIs.<br>适用版本：10-26.0.1 |
 |401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
 |801 | Capability not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900018 | The pairing is initiated by another application and cannot be cancelled.<br>适用版本：26.1.0+ |
-|2900019 | The device is not in the pairing state.<br>适用版本：26.1.0+ |
+|2900018 | The pairing is initiated by another application and cannot be cancelled. |
+|2900019 | The device is not in the pairing state. |
 |2900099 | Operation failed.                        |
 
 **示例：**
@@ -455,10 +452,10 @@ try {
     connection.cancelPairingDevice('11:22:33:44:55:66').then(() => {
         console.info('cancelPairingDevice');
     }, (error: BusinessError) => {
-        console.error('cancelPairingDevice: errCode:' + error.code + ',errMessage:' + error.message);
+        console.error(`cancelPairingDevice: errCode: ${error.code}, errMessage: ${error.message}`);
     });
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
 }
 ```
 
