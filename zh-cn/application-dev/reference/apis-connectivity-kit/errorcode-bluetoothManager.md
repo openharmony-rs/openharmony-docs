@@ -296,7 +296,7 @@ The pairing is initiated by another application and cannot be cancelled.
 
 **错误描述**
 
-当前应用尝试取消的配对中的设备不是由本应用发起的。
+当前应用尝试取消配对中的设备不是由本应用发起的。
 
 **可能原因**
 
