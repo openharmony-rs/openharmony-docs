@@ -6,7 +6,7 @@
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
-@ohos.arkui.shape模块提供了CircleShape、EllipseShape、PathShape、RectShape等多种形状定义，用于在[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12)和[maskShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#maskshape12)接口中传入对应的形状，实现对组件的裁剪和遮罩效果。适用于需要将组件裁剪为圆形、椭圆、矩形等特定形状，或通过形状遮罩实现视觉效果的场景，如头像裁剪、图标遮罩等。
+@ohos.arkui.shape模块提供了CircleShape、EllipseShape、PathShape、RectShape、AnimatableRectShape等多种形状定义，用于在[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12)和[maskShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#maskshape12)接口中传入对应的形状，实现对组件的裁剪和遮罩效果。适用于需要将组件裁剪为圆形、椭圆、矩形等特定形状，或通过形状遮罩实现视觉效果的场景，如头像裁剪、图标遮罩等。其中AnimatableRectShape支持通过[animateTo](arkts-apis-uicontext-uicontext.md#animateto)或[animation](arkui-ts/ts-animatorproperty.md#animation)对其宽度、高度和圆角设置动画效果。
 
 
 > **说明：**
@@ -18,7 +18,7 @@
 ## 导入模块
 
 ```ts
-import { CircleShape, EllipseShape, PathShape, RectShape } from '@kit.ArkUI';
+import { CircleShape, EllipseShape, PathShape, RectShape, AnimatableRectShape } from '@kit.ArkUI';
 ```
 
 ## CircleShape
@@ -244,6 +244,120 @@ radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): RectSha
 | 类型   | 说明                     |
 | ------ | ------------------------ |
 | [RectShape](#rectshape) | 返回设置圆角半径后的RectShape对象，可用于链式调用继续配置矩形形状。 |
+
+
+## AnimatableRectShape
+
+表示用于[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape)接口的矩形形状，不支持maskShape接口。与[RectShape](#rectshape)不同，该形状的宽度、高度和圆角支持通过[animateTo](arkts-apis-uicontext-uicontext.md#animateto)或[animation](arkui-ts/ts-animatorproperty.md#animation)设置动画效果，但仅支持通过切换不同的AnimatableRectShape对象产生过渡动画，同一对象内参数更新不产生动画。
+
+继承自[BaseShape](#baseshape)。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### constructor
+
+constructor(options?: RectShapeOptions \| RoundRectShapeOptions)
+
+创建AnimatableRectShape对象。
+
+> **说明：**
+> - 构造函数参数中的radius/radiusWidth/radiusHeight与radius()/radiusWidth()/radiusHeight()方法设置的是同一属性。
+> - 方法调用会覆盖构造函数中设置的对应属性值。
+> - 建议优先通过构造函数设置初始参数，再通过对应方法修改或覆盖构造函数中设置的属性值。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名         | 类型                                               | 必填 | 说明                                         |
+| ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
+| options | [RectShapeOptions](#rectshapeoptions) &nbsp;\|&nbsp; [RoundRectShapeOptions](#roundrectshapeoptions) | 否 | 矩形形状参数。不传入时使用默认尺寸，默认宽度0vp，默认高度0vp，圆角半径默认值0vp。 |
+
+### radiusWidth
+
+radiusWidth(rWidth: number \| string): AnimatableRectShape
+
+设置矩形形状圆角半径的宽度。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：** 
+
+| 参数名         | 类型                                               | 必填 | 说明                                         |
+| ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
+| rWidth | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 | 
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| [AnimatableRectShape](#animatablerectshape) | 返回设置圆角半径宽度后的AnimatableRectShape对象，可用于链式调用继续配置矩形形状。 |
+
+### radiusHeight
+
+radiusHeight(rHeight: number \| string): AnimatableRectShape
+
+设置矩形形状圆角半径的高度。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：** 
+
+| 参数名         | 类型                                               | 必填 | 说明                                         |
+| ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
+| rHeight | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的高度。 <br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| [AnimatableRectShape](#animatablerectshape) | 返回设置圆角半径高度后的AnimatableRectShape对象，可用于链式调用继续配置矩形形状。 |
+
+### radius
+
+radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): AnimatableRectShape
+
+设置矩形形状的圆角半径，设置后各角圆弧宽高相等（圆形弧）。与radiusWidth/radiusHeight分别设置圆弧宽高（允许椭圆弧）不同，radius可通过数组分别指定四个角的圆角半径值；需要圆形圆角时使用radius，需要椭圆形圆角时使用radiusWidth和radiusHeight。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：** 
+
+| 参数名         | 类型                                               | 必填 | 说明                                         |
+| ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| [AnimatableRectShape](#animatablerectshape) | 返回设置圆角半径后的AnimatableRectShape对象，可用于链式调用继续配置矩形形状。 |
 
 
 ## ShapeSize
@@ -484,6 +598,8 @@ position(position: Position): T
 
 ## 示例
 
+### 示例1（使用clipShape和maskShape裁剪和遮罩图片）
+
 该示例主要演示通过[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12)和[maskShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#maskshape12)将图片裁剪和遮罩成不同形状。
 
 ```ts
@@ -526,3 +642,44 @@ struct ShapeExample {
 ```
 
 ![shape](figures/shape.png)
+
+### 示例2（使用AnimatableRectShape设置过渡动画）
+
+该示例主要演示通过[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape)接口使用AnimatableRectShape对组件进行裁剪，并通过[animateTo](arkts-apis-uicontext-uicontext.md#animateto)对其宽高和圆角设置过渡动画效果。
+
+```ts
+import { AnimatableRectShape } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct AnimatableRectShapeExample {
+  @State clipWidth: number | string = 300;
+  @State clipHeight: number | string = 300;
+  @State clipRadius: number | string = 0;
+
+  build() {
+    Column({ space: 15 }) {
+      // $r('app.media.startIcon')需替换为开发者所需的资源文件
+      Image($r('app.media.startIcon'))
+        .clipShape(new AnimatableRectShape()
+          .width(this.clipWidth)
+          .height(this.clipHeight)
+          .radius(this.clipRadius))
+        .width('300vp').height('300vp')
+
+      Button('Start Animation')
+        .width('40%')
+        .onClick(() => {
+          this.getUIContext().animateTo({ duration: 1000, curve: Curve.EaseInOut }, () => {
+            this.clipWidth = 200;
+            this.clipHeight = 200;
+            this.clipRadius = 50;
+          })
+        })
+    }
+    .width('100%')
+    .margin({ top: 15 })
+  }
+}
+```
+![animatableRectShape](./figures/animatable_rect_shape.gif)
