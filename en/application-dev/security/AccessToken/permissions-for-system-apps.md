@@ -9988,4 +9988,4 @@ Allows a system application to control the access of WI-FI P2P group clients.
 
 **Supported devices**: cars
 
-**Since**: 26.1.0
+**Valid since**: 26.1.0
