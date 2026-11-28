@@ -37,7 +37,7 @@ Reason:Signal:SIGSEGV(SEGV_ACCERR)@0x0000005c5f09a280
 
 **参考链接**
 
-相关接口详见[OH_NativeXComponent Native XComponent](../reference/apis-arkui/c-apis/capi-oh-nativexcomponent-native-xcomponent.md)。
+相关接口详见[OH_NativeXComponent Native XComponent](../reference/apis-arkui/c-apis/capi-arkui-oh-nativexcomponent-native-xcomponent.md)。
 
 
 ## OH_NativeXComponent对象被提前释放
@@ -64,7 +64,7 @@ Reason:Signal:SIGSEGV(SEGV_ACCERR)@0x0000005c5f09a280
 
 **参考链接**
 
-相关接口详见[OH_NativeXComponent Native XComponent](../reference/apis-arkui/c-apis/capi-oh-nativexcomponent-native-xcomponent.md)。
+相关接口详见[OH_NativeXComponent Native XComponent](../reference/apis-arkui/c-apis/capi-arkui-oh-nativexcomponent-native-xcomponent.md)。
 
 
 ## @Consume缺少匹配的@Provide

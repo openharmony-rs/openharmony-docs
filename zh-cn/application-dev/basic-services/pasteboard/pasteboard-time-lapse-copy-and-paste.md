@@ -36,7 +36,7 @@
 
 ### 接口说明
 
-详细接口见[Pasteboard文档](../../reference/apis-basic-services-kit/c-apis/capi-pasteboard.md)和[UDMF接口文档](../../reference/apis-arkdata/c-apis/capi-udmf.md)。
+详细接口见[Pasteboard文档](../../reference/apis-basic-services-kit/c-apis/capi-basic-services-kit-pasteboard.md)和[UDMF接口文档](../../reference/apis-arkdata/c-apis/capi-arkdata-udmf.md)。
 
 | 名称 | 说明                                                                   |
 | -------- |----------------------------------------------------------------------|

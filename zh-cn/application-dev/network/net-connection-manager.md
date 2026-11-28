@@ -12,7 +12,7 @@
 
 > **说明：**
 >
-> 为了保证应用的运行效率，大部分API调用都是异步的，对于异步调用的API，均提供了callback和Promise两种方式，以下示例均采用promise函数，更多方式可以查阅[@ohos.net.connection (网络连接管理)](../reference/apis-network-kit/c-apis/capi-netconnection.md)。
+> 为了保证应用的运行效率，大部分API调用都是异步的，对于异步调用的API，均提供了callback和Promise两种方式，以下示例均采用promise函数，更多方式可以查阅[@ohos.net.connection (网络连接管理)](../reference/apis-network-kit/c-apis/capi-network-kit-netconnection.md)。
 
 ## 基本概念
 

@@ -8,7 +8,7 @@
 
 ## 场景介绍
 
-[WindowManager](../reference/apis-arkui/c-apis/capi-windowmanager.md)提供应用窗口的管理能力，可以用于管理多模输入事件。
+[WindowManager](../reference/apis-arkui/c-apis/capi-arkui-windowmanager.md)提供应用窗口的管理能力，可以用于管理多模输入事件。
 
 当前支持使用WindowManager进行多模输入事件的过滤，还可以将多模触摸事件注入目标窗口，具体开发步骤可见下文。
 

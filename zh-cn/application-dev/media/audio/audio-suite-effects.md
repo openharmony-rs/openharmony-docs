@@ -6,7 +6,7 @@
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
-从API版本22开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)提供多种音频效果节点，开发者可根据业务需求选择合适的效果节点对音频进行处理。
+从API版本22开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)提供多种音频效果节点，开发者可根据业务需求选择合适的效果节点对音频进行处理。
 
 ## 效果节点类型
 

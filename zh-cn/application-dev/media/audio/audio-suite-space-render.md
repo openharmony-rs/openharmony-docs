@@ -6,7 +6,7 @@
  <!--Tester: @Filger-->
  <!--Adviser: @w_Machine_cc-->
 
-从API version 23开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)给开发者提供空间渲染效果节点EFFECT_NODE_TYPE_SPACE_RENDER，用于实现三维空间音频渲染能力。空间渲染效果节点提供固定摆位、旋转及扩展三种[工作模式](audio-suite-space-render.md#工作模式)，将音频源在三维空间中进行定位、旋转和扩展处理，助力开发者高效构建沉浸式空间音频体验。
+从API version 23开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)给开发者提供空间渲染效果节点EFFECT_NODE_TYPE_SPACE_RENDER，用于实现三维空间音频渲染能力。空间渲染效果节点提供固定摆位、旋转及扩展三种[工作模式](audio-suite-space-render.md#工作模式)，将音频源在三维空间中进行定位、旋转和扩展处理，助力开发者高效构建沉浸式空间音频体验。
 
 ## 坐标系说明
 
@@ -40,7 +40,7 @@
 
 ## 开发基础配置
 
-开发者使用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)提供的空间渲染效果节点，需要添加对应的头文件并链接动态库。
+开发者使用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)提供的空间渲染效果节点，需要添加对应的头文件并链接动态库。
 
 ### 在CMake脚本中链接动态库
 
@@ -65,7 +65,7 @@ target_link_libraries(sample PUBLIC libohaudio.so libohaudiosuite.so)
 
 ### 接口调用
 
-详细的API说明请参考[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)。
+详细的API说明请参考[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)。
 
 ### 空间渲染固定摆位效果
 

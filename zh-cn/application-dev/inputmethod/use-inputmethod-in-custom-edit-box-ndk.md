@@ -12,7 +12,7 @@ IME Kit支持开发者在自绘编辑框中使用输入法，与输入法应用�
 
 ## 接口说明
 
-详细接口说明请参考[InputMethod接口文档](../reference/apis-ime-kit/c-apis/capi-inputmethod.md)。
+详细接口说明请参考[InputMethod接口文档](../reference/apis-ime-kit/c-apis/capi-ime-kit-inputmethod.md)。
 
 ## 添加动态链接库
 

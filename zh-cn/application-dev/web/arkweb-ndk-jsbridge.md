@@ -90,7 +90,7 @@
 
 ### 使用Native接口获取API结构体
 
-在ArkWeb Native侧，需要先获取API结构体，才能调用结构体里的Native API。ArkWeb Native侧API通过函数OH_ArkWeb_GetNativeAPI获取，根据入参type不同，可分别获取[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)、[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)结构体。其中，[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)对应ArkTS侧[WebviewController](../reference/apis-arkweb/arkts-apis/arkts-arkweb-webview-webviewcontroller-c.md) API，[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)对应ArkTS侧[ArkWeb组件API](../reference/apis-arkweb/c-apis/capi-web.md)。
+在ArkWeb Native侧，需要先获取API结构体，才能调用结构体里的Native API。ArkWeb Native侧API通过函数OH_ArkWeb_GetNativeAPI获取，根据入参type不同，可分别获取[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)、[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)结构体。其中，[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)对应ArkTS侧[WebviewController](../reference/apis-arkweb/arkts-apis/arkts-arkweb-webview-webviewcontroller-c.md) API，[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)对应ArkTS侧[ArkWeb组件API](../reference/apis-arkweb/c-apis/capi-arkweb-web.md)。
 
   ```c++
   static ArkWeb_ControllerAPI *controller = nullptr;
@@ -812,7 +812,7 @@
 
 ### 使用Native接口获取API结构体
 
-ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native API。ArkWeb Native侧API通过函数OH_ArkWeb_GetNativeAPI获取，根据入参type不同，可分别获取[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)、[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)函数指针结构体。其中，[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)对应ArkTS侧[WebviewController](../reference/apis-arkweb/arkts-apis/arkts-arkweb-webview-webviewcontroller-c.md) API，[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)对应ArkTS侧[ArkWeb组件API](../reference/apis-arkweb/c-apis/capi-web.md)。
+ArkWeb Native侧需要先获取API结构体，才能调用结构体里的Native API。ArkWeb Native侧API通过函数OH_ArkWeb_GetNativeAPI获取，根据入参type不同，可分别获取[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)、[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)函数指针结构体。其中，[ArkWeb_ControllerAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-controllerapi.md)对应ArkTS侧[WebviewController](../reference/apis-arkweb/arkts-apis/arkts-arkweb-webview-webviewcontroller-c.md) API，[ArkWeb_ComponentAPI](../reference/apis-arkweb/c-apis/capi-web-arkweb-componentapi.md)对应ArkTS侧[ArkWeb组件API](../reference/apis-arkweb/c-apis/capi-arkweb-web.md)。
 
   ```c++
   static ArkWeb_ControllerAPI *controller = nullptr;

@@ -52,7 +52,7 @@ target_link_libraries(sample PUBLIC libhilog_ndk.z.so)
 
 开发者通过引入[avplayer.h](../../reference/apis-media-kit/c-apis/capi-avplayer-h.md)、[avplayer_base.h](../../reference/apis-media-kit/c-apis/capi-avplayer-base-h.md)和[native_averrors.h](../../reference/apis-avcodec-kit/c-apis/capi-native-averrors-h.md)头文件，使用音频播放相关API。
 
-详细的API说明请参考[AVPlayer API](../../reference/apis-media-kit/c-apis/capi-avplayer.md)。
+详细的API说明请参考[AVPlayer API](../../reference/apis-media-kit/c-apis/capi-media-kit-avplayer.md)。
 
 1. 创建AVPlayer实例：调用OH_AVPlayer_Create()，AVPlayer初始化为[AV_IDLE](../../reference/apis-media-kit/c-apis/capi-avplayer-base-h.md#avplayerstate)状态。
 

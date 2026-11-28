@@ -40,7 +40,7 @@ target_link_libraries(sample PUBLIC libohaudio.so)
 
 ## 开发步骤
 
-详细的API说明请参考[OHAudio](../../reference/apis-audio-kit/c-apis/capi-ohaudio.md)。
+详细的API说明请参考[OHAudio](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudio.md)。
 
 ### 音频流构造器
 

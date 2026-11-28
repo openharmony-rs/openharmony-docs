@@ -102,7 +102,7 @@ export default class DeepAbility extends UIAbility {
 
 ## 拉起方应用实现应用跳转
 
-下面通过三个案例，分别介绍如何使用[openLink()](../reference/apis-ability-kit/arkts-apis/arkts-ability-uiabilitycontext-c.md#openlink)与[startAbility()](../reference/apis-ability-kit/arkts-apis/arkts-ability-uiabilitycontext-c.md#startability)接口实现应用跳转，以及如何在[Web组件](../reference/apis-arkweb/c-apis/capi-web.md)中实现应用跳转。
+下面通过三个案例，分别介绍如何使用[openLink()](../reference/apis-ability-kit/arkts-apis/arkts-ability-uiabilitycontext-c.md#openlink)与[startAbility()](../reference/apis-ability-kit/arkts-apis/arkts-ability-uiabilitycontext-c.md#startability)接口实现应用跳转，以及如何在[Web组件](../reference/apis-arkweb/c-apis/capi-arkweb-web.md)中实现应用跳转。
 
 ### 使用openLink实现应用跳转
 

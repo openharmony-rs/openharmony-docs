@@ -30,7 +30,7 @@ RelationalStore提供了一套完整的对本地数据库进行管理的机制�
 
 ## 开发步骤
 
-详细的接口说明请参考[RDB](../reference/apis-arkdata/c-apis/capi-rdb.md)。
+详细的接口说明请参考[RDB](../reference/apis-arkdata/c-apis/capi-arkdata-rdb.md)。
 
 **添加动态链接库**
 

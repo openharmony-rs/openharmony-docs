@@ -122,7 +122,7 @@ HDC（HarmonyOS Device Connector）是为开发人员提供的用于调试的命
 | OH_UsbManager_ErrorCode OH_UsbManager_GetFileDescriptor(const OH_UsbManager_UsbPipe \*pipe, int32_t \*fd) | 获取已打开USB设备管道的文件描述符。该fd可用于基于ioctl的底层USB传输。 |
 | OH_UsbManager_ErrorCode OH_UsbManager_ClosePipe(const OH_UsbManager_UsbPipe \*pipe) | 关闭USB设备管道并释放底层资源。管道必须由OH_UsbManager_ConnectDevice获取。 |
 
-详细的接口说明请参考[OH_UsbManager](../../../../reference/apis-basic-services-kit/c-apis/capi-usbmanager.md)和[ohusb_manager.h](../../../../reference/apis-basic-services-kit/c-apis/capi-ohscan-h.md)。
+详细的接口说明请参考[OH_UsbManager](../../../../reference/apis-basic-services-kit/c-apis/capi-basic-services-kit-usbmanager.md)和[ohusb_manager.h](../../../../reference/apis-basic-services-kit/c-apis/capi-ohscan-h.md)。
 
 ### 数据结构
 
@@ -134,7 +134,7 @@ HDC（HarmonyOS Device Connector）是为开发人员提供的用于调试的命
 | [OH_UsbManager_UsbEndpoint](../../../../reference/apis-basic-services-kit/c-apis/capi-usbmanager-oh-usbmanager-usbendpoint.md) | USB端点信息，包含端点地址、属性、传输类型、方向等。一个UsbInterface可包含多个UsbEndpoint。 |
 | [OH_UsbManager_UsbPipe](../../../../reference/apis-basic-services-kit/c-apis/capi-usbmanager-oh-usbmanager-usbpipe.md) | USB设备管道，包含总线号和设备地址，用于标识已打开的设备通信通道。 |
 
-详细的数据结构说明请参考[OH_UsbManager](../../../../reference/apis-basic-services-kit/c-apis/capi-usbmanager.md)和[ohusb_manager.h](../../../../reference/apis-basic-services-kit/c-apis/capi-ohscan-h.md)。
+详细的数据结构说明请参考[OH_UsbManager](../../../../reference/apis-basic-services-kit/c-apis/capi-basic-services-kit-usbmanager.md)和[ohusb_manager.h](../../../../reference/apis-basic-services-kit/c-apis/capi-ohscan-h.md)。
 
 ### 错误码
 

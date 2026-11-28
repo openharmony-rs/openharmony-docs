@@ -48,7 +48,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
 
 开发者通过引入[avmetadata_extractor.h](../../reference/apis-media-kit/c-apis/capi-avmetadata-extractor-h.md)、[avmetadata_extractor_base.h](../../reference/apis-media-kit/c-apis/capi-avmetadata-extractor-base-h.md)和[native_averrors.h](../../reference/apis-avcodec-kit/c-apis/capi-native-averrors-h.md)头文件，使用获取元数据相关API。
 
-详细的API说明请参考[AVMetadataExtractor API参考](../../reference/apis-media-kit/c-apis/capi-avmetadataextractor.md)。
+详细的API说明请参考[AVMetadataExtractor API参考](../../reference/apis-media-kit/c-apis/capi-media-kit-avmetadataextractor.md)。
 
 1. 使用OH_AVMetadataExtractor_Create()创建实例。
     ```c
@@ -59,7 +59,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so)
 
 2. 设置媒体资源的文件描述符：调用OH_AVMetadataExtractor_SetFDSource()。
 
-   不同AVMetadataExtractor或者[AVImageGenerator](../../reference/apis-media-kit/c-apis/capi-avimagegenerator.md)实例，如果需要操作同一资源，需要多次打开文件描述符，不要共用同一文件描述符。
+   不同AVMetadataExtractor或者[AVImageGenerator](../../reference/apis-media-kit/c-apis/capi-media-kit-avimagegenerator.md)实例，如果需要操作同一资源，需要多次打开文件描述符，不要共用同一文件描述符。
     ```c
     #include "napi/native_api.h"
     #include <multimedia/player_framework/avmetadata_extractor.h>
