@@ -1,10 +1,12 @@
 # native_fence.h
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @Flix-fangyang; @BruceXu; @ding-panyun-->
+<!--Owner: @Felix-fangyang-->
 <!--Designer: @conan13234-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=c9742d4d4a757fbb6f0510281af0e732af135c64 translatedAt=2026-11-25T12:47:30.735Z pushedAt=2026-11-28T06:44:10.041Z nl=2 -->
+
 ## Overview
 
 This file declares the functions for obtaining and using **NativeFence**.
@@ -76,7 +78,7 @@ Blocks the input **fenceFd**. The maximum blocking time is determined by the tim
 | Name          | Description                                                        |
 | ---------------- | ------------------------------------------------------------ |
 | int fenceFd      | File descriptor for periodic sync.                          |
-| uint32_t timeout | Wait time. The unit is millisecond. The value **-1** indicates that the API waits permanently, and the value **0** indicates that the API returns a response immediately.|
+| uint32_t timeout | Indicates the wait time. The unit is milliseconds, and 0 indicates that the API returns immediately. |
 
 **Returns**
 
@@ -127,3 +129,4 @@ Closes **fenceFd**.
 | Name     | Description                                                  |
 | ----------- | ------------------------------------------------------ |
 | int fenceFd | File descriptor for periodic sync. The value is a non-negative integer.|
+

@@ -6,8 +6,9 @@
 <!--Designer: @dizuo1-->
 <!--Tester: @zhaoxiaoguang2-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=93f0123f5b8045191b3b934fa7f7b4d6b080dacd translatedAt=2026-11-25T12:59:50.159Z pushedAt=2026-11-27T02:52:30.774Z nl=1 -->
 
-The hdrCapability module provides enums related to the High Dynamic Range (HDR) capability.
+This module provides the enums related to HDR (High Dynamic Range) capabilities. HDR technology can significantly expand the dynamic range and color expressiveness of images. It is applicable to scenarios such as video playback and image display, and can solve the problems of overexposed highlights and lost shadow details in high-contrast scenes with traditional SDR, delivering a more realistic and richer visual experience.
 
 > **NOTE**
 >

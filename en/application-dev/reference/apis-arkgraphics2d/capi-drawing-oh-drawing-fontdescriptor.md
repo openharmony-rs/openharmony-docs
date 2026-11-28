@@ -5,6 +5,8 @@
 <!--Designer: @liumingxiang-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=0876b7ba2fa1777332890da7f5059310feded633 translatedAt=2026-11-25T12:05:10.793Z pushedAt=2026-11-27T02:50:42.732Z nl=2 -->
+
 ```
 typedef struct {...} OH_Drawing_FontDescriptor
 ```
@@ -33,5 +35,6 @@ This struct describes the detailed information about a system font.
 | int weight           | Weight of the system font.                                        |
 | int width            | Width of the system font.                                    |
 | int italic           | Slope of the system font.                                            |
-| bool monoSpace       | Whether the system font is monospaced. **true** means yes; **false** otherwise.   |
+| bool monoSpace       | Whether the system font is monospaced. The value true indicates a monospaced font, and false indicates a non-monospaced font.    |
 | bool symbolic        | Whether the system font supports symbols. **true** means yes; **false** otherwise.|
+

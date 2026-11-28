@@ -6,10 +6,11 @@
 <!--Designer: @lingminghw-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=ad8649934ec614fc8eb9c3c5cc52c727b70a178d translatedAt=2026-11-25T14:25:01.747Z pushedAt=2026-11-27T03:32:10.043Z nl=1 -->
 
 SystemCapability (SysCap) is a standalone feature in the operating system.
 
-Before using an API for development, you are advised to familiarize yourself with [SysCap](syscap.md), and then consult the following tables to see whether the SysCap set required for the API is supported by the target device type.
+Before using an API for development, you are advised to read [SystemCapability Usage Guide](syscap.md) to learn the definition and usage guide of SysCap. Then, use the table below to determine whether a specific capability set is supported on a device, so as to improve development efficiency.
 
 > **NOTE**
 >
@@ -61,6 +62,7 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.MultimodalInput.Input.InputSimulator
 - SystemCapability.MultimodalInput.Input.Pointer
 - SystemCapability.MultimodalInput.Input.ShortKey
+- SystemCapability.MultimodalInput.Input.InfraredEmitter
 - SystemCapability.PowerManager.DisplayPowerManager
 - SystemCapability.PowerManager.ThermalManager
 - SystemCapability.PowerManager.PowerManager.Core
@@ -102,8 +104,6 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.Multimedia.Image.ImagePacker
 - SystemCapability.Multimedia.Image.ImageReceiver
 - SystemCapability.Multimedia.ImageEffect.Core
-- SystemCapability.Multimedia.MediaLibrary.Core
-- SystemCapability.Multimedia.MediaLibrary.DistributedCore
 - SystemCapability.Multimedia.SystemSound.Core
 - SystemCapability.Global.I18n
 - SystemCapability.Global.ResourceManager
@@ -185,7 +185,6 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.Ability.AbilityRuntime.FAModel
 - SystemCapability.Ability.AbilityRuntime.AbilityCore
 - SystemCapability.Ability.AbilityRuntime.Mission
-- SystemCapability.Ability.AbilityTools.AbilityAssistant
 - SystemCapability.Ability.Form
 - SystemCapability.Ability.DistributedAbilityManager
 - SystemCapability.Applications.CalendarData
@@ -215,6 +214,7 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.BundleManager.BundleFramework.Launcher
 - SystemCapability.BundleManager.BundleFramework.AppControl
 - SystemCapability.Ability.AbilityRuntime.QuickFix
+- SystemCapability.Ability.AgentRuntime.Core
 - SystemCapability.Graphic.Graphic2D.ColorManager.Core
 - SystemCapability.ResourceSchedule.BackgroundTaskManager.EfficiencyResourcesApply
 - SystemCapability.Request.FileTransferAgent

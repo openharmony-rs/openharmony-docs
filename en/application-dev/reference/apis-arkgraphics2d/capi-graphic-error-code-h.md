@@ -1,4 +1,11 @@
 # graphic_error_code.h
+<!--Kit: ArkGraphics 2D-->
+<!--Subsystem: Graphics-->
+<!--Owner: @Felix-fangyang-->
+<!--Designer: @conan13234-->
+<!--Tester: @nobuggers-->
+<!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=c9742d4d4a757fbb6f0510281af0e732af135c64 translatedAt=2026-11-25T12:42:31.224Z pushedAt=2026-11-28T06:43:24.139Z nl=1 -->
 
 ## Overview
 
@@ -26,7 +33,7 @@ Defines error codes.
 
 ### OHNativeErrorCode
 
-```
+```c
 enum OHNativeErrorCode
 ```
 
@@ -43,6 +50,7 @@ Defines an enum for the error codes.
 | NATIVE_ERROR_INVALID_ARGUMENTS = 40001000 | An input parameter is invalid.|
 | NATIVE_ERROR_NO_PERMISSION = 40301000 | You do not have the permission to perform the operation.|
 | NATIVE_ERROR_NO_BUFFER = 40601000 | No buffer is available.|
+| NATIVE_ERROR_INVALID_OPERATION = 41201000 | Invalid operation.<br/>**Since:** 26.0.0 |
 | NATIVE_ERROR_NO_CONSUMER = 41202000 | The consumer does not exist.|
 | NATIVE_ERROR_NOT_INIT = 41203000 | Not initialized.|
 | NATIVE_ERROR_CONSUMER_CONNECTED = 41206000 | The consumer is connected.|
@@ -58,3 +66,5 @@ Defines an enum for the error codes.
 | NATIVE_ERROR_BINDER_ERROR = 50401000 | Cross-process communication failed.|
 | NATIVE_ERROR_EGL_STATE_UNKNOWN = 60001000 | The EGL environment is abnormal.|
 | NATIVE_ERROR_EGL_API_FAILED = 60002000 | Failed to call the EGL APIs.|
+
+
