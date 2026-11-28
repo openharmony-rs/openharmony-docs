@@ -87,6 +87,7 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | AC       | 1    | 表示连接的充电器类型为交流充电器。 |
 | USB      | 2    | 表示连接的充电器类型为USB。   |
 | WIRELESS | 3    | 表示连接的充电器类型为无线充电器。 |
+| BUTT     | 4    | 表示获取连接的充电器类型失败。 |
 
 ## BatteryChargeState
 
@@ -102,6 +103,7 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | ENABLE  | 1    | 表示电池充电状态为使能状态。  |
 | DISABLE | 2    | 表示电池充电状态为停止状态。  |
 | FULL    | 3    | 表示电池充电状态为已充满状态。 |
+| BUTT    | 4    | 表示获取电池充电状态失败。 |
 
 ## BatteryHealthState
 
@@ -117,6 +119,7 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | OVERVOLTAGE | 3    | 表示电池健康状态为过压。   |
 | COLD        | 4    | 表示电池健康状态为低温。   |
 | DEAD        | 5    | 表示电池健康状态为僵死状态。 |
+| BUTT        | 6    | 表示获取电池健康状态失败。 |
 
 ## BatteryCapacityLevel<sup>9+</sup>
 
