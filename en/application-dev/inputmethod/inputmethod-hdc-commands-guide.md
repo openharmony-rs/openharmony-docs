@@ -3,10 +3,10 @@
 <!--Kit: IME Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @codexu62-->
-<!--Designer: @andeszhang-->
+<!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=82ef18e930ae7f012d8c44f7c9f7f27a577fdabf translatedAt=2026-11-05T01:00:48.374Z pushedAt=2026-08-04T08:54:14.648Z nl=2 -->
+<!-- md-trans-meta sourceCommit=2cbda42c4c4d021b209c450c2aeca0f5cf7f2a86 translatedAt=2026-11-28T06:47:47.757Z nl=2 -->
 
 > **NOTE**
 >
@@ -34,7 +34,7 @@ hdc shell ime [option] [parameter]
 
    ```shell
     # Input: Use an hdc command to enable an input method.
-    # Processing: Check if it is an hdc shell command, and call the corresponding system API for managing input methods.
+    # Processing: Check if it is an hdc shell command, and call the corresponding API for enabling the input method.
     # Output: The effect is equivalent to a direct API call.
     # Basic access mode
     hdc shell ime -e com.xxx.yyy 

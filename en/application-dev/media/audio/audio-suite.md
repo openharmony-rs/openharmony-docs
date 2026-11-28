@@ -6,7 +6,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e20fa5a9060b1f3b87f710a7d1f1c6626336492e translatedAt=2026-08-15T01:56:39.406Z pushedAt=2026-08-15T09:00:37.742Z -->
+<!-- md-trans-meta sourceCommit=9e4635b7b39aa8f4db09a4ecf7d1eaccccb7b3cb translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Starting from API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) is provided for audio creation. OHAudioSuite is a professional audio effects processing interface designed to help you efficiently build audio creation applications. It offers high-quality, low-latency, intelligent audio processing capabilities, and integrates a variety of audio effects such as noise reduction, equalization, and vocal separation. You can easily integrate these features into your application based on specific use cases.
 
@@ -46,7 +46,7 @@ A node is the minimum unit of audio rendering. It provides the corresponding aud
 
 - In [offline editing (C/C++)](audio-suite-manual-rendering.md) scenarios, audio effect nodes such as equalizers, source separation, sound field effects, noise reduction, voice beautification, environment effects, and audio mixer are supported.
 
-- [Real-time preview (C/C++)](audio-suite-real-time-rendering.md) scenarios support equalizer effect nodes.
+- [Real-time preview (C/C++)](audio-suite-real-time-rendering.md) scenarios support only equalizer effect nodes before API version 23 and all effect nodes in API version 23 and later.
 
 - Audio effect nodes such as equalizers, source separation, sound field effects, and noise reduction support corresponding audio effect processing functionalities and multi-audio mixing operations. The output format of PCM audio data can be set (such as [OH_Audio_SampleFormat (bit depth)](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audio_sampleformat), [OH_Audio_SampleRate (sampling rate)](../../reference/apis-audio-kit/capi-native-audio-suite-base-h.md#oh_audio_samplerate), and [OH_AudioChannelLayout (number of channels)](../../reference/apis-avcodec-kit/capi-native-audio-channel-layout-h.md#oh_audiochannellayout)).
 

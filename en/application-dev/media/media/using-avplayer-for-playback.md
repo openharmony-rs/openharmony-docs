@@ -5,7 +5,7 @@
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a941c2967fbada19bd502bbb405ec212160e4aac translatedAt=2026-11-09T07:44:59.076Z pushedAt=2026-11-09T08:11:33.663Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e86a13acf334faf5bd79acac14e71f2dc0d474f7 translatedAt=2026-11-28T08:00:58.641Z nl=1 -->
 
 [AVPlayer](media-kit-intro.md#avplayer) is used for end-to-end playback of raw media assets. This topic demonstrates how to use AVPlayer to play a complete audio track. To play PCM audio data, call [AudioRenderer](../audio/using-audiorenderer-for-playback.md).
 

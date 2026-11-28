@@ -6,7 +6,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=63d391bf35d499615891b75295edb22575da9bc1 translatedAt=2026-08-11T01:46:51.178Z pushedAt=2026-08-12T04:27:13.450Z -->
+<!-- md-trans-meta sourceCommit=bb3220e1d42f776aa9fd589df1f036ebc57f0229 translatedAt=2026-11-28T08:00:58.641Z nl=2 -->
 
 > **NOTE**
 >
@@ -111,6 +111,10 @@ To obtain input data of an image from a camera, you must request the **ohos.perm
                img.release();
             })
 
+         })
+         .catch((error: BusinessError) => {
+         // The permission request is denied.
+         console.error('Failed to request permission: code=${error.code}, msg=${error.msg}');
          });
       }
 

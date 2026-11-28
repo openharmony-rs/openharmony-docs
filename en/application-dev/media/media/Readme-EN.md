@@ -6,7 +6,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @zengxi_3007-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=9debe03e456cd9546017cca228787eecf595247b translatedAt=2026-08-22T02:09:29.244Z pushedAt=2026-08-22T06:48:24.431Z -->
+<!-- md-trans-meta sourceCommit=be3924af3c21967834915e93151be6dd2ced4f4d translatedAt=2026-11-28T08:00:58.641Z nl=2 -->
 
 - [About This Kit](media-kit-intro.md)
 
@@ -42,7 +42,7 @@
 
   - Video Transcoding<!--media-transcoder-arkts-->
 
-    - [Using AVTranscoder to Transcode Videos (ArkTS)](using-avtranscoder-for-transcodering.md)
+    - [Using AVTranscoder to Transcode Audio and Video (ArkTS)](using-avtranscoder-for-transcoding.md)
 
     - [Creating an Asynchronous Thread for AVTranscoder Video Transcoding (ArkTS)](avtranscoder-practice.md)
 
@@ -88,6 +88,6 @@
 
   - Video Transcoding<!--media-transcoder-c-->
 
-    - [Using AVTranscoder to Transcode Videos (C/C++)](using-ndk-avtranscoder-for-transcodering.md)<!--RP1--><!--RP1End-->
+    - [Using AVTranscoder to Transcode Audio and Video (C/C++)](using-ndk-avtranscoder-for-transcoding.md)<!--RP1--><!--RP1End-->
 
 - [Glossary](media-glossary.md)

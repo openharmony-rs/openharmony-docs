@@ -6,9 +6,9 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4c8ef3749640601545b53c1c5b2711e5c92184c4 translatedAt=2026-08-11T01:49:15.495Z pushedAt=2026-08-11T11:44:10.382Z -->
+<!-- md-trans-meta sourceCommit=70a9e6c6e27f9046a1a3e83a5f3570c7e1359461 translatedAt=2026-11-28T08:00:58.641Z nl=2 -->
 
-You can use the [AVImageGenerator](media-kit-intro.md#avimagegenerator) to obtain the thumbnail of a video at the specified time from the raw media asset.
+You can use the [AVImageGenerator](media-kit-intro.md#avimagegenerator) to obtain a thumbnail at a specified time from a local video resource. This topic describes the AVImageGenerator features using thumbnail extraction from a video resource as an example.
 
 The full process of obtaining the video thumbnail includes creating an AVImageGenerator instance, setting resources, obtaining the thumbnail, and releasing the instance.
 
@@ -18,8 +18,10 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
 
 1. Use [createAVImageGenerator()](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavimagegenerator12-1) to create an instance.
 
-   ```ts
-   import { media } from '@kit.MediaKit';
+   <!-- @[AVImageGenerator_CreateAVImageGenerator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   // Create an AVImageGenerator instance.
    let avImageGenerator: media.AVImageGenerator = await media.createAVImageGenerator();
    ```
 
@@ -34,8 +36,9 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
    >
    > - If different **AVImageGenerator** or [AVMetadataExtractor](../../reference/apis-media-kit/arkts-apis-media-AVMetadataExtractor.md) instances need to operate on the same resource, you must open the file descriptor multiple times. Do not share the same file descriptor.
 
-   ```ts
-   import { common } from '@kit.AbilityKit';
+   <!-- @[AVImageGenerator_SetFdSrc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the context of the ability to which the current component belongs and obtain the application file path through the context.
    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
    // Set fdSrc. H264_AAC.mp4 is a preset resource in the rawfile directory. Replace it with the actual one.
@@ -43,13 +46,10 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
    ```
 
 3. Obtain the thumbnail at the specified time. Specifically, call **fetchFrameByTime()** to obtain a PixelMap object, which can be used for image display.
-
-   ```ts
-   import { image } from '@kit.ImageKit';
-
-   // Declare a pixelMap object, which is used for image display.
-   @State pixelMap: image.PixelMap | undefined = undefined;
-
+   
+   <!-- @[AVImageGenerator_fetchFrameByTime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Initialize input parameters.
    let timeUs = 0; // Timestamp in the video where the thumbnail should be captured.
    let queryOption = media.AVImageQueryOptions.AV_IMAGE_QUERY_NEXT_SYNC; // AV_IMAGE_QUERY_NEXT_SYNC means that the key frame at or after the specified timestamp is selected.
@@ -58,18 +58,18 @@ For details about the APIs, see [AVImageGenerator](../../reference/apis-media-ki
      width : 300, // Width of the output thumbnail.
      height : 300 // Height of the output thumbnail.
    };
-
+   
    // Obtain the thumbnail (promise mode).
    this.pixelMap = await avImageGenerator.fetchFrameByTime(timeUs, queryOption, param);
    ```
 
 4. Call **release()** to release the AVImageGenerator instance.
 
-   ```ts
+   <!-- @[AVImageGenerator_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Release the instance (promise mode).
-   await avImageGenerator.release().catch((err: BusinessError) => {
-      console.error(`release failed, error code: ${err.code}, error message: ${err.message}`);
-   });
+   avImageGenerator.release();
    ```
 
 ## Running the Sample Project

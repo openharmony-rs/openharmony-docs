@@ -6,7 +6,7 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c0242b9f557a90ad752097b505e94c965b1162a4 translatedAt=2026-11-05T00:59:45.673Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b004bf8763e844e648bee67424c395f617277c2e translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Starting from API version 20, audio decoding in synchronous mode is supported.
 
@@ -108,20 +108,22 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
 3. (Optional) Call **OH_AudioCodec_SetDecryptionConfig** to set the decryption configuration.
 
-    Call this API after the media key system information is obtained but before **Prepare()** is called. For details about how to obtain such information, see step 4 in [Media Data Demultiplexing](audio-video-demuxer.md).
+    Call this API after the media key system information is obtained. For details about how to obtain such information, see step 4 in [Media Data Demultiplexing](audio-video-demuxer.md).
 
     For details about DRM APIs, see [DRM](../../reference/apis-drm-kit/capi-drm.md).
 
-     
+    Call this API before **Prepare()** is called.
 
     Add the header files.
 
-    ```c++
-    #include <multimedia/drm_framework/native_mediakeysystem.h>
-    #include <multimedia/drm_framework/native_mediakeysession.h>
-    #include <multimedia/drm_framework/native_drm_err.h>
-    #include <multimedia/drm_framework/native_drm_common.h>
-    ```
+   <!-- @[AudioDecoder::IncludeDrmHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   
+   ``` C++
+   #include <multimedia/drm_framework/native_mediakeysystem.h>
+   #include <multimedia/drm_framework/native_mediakeysession.h>
+   #include <multimedia/drm_framework/native_drm_err.h>
+   #include <multimedia/drm_framework/native_drm_common.h>
+   ```
     Link the dynamic libraries in the CMake script.
 
     ``` cmake
@@ -129,33 +131,34 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
     ```
 
     The sample code is as follows:
-    ```c++
-    // Create a media key system based on the media key system information. The following uses com.clearplay.drm as an example.
-    MediaKeySystem *system = nullptr;
-    int32_t ret = OH_MediaKeySystem_Create("com.clearplay.drm", &system);
-    if (system == nullptr) {
-        printf("create media key system failed");
-        return;
-    }
-
-    // Create a media key session.
-    MediaKeySession *session = nullptr;
-    DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
-    ret = OH_MediaKeySystem_CreateMediaKeySession(system, &contentProtectionLevel, &session);
-    if (ret != DRM_ERR_OK) {
-        // If the creation fails, refer to the DRM interface document and check logs.
-        printf("create media key session failed.");
-        return;
-    }
-    if (session == nullptr) {
-        printf("media key session is nullptr.");
-        return;
-    }
-    // Generate a media key request and set the response to the media key request.
-    // Set the decryption configuration, that is, assign the decryption session to the decoder. Currently, audio decryption does not support secure decoders. Therefore, set the secureAudio parameter to false.
-    bool secureAudio = false;
-    ret = OH_AudioCodec_SetDecryptionConfig(audioDec_, session, secureAudio);
-    ```
+   <!-- @[AudioDecoder::SetDecryptionConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   
+   ``` C++
+   int32_t AudioDecoder::SetDecryptionConfig()
+   {
+       // Create the specified DRM system based on the DRM information, for example, "com.clearplay.drm".
+       MediaKeySystem *system = nullptr;
+       int32_t ret = OH_MediaKeySystem_Create("com.clearplay.drm", &system);
+       CHECK_AND_RETURN_RET_LOG(ret == DRM_ERR_OK && system != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+           "Create media key system failed, ret: %{public}d", ret);
+       
+       // Create a media key session.
+       MediaKeySession *session = nullptr;
+       DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
+       ret = OH_MediaKeySystem_CreateMediaKeySession(system, &contentProtectionLevel, &session);
+       CHECK_AND_RETURN_RET_LOG(ret == DRM_ERR_OK && session != nullptr, AVCODEC_SAMPLE_ERR_ERROR,
+           "Create media key session failed, ret: %{public}d", ret);
+       
+       // Generate a media key request and set the response to the media key request.
+       // Set the decryption configuration, including the decryption session and secure path flag, on the decoder. Audio decryption does not currently support a secure path, so set the flag to false.
+       bool secureAudio = false;
+       ret = OH_AudioCodec_SetDecryptionConfig(decoder_, session, secureAudio);
+       CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK, AVCODEC_SAMPLE_ERR_ERROR,
+           "Set decryption config failed, ret: %{public}d", ret);
+   
+       return AVCODEC_SAMPLE_ERR_OK;
+   }
+   ```
 
 4. Call **OH_AudioCodec_Configure()** to configure the decoder.
 
@@ -258,9 +261,11 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
     Add the header file.
 
-    ```c++
-    #include <multimedia/player_framework/native_cencinfo.h>
-    ```
+   <!-- @[AudioDecoder::IncludeCencHeaders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   
+   ``` C++
+   #include <multimedia/player_framework/native_cencinfo.h>
+   ```
     Link the dynamic libraries in the CMake script.
 
     ``` cmake
@@ -268,58 +273,62 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
     ```
 
     The sample code is as follows:
-   ```c++
-   OH_AVBuffer *buffer = ...; // Input buffer to decrypt. For how to obtain it, see step 8.
-   uint32_t keyIdLen = DRM_KEY_ID_SIZE;
-   uint8_t keyId[] = {
-       0xd4, 0xb2, 0x01, 0xe4, 0x61, 0xc8, 0x98, 0x96,
-       0xcf, 0x05, 0x22, 0x39, 0x8d, 0x09, 0xe6, 0x28};
-   uint32_t ivLen = DRM_KEY_IV_SIZE;
-   uint8_t iv[] = {
-       0xbf, 0x77, 0xed, 0x51, 0x81, 0xde, 0x36, 0x3e,
-       0x52, 0xf7, 0x20, 0x4f, 0x72, 0x14, 0xa3, 0x95};
-   uint32_t encryptedBlockCount = 0;
-   uint32_t skippedBlockCount = 0;
-   uint32_t firstEncryptedOffset = 0;
-   uint32_t subsampleCount = 1;
-   DrmSubsample subsamples[1] = { {0x10, 0x16} };
-   // Create a CencInfo instance.
-   OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
-   if (cencInfo == nullptr) {
-       // Handle exceptions.
+   <!-- @[AudioDecoder::SetAVBuffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/audio_decoder.cpp) -->
+   
+   ``` C++
+   void AudioDecoder::SetAVBuffer(OH_AVBuffer *buffer)
+   {
+       uint32_t keyIdLen = DRM_KEY_ID_SIZE;
+       uint8_t keyId[] = {
+           0xd4, 0xb2, 0x01, 0xe4, 0x61, 0xc8, 0x98, 0x96,
+           0xcf, 0x05, 0x22, 0x39, 0x8d, 0x09, 0xe6, 0x28};
+       uint32_t ivLen = DRM_KEY_IV_SIZE;
+       uint8_t iv[] = {
+           0xbf, 0x77, 0xed, 0x51, 0x81, 0xde, 0x36, 0x3e,
+           0x52, 0xf7, 0x20, 0x4f, 0x72, 0x14, 0xa3, 0x95};
+       uint32_t encryptedBlockCount = 0;
+       uint32_t skippedBlockCount = 0;
+       uint32_t firstEncryptedOffset = 0;
+       uint32_t subsampleCount = 1;
+       DrmSubsample subsamples[1] = { { .clearHeaderLen = 0x10, .payLoadLen = 0x16 } };
+       // Create a CencInfo instance.
+       OH_AVCencInfo *cencInfo = OH_AVCencInfo_Create();
+       if (cencInfo == nullptr) {
+           // Handle exceptions.
+       }
+       // Set the decryption algorithm.
+       OH_AVErrCode errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set KeyId and Iv.
+       errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set sample information.
+       errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
+           subsampleCount, subsamples);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set the mode: KeyId, Iv, and SubSamples have been set.
+       errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Set CencInfo in AVBuffer.
+       errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, buffer);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       // Destroy the CencInfo instance.
+       errNo = OH_AVCencInfo_Destroy(cencInfo);
+       if (errNo != AV_ERR_OK) {
+           // Handle exceptions.
+       }
+       cencInfo = nullptr;
    }
-   // Set the decryption algorithm.
-   OH_AVErrCode errNo = OH_AVCencInfo_SetAlgorithm(cencInfo, DRM_ALG_CENC_AES_CTR);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set KeyId and Iv.
-   errNo = OH_AVCencInfo_SetKeyIdAndIv(cencInfo, keyId, keyIdLen, iv, ivLen);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set sample information.
-   errNo = OH_AVCencInfo_SetSubsampleInfo(cencInfo, encryptedBlockCount, skippedBlockCount, firstEncryptedOffset,
-       subsampleCount, subsamples);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set the mode: KeyId, Iv, and SubSamples have been set.
-   errNo = OH_AVCencInfo_SetMode(cencInfo, DRM_CENC_INFO_KEY_IV_SUBSAMPLES_SET);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Set CencInfo in AVBuffer.
-   errNo = OH_AVCencInfo_SetAVBuffer(cencInfo, buffer);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   // Destroy the CencInfo instance.
-   errNo = OH_AVCencInfo_Destroy(cencInfo);
-   if (errNo != AV_ERR_OK) {
-       // Handle exceptions.
-   }
-   cencInfo = nullptr;
    ```
    
 8. Invoke synchronous mode to write the data to decode and obtain the decoded output.

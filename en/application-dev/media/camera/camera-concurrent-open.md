@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=416db6eb13a016384f62df8f06e9a44f2b2b3fc1 translatedAt=2026-11-05T06:16:33.949Z pushedAt=2026-08-10T10:40:52.659Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e76636f4dfde0fa0c89140ab20c637f9273545a8 translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Starting from API version 18, multi-camera concurrent opening is supported, allowing an app to simultaneously open the front and rear cameras for preview and video recording. (Concurrent photo capture with both front and rear cameras is not yet available.)
 
@@ -41,9 +41,10 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
 
 2. Obtain the corresponding front and rear cameras through [getCameraDevice](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getcameradevice18). If the API returns `undefined`, it indicates, based on the configuration in the example, that the current device does not support a default-type camera at the specified position (front or rear), and the multi-camera concurrent opening feature cannot be implemented.
 
-   ```ts
-   function getSupportedCamerasFn(cameraManager: camera.CameraManager)
-   {
+   <!-- @[camera_getSupportedCameras_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   getSupportedCamerasForConcurrentFn(cameraManager: camera.CameraManager) {
      let cameras = cameraManager.getSupportedCameras();
 
      // Exit if fewer than two cameras are available (multi-camera not supported).
@@ -52,34 +53,40 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
      }
 
      // Obtain the logical rear and front cameras.
-     let curCameraDeviceBack = cameraManager.getCameraDevice(camera.CameraPosition.CAMERA_POSITION_BACK, camera.CameraType.CAMERA_TYPE_DEFAULT);
-     let curCameraDeviceFront = cameraManager.getCameraDevice(camera.CameraPosition.CAMERA_POSITION_FRONT, camera.CameraType.CAMERA_TYPE_DEFAULT);
+     let curCameraDeviceBack = cameraManager.getCameraDevice(camera.CameraPosition.CAMERA_POSITION_BACK,
+       camera.CameraType.CAMERA_TYPE_DEFAULT);
+     let curCameraDeviceFront = cameraManager.getCameraDevice(camera.CameraPosition.CAMERA_POSITION_FRONT,
+       camera.CameraType.CAMERA_TYPE_DEFAULT);
    }
    ```
 
 3. Obtain the corresponding concurrent capability set. Use [getCameraConcurrentInfos](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getcameraconcurrentinfos18) to obtain an array of [CameraConcurrentInfo](../../reference/apis-camera-kit/arkts-apis-camera-i.md#cameraconcurrentinfo18) objects, which contain the modes and output capabilities supported by the camera in the corresponding concurrent mode. **In a multi-camera concurrent opening scenario, the configured modes and output capabilities must fall within the concurrent capability set.** If [getCameraConcurrentInfos](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getcameraconcurrentinfos18) returns an empty array, the current device does not support the concurrent feature.
 
-   ```ts
-   function getSupportedOutputCapabilityFn(cameraManager: camera.CameraManager, curCameraDeviceFront: camera.CameraDevice, curCameraDeviceBack: camera.CameraDevice)
-   {
+   <!-- @[camera_getSupportedOutputCapability_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   getSupportedOutputCapabilityForConcurrentFn(cameraManager: camera.CameraManager,
+     curCameraDeviceFront: camera.CameraDevice,
+     curCameraDeviceBack: camera.CameraDevice): camera.CameraOutputCapability | undefined {
      // Check whether the current camera supports photo mode and obtain the original capability set.
      let sceneModes = cameraManager.getSupportedSceneModes(curCameraDeviceFront);
      if (sceneModes === undefined) {
-       return;
+       return undefined;
      }
-     let isSupported: boolean = sceneModes.includes(camera.SceneMode.NORMAL_PHOTO); 
+     let isSupported: boolean = sceneModes.includes(camera.SceneMode.NORMAL_PHOTO);
      if (!isSupported) {
-       return;
+       return undefined;
      }
-     let cameraOutputCapability = cameraManager.getSupportedOutputCapability(curCameraDeviceFront, camera.SceneMode.NORMAL_PHOTO);
+     let cameraOutputCapability = cameraManager.getSupportedOutputCapability(curCameraDeviceFront,
+       camera.SceneMode.NORMAL_PHOTO);
 
-     let deviceArray: Array<camera.CameraDevice> = [curCameraDeviceFront, curCameraDeviceBack];
+     let deviceArray: camera.CameraDevice[] = [curCameraDeviceFront, curCameraDeviceBack];
 
      // Obtain the concurrent capability set.
-     let concurrentInfo: Array<camera.CameraConcurrentInfo> = cameraManager.getCameraConcurrentInfos(deviceArray);
+     let concurrentInfo: camera.CameraConcurrentInfo[] = cameraManager.getCameraConcurrentInfos(deviceArray);
 
      if (concurrentInfo.length === 0) {
-       return;
+       return undefined;
      }
 
      // Replace the original capability set with the concurrent capability set.
@@ -89,14 +96,17 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
          break;
        }
      }
+     return cameraOutputCapability;
    }
    ```
 
 4. Determine the preview output stream.
 
-   ```ts
-   function getPreviewOutputFn(cameraManager: camera.CameraManager, cameraOutputCapability: camera.CameraOutputCapability, surfaceId: string)
-   {
+   <!-- @[camera_createPreviewOutput_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   getPreviewOutputForConcurrentFn(cameraManager: camera.CameraManager,
+     cameraOutputCapability: camera.CameraOutputCapability, surfaceId: string): camera.PreviewOutput | undefined {
      // Create a preview output stream using the preview profile with the format 1003 and size 1920*1080 as an example.
      let previewProfileObj: camera.Profile = {
        format: 1003,
@@ -108,31 +118,34 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
      // Check whether the corresponding previewProfile exists. The previewProfile must be within the range of the concurrent capability information array obtained from getCameraConcurrentInfos.
      let previewProfiles = cameraOutputCapability.previewProfiles;
      if (previewProfiles.length < 1) {
-       return;
+       return undefined;
      }
      let index = previewProfiles.findIndex((previewProfile: camera.Profile) => {
        return previewProfile.size.width === previewProfileObj.size.width &&
-       previewProfile.size.height === previewProfileObj.size.height &&
-       previewProfile.format === previewProfileObj.format;
+         previewProfile.size.height === previewProfileObj.size.height &&
+         previewProfile.format === previewProfileObj.format;
      });
      if (index === -1) {
-       return;
+       return undefined;
      }
 
      // Create a previewOutput object.
      let previewOutput = cameraManager.createPreviewOutput(previewProfileObj, surfaceId);
      if (previewOutput === undefined) {
-       return;
+       return undefined;
      }
+     return previewOutput;
    }
    ```
 
 5. Determine the photo output stream.
 
-   ```ts
-   function getPhotoOutputFn(cameraManager: camera.CameraManager, cameraOutputCapability: camera.CameraOutputCapability)
-   {
-    // Create a photo output stream using the photo profile with the format 2000 and size 1920*1080 as an example.
+   <!-- @[camera_createPhotoOutput_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   getPhotoOutputForConcurrentFn(cameraManager: camera.CameraManager,
+     cameraOutputCapability: camera.CameraOutputCapability): camera.PhotoOutput | undefined {
+     // Create a photo output stream using the photo profile with the format 2000 and size 1920*1080 as an example.
      let photoProfileObj: camera.Profile = {
        format: 2000,
        size: {
@@ -143,46 +156,56 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
      // Query whether the corresponding photoProfile exists. The corresponding photoProfile must be within the range of the concurrent capability information array obtained from getCameraConcurrentInfos.
      let photoProfiles = cameraOutputCapability.photoProfiles;
      if (photoProfiles.length < 1) {
-       return;
+       return undefined;
      }
      let index = photoProfiles.findIndex((photoProfile: camera.Profile) => {
        return photoProfile.size.width === photoProfileObj.size.width &&
-       photoProfile.size.height === photoProfileObj.size.height &&
-       photoProfile.format === photoProfileObj.format;
+         photoProfile.size.height === photoProfileObj.size.height &&
+         photoProfile.format === photoProfileObj.format;
      });
      if (index === -1) {
-       return;
+       return undefined;
      }
      let photoOutput = cameraManager.createPhotoOutput(photoProfileObj);
      if (photoOutput === undefined) {
-       return;
+       return undefined;
      }
+     return photoOutput;
    }
    ```
 
 6. Determine the video output stream.
 
-   ```ts
-   async function createAVRecorder(): Promise<media.AVRecorder | undefined> {
+   <!-- @[camera_createVideoOutput_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   async createAVRecorderForConcurrent(): Promise<media.AVRecorder | undefined> {
      let avRecorder: media.AVRecorder | undefined = undefined;
      try {
        avRecorder = await media.createAVRecorder();
      } catch (error) {
-     console.error('createAVRecorder error')
+       console.error(`createAVRecorder error`)
      }
      return avRecorder;
    }
 
-   function initFd(context: common.Context): number {
+   initFdForConcurrent(context: common.Context): number {
      let filesDir = context.filesDir;
      let filePath = filesDir + `/${Date.now()}.mp4`;
      AppStorage.setOrCreate<string>('filePath', filePath);
-     let file: fileIo.File = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
-     return file.fd;
+     try {
+       let file: fileIo.File = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+       return file.fd;
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`openSync failed, err code: ${err.code}.`);
+       return -1;
+     }
    }
 
-   async function prepareAVRecorder(videoProfileObj: camera.VideoProfile, curCameraDevice: camera.CameraDevice, avRecorder: media.AVRecorder, context: common.Context): Promise<void> {
-     let fd = initFd(context);
+   async prepareAVRecorderForConcurrent(videoProfileObj: camera.VideoProfile, curCameraDevice: camera.CameraDevice,
+     avRecorder: media.AVRecorder, context: common.Context): Promise<void> {
+     let fd = this.initFdForConcurrent(context);
      let videoConfig: media.AVRecorderConfig = {
        audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
        videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
@@ -202,13 +225,15 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
        rotation: curCameraDevice?.cameraOrientation
      };
      await avRecorder?.prepare(videoConfig).catch((err: BusinessError): void => {
-       console.error(`prepareAVRecorder prepare err`);
+       console.error(`prepareAVRecorder prepare err code: ${err.code}.`);
      });
    }
 
-   async function getVideoOutputFn(cameraManager: camera.CameraManager, cameraOutputCapability: camera.CameraOutputCapability, concurrentInfo: Array<camera.CameraConcurrentInfo>, curCameraDeviceFront: camera.CameraDevice, context: common.Context)
-   {
-    // Create a video output stream. This example uses a videoProfile with format 1003 and size 1920*1080. The corresponding videoProfile must fall within the concurrent capability info array obtained from getCameraConcurrentInfos.
+   async getVideoOutputFn(cameraManager: camera.CameraManager, cameraOutputCapability: camera.CameraOutputCapability,
+     concurrentInfo: camera.CameraConcurrentInfo[], curCameraDeviceFront: camera.CameraDevice,
+     context: common.Context): Promise<camera.VideoOutput | undefined> {
+     // Create a video output stream using a video profile with format 1003 and size 1920*1080 as an example.
+     // The video recording profile must be within the concurrent capability information array obtained by getCameraConcurrentInfos.
      let videoProfileObj: camera.VideoProfile = {
        format: 1003,
        size: {
@@ -230,7 +255,7 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
      }
      let videoProfiles = cameraOutputCapability.videoProfiles;
      if (videoProfiles.length < 1) {
-       return;
+       return undefined;
      }
      let index = videoProfiles.findIndex((videoProfile: camera.VideoProfile) => {
        return videoProfile.size.width === videoProfileObj.size.width &&
@@ -240,104 +265,126 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
          videoProfile.frameRateRange.max <= 60;
      });
      if (index === -1) {
-       return;
+       return undefined;
      }
      videoProfileObj = videoProfiles[index];
-     let avRecorder = await createAVRecorder();
+     let avRecorder = await this.createAVRecorderForConcurrent();
      if (avRecorder === undefined) {
-       return;
+       return undefined;
      }
-     await prepareAVRecorder(videoProfileObj, curCameraDeviceFront, avRecorder, context);
+     // Save avRecorder for stopping recording and releasing resources.
+     this.avRecorder = avRecorder;
+     await this.prepareAVRecorderForConcurrent(videoProfileObj, curCameraDeviceFront, avRecorder, context);
      let videoSurfaceId = await avRecorder.getInputSurface();
      let videoOutput = cameraManager.createVideoOutput(videoProfileObj, videoSurfaceId);
      if (videoOutput === undefined) {
-       return;
+       return undefined;
      }
+     return videoOutput;
    }
    ```
 
 7. Open the camera. Call [open](../../reference/apis-camera-kit/arkts-apis-camera-CameraInput.md#open18) to open the specified camera in multi-camera concurrent mode. Before using this API, check whether the camera supports concurrent capabilities and call [getCameraConcurrentInfos](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getcameraconcurrentinfos18) to obtain the concurrent capability set in the multi-camera concurrent mode. Do not use [open](../../reference/apis-camera-kit/arkts-apis-camera-CameraInput.md#open18) without querying the concurrency capability set, as this will result in camera opening failure.
 
-   ```ts
-   async function initCamera(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice) {
+   <!-- @[camera_openCamera_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   async openCameraForConcurrent(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice) {
      let cameraInput: camera.CameraInput | undefined = undefined;
      try {
        cameraInput = cameraManager.createCameraInput(cameraDevice);
-       console.info('createCameraInputFn success');
+       console.info(`createCameraInputFn success`);
      } catch (error) {
        console.error(`createCameraInputFn failed`);
      }
      if (cameraInput === undefined) {
        return;
      }
-     let isOpenSuccess = false;
      try {
-
        // The current version supports opening the camera in camera.CameraConcurrentType.CAMERA_LIMITED_CAPABILITY mode.
        await cameraInput.open(camera.CameraConcurrentType.CAMERA_LIMITED_CAPABILITY);
-       isOpenSuccess = true;
      } catch (error) {
-       console.error(`createCameraInput failed`);
-     }
-     if (!isOpenSuccess) {
-       return;
+       let err = error as BusinessError;
+       console.error(`createCameraInput failed, err code: ${err.code}.`);
      }
    }
    ```
 
 8. Implement the session flow.
 
-   ```ts
-    // Listen for capture session error changes.
-   function onSessionErrorChange(session: camera.PhotoSession | camera.VideoSession): void {
+   <!-- @[camera_sessionFlow_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   // Listen for capture session error changes.
+   onSessionErrorChangeForConcurrent(session: camera.PhotoSession | camera.VideoSession): void {
      try {
        session.on('error', (captureSessionError: BusinessError): void => {
        });
      } catch (error) {
-       console.error('onCaptureSessionErrorChange error');
+       let err = error as BusinessError;
+       console.error(`onSessionErrorChangeForConcurrent err code: ${err.code}`);
      }
    }
 
-   let handlePhotoAssetCb: (photoAsset: photoAccessHelper.PhotoAsset) => void = () => {
-   };
-
    // Listen for photo capture events.
-   function photoOutputCallBack(photoOutput: camera.PhotoOutput): void {
+   photoOutputCallBackForConcurrent(photoOutput: camera.PhotoOutput): void {
      try {
 
        // Listen for capture start events.
        photoOutput.on('captureStartWithInfo', (err: BusinessError, captureStartInfo: camera.CaptureStartInfo): void => {
-     });
+         if (err) {
+           console.error(`captureStartWithInfo failed, err code:${err.code}`);
+           return;
+         }
+         console.info(`capture is called, captureId: ${captureStartInfo.captureId}.`);
+       });
 
-     // Listen for frame shutter events.
-     photoOutput.on('frameShutter', (err: BusinessError, frameShutterInfo: camera.FrameShutterInfo): void => {
-     });
+       // Listen for frame shutter events.
+       photoOutput.on('frameShutter', (err: BusinessError, frameShutterInfo: camera.FrameShutterInfo): void => {
+         if (err) {
+           console.error(`frameShutter failed, err code:${err.code}`);
+           return;
+         }
+         console.info(`frameShutter is called, captureId: ${frameShutterInfo.captureId}.`);
+       });
 
-    // Listen for capture end events.
-     photoOutput.on('captureEnd', (err: BusinessError, captureEndInfo: camera.CaptureEndInfo): void => {
-     });
+       // Listen for capture end events.
+       photoOutput.on('captureEnd', (err: BusinessError, captureEndInfo: camera.CaptureEndInfo): void => {
+         if (err) {
+           console.error(`captureEnd failed, err code:${err.code}.`);
+           return;
+         }
+         console.info(`captureEnd is called, captureId: ${captureEndInfo.captureId}.`);
+       });
 
-     // Listen for photo capture errors.
-     photoOutput.on('error', (data: BusinessError): void => {
-     });
-     photoOutput.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset) => {
-       if (photoAsset === undefined) {
-         return;
-       }
-       handlePhotoAssetCb(photoAsset);
-     });
-     } catch (err) {
-      let error = err as BusinessError;
-      console.error(`photoOutputCallback failed, err code: ${error.code}`);
+       // Listen for photo capture errors.
+       photoOutput.on('error', (err: BusinessError): void => {
+         console.error(`photoOutput error, err code: ${err.code}.`);
+       });
+       photoOutput.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset) => {
+         if (err) {
+           console.error(`photoAssetAvailable error: ${err.code}.`);
+           return;
+         }
+         console.info(`photoOutputCallBack photoAssetAvailable`);
+         // You can call media library APIs through photoAsset to customize image processing.
+         // Call the media library API to save the first-stage image. The media library automatically replaces the saved image when the second-stage image is ready.
+         let accessHelper: photoAccessHelper.PhotoAccessHelper =
+           photoAccessHelper.getPhotoAccessHelper(this.context);
+         this.mediaLibSavePhoto(photoAsset, accessHelper);
+       });
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`photoOutputCallBackForConcurrent failed, err code: ${err.code}`);
      }
    }
 
    // Session flow.
-   async function sessionFlowFn(cameraManager: camera.CameraManager, cameraInput: camera.CameraInput,
-     previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput | undefined, videoOutput: camera.VideoOutput | undefined, curSceneMode: camera.SceneMode): Promise<void> {
+   async sessionFlowForConcurrentFn(cameraManager: camera.CameraManager, cameraInput: camera.CameraInput,
+     previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput | undefined,
+     videoOutput: camera.VideoOutput | undefined, curSceneMode: camera.SceneMode): Promise<void> {
      let session: camera.PhotoSession | camera.VideoSession | undefined = undefined;
      try {
-
        // Create a CaptureSession instance.
        if (curSceneMode === camera.SceneMode.NORMAL_PHOTO) {
          session = cameraManager.createSession(curSceneMode) as camera.PhotoSession;
@@ -347,7 +394,7 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
        if (session === undefined) {
          return;
        }
-       onSessionErrorChange(session);
+       this.onSessionErrorChangeForConcurrent(session);
 
        // Start configuration for the session.
        session.beginConfig();
@@ -364,7 +411,7 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
          }
 
          // Photo capture event listeners.
-         photoOutputCallBack(photoOutput);
+         this.photoOutputCallBackForConcurrent(photoOutput);
 
          // Add the photo output stream to the session.
          session.addOutput(photoOutput);
@@ -372,59 +419,57 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
          if (videoOutput === undefined) {
            return;
          }
-
          // Add the video output stream to the session.
          session.addOutput(videoOutput);
        }
-
        // Commit the configuration.
        await session.commitConfig();
+       // Start the session.
+       await session.start();
      } catch (error) {
-       console.error(`sessionFlowFn fail`);
+       let err = error as BusinessError;
+       console.error(`sessionFlowForConcurrentFn fail, err code: ${err.code}.`);
      }
    }
    ```
 
 9. Capture photos. Use the `photoOutput` configured in step 8 to take photos with either the front or rear camera. Concurrent photo capture with both front and rear cameras is not supported in the multi-camera concurrent opening state.
 
-    ```ts
-    async function takePicture(photoOutput: camera.PhotoOutput): Promise<void> {
-      if (photoOutput === undefined) {
-        return;
-      }
-      if (photoOutput === null) {
-        return;
-      }
+   <!-- @[camera_takePicture_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
-      if (photoOutput) {
-        await photoOutput.capture();
-      } else {
-        console.info('photoOutput is undefined or null');
-      }
-    }
-    ```
+   ``` TypeScript
+   async takePicture(photoOutput: camera.PhotoOutput): Promise<void> {
+     if (photoOutput === undefined || photoOutput === null) {
+       console.error(`photoOutput is undefined or null`);
+       return;
+     }
+     try {
+       await photoOutput.capture();
+     } catch (error) {
+       let err = error as BusinessError;
+       console.error(`capture failed, err code: ${err.code}.`);
+     }
+   }
+   ```
 
 10. Record a video.
 
-    ```ts
-    let isRecording = false;
+    <!-- @[camera_startVideo_forConcurrent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
+    ``` TypeScript
     // Start recording.
-    async function startVideo(videoOutput: camera.VideoOutput, avRecorder: media.AVRecorder): Promise<void> {
+    async startVideoForConcurrent(videoOutput: camera.VideoOutput, avRecorder: media.AVRecorder): Promise<void> {
       try {
         await videoOutput?.start();
         await avRecorder?.start();
-        isRecording = true;
       } catch (error) {
-        console.error(`startVideo err`);
+        let err = error as BusinessError;
+        console.error(`startVideo failed, err code: ${err.code}.`);
       }
     }
 
     // Stop recording.
-    async function stopVideo(videoOutput: camera.VideoOutput, avRecorder: media.AVRecorder): Promise<void> {
-      if (!isRecording) {
-        return;
-      }
+    async stopVideoForConcurrent(videoOutput: camera.VideoOutput, avRecorder: media.AVRecorder): Promise<void> {
       try {
         if (avRecorder) {
           await avRecorder.stop();
@@ -432,91 +477,132 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
         if (videoOutput) {
           await videoOutput.stop();
         }
-        isRecording = false;
       } catch (error) {
-        console.error(`stopVideo err`);
+        let err = error as BusinessError;
+        console.error(`stopVideo failed, err code: ${err.code}.`);
       }
     }
     ```
 
 11. The following provides examples of configurable capabilities for front and rear cameras in multi-camera concurrent mode. (Currently, only the seven core functions listed at the beginning of this document are supported.)
 
-    ```ts
+    <!-- @[camera_flash](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+ 
+    ``` TypeScript
     // Flash.
-    function hasFlashFn(flashMode: camera.FlashMode, session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
-
-      // Check whether the camera device has flash.
-      let hasFlash = session?.hasFlash();
-
-      // Check whether a flash mode is supported.
-      let isFlashModeSupported = session?.isFlashModeSupported(flashMode);
-
-      // Set the flash mode.
-      if (isFlashModeSupported) {
-        session?.setFlashMode(flashMode);
-      }
-    }
-
-    // Exposure.
-    function hasExposureFn(ExposureMode: camera.ExposureMode, session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
-
-      // Check whether an exposure mode is supported.
-      let isExposureSupported = session?.isExposureModeSupported(ExposureMode);
-
-      // Set the exposure mode.
-      if (isExposureSupported) {
-        session?.setExposureMode(ExposureMode);
-      }
-    }
-
-    // Obtain the zoom ratio range.
-    function getZoomRatioRange(session: camera.PhotoSession | camera.VideoSession | undefined = undefined): Array<number> {
-      let zoomRatioRange: Array<number> = [];
-      if (session !== undefined) {
-        zoomRatioRange = session.getZoomRatioRange();
-      }
-      return zoomRatioRange;
-    }
-
-    // Zoom.
-    function setZoomRatioFn(zoomRatio: number, session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
-
-      // Obtain the supported zoom ratio range.
-      let zoomRatioRange = getZoomRatioRange();
+    hasFlashFn(flashMode: camera.FlashMode): void {
       try {
-        session?.setZoomRatio(zoomRatio);
+        // Check whether the camera device has flash.
+        let hasFlash = this.session?.hasFlash();
+        Logger.debug(TAG, `hasFlash success, hasFlash: ${hasFlash}`);
+        // Check whether a flash mode is supported.
+        let isFlashModeSupported = this.session?.isFlashModeSupported(flashMode);
+        Logger.debug(TAG, `isFlashModeSupported success, isFlashModeSupported: ${isFlashModeSupported}`);
+        // Set the flash mode.
+        if (isFlashModeSupported) {
+          this.session?.setFlashMode(flashMode);
+        }
       } catch (error) {
-        console.error(`setZoomRatioFn fail`);
+        console.error(`hasFlashFn failed, err: ${error.code}`);
       }
     }
+    ```
 
+    <!-- @[camera_setExposureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+    ``` TypeScript
+    // Exposure.
+    setExposureModeForConcurrentFn(exposureMode: camera.ExposureMode,
+      session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
+      try {
+        // Check whether an exposure mode is supported.
+        let isExposureSupported = session?.isExposureModeSupported(exposureMode);
+        // Set the exposure mode.
+        if (isExposureSupported) {
+          session?.setExposureMode(exposureMode);
+        }
+      } catch (error) {
+        let err = error as BusinessError;
+        console.error(`setExposureModeForConcurrentFn failed, err code: ${err.code}.`);
+      }
+    }
+    ```
+
+    <!-- @[camera_setZoomRatio](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+    ``` TypeScript
+    // Zoom.
+    setZoomRatioFn(zoomRatio: number): void {
+      Logger.info(TAG, `setZoomRatioFn value ${zoomRatio}`);
+      // Obtain the supported zoom ratio range.
+      try {
+        let zoomRatioRange = this.getZoomRatioRange();
+        Logger.info(TAG, `getZoomRatioRange success: ${JSON.stringify(zoomRatioRange)}`);
+      } catch (error) {
+        let err = error as BusinessError;
+        Logger.error(TAG, `getZoomRatioRange fail: ${err.code}`);
+      }
+
+      try {
+        this.session?.setZoomRatio(zoomRatio);
+        Logger.info(TAG, 'setZoomRatioFn success');
+      } catch (error) {
+        let err = error as BusinessError;
+        Logger.error(TAG, `setZoomRatioFn fail: ${err.code}`);
+      }
+    }
+    ```
+
+    <!-- @[camera_setExposureBias](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+    ``` TypeScript
     // Exposure compensation.
-    function setExposureBiasFn(exposureBias: number, session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
-
+    setExposureBiasFn(exposureBias: number,
+      session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
       // Obtain the exposure compensation values of the camera device.
-      let biasRangeArray: Array<number> | undefined = [];
-      biasRangeArray = session?.getExposureBiasRange();
-
-      // Set an exposure compensation value for the device.
-      session?.setExposureBias(exposureBias);
-    }
-
-    // Focus mode.
-    function setFocusMode(focusMode: camera.FocusMode, session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
-
-      // Check whether a focus mode is supported.
-      let isSupported = session?.isFocusModeSupported(focusMode);
-
-      // Set the focus mode.
-      if (!isSupported) {
-        return;
+      let biasRangeArray: number[] | undefined = [];
+      try {
+        biasRangeArray = session?.getExposureBiasRange();
+        if (biasRangeArray == undefined || biasRangeArray.length !== 2 ||
+          exposureBias < biasRangeArray[0] || exposureBias > biasRangeArray[1]) {
+          console.error(`invalid exposureBias.`);
+          return;
+        }
+        // Set an exposure compensation value for the device.
+        session?.setExposureBias(exposureBias);
+      } catch (error) {
+        let err = error as BusinessError;
+        console.error(`setExposureBiasFn failed, err code: ${err.code}.`);
       }
-      session?.setFocusMode(focusMode);
     }
+    ```
 
+    <!-- @[camera_setFocusMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+    ``` TypeScript
+    // Focus mode.
+    setFocusMode(focusMode: camera.FocusMode,
+      session: camera.PhotoSession | camera.VideoSession | undefined = undefined): void {
+      try {
+        // Check whether a focus mode is supported.
+        let isSupported = session?.isFocusModeSupported(focusMode);
+        // Set the focus mode.
+        if (!isSupported) {
+          return;
+        }
+        session?.setFocusMode(focusMode);
+      } catch (error) {
+        let err = error as BusinessError;
+        console.error(`setFocusMode failed, err code: ${err.code}`);
+      }
+    }
+    ```
+
+    <!-- @[camera_setStabilization](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+ 
+    ``` TypeScript
     // Set video stabilization.
-    function setStabilizationFn(session: camera.VideoSession, stabilizationMode: camera.VideoStabilizationMode)
-    {
+    setStabilizationFn(session: camera.VideoSession, stabilizationMode: camera.VideoStabilizationMode) {
       try {
         session.setVideoStabilizationMode(stabilizationMode);
       } catch (error) {
@@ -524,10 +610,13 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
         console.error(`setVideoStabilizationMode failed, err code: ${err.code}`);
       }
     }
+    ```
 
+    <!-- @[camera_setColorSpace](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+ 
+    ``` TypeScript
     // Set the color space.
-    function setColorSpaceFn(session: camera.PhotoSession | camera.VideoSession, color: colorSpaceManager.ColorSpace) 
-    {
+    setColorSpaceFn(session: camera.PhotoSession | camera.VideoSession, color: colorSpaceManager.ColorSpace) {
       try {
         session.setColorSpace(color);
       } catch (error) {

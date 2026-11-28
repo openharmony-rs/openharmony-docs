@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0c20469e58610438940464085fdd62df82c5b560 translatedAt=2026-09-14T09:19:50.564Z pushedAt=2026-09-15T13:11:59.768Z -->
+<!-- md-trans-meta sourceCommit=e4e2292dd51225de82ff828779b030eab4217911 translatedAt=2026-11-28T06:09:29.962Z nl=2 -->
 
 ## Obtaining and Accessing a User Directory (ArkTS)
 
@@ -25,11 +25,6 @@ You can use [ohos.file.environment](../reference/apis-core-file-kit/js-apis-file
 
 1. Obtain a user directory.
 
-   ```ts
-   import { BusinessError } from '@kit.BasicServicesKit';
-   import { Environment } from '@kit.CoreFileKit';
-   
-   ```
    <!--@[get_user_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/EnvironmentSample/entry/src/main/ets/pages/Index.ets)-->    
 
    ``` TypeScript
@@ -50,16 +45,6 @@ You can use [ohos.file.environment](../reference/apis-core-file-kit/js-apis-file
 
 2. Access files in the **Download** directory.
 
-   ```ts
-   import { BusinessError } from '@kit.BasicServicesKit';
-   import { Environment } from '@kit.CoreFileKit';
-   import { fileIo } from '@kit.CoreFileKit';
-   import { common } from '@kit.AbilityKit';
-   
-   // Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-   let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-   
-   ```
    <!--@[read_user_download_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/EnvironmentSample/entry/src/main/ets/pages/Index.ets)-->      
 
    ``` TypeScript
@@ -92,12 +77,6 @@ You can use [ohos.file.environment](../reference/apis-core-file-kit/js-apis-file
 
 3. Save a file to the **Download** directory.
 
-   ```ts
-   import { BusinessError } from '@kit.BasicServicesKit';
-   import { Environment } from '@kit.CoreFileKit';
-   import { fileIo } from '@kit.CoreFileKit';
-   
-   ```
    <!--@[write_user_download_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/EnvironmentSample/entry/src/main/ets/pages/Index.ets)-->      
 
    ``` TypeScript
@@ -145,23 +124,11 @@ For details about the APIs, see [oh_environment.h](../reference/apis-core-file-k
 Add the following libraries to **CMakeLists.txt**.
 
 ```txt
-target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
-```
-
-**Adding Header Files**
-
-```c++
-#include <filemanagement/environment/oh_environment.h>
-#include <filemanagement/fileio/oh_fileio.h>
-#include <hilog/log.h>
+target_link_libraries(entry PUBLIC libohenvironment.so libhilog_ndk.z.so)
 ```
 
 1. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory. The memory allocated by **malloc()** must be released using **free()** after use. The sample code is as follows:
 
-   ```c++
-   #include <cstdlib>
-   
-   ```
    <!--@[get_user_download_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->      
 
    ``` C++
@@ -181,11 +148,6 @@ target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
 
 2. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory and view the files in the **Download** directory. The sample code is as follows:
 
-   ```c++
-   #include <cstdlib>
-   #include <dirent.h>
-   
-   ```
    <!--@[scan_user_download_dir_path_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->    
 
    ``` C++
@@ -223,10 +185,6 @@ target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
 
 3. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory and save **temp.txt** to the **Download** directory. The sample code is as follows:
 
-   ```c++
-   #include <fstream>
-   
-   ```
    <!--@[write_user_download_dir_path_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->    
 
    ``` C++

@@ -6,7 +6,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=39a9e003216daede3f45c712299412a7891e82ae translatedAt=2026-09-01T02:25:18.849Z pushedAt=2026-09-01T13:43:37.827Z -->
+<!-- md-trans-meta sourceCommit=0b71593aba90b0ed4bec2f7eb249c0a7035b7ec2 translatedAt=2026-11-28T06:30:08.742Z nl=2 -->
 
 ## Overview
 
@@ -28,7 +28,7 @@ The following table describes the commonly used APIs for setting drawing effects
 | -------- | -------- |
 | attachBrush(brush: Brush): void | Attaches a brush to a canvas so that the canvas can use the style and color of the brush to fill in a shape.|
 | setColor(alpha: number, red: number, green: number, blue: number): void | Sets the color for a brush, which is used to fill in a shape.|
-| setAntiAlias(aa: boolean) : void | Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels around the shape edges semi-transparent, delivering a smoother effect.|
+| setAntiAlias(aa: boolean): void | Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels around the shape edges semi-transparent, delivering a smoother effect.|
 | detachBrush(): void | Removes the brush from the canvas. After the execution, the canvas does not use the previously set brush and is restored to the default fill effect.|
 
 

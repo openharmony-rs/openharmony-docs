@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=65eb4f6c1546d897aef3da146cdbaec3e3a6c007 translatedAt=2026-08-10T09:21:48.818Z pushedAt=2026-08-10T13:44:36.612Z -->
+<!-- md-trans-meta sourceCommit=c9144855b86efdcf0534814a26f7730eb965995f translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 To use the flashlight mode, you manipulate your device to turn on the flashlight, which then stays on persistently.
 
@@ -45,8 +45,10 @@ For detailed API descriptions, refer to [OH_Camera](../../reference/apis-camera-
 
 3. Call [OH_CameraManager_IsTorchSupported()](../../reference/apis-camera-kit/capi-camera-manager-h.md#oh_cameramanager_istorchsupported) to check whether the current device supports the flashlight.
 
-   ```c++
-   bool IsTorchSupported(Camera_Manager* cameraManager)
+   <!-- @[is_torch_supported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->
+   
+   ``` C++
+   bool NDKCamera::IsTorchSupported(Camera_Manager* cameraManager)
    {
        // Check whether the device supports the flashlight.
        bool isTorchSupported = false;
@@ -65,33 +67,35 @@ For detailed API descriptions, refer to [OH_Camera](../../reference/apis-camera-
        }
        return isTorchSupported;
    }
-
    ```
 
 4. Call [OH_CameraManager_IsTorchSupportedByTorchMode()](../../reference/apis-camera-kit/capi-camera-manager-h.md#oh_cameramanager_istorchsupportedbytorchmode) to check whether the current device supports a specific flashlight mode.
 
-   ```c++
-   bool IsTorchSupportedByTorchMode(Camera_Manager* cameraManager, Camera_TorchMode torchMode)
+   <!-- @[is_torch_mode_supported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->
+   
+   ``` C++
+   bool NDKCamera::IsTorchSupportedByTorchMode(Camera_Manager* cameraManager, Camera_TorchMode torchMode)
    {
        bool torchModeSupported = false;
        Camera_ErrorCode ret = OH_CameraManager_IsTorchSupportedByTorchMode(cameraManager, torchMode, &torchModeSupported);
        if (ret != CAMERA_OK) {
-            OH_LOG_ERROR(LOG_APP, "OH_CameraManager_IsTorchSupportedByTorchMode failed.");
+           OH_LOG_ERROR(LOG_APP, "OH_CameraManager_IsTorchSupportedByTorchMode failed.");
        }
        if (torchModeSupported) {
-            OH_LOG_INFO(LOG_APP, "IsTorchSupportedByTorchMode success.");
+           OH_LOG_INFO(LOG_APP, "IsTorchSupportedByTorchMode success.");
        } else {
-            OH_LOG_ERROR(LOG_APP, "IsTorchSupportedByTorchMode failed. %{public}d ", ret);
+           OH_LOG_ERROR(LOG_APP, "IsTorchSupportedByTorchMode failed. %{public}d ", ret);
        }
        return torchModeSupported;
    }
-
    ```
 
 5. Call [OH_CameraManager_SetTorchMode()](../../reference/apis-camera-kit/capi-camera-manager-h.md#oh_cameramanager_settorchmode) to set the flashlight mode.
 
-   ```c++
-   Camera_ErrorCode SetTorchMode(Camera_Manager* cameraManager, Camera_TorchMode torchMode)
+   <!-- @[set_torch_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->
+   
+   ``` C++
+   Camera_ErrorCode NDKCamera::SetTorchMode(Camera_Manager* cameraManager, Camera_TorchMode torchMode)
    {
        // Set the flashlight mode when the specified mode is supported.
        Camera_ErrorCode ret = OH_CameraManager_SetTorchMode(cameraManager, torchMode);
@@ -110,17 +114,22 @@ During camera application development, you can listen for changes of the flashli
 
 Register the **torchStatus** event. The callback returns the listening result and carries the **Camera_TorchStatusInfo** parameter. For details about the parameter, see [Camera_TorchStatusInfo](../../reference/apis-camera-kit/capi-oh-camera-camera-torchstatusinfo.md).
 
-   ```c++
-   void TorchStatusCallback(Camera_Manager *cameraManager, Camera_TorchStatusInfo* torchStatus)
+   <!-- @[torch_status_callback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->
+   
+   ``` C++
+   void TorchStatusCallback(Camera_Manager *cameraManager, Camera_TorchStatusInfo *torchStatus)
    {
-      OH_LOG_INFO(LOG_APP, "TorchStatusCallback is called.");
+       OH_LOG_INFO(LOG_APP, "TorchStatusCallback is called! %{public}d", torchStatus->isTorchActive);
    }
-   Camera_ErrorCode RegisterTorchStatusCallback(Camera_Manager *cameraManager)
+   
+   Camera_ErrorCode NDKCamera::RegisterTorchStatusCallback(void)
    {
-       Camera_ErrorCode ret = OH_CameraManager_RegisterTorchStatusCallback(cameraManager, TorchStatusCallback);
+       OH_LOG_INFO(LOG_APP, "NDKCamera::RegisterTorchStatusCallback start!");
+       Camera_ErrorCode ret = OH_CameraManager_RegisterTorchStatusCallback(cameraManager_, TorchStatusCallback);
        if (ret != CAMERA_OK) {
-          OH_LOG_ERROR(LOG_APP, "OH_CameraManager_RegisterTorchStatusCallback failed.");
+           OH_LOG_INFO(LOG_APP, "NDKCamera::RegisterTorchStatusCallback failed.");
        }
+       OH_LOG_INFO(LOG_APP, "NDKCamera::RegisterTorchStatusCallback return with ret code: %{public}d!", ret_);
        return ret;
    }
    ```

@@ -5,7 +5,7 @@
 <!--Designer: @wangshoucheng-->
 <!--Tester: @gengfei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=845794b034d10b5616e22d22f955f6fbaa59d85f translatedAt=2026-11-09T07:45:43.703Z pushedAt=2026-11-09T08:11:29.763Z nl=2 -->
+<!-- md-trans-meta sourceCommit=229b2f0ef71e37a0cbcd0af715232b2011a66f9e translatedAt=2026-11-28T08:00:58.641Z nl=2 -->
 
 ## When to Use
 
@@ -27,17 +27,24 @@ For details about the APIs, see [ImageEffect](../../reference/apis-image-kit/cap
 
 Add the following libraries to `CMakeLists.txt`.
 
+<!-- @[image_effect_cmake_libraries](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/CMakeLists.txt) -->
 ```txt
 target_link_libraries(entry PUBLIC
-    libace_ndk.z.so
-    libimage_effect.so
-    libpixelmap.so
-    libnative_window.so
-    libnative_buffer.so
+     libace_napi.z.so
+     libpixelmap_ndk.z.so
+     libimage_packer.so
+     libimage_source.so
+     libhilog_ndk.z.so
+     libimage_effect.so
+     libpixelmap.so
+     libnative_window.so
+     libnative_buffer.so
+     ${EGL-lib}
+     ${GLES-lib}
 )
 ```
 
-Add the corresponding dynamic link library based on the processed image type: `Pixelmap` (`libpixelmap.so`), `NativeWindow` (`libnative_window.so`), or `NativeBuffer` (`libnative_buffer.so`).
+Add the corresponding dynamic link library based on the processed image type: `Pixelmap` (`libpixelmap.so`), `NativeWindow` (`libnative_window.so`), or `NativeBuffer` (`libnative_buffer.so`). For texture input (`Texture`), also link the EGL and OpenGL ES libraries (`EGL` and `GLESv3`).
 
 **Adding Header Files**
 
@@ -119,22 +126,21 @@ Add the corresponding dynamic link library based on the processed image type: `P
 
    **Scenario 4: Set the texture input type.**
 
-   The texture input scenario is a high-performance scenario that uses the hardware GPU for rendering. In this scenario, the application needs to provide a valid OpenGL context and set parameters and perform rendering operations in the correct environment.
+   The texture input scenario is a high-performance scenario that uses the hardware GPU for rendering. In this scenario, the application needs to provide a valid OpenGL context and set parameters and perform rendering operations in the correct environment. Also include the EGL, OpenGL ES, and color space management header files, such as `#include <EGL/egl.h>`, `#include <GLES3/gl3.h>`, and `#include <native_color_space_manager/native_color_space_manager.h>`.
 
+   Texture input is supported since API version 20. Create the input and output textures (for example, by calling `glGenTextures`) and ensure that they are different textures. In this scenario, filters process GPU textures directly. Only filters whose input and output are both texture buffers (`EFFECT_BUFFER_TYPE_TEXTURE`), such as `Brightness` and `Contrast`, are supported. Exclude filters that require PixelMap information, such as `Crop`, and custom filters registered with pixel buffers from the filter chain, because they do not support texture input.
+
+   <!-- @[image_effect_texture_input](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
    ```c++
    // Set the input texture ID.
-   errorCode = OH_ImageEffect_SetInputTextureId(imageEffect, inputTex, ColorSpaceName::SRGB);
-   if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetInputTextureId fail!");
-       return;
-   }
+   errorCode = OH_ImageEffect_SetInputTextureId(imageEffect, inputTexture->GetName(), ColorSpaceName::SRGB);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetInputTextureId fail! errorCode = %{public}d", errorCode);
 
-   // Set the output texture ID. Note that it cannot be the same texture as the input. Otherwise, rendering exceptions may occur.
-   errorCode = OH_ImageEffect_SetOutputTextureId(imageEffect, outputTex);
-   if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputTextureId fail!");
-       return;
-   }
+   // Set the output texture ID. It must differ from the input texture ID to avoid rendering errors.
+   errorCode = OH_ImageEffect_SetOutputTextureId(imageEffect, outputTexture->GetName());
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputTextureId fail!");
    ```
 
    **Scenario 5: Set the `OHNativeWindow` input type.**
@@ -149,64 +155,70 @@ Add the corresponding dynamic link library based on the processed image type: `P
 
    (1) Add an **XComponent** to `xxx.ets`.
 
+   <!-- @[image_effect_add_xcomponent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/ets/pages/ImageEditPage.ets) -->
    ```ts
-   XComponent({ 
-      id: 'xcomponentId', 
-      type: 'surface',
-      controller: this.mXComponentController, 
-      libraryname: 'entry'
+   XComponent({
+     id: 'xcomponentId',
+     type: XComponentType.SURFACE,
+     controller: this.mXComponentController,
+     libraryname: 'entry'
    })
-   .onLoad(() => {
-      // Obtain the SurfaceId of the XComponent.
-      this.mSurfaceId = this.mXComponentController.getXComponentSurfaceId()
-
-      // Call the native API to obtain the input SurfaceId.
-      this.mSurfaceId = imageEffect.getSurfaceId(this.mSurfaceId)
-
-      // Call the camera API to start preview and transfer the obtained input SurfaceId to the camera framework.
-      // ...
-   })
-   .width('100%')
-   .height('100%')
+     .onLoad(async () => {
+       // Obtain the SurfaceId of the XComponent.
+       this.mSurfaceId = this.mXComponentController.getXComponentSurfaceId();
+       // Call the native API to obtain the input SurfaceId.
+       this.mSurfaceId = imageEffect.getSurfaceId(this.mSurfaceId);
+       // Call the camera API to start preview and transfer the obtained input SurfaceId to the camera framework.
+       this.startPreview(this.mSurfaceId);
+     })
+     .width('100%')
+     .height('100%')
    ```
 
    (2) The following shows how **imageEffect.getSurfaceId** is implemented at the native C++ layer.
 
+   <!-- @[image_effect_get_surface_id](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageEffect/entry/src/main/cpp/backend/image_edit.cpp) -->
    ```c++
    // Create a NativeWindow based on the SurfaceId. Note that the created NativeWindow must be released by calling OH_NativeWindow_DestroyNativeWindow when it is no longer needed.
    uint64_t outputSurfaceId;
-   std::istrstream iss(outputSurfaceIdStr);
+   std::istrstream iss(surfaceId.c_str());
    iss >> outputSurfaceId;
+   LOG_I("outputSurfaceId %{public}llu", outputSurfaceId);
    OHNativeWindow *outputNativeWindow = nullptr;
    int32_t res = OH_NativeWindow_CreateNativeWindowFromSurfaceId(outputSurfaceId, &outputNativeWindow);
-   if (res != 0) {
-       OH_LOG_ERROR(LOG_APP, "OH_NativeWindow_CreateNativeWindowFromSurfaceId fail!");
-       return;
-   }
+   CHECK_AND_RETURN_RET_LOG(res == 0, result, "OH_NativeWindow_CreateNativeWindowFromSurfaceId fail!");
+
+   OH_ImageEffect *imageEffect = OH_ImageEffect_Create("imageEdit");
+   CHECK_AND_RETURN_RET_LOG(imageEffect != nullptr, result, "OH_ImageEffect_Create fail!");
+
+   ImageEffect_Any runningType;
+   runningType.dataType = ImageEffect_DataType::EFFECT_DATA_TYPE_INT32;
+   runningType.dataValue.int32Value = 1;
+   ImageEffect_ErrorCode errorCode = OH_ImageEffect_Configure(imageEffect, "runningType", &runningType);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_Configure fail!");
 
    // Set the output display surface.
-   ImageEffect_ErrorCode errorCode = OH_ImageEffect_SetOutputSurface(imageEffect, outputNativeWindow);
-   if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_SetOutputSurface fail!");
-       return;
-   }
+   errorCode = OH_ImageEffect_SetOutputSurface(imageEffect, outputNativeWindow);
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_SetOutputSurface fail!");
+
    // Obtain the input surface. Note that the obtained inputNativeWindow must be released by calling OH_NativeWindow_DestroyNativeWindow when it is no longer needed.
    OHNativeWindow *inputNativeWindow = nullptr;
    errorCode = OH_ImageEffect_GetInputSurface(imageEffect, &inputNativeWindow);
-   if (errorCode != ImageEffect_ErrorCode::EFFECT_SUCCESS) {
-       OH_LOG_ERROR(LOG_APP, "OH_ImageEffect_GetInputSurface fail!");
-       return;
-   }
+   CHECK_AND_RETURN_RET_LOG(errorCode == ImageEffect_ErrorCode::EFFECT_SUCCESS, result,
+                            "OH_ImageEffect_GetInputSurface fail!");
+
+   ImageEdit::imageEffect_ = imageEffect;
 
    // Obtain the SurfaceId from the input NativeWindow.
    uint64_t inputSurfaceId = 0;
    res = OH_NativeWindow_GetSurfaceId(inputNativeWindow, &inputSurfaceId);
-   if (res != 0) {
-       OH_LOG_ERROR(LOG_APP, "OH_NativeWindow_GetSurfaceId fail!");
-       return;
-   }
+   CHECK_AND_RETURN_RET_LOG(res == 0, result, "OH_NativeWindow_GetSurfaceId fail!");
 
-   // Convert the SurfaceId into a string and return it.
+   OH_NativeWindow_DestroyNativeWindow(outputNativeWindow);
+   OH_NativeWindow_DestroyNativeWindow(inputNativeWindow);
+
    std::string inputSurfaceIdStr = std::to_string(inputSurfaceId);
    ```
 

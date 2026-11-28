@@ -6,7 +6,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=af789757f515ac82ed80f88daea4215033bbfe87 translatedAt=2026-08-18T11:02:15.053Z pushedAt=2026-08-18T11:38:25.237Z -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Low-latency audio monitoring is supported since API version 20.
 
@@ -20,7 +20,7 @@ The input/output device is automatically selected by the system. If the current 
 
 ## Prerequisites
 
-- Currently, low-latency audio monitoring is supported through wired earphones and certain NearLink earphones. When a wired earphone is connected, audio is captured and played back by the earphone. When a NearLink earphone is connected, audio is captured by the phone and played back by the earphone.
+- Currently, low-latency audio monitoring is supported through certain wired earphones and certain NearLink earphones. After connecting the earphones to the device, call [getSupportedDevicePairs](../../reference/apis-audio-kit/arkts-apis-audio-AudioLoopback.md#getsupporteddevicepairs) to check whether they support this feature (call [getStatus](../../reference/apis-audio-kit/arkts-apis-audio-AudioLoopback.md#getstatus20) in API versions earlier than 26.0.0). When a wired earphone is connected, audio is captured and played back by the earphone. When a NearLink earphone is connected, audio is captured by the phone and played back by the earphone.
 
 - Low-power renderers and low-latency renderers cannot be used concurrently in API version 20. To enable a renderer, you are advised to use [STREAM_USAGE_UNKNOWN](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage). If [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) is used, the system creates a normal renderer.
 
@@ -331,7 +331,6 @@ import { audio } from '@kit.AudioKit'; // Import the audio module.
 import { BusinessError } from '@kit.BasicServicesKit'; // Import BusinessError.
 import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit'; // Import UIAbilityContext.
 
-const TAG = 'AudioLoopbackDemo';
 let mode: audio.AudioLoopbackMode = audio.AudioLoopbackMode.HARDWARE;
 let audioLoopback: audio.AudioLoopback | undefined = undefined;
 let currentReverbPreset: audio.AudioLoopbackReverbPreset = audio.AudioLoopbackReverbPreset.THEATER;

@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0c20469e58610438940464085fdd62df82c5b560 translatedAt=2026-09-14T09:18:58.619Z pushedAt=2026-09-15T13:11:55.073Z -->
+<!-- md-trans-meta sourceCommit=e4e2292dd51225de82ff828779b030eab4217911 translatedAt=2026-11-28T06:09:29.962Z nl=2 -->
 
 ## When to Use
 
@@ -32,15 +32,7 @@ For details about the APIs, see [FileIO](../reference/apis-core-file-kit/capi-oh
 Add the following library to **CMakeLists.txt**.
 
 ```txt
-target_link_libraries(sample PUBLIC libohfileio.so)
-```
-
-**Adding the Header File**
-
-```c++
-#include <cstdio>
-#include <cstring>
-#include <filemanagement/fileio/oh_fileio.h>
+target_link_libraries(entry PUBLIC libohfileio.so)
 ```
 
 Call **OH_FileIO_GetFileLocation** to obtain the location of a file. <br>Example:

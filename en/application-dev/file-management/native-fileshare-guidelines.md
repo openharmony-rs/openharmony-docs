@@ -5,7 +5,7 @@
 <!--Designer: @chenxi0605; @JerryH1011-->
 <!--Tester: @zsyztt; @yue-ye2; @fuwei-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=6efb585ec30bb3c07a6935fda330860409890a69 translatedAt=2026-11-09T07:44:04.816Z pushedAt=2026-11-09T07:47:45.165Z nl=1 -->
+<!-- md-trans-meta sourceCommit=486e4c13b8e8779ccf0434916e16f6d42c8a925f translatedAt=2026-11-28T06:09:29.962Z nl=1 -->
 
 ## When to Use
 
@@ -29,6 +29,8 @@ For details about the APIs, see [oh_file_share.h](../reference/apis-core-file-ki
 - Before using the **FileShare** APIs, check that your device has SystemCapability.FileManagement.AppFileService.FolderAuthorization.
 
 - Before calling file sharing APIs, you must request the permission: [ohos.permission.FILE_ACCESS_PERSIST](../security/AccessToken/restricted-permissions.md#ohospermissionfile_access_persist). For details about how to request permissions, see [Workflow for Requesting Permissions](../security/AccessToken/determine-application-mode.md).
+
+- Starting from API version 26.0.1, permission retention for external storage media is supported. When external storage media, such as a USB flash drive or TF card, is removed, its temporary permissions are cleared, while its persistent permission records are retained for 30 days. When the same medium is reinserted, the system automatically restores the retained persistent permissions to a usable state, without requiring the user to grant permission again. For details, see [Permission Retention for External Storage Media](file-persistPermission.md#permission-retention-for-external-storage-media).
 
 ## How to Develop
 

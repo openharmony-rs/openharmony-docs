@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0c20469e58610438940464085fdd62df82c5b560 translatedAt=2026-09-14T09:18:36.126Z pushedAt=2026-09-15T13:11:52.555Z -->
+<!-- md-trans-meta sourceCommit=e4e2292dd51225de82ff828779b030eab4217911 translatedAt=2026-11-28T06:09:29.962Z nl=2 -->
 
 ## When to Use
 
@@ -33,16 +33,7 @@ For details about the APIs, see [oh_environment.h](../reference/apis-core-file-k
 Add the following library to **CMakeLists.txt**.
 
 ```txt
-target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
-```
-
-**Adding Header Files**
-
-```c++
-#include <cstdlib>
-#include <filemanagement/environment/oh_environment.h>
-#include <filemanagement/fileio/oh_fileio.h>
-#include <hilog/log.h>
+target_link_libraries(entry PUBLIC libohenvironment.so libhilog_ndk.z.so)
 ```
 
 1. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory. The memory allocated must be released using **free()**. <br>Example:
@@ -104,10 +95,6 @@ target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
 
 4. Call **OH_Environment_GetUserDocumentDir** to obtain the sandbox path of the user **Document** directory, and use the **stat** function to determine the space of the **Document** directory. <br>Example:
 
-   Include the following header file before using the API.
-   ``` C++
-   #include <sys/stat.h>
-   ```
    <!--@[get_user_download_dir_size_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->        
 
    ``` C++
