@@ -9,7 +9,11 @@
 
 `trace`是mem-analyzer工具的子命令（别名`tr`），用于分析OpenHarmony设备侧采集的htrace内存日志文件，帮助开发者分析定位内存泄漏问题。
 
-`trace`子命令的主要功能是解析htrace内存日志文件，提取调用栈信息，得到每个函数的内存占用情况，然后按函数进行聚合，识别出可疑的内存泄漏热点函数，生成上游调用者和下游被调用者等可视化分析报告。支持分析的资源类别见[参数列表](#参数列表)中`-c`参数。
+`trace`子命令的主要功能是解析htrace内存日志文件，提取调用栈信息，得到每个函数的内存占用情况，然后按函数进行聚合，识别出热点函数，生成上游调用者和下游被调用者等可视化分析报告。支持分析的资源类别见[参数列表](#参数列表)中`-c`参数。
+
+> **说明：**
+>
+> 此功能仅识别出热点函数和上下游调用链信息。使用者需根据实际情况判断是否发生内存泄漏，以及具体泄漏点。
 
 ## 参数列表
 
@@ -30,7 +34,7 @@ trace子命令支持的参数及其功能如下：
 | `-S, --so-dir DIR` | native `.so` 符号表目录，离线符号化，缺省不做符号化解析。`.so`文件需与设备侧实际运行版本一致，否则符号化结果可能不正确。 |
 | `-l, --leaklist FILE` | NativeLeaks不可达内存快照文件，包含可疑泄漏地址，通过hiprofiler[开启NativeLeaks特性](hiprofiler.md#开启nativeleaks特性)后抓取。指定后仅统计与可疑泄漏地址关联的调用链。 |
 | `-p, --parse-only` | 仅解析，省略分析过程，输出全部调用栈，解析模式只支持[json格式](#解析json格式)。 |
-| `-f, --format FMT` | 输出格式：html或json；分析模式默认输出[html格式](#分析html格式)，适用于人工分析；流水线自动化分析可使用[json格式](#分析html格式)。 |
+| `-f, --format FMT` | 输出格式：html或json；分析模式默认输出[html格式](#分析html格式)，适用于人工分析；流水线自动化分析可使用[json格式](#分析json格式)。 |
 | `-o, --auto-open` | 处理完成后自动打开结果文件。 |
 | `-d, --out-dir DIR` | 输出目录，默认当前目录下的out目录。 |
 | `-h, --help` | 显示帮助信息。 |
@@ -71,6 +75,8 @@ mem-analyzer trace -c nativeheap profile.htrace
 > **说明：**
 >
 > 也可以省略`-c`参数：`nativeheap`为默认资源类别，省略时trace子命令默认分析nativeheap内存。
+> 
+> 可以使用`-c`参数指定其他资源类别分析对应的内存，例如使用`-c dma`分析DMA内存。支持的其他资源类别及说明见[参数列表](#参数列表)中`-c`参数。
 >
 > 超过1GB的htrace文件分析耗时较长，请耐心等待。
 
@@ -118,10 +124,10 @@ mem-analyzer trace -S ./so_symbols -c nativeheap profile.htrace
 
 > **说明：**
 >
-> `.so`文件需与设备上实际运行的版本一致，可通过以下途径获取：
+> 符号化要求`.so`与设备上实际运行的版本一致，且必须是**unstripped**（保留符号表）的版本，否则无法解析出函数名。可通过以下途径获取：
 >
-> - 应用自带的`.so`：从应用构建产物（如DevEco Studio构建输出、hap包解包）中获取，或使用[hdc](hdc.md)的`file recv`命令从设备应用安装目录`/data/storage/el1/bundle/`拉取。
-> - 系统库`.so`：使用[hdc](hdc.md)的`file recv`命令从设备`/system/lib64/`目录拉取，或取自与设备系统版本一致的SDK或系统镜像。
+> - 应用自带的`.so`：从应用构建产物（如DevEco Studio构建输出）中获取unstripped的`.so`。
+> - 系统库`.so`：从与设备系统版本一致的OpenHarmony源码构建产物（`out/<产品名>/lib.unstripped/`目录）、SDK或系统镜像中获取unstripped的版本。
 
 ### 自动打开报告
 
@@ -133,7 +139,7 @@ mem-analyzer trace -o -c nativeheap profile.htrace
 
 ### 自定义符号分类与过滤规则
 
-默认的分类或过滤规则不满足分析需求时，例如需要将某个库归入应用层、或过滤业务噪声符号，可修改工具同级目录下的`config/htrace/trace_analyzer_config.json`配置文件实现。详细使用说明如下：
+默认的分类或过滤规则不满足分析需求时，例如需要将某个库归入应用层、或过滤业务噪声符号，可修改工具同级目录下的`config/htrace/trace_analyzer_config.json`配置文件实现。**由于规则配置较为复杂，一般不建议修改**。详细使用说明如下：
 
 配置文件`trace_analyzer_config.json`用于控制符号分类和过滤规则。包含两组规则：**符号分类规则**（`symbol_classification_rules`）和**符号过滤规则**（`symbol_filter_rules`），共同决定哪些符号出现在最终的分析报告中。
 
