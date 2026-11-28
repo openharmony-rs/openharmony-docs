@@ -6,10 +6,11 @@
 <!--Designer: @lingminghw-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=1abc7c0b3235ffe138217e5bbf9f94cbf74563cf translatedAt=2026-11-25T14:25:49.308Z pushedAt=2026-11-27T03:32:22.380Z nl=1 -->
 
 SystemCapability (SysCap) is a standalone feature in the operating system.
 
-Before using an API for development, you are advised to familiarize yourself with [SysCap](syscap.md), and then consult the following tables to see whether the SysCap set required for the API is supported by the target device type.
+Before using an API for development, you are advised to read [SystemCapability Usage Guide](syscap.md) to learn the definition and usage guide of SysCap. Then, use the table below to determine whether a specific capability set is supported on a device, so as to improve development efficiency.
 
 > **NOTE**
 >
@@ -21,8 +22,8 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.Ability.AbilityRuntime.Core
 - SystemCapability.Ability.AbilityRuntime.FAModel
 - SystemCapability.Ability.AbilityRuntime.Mission
-- SystemCapability.Ability.AbilityTools.AbilityAssistant
 - SystemCapability.Ability.AppStartup
+- SystemCapability.Ability.AgentRuntime.Core
 - SystemCapability.Security.AccessToken
 - SystemCapability.BarrierFree.Accessibility.Core
 - SystemCapability.BarrierFree.Accessibility.Hearing

@@ -1,14 +1,15 @@
 # drawing_shadow_layer.h
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=357665bbb6caa6d8123e7eb4a2cbf8a969d1a249 translatedAt=2026-11-25T12:28:17.475Z pushedAt=2026-11-27T02:50:52.245Z nl=1 -->
 
 ## Overview
 
-This file declares the functions related to the shadow in the drawing module.
+Declares functions related to the shadow layer object in the drawing module.<br>This module adopts a single-thread model policy, and the caller must manage thread safety and context state switching.
 
 **File to include**: <native_drawing/drawing_shadow_layer.h>
 
@@ -81,3 +82,5 @@ Destroys an **OH_Drawing_ShadowLayer** object and reclaims the memory occupied b
 | Name| Description|
 | -- | -- |
 | [OH_Drawing_ShadowLayer](capi-drawing-oh-drawing-shadowlayer.md)* shadowLayer | Pointer to the shadow layer.|
+
+

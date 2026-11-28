@@ -5,7 +5,7 @@
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e42d49ae1e9e7c1c48c6d743fb3a84192d3e7fe7 translatedAt=2026-11-16T06:09:14.892Z pushedAt=2026-11-16T06:31:14.307Z nl=1 -->
+<!-- md-trans-meta sourceCommit=95ad7401fa4d06c882f121dfadc4b99ff0414a0b translatedAt=2026-11-25T13:05:51.668Z pushedAt=2026-11-27T03:30:09.117Z nl=1 -->
 
 A Worker is an independent thread that runs in parallel with the host thread. The thread that creates the Worker is called the host thread, and the Worker's own thread is called the Worker thread. The URL file passed in when creating the Worker is executed in the Worker thread, which can handle time-consuming operations but cannot directly operate the UI.
 
@@ -1003,7 +1003,7 @@ Implements communication between the Worker thread and the host thread. The **Th
 
 ### postMessage<sup>9+</sup>
 
-postMessage(messageObject: Object, transfer: ArrayBuffer[]): void;
+postMessage(messageObject: Object, transfer: ArrayBuffer[]): void
 
 Sends a message from the Worker thread to the host thread by transferring object ownership.
 

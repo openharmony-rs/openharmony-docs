@@ -5,7 +5,7 @@
 <!--Designer: @Malzahar; @lijin1039-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=31ba07988632b6f2ed98a078bdae886436926502 translatedAt=2026-11-16T05:26:29.498Z pushedAt=2026-11-16T06:31:14.204Z nl=1 -->
+<!-- md-trans-meta sourceCommit=95ad7401fa4d06c882f121dfadc4b99ff0414a0b translatedAt=2026-11-25T13:03:21.569Z pushedAt=2026-11-27T03:16:55.180Z nl=1 -->
 
 A Buffer object represents a fixed-length byte sequence and is a buffer specifically used to store binary data.
 
@@ -23,7 +23,7 @@ import { buffer } from '@kit.ArkTS';
 
 ## BufferEncoding
 
-type BufferEncoding = | 'ascii' | 'utf8' | 'utf-8' | 'utf16le' | 'ucs2' | 'ucs-2' | 'base64' | 'base64url' | 'latin1' | 'binary' | 'hex'
+type BufferEncoding = 'ascii' | 'utf8' | 'utf-8' | 'utf16le' | 'ucs2' | 'ucs-2' | 'base64' | 'base64url' | 'latin1' | 'binary' | 'hex'
 
 Enumerates the supported encoding formats.
 
@@ -659,7 +659,7 @@ console.info(buf1.compare(buf2, 5, 6, 5).toString());
 
 copy(target: Buffer| Uint8Array, targetStart?: number, sourceStart?: number, sourceEnd?: number): number
 
-Copies data at the specified position in this **Buffer** object to the specified position in another **Buffer** object.
+Copies the data at a specified position in the `this` instance to a specified position of `target`, and returns the total number of bytes copied.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1052,13 +1052,16 @@ import { buffer } from '@kit.ArkTS';
 
 let buf = buffer.from([0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x70,
   0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78]);
-console.info(buf.readBigUInt64LE(0).toString());
+let buf0 = buf.readBigInt64LE(0);
+console.info(buf0.toString());
 // Output: 8100120198111388771
 
 let buf1 = buffer.allocUninitializedFromPool(8);
-let result = buf1.writeBigUInt64BE(BigInt(0xdecafafecacefade), 0);
+let result = buf1.writeBigInt64LE(BigInt(buf0), 0);
 console.info("result = " + result);
 // Output: result = 8
+console.info(buf1.readBigInt64LE(0).toString());
+// Output result: 8100120198111388771
 ```
 
 ### readBigUInt64BE
@@ -1143,13 +1146,16 @@ import { buffer } from '@kit.ArkTS';
 
 let buf = buffer.from([0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69, 0x70,
   0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78]);
-console.info(buf.readBigUInt64LE(0).toString());
+let buf0 = buf.readBigUInt64LE(0);
+console.info(buf0.toString());
 // Output: 8100120198111388771
 
 let buf1 = buffer.allocUninitializedFromPool(8);
-let result = buf1.writeBigUInt64BE(BigInt(0xdecafafecacefade), 0);
+let result = buf1.writeBigUInt64LE(BigInt(buf0), 0);
 console.info("result = " + result);
 // Output: result = 8
+console.info(buf1.readBigUInt64LE(0).toString());
+// Output result: 8100120198111388771
 ```
 
 ### readDoubleBE
@@ -2362,9 +2368,9 @@ console.info("result = " + result);
 
 writeBigUInt64BE(value: bigint, offset?: number): number
 
-**Atomic service API**: This API can be used in atomic services since API version 11.
-
 Writes a 64-bit, big-endian, unsigned big integer to this **Buffer** object at the specified offset.
+
+**Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.Utils.Lang
 
