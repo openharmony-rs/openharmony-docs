@@ -2637,7 +2637,7 @@ struct Index {
 
 sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 
-发送通用事件命令。
+发送通用事件命令。使用Promise异步回调。
 
 **需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
@@ -2662,7 +2662,7 @@ sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
@@ -2684,8 +2684,8 @@ avSession.sendSystemCommonCommand('BYPASS_COMMAND', {
     'EVENT_TYPE': 'GET_BAND_TYPE_REQUEST',
     'EVENT_BODY': ''
   }
-}).then(() => {
-  console.info('SendSystemCommonCommand successfully');
+}).then((info: string) => {
+  console.info(`SendSystemCommonCommand successfully, info: ${info}`);
 }).catch((err: BusinessError) => {
   console.error(`SendSystemCommonCommand BusinessError: code: ${err.code}, message: ${err.message}`);
 });
@@ -2711,7 +2711,7 @@ onSystemCommonEvent(callback: EventProcess): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
@@ -2748,7 +2748,7 @@ offSystemCommonEvent(callback?: EventProcess): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------------------- |
@@ -2761,6 +2761,7 @@ offSystemCommonEvent(callback?: EventProcess): void
 import { avSession } from '@kit.AVSessionKit';
 
 avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
+  console.info(`Received event: ${event}`);
 });
 avSession.offSystemCommonEvent();
 ```
@@ -2793,7 +2794,7 @@ avSession.offSystemCommonEvent();
 | networkId<sup>13+</sup> | string | 否  |是 | 播放设备的网络ID。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast|
 |isLegacy<sup>13+</sup> | boolean | 否 | 是 | 表示当前设备是否为旧版设备。 true表示是，false表示不是。 <br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast     |
 |mediumTypes<sup>13+</sup>| number | 否  | 是  |用于发现设备的介质类型。<br>1：蓝牙低功耗（BLE），用于蓝牙设备的发现和连接。 <br> 2：受限应用协议（COAP），用于局域网内的设备发现。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast        |
-| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本**： 24  |
+| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 | 是  | HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 24  |
 | brMacAddress | string | 否 | 是  | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本：** 26.1.0    |
 
 ## AVSessionDescriptor
@@ -2832,7 +2833,7 @@ avSession.offSystemCommonEvent();
 | CATEGORY_ACTIVE     |  1   | 允许在系统控制入口显示的会话类别。 |
 | CATEGORY_NOT_ACTIVE |  2   | 禁止在系统控制入口显示的会话类别。 |
 | CATEGORY_ALL        |  3   | 所有会话类别。 |
-| CATEGORY_HIPLAY<sup>24+</sup> |  4   | 会话类别是HiPlay。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager |
+| CATEGORY_HIPLAY<sup>24+</sup> |  4   | 表示HiPlay投播的会话类别。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager |
 
 ## HiPlayDeviceInfo<sup>24+</sup>
 
