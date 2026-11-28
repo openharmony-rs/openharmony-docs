@@ -1,4 +1,4 @@
-# 事件拦截开发指导（C/C++）
+# 事件拦截（C/C++）
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

@@ -1,4 +1,4 @@
-# 输入设备开发指导
+# 输入设备
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

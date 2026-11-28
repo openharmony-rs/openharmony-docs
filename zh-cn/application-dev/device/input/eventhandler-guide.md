@@ -1,4 +1,4 @@
-# 事件末端拦截再分发开发指导（C/C++）
+# 事件末端拦截再分发（C/C++）（PC/2in1）
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -7,7 +7,7 @@
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
 
-## 功能介绍
+## 简介
 
 从API版本26.1.0开始，多模为应用提供了事件末端拦截再分发能力。应用创建并启用输入事件handler后，系统会在输入事件到达目标应用前，同步回调应用注册的事件处理函数，应用可以在回调中读取事件内容，并对每条事件单独决定是拦截（事件不再分发给目标应用）还是再分发（事件继续分发给目标应用）。辅助用户操作，使用场景例如：
 
@@ -86,6 +86,9 @@ void OnDisabled(OH_Input_EventHandler* handler)
     // ...
 }
 
+// 保存已创建的handler，供"禁用并销毁输入事件handler"使用
+static OH_Input_EventHandler* g_handler = nullptr;
+
 static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
 {
     // 观测全部四类事件，可按需组合掩码
@@ -109,6 +112,7 @@ static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
     ret = OH_Input_EventHandler_GetMask(handler, &maskOfHandler);
     // ...
     // ...
+    g_handler = handler; // 保存handler，供"禁用并销毁输入事件handler"使用
 }
 ```
 
@@ -227,7 +231,7 @@ const OH_Input_Event* OnEvent(OH_Input_EventHandler* handler, const OH_Input_Eve
 ``` C++
 static napi_value DisableAndDestroyHandler(napi_env env, napi_callback_info info)
 {
-    // g_handler为“创建并启用输入事件handler”中创建的handler对象
+    // g_handler为“创建并启用输入事件handler”中创建并保存的handler对象
     Input_Result ret = OH_Input_EventHandler_Enable(g_handler, false); // 禁用handler，事件恢复默认分发
     // ...
     OH_Input_EventHandler_Destroy(g_handler); // 销毁handler并释放资源
