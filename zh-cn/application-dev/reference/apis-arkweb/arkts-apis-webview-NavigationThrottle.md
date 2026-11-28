@@ -21,6 +21,7 @@ hasUserGesture、pageTransition、requestMethod、isRendererInitiated在willStar
 
 每个回调返回一个[NavigationThrottleAction](./arkts-apis-webview-e.md#navigationthrottleaction)动作：
 
+- 返回PROCEED：允许导航继续，行为与未注册拦截器时一致。
 - 返回CANCEL：取消本次导航，页面保持当前文档。
 - 返回DEFER：挂起导航，应用稍后通过[DeferThrottleCallback](./arkts-apis-webview-DeferThrottleCallback.md)异步恢复或取消。
 
