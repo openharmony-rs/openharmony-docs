@@ -530,7 +530,7 @@ try {
 
 在启用前，建议先调用[isAcousticEchoCancelerSupported](../../reference/apis-audio-kit/arkts-apis-audio-AudioStreamManager.md#isacousticechocancelersupported20)接口（从API version 20开始支持）查询当前设备对音频输入源类型[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)是否支持回声消除功能，以确保功能的可用性。若支持，则可在创建音频录制构造器时设置相应的Mic音频源，从而激活回声消除处理流程。
 
-## 相关资源推荐
+## 相关资源
 
 - [选择合适的录制流类型](using-right-sourcetype-for-recording.md)
 - [判断麦克风是否被占用](audio-recording-stream-management.md#判断麦克风是否被占用)
