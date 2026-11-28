@@ -52,15 +52,17 @@ this.getUIContext().getPromptAction().openCustomDialog({
 
 ``` TypeScript
 Text(this.message).id('test_text')
+  .fontSize(50)
+  .fontWeight(FontWeight.Bold)
   .onClick(() => {
     const node: FrameNode | null = this.getUIContext().getFrameNodeById('test_text') || null;
     this.getUIContext().getPromptAction().openCustomDialog({
       builder: () => {
         this.customDialogComponent();
       },
-      // ···
       levelMode: LevelMode.EMBEDDED, // 启用页面级弹出框
       levelUniqueId: node?.getUniqueId(), // 设置页面级弹出框所在页面的任意节点ID
+      // ...
     })
       .then((dialogId: number) => {
         customDialogId = dialogId;
