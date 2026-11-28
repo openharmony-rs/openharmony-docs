@@ -91,8 +91,8 @@ getCharacterPositionAtCoordinate(
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| x | number | 是 | 相对于组件的横坐标。<br>单位为：[px]（../../../reference/apis-arkui/arkui-ts/arkui-ts/ts-pixel-units.md#基本像素单位）。<br>单位：px。 |
-| y | number | 是 | 相对于组件的纵坐标。<br>单位为：[px]（../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位）。<br>单位：px。 |
+| x | number | 是 | 相对于组件的横坐标。<br>单位为：px。<br>单位：px。 |
+| y | number | 是 | 相对于组件的纵坐标。<br>单位为：px。<br>单位：px。 |
 | encoding | [TextEncoding](arkts-arkui-textencoding-e.md) | 否 | 字符位置使用的编码类型。UTF-8编码时，字符位置以字节为单位；UTF-16编码时，字符位置以UTF-16码元为单位。<br>默认值：TextEncoding.TEXT_ENCODING_UTF8。 |
 
 **返回值：**
