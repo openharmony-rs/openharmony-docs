@@ -894,7 +894,7 @@ Allows an application to add, remove, or change all calendar events.
 
 Allows an application to subscribe to and obtain the status information of the steering wheel counterpart.
 
-<!--RP102--><!--RP102End-->
+<!--RP126--><!--RP126End-->
 
 **Permission level**: system_basic
 
@@ -908,7 +908,7 @@ Allows an application to subscribe to and obtain the status information of the s
 
 Allows an application to subscribe to and obtain the status information of the interior lighting counterpart component.
 
-<!--RP102--><!--RP102End-->
+<!--RP127--><!--RP127End-->
 
 **Permission level**: system_basic
 
@@ -922,7 +922,7 @@ Allows an application to subscribe to and obtain the status information of the i
 
 Allows an application to set the status of the interior light counterpart component.
 
-<!--RP102--><!--RP102End-->
+<!--RP128--><!--RP128End-->
 
 **Permission level**: system_basic
 
@@ -936,7 +936,7 @@ Allows an application to set the status of the interior light counterpart compon
 
 Allows an application to subscribe to and obtain the status information of the counterpart component of the driving information module.
 
-<!--RP102--><!--RP102End-->
+<!--RP129--><!--RP129End-->
 
 **Permission level**: system_basic
 
@@ -950,7 +950,7 @@ Allows an application to subscribe to and obtain the status information of the c
 
 Allows an application to subscribe to and obtain the status information of the accelerator pedal counterpart.
 
-<!--RP102--><!--RP102End-->
+<!--RP130--><!--RP130End-->
 
 **Permission level**: system_basic
 
@@ -964,7 +964,7 @@ Allows an application to subscribe to and obtain the status information of the a
 
 Allows an application to subscribe to and obtain the status information of the brake pedal counterpart.
 
-<!--RP102--><!--RP102End-->
+<!--RP131--><!--RP131End-->
 
 **Permission level**: system_basic
 

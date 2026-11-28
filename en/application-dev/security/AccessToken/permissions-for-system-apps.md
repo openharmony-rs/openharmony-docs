@@ -459,7 +459,7 @@ Allows a system application to forcibly restore a device to its factory settings
 
 ## ohos.permission.vehicle.CAR_CONTROL
 
-Allows applications to query, set, and subscribe to the status information of the counterpart device through the vehicle head unit.
+Allows an application to query, set, and subscribe to the mating part status information via the head unit.
 
 **Permission level**: system_basic
 
