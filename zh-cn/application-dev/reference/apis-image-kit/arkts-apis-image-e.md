@@ -773,3 +773,18 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | ALTERNATE_ARRAY | 4    | 备选数组类型。序列化时，此类型在XMP元数据中的格式为\<rdf:Alt>。          |
 | ALTERNATE_TEXT  | 5    | 多语言文本类型。序列化时，此类型为XMP格式的xml:lang限定符组成的备选数组。 |
 | STRUCTURE       | 6    | 结构体类型。不同于数组元素，结构体字段可以属于不同的命名空间。            |
+
+## PurgeableMode
+
+表示解码创建PixelMap时请求的可丢弃内存（purgeable memory）模式的枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.ImageSource
+
+| 名称    | 值   | 说明 |
+| ------- | ---- | ---- |
+| NONE    | 0    | 不请求关联purgeable内存。 |
+| REBUILD | 1    | 请求关联purgeable内存。像素数据被系统回收后，可通过重新解码恢复。<br>关联失败不影响解码成功，仍返回未关联purgeable内存的PixelMap。<br>关联成功后，Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory()](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。<br>关联条件和回退行为见[DecodingOptions.purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |

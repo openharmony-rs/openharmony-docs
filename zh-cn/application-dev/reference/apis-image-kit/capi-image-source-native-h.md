@@ -42,6 +42,7 @@
 | <!--DelRow--> [OH_ImageSource_SVGResourceLimitLevel](#oh_imagesource_svgresourcelimitlevel) | OH_ImageSource_SVGResourceLimitLevel | SVG资源限制级别的枚举。级别越高，解析和渲染SVG图片时允许使用的资源越少。无论指定哪个级别，系统资源限制都会生效。 |
 | [IMAGE_ALLOCATOR_TYPE](#image_allocator_type) | IMAGE_ALLOCATOR_TYPE | 用于分配PixelMap内存的分配器类型。 |
 | [Image_CropAndScaleStrategy](#image_cropandscalestrategy) | Image_CropAndScaleStrategy | 在同时指定desiredSize和desiredRegion时执行裁剪和缩放的策略。 |
+| [OH_ImageSource_PurgeableMode](#oh_imagesource_purgeablemode) | OH_ImageSource_PurgeableMode | 解码创建PixelMap对象时请求的可丢弃内存（purgeable memory）模式。 |
 
 ### 函数
 
@@ -68,6 +69,8 @@
 | [Image_ErrorCode OH_DecodingOptions_SetDesiredDynamicRange(OH_DecodingOptions *options, int32_t desiredDynamicRange)](#oh_decodingoptions_setdesireddynamicrange) | 设置解码时的期望动态范围。 |
 | [Image_ErrorCode OH_DecodingOptions_GetDesiredColorSpace(OH_DecodingOptions *options, int32_t *colorSpace)](#oh_decodingoptions_getdesiredcolorspace) | 获取解码参数中设置的色彩空间。 |
 | [Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *options, int32_t colorSpace)](#oh_decodingoptions_setdesiredcolorspace) | 设置解码期望得到的色彩空间。 |
+| [Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode)](#oh_decodingoptions_getpurgeablemode) | 获取解码创建PixelMap时请求的purgeable内存模式。 |
+| [Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode)](#oh_decodingoptions_setpurgeablemode) | 设置解码创建PixelMap时请求的purgeable内存模式。 |
 | [Image_ErrorCode OH_DecodingOptions_SetCropAndScaleStrategy(OH_DecodingOptions *options, int32_t cropAndScaleStrategy)](#oh_decodingoptions_setcropandscalestrategy) | 设置解码选项的裁剪和缩放策略。 |
 | [Image_ErrorCode OH_DecodingOptions_GetCropAndScaleStrategy(OH_DecodingOptions *options, int32_t *cropAndScaleStrategy)](#oh_decodingoptions_getcropandscalestrategy) | 获取解码选项的裁剪和缩放策略。 |
 | [Image_ErrorCode OH_DecodingOptions_GetCropRegion(OH_DecodingOptions *options, Image_Region *cropRegion)](#oh_decodingoptions_getcropregion) | 获取解码参数中的裁剪区域。 |
@@ -200,6 +203,23 @@ enum Image_CropAndScaleStrategy
 | -- | -- |
 | IMAGE_CROP_AND_SCALE_STRATEGY_SCALE_FIRST = 1 | 先缩放，后裁剪。 |
 | IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST = 2 | 先裁剪，后缩放。 |
+
+### OH_ImageSource_PurgeableMode
+
+```c
+enum OH_ImageSource_PurgeableMode
+```
+
+**描述**
+
+解码创建PixelMap对象时请求的purgeable内存模式。
+
+**起始版本：** 26.1.0
+
+| 枚举项 | 描述 |
+| -- | -- |
+| OH_IMAGESOURCE_PURGEABLE_MODE_NONE = 0 | 不请求关联purgeable内存。 |
+| OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD = 1 | 请求关联purgeable内存，内存回收后可通过重新解码重建。<br>关联失败不影响解码成功，仍返回普通PixelMap对象。<br>关联成功后，Pin计数初始值为1，首次使用结束后应调用一次[OH_PixelmapNative_UnpinPurgeableMemory](capi-pixelmap-native-h.md#oh_pixelmapnative_unpinpurgeablememory)释放该计数。 |
 
 
 ## 函数说明
@@ -752,6 +772,63 @@ Image_ErrorCode OH_DecodingOptions_SetDesiredColorSpace(OH_DecodingOptions *opti
 | 类型 | 说明 |
 | -- | -- |
 | [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>         IMAGE_SOURCE_INVALID_PARAMETER：参数错误。options为空，或者传入了不支持的colorSpace。 |
+
+### OH_DecodingOptions_GetPurgeableMode()
+
+```c
+Image_ErrorCode OH_DecodingOptions_GetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode *mode)
+```
+
+**描述**
+
+获取解码创建PixelMap时请求的purgeable内存模式。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | [入参] 解码参数。 |
+| [OH_ImageSource_PurgeableMode](#oh_imagesource_purgeablemode) *mode | [出参] 解码参数中设置的purgeable内存模式。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_SOURCE_INVALID_PARAMETER：参数错误，options或mode为空。 |
+
+### OH_DecodingOptions_SetPurgeableMode()
+
+```c
+Image_ErrorCode OH_DecodingOptions_SetPurgeableMode(OH_DecodingOptions *options, OH_ImageSource_PurgeableMode mode)
+```
+
+**描述**
+
+设置解码创建PixelMap时请求的purgeable内存模式，默认值为OH_IMAGESOURCE_PURGEABLE_MODE_NONE。
+
+> **说明：**
+>
+> - 只有解码创建的新PixelMap才会关联purgeable内存，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联。解码后的像素必须使用共享内存或DMA内存，本选项不会改变解码流程选择的内存类型。
+> - 系统必须能够复制并在内存中保留完整的原始图片数据用于重建。原始图片数据的大小超过像素缓冲区实际分配大小的50%时，拒绝关联。
+> - 设置OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD不保证关联成功。条件不满足、系统未启用purgeable功能、备份创建失败或内存关联失败时不建立关联，但不影响正常解码，实际状态可通过[OH_PixelmapNative_IsPurgeable](capi-pixelmap-native-h.md#oh_pixelmapnative_ispurgeable)确认。
+> - 仅接受OH_IMAGESOURCE_PURGEABLE_MODE_NONE和OH_IMAGESOURCE_PURGEABLE_MODE_REBUILD，传入其他值时不改变已设置的模式。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [OH_DecodingOptions](capi-image-nativemodule-oh-decodingoptions.md) *options | [入参] 解码参数。 |
+| [OH_ImageSource_PurgeableMode](#oh_imagesource_purgeablemode) mode | [入参] 期望的purgeable内存模式。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：操作成功。<br>         IMAGE_SOURCE_INVALID_PARAMETER：参数错误。options为空，或者传入了不支持的mode。 |
 
 ### OH_DecodingOptions_SetCropAndScaleStrategy()
 

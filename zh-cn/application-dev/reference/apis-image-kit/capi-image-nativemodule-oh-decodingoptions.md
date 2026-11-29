@@ -37,6 +37,7 @@ OH_DecodingOptions结构体内容和操作方式如下：
 | int32_t | desiredColorSpace | 期望色彩空间。 | 默认色彩空间。 | [OH_DecodingOptions_GetDesiredColorSpace](capi-image-source-native-h.md#oh_decodingoptions_getdesiredcolorspace) | [OH_DecodingOptions_SetDesiredColorSpace](capi-image-source-native-h.md#oh_decodingoptions_setdesiredcolorspace) |
 | Image_Region | cropRegion | 裁剪区域。 | 默认为完整图片大小的区域。 | [OH_DecodingOptions_GetCropRegion](capi-image-source-native-h.md#oh_decodingoptions_getcropregion) | [OH_DecodingOptions_SetCropRegion](capi-image-source-native-h.md#oh_decodingoptions_setcropregion) |
 | int32_t | cropAndScaleStrategy | 裁剪和缩放策略。 | 0 | [OH_DecodingOptions_GetCropAndScaleStrategy](capi-image-source-native-h.md#oh_decodingoptions_getcropandscalestrategy) | [OH_DecodingOptions_SetCropAndScaleStrategy](capi-image-source-native-h.md#oh_decodingoptions_setcropandscalestrategy) |
+| [OH_ImageSource_PurgeableMode](capi-image-source-native-h.md#oh_imagesource_purgeablemode) | purgeableMode | 解码创建PixelMap时请求的可丢弃内存（purgeable memory）模式。 | OH_IMAGESOURCE_PURGEABLE_MODE_NONE | [OH_DecodingOptions_GetPurgeableMode](capi-image-source-native-h.md#oh_decodingoptions_getpurgeablemode) | [OH_DecodingOptions_SetPurgeableMode](capi-image-source-native-h.md#oh_decodingoptions_setpurgeablemode) |
 
 **起始版本：** 12
 

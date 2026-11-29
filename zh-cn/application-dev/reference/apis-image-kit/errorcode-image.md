@@ -1080,6 +1080,24 @@ PixelMap对象被传递至另一个线程后，其使用权转移至该线程，
 
 不要在PixelMap对象被传递到另一个线程后仍在原线程调用该对象的接口。
 
+## 7600107 PixelMap NAPI操作失败
+
+**错误信息**
+
+PixelMap NAPI operation failed.
+
+**错误描述**
+
+PixelMap NAPI操作失败。
+
+**可能原因**
+
+PixelMap的NAPI层操作失败，例如获取调用信息、解包PixelMap对象或创建返回值失败。
+
+**处理步骤**
+
+确认传入的对象是有效的image.PixelMap实例，且未在其他线程中被释放。若持续失败，请结合hilog日志定位具体原因。
+
 ## 7600173 DMA内存不存在
 
 **错误信息**
@@ -1129,15 +1147,19 @@ Unsupported operation, e.g. on cross-platform.
 
 **错误描述**
 
-不支持的操作。如：修改一个Editable属性为false的PixelMap等。
+不支持的操作。如：修改一个Editable属性为false的PixelMap，对未关联可丢弃内存（purgeable memory）的PixelMap执行Pin或Unpin操作等。
 
 **可能原因**
 
-不支持的操作。如：修改一个Editable属性为false的PixelMap等。
+1. 修改一个Editable属性为false的PixelMap。
+2. PixelMap未关联purgeable内存，或系统未启用purgeable功能，却调用了pinPurgeableMemory()或unpinPurgeableMemory()。
+3. 在重建回调中，同一线程对正在重建的PixelMap调用了pinPurgeableMemory()、unpinPurgeableMemory()或disablePurgeable()。
 
 **处理步骤**
 
-使用支持的操作。
+1. 使用支持的操作。
+2. 先通过isPurgeable()确认PixelMap已关联purgeable内存，再调用Pin或Unpin；未关联时按普通PixelMap使用。
+3. 不要在重建回调中操作正在重建的PixelMap。
 
 ## 7600202 不支持的元数据读写
 
@@ -1359,6 +1381,62 @@ Data conversion failed.
 
 1. 如果传入了一个缓冲区，检查缓冲区的大小是否符合预期。
 2. 检查PixelMap的像素数据和元数据是否正常。
+
+## 7600307 对purgeable内存执行Pin操作失败
+
+**错误信息**
+
+Failed to pin purgeable PixelMap memory.
+
+**错误描述**
+
+对PixelMap关联的purgeable内存执行Pin操作失败，或取消关联（disablePurgeable）过程中系统Pin操作或像素内容恢复失败。
+
+**可能原因**
+
+1. 像素内容已被系统回收，重建时重新解码或申请内存失败。
+2. 调用disablePurgeable()时，系统Pin操作或像素内容恢复失败。
+
+**处理步骤**
+
+1. 调用失败后不要访问未受保护的像素内容，释放部分内存后重试。
+2. 调用disablePurgeable()失败后，purgeable关联及重建资源仍保留，可以直接重试。
+
+## 7600308 对purgeable内存执行Unpin操作失败
+
+**错误信息**
+
+Failed to unpin purgeable PixelMap memory.
+
+**错误描述**
+
+对PixelMap的purgeable内存执行Unpin操作失败，Pin计数未减少。
+
+**可能原因**
+
+Pin计数已经为0，没有可释放的Pin引用。
+
+**处理步骤**
+
+检查代码中Pin与Unpin是否配对：每次成功Pin增加一次引用，每次Unpin减少一次引用。解码关联成功后自带一次初始引用，首次Unpin可直接释放该引用，无需先调用Pin。
+
+## 7600309 查询purgeable内存关联状态失败
+
+**错误信息**
+
+Failed to query the purgeable association status of the PixelMap.
+
+**错误描述**
+
+查询PixelMap是否关联purgeable内存失败。
+
+**可能原因**
+
+PixelMap内部的purgeable关联状态异常。
+
+**处理步骤**
+
+稍后重试isPurgeable()。若持续失败，请结合hilog日志定位具体原因。
 
 ## 7600501 不支持的分配器模式
 
