@@ -771,7 +771,7 @@ status: active
 | company | string |否  | 缴费服务提供方。                                                                             | "国家电网" |
 | city | string |否  | 缴费所在城市。                                                                              | "南京市" |
 | address | string |否  | 详细居住地址。                                                                              | "深圳龙岗区****栋501室" |
-| belongingAccount | string |是  | 用户华为账号唯一标识。                                                                          | - |
+| belongingAccount | string |是  | 用户账号唯一标识。                                                                          | - |
 
 **返回值**：
 
