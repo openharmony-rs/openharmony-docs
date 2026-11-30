@@ -127,7 +127,6 @@ mem-analyzer trace -S ./so_symbols -c nativeheap profile.htrace
 > 符号化要求`.so`与设备上实际运行的版本一致，且必须是**unstripped**（保留符号表）的版本，否则无法解析出函数名。可通过以下途径获取：
 >
 > - 应用自带的`.so`：从应用构建产物（如DevEco Studio构建输出）中获取unstripped的`.so`。
-> - 系统库`.so`：从与设备系统版本一致的OpenHarmony源码构建产物（`out/<产品名>/lib.unstripped/`目录）、SDK或系统镜像中获取unstripped的版本。
 
 ### 自动打开报告
 
