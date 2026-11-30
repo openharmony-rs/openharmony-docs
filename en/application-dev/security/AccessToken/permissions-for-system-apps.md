@@ -6696,7 +6696,7 @@ With this permission, the application can turn the HUD on/off, adjust its height
 
 ## ohos.permission.vehicle.DISTRACTION_STRATEGY
 
-Allows a system application to integrate with the driver safety and vehicle control safety capabilities.
+Allows a system application to integrate with driver safety distraction mitigation capabilities.
 
 **Permission level**: system_basic
 
