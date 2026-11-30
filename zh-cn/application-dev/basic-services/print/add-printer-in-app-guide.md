@@ -104,6 +104,8 @@ import { print, BusinessError } from '@kit.BasicServicesKit';
 }
 ```
 
+该权限为受限开放权限，普通应用需通过ACL跨级别申请，申请方法参见[申请受限权限](../../security/AccessToken/declare-permissions-in-acl.md)。
+
 ### 步骤3：选择驱动模式
 
 创建自定义队列时支持两种驱动模式，建议按以下方式选型：
@@ -111,7 +113,7 @@ import { print, BusinessError } from '@kit.BasicServicesKit';
 | 驱动模式 | 传参方式 | 适用场景 |
 | -------- | -------- | -------- |
 | 自动驱动（IPP Everywhere） | 不传入ppdName | 打印机支持IPP Everywhere（典型为ipp://、ipps://连接地址），且无需特定能力配置 |
-| 指定PPD驱动 | 传入厂商PPD驱动名称 | 打印机不支持IPP Everywhere（如连接地址为socket://、lpd://、usb://等格式），或需要特定纸张尺寸、色彩模式等能力配置；前提是PPD驱动已安装到设备 |
+| 指定PPD驱动 | 传入厂商PPD驱动名称 | 打印机不支持IPP Everywhere（如连接地址为socket://、lpd://、usb://等格式），或需要特定纸张尺寸、色彩模式等能力配置。前提是PPD驱动已安装到设备 |
 
 > **说明：**
 > 自动驱动依赖打印机支持IPP能力查询，普通USB打印机（usb://连接地址）通常不支持自动驱动，需指定PPD驱动名称；打印机是否支持IPP Everywhere以其自身能力为准。
@@ -159,7 +161,7 @@ print.addPrinter(printerName, uri, ppdName).then((result: boolean) => {
 
 **方式三：传入全部参数**
 
-传入ppdName和options，其中options当前为预留扩展字段，传入空字符串即可：
+传入ppdName和options，其中options当前为预留扩展字段，传入空字符串即可。示例中ppdName传入“everywhere”，表示使用IPP Everywhere自动驱动模式（与不传入ppdName的效果相同）：
 
 ``` TypeScript
 let printerName: string = 'MyPrinter';
