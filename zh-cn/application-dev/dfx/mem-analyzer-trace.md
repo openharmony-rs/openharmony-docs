@@ -28,14 +28,14 @@
 mem-analyzer trace [参数] <文件路径>
 ```
 
-`<文件路径>`为待分析的htrace日志文件，来自[hiprofiler](hiprofiler.md)采集的原生内存日志文件，包含调用栈数据。trace子命令忽略文件扩展名，默认视为htrace格式处理；一次仅分析一个文件。若文件内容不是有效的htrace格式，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
+`<文件路径>`为待分析的htrace日志文件，来自[hiprofiler](hiprofiler.md)采集的原生内存日志文件，包含调用栈数据。trace子命令忽略文件扩展名，默认视为htrace格式处理，一次仅分析一个文件。若文件内容不是有效的htrace格式，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
 
 trace子命令支持的参数及其功能如下：
 
 | 参数名 | 功能描述 |
 |---|---|
 | `-c, --category <CATEGORY>` | 资源类别：<br>nativeheap（默认）：nativeheap堆内存分配（malloc/free）。<br>mmap：mmap内存映射（匿名映射 + 文件映射）。<br>dma：DMA/ION内存分配。<br>ashmem：匿名共享内存。<br>fd：文件描述符分配。<br>thread：线程创建/销毁。<br>**说明：**<br>`-c`参数仅在分析模式下生效，解析模式下被忽略，此时输出全部资源类型的调用栈。<br>`mmap`类别会把结果拆成两个子维度——`mmap-anon（匿名映射）`按符号分析（与`nativeheap`类似），`mmap-filepage（文件映射）`按文件聚合分析（输出Top文件）。 |
-| `-s, --scope <SCOPE>` | 分析范围：app-only、system-only、app-and-system（默认）、mixed。<br>**说明：**<br>`-s`参数仅在分析模式下生效，解析模式下被忽略，此时输出全部资源类型的调用栈。<br>详细说明见下方**scope参数详细说明**。 |
+| `-s, --scope <SCOPE>` | 分析范围：app-only、system-only、app-and-system（默认）、mixed。详情见下方**scope参数详细说明**。<br>**说明：**<br>`-s`参数仅在分析模式下生效，解析模式下被忽略，此时输出全部资源类型的调用栈。 |
 | `-n, --top-n <N>` | 分析报告中显示Top N符号，默认**10**。<br>**说明：**<br>`-n`参数仅在分析模式下生效，解析模式下被忽略，此时输出全部资源类型的调用栈。 |
 | `-S, --so-dir <DIR>` | native `.so` 符号表目录，离线符号化，缺省不做符号化解析。`.so`文件需与设备侧实际运行版本一致，否则符号化结果可能不正确。 |
 | `-l, --leaklist <FILE>` | NativeLeaks不可达内存快照文件，包含可疑泄漏地址，通过hiprofiler[开启NativeLeaks特性](hiprofiler.md#开启nativeleaks特性)后抓取。指定后仅统计与可疑泄漏地址关联的调用链。 |
