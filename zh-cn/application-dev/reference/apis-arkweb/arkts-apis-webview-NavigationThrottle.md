@@ -51,7 +51,7 @@ import { webview } from '@kit.ArkWeb';
 
 willStartRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航请求即将开始时触发callback异步回调。
+导航请求即将开始时回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -76,7 +76,7 @@ willStartRequest(info: NavigationInfo, callback: DeferThrottleCallback): Navigat
 
 willRedirectRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航被服务端重定向时触发callback异步回调。
+导航被服务端重定向时回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -101,7 +101,7 @@ willRedirectRequest(info: NavigationInfo, callback: DeferThrottleCallback): Navi
 
 willProcessResponse(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航收到服务端响应头时触发callback异步回调。
+导航收到服务端响应头时回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -126,7 +126,7 @@ willProcessResponse(info: NavigationInfo, callback: DeferThrottleCallback): Navi
 
 willFailRequest(info: NavigationInfo, callback: DeferThrottleCallback): NavigationThrottleAction
 
-导航失败时触发callback异步回调。
+导航失败时回调。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
