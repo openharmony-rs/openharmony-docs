@@ -8,12 +8,12 @@
 
 为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、状态信息查询、下载授权结果通知与模型状态订阅。
 
-**起始版本：** 26.1.0
-
 > **说明：**
 >
 > - 本模块接口为系统接口。
 > - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager时，本模块接口不可用，建议使用canIUse预判设备是否支持。
+
+**起始版本：** 26.1.0
 
 ## 导入模块
 
@@ -33,13 +33,13 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
-| 名称         | 类型   | 可选 | 说明 |
-| ------------ | ------ | ---- | ---- |
-| modelName    | string | 否   | 模型名称，是模型的唯一标识。<br>最大长度为256字节且不能为空。 |
-| modelVersion | string | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
-| modelPath    | string | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
-| modelSize    | number | 是   | 模型大小。<br>取值范围为[0,2^53-1]。单位为字节。取值限定为整数。默认值：0。 |
-| extParam     | string | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
+| 名称         | 类型   | 只读 | 可选 | 说明 |
+| ------------ | ------ | ---- | ---- | ---- |
+| modelName    | string | 否   | 否   | 模型名称，是模型的唯一标识。<br>最大长度为256字节且不能为空。 |
+| modelVersion | string | 否   | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
+| modelPath    | string | 否   | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
+| modelSize    | number | 否   | 是   | 模型大小。<br>取值范围为[0,2^53-1]。单位为字节。取值限定为整数。默认值：0。 |
+| extParam     | string | 否   | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
 
 ## ModelStatusInfo
 
@@ -53,12 +53,12 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
-| 名称      | 类型                        | 可选 | 说明 |
-| --------- | --------------------------- | ---- | ---- |
-| status    | [ModelStatus](#modelstatus) | 否   | 模型当前状态。 |
-| progress  | number                      | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
-| isEnabled | boolean                     | 否   | 模型是否启用。**true**表示模型已启用；**false**表示模型未启用。 |
-| errorCode | number                      | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为**37004001**，用户拒绝下载授权时为**37004002**，用户同意下载授权时为**37004003**；模型文件解压过程中设备磁盘空间不足时为**37003005**；模型下载、拷贝或安装因其他原因失败时为**37001002**。<br>取值限定为整数。默认值：undefined。 |
+| 名称      | 类型                        | 只读 | 可选 | 说明 |
+| --------- | --------------------------- | ---- | ---- | ---- |
+| status    | [ModelStatus](#modelstatus) | 否   | 否   | 模型当前状态。 |
+| progress  | number                      | 否   | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
+| isEnabled | boolean                     | 否   | 否   | 模型是否启用。true表示模型已启用；false表示模型未启用。 |
+| errorCode | number                      | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为[37004001](errorcode-modelManager.md#37004001-等待下载授权)，用户拒绝下载授权时为[37004002](errorcode-modelManager.md#37004002-用户拒绝下载授权)，用户同意下载授权时为[37004003](errorcode-modelManager.md#37004003-用户同意下载授权)；模型文件解压过程中设备磁盘空间不足时为[37003005](errorcode-modelManager.md#37003005-磁盘空间不足)；模型下载、拷贝或安装因其他原因失败时为[37001002](errorcode-modelManager.md#37001002-模型处理失败)。<br>取值限定为整数。默认值：undefined。 |
 
 ## ModelStatus
 
@@ -130,7 +130,7 @@ checkModelUpdate(modelInfo: ModelInfo): Promise&lt;boolean&gt;
 
 | 类型                   | 说明 |
 | ---------------------- | ---- |
-| Promise&lt;boolean&gt; | Promise对象。返回**true**表示存在可用更新的版本；返回**false**表示无可用更新的版本。 |
+| Promise&lt;boolean&gt; | Promise对象。返回true表示存在可用更新的版本；返回false表示无可用更新的版本。 |
 
 **错误码：**
 
@@ -242,7 +242,7 @@ downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 > **说明：**
 >
-> - 必须存在可下载的版本；若模型已是最新版本，将返回错误码**37002004**。
+> - 必须存在可下载的版本；若模型已是最新版本，将返回错误码[37002004](errorcode-modelManager.md#37002004-无可用新版本)。
 > - 对于允许蜂窝网络下载的模型，该接口可能在未获得用户授权时触发系统授权弹窗。服务端在授权通过时自行启动下载任务。
 > - 若该模型已有下载任务，本接口仅入队请求，Promise立即解析。
 > - 若未通过[onModelStatusChange](#modelmanageronmodelstatuschange)注册回调，状态变化及下载进度不会送达。
