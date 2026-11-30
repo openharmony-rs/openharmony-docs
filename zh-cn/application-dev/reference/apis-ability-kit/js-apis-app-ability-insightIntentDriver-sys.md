@@ -49,6 +49,91 @@ import { insightIntentDriver } from '@kit.AbilityKit';
 | userId<sup>23+</sup> | number | 否 | 是 | 目标意图所属的用户ID。<br>**说明：**<br>如果调用方应用的用户ID与目标意图所属的用户ID不同，则需要申请权限`ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS`。    |
 | deviceId | string | 否 | 是 | 连接的目标设备ID。<br>**说明：**<br>如果调用方应用的设备ID与目标意图所属的设备ID不同，则需要申请权限`ohos.permission.EXECUTE_DISTRIBUTED_INTENT`。<br>**起始版本：** 26.0.0    |
 | toolCallId | string | 否 | 是 | 工具调用ID，用于将本次意图执行与调用方的维测步骤进行关联。<br>**说明：**<br>调用方未传入该字段或传入空字符串时，意图执行方通过[InsightIntentContext.toolCallId](js-apis-app-ability-insightIntentContext-sys.md#属性)获取到的值为undefined。<br>**起始版本：** 26.1.0 |
+| cancellationSignal | [CancellationSignal](#cancellationsignal) | 否 | 是 | 与当前执行绑定的取消信号。设置该字段后，系统会将其与执行实例绑定，调用方随后可通过CancellationSignal.cancel终止在途任务。该信号仅对声明了可取消能力（即意图定义中的cancellable字段）的意图生效；若对未声明该能力的意图传入此信号，系统将在提交阶段直接拒绝。若未设置该字段，则不绑定取消信号并保持默认行为：调用方无法主动取消，但任务仍可能因超时或资源受限等原因被系统侧终止。<br>**起始版本：** 26.1.0 |
+
+## CancellationSignal
+
+用于主动终止在途意图的取消信号。创建实例后，通过[ExecuteParam.cancellationSignal](#executeparam)传入[insightIntentDriver.execute](#insightintentdriverexecute)，即可调用cancel()取消对应执行。仅当意图定义中的cancellable为true时该信号才生效；若对未声明可取消能力的意图传入信号，框架将在提交时直接拦截并抛出401错误。cancel()具备幂等性（仅首次生效），返回void且不抛异常；若绑定任务不存在或已结束，则静默忽略（no-op）。所有执行结果均通过execute()返回的Promise收敛（取消成功后Promise将以错误码16000139拒绝）。单个CancellationSignal实例仅限绑定一次任务，不可重复用于后续的execute()调用。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+### constructor
+
+constructor()
+
+创建一个CancellationSignal实例。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+
+### cancel
+
+cancel(): void
+
+取消与当前信号绑定的在途意图执行（若存在）。调用本方法会立即置位本地取消状态（无需等待IPC往返，调用后isCancelled()将立刻返回true），随后向系统提交取消请求，系统将沿用与超时相同的取消链路进行处理。本方法在请求提交后即刻返回，不会阻塞等待实现方完成资源清理。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+
+### isCancelled
+
+isCancelled(): boolean
+
+检查本信号是否已被取消。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| boolean | 若cancel()已被调用则为true。 |
+
+**错误码：**
+
+以下错误码详细介绍请参考[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 202      | Permission verification failed. A non-system application calls a system API. |
 
 ## InsightIntentInfoFilter<sup>23+</sup>
 
@@ -287,12 +372,13 @@ EntityInfo继承自[IntentEntityDecoratorInfo](./js-apis-app-ability-InsightInte
 | keywords | string[] | 是 | 否 | 表示意图的搜索关键字。 |
 | intentType | [InsightIntentType](#insightintenttype20) | 是 | 否 | 表示通过意图装饰器定义的意图类型。<br/>**说明：**<br/>对于使用配置文件开发的意图，该字段返回值默认为[@InsightIntentEntry](./js-apis-app-ability-InsightIntentDecorator.md#insightintententry)类型装饰器。 |
 | subIntentInfo | [LinkIntentInfo](#linkintentinfo20) \| [PageIntentInfo](#pageintentinfo20) \| [FunctionIntentInfo](#functionintentinfo20) \| [FormIntentInfo](#formintentinfo20) \| [EntryIntentInfo](#entryintentinfo20) | 是 | 否 | 表示特定意图装饰器的意图信息。 <br/>**说明：**<br/>对于使用配置文件开发的意图，该字段返回值默认为[EntryIntentInfo](#entryintentinfo20)。 |
-| parameters | Record<string, Object> | 是 | 否 | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。 |
-| result | Record<string, Object> | 是 | 否 | 表示意图调用返回的结果。 |
+| parameters | Record\<string, Object> | 是 | 否 | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。 |
+| result | Record\<string, Object> | 是 | 否 | 表示意图调用返回的结果。 |
 | entities | Array&lt;[EntityInfo](#entityinfo20)&gt; | 是 | 否 | 表示意图包含的实体信息。 |
 | subIntentInfoForConfiguration<sup>23+</sup> | [SubIntentInfoForConfiguration](#subintentinfoforconfiguration23) | 是 | 是 | 表示使用配置文件开发的意图的特有信息。 |
 | developType<sup>23+</sup> | [DevelopType](#developtype23) | 是 | 是 | 表示意图的开发方式。 |
 | permissions | string[] | 是 | 是 | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**起始版本：** 26.1.0 |
+| cancellable | boolean | 是 | 是 | 标识当前意图是否声明了可取消能力，默认值为false。该能力由意图定义中的cancellable字段配置（对应配置文件意图的[insight_intent.json配置文件](../../application-models/insight-intent-config-development.md#insight_intentjson配置文件说明)或装饰器意图的装饰器配置信息）。仅当该字段设为true时，意图才会接入系统取消链路，其执行过程支持由调用方（通过[ExecuteParam.cancellationSignal](#executeparam)）或系统侧（如超时、资源约束）发起取消。存量意图配置无需改动，未显式声明该字段（或显式设为false）的意图将继续保持不可取消的默认行为。<br>**起始版本：** 26.1.0 |
 
 ## GetInsightIntentFlag<sup>20+</sup>
 
@@ -332,6 +418,7 @@ EntityInfo继承自[IntentEntityDecoratorInfo](./js-apis-app-ability-InsightInte
 | entities | 否 | 否 |
 | developType<sup>23+</sup> | 是 | 是 |
 | subIntentInfoForConfiguration<sup>23+</sup> | 否 | 否 |
+| cancellable<sup>26.1.0+</sup> | 是 | 是 |
 
 ## QueryParam
 
@@ -356,7 +443,7 @@ EntityInfo继承自[IntentEntityDecoratorInfo](./js-apis-app-ability-InsightInte
 
 ## insightIntentDriver.execute
 
-execute(param: ExecuteParam, callback: AsyncCallback<insightIntent.ExecuteResult>): void
+execute(param: ExecuteParam, callback: AsyncCallback\<insightIntent.ExecuteResult>): void
 
 执行意图调用的接口。使用callback异步回调。
 
@@ -377,7 +464,7 @@ execute(param: ExecuteParam, callback: AsyncCallback<insightIntent.ExecuteResult
   | 参数名 | 类型 | 必填 | 说明 |
   | -------- | -------- | -------- | -------- |
   | param | [ExecuteParam](#executeparam) | 是 | 执行意图调用的参数。 |
-  | callback | AsyncCallback<[insightIntent.ExecuteResult](js-apis-app-ability-insightIntent.md#executeresult)> | 是 | 回调函数，返回意图调用执行结果。 |
+  | callback | AsyncCallback\<[insightIntent.ExecuteResult](js-apis-app-ability-insightIntent.md#executeresult)> | 是 | 回调函数，返回意图调用执行结果。 |
 
 **错误码**：
 
@@ -404,6 +491,7 @@ execute(param: ExecuteParam, callback: AsyncCallback<insightIntent.ExecuteResult
 | 16000055 | Installation-free timed out. |
 | 16000137 | Cross-device execution failed due to a connection error. <br>适用版本：26.0.0+ |
 | 16000138 | Device disconnected during cross-device intent execution. <br>适用版本：26.0.0+ |
+| 16000139 | The intent execution was cancelled. <br>适用版本：26.1.0+ |
 
 **示例：**
 
@@ -441,7 +529,7 @@ execute(param: ExecuteParam, callback: AsyncCallback<insightIntent.ExecuteResult
 
 ## insightIntentDriver.execute
 
-execute(param: ExecuteParam): Promise<insightIntent.ExecuteResult>
+execute(param: ExecuteParam): Promise\<insightIntent.ExecuteResult>
 
 执行意图调用的接口。使用Promise异步回调。
 
@@ -467,7 +555,7 @@ execute(param: ExecuteParam): Promise<insightIntent.ExecuteResult>
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise<[insightIntent.ExecuteResult](js-apis-app-ability-insightIntent.md#executeresult)> | Promise对象，返回意图调用执行结果。 |
+| Promise\<[insightIntent.ExecuteResult](js-apis-app-ability-insightIntent.md#executeresult)> | Promise对象，返回意图调用执行结果。 |
 
 **错误码**：
 
@@ -494,6 +582,7 @@ execute(param: ExecuteParam): Promise<insightIntent.ExecuteResult>
 | 16000055 | Installation-free timed out. |
 | 16000137 | Cross-device execution failed due to a connection error. <br>适用版本：26.0.0+ |
 | 16000138 | Device disconnected during cross-device intent execution. <br>适用版本：26.0.0+ |
+| 16000139 | The intent execution was cancelled. <br>适用版本：26.1.0+ |
 
 **示例：**
 
@@ -525,7 +614,7 @@ execute(param: ExecuteParam): Promise<insightIntent.ExecuteResult>
 
 ## insightIntentDriver.getAllInsightIntentInfo<sup>20+</sup>
 
-getAllInsightIntentInfo(intentFlags: number): Promise<Array\<[InsightIntentInfo](#insightintentinfo20)>>
+getAllInsightIntentInfo(intentFlags: number): Promise\<Array\<[InsightIntentInfo](#insightintentinfo20)>>
 
 查询当前设备上的所有意图信息。使用Promise异步回调。
 
@@ -547,7 +636,7 @@ getAllInsightIntentInfo(intentFlags: number): Promise<Array\<[InsightIntentInfo]
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise<Array\<[InsightIntentInfo](#insightintentinfo20)>> | Promise对象，返回意图信息对象数组。 |
+| Promise\<Array\<[InsightIntentInfo](#insightintentinfo20)>> | Promise对象，返回意图信息对象数组。 |
 
 **错误码**：
 
@@ -582,7 +671,7 @@ getAllInsightIntentInfo(intentFlags: number): Promise<Array\<[InsightIntentInfo]
 
 ## insightIntentDriver.getInsightIntentInfoByBundleName<sup>20+</sup>
 
-getInsightIntentInfoByBundleName(bundleName: string, intentFlags: number): Promise<Array\<[InsightIntentInfo](#insightintentinfo20)>>
+getInsightIntentInfoByBundleName(bundleName: string, intentFlags: number): Promise\<Array\<[InsightIntentInfo](#insightintentinfo20)>>
 
 根据包名查询当前设备上的意图信息。使用Promise异步回调。
 
@@ -605,7 +694,7 @@ getInsightIntentInfoByBundleName(bundleName: string, intentFlags: number): Promi
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise<Array\<[InsightIntentInfo](#insightintentinfo20)>> | Promise对象，返回意图信息对象数组。 |
+| Promise\<Array\<[InsightIntentInfo](#insightintentinfo20)>> | Promise对象，返回意图信息对象数组。 |
 
 **错误码**：
 
@@ -641,7 +730,7 @@ getInsightIntentInfoByBundleName(bundleName: string, intentFlags: number): Promi
 
 ## insightIntentDriver.getInsightIntentInfoByIntentName<sup>20+</sup>
 
-getInsightIntentInfoByIntentName(bundleName: string, moduleName: string, intentName: string, intentFlags: number): Promise<[InsightIntentInfo](#insightintentinfo20)>
+getInsightIntentInfoByIntentName(bundleName: string, moduleName: string, intentName: string, intentFlags: number): Promise\<[InsightIntentInfo](#insightintentinfo20)>
 
 根据包名、模块名和意图名查询当前设备上的意图信息。使用Promise异步回调。
 
@@ -666,7 +755,7 @@ getInsightIntentInfoByIntentName(bundleName: string, moduleName: string, intentN
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise<[InsightIntentInfo](#insightintentinfo20)> | Promise对象，返回意图信息对象。 |
+| Promise\<[InsightIntentInfo](#insightintentinfo20)> | Promise对象，返回意图信息对象。 |
 
 **错误码**：
 
@@ -706,7 +795,7 @@ getInsightIntentInfoByIntentName(bundleName: string, moduleName: string, intentN
 
 ## insightIntentDriver.getInsightIntentInfoByFilter<sup>23+</sup>
 
-getInsightIntentInfoByFilter(filter: InsightIntentInfoFilter): Promise<Array\<InsightIntentInfo>>
+getInsightIntentInfoByFilter(filter: InsightIntentInfoFilter): Promise\<Array\<InsightIntentInfo>>
 
 根据[InsightIntentInfoFilter](#insightintentinfofilter23)查询当前设备上的意图信息。使用Promise异步回调。<br/>如果调用方应用的用户ID与目标用户ID不同，则需要申请权限`ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS`。
 
@@ -728,7 +817,7 @@ getInsightIntentInfoByFilter(filter: InsightIntentInfoFilter): Promise<Array\<In
 
 | 类型                                                       | 说明                                |
 | ---------------------------------------------------------- | ----------------------------------- |
-| Promise<Array\<[InsightIntentInfo](#insightintentinfo20)>> | Promise对象，返回意图信息对象数组。 |
+| Promise\<Array\<[InsightIntentInfo](#insightintentinfo20)>> | Promise对象，返回意图信息对象数组。 |
 
 **错误码**：
 
