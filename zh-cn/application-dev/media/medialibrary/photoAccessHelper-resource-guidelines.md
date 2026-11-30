@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍通过photoAccessHelper接口对媒体资源进行查询、获取缩略图、重命名和放入回收站等操作的方法，涵盖按条件检索及修改媒体资源属性的完整开发流程。"
+keywords: [媒体资源使用, 获取媒体资源, getAssets, 缩略图, getThumbnail, 重命名媒体资源, setTitle, 回收站, deleteAssets]
+doctype: guide
+status: active
+---
+
 # 媒体资源使用指导
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
