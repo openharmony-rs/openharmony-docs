@@ -2808,7 +2808,9 @@ factoryReset(): Promise&lt;void&gt;
  
 **需要权限：** ohos.permission.WRITE_RINGTONE
  
-**起始版本：** 26.1.0
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
  
 **模型约束：** 此接口仅可在Stage模型下使用。
  
