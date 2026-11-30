@@ -2537,3 +2537,514 @@ int main(void)
 value=5 exact=42 tail=U+4e2d count=10
 ```
 
+## rpmatch
+
+`rpmatch`用于根据当前区域设置，判断对“是/否”问题的应答字符串是肯定还是否定。
+
+**引用文件：** `<stdlib.h>`（需定义`_GNU_SOURCE`、`_BSD_SOURCE`或`_DEFAULT_SOURCE`）
+
+**函数原型：**
+
+```c
+#define _GNU_SOURCE
+#include <stdlib.h>
+
+int rpmatch(const char *response);
+```
+
+接口通过`nl_langinfo()`获取当前区域设置的`YESEXPR`和`NOEXPR`正则表达式，并用其匹配`response`。在内置`C`区域设置下，`YESEXPR`为`^[yY]`，`NOEXPR`为`^[nN]`，因此任何以`y`或`Y`开头的单词（例如`yes`）都视为肯定，任何以`n`或`N`开头的单词（例如`no`）都视为否定；其他区域设置提供各自的本地化模式。该接口属于GNU扩展，不属于ISO C或POSIX标准。
+
+接口读取进程当前区域设置，可被多个线程并发调用；并发调用`setlocale()`修改区域设置时结果不确定，调用者需自行同步。`response`不能为`NULL`，传入`NULL`属于未定义行为。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `response` | 指向以`'\0'`结尾的应答字符串，不能为`NULL`。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| int | `response`匹配`YESEXPR`时返回1；匹配`NOEXPR`时返回0；两者均不匹配，或区域设置的`YESEXPR`、`NOEXPR`无法编译时返回-1。 |
+
+**错误码：**
+
+接口不设置`errno`。正则表达式编译或匹配失败，或者`response`无法识别为肯定/否定时，均返回-1，调用者无法通过`errno`区分具体原因。
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe locale | AS-Unsafe（请勿在信号处理函数中调用） |
+
+**示例：**
+
+```c
+#define _GNU_SOURCE
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(void)
+{
+    printf("%d\n", rpmatch("yes"));   /* 输出1 */
+    printf("%d\n", rpmatch("n"));     /* 输出0 */
+    printf("%d\n", rpmatch("maybe")); /* 输出-1 */
+    return 0;
+}
+```
+
+预期输出：
+
+```text
+1
+0
+-1
+```
+
+## posix_spawn_file_actions_addclosefrom_np
+
+`posix_spawn_file_actions_addclosefrom_np`用于向spawn文件操作对象添加批量关闭文件描述符的动作。
+
+**引用文件：** `<spawn.h>`（需定义`_GNU_SOURCE`、`_BSD_SOURCE`或`_DEFAULT_SOURCE`）
+
+**函数原型：**
+
+```c
+#define _GNU_SOURCE
+#include <spawn.h>
+
+int posix_spawn_file_actions_addclosefrom_np(
+    posix_spawn_file_actions_t *file_actions, int from);
+```
+
+接口向`file_actions`引用的对象添加“closefrom”动作。使用该对象创建新进程时，子进程在克隆之后、通过`exec`执行新程序之前，关闭所有大于或等于`from`的已打开文件描述符。
+
+该接口是`posix_spawn_file_actions_addclose()`的批量版本：它只注册一个关闭整个区间的动作，而不是为每个描述符注册一个关闭动作。接口属于GNU扩展（后缀`_np`），不属于POSIX标准。
+
+`file_actions`必须已通过`posix_spawn_file_actions_init()`初始化。动作在子进程中按注册顺序执行；被该动作关闭的描述符编号可被随后注册的`addopen()`动作重新使用。`file_actions`不能为`NULL`，传入`NULL`属于未定义行为。
+
+实现首先尝试使用内核`close_range`系统调用关闭区间`[from, UINT_MAX]`；若内核不支持`close_range`，则回退为通过`close`系统调用逐个关闭，循环上界由`getdtablesize()`决定。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `file_actions` | 已初始化的spawn文件操作对象，不能为`NULL`。 |
+| `from` | 待关闭文件描述符区间的起始值（含）。为负数时返回`EBADF`。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| int | 成功时返回0；失败时返回下表中的错误码（正值，不为-1）。 |
+
+**错误码：**
+
+本接口不通过`errno`报告错误。下表中的错误码由函数返回值直接给出，调用者应判断返回值是否为0来确认是否出错，与`posix_spawn_file_actions_add*`系列接口一致。
+
+| 错误码 | 原因 | 处理措施 |
+| --- | --- | --- |
+| EBADF | `from`为负数。 | 传入非负的起始文件描述符。 |
+| ENOMEM | 记录该动作所需内存不足。 | 释放不再使用的资源后重试。 |
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe | AS-Unsafe（请勿在信号处理函数中调用） |
+
+**示例：**
+
+示例在子进程中关闭3及以上的所有文件描述符，再执行`echo`。示例依赖目标设备`PATH`中存在`echo`可执行文件；若不存在，可将`echo`替换为设备上实际可用的可执行文件。
+
+```c
+#define _GNU_SOURCE
+#include <spawn.h>
+#include <stdio.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+extern char **environ;
+
+int main(void)
+{
+    posix_spawn_file_actions_t fa;
+    pid_t pid;
+    int status;
+    char *argv[] = { "echo", "hello", NULL };
+
+    if (posix_spawn_file_actions_init(&fa) != 0) {
+        return 1;
+    }
+    /* 子进程中关闭3及以上的所有文件描述符 */
+    int rc = posix_spawn_file_actions_addclosefrom_np(&fa, 3);
+    if (rc != 0) {
+        printf("addclosefrom_np failed: %d\n", rc);
+        posix_spawn_file_actions_destroy(&fa);
+        return 1;
+    }
+    rc = posix_spawnp(&pid, "echo", &fa, NULL, argv, environ);
+    if (rc != 0) {
+        printf("posix_spawnp failed: %d\n", rc);
+        posix_spawn_file_actions_destroy(&fa);
+        return 1;
+    }
+    waitpid(pid, &status, 0);
+    posix_spawn_file_actions_destroy(&fa);
+    return 0;
+}
+```
+
+预期输出：
+
+```text
+hello
+```
+
+## strptime_l
+
+`strptime_l`是`strptime`的可指定区域设置版本，用于按格式字符串将字符串转换为分解时间。
+
+**引用文件：** `<time.h>`（需定义`_XOPEN_SOURCE`、`_BSD_SOURCE`或`_GNU_SOURCE`）
+
+**函数原型：**
+
+```c
+#define _GNU_SOURCE
+#include <time.h>
+
+char *strptime_l(const char *restrict s, const char *restrict format,
+                 struct tm *restrict tm, locale_t loc);
+```
+
+接口按`format`将字符串`s`转换为分解时间结构`tm`，其中依赖区域设置的格式说明符（`%a`、`%A`、`%b`、`%B`、`%c`、`%h`、`%p`、`%P`、`%r`、`%x`、`%X`）使用`loc`指定的区域设置解析。`%h`是`%b`的同义词；`%v`展开为`%e-%b-%Y`，通过`%b`间接依赖区域设置的月份名。当前实现不支持`%E`和`%O`修饰符。该接口属于GNU扩展，不属于ISO C或POSIX标准。
+
+接口不重置`tm`结构：解析前未在格式中出现的字段保持原有值。`loc`等于当前区域设置时，调用`strptime_l()`等价于调用`strptime()`。`s`、`format`和`tm`均不能为`NULL`，传入`NULL`属于未定义行为。
+
+`loc`必须是由`newlocale()`返回的有效区域设置句柄，例如`newlocale(LC_ALL_MASK, "C", NULL)`的返回值。当前实现不支持`LC_GLOBAL_LOCALE`，传入该值属于未定义行为；如需使用进程全局区域设置解析，请调用`strptime()`。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `s` | 指向以`'\0'`结尾的待解析字符串，不能为`NULL`。 |
+| `format` | 指向以`'\0'`结尾的格式字符串，不能为`NULL`。 |
+| `tm` | 指向待填充的分解时间结构，不能为`NULL`；未在格式中出现的字段保持不变。 |
+| `loc` | 有效区域设置句柄，用于解析依赖区域设置的格式说明符。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| char * | 成功时返回`s`中第一个未被转换消耗的字符指针；输入与格式不匹配时返回`NULL`。 |
+
+**错误码：**
+
+格式不匹配时返回`NULL`，且不设置`errno`。但解析`%s`时内部调用`localtime_r()`，解析`%Z`时内部调用`mktime()`和`localtime()`；若时间转换失败（例如数值超出范围），这些函数可能将`errno`置为`EOVERFLOW`。因此不能假定任何失败情况下`errno`都保持不变。
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe locale | AS-Unsafe（请勿在信号处理函数中调用） |
+
+> **说明：**
+>
+> 解析包含`%Z`的格式时，接口内部使用静态缓冲区保存时区名，并将`tm->tm_zone`指向该缓冲区。并发解析此类格式会产生数据竞争，且`tm->tm_zone`指向的内容可能在下一次解析时被覆盖。存在并发解析需求时，请调用者自行加锁，并在使用`tm->tm_zone`前复制其内容。
+
+**示例：**
+
+```c
+#define _GNU_SOURCE
+#include <time.h>
+#include <locale.h>
+#include <stdio.h>
+
+int main(void)
+{
+    struct tm tm = {0};
+    locale_t loc = newlocale(LC_ALL_MASK, "C", NULL);
+    if (loc == NULL)
+        return 1;
+
+    char *r = strptime_l("2026-10-28", "%Y-%m-%d", &tm, loc);
+    if (r == NULL) {
+        freelocale(loc);
+        return 1;
+    }
+    printf("%d-%02d-%02d\n", tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday);
+
+    freelocale(loc);
+    return 0;
+}
+```
+
+预期输出：
+
+```text
+2026-10-28
+```
+
+## initstate_r
+
+`initstate_r`用于使用指定种子和调用者提供的状态缓冲区，初始化可重入伪随机数生成器。
+
+**引用文件：** `<stdlib.h>`（需定义`_GNU_SOURCE`、`_BSD_SOURCE`或`_DEFAULT_SOURCE`）
+
+**函数原型：**
+
+```c
+#define _GNU_SOURCE
+#include <stdlib.h>
+
+int initstate_r(unsigned seed, char *restrict state, size_t size,
+    struct random_data *restrict buf);
+```
+
+接口使用`seed`初始化`state`指向的缓冲区，并在`buf`中记录指向该缓冲区的指针。`buf`为输入/输出对象：首次调用前应将`buf->state`设为`NULL`，或将整个上下文清零。调用成功后，`buf`可供`random_r()`和`srandom_r()`使用。种子0按1处理。该接口属于GNU扩展，不属于ISO C或POSIX标准。
+
+`size`是可用缓冲区的字节容量，包含4字节元数据头。生成器按下表选择：
+
+| 缓冲区字节数 | 生成器 | 状态字数量（不含头部） |
+| --- | --- | --- |
+| 8～31 | 线性同余 | 1 |
+| 32～63 | 加法反馈 | 7 |
+| 64～127 | 加法反馈 | 15 |
+| 128～255 | 加法反馈 | 31 |
+| 256及以上 | 加法反馈 | 63 |
+
+同一档位内增大容量不会改变生成器或其周期；超过256字节不再选择新的档位。支持非对齐缓冲区。上下文和缓冲区不能重叠。
+
+接口不分配内存；所选缓冲区在上下文使用期间必须保持有效。重新初始化时，旧上下文和旧缓冲区仍须有效：接口会先把旧位置保存到旧缓冲区头部，再初始化提供的缓冲区。允许复用同一缓冲区；成功切换到不同缓冲区后，旧缓冲区可以释放。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `seed` | 初始化种子。0按1处理。 |
+| `state` | 调用者提供的状态缓冲区，容量由`size`指定，不能为`NULL`。 |
+| `size` | 缓冲区`state`的字节容量，包含4字节元数据头，不能小于8字节。 |
+| `buf` | 调用者提供的生成器上下文，不能为`NULL`。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| int | 成功时返回0；失败时返回-1。 |
+
+**错误码：**
+
+失败时设置`errno`为下列值。
+
+| 错误码 | 原因 | 处理措施 |
+| --- | --- | --- |
+| EINVAL | `buf`或`state`为`NULL`，或`size`小于8字节。 | 传入有效的上下文和缓冲区，并确保容量不小于8字节。 |
+
+在已有有效上下文且新缓冲区非`NULL`时，若`size`过小，接口会先把旧位置保存到旧头部再返回失败，此时上下文和随机序列仍可继续使用。任意无效指针和损坏的上下文不属于接口约定范围。
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe race:buf | AS-Unsafe（请勿在信号处理函数中调用） |
+
+独立上下文和独立缓冲区可并发初始化；共享其中任一对象时，调用者需自行同步。复制上下文不会复制其底层缓冲区。
+
+**示例：**
+
+```c
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    struct random_data buf = {0};
+    char state[128];
+    int32_t value;
+
+    if (initstate_r(1, state, sizeof state, &buf) != 0) {
+        return 1;
+    }
+    if (random_r(&buf, &value) != 0) {
+        return 1;
+    }
+    printf("%ld\n", (long)value);
+    return 0;
+}
+```
+
+预期输出：
+
+```text
+262836907
+```
+
+## random_r
+
+`random_r`用于使用调用者提供的生成器状态生成伪随机数。
+
+**引用文件：** `<stdlib.h>`（需定义`_GNU_SOURCE`、`_BSD_SOURCE`或`_DEFAULT_SOURCE`）
+
+**函数原型：**
+
+```c
+#define _GNU_SOURCE
+#include <stdlib.h>
+
+int random_r(struct random_data *restrict buf, int32_t *restrict result);
+```
+
+接口推进`buf`描述的生成器，并将0～2147483647（含）之间的下一个值写入`*result`。返回值只表示成功或失败，不是生成的随机数。上下文及其状态缓冲区就地更新，不使用全局生成器或内部锁。该接口属于GNU扩展，不属于ISO C或POSIX标准。
+
+`buf`必须先通过`initstate_r()`初始化；仅将上下文清零并不能得到可用的生成器。上下文及其底层缓冲区在使用期间必须保持有效。`result`必须指向可写存储，且不能与上述任一对象重叠。需要重新开始序列时，可调用`srandom_r()`。
+
+与`rand_r()`不同，本接口支持不同大小的状态：8～31字节档位使用单字线性同余生成器，更大的档位使用加法反馈；各容量档位见[initstate_r()](#initstate_r)。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `buf` | 已通过`initstate_r()`初始化的生成器上下文，不能为`NULL`。 |
+| `result` | 输出参数，用于接收生成的随机数，不能为`NULL`。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| int | 成功时返回0；失败时返回-1。 |
+
+**错误码：**
+
+失败时设置`errno`为下列值。
+
+| 错误码 | 原因 | 处理措施 |
+| --- | --- | --- |
+| EINVAL | `buf`或`result`为`NULL`，或可访问的上下文的`state`成员为`NULL`（包括全零上下文）。 | 先调用`initstate_r()`初始化上下文，并传入有效的输出对象。 |
+
+上述失败不会修改结果和生成器。任意未初始化的值、悬空指针和损坏的内部字段不属于接口约定范围，可能不会返回错误。
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe race:buf | AS-Unsafe（请勿在信号处理函数中调用） |
+
+独立的上下文和缓冲区可并发使用；共享上下文或其缓冲区时，调用者需自行同步。复制上下文不会复制其成员指向的缓冲区。
+
+**示例：**
+
+```c
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    struct random_data buf = {0};
+    char state[128];
+    int32_t value;
+
+    if (initstate_r(1, state, sizeof state, &buf) != 0) {
+        return 1;
+    }
+    for (int i = 0; i < 3; i++) {
+        if (random_r(&buf, &value) != 0) {
+            return 1;
+        }
+        printf("%ld\n", (long)value);
+    }
+    return 0;
+}
+```
+
+预期输出：
+
+```text
+262836907
+2022765545
+1985587709
+```
+
+## srandom_r
+
+`srandom_r`用于为已初始化的可重入伪随机数生成器重新设置种子。
+
+**引用文件：** `<stdlib.h>`（需定义`_GNU_SOURCE`、`_BSD_SOURCE`或`_DEFAULT_SOURCE`）
+
+**函数原型：**
+
+```c
+#define _GNU_SOURCE
+#include <stdlib.h>
+
+int srandom_r(unsigned seed, struct random_data *buf);
+```
+
+接口为先前由`initstate_r()`初始化的上下文重新设置种子。它重写生成器状态并重置其位置，同时保留缓冲区和容量档位。之后调用`random_r()`将从新序列的起始处开始。该接口属于GNU扩展，不属于ISO C或POSIX标准。
+
+在相同种子和相同容量档位下，重新设置种子产生的序列与初始化一个全新上下文相同；此前已消耗的序列和旧种子不会影响重启后的序列。种子0等价于种子1。
+
+接口既不分配存储，也不初始化空上下文。上下文及其状态缓冲区在使用期间必须保持有效。它不会修改全局`random()`生成器或任何独立上下文。
+
+**参数：**
+
+| 参数项 | 描述 |
+| --- | --- |
+| `seed` | 新的种子。0等价于1。 |
+| `buf` | 已通过`initstate_r()`初始化的生成器上下文，不能为`NULL`。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| int | 成功时返回0；失败时返回-1。 |
+
+**错误码：**
+
+接口不设置`errno`。`buf`为`NULL`、生成器类型超出0～4，或可访问的上下文的`state`成员为`NULL`（包括全零上下文）时返回-1。任意无效指针和损坏的状态字段不属于接口约定范围；上述检查不会校验所有字段。
+
+**安全属性：**
+
+| 线程安全 | 异步信号安全 |
+| --- | --- |
+| MT-Safe race:buf | AS-Unsafe（请勿在信号处理函数中调用） |
+
+独立的上下文和缓冲区可并发重新设置种子；共享上下文或缓冲区时（包括通过`random_r()`和`initstate_r()`访问），调用者需自行同步。
+
+**示例：**
+
+示例先连续生成两个数，再以相同种子重置，第三个值与第一个值相同。
+
+```c
+#define _GNU_SOURCE
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    struct random_data buf = {0};
+    char state[128];
+    int32_t first, next, repeated;
+
+    if (initstate_r(1, state, sizeof state, &buf) != 0) {
+        return 1;
+    }
+    if (random_r(&buf, &first) != 0 || random_r(&buf, &next) != 0) {
+        return 1;
+    }
+    if (srandom_r(1, &buf) != 0 || random_r(&buf, &repeated) != 0) {
+        return 1;
+    }
+    printf("%ld %ld\n", (long)first, (long)repeated);
+    return first != repeated;
+}
+```
+
+预期输出：
+
+```text
+262836907 262836907
+```
+
