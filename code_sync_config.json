@@ -69209,7 +69209,7 @@
 						"start_line":53
 					},
 					{
-						"end_line":140,
+						"end_line":144,
 						"name":"AudioDecoder::Configure",
 						"start_line":104
 					},
@@ -69294,9 +69294,9 @@
 						"start_line":353
 					},
 					{
-						"end_line":415,
+						"end_line":385,
 						"name":"SampleCallback::OnNewOutputBuffer",
-						"start_line":389
+						"start_line":359
 					}
 				]
 			},
@@ -69431,9 +69431,9 @@
 						"start_line":353
 					},
 					{
-						"end_line":415,
+						"end_line":385,
 						"name":"SampleCallback::OnNewOutputBuffer",
-						"start_line":389
+						"start_line":359
 					}
 				]
 			},
@@ -69455,9 +69455,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/audio/RecorderAudio.cpp",
 				"functions":[
 					{
-						"end_line":80,
+						"end_line":82,
 						"name":"Recorder::AudioEncInputAsyncThread",
-						"start_line":49
+						"start_line":51
 					},
 					{
 						"end_line":157,
@@ -69624,7 +69624,7 @@
 						"start_line":40
 					},
 					{
-						"end_line":140,
+						"end_line":144,
 						"name":"AudioDecoder::Configure",
 						"start_line":104
 					},
@@ -69831,9 +69831,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/output/audio/RecorderAudio.cpp",
 				"functions":[
 					{
-						"end_line":192,
+						"end_line":195,
 						"name":"Recorder::AudioEncInputSyncThread",
-						"start_line":159
+						"start_line":162
 					},
 					{
 						"end_line":225,
@@ -71395,9 +71395,9 @@
 						"start_line":75
 					},
 					{
-						"end_line":249,
+						"end_line":265,
 						"name":"decoder_configure",
-						"start_line":208
+						"start_line":210
 					},
 					{
 						"end_line":124,
@@ -71475,9 +71475,9 @@
 						"start_line":41
 					},
 					{
-						"end_line":464,
+						"end_line":471,
 						"name":"decoder_sync_output_buffer",
-						"start_line":426
+						"start_line":440
 					}
 				]
 			},
@@ -71529,9 +71529,9 @@
 						"start_line":191
 					},
 					{
-						"end_line":249,
+						"end_line":265,
 						"name":"decoder_configure",
-						"start_line":208
+						"start_line":210
 					},
 					{
 						"end_line":124,
@@ -74816,29 +74816,29 @@
 						"start_line":362
 					},
 					{
-						"end_line":441,
+						"end_line":639,
 						"name":"Demuxer::ProcessVideoTrack",
-						"start_line":399
+						"start_line":602
 					},
 					{
-						"end_line":271,
+						"end_line":473,
 						"name":"Demuxer::SelectAudioTrack",
-						"start_line":237
+						"start_line":436
 					},
 					{
-						"end_line":569,
+						"end_line":767,
 						"name":"Demuxer::Seek",
-						"start_line":533
+						"start_line":723
 					},
 					{
-						"end_line":235,
+						"end_line":386,
 						"name":"Demuxer::ReadSample",
-						"start_line":221
+						"start_line":369
 					},
 					{
-						"end_line":316,
+						"end_line":519,
 						"name":"Demuxer::Release",
-						"start_line":300
+						"start_line":502
 					}
 				]
 			},
