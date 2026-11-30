@@ -6,7 +6,7 @@
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=0b50ff1c6d77ec00cd47e1216c043c17663c7283 translatedAt=2026-11-05T00:56:15.859Z nl=2 -->
+<!-- md-trans-meta sourceCommit=70622166cb93990eec2ddc05fd88931b64e545a5 translatedAt=2026-11-28T08:33:21.459Z nl=2 -->
 
 ## Fault Location
 
@@ -125,6 +125,50 @@ Unexpected execution result issues: Locate the issue by checking the JSVM-API re
       c) If a task queue is used for JS task execution, a destroy env task may be enqueued before a regular JS task, which may also cause this error. In this case, refer to scenario a) and add a thread_local_flag for the JSVM instance. If the thread_local_flag is true when a task is dequeued, all remaining tasks in the queue must be skipped.
 
    For more details, see [JSVM-API Development Process](use-jsvm-process.md).
+
+7. Q: The following error occurs when a JSVM-API is called:
+
+   ```txt
+   Reason:Signal:SIGTRAP(TRAP_BRKPT)
+   #00 pc 0000000000a5c7b4 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadSingleBytecodeDatav8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+1472)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #01 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #02 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #03 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #04 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #05 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #06 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #07 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #08 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #09 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #10 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #11 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #12 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #13 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #14 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #15 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #16 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #17 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #18 pc 0000000000a61c64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadNewObjectv8::internal::SlotAccessorForHeapObject(unsigned char, v8::internal::SlotAccessorForHeapObject)+176)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #19 pc 0000000000a5b7dc /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject(v8::internal::SnapshotSpace)+640)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #20 pc 0000000000a5bd64 /system/lib64/libv8_shared.so(int v8::internal::Deserializerv8::internal::Isolate::ReadSingleBytecodeData<v8::internal::SlotAccessorForHandlev8::internal::Isolate>(unsigned char, v8::internal::SlotAccessorForHandlev8::internal::Isolate)+452)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #21 pc 0000000000a5bb78 /system/lib64/libv8_shared.so(v8::internal::Deserializerv8::internal::Isolate::ReadObject()+48)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #22 pc 0000000000a66cb4 /system/lib64/libv8_shared.so(v8::internal::ObjectDeserializer::Deserialize()+60)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #23 pc 0000000000a66c40 /system/lib64/libv8_shared.so(v8::internal::ObjectDeserializer::DeserializeSharedFunctionInfo(v8::internal::Isolate*, v8::internal::SerializedCodeData const*, v8::internal::DirectHandlev8::internal::String)+152)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #24 pc 0000000000a57170 /system/lib64/libv8_shared.so(v8::internal::CodeSerializer::Deserialize(v8::internal::Isolate*, v8::internal::AlignedCachedData*, v8::internal::DirectHandlev8::internal::String, v8::internal::ScriptDetails const&, v8::internal::MaybeDirectHandlev8::internal::Script)+548)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #25 pc 00000000005c10f4 /system/lib64/libv8_shared.so(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #26 pc 00000000005c17a8 /system/lib64/libv8_shared.so(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #27 pc 000000000053744c /system/lib64/libv8_shared.so(v8::ScriptCompiler::CompileUnboundInternal(v8::Isolate*, v8::ScriptCompiler::Source*, v8::ScriptCompiler::CompileOptions, v8::ScriptCompiler::NoCacheReason)+864)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #28 pc 00000000005376a4 /system/lib64/libv8_shared.so(v8::ScriptCompiler::Compile(v8::Localv8::Context, v8::ScriptCompiler::Source*, v8::ScriptCompiler::CompileOptions, v8::ScriptCompiler::NoCacheReason)+68)(526548cedc841e47a5a57ff82e92f1e83c11ef0e)
+   #29 pc 0000000000039cb0 /system/lib64/ndk/libjsvm.so(OH_JSVM_CompileScriptWithOrigin+916)(f14c93e72b2d368d627313dd32710a9a)
+   ```
+
+   A: This error may indicate a problem with the application's JS/Wasm code cache, such as corruption when the cache is written to disk, a mismatch with the source code, or a mismatch with the engine version. These problems can cause a consistency check to fail during code cache deserialization, triggering an assertion. Clear the application cache and restart the application to check whether the issue is resolved. The error has the following three characteristics:
+ 
+   a) The signal is SIGTRAP(TRAP_BRKPT), indicating a crash deliberately triggered by an internal V8 assertion.
+ 
+   b) The top of the stack is in the Deserializer deserialization process in libv8_shared.so, with data-reading operations such as ReadObject and ReadNewObject in the middle. A JSVM compilation call, such as OH_JSVM_CompileScriptWithOrigin, appears near the bottom of the stack.
+ 
+   c) The issue occurs after an update, such as an application upgrade or a system OTA update. The process is short-lived and crashes soon after startup.
 
 ## JSVM-API Execution Failures
 

@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c7dfcf9a3bf802a0c5871cdc5f98038582216a4b translatedAt=2026-09-01T02:33:07.879Z pushedAt=2026-09-02T03:01:01.057Z -->
+<!-- md-trans-meta sourceCommit=443c2821800b7b75b2f37ff139950996419289f6 translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Starting from API version 9, the background continuous task development feature is supported. An app can configure a background continuous task to enable background recording.
 
@@ -59,12 +59,12 @@ For details about how to implement the recording feature, see [Using AudioCaptur
 
    When recording needs to continue running in the background, the app must apply for a continuous task of the `AUDIO_RECORDING` type so that the system can identify that the background task matches the recording service.
 
-   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->
+   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) --> 
 
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { backgroundTaskManager } from '@kit.BackgroundTasksKit'
-   import { wantAgent, WantAgent } from '@kit.AbilityKit'
+   import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
+   import { wantAgent, WantAgent } from '@kit.AbilityKit';
    // ...
    
      // Start the continuous task.

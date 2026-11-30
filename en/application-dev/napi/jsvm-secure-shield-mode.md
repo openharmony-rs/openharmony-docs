@@ -6,7 +6,7 @@
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=2b8002975a0c421d94edbe70b3817da05adefb9a translatedAt=2026-08-12T06:26:46.481Z pushedAt=2026-08-12T09:09:22.543Z -->
+<!-- md-trans-meta sourceCommit=70622166cb93990eec2ddc05fd88931b64e545a5 translatedAt=2026-11-28T08:33:21.459Z nl=2 -->
 
 The Secure Shield mode is a system-level security protection solution designed for users with high security requirements. This mode strictly restricts functionalities to significantly enhance system security and effectively defend against threats through the remote attack surface. In Secure Shield mode, the functionalities of JSVM are restricted. You need to evaluate the application availability in Secure Shield mode.
 

@@ -5,7 +5,7 @@
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=32189e2ba3b294a1d89fd2708b346803b0768cdd translatedAt=2026-11-05T00:56:15.859Z nl=2 -->
+<!-- md-trans-meta sourceCommit=70622166cb93990eec2ddc05fd88931b64e545a5 translatedAt=2026-11-28T08:33:21.459Z nl=2 -->
 
 JSVM memory usage includes native memory usage (C/C++ memory usage) and heap memory usage of the underlying JavaScript engine. The JavaScript engine maintains a heap to manage the JavaScript objects it generates, and the lifecycle of these objects is maintained by the JavaScript engine. Other memory is called native memory. When using JSVM, you may encounter these two types of abnormal memory growth.
 

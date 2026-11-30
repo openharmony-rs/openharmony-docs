@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=1cc502490297aceffa63754e96b4c55dc79e2424 translatedAt=2026-11-09T07:44:17.499Z pushedAt=2026-11-09T08:06:29.085Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d3584f3969a707b6646a1c5365ec0bccd3ed34f translatedAt=2026-11-28T06:23:07.000Z nl=1 -->
 
 Widget-related configuration files include the [FormExtensionAbility](../reference/apis-form-kit/js-apis-app-form-formExtensionAbility.md) configuration and the widget configuration. For [standalone widget packages](./arkts-ui-widget-creation.md#method-2-creating-a-standalone-package), the [standalone widget package configuration](./arkts-ui-widget-configuration.md#standalone-widget-package-configuration) is also included.
 > **NOTE**

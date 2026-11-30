@@ -6,7 +6,7 @@
 <!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d520c126c4207370617e595d71649ce8b1cf22f9 translatedAt=2026-08-12T11:19:51.201Z pushedAt=2026-08-12T11:25:10.319Z -->
+<!-- md-trans-meta sourceCommit=70622166cb93990eec2ddc05fd88931b64e545a5 translatedAt=2026-11-28T08:33:21.459Z nl=2 -->
 
 ## Enabling DevTools
 

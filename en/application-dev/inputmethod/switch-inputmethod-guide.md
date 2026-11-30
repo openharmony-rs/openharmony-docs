@@ -2,10 +2,10 @@
 <!--Kit: IME Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @codexu62-->
-<!--Designer: @andeszhang-->
+<!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=67bc4e3e2bc142d2643228ae5b0bd90588c66be8 translatedAt=2026-11-05T01:00:48.374Z pushedAt=2026-08-26T03:23:22.144Z nl=2 -->
+<!-- md-trans-meta sourceCommit=2cbda42c4c4d021b209c450c2aeca0f5cf7f2a86 translatedAt=2026-11-28T06:47:47.757Z nl=2 -->
 
 You can use the APIs of the input method framework service to easily switch between input methods and input method subtypes.
 
@@ -66,6 +66,8 @@ In the input method application in use, call [switchInputMethod](../reference/ap
        for (let i = 0; i < this.inputMethods.length; i++) {
          if (this.inputMethods[i].name === item && item != currentInputMethod.name) { // Switch only if this is the target input method and is not the current input method.
            await inputMethod.switchInputMethod(this.inputMethods[i]);
+           this.currentInputMethodName = inputMethod.getCurrentInputMethod().name; // Update the current input method.
+           this.currentInputMethodSubtype = inputMethod.getCurrentInputMethodSubtype().id; // Update the current subtype.
          }
        }
      } catch (err) {
@@ -79,29 +81,19 @@ In the input method application in use, call [switchInputMethod](../reference/ap
 
 In the input method application in use, call [switchCurrentInputMethodAndSubtype](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodswitchcurrentinputmethodandsubtype9) with the target [InputMethodProperty](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodproperty8) and [InputMethodSubtype](../reference/apis-ime-kit/js-apis-inputmethod-subtype.md#inputmethodsubtype) to switch to the specified subtype of another input method.
 
-```ts
-import { BusinessError } from '@kit.BasicServicesKit';
-import { inputMethod } from '@kit.IMEKit';
-
-export class KeyboardController {
-  async switchInputMethodAndSubtype() {
-    try {
-      let inputMethods: Array<inputMethod.InputMethodProperty> =
-        await inputMethod.getSetting().getInputMethods(true); // Obtain the list of enabled input methods.
-      let currentInputMethod: inputMethod.InputMethodProperty = inputMethod.getCurrentInputMethod(); // Obtain the current input method.
-      for (let i = 0; i < inputMethods.length; i++) {
-        if (inputMethods[i].name != currentInputMethod.name) { // If the current input method is not the specified one, switch to the specified one. You can enter a fixed input method as required.
-          let subTypes = await inputMethod.getSetting().listInputMethodSubtype(inputMethods[i]); // Obtain the subtypes of the target input method.
-          if (subTypes.length > 0) {
-            await inputMethod.switchCurrentInputMethodAndSubtype(inputMethods[i], subTypes[0]); // This example switches to the first obtained subtype by default.
-          }
-          return;
-        }
-      }
-    } catch (err) {
-      let error: BusinessError = err as BusinessError;
-      console.error(`Failed to switchCurrentInputMethodAndSubtype, code: ${err.code}, message: ${err.message}`);
-    }
-  }
-}
-```
+   <!-- @[input_case_input_switchInputMethodAndSubtype](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/components/Submenu.ets) -->
+   
+   ``` TypeScript
+   async switchInputMethodAndSubtype(targetProperty: inputMethod.InputMethodProperty, subtype: InputMethodSubtype) {
+     try {
+       let isSuccess = await inputMethod.switchCurrentInputMethodAndSubtype(targetProperty, subtype); // Switch to the specified subtype of the target input method.
+       if (isSuccess) {
+         this.currentInputMethodName = inputMethod.getCurrentInputMethod().name; // Update the current input method.
+         this.currentInputMethodSubtype = inputMethod.getCurrentInputMethodSubtype().id; // Update the current subtype.
+       }
+     } catch (err) {
+       let error: BusinessError = err as BusinessError;
+       console.error(`Failed to switchInputMethodAndSubtype, code: ${error.code}, message: ${error.message}`);
+     }
+   }
+   ```

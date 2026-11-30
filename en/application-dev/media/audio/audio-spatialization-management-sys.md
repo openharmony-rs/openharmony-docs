@@ -6,7 +6,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=bf5d49a4393b61c9a2c280c54a54215020618b5d translatedAt=2026-08-06T01:48:13.095Z pushedAt=2026-08-06T11:32:35.089Z -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Spatial audio management includes querying, setting, and listening for spatial audio status and capabilities.
 
@@ -249,9 +249,9 @@ Before enabling head tracking, ensure that both the system and the specified dev
     volumeGroupId : 1,
     displayName : ""
   };
-  let enable: boolean = true;
+  let enabled: boolean = true;
 
-  audioSpatializationManager.setHeadTrackingEnabled(deviceDescriptor, enable).then(() => {
+  audioSpatializationManager.setHeadTrackingEnabled(deviceDescriptor, enabled).then(() => {
     console.info('Succeeded in setting head tracking enabled');
   }).catch((err: BusinessError) => {
     console.error(`Result ERROR: ${err}`);

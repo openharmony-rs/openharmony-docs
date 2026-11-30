@@ -6,7 +6,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=65bb9604a921f234d3e9f4b6d8fc347f11f12a39 translatedAt=2026-08-06T01:45:58.720Z pushedAt=2026-08-07T02:06:00.164Z -->
+<!-- md-trans-meta sourceCommit=443c2821800b7b75b2f37ff139950996419289f6 translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 When implementing audio recording, you may encounter issues such as recording startup failure, no recording data callback, or silent recording files. This document describes common symptoms of the no-audio-during-recording issue, relevant background knowledge, and troubleshooting methods, along with reference code examples and a troubleshooting process.
 
@@ -156,11 +156,11 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
 
    For callback registration, refer to `listen_AudioCapturer` in the AudioCaptureSampleJS page code.
 
-   <!-- @[listen_AudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) --> 
+   <!-- @[listen_AudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioCapture.ets) -->  
 
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { fileIo as fs } from '@kit.CoreFileKit';
+   import { fileIo } from '@kit.CoreFileKit';
    import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
    
    // ...
@@ -174,7 +174,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
       pendingRecordingWrite = Promise.resolve();
       let path = context.cacheDir;
       let filePath = path + '/S16LE_2_48000.pcm';
-      recordingFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      recordingFile = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
       onReadData = (buffer: ArrayBuffer) => {
         let recordingBuffer = buffer.slice(0);
         let writeOffset = writtenBytes;
@@ -184,7 +184,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
           length: recordingBuffer.byteLength
         }
         pendingRecordingWrite = pendingRecordingWrite.then(async () => {
-          await fs.write(recordingFile.fd, recordingBuffer, options);
+          await fileIo.write(recordingFile.fd, recordingBuffer, options);
         }).catch((error: BusinessError) => {
           console.error(`${TAG}: Write recording data failed, code: ${error.code}, message: ${error.message}`);
         });

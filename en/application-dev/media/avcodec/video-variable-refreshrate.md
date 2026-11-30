@@ -6,15 +6,15 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=558f738c8004d4c115e43adbb5bfdedd430879ce translatedAt=2026-08-06T13:51:11.870Z pushedAt=2026-08-07T10:09:11.129Z -->
+<!-- md-trans-meta sourceCommit=1e8964a3aa78135a1b95757c580cd27d5fd82e0a translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
-Starting from API version 15, the video variable refresh rate feature is supported.
+Starting from API version 15, variable refresh rate (VRR) is supported. VRR is a video playback feature that dynamically adjusts the screen refresh rate based on the video content during playback to save display power while maintaining smooth playback.
 
-With the C APIs related to the video variable refresh rate feature, you can dynamically adjust the screen refresh rate based on the video content during playback. This helps save display power while maintaining smooth video playback.
+With the C APIs related to the video variable refresh rate feature, you can dynamically adjust the screen refresh rate based on the video content during playback. This helps save display power while maintaining smooth video playback for low-power playback.
 
 ## When to Use
 
-The video variable refresh rate feature is ideal for video sources with high frame rates (>30 fps). For video sources with frame rates at or below 30 fps, a refresh rate of 30 Hz is recommended. The figure below demonstrates the playback of a 60 fps video. The algorithm adjusts the screen refresh rate in real-time based on the video content. If the refresh rate drops below the video frame rate, some frames will be discarded to save power.
+The video variable refresh rate feature is ideal for video sources with high frame rates (>30 fps). For video sources with frame rates at or below 30 fps, a refresh rate of 30 Hz is recommended. The figure below demonstrates the playback of a 60 fps video. The algorithm adjusts the screen refresh rate in real-time based on the video content. If the refresh rate drops below the video frame rate, some frames are discarded before display to match the frame rate sent for display to the screen refresh rate, thereby saving power.
 
 ![Video variable refreshrate](figures/video-variable-refreshrate.png)
 

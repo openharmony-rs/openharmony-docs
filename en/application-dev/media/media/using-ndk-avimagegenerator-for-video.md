@@ -5,6 +5,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=e9a0d6f13fed1597bd22b3927935a3e0511ffe99 translatedAt=2026-11-28T08:00:58.641Z nl=1 -->
 
 You can use the AVImageGenerator to obtain the video frame at the specified time from the raw media asset.
 
@@ -52,22 +53,19 @@ You can use the APIs related to video frame retrieval by including the header fi
 Read [AVImageGenerator](../../reference/apis-media-kit/capi-avimagegenerator.md) for the API reference.
 
 1. Call [OH_AVImageGenerator_Create()](../../reference/apis-media-kit/capi-avimage-generator-h.md#oh_avimagegenerator_create) to create an instance.
-   ```c
-   #include <multimedia/player_framework/avimage_generator.h>
+
+   <!-- @[OH_AVImageGenerator_Create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    // Create an OH_AVImageGenerator instance.
    OH_AVImageGenerator* generator = OH_AVImageGenerator_Create();
    ```
 
 2. Call [OH_AVImageGenerator_SetFDSource()](../../reference/apis-media-kit/capi-avimage-generator-h.md#oh_avimagegenerator_setfdsource) to set the file descriptor of a video resource.
-   ```c
-   #include "napi/native_api.h"
-   #include <multimedia/player_framework/avimage_generator.h>
-   #include <multimedia/player_framework/native_averrors.h>
-
-   int64_t offset = 0; // Offset of the media source in the file descriptor.
-   int32_t fileDescribe = -1; // File descriptor of the media file.
-   int32_t fileSize = 0; // Size of the media file.
-       
+   
+   <!-- @[OH_AVImageGenerator_SetFDSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    // Set the file descriptor of the video resource.
    OH_AVErrCode avErrCode = OH_AVImageGenerator_SetFDSource(generator, fileDescribe, offset, fileSize);
    // Handle exceptions.
@@ -79,15 +77,15 @@ Read [AVImageGenerator](../../reference/apis-media-kit/capi-avimagegenerator.md)
    ```
 
 3. (Optional) Obtain the duration information of the media resource and specify the time to obtain the video frame.
-   ```c
-   #include "napi/native_api.h"
-   #include "multimedia/player_framework/avmetadata_extractor.h"
-   #include "multimedia/player_framework/avmetadata_extractor_base.h"
+   
+   <!-- @[OH_AVImageGenerator_GetDuration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    static napi_value OhAVMetadataExtractorGetDuration(napi_env env, napi_callback_info info)
    {
-       int64_t offset = 0;
-       int32_t fileDescribe = -1;
-       int64_t fileSize = 0;
+       int64_t offset = 0; // Offset of the media source in the file descriptor.
+       int32_t fileDescribe = -1; // File descriptor of the media file.
+       int64_t fileSize = 0; // Size of the media file.
        // Use helper functions to obtain input parameters. For details, see the complete example.
        if (!GetGetDurationParams(env, info, offset, fileDescribe, fileSize)) {
            return nullptr;
@@ -97,7 +95,9 @@ Read [AVImageGenerator](../../reference/apis-media-kit/capi-avimagegenerator.md)
            napi_throw_error(env, "EFAILED", "Create metadata extractor failed");
            return nullptr;
        }
+       // Set the file descriptor of the video resource.
        OH_AVErrCode avErrCode = OH_AVMetadataExtractor_SetFDSource(mainExtractor, fileDescribe, offset, fileSize);
+       // Handle exceptions.
        if (avErrCode != AV_ERR_OK) {
            OH_AVMetadataExtractor_Release(mainExtractor);
            napi_throw_error(env, "EFAILED", "SetFDSource for metadata extractor failed");
@@ -130,23 +130,20 @@ Read [AVImageGenerator](../../reference/apis-media-kit/capi-avimagegenerator.md)
 
 4. Call [OH_AVImageGenerator_FetchFrameByTime()](../../reference/apis-media-kit/capi-avimage-generator-h.md#oh_avimagegenerator_fetchframebytime) to obtain the video frame at a specified time, which is an OH_PixelmapNative object.
 
-   When the object is no longer required, call **OH_PixelmapNative_Release** to release the object. For details, see [Image_NativeModule](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release).
-   ```c
-   #include "napi/native_api.h"
-   #include <multimedia/image_framework/image/pixelmap_native.h>
-   #include <multimedia/player_framework/avimage_generator.h>
-   #include <multimedia/player_framework/avimage_generator_base.h>
-   #include <multimedia/player_framework/native_averrors.h>
-
+   When the object is no longer required, call **OH_PixelmapNative_Release** to release the object. For details, see [OH_PixelmapNative_Release()](../../reference/apis-image-kit/capi-pixelmap-native-h.md#oh_pixelmapnative_release).
+   
+   <!-- @[OH_AVImageGenerator_FetchFrameByTime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    // Input parameters for FetchFrameByTime.
    struct FetchFrameParams {
        int64_t timeUs = 0; // Specified time (in us).
        int64_t offset = 0; // Offset of the media source in the file descriptor.
        int32_t fileDescribe = -1; // File descriptor of the media file.
-       int32_t fileSize = 0; // Size of the media file.
+       int64_t fileSize = 0; // Size of the media file.
        int32_t options = OH_AVIMAGE_GENERATOR_QUERY_CLOSEST; // OH_AVIMAGE_GENERATOR_QUERY_CLOSEST means that the key frame closest to the specified time is selected.
    };
-
+   // ...
    static napi_value OhAvImageGeneratorFetchFrameByTime(napi_env env, napi_callback_info info)
    {
        FetchFrameParams fetchFrameParams;
@@ -157,7 +154,7 @@ Read [AVImageGenerator](../../reference/apis-media-kit/capi-avimagegenerator.md)
        int64_t timeUs = fetchFrameParams.timeUs;
        int64_t offset = fetchFrameParams.offset;
        int32_t fileDescribe = fetchFrameParams.fileDescribe;
-       int32_t fileSize = fetchFrameParams.fileSize;
+       int64_t fileSize = fetchFrameParams.fileSize;
        int32_t options = fetchFrameParams.options;
        // Create an OH_AVImageGenerator instance.
        OH_AVImageGenerator* generator = OH_AVImageGenerator_Create();
@@ -200,7 +197,10 @@ Read [AVImageGenerator](../../reference/apis-media-kit/capi-avimagegenerator.md)
    }
    ```
 5. Call [OH_AVImageGenerator_Release()](../../reference/apis-media-kit/capi-avimage-generator-h.md#oh_avimagegenerator_release) to destroy the instance and release resources.
-   ```c
+   
+   <!-- @[OH_AVImageGenerator_Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVImageGenerator/AVImageGeneratorNDK/entry/src/main/cpp/napi_init.cpp) -->
+   
+   ``` C++
    // Release the OH_AVImageGenerator resource.
    OH_AVImageGenerator_Release(generator);
    ```

@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c6f226a3788f6b33198faab5bb944561f506cafd translatedAt=2026-11-05T06:16:33.952Z pushedAt=2026-09-29T08:28:36.806Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e76636f4dfde0fa0c89140ab20c637f9273545a8 translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Recording is cyclic frame capture and one of the most important features of a camera app. For recording smoothness, refer to step 7 in the development procedure of [Photo Capture (C/C++)](native-camera-shooting.md#how-to-develop) to set the resolution, flash, focal length, photo quality, rotation angle, and other parameters.
 
@@ -40,6 +40,7 @@ For detailed API descriptions, refer to [OH_Camera](../../reference/apis-camera-
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    

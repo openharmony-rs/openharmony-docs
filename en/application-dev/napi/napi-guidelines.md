@@ -5,7 +5,7 @@
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=d7fa09432e1e80aed3d199cb6f51a7f67e1717ba translatedAt=2026-11-05T00:56:15.859Z nl=2 -->
+<!-- md-trans-meta sourceCommit=35778266bfbc12bd146289de172c0dc1d2a4cd3a translatedAt=2026-11-28T08:48:22.200Z nl=2 -->
 
 ## Obtaining Arguments Passed by JS
 
@@ -522,8 +522,8 @@ If the semantics are violated in strict mode (default), an error will be thrown.
 
 [Communication Between Native Child Threads and the UI Main Thread](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/native_subthread-to-uimain)
 
-[How do I directly call ArkTS APIs in a C++ subthread on the native side without triggering callbacks on the ArkTS side?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs-V5/faqs-ndk-8-V5)
+[How do I directly call ArkTS APIs in a C++ subthread on the native side without triggering callbacks on the ArkTS side?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-8)
 
-[Are napi_env and napi_value instances shared across worker threads?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs-V5/faqs-ndk-55-V5)
+[Are napi_env and napi_value instances shared across worker threads?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-55)
 
-[How do I create a subthread on the native side? What are the restrictions? How does the native subthread communicate with the main thread?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs-V5/faqs-ndk-68-V5)
+[How do I create a subthread on the native side? What are the restrictions? How does the native subthread communicate with the main thread?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-68)

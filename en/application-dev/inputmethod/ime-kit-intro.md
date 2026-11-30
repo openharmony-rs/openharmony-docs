@@ -3,10 +3,10 @@
 <!--Kit: IME Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @codexu62-->
-<!--Designer: @andeszhang-->
+<!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8e856b06a34a819612cae112a81452d688b21bcf translatedAt=2026-08-15T01:52:11.441Z pushedAt=2026-08-15T08:39:00.989Z -->
+<!-- md-trans-meta sourceCommit=2cbda42c4c4d021b209c450c2aeca0f5cf7f2a86 translatedAt=2026-11-28T06:47:47.757Z nl=2 -->
 
 IME Kit is responsible for establishing a communication channel between the application in which the text input box is located and the input method application, to ensure that the two work together to provide text input, and also enables system applications to manage the input method application.
 

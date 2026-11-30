@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=416db6eb13a016384f62df8f06e9a44f2b2b3fc1 translatedAt=2026-11-05T06:16:33.950Z pushedAt=2026-08-10T12:20:56.305Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e76636f4dfde0fa0c89140ab20c637f9273545a8 translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Before using the camera application for preview, photo capture, video recording, and metadata management, you must create a camera session.
 
@@ -33,15 +33,17 @@ After the session configuration is complete, the application must commit the con
 
 2. Call the [createSession](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#createsession11) method in [cameraManager](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md) to create a session.
 
-   ```ts
+   <!-- @[camera_createSession](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
    // videoSession is used as an example.
-   function getSession(cameraManager: camera.CameraManager): camera.VideoSession | undefined {
+   createSessionFn(cameraManager: camera.CameraManager): camera.VideoSession | undefined {
      let videoSession: camera.VideoSession | undefined = undefined;
      try {
        videoSession = cameraManager.createSession(camera.SceneMode.NORMAL_VIDEO) as camera.VideoSession;
      } catch (error) {
        let err = error as BusinessError;
-       console.error(`Failed to create the session instance. error: ${err.code}`);
+       console.error(`Failed to create session instance. err code: ${err.code}`);
      }
      return videoSession;
    }
@@ -49,13 +51,16 @@ After the session configuration is complete, the application must commit the con
 
 3. Call the [beginConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#beginconfig11) method in [VideoSession](../../reference/apis-camera-kit/arkts-apis-camera-VideoSession.md) to configure the session.
 
-   ```ts
-   function beginConfig(videoSession: camera.VideoSession): void {
+   <!-- @[camera_beginConfig](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   // videoSession is used as an example.
+   beginConfigFn(videoSession: camera.VideoSession): void {
      try {
        videoSession.beginConfig();
      } catch (error) {
        let err = error as BusinessError;
-       console.error(`Failed to beginConfig. error: ${err.code}`);
+       console.error(`Failed to beginConfig. err code: ${err.code}`);
      }
    }
    ```
@@ -69,21 +74,25 @@ Call the [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Sessio
 > Before calling [addOutput](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#addoutput11) to add a camera output stream, you can call [canAddOutput](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#canaddoutput11) to check whether the current camera output stream can be added to the session.
 > For details about creating a camera input stream (cameraInput), see [Device Input Management](camera-device-input.md). For details about creating a camera preview output stream (previewOutput) and a photo output stream (photoOutput), see [Preview](camera-preview.md) and [Photo Capture](camera-shooting.md) respectively.
 
-   ```ts
-   async function startSession(videoSession: camera.VideoSession, cameraInput: camera.CameraInput, previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
+   <!-- @[camera_commit_session](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   // videoSession is used as an example.
+   async startSession(videoSession: camera.VideoSession, cameraInput: camera.CameraInput,
+     previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
      try {
        videoSession.addInput(cameraInput);
      } catch (error) {
        let err = error as BusinessError;
        console.error(`Failed to addInput. error: ${err.code}`);
      }
-     let canAddPreviewOutput : boolean = false;
+     let canAddPreviewOutput: boolean = false;
      try {
        canAddPreviewOutput = videoSession.canAddOutput(previewOutput);
      } catch (error) {
        let err = error as BusinessError;
        console.error(`Failed to add previewOutput. error: ${err.code}`);
-     } 
+     }
      if (!canAddPreviewOutput) {
        console.error(`Failed to add preview output.`);
        return;
@@ -94,7 +103,7 @@ Call the [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Sessio
        let err = error as BusinessError;
        console.error(`Failed to add previewOutput. error: ${err.code}`);
      }
-     let canAddPhotoOutput : boolean = false;
+     let canAddPhotoOutput: boolean = false;
      try {
        canAddPhotoOutput = videoSession.canAddOutput(photoOutput);
      } catch (error) {
@@ -116,9 +125,9 @@ Call the [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Sessio
      } catch (error) {
        let err = error as BusinessError;
        console.error(`Failed to commitConfig. error: ${err.code}`);
-      return;
+       return;
      }
-   
+
      try {
        await videoSession.start();
      } catch (error) {
@@ -130,15 +139,18 @@ Call the [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Sessio
 
 5. Control the session. You can call [stop](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#stop11) in **VideoSession** to stop the current session, and call [removeOutput](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#removeoutput11) and [addOutput](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#addoutput11) to switch to another session. The code snippet below uses removing the photo stream **photoOutput** and adding the video stream **videoOutput** as an example to complete the switching from photo capture to recording.
 
-   ```ts
-   async function switchOutput(videoSession: camera.VideoSession, videoOutput: camera.VideoOutput, photoOutput: camera.PhotoOutput): Promise<void> {
+   <!-- @[camera_switch_session](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   async switchOutput(videoSession: camera.VideoSession,
+     videoOutput: camera.VideoOutput, photoOutput: camera.PhotoOutput): Promise<void> {
      try {
        await videoSession.stop();
      } catch (error) {
        let err = error as BusinessError;
        console.error(`Failed to stop. error: ${err.code}`);
      }
-   
+
      try {
        videoSession.beginConfig();
      } catch (error) {
@@ -152,14 +164,18 @@ Call the [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Sessio
        let err = error as BusinessError;
        console.error(`Failed to remove photoOutput. error: ${err.code}`);
      }
+     let canAddVideoOutput: boolean = false;
      try {
-       videoSession.canAddOutput(videoOutput);
+       canAddVideoOutput = videoSession.canAddOutput(videoOutput);
      } catch (error) {
        let err = error as BusinessError;
        console.error(`Failed to add videoOutput error: ${err.code}`);
      }
      // Add the video output stream to the session.
      try {
+       if (!canAddVideoOutput) {
+         return;
+       }
        videoSession.addOutput(videoOutput);
      } catch (error) {
        let err = error as BusinessError;
@@ -171,7 +187,7 @@ Call the [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Sessio
        let err = error as BusinessError;
        console.error(`Failed to commitConfig. error: ${err.code}`);
      }
-   
+
      try {
        await videoSession.start();
      } catch (error) {

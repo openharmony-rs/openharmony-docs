@@ -5,7 +5,7 @@
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8d95ce71a533e95ed95b7973acfeabe378d2316f translatedAt=2026-11-05T00:56:15.859Z nl=2 -->
+<!-- md-trans-meta sourceCommit=417c684be39c83085308acfc324a3719ef69d97e translatedAt=2026-11-28T08:33:21.459Z nl=2 -->
 
 ## Data Types
 
@@ -39,8 +39,9 @@ typedef enum {
     napi_arraybuffer_expected,
     napi_detachable_arraybuffer_expected,
     napi_would_deadlock, /* unused */
-    napi_no_external_buffers_allowed,
-    napi_cannot_run_js
+    napi_create_ark_runtime_too_many_envs = 22,
+    napi_create_ark_runtime_only_one_env_per_thread = 23,
+    napi_destroy_ark_runtime_env_not_exist = 24
 } napi_status;
 ```
 
@@ -216,10 +217,6 @@ Function pointer used when an async operation is complete. When an async operati
 **napi_threadsafe_function_call_js**
 
 Function pointer used in the event loop thread to interact with ArkTS/JS to implement more complex scenarios. It is used in **napi_create_threadsafe_function(napi_env env,...,napi_threadsafe_function_call_js call_js_cb,...)**.
-
-**napi_cleanup_hook**
-
-Function pointer used with **napi_add_env_cleanup_hook**. It will be called when the environment is destroyed.
 
 **napi_async_cleanup_hook**
 

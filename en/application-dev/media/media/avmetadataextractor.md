@@ -6,9 +6,9 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=38236a392b26aa1df44666e8a345f2ae3c8d2d6e translatedAt=2026-08-11T01:50:02.964Z pushedAt=2026-08-11T12:10:05.991Z -->
+<!-- md-trans-meta sourceCommit=70a9e6c6e27f9046a1a3e83a5f3570c7e1359461 translatedAt=2026-11-28T08:00:58.641Z nl=2 -->
 
-You can use [AVMetadataExtractor](media-kit-intro.md#avmetadataextractor) to obtain metadata from a raw media asset. This topic walks you through on how to obtain the metadata of a media resource.
+You can use the [AVMetadataExtractor](media-kit-intro.md#avmetadataextractor) to obtain metadata from local or network media resources, such as the encoding format, resolution, audio album cover, and video thumbnails. This topic describes the AVMetadataExtractor features using metadata extraction from a media resource as an example.
 
 The full process of obtaining the metadata of a media asset includes creating an AVMetadataExtractor instance, setting resources, obtaining the metadata, obtaining the album cover of an audio resource or thumbnail of a video resource, and releasing the instance.
 
@@ -18,8 +18,9 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
 
 1. Use [createAVMetadataExtractor()](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavmetadataextractor11-1) to create an instance.
 
-   ```ts
-   import { media } from '@kit.MediaKit';
+   <!-- @[AVMetadataExtractor_CreateAVMetadataExtractor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Create an AVMetadataExtractor instance.
    let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
    ```
@@ -30,97 +31,108 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
 
    - If **fdSrc** is set, you can use **ResourceManager.getRawFd** to open the HAP resource file descriptor. For details, see [getRawFd](../../reference/apis-localization-kit/js-apis-resource-manager.md#getrawfd9) in the **ResourceManager** API. You can also access the corresponding resource through the app sandbox path (ensure the resource is available). For details, see [Obtaining Application File Paths](../../application-models/application-context-stage.md#obtaining-application-file-paths). For an introduction to the app sandbox and how to push files to it, see [Application Sandbox](../../file-management/app-sandbox-directory.md).
 
-     ```ts
-     import { common } from '@kit.AbilityKit';
-     import { media } from '@kit.MediaKit';
-
+     <!-- @[AVMetadataExtractor_SetFdSrc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+     
+     ``` TypeScript
      // Create an AVMetadataExtractor instance.
      let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
      // Obtain the file descriptor of the resource file in the rawfile directory and set the fdSrc property.
      // Obtain the context of the ability to which the current component belongs and obtain the application file path through the context.
-     let context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+     let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
      // Set fdSrc. test.mp3 is a preset resource in the rawfile directory. Replace it with the actual one.
      avMetadataExtractor.fdSrc = await context.resourceManager.getRawFd('test.mp3');
      ```
 
    - To set **dataSrc**, set **callback** in **dataSrc** to ensure that the corresponding resource can be correctly read when the callback is invoked, and use the application sandbox directory to access the resource. For details, see [Obtaining Application File Paths](../../application-models/application-context-stage.md#obtaining-application-file-paths). For details about the application sandbox and how to push files to the application sandbox directory, see [File Management](../../file-management/app-sandbox-directory.md).
-
-     ```ts
-     import { fileIo, ReadOptions } from '@kit.CoreFileKit';
-     import { common } from '@kit.AbilityKit';
-     import { media } from '@kit.MediaKit';
-     const TAG = 'MetadataDemo';
-
-     // Create an AVMetadataExtractor instance.
-     let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
-     let context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-     let rootPath: string = context.filesDir; // Application file directory.
-     let testFilename: string = '/test.mp3'; // test.mp3 is a preset resource in the application file directory. Replace it with the actual one.
-     // Use the fileIo system to open the sandbox address to obtain the media file address and set the dataSrc property.
-     // Obtain the sandbox address filesDir through UIAbilityContext. The stage model is used as an example.
-     let fd: number = fileIo.openSync(rootPath + testFilename).fd;
-     let fileSize: number = fileIo.statSync(rootPath + testFilename).size;
-     // Set the dataSrc descriptor, obtain resources from the file through a callback, and write the resources to the buffer.
-     let dataSrc: media.AVDataSrcDescriptor = {
-       fileSize: fileSize,
-       callback: (buffer, len, pos) => {
-         if (buffer == undefined || len == undefined || pos == undefined) {
-           console.error(TAG, `dataSrc callback param invalid`);
+     
+     <!-- @[AVMetadataExtractor_SetDataSrc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+     
+     ``` TypeScript
+     let fd: number = -1;
+     try {
+       // Create an AVMetadataExtractor instance.
+       let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
+       let context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+       let rootPath: string = context.filesDir; // Application file directory.
+       let testFilename: string = '/test.mp3'; // test.mp3 is a preset resource in the application file directory. Replace it with the actual one.
+       // Use the fileIo system to open the sandbox address to obtain the media file address and set the dataSrc property.
+       // Obtain the sandbox address filesDir through UIAbilityContext. The stage model is used as an example.
+       fd = fileIo.openSync(rootPath + testFilename).fd;
+       let fileSize: number = fileIo.statSync(this.rootPath + this.testFilename).size;
+       // Set the dataSrc descriptor, obtain resources from the file through a callback, and write the resources to the buffer.
+       let dataSrc: media.AVDataSrcDescriptor = {
+         fileSize: fileSize,
+         callback: (buffer, len: number, pos: number) => {
+           if (buffer == undefined || len == undefined || pos == undefined) {
+             console.error(TAG, `dataSrc callback param invalid`);
+             return -1;
+           }
+           let options: ReadOptions = {
+             offset: pos,
+             length: len
+           };
+           let num = fileIo.readSync(fd, buffer, options);
+           console.info(TAG, 'readAt end, num: ' + num);
+           if (num > 0 && fileSize >= pos) {
+             return num;
+           }
            return -1;
          }
-         let options: ReadOptions = {
-           offset: pos,
-           length: len
-         };
-         let num = fileIo.readSync(fd, buffer, options);
-         console.info(TAG, 'readAt end, num: ' + num);
-         if (num > 0 && fileSize >= pos) {
-           return num;
+       };
+       // Set the dataSrc property.
+       avMetadataExtractor.dataSrc = dataSrc;
+     
+       // ...
+     } catch (e) {
+       console.error(TAG + `FetchMetadataFromDataSrc, code is ${e.code}, message is ${e.message}`);
+     } finally {
+       // Ensure that the file stream is closed.
+       if (fd >= 0) {
+         try {
+           // Close the fd after completing subsequent metadata retrieval or frame extraction operations.
+           fileIo.closeSync(fd);
+         } catch (e) {
+           console.error(TAG + `closeSync failed, code is ${e.code}, message is ${e.message}`);
          }
-         return -1;
        }
-     };
-     // Set the dataSrc property.
-     avMetadataExtractor.dataSrc = dataSrc;
-
-     // Close the fd after completing subsequent metadata retrieval or frame extraction operations.
-     fileIo.closeSync(fd);
+     }
      ```
 
    - If [setUrlSource](../../reference/apis-media-kit/arkts-apis-media-AVMetadataExtractor.md#seturlsource20) is used, fill in both the **url** and **headers** properties correctly to ensure that the URL is accessible.
 
-     ```ts
-     import { media } from '@kit.MediaKit';
-
+     <!-- @[AVMetadataExtractor_SetUrlSource](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+     
+     ``` TypeScript
      // Create an AVMetadataExtractor instance.
      let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
      // Call setUrlSource to set the URL of the online on-demand media resource, so as to obtain online audio and video metadata and online video thumbnails.
-     let url: string = 'http://xx.mp4';
+     let url: string = '/test.mp4';
      let headers: Record<string, string> = {
-       "User-Agent" : "User-Agent-Value"
+       'User-Agent' : 'User-Agent-Value'
      };
      avMetadataExtractor.setUrlSource(url, headers);
      ```
 
    - If different AVMetadataExtractor or [AVImageGenerator](../../reference/apis-media-kit/arkts-apis-media-AVImageGenerator.md) instances need to operate the same resource, the file descriptor needs to be opened for multiple times. Therefore, do not share a file descriptor.
 
-     ```ts
-     import { common } from '@kit.AbilityKit';
-     import { fileIo } from '@kit.CoreFileKit';
-     import { media } from '@kit.MediaKit';
-
+     <!-- @[AVMetadataExtractor_SetOpenSync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+     
+     ``` TypeScript
      // Create an AVMetadataExtractor instance.
      let avMetadataExtractor: media.AVMetadataExtractor = await media.createAVMetadataExtractor();
      // Use the fileIo system to open the sandbox address to obtain the media file address and set the fdSrc property.
      let context: Context = this.getUIContext().getHostContext() as common.UIAbilityContext;
      let rootPath: string = context.filesDir; // Application file directory.
      let testFilename: string = '/test.mp3'; // test.mp3 is a preset resource in the application file directory. Replace it with the actual one.
-     avMetadataExtractor.fdSrc = fileIo.openSync(rootPath + testFilename); // Set the fdSrc property.
+     file = fileIo.openSync(this.rootPath + this.testFilename); // Set the fdSrc property.
+     avMetadataExtractor.fdSrc = file;
      ```
 
 3. Obtain metadata. Specifically, call **fetchMetadata()** to obtain an [AVMetadata](../../reference/apis-media-kit/arkts-apis-media-i.md#avmetadata11) object. You can access its properties to obtain the metadata.
 
-   ```ts
+   <!-- @[AVMetadataExtractor_FetchMetadata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the metadata (callback mode).
    avMetadataExtractor.fetchMetadata((error, metadata) => {
      if (error) {
@@ -128,14 +140,20 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
        return;
      }
    })
+   ```
 
+   <!-- @[AVMetadataExtractor_FetchMetadataPromise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the metadata (promise mode).
    let metadata = await avMetadataExtractor.fetchMetadata();
    ```
 
 4. For a video resource, you can use **fetchMetadata** to obtain the width and height of the video resource from the metadata of the AVMetadata object.
 
-   ```ts
+   <!-- @[AVMetadataExtractor_Width_Height](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the width and height of the video resource.
    let metadata = await avMetadataExtractor.fetchMetadata();
    let width = metadata.videoWidth;
@@ -144,10 +162,9 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
 
 5. For an audio resource, in addition to obtaining metadata such as the title and duration of the audio resource through the AVMetadata object, you can retrieve the album cover by calling **fetchAlbumCover()**.
 
-   ```ts
-   import { image } from '@kit.ImageKit';
-   // Declare a pixelMap object, which is used for image display.
-   @State pixelMap: image.PixelMap | undefined = undefined;
+   <!-- @[AVMetadataExtractor_fetchAlbumCover](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the album cover (callback mode).
    avMetadataExtractor.fetchAlbumCover((err, pixelMap) => {
      if (err) {
@@ -155,18 +172,22 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
        return;
      }
      this.pixelMap = pixelMap;
+     // ...
    })
+   ```
 
+   <!-- @[AVMetadataExtractor_fetchAlbumCoverPromise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Obtain the album cover (promise mode).
    this.pixelMap = await avMetadataExtractor.fetchAlbumCover();
    ```
 
 6. (Optional) Call **fetchFrameByTime** to obtain the video thumbnail.
 
-   ```ts
-   import { image } from '@kit.ImageKit';
-   // Declare a pixelMap object, which is used for image display.
-   @State pixelMap: image.PixelMap | undefined = undefined;
+   <!-- @[AVMetadataExtractor_FetchFrameByTime](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Declare the input parameters of the API.
    let timeUs: number = 0;
    let queryOption: media.AVImageQueryOptions = media.AVImageQueryOptions.AV_IMAGE_QUERY_PREVIOUS_SYNC;
@@ -180,10 +201,9 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
 
 7. (Optional) Call **fetchFramesByTimes** to obtain video thumbnails in batches.
 
-   ```ts
-   import { image } from '@kit.ImageKit';
-   // Declare a pixelMap object, which is used for image display.
-   @State pixelMap: image.PixelMap | undefined = undefined;
+   <!-- @[AVMetadataExtractor_FetchFramesByTimes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Declare the input parameters of the API.
    let timesUs: number[] = [0];
    let queryOption: media.AVImageQueryOptions = media.AVImageQueryOptions.AV_IMAGE_QUERY_PREVIOUS_SYNC;
@@ -192,7 +212,8 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
      height : 300
    }
    // Obtain the video thumbnail (callback mode).
-   avMetadataExtractor.fetchFramesByTimes(timesUs, queryOption, param, (frameInfo: media.FrameInfo, err: BusinessError) => {
+   avMetadataExtractor.fetchFramesByTimes(timesUs, queryOption, param, (frameInfo: media.FrameInfo,
+     err: BusinessError) => {
      if (err) {
        console.error(TAG, `fetch frame failed, error code: ${err.code}, error message: ${err.message}`);
        return;
@@ -201,15 +222,17 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
      if (frameInfo !== undefined && frameInfo.image !== undefined) {
        this.pixelMap = frameInfo.image;
      }
-   })
-
+   });
+   
    // Batch thumbnail extraction may take a long time. You can call cancelAllFetchFrames to stop all thumbnail extraction tasks on the current extractor (effective only for batch extraction APIs).
    avMetadataExtractor.cancelAllFetchFrames();
    ```
 
 8. Call **release()** to release the instance.
 
-   ```ts
+   <!-- @[AVMetadataExtractor_Release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Release the instance (callback mode).
    avMetadataExtractor.release((error) => {
      if (error) {
@@ -218,7 +241,11 @@ For details about the APIs, see [AVMetadataExtractor](../../reference/apis-media
      }
      console.info(TAG, `release success.`);
    })
+   ```
 
+   <!-- @[AVMetadataExtractor_ReleasePromise](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVMetadataExtractor/AVMetadataExtractorArkTS/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
    // Release the instance (promise mode).
    avMetadataExtractor.release();
    ```

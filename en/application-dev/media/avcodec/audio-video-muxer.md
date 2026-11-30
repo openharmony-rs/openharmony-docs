@@ -6,7 +6,7 @@
 <!--Designer: @dpy2650--->
 <!--Tester: @baotianhao-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8edc9bc0a2cabc0f28ab37f9be848d5c11ab3bbc translatedAt=2026-11-09T07:44:51.825Z pushedAt=2026-11-09T08:09:58.220Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d34b6809aea9d44f2f6865cc335184cdacb3e55c translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 You can call native APIs to multiplex audio and video streams, that is, to store encoded audio and video data to a file in a certain format.
 
@@ -55,7 +55,9 @@ For details about the keys to be configured for different container formats, see
 
 1. Add the header files.
 
-   ```c++
+   <!-- @[Muxer::Include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    #include <multimedia/player_framework/native_avmuxer.h>
    #include <multimedia/player_framework/native_avcodec_base.h>
    #include <multimedia/player_framework/native_avformat.h>
@@ -113,51 +115,64 @@ For details about the keys to be configured for different container formats, see
    >
    > The defined keys must be set before **OH_AVMuxer_Start()** is called, and custom keys can be set before **OH_AVMuxer_Stop()** is called.
 
-   ```c++
-   OH_AVFormat *format = OH_AVFormat_Create(); // Create a format using OH_AVFormat_Create.
-
+   <!-- @[Muxer::SetFileLevelData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
+   OH_AVFormat *format = OH_AVFormat_Create(); // Use OH_AVFormat_Create to create the format.
+   
    // Set the defined keys.
-   OH_AVFormat_SetStringValue(format, OH_MD_KEY_CREATION_TIME, "2024-12-28T00:00:00.000000Z"); // Starting from API version 14, supports setting the creation time (in ISO 8601 standard time format, UTC time).
-   OH_AVFormat_SetStringValue(format, OH_MD_KEY_COMMENT, "comment test"); // Starting from API version 20, supports setting a comment. The value type is string.
-   OH_AVFormat_SetIntValue(format, OH_MD_KEY_ENABLE_MOOV_FRONT, 1); // Starting from API version 20, supports placing the moov box before the mdat box. The default value is 0. Set to 1 to place the moov box before the mdat box.
-   OH_AVFormat_SetFloatValue(format, OH_MD_KEY_LATITUDE, 39.9); // Starting from API version 24, supports setting the latitude. The value type is float, with a range of [-90.0, 90.0]. When setting geographic location information, both latitude and longitude are mandatory; you cannot set only one of them.
-   OH_AVFormat_SetFloatValue(format, OH_MD_KEY_LONGITUDE, 116.3); // Starting from API version 24, supports setting the longitude. The value type is float, with a range of [-180.0, 180.0]. When setting geographic location information, both latitude and longitude are mandatory; you cannot set only one of them.
-   OH_AVFormat_SetFloatValue(format, OH_MD_KEY_ALTITUDE, 44.4); // Starting from API version 24, supports setting the altitude. The value type is float. Altitude is optional when setting geographic location information.
-
-   // Set a custom key (starting with com.openharmony.).
-   OH_AVFormat_SetIntValue(format, "com.openharmony.testInt", 1024); // The value type is int32_t.
-   OH_AVFormat_SetFloatValue(format, "com.openharmony.testFloat", 1.024); // The value type is float.
+   // Setting the creation time is supported since API version 14 (using the ISO 8601 standard time format in UTC).
+   OH_AVFormat_SetStringValue(format, OH_MD_KEY_CREATION_TIME, "2024-12-28T00:00:00.000000Z");
+   OH_AVFormat_SetStringValue(format, OH_MD_KEY_COMMENT, "comment test"); // Setting the comment is supported since API version 20. The value type is string.
+   // Starting from API version 20, supports placing the moov box before the mdat box. The default value is 0. Set to 1 to place the moov box before the mdat box.
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_ENABLE_MOOV_FRONT, 1);
+   // Starting from API version 24, supports setting the latitude. The value type is float, with a range of [-90.0, 90.0]. When setting geographic location information, both latitude and longitude are mandatory; you cannot set only one of them.
+   OH_AVFormat_SetFloatValue(format, OH_MD_KEY_LATITUDE, KEY_LATITUDE);
+   // Starting from API version 24, supports setting the longitude. The value type is float, with a range of [-180.0, 180.0]. When setting geographic location information, both latitude and longitude are mandatory; you cannot set only one of them.
+   OH_AVFormat_SetFloatValue(format, OH_MD_KEY_LONGITUDE, KEY_LONGITUDE);
+   // Starting from API version 24, supports setting the altitude. The value type is float. Altitude is optional when setting geographic location information.
+   OH_AVFormat_SetFloatValue(format, OH_MD_KEY_ALTITUDE, KEY_ALTITUDE);
+   
+   // Set a user-defined key (must start with com.openharmony.).
+   OH_AVFormat_SetIntValue(format, "com.openharmony.testInt", OPENHARMONY_TEST_INT); // The value type is int32_t.
+   OH_AVFormat_SetFloatValue(format, "com.openharmony.testFloat", OPENHARMONY_TEST_FLOAT); // The value type is float.
    OH_AVFormat_SetStringValue(format, "com.openharmony.testString", "string test"); // The value type is string, with a maximum length of 256 characters.
    uint8_t testData[] = {1, 2, 3};
-   OH_AVFormat_SetBuffer(format, "com.openharmony.testBuffer", testData, sizeof(testData)); // Starting from API version 20, supports the value type uint8_t*.
-
-   int ret = OH_AVMuxer_SetFormat(muxer, format); // Set format data to the muxer.
+   // Starting from API version 20, supports the value type uint8_t*.
+   OH_AVFormat_SetBuffer(format, "com.openharmony.testBuffer", testData, sizeof(testData));
+   
+   int ret = OH_AVMuxer_SetFormat(muxer_, format); // Set the muxer format.
    if (ret != AV_ERR_OK) {
-      // Failed to set the format because no valid key data to be written is found.
+       // Failed to set the format. No valid key data to write was found.
+       AVCODEC_SAMPLE_LOGW("Set format failed, ret: %{public}d", ret);
    }
-   OH_AVFormat_Destroy(format); // Destroy the format.
+   OH_AVFormat_Destroy(format); // Destroy.
    ```
 
 5. Add an audio track.
 
    **Method 1: Use OH_AVFormat_Create to create the format.**
 
-   ```c++
-   int audioTrackId = -1;
-   uint8_t *buffer = ...; // Encoding configuration data. If there is no configuration data, leave the parameter unspecified.
-   size_t size = ...;  // Length of the encoding configuration data. Set this parameter based on project requirements.
-   OH_AVFormat *formatAudio = OH_AVFormat_Create(); // Use OH_AVFormat_Create to create a format. This example muxes AAC-LC audio with a 44100 Hz sample rate and 2 channels.
-   OH_AVFormat_SetStringValue(formatAudio, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC); // Mandatory.
-   OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_AUD_SAMPLE_RATE, 44100); // Mandatory.
-   OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_AUD_CHANNEL_COUNT, 2); // Mandatory.
-   OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_PROFILE, AAC_PROFILE_LC); // Optional.
-   OH_AVFormat_SetBuffer(formatAudio, OH_MD_KEY_CODEC_CONFIG, buffer, size); // Optional.
+   <!-- @[Muxer::AddAudioTrackByCreate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
    
-   int ret = OH_AVMuxer_AddTrack(muxer, &audioTrackId, formatAudio);
-   if (ret != AV_ERR_OK || audioTrackId < 0) {
-       // Failure to add the audio track.
+   ``` C++
+   int audioTrackId = -1;
+   uint8_t *buffer = nullptr; // Encoding configuration data. If there is no configuration data, leave the parameter unspecified.
+   size_t size = 0;  // Length of the encoding configuration data. Set this parameter based on project requirements.
+   OH_AVFormat *formatAudio = OH_AVFormat_Create(); // Use OH_AVFormat_Create to create a format. This example muxes AAC-LC audio with a 44100 Hz sample rate and 2 channels.
+   CHECK_AND_RETURN_RET_LOG(formatAudio != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create audio format failed");
+   OH_AVFormat_SetStringValue(formatAudio, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC); // Mandatory.
+   OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_AUD_SAMPLE_RATE, AUD_SAMPLE_RATE); // Mandatory.
+   OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_AUD_CHANNEL_COUNT, AUD_CHANNEL_COUNT); // Mandatory.
+   OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_PROFILE, AAC_PROFILE_LC); // Optional.
+   if (buffer != nullptr && size > 0) {
+       OH_AVFormat_SetBuffer(formatAudio, OH_MD_KEY_CODEC_CONFIG, buffer, size); // Optional.
    }
-   OH_AVFormat_Destroy (formatAudio); // Destroy the format.
+   
+   int ret = OH_AVMuxer_AddTrack(muxer_, &audioTrackId, formatAudio);
+   OH_AVFormat_Destroy(formatAudio); // Destroy.
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && audioTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add audio track failed, ret: %{public}d", ret);
    ```
 
    **Method 2: Use OH_AVFormat_CreateAudioFormat to create the format.**
@@ -191,25 +206,31 @@ For details about the keys to be configured for different container formats, see
 
    **Method 1: Use OH_AVFormat_Create to create the format.**
 
-   ```c++
+   <!-- @[Muxer::AddVideoTrackByCreate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    int videoTrackId = -1;
-   uint8_t *buffer = ...; // Encoding configuration data. If there is no configuration data, leave the parameter unspecified.
-   size_t size = ...;  // Length of the encoding configuration data. Set this parameter based on project requirements.
+   uint8_t *buffer = nullptr; // Encoding configuration data. If there is no configuration data, leave the parameter unspecified.
+   size_t size = 0;  // Length of the encoding configuration data. Set this parameter based on project requirements.
    OH_AVFormat *formatVideo = OH_AVFormat_Create();
+   CHECK_AND_RETURN_RET_LOG(formatVideo != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create video format failed");
    OH_AVFormat_SetStringValue(formatVideo, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_VIDEO_AVC); // Mandatory.
-   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_WIDTH, 1280); // Mandatory.
-   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_HEIGHT, 720); // Mandatory.
-   OH_AVFormat_SetBuffer(formatVideo, OH_MD_KEY_CODEC_CONFIG, buffer, size); // Optional.
+   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_WIDTH, KEY_WIDTH); // Mandatory.
+   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_HEIGHT, KEY_HEIGHT); // Mandatory.
+   if (buffer != nullptr && size > 0) {
+       OH_AVFormat_SetBuffer(formatVideo, OH_MD_KEY_CODEC_CONFIG, buffer, size); // Optional.
+   }
    OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // Color information, optional.
-   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // Color information, optional.
-   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // Color information, optional.
+   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+       OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // Color information, optional.
+   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_MATRIX_COEFFICIENTS,
+       OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // Color information, optional.
    OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_RANGE_FLAG, 1); // Color information, optional. A value of 0 indicates limited range, and a value of 1 indicates full range.
    
-   int ret = OH_AVMuxer_AddTrack(muxer, &videoTrackId, formatVideo);
-   if (ret != AV_ERR_OK || videoTrackId < 0) {
-       // Failure to add the video track.
-   }
-   OH_AVFormat_Destroy(formatVideo); // Destroy the format.
+   int ret = OH_AVMuxer_AddTrack(muxer_, &videoTrackId, formatVideo);
+   OH_AVFormat_Destroy(formatVideo); // Destroy.
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && videoTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add video track failed, ret: %{public}d", ret);
    ```
 
    **Method 2: Use OH_AVFormat_CreateVideoFormat to create the format.**
@@ -265,76 +286,90 @@ For details about the keys to be configured for different container formats, see
 
    Add an audio auxiliary track.
 
-   ```c++
+   <!-- @[Muxer::AddAudioAuxiliaryTrack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    int32_t audioAuxlTrackId = -1;
    std::vector<int32_t> audioTrackIDsVector = {0}; // Set the IDs of the audio auxiliary tracks based on the actual situation. Multiple values can be entered.
    int32_t *audioAuxlTrackIDs = audioTrackIDsVector.data();
    OH_AVFormat *audioAuxlFormat = OH_AVFormat_Create();
+   CHECK_AND_RETURN_RET_LOG(audioAuxlFormat != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create audio format failed");
    OH_AVFormat_SetStringValue(audioAuxlFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_AUDIO_AAC); // Mandatory.
-   OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_AUD_SAMPLE_RATE, 44100); // Mandatory.
-   OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_AUD_CHANNEL_COUNT, 2); // Mandatory.
+   OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_AUD_SAMPLE_RATE, AUD_SAMPLE_RATE); // Mandatory.
+   OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_AUD_CHANNEL_COUNT, AUD_CHANNEL_COUNT); // Mandatory.
    OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_PROFILE, AAC_PROFILE_LC); // Optional.
-   OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_TRACK_TYPE, static_cast<int32_t>(OH_MediaType::MEDIA_TYPE_AUXILIARY)); // Mandatory.
+   OH_AVFormat_SetIntValue(audioAuxlFormat, OH_MD_KEY_TRACK_TYPE,
+       static_cast<int32_t>(OH_MediaType::MEDIA_TYPE_AUXILIARY)); // Mandatory.
    OH_AVFormat_SetStringValue(audioAuxlFormat, OH_MD_KEY_TRACK_REFERENCE_TYPE, "auxl"); // Mandatory.
-   OH_AVFormat_SetStringValue(audioAuxlFormat, OH_MD_KEY_TRACK_DESCRIPTION, "com.openharmony.audiomode.auxiliary"); // Mandatory.
-   OH_AVFormat_SetIntBuffer(audioAuxlFormat, OH_MD_KEY_REFERENCE_TRACK_IDS, audioAuxlTrackIDs, audioTrackIDsVector.size()); // Mandatory.
-
-   int ret = OH_AVMuxer_AddTrack(muxer, &audioAuxlTrackId, audioAuxlFormat);
-   if (ret != AV_ERR_OK || audioAuxlTrackId < 0) {
-       // Failed to add the audio auxiliary track.
-   }
+   OH_AVFormat_SetStringValue(audioAuxlFormat, OH_MD_KEY_TRACK_DESCRIPTION,
+       "com.openharmony.audiomode.auxiliary"); // Mandatory.
+   OH_AVFormat_SetIntBuffer(audioAuxlFormat, OH_MD_KEY_REFERENCE_TRACK_IDS, audioAuxlTrackIDs,
+       audioTrackIDsVector.size()); // Mandatory.
+   
+   int ret = OH_AVMuxer_AddTrack(muxer_, &audioAuxlTrackId, audioAuxlFormat);
+   OH_AVFormat_Destroy(audioAuxlFormat);
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && audioAuxlTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add audio auxiliary track failed, ret: %{public}d", ret);
    ```
 
    Add a video auxiliary track.
 
-   ```c++
+   <!-- @[Muxer::AddVideoAuxiliaryTrack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    int32_t videoAuxlTrackId = -1;
    std::vector<int32_t> videoTrackIDsVector = {0}; // Set the IDs of the video auxiliary tracks based on the actual situation. Multiple values can be entered.
    int32_t *videoAuxlTrackIDs = videoTrackIDsVector.data();
    OH_AVFormat *videoAuxlFormat = OH_AVFormat_Create();
+   CHECK_AND_RETURN_RET_LOG(videoAuxlFormat != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create video format failed");
    OH_AVFormat_SetStringValue(videoAuxlFormat, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_VIDEO_AVC); // Mandatory.
-   OH_AVFormat_SetIntValue(videoAuxlFormat, OH_MD_KEY_WIDTH, 1280); // Mandatory.
-   OH_AVFormat_SetIntValue(videoAuxlFormat, OH_MD_KEY_HEIGHT, 720); // Mandatory.
-   OH_AVFormat_SetIntValue(videoAuxlFormat, OH_MD_KEY_TRACK_TYPE, static_cast<int32_t>(OH_MediaType::MEDIA_TYPE_AUXILIARY)); // Mandatory.
+   OH_AVFormat_SetIntValue(videoAuxlFormat, OH_MD_KEY_WIDTH, KEY_WIDTH); // Mandatory.
+   OH_AVFormat_SetIntValue(videoAuxlFormat, OH_MD_KEY_HEIGHT, KEY_HEIGHT); // Mandatory.
+   OH_AVFormat_SetIntValue(videoAuxlFormat, OH_MD_KEY_TRACK_TYPE,
+       static_cast<int32_t>(OH_MediaType::MEDIA_TYPE_AUXILIARY)); // Mandatory.
    OH_AVFormat_SetStringValue(videoAuxlFormat, OH_MD_KEY_TRACK_REFERENCE_TYPE, "vdep"); // Mandatory.
    OH_AVFormat_SetStringValue(videoAuxlFormat, OH_MD_KEY_TRACK_DESCRIPTION, "com.openharmony.moviemode.depth"); // Mandatory.
-   OH_AVFormat_SetIntBuffer(videoAuxlFormat, OH_MD_KEY_REFERENCE_TRACK_IDS, videoAuxlTrackIDs, videoTrackIDsVector.size()); // Mandatory.
-
-   int ret = OH_AVMuxer_AddTrack(muxer, &videoAuxlTrackId, videoAuxlFormat);
-   if (ret != AV_ERR_OK || videoAuxlTrackId < 0) {
-       // Failed to add the video auxiliary track.
-   }
+   OH_AVFormat_SetIntBuffer(videoAuxlFormat, OH_MD_KEY_REFERENCE_TRACK_IDS, videoAuxlTrackIDs,
+       videoTrackIDsVector.size()); // Mandatory.
+   
+   int ret = OH_AVMuxer_AddTrack(muxer_, &videoAuxlTrackId, videoAuxlFormat);
+   OH_AVFormat_Destroy(videoAuxlFormat);
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && videoAuxlTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add video auxiliary track failed, ret: %{public}d", ret);
    ```
 
 8. Add a cover track.
 
    **Method 1: Use OH_AVFormat_Create to create the format.**
 
-   ```c++
+   <!-- @[Muxer::AddCoverTrackByCreate](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    int coverTrackId = -1;
    OH_AVFormat *formatCover = OH_AVFormat_Create();
+   CHECK_AND_RETURN_RET_LOG(formatCover != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "Create cover format failed");
    OH_AVFormat_SetStringValue(formatCover, OH_MD_KEY_CODEC_MIME, OH_AVCODEC_MIMETYPE_IMAGE_JPG);
-   OH_AVFormat_SetIntValue(formatCover, OH_MD_KEY_WIDTH, 1280);
-   OH_AVFormat_SetIntValue(formatCover, OH_MD_KEY_HEIGHT, 720);
+   OH_AVFormat_SetIntValue(formatCover, OH_MD_KEY_WIDTH, KEY_WIDTH);
+   OH_AVFormat_SetIntValue(formatCover, OH_MD_KEY_HEIGHT, KEY_HEIGHT);
    
-   int ret = OH_AVMuxer_AddTrack(muxer, &coverTrackId, formatCover);
-   if (ret != AV_ERR_OK || coverTrackId < 0) {
-       // Failure to add the cover track.
-   }
-   OH_AVFormat_Destroy(formatCover); // Destroy the format.
+   int ret = OH_AVMuxer_AddTrack(muxer_, &coverTrackId, formatCover);
+   OH_AVFormat_Destroy(formatCover); // Destroy.
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && coverTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add cover track failed, ret: %{public}d", ret);
    ```
 
    **Method 2: Use OH_AVFormat_CreateVideoFormat to create the format.**
 
-   ```c++
+   <!-- @[Muxer::CreateFormat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    int coverTrackId = -1;
    OH_AVFormat *formatCover = OH_AVFormat_CreateVideoFormat(OH_AVCODEC_MIMETYPE_IMAGE_JPG, 1280, 720);
    
-   int ret = OH_AVMuxer_AddTrack(muxer, &coverTrackId, formatCover);
-   if (ret != AV_ERR_OK || coverTrackId < 0) {
-       // Failure to add the cover track.
-   }
-   OH_AVFormat_Destroy(formatCover); // Destroy the format.
+   int ret = OH_AVMuxer_AddTrack(muxer_, &coverTrackId, formatCover);
+   OH_AVFormat_Destroy(formatCover); // Destroy.
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && coverTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add cover track failed, ret: %{public}d", ret);
    ```
 
 9. Call **OH_AVMuxer_Start()** to start multiplexing.
@@ -381,19 +416,19 @@ For details about the keys to be configured for different container formats, see
 
     In this sample, buffer is an AVBuffer output by the encoder. Before muxing, call OH_AVBuffer_SetBufferAttr() to set attributes such as pts, size, and flags, and select the audio or video track with GetAudioTrackId()/GetVideoTrackId(). When muxing cover art, write an entire image in one operation. The following example shows how to write data:
 
-    <!-- @[Recorder::AudioEncOutputThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/Recorder.cpp) -->
+    <!-- @[Recorder::AudioEncOutputThread](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/recorder/core/Recorder.cpp) -->
     
     ``` C++
     void Recorder::AudioEncOutputThread()
     {
         while (true) {
             CHECK_AND_BREAK_LOG(isStarted_, "Work done, thread out");
-
+    
             std::shared_ptr<CodecBufferInfo> bufferInfo = audioEncContext_->outputBufferQueue.Dequeue();
             std::shared_lock<std::shared_mutex> codecLock(audioEncContext_->codecMutex);
             CHECK_AND_BREAK_LOG(isStarted_, "Work done, thread out");
             CHECK_AND_CONTINUE_LOG(bufferInfo != nullptr, "Buffer queue is empty, continue");
-
+    
             audioEncContext_->outputFrameCount++;
             AVCODEC_SAMPLE_LOGW(
                 "Audio Out buffer count: %{public}u, size: %{public}d, flag: %{public}u, pts: %{public}" PRId64,
@@ -472,7 +507,9 @@ For details about the keys to be configured for FLV format multiplexing, see [Me
 
 1. Add the header files.
 
-   ```c++
+   <!-- @[Muxer::Include](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    #include <multimedia/player_framework/native_avmuxer.h>
    #include <multimedia/player_framework/native_avcodec_base.h>
    #include <multimedia/player_framework/native_avformat.h>
@@ -497,19 +534,24 @@ For details about the keys to be configured for FLV format multiplexing, see [Me
    > - The defined keys must be set before **OH_AVMuxer_Start()** is called, and custom keys can be set before **OH_AVMuxer_Stop()** is called.
    > - The FLV format does not support **OH_MD_KEY_ENABLE_MOOV_FRONT**.
 
-   ```c++
+   <!-- @[Muxer::AddFileData](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    OH_AVFormat *format = OH_AVFormat_Create(); // Use OH_AVFormat_Create to create the format.
-
+   
    // Set the defined keys.
-   OH_AVFormat_SetStringValue(format, OH_MD_KEY_CREATION_TIME, "2024-12-28T00:00:00.000000Z"); // Setting the creation time is supported since API version 14 (using the ISO 8601 standard time format in UTC).
-   OH_AVFormat_SetStringValue(format, OH_MD_KEY_COMMENT, "comment test"); // Setting the comment is supported since API version 20. The value type is string.
-
+   // Setting the creation time is supported since API version 14 (using the ISO 8601 standard time format in UTC).
+   OH_AVFormat_SetStringValue(format, OH_MD_KEY_CREATION_TIME, "2024-12-28T00:00:00.000000Z");
+   // Setting the comment is supported since API version 20. The value type is string.
+   OH_AVFormat_SetStringValue(format, OH_MD_KEY_COMMENT, "comment test");
+   
    // Set a user-defined key (must start with com.openharmony.).
    OH_AVFormat_SetStringValue(format, "com.openharmony.testString", "string test"); // The value type is string, with a maximum length of 256 characters.
-
-   int ret = OH_AVMuxer_SetFormat(muxer, format); // Set the muxer format.
+   
+   int ret = OH_AVMuxer_SetFormat(muxer_, format); // Set the muxer format.
    if (ret != AV_ERR_OK) {
-      // Failed to set the format. No valid key data to write was found.
+       // Failed to set the format. No valid key data to write was found.
+       AVCODEC_SAMPLE_LOGW("Set format failed, ret: %{public}d", ret);
    }
    OH_AVFormat_Destroy(format); // Destroy.
    ```
@@ -522,17 +564,18 @@ For details about the keys to be configured for FLV format multiplexing, see [Me
    >
    > When the audio codec type is HE-AAC (AAC_PROFILE_HE or AAC_PROFILE_HE_V2), only sample rates greater than or equal to 16000 Hz are supported.
    
-   ```c++
+   <!-- @[Muxer::AddAACTrack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    int audioTrackId = -1;
    // Example: multiplexing AAC-LC audio with a 44100 Hz sample rate and 2 channels.
    OH_AVFormat *formatAudio = OH_AVFormat_CreateAudioFormat(OH_AVCODEC_MIMETYPE_AUDIO_AAC, 44100, 2);
    OH_AVFormat_SetIntValue(formatAudio, OH_MD_KEY_PROFILE, AAC_PROFILE_LC); // Optional.
-
-   int ret = OH_AVMuxer_AddTrack(muxer, &audioTrackId, formatAudio);
+   
+   int ret = OH_AVMuxer_AddTrack(muxer_, &audioTrackId, formatAudio);
    OH_AVFormat_Destroy(formatAudio);
-   if (ret != AV_ERR_OK || audioTrackId < 0) {
-       // Failed to add the audio track.
-   }
+   CHECK_AND_RETURN_RET_LOG(ret == AV_ERR_OK && audioTrackId >= 0, AVCODEC_SAMPLE_ERR_ERROR,
+       "Add audio track failed, ret: %{public}d", ret);
    ```
 
    Adding an audio track is implemented as in method 2 of step 5 in [MP4 Format Multiplexing](#mp4-format-multiplexing).
@@ -549,10 +592,14 @@ For details about the keys to be configured for FLV format multiplexing, see [Me
 
    When color information needs to be set for a video track, set the color information-related keys before calling `OH_AVMuxer_AddTrack()`.
 
-   ```c++
+   <!-- @[Muxer::SetVideoTrack](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/muxer.cpp) -->
+   
+   ``` C++
    OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_COLOR_PRIMARIES, OH_ColorPrimary::COLOR_PRIMARY_BT709); // Optional.
-   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_TRANSFER_CHARACTERISTICS, OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // Optional.
-   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_MATRIX_COEFFICIENTS, OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // Optional.
+   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_TRANSFER_CHARACTERISTICS,
+       OH_TransferCharacteristic::TRANSFER_CHARACTERISTIC_BT709); // Optional.
+   OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_MATRIX_COEFFICIENTS,
+       OH_MatrixCoefficient::MATRIX_COEFFICIENT_BT709); // Optional.
    OH_AVFormat_SetIntValue(formatVideo, OH_MD_KEY_RANGE_FLAG, 1); // Optional. A value of 0 indicates limited range, and a value of 1 indicates full range.
    ```
 

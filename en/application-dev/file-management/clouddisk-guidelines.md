@@ -5,18 +5,19 @@
 <!--Designer: @wangyanyue-->
 <!--Tester: @zsyztt-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=788623e0eb18ba08c52aadb7d2814c255c7a1e4d translatedAt=2026-11-05T00:54:18.359Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bb5602a645ba9fbf65b24d0afa77a8d947c26077 translatedAt=2026-11-28T06:09:29.960Z nl=1 -->
 
 ## When to Use
 
 Cloud Disk Foundation provides efficient and secure file management capabilities, including state management, state queries, and change monitoring for cloud disk sync roots and their subdirectories. Its APIs are provided by the CloudDisk module. For details, see [oh_cloud_disk_manager.h](../reference/apis-core-file-kit/capi-oh-cloud-disk-manager-h.md).
 
-This guide covers the following four areas, whose capabilities have successive dependencies:
+This guide covers the following five areas, whose capabilities have successive dependencies:
 
-- [Sync Root Management](#sync-root-management): registering/unregistering and activating/deactivating sync roots, which are prerequisites for the other three capabilities.
+- [Sync Root Management](#sync-root-management): registering/unregistering and activating/deactivating sync roots, which are prerequisites for all other capabilities.
 - [File Change Monitoring and Synchronization State Management](#file-change-monitoring-and-synchronization-state-management): monitoring file changes, querying historical operations, and managing file synchronization states under a registered sync root.
 - [Placeholder File Operations](#placeholder-file-operations): creating, updating, and identifying placeholder files, querying hydration states, and reading/writing custom information under a registered sync root. These files are the targets of hydration/dehydration.
 - [On-Demand Hydration and Dehydration](#on-demand-hydration-and-dehydration): triggering hydration/dehydration after registering a callback table. This requires existing placeholder files and a registered sync root.
+- [Placeholder Metadata Consistency](#placeholder-metadata-consistency): understanding the effects of a mismatch between the preset placeholder size and the actual cloud file size, and the requirements for setting and correcting the size. This requires existing placeholder files.
 
 ## Constraints
 
@@ -27,7 +28,7 @@ Before using Cloud Disk Foundation APIs, ensure that the device supports the fol
 The IDE and SDK requirements vary by capability. Select the appropriate versions:
 
 - [Sync Root Management](#sync-root-management) and [File Change Monitoring and Synchronization State Management](#file-change-monitoring-and-synchronization-state-management): DevEco Studio 6.0.0 Release or later and SDK API version 21 or later.
-- [Placeholder File Operations](#placeholder-file-operations) and [On-Demand Hydration and Dehydration](#on-demand-hydration-and-dehydration): DevEco Studio 26.0.0 Release or later and SDK API version 26.0.1 or later.
+- [Placeholder File Operations](#placeholder-file-operations), [On-Demand Hydration and Dehydration](#on-demand-hydration-and-dehydration), and [Placeholder Metadata Consistency](#placeholder-metadata-consistency): DevEco Studio 26.0.0 Release or later and SDK API version 26.0.1 or later.
 
 To use all Cloud Disk Foundation capabilities, use DevEco Studio 26.0.0 Release or later and SDK API version 26.0.1 or later. Download the IDE from the [DevEco Studio website](https://developer.huawei.com/consumer/en/deveco-studio/).
 
@@ -636,7 +637,7 @@ Cloud files are mapped to local placeholder files, which retain only metadata wi
 
 **Creating a Placeholder File**
 
-Call `OH_CloudDisk_CreatePlaceholder()` to create a local placeholder that maps to actual cloud data, allowing cloud files to be browsed on the device. A sync root must already be registered. The placeholder is the target of subsequent hydration/dehydration. Optionally pass custom information (such as a cloud file identifier) through `customInfo`, or pass `NULL` to omit it. Use `OH_CloudDisk_GetPlaceholderCustomInfo()` to read it back.
+Call `OH_CloudDisk_CreatePlaceholder()` to create a local placeholder that maps to actual cloud data, allowing cloud files to be browsed on the device. A sync root must already be registered. The placeholder is the target of subsequent hydration/dehydration. Optionally pass custom information (such as a cloud file identifier) through `customInfo`, or pass `NULL` to omit it. Use `OH_CloudDisk_GetPlaceholderCustomInfo()` to read it back. When creating a placeholder, set `logicalSize` (the preset placeholder size) to the actual cloud file size. This prevents a size mismatch from resulting in an incorrect file size after hydration. For details, see [Placeholder Metadata Consistency](#placeholder-metadata-consistency).
 
 <!-- @[create_placeholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1270,7 +1271,21 @@ After receiving a hydration data retrieval callback and downloading cloud file d
 
 > **NOTE**
 >
-> For multiple data transfers, repeat the call until `fetchDataRsp.isComplete` is `true`.
+> - For multiple data transfers, repeat the call until `fetchDataRsp.isComplete` is `true`.
+> - The total amount of data to hydrate is determined by `fetchDataRsp.totalSize` returned in the first call to `OH_CloudDisk_Execute()`. The `totalSize` values returned in subsequent calls must match the first value; otherwise, `CLOUD_DISK_INVALID_ARG` is returned.
+> - A placeholder's `logicalSize` is the preset size specified when the placeholder is created. It does not control the total amount of data to hydrate. A mismatch between the preset size and the returned `totalSize` may result in an incorrect file size after hydration. For details, see [Placeholder Metadata Consistency](#placeholder-metadata-consistency).
+> - The system does not guarantee that the actual local file data size after hydration matches the preset placeholder size (`logicalSize`). Use `OH_CloudDisk_UpdatePlaceholder()` to promptly update the placeholder metadata to match the actual cloud file size. For details, see [Placeholder Metadata Consistency](#placeholder-metadata-consistency).
+
+Before calling `OH_CloudDisk_Execute()` to return data, review the following Cloud Disk Foundation constraints on placeholders and hydration tasks:
+
+| Constraint | Limit/Rule | Consequence |
+| -------- | -------- | -------- |
+| Maximum placeholder `logicalSize` | The theoretical maximum value of int64 (9223372036854775807 bytes). In practice, set it to the actual cloud file size. | Creating or updating a placeholder returns `OH_CLOUD_DISK_FILE_TOO_LARGE`. |
+| Maximum data chunk size per Execute call | 128 KiB | The data return request is rejected with `CLOUD_DISK_INVALID_ARG`. |
+| Maximum concurrent hydration tasks in the hydrating state for the same application | 5 | Additional tasks are queued without an error, and their data retrieval callbacks are delivered later. |
+| Hydration task idle timeout | 5 minutes from the last successful data return. Each successful Execute data return resets the timer. The timeout does not apply to queued tasks. | The task is canceled, and a data retrieval cancellation request is delivered through the callback table. |
+
+The core process for returning data through `OH_CloudDisk_Execute()` is shown below. This simplified example does not demonstrate returning data in chunks. In practice, each data chunk must not exceed 128 KiB. Split larger data into chunks and call Execute multiple times, setting `fetchDataRsp.isComplete` to `true` for the last chunk:
 
 <!-- @[execute](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -1432,4 +1447,60 @@ static napi_value DehydrateFile(napi_env env, napi_callback_info info)
     napi_create_int32(env, ret, &result);
     return result;
 }
+```
+
+## Placeholder Metadata Consistency
+
+A placeholder's `logicalSize` is the preset size specified by the application when creating the placeholder to represent the actual cloud file size. This section describes the effects of a mismatch between the preset placeholder size and the actual cloud file size, and the requirements for setting and correcting the size in the application. It relies on the placeholder creation and update capabilities described in [Placeholder File Operations](#placeholder-file-operations).
+
+### Effects of Placeholder and Cloud File Size Mismatches
+
+- The preset placeholder size (`logicalSize`) is smaller than the actual cloud file size: after hydration, the data extends the file to its actual size. The hydration progress percentage, the file size displayed by the file manager, and the file size recorded locally by the application become inconsistent. The application can no longer use the preset size to verify file data consistency.
+- The preset placeholder size (`logicalSize`) is larger than the actual cloud file size: after hydration, the local file is larger than the actual data, and the trailing region contains no actual data. When the entire file is read, copied, or uploaded based on its local size, this trailing region is treated as actual data. Writing actual data to this region also consumes additional disk space, increasing disk usage and data traffic.
+
+### Code Example
+
+- When creating a placeholder, set `logicalSize` to the actual cloud file size. If the cloud file size is unknown, first obtain the actual size from the cloud metadata maintained by the application, then create the placeholder. Do not create placeholders for files of unknown size.
+- When the cloud file size changes, first call `OH_CloudDisk_GetPlaceholderState()` to confirm that the target is a placeholder file. Then call `OH_CloudDisk_UpdatePlaceholder()` to reset the placeholder using the latest cloud metadata. Resetting clears the locally hydrated data and returns the placeholder to the unhydrated state. If a hydration task exists, `OH_CLOUD_DISK_HYDRATE_IN_PROGRESS` is returned. Retry later, or cancel hydration and retry. See the sample code below.
+- Do not use the local file size to determine the actual amount of file data. An unhydrated placeholder has a local file size equal to the preset size, but contains no local data. Use the cloud file size recorded by the application instead.
+
+The following example resets a placeholder after the cloud file size changes. It comes from the placeholder metadata update module in the CloudDisk sample. In this example, `cloudDisk` is the project's ETS wrapper for the C APIs:
+
+<!-- @[update_on_cloud_size_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/ets/pages/Index.ets) -->
+
+``` TypeScript
+Button($r('app.string.update_on_cloud_size_change_btn'))
+  .id('updateOnCloudSizeChangeBtn')
+  .onClick(() => {
+    // Step 1: Query the placeholder hydration state to confirm that the target is a placeholder file.
+    // Placeholder metadata cannot be updated for a non-placeholder file.
+    let stateRet: PlaceholderStateResult = cloudDisk.getPlaceholderState(
+      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath);
+    if (stateRet.code !== 0) {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + stateRet.code.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(stateRet.code), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+      return;
+    }
+    if (stateRet.state === 0) {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: $r('app.string.not_placeholder'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+      return;
+    }
+    // Step 2: Use the latest cloud metadata. Obtain the size and timestamps from cloud metadata queries; input parameters simulate them here.
+    // This example simplifies input validation. Validate inputs in actual use.
+    // Update the placeholder: locally hydrated data is cleared, and the placeholder returns to the unhydrated state.
+    // If a hydration task exists, OH_CLOUD_DISK_HYDRATE_IN_PROGRESS is returned. Retry later, or cancel hydration and retry.
+    // After resetting, call OH_CloudDisk_HydratePlaceholder() to trigger hydration again.
+    // After receiving the data retrieval callback, call OH_CloudDisk_Execute() to return the latest cloud data and complete rehydration.
+    let ret: number = cloudDisk.updatePlaceholder(
+      this.updatePlaceholderSyncPath, this.updatePlaceholderFilePath,
+      parseInt(this.updateOnCloudSizeChangeAtimeMs) || 0,
+      parseInt(this.updateOnCloudSizeChangeMtimeMs) || 0,
+      parseInt(this.updateOnCloudSizeChangeSize) || 0
+    );
+    if (ret === 0) {
+      // Reset succeeded: the placeholder is unhydrated and local data has been cleared. Display the target state after resetting.
+      this.promptAction.showDialog({ title: $r('app.string.update_success'), message: $r('app.string.state_unhydrated'), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+    } else {
+      this.promptAction.showDialog({ title: $r('app.string.update_failed'), message: this.resStr($r('app.string.error_code_label')) + ret.toString() + '\n' + this.resStr($r('app.string.reason_label')) + this.getErrorCodeMsg(ret), buttons: [{ text: $r('app.string.confirm'), color: '#000000' }] });
+    }
+  })
 ```

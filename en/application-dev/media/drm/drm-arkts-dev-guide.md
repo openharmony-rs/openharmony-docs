@@ -6,7 +6,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=75e4d415ae0aa5a64aaac872b79ad9c25b972c67 translatedAt=2026-11-05T06:16:33.953Z pushedAt=2026-09-02T03:37:10.218Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8e6a4e7a056136b9785ac157040358ead8e6d4b4 translatedAt=2026-11-28T08:00:58.641Z nl=1 -->
 
 DRM Kit provides ArkTS APIs for comprehensive digital rights management, covering certificate management, license management, content authorization, and content decryption.
 
@@ -32,7 +32,7 @@ For detailed API descriptions, refer to [@ohos.multimedia.drm](../../reference/a
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
 
-3. (Optional) Call [getMediaKeySystems](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmgetmediakeysystems12) to obtain the name and ID list of the DRM solutions supported by the device.
+3. (Optional) Call [drm.getMediaKeySystems()](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmgetmediakeysystems12) to obtain the name and ID list of the DRM solutions supported by the device.
 
    <!-- @[arkts_getMediaKeySystems](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmArkTS/entry/src/main/ets/pages/Index.ets) -->
    
@@ -42,7 +42,7 @@ For detailed API descriptions, refer to [@ohos.multimedia.drm](../../reference/a
 
    If the returned array is empty, no supported DRM solutions are available on the device.
 
-4. (Optional) Call [isMediaKeySystemSupported](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmismediakeysystemsupported) to check whether the device supports a specific DRM solution based on the name, MIME type, and content protection level.
+4. (Optional) Call [drm.isMediaKeySystemSupported()](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmismediakeysystemsupported) to check whether the device supports a specific DRM solution based on the name, MIME type, and content protection level.
 
    <!-- @[arkts_isMediaKeySystemSupported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmArkTS/entry/src/main/ets/pages/Index.ets) -->
    
@@ -58,7 +58,7 @@ For detailed API descriptions, refer to [@ohos.multimedia.drm](../../reference/a
 
    If the return value is **false**, the device does not support the specified DRM solution.
 
-5. Call [createMediaKeySystem](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmcreatemediakeysystem) to create a MediaKeySystem instance.
+5. Call [drm.createMediaKeySystem()](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmcreatemediakeysystem) to create a MediaKeySystem instance.
 
    <!-- @[arkts_createMediaKeySystem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmArkTS/entry/src/main/ets/pages/Index.ets) -->
    
