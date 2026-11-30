@@ -223,7 +223,7 @@ import { assessment } from '@kit.AutomaticSceneConfigurationKit';
 | 清空剪贴板 | [clearData](../reference/apis-basic-services-kit/js-apis-pasteboard.md#cleardata9) | 清除剪贴板数据，避免借助剪贴板传入答案 | 考生可考前将答案存入剪贴板、考中直接粘贴作答；评估内容也可经剪贴板外传 |
 | 简单键盘模式 | [setSimpleKeyboardEnabled](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodsetsimplekeyboardenabled20) | 输入法面板仅保留基础按键，收起候选栏与扩展功能入口，AI帮写功能随之不可用 | 考生可借输入法候选栏与扩展功能（AI帮写、联网搜索等）直接生成或检索答案，AI辅助作答难以察觉 |
 | USB调试模式检测 | [getValueSync](../reference/apis-basic-services-kit/js-apis-settings.md#settingsgetvaluesync10) | 检测设备是否开启USB调试模式，开启后可通过hdc命令拉起电话应用或执行截图，存在作弊风险，需在进入考试前拦截 | 开启USB调试的设备可通过hdc命令拉起电话、外发信息或执行截图，绕过系统限制与考试管控，破坏封闭作答环境 |
-| 模拟器环境检测 | [productModel](../reference/apis-basic-services-kit/js-apis-device-info.md) | 检测当前设备是否为模拟器，模拟器环境下可直接在电脑上作弊，需在进入考试前拦截 | 模拟器上可随意运行辅助软件、多开账号、篡改设备环境，作答过程完全失控，考试结果不可信 |
+| 模拟器环境检测 | [deviceInfo](../reference/apis-basic-services-kit/js-apis-device-info.md) | 检测当前设备是否为模拟器，模拟器环境下可直接在电脑上作弊，需在进入考试前拦截 | 模拟器上可随意运行辅助软件、多开账号、篡改设备环境，作答过程完全失控，考试结果不可信 |
 | 应用白名单配置 | [allowedApps](../reference/apis-assessment-kit/js-apis-customization-assessment.md#assessmentconfig) | 将录屏（com.huawei.hmos.screenrecorder）、场景板（com.ohos.sceneboard）、地震预警（com.huawei.hmos.emergencycommunication）等应用加入白名单，否则当前应用无法录屏且无法使用地震预警功能 | 考试模式下无法启动录屏应用，答题过程无录制留痕，作弊行为事后无法追溯取证；地震预警等民生应用受限，存在用户安全与合规风险 |
 | 录屏时序控制 | [startRecording](../reference/apis-media-kit/arkts-apis-media-AVScreenCaptureRecorder.md#startrecording12) | 录屏必须在进入考试模式后启动，在考试前调用会触发流程管控中断考试进入流程 | 若时序错误，会触发流程管控中断考试进入流程，导致考生无法入场或考试中断；录屏未成功启动时，作答过程同样缺失取证 |
 
