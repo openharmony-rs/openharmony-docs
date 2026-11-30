@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0e69f38feb9f0bcec6da6be8d5b55fe5597cf52d translatedAt=2026-11-13T03:22:30.723Z pushedAt=2026-11-13T10:22:49.950Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4de155a0b6b5b577425b41c4871186159633ebe7 translatedAt=2026-11-25T13:03:10.275Z pushedAt=2026-11-26T12:24:23.297Z nl=1 -->
 
 An image that contains special information can be decoded into a picture object, which generally contains the main picture, auxiliary picture, and metadata. The main picture contains most information about the image and is mainly used to render the image. The auxiliary picture is used to store data related to but different from the main picture, revealing more comprehensive details. The metadata is generally used to store information about the image file. The picture object class is used to read or write picture objects. Before calling any API in Picture, you must use [image.createPicture](arkts-apis-image-f.md#imagecreatepicture13) to create a Picture object.
 
@@ -548,17 +548,8 @@ Before releasing the instance, ensure that all asynchronous operations associate
 **Example**
 
 ```ts
-async function Release(pictureObj : image.Picture) {
-  let funcName = "Release";
-  if (pictureObj != null) {
-    pictureObj.release();
-    if (pictureObj.getMainPixelmap() == null) {
-      console.info(funcName, 'Succeeded in releasing a picture.');
-    } else {
-      console.error(funcName, 'Failed to release a picture.');
-    }
-  } else {
-    console.error('Picture object is null.');
-  }
+function Release(pictureObj: image.Picture): void {
+  pictureObj.release();
+  console.info('Succeeded in releasing a picture.');
 }
 ```

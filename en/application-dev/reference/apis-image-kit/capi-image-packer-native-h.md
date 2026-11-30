@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d810e2f6c940ac074339c8f7bf02f455bb6f8ece translatedAt=2026-11-13T03:28:16.821Z pushedAt=2026-11-13T10:31:15.021Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0a631a96c442ad2d1fc2ce3d55b862414dbd9a3d translatedAt=2026-11-25T13:11:04.468Z pushedAt=2026-11-26T12:24:23.318Z nl=1 -->
 
 ## Overview
 
@@ -155,7 +155,7 @@ Resource management: After the API is successfully executed, **format.data** is 
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if options or format is null.<br>Returns **IMAGE_ALLOC_FAILED** if buffer allocation fails.<br>Returns **IMAGE_COPY_FAILED** if buffer copy fails. |
 
 ### OH_PackingOptions_GetMimeTypeWithNull()
 
@@ -219,7 +219,7 @@ Resource management: The API copies the input MIME type data and does not hold t
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if options or format is null.<br>Returns **IMAGE_ALLOC_FAILED** if buffer allocation fails.<br>Returns **IMAGE_COPY_FAILED** if buffer copy fails. |
 
 ### OH_PackingOptions_GetQuality()
 
@@ -247,7 +247,7 @@ Restrictions: **options** and **quality** cannot be null pointers. If the API re
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if options or quality is null. |
 
 ### OH_PackingOptions_SetQuality()
 
@@ -828,7 +828,7 @@ Resource management: The caller allocates and releases **outData**. Before calli
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.<br>**IMAGE_ALLOC_FAILED**: Memory allocation fails.<br> **IMAGE_TOO_LARGE**: The data or image is too large.<br>**IMAGE_UNKNOWN_ERROR**: An unknown error occurs.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if imagePacker, options, pixelmap, or outData is null.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToDataFromPixelmap()
 
@@ -863,7 +863,7 @@ Resource management: The caller allocates and releases **outData**. Before calli
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.<br>**IMAGE_ALLOC_FAILED**: Memory allocation fails.<br> **IMAGE_TOO_LARGE**: The data or image is too large.<br>**IMAGE_UNKNOWN_ERROR**: An unknown error occurs.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if imagePacker, options, pixelmap, or outData is null.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToDataFromPicture()
 
@@ -896,7 +896,7 @@ Resource management: The caller allocates and releases **outData**. Before calli
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if imagePacker, options, or picture is null, or size is invalid.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToDataFromPixelmapSequence()
 
@@ -932,7 +932,7 @@ Resource management: The caller allocates and releases **outData**. The lifecycl
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if one of the pointer-type parameters is null, or size/length is invalid.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToFileFromImageSource()
 
@@ -966,7 +966,7 @@ Resource management: **fd** must be a writable file descriptor. The caller is re
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.<br>**IMAGE_UNKNOWN_ERROR**: An unknown error occurs.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if imagePacker, options, or imageSource is null, or fd is invalid.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToFileFromPixelmap()
 
@@ -1000,7 +1000,7 @@ Resource management: **fd** must be a writable file descriptor. The caller is re
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.<br>**IMAGE_UNKNOWN_ERROR**: An unknown error occurs.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if imagePacker, options, or pixelmap is null, or fd is invalid.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToFileFromPicture()
 
@@ -1032,7 +1032,7 @@ Resource management: The caller is responsible for opening and closing the file 
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.<br>**IMAGE_UNKNOWN_ERROR**: An unknown error occurs.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if imagePacker or picture is null, or fd is invalid.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_PackToFileFromPixelmapSequence()
 
@@ -1065,7 +1065,7 @@ Resource management: The caller is responsible for opening and closing the file 
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_BAD_PARAMETER**: A parameter is incorrect.<br>**IMAGE_DECODE_FAILED**: Decoding fails.|
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | Returns **IMAGE_SUCCESS** if the operation is executed successfully.<br>Returns **IMAGE_BAD_PARAMETER** if one of the pointer-type parameters is null, or length is invalid.<br>Returns **IMAGE_ENCODE_FAILED** if encoding fails. |
 
 ### OH_ImagePackerNative_GetSupportedFormats()
 

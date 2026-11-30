@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=3b5da3183d9f75f570e68d7edfb88dbee5123f0a translatedAt=2026-11-26T12:34:16.508Z pushedAt=2026-11-27T10:40:49.610Z nl=1 -->
 
 > **NOTE**
 >
@@ -211,39 +212,46 @@ Enumerates the media file types.
 
 Enumerates the types of recommended images.
 
+> **NOTE**
+>
+> - In code scanning applications, recommend images of QR code or barcode type.
+> - In identity authentication applications, recommend ID or passport-type images.
+> - In the user avatar setting scenario, recommend portrait-type images.
+
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 | Name |  Value|  Description|
 | ----- |  ---- | ---- |
-| QR_OR_BAR_CODE  |  1 | QR code or barcode.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| QR_CODE |  2 | QR code.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| BAR_CODE |  3 | Barcode.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| ID_CARD |  4 | ID card.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| PROFILE_PICTURE |  5 | Profile.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| PASSPORT<sup>12+</sup> |  6 | Passport.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| BANK_CARD<sup>12+</sup> |  7 | Bank card.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| DRIVER_LICENSE<sup>12+</sup> |  8 | Driver license.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| DRIVING_LICENSE<sup>12+</sup> |  9 | Vehicle license.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| FEATURED_SINGLE_PORTRAIT<sup>12+</sup> |  10 | Recommended portrait.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| QR_OR_BAR_CODE  |  1 | QR code or barcode. After the setting, the system gives priority to recommending images of QR code or barcode type for the user to select.<br>**Atomic service API:** Since API version 11, this API can be used in atomic services. |
+| QR_CODE |  2 | QR code. After the setting, the system gives priority to recommending QR code-type images for the user to select.<br>**Atomic service API:** Since API version 11, this API can be used in atomic services. |
+| BAR_CODE |  3 | Barcode. After the setting, the system gives priority to recommending barcode-type images for the user to select.<br>**Atomic service API:** Since API version 11, this API can be used in atomic services. |
+| ID_CARD |  4 | ID card. After the setting, the system gives priority to recommending ID-type images for the user to select.<br>**Atomic service API:** Since API version 11, this API can be used in atomic services. |
+| PROFILE_PICTURE |  5 | Avatar. After the setting, the system gives priority to recommending avatar-type images for the user to select.<br>**Atomic service API:** Since API version 11, this API can be used in atomic services. |
+| PASSPORT<sup>12+</sup> |  6 | Passport. After the setting, the system gives priority to recommending passport-type images for the user to select.<br>**Atomic service API:** Since API version 12, this API can be used in atomic services. |
+| BANK_CARD<sup>12+</sup> |  7 | Bank card. After the setting, the system gives priority to recommending bank card-type images for the user to select.<br>**Atomic service API:** Since API version 12, this API can be used in atomic services. |
+| DRIVER_LICENSE<sup>12+</sup> |  8 | Driver's license. After the setting, the system gives priority to recommending driver's license-type images for the user to select.<br>**Atomic service API:** Since API version 12, this API can be used in atomic services. |
+| DRIVING_LICENSE<sup>12+</sup> |  9 | Vehicle license. After the setting, the system gives priority to recommending vehicle license-type images for the user to select.<br>**Atomic service API:** Since API version 12, this API can be used in atomic services. |
+| FEATURED_SINGLE_PORTRAIT<sup>12+</sup> |  10 | Featured portrait. After the setting, the system gives priority to recommending portrait-type images for the user to select.<br>**Atomic service API:** Since API version 12, this API can be used in atomic services. |
 
 **Example**
 
 ```ts
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+async function example() {
   try {
     let recommendOptions: photoAccessHelper.RecommendationOptions = {
       recommendationType: photoAccessHelper.RecommendationType.ID_CARD
-    }
+    };
     let options: photoAccessHelper.PhotoSelectOptions = {
       MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
       maxSelectNumber: 1,
       recommendationOptions: recommendOptions
-    }
+    };
     let photoPicker = new photoAccessHelper.PhotoViewPicker();
-    photoPicker.select(options).then((PhotoSelectResult: photoAccessHelper.PhotoSelectResult) => {
-      console.info('PhotoViewPicker.select successfully, PhotoSelectResult uri: ' + JSON.stringify(PhotoSelectResult));
+    photoPicker.select(options).then((photoSelectResult: photoAccessHelper.PhotoSelectResult) => {
+      console.info('PhotoViewPicker.select successfully, photoSelectResult uri: ' + JSON.stringify(photoSelectResult));
     }).catch((err: BusinessError) => {
       console.error(`PhotoViewPicker.select failed with err: ${err.code}, ${err.message}`);
     });
@@ -315,13 +323,15 @@ Enumerates the compatible modes.
 
 Enumerates the text displayed on the complete button.
 
+**Atomic service API**: This API can be used in atomic services since API version 14.
+
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
 | Name |  Value|  Description|
 | ----- | ---- | ---- |
-| TEXT_DONE<sup>14+</sup> |  0 |  The text "Done" is displayed.<br>**Atomic service API**: This API can be used in atomic services since API version 14.|
-| TEXT_SEND<sup>14+</sup>    |  1 |  The text "Send" is displayed.<br>**Atomic service API**: This API can be used in atomic services since API version 14.|
-| TEXT_ADD<sup>14+</sup> |  2 |  The text "Add" is displayed.<br>**Atomic service API**: This API can be used in atomic services since API version 14. |
+| TEXT_DONE<sup>14+</sup> |  0 |  Displays "Complete". This text is displayed by default when not filled. |
+| TEXT_SEND<sup>14+</sup>    |  1 |  Displays "Send". |
+| TEXT_ADD<sup>14+</sup> |  2 |  Displays "Add".  |
 
 ## NotifyChangeType<sup>20+</sup>
 
@@ -424,8 +434,8 @@ Enumerates the predicates.
 | LESS_THAN_OR_EQUAL_TO    | 6   | Checks whether the value is less than or equal to the predicate, using the first element of the **value** array to match the predicate. If the array is longer, only the first element is considered.|
 | AND    | 7   | Logical 'AND', similar to 'and' in database queries. No **field** or **value** is needed.|
 | OR    | 8  | Logical 'OR', similar to 'or' in database queries. No **field** or **value** is needed.|
-| IN    | 9   | Matches fields within a specified range, with a maximum value length of 10.|
-| NOT_IN    | 10   | Matches fields outside a specified range, with a maximum value length of 10.|
+| IN    | 9   | Matches fields within the specified range. The value length cannot exceed 10. If the length is exceeded, only the first 10 elements are used to perform matching. |
+| NOT_IN    | 10   | Matches fields not within the specified range. The value length cannot exceed 10. If the length is exceeded, only the first 10 elements are used to perform matching. |
 | BEGIN_WRAP    | 11   | Adds a left parenthesis to the predicate, similar to "(" in database queries. It must be used with a right parenthesis. No **field** or **value** is needed.|
 | END_WRAP    | 12   | Adds a right parenthesis to the predicate, similar to ")" in database queries. It must be used with a left parenthesis. No **field** or **value** is needed.|
 | BETWEEN    | 13   | Matches fields within a specified range,<br>including both endpoints (closed interval). It uses the first two elements of the **value** array, where the first element is the lower boundary and the second is the upper boundary. For example, in the array [1, 2, 3, 4], the first two elements are used, with 1 as the lower boundary and 2 as the upper boundary.|
@@ -433,7 +443,13 @@ Enumerates the predicates.
 
 ## GridLevel<sup>23+</sup>
     
-Enumerates the levels of grid columns after Picker is started.
+Enumerates the levels of the number of grid columns after the picker is pulled up.
+
+> **NOTE**
+>
+> - In applications on large-screen devices, use the compact level to display more images.
+> - In applications on small-screen devices, use the loose level to facilitate the select operation.
+> - Dynamically adjust the display effect of the image picker according to the application UI layout.
 
 **Atomic service API**: This API can be used in atomic services since API version 23.
     
@@ -444,7 +460,7 @@ Enumerates the levels of grid columns after Picker is started.
 | Name |  Value|  Description|
 | ----- |  ---- |  ---- |
 | SPACIOUS |  0 |  Spacious grid level. This level is the number of standard grid columns minus 1.|
-| STANDARD |  1 |  Standard grid level. The number of standard grid columns varies with the device size. If no number of standard grid columns is configured, the system uses the default number of columns.|
+| STANDARD |  1 |  Standard grid level. The number of grid columns corresponding to different device sizes varies. When the number of standard grid columns is not configured, the system uses the default number of columns. The default number of columns is automatically determined by the system according to the device size, and applies to scenarios where the developer does not actively set the number of grid columns. |
 | COMPACT |  2 |  Compact grid level. This level is the number of standard grid columns plus 1.|
 
 ## GridPinchModeType<sup>23+</sup>
@@ -456,11 +472,16 @@ Enumerates the grid pinch mode types.
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+> **NOTE**
+>
+> - In the image picker, users can adjust the grid display density with a two-finger pinch gesture.
+> - After pinching in, the grid displays more images, facilitating quick browsing and selection.
+> - After pinching out, the grid displays fewer but larger images, facilitating precise viewing.
     
 | Name |  Value|  Description|
 | ----- |  ---- |  ---- |
 | FULL_FUNCTION_GRID | 0 | Users are allowed to pinch the grid, and then select it or click it to operate the large image.|
-
 
 ## AvailabilityStatus
 
@@ -508,6 +529,24 @@ Enumerates the transcoding modes based on the configured asset compatibility.
 
 | Name |  Value|  Description|
 | ----- |  ---- |  ---- |
-| DEFAULT |  0 |  Whether to perform transcoding is automatically determined based on the system's asset compatibility configuration. If the current device does not support the original format of the asset, the asset will be automatically transcoded into a compatible format.|
+| DEFAULT |  0 |  Automatically determines whether to perform transcoding according to the system's asset compatibility configuration. If the current device does not support the original format of the asset, the asset is automatically transcoded into a compatible format. This mode is used by default when not filled. |
 | CURRENT |  1 |  No transcoding is performed. Assets are returned in their original format.|
 | COMPATIBLE |  2 |  All assets are transcoded into the most widely compatible format (such as JPEG).|
+ 
+## PickerColorMode
+ 
+Enumerates the color modes of Picker.
+ 
+**Since:** 26.0.1
+ 
+**Model restriction**: This API can be used only in the stage model.
+ 
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+ 
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+ 
+| Name                | Value   | Description    |
+|-------------------|-----|-------|
+| AUTO | 0   | The color follows the system. This mode is used by default when not filled. |
+| LIGHT | 1   | Light mode. |
+| DARK | 2   | Dark mode. |

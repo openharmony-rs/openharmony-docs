@@ -5,7 +5,7 @@
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=6537bb99ea3084554b976340d2f07296ebe62ba7 translatedAt=2026-11-13T04:30:59.290Z pushedAt=2026-11-13T10:56:43.276Z nl=1 -->
+<!-- md-trans-meta sourceCommit=965981b468edb647e4b142202db2ac6f646c8202 translatedAt=2026-11-26T13:15:51.905Z pushedAt=2026-11-27T10:41:47.582Z nl=1 -->
 
 The **@ohos.sensor** module is a sensor service module provided by HarmonyOS in Sensor Service Kit. This module provides unified APIs to access sensor data, including data subscription, query, and algorithm calculation for various physical sensors on the device.
 
@@ -6343,7 +6343,7 @@ For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md)
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14500101 | Service exception. Possible causes: 1. Sensor HDF service exception; 2. Sensor service IPC exception; 3. Sensor data channel exception. |
-| 14500102 | The sensor is not supported by the device. <br>Applicable versions: 12+                  |
+| 14500102 | The sensor is not supported by the device. <br>Applicable version: 12+                  |
 
 **Example**
 
@@ -6402,7 +6402,7 @@ For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md)
 | -------- | ------------------------------------------------------------ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 14500101 | Service exception. Possible causes: 1. Sensor hdf service exception; 2. Sensor service ipc exception; 3. Sensor data channel exception. |
-| 14500102 | The sensor is not supported by the device. <br>Applicable versions: 12+                   |
+| 14500102 | The sensor is not supported by the device. <br>Applicable version: 12+                   |
 
 **Example**
 

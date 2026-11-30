@@ -1,12 +1,11 @@
 # avmedia_source.h
-
 <!--Kit: Media Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @chennotfound-->
 <!--Designer: @dongyu_dy-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4b1a2f751fcd33c52248528ed8c23a9b2935126b translatedAt=2026-06-23T01:04:02.043Z pushedAt=2026-06-23T06:12:23.669Z -->
+<!-- md-trans-meta sourceCommit=7cd3d4a611b5745671007509cb79fa2007d58f2d translatedAt=2026-11-25T13:35:48.051Z pushedAt=2026-11-26T12:24:23.383Z nl=1 -->
 
 ## Overview
 
@@ -91,6 +90,7 @@ Enumerates the error codes of network loading requests.
 | AV_LOADING_ERROR_ACCESS_DENIED = 4 | The client does not have the permission to request the resource.|
 | AV_LOADING_ERROR_ACCESS_TIMEOUT = 5 | The access times out.|
 | AV_LOADING_ERROR_AUTHORIZE_FAILED = 6 | The authorization failed.|
+
 
 ## Function Description
 
@@ -469,6 +469,12 @@ Creates an **OH_AVMediaSourceLoader** instance. If the operation is successful, 
 
 **Since**: 23
 
+**Return**
+
+| Type | Description |
+| -- | -- |
+| [OH_AVMediaSourceLoader](capi-avmedia-source-oh-avmediasourceloader.md) | Function execution result.<br> Returns an **OH_AVMediaSourceLoader** pointer on success. <br>  Returns a null pointer on failure. |
+
 ### OH_AVMediaSourceLoader_Destroy()
 
 ```c
@@ -660,3 +666,5 @@ Sets the close callback function for **OH_AVMediaSourceLoader**.
 | Type| Description|
 | -- | -- |
 | [OH_AVErrCode](../apis-avcodec-kit/capi-native-averrors-h.md#oh_averrcode) | Execution result of the function.<br>     **AV_ERR_OK**: The execution is successful.<br>     **AV_ERR_INVALID_VAL**: The **loader** is a null pointer or the operation fails.|
+
+

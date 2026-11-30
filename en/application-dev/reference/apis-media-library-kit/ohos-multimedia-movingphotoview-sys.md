@@ -5,6 +5,7 @@
 <!--Designer: @YanSanzo-->
 <!--Tester: @tinygreyy-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=ffe8050b9fa59cf1b912a16d36e0318984a5628b translatedAt=2026-11-26T12:52:09.762Z pushedAt=2026-11-27T10:41:35.348Z nl=1 -->
 
 The **MovingPhotoView** component is used to play moving photos and control the playback status.
 
@@ -284,8 +285,6 @@ notifyMovingPhotoTransition(): void
 Notifies the component to execute the transition animation for the cover image.
 
 **System API**: This is a system API.
-
-**Atomic service API**: This API can be used in atomic services since API version 23.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 

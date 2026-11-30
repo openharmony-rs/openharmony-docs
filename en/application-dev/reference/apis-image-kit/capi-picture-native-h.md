@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=34cd16280279f0d6f069ad8ff4c1b2be405f1e89 translatedAt=2026-11-13T03:42:02.704Z pushedAt=2026-11-13T10:44:31.255Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b3205cd6206602a0f475f24f9b09eb50858b4924 translatedAt=2026-11-25T13:15:31.268Z pushedAt=2026-11-26T12:24:23.322Z nl=1 -->
 
 ## Overview
 
@@ -29,9 +29,9 @@ The file declares the APIs for obtaining picture data and information.
 | -- | -- | -- |
 | [OH_PictureNative_AuxiliaryPictureCopyItem](capi-image-nativemodule-oh-picturenative-auxiliarypicturecopyitem.md) | OH_PictureNative_AuxiliaryPictureCopyItem | Specifies the copy rules for auxiliary pictures when creating a deep copy of a PictureNative object. It describes how to copy an auxiliary picture from one type to another.|
 | [OH_PictureNative_MetadataCopyItem](capi-image-nativemodule-oh-picturenative-metadatacopyitem.md) | OH_PictureNative_MetadataCopyItem | Specifies the copy rules for metadata when creating a deep copy of a PictureNative object. It describes how to copy metadata from one type to another.|
-| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) | - | Describes the picture, which is used to perform operations related to the picture.<br> Picture is an object that includes a main picture, auxiliary picture, and metadata.<br> The main picture contains most information about the image and is mainly used to render the image.<br> The auxiliary picture is used to store data related to but different from the main picture, revealing more comprehensive details.<br> The metadata is generally used to store information about the image file.|
-| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) | - | Describes the auxiliary picture, which is used to perform operations related to the auxiliary picture.|
-| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) | - | Describes the auxiliary picture information, which is used to perform operations related to the auxiliary picture information.|
+| [OH_PictureNative](capi-image-nativemodule-oh-picturenative.md) | OH_PictureNative | Describes the picture, which is used to perform operations related to the picture.<br> Picture is an object that includes a main picture, auxiliary picture, and metadata.<br> The main picture contains most information about the image and is mainly used to render the image.<br> The auxiliary picture is used to store data related to but different from the main picture, revealing more comprehensive details.<br> The metadata is generally used to store information about the image file. |
+| [OH_AuxiliaryPictureNative](capi-image-nativemodule-oh-auxiliarypicturenative.md) | OH_AuxiliaryPictureNative | Describes the auxiliary picture, which is used to perform operations related to the auxiliary picture. |
+| [OH_AuxiliaryPictureInfo](capi-image-nativemodule-oh-auxiliarypictureinfo.md) | OH_AuxiliaryPictureInfo | Describes the auxiliary picture information, which is used to perform operations related to the auxiliary picture information. |
 | [OH_ComposeOptions](capi-image-nativemodule-oh-composeoptions.md) | OH_ComposeOptions | HDR composition option struct encapsulated at the native layer. It is used to specify parameters used for HDR composition, such as the target pixel format.|
 | <!--DelRow-->[OH_DecomposeOptions](#oh_decomposeoptions) | OH_DecomposeOptions | Struct in the native layer that encapsulates HDR decomposition option parameters. It is used to specify the parameters for HDR decomposition, including the gain map size and the target pixel format.|
 
@@ -89,6 +89,7 @@ The file declares the APIs for obtaining picture data and information.
 | [Image_ErrorCode OH_AuxiliaryPictureInfo_Release(OH_AuxiliaryPictureInfo *info)](#oh_auxiliarypictureinfo_release) | Releases the pointer to an OH_AuxiliaryPictureInfo object.|
 | <!--DelRow-->[Image_ErrorCode OH_DecomposeOptions_Create(OH_DecomposeOptions **outOwnedOptions)](#oh_decomposeoptions_create) | Creates an OH_DecomposeOptions instance.|
 | <!--DelRow-->[Image_ErrorCode OH_DecomposeOptions_SetIsFullSizeGainmap(OH_DecomposeOptions *options, bool isFullSizeGainmap)](#oh_decomposeoptions_setisfullsizegainmap) | Sets whether to generate a full-size gain map (the size of the gain map is the same as that of the main picture). If this parameter is not set, the default value **false** is used. That is, the size of the gain map is half of that of the main picture.|
+| <!--DelRow-->[Image_ErrorCode OH_DecomposeOptions_GetIsFullSizeGainmap(OH_DecomposeOptions *options, bool *isFullSizeGainmap)](#oh_decomposeoptions_getisfullsizegainmap) | Checks whether to generate a full-size gain map (the size of the gain map is the same as that of the main picture). If **isFullSizeGainmap** is set to **true**, the size of the gain map is the same as that of the main picture. Otherwise, the size of the gain map is half of that of the main picture. |
 | <!--DelRow-->[Image_ErrorCode OH_DecomposeOptions_SetDesiredPixelFormat(OH_DecomposeOptions *options, int32_t desiredPixelFormat)](#oh_decomposeoptions_setdesiredpixelformat) | Sets the pixel format of the SDR PixelMap after HDR decomposition.|
 | <!--DelRow-->[Image_ErrorCode OH_DecomposeOptions_GetDesiredPixelFormat(OH_DecomposeOptions *options, int32_t *desiredPixelFormat)](#oh_decomposeoptions_getdesiredpixelformat) | Obtains the pixel format of the SDR PixelMap after HDR decomposition.|
 | <!--DelRow-->[Image_ErrorCode OH_DecomposeOptions_Release(OH_DecomposeOptions *options)](#oh_decomposeoptions_release) | Releases the pointer to **OH_DecomposeOptions**.|

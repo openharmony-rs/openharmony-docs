@@ -5,6 +5,7 @@
 <!--Designer: @dev_ZUT-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=4b37fe6b7558d724796bd7043f60ff70ad6046f3 translatedAt=2026-11-25T13:45:08.409Z pushedAt=2026-11-26T12:24:23.428Z nl=1 -->
 
 ## Overview
 
@@ -58,6 +59,9 @@ The file declares the video processing types.
 | const int32_t VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER | Instance for detail enhancement during video processing.<br>Call [OH_VideoProcessing_Create](capi-video-processing-h.md#oh_videoprocessing_create) to create such an instance for detail enhancement. If detail enhancement is not supported, [VideoProcessing_ErrorCode](#videoprocessing_errorcode).VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING is returned.<br>**Since**: 12|
 | const char* VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL | Pointer to the quality level of video detail enhancement. For details, see [VideoDetailEnhancer_QualityLevel](#videodetailenhancer_qualitylevel).<br>You can call [OH_VideoProcessing_SetParameter](capi-video-processing-h.md#oh_videoprocessing_setparameter) to set the quality level,<br>and call [OH_VideoProcessing_GetParameter](capi-video-processing-h.md#oh_videoprocessing_getparameter) to obtain the quality level.<br>**Since**: 12|
 | const char * VIDEO_METADATA_GENERATOR_STYLE_CONTROL | Style mode available for video metadata generation. For details about the enumerated values, see [VideoMetadataGeneratorStyleControl](#videometadatageneratorstylecontrol). Call [OH_AVFormat_SetIntValue](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_setintvalue) to set the video metadata generation style in the AVFormat parameter. Call [OH_VideoProcessing_SetParameter](capi-video-processing-h.md#oh_videoprocessing_setparameter) to configure the current video metadata generation style. Call [OH_VideoProcessing_GetParameter](capi-video-processing-h.md#oh_videoprocessing_getparameter) to obtain the current video metadata generation style.<br>**Since**: 22|
+| const int32_t VIDEO_PROCESSING_TYPE_AUTOEFFECT_AISR | Indicates the video AISR (Artificial Intelligence Super Resolution) auto enhancement effect type used in XComponent. AISR, also called AI super resolution, is a type of AutoEffect.<br>Call [OH_VideoProcessing_IsAutoEffectSupported](capi-video-processing-h.md#oh_videoprocessing_isautoeffectsupported) to query whether the AISR auto enhancement effect is supported.<br>**Since:** 26.0.1 |
+| const char *VIDEO_AUTOEFFECT_ENABLE | Keyword used to enable or disable the auto enhancement effect.<br>Call [OH_AVFormat_SetIntValue](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_setintvalue) to set the enable value (**0** indicates false, that is, disabled; **1** indicates true, that is, enabled) into the AVFormat parameters. Call [OH_VideoProcessing_SetAutoEffectParam](capi-video-processing-h.md#oh_videoprocessing_setautoeffectparam) to set the parameters into the video processing instance.<br>**Since:** 26.0.1 |
+| const char *VIDEO_AUTOEFFECT_AISR_STRENGTH | Sets the AISR strength.<br>Call [OH_AVFormat_SetFloatValue](../apis-avcodec-kit/capi-native-avformat-h.md#oh_avformat_setfloatvalue) to set the strength value into the AVFormat parameters. When the value is in the range [0.0, 1.0], a larger value indicates better image quality; if the value is set to less than 0, the image quality enhancement is in adaptive mode. Call [OH_VideoProcessing_SetAutoEffectParam](capi-video-processing-h.md#oh_videoprocessing_setautoeffectparam) to set the parameters into the video processing instance.<br>**Since:** 26.0.1 |
 
 ## Enum Description
 
@@ -230,3 +234,5 @@ After data is filled in each new output buffer, the index of the buffer is repor
 | [OH_VideoProcessing](capi-videoprocessing-oh-videoprocessing.md)* videoProcessor | Pointer to the video processing instance.|
 |  uint32_t index | Index of the output buffer.|
 |  void* userData | Pointer to user-defined data.|
+
+

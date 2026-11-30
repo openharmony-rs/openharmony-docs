@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e5c754f6b5c9d36b817c6f7845de2b708943c22c translatedAt=2026-11-13T03:16:14.666Z pushedAt=2026-11-13T10:13:56.809Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0a631a96c442ad2d1fc2ce3d55b862414dbd9a3d translatedAt=2026-11-25T13:00:06.116Z pushedAt=2026-11-26T12:24:23.291Z nl=1 -->
 
 The **ImageReceiver** class provides APIs to obtain the surface ID of a component, read the latest image, read the next image, and release the ImageReceiver instance. The ImageReceiver acts as the receiver and consumer of images. Its parameter properties do not actually affect the received images. The configuration of image properties should be done on the sending side (the producer), such as when creating a camera preview stream with [createPreviewOutput](../apis-camera-kit/arkts-apis-camera-CameraManager.md#createpreviewoutput).
 
@@ -436,7 +436,7 @@ For details about the error codes, see [Image Error Codes](errorcode-image.md).
 
 | ID | Error Message |
 | -------- | -------- |
-| 7900201  | Invalid parameter. Possible causes:<br>Name is empty.<br>Name contains no visible characters after filtering.<br>The length of name exceeds 256 bytes.<br>Ensure the name parameter contains visible ASCII characters. |
+| 7900201  | Invalid parameter. Possible causes:<br>Name is empty.<br>Name contains no visible characters after filtering.<br>The length of name exceeds 255 bytes.<br>Ensure the name parameter contains visible ASCII characters. |
 
 **Example**
 

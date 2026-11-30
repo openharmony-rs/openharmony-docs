@@ -1,24 +1,25 @@
 # @ohos.file.RecentPhotoComponent (RecentPhotoComponent)
-
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @xuchangda-->
 <!--Designer: @guxinggang-->
 <!--Tester: @wangbeibei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b4558baf2653dbc4e06627859cd656768663a602 translatedAt=2026-06-23T07:35:18.775Z pushedAt=2026-06-23T09:25:46.756Z -->
+<!-- md-trans-meta sourceCommit=b6ef7708cdb79980acdffbe0c222000fbd67c35a translatedAt=2026-11-26T12:53:30.504Z pushedAt=2026-11-27T10:41:32.808Z nl=1 -->
 
-The RecentPhotoComponent embedded in the UI of an application allows the application to access the recent image or video in the user directory without the required permission. This component grants the application only the read permission.
+**RecentPhotoComponent** is the Recent photos component. The application can embed the Recent photos component in the layout. Through this component, the application does not need to request permission and can then specify a configuration to access the latest photo or video file in the public directory. The granted permission includes only read-only permission. This component is suitable for scenarios where a recent photo or video needs to be quickly displayed or selected, such as sending a photo in a chat application or quickly sharing in a social application.
+
+The recent photos component does not support nesting, and the overlay attribute or a higher-level component should not be set on this component, to avoid invalidating gesture events.
 
 > **NOTE**
 >
-> - This component is supported since API version 12. Updates will be marked with a superscript to indicate their earliest API version.
+> - This component is supported since API version 12. For new APIs added in later versions, a superscript is used to mark the starting version of each API.
 > - This component does not support [same-layer rendering](../../../application-dev/web/web-same-layer.md).
 
 ## Modules to Import
 
 ```ts
-// In versions earlier than API version 23, you need to use the 'import { api1, api2, ... } from @ohos.file.RecentPhotoComponent' import mode.
+// In earlier versions, the "import { api1, api2, ... } from '@ohos.file.RecentPhotoComponent'" import method needs to be used.
 import {
   RecentPhotoComponent, RecentPhotoOptions, RecentPhotoCheckResultCallback, RecentPhotoInfo, RecentPhotoCheckInfoCallback,
   RecentPhotoClickCallback, PhotoSource
@@ -33,7 +34,7 @@ The [universal properties](../apis-arkui/arkui-ts/ts-component-general-attribute
 
 RecentPhotoComponent({ recentPhotoOptions?: RecentPhotoOptions, onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback, onRecentPhotoClick: RecentPhotoClickCallback, onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback, })
 
-Allows an application to access the latest image or video file in the public directory  to access the recent image or video in the user directory without the media access permission.
+The application can embed the Recent photos component in the layout to access the latest photo or video file in the public directory, sorted by creation time. The application does not need to request media access permission and can then access the file based on the configuration.
 
 **Decorator**: @Component
 
@@ -43,10 +44,11 @@ Allows an application to access the latest image or video file in the public dir
 
 | Name                      | Type                                                               | Mandatory| Description                      |
 |--------------------------|-------------------------------------------------------------------|------|----------------------------|
-| recentPhotoOptions       | [RecentPhotoOptions](#recentphotooptions)                         | No | Configuration of the recent image or video.<br> **Atomic service API**: This API can be used in atomic services since API version 12.               |
-| onRecentPhotoCheckResult | [RecentPhotoCheckResultCallback](#recentphotocheckresultcallback) | No | Callback used to return the query result of the recent image or video.<br> **Atomic service API**: This API can be used in atomic services since API version 12.             |
-| onRecentPhotoClick       | [RecentPhotoClickCallback](#recentphotoclickcallback)             | Yes | Callback to be invoked when the recent image or video is selected.<br> **Atomic service API**: This API can be used in atomic services since API version 12.               |
-| onRecentPhotoCheckInfo<sup>13+</sup>   | [RecentPhotoCheckInfoCallback](#recentphotocheckinfocallback13)   | No | Callback used to return information about the recent image or video obtained.<br> **Atomic service API**: This API can be used in atomic services since API version 13.|
+| recentPhotoOptions       | [RecentPhotoOptions](#recentphotooptions)                         | No  | Recent photos configuration parameter information. Configure this parameter when the display configuration of the recent photos component (such as time range, file type, and source) needs to be customized. If it is not set, the default configuration is used to display recent photos.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                |
+| onRecentPhotoCheckResult | [RecentPhotoCheckResultCallback](#recentphotocheckresultcallback) | No  | Recent photos query result callback. Configure this callback when the application needs to know whether recent photos exist. If it is not set, the normal display of the component is not affected, but the application cannot obtain the existence status of recent photos.<br> **Atomic service API:** This API can be used in atomic services since API version 12.              |
+| onRecentPhotoClick       | [RecentPhotoClickCallback](#recentphotoclickcallback)             | Yes  | Callback to be invoked when the recent image or video is selected.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                |
+| onRecentPhotoCheckInfo<sup>13+</sup>   | [RecentPhotoCheckInfoCallback](#recentphotocheckinfocallback13)   | No  | Recent photos query result callback, which also returns related information about the photo. Configure this callback when the application needs to obtain whether recent photos exist and the detailed information of the photo. If it is not set, the normal display of the component is not affected, but the application cannot obtain the detailed information of the photo.<br> **Atomic service API:** This API can be used in atomic services since API version 13. |
+| onError | [ErrorCallback](ohos-file-PhotoPickerComponent.md#errorcallback23) | No | Callback invoked when an error occurs while using the RecentPhotoComponent component.<br> **Since:** 26.0.1<br> **Model constraints:** This API can be used only in the Stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.1. |
 
 ## RecentPhotoOptions
 
@@ -56,11 +58,14 @@ Represents the configuration of the recent image or video.
 
 | Name                   | Type                                                                                     | Read-Only| Optional | Description  |
 |-------------------------|-----------------------------------------------------------------------------------------|-------|-------|--------|
-| period                  | number                                                                                  | No| Yes   | Time period for displaying the latest image sorted by creation time, in seconds. The longest duration you can set is 1 day (86400s).<br>If the value is less than or equal to 0, greater than 86400, or not set, the most recent photos over the longest period of up to one day is displayed by default. If there is no image or video in the specified period, the component is not displayed.<br> **Atomic service API**: This API can be used in atomic services since API version 12.|
-| MIMEType                | [photoAccessHelper.PhotoViewMIMETypes](arkts-apis-photoAccessHelper-e.md#photoviewmimetypes) | No   | Yes| Types of the file displayed. The default value is **PhotoViewMIMETypes.IMAGE_VIDEO_TYPE**.<br> **Atomic service API**: This API can be used in atomic services since API version 12.                        |
-| photoSource             | [PhotoSource](#photosource)                                                             | No   | Yes| Source of the recent image or video, for example, image or video taken by the camera or screenshot. By default, the source is not restricted.<br> **Atomic service API**: This API can be used in atomic services since API version 12.                              |
-| isAutoRefreshSupported<sup>20+</sup>  | boolean                                                                                 | No   | Yes| Whether the **RecentPhotoComponent** automatically refreshes when there are changes (including additions, deletions, or modifications) to the recent images or videos that meet the requirements.<br>If the component's originally displayed image or video is deleted and there are no other images or videos that meet the requirements, a placeholder is displayed and the component does not automatically close.<br>The default value is **false**, indicating that the component does not automatically refresh. If this parameter is set to **true**, all images are displayed, and the **period** parameter is invalid.<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
-| colorMode<sup>20+</sup>               | [PickerColorMode](ohos-file-PhotoPickerComponent.md#pickercolormode)                                                      | No   | Yes| Color mode of the placeholder.<br>This setting is used when **isAutoRefreshSupported** is set to **true** and no recent image or video meets the requirements, showing a placeholder instead.<br>By default, it follows the system's dark/light color mode.<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
+| period                  | number                                                                                  | No  | Yes    | Configures the time range within which the latest photo or video sorted by creation time is displayed. The unit is second (s), and the value range is (0, 86400]. The maximum configurable duration is 1 day (86400s).<br>If the value is less than or equal to 0, greater than 86400, or not set, the recent photo or video within 1 day is displayed by default. If no photo or video meets the requirements within the configured time range, the component is not displayed.<br> **Note:**<br>When **isAutoRefreshSupported** is set to **true**, the **period** field becomes invalid.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
+| MIMEType                | [photoAccessHelper.PhotoViewMIMETypes](arkts-apis-photoAccessHelper-e.md#photoviewmimetypes) | No    | Yes | File type displayed by the recent photos control. It can be set to IMAGE_TYPE (display images only), VIDEO_TYPE (display videos only), or IMAGE_VIDEO_TYPE (display images and videos). The default value is IMAGE_VIDEO_TYPE.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                         |
+| photoSource             | [PhotoSource](#photosource)                                                             | No    | Yes | Configures the source of the displayed recent photo or video content, such as camera and screenshot. By default, the source is not restricted.<br>**Note:** When **isAutoRefreshSupported** is set to **true**, this field still takes effect.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                               |
+| isAutoRefreshSupported<sup>20+</sup>  | boolean                                                                                 | No    | Yes| Configures whether the recent photos component refreshes when the recent photo or video that meets the requirements changes (including addition, deletion, and modification).<br>When the originally displayed recent photo or video is deleted and no photo or video meets the requirements, a placeholder is displayed (the placeholder color mode can be configured through **colorMode**), and the component does not exit automatically.<br>The default value is **false**, which means automatic refresh is not supported.<br>When set to **true**, all photos or videos that meet the filter conditions are displayed (not restricted by **period**, but still restricted by **photoSource** and **MIMEType**).<br>The **period** field becomes invalid.<br> **Note**: Enabling automatic refresh listens for media library changes. It is recommended to use it in scenarios that require real-time updates to avoid frequent refresh affecting performance.<br> **Atomic service API:** This API can be used in atomic services since API version 20.|
+| colorMode<sup>20+</sup>               | [PickerColorMode](ohos-file-PhotoPickerComponent.md#pickercolormode)                                                      | No    | Yes | Supports the application in configuring the color mode of the placeholder.<br>When **isAutoRefreshSupported** is set to **true** and no recent photo or video meets the requirements, a placeholder is displayed and the **colorMode** field takes effect.<br>By default, it follows the system's dark/light color mode.<br> **Atomic service API:** This API can be used in atomic services since API version 20.|
+| isPersistAfterClick | boolean | No | Yes | Configures whether to keep the component after recent photos are tapped. The value **true** means the component is not destroyed after being tapped, and **false** means the component is destroyed after being tapped. The default value is **false**.<br> **Since:** 26.0.1<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.1.|
+| assetFilter | Array\<[photoAccessHelper.OperationItem](arkts-apis-photoAccessHelper-class.md#operationitem22)\> | No | Yes | Media asset filter, with a maximum length of 50 items. If the limit is exceeded, only the first 50 items are used.<br>**Note:**<br>1. When this filter is applied, other filters become invalid.<br>2. When setting multiple conditions, enclose the filter conditions in parentheses to prevent conflicts with internal filter items.<br> **Since:** 26.0.1<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.1.|
+| isShowBadge | boolean | No | Yes | Configures whether to display a badge on recent photos. The value **true** means badge information is displayed, such as the moving photo badge and video duration; **false** means no badge is displayed and only the photo thumbnail is shown. The default value is **true**.<br> **Since:** 26.0.1<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.1.|
 
 ## RecentPhotoInfo<sup>13+</sup>
 
@@ -73,7 +78,7 @@ Represents information about the recent image or video.
 | Name        | Type    | Read-Only| Optional | Description                                                       |
 |------------|--------|-------|-------|-----------------------------------------------------------|
 | dateTaken  | number | No | Yes    | Shooting time of the recent photo/video, in milliseconds (ms) (millisecond value since January 1, 1970).                     |
-| identifier | string | No| Yes   | Hash value of the name of the recent image or video, which is used to help the application determine whether the image or video to be displayed is the same as the one displayed before.|
+| identifier | string | No | Yes    | Hash value of the name of the recent photo/video, which is used to help the application determine whether the photo/video to be displayed by the latest Photos component is the same as the one displayed before. |
 
 ## RecentPhotoCheckResultCallback
 
@@ -85,29 +90,29 @@ Called to return the query result of the recent image or video.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| recentPhotoExists | boolean | Yes| Whether the recent image or video exists. **true** if it exists, **false** otherwise. The default value is **true**.|
+| recentPhotoExists | boolean | Yes | Whether recent photos exist. true indicates that they are present, and false indicates that they are not present. |
 
 ## RecentPhotoClickCallback
 
 type RecentPhotoClickCallback = (recentPhotoInfo: BaseItemInfo) => boolean
 
-Called when a recent photo is selected. No special processing is performed on the return value.
+Callback event triggered when the user taps the Recent photos component. The return value has no actual effect and can be true or false.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | recentPhotoInfo | [BaseItemInfo](ohos-file-PhotoPickerComponent.md#baseiteminfo) | Yes| Information about the recent image or video.|
 
-**Return value**
+**Return value** 
 
 | Type   | Description                                                        |
 | ------- | ------------------------------------------------------------ |
@@ -127,7 +132,7 @@ Called to return whether the recent image or video exists and the information ab
 
 | Name              | Type                                   | Mandatory| Description         |
 |-------------------|---------------------------------------| -------- |-------------|
-| recentPhotoExists | boolean                               | Yes| Whether the recent image or video exists. **true** if it exists, **false** otherwise. The default value is **true**.|
+| recentPhotoExists | boolean                               | Yes | Whether recent photos exist. The value true indicates that they are present, and false indicates that they are not present. |
 | info              | [RecentPhotoInfo](#recentphotoinfo13) | Yes| Information about the recent image or video.  |
 
 ## PhotoSource
@@ -182,7 +187,7 @@ struct PickerDemo {
   private onRecentPhotoCheckResult(recentPhotoExists: boolean): void {
     // Image or video that meets the conditions exists.
     if (recentPhotoExists) {
-      console.info('The photo is exist.');
+      console.info('The photo exists.');
     }
   }
 

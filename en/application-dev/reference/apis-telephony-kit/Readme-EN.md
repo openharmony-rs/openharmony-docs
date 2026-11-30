@@ -20,7 +20,7 @@
   - [@ohos.telephony.data (Cellular Data) (System API)](js-apis-telephony-data-sys.md)
   - [@ohos.telephony.esim (eSIM Management) (System API)](js-apis-esim-sys.md)
   - [@ohos.telephony.observer (Telephony Status Observer) (System API)](js-apis-observer-sys.md)
-  - [@ohos.telephony.radio (Network Search) (System API)](js-apis-radio-sys.md)
+  - [@ohos.telephony.radio (Radio) (System API)](js-apis-radio-sys.md)
   - [@ohos.telephony.sim (SIM Management) (System API)](js-apis-sim-sys.md)
   - [@ohos.telephony.sms (SMS) (System API)](js-apis-sms-sys.md)
     <!--DelEnd-->

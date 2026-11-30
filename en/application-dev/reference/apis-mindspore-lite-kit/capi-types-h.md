@@ -6,6 +6,7 @@
 <!--Designer: @zhuguodong8; @jjfeing-->
 <!--Tester: @principal87-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=14c40471d623d5e027e505cbde1d40f050a38445 translatedAt=2026-11-26T12:56:26.021Z pushedAt=2026-11-27T10:41:37.689Z nl=1 -->
 
 ## Overview
 
@@ -75,7 +76,7 @@ Defines the supported device types.
 | Enum Item| Description|
 | -- | -- |
 | OH_AI_DEVICETYPE_CPU = 0 | Device type: CPU.|
-| OH_AI_DEVICETYPE_GPU | Device type: GPU (reserved).|
+| OH_AI_DEVICETYPE_GPU | GPU. Reserved option, not supported yet. |
 | OH_AI_DEVICETYPE_KIRIN_NPU | Device type: Kirin NPU (reserved).|
 | OH_AI_DEVICETYPE_NNRT = 60 | Device type: NNRt|
 | OH_AI_DEVICETYPE_INVALID = 100 | Invalid device type.|

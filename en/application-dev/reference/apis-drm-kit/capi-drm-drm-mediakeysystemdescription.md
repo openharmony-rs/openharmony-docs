@@ -6,7 +6,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=6dec6b14cb206fe02a5ddd5033caa3930c0dd80f translatedAt=2026-11-04T04:19:30.117Z pushedAt=2026-11-04T10:12:50.081Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0fc80231d32991bb8cd00212b129a53eeee39db8 translatedAt=2026-11-25T12:56:51.458Z pushedAt=2026-11-26T12:24:23.283Z nl=1 -->
 
 ```c
 typedef struct DRM_MediaKeySystemDescription {...} DRM_MediaKeySystemDescription
@@ -28,7 +28,7 @@ The struct describes the DRM solution name and UUID list.
 
 | Name| Description|
 | -- | -- |
-| char name[MAX_MEDIA_KEY_SYSTEM_NAME_LEN] | Name of the DRM plugin, used to uniquely identify a DRM solution. The name format is defined by the DRM solution, for example, "com.widevine.alpha" and "com.microsoft.playready". The array length is defined by the MAX_MEDIA_KEY_SYSTEM_NAME_LEN macro. |
+| char name[MAX_MEDIA_KEY_SYSTEM_NAME_LEN] | Name of the DRM plugin, used to uniquely identify a DRM solution. The name format is defined by the DRM solution, for example, **com.clearplay.drm**. The array length is defined by the **MAX_MEDIA_KEY_SYSTEM_NAME_LEN** macro. |
 | uint8_t uuid[DRM_UUID_LEN] | UUID (universally unique identifier) of the DRM system, used to uniquely identify a DRM content protection system. The UUID is 16 bytes long (DRM_UUID_LEN) and is assigned by the DRM solution provider. The UUID and name are different representations of the same DRM solution. |
 
 

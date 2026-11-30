@@ -5,6 +5,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=54246174a2056929c8c34e95b120ca63497b1fd3 translatedAt=2026-11-25T13:34:15.642Z pushedAt=2026-11-26T12:24:23.376Z nl=1 -->
 
 ## Overview
 
@@ -57,7 +58,7 @@ Creates an OH_AVImageGenerator instance, which is used to generate video frames 
 
 | Type| Description|
 | -- | -- |
-| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* | Pointer to the OH_AVImageGenerator instance created if the operation is successful; nullptr otherwise.<br>         Possible cause of failures: **HstEngineFactory** fails to create an **AVImageGeneratorEngine** instance.|
+| [OH_AVImageGenerator](capi-avimagegenerator-oh-avimagegenerator.md)* | Pointer to the **OH_AVImageGenerator** instance if created successfully; null pointer otherwise. |
 
 ### OH_AVImageGenerator_SetFDSource()
 
@@ -147,3 +148,5 @@ Releases the resources used by the OH_AVImageGenerator instance and destroys the
 | Type| Description|
 | -- | -- |
 | [OH_AVErrCode](../apis-avcodec-kit/capi-native-averrors-h.md#oh_averrcode) | **AV_ERR_OK**: The operation is successful.<br>         **AV_ERR_INVALID_VAL**: The input parameter **generator** is nullptr or a parameter is invalid.|
+
+

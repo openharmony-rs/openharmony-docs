@@ -5,7 +5,7 @@
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=9935917043324da581e5b450388051be2fee82d3 translatedAt=2026-11-04T05:28:53.721Z pushedAt=2026-11-04T10:12:33.566Z nl=1 -->
+<!-- md-trans-meta sourceCommit=16758c85581940dffed4d03930d607b006b5db5e translatedAt=2026-11-25T12:53:13.678Z pushedAt=2026-11-26T12:24:23.275Z nl=1 -->
 
 This module provides distributed device management capabilities, including device discovery, authentication, status listening, and information query. Device management is based on the device trust model. Trusted connections are established by discovering nearby devices and authenticating and binding them. Authenticated trusted devices can be used for distributed services.
 
@@ -694,7 +694,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 bindTarget(deviceId: string, bindParam: {[key:&nbsp;string]:&nbsp;Object;} , callback: AsyncCallback&lt;{deviceId: string;}>): void
 
-Authenticates a device and binds the discovered untrusted device as a trusted device through the authentication process. During the authentication, the system initiates an authentication request based on the authentication mode specified in **bindParam**. After the authentication is successful, the device is added to the list of trusted devices and can be queried by calling **getAvailableDeviceListSync**. When you no longer need to perform distributed services with the target device, you can call **unbindTarget** to unbind the device. This API uses an asynchronous callback to return the result.
+Authenticates a device and binds the discovered untrusted device as a trusted device through the authentication process.<!--RP3--><!--RP3End--> During the authentication, the system initiates an authentication request based on the authentication mode specified in **bindParam**. After the authentication is successful, the device is added to the list of trusted devices and can be queried by calling **getAvailableDeviceListSync**. When you no longer need to perform distributed services with the target device, you can call **unbindTarget** to unbind the device. This API uses an asynchronous callback to return the result.
 
 **Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
@@ -762,7 +762,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 unbindTarget(deviceId: string): void
 
-Unbinds a device. It is used when you no longer need to perform distributed services with the target device. When this method is used together with the **bindTarget** method, only trusted devices that have been bound through **bindTarget** can be unbound. After the unbinding, the device will be removed from the list of trusted devices. You can call **getAvailableDeviceListSync** or **getAvailableDeviceList** to query the list.
+Unbinds a device. It is used when you no longer need to perform distributed services with the target device.<!--RP4--><!--RP4End--> When this method is used together with the **bindTarget** method, only trusted devices that have been bound through **bindTarget** can be unbound. After the unbinding, the device will be removed from the list of trusted devices. You can call **getAvailableDeviceListSync** or **getAvailableDeviceList** to query the list.
 
 **Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 

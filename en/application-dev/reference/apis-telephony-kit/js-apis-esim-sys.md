@@ -1,10 +1,11 @@
 # @ohos.telephony.esim (eSIM Management) (System API)
 <!--Kit: Telephony Kit-->
 <!--Subsystem: Telephony-->
-<!--Owner: @yangyannanyangyannan-->
+<!--Owner: @Fanyl8-->
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=c3934b8369cad0068eb00cf1f5f313581a1a44b0 translatedAt=2026-11-26T13:19:24.330Z pushedAt=2026-11-27T10:41:53.221Z nl=1 -->
 
 The **esim** module provides APIs for eSIM management and eSIM services.
 
@@ -84,7 +85,7 @@ Obtains the OS upgrade status for the eSIM in the specified slot. This API uses 
 
 | Name| Type  | Mandatory| Description                                  |
 | ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | Yes  | Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer. |
 
 **Returns**
 
@@ -134,7 +135,7 @@ Upgrades the OS if the OS version of the eSIM in the specified slot is not the l
 
 | Name| Type  | Mandatory| Description                                  |
 | ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | Yes  | Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 
 **Returns**
 
@@ -184,8 +185,8 @@ Obtains the metadata of the downloadable profile. This API uses a promise to ret
 
 | Name| Type| Mandatory| Description                                                                                                  |
 | ------ | ------ | ----- |------------------------------------------------------------------------------------------------------|
-| slotId              | number                                        | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2                                                                     |
-| portIndex           | number                                        | Yes| Port index of the slot.                                                                                            |
+| slotId      | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
+| portIndex   | number    | Yes | Port index of the slot.<br/>- 0: port 1.<br/>- 1: port 2.<br>The value must be an integer.|
 | profile             | [DownloadableProfile](./js-apis-esim.md#downloadableprofile) | Yes| Downloadable profile.                                                                                         |
 | forceDisableProfile | boolean | Yes| Whether to forcibly deactivate the current profile during profile switching.<br> **true**: The current profile is forcibly deactivated, and profile switching can be directly performed.<br> **false**: An error is returned, and profile switching can be performed only after the user authorization is obtained.|
 
@@ -420,7 +421,7 @@ Obtains eUICC information. This API uses a promise to return the result.
 
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ----- | ----- |
-| slotId | number | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 
 **Returns**
 
@@ -470,7 +471,7 @@ Deletes a profile. This API uses a promise to return the result.
 
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ----- | ----- |
-| slotId | number | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 | iccid  | string | Yes| Profile ID.|
 
 **Returns**
@@ -626,7 +627,7 @@ Clears all specific profiles and resets the eUICC. This API uses a promise to re
 
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ----- | ----- |
-| slotId  | number                        | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId  | number                        | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer. |
 | options | [ResetOption](#resetoption) | No| Reset options.|
 
 **Returns**
@@ -677,7 +678,7 @@ Restores factory settings and retains profiles. This API uses a promise to retur
 
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ----- | ----- |
-| slotId | number | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 
 **Returns**
 
@@ -727,7 +728,7 @@ Sets or updates the default SM-DP+ address stored in the eUICC. This API uses a 
 
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ----- | ----- |
-| slotId  | number | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId  | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 | address | string | Yes| Default SM-DP+ address.|
 
 **Returns**
@@ -828,7 +829,7 @@ Cancels a session. This API uses a promise to return the result.
 
 | Name| Type| Mandatory| Description|
 | ------ | ------ | ----- | ----- |
-| slotId        | number                          | Yes| Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2|
+| slotId        | number                          | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 | transactionId | string                          | Yes| Service ID.|
 | cancelReason  | [CancelReason](#cancelreason) | Yes| Reason for canceling the session.|
 
@@ -868,7 +869,7 @@ eSIM.cancelSession(1, transactionId, eSIM.CancelReason.CANCEL_REASON_END_USER_RE
 ```
 
 ## eSIM.getSupportedPkids<sup>20+</sup>
- 	 
+
 getSupportedPkids\(slotId: number\): Promise\<string\>
 
 Obtains the public key ID information supported by the phone.
@@ -883,7 +884,7 @@ Obtains the public key ID information supported by the phone.
 
 | Name| Type  | Mandatory| Description                                    |
 | ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | Yes  | Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2  |
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 
 **Returns**
 
@@ -932,7 +933,7 @@ Obtains the encrypted eSIM ID and other information required for enabling eSIM.
 
 | Name| Type  | Mandatory| Description                                    |
 | ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | Yes  | Card slot ID.<br>- **0**: card slot 1.<br>- **1**: card slot 2  |
+| slotId | number | Yes | Card slot ID.<br/>- **0**: slot 1.<br/>- **1**: slot 2.<br>The value must be an integer.|
 | requestData | [ContractRequestData](./js-apis-esim-sys.md#contractrequestdata20)| Yes  | Information to be encrypted.  |
 
 **Returns**
@@ -990,7 +991,7 @@ This API is used to obtain the remaining storage space of the eUICC hardware. Th
 
 **Error codes**
 
-For details about the error codes, see [ohos.telephony (Telephony) Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
+For details about the error codes, see [Telephony Error Codes](errorcode-telephony.md) and [Universal Error Codes](../errorcode-universal.md).
 
 | ID  | Error Message                                   |
 | ------- | --------------------------------------- |

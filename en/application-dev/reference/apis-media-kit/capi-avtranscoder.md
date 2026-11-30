@@ -10,7 +10,7 @@
 
 The module provides the APIs for requesting the transcoding capability.
 
-You can refer to the corresponding development guide and samples based on your development requirements: [Using AVTranscoder for Video Transcoding](../../media/media/using-ndk-avtranscoder-for-transcodering.md).
+You can refer to the corresponding development guide and samples based on your development requirements: [Using AVTranscoder for Video Transcoding](../../media/media/using-ndk-avtranscoder-for-transcoding.md).
 
 **System capability**: SystemCapability.Multimedia.Media.AVTranscoder
 

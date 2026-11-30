@@ -1,15 +1,15 @@
 # OH_PictureNative
-
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=79213852c1a278fd2c8d18b1a077b8eb603c4cd5 translatedAt=2026-08-03T04:02:02.565Z pushedAt=2026-08-04T06:56:31.454Z -->
+<!-- md-trans-meta sourceCommit=0a631a96c442ad2d1fc2ce3d55b862414dbd9a3d translatedAt=2026-11-25T13:10:10.022Z pushedAt=2026-11-26T12:24:23.315Z nl=1 -->
 
 ```c
 struct OH_PictureNative
+typedef struct OH_PictureNative OH_PictureNative
 ```
 
 ## Overview

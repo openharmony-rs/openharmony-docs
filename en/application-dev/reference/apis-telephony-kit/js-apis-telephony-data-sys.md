@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=cba2b8cd8057a73907c6bff1b0e4185bfd11b184 translatedAt=2026-11-13T04:26:56.568Z pushedAt=2026-11-13T11:07:02.003Z nl=1 -->
+<!-- md-trans-meta sourceCommit=05a62e3db6f1584a89ef588cd3b2c231ed424ade translatedAt=2026-11-26T13:25:25.741Z pushedAt=2026-11-27T10:42:02.447Z nl=1 -->
 
 The **data** module provides basic mobile data management functions. With the APIs provided by this module, you can set the default slot of the SIM card used for cellular data services and enable or disable cellular data services and data roaming.
 
@@ -56,7 +56,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
 | 8300004  | No SIM card found.                           |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                               |
 | 8301001  | SIM card is not activated.                   |
 
 **Example**
@@ -111,7 +111,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
 | 8300004  | No SIM card found.                           |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                               |
 | 8301001  | SIM card is not activated.                   |
 
 **Example**
@@ -158,7 +158,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                               |
 
 **Example**
 
@@ -203,7 +203,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 202      | Non-system applications use system APIs.     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                             |
 
 **Example**
 
@@ -248,7 +248,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                              |
 
 **Example**
 
@@ -293,7 +293,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 202      | Non-system applications use system APIs.     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                            |
 
 **Example**
 
@@ -339,7 +339,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                             |
 
 **Example**
 
@@ -392,7 +392,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                              |
 
 **Example**
 
@@ -438,7 +438,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                             |
 
 **Example**
 
@@ -491,7 +491,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
-| 8300999  | Internal error.                               |
+| 8300999  | Unknown error.                              |
 
 **Example**
 

@@ -5,7 +5,7 @@
 <!--Designer: @zhusiyuan2-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=048d1f472dc04303535b961dc4d438237ddee800 translatedAt=2026-11-23T01:39:44.972Z pushedAt=2026-11-23T12:07:12.434Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-25T12:41:44.481Z pushedAt=2026-11-26T12:24:23.235Z nl=1 -->
 
 This module provides the capabilities of managing the system pasteboard to support the copy and paste functions. You can use the APIs of this module to operate pasteboard content of the plain text, HTML, URI, Want, pixel map, and other types.
 
@@ -116,7 +116,7 @@ Creates a **PasteData** object that contains multiple types of data. Multiple MI
 
 | Name| Type| Mandatory| Description |
 | -------- |------------------------------------------------| -------- |-----------|
-| data | [Record](../../quick-start/introduction-to-arkts.md#object-literal)&lt;string, [ValueType](#valuetype9)&gt; | Yes | The key of **Record** can be the MIME type corresponding to the pasteboard data, including HTML, Want, plain text, URI, and pixel map defined in [Constants](#constants). Alternatively, the key could be a custom MIME type, whose parameter, the length of **mimeType**, cannot exceed 1024 bytes.<br>The value of **Record** is the data corresponding to the MIME type specified in the key.<br>The first MIME type specified by the key-value in **Record** is used as the default MIME type of the first **PasteDataRecord** in the **PasteData** object. Data of non-default types can be read only by using the [getData](#getdata14) API. |
+| data | [Record](../../quick-start/arkts-language-guide-collection-types.md#recordkv-type)&lt;string, [ValueType](#valuetype9)&gt; | Yes | The key of **Record** can be the MIME type corresponding to the pasteboard data, including HTML, Want, plain text, URI, and pixel map defined in [Constants](#constants). Alternatively, the key could be a custom MIME type, whose parameter, the length of **mimeType**, cannot exceed 1024 bytes.<br>The value of **Record** is the data corresponding to the MIME type specified in the key.<br>The first MIME type specified by the key-value in **Record** is used as the default MIME type of the first **PasteDataRecord** in the **PasteData** object. Data of non-default types can be read only by using the [getData](#getdata14) API. |
 
 **Return value**
 

@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=918a4d01559c1c6c3fffa0b5064a1433b4994c90 translatedAt=2026-11-13T03:43:19.099Z pushedAt=2026-11-13T10:46:43.410Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3b0efe67b08828694ab21ae46730dad1a606f1f2 translatedAt=2026-11-25T13:17:56.886Z pushedAt=2026-11-26T12:24:23.331Z nl=1 -->
 
 
 > **NOTE**
@@ -297,12 +297,12 @@ This error code is reported when a cropping error occurs.
 
 **Possible Cause**
 
-1. Cropping parameters are incorrectly set.
+1. The cropping parameters are configured incorrectly. For example, when the decoding API passes in both the **desiredSize** and **desiredRegion** parameters, the **cropAndScaleStrategy** parameter is not set at the same time.
 2. The image data is incorrect.
 
 **Solution**
 
-Correct the cropping parameters or image data.
+Check the image data or modify the cropping parameters to correct values. If the decoding API passes in both the **desiredSize** and **desiredRegion** parameters, set the [cropAndScaleStrategy](arkts-apis-image-e.md#cropandscalestrategy18) parameter at the same time. Set it as needed based on the order of scaling and cropping.
 
 ## 62980110 Incorrect Image Source Data
 

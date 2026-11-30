@@ -5,7 +5,7 @@
 <!--Designer: @rainlost-->
 <!--Tester: @leiyuqian; @zsyztt; @yue-ye2-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=8ef4fa20aa003a752e7b4bec6748eaa3803b3cf9 translatedAt=2026-11-04T04:41:41.381Z pushedAt=2026-11-04T10:12:33.497Z nl=1 -->
+<!-- md-trans-meta sourceCommit=baab26edf08ecc09eb38b448f922451c90c1253b translatedAt=2026-11-25T12:43:57.592Z pushedAt=2026-11-26T12:24:23.240Z nl=1 -->
 
 This module provides APIs for sharing files, which allows a system app to grant the access permissions on a file in the public directory to another app based on the file Uniform Resource Identifier (URI). It also provides APIs for verifying the authorization status, as well as managing temporary and persistent authorization. The authorized app can perform operations such as open, read, and write on the file by calling the [@ohos.file.fs](js-apis-file-fs.md) APIs, implementing file sharing between system apps and access control on files in the public directory.
 
@@ -220,7 +220,7 @@ For details about the error codes, see [File Management Error Codes](errorcode-f
       });
       console.info('checkPathPermission finish');
     } catch (error) {
-      console.info(`checkPathPermission error, Code: ${error.code}, message: ${error.message}`);
+      console.error(`checkPathPermission error, Code: ${error.code}, message: ${error.message}`);
     }
   }
   ```
@@ -283,7 +283,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
         console.error(`grantUriPermission failed. Code: ${err.code}, message: ${err.message}`);
       });
     } catch (error) {
-      console.info(`grantUriPermission error, Code: ${error.code}, message: ${error.message}`);
+      console.error(`grantUriPermission error, Code: ${error.code}, message: ${error.message}`);
     }
   }
   ```
