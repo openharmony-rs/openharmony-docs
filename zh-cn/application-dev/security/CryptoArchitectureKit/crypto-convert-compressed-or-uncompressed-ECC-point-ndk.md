@@ -28,7 +28,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 ``` C++
 #include "CryptoArchitectureKit/crypto_architecture_kit.h"
 
-OH_Crypto_ErrCode doTestEccPointUncompressedToCompressed()
+OH_Crypto_ErrCode DoTestEccPointUncompressedToCompressed()
 {
     uint8_t pk[] = {
         4, 143, 39, 57, 249, 145, 50, 63, 222, 35, 70, 178, 121, 202, 154, 21, 146, 129, 75, 76, 63, 8, 195, 157, 111,
@@ -64,7 +64,7 @@ OH_Crypto_ErrCode doTestEccPointUncompressedToCompressed()
 ``` C++
 #include "CryptoArchitectureKit/crypto_architecture_kit.h"
 
-OH_Crypto_ErrCode doTestEccPointCompressedToPoint()
+OH_Crypto_ErrCode DoTestEccPointCompressedToPoint()
 {
     uint8_t pk[] = {
         2, 143, 39, 57, 249, 145, 50, 63, 222, 35, 70, 178, 121, 202, 154, 21, 146, 129, 75, 76, 63, 8, 195, 157, 111,
