@@ -520,7 +520,7 @@ status: active
 
 在餐厅预订或排队系统中获取可用的用餐桌号，支持按用餐人数和餐桌类型进行筛选，帮助用户快速找到合适的就餐位置。
 
-**意图名称**：GetDinningNumber
+**意图名称**：GetDiningNumber
 
 **起始版本**：1.0.1
 
@@ -542,7 +542,7 @@ status: active
 
 在餐厅系统中预订指定日期和时间的用餐桌位，支持按人数、桌型、日期时间段等多维度筛选，满足个性化用餐需求。
 
-**意图名称**：ReserveDinningTable
+**意图名称**：ReserveDiningTable
 
 **起始版本**：1.0.1
 
