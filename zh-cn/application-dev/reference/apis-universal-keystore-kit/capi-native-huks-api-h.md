@@ -39,6 +39,7 @@
 | [struct OH_Huks_Result OH_Huks_AnonAttestKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_CertChain *certChain)](#oh_huks_anonattestkeyitem) | 获取密钥证书链。<br> 这是一个涉及网络的耗时接口，调用方可以通过异步线程获取证书链。 |
 | [typedef void (\*OH_Huks_AsyncAnonAttestCallback)(void *outOwnedCtxData, int32_t result, const struct OH_Huks_CertChain *outBorrowedCertChain)](#oh_huks_asyncanonattestcallback) | 接收异步匿名证明结果的回调函数指针。 |
 | [struct OH_Huks_Result OH_Huks_AsyncAnonAttestKeyItem(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, const OH_Huks_AsyncAnonAttestCallback callback, void *ctxData)](#oh_huks_asyncanonattestkeyitem) | 获取密钥的证书链。异步对指定密钥执行匿名证明。<br> 这是一个涉及网络的耗时接口。 |
+| [struct OH_Huks_Result OH_Huks_AnonAttestKeyItemOffline(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_CertChain *certChain)](#oh_huks_anonattestkeyitemoffline) | 离线获取匿名密钥证书。<br> 离线密钥证明依赖网络，需定期联网更新离线证书；离线证明需保证本地时间准确。 |
 | [struct OH_Huks_Result OH_Huks_InitSession(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_Blob *handle, struct OH_Huks_Blob *token)](#oh_huks_initsession) | 初始化密钥会话接口，并获取一个句柄（必选）和挑战值（可选）。 |
 | [struct OH_Huks_Result OH_Huks_UpdateSession(const struct OH_Huks_Blob *handle, const struct OH_Huks_ParamSet *paramSet, const struct OH_Huks_Blob *inData, struct OH_Huks_Blob *outData)](#oh_huks_updatesession) | 分段添加密钥操作的数据并进行相应的密钥操作，输出处理数据。 |
 | [struct OH_Huks_Result OH_Huks_FinishSession(const struct OH_Huks_Blob *handle, const struct OH_Huks_ParamSet *paramSet, const struct OH_Huks_Blob *inData, struct OH_Huks_Blob *outData)](#oh_huks_finishsession) | 结束密钥会话并进行相应的密钥操作，输出处理数据。 |
@@ -360,6 +361,33 @@ struct OH_Huks_Result OH_Huks_AsyncAnonAttestKeyItem(const struct OH_Huks_Blob *
 | 类型 | 说明 |
 | -- | -- |
 | [struct OH_Huks_Result](capi-hukstypeapi-oh-huks-result.md) | 可能的返回码（errorCode）：<br>         OH_HUKS_SUCCESS 0：操作成功。<br>         OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED 12000001：该特性暂不支持。<br>         OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT 12000002：获取密钥参数失败。<br>         OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT 12000003：密钥参数非法。<br>         OH_HUKS_ERR_CODE_COMMUNICATION_FAIL 12000005：IPC通信失败。<br>         OH_HUKS_ERR_CODE_CRYPTO_FAIL 12000006：加密引擎故障。<br>         OH_HUKS_ERR_CODE_ITEM_NOT_EXIST 12000011：密钥文件不存在。<br>         OH_HUKS_ERR_CODE_INTERNAL_ERROR 12000012：设备环境或输入参数异常。<br>         OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY 12000014：内存不足。<br>         OH_HUKS_ERR_CODE_INVALID_ARGUMENT 12000018：访问组标签指定的组名无效。（API 23版本新增） |
+
+### OH_Huks_AnonAttestKeyItemOffline()
+
+```c
+struct OH_Huks_Result OH_Huks_AnonAttestKeyItemOffline(const struct OH_Huks_Blob *keyAlias, const struct OH_Huks_ParamSet *paramSet, struct OH_Huks_CertChain *certChain)
+```
+
+**描述**
+
+离线获取匿名密钥证书。<br>离线密钥证明依赖于网络，用户需要定期连接网络使用该接口更新离线证书。
+离线匿名密钥证明要求本地时间准确。否则，可能导致对端验证证书过期无法正常工作。
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| [const struct OH_Huks_Blob](capi-hukstypeapi-oh-huks-blob.md) *keyAlias | 要获取证书的密钥的别名。 |
+| [const struct OH_Huks_ParamSet](capi-hukstypeapi-oh-huks-paramset.md) *paramSet | 获取密钥证书需要的参数。 |
+| [struct OH_Huks_CertChain](capi-hukstypeapi-oh-huks-certchain.md) *certChain | 存放输出的密钥证书链。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| [struct OH_Huks_Result](capi-hukstypeapi-oh-huks-result.md) | 可能的返回码（errorCode）：<br>         OH_HUKS_SUCCESS 0：操作成功。<br>         OH_HUKS_ERR_CODE_NOT_SUPPORTED_API 801：该功能不支持。可能原因：1. 硬件不支持该能力；2. 芯片不支持该能力；3. 依赖的服务特性不支持。<br>         OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED 12000001：该算法模式暂不支持。<br>         OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL 12000004：文件操作失败。<br>         OH_HUKS_ERR_CODE_COMMUNICATION_FAIL 12000005：IPC通信失败。<br>         OH_HUKS_ERR_CODE_CRYPTO_FAIL 12000006：加密引擎故障。<br>         OH_HUKS_ERR_CODE_ITEM_NOT_EXIST 12000011：密钥文件不存在。<br>         OH_HUKS_ERR_CODE_INTERNAL_ERROR 12000012：设备环境或输入参数异常。<br>         OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY 12000014：内存不足。<br>         OH_HUKS_ERR_CODE_INVALID_ARGUMENT 12000018：参数错误。可能原因：1. 必填参数为空；2. 参数类型错误；3. 参数校验失败；4. 访问组标记指定的组ID无效。<br>         OH_HUKS_ERR_CODE_BUSY 12000024：操作超时，可能是网络抖动造成的。<br>         OH_HUKS_ERR_CODE_NETWORK_UNAVAILABLE 12000027：网络不可用，请检查网络连接。 |
 
 ### OH_Huks_InitSession()
 
