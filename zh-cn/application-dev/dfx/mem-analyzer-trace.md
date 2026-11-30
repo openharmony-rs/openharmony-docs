@@ -197,10 +197,10 @@ mem-analyzer trace -o -c nativeheap profile.htrace
 
 | 优先级 | type | 条件 | 实际效果 |
 |---|---|---|---|
-| 1 | system | `lib_contains`: `libc++.so`、`libc++_shared.so`、`libarkweb_engine.so` | C++标准库和ArkWeb引擎归系统。 |
-| 2 | app | `lib_contains`: `/system/app/`、`/sys_prod/app/`、`/data/storage/el1/bundle` | 应用安装路径下的库归应用。 |
-| 3 | app | `lib_ends_with`: `.hap`/`.hsp`/`.har`，`require_no_vaddr: true` | HAP/HSP/HAR包（无虚拟地址）归应用。 |
-| 4 | app | `lib_ts_pattern`: `.ts`/`.js`/`.ets`，`require_no_vaddr: true` | TS/JS/ETS源码符号（无虚拟地址）归应用。 |
+| 1 | system | `lib_contains`: `libc++.so`, `libc++_shared.so`, `libarkweb_engine.so` | C++标准库和ArkWeb引擎归系统。 |
+| 2 | app | `lib_contains`: `/system/app/`, `/sys_prod/app/`, `/data/storage/el1/bundle` | 应用安装路径下的库归应用。 |
+| 3 | app | `lib_ends_with`: `.hap`, `.hsp`, `.har`; `require_no_vaddr: true` | HAP/HSP/HAR包（无虚拟地址）归应用。 |
+| 4 | app | `lib_ts_pattern`: `.ts`, `.js`, `.ets`; `require_no_vaddr: true` | TS/JS/ETS源码符号（无虚拟地址）归应用。 |
 
 **符号过滤规则**
 
@@ -261,9 +261,9 @@ mem-analyzer trace -o -c nativeheap profile.htrace
 
 | scope | lib | symbol匹配 | orphan_recoverable | 效果 |
 |---|---|---|---|---|
-| global | `unknown`、`` | contains `alloc size(` | false（默认） | 过滤未知库的分配器桩符号，不可回收。 |
-| global | `libc++.so`、`libc++_shared.so` | contains `operator new` | false（默认） | 过滤C++ `operator new`，不可回收。 |
-| global | `stub.an`、`libuv.so`、`libipc_single.z.so`、`ld-musl-aarch64.so.1`、`stateMgmt.js` | （无符号条件） | **true** | 过滤整库，但孤儿栈中可回收。 |
+| global | `unknown`, `` | contains `alloc size(` | false（默认） | 过滤未知库的分配器桩符号，不可回收。 |
+| global | `libc++.so`, `libc++_shared.so` | contains `operator new` | false（默认） | 过滤C++ `operator new`，不可回收。 |
+| global | `stub.an`, `libuv.so`, `libipc_single.z.so`, `ld-musl-aarch64.so.1`, `stateMgmt.js` | 无符号条件 | **true** | 过滤整库，但孤儿栈中可回收。 |
 
 > **说明：**
 >
@@ -504,7 +504,7 @@ trace生成的HTML报告为自包含的交互式报告，标题为“资源泄�
 | `Error: Invalid leak file magic (expected NSNAP1.0): <path>`<br>`Error: Leak file too short for magic: <path>`<br>`Error: Leak file too short for count: <path>` | 泄漏文件不是通过hiprofiler开启NativeLeaks特性生成的快照文件（文件头格式不符或文件过短）。 | 重新通过开启NativeLeaks特性抓取快照文件。 |
 | `Error: Leak file truncated: declared count <N> exceeds file capacity (<M> bytes): <path>`<br>`Error: Leak file truncated at entry <N> (expected <M>)`<br>`Error: Leak file too large (<N> bytes): <path>` | 泄漏文件内容不完整、损坏或超过4GiB大小上限。 | 重新抓取快照文件。 |
 | `Error: Unable to launch the default browser to open <path>` | `-o` 打开结果文件失败。 | 手动打开输出文件。 |
-| `Error: Output file path exceeds <platform> limit (<N> chars).\n  Output file: <path>\n  Please move the input file or output directory to a shorter path.` | 输出HTML路径超平台限制。Windows:260; macOS:1024; Linux:4096。 | 缩短输入文件名或输出目录路径。 |
+| `Error: Output file path exceeds <platform> limit (<N> chars).\n  Output file: <path>\n  Please move the input file or output directory to a shorter path.` | 输出HTML路径超平台限制。Windows：260；macOS：1024；Linux：4096。 | 缩短输入文件名或输出目录路径。 |
 | `Error: Input path exceeds <platform> limit (<N> chars).\n  Input file: <path>\n  Please move the input file to a shorter path.` | 输入htrace的路径超平台限制。 | 缩短输入文件路径。 |
 | `Error: invalid htrace file: signature incorrect` | htrace文件格式不正确或文件损坏。 | 确认文件为有效的htrace格式。 |
 | `Error: tool broken: trace_streamer not found.` | 工具文件缺失或损坏。 | 重新下载解压工具包。 |
