@@ -1,10 +1,10 @@
 # ModelManagerSystemKit（模型管理服务）<!--model-manager-system-kit-api-->
 <!--Kit: ModelManagerSystemKit-->
 <!--Subsystem: DistributedDataManager-->
-<!--Owner: @xxx-->
-<!--Designer: @xxx-->
-<!--Tester: @xxx-->
-<!--Adviser: @xxx-->
+<!--Owner: @sonder66-->
+<!--Designer: @sonder66-->
+<!--Tester: @logic42-->
+<!--Adviser: @ge-yafang-->
 
 - ArkTS API<!--model-manager-system-kit-arkts-->
   <!--Del-->
