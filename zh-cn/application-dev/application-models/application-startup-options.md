@@ -495,6 +495,7 @@ struct SetWindowSizeConstraintsAbility {
 > - 目标UIAbility的窗口不会显示在前台。
 > - Dock栏不会有图标。
 > - 目标UIAbility的onForeground生命周期不会被调用。
+> - processMode设置为NEW_PROCESS_ATTACH_TO_PARENT时，该功能仅在PC/2in1和Tablet设备上生效，在其他设备上调用会返回801错误码。
 
 <!-- @[startOptions_startupVisibility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/StartOptions/HideStartedUIAbility/src/main/ets/hidestarteduiabilityability/HideStartedUIAbilityAbility.ets) --> 
 
