@@ -70,7 +70,7 @@ static OH_Crypto_ErrCode ConvertPrikeyToKeyPair(OH_CryptoAsymKeyGenerator *ctx, 
     return ret;
 }
 
-OH_Crypto_ErrCode doTestGetPubkeyFromPrikey()
+OH_Crypto_ErrCode DoTestGetPubkeyFromPrikey()
 {
     OH_CryptoAsymKeyGenerator *ctx = nullptr;
     OH_CryptoKeyPair *keyPair = nullptr;
