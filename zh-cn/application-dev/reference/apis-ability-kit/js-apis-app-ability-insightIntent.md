@@ -170,7 +170,7 @@ import { insightIntent } from '@kit.AbilityKit';
 
 ## AppIntentEntity
 
-支持查询应用内数据的意图实体定义，继承自[IntentEntity](#intententity20)。用于定义应用需要开放的信息对象。
+支持查询应用内数据的意图实体定义，实现了[IntentEntity](#intententity20)接口。用于定义应用需要开放的信息对象。
 
 开发者通过继承该类来定义可查询的意图实体，继承类需使用[@InsightIntentEntity](./js-apis-app-ability-InsightIntentDecorator.md#insightintententity)装饰。
 
