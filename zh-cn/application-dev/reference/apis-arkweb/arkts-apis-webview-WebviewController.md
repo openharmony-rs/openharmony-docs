@@ -15116,24 +15116,24 @@ setPathAllowingUniversalAccess放开目录的跨域访问限制是一个高风�
 
 1. 应用文件目录的子目录（应用文件目录通过Ability Kit中的[Context.filesDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el2/base/files/example
-   * /data/storage/el2/base/haps/entry/files/example
+   - /data/storage/el2/base/files/example
+   - /data/storage/el2/base/haps/entry/files/example
 
 2. 应用资源目录及其子目录（应用资源目录通过Ability Kit中的[Context.resourceDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el1/bundle/entry/resources/resfile
-   * /data/storage/el1/bundle/entry/resources/resfile/example
+   - /data/storage/el1/bundle/entry/resources/resfile
+   - /data/storage/el1/bundle/entry/resources/resfile/example
 
 3. 从API version 21开始，还包括了应用缓存目录及其子目录（应用缓存目录通过Ability Kit中的[Context.cacheDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el2/base/cache
-   * /data/storage/el2/base/haps/entry/cache/example
-   * 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
+   - /data/storage/el2/base/cache
+   - /data/storage/el2/base/haps/entry/cache/example
+   - 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
 
 4. 从API version 21开始，还包括了应用临时目录及其子目录（应用临时目录通过Ability Kit中的[Context.tempDir](../apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
-   * /data/storage/el2/base/temp
-   * /data/storage/el2/base/haps/entry/temp/example
+   - /data/storage/el2/base/temp
+   - /data/storage/el2/base/haps/entry/temp/example
 
 当路径列表中有其中一个路径不满足以上条件之一，则会抛出异常码401，并且设置路径列表失败。当设置的路径列表为空，则file协议可访问范围以[fileAccess](./arkts-basic-components-web-attributes.md#fileaccess)的行为为准。
 
@@ -16591,8 +16591,8 @@ ArkTS-Sta: static setWebDebuggingAccess(webDebuggingAccess: boolean, port: int):
 
 设置是否启用无线网页调试功能，默认不开启。
 
-* 当没有指定端口port时，该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口，ArkWeb会启动一个本地domain socket监听。
-* 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
+- 当没有指定端口port时，该接口等同于[setWebDebuggingAccess](#setwebdebuggingaccess)接口，ArkWeb会启动一个本地domain socket监听。
+- 当指定了端口port时，ArkWeb会启动一个tcp socket监听。这时可以无线调试网页。详情请参考[无线调试](../../web/web-debugging-with-devtools.md#无线调试)。
 
 由于小于1024的端口号作为熟知或系统端口，在操作系统上需要特权才能开启，因此port的取值必须大于1024，否则该接口会抛出异常。
 
@@ -20332,7 +20332,7 @@ ArkTS-Dyn: getLastPostMessageUrl(): string
 
 ArkTS-Sta: getLastPostMessageUrl(): string
 
-该接口可以获取最后一次通过postMessage发送消息到应用侧的网页具体frame的url。
+获取最近一次接收到的postMessage发送方所在frame的URL。建议应用在[onMessageEvent](./arkts-apis-webview-WebMessagePort.md#onmessageevent)或[onMessageEventExt](./arkts-apis-webview-WebMessagePort.md#onmessageeventext10)回调中同步调用本接口并立即使用返回值。
 
 **ArkTS-Dyn起始版本：** 26.1.0
 
@@ -20346,7 +20346,7 @@ ArkTS-Sta: getLastPostMessageUrl(): string
 
 | 类型     | 说明           |
 | ------ | ------------ |
-| string | 最后一次通过postMessage发送消息到应用侧的网页具体frame的url。 |
+| string | 最近一次接收到的postMessage发送方所在frame的URL。 |
 
 **错误码：**
 
@@ -20357,6 +20357,103 @@ ArkTS-Sta: getLastPostMessageUrl(): string
 | 17100001 | Init error. The WebviewController must be associated with a Web component. |
 
 **示例：**
+
+ArkTS-Dyn示例：
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+  ports: webview.WebMessagePort[] = [];
+  @State sendFromEts: string = 'Send this message from ets to HTML';
+  @State receivedFromHtml: string = 'Display received message send from HTML';
+
+  build() {
+    Column() {
+      // 展示接收到的来自HTML的内容
+      Text(this.receivedFromHtml);
+      // 输入框的内容发送到HTML
+      TextInput({ placeholder: 'Send this message from ets to HTML' })
+        .onChange((value: string) => {
+          this.sendFromEts = value;
+        })
+
+      // 该内容可以放在onPageEnd生命周期中调用。
+      Button('postMessage')
+        .onClick(() => {
+          try {
+            // 1、创建两个消息端口。
+            this.ports = this.controller.createWebMessagePorts();
+            if (this.ports && this.ports[0] && this.ports[1]) {
+              // 2、在应用侧的消息端口(如端口1)上注册回调事件。
+              this.ports[1].onMessageEvent((result: webview.WebMessage) => {
+                let msg = 'Got msg from HTML:';
+                if (typeof (result) === 'string') {
+                  console.info(`received string message from html5, string is: ${result}`);
+                  msg = msg + result;
+                } else if (typeof (result) === 'object') {
+                  if (result instanceof ArrayBuffer) {
+                    console.info(`received arraybuffer from html5, length is: ${result.byteLength}`);
+                    msg = msg + 'length is ' + result.byteLength;
+                  } else {
+                    console.info('not support');
+                  }
+                } else {
+                  console.info('not support');
+                }
+                this.receivedFromHtml = msg;
+                console.info('Url of the sender frame is: ' + this.controller.getLastPostMessageUrl());
+              })
+              // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
+              this.controller.postMessage('__init_port__', [this.ports[0]], '*');
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 4、使用应用侧的端口给另一个已经发送到html的端口发送消息。
+      Button('SendDataToHTML')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports[1]) {
+              this.ports[1].postMessageEvent(this.sendFromEts);
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 5、关闭端口。
+      Button('closePort')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports.length == 2) {
+              this.ports[0].close();
+              this.ports = [];
+            } else {
+              console.error(`ports is null, not need close`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+      Web({ src: $rawfile('index.html'), controller: this.controller })
+    }
+  }
+}
+```
 
 ArkTS-Sta示例：
 ```ts
@@ -20370,7 +20467,7 @@ import { Web, Column, Component, Entry, State, Text, Button, $rawfile, TextInput
 @Component
 struct WebComponent {
   controller: webview.WebviewController = new webview.WebviewController(undefined);
-  ports: webview.WebMessagePort[] =[] as webview.WebMessagePort[];
+  ports: webview.WebMessagePort[] = [] as webview.WebMessagePort[];
   @State sendFromEts: string = 'Send this message from ets to HTML';
   @State receivedFromHtml: string = 'Display received message send from HTML';
 
@@ -20389,27 +20486,31 @@ struct WebComponent {
           try {
             // 1、创建两个消息端口。
             this.ports = this.controller.createWebMessagePorts();
-            // 2、在应用侧的消息端口(如端口1)上注册回调事件。
-            this.ports[1].onMessageEvent((result: webview.WebMessage) => {
-              let msg = 'Got msg from HTML:';
-              if (typeof (result) == "string") {
-                console.info("received string message from html5, string is:" + result);
-                msg = msg + result;
-              } else if (typeof (result) == "object") {
-                if (result instanceof ArrayBuffer) {
-                  console.info("received arraybuffer from html5, length is:" + result.byteLength);
-                  msg = msg + "length is " + result.byteLength;
+            if (this.ports && this.ports[0] && this.ports[1]) {
+              // 2、在应用侧的消息端口(如端口1)上注册回调事件。
+              this.ports[1].onMessageEvent((result: webview.WebMessage) => {
+                let msg = 'Got msg from HTML:';
+                if (typeof (result) == "string") {
+                  console.info("received string message from html5, string is:" + result);
+                  msg = msg + result;
+                } else if (typeof (result) == "object") {
+                  if (result instanceof ArrayBuffer) {
+                    console.info("received arraybuffer from html5, length is:" + result.byteLength);
+                    msg = msg + "length is " + result.byteLength;
+                  } else {
+                    console.info("not support");
+                  }
                 } else {
                   console.info("not support");
                 }
-              } else {
-                console.info("not support");
-              }
-              this.receivedFromHtml = msg;
-            })
-            // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
-            this.controller.postMessage('__init_port__', [this.ports[0]], '*');
-            console.info('Url of the sender frame is: ' + this.controller.getLastPostMessageUrl());
+                this.receivedFromHtml = msg;
+                console.info('Url of the sender frame is: ' + this.controller.getLastPostMessageUrl());
+              })
+              // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
+              this.controller.postMessage('__init_port__', [this.ports[0]], '*');
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
           } catch (error) {
             console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
           }
@@ -20426,6 +20527,22 @@ struct WebComponent {
             }
           } catch (error) {
             console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 5、关闭端口。
+      Button('closePort')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports.length == 2) {
+              this.ports[0].close();
+              this.ports = [];
+            } else {
+              console.error(`ports is null, not need close`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: $rawfile('index.html'), controller: this.controller })
@@ -20457,17 +20574,17 @@ var output = document.querySelector('.output');
 window.addEventListener('message', function (event) {
     if (event.data == '__init_port__') {
         if (event.ports[0] != null) {
-            h5Port = event.ports[0]; // 1. 保存从ets侧发送过来的端口
+            h5Port = event.ports[0]; // 1. 保存从应用侧发送过来的端口。
             h5Port.onmessage = function (event) {
-              // 2. 接收ets侧发送过来的消息.
+              // 2. 接收ets侧发送过来的消息。
               var msg = 'Got message from ets:';
               var result = event.data;
               if (typeof(result) == "string") {
-                console.info("received string message from html5, string is:" + result);
+                console.info("received string message from ets, string is:" + result);
                 msg = msg + result;
               } else if (typeof(result) == "object") {
                 if (result instanceof ArrayBuffer) {
-                  console.info("received arraybuffer from html5, length is:" + result.byteLength);
+                  console.info("received arraybuffer from ets, length is:" + result.byteLength);
                   msg = msg + "length is " + result.byteLength;
                 } else {
                   console.info("not support");

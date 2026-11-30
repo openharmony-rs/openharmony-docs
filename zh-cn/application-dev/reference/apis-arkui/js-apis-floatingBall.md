@@ -91,7 +91,7 @@ create(config: FloatingBallConfiguration): Promise&lt;FloatingBallController&gt;
 
 | 错误码ID | 错误信息 |
 |------------|------------|
-| 801 | Capability not supported.Failed to call the API due to limited device capabilities. |
+| 801 | Capability not supported. Failed to call the API due to limited device capabilities. |
 | 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.The context parameter is null.  2.The FloatingBallConfiguration parameter is null. |
 | 1300023 | Floating ball internal error. Possible causes: 1.The application context or main window is invalid. 2.System internal error, such as null pointer or insufficient memory. |
 **示例：**
@@ -381,10 +381,10 @@ onStateChange(callback: Callback&lt;FloatingBallState&gt;): void
 
 | 错误码ID | 错误信息 |
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.Mandatory parameters are left unspecified. 2.Callback is null or not callable. |
 | 1300022 | Repeated floating ball operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory. |
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed. |
 
 **示例：**
 
@@ -473,9 +473,9 @@ offStateChange(callback?: Callback&lt;FloatingBallState&gt;): void
 
 | 错误码ID | 错误信息 |
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.Mandatory parameters are left unspecified. 2.Callback is null or not callable. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory. |
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed. |
 
 **示例：**
 
@@ -565,10 +565,10 @@ onClick(callback: Callback&lt;void&gt;): void
 
 | 错误码ID | 错误信息 |
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.Mandatory parameters are left unspecified. 2.Callback is null or not callable. |
 | 1300022 | Repeated floating ball operation. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory. |
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed. |
 
 **示例：**
 
@@ -657,9 +657,9 @@ offClick(callback?: Callback&lt;void&gt;): void
 
 | 错误码ID | 错误信息 |
 |------------|------------|
-| 1300019 | Wrong parameters for operating the floating ball. |
-| 1300023 | Floating ball internal error. |
-| 1300024 | The floating ball window state is abnormal. |
+| 1300019 | Wrong parameters for operating the floating ball. Possible causes: 1.Mandatory parameters are left unspecified. 2.Callback is null or not callable. |
+| 1300023 | Floating ball internal error. Possible cause: System error, such as a null pointer, insufficient memory. |
+| 1300024 | The floating ball window state is abnormal. Possible cause: The floating ball controller has been destroyed. |
 
 **示例：**
 

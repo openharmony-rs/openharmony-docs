@@ -52,7 +52,7 @@ aa help
 启动一个应用组件，目标组件可以是FA模型的PageAbility和ServiceAbility组件，也可以是Stage模型的UIAbility和ServiceExtensionAbility组件，且目标组件相应配置文件中的exported标签不能配置为false。
 
 ```bash
-# 显示启动Ability。
+# 显式启动Ability。
 # 如果需要启动分身应用，可以使用[--pi ohos.extra.param.key.appCloneIndex <unsigned integer-value>]来指定分身应用的索引。
 aa start [-d <deviceId>] [-a <abilityName> -b <bundleName>] [-m <moduleName>] [-u <userId>] [-c] [-E] [-D] [-R] [-S] [-W] [--pi <key> <unsigned integer-value>] [--pb <key> <bool-value: true/false/t/f大小写不敏感] [--ps <key> <value>] [--psn <key>] [--wl <windowLeft>] [--wt <windowTop>] [--wh <windowHeight>] [--ww <windowWidth>] [-p <perf-cmd>]
 
@@ -1103,7 +1103,7 @@ Failed to terminate the process.
     ```
 2. 尝试重启设备。
 
-### 10106402 常驻进程无法被杀死
+### 10106402 常驻进程无法被关闭
 
 **错误信息**
 
@@ -1111,7 +1111,7 @@ Persistent processes cannot be terminated.
 
 **错误描述**
 
-常驻进程无法被杀死。
+常驻进程无法被关闭。
 
 **可能原因**
 
@@ -1119,11 +1119,8 @@ aa force-stop命令指定的bundleName是常驻进程。
 
 **处理步骤**
 
-检查目标应用是否为常驻进程，常驻进程无法通过命令杀死。
-
-**处理步骤**
-
-关闭目标应用的多实例之后重新尝试。
+1. 检查目标应用是否为常驻进程，常驻进程无法通过命令关闭。
+2. 关闭目标应用的多实例之后重新尝试。
 
 ### 10108501 aa test命令内部错误
 

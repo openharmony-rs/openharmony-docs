@@ -1031,6 +1031,160 @@ try {
 }
 ```
 
+## wifiManager.addAllowedHotspotClientList
+
+addAllowedHotspotClientList(macAddresses: Array\<string\>): void
+
+添加允许连接本设备Wi-Fi热点的客户端MAC地址可用名单。可用名单为空时，允许任意MAC地址的客户端连接本设备共享的Wi-Fi热点。添加可用名单后，仅允许可用名单内MAC地址对应的设备连接本设备共享的Wi-Fi热点。可用名单策略热生效，例如：往可用名单中添加MAC地址后，对应MAC地址的客户端即可连接本设备共享的Wi-Fi热点。适用于企业网络共享管控场景，例如限制仅企业授权设备可连接员工设备开启的Wi-Fi热点，防止未授权设备接入，保障企业网络安全。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_WIFI
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| macAddresses | Array\<string\> | 是 | 允许连接Wi-Fi热点的客户端MAC地址数组。当可用名单中存在非法MAC地址时，整个名单都将添加失败。数组最大长度为1000，该数量限制不区分MDM应用，即所有MDM应用添加的MAC地址总和的最大限制为1000个。例如：若MDM应用A已添加500个MAC地址，则MDM应用B最多还能通过本接口再添加500个。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
+| 9200019 | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { wifiManager } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换
+  let macAddresses: Array<string> = ['00:11:22:33:44:55', '66:77:88:99:AA:BB'];
+  wifiManager.addAllowedHotspotClientList(macAddresses);
+  console.info(`Succeeded in adding allowed hotspot client list.`);
+} catch (err) {
+  console.error(`Failed to add allowed hotspot client list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## wifiManager.removeAllowedHotspotClientList
+
+removeAllowedHotspotClientList(macAddresses: Array\<string\>): void
+
+移除允许连接本设备Wi-Fi热点的客户端MAC地址可用名单。若移除可用名单中的部分MAC地址，则仅允许可用名单中剩余MAC地址对应的设备连接本设备共享的Wi-Fi热点；若移除可用名单中的所有MAC地址，则任意设备均可连接本设备共享的Wi-Fi热点。可用名单策略热生效，例如：从可用名单中移除已连接本设备Wi-Fi热点的客户端MAC地址时，该设备会立即断开连接。适用于企业Wi-Fi热点策略调整场景，例如解除对特定设备的热点连接限制，或完全移除热点客户端可用名单管控。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[合并](../../mdm/mdm-kit-multi-mdm.md#规则4合并)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_WIFI
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| macAddresses | Array\<string\> | 是 | 待移除的允许连接Wi-Fi热点的客户端MAC地址数组。数组最大长度为1000。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200012 | Parameter verification failed. |
+| 9200016 | Service timeout. |
+| 9200019 | The policy list has exceeded the limit. |
+
+**示例：**
+
+```ts
+import { wifiManager } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换
+  let macAddresses: Array<string> = ['00:11:22:33:44:55', '66:77:88:99:AA:BB'];
+  wifiManager.removeAllowedHotspotClientList(macAddresses);
+  console.info(`Succeeded in removing allowed hotspot client list.`);
+} catch (err) {
+  console.error(`Failed to remove allowed hotspot client list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## wifiManager.getAllowedHotspotClientList
+
+getAllowedHotspotClientList(queryPolicy?: common.QueryPolicy): Array\<string\>
+
+获取允许连接本设备Wi-Fi热点的客户端MAC地址可用名单。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_WIFI
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| queryPolicy | [common.QueryPolicy](./js-apis-enterprise-common.md#querypolicy) | 否 | 查询策略。默认值为[common.QueryPolicy.SELF](./js-apis-enterprise-common.md#querypolicy)，表示查询当前设备管理应用设置的策略；传入[common.QueryPolicy.ALL](./js-apis-enterprise-common.md#querypolicy)时，可查询当前设备上设置的策略。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Array\<string\> | 允许连接本设备Wi-Fi热点的客户端MAC地址数组。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001 | The application is not an administrator application of the device. |
+| 9200002 | The administrator application does not have permission to manage the device. |
+| 9200016 | Service timeout. |
+
+**示例：**
+
+```ts
+import { common, wifiManager } from '@kit.MDMKit';
+
+try {
+  let result: Array<string> = wifiManager.getAllowedHotspotClientList(common.QueryPolicy.ALL);
+  console.info(`Succeeded in getting allowed hotspot client list. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed hotspot client list. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## WifiAccessInfo<sup>19+</sup>
 
 Wi-Fi的SSID和BSSID信息。

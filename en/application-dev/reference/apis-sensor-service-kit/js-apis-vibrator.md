@@ -1462,7 +1462,7 @@ Represents the preset vibration effect. You can pass **VibratePreset** to [Vibra
 | type                    | 'preset' | No  | No  | The value **preset** means that vibration is triggered based on the specified effect.                |
 | effectId                | string   | No  | No  | Effect ID. The value is a string of a maximum of 64 characters. If the length exceeds 64 characters, the first 64 characters are used.                            |
 | count                   | number   | No  | Yes  | Number of repeated vibrations. This parameter is optional. The default value is **1**.                        |
-| intensity<sup>12+</sup> | number   | No  | Yes  | Vibration intensity. This parameter is optional. The value range is [0, 100]. The default value is **100**. If vibration intensity adjustment is not supported, the default vibration intensity will be used.|
+| intensity<sup>12+</sup> | number   | No  | Yes  | Vibration intensity. This parameter is optional. The value range is (0, 100]. The default value is **100**. If vibration intensity adjustment is not supported, the default vibration intensity will be used.|
 
 ## VibrateFromFile<sup>10+</sup>
 
