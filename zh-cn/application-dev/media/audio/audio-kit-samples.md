@@ -24,8 +24,16 @@ status: active
 | 音频设备路由 | [AudioEnhanceDeviceSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioEnhanceDeviceSampleC) | C/C++ | PC/2in1设备输入/输出设备切换示例。 |
 | 音频编创 | [AudioSuiteSample](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioSuiteSample) | C/C++ | 基于AudioSuite能力，提供了音频编辑、音源分离、混音和实时预览等功能示例。 |
 | 音频会话 | [AudioSessionSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioSessionSampleC) | C/C++ | 使用OHAudio进行音频会话管理、焦点持有的示例。 |
+| 麦克风录音 | [AudioCaptureSampleJS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS) | ArkTS | 使用AudioCapturer采集PCM数据，并在录音完成后播放录制的音频。 |
+| 麦克风录音 | [AudioCapturerSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCapturerSampleC) | C/C++ | 使用OHAudio配置采集参数，通过回调获取PCM数据，并在录音结束后释放采集器。 |
+| 录制状态与麦克风静音状态 | [AudioCaptureSampleJS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS) | ArkTS | 查询和监听录制流状态及麦克风静音状态。 |
+| 低时延录音 | [AudioCapturerSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCapturerSampleC) | C/C++ | 查询设备是否支持低时延录制，配置低时延模式并监听录制通路状态变化。 |
+| 系统音频录制 | [AudioCaptureSampleJS](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS) | ArkTS | 使用AudioCapturer配置内录模式，确认用户授权和启动结果后，通过回调获取系统播放的PCM数据。 |
+| 系统音频录制 | [AudioCapturerSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioCapturerSampleC) | C/C++ | 使用OHAudio配置内录模式，通过异步回调确认启动结果，并接收系统播放的PCM数据。 |
+| 后台录音长时任务 | [AudioVoIPCallSampleC](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC) | ArkTS | 申请和取消录音类型的长时任务，使前台启动的录音可在退至后台后持续运行。 |
+| 音频录制与播放 | [OHAudio](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Media/Audio/OHAudio) | C/C++ | 使用OHAudio实现音频录制和播放。 |
 
-## 相关主题推荐
+## 相关资源
 
 - [Audio Kit简介](audio-kit-intro.md)
 - [音频播放开发概述](audio-playback-overview.md)
