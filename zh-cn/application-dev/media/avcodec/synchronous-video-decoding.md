@@ -177,15 +177,15 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    ```
 
    <!-- @[decoder_configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
-
-   ```c++
+   
+   ``` C++
    int32_t VideoDecoder::Configure(const SampleInfo &sampleInfo)
    {
        // 建议在配置解码器前进行能力校验，确认当前设备是否支持配置的参数。
        // ...
        OH_AVFormat *format = OH_AVFormat_Create();
        CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
-
+   
        OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, sampleInfo.video.videoWidth);
        OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, sampleInfo.video.videoHeight);
        OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, sampleInfo.video.frameRate);
@@ -369,17 +369,14 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    解码器出帧处理循环：
 
    <!-- @[decoder_sync_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
-
-   ```c++
+   
+   ``` C++
    while (isStarted_) {
        // ...
        CodecBufferInfo bufferInfo;
        const int32_t ret = videoDecoder_->GetOutputBuffer(bufferInfo, CODEC_BUFFER_TIMEOUT_US);
        if (!isStarted_) {
-           if (ret == AVCODEC_SAMPLE_ERR_OK &&
-               videoDecoder_->FreeOutputBuffer(bufferInfo, false) != AVCODEC_SAMPLE_ERR_OK) {
-               playbackFailed_ = true;
-           }
+           // 停止或Seek结束本轮输出，Buffer由后续Destroy或Flush统一回收。
            break;
        }
        CHECK_AND_CONTINUE_LOG(ret != AVCODEC_SAMPLE_ERR_AGAIN, "Get output buffer timeout, retry");
@@ -389,15 +386,13 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
            isStarted_ = false;
            break;
        }
-       if (bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
-           if (videoDecoder_->FreeOutputBuffer(bufferInfo, false) != AVCODEC_SAMPLE_ERR_OK) {
-               playbackFailed_ = true;
-               isStarted_ = false;
-           }
+       const bool eos = (bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) != 0;
+       // ...
+       if (eos) {
+           // 空EOS的Buffer由后续Destroy或Seek时的Flush回收。
            AVCODEC_SAMPLE_LOGI("Catch EOS, video output thread out");
            break;
        }
-       // ...
    }
    ```
 
@@ -642,15 +637,15 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    ```
 
    <!-- @[decoder_configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/capabilities/video_decoder.cpp)-->
-
-   ```c++
+   
+   ``` C++
    int32_t VideoDecoder::Configure(const SampleInfo &sampleInfo)
    {
        // 建议在配置解码器前进行能力校验，确认当前设备是否支持配置的参数。
        // ...
        OH_AVFormat *format = OH_AVFormat_Create();
        CHECK_AND_RETURN_RET_LOG(format != nullptr, AVCODEC_SAMPLE_ERR_ERROR, "AVFormat create failed");
-
+   
        OH_AVFormat_SetIntValue(format, OH_MD_KEY_WIDTH, sampleInfo.video.videoWidth);
        OH_AVFormat_SetIntValue(format, OH_MD_KEY_HEIGHT, sampleInfo.video.videoHeight);
        OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, sampleInfo.video.frameRate);
@@ -808,17 +803,14 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
    解码器出帧处理循环：
 
    <!-- @[decoder_sync_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
-
-   ```c++
+   
+   ``` C++
    while (isStarted_) {
        // ...
        CodecBufferInfo bufferInfo;
        const int32_t ret = videoDecoder_->GetOutputBuffer(bufferInfo, CODEC_BUFFER_TIMEOUT_US);
        if (!isStarted_) {
-           if (ret == AVCODEC_SAMPLE_ERR_OK &&
-               videoDecoder_->FreeOutputBuffer(bufferInfo, false) != AVCODEC_SAMPLE_ERR_OK) {
-               playbackFailed_ = true;
-           }
+           // 停止或Seek结束本轮输出，Buffer由后续Destroy或Flush统一回收。
            break;
        }
        CHECK_AND_CONTINUE_LOG(ret != AVCODEC_SAMPLE_ERR_AGAIN, "Get output buffer timeout, retry");
@@ -828,15 +820,13 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
            isStarted_ = false;
            break;
        }
-       if (bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) {
-           if (videoDecoder_->FreeOutputBuffer(bufferInfo, false) != AVCODEC_SAMPLE_ERR_OK) {
-               playbackFailed_ = true;
-               isStarted_ = false;
-           }
+       const bool eos = (bufferInfo.attr.flags & AVCODEC_BUFFER_FLAGS_EOS) != 0;
+       // ...
+       if (eos) {
+           // 空EOS的Buffer由后续Destroy或Seek时的Flush回收。
            AVCODEC_SAMPLE_LOGI("Catch EOS, video output thread out");
            break;
        }
-       // ...
    }
    ```
 
