@@ -5,7 +5,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1e020c03bdc7e8347d2df773c6dec6050603f0f7 translatedAt=2026-11-09T10:27:59.010Z pushedAt=2026-11-09T11:32:43.682Z nl=1 -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-30T08:34:23.267Z pushedAt=2026-11-30T10:51:28.611Z nl=1 -->
 
 ## Overview
 

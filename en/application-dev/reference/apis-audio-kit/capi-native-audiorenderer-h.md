@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e043fa6283e20117e939754fa590740df7e56af9 translatedAt=2026-11-18T03:07:38.641Z pushedAt=2026-11-19T08:56:05.660Z nl=1 -->
+<!-- md-trans-meta sourceCommit=96ae0b0c93d9193a63d67991e9557899f303beec translatedAt=2026-11-30T08:32:02.395Z pushedAt=2026-11-30T10:50:27.866Z nl=1 -->
 
 ## Overview
 
@@ -983,7 +983,7 @@ OH_AudioStream_Result OH_AudioRenderer_SetLoudnessGain(OH_AudioRenderer* rendere
 
 **Description**
 
-Sets the loudness of audio playback. The default loudness value is 0.0 dB. The audio stream playback type must be one of the following: Music: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MUSIC;<br> movies or videos: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MOVIE;<br> audiobooks (including books, crosstalk, and storytelling), audio news, podcasts, and others: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_AUDIOBOOK.<br> The latency mode of the audio stream must be [OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode).AUDIOSTREAM_LATENCY_MODE_NORMAL.<br> Loudness settings are not supported for high-definition audio channels.<br> Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer length.<br> You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
+Sets the loudness of audio playback. The default loudness value is 0.0 dB. The audio stream playback type must be one of the following: music: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MUSIC;<br> movies or videos: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_MOVIE;<br> audiobooks (including books, crosstalk, and storytelling), audio news, podcasts, and others: [OH_AudioStream_Usage](capi-native-audiostream-base-h.md#oh_audiostream_usage).AUDIOSTREAM_USAGE_AUDIOBOOK.<br> The latency mode of the audio stream must be [OH_AudioStream_LatencyMode](capi-native-audiostream-base-h.md#oh_audiostream_latencymode).AUDIOSTREAM_LATENCY_MODE_NORMAL.<br> Loudness settings are not supported for high-definition audio channels.<br> Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer length.<br> You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
 
 **Since**: 20
 
@@ -1051,6 +1051,10 @@ Defines a function pointer to the callback used to write audio data. Unlike **OH
 | Type| Description|
 | -- | -- |
 | int32_t | Length of the valid audio data actually filled by the application. The return value must be within [0, audioDataSize].<br> If the return value is less than 0, the system adjusts it to 0. If the return value is greater than audioDataSize, the system adjusts it to audioDataSize.<br> Note that the return value must be an integer multiple of the size of a single sample.<br> For example, for dual-channel S16 audio data, it must be an integer multiple of 4 (2 * 16 / 8).<br> Otherwise, playback noise may occur. |
+
+**See also**
+
+[OH_AudioRenderer_OnWriteDataCallback()](capi-native-audiostream-base-h.md#oh_audiorenderer_onwritedatacallback)
 
 ### OH_AudioRenderer_GetLatency()
 

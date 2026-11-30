@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0c35e2da2a6ef71cfecc03dfb2bbc3c0f3345833 translatedAt=2026-11-18T04:00:32.639Z pushedAt=2026-11-20T09:17:16.837Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a1c1a8ed45e644f959949edbeec07ce2b23a0056 translatedAt=2026-11-30T07:41:37.309Z pushedAt=2026-11-30T11:20:05.106Z nl=1 -->
 
 The connection module provides operations and management methods for Bluetooth device pairing, pairing cancellation, connection disconnection, device information query, device type management, out-of-band (OOB) pairing, car key DFX, and cloud device management. It is applicable to scenarios where system applications need to perform pairing management, connection control, and device information maintenance on Bluetooth devices.
 
@@ -41,7 +41,7 @@ Initiates Bluetooth pairing with a trusted remote device. This API can be used t
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the paired remote device, for example, **11:22:33:44:55:66**. |
 | transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | Yes   | Transport mode used for pairing with a remote device.<br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.<br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode based on the actual situation.|
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
@@ -64,7 +64,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.pairCredibleDevice('68:13:24:79:4C:8C', connection.BluetoothTransport
+    connection.pairCredibleDevice('11:22:33:44:55:66', connection.BluetoothTransport
         .TRANSPORT_BR_EDR, (err: BusinessError) => {
         if (err) {
             console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -96,7 +96,7 @@ Initiates Bluetooth pairing with a trusted remote device. This API can be used t
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the paired remote device, for example, **11:22:33:44:55:66**. |
 | transport | [BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | Yes   | Transport mode used for pairing with a remote device.<br>- If the Bluetooth Classic (BR/EDR) or Bluetooth Low Energy (BLE) mode is used, pass in **TRANSPORT_BR_EDR** or **TRANSPORT_LE**.<br>- If you are not sure which transport mode is used, pass in **TRANSPORT_DUAL**<sup>20+</sup> or **TRANSPORT_UNKNOWN**<sup>20+</sup>. The Bluetooth subsystem will decide the transport mode based on the actual situation.|
 
 **Return value**
@@ -124,7 +124,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.pairCredibleDevice('68:13:24:79:4C:8C', 0).then(() => {
+    connection.pairCredibleDevice('11:22:33:44:55:66', 0).then(() => {
         console.info('PairCredibleDevice');
     }, (err: BusinessError) => {
         console.error('PairCredibleDevice:errCode' + err.code + ', errMessage: ' + err.message);
@@ -153,7 +153,7 @@ Cancels a paired device. This API uses an asynchronous callback to return the re
 
 | Name     | Type    | Mandatory  | Description                                   |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to delete, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
 **Error codes**
@@ -203,7 +203,7 @@ Cancels a paired device. This API uses a promise to return the result.
 
 | Name     | Type    | Mandatory  | Description                                   |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to delete, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -261,7 +261,7 @@ Deletes a remote device that is being paired. Unlike cancelPairedDevice (used to
 
 | Name     | Type    | Mandatory  | Description                                   |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to delete, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.  |
 
 **Error codes**
@@ -283,7 +283,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.cancelPairingDevice('XX:XX:XX:XX:XX:XX');
+    connection.cancelPairingDevice('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -308,7 +308,7 @@ Deletes a remote device that is being paired. Unlike cancelPairedDevice (used to
 
 | Name     | Type    | Mandatory  | Description                                   |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to cancel, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to delete, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -335,7 +335,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.cancelPairingDevice('XX:XX:XX:XX:XX:XX');
+    connection.cancelPairingDevice('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -456,7 +456,7 @@ Disconnects all connected profiles for a remote device. This API uses an asynchr
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to disconnect, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device to disconnect, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the disconnection is initiated successfully, **err** is **undefined**. Otherwise, **err** is an error object. |
 
 **Error codes**
@@ -478,7 +478,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
-    connection.disconnectAllowedProfiles('68:13:24:79:4C:8C', (err: BusinessError) => {
+    connection.disconnectAllowedProfiles('11:22:33:44:55:66', (err: BusinessError) => {
         if (err) {
             console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
             return;
@@ -510,7 +510,7 @@ Obtains the product ID of the peer Bluetooth device.
 
 | Name     | Type    | Mandatory  | Description                               |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -536,7 +536,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 
 ```js
 try {
-  let remoteDeviceProductId = connection.getRemoteProductId('XX:XX:XX:XX:XX:XX');
+  let remoteDeviceProductId = connection.getRemoteProductId('11:22:33:44:55:66');
 } catch (err) {
   console.error('errCode: ' + err.code + ', errMessage: ' + err.message);
 }
@@ -560,7 +560,7 @@ Sets a custom type for a remote Bluetooth device. This API is applicable to scen
 
 | Name   | Type     | Mandatory  | Description                              |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes   | MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string  | Yes    | Remote device MAC address, for example, **11:22:33:44:55:66**. |
 | type   | [DeviceType](#devicetype12)  | Yes   | Device type to set.       |
 
 **Return value**
@@ -614,7 +614,7 @@ Obtains the custom type of a remote Bluetooth device set by setRemoteDeviceType.
 
 | Name   | Type     | Mandatory  | Description                              |
 | ------ | ------- | ---- | -------------------------------- |
-| deviceId | string  | Yes   | MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string  | Yes    | Remote device MAC address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -695,7 +695,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let controlDeviceActionParams: connection.ControlDeviceActionParams = {
-        deviceId: '40:DC:A5:E5:75:C3',
+        deviceId: '11:22:33:44:55:66',
         type: connection.ControlType.PLAY,
         typeValue: connection.ControlTypeValue.ENABLE,
         controlObject: connection.ControlObject.LEFT_EAR
@@ -941,7 +941,7 @@ Notifies the Bluetooth module of the card opening or card deletion operation per
 
 | Name      | Type     | Mandatory   | Description                                  |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string  | Yes    | MAC address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device MAC address, for example, **11:22:33:44:55:66**. |
 | action | [CarKeyActionType](#carkeyactiontype)  | Yes    | Operation performed on the car key, for example, card opening or card deletion. |
            
 **Error codes**
@@ -1032,7 +1032,7 @@ Defines the configuration parameters of the control command.
 
 | Name      | Type  | Read-Only  | Optional  | Description         |
 | -------- | ------ | ---- | ---- | ----------- |
-| deviceId | string | No | No | Address of the device to control, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | No | No | Device address to be controlled, for example, **11:22:33:44:55:66**. |
 | type | [ControlType](#controltype15) | No   | No   | Control type.|
 | typeValue | [ControlTypeValue](#controltypevalue15) | No| No| Control action.|
 | controlObject | [ControlObject](#controlobject15) | No| No| Control object.|
@@ -1212,7 +1212,7 @@ Represents the data object used for OOB pairing.
 
 ## DeviceRole<sup>23+</sup>
 
-Enumerates Bluetooth device roles during connection.
+Enumerates Bluetooth device [roles](../../connectivity/bluetooth/bluetooth-overview.md#device-roles) during connection.
 
 **System API**: This is a system API.
 

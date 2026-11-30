@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0c35e2da2a6ef71cfecc03dfb2bbc3c0f3345833 translatedAt=2026-11-18T04:07:55.900Z pushedAt=2026-11-20T09:24:44.326Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a1c1a8ed45e644f959949edbeec07ce2b23a0056 translatedAt=2026-11-30T07:49:28.229Z pushedAt=2026-11-30T11:27:10.189Z nl=1 -->
 
 The **pbap** module provides APIs for accessing the phone book of a device using the Bluetooth Phone Book Access Profile (PBAP).
 
@@ -42,7 +42,7 @@ Disconnects the PBAP service for a device.
 
 | Name    | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -65,7 +65,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    pbapServerProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -87,7 +87,7 @@ Sets the share type of the phone book information for a device. This API uses an
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | type | [ShareType](#sharetype) | Yes   | Share type to set. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result.<br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.   |
 
@@ -112,7 +112,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.setShareType('XX:XX:XX:XX:XX:XX', 0, (err: BusinessError) => {
+    pbapServerProfile.setShareType('11:22:33:44:55:66', 0, (err: BusinessError) => {
        console.info('setShareType'); 
     });
 } catch (err) {
@@ -137,7 +137,7 @@ Sets the share type of the phone book information for a device. This API uses a 
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | type | [ShareType](#sharetype) | Yes   | Share type to set. |
 
 **Return value**
@@ -167,7 +167,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.setShareType('XX:XX:XX:XX:XX:XX', 0).then(() => {
+    pbapServerProfile.setShareType('11:22:33:44:55:66', 0).then(() => {
         console.info('setShareType');
     });
 } catch (err) {
@@ -191,7 +191,7 @@ Obtains the phone book share type of a device. This API uses an asynchronous cal
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;[ShareType](#sharetype)&gt; | Yes   | Callback used to return the result.<br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.   |
 
 **Error codes**
@@ -215,7 +215,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.getShareType('XX:XX:XX:XX:XX:XX', (err, type) => {
+    pbapServerProfile.getShareType('11:22:33:44:55:66', (err, type) => {
         console.info('getShareType ' + type);
     });
 } catch (err) {
@@ -239,7 +239,7 @@ Obtains the phone book share type of a device. This API uses a promise to return
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -268,7 +268,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.getShareType('XX:XX:XX:XX:XX:XX').then((type) => {
+    pbapServerProfile.getShareType('11:22:33:44:55:66').then((type) => {
         console.info('getShareType ' + type);
     });
 } catch (err) {
@@ -292,7 +292,7 @@ Sets the phone book access authorization for a device. This API uses an asynchro
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | authorization | [AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11) | Yes   | Phone book access authorization to set. |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback used to return the result.<br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.   |
 
@@ -317,7 +317,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.setPhoneBookAccessAuthorization('XX:XX:XX:XX:XX:XX', 0, (err: BusinessError) => {
+    pbapServerProfile.setPhoneBookAccessAuthorization('11:22:33:44:55:66', 0, (err: BusinessError) => {
        console.info('setPhoneBookAccessAuthorization'); 
     });
 } catch (err) {
@@ -342,7 +342,7 @@ Sets the phone book access authorization for a device. This API uses a promise t
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | authorization | [AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11) | Yes   | Phone book access authorization to set. |
 
 **Return value**
@@ -372,7 +372,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.setPhoneBookAccessAuthorization('XX:XX:XX:XX:XX:XX', 0).then(() => {
+    pbapServerProfile.setPhoneBookAccessAuthorization('11:22:33:44:55:66', 0).then(() => {
         console.info('setPhoneBookAccessAuthorization');
     });
 } catch (err) {
@@ -396,7 +396,7 @@ Obtains the phone book access authorization of a device. This API uses an asynch
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;[AccessAuthorization](js-apis-bluetooth-constant-sys.md#accessauthorization11)&gt; | Yes   | Callback used to return the result.<br> If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.   |
 
 **Error codes**
@@ -420,7 +420,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.getPhoneBookAccessAuthorization('XX:XX:XX:XX:XX:XX', (err, authorization) => {
+    pbapServerProfile.getPhoneBookAccessAuthorization('11:22:33:44:55:66', (err, authorization) => {
         console.info('authorization ' + authorization);
     });
 } catch (err) {
@@ -444,7 +444,7 @@ Obtains the phone book access authorization of a device. This API uses a promise
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -473,7 +473,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapServerProfile = pbap.createPbapServerProfile();
-    pbapServerProfile.getPhoneBookAccessAuthorization('XX:XX:XX:XX:XX:XX').then((authorization) => {
+    pbapServerProfile.getPhoneBookAccessAuthorization('11:22:33:44:55:66').then((authorization) => {
         console.info('authorization ' + authorization);
     });
 } catch (err) {
@@ -527,7 +527,7 @@ Connects the PBAP client to the remote device.
 
 | Name    | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -548,7 +548,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
-    pbapClientProfile.connect('XX:XX:XX:XX:XX:XX');
+    pbapClientProfile.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -575,7 +575,7 @@ Disconnects the PBAP client from the remote device.
 
 | Name    | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -596,7 +596,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
-    pbapClientProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    pbapClientProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -623,7 +623,7 @@ Obtains the PBAP phone book synchronization status, and only reports the synchro
 
 | Name    | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -650,7 +650,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let pbapClientProfile = pbap.createPbapClientProfile();
-    let state = pbapClientProfile.getSyncState('XX:XX:XX:XX:XX:XX');
+    let state = pbapClientProfile.getSyncState('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

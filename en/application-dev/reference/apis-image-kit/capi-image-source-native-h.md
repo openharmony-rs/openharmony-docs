@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=68e0260fb02eb945dc97b41f92d2a072c251f94a translatedAt=2026-11-25T13:16:35.184Z pushedAt=2026-11-26T12:24:23.332Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7276791172776eb3f5fe5ce0fb4cfb1030aaf4d8 translatedAt=2026-11-30T08:11:35.654Z pushedAt=2026-11-30T11:56:37.463Z nl=1 -->
 
 ## Overview
 
@@ -1451,7 +1451,7 @@ Resource management: This API does not allocate the buffer for property values. 
 
 | Type| Description|
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, **value**, or **size** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the array or string type. |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>         **IMAGE_SOURCE_INVALID_PARAMETER**: **source**, **key**, or **size** is **nullptr**.<br>         **IMAGE_SOURCE_UNSUPPORTED_MIME_TYPE**: Image properties for the current MIME type are not supported for querying.<br>         **IMAGE_SOURCE_UNSUPPORTED_METADATA**: The specified metadata does not exist or is not of the array or string type. |
 
 ### OH_ImageSourceNative_GetImagePropertyString()
 

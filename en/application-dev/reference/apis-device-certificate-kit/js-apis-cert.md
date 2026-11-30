@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=21b796b6b803277b82d9170dc5343255936619d8 translatedAt=2026-11-25T12:56:35.894Z pushedAt=2026-11-26T12:24:23.299Z nl=1 -->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:11:32.721Z pushedAt=2026-11-30T11:55:09.652Z nl=1 -->
 
 The **cert** module provides APIs for performing certificate operations. For details about the APIs for implementing the basic algorithm capabilities based on the cryptographic (crypto) framework, see [@ohos.security.cryptoFramework (Crypto Framework)](../apis-crypto-architecture-kit/js-apis-cryptoFramework.md).
 
@@ -29,19 +29,19 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 | Name                                 | Value  | Description                         |
 | --------------------------------------| -------- | -----------------------------|
-| INVALID_PARAMS                        | 401      | Invalid parameter.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                    |
-| NOT_SUPPORT                           | 801      | Unsupported operation.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                |
-| ERR_OUT_OF_MEMORY                     | 19020001 | Memory error.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                |
-| ERR_RUNTIME_ERROR                     | 19020002 | This error code is reported if an error occurs during running.<br> **Atomic service API:** This API can be used in atomic services since API version 12.             |
-| ERR_PARAMETER_CHECK_FAILED<sup>20+</sup>             | 19020003 | Parameter check failed.<br> **Atomic service API:** This API can be used in atomic services since API version 20.              |
-| ERR_CRYPTO_OPERATION                  | 19030001 | An error occurs when the API of a third-party algorithm library is called.<br> **Atomic service API:** This API can be used in atomic services since API version 12.     |
+| INVALID_PARAMS                        | 401      | Invalid parameter.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                     |
+| NOT_SUPPORT                           | 801      | Unsupported operation.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                 |
+| ERR_OUT_OF_MEMORY                     | 19020001 | Memory error.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                 |
+| ERR_RUNTIME_ERROR                     | 19020002 | This error code is reported if an error occurs during running.<br> **Atomic service API:** This API can be used in atomic services since API version 12.              |
+| ERR_PARAMETER_CHECK_FAILED<sup>20+</sup>             | 19020003 | Parameter check failed.<br> **Atomic service API:** This API can be used in atomic services since API version 20.               |
+| ERR_CRYPTO_OPERATION                  | 19030001 | An error occurs when the API of a third-party algorithm library is called.<br> **Atomic service API:** This API can be used in atomic services since API version 12.      |
 | ERR_CERT_SIGNATURE_FAILURE            | 19030002 | The certificate signature verification failed.<br> **Atomic service API:** This API can be used in atomic services since API version 12.           |
-| ERR_CERT_NOT_YET_VALID                | 19030003 | The certificate has not taken effect.<br> **Atomic service API:** This API can be used in atomic services since API version 12.             |
-| ERR_CERT_HAS_EXPIRED                  | 19030004 | The certificate has expired.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                 |
-| ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY | 19030005 | Failed to obtain the certificate issuer.<br> **Atomic service API:** This API can be used in atomic services since API version 12.      |
-| ERR_KEYUSAGE_NO_CERTSIGN              | 19030006 | The key cannot be used for signing a certificate.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
-| ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE     | 19030007 |  The key cannot be used for digital signature.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
-| ERR_MAYBE_WRONG_PASSWORD<sup>18+</sup>              | 19030008 | The private key password may be incorrect.<br> **Atomic service API:** This API can be used in atomic services since API version 18.       |
+| ERR_CERT_NOT_YET_VALID                | 19030003 | The certificate has not taken effect.<br> **Atomic service API:** This API can be used in atomic services since API version 12.              |
+| ERR_CERT_HAS_EXPIRED                  | 19030004 | The certificate has expired.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                  |
+| ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY | 19030005 | Failed to obtain the certificate issuer.<br> **Atomic service API:** This API can be used in atomic services since API version 12.       |
+| ERR_KEYUSAGE_NO_CERTSIGN              | 19030006 | The key cannot be used for signing a certificate.<br> **Atomic service API:** This API can be used in atomic services since API version 12.  |
+| ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE     | 19030007 | The key cannot be used for digital signature.<br> **Atomic service API:** This API can be used in atomic services since API version 12.  |
+| ERR_MAYBE_WRONG_PASSWORD<sup>18+</sup>              | 19030008 | The private key password may be incorrect.<br> **Atomic service API:** This API can be used in atomic services since API version 18.        |
 | ERR_CERT_UNTRUSTED               | 19030009 | This error code is reported if the certificate is untrusted.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
 | ERR_CERT_HAS_REVOKED             | 19030010 | This error code is reported if the certificate has been revoked.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
 | ERR_UNKNOWN_CRITICAL_EXTENSION   | 19030011 | This error code is reported if there is an unknown critical extension.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
@@ -63,7 +63,7 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 
 Encapsulates binary data. The core field **data** is of the Uint8Array type.
 
- **Atomic service API:** This API can be used in atomic services since API version 12.
+ **Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 | Name          | Type          | Read-Only| Optional| Description             |
@@ -74,7 +74,7 @@ Encapsulates binary data. The core field **data** is of the Uint8Array type.
 
 Defines a list of data arrays.
 
- **Atomic service API:** This API can be used in atomic services since API version 12.
+ **Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 | Name          | Type          | Read-Only| Optional| Description              |
@@ -85,7 +85,7 @@ Defines a list of data arrays.
 
  Enumerates the certificate encoding formats.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -99,7 +99,7 @@ Defines a list of data arrays.
 
  Enumerates the certificate data encoding formats.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -114,7 +114,7 @@ Defines the CSR attribute.
 
 The CSR attribute field can only be set to a UTF-8 string currently. **type** is commonly set to **challengePassword**.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -127,7 +127,7 @@ The CSR attribute field can only be set to a UTF-8 string currently. **type** is
 
 Describes the configuration parameters for generating a CSR, including the subject name, extension, message digest (MD) algorithm, and output format.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -152,7 +152,7 @@ Describes the configuration parameters for generating a CSR, including the subje
 
  Enumerates the certificate fields that can be obtained.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -168,7 +168,7 @@ Describes the configuration parameters for generating a CSR, including the subje
 
  Enumerates certificate extension OID types.
 
- **Atomic service API:** This API can be used in atomic services since API version 12.
+ **Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -182,7 +182,7 @@ Describes the configuration parameters for generating a CSR, including the subje
 
  Enumerates certificate extension types.
 
- **Atomic service API:** This API can be used in atomic services since API version 12.
+ **Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -196,7 +196,7 @@ Describes the configuration parameters for generating a CSR, including the subje
 
  Enumerates the obtained encoding formats.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -208,7 +208,7 @@ Describes the configuration parameters for generating a CSR, including the subje
 
 Represents an encoded binary data block.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -222,7 +222,7 @@ Represents an encoded binary data block.
 
 Defines the certificate chain data, which is passed in as input parameters during certificate chain verification.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -236,7 +236,7 @@ Defines the certificate chain data, which is passed in as input parameters durin
 
 Enumerates the general name types defined in X.509. These types can be used in the subject alternative name and other extensions.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -256,7 +256,7 @@ Enumerates the general name types defined in X.509. These types can be used in t
 
 Represents an X.509 general name defined in RFC 5280, which can be used in the subject alternative name and other extensions.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -273,30 +273,30 @@ Defines the parameters used to match a certificate. If no parameter is specified
 
 | Name          | Type                             | Read-Only| Optional| Description              |
 | -------------- | --------------------------------- | ---- | ---- |------------------ |
-| x509Cert | [X509Cert](#x509cert)    | No| Yes| Certificate object.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| validDate | string    | No |  Yes|Certificate validity period, for example, **20231121074700Z**.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| issuer | Uint8Array | No | Yes|Certificate issuer, in DER format.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| keyUsage | Array\<boolean> | No | Yes|Whether to match the key usage. **true**: yes; **false**: no.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| serialNumber | bigint    | No |  Yes|Serial number of the certificate.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| subject | Uint8Array | No | Yes|Certificate subject name, in DER format.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| publicKey | [DataBlob](#datablob) | No | Yes|Public key of the certificate, in DER format.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| publicKeyAlgID | string | No | Yes|Algorithm of the certificate public key.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| subjectAlternativeNames<sup>12+</sup> | Array\<[GeneralName](#generalname12)> | No | Yes|Certificate subject alternative name (SAN).<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| matchAllSubjectAltNames<sup>12+</sup> | boolean | No | Yes|Whether to match all SANs of the certificate. **true**: yes; **false**: no.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| authorityKeyIdentifier<sup>12+</sup> | Uint8Array | No | Yes|Key of the certificate authority (CA).<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| minPathLenConstraint<sup>12+</sup> | number | No | Yes|Path length of the CA certificate.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| extendedKeyUsage<sup>12+</sup> | Array\<string> | No | Yes|Usage of the extended key.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| nameConstraints<sup>12+</sup> | Uint8Array | No  | Yes | Name constraint entry to be matched, which is matched against the type and value of any name constraint entry in the nameConstraints extension of the certificate.<br>**Atomic service API:** Since API version 12, this API is supported in atomic services. |
-| certPolicy<sup>12+</sup> | Array\<string> | No | Yes|Certificate policy<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| privateKeyValid<sup>12+</sup> | string | No | Yes|Validity period of the certificate private key.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| subjectKeyIdentifier<sup>12+</sup> | Uint8Array | No | Yes|Public key identifier (Subject Key Identifier extension) of the certificate subject.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
+| x509Cert | [X509Cert](#x509cert)    | No | Yes | Certificate object.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| validDate | string    | No  |  Yes |Certificate validity period, for example, **20231121074700Z**.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| issuer | Uint8Array | No  | Yes |Certificate issuer, in DER format.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| keyUsage | Array\<boolean> | No  | Yes |Whether to match the key usage. **true**: yes; **false**: no.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| serialNumber | bigint    | No  |  Yes |Serial number of the certificate.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| subject | Uint8Array | No  | Yes |Certificate subject name, in DER format.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| publicKey | [DataBlob](#datablob) | No  | Yes |Public key of the certificate, in DER format.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| publicKeyAlgID | string | No  | Yes |Algorithm of the certificate public key.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| subjectAlternativeNames<sup>12+</sup> | Array\<[GeneralName](#generalname12)> | No  | Yes |Certificate subject alternative name (SAN).<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| matchAllSubjectAltNames<sup>12+</sup> | boolean | No  | Yes |Whether to match all SANs of the certificate. **true**: yes; **false**: no.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| authorityKeyIdentifier<sup>12+</sup> | Uint8Array | No  | Yes |Key of the certificate authority (CA).<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| minPathLenConstraint<sup>12+</sup> | number | No  | Yes |Path length of the CA certificate.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| extendedKeyUsage<sup>12+</sup> | Array\<string> | No  | Yes |Usage of the extended key.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| nameConstraints<sup>12+</sup> | Uint8Array | No  | Yes |Name constraint entry to match, which is matched against the type and value of any name constraint entry in the nameConstraints extension of the certificate.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| certPolicy<sup>12+</sup> | Array\<string> | No  | Yes |Certificate policy.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| privateKeyValid<sup>12+</sup> | string | No  | Yes |Validity period of the certificate private key.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
+| subjectKeyIdentifier<sup>12+</sup> | Uint8Array | No  | Yes |Subject key identifier of the certificate (Subject Key Identifier extension).<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
 | privateKey | string \| Uint8Array | No  | Yes |Private key of the certificate. The value can be a string (indicating a PEM-format private key) or a Uint8Array (indicating a DER-format private key).<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 
 ## X509CRLMatchParameters<sup>11+</sup>
 
 Represents the parameters used to match a certificate revocation list (CRL). If no parameter is specified, all CRLs are matched.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -312,7 +312,7 @@ Represents the parameters used to match a certificate revocation list (CRL). If 
 
 Defines the parameters for building a certificate chain.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -326,7 +326,7 @@ Defines the parameters for building a certificate chain.
 
 Represents the result of building a certificate chain.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -339,7 +339,7 @@ Represents the result of building a certificate chain.
 
 Represents an X.509 trust anchor, which is used to verify the certificate chain. The certificate or public key in the trust anchor is used as the trusted root to verify the certificate chain.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -358,19 +358,19 @@ Represents an X.509 trust anchor, which is used to verify the certificate chain.
 
 | Name                                 | Value  | Description                         |
 | --------------------------------------| -------- | -----------------------------|
-| REVOCATION_CHECK_OPTION_PREFER_OCSP | 0 | Use OCSP over CRL (default).<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| REVOCATION_CHECK_OPTION_ACCESS_NETWORK | 1 | Obtain the CRL/OCSP response over the network. By default, it is disabled. The certificate revocation status can be checked by obtaining the first CRL distribution point address from the CDP extension or the first OCSP server address from the AIA extension. Only HTTP is supported. You must declare the ohos.permission.INTERNET permission.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| REVOCATION_CHECK_OPTION_FALLBACK_NO_PREFER | 2 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows the alternative solution to be used to obtain the certificate revocation status if the preferred solution cannot be used due to network problems.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| REVOCATION_CHECK_OPTION_FALLBACK_LOCAL | 3 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows the locally configured CRL/OCSP response to be used to check the certificate revocation status if the online CRL/OCSP response cannot be used due to network problems.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
+| REVOCATION_CHECK_OPTION_PREFER_OCSP | 0 | Use OCSP over CRL (default).<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
+| REVOCATION_CHECK_OPTION_ACCESS_NETWORK | 1 | Obtain the CRL/OCSP response over the network. By default, it is disabled. The certificate revocation status can be checked by obtaining the first CRL distribution point address from the CDP extension or the first OCSP server address from the AIA extension. Only HTTP is supported. You must declare the ohos.permission.INTERNET permission.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
+| REVOCATION_CHECK_OPTION_FALLBACK_NO_PREFER | 2 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows the alternative solution to be used to obtain the certificate revocation status if the preferred solution cannot be used due to network problems.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
+| REVOCATION_CHECK_OPTION_FALLBACK_LOCAL | 3 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows the locally configured CRL/OCSP response to be used to check the certificate revocation status if the online CRL/OCSP response cannot be used due to network problems.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
 | REVOCATION_CHECK_OPTION_CHECK_INTERMEDIATE_CA_ONLINE<sup>22+</sup> | 4 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. If this capability is enabled and the OCSP or CRL verification of the end entity certificate succeeds, the revocation status of the intermediate certificate is further checked. It is disabled by default.<br>Note: This option and **REVOCATION_CHECK_OPTION_LOCAL_CRL_ONLY_CHECK_END_ENTITY_CERT** cannot be enabled at the same time.<br> **Atomic service API:** This API can be used in atomic services since API version 22.  |
-| REVOCATION_CHECK_OPTION_LOCAL_CRL_ONLY_CHECK_END_ENTITY_CERT<sup>22+</sup> | 5 | If this option is enabled, the response of a local CRL is used to check the revocation status of the end entity certificate. It is disabled by default.<br>Note: This option and **REVOCATION_CHECK_OPTION_CHECK_INTERMEDIATE_CA_ONLINE** cannot be enabled at the same time.<br> **Atomic service API:** This API can be used in atomic services since API version 22. |
-| REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR<sup>23+</sup> | 6 | If this option is enabled, the CRL/OCSP response obtained over the network is used to check the certificate revocation status, ignoring the unreachable network error. It is disabled by default. The unreachable network error may cause failure to verify the certificate chain.<br> **Atomic service API:** This API can be used in atomic services since API version 23.|
+| REVOCATION_CHECK_OPTION_LOCAL_CRL_ONLY_CHECK_END_ENTITY_CERT<sup>22+</sup> | 5 | If this option is enabled, the response of a local CRL is used to check the revocation status of the end entity certificate. It is disabled by default.<br>Note: This option and **REVOCATION_CHECK_OPTION_CHECK_INTERMEDIATE_CA_ONLINE** cannot be enabled at the same time.<br> **Atomic service API:** This API can be used in atomic services since API version 22.  |
+| REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR<sup>23+</sup> | 6 | If this option is enabled, the network unreachable error is ignored when the CRL/OCSP response is obtained over the network to check the revocation status. It is disabled by default. By default, a network unreachable error may cause certificate chain validation to fail.<br> **Atomic service API:** This API can be used in atomic services since API version 23. |
 
 ## ValidationPolicyType<sup>12+</sup>
 
  Enumerates the types of the online certificate chain validation policy.
 
- **Atomic service API:** This API can be used in atomic services since API version 12.
+ **Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -383,7 +383,7 @@ Represents an X.509 trust anchor, which is used to verify the certificate chain.
 
  Enumerates the purposes, for which the key in the certificate is used.
  
- **Atomic service API:** This API can be used in atomic services since API version 12.
+ **Atomic service API**: This API can be used in atomic services since API version 12.
 
  **System capability:** SystemCapability.Security.Cert
 
@@ -507,7 +507,7 @@ Represents the certificate verification result.
 
 Represents the parameters for checking the certificate revocation status for a certificate chain.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -529,22 +529,22 @@ Represents the parameters for certificate chain validation.
 
 | Name        | Type                                             | Read-Only| Optional|Description                                  |
 | ------------ | ------------------------------------------------- | ---- | ---- |-------------------------------------- |
-| date         | string                                            | No  | Yes |Date used to check the validity of a certificate.<br> **Atomic service API:** This API can be used in atomic services since API version 12.           |
-| trustAnchors | Array\<[X509TrustAnchor](#x509trustanchor11)>     | No  | No  |List of trusted anchors.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                    |
-| trustSystemCa<sup>20+</sup>| boolean | No  | Yes |Whether to trust system CA certificates. The default value is **false**. **true**: Use the system's prebuilt CA certificate store as the trust anchor. **false**: Do not use the system's prebuilt CA certificate store as the trust anchor.<br> **Atomic service API:** This API can be used in atomic services since API version 20.|
-| allowDownloadIntermediateCa<sup>23+</sup>| boolean | No  | Yes |Whether to allow downloading the missing intermediate CA certificate from the network.<br>**true**: yes; **false**: no. The default value is **false**.<br>The download address is obtained from the certificate AIA extension. Only HTTP is supported. To use the network for download, you need to request the ohos.permission.INTERNET permission. For details about the permission configuration, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md).<br> **Atomic service API:** This API can be used in atomic services since API version 23.|
-| certCRLs     | Array\<[CertCRLCollection](#certcrlcollection11)> | No  | Yes |CRLs used to check whether a certificate is revoked.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| revocationCheckParam<sup>12+</sup>      | [RevocationCheckParameter](#revocationcheckparameter12) | No  | Yes |Parameters for checking the certificate revocation status.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| policy<sup>12+</sup>     | [ValidationPolicyType](#validationpolicytype12) | No  | Yes |Type of the policy for certificate validation.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| sslHostname<sup>12+</sup> | string | No  | Yes |Host name in the certificate to be verified. This parameter must be used with **policy** together.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| keyUsage<sup>12+</sup>     | Array\<[KeyUsageType](#keyusagetype12)> | No  | Yes |Usage of the key in the certificate to be validated.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
+| date         | string                                            | No   | Yes  |Date used to check the validity of a certificate.<br> **Atomic service API:** This API can be used in atomic services since API version 12.            |
+| trustAnchors | Array\<[X509TrustAnchor](#x509trustanchor11)>     | No   | No   |List of trusted anchors.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                     |
+| trustSystemCa<sup>20+</sup>| boolean | No   | Yes  |Whether to trust system CA certificates. The default value is **false**. **true**: Use the system's prebuilt CA certificate store as the trust anchor. **false**: Do not use the system's prebuilt CA certificate store as the trust anchor.<br> **Atomic service API:** This API can be used in atomic services since API version 20. |
+| allowDownloadIntermediateCa<sup>23+</sup>| boolean | No   | Yes  |Whether to allow downloading the missing intermediate CA certificate from the network.<br>**true**: yes; **false**: no. The default value is **false**.<br>The download address is obtained from the certificate AIA extension. Only HTTP is supported. To use the network for download, you need to request the ohos.permission.INTERNET permission. For details about the permission configuration, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md).<br> **Atomic service API:** This API can be used in atomic services since API version 23. |
+| certCRLs     | Array\<[CertCRLCollection](#certcrlcollection11)> | No   | Yes  |CRLs used to check whether a certificate is revoked.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
+| revocationCheckParam<sup>12+</sup>      | [RevocationCheckParameter](#revocationcheckparameter12) | No   | Yes  |Parameters for checking the certificate revocation status.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
+| policy<sup>12+</sup>     | [ValidationPolicyType](#validationpolicytype12) | No   | Yes  |Type of the policy for certificate validation.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
+| sslHostname<sup>12+</sup> | string | No   | Yes  |Host name in the certificate to be verified. This parameter must be used with **policy** together.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
+| keyUsage<sup>12+</sup>     | Array\<[KeyUsageType](#keyusagetype12)> | No   | Yes  |Usage of the key in the certificate to be validated.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
 
 
 ## CertChainValidationResult<sup>11+</sup>
 
 Represents the return value of certificate chain validation.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -557,7 +557,7 @@ Represents the return value of certificate chain validation.
 
 Represents the PKCS #12 data, including the private key, certificate, and other certificates.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -571,7 +571,7 @@ Represents the PKCS #12 data, including the private key, certificate, and other 
 
 Represents the configuration for parsing PKCS #12 files.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -587,7 +587,7 @@ Represents the configuration for parsing PKCS #12 files.
 
 Enumerates password-based encryption scheme (PBES) algorithms.
 
-**Atomic service API:** This API can be used in atomic services since API version 21.
+**Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -601,7 +601,7 @@ Enumerates password-based encryption scheme (PBES) algorithms.
 
 Enumerates PBES algorithm parameters. Currently, only PBES2 is supported.
 
-**Atomic service API:** This API can be used in atomic services since API version 21.
+**Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -615,7 +615,7 @@ Enumerates PBES algorithm parameters. Currently, only PBES2 is supported.
 
 Enumerates the PKCS #12 MAC digest algorithms.
 
-**Atomic service API:** This API can be used in atomic services since API version 21.
+**Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -629,7 +629,7 @@ Enumerates the PKCS #12 MAC digest algorithms.
 
 Represents the configuration for creating a PKCS #12 file.
 
-**Atomic service API:** This API can be used in atomic services since API version 21.
+**Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -651,14 +651,14 @@ Enumerates the Cryptographic Message Syntax (CMS) message types.
 
 | Name                                 | Value  | Description                         |
 | --------------------------------------| -------- | -----------------------------|
-| SIGNED_DATA | 0 | Signed data.<br> **Atomic service API:** This API can be used in atomic services since API version 18.|
-| ENVELOPED_DATA<sup>22+</sup>  | 1 | Encapsulated data, including authenticated encapsulated data.<br> **Atomic service API:** This API can be used in atomic services since API version 22.|
+| SIGNED_DATA | 0 | Signed data.<br> **Atomic service API:** This API can be used in atomic services since API version 18. |
+| ENVELOPED_DATA<sup>22+</sup>  | 1 | Encapsulated data, including authenticated encapsulated data.<br> **Atomic service API:** This API can be used in atomic services since API version 22. |
 
 ## CmsContentDataFormat<sup>18+</sup>
 
 Enumerates the CMS message formats.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -671,7 +671,7 @@ Enumerates the CMS message formats.
 
 Enumerates the CMS encoding formats.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -684,7 +684,7 @@ Enumerates the CMS encoding formats.
 
 Enumerates the RSA CMS signature padding modes.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -697,7 +697,7 @@ Enumerates the RSA CMS signature padding modes.
 
 Enumerates the digest algorithms of the CMS KeyAgree type.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -711,7 +711,7 @@ Enumerates the digest algorithms of the CMS KeyAgree type.
 
 Enumerates the encryption algorithms for CMS-encapsulated data.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -728,7 +728,7 @@ Enumerates the encryption algorithms for CMS-encapsulated data.
 
 Enumerates certificate types obtained from CMS.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -741,7 +741,7 @@ Enumerates certificate types obtained from CMS.
 
 Represents information about the private key.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -758,17 +758,17 @@ Represents the configuration of the CMS signer.
 
 | Name        | Type                                                 |  Read-Only |  Optional |Description                                  |
 | ------------ | ------------------------------------------------- | ---- | ---- |-------------------------------------- |
-| mdName                | string             | No | No |Message digest algorithm, for example, **SHA384**. Currently, **SHA1**, **SHA256**, **SHA384**, and **SHA512** are supported.<br> **Atomic service API:** This API can be used in atomic services since API version 18.               |
-| rsaSignaturePadding<sup>22+</sup>                | [CmsRsaSignaturePadding](#cmsrsasignaturepadding22)             | No | Yes |Padding mode for an RSA signature. The default value is **PKCS1_PADDING**.<br>When this parameter is set to **PKCS1_PSS_PADDING**, **mdName** must be set to **SHA256**, **SHA384**, or **SHA512**.<br> Note: This parameter is valid only when the signer private key is an RSA key.<br> **Atomic service API:** This API can be used in atomic services since API version 22.            |
-| addCert               | boolean            | No  | Yes |Whether to add a certificate. The default value is **true**. **true**: yes; **false**: no.<br> **Atomic service API:** This API can be used in atomic services since API version 18.                           |
-| addAttr               | boolean            | No  | Yes|Whether to add the signature attribute. The default value is **true**. **true**: yes; **false**: no.<br> **Atomic service API:** This API can be used in atomic services since API version 18.          |
-| addSmimeCapAttr       | boolean            | No  | Yes |Whether to add the S/MIME capability for CMS objects. The default value is **true**. **true**: yes; **false**: no.<br> **Atomic service API:** This API can be used in atomic services since API version 18.           |
+| mdName                | string             | No  | No  |Message digest algorithm, for example, **SHA384**. Currently, **SHA1**, **SHA256**, **SHA384**, and **SHA512** are supported.<br> **Atomic service API:** This API can be used in atomic services since API version 18.                |
+| rsaSignaturePadding<sup>22+</sup>                | [CmsRsaSignaturePadding](#cmsrsasignaturepadding22)             | No  | Yes  |Padding mode for an RSA signature. The default value is **PKCS1_PADDING**.<br>When this parameter is set to **PKCS1_PSS_PADDING**, **mdName** must be set to **SHA256**, **SHA384**, or **SHA512**.<br> **Note:** This parameter is valid only when the signer private key is an RSA key.<br> **Atomic service API:** This API can be used in atomic services since API version 22.             |
+| addCert               | boolean            | No   | Yes  |Whether to add a certificate. The default value is **true**. **true**: yes; **false**: no.<br> **Atomic service API:** This API can be used in atomic services since API version 18.                            |
+| addAttr               | boolean            | No   | Yes |Whether to add the signature attribute. The default value is **true**. **true**: yes; **false**: no.<br> **Atomic service API:** This API can be used in atomic services since API version 18.           |
+| addSmimeCapAttr       | boolean            | No   | Yes  |Whether to add the S/MIME capability for CMS objects. The default value is **true**. **true**: yes; **false**: no.<br> **Atomic service API:** This API can be used in atomic services since API version 18.            |
 
 ## CmsKeyTransRecipientInfo<sup>22+</sup>
 
 Represents the recipient information for key transport encapsulated using CMS.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -780,7 +780,7 @@ Represents the recipient information for key transport encapsulated using CMS.
 
 Represents the recipient information for key agreement encapsulated using CMS.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -797,7 +797,7 @@ Represents the recipient information encapsulated using CMS.
 >
 > At least one recipient must be set.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -810,7 +810,7 @@ Represents the recipient information encapsulated using CMS.
 
 Represents the configuration for generating a CMS message.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -824,7 +824,7 @@ Represents the configuration for generating a CMS message.
 
 CMS signature verification configuration.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -839,7 +839,7 @@ CMS signature verification configuration.
 
 Represents configuration for decapsulation with CMS.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -856,7 +856,7 @@ createX509Cert(inStream : EncodingBlob, callback : AsyncCallback\<X509Cert>) : v
 
 Creates an X.509 certificate object. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -924,7 +924,7 @@ createX509Cert(inStream : EncodingBlob) : Promise\<X509Cert>
 
 Creates an X.509 certificate object. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1000,7 +1000,7 @@ verify(key : cryptoFramework.PubKey, callback : AsyncCallback\<void>) : void
 
 Verifies the certificate signature. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1084,7 +1084,7 @@ verify(key : cryptoFramework.PubKey) : Promise\<void>
 
 Verifies the certificate signature. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1167,7 +1167,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 Obtains the serialized X.509 certificate data. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1241,7 +1241,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 Obtains the serialized X.509 certificate data. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1312,7 +1312,7 @@ getPublicKey() : cryptoFramework.PubKey
 
 Obtains the public key of the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1384,7 +1384,7 @@ checkValidityWithDate(date: string) : void
 
 Checks the validity period of the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1462,7 +1462,7 @@ getVersion() : number
 
 Obtains the X.509 certificate version.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1579,7 +1579,7 @@ getCertSerialNumber() : bigint
 
 Obtains the X.509 certificate serial number.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1657,7 +1657,7 @@ Obtains the X.509 certificate issuer name.
 >
 > The obtained certificate issuer name is encoded in ASCII. After being converted into a string, the name starts with a slash (/), followed by a string of distinguished names separated by slashes (/).
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1731,7 +1731,7 @@ getIssuerName(encodingType: EncodingType): string
 
 Obtains the X.509 certificate issuer name based on the encoding type.
 
-**Atomic service API:** This API can be used in atomic services since API version 20.
+**Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1832,7 +1832,7 @@ Obtains the X.509 certificate subject name.
 > 
 > You are advised to set **encodingType** to **EncodingType.ENCODING_UTF8**. In this case, the obtained certificate subject name is a string of distinguished names separated by commas (,).
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1920,7 +1920,7 @@ getNotBeforeTime() : string
 
 Obtains the start time of the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -1994,7 +1994,7 @@ getNotAfterTime() : string
 
 Obtains the expiration time of the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2068,7 +2068,7 @@ getSignature() : DataBlob
 
 Obtains the signature data of the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2142,7 +2142,7 @@ getSignatureAlgName() : string
 
 Obtains the name of the X.509 certificate signature algorithm.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2216,7 +2216,7 @@ getSignatureAlgOid() : string
 
 Obtains the object identifier (OID) of the X.509 certificate signature algorithm. OIDs are allocated by the ISO.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2290,7 +2290,7 @@ getSignatureAlgParams() : DataBlob
 
 Obtains parameters of the X.509 certificate signature algorithm.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2380,7 +2380,7 @@ getKeyUsage() : DataBlob
 
 Obtains the key usage of this X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2463,7 +2463,7 @@ getExtKeyUsage() : DataArray
 
 Obtains the usage of the extended key of this X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2548,7 +2548,7 @@ getBasicConstraints() : number
 
 Obtains basic constraints on the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2610,7 +2610,7 @@ Obtains the alternative subject names of the X.509 certificate.
 >
 > The obtained alternative subject names of the X.509 certificate contain a string terminator.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2699,7 +2699,7 @@ Obtains the alternative issuer names of the X509 certificate.
 >
 > The obtained alternative issuer names of the X509 certificate contain a string terminator.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2782,7 +2782,7 @@ getItem(itemType: CertItemType) : DataBlob
 
 Obtains the fields in the X.509 certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2864,7 +2864,7 @@ match(param: X509CertMatchParameters): boolean
 
 Checks whether the certificate matches the input parameters.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -2969,7 +2969,7 @@ getCRLDistributionPoint(): DataArray
 
 Obtains URIs of the distribution points for this X.509 CRL.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3045,7 +3045,7 @@ getIssuerX500DistinguishedName(): X500DistinguishedName
 
 Obtains the X.500 distinguished name of the X.509 certificate issuer.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3130,7 +3130,7 @@ getSubjectX500DistinguishedName(): X500DistinguishedName
 
 Obtains the X.500 distinguished name of the X.509 certificate subject.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3215,7 +3215,7 @@ toString(): string
 
 Converts the object data into a string.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3300,7 +3300,7 @@ toString(encodingType: EncodingType): string
 
 Converts this object into a string in the specified encoding format.
 
-**Atomic service API:** This API can be used in atomic services since API version 20.
+**Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3390,7 +3390,7 @@ hashCode(): Uint8Array
 
 Obtains the hash value of the data in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3475,7 +3475,7 @@ getExtensionsObject(): CertExtension
 
 Obtains the certificate extension object.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3560,7 +3560,7 @@ createCertExtension(inStream : EncodingBlob, callback : AsyncCallback\<CertExten
 
 Creates a certificate extension object. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3621,7 +3621,7 @@ createCertExtension(inStream : EncodingBlob) : Promise\<CertExtension>
 
 Creates a certificate extension object. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3690,7 +3690,7 @@ getEncoded() : EncodingBlob
 
 Obtains the serialized data of a certificate extension.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3757,7 +3757,7 @@ getOidList(valueType : ExtensionOidType) : DataArray
 
 Obtains the OID list of a certificate extension.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3831,7 +3831,7 @@ getEntry(valueType: ExtensionEntryType, oid : DataBlob) : DataBlob
 
 Obtains the value of a certificate extension based on the OID.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3911,7 +3911,7 @@ checkCA() : number
 
 Checks whether the certificate is a CA certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -3977,7 +3977,7 @@ hasUnsupportedCriticalExtension(): boolean
 
 Checks whether there is any critical extension that is not supported.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -4174,7 +4174,7 @@ createX509CRL(inStream : EncodingBlob, callback : AsyncCallback\<X509CRL>) : voi
 
 Creates an X.509 CRL object. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -4240,7 +4240,7 @@ createX509CRL(inStream : EncodingBlob) : Promise\<X509CRL>
 
 Creates an X.509 CRL object. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -5300,7 +5300,7 @@ Obtains the revoked certificate based on the specified certificate object.
 
 > **NOTE**
 >
-> This API is supported since API version 9 and deprecated since API version 11. Use X509CRL.getRevokedCertWithCert](#getrevokedcertwithcert11) instead.
+> This API is supported since API version 9 and deprecated since API version 11. Use [X509CRL.getRevokedCertWithCert](#getrevokedcertwithcert11) instead.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -5939,7 +5939,7 @@ isRevoked(cert : X509Cert) : boolean
 
 Checks whether the certificate is revoked.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6039,7 +6039,7 @@ getType() : string
 
 Obtains the CRL type.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6096,7 +6096,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 Obtains the serialized X.509 CRL data. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6169,7 +6169,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 Obtains the serialized X.509 CRL data. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6239,7 +6239,7 @@ verify(key : cryptoFramework.PubKey, callback : AsyncCallback\<void>) : void
 
 Verifies the X.509 CRL signature. This API uses an asynchronous callback to return the result. RSA can be used for signature verification.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6390,7 +6390,7 @@ verify(key : cryptoFramework.PubKey) : Promise\<void>
 
 Verifies the X.509 CRL signature. This API uses a promise to return the result. RSA can be used for signature verification.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6542,7 +6542,7 @@ getVersion() : number
 
 Obtains the version of the X.509 CRL.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6603,7 +6603,7 @@ Obtains the X.509 CRL issuer name.
 >
 > The obtained X.509 CRL issuer name contains a string terminator.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6676,7 +6676,7 @@ getIssuerName(encodingType: EncodingType): string
 
 Obtains the X.509 CRL issuer name based on the encoding type.
 
-**Atomic service API:** This API can be used in atomic services since API version 20.
+**Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6759,7 +6759,7 @@ getLastUpdate() : string
 
 Obtains the last update date of the X.509 CRL.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6832,7 +6832,7 @@ getNextUpdate() : string
 
 Obtains the date when the CRL will be updated the next time.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6905,7 +6905,7 @@ getRevokedCert(serialNumber : bigint) : X509CRLEntry
 
 Obtains the revoked certificate based on the specified certificate serial number.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -6984,7 +6984,7 @@ getRevokedCertWithCert(cert : X509Cert) : X509CRLEntry
 
 Obtains the revoked certificate based on the specified certificate object.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7099,7 +7099,7 @@ getRevokedCerts(callback : AsyncCallback<Array\<X509CRLEntry>>) : void
 
 Obtains revoked certificates. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7171,7 +7171,7 @@ getRevokedCerts() : Promise<Array\<X509CRLEntry>>
 
 Obtains revoked certificates. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7240,7 +7240,7 @@ getSignature() : DataBlob
 
 Obtains the signature data of the X.509 CRL.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7313,7 +7313,7 @@ getSignatureAlgName() : string
 
 Obtains the signature algorithm of the X.509 CRL.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7386,7 +7386,7 @@ getSignatureAlgOid() : string
 
 Obtains the OID of the X.509 CRL signature algorithm. OIDs are allocated by the ISO.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7459,7 +7459,7 @@ getSignatureAlgParams() : DataBlob
 
 Obtains the parameters of the X.509 CRL signature algorithm.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7533,7 +7533,7 @@ getTBSInfo() : DataBlob
 
 Obtains the to be signed certificate list (**tbsCertList**) of this CRL.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7606,7 +7606,7 @@ getExtensions(): DataBlob
 
 Obtains CRL extensions, in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7682,7 +7682,7 @@ match(param: X509CRLMatchParameters): boolean
 
 Checks whether the CRL matches the input parameters.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7804,7 +7804,7 @@ getIssuerX500DistinguishedName(): X500DistinguishedName
 
 Obtains the X.500 distinguished name object of the CRL issuer.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7874,7 +7874,7 @@ toString(): string
 
 Converts the object data into a string.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -7944,7 +7944,7 @@ toString(encodingType: EncodingType): string
 
 Converts this object into a string in the specified encoding format.
 
-**Atomic service API:** This API can be used in atomic services since API version 20.
+**Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -8024,7 +8024,7 @@ hashCode(): Uint8Array
 
 Obtains the hash value of the data in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -8094,7 +8094,7 @@ getExtensionsObject(): CertExtension
 
 Obtains the CRL extension object.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -8169,7 +8169,7 @@ createCertChainValidator(algorithm :string) : CertChainValidator
 
 Creates a certificate chain validator object.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -8216,7 +8216,7 @@ try {
 Describes a certificate chain validator object.
 
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -8233,7 +8233,7 @@ Verifies the X.509 certificate chain. This API uses an asynchronous callback to 
 
 The certificate chain validator does not verify the certificate validity period because the device system time is untrusted. The [checkValidityWithDate()](#checkvaliditywithdate) API for the X.509 certificate can be used to check the validity period of a certificate. For details, see [Certificate Specifications](../../security/DeviceCertificateKit/certificate-framework-overview.md#certificate-specifications).
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -8362,7 +8362,7 @@ Verifies the X.509 certificate chain. This API uses a promise to return the resu
 
 The certificate chain validator does not verify the certificate validity period because the device system time is untrusted. The [checkValidityWithDate()](#checkvaliditywithdate) API for the X.509 certificate can be used to check the validity period of a certificate. For details, see [Certificate Specifications](../../security/DeviceCertificateKit/certificate-framework-overview.md#certificate-specifications).
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9072,7 +9072,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 Obtains the serialized data of a revoked certificate. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9153,7 +9153,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 Obtains the serialized data of a revoked certificate. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9232,7 +9232,7 @@ getSerialNumber() : bigint
 
 Obtains the serial number of this revoked certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9311,7 +9311,7 @@ Obtains the issuer name of a revoked certificate.
 >
 > The obtained issuer name of the revoked certificate contains a string terminator.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9387,7 +9387,7 @@ getCertIssuer(encodingType: EncodingType): string
 
 Obtains the issuer name of a revoked certificate based on the encoding type.
 
-**Atomic service API:** This API can be used in atomic services since API version 20.
+**Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9471,7 +9471,7 @@ getRevocationDate(): string
 
 Obtains the date when the certificate was revoked.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9546,7 +9546,7 @@ getExtensions(): DataBlob
 
 Obtains the extension data of a CRL entry in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9624,7 +9624,7 @@ hasExtensions(): boolean
 
 Checks whether a CRL entry has extensions.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9699,7 +9699,7 @@ getCertIssuerX500DistinguishedName(): X500DistinguishedName
 
 Obtains the X.500 distinguished name object of the issuer of a revoked certificate.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9768,7 +9768,7 @@ toString(): string
 
 Converts the object data into a string.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9837,7 +9837,7 @@ hashCode(): Uint8Array
 
 Obtains the hash value of the data in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -9906,7 +9906,7 @@ getExtensionsObject(): CertExtension
 
 Obtains the extension object of a CRL entry.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10042,7 +10042,7 @@ createCertCRLCollection(certs: Array\<X509Cert>, crls?: Array\<X509CRL>): CertCR
 
 Creates an object for a collection of X.509 certificates and CRLs.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10159,7 +10159,7 @@ selectCerts(param: X509CertMatchParameters): Promise\<Array\<X509Cert>>
 
 Selects certificates that match the specified parameters. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10256,7 +10256,7 @@ selectCerts(param: X509CertMatchParameters, callback: AsyncCallback\<Array\<X509
 
 Selects certificates that match the specified parameters. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10348,7 +10348,7 @@ selectCRLs(param: X509CRLMatchParameters): Promise\<Array\<X509CRL>>
 
 Selects CRLs that match the specified parameters. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10479,7 +10479,7 @@ selectCRLs(param: X509CRLMatchParameters, callback: AsyncCallback\<Array\<X509CR
 
 Selects CRLs that match the specified parameters. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10605,7 +10605,7 @@ createX509CertChain(inStream: EncodingBlob): Promise\<X509CertChain>
 
 Creates an X.509 certificate chain object. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10727,7 +10727,7 @@ createX509CertChain(inStream: EncodingBlob, callback: AsyncCallback\<X509CertCha
 
 Creates an X.509 certificate chain object. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10839,7 +10839,7 @@ createX509CertChain(certs: Array\<X509Cert>): X509CertChain
 
 Creates an X.509 certificate chain object based on the specified certificates. This API returns the result synchronously.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -10929,7 +10929,7 @@ buildX509CertChain(param: CertChainBuildParameters): Promise\<CertChainBuildResu
 
 Builds an X.509 certificate chain with a **CertChainBuildParameters** object. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -11069,7 +11069,7 @@ parsePkcs12(data: Uint8Array, config: Pkcs12ParsingConfig): Pkcs12Data
 
 Parse the PKCS #12 file.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -11283,7 +11283,7 @@ parsePkcs12(data: Uint8Array, password: string): Promise\<Pkcs12Data>
 
 Parse the PKCS #12 file. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 21.
+**Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -11682,7 +11682,7 @@ createPkcs12Sync(data: Pkcs12Data, config: Pkcs12CreationConfig): Uint8Array
 
 Creates PKCS #12 data. This API uses a promise to return the result synchronously.
 
-**Atomic service API:** This API can be used in atomic services since API version 21.
+**Atomic service API**: This API can be used in atomic services since API version 21.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -11863,7 +11863,7 @@ createTrustAnchorsWithKeyStore(keystore: Uint8Array, pwd: string): Promise<Array
 
 Creates an [X509TrustAnchor](#x509trustanchor11) object array by using the CA certificate parsed from a PKCS #12 file. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12027,7 +12027,7 @@ getCertList(): Array\<X509Cert>
 
 Obtains a list of X.509 certificates.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12145,7 +12145,7 @@ validate(param: CertChainValidationParameters): Promise\<CertChainValidationResu
 
 Verifies the certificate chain. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12300,7 +12300,7 @@ validate(param: CertChainValidationParameters, callback: AsyncCallback\<CertChai
 
 Verifies a certificate chain using verification parameters. This API uses an asynchronous callback to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12442,7 +12442,7 @@ toString(): string
 
 Converts the object data into a string.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12569,7 +12569,7 @@ hashCode(): Uint8Array
 
 Obtains the hash value of the data in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12697,7 +12697,7 @@ generateCsr(keyInfo: PrivateKeyInfo, config: CsrGenerationConfig): string | Uint
 
 Generates a CSR using the specified private key by passing configuration parameters such as the subject, extension, MD algorithm, and output format.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12797,7 +12797,7 @@ createX500DistinguishedName(nameStr: string): Promise\<X500DistinguishedName>
 
 Creates an **X500DistinguishedName** object with a name in the form of a string. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12868,7 +12868,7 @@ createX500DistinguishedName(nameDer: Uint8Array): Promise\<X500DistinguishedName
 
 Creates an **X500DistinguishedName** object with a name in DER format. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12936,7 +12936,7 @@ getName(): string
 
 Obtains the distinguished name in the form of a string.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -12989,7 +12989,7 @@ getName(type: string): Array\<string>
 
 Obtains the string of the relative distinguished names (RDNs) of the specified types.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13046,7 +13046,7 @@ getName(encodingType: EncodingType): string
 
 Obtains the string of the distinguished names based on the specified encoding type.
 
-**Atomic service API:** This API can be used in atomic services since API version 20.
+**Atomic service API**: This API can be used in atomic services since API version 20.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13165,7 +13165,7 @@ getEncoded(): EncodingBlob
 
 Obtains an X.500 distinguished name encoded in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 12.
+**Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13216,7 +13216,7 @@ createCmsGenerator(contentType: CmsContentType): CmsGenerator
 
 Creates a **CmsGenerator** object.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13316,7 +13316,7 @@ Adds a signer to the CMS **SIGNED_DATA** structure.
 >
 > OpenSSL does not support signature verification of self-signed certificates. Therefore, self-signed certificates cannot be used as issuer certificates.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13434,7 +13434,7 @@ Adds a certificate for the CMS **SIGNED_DATA** structure, for example, the issue
 
 If the certificate is added without calling **addSigner**, the generated CMS signature data contains only the certificate information.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13520,7 +13520,7 @@ Sets the encryption algorithm for CMS **ENVELOPED_DATA**.
 
 This API should be called immediately after a **CmsGenerator** object of the **ENVELOPED_DATA** type is created. If not, AES_256_GCM is used as the encryption algorithm by default.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13570,7 +13570,7 @@ Adds recipient information to the CMS **ENVELOPED_DATA** structure. This API use
 
 At least one recipient must be set.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13688,7 +13688,7 @@ doFinal(data: Uint8Array, options?: CmsGeneratorOptions): Promise<Uint8Array | s
 
 Obtains the CMS data, for example, the CMS signature data or CMS encapsulated data. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13821,7 +13821,7 @@ doFinalSync(data: Uint8Array, options?: CmsGeneratorOptions): Uint8Array | strin
 
 Obtains the CMS message, for example, the CMS signature data or CMS encapsulated data.
 
-**Atomic service API:** This API can be used in atomic services since API version 18.
+**Atomic service API**: This API can be used in atomic services since API version 18.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -13953,7 +13953,7 @@ Obtains the encrypted data of the CMS **ENVELOPED_DATA** structure. This API use
 
 Obtains the encrypted data if a **CmsGenerator** object of the **ENVELOPED_DATA** type is created and data separation is used to generate CMS encapsulated data.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14078,7 +14078,7 @@ createCmsParser(): CmsParser
 
 Creates a **CmsParser** object.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14230,7 +14230,7 @@ Sets CMS message data. This API uses a promise to return the result.
 >
 > CMS messages in PEM and DER formats are supported. The string is in PEM format, and the Uint8Array data is in DER format.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14380,7 +14380,7 @@ getContentType(): CmsContentType
 
 Obtains the CMS content type.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14524,7 +14524,7 @@ verifySignedData(config: CmsVerificationConfig): Promise\<void>
 
 Verifies the CMS message of the signature data type. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14675,7 +14675,7 @@ getContentData(): Promise\<Uint8Array>
 
 Obtains the content data from the CMS message of the signature data type. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14818,7 +14818,7 @@ getCerts(type: CmsCertType): Promise<Array\<X509Cert>>
 
 Obtains the certificate from CMS messages of the signature data type by passing enumerated values. Currently, the signer certificate or all certificates can be obtained. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 
@@ -14970,7 +14970,7 @@ decryptEnvelopedData(config: CmsEnvelopedDecryptionConfig): Promise\<Uint8Array>
 
 Decrypts the CMS message of the enveloped data type. This API uses a promise to return the result.
 
-**Atomic service API:** This API can be used in atomic services since API version 22.
+**Atomic service API**: This API can be used in atomic services since API version 22.
 
 **System capability:** SystemCapability.Security.Cert
 

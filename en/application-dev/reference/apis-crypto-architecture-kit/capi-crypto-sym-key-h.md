@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:06:07.590Z pushedAt=2026-11-30T11:47:33.849Z nl=1 -->
 
 ## Overview
 
@@ -63,7 +64,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoSymKeyGenerato
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the symmetric key algorithm, which cannot be null. The options are as follows:<br>- Since API version 12, **AES128**, **AES192**, **AES256**, **3DES192**, **HMAC\|SHA1**, **HMAC\|SHA224**, **HMAC\|SHA256**, **HMAC\|SHA384**, **HMAC\|SHA512**, **HMAC\|SM3** and **HMAC\|MD5** are supported. Since API version 26.0.0, **HMAC\|SHA3-256**, **HMAC\|SHA3-384**, and **HMAC\|SHA3-512** are supported.<br>- Since API version 12, **SM4_128** is supported.<br>- Since API version 20, **DES64** is supported.<br>- Since API version 22, **ChaCha20** is supported.<br>- Since API version 26.0.0, **RC2**, **RC4**, **Blowfish**, and **CAST** are supported. Note that only symmetric key data can be converted into a symmetric key. Random generation is not supported.|
+| const char *algoName | [in] Symmetric key algorithm name, which must not be NULL. The value can be one of the following:<br>- "AES128", "AES192", "AES256", "3DES192", "HMAC\|SHA1", "HMAC\|SHA224", "HMAC\|SHA256", "HMAC\|SHA384", "HMAC\|SHA512", "HMAC\|SM3", and "HMAC\|MD5" are supported since API version 12. "HMAC\|SHA3-256", "HMAC\|SHA3-384", and "HMAC\|SHA3-512" are supported since API version 26.0.0.<br>- "SM4_128" is supported since API version 12.<br>- "DES64" is supported since API version 20.<br>- "ChaCha20" is supported since API version 22.<br>- "RC2", "RC4", "Blowfish", and "CAST" are supported since API version 26.0.0. NOTE: Only conversion of symmetric key data to a symmetric key is supported; random generation is not supported. |
 | [OH_CryptoSymKeyGenerator](capi-cryptosymkeyapi-oh-cryptosymkeygenerator.md) **ctx | Output parameter, indicating a pointer to the symmetric key generator instance. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
@@ -244,3 +245,5 @@ Destroys a symmetric key instance.
 | Name| Description|
 | -- | -- |
 | [OH_CryptoSymKey](capi-cryptosymkeyapi-oh-cryptosymkey.md) *keyCtx | Input parameter, indicating a symmetric key.|
+
+

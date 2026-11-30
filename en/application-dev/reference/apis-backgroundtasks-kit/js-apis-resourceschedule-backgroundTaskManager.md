@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=f8277fa951d34923d46d973253fcfac02f2f045c translatedAt=2026-11-23T01:09:18.820Z pushedAt=2026-11-23T10:49:43.171Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ad67398b1c097a6bdaf12adb9808416531449859 translatedAt=2026-11-30T07:56:31.033Z pushedAt=2026-11-30T10:56:19.826Z nl=1 -->
 
 The **backgroundTaskManager** module provides APIs to request background tasks. You can use the APIs to request transient tasks, continuous tasks, or efficiency resources to prevent the application process from being terminated or suspended when your application is switched to the background. For details, see [Continuous Task](../../task-management/continuous-task.md) and [Transient Task](../../task-management/transient-task.md).
 
@@ -1771,6 +1771,7 @@ Describes the detailed reason for canceling a continuous task.
 | SYSTEM_CANCEL_USER_UNAUTHORIZED           | 14   | A continuous task of the special scenario type is requested, but the user is not authorized. |
 | SYSTEM_CANCEL_NOT_USE_NEARLINK           | 15   | A continuous task of the NEARLINK type is requested, but no NearLink-related service is in use.<br>**Since:** 26.0.1  |
 | SYSTEM_CANCEL_NOT_USE_USB                 | 16   | A continuous task of the USB type is requested, but no USB device is detected.<br>**Since:** 26.0.1  |
+| SYSTEM_CANCEL_USB_ALREADY_OCCUPIED        | 17   |  A continuous task of the USB type is requested, but the USB device is already occupied.<br/>**Since:** 26.0.1  |
 
 ## BackgroundSubMode<sup>16+</sup>
 
@@ -1845,6 +1846,7 @@ Describes the reason why a continuous task is suspended.
 | SYSTEM_SUSPEND_NEARLINK_DATA_NOT_EXIST           | 18   | A continuous task of the **NEARLINK** type is requested, but there is no NearLink data flow for a period of time.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
 | SYSTEM_SUSPEND_USER_UNAUTHORIZED           | 19   | A continuous task of a special scenario type was requested, but the user has not authorized it.<br>**Since:** 26.0.0<br>**Model restrictions:** This API can only be used in the stage model. |
 | SYSTEM_SUSPEND_USB_NOT_USED                | 20   | A continuous task of the USB type was requested, but no USB device is in use.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_USB_ALREADY_OCCUPIED        | 21   | A continuous task of the USB type is requested, but the USB device is already occupied.<br/>**Since:** 26.0.1<br/>**Model restriction:** This API can be used only in the stage model. |
 
 ## ContinuousTaskActiveInfo<sup>20+</sup>
 
