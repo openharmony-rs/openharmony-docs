@@ -886,13 +886,13 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Ads Kit | [@ohos.advertising](../../apis-ads-kit/arkts-apis/arkts-ads-advertising.md) |
 | Basic Services Kit | [@ohos.ai.intelligentVoice](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-ai-intelligentvoice.md) |
 | MindSpore Lite Kit | [@ohos.ai.mindSporeLite](../../apis-mind-spore-lite-kit/arkts-apis/arkts-mindsporelite-ai-mindsporelite.md) |
-| Form Kit | [@ohos.app.form.formAgent](../../apis-form-kit/arkts-apis/arkts-form-app-form-formagent.md) |
+| Form Kit | @ohos.app.form.formAgent |
 | Form Kit | [@ohos.app.form.formBindingData](../../apis-form-kit/arkts-apis/arkts-form-app-form-formbindingdata.md) |
 | Form Kit | [@ohos.app.form.FormEditExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-formeditextensionability.md) |
 | Form Kit | [@ohos.app.form.FormExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-formextensionability.md) |
-| Form Kit | [@ohos.app.form.formHost](../../apis-form-kit/arkts-apis/arkts-form-app-form-formhost.md) |
+| Form Kit | @ohos.app.form.formHost |
 | Form Kit | [@ohos.app.form.formInfo](../../apis-form-kit/arkts-apis/arkts-form-app-form-forminfo.md) |
-| Form Kit | [@ohos.app.form.formObserver](../../apis-form-kit/arkts-apis/arkts-form-app-form-formobserver.md) |
+| Form Kit | @ohos.app.form.formObserver |
 | Form Kit | [@ohos.app.form.formProvider](../../apis-form-kit/arkts-apis/arkts-form-app-form-formprovider.md) |
 | Form Kit | [@ohos.app.form.LiveFormExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-liveformextensionability.md) |
 | ArkUI | [@ohos.atomicservice.AtomicServiceNavigation](../../apis-arkui/arkts-apis/arkts-arkui-atomicservice-atomicservicenavigation.md) |
@@ -918,16 +918,16 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Connectivity Kit | [@ohos.bluetooth.pan](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-pan.md) |
 | Connectivity Kit | [@ohos.bluetooth.pbap](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-pbap.md) |
 | Connectivity Kit | [@ohos.bluetooth.socket](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-socket.md) |
-| Connectivity Kit | [@ohos.bluetooth.wearDetection](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-weardetection.md) |
+| Connectivity Kit | @ohos.bluetooth.wearDetection |
 | Calendar Kit | [@ohos.calendarManager](../../apis-calendar-kit/arkts-apis/arkts-calendar-calendarmanager.md) |
 | Connectivity Kit | [@ohos.connectedTag](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-connectedtag.md) |
 | Contacts Kit | [@ohos.contact](../../apis-contacts-kit/arkts-apis/arkts-contacts-contact.md) |
-| Ability Kit | [@ohos.distributedBundle](../../apis-ability-kit/arkts-apis/arkts-ability-distributedbundle.md) |
+| Ability Kit | @ohos.distributedBundle |
 | Distributed Service Kit | [@ohos.distributedDeviceManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributeddevicemanager.md) |
 | Distributed Service Kit | [@ohos.distributedHardware.deviceManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedhardware-devicemanager.md) |
-| Distributed Service Kit | [@ohos.distributedHardware.hardwareManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedhardware-hardwaremanager.md) |
+| Distributed Service Kit | @ohos.distributedHardware.hardwareManager |
 | Mechanic Kit | [@ohos.distributedHardware.mechanicManager](../../apis-mechanic-kit/arkts-apis/arkts-mechanic-distributedhardware-mechanicmanager.md) |
-| Ability Kit | [@ohos.distributedMissionManager](../../apis-ability-kit/arkts-apis/arkts-ability-distributedmissionmanager.md) |
+| Ability Kit | @ohos.distributedMissionManager |
 | Distributed Service Kit | [@ohos.distributedsched.abilityConnectionManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedsched-abilityconnectionmanager.md) |
 | Distributed Service Kit | [@ohos.distributedsched.linkEnhance](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedsched-linkenhance.md) |
 | Distributed Service Kit | [@ohos.distributedsched.proxyChannelManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedsched-proxychannelmanager.md) |
@@ -939,7 +939,7 @@ CryptoExtensionAbility does not support referencing the following modules.
 | MDM Kit | [@ohos.enterprise.browser](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-browser.md) |
 | MDM Kit | [@ohos.enterprise.bundleManager](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-bundlemanager.md) |
 | MDM Kit | [@ohos.enterprise.common](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-common.md) |
-| MDM Kit | [@ohos.enterprise.dateTimeManager](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-datetimemanager.md) |
+| MDM Kit | @ohos.enterprise.dateTimeManager |
 | MDM Kit | [@ohos.enterprise.deviceControl](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-devicecontrol.md) |
 | MDM Kit | [@ohos.enterprise.deviceInfo](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-deviceinfo.md) |
 | MDM Kit | [@ohos.enterprise.deviceSettings](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-devicesettings.md) |
@@ -975,19 +975,19 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Image Kit | [@ohos.multimedia.sendableImage](../../apis-image-kit/arkts-apis/arkts-image-multimedia-sendableimage.md) |
 | Audio Kit | [@ohos.multimedia.systemSoundManager](../../apis-audio-kit/arkts-apis/arkts-audio-multimedia-systemsoundmanager.md) |
 | Image Kit | [@ohos.multimedia.videoProcessingEngine](../../apis-image-kit/arkts-apis/arkts-image-multimedia-videoprocessingengine.md) |
-| Network Kit | [@ohos.net.connection](../../apis-network-kit/arkts-apis/arkts-network-net-connection.md) |
-| Network Kit | [@ohos.net.eap](../../apis-network-kit/arkts-apis/arkts-network-net-eap.md) |
-| Network Kit | [@ohos.net.ethernet](../../apis-network-kit/arkts-apis/arkts-network-net-ethernet.md) |
-| Network Kit | [@ohos.net.http](../../apis-network-kit/arkts-apis/arkts-network-net-http.md) |
-| Network Kit | [@ohos.net.mdns](../../apis-network-kit/arkts-apis/arkts-network-net-mdns.md) |
-| Network Kit | [@ohos.net.netFirewall](../../apis-network-kit/arkts-apis/arkts-network-net-netfirewall.md) |
-| Network Kit | [@ohos.net.networkSecurity](../../apis-network-kit/arkts-apis/arkts-network-net-networksecurity.md) |
-| Network Kit | [@ohos.net.policy](../../apis-network-kit/arkts-apis/arkts-network-net-policy.md) |
-| Network Kit | [@ohos.net.sharing](../../apis-network-kit/arkts-apis/arkts-network-net-sharing.md) |
-| Network Kit | [@ohos.net.statistics](../../apis-network-kit/arkts-apis/arkts-network-net-statistics.md) |
-| Network Kit | [@ohos.net.vpn](../../apis-network-kit/arkts-apis/arkts-network-net-vpn.md) |
-| Network Kit | [@ohos.net.vpnExtension](../../apis-network-kit/arkts-apis/arkts-network-net-vpnextension.md) |
-| Network Kit | [@ohos.net.webSocket](../../apis-network-kit/arkts-apis/arkts-network-net-websocket.md) |
+| Network Kit | @ohos.net.connection |
+| Network Kit | @ohos.net.eap |
+| Network Kit | @ohos.net.ethernet |
+| Network Kit | @ohos.net.http |
+| Network Kit | @ohos.net.mdns |
+| Network Kit | @ohos.net.netFirewall |
+| Network Kit | @ohos.net.networkSecurity |
+| Network Kit | @ohos.net.policy |
+| Network Kit | @ohos.net.sharing |
+| Network Kit | @ohos.net.statistics |
+| Network Kit | @ohos.net.vpn |
+| Network Kit | @ohos.net.vpnExtension |
+| Network Kit | @ohos.net.webSocket |
 | Connectivity Kit | [@ohos.nfc.cardEmulation](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-nfc-cardemulation.md) |
 | Connectivity Kit | [@ohos.nfc.controller](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-nfc-controller.md) |
 | Connectivity Kit | [@ohos.nfc.tag](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-nfc-tag.md) |
@@ -1007,7 +1007,7 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Telephony Kit | [@ohos.telephony.vcard](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-vcard.md) |
 | ArkTS | [@ohos.transfer](../../apis-arkts/arkts-apis/arkts-arkts-transfer.md) |
 | Basic Services Kit | [@ohos.wallpaper](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-wallpaper.md) |
-| Basic Services Kit | [@ohos.WallpaperExtensionAbility](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-wallpaperextensionability.md) |
+| Basic Services Kit | @ohos.WallpaperExtensionAbility |
 | Ability Kit | [@ohos.wantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent.md) |
 | ArkWeb | [@ohos.web.netErrorList](../../apis-arkweb/arkts-apis/arkts-arkweb-web-neterrorlist.md) |
 | arkweb | [web.netErrorList.static](../../apis-arkweb/arkts-apis/arkts-web-neterrorlist-static.md) |

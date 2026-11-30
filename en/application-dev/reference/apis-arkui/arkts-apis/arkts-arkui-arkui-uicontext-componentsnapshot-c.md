@@ -42,7 +42,7 @@ Builds a passed [CustomBuilder](../arkts-components/arkts-arkui-common-comp-cust
 > 
 > - Due to the need to wait for the component to be built and rendered, there is a delay of not more than 500 ms in the callback for off-screen snapshot capturing. Therefore, this API is not recommended for performance-sensitive scenarios.
 > 
-> - If a component is on a time-consuming task, for example, an Image or [Web](../../apis-arkweb/arkts-components/arkts-arkweb-web-comp.md) component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
+> - If a component is on a time-consuming task, for example, an Image or Web component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
 
 **Since:** 12
 
@@ -143,7 +143,7 @@ Builds a passed [CustomBuilder](../arkts-components/arkts-arkui-common-comp-cust
 > 
 > - Due to the need to wait for the component to be built and rendered, there is a delay of not more than 500 ms in the callback for off-screen snapshot capturing. Therefore, this API is not recommended for performance-sensitive scenarios.
 > 
-> - If a component is on a time-consuming task, for example, an Image or [Web](../../apis-arkweb/arkts-components/arkts-arkweb-web-comp.md) component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
+> - If a component is on a time-consuming task, for example, an Image or Web component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
 
 **Since:** 12
 
@@ -249,7 +249,7 @@ Captures a snapshot of the provided component content. Unlike **createFromBuilde
 > 
 > - Because the API needs to wait for the component to be built and rendered successfully, there is a certain delay in returning the screenshot. It is therefore not suitable for performance-sensitive scenarios.
 > 
-> - If a component is on a time-consuming task, for example, an Image or [Web](../../apis-arkweb/arkts-components/arkts-arkweb-web-comp.md) component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
+> - If a component is on a time-consuming task, for example, an Image or Web component that is loading online images, its loading may be still in progress when this API is called. In this case, the output snapshot does not represent the component in the way it looks when the loading is successfully completed.
 
 **Since:** 18
 
