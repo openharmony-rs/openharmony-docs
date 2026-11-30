@@ -13,7 +13,7 @@ ohos-fontManager是OpenHarmony提供的字体管理CLI（Command Line Interface�
 
 ## 环境要求
 
-- **设备限制**：仅支持在PC/2in1设备上使用。
+- **设备限制**：仅支持在PC/2in1和Tablet设备上使用。
 - **权限要求**：调用方需具备ohos.permission.UPDATE_FONT权限。该权限的权限级别为system_basic，授权方式为system_grant。
 - **系统服务**：需要font_manager_server服务（SA ID：66262）正常运行。该服务按需启动，首次调用时可能需要等待服务加载完成。
 
