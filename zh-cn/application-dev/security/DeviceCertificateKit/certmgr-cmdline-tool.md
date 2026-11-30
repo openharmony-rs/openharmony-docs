@@ -9,9 +9,7 @@
 
 从API版本26.0.1开始，提供证书管理命令行工具（certmgr），主要用于在设备上通过命令行方式安装用户CA证书。支持安装当前用户级和所有用户级（GlobalUser）的CA证书，支持PEM/DER和PKCS#7（P7B）格式的证书文件，同时支持通过管道输入证书数据。
 
-从API版本26.1.0开始，证书管理命令行工具（certmgr）新增查询用户CA证书，支持按当前用户、所有用户级（GlobalUser）或两者同时查询已安装的用户CA证书，并可输出证书的PEM编码与哈希值。
-
-从API版本26.1.0开始，证书管理命令行工具（certmgr）新增卸载用户CA证书，支持通过证书文件或证书URI卸载已安装的用户CA证书。
+从API版本26.1.0开始，证书管理命令行工具（certmgr）新增查询和卸载用户CA证书能力：支持按当前用户、所有用户级（GlobalUser）或两者同时查询已安装的用户CA证书，并可输出证书的PEM编码与哈希值；支持通过证书文件或证书URI卸载已安装的用户CA证书。
 
 ## 命令行工具获取
 
@@ -179,8 +177,8 @@ MIIBxxDCCAWygAwIBAgIUdGVzdDIwMjYxMTEwMDAwMDAwMBQX
 | ---------------- | ---------------------- |
 | -h               | 显示帮助信息。    |
 | -g               | 卸载所有用户级（GlobalUser）目录下的证书，默认卸载当前用户目录下的证书。仅在通过certFile卸载时生效，通过certURI卸载时忽略。可选项。 |
-| certFile         | 待卸载的CA证书文件路径，仅允许指定一个文件。支持PEM/DER格式，不支持P7B格式。支持管道输入。certFile与certURI二选一。 |
-| -i certURI       | 待卸载的CA证书URI，可从安装或查询命令的输出中获取。certFile与certURI二选一。 |
+| certFile         | 待卸载的CA证书文件路径，仅允许指定一个文件。支持PEM/DER格式，不支持P7B格式。支持管道输入。不可与`-i certURI`一同使用。 |
+| -i certURI       | 待卸载的CA证书URI，可从安装或查询命令的输出中获取。不可与certFile一同使用。 |
 
 > **说明：**
 >
@@ -204,12 +202,6 @@ cat ca_cert.pem | certmgr uninstallUserCA
 
 # 卸载成功时，输出被卸载的证书URI
 ```
-
-> **说明：**
->
-> - 通过certFile卸载时，系统会拉起身份认证界面（指定`-g`参数时为管理员授权认证，未指定时为PIN码认证），认证界面标题会根据设备系统语言进行本地化显示。
-> - 通过certURI卸载时，系统根据URI中的userId判断认证方式：userId为0时进行管理员授权认证，userId为当前用户时进行PIN码认证，userId为其他用户时提示无权限。
-> - `-g`参数仅在通过certFile卸载时生效，通过certURI卸载时忽略。
 
 ## 错误信息
 
