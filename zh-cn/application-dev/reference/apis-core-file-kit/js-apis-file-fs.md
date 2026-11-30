@@ -2216,7 +2216,7 @@ fileIo.mkdir(dirPath, (err: BusinessError<void> | null) => {
 
 mkdir(path: string, recursion: boolean, callback: AsyncCallback&lt;void&gt;): void
 
-创建目录，当recursion指定为true，可递归创建单层目录，若父目录不存在则会报错。使用callback异步回调。
+创建目录，当recursion指定为true，可递归创建目录。使用callback异步回调。
 
 **原子化服务API（仅ArkTS-Dyn）**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2305,7 +2305,7 @@ fileIo.mkdirSync(dirPath);
 
 mkdirSync(path: string, recursion: boolean): void
 
-以同步方法创建单层目录，若父目录不存在则会报错。当recursion指定为true，可递归创建目录。
+以同步方法创建目录。当recursion指定为true，可递归创建目录。
 
 **原子化服务API（仅ArkTS-Dyn）**：从API version 11开始，该接口支持在原子化服务中使用。
 
