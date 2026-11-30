@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍如何通过OMAPI访问设备中的eSE或SIM安全单元，完成服务创建、Reader选择、会话与逻辑通道建立、APDU收发及资源释放。"
+keywords: [安全单元, SE, OMAPI, eSE, SIM, 逻辑通道, APDU, 访问控制]
+doctype: guide
+status: active
+---
 # 安全单元访问开发指南
 
 <!--Kit: Connectivity Kit-->
