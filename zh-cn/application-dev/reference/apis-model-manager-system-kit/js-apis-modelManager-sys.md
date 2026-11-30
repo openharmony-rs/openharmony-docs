@@ -33,13 +33,13 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
-| 名称         | 类型   | 只读 | 可选 | 说明 |
-| ------------ | ------ | ---- | ---- | ---- |
-| modelName    | string | 否   | 否   | 模型名称，是模型的唯一标识。<br>最大长度为256字节且不能为空。 |
-| modelVersion | string | 否   | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
-| modelPath    | string | 否   | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
-| modelSize    | int    | 否   | 是   | 模型大小。<br>取值范围为[0,2^63-1]。单位为字节。取值限定为整数。默认值：0。 |
-| extParam     | string | 否   | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
+| 名称         | 类型   | 可选 | 说明 |
+| ------------ | ------ | ---- | ---- |
+| modelName    | string | 否   | 模型名称，是模型的唯一标识。<br>最大长度为256字节且不能为空。 |
+| modelVersion | string | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
+| modelPath    | string | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
+| modelSize    | number | 是   | 模型大小。<br>取值范围为[0,2^63-1]。单位为字节。取值限定为整数。默认值：0。 |
+| extParam     | string | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
 
 ## ModelStatusInfo
 
@@ -53,12 +53,12 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 **系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
-| 名称      | 类型                        | 只读 | 可选 | 说明 |
-| --------- | --------------------------- | ---- | ---- | ---- |
-| status    | [ModelStatus](#modelstatus) | 否   | 否   | 模型当前状态。 |
-| progress  | int                         | 否   | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
-| isEnabled | boolean                     | 否   | 否   | 模型是否启用。**true**表示模型已启用；**false**表示模型未启用。 |
-| errorCode | int                         | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为**37004001**，用户拒绝下载授权时为**37004002**，用户同意下载授权时为**37004003**；模型文件解压过程中设备磁盘空间不足时为**37003005**；模型下载、拷贝或安装因其他原因失败时为**37001002**。<br>取值限定为整数。默认值：undefined。 |
+| 名称      | 类型                        | 可选 | 说明 |
+| --------- | --------------------------- | ---- | ---- |
+| status    | [ModelStatus](#modelstatus) | 否   | 模型当前状态。 |
+| progress  | number                      | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
+| isEnabled | boolean                     | 否   | 模型是否启用。**true**表示模型已启用；**false**表示模型未启用。 |
+| errorCode | number                      | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为**37004001**，用户拒绝下载授权时为**37004002**，用户同意下载授权时为**37004003**；模型文件解压过程中设备磁盘空间不足时为**37003005**；模型下载、拷贝或安装因其他原因失败时为**37001002**。<br>取值限定为整数。默认值：undefined。 |
 
 ## ModelStatus
 
@@ -124,7 +124,7 @@ checkModelUpdate(modelInfo: ModelInfo): Promise&lt;boolean&gt;
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。<br>若不传[ModelInfo](#modelinfo)的modelVersion，则基于已安装版本进行检查。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
