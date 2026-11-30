@@ -242,7 +242,7 @@ static fetchCookie(url: string): Promise\<string>
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<string> | Promise实例，用于获取指定URL对应的cookies。 |
+| Promise\<string> | Promise对象，用于获取指定URL对应的cookies。 |
 
 **错误码：**
 
@@ -306,7 +306,7 @@ static fetchCookie(url: string, incognito: boolean): Promise\<string>
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<string> | Promise实例，用于获取指定URL对应的cookies。 |
+| Promise\<string> | Promise对象，用于获取指定URL对应的cookies。 |
 
 **错误码：**
 
@@ -730,7 +730,7 @@ static configCookie(url: string, value: string): Promise\<void>
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<void> | Promise实例，用于获取指定URL设置单个cookie值是否成功。 |
+| Promise\<void> | Promise对象，用于获取指定URL设置单个cookie值是否成功。 |
 
 **错误码：**
 
@@ -811,7 +811,7 @@ static configCookie(url: string, value: string, incognito: boolean, includeHttpO
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<void> | Promise实例，用于获取指定URL设置单个cookie值是否成功。 |
+| Promise\<void> | Promise对象，用于获取指定URL设置单个cookie值是否成功。 |
 
 **错误码：**
 
@@ -973,7 +973,7 @@ static saveCookieAsync(): Promise\<void>
 
 | 类型             | 说明                                      |
 | ---------------- | ----------------------------------------- |
-| Promise\<void> | Promise实例，用于获取cookies是否成功保存。 |
+| Promise\<void> | Promise对象，用于获取cookies是否成功保存。 |
 
 **错误码：**
 
@@ -1340,7 +1340,7 @@ static clearAllCookies(): Promise\<void>
 
 | 类型             | 说明                                      |
 | ---------------- | ----------------------------------------- |
-| Promise\<void> | Promise实例，用于获取清除所有cookies是否成功。 |
+| Promise\<void> | Promise对象，用于获取清除所有cookies是否成功。 |
 
 **错误码：**
 
@@ -1477,7 +1477,7 @@ static clearSessionCookie(): Promise\<void>
 
 | 类型             | 说明                                      |
 | ---------------- | ----------------------------------------- |
-| Promise\<void> | Promise实例，用于获取清除所有会话cookies是否成功。 |
+| Promise\<void> | Promise对象，用于获取清除所有会话cookies是否成功。 |
 
 **错误码：**
 
