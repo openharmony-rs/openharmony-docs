@@ -30,7 +30,7 @@ CORE_LOCATION
 
 **废弃版本：** 9
 
-**替代接口：** [CORE_LOCATION](arkts-location-geolocationmanager-locationprivacytype-e-sys.md#core_location)
+**替代接口：** [CORE_LOCATION](arkts-location-geolocationmanager-locationprivacytype-e-sys.md#CORE_LOCATION)
 
 <!--Device-LocationPrivacyType-CORE_LOCATION--><!--Device-LocationPrivacyType-CORE_LOCATION-End-->
 
@@ -48,7 +48,7 @@ OTHERS = 0
 
 **废弃版本：** 9
 
-**替代接口：** [OTHERS](arkts-location-geolocationmanager-locationprivacytype-e-sys.md#others)
+**替代接口：** [OTHERS](arkts-location-geolocationmanager-locationprivacytype-e-sys.md#OTHERS)
 
 <!--Device-LocationPrivacyType-OTHERS = 0--><!--Device-LocationPrivacyType-OTHERS = 0-End-->
 
@@ -66,7 +66,7 @@ STARTUP
 
 **废弃版本：** 9
 
-**替代接口：** [STARTUP](arkts-location-geolocationmanager-locationprivacytype-e-sys.md#startup)
+**替代接口：** [STARTUP](arkts-location-geolocationmanager-locationprivacytype-e-sys.md#STARTUP)
 
 <!--Device-LocationPrivacyType-STARTUP--><!--Device-LocationPrivacyType-STARTUP-End-->
 
