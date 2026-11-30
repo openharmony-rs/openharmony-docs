@@ -6,10 +6,10 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=2e095fa5ecc4620fd41ae7343a0724b558fdb05d translatedAt=2026-11-03T06:26:59.389Z pushedAt=2026-11-03T12:08:25.630Z nl=1 -->
+<!-- md-trans-meta sourceCommit=468ab5f7accdccdf343564eec4f81dc91e1f23aa translatedAt=2026-11-23T08:20:56.034Z pushedAt=2026-11-27T02:49:40.778Z nl=1 -->
 
 ```c
-struct OH_Huks_KeyMaterialEcc {...}
+typedef struct OH_Huks_KeyMaterialEcc {...} OH_Huks_KeyMaterialEcc
 ```
 
 ## Overview

@@ -5,7 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=d7f05d5f0bf3cf76aead2edec1f5b30142fe941e translatedAt=2026-11-03T01:31:48.618Z pushedAt=2026-11-13T01:05:59.869Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4cc9228003d70a46aaa1dfc8fdc45481130f70c9 translatedAt=2026-11-26T12:24:01.255Z pushedAt=2026-11-27T09:24:32.948Z nl=1 -->
 
 The **DatePickerComponent** is used to select dates (year, month, and day) and times (hour, minute, and second).
 
@@ -47,17 +47,18 @@ Defines the options of the date and time picker component.
 
 **Since:** 26.0.0
 
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Model restriction:** This API can be used only in the stage model.
 
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
-| displayMode | [DisplayMode](#displaymode) | No | Yes | Display mode of the picker.<br>Default value: **DisplayMode.DATE**<br>**NOTE**<br>- **DATE**: Displays only the date using **dateOptions**. This value is applicable to scenarios where only the date needs to be selected, such as birthday selection and schedule date setting.<br>- **TIME**: Displays only the time using **timeOptions**. This value is applicable to scenarios where only the time needs to be selected, such as alarm setting and reminder time setting.<br>- **DATE_TIME**: Displays both the date and time, with **dateOptions** and **timeOptions** taking effect simultaneously. This value is applicable to scenarios where both the date and time need to be selected, such as event scheduling and meeting time setting. |
-| dateOptions | [DateOptions](#dateoptions) | No | Yes | Date options. |
-| timeOptions | [TimeOptions](#timeoptions) | No | Yes | Time options. |
+| displayMode | [DisplayMode](#displaymode) | No | Yes | Display mode of the picker.<br>Default value: **DisplayMode.DATE**<br>**Note:**<br>- **DATE**: displays date only, uses **dateOptions**, and applies to scenarios where only the date needs to be selected by the user, such as birthday selection and schedule date setting.<br>- **TIME**: displays time only, uses **timeOptions**, and applies to scenarios where only the time needs to be selected by the user, such as alarm setting and reminder time setting.<br>- **DATE_TIME**: displays date and time simultaneously, with **dateOptions** and **timeOptions** taking effect simultaneously, and applies to scenarios where the user needs to select date and time simultaneously, such as schedule arrangement and meeting time setting.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0. |
+| dateOptions | [DateOptions](#dateoptions) | No | Yes | Date options.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0. |
+| timeOptions | [TimeOptions](#timeoptions) | No | Yes | Time options.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0. |
+| selectedTextStyle | [PickerComponentTextStyle](ts-picker-common.md#pickercomponenttextstyle) | No | Yes | Text style of the selected item.<br>Default value:<br>{<br>color: $r('sys.color.font_primary'),<br>font: {<br>size: '14vp' (when the number of columns is greater than or equal to 6) or '16vp' (in other cases),<br>weight: FontWeight.Normal<br>},<br>overflow: TextOverflow.Clip<br>}<br>**Since:** 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
+| itemTextStyle | [PickerComponentTextStyle](ts-picker-common.md#pickercomponenttextstyle) | No | Yes | Text style of all items. When **selectedTextStyle** and **itemTextStyle** are set simultaneously, **itemTextStyle** applies to unselected items.<br>Default value:<br>{<br>color: $r('sys.color.font_primary'),<br>font: {<br>size: '14vp' (when the number of columns is greater than or equal to 6) or '16vp' (in other cases),<br>weight: FontWeight.Normal<br>},<br>overflow: TextOverflow.Clip<br>}<br>**Since:** 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
+| selectionIndicator | [PickerIndicatorStyle](ts-container-ui-picker-component.md#pickerindicatorstyle) | No | Yes | Style of the selected item indicator.<br>Default value:<br>{<br>type: PickerIndicatorType.BACKGROUND,<br>strokeWidth: {<br>value: 2,<br>unit: LengthUnit.px<br>},<br>dividerColor: 'sys.color.comp_divider',<br>startMargin: {<br>value: 0,<br>unit: LengthUnit.px<br>},<br>endMargin: {<br>value: 0,<br>unit: LengthUnit.px<br>},<br>borderRadius: {<br>value: 12,<br>unit: LengthUnit.vp<br>},<br>backgroundColor: 'sys.color.comp_background_tertiary'<br>}<br>**Since:** 26.1.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.1.0. |
 
 ## DisplayMode
 
@@ -270,6 +271,7 @@ struct DatePickerExample {
           dateOptions: {
             mode: DateMode.DATE,
             selected: new Date(this.selectedYear, this.selectedMonth, this.selectedDay),
+            // In the scenario where start or end is set and is a valid value, loop does not take effect before API version 26.1.0. Starting from API version 26.1.0, loop takes effect for non-boundary columns and does not take effect for boundary columns.
             start: new Date('2020-03-01'),
             end: new Date('2030-10-31'),
             enableHapticFeedback: true,
@@ -464,3 +466,213 @@ struct HideYearAndExtendSelectedExample {
 ```
 
 <!--Del--> <!--DelEnd-->
+
+### Example 6: Setting the Text Style of Options
+
+This example implements text style customization of the selected item and unselected items by setting **selectedTextStyle** and **itemTextStyle** in [DatePickerComponentOptions](#datepickercomponentoptions). It specifically includes separately setting the style of the selected item, separately setting the style of all items, and setting both styles simultaneously.
+
+Since API version 26.1.0, the **selectedTextStyle** and **itemTextStyle** attributes are added to [DatePickerComponentOptions](#datepickercomponentoptions).
+
+```ts
+import { DatePickerComponent, DisplayMode, DateMode } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct DatePickerTextStyleExample {
+  // Control the text style setting mode: 0 for default, 1 for set only the selected item style, 2 for set only the all items style, and 3 for set the selected item and all items styles simultaneously.
+  @State mode: number = 0;
+
+  build() {
+    Column({ space: 12 }) {
+      if (this.mode === 1) {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            },
+            selectedTextStyle: {
+              color: '#FF007DFF',
+              font: {
+                size: '20vp',
+                weight: FontWeight.Bold
+              },
+              overflow: TextOverflow.Clip
+            }
+          }
+        })
+      } else if (this.mode === 2) {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            },
+            itemTextStyle: {
+              color: '#ff2de0c6',
+              font: {
+                size: '16vp',
+                weight: FontWeight.Normal
+              },
+              overflow: TextOverflow.Clip
+            }
+          }
+        })
+      } else if (this.mode === 3) {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            },
+            selectedTextStyle: {
+              color: '#FF007DFF',
+              font: {
+                size: '20vp',
+                weight: FontWeight.Bold
+              },
+              overflow: TextOverflow.Clip
+            },
+            itemTextStyle: {
+              color: '#ff2de0c6',
+              font: {
+                size: '16vp',
+                weight: FontWeight.Normal
+              },
+              overflow: TextOverflow.Clip
+            }
+          }
+        })
+      } else {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            }
+          }
+        })
+      }
+
+      Row({ space: 12 }) {
+        Button('Set only the selected item style')
+          .width(160)
+          .onClick(() => {
+            this.mode = 1;
+          })
+        Button('Set only the all items style')
+          .width(160)
+          .onClick(() => {
+            this.mode = 2;
+          })
+      }
+
+      Row({ space: 12 }) {
+        Button('Set both')
+          .width(120)
+          .onClick(() => {
+            this.mode = 3;
+          })
+        Button('Restore default')
+          .width(120)
+          .onClick(() => {
+            this.mode = 0;
+          })
+      }
+    }
+    .width('100%')
+    .padding(16)
+  }
+}
+```
+
+<!--Del--> <!--DelEnd-->
+
+### Example 7: Setting the Selected Item Indicator Style
+
+This example implements style customization of the selected item indicator by setting **selectionIndicator** in [DatePickerComponentOptions](#datepickercomponentoptions). Specifically, it includes switching the indicator type to **BACKGROUND** and **DIVIDER**, and restoring the default value.
+
+Since API version 26.1.0, the **selectionIndicator** attribute is added to [DatePickerComponentOptions](#datepickercomponentoptions).
+
+```ts
+import { DatePickerComponent, DisplayMode, DateMode, LengthMetrics } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct DatePickerIndicatorExample {
+  // Control the indicator type: 0 for default, 1 for the BACKGROUND type, and 2 for the DIVIDER type.
+  @State mode: number = 0;
+
+  build() {
+    Column({ space: 12 }) {
+      if (this.mode === 1) {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            },
+            selectionIndicator: {
+              type: PickerIndicatorType.BACKGROUND,
+              borderRadius: LengthMetrics.vp(12),
+              backgroundColor: '#33007DFF'
+            }
+          }
+        })
+      } else if (this.mode === 2) {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            },
+            selectionIndicator: {
+              type: PickerIndicatorType.DIVIDER,
+              strokeWidth: LengthMetrics.px(2),
+              dividerColor: '#FFCCCCCC',
+              startMargin: LengthMetrics.px(0),
+              endMargin: LengthMetrics.px(0)
+            }
+          }
+        })
+      } else {
+        DatePickerComponent({
+          options: {
+            displayMode: DisplayMode.DATE,
+            dateOptions: {
+              mode: DateMode.DATE,
+              selected: new Date(),
+            }
+          }
+        })
+      }
+
+      Row({ space: 8 }) {
+        Button('BACKGROUND')
+          .onClick(() => {
+            this.mode = 1;
+          })
+        Button('DIVIDER')
+          .onClick(() => {
+            this.mode = 2;
+          })
+        Button('reset')
+          .onClick(() => {
+            this.mode = 0;
+          })
+      }
+    }
+    .width('100%')
+    .padding(16)
+  }
+}
+```
+
+<!--Del--> <!--DelEnd-->
+<!--no_check-->
