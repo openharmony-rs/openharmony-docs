@@ -72067,61 +72067,75 @@
 			},
 			{
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/Index.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/BeginAssessment.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/QueryAssessment.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/EndAssessment.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/AssessmentHardening.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/ExamPageLifecycle.ets",
+				"functions":[]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/IndexPage.ets",
 				"functions":[
 					{
-						"end_line":19,
+						"end_line":264,
 						"name":"import_module",
+						"start_line":15
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/viewmodel/AssessmentViewModel.ets",
+				"functions":[
+					{
+						"end_line":167,
+						"name":"assessment_begin",
+						"start_line":15
+					},
+					{
+						"end_line":168,
+						"name":"assessment_query",
+						"start_line":16
+					},
+					{
+						"end_line":169,
+						"name":"assessment_end",
 						"start_line":17
 					}
 				]
 			},
 			{
-				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/BeginAssessment.ets",
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/common/utils/ExamHardeningUtil.ets",
 				"functions":[
 					{
-						"end_line":78,
-						"name":"assessment_begin",
-						"start_line":15
-					}
-				]
-			},
-			{
-				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/QueryAssessment.ets",
-				"functions":[
-					{
-						"end_line":35,
-						"name":"assessment_query",
-						"start_line":15
-					}
-				]
-			},
-			{
-				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/EndAssessment.ets",
-				"functions":[
-					{
-						"end_line":52,
-						"name":"assessment_end",
-						"start_line":15
-					}
-				]
-			},
-			{
-				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/AssessmentHardening.ets",
-				"functions":[
-					{
-						"end_line":89,
+						"end_line":115,
 						"name":"assessment_hardening",
 						"start_line":15
 					}
 				]
 			},
 			{
-				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/ExamPageLifecycle.ets",
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/AutomaticSceneConfigurationKit/Assessment/entry/src/main/ets/pages/ExamPage.ets",
 				"functions":[
 					{
-						"end_line":46,
+						"end_line":381,
 						"name":"assessment_page_lifecycle",
-						"start_line":28
+						"start_line":15
 					}
 				]
 			}
