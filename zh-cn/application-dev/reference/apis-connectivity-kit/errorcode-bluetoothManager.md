@@ -199,7 +199,7 @@ The operation is busy. The last operation is not complete.
 
 **错误信息**
 
-The user does not respond.
+The user did not respond.
 
 **错误描述**
 
@@ -217,7 +217,7 @@ The user does not respond.
 
 **错误信息**
 
-User refuse the action.
+The user refused the action.
 
 **错误描述**
 
