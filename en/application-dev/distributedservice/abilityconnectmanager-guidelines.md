@@ -3,9 +3,9 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=eba46a583601faaae2404a4630e28d85cc91087a translatedAt=2026-11-05T00:49:58.892Z pushedAt=2026-11-05T00:49:58.892Z nl=1 -->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=3f603859ce2d915c811127d599290fb8c8175712 translatedAt=2026-11-30T08:18:15.397Z nl=1 -->
 
 ## Introduction
 
@@ -174,42 +174,42 @@ function getRemoteDeviceId(): string | undefined {
 <!-- @[source_2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-  createSession(): void {
-    // Define peer information.
-    const peerInfo: abilityConnectionManager.PeerInfo = {
-      deviceId: getRemoteDeviceId()!,
-      bundleName: 'com.example.myapplication',
-      moduleName: 'entry',
-      abilityName: 'EntryAbility',
-    };
-    const myRecord: Record<string, string> = {
-      'newKey1': 'value1',
-    };
+createSession(): void {
+  // Define peer information.
+  const peerInfo: abilityConnectionManager.PeerInfo = {
+    deviceId: getRemoteDeviceId()!,
+    bundleName: 'com.example.myapplication',
+    moduleName: 'entry',
+    abilityName: 'EntryAbility',
+  };
+  const myRecord: Record<string, string> = {
+    'newKey1': 'value1',
+  };
 
-    // Define connection options.
-    const connectOption: abilityConnectionManager.ConnectOptions = {
-      needSendData: true,
-      startOptions: abilityConnectionManager.StartOptionParams.START_IN_FOREGROUND,
-      parameters: myRecord
-    };
-    console.info(TAG + JSON.stringify(peerInfo))
-    console.info(TAG + JSON.stringify(connectOption))
-    let context = this.getUIContext().getHostContext();
-    try {
-      this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
-      hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
-      abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
-        if (!connectResult.isConnected) {
-          hilog.info(0x0000, 'testTag', 'connect failed');
-          return;
-        }
-      }).catch(() => {
+  // Define connection options.
+  const connectOption: abilityConnectionManager.ConnectOptions = {
+    needSendData: true,
+    startOptions: abilityConnectionManager.StartOptionParams.START_IN_FOREGROUND,
+    parameters: myRecord
+  };
+  console.info(TAG + JSON.stringify(peerInfo))
+  console.info(TAG + JSON.stringify(connectOption))
+  let context = this.getUIContext().getHostContext();
+  try {
+    this.sessionId = abilityConnectionManager.createAbilityConnectionSession('collabTest', context, peerInfo, connectOption);
+    hilog.info(0x0000, 'testTag', 'createSession sessionId is', this.sessionId);
+    abilityConnectionManager.connect(this.sessionId).then((connectResult) => {
+      if (!connectResult.isConnected) {
         hilog.error(0x0000, 'testTag', 'connect failed');
-      })
-    } catch (error) {
-      hilog.error(0x0000, 'testTag', error);
-    }
+        return;
+      }
+    }).catch(() => {
+      hilog.error(0x0000, 'testTag', 'connect failed');
+    })
+  } catch (error) {
+    hilog.error(0x0000, 'testTag', error);
   }
+}
 ```
 
 
@@ -301,37 +301,26 @@ After the applications are successfully connected, you can call `sendMessage()` 
 
 <!-- @[sendmessage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
-    hilog.info(0x0000, 'testTag', 'sendMessage success');
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'sendMessage failed');
-  });
-  ```
+``` TypeScript
+abilityConnectionManager.sendMessage(this.sessionId, 'message send success').then(() => {
+  hilog.info(0x0000, 'testTag', 'sendMessage success');
+}).catch((error: BusinessError) => {
+  hilog.error(0x0000, 'testTag', 'sendMessage failed');
+});
+```
 **2. Sending byte stream data**
 
 After the applications are successfully connected, you can call `sendData()` on device A or device B to send byte-stream data to the peer application.
 
 <!-- @[senddata](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-  import { util } from '@kit.ArkTS';
-  
-  let textEncoder = util.TextEncoder.create("utf-8");
-  const arrayBuffer  = textEncoder.encodeInto("data send success");
-
-  abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
-    hilog.info(0x0000, 'testTag', 'sendData success');
-  }).catch(() => {
-    hilog.error(0x0000, 'testTag', 'sendData failed');
-  });
-  ```
+``` TypeScript
+abilityConnectionManager.sendData(this.sessionId, arrayBuffer.buffer).then(() => {
+  hilog.info(0x0000, 'testTag', 'sendData success');
+}).catch(() => {
+  hilog.error(0x0000, 'testTag', 'sendData failed');
+});
+```
 
 **Ending Collaboration**
 
@@ -339,20 +328,19 @@ After service collaboration is complete, end the collaboration state in a timely
 
 <!-- @[disconnect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DistributedCollab/entry/src/main/ets/pages/Index.ets) -->
 
-  ```ts
-  import { abilityConnectionManager } from '@kit.DistributedServiceKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-
+``` TypeScript
+disconnectRemoteAbility(): void {
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
-  return;
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
+    return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
 
   hilog.info(0x0000, 'testTag', 'destroyAbilityConnectionSession called');
   abilityConnectionManager.destroyAbilityConnectionSession(this.sessionId);
-  ```
+}
+```
 
 
 ### Debugging and Verification
@@ -362,7 +350,7 @@ After application-side development is complete, install the application on devic
 1. Tap the **Connect** button in the application on device A. The application on device B is launched.
 2. Tap the **sendMessage** button in the application on device A. The application on device B triggers the callback of the `on()` API and receives the string.
 3. Tap the **sendData** button in the application on device A. The application on device B triggers the callback of the `on()` API and receives the byte stream.
-4. Tap the **disconnect** button in the application on device A or device B. The devices disconnect from each other, and the callback of the `connect()` API is triggered to report the disconnection information to the applications on both devices.
+4. Tap the **disconnect** button in the application on device A or device B. The devices disconnect from each other, and the callback of the `disconnect()` API is triggered to report the disconnection information to the applications on both devices.
 
 ## FAQs
 

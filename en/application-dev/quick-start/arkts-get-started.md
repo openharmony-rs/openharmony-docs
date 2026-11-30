@@ -1,11 +1,20 @@
+---
+kits: ["ArkTS Kit"]
+description: "An introduction to ArkTS as the default development language for OpenHarmony, its TypeScript-based ecosystem, enhanced static checking and analysis for stability and performance, and a recommended learning path."
+keywords: ["ArkTS", "getting started with ArkTS", "TypeScript", "development language", "static checking", "OpenHarmony", "learning path"]
+doctype: guide
+status: active
+---
+
 # Getting Started with ArkTS
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @zhang_yixin13-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-30T07:38:54.486Z nl=1 -->
 
 ArkTS is the preferred programming language for OpenHarmony application development. Built on the [TypeScript](https://www.typescriptlang.org/) (TS) ecosystem, ArkTS extends its functionality while maintaining the basic style of TS. It enhances static check and analysis during development through standardized definitions, improving program execution stability and performance.
 
@@ -29,4 +38,4 @@ ArkTS is compatible with the TS and JavaScript (JS) ecosystem, so that you can w
 
 ArkTS will continue to accommodate ever-changing application development and running requirements, and gradually provides more features, such as enhanced parallelization and concurrency, improved system, and distributed development paradigm.
 
-For details about ArkTS, see [Introduction to ArkTS](../arkts-utils/arkts-overview.md).
+For details about ArkTS, see [Introduction to ArkTS](../arkts-utils/arkts-overview.md). For ArkUI syntax, see [ArkUI](../ui/arkui-overview.md).

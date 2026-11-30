@@ -5,7 +5,7 @@
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=4ca878ceb382eef6024acebc16b707981782bb76 translatedAt=2026-09-16T03:04:22.105Z pushedAt=2026-09-16T08:19:01.755Z -->
+<!-- md-trans-meta sourceCommit=f1e0fc297666e34d3d591ca4fbc8fa4116459019 translatedAt=2026-11-30T08:18:15.397Z nl=2 -->
 
 ## What should I do if the module fails to be loaded and the error message "Error message: is not callable" is displayed?
 
@@ -82,7 +82,7 @@ References
 
 - References 
 
-[How do I invoke a function transferred from ArkTS in a C++ subthread?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-26)   
+[How do I invoke a function transferred from ArkTS in a C++ subthread?](https://developer.huawei.com/consumer/en/doc/doccenter-dev-faq/ndk-development-faq-0006)   
 
 ## How to ensure the correct mapping of data types and the security of memory management
 

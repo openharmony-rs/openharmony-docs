@@ -2,11 +2,11 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e25164b4c5d2db315865d228475dc21473dba5fb translatedAt=2026-08-13T08:50:44.903Z pushedAt=2026-08-13T11:51:52.249Z -->
+<!-- md-trans-meta sourceCommit=8d23c2967d82542c091d8d1450e448744ccd894c translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
 ## Overview
 

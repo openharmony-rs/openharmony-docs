@@ -1,22 +1,30 @@
+---
+kits: ["ArkTS Kit"]
+description: "Explains ArkTS basic operators, including assignment, arithmetic, comparison, logical, and ternary conditional operators, and operator precedence rules."
+keywords: ["ArkTS", "basic operators", "assignment operators", "arithmetic operators", "comparison operators", "logical operators", "ternary conditional operator", "operator precedence"]
+doctype: guide
+status: active
+---
+
 # Basic Operators
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @jokerxd-liu-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e25164b4c5d2db315865d228475dc21473dba5fb translatedAt=2026-08-13T08:54:23.281Z pushedAt=2026-08-13T12:06:55.152Z -->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
-ArkTS provides a rich set of operators for data operations, logical judgment, and assignment operations.
+ArkTS provides a rich set of operators for data operations, logical judgment, and assignment operations. Compound assignment and logical assignment operators, as well as operator precedence and associativity, are covered in [Advanced Operators](arkts-language-guide-advanced-operators.md).
 
 ## Assignment Operators
 
-The assignment operator (=) assigns the value on the right to the variable on the left, and supports chained assignment and compound assignment (+=, -=, and so on).
+The assignment operator (`=`) assigns the value on the right to the variable on the left.
 
 ### Simple Assignment (=)
 
-Use `=` to assign the value on the right to the variable on the left. Assignment follows reference semantics: after assigning an object-type variable, the old and new variables point to the same object, and modifying one affects the other.
+Use `=` to assign the value on the right to the variable on the left. For object types, assignment follows reference semantics: the old and new variables point to the same object, and modifying one affects the other. Assignment of primitive types (such as `number`, `boolean`, and `string`) follows value semantics.
 
 <!-- @[basic_variable_assignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -29,24 +37,6 @@ let active: boolean = true;
 value = 20;
 name = 'Bob';
 ```
-
-### Assignment and Tuples
-
-ArkTS does not support tuple destructuring assignment (for example, `let [a, b] = [1, 2]`). Assign each variable individually.
-
-<!-- @[ts_no_destructuring_assignment](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Operators.ts) -->
-
-``` TypeScript
-// Destructuring assignment is not supported.
-let [a, b] = [1, 2];
-
-// Correct approach: assign variables individually.
-let arr: number[] = [1, 2];
-let aVal: number = arr[0];
-let bVal: number = arr[1];
-```
-
-### Return Value of an Assignment Expression
 
 An assignment expression returns the assigned value. Chained assignment such as `a = b = 10` is syntactically supported, but it is **not recommended**. Assign values separately to improve readability.
 
@@ -107,7 +97,7 @@ let message: string = 'Count: ' + 10;
 
 ### Subtraction Operator (-)
 
-The subtraction operator (`-`) computes the difference between two numeric operands. The operands must be of the `number` type, and ArkTS does not allow cross-type operations such as between `number` and `string`.
+The subtraction operator (`-`) calculates the difference between two numeric operands, which must be of type `number`. Unlike `+`, which supports string concatenation, `-`, `*`, `/`, `%`, and unary negation do not allow cross-type operations involving types such as `number` and `string`.
 
 <!-- @[subtraction_and_negative_number](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -189,20 +179,6 @@ let negB: number = -10;
 let positive: number = -negB;  // 10
 ```
 
-### Unary Plus Operator (+)
-
-The unary plus operator converts a value to the numeric type and is used for type conversion.
-
-<!-- @[unary_plus_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-let plusA: number = 5;
-let plus: number = +plusA;  // 5
-
-// Used for explicit conversion (Number.parseInt is recommended).
-let strNum: number = Number.parseInt('42', 10);
-```
-
 ### Exponentiation Operator (**)
 
 The exponentiation operator calculates a power and returns the base raised to the power of the exponent.
@@ -219,56 +195,13 @@ let square: number = 5 ** 2;   // 25
 let cube: number = 3 ** 3;     // 27
 ```
 
-## Compound Assignment Operators
-
-Compound assignment operators combine an operation and an assignment to simplify code.
-
-<!-- @[compound_assignment_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-// Addition assignment
-let total: number = 100;
-total += 50;
-console.info(`${total}`);  // 150
-
-// String concatenation assignment
-let compoundMessage: string = 'Hello';
-compoundMessage += ' World';
-console.info(`${compoundMessage}`);  // Hello World
-
-// Subtraction assignment
-let balance: number = 1000;
-balance -= 200;
-console.info(`${balance}`);  // 800
-
-// multiplication assignment
-let price: number = 10;
-price *= 2;
-console.info(`${price}`);  // 20
-
-// division assignment
-let amount: number = 100;
-amount /= 4;
-console.info(`${amount}`);  // 25
-
-// modulo assignment
-let compoundValue: number = 17;
-compoundValue %= 5;
-console.info(`${compoundValue}`);  // 2
-
-// exponentiation assignment
-let compoundBase: number = 2;
-compoundBase **= 4;
-console.info(`${compoundBase}`);  // 16
-```
-
 ## Comparison Operators
 
 Comparison operators determine the relationship between values and return a Boolean result.
 
 ### Equality Operator (===)
 
-Strict equality (===) returns true when both the value and the type are the same.
+Strict equality (===) returns `true` when both values and types are the same.
 
 <!-- @[strict_equality_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -296,11 +229,49 @@ class EqPoint {
 let p1: EqPoint = new EqPoint(1, 2);
 let p2: EqPoint = new EqPoint(1, 2);
 console.info(`${p1 === p2}`);  // false (different objects)
+
+// NaN is not equal to itself.
+let nan1: number = 0 / 0;  // Floating-point calculation produces NaN.
+let nan2: number = 0 / 0;  // Floating-point calculation produces NaN.
+console.info(`${nan1 === nan2}`);        // false
+console.info(`${Number.isNaN(nan1)}`);   // true
+```
+
+`NaN` is not equal to any value, including itself. `NaN === NaN` is always `false`, so do not use `===` to check whether a floating-point calculation produces `NaN`. Use `Number.isNaN` instead.
+
+ArkTS also supports loose equality (==). Because static type checking limits comparisons between values of different types, the main difference between `==` and `===` is how they handle `null` and `undefined`: `==` considers them equal, whereas `===` distinguishes them. Unless specifically needed, use the stricter `===`:
+
+<!-- @[loose_equality_not_recommended](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
+
+``` TypeScript
+// == considers null and undefined equal.
+let inputValue: string | null = null;
+let missing: string | undefined = undefined;
+
+console.info(`${inputValue == null}`);     // true
+console.info(`${missing == null}`);        // true (undefined == null is true)
+console.info(`${inputValue == missing}`);  // true
+
+// === distinguishes null from undefined.
+console.info(`${inputValue === null}`);  // true
+console.info(`${missing === null}`);     // false (undefined !== null)
+```
+
+Use strict equality:
+
+<!-- @[strict_equality_preferred](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
+
+``` TypeScript
+let eqValue: string | null = null;
+let eqCount: number = 0;
+// Recommended: use strict equality.
+if (eqValue === null) { }
+if (eqCount === 0) { }
 ```
 
 ### Not Equal Operator (!==)
 
-Strict inequality (!==) returns true when the values or types differ.
+Strict inequality (!==) returns `true` when values or types differ. Loose inequality (!=) is likewise not recommended. Use `!==` consistently.
 
 <!-- @[strict_inequality_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -316,7 +287,7 @@ console.info(`${neNum1 !== neNum2}`); // true
 
 ### Greater Than Operator (>)
 
-The greater than operator (>) returns true when the value on the left is greater than the value on the right.
+Greater than (>) returns `true` when the left-hand value is greater than the right-hand value.
 
 <!-- @[greater_than_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -324,18 +295,18 @@ The greater than operator (>) returns true when the value on the left is greater
 let gtA: number = 10;
 let gtB: number = 5;
 
-console.info(`${gtA > gtB}`);   // true
-console.info(`${gtB > gtA}`);   // false
-console.info(`${gtA > gtA}`);   // false
+console.info(`${gtA > gtB}`);     // true
+console.info(`${gtB > gtA}`);     // false
+console.info(`${gtA > gtA}`);     // false
 
 // Compare strings by Unicode code points.
-console.info(`${'gtB' > 'gtA'}`);     // true
+console.info(`${'b' > 'a'}`);     // true
 console.info(`${'abc' > 'abb'}`); // true
 ```
 
 ### Less-Than Operator (<)
 
-The less-than operator (<) returns true when the value on the left is less than the value on the right.
+Less than (<) returns `true` when the left-hand value is less than the right-hand value.
 
 <!-- @[less_than_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -350,23 +321,23 @@ console.info(`${ltA < ltA}`);   // false
 
 ### Greater Than or Equal To Operator (>=)
 
-The greater than or equal to operator (>=) returns true when the value on the left is greater than or equal to the value on the right.
+Greater than or equal to (>=) returns `true` when the left-hand value is greater than or equal to the right-hand value.
 
 <!-- @[greater_than_or_equal_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
 let gteA: number = 10;
 let gteB: number = 5;
-let c: number = 10;
+let gteC: number = 10;
 
 console.info(`${gteA >= gteB}`);  // true
-console.info(`${gteA >= c}`);  // true
+console.info(`${gteA >= gteC}`);  // true
 console.info(`${gteB >= gteA}`);  // false
 ```
 
 ### Less Than or Equal To Operator (<=)
 
-The less than or equal to (<=) operator returns true when the value on the left is less than or equal to the value on the right.
+Less than or equal to (<=) returns `true` when the left-hand value is less than or equal to the right-hand value.
 
 <!-- @[less_than_or_equal_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -380,33 +351,9 @@ console.info(`${lteA <= lteC}`);  // true
 console.info(`${lteB <= lteA}`);  // true
 ```
 
-### Comparing Tuples
-
-Arrays and tuples do not have built-in element-wise equality comparison; `===` compares references rather than contents. When comparing manually, first check that the lengths are equal, and then compare each element by index.
-
-<!-- @[tuple_comparison](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-function compareTuples(a: number[], b: number[]): boolean {
-  if (a.length !== b.length) {
-    return false;
-  }
-  for (let i: number = 0; i < a.length; i++) {
-    if (a[i] !== b[i]) {
-      return false;
-    }
-  }
-  return true;
-}
-
-let tuple1: number[] = [1, 2];
-let tuple2: number[] = [1, 2];
-console.info(`${compareTuples(tuple1, tuple2)}`);  // true
-```
-
 ## Ternary Conditional Operator
 
-The ternary conditional operator selects one of two values as the result based on the Boolean value of a conditional expression. It is a concise form of if-else and is suitable for simple conditional assignment scenarios.
+The ternary conditional operator selects one of two values based on the Boolean value of a condition. It is a concise form of `if-else`, suitable for simple conditional assignments.
 
 ``` TypeScript
 condition ? true value : false value
@@ -440,14 +387,16 @@ let role: string = isAdmin ? 'admin' : 'user';
 
 ## Nullish Coalescing Operator
 
-The nullish coalescing operator ?? provides a default value and handles null and undefined.
+The nullish coalescing operator (??) provides a default value, returning the right-hand value only when the left-hand value is `null` or `undefined`.
+
+`??` and logical OR `||` differ in how they handle [falsy values](arkts-language-guide-advanced-operators.md#logical-assignment-operators): `||` returns the right-hand value whenever the left-hand value is falsy, potentially replacing valid values such as `0`, `''`, and `false`. `??` returns the right-hand value only for `null` or `undefined` (a subset of falsy values), preserving other valid values.
 
 <!-- @[nullish_coalescing_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
 let coalesceValue: string | null = null;
 let coalesceResult: string = coalesceValue ?? 'default';
-console.info(`${coalesceResult}`);  // "default"
+console.info(`${coalesceResult}`);  // 'default'
 
 let value2: string = 'hello';
 let result2: string = value2 ?? 'default';  // "hello"
@@ -471,61 +420,7 @@ let secondary: string | null = null;
 let fallback: string = 'default';
 
 let result3: string = primary ?? secondary ?? fallback;
-console.info(`${result3}`);  // "default"
-```
-
-## Simulating Range Checks
-
-A range check determines whether a value falls within a range, and is used for range validation.
-
-### Closed Interval Check
-
-A closed interval check uses `>=` and `<=` to check whether a value is within a specified range, including both boundary values.
-
-<!-- @[closed_range_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-function inClosedRange(checkValue: number, min: number, max: number): boolean {
-  return checkValue >= min && checkValue <= max;
-}
-
-let checkValue: number = 50;
-let inRange: boolean = inClosedRange(checkValue, 10, 100);  // true
-```
-
-### Half-Open Interval Check
-
-A half-open interval check determines whether a value falls within a range that includes the start but excludes the end.
-
-<!-- @[half_open_range_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-function inHalfOpenRange(checkValue2: number, min: number, max: number): boolean {
-  return checkValue2 >= min && checkValue2 < max;
-}
-
-let checkValue2: number = 100;
-let checkInRange: boolean = inHalfOpenRange(checkValue2, 10, 100);  // false
-```
-
-### One-Sided Range Check
-
-A one-sided range check checks whether a value is greater than or less than a boundary.
-
-<!-- @[single_boundary_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-function aboveMin(checkValue3: number, min: number): boolean {
-  return checkValue3 >= min;
-}
-
-function belowMax(checkValue3: number, max: number): boolean {
-  return checkValue3 <= max;
-}
-
-let checkValue3: number = 150;
-let isAbove: boolean = aboveMin(checkValue3, 100);  // true
-let isBelow: boolean = belowMax(checkValue3, 200);  // true
+console.info(`${result3}`);  // 'default'
 ```
 
 ## Logical Operators
@@ -534,7 +429,7 @@ Logical operators include NOT (!), AND (&&), and OR (||). They perform logical o
 
 ### Logical NOT Operator (!)
 
-The logical NOT operator (!) converts `true` to `false` and `false` to `true`.
+Logical NOT (!) converts `true` to `false` and `false` to `true`.
 
 <!-- @[logical_not_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -552,7 +447,7 @@ console.info(`${!!notValue}`);  // true (equivalent to Boolean(notValue))
 
 ### Logical AND Operator (&&)
 
-The logical AND (&&) returns true only when both operands are true. When the left operand is false, the right operand is skipped due to short-circuit evaluation.
+Logical AND (&&) returns `true` only when both operands are `true`. If the left-hand operand is `false`, evaluation short-circuits and skips the right-hand operand.
 
 <!-- @[logical_and_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -580,7 +475,7 @@ let canDrive: boolean = andAge >= 18 && hasLicense && hasInsurance;
 
 ### Logical OR Operator (||)
 
-The logical OR (||) returns true if either side is true, and short-circuits to skip the right side when the left side is true.
+Logical OR (||) returns `true` when either operand is `true`. If the left-hand operand is `true`, evaluation short-circuits and skips the right-hand operand.
 
 <!-- @[logical_or_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -605,36 +500,6 @@ let hasPermission: boolean = true;
 let canAccess: boolean = orRole === 'admin' || hasPermission;
 ```
 
-### Combining Logical Operators
-
-Logical operators can be combined to implement complex conditions. Pay attention to precedence and short-circuit evaluation.
-
-<!-- @[boolean_logic_combination](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-let boolLogAge: number = 25;
-let boolLogHasLicense: boolean = true;
-let isGuest: boolean = false;
-
-// All conditions must be met.
-let boolLogCanDrive: boolean = boolLogAge >= 18 && boolLogHasLicense;
-
-// Any condition is met.
-let hasAccess: boolean = isGuest || boolLogHasLicense;
-
-// Compound condition.
-let canRentCar: boolean = boolLogAge >= 21 && (boolLogHasLicense || isGuest);
-
-// Exclusion condition
-let userStatus: string = 'active';
-let isInactive: boolean = !(userStatus === 'active');
-
-// Apply De Morgan's law
-let invalid: boolean = !(boolLogHasLicense && boolLogAge >= 18);
-// Equivalent to
-let invalid2: boolean = !boolLogHasLicense || boolLogAge < 18;
-```
-
 ### Short-Circuit Evaluation
 
 The logical AND (&&) and logical OR (||) operators skip the evaluation of the right-hand side when the left-hand side already determines the result.
@@ -657,8 +522,8 @@ function fallbackValue(): string {
   return 'default';
 }
 
-let circuitPrimary: string | null = 'circuitPrimary';
-let circuitValue: string = circuitPrimary !== null ? circuitPrimary : fallbackValue();  // fallbackValue is not executed.
+let circuitPrimary: string = 'primary';
+let circuitValue: string = circuitPrimary || fallbackValue();  // "primary"; fallbackValue is not called.
 
 // ?? short-circuit: if the left side is not null/undefined, the right side is not evaluated.
 function expensiveDefault(): string {
@@ -666,26 +531,8 @@ function expensiveDefault(): string {
   return 'default';
 }
 
-let provided: string = 'text';
+let provided: string | null = 'text';
 let circuitResult2: string = provided ?? expensiveDefault();  // expensiveDefault is not executed.
-```
-
-## Operator Precedence
-
-Use parentheses to explicitly indicate the operation precedence and avoid ambiguity caused by relying on default rules.
-
-<!-- @[parentheses_for_precedence](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-let precA: number = 5;
-let precB: number = 3;
-let precC: number = 10;
-let precD: number = 2;
-let precInput: string | null = 'hello';
-// Use parentheses to clarify the precedence.
-let precResult: number = (precA + precB) * (precC - precD);
-let valid: boolean = (precA > precB) && (precC < precD);
-let precValue: string = (precInput ?? 'default') + ' suffix';
 ```
 
 ## Increment and Decrement Operators
@@ -712,104 +559,72 @@ let postDec: number = decrCount--; // decrCount=5, postDec=6
 
 ## Optional Chaining Operator
 
-The optional chaining operator (?. ) safely accesses a property when it may be null/undefined, avoiding runtime errors.
+The optional chaining operator (?.) safely accesses a variable or its properties that may be `null`/`undefined`, avoiding runtime errors.
 
 <!-- @[optional_chaining_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
-class User {
-  public profile: Profile | null = null;
+// Access works whether the variable is an array or null.
+function printScores(scores: number[] | null) {
+  // Safely access a property: return undefined if scores is null.
+  let scoreCount: number | undefined = scores?.length;
+  console.info(`Score count: ${scoreCount}`);
+  
+  // Safely call a method: return undefined if scores is null.
+  let hasPass: boolean | undefined = scores?.includes(60);
+  console.info(`Has passing score: ${hasPass}`);
+  
+  // Combine with nullish coalescing to provide a default.
+  let safeCount: number = scores?.length ?? 0;
+  console.info(`Safe count: ${safeCount}`);
 }
 
-class Profile {
-  public nickname: string = '';
-}
+// Test the null case.
+printScores(null);  // Output: Score count: undefined, Has passing score: undefined, Safe count: 0
 
-let user: User | null = new User();
-
-// Safely access a property chain.
-let nickname: string | undefined = user?.profile?.nickname;
-console.info(`${nickname}`);  // undefined
-
-// Access a method.
-class Service {
-  public getData(): string {
-    return 'data';
-  }
-}
-function getService(): Service | null {
-  return null;
-}
-let service: Service | null = getService();
-let data: string | null | undefined = service?.getData();
-
-// Access an array element.
-function getArr(): number[] | null {
-  return null;
-}
-let arr: number[] | null = getArr();
-let first: number | undefined = arr !== null ? arr[0] : undefined;
-
-// Combined with nullish coalescing
-let display: string = user?.profile?.nickname ?? 'Unknown';
+// Test the array case.
+printScores([80, 95]);  // Output: Score count: 2, Has passing score: false, Safe count: 2
 ```
 
-## ArkTS Constraints
+Besides optional chaining, you can explicitly check for nullish values before using a value. After the check passes, the compiler narrows the value to a non-nullish type, allowing direct access within the branch. For optional properties nested at multiple levels, use optional chaining to access each level safely without repeated null checks:
 
-ArkTS supports loose equality (`==`), but its use is not recommended. Use strict equality (`===`) instead to avoid implicit type conversion.
-
-### Discouraged Use of Loose Equality
-
-ArkTS supports loose equality with `==` and `!=`, but their use is discouraged. Use strict equality with `===` and `!==` instead to avoid potential issues caused by implicit type conversion.
-
-<!-- @[loose_equality_not_recommended](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
+<!-- @[null_safety](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Basics.ets) -->
 
 ``` TypeScript
-let inputValue: string | null = null;
-let itemCount: number = 0;
-if (inputValue == null) { }
-if (itemCount == 0) { }
+interface NullableSub {
+  sub?: string;
+}
+
+interface NullableObj {
+  prop?: NullableSub;
+}
+
+let optionalValue: string | null = 'hello';
+
+// Explicitly handle nullish values.
+if (optionalValue !== null) {
+  console.info(`${optionalValue.length}`);
+}
+
+// Use optional chaining.
+let obj: NullableObj = {};
+let sub: string | undefined = obj?.prop?.sub;
+if (sub !== undefined) {
+  console.info(`${sub}`);
+}
 ```
 
-Use strict equality:
+## Non-Null Assertion Operator
 
-<!-- @[strict_equality_preferred](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
+The non-null assertion operator (!) follows a nullable value and tells the compiler that the value is neither `null` nor `undefined`, allowing direct property access or method calls. Unlike optional chaining `?.`, which safely returns `undefined` for a nullish value, `!` assumes the value is non-null and causes a runtime exception if it is actually nullish. Use it only when non-nullness is guaranteed; otherwise, prefer `?.` or `??`.
 
-``` TypeScript
-let eqValue: string | null = null;
-let eqCount: number = 0;
-// Recommended: use strict equality.
-if (eqValue === null) { }
-if (eqCount === 0) { }
-```
-
-### Destructuring Assignment Not Supported
-
-ArkTS does not support destructuring assignment. You need to retrieve elements one by one by index and assign them separately.
-
-<!-- @[ts_no_destructuring_supported](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Operators.ts) -->
+<!-- @[non_null_assertion_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
 ``` TypeScript
-// Not supported
-let point = { x: 1, y: 2 };
-let arr: number[] = [1, 2];
-let [a1, b1] = [1, 2];
-let {x, y} = point;
+function getValue(): string | null {
+  return 'Alice';
+}
 
-// Correct: assign separately
-let a2: number = arr[0] ?? 0;
-let b2: number = arr[1] ?? 0;
-```
-
-### Types Must Match
-
-ArkTS requires that the operands on both sides of an operator have the same type or be deterministically compatible at compile time; otherwise, a compilation error is reported. For example, `5 > '5'` reports an error because the `number` and `string` types do not match. This restriction avoids the unexpected runtime behavior caused by implicit type conversion in JavaScript.
-
-**Example (incorrect)**
-
-<!-- @[ts_static_type_checking](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Operators.ts) -->
-
-``` TypeScript
-let num: number = 5;
-num = 'text';  // Compilation error.
+let nickname: string | null = getValue();
+console.info(nickname!.toUpperCase());  // 'ALICE' (call directly after asserting non-nullness)
 ```

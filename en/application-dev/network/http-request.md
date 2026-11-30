@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=82a7305b46136f5fdb7ecb5c4405d9f3cd5d86c4 translatedAt=2026-09-01T02:48:03.617Z pushedAt=2026-09-02T07:16:35.417Z -->
+<!-- md-trans-meta sourceCommit=1769ccc0820fbe7e4c756fd48dc63349b9fb4f7f translatedAt=2026-11-30T07:00:46.802Z nl=1 -->
 
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -39,7 +39,7 @@ The following table lists the functions supported by the HTTP request. The optio
 | Certificate verification    | Setting the transmission of client certificates           | Specifies whether to enable the transmission of client certificates, which include the certificate path, certificate type, certificate key path, and password information.| API version 11    |
 | Basic    | Setting the start and end positions of the download        | Specifies the data range to retrieve, which is commonly used in file download scenarios.|  API version 11  |
 | Basic    | Setting the list of data fields to be uploaded       |Specifies the multipart form data, which is commonly used in file upload scenarios.|  API version 11   |
-| DNS setting     | HTTPS server for DNS resolution. | Specifies whether to use an HTTPS server for DNS resolution. The value must be URL-encoded in the following format: 'https://host:port/path'.| API version 11    |
+| DNS setting     | HTTPS server for DNS resolution. | Specifies whether to use an HTTPS server for DNS resolution. The value must be URL-encoded in the following format: `https://host:port/path`.| API version 11    |
 | DNS setting    | Specifies whether to use the specified DNS server for DNS resolution.<br>        | Specifies whether to use the specified DNS server for DNS resolution.<br> - You can set a maximum of three DNS servers. If there are more than three DNS servers, only the first three DNS servers are used.<br> The DNS servers must be expressed as IPv4 or IPv6 addresses.|  API version 11   |
 | Basic    | Setting the maximum number of bytes in a response message           | Specifies the maximum number of bytes in a response message. The unit is byte. The default value is 5 x 1024 x 1024, and the maximum value is 100 x 1024 x 1024.|   API version 11  |
 | Certificate verification    | Setting the certificate pinning configuration            | Specifies the certificate pinning configuration. One or more certificate PINs can be specified.|   API version 12  |
@@ -685,7 +685,7 @@ Both modes are configured through `src/main/resources/base/profile/network_confi
 
 If you do not know the certificate mapping a server domain name, you can use the following command to obtain the certificate. When running the command, change `www.example.com` to the server domain name and `www.example.com.pem` to the name of the obtained certificate file.
 
-```ts
+```shell
 openssl s_client -servername www.example.com -connect www.example.com:443 \
     < /dev/null | sed -n "/-----BEGIN/,/-----END/p" > www.example.com.pem
 ```
@@ -710,7 +710,7 @@ You can create mapping between public key hash values and domain name certificat
 
 The public key hash value of the domain name certificate can be calculated using the following command. Assume that the domain name certificate is obtained using the preceding OpenSSL command and saved in the `www.example.com.pem` file. The line that starts with # is treated as a comment.
 
-```ts
+```shell
 # Extract the public key from the certificate.
 openssl x509 -in www.example.com.pem -pubkey -noout > www.example.com.pubkey.pem
 # Convert the public key from the pem format to the der format.

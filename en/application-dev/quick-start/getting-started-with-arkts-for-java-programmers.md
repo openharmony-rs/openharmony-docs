@@ -2,15 +2,15 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=9389b4377843102b8f7fb1d104bdafe9f6f56511 translatedAt=2026-08-26T02:59:22.070Z pushedAt=2026-08-26T03:47:19.363Z -->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
 ArkTS is a new programming language that brings new development experience and opportunities to developers familiar with Java. It inherits the features of modern languages in terms of syntax and programming paradigms, and is deeply optimized for the ecosystem. Understanding the differences and commonalities between Java and ArkTS can help you quickly get started with application development and avoid common programming pitfalls.
 
-This document introduces ArkTS by comparing it with Java. For more details, see [Introduction to ArkTS](./introduction-to-arkts.md).
+This document introduces ArkTS by comparing it with Java. For more details, see [ArkTS Syntax](./arkts-language-guide-basics.md).
 
 ## Exploring the Differences Between Java and ArkTS
 

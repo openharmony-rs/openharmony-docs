@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ede2473bcfdd173278c84f213a25b67a0910ea5b translatedAt=2026-11-05T01:04:41.315Z pushedAt=2026-08-13T07:22:47.619Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f25f9e3d50c40b1c47ea722423ee1f9c8a7ce27b translatedAt=2026-11-30T07:00:46.802Z nl=2 -->
 
 ## When to Use
 
@@ -240,6 +240,8 @@ On the WebSocket server: Use the [createWebSocketServer()](../reference/apis-net
        hilog.error(0x0000, 'testTag', 'server stop service failed');
        // ...
      }
+   }).catch((err: BusinessError) => {
+     hilog.error(0x0000, 'testTag', 'errCode: ' + err.code + 'errMessage: ' + err.message);
    });
    ```
 

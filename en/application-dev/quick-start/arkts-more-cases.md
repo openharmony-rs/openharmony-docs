@@ -2,11 +2,11 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e5a8b53118a7829ca524ea0f0985d43bf735b6de translatedAt=2026-09-16T03:48:35.203Z pushedAt=2026-09-16T08:42:28.106Z -->
+<!-- md-trans-meta sourceCommit=8d23c2967d82542c091d8d1450e448744ccd894c translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
 In this topic, specific use cases are presented to provide suggestions on adapting TS code to ArkTS for compliance with ArkTS syntax rules. Each chapter is named after an ArkTS syntax rule. Each use case provides the TS code before adaptation and the ArkTS code after adaptation.
 
