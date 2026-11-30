@@ -2013,7 +2013,7 @@ onContentDidScroll(handler: OnTabsContentDidScrollCallback | undefined)
 
 ### onShouldBuiltInRecognizerParallelWith
 
-onShouldBuiltInRecognizerParallelWith(handler: ShouldBuiltInRecognizerParallelWithCallback)
+onShouldBuiltInRecognizerParallelWith(callback: Optional\<ShouldBuiltInRecognizerParallelWithCallback>)
 
 设置Tabs组件内置手势与响应链上其他手势的并行识别关系回调。行为与通用属性[shouldBuiltInRecognizerParallelWith](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwith)一致，仅针对Tabs内容区的内置[GestureType](ts-gesture-common.md#gesturetype11).PAN_GESTURE类型手势识别器生效。
 
@@ -2029,7 +2029,7 @@ onShouldBuiltInRecognizerParallelWith(handler: ShouldBuiltInRecognizerParallelWi
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| handler | [ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback) | 是 | 与Tabs内置滑动手势进行并行识别时触发的回调。回调接收当前内置识别器current和响应链上更高优先级的其他识别器列表others，返回需要与Tabs内置手势建立并行关系的识别器：返回others中的某个识别器，表示该识别器与内置滑动手势并行识别；返回undefined或返回的识别器不在current和others中时，不进行并行识别。将handler参数设置为undefined时清除已设置的回调。 |
+| callback | Optional\<[ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback)> | 是 | 与Tabs内置滑动手势进行并行识别时触发的回调。回调接收当前内置识别器current和响应链上更高优先级的其他识别器列表others，返回需要与Tabs内置手势建立并行关系的识别器：返回others中的某个识别器，表示该识别器与内置滑动手势并行识别；返回undefined或返回的识别器不在current和others中时，不进行并行识别。将callback参数设置为undefined时清除已设置的回调。 |
 
 ### onBarDisplayModeChange
 
