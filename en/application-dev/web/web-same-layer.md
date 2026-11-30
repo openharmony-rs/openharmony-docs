@@ -125,18 +125,18 @@ The [onNativeEmbedObjectParamChange()](../reference/apis-arkweb/arkts-basic-comp
 
   **Figure 2** Misplaced **TextInput** without **Stack**
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput1.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput1.png)
 
   **Figure 3** Proper **TextInput** with **Stack**
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput2.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput2.png)
 
 ## Rendering Text Boxes at the Same Layer on Web Pages
 On web pages, you can render the system ArkUI **TextInput** components at the same layer. The following figure shows the effect of three text boxes that are rendered at the same layer.
 
 **Figure 4** Same-layer rendering text boxes
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-input.png)
+  ![web-same-layer-develop](figures/web-same-layer-input.png)
 
 1. Mark the HTML tags that need to be rendered at the same layer on the web page.
 
@@ -1389,11 +1389,11 @@ struct Page{
   
   The **display** attribute of **arkwebnativestyle** is not set.
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay1.png)
+  ![web-same-layer](figures/web-same-layer-overlay1.png)
 
   The **display** attribute of **arkwebnativestyle** is set.
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay2.png)
+  ![web-same-layer](figures/web-same-layer-overlay2.png)
 
 ## Aligning the Same-layer Rendered Texture Map
 
