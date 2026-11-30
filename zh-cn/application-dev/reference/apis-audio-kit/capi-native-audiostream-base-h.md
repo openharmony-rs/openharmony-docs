@@ -422,8 +422,8 @@ enum OH_AudioStream_PrivacyType
 
 | 枚举项 | 描述 |
 | -- | -- |
-| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 默认值。媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](capi-native-audiostream-base-h.md#oh_audiostream_usage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，非系统应用不支持录制其他应用的VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)），这些音频流也不会被屏幕投射。 |
-| AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | 音频流不可以被其他应用录制或屏幕投射。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 默认值。媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](capi-native-audiostream-base-h.md#oh_audiostream_usage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不支持应用录制其他应用的VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)），这些音频流也不会被屏幕投射。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | 与音频流用途无关，媒体类音频和VoIP类音频均不可以被其他应用录制或屏幕投射。 |
 | AUDIO_STREAM_PRIVACY_TYPE_SHARED<sup>21+</sup> = 2 | 仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制和屏幕投射；VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)）可以被屏幕投射，但不可以被其他应用录制。 |
 
 ### OH_AudioData_Callback_Result
