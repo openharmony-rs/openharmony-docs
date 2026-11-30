@@ -69249,9 +69249,9 @@
 						"start_line":267
 					},
 					{
-						"end_line":370,
+						"end_line":374,
 						"name":"AudioDecoder::Release",
-						"start_line":356
+						"start_line":360
 					},
 					{
 						"end_line":24,
@@ -69664,9 +69664,9 @@
 						"start_line":267
 					},
 					{
-						"end_line":370,
+						"end_line":374,
 						"name":"AudioDecoder::Release",
-						"start_line":356
+						"start_line":360
 					},
 					{
 						"end_line":307,
@@ -71410,9 +71410,9 @@
 						"start_line":126
 					},
 					{
-						"end_line":440,
+						"end_line":467,
 						"name":"decoder_start",
-						"start_line":431
+						"start_line":458
 					},
 					{
 						"end_line":351,
@@ -71425,9 +71425,9 @@
 						"start_line":475
 					},
 					{
-						"end_line":427,
+						"end_line":456,
 						"name":"decoder_sync_get_outputbuffer",
-						"start_line":377
+						"start_line":397
 					},
 					{
 						"end_line":537,
@@ -71475,9 +71475,9 @@
 						"start_line":41
 					},
 					{
-						"end_line":471,
+						"end_line":478,
 						"name":"decoder_sync_output_buffer",
-						"start_line":440
+						"start_line":446
 					}
 				]
 			},
@@ -71544,9 +71544,9 @@
 						"start_line":126
 					},
 					{
-						"end_line":440,
+						"end_line":467,
 						"name":"decoder_start",
-						"start_line":431
+						"start_line":458
 					},
 					{
 						"end_line":570,
