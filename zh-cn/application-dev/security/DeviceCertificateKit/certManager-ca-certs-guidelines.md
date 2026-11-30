@@ -27,15 +27,7 @@ Device Certificate Kit的CA证书管理功能包含如下能力：
   系统CA证书包含了业界常用的商业CA证书，可以覆盖绝大部分互联网应用和网站的证书链校验需求。
 
   设备的用户和应用只能读取系统CA证书，不能进行安装和更新。
-
-  各HarmonyOS版本预置的根证书库对应的受信任根证书列表，可通过华为根证书计划页面查询。
-
-  | HarmonyOS版本 | 受信任的根证书列表（国际算法） | 受信任的商密根证书列表（国密算法） |
-  | --- | --- | --- |
-  | 7.1 | [华为受信任的根证书列表-20251230](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-root-certificate-20251230) | [华为受信任的商密根证书列表-20261030](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-sm-root-certificate-20261030) |
-  | 7.0 | [华为受信任的根证书列表-20251230](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-root-certificate-20251230) | [华为受信任的商密根证书列表-20251230](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-sm-root-certificate-20251230) |
-  | 6.1 | [华为受信任的根证书列表-20251230](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-root-certificate-20251230) | [华为受信任的商密根证书列表-20251230](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-sm-root-certificate-20251230) |
-  | 6.0 | [华为受信任的根证书列表-20250515](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-root-certificate-20250515) | [华为受信任的商密根证书列表-20250716](https://www.huawei.com/cn/root-certification-program/root-store/huawei-trusted-sm-root-certificate-20250716) |
+  <!--RP3--><!--RP3End-->
 
 - 用户CA证书管理：归属于设备用户的CA证书，由用户或MDM应用进行管理。仅当签发应用服务器证书的CA证书未包含在系统CA证书内，才需要安装用户CA证书，例如企业内部服务器使用的证书由企业自建CA证书颁发。
 
