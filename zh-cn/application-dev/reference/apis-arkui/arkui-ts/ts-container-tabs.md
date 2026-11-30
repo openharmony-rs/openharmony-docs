@@ -2096,6 +2096,8 @@ struct TabsParallelExample {
 }
 ```
 
+![onShouldBuiltIn](figures/onShouldBuiltIn.png)
+
 ### onBarDisplayModeChange
 
 onBarDisplayModeChange(callback: Optional\<Callback\<TabBarDisplayMode>>)
