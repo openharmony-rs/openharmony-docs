@@ -2993,7 +2993,7 @@ The tool does not support cancellation.
 
 **错误描述**
 
-工具不支持取消。
+取消会话失败，目标工具未配置取消能力，当前进程未被终止。
 
 **可能原因**
 
@@ -3011,7 +3011,7 @@ Failed to send the signal to the tool process.
 
 **错误描述**
 
-向工具进程发送取消信号失败。
+取消会话失败，向工具进程发送取消信号失败，当前进程未被终止。
 
 **可能原因**
 
@@ -3029,7 +3029,7 @@ The caller is not the session owner.
 
 **错误描述**
 
-调用方非会话所有者。
+取消会话失败，调用方非会话所有者，当前进程未被终止。
 
 **可能原因**
 

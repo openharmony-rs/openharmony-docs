@@ -60,7 +60,7 @@ import { cliManager } from '@kit.AbilityKit';
 
 ## CancellationSignal
 
-可发送给CLI工具进程的取消信号枚举。取值与Linux信号值对齐。
+可发送给CLI工具进程的取消信号枚举。取值与Linux信号值对齐。Linux信号值是Linux系统中用于向进程发送通知的整数标识，每个值代表一种预定义的信号类型，例如2表示中断信号（SIGINT），15表示终止信号（SIGTERM）。
 
 **起始版本：** 26.1.0
 
