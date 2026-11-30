@@ -86,7 +86,7 @@ TypeDescriptor是类（[Class](#class)）名称的格式，由`'L'`、`'_'`、`C
 | `class_idx_off`     | `uint32_t`       | 偏移量，指向[ClassIndex](#classindex)。 |
 | `num_lnps`          | `uint32_t`       | [LineNumberProgramIndex](#linenumberprogramindex)结构中元素的数量，即文件中定义的Line number program的数量。 |
 | `lnp_idx_off`       | `uint32_t`       | 偏移量，指向[LineNumberProgramIndex](#linenumberprogramindex)。 |
-| `reserved`          | `uint32_t`       | 方舟字节码文件内部使用的保留字段。                           |
+| `reserved`          | `uint32_t[2]`    | 方舟字节码文件内部使用的保留字段。                           |
 | `num_index_regions` | `uint32_t`       | [IndexSection](#indexsection)结构中元素的数量，即文件中[IndexHeader](#indexheader)的数量。 |
 | `index_section_off` | `uint32_t`       | 偏移量，指向[IndexSection](#indexsection)。 |
 
@@ -489,7 +489,7 @@ MethodIndexData是一个无符号32位整数，划分为3个部分。
 | `class_region_idx_off`                  | `uint32_t`       | 一个偏移量，指向[ClassRegionIndex](#classregionindex)。 |
 | `method_string_literal_region_idx_size` | `uint32_t`       | 该区域的[MethodStringLiteralRegionIndex](#methodstringliteralregionindex)中元素的数量，最大值为65536。 |
 | `method_string_literal_region_idx_off`  | `uint32_t`       | 一个偏移量，指向[MethodStringLiteralRegionIndex](#methodstringliteralregionindex)。 |
-| `reserved`                              | `uint32_t`       | 方舟字节码文件内部使用的保留字段。                           |
+| `reserved`                              | `uint32_t[4]`    | 方舟字节码文件内部使用的保留字段。                           |
 
 ### ClassRegionIndex
 ClassRegionIndex结构的作用是允许通过更紧凑的索引，找到对应的[Type](#type)。
