@@ -434,8 +434,6 @@
 
 枚举，拍照画质优先策略。
 
-**原子化服务API（仅ArkTS-Dyn）：** 从API version 21开始，该接口支持在原子化服务中使用。
-
 **系统能力：** SystemCapability.Multimedia.Camera.Core
 
 | 名称         | 值     | 说明    |
