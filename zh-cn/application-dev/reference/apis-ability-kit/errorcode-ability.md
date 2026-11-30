@@ -1433,6 +1433,26 @@ Device disconnected during cross-device intent execution.
 **处理步骤**
 
 检查设备状态是否正常，并重新连接。
+
+## 16000139 意图执行被取消
+
+**错误信息**
+
+The intent execution was cancelled.
+
+**错误描述**
+
+意图执行被取消。
+
+**可能原因**
+
+1. 调用方通过[CancellationSignal.cancel](js-apis-app-ability-insightIntentDriver-sys.md#cancel)主动取消了执行中的意图。
+2. 系统因超时或资源约束等原因触发了取消。
+
+**处理步骤**
+
+1. 若为调用方主动取消，实现方应通过取消监听器或轮询[isCancelled](js-apis-app-ability-insightIntentDriver-sys.md#iscancelled)感知取消，完成资源清理后返回。
+2. 若为系统取消，检查执行是否存在超时或资源占用过高的问题。
 <!--DelEnd-->
 
 ## 16000150 发送请求失败
@@ -3059,6 +3079,24 @@ The function execution timed out.
 **处理步骤**
 
 检查函数执行过程和执行环境，稍后重试。
+
+## 35600063 Function执行被取消
+
+**错误信息**
+
+The function invocation was cancelled through InvokeOptions.cancellationSignal.
+
+**错误描述**
+
+函数调用被取消。
+
+**可能原因**
+
+调用方通过[InvokeOptions.cancellationSignal](js-apis-app-function-functionManager-sys.md#invokeoptions)传入取消信号，并调用[CancellationSignal.cancel](js-apis-app-ability-insightIntentDriver-sys.md#cancel)取消了正在执行的函数调用。
+
+**处理步骤**
+
+检查函数调用流程，确认是否为调用方主动取消；若为主动取消，实现方应通过取消监听器或轮询感知取消，完成资源清理后返回。
 <!--DelEnd-->
 
 ## 16000161 当前进程延迟退出未处于等待状态，无法调用此API
