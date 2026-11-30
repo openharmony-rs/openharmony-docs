@@ -39806,7 +39806,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidance3DES/entry/src/main/cpp/types/project/3des_ecb_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":79,
+						"end_line":97,
 						"name":"crypt_decrypt_flow",
 						"start_line":16
 					}
@@ -40172,7 +40172,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/SpecifiedParametersGenerateAsymmetricKeyPair/entry/src/main/cpp/types/project/rsa.cpp",
 				"functions":[
 					{
-						"end_line":155,
+						"end_line":171,
 						"name":"TestRsa",
 						"start_line":16
 					}
@@ -40506,7 +40506,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/cpp/types/project/chacha20_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":131,
+						"end_line":145,
 						"name":"encrypt_decrypt_chacha20_symkey",
 						"start_line":16
 					}
@@ -40553,7 +40553,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/ets/pages/chacha20/ChaCha20EncryptionDecryptionAsync.ets",
 				"functions":[
 					{
-						"end_line":89,
+						"end_line":99,
 						"name":"encrypt_decrypt_chacha20_async",
 						"start_line":16
 					}
@@ -40563,7 +40563,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceChaCha20/entry/src/main/ets/pages/chacha20/ChaCha20EncryptionDecryptionSync.ets",
 				"functions":[
 					{
-						"end_line":90,
+						"end_line":100,
 						"name":"encrypt_decrypt_chacha20_sync",
 						"start_line":16
 					}
@@ -41438,7 +41438,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/KeyDerivation/SCRYPTDerivation/entry/src/main/cpp/types/project/scrypt_test.cpp",
 				"functions":[
 					{
-						"end_line":140,
+						"end_line":143,
 						"name":"scrypt_test_cpp",
 						"start_line":16
 					}
@@ -41453,7 +41453,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/KeyDerivation/SCRYPTDerivation/entry/src/main/ets/pages/Await.ets",
 				"functions":[
 					{
-						"end_line":45,
+						"end_line":44,
 						"name":"use_scrypt_for_key_derivation_await",
 						"start_line":16
 					}
@@ -41463,7 +41463,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/KeyDerivation/SCRYPTDerivation/entry/src/main/ets/pages/Promise.ets",
 				"functions":[
 					{
-						"end_line":46,
+						"end_line":45,
 						"name":"use_scrypt_for_key_derivation_promise",
 						"start_line":16
 					}
@@ -41473,7 +41473,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/KeyDerivation/SCRYPTDerivation/entry/src/main/ets/pages/Sync.ets",
 				"functions":[
 					{
-						"end_line":44,
+						"end_line":43,
 						"name":"use_scrypt_for_key_derivation_sync",
 						"start_line":15
 					}
@@ -41972,7 +41972,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceSM4/entry/src/main/cpp/types/project/sm4_gcm_seg_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":146,
+						"end_line":189,
 						"name":"crypt_decrypt_sm4_gcm_seg",
 						"start_line":16
 					}
@@ -51109,7 +51109,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceECIES/entry/src/main/ets/pages/Await.ets",
 				"functions":[
 					{
-						"end_line":120,
+						"end_line":124,
 						"name":"use_sample_await_test",
 						"start_line":16
 					}
@@ -51119,7 +51119,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceECIES/entry/src/main/ets/pages/Sync.ets",
 				"functions":[
 					{
-						"end_line":120,
+						"end_line":124,
 						"name":"use_sample_sync_test",
 						"start_line":16
 					}
@@ -53315,7 +53315,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceECIES/entry/src/main/cpp/project/native_test.cpp",
 				"functions":[
 					{
-						"end_line":277,
+						"end_line":286,
 						"name":"use_sample_native_test",
 						"start_line":16
 					}
@@ -66101,7 +66101,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceAes/entry/src/main/cpp/types/project/aes_gcm_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":118,
+						"end_line":160,
 						"name":"gcm_encrypt_decrypt_aes_symkey",
 						"start_line":16
 					}
@@ -66111,7 +66111,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceAes/entry/src/main/cpp/types/project/aes_ccm_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":117,
+						"end_line":160,
 						"name":"ccm_encrypt_decrypt_aes_symkey",
 						"start_line":16
 					}
@@ -66121,7 +66121,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceAes/entry/src/main/cpp/types/project/aes_cbc_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":93,
+						"end_line":117,
 						"name":"cbc_encrypt_decrypt_aes_symkey",
 						"start_line":16
 					}
@@ -66131,7 +66131,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceAes/entry/src/main/cpp/types/project/aes_ecb_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":87,
+						"end_line":100,
 						"name":"ecb_encrypt_decrypt_aes_symkey",
 						"start_line":16
 					}
@@ -66141,7 +66141,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceAes/entry/src/main/cpp/types/project/aes_gcm_segment_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":148,
+						"end_line":190,
 						"name":"gcm_seg_encrypt_decrypt_aes_symkey",
 						"start_line":16
 					}
@@ -66551,7 +66551,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceSM4/entry/src/main/cpp/types/project/sm4_ecb_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":89,
+						"end_line":103,
 						"name":"crypt_decrypt_sm4_ecb",
 						"start_line":16
 					}
@@ -66561,7 +66561,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceSM4/entry/src/main/cpp/types/project/sm4_cbc_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":97,
+						"end_line":125,
 						"name":"crypt_decrypt_sm4_cbc",
 						"start_line":16
 					}
@@ -66571,7 +66571,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/CryptoArchitectureKit/EncryptionDecryption/EncryptionDecryptionGuidanceSM4/entry/src/main/cpp/types/project/sm4_gcm_encryption_decryption.cpp",
 				"functions":[
 					{
-						"end_line":120,
+						"end_line":162,
 						"name":"crypt_decrypt_sm4_gcm",
 						"start_line":16
 					}
