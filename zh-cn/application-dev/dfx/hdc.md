@@ -2230,7 +2230,7 @@ Auth failed, cannt login the device.
 
 **错误信息**
 
-Additiional authentication failed.
+Additional authentication failed.
 当存在具体错误原因时，错误信息后会追加换行及具体原因
 
 **错误描述**
