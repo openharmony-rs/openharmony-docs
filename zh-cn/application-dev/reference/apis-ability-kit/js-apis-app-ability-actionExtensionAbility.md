@@ -33,7 +33,7 @@ ActionExtensionAbility是为开发者提供的自定义操作业务模板，继�
 
 ActionExtensionAbility主要用于实现宿主应用的内容查看及交互处理功能。例如，添加一个书签、将选中的文本翻译成其他语言、在当前页面编辑图像等。
 
-**系统能力**：SystemCapability.Ability.AbilityRuntime.AbilityCore
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **ArkTS-Dyn起始版本：** 10
 
