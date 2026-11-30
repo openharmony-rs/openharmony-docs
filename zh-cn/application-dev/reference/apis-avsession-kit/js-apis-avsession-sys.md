@@ -3433,7 +3433,7 @@ offSystemCommonEvent(callback?: EventProcess): void
 
 | 参数名   | 类型                 | 必填 | 说明                                                         |
 | -------- | --------------------| ---- | ------------------------------------------------------------ |
-| callback | [EventProcess](arkts-apis-avsession-t.md#eventprocess23) | 否   | 回调函数，用于处理接收到公共命令时的事件回调。<br>该参数为可选参数，若不填写该参数，则认为取消所有已注册的回调。 |
+| callback | [EventProcess](arkts-apis-avsession-t.md#eventprocess23) | 否   | 回调函数，用于处理接收到通用命令时的事件回调。<br>该参数为可选参数，若不填写该参数，则认为取消所有已注册的回调。 |
 
 **错误码：**
 
