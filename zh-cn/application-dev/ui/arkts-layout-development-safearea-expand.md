@@ -8,17 +8,18 @@
 
 在全面屏设备上构建沉浸式页面，需要同时处理好内容避让与边缘延伸。状态栏、底部导航区域和摄像头挖孔可能占用部分窗口空间。正文、图标和交互控件需要避开这些位置，以免内容被遮挡或交互受到干扰。页面背景、封面图或滚动内容如果也只显示在安全区域内，屏幕边缘容易留下生硬的留白或色块断层。
 
-在未开启窗口全屏布局时，ArkUI默认将常规布局流中的组件约束在安全区域内，应用无需额外处理即可保证显示与交互正常。在此基础上，**安全区域延伸**允许页面保留默认避让，仅让需要铺展的背景、组件或滚动内容在布局或绘制阶段进入邻接的避让区域，开发者无需接管整个窗口并手动计算各边避让矩形。
+在未启用窗口级的沉浸式时，ArkUI默认将常规布局流中的组件约束在安全区域内，应用无需额外处理即可保证显示与交互正常。在此基础上，**安全区域延伸**允许页面保留默认避让，仅让需要铺展的背景、组件或滚动内容在布局或绘制阶段进入邻接的避让区域，开发者无需接管整个窗口并手动计算各边避让矩形。
 
-页面设计通常先明确需要保持可读或可操作的前景内容，再按目标决定延伸方式与方向。下列场景可以组合应用于同一页面。
+选择方案时可按页面控制粒度划分：
 
-- 要让**背景或视频画面贴合窗口边缘**，可将页面底色、背景图或视频画面延伸至接壤的避让区域。正文与操作按钮仍留在安全区域内，参见[延伸背景和视频画面](#延伸背景和视频画面)。
-- 要**按边延伸组件布局或叠加组件级避让**，可按指定边将装饰层延伸至系统避让区域，也可以用[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)为悬浮栏预留空间。多层连续邻接的避让区域可以累计，参见[按边延伸组件布局](#按边延伸组件布局)。
-- 要让**应用栏位与系统栏衔接**，可利用Navigation、Tabs的默认处理，也可配置自定义页签栏的背景，参见[导航和页签](#导航和页签)。
-- 要**放宽滚动内容的可见范围**，可在保持原有停靠位置的同时，让列表内容经过半透明栏位和系统栏下方，参见[滚动内容的裁剪与停靠](#滚动内容的裁剪与停靠)。
-- 要**适配窗口方向变化与分栏**，可按当前避让信息更新布局，也可以单独延伸地图等指定栏位，参见[窗口方向变化与分栏](#窗口方向变化与分栏)。
-
-本文基于ArkUI默认避让机制。如果业务需要让整个窗口参与全屏布局、控制系统栏显隐或自行监听并计算窗口避让信息，请参见[窗口沉浸式](../windowmanager/immersive-window-feature.md)。
+- **使用安全区域延伸**：页面正文与交互控件保留框架默认避让，不隐藏系统栏，仅需让背景、视频、局部栏位或滚动内容延伸至邻接的避让区域。下列场景可以组合应用于同一页面：
+  - 让**背景或视频画面贴合窗口边缘**，前景控件仍留在安全区域内，参见[延伸背景和视频画面](#延伸背景和视频画面)。
+  - **按边延伸组件布局或叠加组件级避让**，多层连续邻接的避让区域可累计，参见[按边延伸组件布局](#按边延伸组件布局)。
+  - 让**导航栏、页签栏或自定义底栏与系统栏衔接**，可利用[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)、[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)的默认处理或按边延伸背景，参见[导航和页签衔接系统栏](#导航和页签衔接系统栏)。
+  - **放宽滚动内容的裁剪范围**，保持首尾停靠位置并让列表内容经过半透明栏位与系统栏下方，参见[滚动内容裁剪与停靠](#滚动内容裁剪与停靠)。
+  - 在**分栏或异质多区域页面中局部延伸**地图、头图等指定栏位，其余栏位保持避让，参见[分栏场景下局部延伸](#分栏场景下局部延伸)。
+  - **自适应窗口方向变化与挖孔避让**，随窗口状态自动重算避让边界，参见[自适应窗口变化](#自适应窗口变化)。
+- **使用窗口级的沉浸式**：业务需要让整个应用窗口进入沉浸式状态、隐藏状态栏或导航区域、调整系统栏样式，或自行监听并计算窗口避让信息（如游戏、全屏观影或全局自管理避让的应用），请参见[窗口沉浸式](../windowmanager/immersive-window-feature.md)。
 
 ## 基本概念
 
@@ -28,8 +29,8 @@
 
 <img src="figures/safearea-window.png" width="680" alt="窗口顶部和底部为系统避让区域，页面内容默认在中间的安全区域内布局">
 
-- **系统避让区域**由窗口环境提供。图1以全屏主窗口为例，顶部为状态栏，底部为导航区域（可表现为导航条或三键导航）。启用挖孔避让后，摄像头挖孔所在的边也会参与避让。可通过[setKeyboardAvoidMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)设置软键盘弹出时页面的避让模式。
-- **组件级避让区域**由容器为子内容预留。使用[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)时，子内容默认避开相应边上的预留空间，支持安全区域延伸的子组件可按边利用该空间。若仅需普通布局留白，请使用`padding`。
+- **系统避让区域**由窗口环境提供。图1以主窗口全屏显示为例，顶部为状态栏，底部为导航区域（可表现为导航条或三键导航）。启用挖孔避让后，摄像头挖孔所在的边也会参与避让。可通过[setKeyboardAvoidMode](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#setkeyboardavoidmode11)设置软键盘弹出时页面的避让模式。
+- **组件级避让区域**由容器为子内容预留。使用[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)时，子内容默认避开相应边上的预留空间，支持安全区域延伸的子组件可按边利用该空间。若仅需普通布局留白，请使用[padding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#padding)。
 
 <!--Del-->
 系统应用可以使用[safeAreaInset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset)在容器边缘放置工具栏或操作区，按实际占用尺寸为主体内容预留组件级避让区域。该系统接口从API版本26.1.0开始支持，需使用包含相应声明的系统SDK。
@@ -39,51 +40,59 @@
 
 ### 延伸区域的判定规则
 
-延伸按边独立判定。本文用**接壤**描述几何条件，即目标组件的边缘与避让区域在该方向上边界相接。用**邻接**描述由接壤建立的关系。支持累计延伸的能力会沿该方向追踪连续邻接的避让区域，直到遇到间隔或到达窗口边界。
+延伸按边独立判定。目标组件的边缘与避让区域相接时，两者**接壤**并形成**邻接**关系。支持累计延伸的能力沿该方向逐层累加，直到遇到间隔或到达窗口边界。
 
-以目标组件为参照，图2中的祖父容器和父容器各设置四边等宽的安全区内边距。右组的父容器另加一圈普通内边距，用斜纹表示。
+如图2所示，容器从外向内依次是[border](../reference/apis-arkui/arkui-ts/ts-universal-attributes-border.md#border)（边框）、普通内边距、安全区内边距和内容区。[margin](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#margin)（外边距）位于组件边界之外。边框、普通内边距或外边距在某条边上形成间隔时，累计会在该方向中断。
 
-**图2** 有无普通内边距时的顶部延伸前后对照
+**图2** 组件盒模型中的安全区内边距
+
+<img src="figures/safearea-box-model.png" width="396" alt="虚线标出外边距。组件边框和斜纹所示的普通内边距位于蓝色的安全区内边距外侧，内容区位于最内层。">
+
+扣除边框和普通内边距后，空间不足时按轴分配安全区内边距，上侧先于下侧，左侧先于右侧。在从右到左（RTL）的布局中，横向按逻辑边设置时，起始边先于结束边。
+
+<!--Del-->
+同一容器的同一物理边同时使用`safeAreaPadding`和`safeAreaInset`时，取预设内边距与边缘内容占用的较大值，再按上述顺序分配。
+<!--DelEnd-->
+
+以目标组件为参照，图3中的祖父容器和父容器各设置四边等宽的安全区内边距。右组的父容器另加一圈普通内边距，用斜纹表示。
+
+**图3** 有无普通内边距时的顶部延伸前后对照
 
 <img src="figures/safe-area-guide-adjacency.png" width="800" alt="左组无隔断，右组有普通内边距。两组各对照延伸前与延伸后。虚线表示延伸前的顶边，半透明填色表示新增范围。左组延伸到窗口顶边，右组止于父容器避让区域。">
 
-两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部避让区域依次接壤并形成连续邻接，延伸可跨越两层组件级避让区域直达窗口顶边。右组的普通内边距隔开了两层避让区域，延伸止于父容器安全区内边距的上沿。边框或外边距若在该方向形成间隔，同样会中断累计。具体效果可通过[按边延伸组件布局](#按边延伸组件布局)复现。
+两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部避让区域依次接壤并形成连续邻接，延伸可跨越两层组件级避让区域直达窗口顶边。右组的普通内边距隔开了两层避让区域，延伸止于父容器安全区内边距的上沿。具体效果可通过“按边延伸组件布局”章节复现。
 
-需要在从右到左（RTL）的界面中保持语义一致时，优先按逻辑边设置。`START`和`END`会随布局方向映射到物理边，顶部和底部仍分别使用`TOP`和`BOTTOM`。
-
-<!--Del-->
-同一容器在同一物理边同时设置`safeAreaPadding`和`safeAreaInset`时，有效避让范围取两者的较大值。跨容器时，仍按同一方向上的邻接关系累计。
-<!--DelEnd-->
+需要在RTL界面中保持延伸方向的语义一致时，优先按逻辑边设置。`START`和`END`会随布局方向映射到物理边，顶部和底部仍分别使用`TOP`和`BOTTOM`。
 
 ### 绘制延伸与布局延伸的差异
 
-以全屏主窗口为例，先看ArkUI默认避让后的组件范围，再看绘制范围和布局范围各自怎样延伸。
+以主窗口全屏显示为例，先看ArkUI默认避让后的组件范围，再看绘制范围和布局范围各自怎样延伸。
 
 **正常布局**
 
 ArkUI默认避让窗口顶部和底部的系统避让区域。目标组件在避让后的安全区域内测量、定位，并在相同范围内绘制背景。
 
-**图3** 正常布局下的组件范围
+**图4** 正常布局下的组件范围
 
 <img src="figures/safearea-normal-layout.png" width="784" alt="左侧为正视图，右侧为爆炸图。目标组件位于上下避让区域之间，深绿色布局边框和浅绿色绘制填色重合。">
 
 **绘制安全区域延伸**
 
-绘制安全区域延伸调整组件的可见绘制范围。目标组件及其前景继续按原有范围测量和定位。
+绘制安全区域延伸仅调整组件的可见绘制范围，目标组件及其前景继续按原有范围测量和定位，不触发二次布局，也不影响子节点和兄弟节点的位置。判定接壤时以组件自身边界（不含`margin`）为准。
 
-**图4** 绘制安全区域延伸后的组件范围
+**图5** 绘制安全区域延伸后的组件范围
 
 <img src="figures/safe-area-guide-layout-drawing.png" width="784" alt="左侧正视图显示浅绿色绘制范围扩大，深绿色布局边框留在原位。右侧爆炸图中，绘制层在布局层后方。">
 
 - 使用[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)可让背景绘制进入邻接的避让区域。自定义背景按扩大后的背景范围布局，宿主及其前景仍保持原位。
 - 使用[clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14)并设置为[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)时，滚动子项经过避让区域仍保持可见，容器自身布局约束不变，首尾项仍停靠在原有位置。滚动容器的背景需单独设置。
-- 目标组件已与避让区域接壤时，若边缘仍有留白，请检查父容器是否按原边界裁剪子组件。滚动容器优先使用自身的内容裁剪接口，设置背景前也应核对容器的默认裁剪行为，具体限制见[BackgroundOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明)。
+- 目标组件已与避让区域接壤时，若边缘仍有留白，请检查父容器是否默认裁剪了超出边界的子组件绘制。例如[Swiper](../reference/apis-arkui/arkui-ts/ts-container-swiper.md)、`Tabs`及其`TabContent`默认开启裁剪，需要子节点向外延伸时可按需配置[clip](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clip12)为`false`。滚动容器优先使用自身的内容裁剪接口，设置背景前也应核对容器的默认裁剪行为，具体限制见[BackgroundOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明)。
 
 **布局安全区域延伸**
 
 使用[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)后，ArkUI会将邻接且可延伸的区域纳入目标组件在对应方向上的布局约束。组件按延伸后的范围重新测量和定位，其子内容也随之重新定位。
 
-**图5** 布局安全区域延伸后的组件范围
+**图6** 布局安全区域延伸后的组件范围
 
 <img src="figures/safearea-layout-extension.png" width="784" alt="左侧正视图显示深绿色布局边框和浅绿色绘制填色同时扩大。右侧爆炸图中，绘制层在布局层后方。">
 
@@ -91,35 +100,36 @@ ArkUI默认避让窗口顶部和底部的系统避让区域。目标组件在避
 - 仅需延伸装饰图或媒体画面时，可把属性设在相应节点上。按钮等交互控件作为其兄弟组件，继续由原容器按安全区域布局。滚动容器内的子组件沿滚动方向延伸时仍受容器约束。
 - 按[LayoutSafeAreaType.SYSTEM](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#layoutsafeareatype12)启用布局安全区域延伸时，连续邻接的组件级避让区域同样会参与累计。由于系统避让区域内的事件可能优先由系统响应，交互控件仍应放在安全区域内。
 
-## 能力与选型
+## 接口说明
 
-建议按实际要实现的效果选择接口，完整参数规格与约束可点击对应接口查看参考文档。
+下表列出安全区域避让与延伸涉及的核心接口及其作用，完整参数规格与约束可点击对应接口参考链接查看。
 
-| 开发目标 | 推荐能力与接口 | 适用条件与版本说明 |
+| 接口 | 作用 | 适用场景与版本说明 |
 | --- | --- | --- |
-| 让纯色或自定义背景延伸至边缘 | [background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)、[ignoresLayoutSafeAreaEdges](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明) | 从API版本20开始，传入颜色时默认向所有接壤的避让边延伸。传入自定义背景或需要限定纯色方向时，通过`ignoresLayoutSafeAreaEdges`指定[LayoutSafeAreaEdge](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#layoutsafeareaedge12)。 |
-| 让组件在邻接避让区域内重新测量和定位 | [ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)、[LayoutPolicy.matchParent](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#layoutpolicy15) | 从API版本20开始支持。适合独立视频、地图、装饰层等需要改变布局范围的组件，可按指定边累计延伸。 |
-| 为悬浮栏、输入区预留组件级避让区域 | [safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14) | 从API版本14开始支持。按指定边和尺寸预留空间，可与布局延伸、背景延伸及滚动裁剪组合使用。 |
-| 让导航栏、底部页签栏背景与系统栏衔接 | [Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)、[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md) | 从API版本11开始具备默认安全区域处理。Navigation受栏位显示状态与布局模式约束。底部Tabs支持延伸背景，固定栏高与内容叠放条件参见[导航和页签](#导航和页签)。 |
-| 让单个滚动容器的子项经过避让区域时保持可见 | [clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14)（[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)） | 从API版本14开始支持。仅放宽子项裁剪范围，容器保持原有布局与首尾项停靠位置。 |
-| 为应用内多个List统一启用安全区域裁剪 | [UIContext.applyDefaultImmersiveStrategy](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)（[ImmersiveStrategy.LIST_EXPAND_SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)） | 从API版本26.1.0开始支持。需在应用首次布局前调用。单个List显式设置具体`clipContent`模式时，以该组件的设置为准。 |
-| 维护存量工程中的系统避让区绘制延伸 | [expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) | 仅用于系统避让区域的绘制延伸。维护已有工程时可继续保留。涉及组件级避让区域或新开发页面，优先选用上述背景、布局或滚动裁剪能力。 |
+| `background`、[ignoresLayoutSafeAreaEdges](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明) | 在不改变宿主布局的前提下，让纯色或自定义背景绘制延伸至邻接避让区域 | 从API版本20开始，传入颜色时默认向所有接壤的避让边延伸。传入自定义背景或需限定纯色延伸边时，通过`ignoresLayoutSafeAreaEdges`指定[LayoutSafeAreaEdge](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#layoutsafeareaedge12)。 |
+| `ignoreLayoutSafeArea`（配合`LayoutPolicy.matchParent`） | 将邻接且可延伸的避让区域纳入组件测量与定位约束 | 从API版本20开始支持。适合独立视频、地图、装饰层等需要改变布局范围的组件，可按指定边累计延伸。 |
+| `safeAreaPadding` | 为容器子内容预留组件级避让区域 | 从API版本14开始支持。适合悬浮标题栏、底部输入区或动态边缘操作区占位，可与布局延伸、背景延伸及滚动裁剪组合使用。 |
+| `Navigation`、`Tabs`默认安全区域延伸 | 自动让接壤系统栏的栏位背景延伸至系统避让区域 | 从API版本11开始具备默认安全区域处理。`Navigation`受栏位显示状态与布局模式约束；底部`Tabs`支持背景延伸与叠放模式，详情见下方开发指导。 |
+| `clipContent`（`ContentClipMode.SAFE_AREA`） | 放宽单个滚动容器子项的可见裁剪范围至邻接避让区域 | 从API版本14开始支持。容器保持原有布局与首尾项停靠位置，适合半透明栏位下的列表或滚动内容。 |
+| [UIContext.applyDefaultImmersiveStrategy](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)（[ImmersiveStrategy.LIST_EXPAND_SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)） | 为应用内多个`List`统一启用默认安全区域裁剪策略 | 从API版本26.1.0开始支持。需在应用首次布局前调用；单个`List`显式设置具体`clipContent`模式时，以该组件设置为准。 |
+| [expandSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#expandsafearea) | 扩展组件绘制区域至系统避让区域 | 仅作用于系统避让区域的绘制延伸，维护存量工程时可继续保留。不建议对固定宽高（百分比除外）组件或滚动容器子节点直接使用；新开发页面或涉及组件级避让区域时，优先选用上述接口。 |
+| `setKeyboardAvoidMode` | 设置软键盘弹出时页面的避让模式（上抬、压缩或不避让） | 从API版本11开始支持。仅对页面生效，弹窗类组件需使用各自避让配置。 |
 
 <!--Del-->
-从API版本26.1.0开始，系统应用可使用[safeAreaInset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset)在容器边缘放置操作区，按实际占用尺寸为主体内容预留组件级避让区域。构建时需使用包含该接口声明的系统SDK。
+从API版本26.1.0开始，系统应用可使用`safeAreaInset`在容器边缘放置操作区，按实际占用尺寸为主体内容预留组件级避让区域。构建时需使用包含该接口声明的系统SDK。
 <!--DelEnd-->
 
 ## 典型场景开发指导
 
-以下示例均基于Stage模型，覆盖从基础背景延伸到滚动裁剪与窗口方向适配的典型组合。在DevEco Studio中打开[SafeAreaExpand示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/SafeAreaExpand)，选择`default`产品运行公开示例。移植时，请将对应模块的字符串、图片和视频资源一并复制到应用工程。运行效果图采用统一显示比例，在浏览器的新标签页中打开图片可查看设备原图。
+以下示例均基于[Stage模型](../application-models/stage-model-development-overview.md)，覆盖从基础背景延伸到滚动裁剪与窗口变化适配的典型组合。在DevEco Studio中打开[SafeAreaExpand示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/SafeAreaExpand)，选择`default`产品运行公开示例。移植时，请将对应模块的字符串、图片和视频资源一并复制到应用工程。运行效果图采用统一显示比例，在浏览器的新标签页中打开图片可查看设备原图。
 
 ### 延伸背景和视频画面
 
-纯色和自定义图片背景通常采用**绘制安全区域延伸**，在不影响前景按钮位置的前提下铺满系统栏。独立视频节点则适合采用**布局安全区域延伸**，让视频画面参与全高度测量，同时将播放控制区作为兄弟节点保留在安全区域内。
+纯色和自定义图片背景通常采用**绘制安全区域延伸**，在不影响前景按钮位置的前提下铺满系统栏。独立视频节点则适合采用**布局安全区域延伸**：使用`expandSafeArea`仅做绘制延伸时，视频显示内容区域不支持扩展，而采用`ignoreLayoutSafeArea`可以让视频画面参与全高度测量，同时将播放控制区作为兄弟节点保留在安全区域内。
 
 **设置纯色或图片背景**
 
-本例使用`Stack`、[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)和[ignoresLayoutSafeAreaEdges](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundoptions20对象说明)。
+本例使用[Stack](../reference/apis-arkui/arkui-ts/ts-container-stack.md)、`background`和`ignoresLayoutSafeAreaEdges`。
 
 1. 将示例工程中的`entry/src/main/resources/base/media/coast.svg`复制到应用工程的同名路径。
 2. 在承载前景的`Stack`上调用`background`。传入纯色时，背景默认向接壤边延伸。传入自定义图片构建函数时，将`ignoresLayoutSafeAreaEdges`设为顶部和底部。示例对小型本地图片开启`syncLoad(true)`，以便构建背景时可取得图像。
@@ -182,7 +192,7 @@ struct Background {
 }
 ```
 
-**图6** 纯色和自定义图片背景延伸效果
+**图7** 纯色和自定义图片背景延伸效果
 
 | 纯色背景 | 自定义图片背景 |
 | --- | --- |
@@ -190,7 +200,7 @@ struct Background {
 
 **延伸视频画面**
 
-本例使用[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)和[VideoController](../reference/apis-arkui/arkui-ts/ts-media-components-video.md#videocontroller)。
+本例使用[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、`ignoreLayoutSafeArea`和[VideoController](../reference/apis-arkui/arkui-ts/ts-media-components-video.md#videocontroller)。
 
 1. 将示例工程`entry/src/main/resources/rawfile/`下的`coast.mp4`复制到应用工程并通过`$rawfile('coast.mp4')`引用，预览图沿用上例的`coast.svg`。
 2. 为独立布局的`Video`设置`LayoutPolicy.matchParent`和`ignoreLayoutSafeArea`，按顶部和底部延伸布局范围。配合`ImageFit.Cover`铺满区域时，若视频与容器宽高比不一致，画面的部分区域会被裁剪。
@@ -255,17 +265,17 @@ struct VideoArea {
 }
 ```
 
-**图7** 视频播放时的画面与控制区
+**图8** 视频播放时的画面与控制区
 
 <img src="figures/safearea-video.jpeg" width="270" alt="视频画面覆盖窗口上下边缘，暂停按钮位于底部导航区域上方">
 
 ### 按边延伸组件布局
 
-需要改变组件的测量和定位时，可使用[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)按边延伸。页面仅有系统避让区域时，组件可向接壤的系统避让区域延伸。如果外层容器还通过[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)为自定义标题或工具栏预留了组件级避让区域，只要各层避让区域连续接壤，延伸便可跨层累计。
+需要改变组件的测量和定位时，可使用`ignoreLayoutSafeArea`按边延伸。页面仅有系统避让区域时，组件可向接壤的系统避让区域延伸。如果外层容器还通过`safeAreaPadding`为自定义标题或工具栏预留了组件级避让区域，只要各层避让区域连续接壤，延伸便可跨层累计。
 
 **延伸至系统避让区域**
 
-本例使用`Stack`、[LayoutPolicy.matchParent](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#layoutpolicy15)和[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)。
+本例使用`Stack`、[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)、`LayoutPolicy.matchParent`和`ignoreLayoutSafeArea`。
 
 1. 在同一个`Stack`中放置渐变背景`Column`与前景按钮，并为`Column`的宽高设置`LayoutPolicy.matchParent`。
 2. 仅对`Column`设置顶部和底部的布局安全区域延伸（方向参数显式传入空数组`[]`时关闭本例的布局延伸），按钮继续由`Stack`居中布局。
@@ -301,7 +311,7 @@ struct SystemArea {
 }
 ```
 
-**图8** 启用布局安全区域延伸前后的渐变背景覆盖范围
+**图9** 启用布局安全区域延伸前后的渐变背景覆盖范围
 
 | 默认布局 | 向顶部和底部延伸 |
 | --- | --- |
@@ -309,7 +319,7 @@ struct SystemArea {
 
 **叠加组件级避让区域并验证邻接累计**
 
-本例使用嵌套`Stack`、[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)和[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)。
+本例使用嵌套`Stack`、`safeAreaPadding`和`ignoreLayoutSafeArea`。
 
 当页面需要为悬浮标题栏或工具栏预留组件级避让区域时，可在外层容器叠加`safeAreaPadding`。本例用两层`Stack`对照避让区域连续接壤和被普通`padding`隔断时的延伸范围。
 
@@ -367,19 +377,19 @@ struct AdjacentArea {
 }
 ```
 
-**图9** 组件级避让区域连续时与插入普通内边距后的对照
+**图10** 组件级避让区域连续时与插入普通内边距后的对照
 
 | 避让区域连续 | 加入普通内边距 |
 | --- | --- |
 | <img src="figures/safearea-adjacent.jpeg" width="270" alt="蓝色装饰条延伸到顶部状态栏"> | <img src="figures/safearea-separated.jpeg" width="270" alt="蓝色装饰条止于内层避让区域，顶部状态栏留白"> |
 
-### 导航和页签
+### 导航和页签衔接系统栏
 
-标题栏、工具栏和页签栏的背景常需与系统栏衔接成连续色带。本节分别演示[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)、[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)的默认延伸能力以及自定义底部页签栏的配置方式。三个示例共用`trail_map.svg`和`coast.svg`，请从示例工程的`entry/src/main/resources/base/media/`目录复制到应用工程的同名目录。
+标题栏、工具栏和页签栏的背景常需与系统栏衔接成连续色带。本节分别演示`Navigation`、`Tabs`的默认延伸能力以及自定义底部页签栏的配置方式。若对`Navigation`或`Tabs`显式调用`expandSafeArea`，默认延伸行为将由显式参数覆盖。三个示例共用`trail_map.svg`和`coast.svg`，请从示例工程的`entry/src/main/resources/base/media/`目录复制到应用工程的同名目录。
 
 **使用Navigation**
 
-本例使用[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)和[toolbarConfiguration](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#toolbarconfiguration10)。
+本例使用`Navigation`和[toolbarConfiguration](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#toolbarconfiguration10)。
 
 通过`Navigation`管理标题栏和底部工具栏，并为两者配置背景色后，底部工具栏与系统导航区域接壤时，背景可随栏位默认延伸。收藏路线按钮仍位于安全区域内。若正文内容也需要向外延伸布局，需按[Navigation.ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#ignorelayoutsafearea12)的约束隐藏对应栏位或将其设为`BarStyle.STACK`。
 
@@ -433,15 +443,15 @@ struct NavigationBars {
 }
 ```
 
-**图10** Navigation底部工具栏与系统导航区域的衔接
+**图11** Navigation底部工具栏与系统导航区域的衔接
 
 <img src="figures/safe-area-guide-navigation.jpeg" width="270" alt="绿色工具栏背景延伸到底部系统导航区域，工具栏文字在导航按键上方">
 
 **使用底部Tabs**
 
-本例使用[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)和[barBackgroundColor](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barbackgroundcolor10)。
+本例使用`Tabs`和[barBackgroundColor](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barbackgroundcolor10)。
 
-使用`BarPosition.End`将页签栏置于底部并通过`barBackgroundColor`设置背景色。TabBar底边与系统导航区域接壤时，背景可向下延伸，页签文字仍位于系统导航区域上方。若需设置固定栏高，请核对[barHeight](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barheight)在目标版本下的延伸条件。若需让页面内容延伸至TabBar下方，可通过[barOverlap](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlap)配置叠放方式并检查裁剪设置。从API版本26.1.0开始，[BarOverlapMode.SAFE_AREA_PADDING](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlapmode)可将TabBar区域统一作为`TabContent`的安全区内边距处理。
+使用`BarPosition.End`将页签栏置于底部并通过`barBackgroundColor`设置背景色。TabBar底边与系统导航区域接壤时，背景可向下延伸，页签文字仍位于系统导航区域上方。若需设置固定栏高，请核对[barHeight](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#barheight)在目标版本下的延伸条件。若需让页面内容延伸至TabBar下方，可通过[barOverlap](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlap)配置叠放方式，并检查`Tabs`与`TabContent`的默认`clip`裁剪设置。从API版本26.1.0开始，[BarOverlapMode.SAFE_AREA_PADDING](../reference/apis-arkui/arkui-ts/ts-container-tabs.md#baroverlapmode)可将TabBar区域统一作为`TabContent`的安全区内边距处理。
 
 <!-- @[safe_area_expand_tabs_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/TabsArea.ets) -->
 
@@ -494,13 +504,13 @@ struct TabsArea {
 }
 ```
 
-**图11** 底部TabBar的背景延伸
+**图12** 底部TabBar的背景延伸
 
 <img src="figures/safe-area-guide-tabs.jpeg" width="270" alt="路线页面的底部TabBar使用绿色背景，页签文字留在系统导航区域上方">
 
 **使用自定义底部页签**
 
-本例使用`Row`和[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)（`ignoresLayoutSafeAreaEdges`）。
+本例使用[Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)和`background`（`ignoresLayoutSafeAreaEdges`）。
 
 使用`Row`自定义底部页签栏时，让`Row`底边与底部系统避让区域接壤，并通过`background`指定`LayoutSafeAreaEdge.BOTTOM`。栏背景可延伸至窗口底边，页签按钮仍在安全区域内布局。
 
@@ -563,19 +573,19 @@ struct CustomTabs {
 }
 ```
 
-**图12** 自定义页签栏的背景延伸
+**图13** 自定义页签栏的背景延伸
 
 <img src="figures/safearea-custom-tabs.jpeg" width="270" alt="Saved页签处于选中状态，绿色栏背景延伸到底部导航区域">
 
-### 滚动内容的裁剪与停靠
+### 滚动内容裁剪与停靠
 
-列表或聊天页面常带有半透明顶部标题栏和底部输入栏。使用[clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14)放宽裁剪范围后，滚动子项经过栏位及系统栏下方时仍可保持可见，而滚动容器本身仍在安全区域内布局，确保首尾项完整停靠。页面仅调整单个滚动容器时可直接配置`clipContent`。若应用内多个`List`需统一行为，可使用应用级默认策略。
+列表或聊天页面常带有半透明顶部标题栏和底部输入栏。使用`clipContent`放宽裁剪范围后，滚动子项经过栏位及系统栏下方时仍可保持可见，而滚动容器本身仍在安全区域内布局，确保首尾项完整停靠。页面仅调整单个滚动容器时可直接配置`clipContent`。若应用内多个[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)需统一行为，可使用应用级默认策略。
 
 **控制单个列表的滚动裁剪范围**
 
-本例使用`Stack`、[safeAreaPadding](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md#safeareapadding14)、`List`和[clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14)（[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)）。
+本例使用`Stack`、`safeAreaPadding`、`List`和`clipContent`（`ContentClipMode.SAFE_AREA`）。
 
-将`List`置于内层`Stack`中，通过上下`safeAreaPadding`为标题栏和输入栏预留空间。两个栏位放在同一个`Column`中，再由外层`Stack`叠放到列表上方。通过[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)将两条半透明背景分别延伸至顶部和底部，栏位内的控件仍按安全区域布局。`Column`设置`HitTestMode.Transparent`以便列表接收滚动事件。
+将`List`置于内层`Stack`中，通过上下`safeAreaPadding`为标题栏和输入栏预留空间。两个栏位放在同一个`Column`中，再由外层`Stack`叠放到列表上方。通过`background`将两条半透明背景分别延伸至顶部和底部，栏位内的控件仍按安全区域布局。`Column`通过[hitTestBehavior](../reference/apis-arkui/arkui-ts/ts-universal-attributes-hit-test-behavior.md#hittestbehavior)设置为`HitTestMode.Transparent`，以便列表接收滚动事件。
 
 <!-- @[safe_area_expand_rolling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Rolling.ets) -->
 
@@ -723,9 +733,9 @@ struct Rolling {
 }
 ```
 
-先将列表滚到中段，再在同一位置切换裁剪模式。图13中的标题栏和输入栏都延伸到了窗口边缘。左图使用`CONTENT_ONLY`，消息在标题栏下沿和输入栏上沿截断。右图使用`SAFE_AREA`，消息可以从两条半透明栏位下方透出，经过系统避让区域，一直显示到窗口的上下边缘。滚到首项或末项时，消息仍按安全区域的布局边界停靠。
+先将列表滚到中段，再在同一位置切换裁剪模式。图14中的标题栏和输入栏都延伸到了窗口边缘。左图使用`CONTENT_ONLY`，消息在标题栏下沿和输入栏上沿截断。右图使用`SAFE_AREA`，消息可以从两条半透明栏位下方透出，经过系统避让区域，一直显示到窗口的上下边缘。滚到首项或末项时，消息仍按安全区域的布局边界停靠。
 
-**图13** 聊天消息在相同滚动位置的裁剪对照
+**图14** 聊天消息在相同滚动位置的裁剪对照
 
 | `CONTENT_ONLY` | `SAFE_AREA` |
 | --- | --- |
@@ -733,13 +743,13 @@ struct Rolling {
 
 **为多个List统一设置默认裁剪策略**
 
-本例使用[UIContext.applyDefaultImmersiveStrategy](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy)和[ImmersiveStrategy.LIST_EXPAND_SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-appendix-enums.md#immersivestrategy)。
+本例使用`UIContext.applyDefaultImmersiveStrategy`和`ImmersiveStrategy.LIST_EXPAND_SAFE_AREA`。
 
 从API版本26.1.0开始，若应用内多个`List`需要统一采用安全区域裁剪，可在首次布局前调用`UIContext.applyDefaultImmersiveStrategy`统一配置默认策略。单个`List`显式设置的`clipContent`（非`DEFAULT`）仍优先于应用默认策略。
 
 1. 在同一`Row`中横向排列三个纵向滚动的`List`。在包住`Row`的`Stack`上设置上下`safeAreaPadding`，使组件级避让区域分别接壤顶部和底部的系统避让区域。三列均使用应用的默认裁剪行为。
 2. 从示例首页打开「列表默认策略」。点击「重启并启用安全区域裁剪」时，示例通过[ApplicationContext.restartApp](../reference/apis-ability-kit/js-apis-inner-application-applicationContext.md#applicationcontextrestartapp12)重启应用并回到同一页。`StrategyAbility`读取启动参数，页面在`aboutToAppear`中应用策略。
-3. 重新打开后，三列从相同的初始滚动位置显示。比较图14中三列在上下预留区域内的可见范围。点击「重启并恢复默认裁剪」可以回到原来的效果。
+3. 重新打开后，三列从相同的初始滚动位置显示。比较图15中三列在上下预留区域内的可见范围。点击「重启并恢复默认裁剪」可以回到原来的效果。
 
 <!-- @[safe_area_expand_strategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Strategy.ets) -->
 
@@ -839,34 +849,32 @@ struct Strategy {
 }
 ```
 
-**图14** 三列列表应用默认裁剪策略前后的对照
+**图15** 三列列表应用默认裁剪策略前后的对照
 
 | 使用组件默认行为 | 应用列表安全区域裁剪策略 |
 | --- | --- |
 | <img src="figures/safe-area-guide-strategy-off.jpeg" width="270" alt="三列列表项统一在上下内容区边界处裁剪"> | <img src="figures/safe-area-guide-strategy-on.jpeg" width="270" alt="启用应用默认策略后，三列列表项均可显示到上下预留区域"> |
 
-<!--Del-->
-**使用动态尺寸的边缘操作区（系统应用）**
+<!--RP1-->
+**使用动态尺寸的边缘操作区**
 
-本例使用[safeAreaInset](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area-sys.md#safeareainset)、`Scroll`和[clipContent](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#clipcontent14)（[ContentClipMode.SAFE_AREA](../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#contentclipmode14枚举说明)）。
+本例使用`Stack`、`safeAreaPadding`、[onAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-area-change-event.md#onareachange)、[Scroll](../reference/apis-arkui/arkui-ts/ts-container-scroll.md)和`clipContent`（`ContentClipMode.SAFE_AREA`）。
 
-系统应用需要让底部操作区按自身内容高度动态占用避让空间时，可使用`safeAreaInset`（API版本26.1.0起支持）。请选择示例工程的`system`产品，使用包含该接口的系统SDK构建，并以系统应用签名运行。
+当底部操作区的高度随内容展开或收起动态变化时，可通过外层`Stack`叠放主体滚动容器与底部操作区，并监听操作区的实际高度同步更新内层容器的`safeAreaPadding`，使`Scroll`的停靠底边随操作区高度联动变化。
 
-1. 在宿主`Stack`上设置`safeAreaInset({ bottom: ... })`，由宿主管理底部操作区。主体`Scroll`使用扣除操作区后的布局空间。
-2. 将`Scroll`的裁剪模式设为`ContentClipMode.SAFE_AREA`。滚动时操作区保持固定，内容可以从半透明操作区下方经过。
-3. 收起操作区并滚到末项。展开路线详情后再次滚到底。操作区增高时，`Scroll`的布局底边上移，末项的下沿停在新的布局底边处。
+1. 在外层`Stack`中底部对齐叠放操作区，并通过`onAreaChange`实时获取操作区高度写入状态变量`barHeight`。
+2. 在包裹`Scroll`的内层`Stack`上绑定`safeAreaPadding({ bottom: this.barHeight })`，将`Scroll`的裁剪模式设为`ContentClipMode.SAFE_AREA`。滚动时操作区保持固定，内容可以从半透明操作区下方经过。
+3. 收起操作区并滚到末项。展开路线详情后再次滚到底。操作区增高时，`Scroll`的布局底边随`safeAreaPadding`同步上移，末项的下沿停在新的布局底边处。
 
-同一容器在同一物理边同时设置`safeAreaPadding`和`safeAreaInset`时，有效避让范围取两者的较大值。跨容器时，仍按同一方向上的邻接关系累计。
-
-<!-- @[safe_area_expand_inset](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/inset/src/main/ets/scenes/Inset.ets) -->
+<!-- @[safe_area_expand_dynamic_bar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/DynamicBar.ets) -->
 
 ```ts
-// 展开或收起底部操作区，观察操作区占用的高度如何影响Scroll的布局和显示范围。
-// 系统应用示例，需使用包含safeAreaInset声明的系统SDK构建。
+// 展开或收起底部操作区，通过实测高度更新safeAreaPadding，观察Scroll的布局和显示范围。
 @Entry
 @Component
-struct Inset {
+struct DynamicBar {
   @State showNote: boolean = false;
+  @State barHeight: number = 0;
   private rows: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
   @Builder
@@ -888,46 +896,59 @@ struct Inset {
   }
 
   build() {
-    Stack() {
-      Scroll() {
-        Column({ space: 10 }) {
-          ForEach(this.rows, (item: number) => {
-            Text($r('app.string.trail_number', item))
-              .width('100%')
-              .height(50)
-              .padding({ left: 16 })
-              .backgroundColor('#DDEBFF')
-          }, (item: number) => item.toString())
+    Stack({ alignContent: Alignment.Bottom }) {
+      Stack() {
+        Scroll() {
+          Column({ space: 10 }) {
+            ForEach(this.rows, (item: number) => {
+              Text($r('app.string.trail_number', item))
+                .width('100%')
+                .height(50)
+                .padding({ left: 16 })
+                .backgroundColor('#DDEBFF')
+            }, (item: number) => item.toString())
+          }
+          .width('100%')
         }
-        .width('100%')
+        .width(LayoutPolicy.matchParent)
+        .height(LayoutPolicy.matchParent)
+        .id('dynamic-scroll')
+        .clipContent(ContentClipMode.SAFE_AREA)
       }
-      .width(LayoutPolicy.matchParent)
-      .height(LayoutPolicy.matchParent)
-      .id('inset-scroll')
-      .clipContent(ContentClipMode.SAFE_AREA)
+      .width('100%')
+      .height('100%')
+      // 按底部操作区实测高度动态预留组件级避让区域。
+      .safeAreaPadding({ bottom: this.barHeight })
+
+      Column() {
+        this.actions()
+      }
+      .width('100%')
+      .onAreaChange((_, area) => {
+        const nextHeight = Number(area.height);
+        if (nextHeight >= 0 && nextHeight !== this.barHeight) {
+          this.barHeight = nextHeight;
+        }
+      })
     }
     .width('100%')
     .height('100%')
-    // 按操作区实际占用的高度动态预留底部避让区域。
-    .safeAreaInset({ bottom: { content: () => { this.actions(); } } })
   }
 }
 ```
 
 两次都滚到底，对照末项和底部操作区上沿的位置。
 
+**图16** 动态边缘操作区收起与展开后滚到底的对照
+
 | 收起后滚到底 | 展开后滚到底 |
 | --- | --- |
 | <img src="figures/safearea-inset-closed.jpeg" width="270" alt="收起底部操作区并滚到底，末项停在按钮所在区域的上方"> | <img src="figures/safe-area-guide-inset.jpeg" width="270" alt="展开路线详情并滚到底，末项随操作区上沿一起抬高"> |
-<!--DelEnd-->
+<!--RP1End-->
 
-### 窗口方向变化与分栏
+### 分栏场景下局部延伸
 
-横屏分栏或屏幕旋转会改变组件与系统避让区域的邻接关系。在分栏页面中，通常仅需延伸媒体或地图所在的局部栏位。在窗口方向动态变化时，则需配合工程配置让框架自动重算避让区域并重新定位前景内容。两个示例均复用上文的`trail_map.svg`。
-
-**横屏分栏中的局部延伸**
-
-本例使用`Row`、`Stack`和[ignoreLayoutSafeArea](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)。
+当页面由多个视觉特征不同的区域组成时（例如横屏左右分栏或上下异色图文页），通常无需整页统一延伸，而是仅对地图、头图等需要铺展的局部区域按边延伸，其余栏位维持默认避让。本例复用上文的`trail_map.svg`，使用`Row`、`Stack`、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)和`ignoreLayoutSafeArea`。
 
 横屏路线详情页同时展示左侧地图与右侧路线说明。将`ignoreLayoutSafeArea`仅设置在左栏的`Image`上，地名标签作为图像的兄弟组件留在左栏安全区域内，右栏文字与按钮继续按`Row`常规布局避让系统栏。在横屏下切换地图延伸状态时，仅左侧地图会延伸至上下窗口边缘，右侧内容保持不变。
 
@@ -1005,7 +1026,7 @@ struct Columns {
 }
 ```
 
-**图15** 横屏路线页中地图栏的局部延伸
+**图17** 横屏路线页中地图栏的局部延伸
 
 地图在安全区域内布局
 
@@ -1015,11 +1036,9 @@ struct Columns {
 
 <img src="figures/safe-area-guide-columns.jpeg" width="480" alt="左侧地图延伸至上下系统栏，右侧路线说明和按钮位置保持避让">
 
-**屏幕旋转与挖孔避让**
+### 自适应窗口变化
 
-本例使用`module.json5`配置和[background](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#background10)（`LayoutSafeAreaEdge.ALL`）。
-
-窗口方向改变后，ArkUI会根据当前窗口的避让信息重新计算安全区域。地图背景继续向接壤的边延伸，路线卡片按新的安全区域重新定位并更新内容区尺寸。
+屏幕旋转或设备姿态切换会动态改变窗口尺寸、挖孔方位以及组件与系统避让区域的邻接关系。配合工程配置启用旋转和挖孔避让后，ArkUI会根据当前窗口的避让信息自动重算安全区域。地图背景继续向接壤的边延伸，路线卡片按新的安全区域重新定位并更新内容区尺寸。本例复用上文的`trail_map.svg`，使用`module.json5`配置和`background`（`LayoutSafeAreaEdge.ALL`）。
 
 - 要允许窗口自动旋转，在`module.json5`的`module.abilities`中将对应UIAbility的`orientation`设为`auto_rotation`，具体取值参见[启动方向配置](../quick-start/module-configuration-file.md#abilities标签)。
 - 要启用挖孔避让，在`module.metadata`中加入`{ "name": "avoid_cutout", "value": "true" }`，配置规则参见[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)。
@@ -1081,7 +1100,7 @@ struct Rotation {
 }
 ```
 
-**图16** 竖屏和横屏下的窗口布局效果
+**图18** 竖屏和横屏下的窗口布局效果
 
 竖屏
 
@@ -1091,12 +1110,12 @@ struct Rotation {
 
 <img src="figures/safe-area-guide-landscape.jpeg" width="480" alt="横屏实拍，背景与路线卡片随窗口重新布局，卡片显示横屏内容区域尺寸">
 
-**图17** 居中挖孔设备的横竖屏避让
+**图19** 居中挖孔设备的横竖屏避让
 
 <img src="figures/safe-area-guide-rotation.png" width="760" alt="竖屏时挖孔位于顶部状态栏的避让区域内。切换到图示横屏方向后，右侧形成挖孔避让区域，安全区域右边界向内调整。">
 
-**图18** 角部挖孔平板的横竖屏避让
+**图20** 角部挖孔平板的横竖屏避让
 
 <img src="figures/safearea-tablet-cutout.png" width="760" alt="平板竖屏时，挖孔位于右上角，窗口上下两边避让。顺时针旋转90度后，挖孔移到右下角，窗口上、右、下三边避让。">
 
-图17和图18示意启用挖孔避让后的布局。实际避让边界随设备形态和窗口状态变化。
+图19和图20示意启用挖孔避让后的布局。实际避让边界随设备形态和窗口状态变化。
