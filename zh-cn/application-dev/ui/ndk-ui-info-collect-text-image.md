@@ -387,7 +387,7 @@ napi_value GetPageText(napi_env env, napi_callback_info info)
 
 ``` TypeScript
 export interface PageTextItem {
-  // 原生节点ID，与ArkTS组件的.id('sampleText')不同，也无关联性。
+  // 原生节点ID；它与ArkTS组件的.id('sampleText')不同。
   id: number;
   // 相对于目标窗口的物理像素坐标[x, y, width, height]。
   rect: number[];
@@ -399,7 +399,7 @@ export interface PageTextResult {
   texts: PageTextItem[];
 }
 
-/** 解析原生页面文本API返回的带版本 JSON。 */
+/** 解析原生页面文本API返回的带版本JSON。 */
 export function parsePageText(json: string): PageTextResult {
   const result: PageTextResult = JSON.parse(json) as PageTextResult;
   if (result.schemaVersion !== 1 || !Array.isArray(result.texts)) {
