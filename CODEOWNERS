@@ -4081,9 +4081,9 @@ zh-cn/application-dev/reference/apis-device-certificate-kit/js-apis-certManager.
 zh-cn/application-dev/reference/apis-device-certificate-kit/js-apis-certManagerDialog.md @chaceli @chande @zengyawen
 zh-cn/application-dev/reference/apis-device-certificate-kit/js-apis-UkeyAuthExtensionAbility.md @chaceli @chande @zengyawen
 zh-cn/application-dev/reference/apis-device-certificate-kit/js-apis-UkeyAuthExtensionContext.md @chaceli @chande @zengyawen
-zh-cn/application-dev/reference/apis-distributedservice-kit/capi-devicemanager.md @liwei_hw @hwzhangchuang @hu-zhiqiong
-zh-cn/application-dev/reference/apis-distributedservice-kit/capi-oh-device-manager-err-code-h.md @liwei_hw @hwzhangchuang @hu-zhiqiong
-zh-cn/application-dev/reference/apis-distributedservice-kit/capi-oh-device-manager-h.md @liwei_hw @hwzhangchuang @hu-zhiqiong
+zh-cn/application-dev/reference/apis-distributedservice-kit/capi-devicemanager.md @liwei_hw @hwzhangchuang @hu-zhiqiang1
+zh-cn/application-dev/reference/apis-distributedservice-kit/capi-oh-device-manager-err-code-h.md @liwei_hw @hwzhangchuang @hu-zhiqiang1
+zh-cn/application-dev/reference/apis-distributedservice-kit/capi-oh-device-manager-h.md @liwei_hw @hwzhangchuang @hu-zhiqiang1
 zh-cn/application-dev/reference/apis-distributedservice-kit/errorcode-conversation.md @wangrui7 @yangyang2 @hu-zhiqiong
 zh-cn/application-dev/reference/apis-distributedservice-kit/errorcode-device-manager.md @hwzhangchuang @hu-zhiqiong
 zh-cn/application-dev/reference/apis-distributedservice-kit/errorcode-devicestatus.md @hobbycao @huangkai71 @gsxiaowen @lee_jet520 @hu-zhiqiong
@@ -4095,8 +4095,8 @@ zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-device-manag
 zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-devicestatus-cooperate-sys.md @wuliangdong @hanruofei @hu-zhiqiong
 zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributed-abilityConnectionManager-sys.md @hobbycao @gsxiaowen @hu-zhiqiong
 zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributed-abilityConnectionManager.md @hobbycao @gsxiaowen @hu-zhiqiong
-zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedDeviceManager-sys.md @hwzhangchuang @hu-zhiqiong
-zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md @hwzhangchuang @hu-zhiqiong
+zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedDeviceManager-sys.md @hwzhangchuang @hu-zhiqiang1
+zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedDeviceManager.md @hwzhangchuang @hu-zhiqiang1
 zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedExtensionAbility.md @hobbycao @gsxiaowen @hu-zhiqiong
 zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedExtensionContext.md @hobbycao @gsxiaowen @hu-zhiqiong
 zh-cn/application-dev/reference/apis-distributedservice-kit/js-apis-distributedHardwareManager-sys.md @hwzhangchuang @hu-zhiqiong
