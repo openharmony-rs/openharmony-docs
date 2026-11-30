@@ -8634,6 +8634,34 @@ Allows an application to call the genuine device authentication API to perform d
  
 **Valid since**: 26.0.1
 
+## ohos.permission.vehicle.MMA_OCCUPANT
+ 
+Allows an in-vehicle application to obtain occupant status, including seat occupancy and occupant types.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+ 
+## ohos.permission.vehicle.MMA_CARSTATUS
+ 
+Allows an in-vehicle application to obtain the real-time status of vehicle components.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Valid since**: 26.0.1
+
 ## ohos.permission.vehicle.SHUTDOWN
 
 Allows a system application to turn off the vehicle cabin power.

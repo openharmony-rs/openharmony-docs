@@ -1521,6 +1521,48 @@ Allows an application to be set as the user's default browser.
  
 **Since**: 26.0.1
 
+## ohos.permission.vehicle.MMA_ENERGYREFILL
+
+Allows in-vehicle applications to obtain the current energy refill status of the vehicle.
+
+<!--RP104--><!--RP104End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.MMA_WEATHER
+
+Allows in-vehicle applications to obtain the real-time weather of the environment where the vehicle is located.
+
+<!--RP105--><!--RP105End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.MMA_SPATIALACTION
+
+Allows an in-vehicle application to call spatial gesture APIs to enable contactless interaction for passengers.
+
+<!--RP106--><!--RP106End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
 ## ohos.permission.kernel.LOAD_CERTSIGN_LIBRARY
  
 Allows an application to load shared libraries that are signed with either binary or debug certificates.
