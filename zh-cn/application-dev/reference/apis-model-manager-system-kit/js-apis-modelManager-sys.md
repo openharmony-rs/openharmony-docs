@@ -626,7 +626,7 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 
 | 参数名     | 类型                                      | 必填 | 说明 |
 | ---------- | ----------------------------------------- | ---- | ---- |
-| modelInfo  | [ModelInfo](#modelinfo)                   | 是   | 表示模型信息。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。<br>若不传[ModelInfo](#modelinfo)的modelVersion，则基于已安装版本进行检查。 |
 | authResult | [DownloadAuthResult](#downloadauthresult) | 是   | 表示授权结果。 |
 
 **返回值：**
