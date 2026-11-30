@@ -1610,7 +1610,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   ```
  
 ## 常见问题
-### 同层渲染组件被拉伸该如何解决
+### 同层渲染组件被拉伸该的解决方法
 
 - 组件高度过大
   
@@ -1651,10 +1651,10 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   }
   ```
 
-### 如何将同层渲染组件捕获到的事件透传到Web前端
+### 将同层渲染组件捕获到的事件透传到Web前端的方法
 同层渲染手势事件通过[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)设置手势事件消费结果，可以选择系统组件侧或ArkWeb侧消费手势事件。如果要实现系统组件侧和ArkWeb侧同时消费手势事件，可以在[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)中将stopPropagation设置为false，即系统组件侧消费的同时可以将手势事件向上冒泡给ArkWeb。
 
-### 同层渲染页面显示该插件不支持该如何解决
+### 同层渲染页面显示该插件不支持的解决方法
 
 - 同层渲染开关[enableNativeEmbedMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativeembedmode11)未开启
 
@@ -1672,7 +1672,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
   如果使用&lt;embed&gt;标签，需要显式书写embed，并且type类型以"native/"开头；如果使用&lt;object&gt;标签，需要注册&lt;object&gt;标签及type类型。
 
-### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位该如何解决
+### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位的解决方法
 首先，需使用Stack包裹同层组件容器和BuilderNode。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
 <!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
  
