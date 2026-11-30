@@ -92,7 +92,7 @@
 
 窗口与系统界面元素显示的交叉区域称为**避让区域**，应用内组件通过避让，将关键显示组件避开避让区域显示，从而达到沉浸式效果。
 
-系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示。
+系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示，常见类型包括TYPE_SYSTEM（系统默认区域，如状态栏）、TYPE_CUTOUT（挖孔区域）、TYPE_NAVIGATION_INDICATOR（底部导航区域）等。
 
 系统提供两类避让相关数据用于布局避让：[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)表示按类型划分的窗口避让区域，由四个方向的[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)描述其范围；[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示窗口的避让区边衬，用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离。
 
@@ -170,7 +170,7 @@ interface AvoidAreaInsets {
 
 - [适配沉浸式布局](#适配沉浸式布局实现沉浸式效果)，将应用内容拓展到整个窗口显示区域，通过[布局避让](#应用布局避让)避免重要组件与系统界面元素重叠。
 
-## 隐藏系统界面元素实现沉浸式效果
+### 隐藏系统界面元素实现沉浸式效果
 
 可通过隐藏系统界面元素实现沉浸式效果，适用于游戏、电影等应用场景。例如，在相机大图页面隐藏状态栏以获得沉浸式的图片查看效果。
 
@@ -214,33 +214,27 @@ interface AvoidAreaInsets {
   }
   ```
 
-## 适配沉浸式布局实现沉浸式效果
-
-
-> **说明：**
-> 
-> 全局悬浮窗、模态窗口和系统窗口本身不具备获取避让区域的能力，如果需要在这些窗口中适配布局避让，需要使用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)接口使能避让区域能力后再进行布局避让。
+### 适配沉浸式布局实现沉浸式效果
 
 适配沉浸式布局的通用步骤如下：
 
 1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
 
-2. 获取并监听窗口避让区域，并在布局中对避让区域进行避让。根据场景需求从以下方案中选择其一：
-
-   > **说明：**
-   >
-   > 避让区域存在大小为0的情况，当获取到的避让区域为0时，开发者需注意针对性适配此时的页面区域和布局，避免贴边、内容裁剪等问题，以确保应用界面正常显示且具有良好的美观性。
-   >
-   > 开发者可以通过添加padding或添加占位组件的方式避让系统界面元素，此处以添加padding为例（具体数值为避让距离+10vp，防止在系统界面元素隐藏时布局内容贴边，开发者可以根据实际需求更改）。
+2. 获取并监听窗口避让区域AvoidArea或避让区边衬AvoidAreaInsets，并在布局中进行避让。根据场景需求从以下方案中选择其一：
 
    - [精确避让方案](#精确避让方案)：适用于需要精准避让挖孔区域的场景。
    - [避让区边衬方案](#避让区边衬方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
    - [使用@Env响应式环境变量](#使用env响应式环境变量)：适用于希望由系统驱动避让区域动态更新的场景。
-   - [旋转场景适配](#旋转场景适配)：旋转时窗口尺寸与避让区边衬回调不同步的进阶处理。
 
-### 精确避让方案
+#### 精确避让方案
 
 通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
+
+> **说明：**
+> 
+> 若全局悬浮窗、模态窗口和系统窗口需获取避让区域，需调用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)接口使能，否则获取到的避让区为空。
+>
+> 若应用窗口需获取三键导航避让区域，需调用[setFloatNavigationAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setfloatnavigationavoidareaenabled)接口使能，否则获取到的避让区为空。
 
 常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
@@ -292,8 +286,6 @@ import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0xF811;
-// 额外内边距：在避让区padding基础上增加的安全间距
-const EXTRA_PADDING: number = 10;
 const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
 const EMPTY_AVOID_AREA: window.AvoidArea = {
   topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
@@ -323,17 +315,11 @@ struct Index {
       }
       .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.getUIContext().px2vp(this.padding.top) + EXTRA_PADDING,
-        bottom: EXTRA_PADDING,
+        top: this.getUIContext().px2vp(this.padding.top),
+        bottom: 0,
         left: this.getUIContext().px2vp(this.padding.left),
         right: this.getUIContext().px2vp(this.padding.right)
       })
-
-      .margin({
-        left: this.getUIContext().px2vp(this.padding.left),
-        right: this.getUIContext().px2vp(this.padding.right)
-      })
-      .layoutWeight(1)
 
       Row() {
         Text($r('app.string.bottom_container'))
@@ -343,8 +329,8 @@ struct Index {
       }
       .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: EXTRA_PADDING,
-        bottom: this.getUIContext().px2vp(this.padding.bottom) + EXTRA_PADDING,
+        top: 0,
+        bottom: this.getUIContext().px2vp(this.padding.bottom),
         left: this.getUIContext().px2vp(this.padding.left),
         right: this.getUIContext().px2vp(this.padding.right)
       })
@@ -362,7 +348,7 @@ struct Index {
 }
 ```
 
-### 避让区边衬方案
+#### 避让区边衬方案
 
 通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。
 
@@ -403,7 +389,7 @@ export default class EntryAbility extends UIAbility {
 
   private initAvoidAreaInsets(win: window.Window): void {
     try {
-      const insets = win.getAvoidAreaInsets();
+      const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
       AppStorage.setOrCreate('topAvoidHeight', insets.top);
       AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
       AppStorage.setOrCreate('leftAvoidWidth', insets.left);
@@ -424,8 +410,6 @@ import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0xF811;
-// 额外内边距：在避让区边衬基础上增加的安全间距
-const EXTRA_PADDING: number = 10;
 
 @Entry
 @Component
@@ -451,17 +435,12 @@ struct Index {
       }
       .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.getUIContext().px2vp(this.topAvoidHeight) + EXTRA_PADDING,
-        bottom: EXTRA_PADDING,
+        top: this.getUIContext().px2vp(this.topAvoidHeight),
+        bottom: 0,
         left: this.getUIContext().px2vp(this.leftAvoidWidth),
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
       })
 
-      .margin({
-        left: this.getUIContext().px2vp(this.leftAvoidWidth),
-        right: this.getUIContext().px2vp(this.rightAvoidWidth)
-      })
-      .layoutWeight(1)
       // 避让底部
       Row() {
         Text($r('app.string.bottom_container'))
@@ -471,8 +450,8 @@ struct Index {
       }
       .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: EXTRA_PADDING,
-        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + EXTRA_PADDING,
+        top: 0,
+        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight),
         left: this.getUIContext().px2vp(this.leftAvoidWidth),
         right: this.getUIContext().px2vp(this.rightAvoidWidth)
       })
@@ -490,7 +469,65 @@ struct Index {
 }
 ```
 
-### 使用@Env响应式环境变量
+旋转场景下，窗口尺寸和避让区边衬均会发生变化，开发者需要注册[on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange7)和[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化并对窗口内容做动态布局。由于两个回调独立触发、不保证同时完成，开发者可以在各自回调中缓存另一回调的最新值，任一回调触发时都使用最新缓存的窗口尺寸和避让区边衬重新布局。
+
+<!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets) -->
+
+``` TypeScript
+class RotationEntryAbility extends UIAbility {
+  private mainWindow: window.Window | undefined = undefined;
+  // 缓存窗口尺寸和避让区边衬
+  private windowSize: window.Size = { width: 0, height: 0 };
+  private avoidAreaInsets: window.AvoidAreaInsets = { top: 0, left: 0, right: 0, bottom: 0 };
+
+  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
+    try {
+      this.mainWindow = windowStage.getMainWindowSync();
+      await this.mainWindow.setWindowLayoutFullScreen(true);
+
+      // 初始化缓存
+      this.windowSize = this.mainWindow.getWindowProperties().windowRect;
+      this.avoidAreaInsets = this.mainWindow.getAvoidAreaInsets();
+      this.updateLayout();
+
+      // 监听窗口尺寸变化
+      const sizeCallback = (size: window.Size): void => {
+        this.windowSize = size;
+        this.updateLayout();
+      };
+      this.mainWindow.on('windowSizeChange', sizeCallback);
+
+      // 监听避让区边衬变化
+      const insetsCallback = (): void => {
+        const insets: window.AvoidAreaInsets | undefined = this.mainWindow?.getAvoidAreaInsets();
+        if (!insets) {
+          return;
+        }
+        this.avoidAreaInsets = insets;
+        this.updateLayout();
+      };
+      this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
+    } catch (err) {
+      hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
+    }
+  }
+
+  // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
+  private updateLayout(): void {
+    const { width, height } = this.windowSize;
+    const { top, left, right, bottom } = this.avoidAreaInsets;
+    // 根据最新的尺寸和边衬计算布局，例如更新AppStorage供UI组件使用
+    AppStorage.setOrCreate('windowWidth', width);
+    AppStorage.setOrCreate('windowHeight', height);
+    AppStorage.setOrCreate('topAvoidHeight', top);
+    AppStorage.setOrCreate('bottomAvoidHeight', bottom);
+    AppStorage.setOrCreate('leftAvoidWidth', left);
+    AppStorage.setOrCreate('rightAvoidWidth', right);
+  }
+}
+```
+
+#### 使用@Env响应式环境变量
 
 还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
@@ -501,8 +538,6 @@ import { window } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const DOMAIN = 0xF811;
-// 额外内边距：在避让区padding基础上增加的安全间距
-const EXTRA_PADDING: number = 10;
 
 @Entry
 @Component
@@ -535,17 +570,11 @@ struct Index {
       }
       .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.avoidAreasVp.statusBar.topRect.height + EXTRA_PADDING,
-        bottom: EXTRA_PADDING,
+        top: this.avoidAreasVp.statusBar.topRect.height,
+        bottom: 0,
         left: this.avoidAreasVp.cutout.leftRect.width,
         right: this.avoidAreasVp.cutout.rightRect.width
       })
-
-      .margin({
-        left: this.avoidAreasVp.cutout.leftRect.width,
-        right: this.avoidAreasVp.cutout.rightRect.width
-      })
-      .layoutWeight(1)
 
       Row() {
         Text($r('app.string.bottom_container'))
@@ -555,8 +584,8 @@ struct Index {
       }
       .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: EXTRA_PADDING,
-        bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + EXTRA_PADDING,
+        top: 0,
+        bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
         left: this.avoidAreasVp.cutout.leftRect.width,
         right: this.avoidAreasVp.cutout.rightRect.width
       })
@@ -573,74 +602,6 @@ struct Index {
   }
 }
 ```
-
-### 旋转场景适配
-
-窗口旋转时，窗口尺寸和避让区边衬会同时发生变化，分别通过[on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange7)和[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)回调通知。这两个回调是独立触发的，不保证同时完成。
-
-如果开发者在尺寸变化回调中使用旧的避让区边衬进行布局，或在避让区边衬变化回调中使用旧的窗口尺寸进行布局，旋转过程中可能出现布局错乱，如内容溢出、避让不准等问题。
-
-推荐的处理方式：在两个回调中各自缓存对方的最新值，任一回调触发时都使用最新缓存的窗口尺寸和避让区边衬重新计算布局。
-
-``` TypeScript
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-const DOMAIN = 0x0000;
-
-export default class EntryAbility extends UIAbility {
-  private mainWindow: window.Window | undefined = undefined;
-  // 缓存窗口尺寸和避让区边衬
-  private windowSize: window.Size = { width: 0, height: 0 };
-  private avoidAreaInsets: window.AvoidAreaInsets = { top: 0, left: 0, right: 0, bottom: 0 };
-
-  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
-    try {
-      this.mainWindow = windowStage.getMainWindowSync();
-      await this.mainWindow.setWindowLayoutFullScreen(true);
-
-      // 初始化缓存
-      this.windowSize = this.mainWindow.getWindowProperties().windowRect;
-      this.avoidAreaInsets = this.mainWindow.getAvoidAreaInsets();
-      this.updateLayout();
-
-      // 监听窗口尺寸变化
-      const sizeCallback = (size: window.Size) => {
-        this.windowSize = size;
-        this.updateLayout();
-      };
-      this.mainWindow.on('windowSizeChange', sizeCallback);
-
-      // 监听避让区边衬变化
-      const insetsCallback = () => {
-        this.avoidAreaInsets = this.mainWindow!.getAvoidAreaInsets();
-        this.updateLayout();
-      };
-      this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
-    } catch (err) {
-      hilog.error(DOMAIN, 'testTag', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
-    }
-  }
-
-  // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
-  private updateLayout(): void {
-    const { width, height } = this.windowSize;
-    const { top, left, right, bottom } = this.avoidAreaInsets;
-    // 根据最新的尺寸和边衬计算布局，例如更新AppStorage供UI组件使用
-    AppStorage.setOrCreate('windowWidth', width);
-    AppStorage.setOrCreate('windowHeight', height);
-    AppStorage.setOrCreate('topAvoidHeight', top);
-    AppStorage.setOrCreate('bottomAvoidHeight', bottom);
-    AppStorage.setOrCreate('leftAvoidWidth', left);
-    AppStorage.setOrCreate('rightAvoidWidth', right);
-  }
-}
-```
-
-根据实际的UI界面显示或相关UI元素背景颜色等，还可以按需设置状态栏的文字颜色、背景色或设置导航区域的显示或隐藏，以使UI界面效果呈现和谐。状态栏和导航区域默认是透明的，透传的是应用界面的背景色。
-
-   此例中UI颜色比较简单，故未对状态栏文字颜色、背景色进行设置，未对导航区域进行隐藏。
 
 | 未适配沉浸式布局与避让区 | 适配沉浸式布局与避让区 |
 | -------- | -------- |
