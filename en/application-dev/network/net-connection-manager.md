@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=d5586429eae1a0e5f1577e7d7d390bb13247ac14 translatedAt=2026-11-05T00:50:31.272Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f9d97b495b7fa2d5cff45b4bd8ddecfe1455b76d translatedAt=2026-11-30T07:00:46.802Z nl=1 -->
 
 ## Introduction
 
@@ -69,7 +69,13 @@ The following describes the development procedure specific to each application s
    let TIMEOUT = 10 * NETWORK_CONNECTION_TIMEOUT;
    
    // Create a NetConnection object.
-   let conn = connection.createNetConnection(netSpecifier, TIMEOUT);
+   let conn: connection.NetConnection | undefined = undefined;
+   try {
+     conn = connection.createNetConnection(netSpecifier, TIMEOUT);
+   } catch (err) {
+     let error = err as BusinessError;
+     hilog.error(0x0000, 'testTag', `createNetConnection failed, code: ${error.code}, message: ${error.message}`);
+   }
    ```
 
 4. Call [on()](../reference/apis-network-kit/js-apis-net-connection.md#onnetavailable) to subscribe to desired events. You must pass in **type** and **callback**.
@@ -161,11 +167,16 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 <!-- @[monitor_default_network_change](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/NetWork_Kit/NetWorkKit_NetManager/NetConnection_Manage_case/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
-const netConnection = connection.createNetConnection();
-/* Listen for changes of the default network */
-netConnection.on('netAvailable', (data: connection.NetHandle) => {
+try {
+  const netConnection = connection.createNetConnection();
+  /* Listen for changes of the default network */
+  netConnection.on('netAvailable', (data: connection.NetHandle) => {
   hilog.info(0x0000, 'testTag', JSON.stringify(data));
-});
+  });
+  } catch (err) {
+  let error = err as BusinessError;
+  hilog.error(0x0000, 'testTag', `createNetConnection failed, code: ${error.code}, message: ${error.message}`);
+  }
 ```
 ### Re-establishing the Network Connection When the Default Network Is Changed
 
@@ -197,7 +208,7 @@ function useSocket() {
   sock.connect(tcpConnectOptions, (err: BusinessError) => {
     if (err) {
       hilog.error(0x0000, 'testTag', 'connect fail: '+JSON.stringify(err));
-    // ···
+      // ...
       return;
     }
     hilog.info(0x0000, 'testTag', 'connect success');
@@ -214,33 +225,39 @@ function useSocket() {
 function socketSend(tcpSendOptions: socket.TCPSendOptions) {
   sock.send(tcpSendOptions).then(() => {
     hilog.info(0x0000, 'testTag', 'send success');
-    // ···
+    // ...
   }).catch((err: BusinessError) => {
     hilog.error(0x0000, 'testTag', 'send fail');
-    // ···
+    // ...
   });
 }
 
 function socketTest() {
-  const netConnection = connection.createNetConnection();
+  let netConnection: connection.NetConnection | undefined = undefined;
+try {
+  netConnection = connection.createNetConnection();
+} catch (err) {
+  let error = err as BusinessError;
+  hilog.error(0x0000, 'testTag', `createNetConnection failed, code: ${error.code}, message: ${error.message}`);
+}
   // The original socket becomes invalid if the network is disconnected due to network switching. In this case, you need to create a new socket.
-  netConnection.on('netAvailable', (netHandle: connection.NetHandle) => {
+  netConnection?.on('netAvailable', (netHandle: connection.NetHandle) => {
     hilog.info(0x0000, 'testTag', 'default network changed: ' + JSON.stringify(netHandle));
     sock.close();
     sock = socket.constructTCPSocketInstance();
     // Send data over the socket.
     useSocket();
   });
-// ···
+  // ...
     // Register an observer for network status changes.
-    netConnection.register((error: BusinessError) => {
+    netConnection?.register((error: BusinessError) => {
       if (error) {
         hilog.error(0x0000, 'testTag', 'register fail: ' + JSON.stringify(error));
       } else {
         hilog.info(0x0000, 'testTag', 'register success');
       }
     });
-    // ···
+    // ...
 }
 ```
 
@@ -262,6 +279,7 @@ Close the original socket and re-establish a socket connection when the default 
    // Import the connection namespace from @kit.NetworkKit.
    import { connection } from '@kit.NetworkKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
+   import { BusinessError } from '@kit.BasicServicesKit';
    // ...
        // Call getAllNets to obtain the list of all connected networks via Array<NetHandle>.
        connection.getAllNets().then((data: connection.NetHandle[]) => {
@@ -271,6 +289,8 @@ Close the original socket and re-establish a socket connection when the default 
            GlobalContext.getContext().netList = data;
            // ...
          }
+       }).catch((error: BusinessError) => {
+         hilog.error(0x0000, 'testTag', 'getAllNets error: ' + JSON.stringify(error));
        });
    ```
 ## Querying the Connection Information of the Default Network or the Specified Network
@@ -288,13 +308,14 @@ Close the original socket and re-establish a socket connection when the default 
     // Import the connection namespace from @kit.NetworkKit.
     import { connection } from '@kit.NetworkKit';
     import { hilog } from '@kit.PerformanceAnalysisKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
     // ···
         let netHandleInfo:connection.NetHandle|null = null;
         // Call **getDefaultNet** to obtain the default data network specified by **NetHandle**.
         connection.getDefaultNet().then((data: connection.NetHandle) => {
           if (data.netId == 0) {
-            hilog.info(0x0000, 'testTag', `don't have defaultNet`);
-            // If the obtained netid of netHandler is 0 when no default network is specified, an exception has occurred and extra processing is needed.
+            hilog.error(0x0000, 'testTag', `don't have defaultNet`);
+            // If no default network is available, the netid of the obtained NetHandle is 0, which requires additional handling.
             return;
           }
           if (data) {
@@ -342,13 +363,17 @@ Close the original socket and re-establish a socket connection when the default 
                     hilog.info(0x0000, 'testTag', JSON.stringify('NET_CAPABILITY_VALIDATED'));
                   }
                 }
-              });
+              }).catch((error: BusinessError) => {
+                hilog.error(0x0000, 'testTag', 'getNetCapabilities error: ' + JSON.stringify(error));
+              });    
             // Obtain network connection information based on the specified netHandle. Call this only after a valid netHandle is obtained.
             connection.getConnectionProperties(netHandleInfo).then((data: connection.ConnectionProperties) => {
               hilog.info(0x0000, 'testTag', 'getConnectionProperties get data: ' + JSON.stringify(data));
             })
           }
-        });
+        }).catch((error: BusinessError) => {
+          hilog.error(0x0000, 'testTag', 'getDefaultNet error: ' + JSON.stringify(error));
+        });    
     // ···
     ```
     

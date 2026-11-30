@@ -2,11 +2,11 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=eaf9a3423e56fef11b14600736f6791af6ae7703 translatedAt=2026-08-13T09:02:21.750Z pushedAt=2026-08-13T13:44:10.187Z -->
+<!-- md-trans-meta sourceCommit=8d23c2967d82542c091d8d1450e448744ccd894c translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
 Building on the basic syntax of TypeScript (TS), ArkTS further strengthens static checks and analysis. This allows for the detection of more errors during development, thereby enhancing program stability and running performance. This topic explains why it makes sense to migrate from the standard TS to ArkTS.
 

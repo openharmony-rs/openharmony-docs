@@ -2,11 +2,11 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao; @cy917474985-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=e5a8b53118a7829ca524ea0f0985d43bf735b6de translatedAt=2026-09-16T03:50:02.671Z pushedAt=2026-09-16T08:44:27.489Z -->
+<!-- md-trans-meta sourceCommit=8d23c2967d82542c091d8d1450e448744ccd894c translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
 ArkTS restricts the features of TypeScript (TS) that undermine development correctness or increase runtime overhead. This topic lists the TypeScript features restricted by ArkTS and provides recipes on code refactoring. ArkTS retains most syntax features of TypeScript. TypeScript features that are not mentioned in this topic are fully supported by ArkTS. For example, the custom decorators supported by ArkTS have the same syntax as those supported by TypeScript. After code refactoring based on the recipes in this topic, the code is still valid TypeScript code.
 
@@ -410,10 +410,10 @@ ArkTS supports usage of object literals if the compiler can infer to the classes
 
 Using literals to initialize classes and interfaces is specifically not supported in the following contexts:
 
-* Initialization of anything that has **any**, **Object**, or **object** type
-* Initialization of classes or interfaces with methods
+* Initialization of anything that has **any**, **Object**, or **object** type.
+* Initialization of classes or interfaces with methods.
 * Initialize a class that contains a custom **constructor** with parameters.
-* Initialization of classes with **readonly** fields
+* Initialization of classes with **readonly** fields.
 
 **Example 1**
 
@@ -1175,6 +1175,44 @@ foo();
 
 ArkTS does not support dynamic change of function object layout. Therefore, declaring properties on functions is not supported.
 
+**TypeScript**
+
+<!-- @[no_func_props_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoFuncProps.ts) -->
+
+``` TypeScript
+function logNumber(value: number): void {
+  console.info(value.toString());
+}
+
+logNumber.add = (left: number, right: number) => {
+  return left + right;
+};
+
+logNumber.sub = (left: number, right: number) => {
+  return left - right;
+};
+```
+
+**ArkTS**
+
+<!-- @[no_func_props](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoFuncProps.ets) -->
+
+``` TypeScript
+class NumberUtils {
+  static logNumber(value: number): void {
+    console.info(value.toString());
+  }
+
+  static add(left: number, right: number): number {
+    return left + right;
+  }
+
+  static sub(left: number, right: number): number {
+    return left - right;
+  }
+}
+```
+
 ### Function.apply and Function.call Are Not Supported
 
 **Rule:** arkts-no-func-apply-call
@@ -1184,6 +1222,32 @@ ArkTS does not support dynamic change of function object layout. Therefore, decl
 **Error code: 10605152**
 
 ArkTS does not support **Function.apply** or **Function.call** because these APIs are needed in the standard library to explicitly set the parameter **this** for the called function. In ArkTS, the semantics of **this** is restricted to the conventional OOP style, and the usage of **this** in function body is prohibited.
+
+**TypeScript**
+
+<!-- @[no_func_apply_call_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoFuncApplyCall.ts) -->
+
+``` TypeScript
+function sumValues(a: number, b: number): number {
+  return a + b;
+}
+
+let args: number[] = [2, 3];
+let result: number = sumValues.apply(null, args);
+```
+
+**ArkTS**
+
+<!-- @[no_func_apply_call](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoFuncApplyCall.ets) -->
+
+``` TypeScript
+function sumValues(a: number, b: number): number {
+  return a + b;
+}
+
+let args: number[] = [2, 3];
+let result: number = sumValues(args[0], args[1]);
+```
 
 ### Function.bind Is Not Supported
 
@@ -1195,6 +1259,41 @@ ArkTS does not support **Function.apply** or **Function.call** because these API
 
 ArkTS does not support **Function.bind**. These APIs are needed in the standard library to explicitly set the parameter **this** for the called function. In ArkTS, the semantics of **this** is restricted to the conventional OOP style, and the usage of **this** in function body is prohibited.
 
+**TypeScript**
+
+<!-- @[no_func_bind_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoFuncBind.ts) -->
+
+``` TypeScript
+class ValueHolder {
+  value: number = 42;
+
+  printValue() {
+    console.info(this.value.toString());
+  }
+}
+
+let holder = new ValueHolder();
+let boundPrintValue = holder.printValue.bind(holder);
+boundPrintValue(); // 42
+```
+
+**ArkTS**
+
+<!-- @[no_func_bind](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoFuncBind.ets) -->
+
+``` TypeScript
+class ValueHolder {
+  public value: number = 42;
+
+  printValue(): void {
+    console.info(this.value.toString());
+  }
+}
+
+let holder = new ValueHolder();
+let boundPrintValue = () => { holder.printValue(); };
+boundPrintValue(); // 42
+```
 
 ### Private # Identifiers Are Not Supported
 
@@ -1481,6 +1580,34 @@ c3.foo(); // Extra foo
 **Error Code: 10605149**
 
 ArkTS does not support using classes as objects (assigning them to objects, etc.). This is because in ArkTS, a **class** declaration introduces a new type, not a value.
+
+**TypeScript**
+
+<!-- @[no_classes_as_obj_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoClassesAsObj.ts) -->
+
+``` TypeScript
+function classDecorator(constructor: Function) {}
+
+class MyClass {
+  constructor() {}
+}
+
+// Pass the class to a function as an object.
+classDecorator(MyClass);
+```
+
+**ArkTS**
+
+<!-- @[no_classes_as_obj](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoClassesAsObj.ets) -->
+
+``` TypeScript
+class MyClass {
+  constructor() {}
+}
+
+// Use an instance of the class instead of the class itself.
+let myInstance = new MyClass();
+```
 
 ### Use class Instead of a Type with a Call Signature
 
@@ -1952,6 +2079,28 @@ type YI<Item, T extends Array<Item>> = Item;
 
 ArkTS does not support indexed access types. Use the type name instead.
 
+**TypeScript**
+
+<!-- @[no_aliases_by_index_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoAliasesByIndex.ts) -->
+
+``` TypeScript
+class Point {
+  x: number = 0;
+}
+
+// Access the type using an index.
+type PointXType = Point['x'];
+```
+
+**ArkTS**
+
+<!-- @[no_aliases_by_index](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoAliasesByIndex.ets) -->
+
+``` TypeScript
+// Use the corresponding type directly instead of indexed access.
+type PointXType = number;
+```
+
 ### Structural Typing Is Not Supported
 
 **Rule:** arkts-no-structural-typing
@@ -2193,6 +2342,65 @@ ArkTS supports only **Partial**, **Required**, **Readonly**, and **Record**, and
 For the **Partial\<T>** type, the generic parameter **T** must be a class or interface type.
 
 For objects of the **Record** type, the type of the value accessed using an index is a union type that contains **undefined**.
+
+**TypeScript**
+
+<!-- @[no_utility_types_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoUtilityTypes.ts) -->
+
+``` TypeScript
+interface Todo {
+  title: string;
+  description: string;
+  completed: boolean;
+}
+
+// Use Pick to select specific properties.
+type TodoPreview = Pick<Todo, 'title' | 'completed'>;
+
+const todo: TodoPreview = {
+  title: 'Clean room',
+  completed: false,
+};
+
+// Use Omit to omit specific properties.
+type TodoInfo = Omit<Todo, 'completed' | 'description'>;
+
+const todoInfo: TodoInfo = {
+  title: 'Pick up kids',
+};
+```
+
+**ArkTS**
+
+<!-- @[no_utility_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoUtilityTypes.ets) -->
+
+``` TypeScript
+interface Todo {
+  title: string;
+  description: string;
+  completed: boolean;
+}
+
+// Define the required interface directly instead of using Pick.
+interface TodoPreview {
+  title: string;
+  completed: boolean;
+}
+
+const todo: TodoPreview = {
+  title: 'Clean room',
+  completed: false,
+};
+
+// Define the required interface directly instead of using Omit.
+interface TodoInfo {
+  title: string;
+}
+
+const todoInfo: TodoInfo = {
+  title: 'Pick up kids',
+};
+```
 
 ### as const Assertions Are Not Supported
 
@@ -3419,6 +3627,39 @@ ArkTS does not support the **Symbol()** API because its most popular use cases m
 
 Only **Symbol.iterator** is supported.
 
+**TypeScript**
+
+<!-- @[no_symbol_api_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoSymbolApi.ts) -->
+
+``` TypeScript
+const uniqueId = Symbol('userId');
+const user = {
+  [uniqueId]: 'abc123',
+  name: 'Alice',
+};
+
+console.info(user[uniqueId]); // abc123
+```
+
+**ArkTS**
+
+<!-- @[no_symbol_api](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoSymbolApi.ets) -->
+
+``` TypeScript
+class User {
+  public userId: string = 'abc123';
+  public name: string = 'Alice';
+}
+
+let user = new User();
+console.info(user.userId); // abc123
+
+// ArkTS supports Symbol.iterator.
+let arr: number[] = [1, 2, 3];
+let iterator = arr[Symbol.iterator]();
+let result = iterator.next();
+```
+
 ### globalThis Is Not Supported
 
 **Rule:** arkts-no-globalthis
@@ -3469,6 +3710,41 @@ let x = M.abc;
 
 ArkTS does not support **new.target** because there is no concept of runtime prototype inheritance in the language. This feature is considered not applicable to static typing.
 
+**TypeScript**
+
+<!-- @[no_new_target_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/NoNewTargetCheck.ts) -->
+
+``` TypeScript
+class Logger {
+  constructor() {
+    if (!new.target) {
+      throw new Error('Logger must be called with new');
+    }
+    console.info('Logger instantiated with new');
+  }
+}
+
+new Logger();
+```
+
+**ArkTS**
+
+<!-- @[no_new_target](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/NoNewTargetCheck.ets) -->
+
+``` TypeScript
+class Logger {
+  constructor() {
+    // Use instanceof instead of new.target.
+    if (!(this instanceof Logger)) {
+      throw new Error('Logger must be called with new');
+    }
+    console.info('Logger instantiated with new');
+  }
+}
+
+new Logger();
+```
+
 ### Usage of Standard Libraries Is Restricted
 
 **Rule:** arkts-limited-stdlib
@@ -3514,6 +3790,45 @@ Properties and functions of the global object: **eval**
 **handler.has()**, **handler.isExtensible()**, **handler.ownKeys()**,
 
 **handler.preventExtensions()**, **handler.set()**, **handler.setPrototypeOf()**
+
+**TypeScript**
+
+<!-- @[limited_stdlib_ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/TypeScriptExample/LimitedStdlib.ts) -->
+
+``` TypeScript
+interface Target {
+  a: number;
+  b: number;
+}
+
+interface Source {
+  b: number;
+  c: number;
+}
+
+const target: Target = { a: 1, b: 2 };
+const source: Source = { b: 4, c: 5 };
+// Use Object.assign to merge objects.
+const returnedTarget = Object.assign(target, source);
+```
+
+**ArkTS**
+
+<!-- @[limited_stdlib](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTS/MigrationFromTypeScriptToArkTS/TsToArkTSRules/entry/src/main/ets/ArkTSLimitations/LimitedStdlib.ets) -->
+
+``` TypeScript
+class TargetClass {
+  public a: number = 0;
+  public b: number = 0;
+  public c: number = 0;
+}
+
+// Assign properties individually instead of using Object.assign.
+let target: TargetClass = new TargetClass();
+target.a = 1;
+target.b = 4;
+target.c = 5;
+```
 
 ### Usage of ESObject Type Is Restricted
 

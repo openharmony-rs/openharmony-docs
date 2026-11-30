@@ -5,7 +5,7 @@
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=3383cf6b2a36933eae9d88e06bbfad5f09f5363a translatedAt=2026-09-08T08:11:20.000Z pushedAt=2026-09-08T08:20:12.220Z -->
+<!-- md-trans-meta sourceCommit=f1e0fc297666e34d3d591ca4fbc8fa4116459019 translatedAt=2026-11-30T08:18:15.397Z nl=2 -->
 
 ## Stability
 1. [How do I troubleshoot the issue that an application often crashes during running?](napi-faq-about-stability.md#how-do-i-troubleshoot-the-issue-that-an-application-often-crashes-during-running) 
@@ -22,7 +22,7 @@
 1. [What should I do if the module fails to be loaded and the error message "Error message: is not callable" is displayed?](napi-faq-about-common-basic.md) 
 2. [How to ensure the order of asynchronous tasks in scenarios where a large number of ArkTS methods need to be called for communication?](napi-faq-about-common-basic.md#how-to-ensure-the-order-of-asynchronous-tasks-in-scenarios-where-a-large-number-of-arkts-methods-need-to-be-called-for-communication) 
 3. [Is there a convenient way to call back ArkTS?](napi-faq-about-common-basic.md#is-there-a-convenient-way-to-call-back-arkts) 
-4. [How do I invoke a function transferred from ArkTS in a C++ subthread?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs/faqs-ndk-26) 
+4. [How do I invoke a function transferred from ArkTS in a C++ subthread?](https://developer.huawei.com/consumer/en/doc/doccenter-dev-faq/ndk-development-faq-0006) 
 5. [How to ensure the correct mapping of data types and the security of memory management?](napi-faq-about-common-basic.md#how-to-ensure-the-correct-mapping-of-data-types-and-the-security-of-memory-management) 
 6. [Integrating a Third-Party Dynamic Link Library](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/integrate-third-party-dlls) 
 7. [What are the error codes of the napi_get_uv_event_loop API?](napi-faq-about-common-basic.md#what-are-the-error-codes-of-the-napi_get_uv_event_loop-api) 

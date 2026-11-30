@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=25aca279c768840d2a79533f3dcddb74eb11b624 translatedAt=2026-11-05T00:50:31.269Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f56a8a3b5172897487440c15d8601c374eb06081 translatedAt=2026-11-30T07:00:46.802Z nl=1 -->
 
 ## Scenario Overview
 
@@ -88,6 +88,8 @@ For the complete sample code, please refer to [DNS_case](https://gitcode.com/ope
            this.ipResult = JSON.stringify(data);
            hilog.info(0x0000, 'testTag', `Succeeded to get data: ${JSON.stringify(data)}`);
          });
+     }).catch((error: BusinessError) => {
+       hilog.error(0x0000, 'testTag', `getDefaultNet error: ${JSON.stringify(error)}`);
      });
    }
    ```
