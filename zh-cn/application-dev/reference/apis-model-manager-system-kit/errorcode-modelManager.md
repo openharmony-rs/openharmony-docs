@@ -3,11 +3,11 @@
 > **说明：**
 >
 > - 本模块接口为系统接口，错误码在系统应用调用模型管理接口时产生。接口详情参见[@ohos.data.modelManager (模型管理)(系统接口)](js-apis-modelManager-sys.md)。
-> - 通用错误码（201、202、401、801）的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-> - 本模块业务错误码由syscap编号、两位功能区段和三位区段内错误码组成，格式为999FFEEE，其中999为syscap编号占位，注册后统一回填。功能区段划分：01-内部错误，02-模型配置错误，03-下载执行错误，04-下载授权错误。
-> - 99904002、99904003仅通过[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段送达，不作为Promise拒绝结果抛出。
+> - 通用错误码（201、202、801）的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+> - 本模块业务错误码由syscap编号、两位功能区段和三位区段内错误码组成，格式为370FFEEE，其中370为syscap编号。功能区段划分：01-内部错误，02-模型配置错误，03-下载执行错误，04-下载授权错误。
+> - 37004002、37004003仅通过[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段送达，不作为Promise拒绝结果抛出。
 
-## 99901001 内部服务错误
+## 37001001 内部服务错误
 
 **错误信息：**
 
@@ -28,7 +28,7 @@ Internal service error.
 1. 稍后重试。
 2. 若持续失败，请收集hilog日志并联系系统团队定位。
 
-## 99901002 模型处理失败
+## 37001002 模型处理失败
 
 **错误信息：**
 
@@ -49,30 +49,11 @@ Model processing failed.
 1. 检查网络连接和磁盘空间后重试。
 2. 若持续失败，请收集hilog日志并联系系统团队定位。
 
-## 99901003 请求超时
+## 37002001 模型不存在
 
 **错误信息：**
 
-The request has timed out.
-
-**错误描述：**
-
-请求超时，单次IPC请求等待超过30000 ms。模型下载总时长不受该上限约束。
-
-**可能原因：**
-
-1. 模型管理服务负载过高或响应缓慢。
-2. 服务进程正在重启。
-
-**处理步骤：**
-
-1. 稍后重试。
-
-## 99902001 模型不存在
-
-**错误信息：**
-
-The model is not found in the configuration.
+Model not found.
 
 **错误描述：**
 
@@ -87,29 +68,30 @@ The model is not found in the configuration.
 
 1. 检查模型名称是否正确。
 
-## 99902002 模型未预装
+## 37002002 模型未安装
 
 **错误信息：**
 
-The model is not preinstalled.
+Model not installed.
 
 **错误描述：**
 
-模型为ROM模型，但未随系统预装。
+模型未安装在设备上。
 
 **可能原因：**
 
-1. 当前系统版本未预装该模型。
+1. 模型尚未下载或安装。
+2. 模型已被卸载。
 
 **处理步骤：**
 
-1. 检查系统版本，或升级系统版本后重试。
+1. 调用downloadModel下载并安装模型后重试。
 
-## 99902003 模型不支持
+## 37002003 模型不支持
 
 **错误信息：**
 
-The model is not supported.
+Model not supported.
 
 **错误描述：**
 
@@ -125,11 +107,11 @@ The model is not supported.
 1. 检查模型名称是否正确。
 2. 升级系统版本后重试。
 
-## 99902004 无可用新版本
+## 37002004 无可用新版本
 
 **错误信息：**
 
-No new version is available.
+No new version available.
 
 **错误描述：**
 
@@ -144,11 +126,11 @@ No new version is available.
 
 1. 无需处理；可通过checkModelUpdate接口检查更新。
 
-## 99903001 当前模型状态不允许操作
+## 37003001 当前模型状态不允许操作
 
 **错误信息：**
 
-The current model status does not allow the operation.
+Operation not allowed in current state.
 
 **错误描述：**
 
@@ -162,65 +144,29 @@ The current model status does not allow the operation.
 
 1. 通过getInstallModelInfo查询模型当前状态，待状态允许后重试。
 
-## 99903003 模型正在安装
+## 37003002 下载任务不存在
 
 **错误信息：**
 
-The model is installing.
+Download task not found.
 
 **错误描述：**
 
-模型正处于拷贝（COPYING）、安装（INSTALLING）或编译（COMPILING）过程中，不允许执行暂停、恢复、取消等操作。
+指定的下载任务不存在，无法执行暂停、恢复或取消操作。
 
 **可能原因：**
 
-1. 模型处于COPYING、INSTALLING或COMPILING状态。
+1. 下载任务已完成、已取消或尚未创建。
 
 **处理步骤：**
 
-1. 等待模型安装或编译完成后再执行相关操作。
+1. 通过getInstallModelInfo查询模型状态，确认存在进行中的下载任务后重试。
 
-## 99903004 网络不可用
-
-**错误信息：**
-
-The network is unavailable.
-
-**错误描述：**
-
-当前网络异常，无法执行模型下载。
-
-**可能原因：**
-
-1. 设备网络异常或未连接网络。
-
-**处理步骤：**
-
-1. 检查网络连接后重试。
-
-## 99903006 WLAN不可用
+## 37003003 WLAN自动下载关闭
 
 **错误信息：**
 
-WLAN is unavailable.
-
-**错误描述：**
-
-仅允许WLAN下载的模型在WLAN不可用时无法下载。
-
-**可能原因：**
-
-1. WLAN未连接或不可用。
-
-**处理步骤：**
-
-1. 连接WLAN后重试。
-
-## 99903007 WLAN自动下载开关关闭
-
-**错误信息：**
-
-The WLAN auto-download switch is turned off.
+WLAN auto download disabled.
 
 **错误描述：**
 
@@ -234,11 +180,65 @@ The WLAN auto-download switch is turned off.
 
 1. 开启WLAN自动下载开关后重试。
 
-## 99904001 等待下载授权
+## 37003004 网络不可用
 
 **错误信息：**
 
-The download is waiting for user authorization.
+Network unavailable.
+
+**错误描述：**
+
+当前网络异常，无法执行模型下载。
+
+**可能原因：**
+
+1. 设备网络异常或未连接网络。
+
+**处理步骤：**
+
+1. 检查网络连接后重试。
+
+## 37003005 磁盘空间不足
+
+**错误信息：**
+
+Insufficient disk space.
+
+**错误描述：**
+
+设备存储空间不足，无法完成模型下载或解压安装。
+
+**可能原因：**
+
+1. 设备可用存储空间不足。
+
+**处理步骤：**
+
+1. 清理设备存储空间后重试。
+
+## 37003006 WLAN不可用
+
+**错误信息：**
+
+WLAN unavailable.
+
+**错误描述：**
+
+仅允许WLAN下载的模型在WLAN不可用时无法下载。
+
+**可能原因：**
+
+1. WLAN未连接或不可用。
+
+**处理步骤：**
+
+1. 连接WLAN后重试。
+
+## 37004001 等待下载授权
+
+**错误信息：**
+
+Waiting for download authorization.
 
 **错误描述：**
 
@@ -252,11 +252,11 @@ The download is waiting for user authorization.
 
 1. 等待用户在授权弹窗中操作，授权结果由授权处理方通过downloadWithAuthorization回传。
 
-## 99904002 用户拒绝下载授权
+## 37004002 用户拒绝下载授权
 
 **错误信息：**
 
-The user denies the download authorization.
+The user has denied the download.
 
 **错误描述：**
 
@@ -270,11 +270,11 @@ The user denies the download authorization.
 
 1. 无需处理；如需下载可重新发起下载请求。
 
-## 99904003 用户同意下载授权
+## 37004003 用户同意下载授权
 
 **错误信息：**
 
-The user agrees the download authorization.
+The user has authorized the download.
 
 **错误描述：**
 

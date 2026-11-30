@@ -6,16 +6,14 @@
 <!--Tester: @xxx-->
 <!--Adviser: @xxx-->
 
-模型管理模块为系统应用提供设备端AI模型的全生命周期管理能力，包括模型更新检查、模型下载与控制（下载、暂停、恢复、取消）、模型安装信息查询、模型状态变化订阅、下载授权结果回传以及模型使用上报等。
-
-当系统应用需要接入设备端AI模型的下载、更新与状态管理能力时，使用本模块接口。
+为系统应用提供模型管理能力，如管理系统AI模型。模型接入模型管理后可实现更新检查、下载、暂停、恢复、取消、状态信息查询、下载授权结果通知与模型状态订阅。
 
 **起始版本：** 26.1.0
 
 > **说明：**
 >
 > - 本模块接口为系统接口。
-> - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager.Core时，本模块接口不可用，建议使用canIUse预判设备是否支持。
+> - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager时，本模块接口不可用，建议使用canIUse预判设备是否支持。
 
 ## 导入模块
 
@@ -25,83 +23,81 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 ## ModelInfo
 
-模型信息，定义模型的基本属性，作为模型操作接口（如[下载](#modelmanagerdownloadmodel)、[更新检查](#modelmanagercheckmodelupdate)）的入参，用于指定目标模型。
+模型的基本信息。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统能力：** SystemCapability.DistributedDataManager.ModelManager.Core
+**系统接口**：此接口为系统接口。
 
-**系统接口：** 此接口为系统接口。
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 | 名称         | 类型   | 只读 | 可选 | 说明 |
 | ------------ | ------ | ---- | ---- | ---- |
-| modelName    | string | 否   | 否   | 模型名称，唯一标识一个模型，长度为1-256字节。 |
-| modelVersion | string | 否   | 是   | 模型版本，如**1.0.0**，长度为0-64字节。调用[modelManager.downloadModel](#modelmanagerdownloadmodel)或[modelManager.checkModelUpdate](#modelmanagercheckmodelupdate)时若留空，表示使用服务端最新版本或已安装版本。 |
-| modelPath    | string | 否   | 是   | 模型安装路径，长度为0-1024字节。下载场景下该字段被忽略，实际安装路径由服务分配，并通过[ModelStatusInfo](#modelstatusinfo)的modelPath字段返回。 |
-| modelSize    | int    | 否   | 是   | 模型大小，单位为MB。仅在授权弹窗场景（[modelManager.downloadWithAuthorization](#modelmanagerdownloadwithauthorization)）下有效，用于授权弹窗展示。 |
-| extParam     | string | 否   | 是   | 模型扩展参数，长度为0-4096字节。 |
+| modelName    | string | 否   | 否   | 模型名称，是模型的唯一标识。<br>最大长度为256字节且不能为空。 |
+| modelVersion | string | 否   | 是   | 模型版本。<br>最大长度为64字节，无固定格式要求。默认值：""。 |
+| modelPath    | string | 否   | 是   | 模型安装目录的绝对路径，由服务端在模型安装完成后写入，仅用于查询结果返回；调用更新检查、下载、暂停、恢复、取消接口时服务端不解析该参数。<br>最大长度为1024字节。默认值：""。 |
+| modelSize    | int    | 否   | 是   | 模型大小。<br>取值范围为[0,2^63-1]。单位为字节。取值限定为整数。默认值：0。 |
+| extParam     | string | 否   | 是   | 模型扩展参数，内容由开发者自定义，无固定格式要求，服务端不解析其含义，并在状态回调中原样回传。<br>最大长度为4096字节。默认值：""。 |
 
 ## ModelStatusInfo
 
-模型状态信息，继承自[ModelInfo](#modelinfo)的全部字段，由[modelManager.getInstallModelInfo](#modelmanagergetinstallmodelinfo)查询结果和[modelManager.onModelStatusChange](#modelmanageronmodelstatuschange)事件回调返回。
+模型的状态信息，可通过[getInstallModelInfo](#modelmanagergetinstallmodelinfo)查询获取，也可通过[onModelStatusChange](#modelmanageronmodelstatuschange)回调上报。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统能力：** SystemCapability.DistributedDataManager.ModelManager.Core
+**系统接口**：此接口为系统接口。
 
-**系统接口：** 此接口为系统接口。
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 | 名称      | 类型                        | 只读 | 可选 | 说明 |
 | --------- | --------------------------- | ---- | ---- | ---- |
-| status    | [ModelStatus](#modelstatus) | 否   | 否   | 当前模型状态。部署场景下，状态按UNDOWNLOADED或NEED_UPDATE → DOWNLOADING → COPYING → INSTALLING → COMPILING → READY的路径迁移。 |
-| progress  | int                         | 否   | 否   | 下载进度，取值范围0-100。[modelManager.getInstallModelInfo](#modelmanagergetinstallmodelinfo)查询场景下当前恒为0。 |
-| isEnabled | boolean                     | 否   | 否   | 模型是否启用。 |
-| errorCode | int                         | 否   | 是   | 与状态一同送达的错误码。用户拒绝下载授权时为**99904002**；用户同意下载授权时为**99904003**（信息性通知，送达后下载继续）。仅在事件回调中存在。 |
+| status    | [ModelStatus](#modelstatus) | 否   | 否   | 模型当前状态。 |
+| progress  | int                         | 否   | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
+| isEnabled | boolean                     | 否   | 否   | 模型是否启用。**true**表示模型已启用；**false**表示模型未启用。 |
+| errorCode | int                         | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为**37004001**，用户拒绝下载授权时为**37004002**，用户同意下载授权时为**37004003**；模型文件解压过程中设备磁盘空间不足时为**37003005**；模型下载、拷贝或安装因其他原因失败时为**37001002**。<br>取值限定为整数。默认值：undefined。 |
 
 ## ModelStatus
 
-表示模型部署状态的枚举。运行态状态不通过本API暴露。
+模型状态枚举。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统能力：** SystemCapability.DistributedDataManager.ModelManager.Core
+**系统接口**：此接口为系统接口。
 
-**系统接口：** 此接口为系统接口。
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 | 名称            | 值 | 说明 |
 | --------------- | -- | ---- |
-| UNKNOWN         | 0  | 模型状态未知，例如服务未完成初始化。 |
-| READY           | 1  | 模型已安装就绪，为下载安装成功后的终态。 |
+| UNKNOWN         | 0  | 模型状态未知。 |
+| READY           | 1  | 模型已部署且可用，是下载安装成功后的最终状态。 |
 | UNDOWNLOADED    | 2  | 模型未下载。 |
-| DOWNLOADING     | 3  | 模型下载中。 |
+| DOWNLOADING     | 3  | 模型正在下载。 |
 | DOWNLOAD_FAILED | 4  | 模型下载失败。 |
-| DOWNLOAD_PAUSED | 5  | 模型下载已暂停，可调用[modelManager.resumeDownload](#modelmanagerresumedownload)恢复下载。 |
-| NEED_UPDATE     | 6  | 模型有新版本可用。 |
-| COPYING         | 7  | 模型包正在从OTA分区拷贝。 |
+| DOWNLOAD_PAUSED | 5  | 模型下载已暂停。 |
+| NEED_UPDATE     | 6  | 模型存在可用的新版本。 |
+| COPYING         | 7  | 正在拷贝模型包。 |
 | COPY_FAILED     | 8  | 模型包拷贝失败。 |
-| INSTALLING      | 9  | 模型安装中，包括校验、解压和兼容性检查。 |
+| INSTALLING      | 9  | 模型正在安装。 |
 | INSTALL_FAILED  | 10 | 模型安装失败。 |
-| COMPILING       | 11 | 模型编译中，例如针对设备进行转换或优化。 |
-| COMPILE_FAILED  | 12 | 模型编译失败。 |
-| WAITING_AUTH    | 13 | 保留值：等待用户授权下载。当前实现中该条件通过错误码**99904001**上报（而非状态迁移），授权结果返回前模型状态保持不变。 |
+| WAITING_AUTH    | 11 | 模型下载等待用户授权。 |
 
 ## DownloadAuthResult
 
-表示下载授权结果的枚举，由处理下载授权的应用（如授权弹窗应用）通过[modelManager.downloadWithAuthorization](#modelmanagerdownloadwithauthorization)上报。枚举值与服务端保持一致，不可调换。
+用户下载授权结果的枚举。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统能力：** SystemCapability.DistributedDataManager.ModelManager.Core
+**系统接口**：此接口为系统接口。
 
-**系统接口：** 此接口为系统接口。
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 | 名称       | 值 | 说明 |
 | ---------- | -- | ---- |
@@ -112,47 +108,45 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 checkModelUpdate(modelInfo: ModelInfo): Promise&lt;boolean&gt;
 
-检查指定模型是否存在可用更新，使用Promise异步回调。本接口仅进行检查，不触发下载。
+检查指定模型是否有可用更新的版本。本接口仅检查更新，不触发下载。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 模型信息，仅modelName为必填字段。若modelVersion留空，表示使用已安装版本进行检查。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。<br>若不传[ModelInfo](#modelinfo)的modelVersion，则基于已安装版本进行检查。 |
 
 **返回值：**
 
 | 类型                   | 说明 |
 | ---------------------- | ---- |
-| Promise&lt;boolean&gt; | Promise对象。返回true表示存在可用更新；返回false表示无可用更新。|
+| Promise&lt;boolean&gt; | Promise对象。返回**true**表示存在可用更新的版本；返回**false**表示无可用更新的版本。 |
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99901002     | Model processing failed. |
-| 99902001     | The model is not found in the configuration. |
-| 99902002     | The model is not preinstalled. |
-| 99903004     | The network is unavailable. |
-| 99903006     | WLAN is unavailable. |
-| 99903007     | The WLAN auto-download switch is turned off. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37001002 | Model processing failed. |
+| 37002001 | Model not found. |
+| 37003003 | WLAN auto download disabled. |
+| 37003004 | Network unavailable. |
+| 37003006 | WLAN unavailable. |
 
 **示例：**
 
@@ -181,48 +175,43 @@ try {
 
 getInstallModelInfo(modelName: string): Promise&lt;ModelStatusInfo&gt;
 
-查询指定模型的安装信息，包括模型版本、状态、启用标志与安装路径，使用Promise异步回调。
-
-> **说明：**
->
-> 当前底层实现仅填充modelName、modelVersion、status、isEnabled和modelPath字段，progress和modelSize的值恒为0。
+查询指定模型的状态信息。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型   | 必填 | 说明 |
 | --------- | ------ | ---- | ---- |
-| modelName | string | 是   | 模型名称，唯一标识一个模型，长度为1-256字节。 |
+| modelName | string | 是   | 表示模型名称，取值见[ModelInfo](#modelinfo)的modelName。<br>最大长度为256字节且不能为空。 |
 
 **返回值：**
 
-| 类型                                                        | 说明 |
-| ----------------------------------------------------------- | ---- |
+| 类型                                 | 说明 |
+| ------------------------------------ | ---- |
 | Promise&lt;[ModelStatusInfo](#modelstatusinfo)&gt; | Promise对象，返回模型状态信息。 |
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99901002     | Model processing failed. |
-| 99902001     | The model is not found in the configuration. |
-| 99902002     | The model is not preinstalled. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37001002 | Model processing failed. |
+| 37002001 | Model not found. |
+| 37002002 | Model not installed. |
 
 **示例：**
 
@@ -230,10 +219,10 @@ getInstallModelInfo(modelName: string): Promise&lt;ModelStatusInfo&gt;
 import { modelManager } from '@kit.ModelManagerSystemKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let modelName = 'sample_model';
+let modelName: string = 'sample_model';
 try {
   modelManager.getInstallModelInfo(modelName).then((info: modelManager.ModelStatusInfo) => {
-    console.info(`Model name: ${info.modelName}, version: ${info.modelVersion}, status: ${info.status}, enabled: ${info.isEnabled}, path: ${info.modelPath}`);
+    console.info(`Model name: ${info.modelName}, version: ${info.modelVersion}, status: ${info.status}`);
   }).catch((err: BusinessError) => {
     console.error(`Failed to get install model info. Code: ${err.code}, message: ${err.message}`);
   });
@@ -247,30 +236,30 @@ try {
 
 downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 
-下载或更新指定模型，使用Promise异步回调。Promise解析仅表示下载请求已被服务接受，不代表下载完成；下载进度与结果可通过[modelManager.onModelStatusChange](#modelmanageronmodelstatuschange)或[modelManager.getInstallModelInfo](#modelmanagergetinstallmodelinfo)观察。
+下载指定模型。使用Promise异步回调。
 
 > **说明：**
 >
-> - 必须存在可下载的版本（首次下载或更新）。若模型已是最新版本，返回错误码**99902004**。
-> - 对于允许使用蜂窝网络下载的模型，若未获取用户授权，返回错误码**99904001**，同时系统自动拉起授权弹窗。
-> - 若该模型已存在正在运行的下载任务，本接口仅将请求入队，Promise立即解析。
-> - 未通过[modelManager.onModelStatusChange](#modelmanageronmodelstatuschange)注册回调时，状态变化事件不会通知。
+> - 必须存在可下载的版本；若模型已是最新版本，将返回错误码**37002004**。
+> - 对于允许蜂窝网络下载的模型，该接口可能在未获得用户授权时触发系统授权弹窗。服务端在授权通过时自行启动下载任务。
+> - 若该模型已有下载任务，本接口仅入队请求，Promise立即解析。
+> - 若未通过[onModelStatusChange](#modelmanageronmodelstatuschange)注册回调，状态变化及下载进度不会送达。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 模型信息，仅modelName为必填字段。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -280,24 +269,23 @@ downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99901002     | Model processing failed. |
-| 99902003     | The model is not supported. |
-| 99902004     | No new version is available. |
-| 99903001     | The current model status does not allow the operation. |
-| 99903003     | The model is installing. |
-| 99903004     | The network is unavailable. |
-| 99903006     | WLAN is unavailable. |
-| 99903007     | The WLAN auto-download switch is turned off. |
-| 99904001     | The download is waiting for user authorization. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37001002 | Model processing failed. |
+| 37002003 | Model not supported. |
+| 37002004 | No new version available. |
+| 37003001 | Operation not allowed in current state. |
+| 37003002 | Download task not found. |
+| 37003003 | WLAN auto download disabled. |
+| 37003004 | Network unavailable. |
+| 37003005 | Insufficient disk space. |
+| 37003006 | WLAN unavailable. |
 
 **示例：**
 
@@ -308,13 +296,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let modelInfo: modelManager.ModelInfo = { modelName: 'sample_model' };
 try {
   modelManager.downloadModel(modelInfo).then(() => {
-    console.info('Download request accepted, progress is delivered via onModelStatusChange.');
+    console.info('Succeeded in downloading model.');
   }).catch((err: BusinessError) => {
-    if (err.code === 99904001) {
-      console.info('Waiting for user authorization, the authorization dialog is displayed.');
-    } else {
-      console.error(`Failed to download model. Code: ${err.code}, message: ${err.message}`);
-    }
+    console.error(`Failed to download model. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -326,28 +310,23 @@ try {
 
 pauseDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
-暂停指定模型的下载任务，使用Promise异步回调。
-
-> **说明：**
->
-> - 若模型不在DOWNLOADING状态，本接口为无操作，Promise正常解析。暂停成功后模型状态变为DOWNLOAD_PAUSED，可通过[modelManager.resumeDownload](#modelmanagerresumedownload)恢复下载。
-> - 模型处于COPYING、INSTALLING或COMPILING状态时不可暂停，返回错误码**99903003**。
+暂停指定模型的下载。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 模型信息，仅modelName为必填字段。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -357,18 +336,18 @@ pauseDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error.  |
-| 99901002     | Model processing failed. |
-| 99902003     | The model is not supported. |
-| 99903003     | The model is installing. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37001002 | Model processing failed. |
+| 37002003 | Model not supported. |
+| 37003001 | Operation not allowed in current state. |
+| 37003002 | Download task not found. |
 
 **示例：**
 
@@ -379,7 +358,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let modelInfo: modelManager.ModelInfo = { modelName: 'sample_model' };
 try {
   modelManager.pauseDownload(modelInfo).then(() => {
-    console.info('Pause request accepted.');
+    console.info('Succeeded in pausing download.');
   }).catch((err: BusinessError) => {
     console.error(`Failed to pause download. Code: ${err.code}, message: ${err.message}`);
   });
@@ -393,28 +372,23 @@ try {
 
 resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
-从断点恢复指定模型的下载任务，使用Promise异步回调。本接口不创建新的下载任务。
-
-> **说明：**
->
-> - 仅DOWNLOAD_PAUSED、DOWNLOAD_FAILED、COPY_FAILED、INSTALL_FAILED状态的模型可恢复；其他状态返回错误。
-> - 恢复后模型状态变为DOWNLOADING，重新进入下载队列。
+恢复指定模型的下载。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 模型信息，仅modelName为必填字段。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -424,19 +398,18 @@ resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99901002     | Model processing failed. |
-| 99902003     | The model is not supported. |
-| 99903001     | The current model status does not allow the operation. |
-| 99903003     | The model is installing. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37001002 | Model processing failed. |
+| 37002003 | Model not supported. |
+| 37003001 | Operation not allowed in current state. |
+| 37003002 | Download task not found. |
 
 **示例：**
 
@@ -447,13 +420,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let modelInfo: modelManager.ModelInfo = { modelName: 'sample_model' };
 try {
   modelManager.resumeDownload(modelInfo).then(() => {
-    console.info('Resume request accepted.');
+    console.info('Succeeded in resuming download.');
   }).catch((err: BusinessError) => {
-    if (err.code === 99903001) {
-      console.error('Model is not in a resumable status (READY, UNDOWNLOADED or DOWNLOADING).');
-    } else {
-      console.error(`Failed to resume download. Code: ${err.code}, message: ${err.message}`);
-    }
+    console.error(`Failed to resume download. Code: ${err.code}, message: ${err.message}`);
   });
 } catch (err) {
   let error = err as BusinessError;
@@ -465,30 +434,29 @@ try {
 
 cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
-取消指定模型的下载任务，使用Promise异步回调。取消成功后，模型状态恢复为READY（此前已安装过版本）或UNDOWNLOADED（从未安装）。
+取消指定模型的下载。使用Promise异步回调。
 
 > **说明：**
 >
-> - 取消路径不保证事件通知。
-> - 已取消的任务不可恢复，如需再次下载，请重新调用[modelManager.downloadModel](#modelmanagerdownloadmodel)。
-> - 取消操作会同时清除该模型的下载授权记录（授权一次性）。
-> - 模型只有处于DOWNLOADING、DOWNLOAD_PAUSED、DOWNLOAD_FAILED状态才可取消；处于WAITING_AUTH状态会拒绝取消并返回错误，其余状态无操作，接口正常返回。
+> - 若存在已安装版本，调用该接口取消成功后模型状态变为**READY**。
+> - 若不存在已安装的版本，调用本接口取消成功后状态变为**UNDOWNLOADED**。
+> - 已取消的任务不能恢复，如需重新下载请调用[downloadModel](#modelmanagerdownloadmodel)。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 模型信息，仅modelName为必填字段。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
 
 **返回值：**
 
@@ -498,18 +466,18 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99901002     | Model processing failed. |
-| 99902003     | The model is not supported. |
-| 99903003     | The model is installing. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37001002 | Model processing failed. |
+| 37002003 | Model not supported. |
+| 37003001 | Operation not allowed in current state. |
+| 37003002 | Download task not found. |
 
 **示例：**
 
@@ -520,7 +488,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let modelInfo: modelManager.ModelInfo = { modelName: 'sample_model' };
 try {
   modelManager.cancelDownload(modelInfo).then(() => {
-    console.info('Cancel request accepted.');
+    console.info('Succeeded in canceling download.');
   }).catch((err: BusinessError) => {
     console.error(`Failed to cancel download. Code: ${err.code}, message: ${err.message}`);
   });
@@ -534,43 +502,36 @@ try {
 
 onModelStatusChange(modelName: string, callback: Callback&lt;ModelStatusInfo&gt;): void
 
-订阅指定模型的状态变化事件。订阅成功后，模型状态变化通过callback送达。调用失败时同步抛出BusinessError异常。
-
-> **说明：**
-> - 同一模型重复注册相同callback为幂等操作，事件不会重复送达；同一模型的不同callback可共存，各自独立接收事件。
-> - 回调中应避免耗时操作。
-> - 组件销毁前需调用[modelManager.offModelStatusChange](#modelmanageroffmodelstatuschange)取消订阅，避免引用泄漏。
+订阅指定模型的状态变化的监听事件。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
-| 参数名    | 类型                                                        | 必填 | 说明 |
-| --------- | ----------------------------------------------------------- | ---- | ---- |
-| modelName | string                                                      | 是   | 模型名称，唯一标识一个模型，长度为1-256字节。 |
-| callback  | Callback&lt;[ModelStatusInfo](#modelstatusinfo)&gt; | 是   | 用于接收模型状态信息的回调函数。 |
+| 参数名    | 类型                                              | 必填 | 说明 |
+| --------- | ------------------------------------------------- | ---- | ---- |
+| modelName | string                                            | 是   | 表示模型名称，取值见[ModelInfo](#modelinfo)的modelName。<br>最大长度为256字节且不能为空。 |
+| callback  | Callback&lt;[ModelStatusInfo](#modelstatusinfo)&gt; | 是   | 回调函数，返回模型状态信息。 |
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99902003     | The model is not supported. |
-
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37002003 | Model not supported. |
 
 **示例：**
 
@@ -578,63 +539,52 @@ onModelStatusChange(modelName: string, callback: Callback&lt;ModelStatusInfo&gt;
 import { modelManager } from '@kit.ModelManagerSystemKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
+let modelName: string = 'sample_model';
 let callback = (info: modelManager.ModelStatusInfo) => {
-  console.info(`Model ${info.modelName} status changed. Status: ${info.status}, progress: ${info.progress}`);
-  if (info.errorCode !== undefined) {
-    console.info(`Model status change carries errorCode: ${info.errorCode}`);
-  }
+  console.info(`Model ${info.modelName} status: ${info.status}, progress: ${info.progress}`);
 };
 try {
-  modelManager.onModelStatusChange('sample_model', callback);
+  modelManager.onModelStatusChange(modelName, callback);
   console.info('Succeeded in subscribing model status change.');
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Failed to subscribe model status change. Code: ${error.code}, message: ${error.message}`);
 }
-
 ```
 
 ## modelManager.offModelStatusChange
 
 offModelStatusChange(modelName?: string, callback?: Callback&lt;ModelStatusInfo&gt;): void
 
-取消订阅指定模型的状态变化事件。调用失败时同步抛出BusinessError异常。
-
-> **说明：**
->
-> - 不填callback时，移除modelName对应模型的全部回调。
-> - 不填modelName时，移除当前应用的全部订阅。
-> - 取消订阅仅影响本应用自身的订阅，不会影响其他应用或者其他订阅方对该模型的状态监听。
-> - 无匹配订阅时，本接口为无操作，调用成功。
+取消订阅指定模型的状态变化事件。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
-| 参数名    | 类型                                                        | 必填 | 说明 |
-| --------- | ----------------------------------------------------------- | ---- | ---- |
-| modelName | string                                                      | 否   | 模型名称，长度为1-256字节。不填时移除全部订阅。 |
-| callback  | Callback&lt;[ModelStatusInfo](#modelstatusinfo)&gt; | 否   | 需要取消注册的回调函数。不填时移除modelName对应模型的全部回调。 |
+| 参数名    | 类型                                              | 必填 | 说明 |
+| --------- | ------------------------------------------------- | ---- | ---- |
+| modelName | string                                            | 否   | 表示模型名称，取值见[ModelInfo](#modelinfo)的modelName。<br>最大长度为256字节且不能为空。默认值：退订当前应用的全部模型订阅。 |
+| callback  | Callback&lt;[ModelStatusInfo](#modelstatusinfo)&gt; | 否   | 表示要移除的回调。<br>默认值：不传时移除全部回调。 |
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
 
 **示例：**
 
@@ -642,12 +592,13 @@ offModelStatusChange(modelName?: string, callback?: Callback&lt;ModelStatusInfo&
 import { modelManager } from '@kit.ModelManagerSystemKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
+let modelName: string = 'sample_model';
 let callback = (info: modelManager.ModelStatusInfo) => {
-  console.info(`Model ${info.modelName} status changed. Status: ${info.status}`);
+  console.info(`Model ${info.modelName} status: ${info.status}`);
 };
 try {
-  modelManager.onModelStatusChange('sample_model', callback);
-  modelManager.offModelStatusChange('sample_model', callback);
+  modelManager.onModelStatusChange(modelName, callback);
+  modelManager.offModelStatusChange(modelName, callback);
   console.info('Succeeded in unsubscribing model status change.');
 } catch (err) {
   let error = err as BusinessError;
@@ -659,30 +610,24 @@ try {
 
 downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult): Promise&lt;void&gt;
 
-根据授权结果继续或终止指定模型的挂起下载，使用Promise异步回调。本接口由处理下载授权的应用（如授权弹窗应用）在用户或系统授权完成后调用。authResult为AUTHORIZED时启动下载；为DENIED时不启动下载。
-
-> **说明：**
->
-> - 用户拒绝授权时，拒绝结果通过该模型的事件回调送达，本Promise正常解析。
-> - 无等待授权的下载请求时，本接口幂等，Promise正常解析。
-> - 授权一次性：下载成功或取消后授权记录即被清除，下次版本更新需重新授权。
+系统应用自身获得用户明确授权后启动下载。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.AUTH_MODEL_DOWNLOAD
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
-| 参数名     | 类型                                          | 必填 | 说明 |
-| ---------- | --------------------------------------------- | ---- | ---- |
-| modelInfo  | [ModelInfo](#modelinfo)                       | 是   | 模型信息，仅modelName为必填字段。 |
-| authResult | [DownloadAuthResult](#downloadauthresult)     | 是   | 授权结果。仅支持DENIED(0)与AUTHORIZED(1)。 |
+| 参数名     | 类型                                      | 必填 | 说明 |
+| ---------- | ----------------------------------------- | ---- | ---- |
+| modelInfo  | [ModelInfo](#modelinfo)                   | 是   | 表示模型信息。 |
+| authResult | [DownloadAuthResult](#downloadauthresult) | 是   | 表示授权结果。 |
 
 **返回值：**
 
@@ -692,15 +637,14 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes, or the value of authResult is not 0 or 1. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
 
 **示例：**
 
@@ -708,11 +652,11 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 import { modelManager } from '@kit.ModelManagerSystemKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// 在授权弹窗应用内，用户点击"允许"后调用
 let modelInfo: modelManager.ModelInfo = { modelName: 'sample_model' };
+let authResult: modelManager.DownloadAuthResult = modelManager.DownloadAuthResult.AUTHORIZED;
 try {
-  modelManager.downloadWithAuthorization(modelInfo, modelManager.DownloadAuthResult.AUTHORIZED).then(() => {
-    console.info('Authorization result accepted.');
+  modelManager.downloadWithAuthorization(modelInfo, authResult).then(() => {
+    console.info('Succeeded in reporting authorization result.');
   }).catch((err: BusinessError) => {
     console.error(`Failed to report authorization result. Code: ${err.code}, message: ${err.message}`);
   });
@@ -726,29 +670,23 @@ try {
 
 reportModelUsage(modelName: string): Promise&lt;void&gt;
 
-上报指定模型的使用事件，更新该模型在模型管理服务中的最近使用时间，使用Promise异步回调。该时间戳用于使用统计与资源回收策略（如清理长期未使用的模型）。
-
-> **说明：**
->
-> - 重复调用幂等，每次调用都会刷新最近使用时间。
-> - 本接口不触发状态变化事件，不改变模型的部署状态。
-> - 模型必须存在于模型配置中且已安装在设备上。
+上报指定模型的使用行为。服务端校验模型名称合法后，持久化记录该模型最近使用时间戳。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统接口：** 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.DCAS_OTA_PERMISSION
 
-**系统能力**：SystemCapability.DistributedDataManager.ModelManager.Core
+**系统能力**：SystemCapability.DistributedDataManager.ModelManager
 
 **参数：**
 
 | 参数名    | 类型   | 必填 | 说明 |
 | --------- | ------ | ---- | ---- |
-| modelName | string | 是   | 模型名称，唯一标识一个模型，长度为1-256字节。 |
+| modelName | string | 是   | 表示模型名称，取值见[ModelInfo](#modelinfo)的modelName。<br>最大长度为256字节且不能为空。 |
 
 **返回值：**
 
@@ -758,19 +696,16 @@ reportModelUsage(modelName: string): Promise&lt;void&gt;
 
 **错误码：**
 
-以下错误码的详细介绍请参见[模型管理错误码](errorcode-modelManager.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[模型管理错误码](errorcode-modelManager.md)。
 
-| **错误码ID** | **错误信息** |
-| ------------ | ------------ |
-| 201          | Permission verification failed. The application does not have the permission required to call the API. |
-| 202          | Permission verification failed. A non-system application calls a system API. |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter format or range error, for example, the model name is empty or exceeds 256 bytes. |
-| 801          | Capability not supported. The current device does not support SystemCapability.DistributedDataManager.ModelManager.Core. |
-| 99901001     | Internal service error. |
-| 99901003     | The request has timed out. |
-| 99902001     | The model is not found in the configuration. |
-| 99902002     | The model is not preinstalled. |
-
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 202      | Permission verification failed. A non-system application calls a system API. |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| 37001001 | Internal service error. |
+| 37002001 | Model not found. |
+| 37002002 | Model not installed. |
 
 **示例：**
 
@@ -778,7 +713,7 @@ reportModelUsage(modelName: string): Promise&lt;void&gt;
 import { modelManager } from '@kit.ModelManagerSystemKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let modelName = 'sample_model';
+let modelName: string = 'sample_model';
 try {
   modelManager.reportModelUsage(modelName).then(() => {
     console.info('Succeeded in reporting model usage.');
