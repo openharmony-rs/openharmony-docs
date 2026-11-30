@@ -73,7 +73,7 @@
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-
+  
   function convertAsyKeySync() {
     let rsaGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024');
     let pkVal =
@@ -92,7 +92,7 @@
       }
     } catch (err) {
       let e: BusinessError = err as BusinessError;
-      console.error(`get key pair failed: errCode: ${e.code}, message: ${e.message}`);
+      console.error(`convertKeySync failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }
   }

@@ -75,11 +75,91 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode doTestAesGcm()
+// 参数赋值函数
+static OH_Crypto_ErrCode DoAesGcmSetParams(Crypto_DataBlob *ivData, Crypto_DataBlob *aadData,
+    Crypto_DataBlob *tagData, OH_CryptoSymCipherParams **params)
+{
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_IV_DATABLOB, ivData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_AAD_DATABLOB, aadData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_TAG_DATABLOB, tagData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    return ret;
+
+end:
+    OH_CryptoSymCipherParams_Destroy(*params);
+    *params = nullptr;
+    return ret;
+}
+
+// 加密函数
+static OH_Crypto_ErrCode DoAesGcmEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *msgBlob, Crypto_DataBlob *outUpdate, Crypto_DataBlob *tagOutPut)
+{
+    OH_CryptoSymCipher *encCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &encCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Update(encCtx, msgBlob, outUpdate);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, tagOutPut);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+
+end:
+    OH_CryptoSymCipher_Destroy(encCtx);
+    return ret;
+}
+
+// 解密函数
+static OH_Crypto_ErrCode DoAesGcmDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *tagOutPut, Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
+{
+    OH_CryptoSymCipher *decCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, tagOutPut);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &decCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(decCtx, outUpdate, decUpdate);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+
+end:
+    OH_CryptoSymCipher_Destroy(decCtx);
+    return ret;
+}
+
+OH_Crypto_ErrCode DoTestAesGcm()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
-    OH_CryptoSymCipher *encCtx = nullptr;
-    OH_CryptoSymCipher *decCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoSymCipherParams *params = nullptr;
 
@@ -95,7 +175,6 @@ OH_Crypto_ErrCode doTestAesGcm()
     Crypto_DataBlob tagOutPut = {.data = nullptr, .len = 0};
     char *plainText = const_cast<char *>("this is test!");
     Crypto_DataBlob msgBlob = {.data = (uint8_t *)(plainText), .len = strlen(plainText)};
-
     // 生成对称密钥
     OH_Crypto_ErrCode ret = OH_CryptoSymKeyGenerator_Create("AES128", &genCtx);
     if (ret != CRYPTO_SUCCESS) {
@@ -106,64 +185,27 @@ OH_Crypto_ErrCode doTestAesGcm()
         goto end;
     }
 
-    // 设置参数
-    ret = OH_CryptoSymCipherParams_Create(&params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_IV_DATABLOB, &ivData);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_AAD_DATABLOB, &aadData);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, &tagData);
+    // 参数赋值。
+    ret = DoAesGcmSetParams(&ivData, &aadData, &tagData, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
-    // 加密
-    ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &encCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Update(encCtx, &msgBlob, &outUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, &tagOutPut);
+    // 加密。
+    ret = DoAesGcmEncrypt(keyCtx, params, &msgBlob, &outUpdate, &tagOutPut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
-    // 解密
-    ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &decCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, &tagOutPut);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(decCtx, &outUpdate, &decUpdate);
+    // 解密。
+    ret = DoAesGcmDecrypt(keyCtx, params, &tagOutPut, &outUpdate, &decUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
+    // 释放资源。
 end:
     OH_CryptoSymCipherParams_Destroy(params);
-    OH_CryptoSymCipher_Destroy(encCtx);
-    OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
     OH_Crypto_FreeDataBlob(&outUpdate);
@@ -245,11 +287,91 @@ end:
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode doTestAesCcm()
+// 参数赋值函数
+static OH_Crypto_ErrCode DoAesCcmSetParams(Crypto_DataBlob *ivData, Crypto_DataBlob *aadData,
+    Crypto_DataBlob *tagData, OH_CryptoSymCipherParams **params)
+{
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_IV_DATABLOB, ivData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_AAD_DATABLOB, aadData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_TAG_DATABLOB, tagData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    return ret;
+
+end:
+    OH_CryptoSymCipherParams_Destroy(*params);
+    *params = nullptr;
+    return ret;
+}
+
+// 加密函数
+static OH_Crypto_ErrCode DoAesCcmEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *msgBlob, Crypto_DataBlob *outUpdate, Crypto_DataBlob *tagOutPut)
+{
+    OH_CryptoSymCipher *encCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|CCM", &encCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Update(encCtx, msgBlob, outUpdate);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, tagOutPut);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+
+end:
+    OH_CryptoSymCipher_Destroy(encCtx);
+    return ret;
+}
+
+// 解密函数
+static OH_Crypto_ErrCode DoAesCcmDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *tagOutPut, Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
+{
+    OH_CryptoSymCipher *decCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, tagOutPut);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipher_Create("AES128|CCM", &decCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(decCtx, outUpdate, decUpdate);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+
+end:
+    OH_CryptoSymCipher_Destroy(decCtx);
+    return ret;
+}
+
+OH_Crypto_ErrCode DoTestAesCcm()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
-    OH_CryptoSymCipher *encCtx = nullptr;
-    OH_CryptoSymCipher *decCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoSymCipherParams *params = nullptr;
 
@@ -275,64 +397,27 @@ OH_Crypto_ErrCode doTestAesCcm()
         goto end;
     }
 
-    // 设置参数
-    ret = OH_CryptoSymCipherParams_Create(&params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_IV_DATABLOB, &ivData);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_AAD_DATABLOB, &aadData);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, &tagData);
+    // 参数赋值。
+    ret = DoAesCcmSetParams(&ivData, &aadData, &tagData, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
-    // 加密
-    ret = OH_CryptoSymCipher_Create("AES128|CCM", &encCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Update(encCtx, &msgBlob, &outUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, &tagOutPut);
+    // 加密。
+    ret = DoAesCcmEncrypt(keyCtx, params, &msgBlob, &outUpdate, &tagOutPut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
-    // 解密
-    ret = OH_CryptoSymCipher_Create("AES128|CCM", &decCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, &tagOutPut);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(decCtx, &outUpdate, &decUpdate);
+    // 解密。
+    ret = DoAesCcmDecrypt(keyCtx, params, &tagOutPut, &outUpdate, &decUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
+    // 释放资源。
 end:
     OH_CryptoSymCipherParams_Destroy(params);
-    OH_CryptoSymCipher_Destroy(encCtx);
-    OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
     OH_Crypto_FreeDataBlob(&outUpdate);
@@ -381,11 +466,75 @@ end:
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode doTestAesCbc()
+static OH_Crypto_ErrCode GenerateSymKey(OH_CryptoSymKey **keyCtx)
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
+    // 生成对称密钥
+    OH_Crypto_ErrCode ret = OH_CryptoSymKeyGenerator_Create("AES128", &genCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymKeyGenerator_Generate(genCtx, keyCtx);
+end:
+    OH_CryptoSymKeyGenerator_Destroy(genCtx);
+    return ret;
+}
+
+static OH_Crypto_ErrCode CreateCipherParams(Crypto_DataBlob &ivBlob, OH_CryptoSymCipherParams **params)
+{
+    // 设置参数
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_IV_DATABLOB, &ivBlob);
+    if (ret != CRYPTO_SUCCESS) {
+        OH_CryptoSymCipherParams_Destroy(*params);
+        *params = nullptr;
+    }
+    return ret;
+}
+
+static OH_Crypto_ErrCode EncryptData(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob &msgBlob, Crypto_DataBlob *outUpdate)
+{
     OH_CryptoSymCipher *encCtx = nullptr;
+    // 加密
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|CBC|PKCS7", &encCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(encCtx, &msgBlob, outUpdate);
+end:
+    OH_CryptoSymCipher_Destroy(encCtx);
+    return ret;
+}
+
+static OH_Crypto_ErrCode DecryptData(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob &outUpdate, Crypto_DataBlob *decUpdate)
+{
     OH_CryptoSymCipher *decCtx = nullptr;
+    // 解密
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|CBC|PKCS7", &decCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(decCtx, &outUpdate, decUpdate);
+end:
+    OH_CryptoSymCipher_Destroy(decCtx);
+    return ret;
+}
+
+OH_Crypto_ErrCode DoTestAesCbc()
+{
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoSymCipherParams *params = nullptr;
     Crypto_DataBlob outUpdate = {.data = nullptr, .len = 0};
@@ -394,59 +543,19 @@ OH_Crypto_ErrCode doTestAesCbc()
     Crypto_DataBlob msgBlob = {.data = (uint8_t *)(plainText), .len = strlen(plainText)};
     uint8_t iv[16] = {1, 2, 4, 12, 3, 4, 2, 3, 3, 2, 0, 4, 3, 1, 0, 10};
     Crypto_DataBlob ivBlob = {.data = iv, .len = sizeof(iv)};
-    // 生成对称密钥
-    OH_Crypto_ErrCode ret = OH_CryptoSymKeyGenerator_Create("AES128", &genCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
+
+    OH_Crypto_ErrCode ret = GenerateSymKey(&keyCtx);
+    if (ret == CRYPTO_SUCCESS) {
+        ret = CreateCipherParams(ivBlob, &params);
     }
-    ret = OH_CryptoSymKeyGenerator_Generate(genCtx, &keyCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
+    if (ret == CRYPTO_SUCCESS) {
+        ret = EncryptData(keyCtx, params, msgBlob, &outUpdate);
+    }
+    if (ret == CRYPTO_SUCCESS) {
+        ret = DecryptData(keyCtx, params, outUpdate, &decUpdate);
     }
 
-    // 设置参数
-    ret = OH_CryptoSymCipherParams_Create(&params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_IV_DATABLOB, &ivBlob);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-
-    // 加密
-    ret = OH_CryptoSymCipher_Create("AES128|CBC|PKCS7", &encCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(encCtx, &msgBlob, &outUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-
-    // 解密
-    ret = OH_CryptoSymCipher_Create("AES128|CBC|PKCS7", &decCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(decCtx, &outUpdate, &decUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-
-end:
     OH_CryptoSymCipherParams_Destroy(params);
-    OH_CryptoSymCipher_Destroy(encCtx);
-    OH_CryptoSymCipher_Destroy(decCtx);
-    OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
     OH_Crypto_FreeDataBlob(&outUpdate);
     OH_Crypto_FreeDataBlob(&decUpdate);
@@ -492,11 +601,49 @@ end:
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode doTestAesEcb()
+// 加密函数
+static OH_Crypto_ErrCode DoAesEcbEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *input, Crypto_DataBlob *outUpdate)
+{
+    OH_CryptoSymCipher *encCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|ECB|PKCS7", &encCtx); // 加密操作
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(encCtx, input, outUpdate);
+
+end:
+    OH_CryptoSymCipher_Destroy(encCtx);
+    return ret;
+}
+
+// 解密函数
+static OH_Crypto_ErrCode DoAesEcbDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
+{
+    OH_CryptoSymCipher *decCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|ECB|PKCS7", &decCtx); // 解密操作
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(decCtx, outUpdate, decUpdate);
+
+end:
+    OH_CryptoSymCipher_Destroy(decCtx);
+    return ret;
+}
+
+OH_Crypto_ErrCode DoTestAesEcb()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
-    OH_CryptoSymCipher *encCtx = nullptr;
-    OH_CryptoSymCipher *decCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoSymCipherParams *params = nullptr;
     char *plainText = const_cast<char *>("this is test");
@@ -518,39 +665,14 @@ OH_Crypto_ErrCode doTestAesEcb()
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-
-    // 加密操作
-    ret = OH_CryptoSymCipher_Create("AES128|ECB|PKCS7", &encCtx);
+    ret = DoAesEcbEncrypt(keyCtx, params, &input, &outUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(encCtx, &input, &outUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-
-    // 解密操作
-    ret = OH_CryptoSymCipher_Create("AES128|ECB|PKCS7", &decCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(decCtx, &outUpdate, &decUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
+    ret = DoAesEcbDecrypt(keyCtx, params, &outUpdate, &decUpdate);
 
 end:
     OH_CryptoSymCipherParams_Destroy(params);
-    OH_CryptoSymCipher_Destroy(encCtx);
-    OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
     OH_Crypto_FreeDataBlob(&outUpdate);
@@ -621,31 +743,135 @@ end:
 
 #define OH_CRYPTO_GCM_TAG_LEN 16
 #define OH_CRYPTO_MAX_TEST_DATA_LEN 128
-OH_Crypto_ErrCode doTestAesGcmSeg()
+
+// 参数赋值函数
+static OH_Crypto_ErrCode DoAesGcmSegSetParams(Crypto_DataBlob *ivBlob, Crypto_DataBlob *aadBlob,
+    Crypto_DataBlob *tagInit, OH_CryptoSymCipherParams **params)
+{
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_IV_DATABLOB, ivBlob);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_AAD_DATABLOB, aadBlob);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipherParams_SetParam(*params, CRYPTO_TAG_DATABLOB, tagInit);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    return ret;
+
+end:
+    OH_CryptoSymCipherParams_Destroy(*params);
+    *params = nullptr;
+    return ret;
+}
+
+// 拷贝密文分段函数
+static OH_Crypto_ErrCode DoAesGcmSegCopy(uint8_t *cipherText, int32_t *cipherLen, Crypto_DataBlob *outUpdate)
+{
+    memcpy(&cipherText[*cipherLen], outUpdate->data, outUpdate->len);
+    *cipherLen += outUpdate->len;
+    OH_Crypto_FreeDataBlob(outUpdate);
+    return CRYPTO_SUCCESS;
+}
+
+// 分段加密函数
+static OH_Crypto_ErrCode DoAesGcmSegEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *msgBlob, uint8_t *cipherText, int32_t *cipherLen, Crypto_DataBlob *tag)
+{
+    OH_CryptoSymCipher *encCtx = nullptr;
+    Crypto_DataBlob outUpdate = {.data = nullptr, .len = 0};
+    int blockSize = 20;
+    int totalLen = static_cast<int>(msgBlob->len);
+    int cnt = totalLen / blockSize;
+    int rem = totalLen % blockSize;
+
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &encCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    for (int i = 0; i < cnt; i++) {
+        msgBlob->len = blockSize;
+        ret = OH_CryptoSymCipher_Update(encCtx, msgBlob, &outUpdate);
+        if (ret != CRYPTO_SUCCESS) {
+            goto end;
+        }
+        msgBlob->data += blockSize;
+        ret = DoAesGcmSegCopy(cipherText, cipherLen, &outUpdate);
+        if (ret != CRYPTO_SUCCESS) {
+            goto end;
+        }
+    }
+    if (rem > 0) {
+        msgBlob->len = rem;
+        ret = OH_CryptoSymCipher_Update(encCtx, msgBlob, &outUpdate);
+        if (ret != CRYPTO_SUCCESS) {
+            goto end;
+        }
+        ret = DoAesGcmSegCopy(cipherText, cipherLen, &outUpdate);
+        if (ret != CRYPTO_SUCCESS) {
+            goto end;
+        }
+    }
+    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, tag);
+
+end:
+    OH_Crypto_FreeDataBlob(&outUpdate);
+    OH_CryptoSymCipher_Destroy(encCtx);
+    return ret;
+}
+
+// 解密函数
+static OH_Crypto_ErrCode DoAesGcmSegDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *tag, Crypto_DataBlob *cipherBlob, Crypto_DataBlob *decUpdate)
+{
+    OH_CryptoSymCipher *decCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, tag);
+    if (ret != CRYPTO_SUCCESS) {
+        return ret;
+    }
+    ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &decCtx);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(decCtx, cipherBlob, decUpdate);
+
+end:
+    OH_CryptoSymCipher_Destroy(decCtx);
+    return ret;
+}
+
+OH_Crypto_ErrCode DoTestAesGcmSeg()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
-    OH_CryptoSymCipher *encCtx = nullptr;
-    OH_CryptoSymCipher *decCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoSymCipherParams *params = nullptr;
-
-    char *plainText = const_cast<char *>("aaaaa.....bbbbb.....ccccc.....ddddd.....eee");
-    Crypto_DataBlob msgBlob = {.data = (uint8_t *)(plainText), .len = strlen(plainText)};
+    Crypto_DataBlob tag = {.data = nullptr, .len = 0};
+    Crypto_DataBlob decUpdate = {.data = nullptr, .len = 0};
 
     uint8_t aad[8] = {1, 2, 3, 4, 5, 6, 7, 8};
     uint8_t tagArr[16] = {0};
     uint8_t iv[12] = {1, 2, 4, 12, 3, 4, 2, 3, 3, 2, 0, 4};
-    Crypto_DataBlob tag = {.data = nullptr, .len = 0};
     Crypto_DataBlob ivBlob = {.data = iv, .len = sizeof(iv)};
     Crypto_DataBlob aadBlob = {.data = aad, .len = sizeof(aad)};
-    Crypto_DataBlob outUpdate = {.data = nullptr, .len = 0};
-    Crypto_DataBlob decUpdate = {.data = nullptr, .len = 0};
     Crypto_DataBlob tagInit = {.data = tagArr, .len = sizeof(tagArr)};
+    char *plainText = const_cast<char *>("aaaaa.....bbbbb.....ccccc.....ddddd.....eee");
+    Crypto_DataBlob msgBlob = {.data = (uint8_t *)(plainText), .len = strlen(plainText)};
     int32_t cipherLen = 0;
-    int blockSize = 20;
-    int32_t randomLen = strlen(plainText);
-    int cnt = randomLen / blockSize;
-    int rem = randomLen % blockSize;
     uint8_t cipherText[OH_CRYPTO_MAX_TEST_DATA_LEN] = {0};
     Crypto_DataBlob cipherBlob;
 
@@ -660,87 +886,25 @@ OH_Crypto_ErrCode doTestAesGcmSeg()
     }
 
     // 设置参数
-    ret = OH_CryptoSymCipherParams_Create(&params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_IV_DATABLOB, &ivBlob);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_AAD_DATABLOB, &aadBlob);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, &tagInit);
+    ret = DoAesGcmSegSetParams(&ivBlob, &aadBlob, &tagInit, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
-    // 加密
-    ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &encCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-
-    for (int i = 0; i < cnt; i++) {
-        msgBlob.len = blockSize;
-        ret = OH_CryptoSymCipher_Update(encCtx, &msgBlob, &outUpdate);
-        if (ret != CRYPTO_SUCCESS) {
-            goto end;
-        }
-        msgBlob.data += blockSize;
-        memcpy(&cipherText[cipherLen], outUpdate.data, outUpdate.len);
-        cipherLen += outUpdate.len;
-        OH_Crypto_FreeDataBlob(&outUpdate);
-    }
-    if (rem > 0) {
-        msgBlob.len = rem;
-        ret = OH_CryptoSymCipher_Update(encCtx, (Crypto_DataBlob *)&msgBlob, &outUpdate);
-        if (ret != CRYPTO_SUCCESS) {
-            goto end;
-        }
-        memcpy(&cipherText[cipherLen], outUpdate.data, outUpdate.len);
-        cipherLen += outUpdate.len;
-        OH_Crypto_FreeDataBlob(&outUpdate);
-    }
-    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, &tag);
+    // 分段加密
+    ret = DoAesGcmSegEncrypt(keyCtx, params, &msgBlob, cipherText, &cipherLen, &tag);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // 解密
     cipherBlob = {.data = reinterpret_cast<uint8_t *>(cipherText), .len = (size_t)cipherLen};
-    msgBlob.data -= strlen(plainText) - rem;
-    msgBlob.len = strlen(plainText);
-    ret = OH_CryptoSymCipher_Create("AES128|GCM|PKCS7", &decCtx);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipherParams_SetParam(params, CRYPTO_TAG_DATABLOB, &tag);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(decCtx, &cipherBlob, &decUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
+    ret = DoAesGcmSegDecrypt(keyCtx, params, &tag, &cipherBlob, &decUpdate);
 
 end:
     OH_CryptoSymCipherParams_Destroy(params);
-    OH_CryptoSymCipher_Destroy(encCtx);
-    OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
-    OH_Crypto_FreeDataBlob(&outUpdate);
     OH_Crypto_FreeDataBlob(&tag);
     OH_Crypto_FreeDataBlob(&decUpdate);
     return ret;
