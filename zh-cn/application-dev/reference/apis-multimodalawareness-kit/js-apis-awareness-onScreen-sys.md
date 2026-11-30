@@ -851,7 +851,7 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
     "InjectEvent": {
        // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含组件类型、执行动作、参数。
       "injectEvent": '{"componentType":"","action":"back","params":{}}',
-      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID,窗口级事件注入该数值为-1。
+      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
       "windowId": 1,      // （可选）窗口ID：指定注入事件的目标窗口，必须大于等于1。
       "displayId": -1     // （可选）显示设备ID：-1表示使用默认显示设备。
     }
