@@ -1494,7 +1494,9 @@ Allows an application to manage the printing system.
 
 Allows an application to use the multi-screen seamless show capability.
 
-With this permission, on the promise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+With this permission, on the premise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+
+<!--RP132--><!--RP132End-->
 
 **Permission level**: system_basic
 
