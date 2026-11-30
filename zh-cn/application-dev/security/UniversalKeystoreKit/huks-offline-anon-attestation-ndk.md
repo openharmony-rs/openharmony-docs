@@ -7,9 +7,9 @@
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
 
-从API版本26.1.0开始，HUKS支持离线匿名密钥证明。该接口用于在无网络环境下证明密钥的合法性，与在线匿名密钥证明相比，在离线证书有效期内不需要网络连接，推荐优先使用离线匿名密钥证明。离线证书是在该流程中由三级CA颁发的证书，其有效期为1个月。
+从API版本26.1.0开始，HUKS支持离线匿名密钥证明。该接口用于在无网络环境下证明密钥的合法性，与在线匿名密钥证明相比，在离线证书有效期内不需要网络连接，推荐优先使用离线匿名密钥证明。离线证书由三级CA颁发，有效期为1个月。
 
-> **注意：**
+> **说明：**
 >
 > - 离线匿名密钥证明依赖网络，需要定期联网使用该接口以更新离线证书。
 > - 离线匿名密钥证明需保证本地时间是准确的，否则可能导致对端校验证书超期失败。
@@ -138,7 +138,10 @@ static napi_value AnonAttestKeyOffline(napi_env env, napi_callback_info info)
             break;
         }
 
-        (void)ConstructDataToCertChain(&certChain);
+        if (ConstructDataToCertChain(&certChain) != 0) {
+            ohResult.errorCode = OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY;
+            break;
+        }
         /* 3.离线匿名证明密钥 */
         ohResult = OH_Huks_AnonAttestKeyItemOffline(&genAlias, anonAttestParamSet, &certChain);
     } while (0);
