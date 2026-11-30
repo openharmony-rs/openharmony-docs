@@ -43,4 +43,4 @@ function uninstallScopeFont(url: string): Promise<void>
 | [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
 | 31100108 | Failed to delete the font file. |
 | 31100110 | Call failed due to system error. |
-| [31100112](../errorcode-font-manager.md#31100112-Scope字体未找到) | The scope font is not found. |
+| 31100112 | The scope font is not found. |
