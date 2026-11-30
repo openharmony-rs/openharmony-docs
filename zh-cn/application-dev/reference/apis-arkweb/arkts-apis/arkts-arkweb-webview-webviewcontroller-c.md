@@ -6852,7 +6852,7 @@ async function readRawFile(path: string, context: UIContext) {
 }
 ```
 
-JavaScript资源的获取方式也可通过[数据请求](../../apis-network-kit/arkts-apis/arkts-network-net-http.md)的方式获取，但此方法获取到的HTTP响应头非标准HTTP响应头格式，需额外将响应头转换成标准HTTP响应头格式后使用。如通过数据请求获取到的响应头是e-tag，则需要将其转换成E-Tag后使用。
+JavaScript资源的获取方式也可通过数据请求的方式获取，但此方法获取到的HTTP响应头非标准HTTP响应头格式，需额外将响应头转换成标准HTTP响应头格式后使用。如通过数据请求获取到的响应头是e-tag，则需要将其转换成E-Tag后使用。
 
 编写业务用组件代码。
 

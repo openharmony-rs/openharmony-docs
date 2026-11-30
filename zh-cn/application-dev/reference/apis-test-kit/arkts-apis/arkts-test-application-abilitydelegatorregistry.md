@@ -24,8 +24,8 @@ import { abilityDelegatorRegistry } from '@ohos.application.abilityDelegatorRegi
 
 | 名称 | 说明 |
 | --- | --- |
-| [getAbilityDelegator](arkts-test-abilitydelegatorregistry-getabilitydelegator-depr-f.md#getabilitydelegator) | 获取应用程序的AbilityDelegator对象。 |
-| [getArguments](arkts-test-abilitydelegatorregistry-getarguments-depr-f.md#getarguments) | 获取单元测试参数AbilityDelegatorArgs对象。 |
+| getAbilityDelegator | 获取应用程序的AbilityDelegator对象。 |
+| getArguments | 获取单元测试参数AbilityDelegatorArgs对象。 |
 
 ### 枚举
 

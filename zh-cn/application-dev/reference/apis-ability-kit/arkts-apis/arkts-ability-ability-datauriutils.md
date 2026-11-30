@@ -24,7 +24,7 @@ import { dataUriUtils } from '@ohos.ability.dataUriUtils';
 
 | 名称 | 说明 |
 | --- | --- |
-| [attachId](arkts-ability-datauriutils-attachid-depr-f.md#attachid) | 将ID附加到uri的路径末尾。 |
-| [deleteId](arkts-ability-datauriutils-deleteid-depr-f.md#deleteid) | 删除指定uri路径末尾的ID。 |
-| [getId](arkts-ability-datauriutils-getid-depr-f.md#getid) | 获取指定uri路径末尾的ID。 |
-| [updateId](arkts-ability-datauriutils-updateid-depr-f.md#updateid) | 更新指定uri中的ID。 |
+| attachId | 将ID附加到uri的路径末尾。 |
+| deleteId | 删除指定uri路径末尾的ID。 |
+| getId | 获取指定uri路径末尾的ID。 |
+| updateId | 更新指定uri中的ID。 |

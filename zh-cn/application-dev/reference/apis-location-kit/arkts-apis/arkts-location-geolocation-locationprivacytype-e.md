@@ -10,7 +10,7 @@ export enum LocationPrivacyType
 
 **废弃版本：** 9
 
-**替代接口：** [LocationPrivacyType](arkts-location-geolocationmanager-locationprivacytype-e-sys.md)
+**替代接口：** LocationPrivacyType
 
 **需要权限：** ohos.permission.LOCATION
 
