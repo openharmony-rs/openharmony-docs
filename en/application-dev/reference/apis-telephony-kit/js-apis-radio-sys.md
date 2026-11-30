@@ -5,6 +5,7 @@
 <!--Designer: @Terence_Super-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=a9eb0528c0e461b8ca060294cbcc9d597e41f4de translatedAt=2026-11-26T13:22:09.227Z pushedAt=2026-11-27T10:41:55.623Z nl=1 -->
 
 The **radio** module provides basic network search management functions. You can obtain the radio access technology (RAT) used in the CS and PS domains, network status, current network selection mode, ISO country code of the registered network, ID of the slot in which the primary card is located, list of signal strengths of the registered network, carrier name, and IMEI, MEID, and unique device ID of the SIM card in the specified slot. Besides, you can check whether the current device supports 5G\(NR\) and whether the radio service is enabled on the primary SIM card.
 
@@ -457,7 +458,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 radio.getUniqueDeviceId((err: BusinessError, data: string) => {
     if (err) {
-        console.error(`getUniqueDeviceId failed, callback: err->${JSON.stringify(err)}}`);
+        console.error(`getUniqueDeviceId failed, callback: err->${JSON.stringify(err)}`);
         return;
     }
     console.info(`getUniqueDeviceId success, callback: data->${JSON.stringify(data)}`);
@@ -1083,7 +1084,7 @@ radio.getNetworkSearchInformation(0).then((data: radio.NetworkSearchResult) => {
 
 getNrOptionMode\(callback: AsyncCallback\<NrOptionMode\>\): void
 
-Obtains the NR option mode of the SIM card. This API uses an asynchronous callback to return the result.
+Obtains the NR option mode. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -1131,7 +1132,7 @@ radio.getNrOptionMode((err: BusinessError, data: radio.NrOptionMode) => {
 
 getNrOptionMode\(slotId: number, callback: AsyncCallback\<NrOptionMode\>\): void
 
-Obtains the NR option mode of the SIM card in the specified slot. This API uses an asynchronous callback to return the result.
+Obtains the NR option mode. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
 >
@@ -1181,7 +1182,7 @@ radio.getNrOptionMode(slotId, (err: BusinessError, data: radio.NrOptionMode) => 
 
 getNrOptionMode\(slotId?: number\): Promise\<NrOptionMode\>
 
-Obtains the NR option mode of the SIM card in the specified slot. This API uses a promise to return the result.
+Obtains the NR option mode. This API uses a promise to return the result.
 
 > **NOTE**
 >
@@ -1753,7 +1754,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
-| 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.                             |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
@@ -1808,7 +1809,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
-| 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.                             |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
@@ -1857,7 +1858,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
-| 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.                             |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
@@ -1902,7 +1903,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
-| 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.                             |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
 | 8300001  | Invalid parameter value.                     |
 | 8300002  | Service connection failed.                   |
 | 8300003  | System internal error.                       |
@@ -2129,7 +2130,7 @@ radio.setNROptionMode(slotId, mode).then(() => {
 
 getNROptionMode\(slotId: number, callback: AsyncCallback\<NROptionMode\>\): void
 
-Obtains the NR option mode of the SIM card in the specified slot. This API uses an asynchronous callback to return the result.
+Obtains the NR option mode. This API uses an asynchronous callback to return the result.
 
 **System API**: This is a system API.
 
@@ -2499,8 +2500,13 @@ Obtains the software version of the SIM card in the specified slot.
 
 | Name| Type  | Mandatory| Description                                  |
 | ------ | ------ | ---- | -------------------------------------- |
-| slotId | number | No  | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2|
+| slotId | number | Yes | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2 |
 
+**Return value**
+
+| Type               | Description                                      |
+| ------------------ | ---------------------------------------- |
+| string | Returns the software version number of the specified slot. |
 
 **Error codes**
 
@@ -2573,7 +2579,7 @@ radio.isManualNetworkScanning(0).then((state: boolean) => {
 
 ## radio.startManualNetworkScan<sup>23+</sup>
 
-startManualNetworkScan\(slotId: number, callback: AsyncCallback\<NetworkSearchRealTimeResult\>\): void
+startManualNetworkScan\(slotId: number, callback: Callback\<NetworkSearchRealTimeResult\>\): void
 
 Starts manual network scanning. This API uses an asynchronous callback to return the result.
 
@@ -2588,7 +2594,7 @@ Starts manual network scanning. This API uses an asynchronous callback to return
 | Name| Type  | Mandatory| Description                                  |
 | ------ | ------ | ---- | -------------------------------------- |
 | slotId | number | Yes  | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2|
-| callback | AsyncCallback\<[NetworkSearchRealTimeResult](#networksearchrealtimeresult23)\> | Yes  | Callback used to return the network scanning result.    |
+| callback | Callback\<[NetworkSearchRealTimeResult](#networksearchrealtimeresult23)\> | Yes | Callback function used to return the network search result. |
 
 **Error codes**
 
@@ -2606,11 +2612,8 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 **Example**
 
 ```ts
-radio.startManualNetworkScan(0, (err: BusinessError, data: radio.NetworkSearchRealTimeResult) => {
-    if (err) {
-        console.error(`startManualNetworkScan failed, callback: err->${JSON.stringify(err)}`);
-        return;
-    }
+let slotId: number = 0;
+radio.startManualNetworkScan(slotId, (data: radio.NetworkSearchRealTimeResult) => {
     console.info(`startManualNetworkScan success, callback: data->${JSON.stringify(data)}`);
 });
 ```
@@ -2655,13 +2658,10 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 **Example**
 
 ```ts
-radio.startManualNetworkScan(0, (err: BusinessError, data: radio.NetworkSearchRealTimeResult) => {
-    if (err) {
-        console.error(`startManualNetworkScan failed, callback: err->${JSON.stringify(err)}`);
-        return;
-    }
+let slotId: number = 0;
+radio.startManualNetworkScan(slotId, (data: radio.NetworkSearchRealTimeResult) => {
     console.info(`startManualNetworkScan success, callback: data->${JSON.stringify(data)}`);
-    radio.stopManualNetworkScan(0);
+    radio.stopManualNetworkScan(slotId);
 });
 ```
 
@@ -2867,10 +2867,10 @@ Defines the network search result.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name                  | Type                                             | Mandatory| Description          |
-| ---------------------- | ------------------------------------------------- | ---- | -------------- |
-| isNetworkSearchSuccess | boolean                                           |  Yes | Whether the network search is successful.<br>The value **true** indicates that the network search is successful, and the value **false** indicates the opposite.|
-| networkSearchResult    | Array<[NetworkInformation](#networkinformation)\> |  Yes | Network search result.|
+| Name                   | Type                                              | Read-Only | Optional | Description           |
+| ---------------------- | ------------------------------------------------- | ---- | ---- | -------------- |
+| isNetworkSearchSuccess | boolean                                           |  No  |  No  | Whether the network search is successful.<br/>true indicates that the network search is successful, and false indicates that the network search fails. |
+| networkSearchResult    | Array<[NetworkInformation](#networkinformation)\> |  No  |  No  | Network search result. |
 
 ## NetworkInformation
 
@@ -2880,12 +2880,12 @@ Defines the network information.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name           |                         Type                       | Mandatory| Description          |
-| --------------- | --------------------------------------------------- | ---- | -------------- |
-| operatorName    | string                                              |  Yes | Carrier name.|
-| operatorNumeric | string                                              |  Yes | Carrier number.  |
-| state           | [NetworkInformationState](#networkinformationstate) |  Yes | Network information status.|
-| radioTech       | string                                              |  Yes | Radio access technology.  |
+| Name            |                         Type                        | Read-Only | Optional | Description           |
+| --------------- | --------------------------------------------------- | ---- | ---- | -------------- |
+| operatorName    | string                                              |  No  |  No  | Name of the operator. |
+| operatorNumeric | string                                              |  No  |  No  | Numeric code of the operator.   |
+| state           | [NetworkInformationState](#networkinformationstate) |  No  |  No  | Network information status. |
+| radioTech       | string                                              |  No  |  No  | Radio technology.   |
 
 ## NetworkInformationState
 
@@ -2910,12 +2910,12 @@ Defines the network selection mode.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name              |                    Type                      | Mandatory|                 Description                  |
-| ------------------ | --------------------------------------------- | ---- | -------------------------------------- |
-| slotId             | number                                        |  Yes | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2|
-| selectMode         | [NetworkSelectionMode](js-apis-radio.md#networkselectionmode) |  Yes | Network selection mode.                        |
-| networkInformation | [NetworkInformation](#networkinformation)     |  Yes | Network information.                            |
-| resumeSelection    | boolean                                       |  Yes | Whether to resume selection.<br>The value **true** means to resume selection, and the value **false** means the opposite.                             |
+| Name               |                    Type                       | Read-Only | Optional |                 Description                   |
+| ------------------ | --------------------------------------------- | ---- | ---- | -------------------------------------- |
+| slotId             | number                                        |  No  |  No  | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2 |
+| selectMode         | [NetworkSelectionMode](js-apis-radio.md#networkselectionmode) |  No  |  No  | Network selection mode.                         |
+| networkInformation | [NetworkInformation](#networkinformation)     |  No  |  No  | Network information.                             |
+| resumeSelection    | boolean                                       |  No  |  No  | Whether to continue the selection.<br/>true indicates to continue the selection, and false indicates not to continue the selection.                              |
 
 ## ImsRegState<sup>9+</sup>
 
@@ -2953,10 +2953,10 @@ Defines the IMS registration information.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name       | Type                        | Mandatory| Description         |
-| ----------- | ---------------------------- | ---- | ------------- |
-| imsRegState | [ImsRegState](#imsregstate9) |  Yes | IMS registration state.|
-| imsRegTech  | [ImsRegTech](#imsregtech9)   |  Yes | IMS registration technology.|
+| Name        | Type                         | Read-Only | Optional | Description          |
+| ----------- | ---------------------------- | ---- | ---- | ------------- |
+| imsRegState | [ImsRegState](#imsregstate9) |  No  | No | IMS registration state. |
+| imsRegTech  | [ImsRegTech](#imsregtech9)   |  No  | No | IMS registration technology. |
 
 ## ImsServiceType<sup>9+</sup>
 
@@ -3007,7 +3007,7 @@ Returns the result of manual network scanning.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name              |                    Type                      | Mandatory|                 Description                  |
-| ------------------ | --------------------------------------------- | ---- | -------------------------------------- |
-| networkInfos    | Array<[NetworkInformation](#networkinformation)\> |  Yes | List of scanning results containing available network information.|
-| isFinish        | boolean     |  Yes | Whether network scanning has finished.<br>**true**: yes; **false**: no.                |
+| Name               |                    type                       | Read-Only | Optional |                 Description                   |
+| ------------------ | --------------------------------------------- | ---- | ---- | -------------------------------------- |
+| networkInfos    | Array<[NetworkInformation](#networkinformation)\> |  No  |  No  | List of search results containing available network information. |
+| isFinish        | boolean     |  No  |  No  | Whether the network search has stopped.<br/>true indicates already completed, false indicates not completed.                 |

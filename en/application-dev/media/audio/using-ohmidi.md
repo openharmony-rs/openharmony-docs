@@ -1,11 +1,11 @@
 # Using OH_MIDI for MIDI Development (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=88f287e47beec862be42bfd7ca8f0205a07cd4c0 translatedAt=2026-09-28T02:37:23.690Z pushedAt=2026-09-29T06:54:32.858Z -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 ## Scenarios
 
@@ -96,7 +96,7 @@ The system has defined the [OH_MIDICallbacks](../../reference/apis-audio-kit/cap
 - onDeviceChange: Automatically called by the system when a MIDI device is connected or disconnected. You handle device connection and removal logic in this callback.
 - onError: Called when an error occurs in the MIDI service. The developer handles error logging and exception recovery logic in this callback, such as recreating the client.
 
-Create a MIDI client instance by calling the [OH_MIDIClient_Create](../../reference/apis-audio-kit/capi-native-midi-h.md#oh_midiclient_create) API, passing in the callback structure and user data.
+Create a MIDI client instance by calling the [OH_MIDIClient_Create](../../reference/apis-audio-kit/capi-native-midi-h.md#oh_midiclient_create) API, passing in the callback structure and user data. Starting the MIDI service through this API can take time, so you are advised to call it on a non-main thread.
 
 <!-- @[create_midi_client](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/Midi/entry/src/main/cpp/napi_init.cpp) -->  
 
@@ -877,21 +877,6 @@ static void OnMIDIReceived(void *userData, const OH_MIDIEvent *events, size_t ev
     }
 }
 ```
-
-## Sample
-
-The complete sample code can be viewed in the sample project:
-- Sample project path: `https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/Midi`.
-
-The sample project demonstrates:
-- Creating and destroying a MIDI client
-- Device enumeration and device change callbacks
-- Opening/closing devices (USB and BLE)
-- Obtaining port information
-- Open/close input and output ports
-- Send MIDI messages (including Note On/Off and SysEx)
-- Receive MIDI message callbacks
-- Use userData to pass context data
 
 ## References
 

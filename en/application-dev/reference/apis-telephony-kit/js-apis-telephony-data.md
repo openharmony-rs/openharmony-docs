@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=fae04e78fd8904ef3ffb66b71d408ca039141566 translatedAt=2026-11-13T04:27:27.098Z pushedAt=2026-11-13T10:58:54.835Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8ef739cf5cfd718ceca81f13606fdc890608493b translatedAt=2026-11-26T13:25:16.476Z pushedAt=2026-11-27T10:42:07.220Z nl=1 -->
 
 The **data** module provides basic mobile data management functions. With the APIs provided by this module, you can obtain the default slot of the SIM card used for mobile data, obtain the cellular data flow type and connection status, and check whether cellular data and roaming are enabled.
 

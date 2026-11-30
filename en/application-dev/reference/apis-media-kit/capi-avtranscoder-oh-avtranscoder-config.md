@@ -5,6 +5,7 @@
 <!--Designer: @HmQQQ-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=832c0564b038fff5acf9d7da5a17d726b5f8930a translatedAt=2026-11-25T13:40:44.008Z pushedAt=2026-11-26T12:24:23.405Z nl=1 -->
 
 ```c
 typedef struct OH_AVTranscoder_Config OH_AVTranscoder_Config
@@ -12,10 +13,11 @@ typedef struct OH_AVTranscoder_Config OH_AVTranscoder_Config
 
 ## Overview
 
-The struct initializes an AVTranscoder_Config.
+Defines the struct for configuring **AVTranscoder** parameters.
 
 **Since**: 20
 
 **Related module**: [AVTranscoder](capi-avtranscoder.md)
 
 **Header file**: [avtranscoder_base.h](capi-avtranscoder-base-h.md)
+

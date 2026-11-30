@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c6f226a3788f6b33198faab5bb944561f506cafd translatedAt=2026-11-05T06:16:33.950Z pushedAt=2026-08-10T12:53:45.423Z nl=1 -->
+<!-- md-trans-meta sourceCommit=be00c1b86f8274dbecc43a93da322c6dd05ad8e3 translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 ## Overview
 
@@ -51,15 +51,35 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
 
 3. Call [getSupportedOutputCapability](../../reference/apis-camera-kit/arkts-apis-camera-CameraManager.md#getsupportedoutputcapability11) to obtain the [CameraOutputCapability](../../reference/apis-camera-kit/arkts-apis-camera-i.md#cameraoutputcapability) list supported by the camera.
 
-   ```ts
-   function getSupportedOutputCapability(cameraManager: camera.CameraManager, cameraDevice: camera.CameraDevice): camera.CameraOutputCapability | undefined
-   {
+   <!-- @[camera_getSupportedOutputCapability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   async getSupportedOutputCapabilityFn(cameraDevice: camera.CameraDevice, cameraManager: camera.CameraManager,
+     sceneMode: camera.SceneMode): Promise<camera.CameraOutputCapability | undefined> {
+     let cameraOutputCapability: camera.CameraOutputCapability;
      try {
-       // Pass the mode to enable to the API.
-       return cameraManager.getSupportedOutputCapability(cameraDevice, camera.SceneMode.NORMAL_PHOTO);
+       // Obtain the output stream capability supported by the camera.
+       cameraOutputCapability = cameraManager.getSupportedOutputCapability(cameraDevice, sceneMode);
+       if (!cameraOutputCapability) {
+         console.error(`cameraManager.getSupportedOutputCapability error`);
+         return undefined;
+       }
+       console.info(`outputCapability: ${JSON.stringify(cameraOutputCapability)}`);
+       // The following uses the NORMAL_PHOTO mode as an example. You need to add the preview stream and photo stream.
+       // The previewProfiles property contains the preview output stream supported by the current device.
+       let previewProfilesArray: camera.Profile[] = cameraOutputCapability.previewProfiles;
+       if (!previewProfilesArray) {
+         console.error(`createOutput previewProfilesArray == null || undefined`);
+       }
+       // The photoProfiles property contains the photo output stream supported by the current device.
+       let photoProfilesArray: camera.Profile[] = cameraOutputCapability.photoProfiles;
+       if (!photoProfilesArray) {
+         console.error(`createOutput photoProfilesArray == null || undefined`);
+       }
+       return cameraOutputCapability;
      } catch (error) {
        let err = error as BusinessError;
-       console.error(`failed to getSupportedOutputCapability, err code: ${err.code}`);
+       console.error(`getSupportedOutputCapability failed, err code: ${err.code}`);
        return undefined;
      }
    }
@@ -76,7 +96,7 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
      cameraOutputCapability: camera.CameraOutputCapability): camera.PhotoOutput | undefined {
      let photoProfilesArray: camera.Profile[] = cameraOutputCapability.photoProfiles;
      if (!photoProfilesArray || photoProfilesArray.length === 0) {
-       console.error('photoProfilesArray is null or []');
+       console.error(`photoProfilesArray is null or []`);
      }
      let photoOutput: camera.PhotoOutput | undefined = undefined;
      try {
@@ -104,13 +124,13 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
    setPhotoOutputCb(photoOutput: camera.PhotoOutput, context: Context) {
      // After the callback is set, calling the capture method of photoOutput returns the photo buffer to the callback.
      photoOutput.on('photoAvailable', (errCode: BusinessError, photo: camera.Photo): void => {
-       console.info('getPhoto start');
+       console.info(`getPhoto start`);
        if (errCode || photo === undefined) {
          console.error(`getPhoto failed, err: ${errCode}`);
          return;
        }
-         // To view saved images and videos in Gallery, use a security component to create media assets.
-         this.mediaLibSavePhotoSingle(context, photo.main)
+       // To view saved images and videos in Gallery, use a security component to create media assets.
+       this.mediaLibSavePhotoSingle(context, photo.main)
      });
    }
 
@@ -257,10 +277,10 @@ For detailed API descriptions, see [@ohos.multimedia.camera (Camera Management)]
        }
        this.photoOutput.capture(settings, (err: BusinessError) => {
          if (err) {
-           console.error(`Failed to capture the photo. error: ${err}`);
+           console.error(`Failed to capture the photo. error: ${err.code}`);
            return;
          }
-         console.info('Callback invoked to indicate the photo capture request success.');
+         console.info(`Callback invoked to indicate the photo capture request success.`);
        });
      } catch (error) {
        console.error(`capture call failed. error: ${error}`);
@@ -296,168 +316,98 @@ To correctly set the quality prioritization strategy in single-shot capture, the
 
 ### How to Develop
 
+Use high-performance photo capture.
+
+   <!-- @[camera_enableHighPerfCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+   
+   ``` TypeScript
+   async modeSwitchToHigh(photoSession: camera.PhotoSession, photoOutput: camera.PhotoOutput): Promise<void> {
+     try {
+       if (photoSession) {
+         let quality: camera.PhotoQualityPrioritization = camera.PhotoQualityPrioritization.HIGH_QUALITY;
+         let isSupported = false;
+         isSupported = photoOutput.isPhotoQualityPrioritizationSupported(quality);
+         if (isSupported) {
+           photoOutput.setPhotoQualityPrioritization(quality);
+         } else {
+           console.error(`session is not supported`);
+         }
+       } else {
+         console.error(`session is null`);
+       }
+     } catch {
+       console.error(`catch error`);
+     }
+   }
+   ```
+
 The high-performance capture APIs need to be called during the enabling step of the [Camera Session Management (ArkTS)](camera-session-management.md) process.  
 
 The specific calling timing is as follows:  
 
 - Call after [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11) completes in the enabling step of the [Camera Session Management (ArkTS)](camera-session-management.md) process. 
 
-  ```ts
-  async function startSession(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput, previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
+  <!-- @[camera_useHighPerfCapture](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+  
+  ``` TypeScript
+  async startSessionWithHighPerf(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput,
+    previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
     try {
       photoSession.addInput(cameraInput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to addInput. error: ${err.code}`);
-    }
-    let canAddPreviewOutput : boolean = false;
-    try {
+      let canAddPreviewOutput: boolean = false;
       canAddPreviewOutput = photoSession.canAddOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    } 
-    if (!canAddPreviewOutput) {
-      console.error(`Failed to add preview output.`);
-      return;
-    }
-    try {
-      photoSession.addOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    }
-    let canAddPhotoOutput : boolean = false
-    try {
-      canAddPhotoOutput = photoSession.canAddOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput error: ${err.code}`);
-    }
-    if (!canAddPhotoOutput) {
-      console.error(`Failed to add photo output.`);
-      return;
-    }
-    try {
-      photoSession.addOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput. error: ${err.code}`);
-    }
-    try {
-      await photoSession.commitConfig();
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to commitConfig. error: ${err.code}`);
-      return;
-    }
-   
-    try {
-      await photoSession.start();
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to start. error: ${err.code}`);
-    }
-    modeSwitchToHigh(photoSession, photoOutput);
-  }
-
-  async function modeSwitchToHigh(photoSession: camera.PhotoSession, photoOutput: camera.PhotoOutput): Promise<void> {
-    try {
-      if (photoSession) {
-        let quality: camera.PhotoQualityPrioritization = camera.PhotoQualityPrioritization.HIGH_QUALITY;
-        let isSupported = false;
-        isSupported = photoOutput.isPhotoQualityPrioritizationSupported(quality);
-        if (isSupported) {
-          photoOutput.setPhotoQualityPrioritization(quality);
-        } else {
-          console.error(`session is not supported`);
-        }
-      } else {
-        console.error(`session is null`);
+      if (!canAddPreviewOutput) {
+        console.error(`Failed to add preview output.`);
+        return;
       }
-    } catch {
-      console.error(`catch error`);
+      photoSession.addOutput(previewOutput);
+      let canAddPhotoOutput: boolean = false;
+      canAddPhotoOutput = photoSession.canAddOutput(photoOutput);
+      if (!canAddPhotoOutput) {
+        console.error(`Failed to add photo output.`);
+        return;
+      }
+      photoSession.addOutput(photoOutput);
+      await photoSession.commitConfig();
+      await photoSession.start();
+      await this.modeSwitchToHigh(photoSession, photoOutput);
+    } catch (error) {
+      let err = error as BusinessError;
+      console.error(`session flow error: ${err.code}`);
     }
   }
   ```
 
 - Call before [commitConfig](../../reference/apis-camera-kit/arkts-apis-camera-Session.md#commitconfig11) in the enabling step of the [Camera Session Management (ArkTS)](camera-session-management.md) process. 
 
-  ```ts
-  async function startSession(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput, previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
+  <!-- @[camera_useHighPerfCapture_option](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+  
+  ``` TypeScript
+  async startSessionWithHighPerfOption(photoSession: camera.PhotoSession, cameraInput: camera.CameraInput,
+    previewOutput: camera.PreviewOutput, photoOutput: camera.PhotoOutput): Promise<void> {
     try {
       photoSession.addInput(cameraInput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to addInput. error: ${err.code}`);
-    }
-    let canAddPreviewOutput : boolean = false;
-    try {
+      let canAddPreviewOutput: boolean = false;
       canAddPreviewOutput = photoSession.canAddOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    } 
-    if (!canAddPreviewOutput) {
-      console.error(`Failed to add preview output.`);
-      return;
-    }
-    try {
+      if (!canAddPreviewOutput) {
+        console.error(`Failed to add preview output.`);
+        return;
+      }
       photoSession.addOutput(previewOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add previewOutput. error: ${err.code}`);
-    }
-    let canAddPhotoOutput : boolean = false
-    try {
+      let canAddPhotoOutput: boolean = false;
       canAddPhotoOutput = photoSession.canAddOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput error: ${err.code}`);
-    }
-    if (!canAddPhotoOutput) {
-      console.error(`Failed to add photo output.`);
-      return;
-    }
-    try {
+      if (!canAddPhotoOutput) {
+        console.error(`Failed to add photo output.`);
+        return;
+      }
       photoSession.addOutput(photoOutput);
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to add photoOutput. error: ${err.code}`);
-    }
-    modeSwitchToHigh(photoSession, photoOutput);
-    try {
+      // Configure high-performance photo capture before commitConfig.
+      await this.modeSwitchToHigh(photoSession, photoOutput);
       await photoSession.commitConfig();
-    } catch (error) {
-      let err = error as BusinessError;
-      console.error(`Failed to commitConfig. error: ${err.code}`);
-      return;
-    }
-   
-    try {
       await photoSession.start();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(`Failed to start. error: ${err.code}`);
-    }
-  }
-
-  async function modeSwitchToHigh(photoSession: camera.PhotoSession, photoOutput: camera.PhotoOutput): Promise<void> {
-    try {
-      if (photoSession) {
-        let quality: camera.PhotoQualityPrioritization = camera.PhotoQualityPrioritization.HIGH_QUALITY;
-        let isSupported = false;
-        isSupported = photoOutput.isPhotoQualityPrioritizationSupported(quality);
-        if (isSupported) {
-          photoOutput.setPhotoQualityPrioritization(quality);
-        } else {
-          console.error(`session is not supported`);
-        }
-      } else {
-        console.error(`session is null`);
-      }
-    } catch {
-      console.error(`catch error`);
+      console.error(`session flow error: ${err.code}`);
     }
   }
   ```
@@ -471,7 +421,7 @@ During camera application development, you can listen for the status of the phot
   <!-- @[capture_start_with_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
   ``` TypeScript
-  // Listen for the start of photo capture.
+  // Listen for capture start events.
   photoOutput.on('captureStartWithInfo', (err: BusinessError, captureStartInfo: camera.CaptureStartInfo): void => {
     Logger.info(TAG, `photoOutputCallBack captureStartWithInfo success: ${JSON.stringify(captureStartInfo)}`);
   });
@@ -482,7 +432,7 @@ During camera application development, you can listen for the status of the phot
   <!-- @[capture_end](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
   ``` TypeScript
-  // Listen for photo capture completion.
+  // Listen for capture end events.
   photoOutput.on('captureEnd', (err: BusinessError, captureEndInfo: camera.CaptureEndInfo): void => {
     Logger.info(TAG, `photoOutputCallBack captureEnd captureId:
       ${captureEndInfo.captureId}, frameCount: ${captureEndInfo.frameCount}`);
@@ -507,8 +457,8 @@ During camera application development, you can listen for the status of the phot
   <!-- @[photoOutput_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
 
   ``` TypeScript
-  // Listen for photo capture exceptions.
-  photoOutput.on('error', (data: BusinessError): void => {
-    Logger.info(TAG, `photoOutput data: ${JSON.stringify(data)}`);
+  // Listen for photo capture errors.
+  photoOutput.on('error', (err: BusinessError): void => {
+    console.error(`photoOutput error, err code: ${err.code}`);
   });
   ```

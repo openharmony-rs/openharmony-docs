@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=416db6eb13a016384f62df8f06e9a44f2b2b3fc1 translatedAt=2026-11-05T06:16:33.950Z pushedAt=2026-08-10T11:39:34.976Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b9c7499115aeb799149a05bcca1e5b5651c128f2 translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Foldable devices come in various forms. When developing camera applications, a consistent camera switching solution is necessary to enhance user experience during photo and video capture.
 
@@ -217,7 +217,7 @@ struct Index {
 
   registerFoldStatusChanged(err: BusinessError, foldStatusInfo: camera.FoldStatusInfo) {
     if (err !== undefined && err.code !== 0) {
-      console.info(`${TAG} registerFoldStatusChanged call failed, error: ${err.code}`);
+      console.error(`${TAG} registerFoldStatusChanged call failed, error: ${err.code}`);
       return;
     }
     console.info(TAG + 'foldStatusChanged foldStatus: ' + foldStatusInfo.foldStatus);

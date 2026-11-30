@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=baa6342393c04fcdac4db76418b040e6bcf63bed translatedAt=2026-11-13T03:15:54.006Z pushedAt=2026-11-13T10:13:32.062Z nl=1 -->
+<!-- md-trans-meta sourceCommit=02cbb69d846b416c22fbfe23b7c3d4b90452b8ef translatedAt=2026-11-25T12:59:50.780Z pushedAt=2026-11-26T12:24:23.289Z nl=1 -->
 
 The **ImagePacker** class provides APIs to compress and encode images.
 
@@ -714,9 +714,9 @@ async function PackToFile(context : Context) {
   let packer = image.createImagePacker();
   packer.packToFileFromPixelmapSequence(pixelMapList, file.fd, ops)
     .then(() => {
-      console.info('Succeeded in packToFileMultiFrames.');
+      console.info('Succeeded in packToFileFromPixelmapSequence.');
     }).catch((error: BusinessError) => {
-    console.error('Failed to packToFileMultiFrames.');
+    console.error('Failed to packToFileFromPixelmapSequence.');
   })
 }
 ```
@@ -764,7 +764,7 @@ import { fileIo } from '@kit.CoreFileKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { image } from '@kit.ImageKit';
 
-const DOMAIN = 0X00000;
+const DOMAIN = 0X0000;
 const TAG: string = 'PackBinaryImageToTiffFile';
 
 async function PackBinaryImageToTiffFile(context: Context) {
@@ -839,7 +839,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { image } from '@kit.ImageKit';
 
-const DOMAIN = 0X00000;
+const DOMAIN = 0X0000;
 const TAG: string = 'PackBinaryImageToTiffData';
 
 async function PackBinaryImageToTiffData() {
@@ -967,10 +967,9 @@ Compresses or re-encodes an image. This API uses an asynchronous callback to ret
 
 > **NOTE**
 >
-> This API is supported since API version 8 and deprecated since API version 13. Use [packToData](#packtodata13) instead.
-
-> **NOTE**
-> If the message "PixelMap mismatch" is returned, the parameters are abnormal. The possible cause is that the PixelMap object is released in advance. You need to check the code and ensure that the PixelMap object is released after this API is called.
+> - This API is supported since API version 8 and deprecated since API version 13. You are advised to use [packToData](#packtodata13) instead.
+>
+> - If the API returns **PixelMap mismatch**, the parameter is abnormal. The PixelMap object may have been released in advance. The caller needs to troubleshoot and release the PixelMap object only after the method call is complete.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1016,10 +1015,9 @@ Compresses or re-encodes an image. This API uses a promise to return the result.
 
 > **NOTE**
 >
-> This API is supported since API version 8 and deprecated since API version 13. Use [packToData](#packtodata13) instead.
-
-> **NOTE**
-> If the message "PixelMap mismatch" is returned, the parameters are abnormal. The possible cause is that the PixelMap object is released in advance. You need to check the code and ensure that the PixelMap object is released after this API is called.
+> - This API is supported since API version 8 and deprecated since API version 13. You are advised to use [packToData](#packtodata13) instead.
+>
+> - If the API returns **PixelMap mismatch**, the parameter is abnormal. The PixelMap object may have been released in advance. The caller needs to troubleshoot and release the PixelMap object only after the method call is complete.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 

@@ -5,16 +5,15 @@
 <!--Designer: @fangzhiyuan1-->
 <!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=eb9d7c1b740b2649e00d506ed20745ec66a77332 translatedAt=2026-11-27T03:51:34.819Z pushedAt=2026-11-28T06:26:03.059Z nl=1 -->
 
-The **uiAppearance** module provides basic capabilities for managing the system appearance. It allows for color mode configuration currently, and will introduce more features over time.
+This module provides basic capabilities for managing system appearance configurations, currently including only color mode (dark/light) settings.
 
 > **NOTE**
 >
 > - The initial APIs of this module are supported since API version 10. Updates will be marked with a superscript to indicate their earliest API version.
 >
-> - The APIs of this module can be used only in the stage model.
->
-> - This topic describes only the system APIs provided by the module. For details about its public APIs, see [@ohos.uiAppearance (UI Appearance)](js-apis-uiappearance.md).
+> - This topic describes only the system APIs provided by this module. For details about its public APIs, see [@ohos.uiAppearance (UI Appearance)](js-apis-uiappearance.md).
 
 
 ## Modules to Import
@@ -28,7 +27,7 @@ import { uiAppearance } from '@kit.ArkUI';
 
 setDarkMode(mode: DarkMode, callback: AsyncCallback\<void>): void
 
-Sets the system color mode. This API uses an asynchronous callback to return the result.
+Sets the system dark mode. This API uses an asynchronous callback to return the result.
 
 **Permission required**: ohos.permission.UPDATE_CONFIGURATION
 
@@ -36,12 +35,12 @@ Sets the system color mode. This API uses an asynchronous callback to return the
 
 **System API**: This is a system API.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -- | -- | -- | -- |
-| mode | [DarkMode](js-apis-uiappearance.md#darkmode) | Yes| Color mode to set.|
-| callback | AsyncCallback\<void>| Yes| Callback used to return the result.|
+| mode | [DarkMode](js-apis-uiappearance.md#darkmode) | Yes | System dark mode to set. |
+| callback | AsyncCallback\<void>| Yes | Asynchronous callback used to configure the dark mode. |
 
 **Error codes**
 
@@ -53,7 +52,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameters types. 3. Parameter verification failed. |
 | 500001 | Internal error. |
 
-**Example**
+**Example** 
 
 ```ts
 import { uiAppearance } from '@kit.ArkUI';
@@ -78,7 +77,7 @@ try {
 
 setDarkMode(mode: DarkMode): Promise\<void>;
 
-Sets the system color mode. This API uses a promise to return the result.
+Sets the system dark mode. This API uses a promise to return the result.
 
 **Permission required**: ohos.permission.UPDATE_CONFIGURATION
 
@@ -86,11 +85,11 @@ Sets the system color mode. This API uses a promise to return the result.
 
 **System API**: This is a system API.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -- | -- | -- | -- |
-| mode | [DarkMode](js-apis-uiappearance.md#darkmode) | Yes| Color mode to set.|
+| mode | [DarkMode](js-apis-uiappearance.md#darkmode) | Yes | System dark mode to set. |
 
 **Return value**
 
@@ -108,7 +107,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameters types. 3. Parameter verification failed. |
 | 500001 | Internal error. |
 
-**Example**
+**Example** 
 
 ```ts
 import { uiAppearance } from '@kit.ArkUI';
@@ -131,7 +130,7 @@ try {
 
 setFontScale(fontScale: number): Promise\<void>
 
-Sets the system font scale.
+Sets the system font size scale factor.
 
 **Permission required**: ohos.permission.UPDATE_CONFIGURATION
 
@@ -139,13 +138,13 @@ Sets the system font scale.
 
 **System API**: This is a system API.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -- | -- | -- | -- |
-| fontScale | number | Yes| Font scale to be set.<br> Value range: (0, 5.0]. If the value is outside this range, error code 401 is thrown.|
+| fontScale | number | Yes | Font size scale factor to set.<br/> Value range: (0, 5.0]. If the value is out of range, error 401 is thrown. |
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -- | -- |
@@ -157,7 +156,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 > **NOTE**
 >
-> If the ohos.permission.UPDATE_CONFIGURATION permission is not requested, the application installation will fail, and error code 202 will not be returned.
+> If the `ohos.permission.UPDATE_CONFIGURATION` permission is not requested, the application installation will fail, and error code 202 will not be returned.
 
 | ID| Error Message|
 | -- | -- |
@@ -166,7 +165,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameters types. 3. Parameter verification failed. |
 | 500001 | Internal error. |
 
-**Example**
+**Example** 
 
 ```ts
 import { uiAppearance } from '@kit.ArkUI';
@@ -191,7 +190,7 @@ try {
 
 setFontWeightScale(fontWeightScale: number): Promise\<void>
 
-Sets the system font weight scale.
+Sets the system font weight scale factor.
 
 **Permission required**: ohos.permission.UPDATE_CONFIGURATION
 
@@ -199,13 +198,13 @@ Sets the system font weight scale.
 
 **System API**: This is a system API.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -- | -- | -- | -- |
-| fontWeightScale | number | Yes| Font weight scale to set.<br> Value range: (0, 5.0]. If the value is outside this range, error code 401 is thrown.|
+| fontWeightScale | number | Yes | Font weight scale factor to set.<br/> Value range: (0, 5.0]. |
 
-**Return value**
+**Return value** 
 
 | Type| Description|
 | -- | -- |
@@ -217,16 +216,15 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 > **NOTE**
 >
-> If the ohos.permission.UPDATE_CONFIGURATION permission is not requested, the application installation will fail, and error code 202 will not be returned.
+> If the `ohos.permission.UPDATE_CONFIGURATION` permission is not requested, the application installation will fail, and error code 202 will not be returned.
 
-| ID| Error Message|
+| ID | Error Message |
 | -- | -- |
 | 201 | Permission denied. |
 | 202 | Permission verification failed. A non-system application calls a system API. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameters types. 3. Parameter verification failed.  |
 | 500001 | Internal error. |
 
-**Example**
+**Example** 
 
 ```ts
 import { uiAppearance } from '@kit.ArkUI';

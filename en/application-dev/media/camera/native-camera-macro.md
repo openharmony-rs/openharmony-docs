@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=132342cdd19e09e8d1c7a964e48a57b6cf30fc8d translatedAt=2026-09-28T02:44:19.575Z pushedAt=2026-09-29T08:24:12.440Z -->
+<!-- md-trans-meta sourceCommit=e76636f4dfde0fa0c89140ab20c637f9273545a8 translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Starting from API version 19, you can configure macro photography. This feature allows the camera to focus closely and capture detailed images of small objects through optimized optical design and algorithms.
 
@@ -40,6 +40,7 @@ For detailed API descriptions, refer to [OH_Camera](../../reference/apis-camera-
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    
@@ -128,7 +129,7 @@ void MacroStatusCallback(Camera_CaptureSession *captureSession, bool isMacroDete
     OH_LOG_INFO(LOG_APP, "MacroStatusCallback isMacro: %{public}d", isMacroDetected);
 }
 
-// Register the callback function.
+// Register the macro status change callback.
 Camera_ErrorCode NDKCamera::RegisterMacroStatusCallback()
 {
     Camera_ErrorCode ret = OH_CaptureSession_RegisterMacroStatusChangeCallback(captureSession_, MacroStatusCallback);
@@ -138,7 +139,7 @@ Camera_ErrorCode NDKCamera::RegisterMacroStatusCallback()
     return ret;
 }
 
-// Unregister.
+// Unregister the macro status change callback.
 Camera_ErrorCode NDKCamera::UnregisterMacroStatusCallback()
 {
     Camera_ErrorCode ret = OH_CaptureSession_UnregisterMacroStatusChangeCallback(captureSession_, MacroStatusCallback);

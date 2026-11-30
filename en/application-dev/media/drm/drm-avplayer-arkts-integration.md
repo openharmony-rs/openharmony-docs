@@ -6,7 +6,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=75e4d415ae0aa5a64aaac872b79ad9c25b972c67 translatedAt=2026-11-05T06:16:33.953Z pushedAt=2026-09-15T13:38:36.358Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8e6a4e7a056136b9785ac157040358ead8e6d4b4 translatedAt=2026-11-28T08:00:58.641Z nl=1 -->
 
 To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provided by DRM Kit and Media Kit.
 
@@ -29,7 +29,7 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
 
-3. Call [createAVPlayer](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavplayer9) to create an AVPlayer instance and set a DRM information listener.
+3. Call [media.createAVPlayer()](../../reference/apis-media-kit/arkts-apis-media-f.md#mediacreateavplayer9) to create an AVPlayer instance and set a DRM information listener.
 
    <!-- @[avplayer_initPlayer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    
@@ -51,7 +51,7 @@ To play DRM-protected content using AVPlayer, you can use the ArkTS APIs provide
    }
    ```
 
-4. Call [createMediaKeySystem](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmcreatemediakeysystem) and [createMediaKeySession](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySystem.md#createmediakeysession-1) to create MediaKeySystem and MediaKeySession instances based on the UUID in the DRM information.
+4. Call [drm.createMediaKeySystem()](../../reference/apis-drm-kit/arkts-apis-drm-f.md#drmcreatemediakeysystem) and [createMediaKeySession()](../../reference/apis-drm-kit/arkts-apis-drm-MediaKeySystem.md#createmediakeysession-1) to create MediaKeySystem and MediaKeySession instances based on the UUID in the DRM information.
 
    <!-- @[avplayer_processDrmInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Drm/DrmAVPlayer/entry/src/main/ets/pages/AVPlayerDrm.ets) -->
    

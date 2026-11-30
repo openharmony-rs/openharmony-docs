@@ -5,10 +5,11 @@
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=67c45dd5428746d73791568af505fcede8a0066b translatedAt=2026-11-26T13:23:32.050Z pushedAt=2026-11-27T10:41:57.642Z nl=1 -->
 
 The **sim** module provides basic SIM card management functions. You can obtain the name, number, ISO country code, home PLMN ID, service provider name, SIM card status, type, installation status, activation status, and lock status of the SIM card in the specified slot. Besides, you can set the name, number, and lock status of the SIM card, activate or deactivate the SIM card, and change the PIN or unlock the PIN or PUK of the SIM card.
 
->**NOTE**
+>**NOTE** 
 >
 >The initial APIs of this module are supported since API version 6. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 > This topic describes only system APIs provided by the module. For details about its public APIs, see [@ohos.telephony.sim (SIM Management)](js-apis-sim.md).
@@ -33,7 +34,7 @@ Checks whether the SIM card in the specified slot is provided by a specified car
 
 | Name | Type                                    | Mandatory| Description                               |
 | ------ | --------------------------------------- | ---- | ---------------------------------  |
-| slotId | number                                  | Yes  | Card slot ID.<br>- **0**: card slot 1<br>- **1**: card slot 2|
+| slotId | number                                  | Yes   | Slot ID.<br/>- 0: slot 1<br/>- 1: slot 2.<br>The value must be an integer.|
 | operator | [OperatorSimCard](#operatorsimcard11) | Yes  | Carrier name. (Currently, only SIM cards of China Telecom are supported.)|
 
 **Return value**
@@ -2407,7 +2408,7 @@ queryIccDiallingNumbers\(slotId: number, type: ContactType, callback: AsyncCallb
 
 Queries contact numbers of the SIM card in the specified slot. This API uses an asynchronous callback to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2460,7 +2461,7 @@ queryIccDiallingNumbers\(slotId: number, type: ContactType\): Promise\<Array\<Di
 
 Queries contact numbers of the SIM card in the specified slot. This API uses a promise to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2519,7 +2520,7 @@ addIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 Adds contact numbers to the SIM card in the specified slot. This API uses an asynchronous callback to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2578,7 +2579,7 @@ addIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 Adds contact numbers to the SIM card in the specified slot. This API uses a promise to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2642,7 +2643,7 @@ delIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 Deletes contact numbers from the SIM card in the specified slot. This API uses an asynchronous callback to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2702,7 +2703,7 @@ delIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Diall
 
 Deletes contact numbers from the SIM card in the specified slot. This API uses a promise to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2766,7 +2767,7 @@ updateIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Di
 
 Updates contact numbers for the SIM card in the specified slot. This API uses an asynchronous callback to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -2826,7 +2827,7 @@ updateIccDiallingNumbers\(slotId: number, type: ContactType, diallingNumbers: Di
 
 Updates contact numbers for the SIM card in the specified slot. This API uses a promise to return the result.
 
->**NOTE**
+>**NOTE** 
 >
 >A cache mechanism is available for SIM card contacts. When a contact is added, deleted, or modified, a SIM card contact cache is maintained based on the corresponding card slot ID and contact type. Therefore, when calling **sim.queryIccDiallingNumbers** to query contact numbers, you must pass the card slot ID and contact type to generate a SIM card contact cache. If no cache is generated, the attempt to call the **sim.addIccDiallingNumbers**, **sim.delIccDiallingNumbers**, or **sim.updateIccDiallingNumbers** API will fail.
 >
@@ -3223,7 +3224,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 | 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                             |
-| 8300002  | Service connection failed.                   |
+| 8300002  | Operation failed. Cannot connect to service. |
 | 8300003  | System internal error.                       |
 | 8300999  | Unknown error.                               |
 
@@ -3461,7 +3462,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
 | 201      | Permission denied.|
-| 202 | Non-system applications use system APIs.                     |
+| 202 | Nonsystem applications use system APIs.                     |
 | 8300001  | Invalid parameter value.                      |
 | 8300002 | Service connection failed.                               |
 | 8300003  |Do not have sim card.|
@@ -3690,11 +3691,11 @@ Defines the SIM card authentication response.
 
 **System capability**: SystemCapability.Telephony.CoreService
 
-| Name        | Type  | Mandatory|    Description   |
-| ------------ | ------ | ---- | ---------- |
-| simStatusWord1 | number |  Yes | SIM card status word 1.|
-| simStatusWord2 | number |  Yes | SIM card status word 2.|
-| response       | string |  Yes | Authentication response.    |
+| Name         | Type   | Read-Only | Optional | Description    |
+| ------------ | ------ | ----|----- | ---------- |
+| simStatusWord1 | number |    No | No  | SIM card status word 1. |
+| simStatusWord2 | number |   No | No  | SIM card status word 2. |
+| response       | string |    No | No  | Authentication response.     |
 
 ## IccAccountInfo<sup>10+</sup>
 

@@ -6,7 +6,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=3bd46a1d3614ecae7d45fa7b3b78285ce9f7a1da translatedAt=2026-09-28T02:32:47.289Z pushedAt=2026-09-29T06:21:56.969Z -->
+<!-- md-trans-meta sourceCommit=49c048b28ff663c46f3151170a108a413d98159d translatedAt=2026-11-28T06:30:08.742Z nl=2 -->
 
 ## Overview
 
@@ -166,6 +166,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
    import { image } from '@kit.ImageKit';
    import { taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { drawing } from '@kit.ArkGraphics2D';
    ```
 
@@ -230,6 +231,8 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
        taskpool.execute(task).then((pixel:Object)=>{
          this.myRenderNode.setPixelMap(pixel as image.PixelMap);
          this.myRenderNode.invalidate();
+       }).catch((err:BusinessError)=>{
+         console.error(`Failed to create pixelMap. Code is ${err.code}, message is ${err.message}`);
        })
      }
    

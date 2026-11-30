@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=28c81be11ef0ed2cdec47ce8544bf69833833feb translatedAt=2026-11-26T12:37:41.640Z pushedAt=2026-11-27T10:41:00.056Z nl=1 -->
 
 The **MediaAssetProgressHandler** interface is used to obtain the media asset processing progress.
 
@@ -32,3 +33,68 @@ Called when the progress of the requested media asset is returned.
 | Name | Type   | Mandatory| Description                      |
 | ------- | ------- | ---- | -------------------------- |
 | progress | number | Yes  | Progress in percentage. The Value range is [0, 100].|
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+import { dataSharePredicates } from '@kit.ArkData';
+import { common } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+async function requestVideoWithProgress(
+  phAccessHelper: photoAccessHelper.PhotoAccessHelper,
+  context: common.Context
+) {
+  let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> | null = null;
+  try {
+    // Query a video asset.
+    const predicates = new dataSharePredicates.DataSharePredicates();
+    predicates.equalTo(photoAccessHelper.PhotoKeys.PHOTO_TYPE, photoAccessHelper.PhotoType.VIDEO);
+    predicates.limit(1, 0);
+
+    const fetchOptions: photoAccessHelper.FetchOptions = {
+      fetchColumns: ['title', 'size', 'subtype'],
+      predicates: predicates,
+    };
+
+    fetchResult = await phAccessHelper.getAssets(fetchOptions);
+    const asset = await fetchResult.getFirstObject();
+
+    // Progress handler, valid only in API version 15 and later.
+    const progressHandler: photoAccessHelper.MediaAssetProgressHandler = {
+      onProgress: (progress: number) => {
+        console.info(`Video request progress: ${progress}%`);
+      },
+    };
+
+    const requestOptions: photoAccessHelper.RequestOptions = {
+      deliveryMode: photoAccessHelper.DeliveryMode.FAST_MODE,
+      compatibleMode: photoAccessHelper.CompatibleMode.COMPATIBLE_FORMAT_MODE,
+      mediaAssetProgressHandler: progressHandler,
+    };
+
+    const destUri = `${context.cacheDir}/output.mp4`;
+
+    const dataHandler: photoAccessHelper.MediaAssetDataHandler<boolean> = {
+      onDataPrepared: (data: boolean | undefined) => {
+        console.info(`Video data preparation complete: ${data}`);
+      },
+    };
+
+    const taskId = await photoAccessHelper.MediaAssetManager.requestVideoFile(
+      context, asset, requestOptions, destUri, dataHandler
+    );
+    console.info(`requestVideoFile taskId: ${taskId}`);
+  } catch (err) {
+    const error = err as BusinessError;
+    console.error(`requestVideoFile failed: ${error.code}, ${error.message}`);
+  } finally {
+    if (fetchResult !== null) {
+      fetchResult.close();
+    }
+  }
+}
+```

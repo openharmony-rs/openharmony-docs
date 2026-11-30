@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=1436cfce9b0afd3298157c71536c735f75ee3bbc translatedAt=2026-11-04T05:10:35.820Z pushedAt=2026-11-04T10:12:33.533Z nl=1 -->
+<!-- md-trans-meta sourceCommit=21b796b6b803277b82d9170dc5343255936619d8 translatedAt=2026-11-25T12:56:35.894Z pushedAt=2026-11-26T12:24:23.299Z nl=1 -->
 
 The **cert** module provides APIs for performing certificate operations. For details about the APIs for implementing the basic algorithm capabilities based on the cryptographic (crypto) framework, see [@ohos.security.cryptoFramework (Crypto Framework)](../apis-crypto-architecture-kit/js-apis-cryptoFramework.md).
 
@@ -35,29 +35,29 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 | ERR_RUNTIME_ERROR                     | 19020002 | This error code is reported if an error occurs during running.<br> **Atomic service API:** This API can be used in atomic services since API version 12.             |
 | ERR_PARAMETER_CHECK_FAILED<sup>20+</sup>             | 19020003 | Parameter check failed.<br> **Atomic service API:** This API can be used in atomic services since API version 20.              |
 | ERR_CRYPTO_OPERATION                  | 19030001 | An error occurs when the API of a third-party algorithm library is called.<br> **Atomic service API:** This API can be used in atomic services since API version 12.     |
-| ERR_CERT_SIGNATURE_FAILURE            | 19030002 | The certificate signature verification failed.<br> **Atomic service API:** This API can be used in atomic services since API version 12.          |
+| ERR_CERT_SIGNATURE_FAILURE            | 19030002 | The certificate signature verification failed.<br> **Atomic service API:** This API can be used in atomic services since API version 12.           |
 | ERR_CERT_NOT_YET_VALID                | 19030003 | The certificate has not taken effect.<br> **Atomic service API:** This API can be used in atomic services since API version 12.             |
 | ERR_CERT_HAS_EXPIRED                  | 19030004 | The certificate has expired.<br> **Atomic service API:** This API can be used in atomic services since API version 12.                 |
 | ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY | 19030005 | Failed to obtain the certificate issuer.<br> **Atomic service API:** This API can be used in atomic services since API version 12.      |
 | ERR_KEYUSAGE_NO_CERTSIGN              | 19030006 | The key cannot be used for signing a certificate.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
 | ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE     | 19030007 |  The key cannot be used for digital signature.<br> **Atomic service API:** This API can be used in atomic services since API version 12. |
 | ERR_MAYBE_WRONG_PASSWORD<sup>18+</sup>              | 19030008 | The private key password may be incorrect.<br> **Atomic service API:** This API can be used in atomic services since API version 18.       |
-| ERR_CERT_UNTRUSTED               | 19030009 | This error code is reported if the certificate is untrusted.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CERT_HAS_REVOKED             | 19030010 | This error code is reported if the certificate has been revoked.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_UNKNOWN_CRITICAL_EXTENSION   | 19030011 | This error code is reported if there is an unknown critical extension.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CERT_HOSTNAME_MISMATCH       | 19030012 | This error code is reported if the hostname is not matched.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CERT_EMAIL_ADDRESS_MISMATCH  | 19030013 | The email address in the certificate is not matched.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CERT_KEYUSAGE_MISMATCH       | 19030014 | Certificate key usage mismatch in the certificate.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CRL_NOT_FOUND                | 19030015 | This error code is reported if the attempt to obtain the CRL fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CRL_NOT_YET_VALID            | 19030016 | This error code is reported if the CRL has not taken effect.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CRL_HAS_EXPIRED              | 19030017 | This error code is reported if the CRL has expired.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CRL_SIGNATURE_FAILURE        | 19030018 | This error code is reported if the CRL signature verification fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_CRL_ISSUER_NOT_FOUND         | 19030019 | This error code is reported if the attempt to obtain the CRL issuer fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_OCSP_RESPONSE_NOT_FOUND      | 19030020 | This error code is reported if the attempt to obtain the Online Certificate Status Protocol (OCSP) response fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_OCSP_RESPONSE_INVALID        | 19030021 | This error code is reported if the OCSP response is invalid.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_OCSP_SIGNATURE_FAILURE       | 19030022 | This error code is reported if the OCSP signature verification fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_OCSP_CERT_STATUS_UNKNOWN     | 19030023 | This error code is reported if the OCSP certificate status is unknown.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| ERR_NETWORK_TIMEOUT              | 19030024 | This error code is reported if the network connection times out.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| ERR_CERT_UNTRUSTED               | 19030009 | This error code is reported if the certificate is untrusted.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CERT_HAS_REVOKED             | 19030010 | This error code is reported if the certificate has been revoked.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_UNKNOWN_CRITICAL_EXTENSION   | 19030011 | This error code is reported if there is an unknown critical extension.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CERT_HOSTNAME_MISMATCH       | 19030012 | This error code is reported if the hostname is not matched.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CERT_EMAIL_ADDRESS_MISMATCH  | 19030013 | The email address in the certificate is not matched.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CERT_KEYUSAGE_MISMATCH       | 19030014 | Certificate key usage mismatch in the certificate.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CRL_NOT_FOUND                | 19030015 | This error code is reported if the attempt to obtain the CRL fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CRL_NOT_YET_VALID            | 19030016 | This error code is reported if the CRL has not taken effect.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CRL_HAS_EXPIRED              | 19030017 | This error code is reported if the CRL has expired.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CRL_SIGNATURE_FAILURE        | 19030018 | This error code is reported if the CRL signature verification fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_CRL_ISSUER_NOT_FOUND         | 19030019 | This error code is reported if the attempt to obtain the CRL issuer fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_OCSP_RESPONSE_NOT_FOUND      | 19030020 | This error code is reported if the attempt to obtain the Online Certificate Status Protocol (OCSP) response fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_OCSP_RESPONSE_INVALID        | 19030021 | This error code is reported if the OCSP response is invalid.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_OCSP_SIGNATURE_FAILURE       | 19030022 | This error code is reported if the OCSP signature verification fails.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_OCSP_CERT_STATUS_UNKNOWN     | 19030023 | This error code is reported if the OCSP certificate status is unknown.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
+| ERR_NETWORK_TIMEOUT              | 19030024 | This error code is reported if the network connection times out.<br> **Since:** 26.0.0<br> **Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.0.|
 
 ## DataBlob
 
@@ -290,7 +290,7 @@ Defines the parameters used to match a certificate. If no parameter is specified
 | certPolicy<sup>12+</sup> | Array\<string> | No | Yes|Certificate policy<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
 | privateKeyValid<sup>12+</sup> | string | No | Yes|Validity period of the certificate private key.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
 | subjectKeyIdentifier<sup>12+</sup> | Uint8Array | No | Yes|Public key identifier (Subject Key Identifier extension) of the certificate subject.<br>**Atomic service API:** This API can be used in atomic services since API version 12.|
-| privateKey | string \| Uint8Array | No | Yes|Private key of the certificate. The value can be a string (indicating a PEM-encoded private key) or a Uint8Array (indicating a DER-encoded private key).<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| privateKey | string \| Uint8Array | No  | Yes |Private key of the certificate. The value can be a string (indicating a PEM-format private key) or a Uint8Array (indicating a DER-format private key).<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. |
 
 ## X509CRLMatchParameters<sup>11+</sup>
 
@@ -362,7 +362,7 @@ Represents an X.509 trust anchor, which is used to verify the certificate chain.
 | REVOCATION_CHECK_OPTION_ACCESS_NETWORK | 1 | Obtain the CRL/OCSP response over the network. By default, it is disabled. The certificate revocation status can be checked by obtaining the first CRL distribution point address from the CDP extension or the first OCSP server address from the AIA extension. Only HTTP is supported. You must declare the ohos.permission.INTERNET permission.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
 | REVOCATION_CHECK_OPTION_FALLBACK_NO_PREFER | 2 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows the alternative solution to be used to obtain the certificate revocation status if the preferred solution cannot be used due to network problems.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
 | REVOCATION_CHECK_OPTION_FALLBACK_LOCAL | 3 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows the locally configured CRL/OCSP response to be used to check the certificate revocation status if the online CRL/OCSP response cannot be used due to network problems.<br> **Atomic service API:** This API can be used in atomic services since API version 12.|
-| REVOCATION_CHECK_OPTION_CHECK_INTERMEDIATE_CA_ONLINE<sup>22+</sup> | 4 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. It allows checking the revocation status of the intermediate certificate if the CRL/OCSP response cannot be used to check the revocation status of the end entity certificate. It is disabled by default.<br>Note: This option and **REVOCATION_CHECK_OPTION_LOCAL_CRL_ONLY_CHECK_END_ENTITY_CERT** cannot be enabled at the same time.<br> **Atomic service API:** This API can be used in atomic services since API version 22. |
+| REVOCATION_CHECK_OPTION_CHECK_INTERMEDIATE_CA_ONLINE<sup>22+</sup> | 4 | This parameter is valid when the **ACCESS_NETWORK** option is enabled. If this capability is enabled and the OCSP or CRL verification of the end entity certificate succeeds, the revocation status of the intermediate certificate is further checked. It is disabled by default.<br>Note: This option and **REVOCATION_CHECK_OPTION_LOCAL_CRL_ONLY_CHECK_END_ENTITY_CERT** cannot be enabled at the same time.<br> **Atomic service API:** This API can be used in atomic services since API version 22.  |
 | REVOCATION_CHECK_OPTION_LOCAL_CRL_ONLY_CHECK_END_ENTITY_CERT<sup>22+</sup> | 5 | If this option is enabled, the response of a local CRL is used to check the revocation status of the end entity certificate. It is disabled by default.<br>Note: This option and **REVOCATION_CHECK_OPTION_CHECK_INTERMEDIATE_CA_ONLINE** cannot be enabled at the same time.<br> **Atomic service API:** This API can be used in atomic services since API version 22. |
 | REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR<sup>23+</sup> | 6 | If this option is enabled, the CRL/OCSP response obtained over the network is used to check the certificate revocation status, ignoring the unreachable network error. It is disabled by default. The unreachable network error may cause failure to verify the certificate chain.<br> **Atomic service API:** This API can be used in atomic services since API version 23.|
 
@@ -403,9 +403,9 @@ Represents an X.509 trust anchor, which is used to verify the certificate chain.
 
 Enumerates certificate revocation flags.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -422,9 +422,9 @@ Enumerates certificate revocation flags.
 
 Enumerates OCSP digest algorithms.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -442,9 +442,9 @@ Enumerates OCSP digest algorithms.
 
 Enumerates the certificate revocation check parameters.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -463,9 +463,9 @@ Enumerates the certificate revocation check parameters.
 
 Represents the parameters for certificate validation.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -484,16 +484,16 @@ Represents the parameters for certificate validation.
 | hostnames | Array\<string> | No  | Yes  | Host names. This parameter is used to check whether the subject alternative name (SAN) or common name (CN) of a certificate contains the specified host name. A maximum of 100 host names are supported. Each host name contains a maximum of 128 characters.<br>This parameter is applicable to scenarios such as HTTPS.<br>If one of the host names is matched, the verification is successful.|
 | emailAddresses | Array\<string> | No  | Yes  | Email addresses. This parameter is used to verify that the certificate contains the specified email address. A maximum of one email address is supported. The email address contains a maximum of 128 characters.|
 | keyUsage | Array\<[KeyUsageType](#keyusagetype12)> | No  | Yes  | Key usages. This parameter is used to check whether the key usage extension of the certificate contains the specified usage. Maximum number: 9.<br>The verification is successful only when the certificate contains all specified key usages.|
-| userId | Uint8Array | No  | Yes  | User ID. This parameter is used to specify the user ID required for signature verification when the SM2 certificate is verified. Maximum length: 128 characters.<br>This parameter is commonly set to **[0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38]** for SM certificates, which corresponds to the ASCII string of **1234567812345678** of 16 bytes.<br>After **userId** is set, certificate revocation check is not supported.|
+| userId | Uint8Array | No   | Yes   | User ID. This parameter is used to specify the user ID required for signature verification when the SM2 certificate is verified. Maximum length: 128 characters.<br>This parameter is commonly set to **[0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38]** for SM certificates, which corresponds to the ASCII string of **1234567812345678** of 16 bytes.<br>After **userId** is set, certificate revocation check is not supported. |
 | revokedParams | [X509CertRevokedParams](#x509certrevokedparams) | No  | Yes  | Certificate revocation check parameters, which are used to check whether a certificate is revoked. The parameters include the CRL list, OCSP response data, and whether to allow online check.|
 
 ## CertValidationResult
 
 Represents the certificate verification result.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -905,7 +905,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -979,7 +979,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1048,7 +1048,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingBlob format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1137,7 +1137,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1215,7 +1215,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1291,7 +1291,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 // Certificate binary data, which needs to match your case.
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 cert.createX509Cert(encodingBlob).then(x509Cert => {
@@ -1359,7 +1359,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1434,7 +1434,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1499,7 +1499,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 cert.createX509Cert(encodingBlob, (error, x509Cert) => {
@@ -1558,7 +1558,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1625,7 +1625,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1705,7 +1705,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1798,7 +1798,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1887,7 +1887,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -1968,7 +1968,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2042,7 +2042,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2116,7 +2116,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2190,7 +2190,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2264,7 +2264,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2354,7 +2354,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2437,7 +2437,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2522,7 +2522,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2585,7 +2585,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -2669,7 +2669,7 @@ let certData = '-----BEGIN CERTIFICATE-----\n' +
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(certData),
-  // Assign a value based on the encodingData format. FORMAT_PEM and FORMAT_DER are supported.
+  // Encoding format, which can be FORMAT_PEM and FORMAT_DER.
   encodingFormat: cert.EncodingFormat.FORMAT_PEM
 };
 
@@ -3298,7 +3298,7 @@ async function certToString() {
 
 toString(encodingType: EncodingType): string
 
-Converts this object into a string in the specified encoding format.  
+Converts this object into a string in the specified encoding format.
 
 **Atomic service API:** This API can be used in atomic services since API version 20.
 
@@ -6350,9 +6350,9 @@ let encodingBlob: cert.EncodingBlob = {
 
 cert.createX509CRL(encodingBlob, (error, x509CRL) => {
   if (error) {
-    console.error(`createX509Crl failed, errCode: ${error.code}, errMsg: ${error.message}`);
+    console.error(`createX509CRL failed, errCode: ${error.code}, errMsg: ${error.message}`);
   } else {
-    console.info('createX509Crl result: success.');
+    console.info('createX509CRL result: success.');
     try {
       let keyGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024|PRIMES_3');
       console.info('createAsyKeyGenerator result: success.');
@@ -6505,7 +6505,7 @@ let encodingBlob: cert.EncodingBlob = {
 };
 
 cert.createX509CRL(encodingBlob).then(x509CRL => {
-  console.info('createX509Crl result: success.');
+  console.info('createX509CRL result: success.');
 
   try {
     // Generate a public key object.
@@ -6532,7 +6532,7 @@ cert.createX509CRL(encodingBlob).then(x509CRL => {
     console.error(`get pubKey failed, errCode: ${e.code}, errMsg: ${e.message}`);
   }
 }).catch((error: BusinessError) => {
-  console.error(`createX509Crl failed, errCode: ${error.code}, errMsg: ${error.message}`);
+  console.error(`createX509CRL failed, errCode: ${error.code}, errMsg: ${error.message}`);
 });
 ```
 
@@ -8496,12 +8496,12 @@ Follow the following rules when building a certificate chain:
 1. Trusted anchor source: Always use the trusted certificate list (**trustedCerts**) as the trusted anchor source. The pre-configured certificate can be used as a trusted anchor only when **trustSystemCa** is set to **true**.
 2. Issuer search sequence: The system searches for the issuer from the trusted anchor source first. If the issuer cannot be found, the system searches for the issuer from the untrusted certificate list (**untrustedCerts**). The intermediate CA certificate downloaded from the Internet is an untrusted certificate.
 3. Trust anchor locking: Once the issuer is found from the trusted anchor source, the subsequent search process does not back track to untrusted certificates. That is, subsequent certificates must come from the trusted anchor source.
-4. Build completion condition: If the value of **partialChain** is **false** (default value), the build is complete only when the root certificate (from the signing certificate) is found. If the value of **partialChain** is **true**, the build is complete when the issuer is initially found from the trust anchor source.
+4. Build completion condition: If the value of **partialChain** is **false** (default value), the build is complete only when the root certificate (self-signed certificate) is found. If the value of **partialChain** is **true**, the build is complete when the issuer is initially found from the trust anchor source.
 5. Subsequent verification: After the certificate chain is built, other verification operations, such as certificate signature verification and certificate revocation check, are performed.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -9303,7 +9303,7 @@ cert.createX509CRL(encodingBlob, (err, x509CRL) => {
 
 ### getCertIssuer<sup>11+</sup>
 
-getCertIssuer() : DataBlob
+getCertIssuer(): DataBlob
 
 Obtains the issuer name of a revoked certificate.
 
@@ -9430,15 +9430,15 @@ function stringToUint8Array(str: string): Uint8Array {
   return new Uint8Array(arr);
 }
 
- let crlData = '-----BEGIN X509 CRL-----\n' +
-    'MIIBTDCBtgIBATANBgkqhkiG9w0BAQsFADBZMQswCQYDVQQGEwJDTjEPMA0GA1UE\n' +
-    'CAwG6ZmV6KW/MQ8wDQYDVQQHDAbopb/lrokxDzANBgNVBAoMBua1i+ivlTEXMBUG\n' +
-    'A1UEAwwO5Lit5paH5rWL6K+VIyMXDTI1MDMyNDA5MTExNVoXDTI1MDQyMzA5MTEx\n' +
-    'NVowGTAXAgYBcqcmOsAXDTI1MDIyMDA2MTMwM1qgDjAMMAoGA1UdFAQDAgECMA0G\n' +
-    'CSqGSIb3DQEBCwUAA4GBACedFnn4unfYLiRCl1ZAFXx6LFdX6U+IZ/buW44xKAWi\n' +
-    'fyvcSxKIeGtMVjmQSs4HeNfNujIjaDN1+/J2nLSmHPiQ/c0LAc47zefVt2VnFuR4\n' +
-    'TMUJEDUlnekYfDMxQqtihAO/Bpw33twK6otDvaAPm9vJoCu8JmGXxt6g+8vbYuNT\n' +
-    '-----END X509 CRL-----\n';
+let crlData = '-----BEGIN X509 CRL-----\n' +
+  'MIIBTDCBtgIBATANBgkqhkiG9w0BAQsFADBZMQswCQYDVQQGEwJDTjEPMA0GA1UE\n' +
+  'CAwG6ZmV6KW/MQ8wDQYDVQQHDAbopb/lrokxDzANBgNVBAoMBua1i+ivlTEXMBUG\n' +
+  'A1UEAwwO5Lit5paH5rWL6K+VIyMXDTI1MDMyNDA5MTExNVoXDTI1MDQyMzA5MTEx\n' +
+  'NVowGTAXAgYBcqcmOsAXDTI1MDIyMDA2MTMwM1qgDjAMMAoGA1UdFAQDAgECMA0G\n' +
+  'CSqGSIb3DQEBCwUAA4GBACedFnn4unfYLiRCl1ZAFXx6LFdX6U+IZ/buW44xKAWi\n' +
+  'fyvcSxKIeGtMVjmQSs4HeNfNujIjaDN1+/J2nLSmHPiQ/c0LAc47zefVt2VnFuR4\n' +
+  'TMUJEDUlnekYfDMxQqtihAO/Bpw33twK6otDvaAPm9vJoCu8JmGXxt6g+8vbYuNT\n' +
+  '-----END X509 CRL-----\n';
 
 let encodingBlob: cert.EncodingBlob = {
   data: stringToUint8Array(crlData),
@@ -9467,7 +9467,7 @@ cert.createX509CRL(encodingBlob, (err, x509CRL) => {
 
 ### getRevocationDate<sup>11+</sup>
 
-getRevocationDate() : string
+getRevocationDate(): string
 
 Obtains the date when the certificate was revoked.
 
@@ -9544,7 +9544,7 @@ cert.createX509CRL(encodingBlob, (err, x509CRL) => {
 
 getExtensions(): DataBlob
 
-Obtains the CRL extensions.
+Obtains the extension data of a CRL entry in DER format.
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
@@ -9554,7 +9554,7 @@ Obtains the CRL extensions.
 
 | Type                 | Description                    |
 | --------------------- | ------------------------ |
-| [DataBlob](#datablob) | X.509 CRL entry extensions obtained.|
+| [DataBlob](#datablob) | Extension data of the CRL entry. |
 
 **Error codes**
 
@@ -11056,7 +11056,7 @@ async function buildX509CertChain() {
     console.info('ca subject name: ' + certChainBuildResult.validationResult.trustAnchor.CACert?.getSubjectName().data);
   } catch (error) {
     let e: BusinessError = error as BusinessError;
-    console.error(`createX509CertChain failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    console.error(`buildX509CertChain failed, errCode: ${e.code}, errMsg: ${e.message}`);
   }
 }
 
@@ -11266,13 +11266,13 @@ function doTestParsePkcs12() {
       needsOtherCerts: false
     };
     let p12: cert.Pkcs12Data = cert.parsePkcs12(p12Cert, conf);
-    console.info('parsePKCS12 result: success.');
+    console.info('parsePkcs12 result: success.');
     if (p12.privateKey) {
       console.info('privateKey:' + p12.privateKey.toString());
     }
   } catch (error) {
     let e: BusinessError = error as BusinessError;
-    console.error(`parsePKCS12 failed: errCode: ${e.code}, errMsg: ${e.message}`);
+    console.error(`parsePkcs12 failed: errCode: ${e.code}, errMsg: ${e.message}`);
   }
 }
 ```
@@ -11473,7 +11473,7 @@ async function doTestParsePkcs12() {
         0x7e, 0x02, 0x02, 0x08, 0x00]);
 
     let p12: cert.Pkcs12Data = await cert.parsePkcs12(p12Cert, '123456');
-    console.info('parsePKCS12 result: success.');
+    console.info('parsePkcs12 result: success.');
     if (p12.privateKey) {
       console.info('privateKey:' + p12.privateKey.toString());
     }
@@ -11490,7 +11490,7 @@ async function doTestParsePkcs12() {
     }
   } catch (err) {
     let e: BusinessError = err as BusinessError;
-    console.error(`parsePKCS12 failed: errCode: ${e.code}, errMsg: ${e.message}`);
+    console.error(`parsePkcs12 failed: errCode: ${e.code}, errMsg: ${e.message}`);
   }
 }
 ```
@@ -11861,7 +11861,7 @@ async function doTestCreatePkcs12Sync() {
 
 createTrustAnchorsWithKeyStore(keystore: Uint8Array, pwd: string): Promise<Array\<X509TrustAnchor>>
 
-Creates a [TrustAnchor](#x509trustanchor11) object array by using the CA certificate parsed from a PKCS #12 file. This API uses a promise to return the result.
+Creates an [X509TrustAnchor](#x509trustanchor11) object array by using the CA certificate parsed from a PKCS #12 file. This API uses a promise to return the result.
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
@@ -13103,9 +13103,9 @@ getName(type: string, encodingType: EncodingType): Array\<string>
 
 Obtains an array of RDN strings based on the specified type and encoding format.
 
-**Since:** 26.0.0
+**Since**: 26.0.0
 
-**Model restriction:** This API can be used only in the stage model.
+**Model restriction**: This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -13132,7 +13132,7 @@ For details about the error codes, see [Certificate Error Codes](errorcode-cert.
 | -------- | ------------- |
 | 19020001 | Memory malloc failed. |
 | 19020002 | Runtime error. Possible causes: <br>1. Memory copy failed;<br>2. A null pointer occurs inside the system;<br>3. Failed to obtain the native object or convert parameters.|
-| 19020003 | Parameter check failed. Possible causes: <br>1. The value of encodingType is invalid. |
+| 19020003 | Parameter check failed. Possible causes: <br>1. The value of encodingType is not in the EncodingType enumeration range. |
 | 19030001 | Crypto operation error. |
 
 **Example**
@@ -13410,10 +13410,10 @@ function testAddSigner() {
           };
           // If addCert is true, an error will be reported if the same certificate is added to addSigner.
           let config: cert.CmsSignerConfig = {
-            mdName:'SHA256',
-            addCert:false,
-            addAttr:false,
-            addSmimeCapAttr:false
+            mdName: 'SHA256',
+            addCert: false,
+            addAttr: false,
+            addSmimeCapAttr: false
           };
           cmsGenerator.addSigner(x509Cert, privateKeyInfo, config);
           console.info('testAddSigner addSigner result: success.');
@@ -13662,16 +13662,16 @@ async function testAddRecipientInfo() {
     let cmsGenerator = cert.createCmsGenerator(cmsContentType);
     console.info(`createCmsGenerator result: success.`);
 
-    let eccCert : cert.CmsKeyAgreeRecipientInfo = {
-      cert : eccX509Cert,
-      digestAlgorithm : cert.CmsKeyAgreeRecipientDigestAlgorithm.SHA256
+    let eccCert: cert.CmsKeyAgreeRecipientInfo = {
+      cert: eccX509Cert,
+      digestAlgorithm: cert.CmsKeyAgreeRecipientDigestAlgorithm.SHA256
     };
-    let rsaCert : cert.CmsKeyTransRecipientInfo = {
-      cert : rsaX509Cert
+    let rsaCert: cert.CmsKeyTransRecipientInfo = {
+      cert: rsaX509Cert
     };
     let recipientInfo: cert.CmsRecipientInfo = {
-      keyTransInfo : rsaCert,
-      keyAgreeInfo : eccCert
+      keyTransInfo: rsaCert,
+      keyAgreeInfo: eccCert
     };
     await cmsGenerator.addRecipientInfo(recipientInfo);
     console.info(`addRecipientInfo result: success.`);
@@ -13786,10 +13786,10 @@ async function testDoFinalByPromise() {
         };
         // If addCert is true, an error will be reported if the same certificate is added to addSigner or addCert.
         let config: cert.CmsSignerConfig = {
-          mdName:'SHA256',
-          addCert:false,
-          addAttr:true,
-          addSmimeCapAttr:true
+          mdName: 'SHA256',
+          addCert: false,
+          addAttr: true,
+          addSmimeCapAttr: true
         };
         cmsGenerator.addSigner(x509Cert, privateKeyInfo, config);
         console.info('testDoFinalByPromise addSigner result: success.');
@@ -13797,9 +13797,9 @@ async function testDoFinalByPromise() {
         console.info('testDoFinalByPromise addCert result: success.');
         let content = new Uint8Array([1, 2, 3, 4]);
         let optionsFinal: cert.CmsGeneratorOptions = {
-          contentDataFormat : cert.CmsContentDataFormat.BINARY,
-          outFormat : cert.CmsFormat.PEM,
-          isDetached : true
+          contentDataFormat: cert.CmsContentDataFormat.BINARY,
+          outFormat: cert.CmsFormat.PEM,
+          isDetached: true
         };
         cmsGenerator.doFinal(content, optionsFinal).then(result => {
           console.info('testDoFinalByPromise doFinal result: success, result = %s', result);
@@ -13919,10 +13919,10 @@ function testDoFinalSync() {
           };
           // If addCert is true, an error will be reported if the same certificate is added to addSigner or addCert.
           let config: cert.CmsSignerConfig = {
-            mdName:'SHA256',
-            addCert:false,
-            addAttr:false,
-            addSmimeCapAttr:false
+            mdName: 'SHA256',
+            addCert: false,
+            addAttr: false,
+            addSmimeCapAttr: false
           };
           cmsGenerator.addSigner(x509Cert, privateKeyInfo, config);
           console.info('testDoFinalSync addSigner result: success.');
@@ -13930,9 +13930,9 @@ function testDoFinalSync() {
           console.info('testDoFinalSync addCert result: success.');
           let content = new Uint8Array([1, 2, 3, 4]);
           let optionsFinal: cert.CmsGeneratorOptions = {
-            contentDataFormat : cert.CmsContentDataFormat.BINARY,
-            outFormat : cert.CmsFormat.DER,
-            isDetached : false
+            contentDataFormat: cert.CmsContentDataFormat.BINARY,
+            outFormat: cert.CmsFormat.DER,
+            isDetached: false
           };
           let output = cmsGenerator.doFinalSync(content, optionsFinal);
           console.info('testDoFinalSync doFinalSync result: success, output = %s.', output);
@@ -14042,24 +14042,24 @@ async function testGetEncryptedContentData() {
     let algorithm = cert.CmsRecipientEncryptionAlgorithm.AES_256_GCM;
     cmsGenerator.setRecipientEncryptionAlgorithm(algorithm);
     console.info(`setRecipientEncryptionAlgorithm result: success.`);
-    let eccCert : cert.CmsKeyAgreeRecipientInfo = {
-      cert : eccX509Cert,
-      digestAlgorithm : cert.CmsKeyAgreeRecipientDigestAlgorithm.SHA256
+    let eccCert: cert.CmsKeyAgreeRecipientInfo = {
+      cert: eccX509Cert,
+      digestAlgorithm: cert.CmsKeyAgreeRecipientDigestAlgorithm.SHA256
     };
-    let rsaCert : cert.CmsKeyTransRecipientInfo = {
-      cert : rsaX509Cert
+    let rsaCert: cert.CmsKeyTransRecipientInfo = {
+      cert: rsaX509Cert
     };
     let recipientInfo: cert.CmsRecipientInfo = {
-      keyTransInfo : rsaCert,
-      keyAgreeInfo : eccCert
+      keyTransInfo: rsaCert,
+      keyAgreeInfo: eccCert
     };
     await cmsGenerator.addRecipientInfo(recipientInfo);
     console.info(`addRecipientInfo result: success.`);
     let content = new Uint8Array([1, 2, 3, 4]);
     let optionsFinal: cert.CmsGeneratorOptions = {
-      contentDataFormat : cert.CmsContentDataFormat.BINARY,
-      outFormat : cert.CmsFormat.PEM,
-      isDetached : true
+      contentDataFormat: cert.CmsContentDataFormat.BINARY,
+      outFormat: cert.CmsFormat.PEM,
+      isDetached: true
     };
     let cms = await cmsGenerator.doFinal(content, optionsFinal);
     console.info(`doFinal result: success, cms = %s`, cms);
@@ -15074,7 +15074,7 @@ async function testCmsDecryptTest() {
     let cmsDecrypt: cert.CmsParser = cert.createCmsParser();
     await cmsDecrypt.setRawData(envelopeData, cert.CmsFormat.PEM);
     let decPlainText: Uint8Array = await cmsDecrypt.decryptEnvelopedData(config);
-    console.info('[XTS] Decrypt result: success, decPlainText = ' + decPlainText);
+    console.info('Decrypt result: success, decPlainText = ' + decPlainText);
     console.info('decryptEnvelopedData result: success.');
   } catch (err) {
     let e: BusinessError = err as BusinessError;

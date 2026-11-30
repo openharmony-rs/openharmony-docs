@@ -2,10 +2,11 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=3b75f30d038321e59d140485862ef0f48205e17e translatedAt=2026-11-25T11:35:03.518Z pushedAt=2026-11-27T02:49:51.126Z nl=1 -->
 
 Implements a mask filter.
 
@@ -38,7 +39,7 @@ Creates a mask filter with a blur effect.
 | Name    | Type                  | Mandatory| Description                                |
 | ---------- | --------------------- | ---- | ----------------------------------- |
 | blurType   | [BlurType](arkts-apis-graphics-drawing-e.md#blurtype12) | Yes  | Blur type.                          |
-| sigma      | number                | Yes  | Standard deviation of the Gaussian blur to apply. The value must be a floating point number greater than 0.|
+| sigma      | number                | Yes   | Standard deviation of the Gaussian blur. It must be a floating point number greater than 0. The unit is physical pixel px. |
 
 **Returns**
 

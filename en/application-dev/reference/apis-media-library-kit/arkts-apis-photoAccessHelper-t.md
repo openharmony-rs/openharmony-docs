@@ -5,6 +5,8 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=3ac8027fbbb3dc826de5d3f3edf28167bfc4a12f translatedAt=2026-11-26T12:38:59.262Z pushedAt=2026-11-27T10:41:10.775Z nl=1 -->
+
 
 > **NOTE**
 >
@@ -14,7 +16,7 @@
 
 type MemberType = number | string | boolean
 
-Defines the types of the PhotoAsset members.
+Defines the types of the **PhotoAsset** members.
 
 The member types are the union of the types listed in the following table.
 
@@ -23,7 +25,7 @@ The member types are the union of the types listed in the following table.
 | Type| Description|
 | ---- | ---- |
 | number | The member value is any number.|
-| string | The member value is any string.|
+| string | The value can be any string.|
 | boolean | The member value is true or false.|
 
 ## PhotoAssetParams<sup>21+</sup>
@@ -52,6 +54,6 @@ Defines the values needed for matching different predicates.
 
 | Type                   | Description                         |
 | ---------------------- | -------------------------------- |
-| number    | Used for numeric fields. It can be any value.|
-| string    | Used for string fields. It can be any value.|
-| boolean   | Used for boolean fields.|
+| number    | The member value is any number. |
+| string    | The value can be any string. |
+| boolean   | The member value is true or false. |

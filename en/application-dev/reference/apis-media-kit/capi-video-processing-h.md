@@ -5,6 +5,7 @@
 <!--Designer: @dev_ZUT-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=bf1dcdc47124d57e52c1f0809ebb4891463f4076 translatedAt=2026-11-25T13:44:49.734Z pushedAt=2026-11-26T12:24:23.419Z nl=1 -->
 
 ## Overview
 
@@ -47,6 +48,9 @@ It provides video processing capabilities, including color space conversion, met
 | [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback* callback,OH_VideoProcessingCallback_OnError onError)](#oh_videoprocessingcallback_bindonerror) | Binds the callback function [OH_VideoProcessingCallback_OnError](capi-video-processing-types-h.md#oh_videoprocessingcallback_onerror) to a video processing callback object. After the binding is complete, call [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback) to register the callback object with the video processing instance for the callback to take effect.|
 | [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback* callback,OH_VideoProcessingCallback_OnState onState)](#oh_videoprocessingcallback_bindonstate) | Binds the callback function [OH_VideoProcessingCallback_OnState](capi-video-processing-types-h.md#oh_videoprocessingcallback_onstate) to a video processing callback object. After the binding is complete, call [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback) to register the callback object with the video processing instance for the callback to take effect.|
 | [VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback* callback,OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer)](#oh_videoprocessingcallback_bindonnewoutputbuffer) | Binds the callback function [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-video-processing-types-h.md#oh_videoprocessingcallback_onnewoutputbuffer) to a video processing callback object. After the binding is complete, call [OH_VideoProcessing_RegisterCallback](capi-video-processing-h.md#oh_videoprocessing_registercallback) to register the callback object with the video processing instance for the callback to take effect.|
+| [bool OH_VideoProcessing_IsAutoEffectSupported(uint32_t type)](#oh_videoprocessing_isautoeffectsupported) | Queries whether the system supports the video automatic enhancement effect. |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_UseAutoEffect(uint32_t type, bool enable, const char *name)](#oh_videoprocessing_useautoeffect) | Specifies whether to enable the automatic enhancement effect of the type in the XComponent named name to be created. This API should be called before [OH_VideoProcessing_SetAutoEffectParam](#oh_videoprocessing_setautoeffectparam). |
+| [VideoProcessing_ErrorCode OH_VideoProcessing_SetAutoEffectParam(uint32_t type, const char *name, const OH_AVFormat *param)](#oh_videoprocessing_setautoeffectparam) | Sets the AISR parameter param for the XComponent named name. After this function is called, the XComponent named name specified in this call obtains the AISR effect, and other XComponents lose the AISR effect. |
 
 ## Function Description
 
@@ -550,3 +554,84 @@ Binds the callback function [OH_VideoProcessingCallback_OnNewOutputBuffer](capi-
 | Type| Description|
 | -- | -- |
 | [VideoProcessing_ErrorCode](capi-video-processing-types-h.md#videoprocessing_errorcode) | **VIDEO_PROCESSING_SUCCESS**: The binding is successful.<br> **VIDEO_PROCESSING_ERROR_INVALID_PARAMETER**: **callback** is null.|
+
+### OH_VideoProcessing_IsAutoEffectSupported()
+ 
+```c
+bool OH_VideoProcessing_IsAutoEffectSupported(uint32_t type)
+```
+ 
+**Description**
+ 
+Queries whether the video automatic enhancement effect is supported.
+ 
+**Since:** 26.0.1
+ 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| uint32_t type | Type of the automatic enhancement effect to query. |
+ 
+**Returns:**
+ 
+| Type | Description |
+| -- | -- |
+| bool | Whether the video automatic enhancement effect is supported. The value true indicates that the video automatic enhancement effect is supported, and false indicates that it is not supported. |
+ 
+### OH_VideoProcessing_UseAutoEffect()
+ 
+```c
+VideoProcessing_ErrorCode OH_VideoProcessing_UseAutoEffect(uint32_t type, bool enable, const char *name)
+```
+ 
+**Description**
+ 
+Specifies whether to enable the automatic enhancement effect of the specified type in the XComponent named name. This API should be called before [OH_VideoProcessing_SetAutoEffectParam()](#oh_videoprocessing_setautoeffectparam).
+ 
+**Use scenarios**
+ 
+This API is used in video playback scenarios. AISR, short for AI super resolution, is a type of AutoEffect. When an application plays SDR video and wants to improve the clarity of the displayed frames, it can use the AISR super resolution capability of AUTOEFFECT to enable this effect for the XComponent used for video playback. This feature is not supported for HDR video.
+ 
+**Since:** 26.0.1
+ 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| uint32_t type | Type of the automatic enhancement effect to use. |
+| bool enable | Whether to enable the automatic enhancement effect of the specified type in the specified XComponent. |
+| const char *name | Name of the XComponent. |
+ 
+**Return**
+ 
+| Type | Description |
+| -- | -- |
+| [VideoProcessing_ErrorCode](capi-video-processing-types-h.md#videoprocessing_errorcode) | Result code.<br> - Returns **VIDEO_PROCESSING_SUCCESS** if the operation is successful.<br> - Returns **VIDEO_PROCESSING_ERROR_INVALID_VALUE** if type is not [VIDEO_PROCESSING_TYPE_AUTOEFFECT_AISR](capi-video-processing-types-h.md#variables) or name is empty.<br> - Returns **VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED** if [OH_VideoProcessing_IsAutoEffectSupported()](#oh_videoprocessing_isautoeffectsupported) returns false for the type, or if the name has already been registered by calling this function. |
+ 
+### OH_VideoProcessing_SetAutoEffectParam()
+ 
+```c
+VideoProcessing_ErrorCode OH_VideoProcessing_SetAutoEffectParam(uint32_t type, const char *name, const OH_AVFormat *param)
+```
+ 
+**Description**
+ 
+Sets the AISR parameter <b>param</b> for the XComponent named <b>name</b>. After this function is called, the XComponent named <b>name</b> specified in this call obtains the AISR effect, and other XComponents lose the AISR effect.
+ 
+**Since:** 26.0.1
+ 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| uint32_t type | Type of the automatic enhancement effect to use. |
+| const char *name | Name of the XComponent. |
+| const [OH_AVFormat](capi-videoprocessing-oh-avformat.md)* param | This parameter depends on the <b>type</b> parameter. For the specific type, see [Variables](capi-video-processing-types-h.md#variables) in video_processing_types.h. |
+ 
+**Returns:**
+ 
+| Type | Description |
+| -- | -- |
+| [VideoProcessing_ErrorCode](capi-video-processing-types-h.md#videoprocessing_errorcode) | Result code.<br> - Returns **VIDEO_PROCESSING_SUCCESS** if the operation is successful.<br> - Returns **VIDEO_PROCESSING_ERROR_INVALID_VALUE** if <b>name</b> is empty or the value of <b>param</b> is invalid.<br> - Returns **VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED** if [OH_VideoProcessing_IsAutoEffectSupported()](#oh_videoprocessing_isautoeffectsupported) returns false for this <b>type</b>, <b>name</b> does not match any registered name, the VPE instance has not been created, or [OH_VideoProcessing_UseAutoEffect()](#oh_videoprocessing_useautoeffect) has not been called for this <b>name</b>.<br> - Returns **VIDEO_PROCESSING_ERROR_UNKNOWN** if an internal algorithm error occurs. |
+

@@ -5,10 +5,11 @@
 <!--Designer: @wnazgul-->
 <!--Tester: @jiang_99-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=866d14053fdcea9799f6ff2eddae7b1a22190f86 translatedAt=2026-11-26T13:17:06.500Z pushedAt=2026-11-27T10:41:50.183Z nl=1 -->
 
 The **call** module provides call management functions, including making calls, redirecting to the dial screen, obtaining the call status, and formatting phone numbers.
 
-To subscribe to call status changes, use [`observer.on('callStateChange')`](js-apis-observer.md#observeroncallstatechange).
+To subscribe to call state changes, use [observer.on('callStateChange')](js-apis-observer.md#observeroncallstatechange).
 
 > **NOTE**
 >
@@ -1818,6 +1819,7 @@ For details about the error codes, see [Telephony Error Codes](errorcode-telepho
 
 | ID|                 Error Message                    |
 | -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
 | 202      | Non-system applications use system APIs.     |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2. Incorrect parameters types;|
 | 801      | Capability not supported.                    |

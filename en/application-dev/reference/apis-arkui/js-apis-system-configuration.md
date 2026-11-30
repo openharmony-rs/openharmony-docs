@@ -1,12 +1,14 @@
 # @system.configuration (Application Configuration)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=9c92183287fa23162e04874223c3b068eb1f8a4d translatedAt=2026-11-27T03:49:31.214Z pushedAt=2026-11-28T04:02:31.716Z nl=2 -->
+
 > **NOTE**
-> - The APIs of this module are deprecated since API version 7. You are advised to use [@ohos.i18n](../apis-localization-kit/js-apis-i18n.md) and [@ohos.intl](../apis-localization-kit/js-apis-intl.md) instead.
+> - The APIs of this module are no longer maintained since API version 7. You are advised to use [@ohos.i18n](../apis-localization-kit/js-apis-i18n.md) and [@ohos.intl](../apis-localization-kit/js-apis-intl.md) instead.
 >
 > 
 > - The initial APIs of this module are supported since API version 3. Newly added APIs will be marked with a superscript to indicate their earliest API version.
@@ -38,10 +40,10 @@ Obtains the current locale of the application, which is the same as the system l
 **Example**
 
 ArkTS example:
-  ```
+  ```js
   export default {    
     getLocale() {        
-      const localeInfo = configuration.getLocale();        
+      const localeInfo = Configuration.getLocale();        
       console.info(localeInfo.language);    
     }
   }

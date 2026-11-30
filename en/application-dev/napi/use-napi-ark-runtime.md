@@ -5,7 +5,7 @@
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=8d95ce71a533e95ed95b7973acfeabe378d2316f translatedAt=2026-11-05T00:56:15.859Z nl=2 -->
+<!-- md-trans-meta sourceCommit=a2e427ea4f4f6cca9f2e5d8a2a03261a5acf8fb4 translatedAt=2026-11-28T08:33:21.459Z nl=2 -->
 
 ## When to Use
 
@@ -87,7 +87,7 @@ A maximum of 64 runtime environments can be created for a process.
       .reserved = { 0 },
   };
 
-  extern "C" __attribute__((constructor)) void RegisterQueueWorkModule()
+  extern "C" __attribute__((constructor)) void RegisterEntryModule()
   {
       napi_module_register(&nativeModule);
   }

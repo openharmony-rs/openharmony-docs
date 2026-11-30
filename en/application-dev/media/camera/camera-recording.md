@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=92d23587f57517bc67a056b91a04869f5b7e579b translatedAt=2026-11-05T06:16:33.950Z pushedAt=2026-08-10T12:05:24.178Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e76636f4dfde0fa0c89140ab20c637f9273545a8 translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
@@ -166,7 +166,7 @@ During camera application development, you can listen for the status of the vide
     if (err !== undefined && err.code !== 0) {
       return;
     }
-    console.info('Video frame started');
+    console.info(`Video frame started`);
   });
   ```
 
@@ -179,7 +179,7 @@ During camera application development, you can listen for the status of the vide
     if (err !== undefined && err.code !== 0) {
       return;
     }
-    console.info('Video frame ended');
+    console.info(`Video frame ended`);
   });
   ```
 

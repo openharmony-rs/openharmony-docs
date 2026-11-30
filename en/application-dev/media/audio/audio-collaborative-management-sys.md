@@ -3,10 +3,10 @@
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @tom_guo-->
-<!--Designer: @trytocalm-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=233316920aae5dc32b6b09f705ac05617f921672 translatedAt=2026-08-06T01:41:12.498Z pushedAt=2026-08-06T02:30:10.953Z -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Starting from API version 20, collaborative audio management is available to system applications. This includes checking whether the feature is supported, and controlling its state (such as turning it on or off for specific devices).
 

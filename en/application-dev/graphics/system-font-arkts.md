@@ -6,7 +6,7 @@
 <!--Designer: @liumingxiang-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=21d5d5f3f928e5fc857cd41aae0935ab534c5ac6 translatedAt=2026-11-05T01:00:48.366Z pushedAt=2026-08-22T03:30:10.465Z nl=2 -->
+<!-- md-trans-meta sourceCommit=0b71593aba90b0ed4bec2f7eb249c0a7035b7ec2 translatedAt=2026-11-28T06:30:08.742Z nl=2 -->
 
 ## Overview
 
@@ -22,7 +22,7 @@ The following describes the common APIs and structs related to system fonts. The
 
 | API| Description| 
 | -------- | -------- |
-| getUIFontConfig() : UIFontConfig | Obtains the system font configuration.| 
+| getUIFontConfig(): UIFontConfig | Obtains the system font configuration.| 
 
 ## Obtaining System Font Information
 

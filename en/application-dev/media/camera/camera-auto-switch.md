@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=c9144855b86efdcf0534814a26f7730eb965995f translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 When adapting your application for foldable devices, for simple UX interaction scenarios (e.g., facial recognition), you are advised to use the automatic camera switching capability. On foldable devices equipped with multiple front cameras, after your application enables the automatic camera switching capability, the system automatically completes camera switching and session configuration. It can automatically switch to the currently available front camera for different fold states, preventing black screens caused by the front camera being folded inward.
 
@@ -21,14 +22,20 @@ For details about how to obtain the context, see [Obtaining the Context of UIAbi
 Before developing a camera application, you must [request required permissions](camera-preparation.md).
 
 ## Importing Dependencies
-```ts
+
+<!-- @[camera_autoSwitchImport](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/autoSwitchCamera.ets) -->
+
+``` TypeScript
 import { camera } from '@kit.CameraKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { abilityAccessCtrl } from '@kit.AbilityKit';
 ```
 ## Creating an XComponent
 Use [XComponent](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md) to display the camera preview.
-```ts
+
+<!-- @[camera_autoSwitchComponent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/autoSwitchCamera.ets) -->   
+
+``` TypeScript
 @Entry
 @Component
 struct Index {
@@ -51,7 +58,7 @@ struct Index {
         })
         .width(this.getUIContext().px2vp(1080))
         .height(this.getUIContext().px2vp(1920))
-      Text('Switch camera')
+      Text($r('app.string.switch_camera'))
         .size({ width: 80, height: 48 })
         .position({ x: 1, y: 1 })
         .backgroundColor(Color.White)
@@ -70,8 +77,11 @@ struct Index {
 ```
 ## Enabling Automatic Camera Switching
 Before calling [enableAutoDeviceSwitch](../../reference/apis-camera-kit/arkts-apis-camera-AutoDeviceSwitch.md#enableautodeviceswitch13), use [isAutoDeviceSwitchSupported](../../reference/apis-camera-kit/arkts-apis-camera-AutoDeviceSwitchQuery.md#isautodeviceswitchsupported13) to check whether the device supports automatic camera switching.
-```ts
-function enableAutoDeviceSwitch(session: camera.PhotoSession) {
+
+<!-- @[camera_enableAutoDeviceSwitch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/autoSwitchCamera.ets) -->
+
+``` TypeScript
+enableAutoDeviceSwitch(session: camera.PhotoSession) {
   if (session.isAutoDeviceSwitchSupported()) {
     try {
       session.enableAutoDeviceSwitch(true);
@@ -86,8 +96,11 @@ function enableAutoDeviceSwitch(session: camera.PhotoSession) {
 Use [on('autoDeviceSwitchStatusChange')](../../reference/apis-camera-kit/arkts-apis-camera-PhotoSession.md#onautodeviceswitchstatuschange13) to listen for automatic camera switching. A callback is invoked once the switch is complete.
 
 Do not call any [session](../../reference/apis-camera-kit/arkts-apis-camera-Session.md)-related APIs during the automatic camera switching.
-```ts
-function callback(err: BusinessError, autoDeviceSwitchStatus: camera.AutoDeviceSwitchStatus): void {
+
+<!-- @[camera_registerAutoDeviceSwitchStatus](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/autoSwitchCamera.ets) -->
+
+``` TypeScript
+callback(err: BusinessError, autoDeviceSwitchStatus: camera.AutoDeviceSwitchStatus): void {
   if (err !== undefined && err.code !== 0) {
     console.error(`Callback Error, errorCode: ${err.code}`);
     return;
@@ -95,19 +108,22 @@ function callback(err: BusinessError, autoDeviceSwitchStatus: camera.AutoDeviceS
   console.info(`isDeviceSwitched: ${autoDeviceSwitchStatus.isDeviceSwitched}, isDeviceCapabilityChanged: ${autoDeviceSwitchStatus.isDeviceCapabilityChanged}`);
 }
 
-function registerAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void {
-  photoSession.on('autoDeviceSwitchStatusChange', callback);
+registerAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void {
+  photoSession.on('autoDeviceSwitchStatusChange', this.callback);
 }
-function unregisterAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void {
-  photoSession.off('autoDeviceSwitchStatusChange', callback);
+unregisterAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void {
+  photoSession.off('autoDeviceSwitchStatusChange', this.callback);
 }
 ```
 
 ## Complete Sample Code
-```ts
+
+<!-- @[camera_autoSwitchPage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/pages/autoSwitch.ets) -->    
+
+``` TypeScript
 import { camera } from '@kit.CameraKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { abilityAccessCtrl } from '@kit.AbilityKit';
+import { abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
 
 const TAG = 'AutoSwitchCameraDemo ';
 
@@ -144,17 +160,20 @@ struct Index {
         return;
       }
       console.info(`${TAG} isDeviceSwitched: ${autoDeviceSwitchStatus.isDeviceSwitched}, isDeviceCapabilityChanged: ${autoDeviceSwitchStatus.isDeviceCapabilityChanged}`);
-  }
+    }
 
   requestPermissionsFn(): void {
     let atManager = abilityAccessCtrl.createAtManager();
-    atManager.requestPermissionsFromUser(this.mContext, [
-      'ohos.permission.CAMERA'
-    ]).then((): void => {
-      this.isShow = true;
-    }).catch((error: BusinessError): void => {
-      console.error(TAG + `ohos.permission.CAMERA no permission, error: ${error.code}`);
-    });
+    atManager.requestPermissionsFromUser(this.mContext, ['ohos.permission.CAMERA'])
+      .then((result: PermissionRequestResult): void => {
+        if (result.authResults[0] === 0) {
+          this.isShow = true;
+        } else {
+          console.error(`${TAG}ohos.permission.CAMERA is denied by the user.`);
+        }
+      }).catch((error: BusinessError): void => {
+        console.error(`${TAG}ohos.permission.CAMERA no permission, error: ${error.code}`);
+      });
   }
 
   initContext(): void {
@@ -172,7 +191,7 @@ struct Index {
   }
 
   aboutToAppear(): void {
-    console.info(TAG + 'aboutToAppear is called');
+    console.info(`${TAG}aboutToAppear is called`);
     this.initContext();
     this.requestPermissionsFn();
     this.initCameraManager();
@@ -183,6 +202,10 @@ struct Index {
   }
 
   async onPageShow(): Promise<void> {
+    if (this.mSurfaceId === '') {
+      console.error(`${TAG}the surfaceId is empty, wait for the XComponent to be loaded.`);
+      return;
+    }
     await this.initCamera(this.mSurfaceId, this.mCameraPosition);
   }
 
@@ -192,7 +215,7 @@ struct Index {
       await this.mPhotoSession?.stop();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to stop session, errorCode = ' + err.code);
+      console.error(`${TAG}Failed to stop session, errorCode = ${err.code}`);
     }
 
     // Release the camera input stream.
@@ -200,7 +223,7 @@ struct Index {
       await this.mCameraInput?.close();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to close device, errorCode = ' + err.code);
+      console.error(`${TAG}Failed to close device, errorCode = ${err.code}`);
     }
 
     // Release the preview output stream.
@@ -208,7 +231,7 @@ struct Index {
       await this.mPreviewOutput?.release();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to release previewOutput, errorCode = ' + err.code);
+      console.error(`${TAG}Failed to release previewOutput, errorCode = ${err.code}`);
     }
 
     this.mPreviewOutput = undefined;
@@ -218,7 +241,7 @@ struct Index {
       await this.mPhotoSession?.release();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to release photoSession, errorCode = ' + err.code);
+      console.error(`${TAG}Failed to release photoSession, errorCode = ${err.code}`);
     }
 
     // Set the session to null.
@@ -252,22 +275,22 @@ struct Index {
     await this.releaseCamera();
     // Create a CameraManager object.
     if (!this.mCameraManager) {
-      console.error(TAG + 'camera.getCameraManager error');
+      console.error(`${TAG}camera.getCameraManager error`);
       return;
     }
 
     // Obtain the camera list.
-    let cameraArray: Array<camera.CameraDevice> = this.mCameraManager.getSupportedCameras();
+    let cameraArray: camera.CameraDevice[] = this.mCameraManager.getSupportedCameras();
     if (cameraArray.length <= 0) {
-      console.error(TAG + 'cameraManager.getSupportedCameras error');
+      console.error(`${TAG}cameraManager.getSupportedCameras error`);
       return;
     }
 
     for (let index = 0; index < cameraArray.length; index++) {
-      console.info(TAG + 'cameraId : ' + cameraArray[index].cameraId); // Obtain the camera ID.
-      console.info(TAG + 'cameraPosition : ' + cameraArray[index].cameraPosition); // Obtain the camera position.
-      console.info(TAG + 'cameraType : ' + cameraArray[index].cameraType); // Obtain the camera type.
-      console.info(TAG + 'connectionType : ' + cameraArray[index].connectionType); // Obtain the camera connection type.
+      console.info(`${TAG}cameraId : ${cameraArray[index].cameraId}`); // Obtain the camera ID.
+      console.info(`${TAG}cameraPosition : ${cameraArray[index].cameraPosition}`); // Obtain the camera position.
+      console.info(`${TAG}cameraType : ${cameraArray[index].cameraType}`); // Obtain the camera type.
+      console.info(`${TAG}connectionType : ${cameraArray[index].connectionType}`); // Obtain the camera connection type.
     }
 
     let deviceIndex = cameraArray.findIndex((cameraDevice: camera.CameraDevice) => {
@@ -276,7 +299,7 @@ struct Index {
     // If no camera is found at the specified position, you can select another camera. Handle the situation based on the specific scenario.
     if (deviceIndex === -1) {
       deviceIndex = 0;
-      console.error(TAG + 'not found camera');
+      console.error(`${TAG}not found camera`);
     }
     this.curCameraDevice = cameraArray[deviceIndex];
 
@@ -285,7 +308,7 @@ struct Index {
       this.mCameraInput = this.mCameraManager.createCameraInput(this.curCameraDevice);
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to createCameraInput errorCode = ' + err.code);
+      console.error(`${TAG}Failed to createCameraInput errorCode = ${err.code}`);
     }
     if (this.mCameraInput === undefined) {
       return;
@@ -296,14 +319,14 @@ struct Index {
       await this.mCameraInput.open();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to open device, errorCode = ' + err.code);
+      console.error(`${TAG}Failed to open device, errorCode = ${err.code}`);
     }
 
     // Obtain the supported modes.
-    let sceneModes: Array<camera.SceneMode> = this.mCameraManager.getSupportedSceneModes(this.curCameraDevice);
+    let sceneModes: camera.SceneMode[] = this.mCameraManager.getSupportedSceneModes(this.curCameraDevice);
     let isSupportPhotoMode: boolean = sceneModes.indexOf(camera.SceneMode.NORMAL_PHOTO) >= 0;
     if (!isSupportPhotoMode) {
-      console.error(TAG + 'photo mode not support');
+      console.error(`${TAG}photo mode not support`);
       return;
     }
 
@@ -311,18 +334,18 @@ struct Index {
     let cameraOutputCapability: camera.CameraOutputCapability =
       this.mCameraManager.getSupportedOutputCapability(this.curCameraDevice, camera.SceneMode.NORMAL_PHOTO);
     if (!cameraOutputCapability) {
-      console.error(TAG + 'cameraManager.getSupportedOutputCapability error');
+      console.error(`${TAG}cameraManager.getSupportedOutputCapability error`);
       return;
     }
-    console.info(TAG + 'outputCapability: ' + JSON.stringify(cameraOutputCapability));
+    console.info(`${TAG}outputCapability: ${JSON.stringify(cameraOutputCapability)}`);
     let previewProfile = this.getPreviewProfile(cameraOutputCapability);
     if (previewProfile === undefined) {
-      console.error(TAG + 'The resolution of the current preview stream is not supported.');
+      console.error(`${TAG}The resolution of the current preview stream is not supported.`);
       return;
     }
     this.previewProfileObj = previewProfile;
 
-    // Create a preview output stream. For details about the surfaceId parameter, see the XComponent. The preview stream uses the surface provided by the XComponent.
+    // Create a preview output stream using the surface provided by the XComponent. For surfaceId, see the XComponent above.
     try {
       this.mPreviewOutput = this.mCameraManager.createPreviewOutput(this.previewProfileObj, surfaceId);
     } catch (error) {
@@ -338,7 +361,7 @@ struct Index {
       this.mPhotoSession = this.mCameraManager.createSession(camera.SceneMode.NORMAL_PHOTO) as camera.PhotoSession;
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to create the session instance. errorCode = ' + err.code);
+      console.error(`${TAG}Failed to create the session instance. errorCode = ${err.code}`);
     }
     if (this.mPhotoSession === undefined) {
       return;
@@ -352,7 +375,7 @@ struct Index {
       this.mPhotoSession.beginConfig();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to beginConfig. errorCode = ' + err.code);
+      console.error(`${TAG}Failed to beginConfig. errorCode = ${err.code}`);
     }
 
     // Add the camera input stream to the session.
@@ -360,7 +383,7 @@ struct Index {
       this.mPhotoSession.addInput(this.mCameraInput);
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to addInput. errorCode = ' + err.code);
+      console.error(`${TAG}Failed to addInput. errorCode = ${err.code}`);
     }
 
     // Add the preview output stream to the session.
@@ -368,7 +391,7 @@ struct Index {
       this.mPhotoSession.addOutput(this.mPreviewOutput);
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to addOutput(previewOutput). errorCode = ' + err.code);
+      console.error(`${TAG}Failed to addOutput(previewOutput). errorCode = ${err.code}`);
     }
 
     // Commit the session configuration.
@@ -376,7 +399,7 @@ struct Index {
       await this.mPhotoSession.commitConfig();
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to commit session configuration, errorCode = ' + err.code);
+      console.error(`${TAG}Failed to commit session configuration, errorCode = ${err.code}`);
     }
 
     // Start the session.
@@ -384,7 +407,7 @@ struct Index {
       await this.mPhotoSession.start()
     } catch (error) {
       let err = error as BusinessError;
-      console.error(TAG + 'Failed to start session. errorCode = ' + err.code);
+      console.error(`${TAG}Failed to start session. errorCode = ${err.code}`);
     }
   }
 
@@ -397,7 +420,7 @@ struct Index {
           })
           .width(this.getUIContext().px2vp(1080))
           .height(this.getUIContext().px2vp(1920))
-        Text('Switch camera')
+        Text($r('app.string.switch_camera'))
           .size({ width: 80, height: 48 })
           .position({ x: 1, y: 1 })
           .backgroundColor(Color.White)
@@ -405,7 +428,7 @@ struct Index {
           .borderRadius(24)
           .onClick(async () => {
             this.mCameraPosition = this.mCameraPosition === camera.CameraPosition.CAMERA_POSITION_BACK ?
-            camera.CameraPosition.CAMERA_POSITION_FRONT : camera.CameraPosition.CAMERA_POSITION_BACK;
+              camera.CameraPosition.CAMERA_POSITION_FRONT : camera.CameraPosition.CAMERA_POSITION_BACK;
             await this.loadXComponent();
           })
       }

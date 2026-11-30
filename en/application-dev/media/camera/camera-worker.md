@@ -6,7 +6,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=416db6eb13a016384f62df8f06e9a44f2b2b3fc1 translatedAt=2026-11-05T06:16:33.951Z pushedAt=2026-08-10T12:58:49.035Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c9144855b86efdcf0534814a26f7730eb965995f translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 The primary role of [Worker](../../arkts-utils/worker-introduction.md) is to provide a multi-threaded runtime environment for apps. It allows an app to separate certain execution from the main thread and run a script in a background thread for time-consuming operations, thereby greatly preventing compute-intensive or high-latency tasks from blocking the main thread.
 
@@ -16,7 +16,10 @@ When using camera capabilities, you often need to create camera sessions and con
 
 1. Import dependencies, including dependencies related to Worker and camera framework.
 
-   ```ts
+
+   <!-- @[camera_workerImport](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/cameraByWorker.ets) -->
+  
+   ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
    import { camera } from '@kit.CameraKit';
    import { ErrorEvent, MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
@@ -24,12 +27,14 @@ When using camera capabilities, you often need to create camera sessions and con
 
 2. Create a camera service proxy class, in which all Camera Kit method calls are executed.
 
-   ```ts
+   <!-- @[camera_cameraService](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/cameraByWorker.ets) -->
+  
+   ``` TypeScript
    class CameraService {
      private imageWidth: number = 1920;
      private imageHeight: number = 1080;
      private cameraManager: camera.CameraManager | undefined = undefined;
-     private cameras: Array<camera.CameraDevice> = [];
+     private cameras: camera.CameraDevice[] = [];
      private cameraInput: camera.CameraInput | undefined = undefined;
      private previewOutput: camera.PreviewOutput | undefined = undefined;
      private photoOutput: camera.PhotoOutput | undefined = undefined;
@@ -43,18 +48,18 @@ When using camera capabilities, you often need to create camera sessions and con
          // Obtain a camera manager instance.
          this.cameraManager = camera.getCameraManager(context);
          if (this.cameraManager === undefined) {
-           console.error('cameraManager is undefined');
+           console.error(`cameraManager is undefined`);
            return;
          }
          this.cameras = this.cameraManager.getSupportedCameras();
          if (!this.cameras || this.cameras.length <= 0) {
-           console.error("cameraManager.getSupportedCameras error");
+           console.error(`cameraManager.getSupportedCameras error`);
            return;
          }
          // Create a cameraInput object.
          this.cameraInput = this.cameraManager.createCameraInput(this.cameras[0]);
          if (this.cameraInput === undefined) {
-           console.error('Failed to create the camera input.');
+           console.error(`Failed to create the camera input.`);
            return;
          }
          // Open the camera.
@@ -70,7 +75,7 @@ When using camera capabilities, you often need to create camera sessions and con
          // Create a preview output stream.
          this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, surfaceId);
          if (this.previewOutput === undefined) {
-           console.error('Failed to create the preview stream.');
+           console.error(`Failed to create the preview stream.`);
            this.releaseCamera();
            return;
          }
@@ -85,7 +90,7 @@ When using camera capabilities, you often need to create camera sessions and con
          // Create a photo output stream.
          this.photoOutput = this.cameraManager.createPhotoOutput(photoProfile);
          if (this.photoOutput === undefined) {
-           console.error('Failed to create the photoOutput.');
+           console.error(`Failed to create the photoOutput.`);
            this.releaseCamera();
            return;
          }
@@ -93,7 +98,7 @@ When using camera capabilities, you often need to create camera sessions and con
          // Create a camera session and start the session.
          let session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
          if (!session) {
-           console.error('session is null');
+           console.error(`session is null`);
            this.releaseCamera();
            return;
          }
@@ -113,18 +118,18 @@ When using camera capabilities, you often need to create camera sessions and con
    
      // Release the camera resource.
      async releaseCamera(): Promise<void> {
-       console.info('releaseCamera is called');
+       console.info(`releaseCamera is called`);
        // Stop the session.
-       await this.session?.stop().catch((e: BusinessError) => {console.error('Failed to stop session: ', e)});
+       await this.session?.stop().catch((e: BusinessError) => {console.error(`Failed to stop session:`, e)});
        // Release the camera input stream.
-       await this.cameraInput?.close().catch((e: BusinessError) => {console.error('Failed to close the camera: ', e)});
+       await this.cameraInput?.close().catch((e: BusinessError) => {console.error(`Failed to close the camera:`, e)});
        // Release the preview output stream.
-       await this.previewOutput?.release().catch((e: BusinessError) => {console.error('Failed to stop the preview stream: ', e)});
+       await this.previewOutput?.release().catch((e: BusinessError) => {console.error(`Failed to stop the preview stream:`, e)});
        // Release the photo output stream.
-       await this.photoOutput?.release().catch((e: BusinessError) => {console.error('Stop Photo Stream Failure: ', e)});
+       await this.photoOutput?.release().catch((e: BusinessError) => {console.error(`Stop Photo Stream Failure:`, e)});
        // Release the session.
-       await this.session?.release().catch((e: BusinessError) => {console.error('Failed to release session: ', e)});
-       console.info('releaseCamera success');
+       await this.session?.release().catch((e: BusinessError) => {console.error(`Failed to release session:`, e)});
+       console.info(`releaseCamera success`);
      }
    }
    ```
@@ -135,7 +140,9 @@ When using camera capabilities, you often need to create camera sessions and con
 
    Example of the CameraWorker.ets file:
 
-   ```ts
+   <!-- @[camera_worker](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/cameraByWorker.ets) -->
+  
+   ``` TypeScript
    let cameraService = new CameraService();
    const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
    
@@ -157,24 +164,26 @@ When using camera capabilities, you often need to create camera sessions and con
        await cameraService.initCamera(messageInfo.context, messageInfo.surfaceId);
      } else if ('releaseCamera' === messageInfo.type) {
        // The Worker thread receives a camera release message from the host thread.
-       console.info('worker releaseCamera.');
+       console.info(`worker releaseCamera.`);
        // Release the camera in the Worker thread.
        await cameraService.releaseCamera();
      }
    }
    
    workerPort.onmessageerror = (error: MessageEvents) => {
-    console.error(`onmessage error is called, ${error}`);
+     console.error(`messageError, error: ${error}.`);
    }
    
    workerPort.onerror = (error: ErrorEvent) => {
-    console.error(`onerror is called, ${error}`);
+     console.error(`onError error: ${error}.`);
    }
    ```
 
 4. Create a component to display the preview stream, create a ThreadWorker instance in the page-related lifecycle, and initialize and release the camera in the Worker thread.
 
-   ```ts
+   <!-- @[camera_init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/sample/cameraByWorker.ets) -->    
+  
+   ``` TypeScript
    @Entry
    @Component
    struct Index {
@@ -183,13 +192,13 @@ When using camera capabilities, you often need to create camera sessions and con
      @State imageWidth: number = 1920;
      @State imageHeight: number = 1080;
      // Create a ThreadWorker object to obtain a Worker instance.
-     private workerInstance: worker.ThreadWorker = new worker.ThreadWorker('entry/ets/workers/CameraWorker.ets');
+     private workerInstance: worker.ThreadWorker = new worker.ThreadWorker('entry/ets/sample/cameraByWorker.ets');
      private uiContext: UIContext = this.getUIContext();
      private context: Context | undefined = this.uiContext.getHostContext();
-    private mXComponentOptions: XComponentOptions = {
-      type: XComponentType.SURFACE,
-      controller: this.mXComponentController
-    }
+     private mXComponentOptions: XComponentOptions = {
+       type: XComponentType.SURFACE,
+       controller: this.mXComponentController
+     }
    
      onPageShow(): void {
        if ('' !== this.surfaceId) {
@@ -214,7 +223,7 @@ When using camera capabilities, you often need to create camera sessions and con
          Column() {
            XComponent(this.mXComponentOptions)
              .onLoad(async () => {
-               console.info('onLoad is called');
+               console.info(`onLoad is called`);
                // Initialize the XComponent to obtain the surface ID of the preview stream.
                this.surfaceId = this.mXComponentController.getXComponentSurfaceId();
                let surfaceRect: SurfaceRect = {
@@ -224,7 +233,7 @@ When using camera capabilities, you often need to create camera sessions and con
                this.mXComponentController.setXComponentSurfaceRect(surfaceRect);
                console.info(`onLoad surfaceId: ${this.surfaceId}`);
                if (!this.workerInstance) {
-                 console.error('create stage worker failed');
+                 console.error(`create stage worker failed`);
                  return;
                }
                // The host thread sends a camera initialization message to the Worker thread.
@@ -233,7 +242,7 @@ When using camera capabilities, you often need to create camera sessions and con
                  context: this.context, // Pass the context of the host thread to the Worker thread.
                  surfaceId: this.surfaceId, // Pass the surface ID to the Worker thread.
                })
-             })// The width and height of the surface are opposite to those of the XComponent.
+             }) // The surface width and height are the reverse of the XComponent width and height.
              .width(this.uiContext.px2vp(this.imageHeight))
              .height(this.uiContext.px2vp(this.imageWidth))
    

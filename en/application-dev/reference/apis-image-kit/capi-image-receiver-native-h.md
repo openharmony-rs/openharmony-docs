@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=7b53f93ec976d29a50a21d6f60bf29f84af91c83 translatedAt=2026-11-13T03:31:42.699Z pushedAt=2026-11-13T10:40:20.424Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0a631a96c442ad2d1fc2ce3d55b862414dbd9a3d translatedAt=2026-11-25T13:11:13.681Z pushedAt=2026-11-26T12:24:23.320Z nl=1 -->
 
 ## Overview
 
@@ -46,14 +46,14 @@ The file declares the APIs used to obtain image data from the native layer.
 | [Image_ErrorCode OH_ImageReceiverNative_GetReceivingSurfaceId(OH_ImageReceiverNative* receiver, uint64_t* surfaceId)](#oh_imagereceivernative_getreceivingsurfaceid) | - | Obtains the surface ID through an OH_ImageReceiverNative object. |
 | [Image_ErrorCode OH_ImageReceiverNative_ReadLatestImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)](#oh_imagereceivernative_readlatestimage) | - | Obtains the latest image through an OH_ImageReceiverNative object.|
 | [Image_ErrorCode OH_ImageReceiverNative_ReadNextImage(OH_ImageReceiverNative* receiver, OH_ImageNative** image)](#oh_imagereceivernative_readnextimage) | - | Obtains the next image through an OH_ImageReceiverNative object.|
-| [Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback)](#oh_imagereceivernative_on) | - | Registers the [OH_ImageReceiver_OnCallback](#oh_imagereceiver_oncallback) callback.<br>This callback is triggered whenever a new image is received.|
-| [Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver)](#oh_imagereceivernative_off) | - | Unregisters the [OH_ImageReceiver_OnCallback](#oh_imagereceiver_oncallback) callback.<br>The callback is registered by calling [OH_ImageReceiverNative_On](#oh_imagereceivernative_on).|
+| [Image_ErrorCode OH_ImageReceiverNative_On(OH_ImageReceiverNative* receiver, OH_ImageReceiver_OnCallback callback)](#oh_imagereceivernative_on) | - | Registers the [OH_ImageReceiver_OnCallback()](#oh_imagereceiver_oncallback) callback.<br>This callback is triggered whenever a new image is received.|
+| [Image_ErrorCode OH_ImageReceiverNative_Off(OH_ImageReceiverNative* receiver)](#oh_imagereceivernative_off) | - | Unregisters the [OH_ImageReceiver_OnCallback()](#oh_imagereceiver_oncallback) callback.<br>The callback is registered by calling [OH_ImageReceiverNative_On()](#oh_imagereceivernative_on).|
 | [Image_ErrorCode OH_ImageReceiverNative_GetSize(OH_ImageReceiverNative* receiver, Image_Size* size)](#oh_imagereceivernative_getsize) | - | Obtains the size of an **OH_ImageReceiverNative**.|
 | [Image_ErrorCode OH_ImageReceiverNative_GetCapacity(OH_ImageReceiverNative* receiver, int32_t* capacity)](#oh_imagereceivernative_getcapacity) | - | Obtains the capacity of an **OH_ImageReceiverNative**.|
 | [Image_ErrorCode OH_ImageReceiverNative_Release(OH_ImageReceiverNative* receiver)](#oh_imagereceivernative_release) | - | Releases an OH_ImageReceiverNative object.|
-| [Image_ErrorCode OH_ImageReceiverNative_OnImageArrive(OH_ImageReceiverNative *receiver, OH_ImageReceiver_ImageArriveCallback callback, void *userData)](#oh_imagereceivernative_onimagearrive) | - | Registers the [OH_ImageReceiver_ImageArriveCallback](#oh_imagereceiver_imagearrivecallback) callback.|
-| [Image_ErrorCode OH_ImageReceiverNative_OffImageArrive(OH_ImageReceiverNative *receiver, OH_ImageReceiver_ImageArriveCallback callback)](#oh_imagereceivernative_offimagearrive) | - | Unregisters the [OH_ImageReceiver_ImageArriveCallback](#oh_imagereceiver_imagearrivecallback) callback.|
-| [Image_ErrorCode OH_ImageReceiverNative_SetMemoryName(const OH_ImageReceiverNative* receiver, const char *name, uint32_t size)](#oh_imagereceivernative_setmemoryname) | - | Sets the memory name of the **OH_ImageReceiverNative** object. Only ASCII visible characters are supported. Spaces, line breaks, tabs, and other control characters will be filtered out. If the filtered result consists entirely of digits, the prefix **ImageReceiver:** will be automatically added. The length of the filtered name (including the terminator '\0') must not exceed 256 bytes. |
+| [Image_ErrorCode OH_ImageReceiverNative_OnImageArrive(OH_ImageReceiverNative *receiver, OH_ImageReceiver_ImageArriveCallback callback, void *userData)](#oh_imagereceivernative_onimagearrive) | - | Registers the [OH_ImageReceiver_ImageArriveCallback()](#oh_imagereceiver_imagearrivecallback) callback.|
+| [Image_ErrorCode OH_ImageReceiverNative_OffImageArrive(OH_ImageReceiverNative *receiver, OH_ImageReceiver_ImageArriveCallback callback)](#oh_imagereceivernative_offimagearrive) | - | Unregisters the [OH_ImageReceiver_ImageArriveCallback()](#oh_imagereceiver_imagearrivecallback) callback.|
+| [Image_ErrorCode OH_ImageReceiverNative_SetMemoryName(const OH_ImageReceiverNative* receiver, const char *name, uint32_t size)](#oh_imagereceivernative_setmemoryname) | - | Sets the buffer name of the **OH_ImageReceiverNative** object. Only ASCII printable characters are supported. Spaces, line breaks, tabs, and other control characters will be filtered out. If the filtered result consists entirely of digits, the prefix **ImageReceiver:** will be automatically added. The length of the filtered name (including the terminator '\0') must not exceed 255 bytes. |
 
 ## Function Description
 
@@ -549,7 +549,7 @@ Image_ErrorCode OH_ImageReceiverNative_SetMemoryName(const OH_ImageReceiverNativ
 
 **Description**
 
-Sets the memory name of the **OH_ImageReceiverNative** object. Only ASCII visible characters are supported. Spaces, line breaks, tabs, and other control characters will be filtered out. If the filtered result consists entirely of digits, the prefix **ImageReceiver:** will be automatically added. The length of the filtered name (including the terminator '\0') must not exceed 256 bytes.
+Sets the memory name of the **OH_ImageReceiverNative** object. Only ASCII visible characters are supported. Spaces, line breaks, tabs, and other control characters will be filtered out. If the filtered result consists entirely of digits, the prefix **ImageReceiver:** will be automatically added. The length of the filtered name (including the terminator '\0') must not exceed 255 bytes.
 
 **Since:** 26.0.1
 
@@ -565,4 +565,4 @@ Sets the memory name of the **OH_ImageReceiverNative** object. Only ASCII visibl
 
 | Type | Description |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_RECEIVER_INVALID_PARAMETER**: **receiver** or **name** is null, **size** is **0**, no visible characters remain after filtering name, or the filtered size exceeds 256 bytes. |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | **IMAGE_SUCCESS**: The operation is successful.<br>**IMAGE_RECEIVER_INVALID_PARAMETER**: **receiver** or **name** is null, **size** is **0**, no visible characters remain after filtering name, or the filtered size exceeds 255 bytes. |

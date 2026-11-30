@@ -2,12 +2,13 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=e06502b881ac790a76c1703f73129b4e7700c2d1 translatedAt=2026-11-25T11:52:53.750Z pushedAt=2026-11-28T02:04:10.538Z nl=1 -->
 
-A utility class that provides only static methods to convert data structs defined in other modules and [common2D](js-apis-graphics-common2D.md).
+The tool class defined in this module provides only static methods and mainly implements the conversion of data structures defined in other modules and [common2D](js-apis-graphics-common2D.md).
 
 > **NOTE**
 >
@@ -37,13 +38,13 @@ Converts a color value of the **ResourceColor** type to a **common2D.Color** obj
 
 | Name| Type                                              | Mandatory| Description          |
 | ------ | -------------------------------------------------- | ---- | -------------- |
-| resourceColor | [ResourceColor](../apis-arkui/arkui-ts/ts-types.md#resourcecolor) | Yes  | Color value of the **ResourceColor** type. (All four types of inputs are supported. The following provides 13 example inputs.) The fourth type of [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) supports only the construction method **$r('belonging.type.name')**. Ensure that the resource has been defined in the **main/resources/base/element** directory. (The types **color**, **string**, and **integer** are available for the belonging **app**, whereas only the type **color** is available for the belonging **sys**.)|
+| resourceColor | [ResourceColor](../apis-arkui/arkui-ts/ts-types.md#resourcecolor) | Yes   | Color value in ResourceColor format (all four input types are supported, and ten example inputs are provided in the example). The fourth type [Resource](../apis-arkui/arkui-ts/ts-types.md#resource) accepts only the ``$r('belonging.type.name')`` constructor, and it is required to ensure that the resource is defined in the main/resources/base/element directory (app supports color, string, and integer; sys supports only color). |
 
 **Returns**
 
 | Type   | Description                      |
 | ------- | ------------------------- |
-| [common2D.Color](js-apis-graphics-common2D.md#color) | **Common2D.Color** object. If the conversion fails, a null pointer is returned.|
+| [common2D.Color](js-apis-graphics-common2D.md#color) | The converted common2D.Color object. If the conversion fails, undefined is returned. |
 
 **Error codes**
 
@@ -51,7 +52,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | ------- | --------------------------------------------|
-| 401 | Parameter error.Possible causes:1.Mandatory parameters are left unspecified;2.Incorrect parameter types. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
 **Example**
 

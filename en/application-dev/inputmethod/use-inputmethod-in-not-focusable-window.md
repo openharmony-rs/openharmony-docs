@@ -3,10 +3,10 @@
 <!--Kit: IME Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @codexu62-->
-<!--Designer: @andeszhang-->
+<!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=3103aea9f27e22b8029f7224f57c27c4f91680cc translatedAt=2026-08-04T08:30:25.860Z pushedAt=2026-08-04T09:02:56.196Z -->
+<!-- md-trans-meta sourceCommit=2cbda42c4c4d021b209c450c2aeca0f5cf7f2a86 translatedAt=2026-11-28T06:47:47.757Z nl=2 -->
 
 ## When to Use
 
@@ -25,151 +25,145 @@ If you need to draw an input box in a non-focusable window and expect the input 
 1. Create a subwindow in the main window and set the subwindow to be non-focusable.
 
    Effect: When you tap the input component in the main window, the subwindow pops up, and the focus remains on the input box in the main window.
-
-   ```ts
-   // Index.ets implements the layout of the main window.
+   <!-- @[input_case_input_create_not_focusable_subwindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/pages/NotFocusableWindowDemo.ets) -->
+   
+   ``` TypeScript
+   // NotFocusableWindowDemo.ets implements the layout of the main window.
    import { window } from '@kit.ArkUI';
+   import { BusinessError } from '@ohos.base';
+   import Log from '../model/Log';
+   
+   const TAG: string = 'NotFocusableWindowDemo->';
    
    @Entry
    @Component
-   struct Index {
-     async createSubWindow() {
+   struct NotFocusableWindowDemo {
+     private subWindow: window.Window | null = null;
+   
+     async createSubWindow(): Promise<void> {
        try {
-         // 1. Create a subwindow and set the subwindow ID.
-         let windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-         if (windowStage == null) {
-           console.error('Failed to get windowStage');
+         // If the subwindow has already been created, show it again.
+         if (this.subWindow !== null) {
+           await this.subWindow.showWindow();
            return;
          }
-         let options: window.SubWindowOptions = { title: 'title', decorEnabled: true };
-         let subWindow = await windowStage?.createSubWindowWithOptions('mySubWindow', options);
-         if (!subWindow) {
-          console.error('Failed to create subWindow');
-          return;
+         // 1. Create a subwindow and set the subwindow ID.
+         let windowStage: window.WindowStage | undefined = AppStorage.get<window.WindowStage>('windowStage');
+         if (windowStage === undefined) {
+           Log.showError(TAG, 'Failed to get windowStage');
+           return;
          }
-         const subWindowId: number | undefined = subWindow?.getWindowProperties().id;
+         let title: string | undefined = this.getUIContext().getHostContext()?.resourceManager.getStringSync($r('app.string.subwindow_title').id);
+         let options: window.SubWindowOptions = { title: title ? title : '', decorEnabled: true };
+         let subWindow: window.Window = await windowStage.createSubWindowWithOptions('mySubWindow', options);
+         this.subWindow = subWindow;
+         const subWindowId: number = subWindow.getWindowProperties().id;
          AppStorage.setOrCreate('subWindowId', subWindowId);
-         // 2. Set the child window as non-focusable. true indicates that focus is allowed, and false indicates that focus is not allowed.
-         subWindow?.resize(500, 500);
-         subWindow?.setUIContent("pages/SubWindowIndex");
-         subWindow?.setWindowFocusable(false);
+         // 2. Set the subwindow to be non-focusable. true allows focus, and false prevents it.
+         await subWindow.resize(500, 500);
+         await subWindow.setUIContent('pages/SubWindowIndex');
+         await subWindow.setWindowFocusable(false);
          // 3. Display the subwindow.
-         subWindow?.showWindow();
+         await subWindow.showWindow();
+         Log.showInfo(TAG, 'Succeeded in creating and showing the subWindow.');
        } catch (exception) {
-         console.error(`Failed to create the subWindow. Cause code: ${exception.code}, message: ${exception.message}`);
+         const err = exception as BusinessError;
+         Log.showError(TAG, `Failed to create the subWindow. Cause code: ${err.code}, message: ${err.message}`);
        }
+     }
+   
+     async destroySubWindow(): Promise<void> {
+       try {
+         if (this.subWindow === null) {
+           return;
+         }
+         await this.subWindow.destroyWindow();
+         this.subWindow = null;
+         Log.showInfo(TAG, 'Succeeded in destroying the subWindow.');
+       } catch (exception) {
+         const err = exception as BusinessError;
+         Log.showError(TAG, `Failed to destroy the subWindow. Cause code: ${err.code}, message: ${err.message}`);
+       }
+     }
+   
+     aboutToDisappear(): void {
+       // Destroy the subwindow when leaving the page so that it does not remain open.
+       this.destroySubWindow();
      }
    
      build() {
        Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-         TextInput({ placeholder: 'Tap to create and display the subwindow.' })
+         Text($r('app.string.not_focusable_window_title'))
+           .fontSize(18)
+           .fontWeight(500)
+           .margin(20)
+         TextInput({ placeholder: $r('app.string.subwindow_placeholder') })
+           .width('90%')
+           .height(48)
+           .margin(10)
            .onClick(() => {
              this.createSubWindow();
            })
+         Button($r('app.string.subwindow_destroy'))
+           .width('90%')
+           .height(48)
+           .margin(10)
+           .onClick(() => {
+             this.destroySubWindow();
+           })
        }
+       .width('100%')
+       .height('100%')
      }
    }
    ```
 
 2. When a user taps the input box component in the subwindow, you can set the subwindow to be focusable via [setWindowFocusable](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowfocusable9), and then switch the focus from the main window to the subwindow using [shiftAppWindowFocus](../reference/apis-arkui/arkts-apis-window-f.md#windowshiftappwindowfocus11). After this, the input method can be used normally in the input box of the subwindow.
-
-   ```ts
-   // SubWindowIndex.ets implements the layout of the subwindow.
-   import { window } from '@kit.ArkUI';
+   <!-- @[input_case_input_shift_focus_in_not_focusable_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/pages/SubWindowIndex.ets) -->
    
-   @Entry
-   @Component
-   struct SubWindowIndex {
-     async shiftFocusToSubWindow() {
-       try {
-         let windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-         if (windowStage == null) {
-           console.error('Failed to get the subwindow. Cause: windowStage is undefined');
-           return;
-         }
-         let subWindowList: window.Window[] = await windowStage?.getSubWindow();
-         let subWindow: window.Window = subWindowList[0];
-         // 1. Set the subwindow to be focusable.
-         subWindow?.setWindowFocusable(true);
-         // 2. Switch the focus to the subwindow.
-         const mainWindowId: number = AppStorage.get('mainWindowId') || 0;
-         const subWindowId: number = AppStorage.get('subWindowId') || 0;
-         await window.shiftAppWindowFocus(mainWindowId, subWindowId);
-       } catch (exception) {
-         console.error(`Failed to shift focus to subWindow. Cause code: ${exception.code}, message: ${exception.message}`);
+   ``` TypeScript
+   async shiftFocusToSubWindow(): Promise<void> {
+     try {
+       let windowStage: window.WindowStage | undefined = AppStorage.get<window.WindowStage>('windowStage');
+       if (windowStage === undefined) {
+         Log.showError(TAG, 'Failed to get the windowStage.');
+         return;
        }
-     }
-   
-     build() {
-       Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-         TextInput({ placeholder: 'This is an input component.' })
-           .onClick(() => {
-             // The user taps the input component of the subwindow to focus.
-             this.shiftFocusToSubWindow();
-           })
-       }
+       let subWindowList: window.Window[] = await windowStage.getSubWindow();
+       let subWindow: window.Window = subWindowList[0];
+       // 1. Set the subwindow to be focusable.
+       await subWindow.setWindowFocusable(true);
+       // 2. Switch the focus to the subwindow.
+       const mainWindowId: number = AppStorage.get<number>('mainWindowId') ?? 0;
+       const subWindowId: number = AppStorage.get<number>('subWindowId') ?? 0;
+       await window.shiftAppWindowFocus(mainWindowId, subWindowId);
+       Log.showInfo(TAG, 'Succeeded in shifting focus to subWindow.');
+     } catch (exception) {
+       const err = exception as BusinessError;
+       Log.showError(TAG, `Failed to shift focus to subWindow. Cause code: ${err.code}, message: ${err.message}`);
      }
    }
    ```
 
 3. When the user taps a non-input component in the subwindow again, the subwindow can be reset to be non-focusable via [setWindowFocusable](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowfocusable9), and the main window will be focused.
-
-   ```ts
-   // SubWindowIndex.ets implements the layout of the subwindow.
-   import { window } from '@kit.ArkUI';
+   <!-- @[input_case_input_shift_focus_to_main_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/pages/SubWindowIndex.ets) -->
    
-   @Entry
-   @Component
-   struct SubWindowIndex {
-     async shiftFocusToSubWindow() {
-       try {
-         let windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-         if (windowStage == null) {
-           console.error('Failed to get the subwindow. Cause: windowStage is undefined');
-           return;
-         }
-         let subWindowList: window.Window[] = await windowStage?.getSubWindow();
-         let subWindow: window.Window = subWindowList[0];
-         // 1. Set the subwindow to be focusable.
-         subWindow?.setWindowFocusable(true);
-         // 2. Switch the focus to the subwindow.
-         const mainWindowId: number = AppStorage.get('mainWindowId') || 0;
-         const subWindowId: number = AppStorage.get('subWindowId') || 0;
-         await window.shiftAppWindowFocus(mainWindowId, subWindowId);
-       } catch (exception) {
-         console.error(`Failed to shift focus to subWindow. Cause code: ${exception.code}, message: ${exception.message}`);
+   ``` TypeScript
+   async shiftFocusToMainWindow(): Promise<void> {
+     try {
+       let windowStage: window.WindowStage | undefined = AppStorage.get<window.WindowStage>('windowStage');
+       if (windowStage === undefined) {
+         Log.showError(TAG, 'Failed to get the windowStage.');
+         return;
        }
-     }
-   
-     async shiftFocusToMainWindow() {
-       try {
-         let windowStage: window.WindowStage | undefined = AppStorage.get('windowStage');
-         if (windowStage == null) {
-           console.error('Failed to get the subwindow. Cause: windowStage is undefined');
-           return;
-         }
-         let subWindowList: window.Window[] = await windowStage?.getSubWindow();
-         let subWindow: window.Window = subWindowList[0];
-         // Set the child window to non-focusable. true means focus is allowed, and false means it is not.
-         subWindow?.setWindowFocusable(false);
-       } catch (exception) {
-         console.error(`Failed to shift focus to main window. Cause code: ${exception.code}, message: ${exception.message}`);
-       }
-     }
-   
-     build() {
-       Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-         TextInput({ placeholder: 'This is an input component.' })
-           .onClick(() => {
-             // Tap the input component of the subwindow to focus.
-             this.shiftFocusToSubWindow();
-           })
-         Button('Common Component')
-           .onClick(() => {
-             // Tap the non-input component of the subwindow to focus the main window.
-             this.shiftFocusToMainWindow();
-           })
-       }
+       let subWindowList: window.Window[] = await windowStage.getSubWindow();
+       let subWindow: window.Window = subWindowList[0];
+       // Set the subwindow to be non-focusable. true allows focus, and false prevents it.
+       await subWindow.setWindowFocusable(false);
+       Log.showInfo(TAG, 'Succeeded in shifting focus to main window.');
+     } catch (exception) {
+       const err = exception as BusinessError;
+       Log.showError(TAG, `Failed to shift focus to main window. Cause code: ${err.code}, message: ${err.message}`);
      }
    }
    ```

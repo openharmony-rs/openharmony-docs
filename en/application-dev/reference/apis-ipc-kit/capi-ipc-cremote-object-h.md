@@ -5,7 +5,7 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ee518410be777e8e38dd982268c837f0a42a60e8 translatedAt=2026-11-04T03:43:18.815Z pushedAt=2026-11-04T10:13:14.863Z nl=1 -->
+<!-- md-trans-meta sourceCommit=60e616eb84dc5ae1b6f10cbec743942e964e1486 translatedAt=2026-11-25T13:21:17.945Z pushedAt=2026-11-26T12:24:23.339Z nl=1 -->
 
 ## Overview
 
@@ -29,8 +29,8 @@ For the corresponding development guide and samples, see [IPC and RPC Developmen
 
 | Name| typedef Keyword| Description|
 | ---- | ------------- | ---- |
-| [OH_IPC_MessageOption](capi-ohipcremoteobject-oh-ipc-messageoption.md) | OH_IPC_MessageOption | Defines the IPC message options. |
-| [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) | OHIPCDeathRecipient | Defines an object that receives death notifications.|
+| [OH_IPC_MessageOption](capi-ohipcremoteobject-oh-ipc-messageoption.md) | OH_IPC_MessageOption | Defines IPC message options, which are used to configure request parameters during IPC communication. |
+| [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) | OHIPCDeathRecipient | IPC death notification object used to listen for the death event of an IPC remote object. |
 
 ### Enums
 
@@ -42,19 +42,19 @@ For the corresponding development guide and samples, see [IPC and RPC Developmen
 
 | Name| typedef Keyword| Description|
 | ---- | ------------- | ---- |
-| [typedef int (\*OH_OnRemoteRequestCallback)(uint32_t code, const OHIPCParcel *data, OHIPCParcel *reply, void *userData)](#oh_onremoterequestcallback) | OH_OnRemoteRequestCallback | Callback function used by the Stub side to process remote data requests. When the Proxy side sends a request through OH_IPCRemoteProxy_SendRequest, the system triggers this callback function. The callback function runs in the Binder thread pool, so thread safety must be considered. The callback function should return as soon as possible to avoid long-term blocking, which may otherwise affect the processing of other IPC requests. |
+| [typedef int (\*OH_OnRemoteRequestCallback)(uint32_t code, const OHIPCParcel *data, OHIPCParcel *reply, void *userData)](#oh_onremoterequestcallback) | OH_OnRemoteRequestCallback | Defines a pointer to the callback function used on the Stub side to process remote data requests. |
 | [typedef void (\*OH_OnRemoteDestroyCallback)(void *userData)](#oh_onremotedestroycallback) | OH_OnRemoteDestroyCallback | Callback function used to listen for object destruction.|
 | [OHIPCRemoteStub* OH_IPCRemoteStub_Create(const char *descriptor, OH_OnRemoteRequestCallback requestCallback, OH_OnRemoteDestroyCallback destroyCallback, void *userData)](#oh_ipcremotestub_create) | - | Creates an OHIPCRemoteStub object, which is used by the Stub side to create a server object and process remote data requests from the Proxy side. |
 | [void OH_IPCRemoteStub_Destroy(OHIPCRemoteStub *stub)](#oh_ipcremotestub_destroy) | - | Destroys an **OHIPCRemoteStub** object.|
 | [void OH_IPCRemoteProxy_Destroy(OHIPCRemoteProxy *proxy)](#oh_ipcremoteproxy_destroy) | - | Destroys an **OHIPCRemoteProxy** object.|
 | [int OH_IPCRemoteProxy_SendRequest(const OHIPCRemoteProxy *proxy, uint32_t code, const OHIPCParcel *data, OHIPCParcel *reply, const OH_IPC_MessageOption *option)](#oh_ipcremoteproxy_sendrequest) | - | IPC message sending function, used by the Proxy side to send an IPC message request to the remote Stub. It supports both synchronous and asynchronous communication modes. |
-| [int OH_IPCRemoteProxy_GetInterfaceDescriptor(OHIPCRemoteProxy *proxy, char **descriptor, int32_t *len, OH_IPC_MemAllocator allocator)](#oh_ipcremoteproxy_getinterfacedescriptor) | - | Obtains the interface descriptor from the Stub side. The interface descriptor is the unique identifier of the Stub object, used to identify the remote service type, perform service version compatibility checks, or verify whether the remote service implements a specific interface. The function obtains the descriptor string from the remote Stub through an IPC call and stores the result using the user-provided memory allocator. |
-| [typedef void (\*OH_OnDeathRecipientCallback)(void *userData)](#oh_ondeathrecipientcallback) | OH_OnDeathRecipientCallback | Callback function type for the death notification of a remote OHIPCRemoteStub object. When the process where the remote Stub object resides exits abnormally or is killed by the system, the system triggers this callback to notify the client. The callback function runs in the Binder thread, so thread safety must be considered. Complex IPC operations are not recommended in the callback to avoid potential deadlock risks. It is commonly used when the client needs to detect abnormal exit or crash of the server, perform resource cleanup or state reset when the server object dies, and implement server liveness monitoring and fault recovery mechanisms. |
+| [int OH_IPCRemoteProxy_GetInterfaceDescriptor(OHIPCRemoteProxy *proxy, char **descriptor, int32_t *len, OH_IPC_MemAllocator allocator)](#oh_ipcremoteproxy_getinterfacedescriptor) | - | Obtains the API descriptor from the Stub side. |
+| [typedef void (\*OH_OnDeathRecipientCallback)(void *userData)](#oh_ondeathrecipientcallback) | OH_OnDeathRecipientCallback | Defines a pointer to the callback function for the death notification of the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object. |
 | [typedef void (\*OH_OnDeathRecipientDestroyCallback)(void *userData)](#oh_ondeathrecipientdestroycallback) | OH_OnDeathRecipientDestroyCallback | Callback function type for the destruction of an OHIPCDeathRecipient object. It is commonly used to release user private data when the death listener object is destroyed or to clean up resources related to the death listener. |
 | [OHIPCDeathRecipient* OH_IPCDeathRecipient_Create(OH_OnDeathRecipientCallback deathRecipientCallback, OH_OnDeathRecipientDestroyCallback destroyCallback, void *userData)](#oh_ipcdeathrecipient_create) | - | Creates an OHIPCDeathRecipient object for the death notification of a remote OHIPCRemoteStub object. It is used to listen for the death status of the remote Stub object. It is commonly used when the client needs to listen for the death event of the server object, implement a mechanism to detect abnormal exit of the server, and perform fault handling or automatic reconnection when the server crashes. |
 | [void OH_IPCDeathRecipient_Destroy(OHIPCDeathRecipient *recipient)](#oh_ipcdeathrecipient_destroy) | - | Destroys an OHIPCDeathRecipient object. It is commonly used when the death event of the remote object no longer needs to be listened for, and to clean up death listener resources when the client exits or a module is unloaded. |
 | [int OH_IPCRemoteProxy_AddDeathRecipient(OHIPCRemoteProxy *proxy, OHIPCDeathRecipient *recipient)](#oh_ipcremoteproxy_adddeathrecipient) | - | Adds a death listener to the OHIPCRemoteProxy object, used to receive the callback notification of the death of the remote OHIPCRemoteStub object. It is commonly used after the client starts to register a server death listener so as to detect server anomalies in a timely manner, implement server fault detection and automatic recovery mechanisms, and release related resources or notify the user in a timely manner when the server is unavailable. |
-| [int OH_IPCRemoteProxy_RemoveDeathRecipient(OHIPCRemoteProxy *proxy, OHIPCDeathRecipient *recipient)](#oh_ipcremoteproxy_removedeathrecipient) | - | Removes a death listener that has been added to the OHIPCRemoteProxy object. It is commonly used to unregister when the death event of the remote object no longer needs to be listened for, or to remove the old death listener when switching to another service instance. |
+| [int OH_IPCRemoteProxy_RemoveDeathRecipient(OHIPCRemoteProxy *proxy, OHIPCDeathRecipient *recipient)](#oh_ipcremoteproxy_removedeathrecipient) | - | Removes the death listener already added to the [OHIPCRemoteProxy](capi-ohipcparcel-ohipcremoteproxy.md) object. |
 | [int OH_IPCRemoteProxy_IsRemoteDead(const OHIPCRemoteProxy *proxy)](#oh_ipcremoteproxy_isremotedead) | - | Determines whether the remote OHIPCRemoteStub object corresponding to the OHIPCRemoteProxy object is dead. It is commonly used to proactively check whether the server is alive before sending an IPC request, determine whether a connection needs to be re-established in a reconnection mechanism, and adopt different processing strategies in business logic based on the liveness status of the server. |
 
 ## Enum Description
@@ -86,10 +86,12 @@ typedef int(*OH_OnRemoteRequestCallback)(uint32_t code, const OHIPCParcel *data,
 
 **Description**
 
-Callback function used by the stub side to process remote data requests. When the proxy side sends a request through [OH_IPCRemoteProxy_SendRequest()](#oh_ipcremoteproxy_sendrequest), the system triggers this callback function. The callback function runs in the Binder thread pool, so thread safety must be considered. The callback function should return as soon as possible to avoid long-term blocking; otherwise, the processing of other IPC requests may be affected.
+Callback function used by the stub to process remote data requests.
 
 - This function is used to receive and process cross-process requests from the client when the server implements a custom IPC communication protocol.
 - When the server capabilities need to be called across processes, the server uses this callback to process the specific service logic.
+- When the proxy sends a request through [OH_IPCRemoteProxy_SendRequest()](#oh_ipcremoteproxy_sendrequest), the system triggers this callback function.
+- The callback function is executed in the Binder thread pool, so ensure thread safety. The callback function should return as soon as possible and avoid long-term blocking; otherwise, it may affect the processing of other IPC requests.
 - This function serves as the entry for message distribution and processing when the RPC server capability is implemented.
 
 **System capability**: SystemCapability.Communication.IPC.Core
@@ -187,7 +189,7 @@ Destroys an [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object.
 - Clear IPC resources when the server exits or the module is uninstalled.
 - This function and [OH_IPCRemoteStub_Create()](#oh_ipcremotestub_create) must be used in pairs.
 - This method must be called when the stub object is no longer used.
-- After the destruction, the **destroyCallback** callback is automatically triggered to release **userData**.
+- If a destroyCallback is passed in when the stub is created, the destroyCallback is automatically triggered after destruction to release userData.
 - After destruction, the stub object can no longer be used for any operation.
 
 **System capability**: SystemCapability.Communication.IPC.Core
@@ -258,7 +260,7 @@ Sends an IPC message from the proxy to the remote stub. This function supports b
 | uint32_t code | Custom IPC command word, in the range [0x01, 0x00ffffff]. If the value is out of range, the **OH_IPC_CODE_OUT_OF_RANGE** error is returned. It is advised to define code values in segments based on service modules, and ensure that the same command word definitions are used on both the proxy side and the stub side. Different operations of the same service API should use distinct code values for identification. |
 | const [OHIPCParcel](capi-ohipcparcel.md) *data | Pointer to the requested data object. It cannot be NULL. |
 | [OHIPCParcel](capi-ohipcparcel.md) *reply | Pointer to the response data object. It must not be null for a synchronous request, and is used to store the response result. It can be null for an asynchronous request, in which case the response result is not stored. |
-| const [OH_IPC_MessageOption](capi-ohipcremoteobject-oh-ipc-messageoption.md) *option | Pointer to the message option, which is used to configure the IPC message sending mode (synchronous/asynchronous). Pass this parameter when the asynchronous mode or custom message option is required. For asynchronous requests, the corresponding request mode must be passed and set. For synchronous requests, you may omit it or pass NULL. If omitted or NULL is passed, the synchronous mode (**OH_IPC_REQUEST_MODE_SYNC**) is used by default. |
+| const [OH_IPC_MessageOption](capi-ohipcremoteobject-oh-ipc-messageoption.md) *option | Pointer to the message option, which is used to configure the IPC message sending mode (synchronous/asynchronous). Pass this parameter when the asynchronous mode or custom message option is required. For asynchronous requests, the corresponding request mode (**OH_IPC_REQUEST_MODE_ASYNC**) must be passed and set. If omitted or NULL is passed, the synchronous mode (**OH_IPC_REQUEST_MODE_SYNC**) is used by default. |
 
 **Returns**
 
@@ -274,9 +276,11 @@ int OH_IPCRemoteProxy_GetInterfaceDescriptor(OHIPCRemoteProxy *proxy, char **des
 
 **Description**
 
-Obtains the interface descriptor from the stub side. The interface descriptor is the unique identifier of a stub object, used to identify the remote service type, perform service version compatibility checks, or verify whether the remote service implements a specific interface. This function obtains the descriptor string from the remote stub and uses a user-provided memory allocator to store the result.
+Obtains the API descriptor from the Stub.
 
-- The memory of the returned descriptor string is allocated by the user-provided allocator. The user must release it proactively after use; otherwise, a memory leak will occur. Even if the function call fails, check whether **descriptor** is not null and release it.
+- The API descriptor is the unique identifier of the Stub object. It is used to identify the remote service type, check service version compatibility, or verify whether the remote service implements a specific API.
+- The buffer of the returned descriptor string is allocated by the allocator provided by the user. The user must actively release it after use. Otherwise, a buffer leak occurs.
+- Even if the function call fails, check whether the descriptor is non-null and release it.
 
 **System capability**: SystemCapability.Communication.IPC.Core
 
@@ -287,7 +291,7 @@ Obtains the interface descriptor from the stub side. The interface descriptor is
 | Name| Description|
 | ------ | ---- |
 | [OHIPCRemoteProxy](capi-ohipcparcel-ohipcremoteproxy.md) *proxy | Pointer to the **OHIPCRemoteProxy** object. It cannot be NULL. |
-| char **descriptor | Pointer to the address of the memory for holding the interface descriptor. The memory is allocated by the allocator provided by the user and needs to be released. This pointer cannot be NULL. If an error code is returned, you still need to check whether the memory is empty and release the memory. Otherwise, memory leaks may occur. You are advised to release it immediately after use to prevent memory leaks. |
+| char **descriptor | Memory address used to store the descriptor. The buffer is allocated by the allocator provided by the user, and must be actively released by the user after use. It cannot be null. |
 | int32_t *len | Pointer to the length of the data written to the descriptor, including the terminator. It cannot be NULL. |
 | [OH_IPC_MemAllocator](capi-ipc-cparcel-h.md#oh_ipc_memallocator) allocator | Memory allocator specified by the user for allocating memory. It cannot be NULL. |
 
@@ -295,7 +299,7 @@ Obtains the interface descriptor from the stub side. The interface descriptor is
 
 | Type| Description|
 | ---- | ---- |
-| int | Returns [OH_IPC_ErrorCode#OH_IPC_SUCCESS](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the message is sent successfully.<br> Returns [OH_IPC_ErrorCode#OH_IPC_CHECK_PARAM_ERROR](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the parameters are incorrect.<br> Returns [OH_IPC_ErrorCode#OH_IPC_DEAD_REMOTE_OBJECT](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the remote **OHIPCRemoteStub** object dies.<br> Returns [OH_IPC_ErrorCode#OH_IPC_MEM_ALLOCATOR_ERROR](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the memory allocation fails.<br> Returns [OH_IPC_ErrorCode#OH_IPC_PARCEL_READ_ERROR](capi-ipc-error-code-h.md#oh_ipc_errorcode) or a custom error code if the data in the serialized object fails to be read.|
+| int | Returns [OH_IPC_ErrorCode#OH_IPC_SUCCESS](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the operation is successful.<br> Returns [OH_IPC_ErrorCode#OH_IPC_CHECK_PARAM_ERROR](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the parameters are incorrect.<br> Returns [OH_IPC_ErrorCode#OH_IPC_DEAD_REMOTE_OBJECT](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the remote **OHIPCRemoteStub** object dies.<br> Returns [OH_IPC_ErrorCode#OH_IPC_MEM_ALLOCATOR_ERROR](capi-ipc-error-code-h.md#oh_ipc_errorcode) if the memory allocation fails.<br> Returns [OH_IPC_ErrorCode#OH_IPC_PARCEL_READ_ERROR](capi-ipc-error-code-h.md#oh_ipc_errorcode) or a custom error code (range: [1909000, 1909999]) if the data in the serialized object fails to be read. |
 
 ### OH_OnDeathRecipientCallback()
 
@@ -305,7 +309,11 @@ typedef void (*OH_OnDeathRecipientCallback)(void *userData)
 
 **Description**
 
-Defines the callback function type for the death notification of a remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object. When the process where the remote Stub object resides exits abnormally or is killed by the system, the system triggers this callback to notify the client. The callback function runs in a Binder thread, so pay attention to thread safety. Avoid complex IPC operations in the callback to prevent potential deadlock risks. It is commonly used when the client needs to detect abnormal exit or crash of the server, when resources need to be cleaned up or state reset upon server object death, and when server liveness monitoring and fault recovery mechanisms need to be implemented.
+Defines the callback function type for the death notification of the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object.
+
+- When the process where the remote Stub object resides exits abnormally or is killed by the system, the system triggers this callback to notify the client.
+- The callback function is executed in a Binder thread. Ensure thread safety. In the callback, it is not recommended to perform complex IPC operations to avoid potential deadlock risks.
+- Commonly used when the client needs to detect abnormal exit or crash of the server, perform resource cleanup or state reset when the server object dies, and implement server alive monitoring and fault recovery mechanisms.
 
 **System capability**: SystemCapability.Communication.IPC.Core
 
@@ -335,7 +343,7 @@ Defines the callback function type for the destruction of an [OHIPCDeathRecipien
 
 | Name| Description|
 | ------ | ---- |
-| void *userData | Pointer to the user private data. Pass in this parameter when the user-defined data needs to be accessed in the death notification callback. If the user data does not need to be accessed, this parameter can be omitted or set to NULL. If this parameter is NULL, the callback function cannot access the user private data. |
+| void *userData | Pointer to the user private data. Pass in this parameter when the user-defined data needs to be accessed in the destruction callback. If the user data does not need to be accessed, this parameter can be omitted or set to NULL. If this parameter is NULL, the callback function cannot access the user private data. |
 
 ### OH_IPCDeathRecipient_Create()
 
@@ -353,7 +361,7 @@ Creates an [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) 
 - Multiple proxies can share the same [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) object. Ensure that it is removed from all proxies before destruction.
 - If the proxy is already dead, adding a death listener will immediately trigger the callback. Therefore, you need to check the status before adding the listener.
 - It is recommended that you create and add a death listener during application initialization, and remove and destroy it when the application exits.
-- After creation, the object must be added to the proxy object via [OH_IPCRemoteProxy_AddDeathRecipient()](#oh_ipcremoteproxy_adddeathrecipient).
+- After creation, the death listener must be added to the proxy object via [OH_IPCRemoteProxy_AddDeathRecipient()](#oh_ipcremoteproxy_adddeathrecipient).
 - When the listener is no longer needed, you must first remove it via [OH_IPCRemoteProxy_RemoveDeathRecipient()](#oh_ipcremoteproxy_removedeathrecipient).
 - After removal, the object must be destroyed by calling [OH_IPCDeathRecipient_Destroy()](#oh_ipcdeathrecipient_destroy).
 
@@ -366,7 +374,7 @@ Creates an [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) 
 | Name| Description|
 | ------ | ---- |
 | [OH_OnDeathRecipientCallback()](#oh_ondeathrecipientcallback) deathRecipientCallback | Callback for the death notification of the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object. This parameter must not be null. |
-| [OH_OnDeathRecipientDestroyCallback()](#oh_ondeathrecipientdestroycallback) destroyCallback | Callback for object destruction. This parameter can be NULL. If it is NULL, object destruction events are not listened to. Pass in this parameter when cleanup operations (such as releasing the userData resource) need to be performed upon destruction of the [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) object. If no cleanup is required, this parameter can be omitted or set to NULL. If it is NULL, object destruction does not trigger any callback notification. |
+| [OH_OnDeathRecipientDestroyCallback()](#oh_ondeathrecipientdestroycallback) destroyCallback | Object destruction callback processing function. Pass this parameter when it is necessary to perform cleanup (such as releasing the userData resource) when the [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md) object is destroyed. If cleanup is not needed, this parameter can be not passed or pass NULL. When it is NULL, the object destruction event is not listened for. |
 | void *userData | Pointer to the user private data. Pass in this parameter when user-defined data needs to be accessed in the death notification callback. If no user data needs to be accessed, this parameter can be omitted or set to NULL. If it is NULL, the callback function cannot access the user private data. |
 
 **Returns**
@@ -389,7 +397,7 @@ Destroys an [OHIPCDeathRecipient](capi-ohipcremoteobject-ohipcdeathrecipient.md)
 - You must call [OH_IPCRemoteProxy_RemoveDeathRecipient()](#oh_ipcremoteproxy_removedeathrecipient) to remove the listener object from all proxies before destroying it.
 - Destroy the death listening object when it is no longer needed.
 - Destroying the listener object without removing it first may cause callback exceptions or memory leaks.
-- After the destruction, **destroyCallback** is automatically triggered to release **userData**.
+- If destroyCallback is passed in during creation, it is automatically triggered after destruction to release userData.
 
 **System capability**: SystemCapability.Communication.IPC.Core
 
@@ -414,7 +422,7 @@ Adds a death listener to an [OHIPCRemoteProxy](capi-ohipcparcel-ohipcremoteproxy
 - Destroying the listener object without removing it first may cause callback exceptions or memory leaks.
 - Call [OH_IPCDeathRecipient_Create()](#oh_ipcdeathrecipient_create) first to create the listener object.
 - Call [OH_IPCRemoteProxy_AddDeathRecipient()](#oh_ipcremoteproxy_adddeathrecipient) to add the listener.
-- During use, the listener callback is triggered.
+- During listening, when the remote Stub object dies, the listener callback is triggered.
 - Before destroying the Proxy or Recipient, call [OH_IPCRemoteProxy_RemoveDeathRecipient()](#oh_ipcremoteproxy_removedeathrecipient) to remove the listener.
 - Call [OH_IPCDeathRecipient_Destroy()](#oh_ipcdeathrecipient_destroy) to destroy the listener object.
 
@@ -443,8 +451,9 @@ int OH_IPCRemoteProxy_RemoveDeathRecipient(OHIPCRemoteProxy *proxy, OHIPCDeathRe
 
 **Description**
 
-Removes the death listener that has been added to the [OHIPCRemoteProxy](capi-ohipcparcel-ohipcremoteproxy.md) object. This is commonly used to unregister when the death event of the remote object no longer needs to be listened to, or to remove the old death listener when switching to another service instance.
+Removes the death listener already added to the [OHIPCRemoteProxy](capi-ohipcparcel-ohipcremoteproxy.md) object.
 
+- Commonly used to unregister when there is no longer a need to listen to the remote object death event, or to remove the old death listener when switching to another service instance.
 - If a listener object is no longer needed, call [OH_IPCDeathRecipient_Destroy()](#oh_ipcdeathrecipient_destroy) to destroy it.
 - Failure to destroy it may result in memory leaks.
 
@@ -489,4 +498,4 @@ Checks whether the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md)
 
 | Type| Description|
 | ---- | ---- |
-| int | Returns 1 if the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object dies; otherwise, returns 0. If the parameter is invalid, it indicates that the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object does not exist, and returns 1. |
+| int | Returns 1 if the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object dies; otherwise, returns 0. If the parameter is invalid (for example, proxy is NULL), the remote [OHIPCRemoteStub](capi-ohipcparcel-ohipcremotestub.md) object does not exist and is considered dead, and returns 1. |

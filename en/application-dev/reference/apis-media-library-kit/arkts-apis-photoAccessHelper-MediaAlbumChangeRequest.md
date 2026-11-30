@@ -5,8 +5,9 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=ffe8050b9fa59cf1b912a16d36e0318984a5628b translatedAt=2026-11-26T12:35:20.794Z pushedAt=2026-11-27T10:40:53.428Z nl=1 -->
 
-MediaAlbumChangeRequest implements [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11).
+The **MediaAlbumChangeRequest** class implements the [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11) API.
 
 MediaAlbumChangeRequest provides APIs for managing the media album change request.
 

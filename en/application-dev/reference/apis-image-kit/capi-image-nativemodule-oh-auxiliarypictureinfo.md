@@ -1,14 +1,14 @@
 # OH_AuxiliaryPictureInfo
-
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @aulight02-->
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=62b603516ed3ce38013bf9e5d7a53acbe102d55f translatedAt=2026-08-03T03:58:37.889Z pushedAt=2026-08-04T04:20:06.677Z -->
+<!-- md-trans-meta sourceCommit=0a631a96c442ad2d1fc2ce3d55b862414dbd9a3d translatedAt=2026-11-25T13:05:36.394Z pushedAt=2026-11-26T12:24:23.311Z nl=1 -->
 
 ```c
+struct OH_AuxiliaryPictureInfo
 typedef struct OH_AuxiliaryPictureInfo OH_AuxiliaryPictureInfo
 ```
 

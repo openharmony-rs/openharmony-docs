@@ -1,12 +1,13 @@
 # @ohos.graphics.common2D (Common Data Types of 2D Graphics)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=b022504f1a03836c7b154941dafd426a749a94fb translatedAt=2026-11-25T12:55:37.920Z pushedAt=2026-11-27T02:52:15.863Z nl=1 -->
 
-This module defines some common data types in the 2D graphics field.
+This module defines some common data types in the 2D graphics field, including color, rectangular area, and coordinate point, which are applicable to scenarios such as 2D graphics drawing. It provides developers with common graphics data structures to facilitate graphics computation and rendering operations.
 
 > **NOTE**
 >
@@ -37,7 +38,7 @@ Describes a color in ARGB format.
 
 ## Rect
 
-Describes a rectangle, which can be defined by two coordinate points: upper left corner point and lower right corner point.
+Defines a rectangular area by two coordinate points: the upper-left corner point and the lower-right corner point.
 
 **Atomic service API**: This API can be used in atomic services since API version 22.
 
@@ -45,10 +46,10 @@ Describes a rectangle, which can be defined by two coordinate points: upper left
 
 | Name  | Type  | Read-Only| Optional| Description                          |
 | ------ | ------ | ---- | ---- | ------------------------------ |
-| left   | number | No  | No  | X coordinate of the upper left corner of the rectangle. The value is a floating point number.|
-| top    | number | No  | No  | Y coordinate of the upper left corner of the rectangle. The value is a floating point number.|
-| right  | number | No  | No  | X coordinate of the lower right corner of the rectangle. The value is a floating point number.|
-| bottom | number | No  | No  | Y coordinate of the lower right corner of the rectangle. The value is a floating point number.|
+| left   | number | No   | No   | X-coordinate of the upper left corner of the rectangular area, a floating-point number. Unit: physical pixel px. |
+| top    | number | No   | No   | Y-coordinate of the upper left corner of the rectangular area, a floating-point number. Unit: physical pixel px. |
+| right  | number | No   | No   | X-coordinate of the lower right corner of the rectangular area, a floating-point number. Unit: physical pixel px. |
+| bottom | number | No   | No   | Y-coordinate of the lower right corner of the rectangular area, a floating-point number. Unit: physical pixel px. |
 
 ## Point<sup>12+</sup>
 
@@ -60,12 +61,12 @@ Describes a coordinate point.
 
 | Name  | Type  | Read-Only| Optional| Description                          |
 | ------ | ------ | ---- | ---- | ------------------------------ |
-| x      | number | No  | No  | Horizontal coordinate. The value is a floating point number.              |
-| y      | number | No  | No  | Vertical coordinate. The value is a floating point number.              |
+| x      | number | No   | No   | X-coordinate, a floating-point number. Unit: physical pixel px.               |
+| y      | number | No   | No   | Y-coordinate, a floating-point number. Unit: physical pixel px.               |
 
 ## Color4f<sup>20+</sup>
 
-Describes a color in ARGB format.
+Describes a color in ARGB format, where each color component is a floating-point number ranging from 0.0 to 1.0.
 
 **System capability**: SystemCapability.Graphics.Drawing
 
@@ -84,4 +85,4 @@ Describes a 3D coordinate point. It inherits from [Point](#point12).
 
 | Name  | Type  | Read-Only| Optional| Description                          |
 | ------ | ------ | ---- | ---- | ------------------------------ |
-| z      | number | No  | No  | Z-axis coordinate. The value is a floating point number.              |
+| z      | number | No   | No   | z-axis coordinate, a floating-point number. Unit: physical pixel px.               |

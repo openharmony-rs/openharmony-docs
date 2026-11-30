@@ -6,7 +6,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=cc34e54bd6bf185fd0f5cb134d2e5e724a8a6a43 translatedAt=2026-11-05T06:16:33.956Z pushedAt=2026-09-29T08:42:46.305Z nl=1 -->
+<!-- md-trans-meta sourceCommit=af8a9298b690e6f476943d9b0d4f069f5a3f82ee translatedAt=2026-11-28T08:00:58.641Z nl=1 -->
 
 Screen capture enables you to collect screen data for scenarios like screen recording, meeting sharing, and live streaming. By calling the C APIs of the [AVScreenCapture](media-kit-intro.md#avscreencapture) module, you can collect audio and video data from both internal and external sources. The AVScreenCapture module works with the Window and Graphics modules to complete video capture.
 
@@ -86,7 +86,7 @@ After creating the AVScreenCapture instance, configure the required audio parame
 If microphone audio capture needs to be configured, do as follows:
 
 - Configure the ohos.permission.MICROPHONE permission. For details, see [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
-- Apply for a continuous task. For details, see [Continuous Task](../../task-management/continuous-task.md).
+- Apply for a continuous task. For details, see [Continuous Task (ArkTS)](../../task-management/continuous-task.md).
 
 When you save the captured content to a file, only internal capture is enabled by default. The microphone can be dynamically enabled or disabled during capture. Once enabled, both internal and external (microphone) audio can be recorded simultaneously.
 

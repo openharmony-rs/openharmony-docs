@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=da2307b538d266f657e5c5a774d7aee48442267e translatedAt=2026-11-04T04:24:14.374Z pushedAt=2026-11-04T10:12:33.475Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0cb9f0282ffddc7d9e7b1466bc2d2e574941c89a translatedAt=2026-11-25T12:42:55.315Z pushedAt=2026-11-26T12:24:23.238Z nl=1 -->
 
 This module provides functions related to file data security levels: it provides ArkTS APIs for applications to query and set file data security levels. This function helps applications implement hierarchical management and access control for files of different security levels, addressing the need for data security control and improving the data security compliance of applications.
 
@@ -176,7 +176,11 @@ securityLabel.setSecurityLabelSync(filePath, "s0");
 
 getSecurityLabel(path:string):Promise&lt;string&gt;
 
-Obtains the data security level of a file or directory. If no data security level has been set, **s3** is returned by default. This API uses a promise to return the result.
+Obtains the data security level of a file or directory. If no data security level has been set or the file or directory at the specified path does not exist, **s3** is returned by default. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> When the file or directory at the specified path does not exist, this API does not throw an exception. It is recommended to use this function in a conditional statement that evaluates to true for [fileIo.access](js-apis-file-fs.md#fileioaccess) /[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync).
 
 **System capability**: SystemCapability.FileManagement.File.FileIO
 
@@ -223,7 +227,11 @@ For details about the error codes, see [Basic File IO Error Codes](errorcode-fil
 
 getSecurityLabel(path:string, callback:AsyncCallback&lt;string&gt;): void
 
-Obtains the data security level of a file or directory. If no data security level has been set, **s3** is returned by default. This API uses an asynchronous callback to return the result.
+Obtains the data security level of a file or directory. If no data security level has been set or the file or directory at the specified path does not exist, **s3** is returned by default. This API uses an asynchronous callback to return the result.
+
+> **NOTE**
+>
+> When the file or directory at the specified path does not exist, this API does not throw an exception. It is recommended to use this function in a conditional statement that evaluates to true for [fileIo.access](js-apis-file-fs.md#fileioaccess) /[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync).
 
 **System capability**: SystemCapability.FileManagement.File.FileIO
 
@@ -267,7 +275,11 @@ For details about the error codes, see [Basic File IO Error Codes](errorcode-fil
 
 getSecurityLabelSync(path:string):string
 
-Obtains the data security level of a file or directory in synchronous mode. If no data security level has been set, **s3** is returned by default.
+Obtains the data security level of a file or directory in synchronous mode. If no data security level has been set or the file or directory at the specified path does not exist, **s3** is returned by default.
+
+> **NOTE**
+>
+> When the file or directory at the specified path does not exist, this API does not throw an exception. It is recommended to use this function in a conditional statement that evaluates to true for [fileIo.access](js-apis-file-fs.md#fileioaccess) /[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync).
 
 **System capability**: SystemCapability.FileManagement.File.FileIO
 

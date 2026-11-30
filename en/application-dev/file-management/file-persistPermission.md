@@ -5,7 +5,7 @@
 <!--Designer: @chenxi0605; @JerryH1011-->
 <!--Tester: @leiyuqian; @zsyztt; @yue-ye2-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=dac703c25b72f2c4249f676cf2addd00c46c1537 translatedAt=2026-11-09T07:44:11.904Z pushedAt=2026-11-09T07:47:36.503Z nl=1 -->
+<!-- md-trans-meta sourceCommit=486e4c13b8e8779ccf0434916e16f6d42c8a925f translatedAt=2026-11-28T06:09:29.961Z nl=1 -->
 
 ## When to Use
 
@@ -233,3 +233,15 @@ You can configure the ohos.fileshare.supportPreservePersistentPermission tag in 
 | Name | Description | Type | Mandatory |
 | -------- | -------- | -------- | -------- |
 | name | Identifies the metadata name. The value is fixed as **ohos.fileshare.supportPreservePersistentPermission**. | String | Yes |
+
+## Permission Retention for External Storage Media
+
+Starting from API version 26.0.1, permission retention for external storage media is supported.
+
+When external storage media, such as a USB flash drive or TF card, is removed, the system clears all temporary permissions for that medium and retains all permission records that have been persisted. When the same medium is reinserted, the system automatically restores the retained persistent permissions to a usable state, without requiring the user to grant permission again.
+
+Persistent permission records are retained for **30 days**. If an external storage medium is not reinserted for more than 30 days, its persistent permission records are automatically cleared when any external storage medium is inserted.
+
+> **NOTE**
+>
+> The 30-day retention period for permission records is calculated based on the system time. If the system time is adjusted, expiration is determined using the adjusted time. This may cause permission records to be cleared early or retained for longer.
