@@ -98,7 +98,7 @@ primaryTitleModifier?: TextModifier
 
 主标题文本修饰符。
 
-**类型：** [TextModifier](../../apis-default/arkts-apis/arkts-default-arkui-modifier.md)
+**类型：** TextModifier
 
 **起始版本：** 18
 
@@ -142,7 +142,7 @@ secondaryTitleModifier?: TextModifier
 
 副标题文本修饰符。
 
-**类型：** [TextModifier](../../apis-default/arkts-apis/arkts-default-arkui-modifier.md)
+**类型：** TextModifier
 
 **起始版本：** 18
 

@@ -36,7 +36,7 @@ clearCache(): void
 constructor()
 ```
 
-构造函数，用于创建一个<em>LazyForEachController</em>对象。
+构造函数，用于创建一个*LazyForEachController*对象。
 
 **起始版本：** 26.1.0
 

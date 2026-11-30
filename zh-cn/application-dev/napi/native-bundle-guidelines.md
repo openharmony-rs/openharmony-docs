@@ -12,7 +12,7 @@
 
 ## 接口说明
 
-常用接口如下表所示，具体API说明详见[Native_Bundle](../reference/apis-ability-kit/c-apis/capi-native-bundle.md)。
+常用接口如下表所示，具体API说明详见[Native_Bundle](../reference/apis-ability-kit/c-apis/capi-ability-kit-native-bundle.md)。
 
 | 接口名                                                       | 描述                                     |
 | :----------------------------------------------------------- | :--------------------------------------- |
@@ -503,4 +503,4 @@
     ```
 
 
-关于包管理NDK接口说明，可参考[Native_Bundle模块介绍](../reference/apis-ability-kit/c-apis/capi-native-bundle.md)。
+关于包管理NDK接口说明，可参考[Native_Bundle模块介绍](../reference/apis-ability-kit/c-apis/capi-ability-kit-native-bundle.md)。

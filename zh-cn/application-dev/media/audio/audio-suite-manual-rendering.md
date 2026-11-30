@@ -6,11 +6,11 @@
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
-从API version 22开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)给开发者提供音频离线编辑能力，允许在非实时预览场景下对音频数据进行处理，开发者可以组合多个音频节点实现复杂的音频处理流程。
+从API version 22开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)给开发者提供音频离线编辑能力，允许在非实时预览场景下对音频数据进行处理，开发者可以组合多个音频节点实现复杂的音频处理流程。
 
 ## 开发基础配置
 
-开发者使用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)提供的离线编辑能力，添加对应的头文件。
+开发者使用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)提供的离线编辑能力，添加对应的头文件。
 
 ### 在CMake脚本中链接动态库
 
@@ -29,7 +29,7 @@ target_link_libraries(sample PUBLIC libohaudiosuite.so)
 
 ## 开发步骤
 
-详细的API说明请参考：[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)。
+详细的API说明请参考：[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)。
 
 开发者参考本节内容实现音频离线编辑功能。
 

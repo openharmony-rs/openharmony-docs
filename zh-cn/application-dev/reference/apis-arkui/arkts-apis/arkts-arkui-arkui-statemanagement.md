@@ -61,7 +61,7 @@ import { AppStorageV2, PersistenceV2, Type, UIUtils, ConnectOptions, Binding, Mu
 | [IReusePool](arkts-arkui-arkui-statemanagement-ireusepool-i.md) | `IReusePool`接口提供自定义组件上的全局复用池的相关功能，包括查询回收组件的当前数量和上限信息、预渲染可复用组件到复用池中等，适用于开发者需要手动管理和优化组件复用效率的场景。 |
 | [MonitorOptions](arkts-arkui-arkui-statemanagement-monitoroptions-i.md) | [addMonitor](arkts-arkui-arkui-statemanagement-uiutils-c.md#addmonitor)的可选参数，用于配置回调类型以及是否使能通配符能力。 |
 | [ObservedResult](arkts-arkui-arkui-statemanagement-observedresult-i.md) | 对象是否可被观察的结果。 |
-| [RecoverableStorageError](arkts-arkui-arkui-statemanagement-recoverablestorageerror-i.md) | 定义[RecoverableStorage](../../../ui/state-management/arkts-new-recoverablestorage.md)回调上报的错误信息。 |
+| [RecoverableStorageError](arkts-arkui-arkui-statemanagement-recoverablestorageerror-i.md) | 定义RecoverableStorage回调上报的错误信息。 |
 | [TypeConstructor](arkts-arkui-arkui-statemanagement-typeconstructor-i.md) | 类构造函数。 |
 | [TypeConstructorWithArgs](arkts-arkui-arkui-statemanagement-typeconstructorwithargs-i.md) | 含有任意入参的类构造器。 |
 
@@ -72,7 +72,7 @@ import { AppStorageV2, PersistenceV2, Type, UIUtils, ConnectOptions, Binding, Mu
 | [CollectionType](arkts-arkui-collectiontype-t.md) | globalConnect的入参泛型，用于定义globalConnect支持的持久化集合数据类型。 |
 | [GetterCallback](arkts-arkui-gettercallback-t.md) | 获取值的回调方法。 |
 | [MonitorCallback](arkts-arkui-monitorcallback-t.md) | 参数为[IMonitor](../arkts-components/arkts-arkui-common-comp-imonitor-i.md)类型的监听回调函数。 |
-| [NotifyOnErrorCallback](arkts-arkui-notifyonerrorcallback-t.md) | 定义用于上报[RecoverableStorage](../../../ui/state-management/arkts-new-recoverablestorage.md)错误的回调。回调在UI线程执行，回调内不应抛出异常。 |
+| [NotifyOnErrorCallback](arkts-arkui-notifyonerrorcallback-t.md) | 定义用于上报RecoverableStorage错误的回调。回调在UI线程执行，回调内不应抛出异常。 |
 | [PersistenceErrorCallback](arkts-arkui-persistenceerrorcallback-t.md) | 持久化失败时返回错误原因的回调。 |
 | [ReusableComponentConstructor](arkts-arkui-reusablecomponentconstructor-t.md) | 复用自定义组件初始化函数。 |
 | [SetterCallback](arkts-arkui-settercallback-t.md) | 设置值的回调方法。 |

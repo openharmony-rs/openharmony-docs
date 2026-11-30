@@ -34,7 +34,7 @@ Game Controller Kit提供设备上下线事件监听和查询在线设备信息�
 
 ## 接口说明
 
-接口详细介绍请参考[GameController](../reference/apis-game-controller-kit/c-apis/capi-gamecontroller.md)。
+接口详细介绍请参考[GameController](../reference/apis-game-controller-kit/c-apis/capi-game-controller-kit-gamecontroller.md)。
 
 | 接口名 | 描述 | 
 | -------- | -------- |

@@ -321,7 +321,7 @@ DriverExtensionAbility不支持以下模块的引用。
 | MDM Kit | [@ohos.enterprise.dateTimeManager](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-datetimemanager.md) |
 | MDM Kit | [@ohos.enterprise.deviceInfo](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-deviceinfo.md) |
 | Core File Kit | [@ohos.file.fileAccess](../../apis-core-file-kit/arkts-apis/arkts-corefile-file-fileaccess.md) |
-| Core File Kit | [filemanagement.userFileManager](../../apis-core-file-kit/arkts-apis/arkts-filemanagement-userfilemanager.md) |
+| Core File Kit | filemanagement.userFileManager |
 | Core File Kit | [@ohos.file.storageStatistics](../../apis-core-file-kit/arkts-apis/arkts-corefile-file-storagestatistics.md) |
 | Core File Kit | [@ohos.file.volumeManager](../../apis-core-file-kit/arkts-apis/arkts-corefile-file-volumemanager.md) |
 | Location Kit | [@ohos.geolocation](../../apis-location-kit/arkts-apis/arkts-location-geolocation.md) |
@@ -356,7 +356,7 @@ DriverExtensionAbility不支持以下模块的引用。
 | ArkUI | [@ohos.screen](../../apis-arkui/arkts-apis/arkts-arkui-screen.md) |
 | ArkUI | [@ohos.screenshot](../../apis-arkui/arkts-apis/arkts-arkui-screenshot.md) |
 | Sensor Service Kit | [@ohos.sensor](../../apis-sensor-service-kit/arkts-apis/arkts-sensorservice-sensor.md) |
-| Basic Services Kit | [settings](../../apis-basic-services-kit/arkts-apis/arkts-settings.md) |
+| Basic Services Kit | settings |
 | Basic Services Kit | [@ohos.systemTime](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-systemtime.md) |
 | Telephony Kit | [@ohos.telephony.call](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-call.md) |
 | Telephony Kit | [@ohos.telephony.data](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-data.md) |

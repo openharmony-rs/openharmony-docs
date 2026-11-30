@@ -32,7 +32,7 @@ clearWindowMask(): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-clearWindowMask(): Promise<void>--><!--Device-Window-clearWindowMask(): Promise<void>-End-->
+<!--Device-Window-clearWindowMask(): Promise&lt;void&gt;--><!--Device-Window-clearWindowMask(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -117,7 +117,7 @@ clientToGlobalDisplay(winX: number, winY: number): Position
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Failed to call the API due to limited device capabilities. |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. |
 | [1300010](../errorcode-window.md#1300010-当前窗口模式不支持该操作) | The operation in the current window status is invalid. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: 1. Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: 1. Invalid parameter range. |
 
 **示例**
 
@@ -166,7 +166,7 @@ convertOrientationAndRotation(from: RotationInfoType, to: RotationInfoType, valu
 | --- | --- | --- | --- |
 | from | [RotationInfoType](arkts-arkui-window-rotationinfotype-e.md) | 是 | 待转换的值的类型。 |
 | to | [RotationInfoType](arkts-arkui-window-rotationinfotype-e.md) | 是 | 目标值的类型。 |
-| value | number | 是 | 待转换的值。该参数为整数，浮点数输入将向下取整，取值范围为[0, 3]，范围外为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md#401-参数检查失败)）。 |
+| value | number | 是 | 待转换的值。该参数为整数，浮点数输入将向下取整，取值范围为[0, 3]，范围外为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md)）。 |
 
 **返回值：**
 
@@ -211,7 +211,7 @@ createSubWindowWithOptions(name: string, options: SubWindowOptions): Promise<Win
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-createSubWindowWithOptions(name: string, options: SubWindowOptions): Promise<Window>--><!--Device-Window-createSubWindowWithOptions(name: string, options: SubWindowOptions): Promise<Window>-End-->
+<!--Device-Window-createSubWindowWithOptions(name: string, options: SubWindowOptions): Promise&lt;Window&gt;--><!--Device-Window-createSubWindowWithOptions(name: string, options: SubWindowOptions): Promise&lt;Window&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -273,7 +273,7 @@ destroyWindow(callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-destroyWindow(callback: AsyncCallback<void>): void--><!--Device-Window-destroyWindow(callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-destroyWindow(callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-destroyWindow(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -318,7 +318,7 @@ destroyWindow(): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-destroyWindow(): Promise<void>--><!--Device-Window-destroyWindow(): Promise<void>-End-->
+<!--Device-Window-destroyWindow(): Promise&lt;void&gt;--><!--Device-Window-destroyWindow(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -363,7 +363,7 @@ disableLandscapeMultiWindow(): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-disableLandscapeMultiWindow(): Promise<void>--><!--Device-Window-disableLandscapeMultiWindow(): Promise<void>-End-->
+<!--Device-Window-disableLandscapeMultiWindow(): Promise&lt;void&gt;--><!--Device-Window-disableLandscapeMultiWindow(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -423,7 +423,7 @@ enableDrag(enable: boolean): Promise<void>
 
 **起始版本：** 20
 
-<!--Device-Window-enableDrag(enable: boolean): Promise<void>--><!--Device-Window-enableDrag(enable: boolean): Promise<void>-End-->
+<!--Device-Window-enableDrag(enable: boolean): Promise&lt;void&gt;--><!--Device-Window-enableDrag(enable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -479,7 +479,7 @@ enableLandscapeMultiWindow(): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-enableLandscapeMultiWindow(): Promise<void>--><!--Device-Window-enableLandscapeMultiWindow(): Promise<void>-End-->
+<!--Device-Window-enableLandscapeMultiWindow(): Promise&lt;void&gt;--><!--Device-Window-enableLandscapeMultiWindow(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -624,7 +624,7 @@ getImmersiveModeEnabledState(): boolean
 
 仅支持主窗和子窗调用。
 
-返回值与[setImmersiveModeEnabledState()](#setimmersivemodeenabledstate)以及[setWindowLayoutFullScreen()](#setwindowlayoutfullscreen-2)设置结果一致，若未调用上述两个接口则默认返回false。
+返回值与[setImmersiveModeEnabledState()](#setimmersivemodeenabledstate)以及setWindowLayoutFullScreen()设置结果一致，若未调用上述两个接口则默认返回false。
 
 **起始版本：** 12
 
@@ -1018,7 +1018,7 @@ getWindowAvoidArea(type: AvoidAreaType): AvoidArea
 
 主窗口/子窗口：
 
-- [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态的自由悬浮窗口模式（即窗口模式为[window.WindowStatusType.FLOATING](arkts-arkui-window-windowstatustype-e.md)）下，仅存在固定态软键盘（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_KEYBOARD）类型的避让区域。  
+- [自由窗口](../../../windowmanager/window-terminology.md)状态的自由悬浮窗口模式（即窗口模式为[window.WindowStatusType.FLOATING](arkts-arkui-window-windowstatustype-e.md)）下，仅存在固定态软键盘（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_KEYBOARD）类型的避让区域。  
 - 主窗口在非自由窗口状态的自由悬浮窗口模式下，仅存在系统栏（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_SYSTEM）类型的避让区域。  
 - 主窗口在其余场景下，仅当在非自由悬浮窗口模式下或设备类型为Phone和Tablet，才能通过此接口获取计算后的避让区域，否则获取的避让区域为空。  
 - 子窗口在非自由窗口状态或非自由悬浮窗口模式下，仅当窗口的位置和大小与主窗口一致时，才能通过此接口获取计算后的避让区域，否则获取的避让区域为空。
@@ -1082,7 +1082,7 @@ getWindowAvoidAreaIgnoringVisibility(type: AvoidAreaType): AvoidArea
 
 主窗口/子窗口：
 
-- 主窗口在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态的自由悬浮窗口模式（即窗口模式为[window.WindowStatusType.FLOATING](arkts-arkui-window-windowstatustype-e.md)）下，仅存在系统栏（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_SYSTEM）类型的避让区域。  
+- 主窗口在非[自由窗口](../../../windowmanager/window-terminology.md)状态的自由悬浮窗口模式（即窗口模式为[window.WindowStatusType.FLOATING](arkts-arkui-window-windowstatustype-e.md)）下，仅存在系统栏（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_SYSTEM）类型的避让区域。  
 - 主窗口在其余场景下，仅当在非自由悬浮窗口模式下或设备类型为Phone和Tablet，才能通过此接口获取计算后的避让区域，否则获取的避让区域为空。  
 - 子窗口在非自由窗口状态或非自由悬浮窗口模式下，仅当窗口的位置和大小与主窗口一致时，才能通过此接口获取计算后的避让区域，否则获取的避让区域为空。
 
@@ -1116,7 +1116,7 @@ getWindowAvoidAreaIgnoringVisibility(type: AvoidAreaType): AvoidArea
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Failed to call the API due to limited device capabilities. |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: 1. The window is not created or destroyed;         2. Convert avoid area failed. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -1474,7 +1474,7 @@ getWindowStateSnapshot(): Promise<string>
 
 **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-getWindowStateSnapshot(): Promise<string>--><!--Device-Window-getWindowStateSnapshot(): Promise<string>-End-->
+<!--Device-Window-getWindowStateSnapshot(): Promise&lt;string&gt;--><!--Device-Window-getWindowStateSnapshot(): Promise&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -1522,7 +1522,7 @@ getWindowStatus(): WindowStatusType
 
 > **说明：** 
 > 
-> 在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，应用的
+> 在[自由窗口](../../../windowmanager/window-terminology.md)状态下，应用的
 > [targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)设置小于14时，在窗口最大化状态（窗口铺满整个屏幕，2in1设备会有
 > dock栏和状态栏，Tablet设备会有状态栏）时返回值对应为WindowStatusType::FULL_SCREEN。应用的
 > [targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)设置大于等于14时，在窗口最大化状态（窗口铺满整个屏幕，2in1设备会有
@@ -1661,7 +1661,7 @@ getWindowTransitionAnimation(transitionType: WindowTransitionType): TransitionAn
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed;         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause: Invalid window type. Only main windows are supported. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: 1. Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: 1. Invalid parameter range. |
 
 **示例**
 
@@ -1730,7 +1730,7 @@ globalDisplayToClient(globalDisplayX: number, globalDisplayY: number): Position
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Failed to call the API due to limited device capabilities. |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300010](../errorcode-window.md#1300010-当前窗口模式不支持该操作) | The operation in the current window status is invalid. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: 1. Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: 1. Invalid parameter range. |
 
 **示例**
 
@@ -1934,7 +1934,7 @@ try {
 isInFreeWindowMode(): boolean
 ```
 
-查询当前窗口是否为[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)模式。
+查询当前窗口是否为[自由窗口](../../../windowmanager/window-terminology.md)模式。
 
 **起始版本：** 22
 
@@ -1999,7 +1999,7 @@ isInWindowPostureMode(mode: WindowPostureMode): boolean
 | --- | --- |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. Possible cause: The internal services of the window are not started normally. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -2278,7 +2278,7 @@ isWindowSupportWideGamut(): Promise<boolean>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-isWindowSupportWideGamut(): Promise<boolean>--><!--Device-Window-isWindowSupportWideGamut(): Promise<boolean>-End-->
+<!--Device-Window-isWindowSupportWideGamut(): Promise&lt;boolean&gt;--><!--Device-Window-isWindowSupportWideGamut(): Promise&lt;boolean&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2320,7 +2320,7 @@ isWindowSupportWideGamut(callback: AsyncCallback<boolean>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-isWindowSupportWideGamut(callback: AsyncCallback<boolean>): void--><!--Device-Window-isWindowSupportWideGamut(callback: AsyncCallback<boolean>): void-End-->
+<!--Device-Window-isWindowSupportWideGamut(callback: AsyncCallback&lt;boolean&gt;): void--><!--Device-Window-isWindowSupportWideGamut(callback: AsyncCallback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2412,7 +2412,7 @@ loadContent(path: string, storage: LocalStorage, callback: AsyncCallback<void>):
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-loadContent(path: string, storage: LocalStorage, callback: AsyncCallback<void>): void--><!--Device-Window-loadContent(path: string, storage: LocalStorage, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-loadContent(path: string, storage: LocalStorage, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-loadContent(path: string, storage: LocalStorage, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2468,7 +2468,7 @@ loadContent(path: string, storage: LocalStorage): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-loadContent(path: string, storage: LocalStorage): Promise<void>--><!--Device-Window-loadContent(path: string, storage: LocalStorage): Promise<void>-End-->
+<!--Device-Window-loadContent(path: string, storage: LocalStorage): Promise&lt;void&gt;--><!--Device-Window-loadContent(path: string, storage: LocalStorage): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2532,7 +2532,7 @@ loadContent(path: string, callback: AsyncCallback<void>): void
 
 **替代接口：** [setUIContent](#setuicontent-1)(path: string, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-loadContent(path: string, callback: AsyncCallback<void>): void--><!--Device-Window-loadContent(path: string, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-loadContent(path: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-loadContent(path: string, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2573,15 +2573,15 @@ loadContent(path: string): Promise<void>
 
 > **说明：** 
 > 
-> 从API version 7开始支持，从API version 9开始废弃，建议使用[setUIContent()](#setuicontent-2)替代。
+> 从API version 7开始支持，从API version 9开始废弃，建议使用setUIContent()替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setUIContent](#setuicontent-2)(path: string)
+**替代接口：** setUIContent(path: string)
 
-<!--Device-Window-loadContent(path: string): Promise<void>--><!--Device-Window-loadContent(path: string): Promise<void>-End-->
+<!--Device-Window-loadContent(path: string): Promise&lt;void&gt;--><!--Device-Window-loadContent(path: string): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2629,7 +2629,7 @@ loadContentByName(name: string, storage: LocalStorage, callback: AsyncCallback<v
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-loadContentByName(name: string, storage: LocalStorage, callback: AsyncCallback<void>): void--><!--Device-Window-loadContentByName(name: string, storage: LocalStorage, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-loadContentByName(name: string, storage: LocalStorage, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-loadContentByName(name: string, storage: LocalStorage, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2726,7 +2726,7 @@ loadContentByName(name: string, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-loadContentByName(name: string, callback: AsyncCallback<void>): void--><!--Device-Window-loadContentByName(name: string, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-loadContentByName(name: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-loadContentByName(name: string, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2805,7 +2805,7 @@ loadContentByName(name: string, storage?: LocalStorage): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-loadContentByName(name: string, storage?: LocalStorage): Promise<void>--><!--Device-Window-loadContentByName(name: string, storage?: LocalStorage): Promise<void>-End-->
+<!--Device-Window-loadContentByName(name: string, storage?: LocalStorage): Promise&lt;void&gt;--><!--Device-Window-loadContentByName(name: string, storage?: LocalStorage): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -2885,7 +2885,7 @@ maximize(presentation?: MaximizePresentation): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-maximize(presentation?: MaximizePresentation): Promise<void>--><!--Device-Window-maximize(presentation?: MaximizePresentation): Promise<void>-End-->
+<!--Device-Window-maximize(presentation?: MaximizePresentation): Promise&lt;void&gt;--><!--Device-Window-maximize(presentation?: MaximizePresentation): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -2954,7 +2954,7 @@ maximize(presentation?: MaximizePresentation, acrossDisplay?: boolean): Promise<
 
 **起始版本：** 22
 
-<!--Device-Window-maximize(presentation?: MaximizePresentation, acrossDisplay?: boolean): Promise<void>--><!--Device-Window-maximize(presentation?: MaximizePresentation, acrossDisplay?: boolean): Promise<void>-End-->
+<!--Device-Window-maximize(presentation?: MaximizePresentation, acrossDisplay?: boolean): Promise&lt;void&gt;--><!--Device-Window-maximize(presentation?: MaximizePresentation, acrossDisplay?: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3021,7 +3021,7 @@ maximizeWithOptions(maximizeOptions?: MaximizeOptions): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-maximizeWithOptions(maximizeOptions?: MaximizeOptions): Promise<void>--><!--Device-Window-maximizeWithOptions(maximizeOptions?: MaximizeOptions): Promise<void>-End-->
+<!--Device-Window-maximizeWithOptions(maximizeOptions?: MaximizeOptions): Promise&lt;void&gt;--><!--Device-Window-maximizeWithOptions(maximizeOptions?: MaximizeOptions): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3045,7 +3045,7 @@ maximizeWithOptions(maximizeOptions?: MaximizeOptions): Promise<void>
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed;         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause:         1. Invalid window type. Only main windows and maximizable subwindows are supported;         2. The acrossDisplay parameter only supports main windows.         3. The snapshotAnimationConfig parameter only supports main windows. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -3101,7 +3101,7 @@ minimize(callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-minimize(callback: AsyncCallback<void>): void--><!--Device-Window-minimize(callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-minimize(callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-minimize(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3152,7 +3152,7 @@ minimize(): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-minimize(): Promise<void>--><!--Device-Window-minimize(): Promise<void>-End-->
+<!--Device-Window-minimize(): Promise&lt;void&gt;--><!--Device-Window-minimize(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3196,19 +3196,19 @@ moveWindowTo(x: number, y: number): Promise<void>
 > 
 > - 不建议在除自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING，WindowStatusType可通过[getWindowStatus()](#getwindowstatus)获取）外的其他窗口模式下使用。
 > 
-> - 在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，窗口相对于屏幕左上顶点移动；在非自由窗口状态下，窗口相对于父窗口左上顶点移动。
+> - 在[自由窗口](../../../windowmanager/window-terminology.md)状态下，窗口相对于屏幕左上顶点移动；在非自由窗口状态下，窗口相对于父窗口左上顶点移动。
 > 
 > - 若需在非自由窗口状态下实现相对于屏幕左上顶点的移动，请使用[moveWindowToGlobal()](#movewindowtoglobal)。
 > 
 > - 该方法对非自由窗口状态下的主窗口无效。
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-moveWindowTo(x: int, y: int): Promise<void>--><!--Device-Window-moveWindowTo(x: int, y: int): Promise<void>-End-->
+<!--Device-Window-moveWindowTo(x: int, y: int): Promise&lt;void&gt;--><!--Device-Window-moveWindowTo(x: int, y: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -3263,19 +3263,19 @@ moveWindowTo(x: number, y: number, callback: AsyncCallback<void>): void
 > 
 > - 不建议在除自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING，WindowStatusType可通过[getWindowStatus()](#getwindowstatus)获取）外的其他窗口模式下使用。
 > 
-> - 在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，窗口相对于屏幕左上顶点移动；在非自由窗口状态下，窗口相对于父窗口左上顶点移动。
+> - 在[自由窗口](../../../windowmanager/window-terminology.md)状态下，窗口相对于屏幕左上顶点移动；在非自由窗口状态下，窗口相对于父窗口左上顶点移动。
 > 
 > - 若需在非自由窗口状态下实现相对于屏幕左上顶点的移动，请使用[moveWindowToGlobal()](#movewindowtoglobal)。
 > 
 > - 该方法对非自由窗口状态下的主窗口无效。
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-moveWindowTo(x: int, y: int, callback: AsyncCallback<void>): void--><!--Device-Window-moveWindowTo(x: int, y: int, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-moveWindowTo(x: int, y: int, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-moveWindowTo(x: int, y: int, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -3327,7 +3327,7 @@ moveWindowToAsync(x: number, y: number): Promise<void>
 
 在自由悬浮窗口模式下，不同类型窗口的移动行为如下：
 
-| 窗口类型 | [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态 | 非自由窗口状态 |  
+| 窗口类型 | [自由窗口](../../../windowmanager/window-terminology.md)状态 | 非自由窗口状态 |  
 |---------|---------------|-----------------|  
 | 主窗口 | 相对于屏幕移动 | 调用不生效不报错 |  
 | 应用子窗口/模态窗 | 相对于屏幕移动 | 相对于主窗口移动 |  
@@ -3335,13 +3335,13 @@ moveWindowToAsync(x: number, y: number): Promise<void>
 
 > **说明：** 
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-moveWindowToAsync(x: int, y: int): Promise<void>--><!--Device-Window-moveWindowToAsync(x: int, y: int): Promise<void>-End-->
+<!--Device-Window-moveWindowToAsync(x: int, y: int): Promise&lt;void&gt;--><!--Device-Window-moveWindowToAsync(x: int, y: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3399,7 +3399,7 @@ moveWindowToAsync(x: number, y: number, moveConfiguration?: MoveConfiguration): 
 
 在自由悬浮窗口模式下，不同类型窗口的移动行为如下：
 
-| 窗口类型 | [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态 | 非自由窗口状态 |  
+| 窗口类型 | [自由窗口](../../../windowmanager/window-terminology.md)状态 | 非自由窗口状态 |  
 |---------|---------------|-----------------|  
 | 主窗口 | 相对于屏幕移动 | 调用不生效不报错 |  
 | 应用子窗口/模态窗 | 相对于屏幕移动 | 相对于主窗口移动 |  
@@ -3407,13 +3407,13 @@ moveWindowToAsync(x: number, y: number, moveConfiguration?: MoveConfiguration): 
 
 > **说明：** 
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 15
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-moveWindowToAsync(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise<void>--><!--Device-Window-moveWindowToAsync(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise<void>-End-->
+<!--Device-Window-moveWindowToAsync(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise&lt;void&gt;--><!--Device-Window-moveWindowToAsync(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3476,15 +3476,15 @@ moveWindowToGlobal(x: number, y: number): Promise<void>
 
 > **说明：** 
 > 
-> - 主窗处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下调用不生效不报错。
+> - 主窗处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md)状态下调用不生效不报错。
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 13
 
 **原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-moveWindowToGlobal(x: int, y: int): Promise<void>--><!--Device-Window-moveWindowToGlobal(x: int, y: int): Promise<void>-End-->
+<!--Device-Window-moveWindowToGlobal(x: int, y: int): Promise&lt;void&gt;--><!--Device-Window-moveWindowToGlobal(x: int, y: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3542,15 +3542,15 @@ moveWindowToGlobal(x: number, y: number, moveConfiguration?: MoveConfiguration):
 
 > **说明：** 
 > 
-> - 主窗处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下调用不生效不报错。
+> - 主窗处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md)状态下调用不生效不报错。
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 15
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-moveWindowToGlobal(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise<void>--><!--Device-Window-moveWindowToGlobal(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise<void>-End-->
+<!--Device-Window-moveWindowToGlobal(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise&lt;void&gt;--><!--Device-Window-moveWindowToGlobal(x: int, y: int, moveConfiguration?: MoveConfiguration): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3607,21 +3607,21 @@ try {
 moveWindowToGlobalDisplay(x: number, y: number): Promise<void>
 ```
 
-基于[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)移动窗口位置，使用Promise异步回调。
+基于[全局坐标系](../../../windowmanager/window-terminology.md)移动窗口位置，使用Promise异步回调。
 
 该接口仅在窗口为自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING，窗口模式可通过[getWindowStatus()](#getwindowstatus)获取）时调用生效，在其他窗口模式下调用返回错误码1300010错误码。
 
 > **说明：** 
 > 
-> - 主窗处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下调用不生效不报错。
+> - 主窗处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md)状态下调用不生效不报错。
 > 
 > - 窗口移动后，如果窗口跨越多个屏幕，窗口将归属于与其重叠面积最大的屏幕。
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，若主窗口或子窗口的标题栏移出屏幕可视区域，系统将自动回弹窗口，确保标题栏保持可见。
 
 **起始版本：** 20
 
-<!--Device-Window-moveWindowToGlobalDisplay(x: int, y: int): Promise<void>--><!--Device-Window-moveWindowToGlobalDisplay(x: int, y: int): Promise<void>-End-->
+<!--Device-Window-moveWindowToGlobalDisplay(x: int, y: int): Promise&lt;void&gt;--><!--Device-Window-moveWindowToGlobalDisplay(x: int, y: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3646,7 +3646,7 @@ moveWindowToGlobalDisplay(x: number, y: number): Promise<void>
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: 1. The window is not created or destroyed.         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300010](../errorcode-window.md#1300010-当前窗口模式不支持该操作) | The operation in the current window status is invalid. Possible cause: The window status is not FLOATING. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: 1. Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: 1. Invalid parameter range. |
 
 **示例**
 
@@ -3679,7 +3679,7 @@ off(type: 'rotationChange',
 
 **原子化服务API：** 从API版本19开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'rotationChange',        callback?: RotationChangeCallback<RotationChangeInfo, RotationChangeResult | void>): void--><!--Device-Window-off(type: 'rotationChange',        callback?: RotationChangeCallback<RotationChangeInfo, RotationChangeResult | void>): void-End-->
+<!--Device-Window-off(type: 'rotationChange',        callback?: RotationChangeCallback&lt;RotationChangeInfo, RotationChangeResult | void&gt;): void--><!--Device-Window-off(type: 'rotationChange',        callback?: RotationChangeCallback&lt;RotationChangeInfo, RotationChangeResult | void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3727,7 +3727,7 @@ off(eventType: 'uiExtensionSecureLimitChange', callback?: Callback<boolean>): vo
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(eventType: 'uiExtensionSecureLimitChange', callback?: Callback<boolean>): void--><!--Device-Window-off(eventType: 'uiExtensionSecureLimitChange', callback?: Callback<boolean>): void-End-->
+<!--Device-Window-off(eventType: 'uiExtensionSecureLimitChange', callback?: Callback&lt;boolean&gt;): void--><!--Device-Window-off(eventType: 'uiExtensionSecureLimitChange', callback?: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3775,7 +3775,7 @@ off(type: 'frameMetricsMeasured', callback?: Callback<FrameMetrics>): void
 
 **起始版本：** 22
 
-<!--Device-Window-off(type: 'frameMetricsMeasured', callback?: Callback<FrameMetrics>): void--><!--Device-Window-off(type: 'frameMetricsMeasured', callback?: Callback<FrameMetrics>): void-End-->
+<!--Device-Window-off(type: 'frameMetricsMeasured', callback?: Callback&lt;FrameMetrics&gt;): void--><!--Device-Window-off(type: 'frameMetricsMeasured', callback?: Callback&lt;FrameMetrics&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3822,7 +3822,7 @@ off(type: 'occlusionStateChanged', callback?: Callback<OcclusionState>): void
 
 **起始版本：** 22
 
-<!--Device-Window-off(type: 'occlusionStateChanged', callback?: Callback<OcclusionState>): void--><!--Device-Window-off(type: 'occlusionStateChanged', callback?: Callback<OcclusionState>): void-End-->
+<!--Device-Window-off(type: 'occlusionStateChanged', callback?: Callback&lt;OcclusionState&gt;): void--><!--Device-Window-off(type: 'occlusionStateChanged', callback?: Callback&lt;OcclusionState&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -3872,7 +3872,7 @@ off(type: 'windowSizeChange', callback?: Callback<Size>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowSizeChange', callback?: Callback<Size>): void--><!--Device-Window-off(type: 'windowSizeChange', callback?: Callback<Size>): void-End-->
+<!--Device-Window-off(type: 'windowSizeChange', callback?: Callback&lt;Size&gt;): void--><!--Device-Window-off(type: 'windowSizeChange', callback?: Callback&lt;Size&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -3920,7 +3920,7 @@ off(type: 'avoidAreaChange', callback?: Callback<AvoidAreaOptions>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'avoidAreaChange', callback?: Callback<AvoidAreaOptions>): void--><!--Device-Window-off(type: 'avoidAreaChange', callback?: Callback<AvoidAreaOptions>): void-End-->
+<!--Device-Window-off(type: 'avoidAreaChange', callback?: Callback&lt;AvoidAreaOptions&gt;): void--><!--Device-Window-off(type: 'avoidAreaChange', callback?: Callback&lt;AvoidAreaOptions&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -3971,7 +3971,7 @@ off(type: 'keyboardHeightChange', callback?: Callback<number>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'keyboardHeightChange', callback?: Callback<int>): void--><!--Device-Window-off(type: 'keyboardHeightChange', callback?: Callback<int>): void-End-->
+<!--Device-Window-off(type: 'keyboardHeightChange', callback?: Callback&lt;int&gt;): void--><!--Device-Window-off(type: 'keyboardHeightChange', callback?: Callback&lt;int&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -4020,7 +4020,7 @@ off(type: 'keyboardWillShow', callback?: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'keyboardWillShow', callback?: Callback<KeyboardInfo>): void--><!--Device-Window-off(type: 'keyboardWillShow', callback?: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-off(type: 'keyboardWillShow', callback?: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-off(type: 'keyboardWillShow', callback?: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4070,7 +4070,7 @@ off(type: 'keyboardDidShow', callback?: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'keyboardDidShow', callback?: Callback<KeyboardInfo>): void--><!--Device-Window-off(type: 'keyboardDidShow', callback?: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-off(type: 'keyboardDidShow', callback?: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-off(type: 'keyboardDidShow', callback?: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4119,7 +4119,7 @@ off(type: 'keyboardWillHide', callback?: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'keyboardWillHide', callback?: Callback<KeyboardInfo>): void--><!--Device-Window-off(type: 'keyboardWillHide', callback?: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-off(type: 'keyboardWillHide', callback?: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-off(type: 'keyboardWillHide', callback?: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4169,7 +4169,7 @@ off(type: 'keyboardDidHide', callback?: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'keyboardDidHide', callback?: Callback<KeyboardInfo>): void--><!--Device-Window-off(type: 'keyboardDidHide', callback?: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-off(type: 'keyboardDidHide', callback?: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-off(type: 'keyboardDidHide', callback?: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4218,7 +4218,7 @@ off(type: 'touchOutside', callback?: Callback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'touchOutside', callback?: Callback<void>): void--><!--Device-Window-off(type: 'touchOutside', callback?: Callback<void>): void-End-->
+<!--Device-Window-off(type: 'touchOutside', callback?: Callback&lt;void&gt;): void--><!--Device-Window-off(type: 'touchOutside', callback?: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -4264,7 +4264,7 @@ off(type: 'displayIdChange', callback?: Callback<number>): void
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'displayIdChange', callback?: Callback<long>): void--><!--Device-Window-off(type: 'displayIdChange', callback?: Callback<long>): void-End-->
+<!--Device-Window-off(type: 'displayIdChange', callback?: Callback&lt;long&gt;): void--><!--Device-Window-off(type: 'displayIdChange', callback?: Callback&lt;long&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4314,7 +4314,7 @@ off(type: 'windowVisibilityChange', callback?: Callback<boolean>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowVisibilityChange', callback?: Callback<boolean>): void--><!--Device-Window-off(type: 'windowVisibilityChange', callback?: Callback<boolean>): void-End-->
+<!--Device-Window-off(type: 'windowVisibilityChange', callback?: Callback&lt;boolean&gt;): void--><!--Device-Window-off(type: 'windowVisibilityChange', callback?: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4367,7 +4367,7 @@ off(type: 'systemDensityChange', callback?: Callback<number>): void
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'systemDensityChange', callback?: Callback<double>): void--><!--Device-Window-off(type: 'systemDensityChange', callback?: Callback<double>): void-End-->
+<!--Device-Window-off(type: 'systemDensityChange', callback?: Callback&lt;double&gt;): void--><!--Device-Window-off(type: 'systemDensityChange', callback?: Callback&lt;double&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4417,7 +4417,7 @@ off(type: 'noInteractionDetected', callback?: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'noInteractionDetected', callback?: Callback<void>): void--><!--Device-Window-off(type: 'noInteractionDetected', callback?: Callback<void>): void-End-->
+<!--Device-Window-off(type: 'noInteractionDetected', callback?: Callback&lt;void&gt;): void--><!--Device-Window-off(type: 'noInteractionDetected', callback?: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4466,7 +4466,7 @@ off(type: 'screenshot', callback?: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'screenshot', callback?: Callback<void>): void--><!--Device-Window-off(type: 'screenshot', callback?: Callback<void>): void-End-->
+<!--Device-Window-off(type: 'screenshot', callback?: Callback&lt;void&gt;): void--><!--Device-Window-off(type: 'screenshot', callback?: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -4510,7 +4510,7 @@ off(type: 'screenshotAppEvent', callback?: Callback<ScreenshotEventType>): void
 
 **起始版本：** 20
 
-<!--Device-Window-off(type: 'screenshotAppEvent', callback?: Callback<ScreenshotEventType>): void--><!--Device-Window-off(type: 'screenshotAppEvent', callback?: Callback<ScreenshotEventType>): void-End-->
+<!--Device-Window-off(type: 'screenshotAppEvent', callback?: Callback&lt;ScreenshotEventType&gt;): void--><!--Device-Window-off(type: 'screenshotAppEvent', callback?: Callback&lt;ScreenshotEventType&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -4559,7 +4559,7 @@ off(type: 'dialogTargetTouch', callback?: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'dialogTargetTouch', callback?: Callback<void>): void--><!--Device-Window-off(type: 'dialogTargetTouch', callback?: Callback<void>): void-End-->
+<!--Device-Window-off(type: 'dialogTargetTouch', callback?: Callback&lt;void&gt;): void--><!--Device-Window-off(type: 'dialogTargetTouch', callback?: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -4605,7 +4605,7 @@ off(type: 'windowEvent', callback?: Callback<WindowEventType>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowEvent', callback?: Callback<WindowEventType>): void--><!--Device-Window-off(type: 'windowEvent', callback?: Callback<WindowEventType>): void-End-->
+<!--Device-Window-off(type: 'windowEvent', callback?: Callback&lt;WindowEventType&gt;): void--><!--Device-Window-off(type: 'windowEvent', callback?: Callback&lt;WindowEventType&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -4653,7 +4653,7 @@ off(type: 'windowStatusChange', callback?: Callback<WindowStatusType>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowStatusChange', callback?: Callback<WindowStatusType>): void--><!--Device-Window-off(type: 'windowStatusChange', callback?: Callback<WindowStatusType>): void-End-->
+<!--Device-Window-off(type: 'windowStatusChange', callback?: Callback&lt;WindowStatusType&gt;): void--><!--Device-Window-off(type: 'windowStatusChange', callback?: Callback&lt;WindowStatusType&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4698,7 +4698,7 @@ off(type: 'windowStatusDidChange', callback?: Callback<WindowStatusType>): void
 
 **起始版本：** 20
 
-<!--Device-Window-off(type: 'windowStatusDidChange', callback?: Callback<WindowStatusType>): void--><!--Device-Window-off(type: 'windowStatusDidChange', callback?: Callback<WindowStatusType>): void-End-->
+<!--Device-Window-off(type: 'windowStatusDidChange', callback?: Callback&lt;WindowStatusType&gt;): void--><!--Device-Window-off(type: 'windowStatusDidChange', callback?: Callback&lt;WindowStatusType&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4745,7 +4745,7 @@ off(type: 'subWindowClose', callback?: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'subWindowClose', callback?: Callback<void>): void--><!--Device-Window-off(type: 'subWindowClose', callback?: Callback<void>): void-End-->
+<!--Device-Window-off(type: 'subWindowClose', callback?: Callback&lt;void&gt;): void--><!--Device-Window-off(type: 'subWindowClose', callback?: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4795,7 +4795,7 @@ off(type: 'windowWillClose', callback?: Callback<void, Promise<boolean>>): void
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowWillClose', callback?: Callback<void, Promise<boolean>>): void--><!--Device-Window-off(type: 'windowWillClose', callback?: Callback<void, Promise<boolean>>): void-End-->
+<!--Device-Window-off(type: 'windowWillClose', callback?: Callback&lt;void, Promise&lt;boolean&gt;&gt;): void--><!--Device-Window-off(type: 'windowWillClose', callback?: Callback&lt;void, Promise&lt;boolean&gt;&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4804,7 +4804,7 @@ off(type: 'windowWillClose', callback?: Callback<void, Promise<boolean>>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'windowWillClose' | 是 | 监听事件，固定为'windowWillClose'，即窗口关闭事件。 |
-| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;void, Promise&lt;boolean&gt;&gt; | 否 | 回调函数。当点击窗口系统提供的右上角关闭按钮事件发生时的回调。该回调函数不返回任何参数。回调函数内部逻辑需要有Promise<boolean>类型的返回值。在返回的Promise函数里，执行resolve(true) 方法表示不关闭当前窗口，执行resolve(false) 方法或者reject方法均表示关闭当前窗口。 |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;void, Promise&lt;boolean&gt;&gt; | 否 | 回调函数。当点击窗口系统提供的右上角关闭按钮事件发生时的回调。该回调函数不返回任何参数。回调函数内部逻辑需要有Promise&lt;boolean&gt;类型的返回值。在返回的Promise函数里，执行resolve(true) 方法表示不关闭当前窗口，执行resolve(false) 方法或者reject方法均表示关闭当前窗口。 |
 
 **错误码：**
 
@@ -4859,7 +4859,7 @@ off(type: 'windowHighlightChange', callback?: Callback<boolean>): void
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowHighlightChange', callback?: Callback<boolean>): void--><!--Device-Window-off(type: 'windowHighlightChange', callback?: Callback<boolean>): void-End-->
+<!--Device-Window-off(type: 'windowHighlightChange', callback?: Callback&lt;boolean&gt;): void--><!--Device-Window-off(type: 'windowHighlightChange', callback?: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4910,7 +4910,7 @@ off(type: 'windowTitleButtonRectChange', callback?: Callback<TitleButtonRect>): 
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowTitleButtonRectChange', callback?: Callback<TitleButtonRect>): void--><!--Device-Window-off(type: 'windowTitleButtonRectChange', callback?: Callback<TitleButtonRect>): void-End-->
+<!--Device-Window-off(type: 'windowTitleButtonRectChange', callback?: Callback&lt;TitleButtonRect&gt;): void--><!--Device-Window-off(type: 'windowTitleButtonRectChange', callback?: Callback&lt;TitleButtonRect&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -4962,7 +4962,7 @@ off(type: 'windowRectChange', callback?: Callback<RectChangeOptions>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'windowRectChange', callback?: Callback<RectChangeOptions>): void--><!--Device-Window-off(type: 'windowRectChange', callback?: Callback<RectChangeOptions>): void-End-->
+<!--Device-Window-off(type: 'windowRectChange', callback?: Callback&lt;RectChangeOptions&gt;): void--><!--Device-Window-off(type: 'windowRectChange', callback?: Callback&lt;RectChangeOptions&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5006,11 +5006,11 @@ try {
 off(type: 'rectChangeInGlobalDisplay', callback?: Callback<RectChangeOptions>): void
 ```
 
-关闭[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)下窗口矩形（窗口位置及窗口大小）变化的监听事件。
+关闭[全局坐标系](../../../windowmanager/window-terminology.md)下窗口矩形（窗口位置及窗口大小）变化的监听事件。
 
 **起始版本：** 20
 
-<!--Device-Window-off(type: 'rectChangeInGlobalDisplay', callback?: Callback<RectChangeOptions>): void--><!--Device-Window-off(type: 'rectChangeInGlobalDisplay', callback?: Callback<RectChangeOptions>): void-End-->
+<!--Device-Window-off(type: 'rectChangeInGlobalDisplay', callback?: Callback&lt;RectChangeOptions&gt;): void--><!--Device-Window-off(type: 'rectChangeInGlobalDisplay', callback?: Callback&lt;RectChangeOptions&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5059,7 +5059,7 @@ off(type: 'freeWindowModeChange', callback?: Callback<boolean>): void
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-off(type: 'freeWindowModeChange', callback?: Callback<boolean>): void--><!--Device-Window-off(type: 'freeWindowModeChange', callback?: Callback<boolean>): void-End-->
+<!--Device-Window-off(type: 'freeWindowModeChange', callback?: Callback&lt;boolean&gt;): void--><!--Device-Window-off(type: 'freeWindowModeChange', callback?: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -5116,7 +5116,7 @@ off(type: 'systemAvoidAreaChange', callback?: Callback<AvoidArea>): void
 
 **替代接口：** [off](#offavoidareachange)(type: 'avoidAreaChange', callback?: Callback&lt;AvoidAreaOptions&gt;)
 
-<!--Device-Window-off(type: 'systemAvoidAreaChange', callback?: Callback<AvoidArea>): void--><!--Device-Window-off(type: 'systemAvoidAreaChange', callback?: Callback<AvoidArea>): void-End-->
+<!--Device-Window-off(type: 'systemAvoidAreaChange', callback?: Callback&lt;AvoidArea&gt;): void--><!--Device-Window-off(type: 'systemAvoidAreaChange', callback?: Callback&lt;AvoidArea&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -5152,7 +5152,7 @@ offWindowFocusStateChange(callback?: Callback<WindowFocusState>): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-offWindowFocusStateChange(callback?: Callback<WindowFocusState>): void--><!--Device-Window-offWindowFocusStateChange(callback?: Callback<WindowFocusState>): void-End-->
+<!--Device-Window-offWindowFocusStateChange(callback?: Callback&lt;WindowFocusState&gt;): void--><!--Device-Window-offWindowFocusStateChange(callback?: Callback&lt;WindowFocusState&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5200,7 +5200,7 @@ offWindowPostureModeChange(mode: WindowPostureMode, callback?: Callback<boolean>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-offWindowPostureModeChange(mode: WindowPostureMode, callback?: Callback<boolean>): void--><!--Device-Window-offWindowPostureModeChange(mode: WindowPostureMode, callback?: Callback<boolean>): void-End-->
+<!--Device-Window-offWindowPostureModeChange(mode: WindowPostureMode, callback?: Callback&lt;boolean&gt;): void--><!--Device-Window-offWindowPostureModeChange(mode: WindowPostureMode, callback?: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5217,7 +5217,7 @@ offWindowPostureModeChange(mode: WindowPostureMode, callback?: Callback<boolean>
 | --- | --- |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. Possible cause: The internal services of the window are not started normally. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -5252,7 +5252,7 @@ on(type: 'rotationChange', callback: RotationChangeCallback<RotationChangeInfo, 
 
 **原子化服务API：** 从API版本19开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'rotationChange', callback: RotationChangeCallback<RotationChangeInfo, RotationChangeResult | void>): void--><!--Device-Window-on(type: 'rotationChange', callback: RotationChangeCallback<RotationChangeInfo, RotationChangeResult | void>): void-End-->
+<!--Device-Window-on(type: 'rotationChange', callback: RotationChangeCallback&lt;RotationChangeInfo, RotationChangeResult | void&gt;): void--><!--Device-Window-on(type: 'rotationChange', callback: RotationChangeCallback&lt;RotationChangeInfo, RotationChangeResult | void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5355,7 +5355,7 @@ on(eventType: 'uiExtensionSecureLimitChange', callback: Callback<boolean>): void
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(eventType: 'uiExtensionSecureLimitChange', callback: Callback<boolean>): void--><!--Device-Window-on(eventType: 'uiExtensionSecureLimitChange', callback: Callback<boolean>): void-End-->
+<!--Device-Window-on(eventType: 'uiExtensionSecureLimitChange', callback: Callback&lt;boolean&gt;): void--><!--Device-Window-on(eventType: 'uiExtensionSecureLimitChange', callback: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5399,7 +5399,7 @@ on(type: 'frameMetricsMeasured', callback: Callback<FrameMetrics>): void
 
 **起始版本：** 22
 
-<!--Device-Window-on(type: 'frameMetricsMeasured', callback: Callback<FrameMetrics>): void--><!--Device-Window-on(type: 'frameMetricsMeasured', callback: Callback<FrameMetrics>): void-End-->
+<!--Device-Window-on(type: 'frameMetricsMeasured', callback: Callback&lt;FrameMetrics&gt;): void--><!--Device-Window-on(type: 'frameMetricsMeasured', callback: Callback&lt;FrameMetrics&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5445,7 +5445,7 @@ on(type: 'occlusionStateChanged', callback: Callback<OcclusionState>): void
 
 **起始版本：** 22
 
-<!--Device-Window-on(type: 'occlusionStateChanged', callback: Callback<OcclusionState>): void--><!--Device-Window-on(type: 'occlusionStateChanged', callback: Callback<OcclusionState>): void-End-->
+<!--Device-Window-on(type: 'occlusionStateChanged', callback: Callback&lt;OcclusionState&gt;): void--><!--Device-Window-on(type: 'occlusionStateChanged', callback: Callback&lt;OcclusionState&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5490,7 +5490,7 @@ on(type: 'windowSizeChange', callback: Callback<Size>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowSizeChange', callback: Callback<Size>): void--><!--Device-Window-on(type: 'windowSizeChange', callback: Callback<Size>): void-End-->
+<!--Device-Window-on(type: 'windowSizeChange', callback: Callback&lt;Size&gt;): void--><!--Device-Window-on(type: 'windowSizeChange', callback: Callback&lt;Size&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -5530,7 +5530,7 @@ on(type: 'avoidAreaChange', callback: Callback<AvoidAreaOptions>): void
 
 主窗口/子窗口：
 
-- [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态的自由悬浮窗口模式（即窗口模式为[window.WindowStatusType.FLOATING](arkts-arkui-window-windowstatustype-e.md)）下触发回调时，仅存在固定态软键盘（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_KEYBOARD）类型的避让区域。  
+- [自由窗口](../../../windowmanager/window-terminology.md)状态的自由悬浮窗口模式（即窗口模式为[window.WindowStatusType.FLOATING](arkts-arkui-window-windowstatustype-e.md)）下触发回调时，仅存在固定态软键盘（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_KEYBOARD）类型的避让区域。  
 - 主窗口在非自由窗口状态的自由悬浮窗口模式下触发回调时，仅存在系统栏（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_SYSTEM）类型的避让区域。  
 - 主窗口在其余场景下触发回调时，仅当在非自由悬浮窗口模式下或设备类型为Phone和Tablet，才能返回计算后的避让区域，否则直接返回空的避让区域。  
 - 子窗口在非自由窗口状态或非自由悬浮窗口模式下触发回调时，仅当子窗口的位置和大小与主窗口一致时，才能返回计算后的子窗口避让区域，否则直接返回空的避让区域。
@@ -5546,7 +5546,7 @@ on(type: 'avoidAreaChange', callback: Callback<AvoidAreaOptions>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'avoidAreaChange', callback: Callback<AvoidAreaOptions>): void--><!--Device-Window-on(type: 'avoidAreaChange', callback: Callback<AvoidAreaOptions>): void-End-->
+<!--Device-Window-on(type: 'avoidAreaChange', callback: Callback&lt;AvoidAreaOptions&gt;): void--><!--Device-Window-on(type: 'avoidAreaChange', callback: Callback&lt;AvoidAreaOptions&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -5589,7 +5589,7 @@ on(type: 'keyboardHeightChange', callback: Callback<number>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'keyboardHeightChange', callback: Callback<int>): void--><!--Device-Window-on(type: 'keyboardHeightChange', callback: Callback<int>): void-End-->
+<!--Device-Window-on(type: 'keyboardHeightChange', callback: Callback&lt;int&gt;): void--><!--Device-Window-on(type: 'keyboardHeightChange', callback: Callback&lt;int&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -5635,7 +5635,7 @@ on(type: 'keyboardWillShow', callback: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'keyboardWillShow', callback: Callback<KeyboardInfo>): void--><!--Device-Window-on(type: 'keyboardWillShow', callback: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-on(type: 'keyboardWillShow', callback: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-on(type: 'keyboardWillShow', callback: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5684,7 +5684,7 @@ on(type: 'keyboardDidShow', callback: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'keyboardDidShow', callback: Callback<KeyboardInfo>): void--><!--Device-Window-on(type: 'keyboardDidShow', callback: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-on(type: 'keyboardDidShow', callback: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-on(type: 'keyboardDidShow', callback: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5731,7 +5731,7 @@ on(type: 'keyboardWillHide', callback: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'keyboardWillHide', callback: Callback<KeyboardInfo>): void--><!--Device-Window-on(type: 'keyboardWillHide', callback: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-on(type: 'keyboardWillHide', callback: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-on(type: 'keyboardWillHide', callback: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5780,7 +5780,7 @@ on(type: 'keyboardDidHide', callback: Callback<KeyboardInfo>): void
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'keyboardDidHide', callback: Callback<KeyboardInfo>): void--><!--Device-Window-on(type: 'keyboardDidHide', callback: Callback<KeyboardInfo>): void-End-->
+<!--Device-Window-on(type: 'keyboardDidHide', callback: Callback&lt;KeyboardInfo&gt;): void--><!--Device-Window-on(type: 'keyboardDidHide', callback: Callback&lt;KeyboardInfo&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5825,7 +5825,7 @@ on(type: 'touchOutside', callback: Callback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'touchOutside', callback: Callback<void>): void--><!--Device-Window-on(type: 'touchOutside', callback: Callback<void>): void-End-->
+<!--Device-Window-on(type: 'touchOutside', callback: Callback&lt;void&gt;): void--><!--Device-Window-on(type: 'touchOutside', callback: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -5867,7 +5867,7 @@ on(type: 'displayIdChange', callback: Callback<number>): void
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'displayIdChange', callback: Callback<long>): void--><!--Device-Window-on(type: 'displayIdChange', callback: Callback<long>): void-End-->
+<!--Device-Window-on(type: 'displayIdChange', callback: Callback&lt;long&gt;): void--><!--Device-Window-on(type: 'displayIdChange', callback: Callback&lt;long&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5915,7 +5915,7 @@ on(type: 'windowVisibilityChange', callback: Callback<boolean>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowVisibilityChange', callback: Callback<boolean>): void--><!--Device-Window-on(type: 'windowVisibilityChange', callback: Callback<boolean>): void-End-->
+<!--Device-Window-on(type: 'windowVisibilityChange', callback: Callback&lt;boolean&gt;): void--><!--Device-Window-on(type: 'windowVisibilityChange', callback: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -5962,7 +5962,7 @@ on(type: 'systemDensityChange', callback: Callback<number>): void
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'systemDensityChange', callback: Callback<double>): void--><!--Device-Window-on(type: 'systemDensityChange', callback: Callback<double>): void-End-->
+<!--Device-Window-on(type: 'systemDensityChange', callback: Callback&lt;double&gt;): void--><!--Device-Window-on(type: 'systemDensityChange', callback: Callback&lt;double&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6010,7 +6010,7 @@ on(type: 'noInteractionDetected', timeout: number, callback: Callback<void>): vo
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'noInteractionDetected', timeout: number, callback: Callback<void>): void--><!--Device-Window-on(type: 'noInteractionDetected', timeout: number, callback: Callback<void>): void-End-->
+<!--Device-Window-on(type: 'noInteractionDetected', timeout: number, callback: Callback&lt;void&gt;): void--><!--Device-Window-on(type: 'noInteractionDetected', timeout: number, callback: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6056,7 +6056,7 @@ on(type: 'screenshot', callback: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'screenshot', callback: Callback<void>): void--><!--Device-Window-on(type: 'screenshot', callback: Callback<void>): void-End-->
+<!--Device-Window-on(type: 'screenshot', callback: Callback&lt;void&gt;): void--><!--Device-Window-on(type: 'screenshot', callback: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6096,7 +6096,7 @@ on(type: 'screenshotAppEvent', callback: Callback<ScreenshotEventType>): void
 
 **起始版本：** 20
 
-<!--Device-Window-on(type: 'screenshotAppEvent', callback: Callback<ScreenshotEventType>): void--><!--Device-Window-on(type: 'screenshotAppEvent', callback: Callback<ScreenshotEventType>): void-End-->
+<!--Device-Window-on(type: 'screenshotAppEvent', callback: Callback&lt;ScreenshotEventType&gt;): void--><!--Device-Window-on(type: 'screenshotAppEvent', callback: Callback&lt;ScreenshotEventType&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6140,7 +6140,7 @@ on(type: 'dialogTargetTouch', callback: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'dialogTargetTouch', callback: Callback<void>): void--><!--Device-Window-on(type: 'dialogTargetTouch', callback: Callback<void>): void-End-->
+<!--Device-Window-on(type: 'dialogTargetTouch', callback: Callback&lt;void&gt;): void--><!--Device-Window-on(type: 'dialogTargetTouch', callback: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6182,7 +6182,7 @@ on(type: 'windowEvent', callback: Callback<WindowEventType>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowEvent', callback: Callback<WindowEventType>): void--><!--Device-Window-on(type: 'windowEvent', callback: Callback<WindowEventType>): void-End-->
+<!--Device-Window-on(type: 'windowEvent', callback: Callback&lt;WindowEventType&gt;): void--><!--Device-Window-on(type: 'windowEvent', callback: Callback&lt;WindowEventType&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6224,7 +6224,7 @@ on(type: 'windowStatusChange', callback: Callback<WindowStatusType>): void
 
 > **说明：** 
 > 
-> 在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，应用的
+> 在[自由窗口](../../../windowmanager/window-terminology.md)状态下，应用的
 > [targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)设置小于14时，在窗口最大化状态（窗口铺满整个屏幕，2in1设备会有
 > dock栏和状态栏，Tablet设备会有状态栏）时返回值对应为WindowStatusType::FULL_SCREEN。应用的
 > [targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)设置大于等于14时，在窗口最大化状态（窗口铺满整个屏幕，2in1设备会有
@@ -6234,7 +6234,7 @@ on(type: 'windowStatusChange', callback: Callback<WindowStatusType>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowStatusChange', callback: Callback<WindowStatusType>): void--><!--Device-Window-on(type: 'windowStatusChange', callback: Callback<WindowStatusType>): void-End-->
+<!--Device-Window-on(type: 'windowStatusChange', callback: Callback&lt;WindowStatusType&gt;): void--><!--Device-Window-on(type: 'windowStatusChange', callback: Callback&lt;WindowStatusType&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6275,7 +6275,7 @@ on(type: 'windowStatusDidChange', callback: Callback<WindowStatusType>): void
 
 **起始版本：** 20
 
-<!--Device-Window-on(type: 'windowStatusDidChange', callback: Callback<WindowStatusType>): void--><!--Device-Window-on(type: 'windowStatusDidChange', callback: Callback<WindowStatusType>): void-End-->
+<!--Device-Window-on(type: 'windowStatusDidChange', callback: Callback&lt;WindowStatusType&gt;): void--><!--Device-Window-on(type: 'windowStatusDidChange', callback: Callback&lt;WindowStatusType&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6324,7 +6324,7 @@ on(type: 'subWindowClose', callback: Callback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'subWindowClose', callback: Callback<void>): void--><!--Device-Window-on(type: 'subWindowClose', callback: Callback<void>): void-End-->
+<!--Device-Window-on(type: 'subWindowClose', callback: Callback&lt;void&gt;): void--><!--Device-Window-on(type: 'subWindowClose', callback: Callback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6373,7 +6373,7 @@ on(type: 'windowWillClose', callback: Callback<void, Promise<boolean>>): void
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowWillClose', callback: Callback<void, Promise<boolean>>): void--><!--Device-Window-on(type: 'windowWillClose', callback: Callback<void, Promise<boolean>>): void-End-->
+<!--Device-Window-on(type: 'windowWillClose', callback: Callback&lt;void, Promise&lt;boolean&gt;&gt;): void--><!--Device-Window-on(type: 'windowWillClose', callback: Callback&lt;void, Promise&lt;boolean&gt;&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6382,7 +6382,7 @@ on(type: 'windowWillClose', callback: Callback<void, Promise<boolean>>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'windowWillClose' | 是 | 监听事件，固定为'windowWillClose'，即窗口关闭事件。 |
-| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;void, Promise&lt;boolean&gt;&gt; | 是 | 回调函数。当点击窗口系统提供的右上角关闭按钮事件发生时的回调。该回调函数不返回任何参数。回调函数内部逻辑需要有Promise<boolean>类型的返回值。在返回的Promise函数里，执行resolve(true) 方法表示不关闭当前窗口，执行resolve(false) 方法或者reject方法均表示关闭当前窗口。 |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;void, Promise&lt;boolean&gt;&gt; | 是 | 回调函数。当点击窗口系统提供的右上角关闭按钮事件发生时的回调。该回调函数不返回任何参数。回调函数内部逻辑需要有Promise&lt;boolean&gt;类型的返回值。在返回的Promise函数里，执行resolve(true) 方法表示不关闭当前窗口，执行resolve(false) 方法或者reject方法均表示关闭当前窗口。 |
 
 **错误码：**
 
@@ -6434,7 +6434,7 @@ on(type: 'windowHighlightChange', callback: Callback<boolean>): void
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowHighlightChange', callback: Callback<boolean>): void--><!--Device-Window-on(type: 'windowHighlightChange', callback: Callback<boolean>): void-End-->
+<!--Device-Window-on(type: 'windowHighlightChange', callback: Callback&lt;boolean&gt;): void--><!--Device-Window-on(type: 'windowHighlightChange', callback: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6479,7 +6479,7 @@ on(type: 'windowTitleButtonRectChange', callback: Callback<TitleButtonRect>): vo
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowTitleButtonRectChange', callback: Callback<TitleButtonRect>): void--><!--Device-Window-on(type: 'windowTitleButtonRectChange', callback: Callback<TitleButtonRect>): void-End-->
+<!--Device-Window-on(type: 'windowTitleButtonRectChange', callback: Callback&lt;TitleButtonRect&gt;): void--><!--Device-Window-on(type: 'windowTitleButtonRectChange', callback: Callback&lt;TitleButtonRect&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6525,7 +6525,7 @@ on(type: 'windowRectChange', callback: Callback<RectChangeOptions>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'windowRectChange', callback: Callback<RectChangeOptions>): void--><!--Device-Window-on(type: 'windowRectChange', callback: Callback<RectChangeOptions>): void-End-->
+<!--Device-Window-on(type: 'windowRectChange', callback: Callback&lt;RectChangeOptions&gt;): void--><!--Device-Window-on(type: 'windowRectChange', callback: Callback&lt;RectChangeOptions&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6564,11 +6564,11 @@ try {
 on(type: 'rectChangeInGlobalDisplay', callback: Callback<RectChangeOptions>): void
 ```
 
-开启[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)下窗口矩形（窗口位置及窗口大小）变化的监听事件。
+开启[全局坐标系](../../../windowmanager/window-terminology.md)下窗口矩形（窗口位置及窗口大小）变化的监听事件。
 
 **起始版本：** 20
 
-<!--Device-Window-on(type: 'rectChangeInGlobalDisplay', callback: Callback<RectChangeOptions>): void--><!--Device-Window-on(type: 'rectChangeInGlobalDisplay', callback: Callback<RectChangeOptions>): void-End-->
+<!--Device-Window-on(type: 'rectChangeInGlobalDisplay', callback: Callback&lt;RectChangeOptions&gt;): void--><!--Device-Window-on(type: 'rectChangeInGlobalDisplay', callback: Callback&lt;RectChangeOptions&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6614,7 +6614,7 @@ on(type: 'freeWindowModeChange', callback: Callback<boolean>): void
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-on(type: 'freeWindowModeChange', callback: Callback<boolean>): void--><!--Device-Window-on(type: 'freeWindowModeChange', callback: Callback<boolean>): void-End-->
+<!--Device-Window-on(type: 'freeWindowModeChange', callback: Callback&lt;boolean&gt;): void--><!--Device-Window-on(type: 'freeWindowModeChange', callback: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6665,7 +6665,7 @@ on(type: 'systemAvoidAreaChange', callback: Callback<AvoidArea>): void
 
 **替代接口：** [on](#onavoidareachange)(type: 'avoidAreaChange', callback: Callback&lt;AvoidAreaOptions&gt;)
 
-<!--Device-Window-on(type: 'systemAvoidAreaChange', callback: Callback<AvoidArea>): void--><!--Device-Window-on(type: 'systemAvoidAreaChange', callback: Callback<AvoidArea>): void-End-->
+<!--Device-Window-on(type: 'systemAvoidAreaChange', callback: Callback&lt;AvoidArea&gt;): void--><!--Device-Window-on(type: 'systemAvoidAreaChange', callback: Callback&lt;AvoidArea&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6697,7 +6697,7 @@ onWindowFocusStateChange(callback: Callback<WindowFocusState>): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-onWindowFocusStateChange(callback: Callback<WindowFocusState>): void--><!--Device-Window-onWindowFocusStateChange(callback: Callback<WindowFocusState>): void-End-->
+<!--Device-Window-onWindowFocusStateChange(callback: Callback&lt;WindowFocusState&gt;): void--><!--Device-Window-onWindowFocusStateChange(callback: Callback&lt;WindowFocusState&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6741,7 +6741,7 @@ onWindowPostureModeChange(mode: WindowPostureMode, callback: Callback<boolean>):
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-onWindowPostureModeChange(mode: WindowPostureMode, callback: Callback<boolean>): void--><!--Device-Window-onWindowPostureModeChange(mode: WindowPostureMode, callback: Callback<boolean>): void-End-->
+<!--Device-Window-onWindowPostureModeChange(mode: WindowPostureMode, callback: Callback&lt;boolean&gt;): void--><!--Device-Window-onWindowPostureModeChange(mode: WindowPostureMode, callback: Callback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6758,7 +6758,7 @@ onWindowPostureModeChange(mode: WindowPostureMode, callback: Callback<boolean>):
 | --- | --- |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. Possible cause: The internal services of the window are not started normally. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -6785,7 +6785,7 @@ raiseToAppTop(): Promise<void>
 
 **起始版本：** 14
 
-<!--Device-Window-raiseToAppTop(): Promise<void>--><!--Device-Window-raiseToAppTop(): Promise<void>-End-->
+<!--Device-Window-raiseToAppTop(): Promise&lt;void&gt;--><!--Device-Window-raiseToAppTop(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -6846,7 +6846,7 @@ recover(): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-recover(): Promise<void>--><!--Device-Window-recover(): Promise<void>-End-->
+<!--Device-Window-recover(): Promise&lt;void&gt;--><!--Device-Window-recover(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6907,7 +6907,7 @@ Restores the main window from full-screen, maximized, or split-screen mode to a 
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-recover(snapshotAnimationConfig: WindowSnapshotAnimationConfig): Promise<void>--><!--Device-Window-recover(snapshotAnimationConfig: WindowSnapshotAnimationConfig): Promise<void>-End-->
+<!--Device-Window-recover(snapshotAnimationConfig: WindowSnapshotAnimationConfig): Promise&lt;void&gt;--><!--Device-Window-recover(snapshotAnimationConfig: WindowSnapshotAnimationConfig): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -6932,7 +6932,7 @@ Restores the main window from full-screen, maximized, or split-screen mode to a 
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed;         2. Internal task error;         3. The window does not support floating mode. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause:         1. The snapshotAnimationConfig parameter only supports main windows. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -6983,7 +6983,7 @@ resetAspectRatio(callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-resetAspectRatio(callback: AsyncCallback<void>): void--><!--Device-Window-resetAspectRatio(callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-resetAspectRatio(callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-resetAspectRatio(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -7047,7 +7047,7 @@ resetAspectRatio(): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-resetAspectRatio(): Promise<void>--><!--Device-Window-resetAspectRatio(): Promise<void>-End-->
+<!--Device-Window-resetAspectRatio(): Promise&lt;void&gt;--><!--Device-Window-resetAspectRatio(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -7117,13 +7117,13 @@ resize(width: number, height: number): Promise<void>
 
 > **说明：** 
 > 
-> - 主窗口处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下调用不报错不生效。
+> - 主窗口处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md)状态下调用不报错不生效。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-resize(width: int, height: int): Promise<void>--><!--Device-Window-resize(width: int, height: int): Promise<void>-End-->
+<!--Device-Window-resize(width: int, height: int): Promise&lt;void&gt;--><!--Device-Window-resize(width: int, height: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -7188,13 +7188,13 @@ resize(width: number, height: number, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> - 主窗口处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下调用不报错不生效。
+> - 主窗口处于自由悬浮窗口模式时，在非[自由窗口](../../../windowmanager/window-terminology.md)状态下调用不报错不生效。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-resize(width: int, height: int, callback: AsyncCallback<void>): void--><!--Device-Window-resize(width: int, height: int, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-resize(width: int, height: int, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-resize(width: int, height: int, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -7256,13 +7256,13 @@ resizeAsync(width: number, height: number): Promise<void>
 
 > **说明：** 
 > 
-> - 在非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，主窗口调用不生效。
+> - 在非[自由窗口](../../../windowmanager/window-terminology.md)状态下，主窗口调用不生效。
 
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-resizeAsync(width: int, height: int): Promise<void>--><!--Device-Window-resizeAsync(width: int, height: int): Promise<void>-End-->
+<!--Device-Window-resizeAsync(width: int, height: int): Promise&lt;void&gt;--><!--Device-Window-resizeAsync(width: int, height: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -7321,7 +7321,7 @@ restore(): Promise<void>
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-restore(): Promise<void>--><!--Device-Window-restore(): Promise<void>-End-->
+<!--Device-Window-restore(): Promise&lt;void&gt;--><!--Device-Window-restore(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -7383,7 +7383,7 @@ restoreMainWindow(wantParameters?: Record<string, Object>): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-restoreMainWindow(wantParameters?: Record<string, Object>): Promise<void>--><!--Device-Window-restoreMainWindow(wantParameters?: Record<string, Object>): Promise<void>-End-->
+<!--Device-Window-restoreMainWindow(wantParameters?: Record&lt;string, Object&gt;): Promise&lt;void&gt;--><!--Device-Window-restoreMainWindow(wantParameters?: Record&lt;string, Object&gt;): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -7535,7 +7535,7 @@ setAspectRatio(ratio: number, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setAspectRatio(ratio: double, callback: AsyncCallback<void>): void--><!--Device-Window-setAspectRatio(ratio: double, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setAspectRatio(ratio: double, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setAspectRatio(ratio: double, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -7608,7 +7608,7 @@ setAspectRatio(ratio: number): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setAspectRatio(ratio: double): Promise<void>--><!--Device-Window-setAspectRatio(ratio: double): Promise<void>-End-->
+<!--Device-Window-setAspectRatio(ratio: double): Promise&lt;void&gt;--><!--Device-Window-setAspectRatio(ratio: double): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -7684,7 +7684,7 @@ setContentAspectRatio(ratio: number, isPersistent?: boolean, needUpdateRect?: bo
 
 **起始版本：** 21
 
-<!--Device-Window-setContentAspectRatio(ratio: double, isPersistent?: boolean, needUpdateRect?: boolean): Promise<void>--><!--Device-Window-setContentAspectRatio(ratio: double, isPersistent?: boolean, needUpdateRect?: boolean): Promise<void>-End-->
+<!--Device-Window-setContentAspectRatio(ratio: double, isPersistent?: boolean, needUpdateRect?: boolean): Promise&lt;void&gt;--><!--Device-Window-setContentAspectRatio(ratio: double, isPersistent?: boolean, needUpdateRect?: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -7710,7 +7710,7 @@ setContentAspectRatio(ratio: number, isPersistent?: boolean, needUpdateRect?: bo
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause: Invalid window type. Only main windows are supported. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause:         1. Invalid parameter range.         2. Invalid parameter length. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause:         1. Invalid parameter range.         2. Invalid parameter length. |
 
 **示例**
 
@@ -7814,7 +7814,7 @@ setDialogBackGestureEnabled(enabled: boolean): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setDialogBackGestureEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setDialogBackGestureEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setDialogBackGestureEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setDialogBackGestureEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -7917,7 +7917,7 @@ setDragKeyFramePolicy(keyFramePolicy: KeyFramePolicy): Promise<KeyFramePolicy>
 
 **起始版本：** 20
 
-<!--Device-Window-setDragKeyFramePolicy(keyFramePolicy: KeyFramePolicy): Promise<KeyFramePolicy>--><!--Device-Window-setDragKeyFramePolicy(keyFramePolicy: KeyFramePolicy): Promise<KeyFramePolicy>-End-->
+<!--Device-Window-setDragKeyFramePolicy(keyFramePolicy: KeyFramePolicy): Promise&lt;KeyFramePolicy&gt;--><!--Device-Window-setDragKeyFramePolicy(keyFramePolicy: KeyFramePolicy): Promise&lt;KeyFramePolicy&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -7941,7 +7941,7 @@ setDragKeyFramePolicy(keyFramePolicy: KeyFramePolicy): Promise<KeyFramePolicy>
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause:         1. Invalid parameter range; 2. The parameter format is incorrect. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause:         1. Invalid parameter range; 2. The parameter format is incorrect. |
 
 **示例**
 
@@ -7995,7 +7995,7 @@ setExclusivelyHighlighted(exclusivelyHighlighted: boolean): Promise<void>
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setExclusivelyHighlighted(exclusivelyHighlighted: boolean): Promise<void>--><!--Device-Window-setExclusivelyHighlighted(exclusivelyHighlighted: boolean): Promise<void>-End-->
+<!--Device-Window-setExclusivelyHighlighted(exclusivelyHighlighted: boolean): Promise&lt;void&gt;--><!--Device-Window-setExclusivelyHighlighted(exclusivelyHighlighted: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8056,7 +8056,7 @@ setFloatNavigationAvoidAreaEnabled(enabled: boolean): Promise<void>
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setFloatNavigationAvoidAreaEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setFloatNavigationAvoidAreaEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setFloatNavigationAvoidAreaEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setFloatNavigationAvoidAreaEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8108,7 +8108,7 @@ setFollowParentMultiScreenPolicy(enabled: boolean): Promise<void>
 
 **原子化服务API：** 从API版本17开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setFollowParentMultiScreenPolicy(enabled: boolean): Promise<void>--><!--Device-Window-setFollowParentMultiScreenPolicy(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setFollowParentMultiScreenPolicy(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setFollowParentMultiScreenPolicy(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8177,7 +8177,7 @@ setFollowParentWindowLayoutEnabled(enabled: boolean): Promise<void>
 
 **原子化服务API：** 从API版本17开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setFollowParentWindowLayoutEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setFollowParentWindowLayoutEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setFollowParentWindowLayoutEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setFollowParentWindowLayoutEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8253,7 +8253,7 @@ setGestureBackEnabled(enabled: boolean): Promise<void>
 
 **原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setGestureBackEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setGestureBackEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setGestureBackEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setGestureBackEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8376,7 +8376,7 @@ setParentWindow(windowId: number): Promise<void>
 
 **原子化服务API：** 从API版本19开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setParentWindow(windowId: int): Promise<void>--><!--Device-Window-setParentWindow(windowId: int): Promise<void>-End-->
+<!--Device-Window-setParentWindow(windowId: int): Promise&lt;void&gt;--><!--Device-Window-setParentWindow(windowId: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8434,7 +8434,7 @@ setPreferredOrientation(orientation: Orientation): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setPreferredOrientation(orientation: Orientation): Promise<void>--><!--Device-Window-setPreferredOrientation(orientation: Orientation): Promise<void>-End-->
+<!--Device-Window-setPreferredOrientation(orientation: Orientation): Promise&lt;void&gt;--><!--Device-Window-setPreferredOrientation(orientation: Orientation): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -8505,7 +8505,7 @@ setPreferredOrientation(orientation: Orientation, callback: AsyncCallback<void>)
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setPreferredOrientation(orientation: Orientation, callback: AsyncCallback<void>): void--><!--Device-Window-setPreferredOrientation(orientation: Orientation, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setPreferredOrientation(orientation: Orientation, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setPreferredOrientation(orientation: Orientation, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -8575,7 +8575,7 @@ setPreferredOrientationWithResult(orientation: Orientation): Promise<Orientation
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setPreferredOrientationWithResult(orientation: Orientation): Promise<OrientationResult>--><!--Device-Window-setPreferredOrientationWithResult(orientation: Orientation): Promise<OrientationResult>-End-->
+<!--Device-Window-setPreferredOrientationWithResult(orientation: Orientation): Promise&lt;OrientationResult&gt;--><!--Device-Window-setPreferredOrientationWithResult(orientation: Orientation): Promise&lt;OrientationResult&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8648,7 +8648,7 @@ setRaiseByClickEnabled(enable: boolean): Promise<void>
 
 **起始版本：** 14
 
-<!--Device-Window-setRaiseByClickEnabled(enable: boolean): Promise<void>--><!--Device-Window-setRaiseByClickEnabled(enable: boolean): Promise<void>-End-->
+<!--Device-Window-setRaiseByClickEnabled(enable: boolean): Promise&lt;void&gt;--><!--Device-Window-setRaiseByClickEnabled(enable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8726,7 +8726,7 @@ setReceiveDragEventEnabled(enabled: boolean): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-setReceiveDragEventEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setReceiveDragEventEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setReceiveDragEventEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setReceiveDragEventEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8788,7 +8788,7 @@ setRelativePositionToParentWindowEnabled(enabled: boolean, anchor?: WindowAnchor
 
 **起始版本：** 20
 
-<!--Device-Window-setRelativePositionToParentWindowEnabled(enabled: boolean, anchor?: WindowAnchor,        offsetX?: int, offsetY?: int): Promise<void>--><!--Device-Window-setRelativePositionToParentWindowEnabled(enabled: boolean, anchor?: WindowAnchor,        offsetX?: int, offsetY?: int): Promise<void>-End-->
+<!--Device-Window-setRelativePositionToParentWindowEnabled(enabled: boolean, anchor?: WindowAnchor,        offsetX?: int, offsetY?: int): Promise&lt;void&gt;--><!--Device-Window-setRelativePositionToParentWindowEnabled(enabled: boolean, anchor?: WindowAnchor,        offsetX?: int, offsetY?: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8862,7 +8862,7 @@ setResizeByDragEnabled(enable: boolean, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setResizeByDragEnabled(enable: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setResizeByDragEnabled(enable: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setResizeByDragEnabled(enable: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setResizeByDragEnabled(enable: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8912,7 +8912,7 @@ setResizeByDragEnabled(enable: boolean): Promise<void>
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setResizeByDragEnabled(enable: boolean): Promise<void>--><!--Device-Window-setResizeByDragEnabled(enable: boolean): Promise<void>-End-->
+<!--Device-Window-setResizeByDragEnabled(enable: boolean): Promise&lt;void&gt;--><!--Device-Window-setResizeByDragEnabled(enable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -8977,7 +8977,7 @@ setSeparationTouchEnabled(enabled: boolean): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-setSeparationTouchEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setSeparationTouchEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setSeparationTouchEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setSeparationTouchEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9034,7 +9034,7 @@ setSpecificSystemBarEnabled(name: SpecificSystemBar, enable: boolean, enableAnim
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setSpecificSystemBarEnabled(name: SpecificSystemBar, enable: boolean, enableAnimation?: boolean): Promise<void>--><!--Device-Window-setSpecificSystemBarEnabled(name: SpecificSystemBar, enable: boolean, enableAnimation?: boolean): Promise<void>-End-->
+<!--Device-Window-setSpecificSystemBarEnabled(name: SpecificSystemBar, enable: boolean, enableAnimation?: boolean): Promise&lt;void&gt;--><!--Device-Window-setSpecificSystemBarEnabled(name: SpecificSystemBar, enable: boolean, enableAnimation?: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9111,7 +9111,7 @@ setStatusBarColor(color: ColorMetrics): Promise<void>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setStatusBarColor(color: ColorMetrics): Promise<void>--><!--Device-Window-setStatusBarColor(color: ColorMetrics): Promise<void>-End-->
+<!--Device-Window-setStatusBarColor(color: ColorMetrics): Promise&lt;void&gt;--><!--Device-Window-setStatusBarColor(color: ColorMetrics): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9186,7 +9186,7 @@ setSubWindowModal(isModal: boolean): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setSubWindowModal(isModal: boolean): Promise<void>--><!--Device-Window-setSubWindowModal(isModal: boolean): Promise<void>-End-->
+<!--Device-Window-setSubWindowModal(isModal: boolean): Promise&lt;void&gt;--><!--Device-Window-setSubWindowModal(isModal: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9268,7 +9268,7 @@ setSubWindowModal(isModal: boolean, modalityType: ModalityType): Promise<void>
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setSubWindowModal(isModal: boolean, modalityType: ModalityType): Promise<void>--><!--Device-Window-setSubWindowModal(isModal: boolean, modalityType: ModalityType): Promise<void>-End-->
+<!--Device-Window-setSubWindowModal(isModal: boolean, modalityType: ModalityType): Promise&lt;void&gt;--><!--Device-Window-setSubWindowModal(isModal: boolean, modalityType: ModalityType): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9345,7 +9345,7 @@ setSubWindowZLevel(zLevel: number): Promise<void>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setSubWindowZLevel(zLevel: int): Promise<void>--><!--Device-Window-setSubWindowZLevel(zLevel: int): Promise<void>-End-->
+<!--Device-Window-setSubWindowZLevel(zLevel: int): Promise&lt;void&gt;--><!--Device-Window-setSubWindowZLevel(zLevel: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9417,7 +9417,7 @@ setSupportedWindowModes(supportedWindowModes: Array<bundleManager.SupportWindowM
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-setSupportedWindowModes(supportedWindowModes: Array<bundleManager.SupportWindowMode>): Promise<void>--><!--Device-Window-setSupportedWindowModes(supportedWindowModes: Array<bundleManager.SupportWindowMode>): Promise<void>-End-->
+<!--Device-Window-setSupportedWindowModes(supportedWindowModes: Array&lt;bundleManager.SupportWindowMode&gt;): Promise&lt;void&gt;--><!--Device-Window-setSupportedWindowModes(supportedWindowModes: Array&lt;bundleManager.SupportWindowMode&gt;): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9425,7 +9425,7 @@ setSupportedWindowModes(supportedWindowModes: Array<bundleManager.SupportWindowM
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| supportedWindowModes | Array&lt;[bundleManager.SupportWindowMode](../../apis-ability-kit/arkts-apis/arkts-ability-bundlemanager-supportwindowmode-e.md)&gt; | 是 | 设置主窗的窗口支持模式。<br>- FULL_SCREEN：支持全屏模式。<br>- FLOATING：支持自由悬浮窗口模式。<br>- SPLIT：支持分屏模式。需要配合FULL_SCREEN或FLOATING一起使用，不支持仅配置SPLIT。<br> 注：数组中SupportWindowMode字段取值不应该与该UIAbility对应的[module.json5配置文件](../../../quick-start/module-configuration-file.md)中[abilities标签](../../../quick-start/module-configuration-file.md#abilities)的supportWindowMode字段取值或者[StartOptions](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-startoptions-startoptions-c.md)的supportWindowModes属性取值冲突。当取值冲突时，最终以该参数设置的窗口支持模式为准。 |
+| supportedWindowModes | Array&lt;[bundleManager.SupportWindowMode](../../apis-ability-kit/arkts-apis/arkts-ability-bundlemanager-supportwindowmode-e.md)&gt; | 是 | 设置主窗的窗口支持模式。<br>- FULL_SCREEN：支持全屏模式。<br>- FLOATING：支持自由悬浮窗口模式。<br>- SPLIT：支持分屏模式。需要配合FULL_SCREEN或FLOATING一起使用，不支持仅配置SPLIT。<br> 注：数组中SupportWindowMode字段取值不应该与该UIAbility对应的[module.json5配置文件](../../../quick-start/module-configuration-file.md)中[abilities标签](../../../quick-start/module-configuration-file.md#abilities标签)的supportWindowMode字段取值或者[StartOptions](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-startoptions-startoptions-c.md)的supportWindowModes属性取值冲突。当取值冲突时，最终以该参数设置的窗口支持模式为准。 |
 
 **返回值：**
 
@@ -9441,7 +9441,7 @@ setSupportedWindowModes(supportedWindowModes: Array<bundleManager.SupportWindowM
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed.         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause:         1. Only main windows and subwindows are supported.         2. Not supported when subwindows are set to follow the main window. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause:         1. When called on a main window, the parameter should not only contain SPLIT.         2. When called on a sub window, the parameter should not contain SPLIT. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause:         1. When called on a main window, the parameter should not only contain SPLIT.         2. When called on a sub window, the parameter should not contain SPLIT. |
 
 **示例**
 
@@ -9487,7 +9487,7 @@ setSystemAvoidAreaEnabled(enabled: boolean): Promise<void>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setSystemAvoidAreaEnabled(enabled: boolean): Promise<void>--><!--Device-Window-setSystemAvoidAreaEnabled(enabled: boolean): Promise<void>-End-->
+<!--Device-Window-setSystemAvoidAreaEnabled(enabled: boolean): Promise&lt;void&gt;--><!--Device-Window-setSystemAvoidAreaEnabled(enabled: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9575,7 +9575,7 @@ setTitleAndDockHoverShown(isTitleHoverShown?: boolean, isDockHoverShown?: boolea
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setTitleAndDockHoverShown(isTitleHoverShown?: boolean, isDockHoverShown?: boolean): Promise<void>--><!--Device-Window-setTitleAndDockHoverShown(isTitleHoverShown?: boolean, isDockHoverShown?: boolean): Promise<void>-End-->
+<!--Device-Window-setTitleAndDockHoverShown(isTitleHoverShown?: boolean, isDockHoverShown?: boolean): Promise&lt;void&gt;--><!--Device-Window-setTitleAndDockHoverShown(isTitleHoverShown?: boolean, isDockHoverShown?: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9654,7 +9654,7 @@ setTouchableAreas(rects: Array<Rect>): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-setTouchableAreas(rects: Array<Rect>): Promise<void>--><!--Device-Window-setTouchableAreas(rects: Array<Rect>): Promise<void>-End-->
+<!--Device-Window-setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;--><!--Device-Window-setTouchableAreas(rects: Array&lt;Rect&gt;): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -9677,7 +9677,7 @@ setTouchableAreas(rects: Array<Rect>): Promise<void>
 | [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required or a non-system application calls the API.<br>**适用版本：** 26.0.0+ |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause: Invalid parameter range. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause: Invalid parameter range. |
 
 **示例**
 
@@ -9712,7 +9712,7 @@ setUIContent(path: string, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setUIContent(path: string, callback: AsyncCallback<void>): void--><!--Device-Window-setUIContent(path: string, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setUIContent(path: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setUIContent(path: string, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -9763,7 +9763,7 @@ setUIContent(path: string): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setUIContent(path: string): Promise<void>--><!--Device-Window-setUIContent(path: string): Promise<void>-End-->
+<!--Device-Window-setUIContent(path: string): Promise&lt;void&gt;--><!--Device-Window-setUIContent(path: string): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -9886,7 +9886,7 @@ setWindowBrightness(brightness: number): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowBrightness(brightness: double): Promise<void>--><!--Device-Window-setWindowBrightness(brightness: double): Promise<void>-End-->
+<!--Device-Window-setWindowBrightness(brightness: double): Promise&lt;void&gt;--><!--Device-Window-setWindowBrightness(brightness: double): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -9974,7 +9974,7 @@ setWindowBrightness(brightness: number, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowBrightness(brightness: double, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowBrightness(brightness: double, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowBrightness(brightness: double, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowBrightness(brightness: double, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10049,7 +10049,7 @@ setWindowColorSpace(colorSpace:ColorSpace): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace): Promise<void>--><!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace): Promise<void>-End-->
+<!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace): Promise&lt;void&gt;--><!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10102,7 +10102,7 @@ setWindowColorSpace(colorSpace:ColorSpace, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowColorSpace(colorSpace:ColorSpace, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10306,7 +10306,7 @@ setWindowCornerRadius(cornerRadius: number): Promise<void>
 
 **原子化服务API：** 从API版本17开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowCornerRadius(cornerRadius: double): Promise<void>--><!--Device-Window-setWindowCornerRadius(cornerRadius: double): Promise<void>-End-->
+<!--Device-Window-setWindowCornerRadius(cornerRadius: double): Promise&lt;void&gt;--><!--Device-Window-setWindowCornerRadius(cornerRadius: double): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -10514,7 +10514,7 @@ setWindowFocusable(isFocusable: boolean): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowFocusable(isFocusable: boolean): Promise<void>--><!--Device-Window-setWindowFocusable(isFocusable: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowFocusable(isFocusable: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowFocusable(isFocusable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10571,7 +10571,7 @@ setWindowFocusable(isFocusable: boolean, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowFocusable(isFocusable: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowFocusable(isFocusable: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowFocusable(isFocusable: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowFocusable(isFocusable: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10623,7 +10623,7 @@ setWindowGrayScale(grayScale: number): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowGrayScale(grayScale: double): Promise<void>--><!--Device-Window-setWindowGrayScale(grayScale: double): Promise<void>-End-->
+<!--Device-Window-setWindowGrayScale(grayScale: double): Promise&lt;void&gt;--><!--Device-Window-setWindowGrayScale(grayScale: double): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -10690,7 +10690,7 @@ setWindowKeepScreenOn(isKeepScreenOn: boolean): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean): Promise<void>--><!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10747,7 +10747,7 @@ setWindowKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback<void>): v
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10803,7 +10803,7 @@ setWindowLayoutFullScreen(isLayoutFullScreen: boolean): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean): Promise<void>--><!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10878,17 +10878,17 @@ setWindowLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback<v
 > **说明：** 
 > 
 > 从API version 9开始支持，从API version 12开始废弃，建议使用Promise方式的
-> [setWindowLayoutFullScreen()](#setwindowlayoutfullscreen-2)替代。
+> setWindowLayoutFullScreen()替代。
 
 **起始版本：** 9
 
 **废弃版本：** 12
 
-**替代接口：** [setWindowLayoutFullScreen](#setwindowlayoutfullscreen-2)(isLayoutFullScreen: boolean)
+**替代接口：** setWindowLayoutFullScreen(isLayoutFullScreen: boolean)
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -10959,15 +10959,15 @@ setWindowLimits(windowLimits: WindowLimits): Promise<WindowLimits>
 
 > **说明：** 
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，处于自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）的窗口在尺寸变化时受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。触发场景包括：应用主动改变窗口大小（如调用[resize()](#resize)）；系统调节窗口大小（如分辨率变化、显示大小缩放系数变化）；用户拖拽缩放窗口。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，处于自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）的窗口在尺寸变化时受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。触发场景包括：应用主动改变窗口大小（如调用[resize()](#resize)）；系统调节窗口大小（如分辨率变化、显示大小缩放系数变化）；用户拖拽缩放窗口。
 > 
-> - 非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，主窗口尺寸不受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束，其他类型窗口仍受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。
+> - 非[自由窗口](../../../windowmanager/window-terminology.md)状态下，主窗口尺寸不受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束，其他类型窗口仍受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。
 
 **起始版本：** 11
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowLimits(windowLimits: WindowLimits): Promise<WindowLimits>--><!--Device-Window-setWindowLimits(windowLimits: WindowLimits): Promise<WindowLimits>-End-->
+<!--Device-Window-setWindowLimits(windowLimits: WindowLimits): Promise&lt;WindowLimits&gt;--><!--Device-Window-setWindowLimits(windowLimits: WindowLimits): Promise&lt;WindowLimits&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -11030,15 +11030,15 @@ setWindowLimits(windowLimits: WindowLimits, isForcible: boolean): Promise<Window
 
 > **说明：** 
 > 
-> - [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，处于自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）的窗口在尺寸变化时受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。触发场景包括：应用主动改变窗口大小（如调用[resize()](#resize)）；系统调节窗口大小（如分辨率变化、显示大小缩放系数变化）；用户拖拽缩放窗口。
+> - [自由窗口](../../../windowmanager/window-terminology.md)状态下，处于自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）的窗口在尺寸变化时受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。触发场景包括：应用主动改变窗口大小（如调用[resize()](#resize)）；系统调节窗口大小（如分辨率变化、显示大小缩放系数变化）；用户拖拽缩放窗口。
 > 
-> - 非[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，主窗口尺寸不受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束，其他类型窗口仍受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。
+> - 非[自由窗口](../../../windowmanager/window-terminology.md)状态下，主窗口尺寸不受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束，其他类型窗口仍受[WindowLimits](arkts-arkui-window-windowlimits-i.md)约束。
 
 **起始版本：** 15
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowLimits(windowLimits: WindowLimits, isForcible: boolean): Promise<WindowLimits>--><!--Device-Window-setWindowLimits(windowLimits: WindowLimits, isForcible: boolean): Promise<WindowLimits>-End-->
+<!--Device-Window-setWindowLimits(windowLimits: WindowLimits, isForcible: boolean): Promise&lt;WindowLimits&gt;--><!--Device-Window-setWindowLimits(windowLimits: WindowLimits, isForcible: boolean): Promise&lt;WindowLimits&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -11104,7 +11104,7 @@ setWindowMask(windowMask: Array<Array<number>>): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowMask(windowMask: Array<Array<long>>): Promise<void>--><!--Device-Window-setWindowMask(windowMask: Array<Array<long>>): Promise<void>-End-->
+<!--Device-Window-setWindowMask(windowMask: Array&lt;Array&lt;long&gt;&gt;): Promise&lt;void&gt;--><!--Device-Window-setWindowMask(windowMask: Array&lt;Array&lt;long&gt;&gt;): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -11168,7 +11168,7 @@ setWindowMaskWithAlpha(windowMask: Uint8Array, maskWidth: number, maskHeight: nu
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-Window-setWindowMaskWithAlpha(windowMask: Uint8Array, maskWidth: int, maskHeight: int): Promise<void>--><!--Device-Window-setWindowMaskWithAlpha(windowMask: Uint8Array, maskWidth: int, maskHeight: int): Promise<void>-End-->
+<!--Device-Window-setWindowMaskWithAlpha(windowMask: Uint8Array, maskWidth: int, maskHeight: int): Promise&lt;void&gt;--><!--Device-Window-setWindowMaskWithAlpha(windowMask: Uint8Array, maskWidth: int, maskHeight: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -11194,7 +11194,7 @@ setWindowMaskWithAlpha(windowMask: Uint8Array, maskWidth: number, maskHeight: nu
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: 1. The window is not created or destroyed;                                         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause: Invalid window type. Only subwindows and float windows are supported. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause:         1. The maskWidth is not equal to the window width or the maskHeight is not equal to the window height.         2. The length of windowMask is not equal to maskWidth multiplied by maskHeight. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause:         1. The maskWidth is not equal to the window width or the maskHeight is not equal to the window height.         2. The length of windowMask is not equal to maskWidth multiplied by maskHeight. |
 
 **示例**
 
@@ -11240,7 +11240,7 @@ setWindowPrivacyMode(isPrivacyMode: boolean): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean): Promise<void>--><!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -11302,7 +11302,7 @@ setWindowPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback<void>): voi
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -11353,7 +11353,7 @@ setWindowShadowEnabled(enable: boolean): Promise<void>
 
 **需要权限：** ohos.permission.SET_WINDOW_TRANSPARENT
 
-<!--Device-Window-setWindowShadowEnabled(enable: boolean): Promise<void>--><!--Device-Window-setWindowShadowEnabled(enable: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowShadowEnabled(enable: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowShadowEnabled(enable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -11474,7 +11474,7 @@ setWindowSystemBarEnable(names: Array<'status'|'navigation'>): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowSystemBarEnable(names: Array<'status'|'navigation'>): Promise<void>--><!--Device-Window-setWindowSystemBarEnable(names: Array<'status'|'navigation'>): Promise<void>-End-->
+<!--Device-Window-setWindowSystemBarEnable(names: Array&lt;'status'|'navigation'&gt;): Promise&lt;void&gt;--><!--Device-Window-setWindowSystemBarEnable(names: Array&lt;'status'|'navigation'&gt;): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -11550,18 +11550,18 @@ setWindowSystemBarEnable(names: Array<'status' | 'navigation'>, callback: AsyncC
 > **说明：** 
 > 
 > 从API version 9开始支持，从API version 12开始废弃，建议使用Promise方式的
-> [setWindowSystemBarEnable()](#setwindowsystembarenable-2)
+> setWindowSystemBarEnable()
 > 替代。
 
 **起始版本：** 9
 
 **废弃版本：** 12
 
-**替代接口：** [setWindowSystemBarEnable](#setwindowsystembarenable-2)(names: Array&lt;'status' | 'navigation'&gt;)
+**替代接口：** setWindowSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;)
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowSystemBarEnable(names: Array<'status' | 'navigation'>, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowSystemBarEnable(names: Array<'status' | 'navigation'>, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -11633,7 +11633,7 @@ setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Promise<
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Promise<void>--><!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Promise<void>-End-->
+<!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Promise&lt;void&gt;--><!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -11712,18 +11712,18 @@ setWindowSystemBarProperties(systemBarProperties: SystemBarProperties, callback:
 > **说明：** 
 > 
 > 从API version 9开始支持，从API version 12开始废弃，建议使用Promise方式的
-> [setWindowSystemBarProperties()](#setwindowsystembarproperties-2)
+> setWindowSystemBarProperties()
 > 替代。
 
 **起始版本：** 9
 
 **废弃版本：** 12
 
-**替代接口：** [setWindowSystemBarProperties](#setwindowsystembarproperties-2)(systemBarProperties: SystemBarProperties)
+**替代接口：** setWindowSystemBarProperties(systemBarProperties: SystemBarProperties)
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -11799,7 +11799,7 @@ setWindowTitle(titleName: string): Promise<void>
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowTitle(titleName: string): Promise<void>--><!--Device-Window-setWindowTitle(titleName: string): Promise<void>-End-->
+<!--Device-Window-setWindowTitle(titleName: string): Promise&lt;void&gt;--><!--Device-Window-setWindowTitle(titleName: string): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -11979,7 +11979,7 @@ setWindowTopmost(isWindowTopmost: boolean): Promise<void>
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowTopmost(isWindowTopmost: boolean): Promise<void>--><!--Device-Window-setWindowTopmost(isWindowTopmost: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowTopmost(isWindowTopmost: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowTopmost(isWindowTopmost: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12076,7 +12076,7 @@ setWindowTouchable(isTouchable: boolean): Promise<void>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowTouchable(isTouchable: boolean): Promise<void>--><!--Device-Window-setWindowTouchable(isTouchable: boolean): Promise<void>-End-->
+<!--Device-Window-setWindowTouchable(isTouchable: boolean): Promise&lt;void&gt;--><!--Device-Window-setWindowTouchable(isTouchable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -12133,7 +12133,7 @@ setWindowTouchable(isTouchable: boolean, callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowTouchable(isTouchable: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setWindowTouchable(isTouchable: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setWindowTouchable(isTouchable: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setWindowTouchable(isTouchable: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -12189,7 +12189,7 @@ setWindowTransitionAnimation(transitionType: WindowTransitionType, animation: Tr
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-setWindowTransitionAnimation(transitionType: WindowTransitionType, animation: TransitionAnimation): Promise<void>--><!--Device-Window-setWindowTransitionAnimation(transitionType: WindowTransitionType, animation: TransitionAnimation): Promise<void>-End-->
+<!--Device-Window-setWindowTransitionAnimation(transitionType: WindowTransitionType, animation: TransitionAnimation): Promise&lt;void&gt;--><!--Device-Window-setWindowTransitionAnimation(transitionType: WindowTransitionType, animation: TransitionAnimation): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12214,7 +12214,7 @@ setWindowTransitionAnimation(transitionType: WindowTransitionType, animation: Tr
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed;         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-系统服务工作异常) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause: Invalid window type. Only main windows are supported. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter error. Possible cause:         1. Invalid parameter range;         2. Invalid parameter length. |
+| [1300016](../errorcode-window.md) | Parameter error. Possible cause:         1. Invalid parameter range;         2. Invalid parameter length. |
 
 **示例**
 
@@ -12270,14 +12270,14 @@ showWindow(callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 调用该接口前，建议先通过[loadContent](#loadcontent-1)方法或者
-> [setUIContent](#setuicontent-2)方法完成页面加载。如果应用主窗口没有完成页面加载，直接调用该接口，界面会
+> setUIContent方法完成页面加载。如果应用主窗口没有完成页面加载，直接调用该接口，界面会
 > 一直显示启动界面；如果系统窗口、应用子窗口、模态窗和全局悬浮窗没有完成页面加载，直接调用该接口，窗口会处于前台，但不可见。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-showWindow(callback: AsyncCallback<void>): void--><!--Device-Window-showWindow(callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-showWindow(callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-showWindow(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -12356,14 +12356,14 @@ showWindow(): Promise<void>
 > **说明：** 
 > 
 > 调用该接口前，建议优先通过[loadContent](#loadcontent-1)方法或者
-> [setUIContent](#setuicontent-2)方法完成页面加载。如果应用主窗口没有完成页面加载，直接调用该接口，界面会
+> setUIContent方法完成页面加载。如果应用主窗口没有完成页面加载，直接调用该接口，界面会
 > 一直显示启动界面；如果系统窗口、应用子窗口、模态窗和全局悬浮窗没有完成页面加载，直接调用该接口，窗口会处于前台，但不可见。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-showWindow(): Promise<void>--><!--Device-Window-showWindow(): Promise<void>-End-->
+<!--Device-Window-showWindow(): Promise&lt;void&gt;--><!--Device-Window-showWindow(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -12442,15 +12442,15 @@ showWindow(options: ShowWindowOptions): Promise<void>
 
 > **说明：** 
 > 
-> 调用该接口前，建议优先通过[loadContent](../../../reference/apis-arkui/arkts-apis-window-WindowStage.md#loadcontent9)方法或者
-> [setUIContent](#setuicontent-2)方法完成页面加载。如果应用主窗口没有完成页面加载，直接调用该接口，界面会
+> 调用该接口前，建议优先通过loadContent方法或者
+> setUIContent方法完成页面加载。如果应用主窗口没有完成页面加载，直接调用该接口，界面会
 > 一直显示启动界面；如果系统窗口、应用子窗口和全局悬浮窗没有完成页面加载，直接调用该接口，窗口会处于前台，但不可见。
 
 **起始版本：** 20
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-showWindow(options: ShowWindowOptions): Promise<void>--><!--Device-Window-showWindow(options: ShowWindowOptions): Promise<void>-End-->
+<!--Device-Window-showWindow(options: ShowWindowOptions): Promise&lt;void&gt;--><!--Device-Window-showWindow(options: ShowWindowOptions): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12473,7 +12473,7 @@ showWindow(options: ShowWindowOptions): Promise<void>
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Function showWindow cannot work correctly due to limited device capabilities. |
 | [1300002](../errorcode-window.md#1300002-窗口状态异常) | This window state is abnormal. Possible cause: The window is not created or destroyed. |
 | [1300004](../errorcode-window.md#1300004-无权限操作) | Unauthorized operation. Possible cause: Invalid window type. Modal subwindow and dialog window cannot set focusOnShow. |
-| [1300016](../errorcode-window.md#1300016-参数错误) | Parameter validation error. Possible cause: 1. The value of the parameter is out of the allowed range;         2. The length of the parameter exceeds the allowed length;         3. The parameter format is incorrect. |
+| [1300016](../errorcode-window.md) | Parameter validation error. Possible cause: 1. The value of the parameter is out of the allowed range;         2. The length of the parameter exceeds the allowed length;         3. The parameter format is incorrect. |
 
 **示例**
 
@@ -12533,13 +12533,13 @@ export default class EntryAbility extends UIAbility {
 snapshot(callback: AsyncCallback<image.PixelMap>): void
 ```
 
-获取窗口截图，使用callback异步回调。若当前窗口设置为隐私模式（可通过[setWindowPrivacyMode](#setwindowprivacymode-2)接口设置），截图结果为白屏。
+获取窗口截图，使用callback异步回调。若当前窗口设置为隐私模式（可通过setWindowPrivacyMode接口设置），截图结果为白屏。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-snapshot(callback: AsyncCallback<image.PixelMap>): void--><!--Device-Window-snapshot(callback: AsyncCallback<image.PixelMap>): void-End-->
+<!--Device-Window-snapshot(callback: AsyncCallback&lt;image.PixelMap&gt;): void--><!--Device-Window-snapshot(callback: AsyncCallback&lt;image.PixelMap&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -12579,13 +12579,13 @@ windowClass.snapshot((err: BusinessError, pixelMap: image.PixelMap) => {
 snapshot(): Promise<image.PixelMap>
 ```
 
-获取当前窗口截图。若当前窗口设置为隐私模式（可通过[setWindowPrivacyMode](#setwindowprivacymode-2)接口设置），截图结果为白屏。
+获取当前窗口截图。若当前窗口设置为隐私模式（可通过setWindowPrivacyMode接口设置），截图结果为白屏。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-snapshot(): Promise<image.PixelMap>--><!--Device-Window-snapshot(): Promise<image.PixelMap>-End-->
+<!--Device-Window-snapshot(): Promise&lt;image.PixelMap&gt;--><!--Device-Window-snapshot(): Promise&lt;image.PixelMap&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -12623,13 +12623,13 @@ promise.then((pixelMap: image.PixelMap) => {
 snapshotIgnorePrivacy(): Promise<image.PixelMap>
 ```
 
-获取当前窗口截图。即使当前窗口设置为隐私模式（可通过[setWindowPrivacyMode](#setwindowprivacymode-2)接口设置），仍可调用本接口返回当前窗口截图。
+获取当前窗口截图。即使当前窗口设置为隐私模式（可通过setWindowPrivacyMode接口设置），仍可调用本接口返回当前窗口截图。
 
 **起始版本：** 18
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-snapshotIgnorePrivacy(): Promise<image.PixelMap>--><!--Device-Window-snapshotIgnorePrivacy(): Promise<image.PixelMap>-End-->
+<!--Device-Window-snapshotIgnorePrivacy(): Promise&lt;image.PixelMap&gt;--><!--Device-Window-snapshotIgnorePrivacy(): Promise&lt;image.PixelMap&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12668,7 +12668,7 @@ promise.then((pixelMap: image.PixelMap) => {
 snapshotSync(): image.PixelMap
 ```
 
-获取当前窗口截图，此接口为同步接口。若当前窗口设置为隐私模式（[setWindowPrivacyMode](#setwindowprivacymode-2)接口设置），截图结果为白屏。
+获取当前窗口截图，此接口为同步接口。若当前窗口设置为隐私模式（setWindowPrivacyMode接口设置），截图结果为白屏。
 
 Stage模型下，该接口需要在[loadContent()](#loadcontent-1)或[setUIContent()](#setuicontent-1)调用生效后使用。
 
@@ -12716,7 +12716,7 @@ startMoving(): Promise<void>
 
 开始移动窗口，使用Promise异步回调。
 
-[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下，对系统窗口、应用主窗口、应用子窗口、全局悬浮窗和模态窗口生效。非自由窗口状态下，仅对系统窗口、应用子窗口、全局悬浮窗和模态窗口生效，应用主窗口调用该接口返回801或1300004错误码。
+[自由窗口](../../../windowmanager/window-terminology.md)状态下，对系统窗口、应用主窗口、应用子窗口、全局悬浮窗和模态窗口生效。非自由窗口状态下，仅对系统窗口、应用子窗口、全局悬浮窗和模态窗口生效，应用主窗口调用该接口返回801或1300004错误码。
 
 仅在onTouch事件（其中，事件类型必须为TouchType.Down）的回调方法中调用此接口才会有移动效果，成功调用此接口后，窗口将跟随鼠标或触摸点移动。
 
@@ -12726,7 +12726,7 @@ startMoving(): Promise<void>
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-startMoving(): Promise<void>--><!--Device-Window-startMoving(): Promise<void>-End-->
+<!--Device-Window-startMoving(): Promise&lt;void&gt;--><!--Device-Window-startMoving(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12815,7 +12815,7 @@ startMoving(offsetX: number, offsetY: number): Promise<void>
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-startMoving(offsetX: int, offsetY: int): Promise<void>--><!--Device-Window-startMoving(offsetX: int, offsetY: int): Promise<void>-End-->
+<!--Device-Window-startMoving(offsetX: int, offsetY: int): Promise&lt;void&gt;--><!--Device-Window-startMoving(offsetX: int, offsetY: int): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12902,7 +12902,7 @@ stopMoving(): Promise<void>
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-Window-stopMoving(): Promise<void>--><!--Device-Window-stopMoving(): Promise<void>-End-->
+<!--Device-Window-stopMoving(): Promise&lt;void&gt;--><!--Device-Window-stopMoving(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
 
@@ -12969,7 +12969,7 @@ destroy(callback: AsyncCallback<void>): void
 
 **替代接口：** [destroyWindow](#destroywindow-1)(callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-destroy(callback: AsyncCallback<void>): void--><!--Device-Window-destroy(callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-destroy(callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-destroy(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13013,7 +13013,7 @@ destroy(): Promise<void>
 
 **替代接口：** [destroyWindow](#destroywindow)()
 
-<!--Device-Window-destroy(): Promise<void>--><!--Device-Window-destroy(): Promise<void>-End-->
+<!--Device-Window-destroy(): Promise&lt;void&gt;--><!--Device-Window-destroy(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13047,7 +13047,7 @@ getAvoidArea(type: AvoidAreaType, callback: AsyncCallback<AvoidArea>): void
 
 主窗口/子窗口：
 
-- [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态的自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）下，  
+- [自由窗口](../../../windowmanager/window-terminology.md)状态的自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）下，  
 仅存在固定态软键盘（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_KEYBOARD）类型的避让区域。  
 - 主窗口在非自由窗口状态的自由悬浮窗口模式下，仅存在系统栏（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_SYSTEM）类型的避让区域。  
 - 主窗口在其余场景下，仅当在非自由悬浮窗口模式下或设备类型为Phone和Tablet，才能通过此接口获取计算后的避让区域，否则获取的避让区域为空。  
@@ -13068,7 +13068,7 @@ getAvoidArea(type: AvoidAreaType, callback: AsyncCallback<AvoidArea>): void
 
 **替代接口：** [getWindowAvoidArea](#getwindowavoidarea)
 
-<!--Device-Window-getAvoidArea(type: AvoidAreaType, callback: AsyncCallback<AvoidArea>): void--><!--Device-Window-getAvoidArea(type: AvoidAreaType, callback: AsyncCallback<AvoidArea>): void-End-->
+<!--Device-Window-getAvoidArea(type: AvoidAreaType, callback: AsyncCallback&lt;AvoidArea&gt;): void--><!--Device-Window-getAvoidArea(type: AvoidAreaType, callback: AsyncCallback&lt;AvoidArea&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13106,7 +13106,7 @@ getAvoidArea(type: AvoidAreaType): Promise<AvoidArea>
 
 主窗口/子窗口：
 
-- [自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态的自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）下，  
+- [自由窗口](../../../windowmanager/window-terminology.md)状态的自由悬浮窗口模式（即窗口模式为window.WindowStatusType.FLOATING）下，  
 仅存在固定态软键盘（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_KEYBOARD）类型的避让区域。  
 - 主窗口在非自由窗口状态的自由悬浮窗口模式下，仅存在系统栏（[AvoidAreaType](arkts-arkui-window-avoidareatype-e.md)为TYPE_SYSTEM）类型的避让区域。  
 - 主窗口在其余场景下，仅当在非自由悬浮窗口模式下或设备类型为Phone和Tablet，才能通过此接口获取计算后的避让区域，否则获取的避让区域为空。  
@@ -13127,7 +13127,7 @@ getAvoidArea(type: AvoidAreaType): Promise<AvoidArea>
 
 **替代接口：** [getWindowAvoidArea](#getwindowavoidarea)
 
-<!--Device-Window-getAvoidArea(type: AvoidAreaType): Promise<AvoidArea>--><!--Device-Window-getAvoidArea(type: AvoidAreaType): Promise<AvoidArea>-End-->
+<!--Device-Window-getAvoidArea(type: AvoidAreaType): Promise&lt;AvoidArea&gt;--><!--Device-Window-getAvoidArea(type: AvoidAreaType): Promise&lt;AvoidArea&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13176,7 +13176,7 @@ getColorSpace(): Promise<ColorSpace>
 
 **替代接口：** [getWindowColorSpace](#getwindowcolorspace)
 
-<!--Device-Window-getColorSpace(): Promise<ColorSpace>--><!--Device-Window-getColorSpace(): Promise<ColorSpace>-End-->
+<!--Device-Window-getColorSpace(): Promise&lt;ColorSpace&gt;--><!--Device-Window-getColorSpace(): Promise&lt;ColorSpace&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13218,7 +13218,7 @@ getColorSpace(callback: AsyncCallback<ColorSpace>): void
 
 **替代接口：** [getWindowColorSpace](#getwindowcolorspace)
 
-<!--Device-Window-getColorSpace(callback: AsyncCallback<ColorSpace>): void--><!--Device-Window-getColorSpace(callback: AsyncCallback<ColorSpace>): void-End-->
+<!--Device-Window-getColorSpace(callback: AsyncCallback&lt;ColorSpace&gt;): void--><!--Device-Window-getColorSpace(callback: AsyncCallback&lt;ColorSpace&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13262,7 +13262,7 @@ getProperties(callback: AsyncCallback<WindowProperties>): void
 
 **替代接口：** [getWindowProperties](#getwindowproperties)
 
-<!--Device-Window-getProperties(callback: AsyncCallback<WindowProperties>): void--><!--Device-Window-getProperties(callback: AsyncCallback<WindowProperties>): void-End-->
+<!--Device-Window-getProperties(callback: AsyncCallback&lt;WindowProperties&gt;): void--><!--Device-Window-getProperties(callback: AsyncCallback&lt;WindowProperties&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13306,7 +13306,7 @@ getProperties(): Promise<WindowProperties>
 
 **替代接口：** [getWindowProperties](#getwindowproperties)
 
-<!--Device-Window-getProperties(): Promise<WindowProperties>--><!--Device-Window-getProperties(): Promise<WindowProperties>-End-->
+<!--Device-Window-getProperties(): Promise&lt;WindowProperties&gt;--><!--Device-Window-getProperties(): Promise&lt;WindowProperties&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13348,7 +13348,7 @@ isShowing(callback: AsyncCallback<boolean>): void
 
 **替代接口：** [isWindowShowing](#iswindowshowing)
 
-<!--Device-Window-isShowing(callback: AsyncCallback<boolean>): void--><!--Device-Window-isShowing(callback: AsyncCallback<boolean>): void-End-->
+<!--Device-Window-isShowing(callback: AsyncCallback&lt;boolean&gt;): void--><!--Device-Window-isShowing(callback: AsyncCallback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13392,7 +13392,7 @@ isShowing(): Promise<boolean>
 
 **替代接口：** [isWindowShowing](#iswindowshowing)
 
-<!--Device-Window-isShowing(): Promise<boolean>--><!--Device-Window-isShowing(): Promise<boolean>-End-->
+<!--Device-Window-isShowing(): Promise&lt;boolean&gt;--><!--Device-Window-isShowing(): Promise&lt;boolean&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13435,7 +13435,7 @@ isSupportWideGamut(): Promise<boolean>
 
 **替代接口：** [isWindowSupportWideGamut](#iswindowsupportwidegamut)()
 
-<!--Device-Window-isSupportWideGamut(): Promise<boolean>--><!--Device-Window-isSupportWideGamut(): Promise<boolean>-End-->
+<!--Device-Window-isSupportWideGamut(): Promise&lt;boolean&gt;--><!--Device-Window-isSupportWideGamut(): Promise&lt;boolean&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13470,15 +13470,15 @@ isSupportWideGamut(callback: AsyncCallback<boolean>): void
 > **说明：** 
 > 
 > 从API version 8开始支持，从API version 9开始废弃，建议使用
-> [isWindowSupportWideGamut()](#iswindowsupportwidegamut-2)替代。
+> isWindowSupportWideGamut()替代。
 
 **起始版本：** 8
 
 **废弃版本：** 9
 
-**替代接口：** [isWindowSupportWideGamut](#iswindowsupportwidegamut-2)(callback: AsyncCallback&lt;boolean&gt;)
+**替代接口：** isWindowSupportWideGamut(callback: AsyncCallback&lt;boolean&gt;)
 
-<!--Device-Window-isSupportWideGamut(callback: AsyncCallback<boolean>): void--><!--Device-Window-isSupportWideGamut(callback: AsyncCallback<boolean>): void-End-->
+<!--Device-Window-isSupportWideGamut(callback: AsyncCallback&lt;boolean&gt;): void--><!--Device-Window-isSupportWideGamut(callback: AsyncCallback&lt;boolean&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13524,7 +13524,7 @@ moveTo(x: number, y: number): Promise<void>
 
 **替代接口：** [moveWindowTo](#movewindowto)(x: number, y: number)
 
-<!--Device-Window-moveTo(x: number, y: number): Promise<void>--><!--Device-Window-moveTo(x: number, y: number): Promise<void>-End-->
+<!--Device-Window-moveTo(x: number, y: number): Promise&lt;void&gt;--><!--Device-Window-moveTo(x: number, y: number): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13576,7 +13576,7 @@ moveTo(x: number, y: number, callback: AsyncCallback<void>): void
 
 **替代接口：** [moveWindowTo](#movewindowto)(x: number, y: number, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-moveTo(x: number, y: number, callback: AsyncCallback<void>): void--><!--Device-Window-moveTo(x: number, y: number, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-moveTo(x: number, y: number, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-moveTo(x: number, y: number, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13636,7 +13636,7 @@ resetSize(width: number, height: number): Promise<void>
 
 **替代接口：** [resize](#resize)(width: number, height: number)
 
-<!--Device-Window-resetSize(width: number, height: number): Promise<void>--><!--Device-Window-resetSize(width: number, height: number): Promise<void>-End-->
+<!--Device-Window-resetSize(width: number, height: number): Promise&lt;void&gt;--><!--Device-Window-resetSize(width: number, height: number): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13644,8 +13644,8 @@ resetSize(width: number, height: number): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| width | number | 是 | 当前窗口的目标宽度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md#401-参数检查失败)）。 |
-| height | number | 是 | 当前窗口的目标高度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md#401-参数检查失败)）。 |
+| width | number | 是 | 当前窗口的目标宽度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md)）。 |
+| height | number | 是 | 当前窗口的目标高度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md)）。 |
 
 **返回值：**
 
@@ -13700,7 +13700,7 @@ resetSize(width: number, height: number, callback: AsyncCallback<void>): void
 
 **替代接口：** [resize](#resize)(width: number, height: number, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-resetSize(width: number, height: number, callback: AsyncCallback<void>): void--><!--Device-Window-resetSize(width: number, height: number, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-resetSize(width: number, height: number, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-resetSize(width: number, height: number, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13708,8 +13708,8 @@ resetSize(width: number, height: number, callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| width | number | 是 | 当前窗口的目标宽度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md#401-参数检查失败)）。 |
-| height | number | 是 | 当前窗口的目标高度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md#401-参数检查失败)）。 |
+| width | number | 是 | 当前窗口的目标宽度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md)）。 |
+| height | number | 是 | 当前窗口的目标高度，单位为px，该参数仅支持整数输入，浮点数输入将向下取整，负值为非法参数（抛出错误码[401](../../../reference/errorcode-universal.md)）。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数。 |
 
 **示例**
@@ -13747,7 +13747,7 @@ setBackgroundColor(color: string): Promise<void>
 
 **替代接口：** [setWindowBackgroundColor](#setwindowbackgroundcolor)
 
-<!--Device-Window-setBackgroundColor(color: string): Promise<void>--><!--Device-Window-setBackgroundColor(color: string): Promise<void>-End-->
+<!--Device-Window-setBackgroundColor(color: string): Promise&lt;void&gt;--><!--Device-Window-setBackgroundColor(color: string): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13797,7 +13797,7 @@ setBackgroundColor(color: string, callback: AsyncCallback<void>): void
 
 **替代接口：** [setWindowBackgroundColor](#setwindowbackgroundcolor)
 
-<!--Device-Window-setBackgroundColor(color: string, callback: AsyncCallback<void>): void--><!--Device-Window-setBackgroundColor(color: string, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setBackgroundColor(color: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setBackgroundColor(color: string, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13846,7 +13846,7 @@ setBrightness(brightness: number): Promise<void>
 
 **替代接口：** [setWindowBrightness](#setwindowbrightness)(brightness: number)
 
-<!--Device-Window-setBrightness(brightness: number): Promise<void>--><!--Device-Window-setBrightness(brightness: number): Promise<void>-End-->
+<!--Device-Window-setBrightness(brightness: number): Promise&lt;void&gt;--><!--Device-Window-setBrightness(brightness: number): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13899,7 +13899,7 @@ setBrightness(brightness: number, callback: AsyncCallback<void>): void
 
 **替代接口：** [setWindowBrightness](#setwindowbrightness)(brightness: number, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-setBrightness(brightness: number, callback: AsyncCallback<void>): void--><!--Device-Window-setBrightness(brightness: number, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setBrightness(brightness: number, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setBrightness(brightness: number, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13946,7 +13946,7 @@ setColorSpace(colorSpace: ColorSpace): Promise<void>
 
 **替代接口：** [setWindowColorSpace](#setwindowcolorspace-1)(colorSpace:ColorSpace)
 
-<!--Device-Window-setColorSpace(colorSpace: ColorSpace): Promise<void>--><!--Device-Window-setColorSpace(colorSpace: ColorSpace): Promise<void>-End-->
+<!--Device-Window-setColorSpace(colorSpace: ColorSpace): Promise&lt;void&gt;--><!--Device-Window-setColorSpace(colorSpace: ColorSpace): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -13987,16 +13987,16 @@ setColorSpace(colorSpace: ColorSpace, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 从API version 8开始支持，从API version 9开始废弃，建议使用
-> [setWindowColorSpace()](#setwindowcolorspace-2)
+> setWindowColorSpace()
 > 替代。
 
 **起始版本：** 8
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowColorSpace](#setwindowcolorspace-2)(colorSpace:ColorSpace, callback: AsyncCallback&lt;void&gt;)
+**替代接口：** setWindowColorSpace(colorSpace:ColorSpace, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-setColorSpace(colorSpace: ColorSpace, callback: AsyncCallback<void>): void--><!--Device-Window-setColorSpace(colorSpace: ColorSpace, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setColorSpace(colorSpace: ColorSpace, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setColorSpace(colorSpace: ColorSpace, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14035,7 +14035,7 @@ setDimBehind(dimBehindValue: number, callback: AsyncCallback<void>): void
 
 **废弃版本：** 9
 
-<!--Device-Window-setDimBehind(dimBehindValue: number, callback: AsyncCallback<void>): void--><!--Device-Window-setDimBehind(dimBehindValue: number, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setDimBehind(dimBehindValue: number, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setDimBehind(dimBehindValue: number, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14074,7 +14074,7 @@ setDimBehind(dimBehindValue: number): Promise<void>
 
 **废弃版本：** 9
 
-<!--Device-Window-setDimBehind(dimBehindValue: number): Promise<void>--><!--Device-Window-setDimBehind(dimBehindValue: number): Promise<void>-End-->
+<!--Device-Window-setDimBehind(dimBehindValue: number): Promise&lt;void&gt;--><!--Device-Window-setDimBehind(dimBehindValue: number): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14123,7 +14123,7 @@ setFocusable(isFocusable: boolean): Promise<void>
 
 **替代接口：** [setWindowFocusable](#setwindowfocusable-1)(isFocusable: boolean)
 
-<!--Device-Window-setFocusable(isFocusable: boolean): Promise<void>--><!--Device-Window-setFocusable(isFocusable: boolean): Promise<void>-End-->
+<!--Device-Window-setFocusable(isFocusable: boolean): Promise&lt;void&gt;--><!--Device-Window-setFocusable(isFocusable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14165,16 +14165,16 @@ setFocusable(isFocusable: boolean, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowFocusable()](#setwindowfocusable-2)
+> setWindowFocusable()
 > 替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowFocusable](#setwindowfocusable-2)(isFocusable: boolean, callback: AsyncCallback&lt;void&gt;)
+**替代接口：** setWindowFocusable(isFocusable: boolean, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-setFocusable(isFocusable: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setFocusable(isFocusable: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setFocusable(isFocusable: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setFocusable(isFocusable: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14217,17 +14217,17 @@ setFullScreen(isFullScreen: boolean, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 从API version 6开始支持，从API version 9开始废弃，建议联合使用
-> [setWindowSystemBarEnable()](#setwindowsystembarenable-2)
-> 和[setWindowLayoutFullScreen()](#setwindowlayoutfullscreen-2)替代实现全
+> setWindowSystemBarEnable()
+> 和setWindowLayoutFullScreen()替代实现全
 > 屏。
 
 **起始版本：** 6
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowSystemBarEnable](#setwindowsystembarenable-2)(names: Array&lt;'status' | 'navigation'&gt;)
+**替代接口：** setWindowSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;)
 
-<!--Device-Window-setFullScreen(isFullScreen: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setFullScreen(isFullScreen: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setFullScreen(isFullScreen: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setFullScreen(isFullScreen: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14287,17 +14287,17 @@ setFullScreen(isFullScreen: boolean): Promise<void>
 > **说明：** 
 > 
 > 从API version 6开始支持，从API version 9开始废弃，建议联合使用
-> [setWindowSystemBarEnable()](#setwindowsystembarenable-2)
-> 和[setWindowLayoutFullScreen()](#setwindowlayoutfullscreen-2)替代实现全
+> setWindowSystemBarEnable()
+> 和setWindowLayoutFullScreen()替代实现全
 > 屏。
 
 **起始版本：** 6
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowSystemBarEnable](#setwindowsystembarenable-2)(names: Array&lt;'status' | 'navigation'&gt;)
+**替代接口：** setWindowSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;)
 
-<!--Device-Window-setFullScreen(isFullScreen: boolean): Promise<void>--><!--Device-Window-setFullScreen(isFullScreen: boolean): Promise<void>-End-->
+<!--Device-Window-setFullScreen(isFullScreen: boolean): Promise&lt;void&gt;--><!--Device-Window-setFullScreen(isFullScreen: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14364,7 +14364,7 @@ setKeepScreenOn(isKeepScreenOn: boolean): Promise<void>
 
 **替代接口：** [setWindowKeepScreenOn](#setwindowkeepscreenon-1)(isKeepScreenOn: boolean)
 
-<!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean): Promise<void>--><!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean): Promise<void>-End-->
+<!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean): Promise&lt;void&gt;--><!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14406,16 +14406,16 @@ setKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 从API version 6开始支持，从API version 9开始废弃，建议使用
-> [setWindowKeepScreenOn()](#setwindowkeepscreenon-2)
+> setWindowKeepScreenOn()
 > 替代。
 
 **起始版本：** 6
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowKeepScreenOn](#setwindowkeepscreenon-2)(isKeepScreenOn: boolean, callback: AsyncCallback&lt;void&gt;)
+**替代接口：** setWindowKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setKeepScreenOn(isKeepScreenOn: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14458,15 +14458,15 @@ setLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback<void>):
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowLayoutFullScreen()](#setwindowlayoutfullscreen-2)替代。
+> setWindowLayoutFullScreen()替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowLayoutFullScreen](#setwindowlayoutfullscreen-2)(isLayoutFullScreen: boolean)
+**替代接口：** setWindowLayoutFullScreen(isLayoutFullScreen: boolean)
 
-<!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14526,15 +14526,15 @@ setLayoutFullScreen(isLayoutFullScreen: boolean): Promise<void>
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowLayoutFullScreen()](#setwindowlayoutfullscreen-2)替代。
+> setWindowLayoutFullScreen()替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowLayoutFullScreen](#setwindowlayoutfullscreen-2)(isLayoutFullScreen: boolean)
+**替代接口：** setWindowLayoutFullScreen(isLayoutFullScreen: boolean)
 
-<!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean): Promise<void>--><!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean): Promise<void>-End-->
+<!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean): Promise&lt;void&gt;--><!--Device-Window-setLayoutFullScreen(isLayoutFullScreen: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14600,7 +14600,7 @@ setOutsideTouchable(touchable: boolean): Promise<void>
 
 **废弃版本：** 9
 
-<!--Device-Window-setOutsideTouchable(touchable: boolean): Promise<void>--><!--Device-Window-setOutsideTouchable(touchable: boolean): Promise<void>-End-->
+<!--Device-Window-setOutsideTouchable(touchable: boolean): Promise&lt;void&gt;--><!--Device-Window-setOutsideTouchable(touchable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14648,7 +14648,7 @@ setOutsideTouchable(touchable: boolean, callback: AsyncCallback<void>): void
 
 **废弃版本：** 9
 
-<!--Device-Window-setOutsideTouchable(touchable: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setOutsideTouchable(touchable: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setOutsideTouchable(touchable: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setOutsideTouchable(touchable: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14694,7 +14694,7 @@ setPrivacyMode(isPrivacyMode: boolean): Promise<void>
 
 **替代接口：** [setWindowPrivacyMode](#setwindowprivacymode-1)(isPrivacyMode: boolean)
 
-<!--Device-Window-setPrivacyMode(isPrivacyMode: boolean): Promise<void>--><!--Device-Window-setPrivacyMode(isPrivacyMode: boolean): Promise<void>-End-->
+<!--Device-Window-setPrivacyMode(isPrivacyMode: boolean): Promise&lt;void&gt;--><!--Device-Window-setPrivacyMode(isPrivacyMode: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14736,16 +14736,16 @@ setPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowPrivacyMode()](#setwindowprivacymode-2)
+> setWindowPrivacyMode()
 > 替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowPrivacyMode](#setwindowprivacymode-2)(isPrivacyMode: boolean, callback: AsyncCallback&lt;void&gt;)
+**替代接口：** setWindowPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-setPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setPrivacyMode(isPrivacyMode: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14788,16 +14788,16 @@ setSystemBarEnable(names: Array<'status' | 'navigation'>, callback: AsyncCallbac
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowSystemBarEnable()](#setwindowsystembarenable-2)
+> setWindowSystemBarEnable()
 > 替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowSystemBarEnable](#setwindowsystembarenable-2)(names: Array&lt;'status'|'navigation'&gt;)
+**替代接口：** setWindowSystemBarEnable(names: Array&lt;'status'|'navigation'&gt;)
 
-<!--Device-Window-setSystemBarEnable(names: Array<'status' | 'navigation'>, callback: AsyncCallback<void>): void--><!--Device-Window-setSystemBarEnable(names: Array<'status' | 'navigation'>, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14858,16 +14858,16 @@ setSystemBarEnable(names: Array<'status' | 'navigation'>): Promise<void>
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowSystemBarEnable()](#setwindowsystembarenable-2)
+> setWindowSystemBarEnable()
 > 替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowSystemBarEnable](#setwindowsystembarenable-2)(names: Array&lt;'status'|'navigation'&gt;)
+**替代接口：** setWindowSystemBarEnable(names: Array&lt;'status'|'navigation'&gt;)
 
-<!--Device-Window-setSystemBarEnable(names: Array<'status' | 'navigation'>): Promise<void>--><!--Device-Window-setSystemBarEnable(names: Array<'status' | 'navigation'>): Promise<void>-End-->
+<!--Device-Window-setSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;): Promise&lt;void&gt;--><!--Device-Window-setSystemBarEnable(names: Array&lt;'status' | 'navigation'&gt;): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -14929,16 +14929,16 @@ setSystemBarProperties(systemBarProperties: SystemBarProperties, callback: Async
 > **说明：** 
 > 
 > 从API version 6开始支持，从API version 9开始废弃，建议使用
-> [setWindowSystemBarProperties()](#setwindowsystembarproperties-2)
+> setWindowSystemBarProperties()
 > 替代。
 
 **起始版本：** 6
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowSystemBarProperties](#setwindowsystembarproperties-2)(systemBarProperties: SystemBarProperties)
+**替代接口：** setWindowSystemBarProperties(systemBarProperties: SystemBarProperties)
 
-<!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback<void>): void--><!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -15002,16 +15002,16 @@ setSystemBarProperties(systemBarProperties: SystemBarProperties): Promise<void>
 > **说明：** 
 > 
 > 从API version 6开始支持，从API version 9开始废弃，建议使用
-> [setWindowSystemBarProperties()](#setwindowsystembarproperties-2)
+> setWindowSystemBarProperties()
 > 替代。
 
 **起始版本：** 6
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowSystemBarProperties](#setwindowsystembarproperties-2)(systemBarProperties: SystemBarProperties)
+**替代接口：** setWindowSystemBarProperties(systemBarProperties: SystemBarProperties)
 
-<!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties): Promise<void>--><!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties): Promise<void>-End-->
+<!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties): Promise&lt;void&gt;--><!--Device-Window-setSystemBarProperties(systemBarProperties: SystemBarProperties): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -15084,7 +15084,7 @@ setTouchable(isTouchable: boolean): Promise<void>
 
 **替代接口：** [setWindowTouchable](#setwindowtouchable-1)(isTouchable: boolean)
 
-<!--Device-Window-setTouchable(isTouchable: boolean): Promise<void>--><!--Device-Window-setTouchable(isTouchable: boolean): Promise<void>-End-->
+<!--Device-Window-setTouchable(isTouchable: boolean): Promise&lt;void&gt;--><!--Device-Window-setTouchable(isTouchable: boolean): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -15126,16 +15126,16 @@ setTouchable(isTouchable: boolean, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > 从API version 7开始支持，从API version 9开始废弃，建议使用
-> [setWindowTouchable()](#setwindowtouchable-2)
+> setWindowTouchable()
 > 替代。
 
 **起始版本：** 7
 
 **废弃版本：** 9
 
-**替代接口：** [setWindowTouchable](#setwindowtouchable-2)(isTouchable: boolean, callback: AsyncCallback&lt;void&gt;)
+**替代接口：** setWindowTouchable(isTouchable: boolean, callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-setTouchable(isTouchable: boolean, callback: AsyncCallback<void>): void--><!--Device-Window-setTouchable(isTouchable: boolean, callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-setTouchable(isTouchable: boolean, callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-setTouchable(isTouchable: boolean, callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -15182,7 +15182,7 @@ show(callback: AsyncCallback<void>): void
 
 **替代接口：** [showWindow](#showwindow-1)(callback: AsyncCallback&lt;void&gt;)
 
-<!--Device-Window-show(callback: AsyncCallback<void>): void--><!--Device-Window-show(callback: AsyncCallback<void>): void-End-->
+<!--Device-Window-show(callback: AsyncCallback&lt;void&gt;): void--><!--Device-Window-show(callback: AsyncCallback&lt;void&gt;): void-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 
@@ -15226,7 +15226,7 @@ show(): Promise<void>
 
 **替代接口：** [showWindow](#showwindow)()
 
-<!--Device-Window-show(): Promise<void>--><!--Device-Window-show(): Promise<void>-End-->
+<!--Device-Window-show(): Promise&lt;void&gt;--><!--Device-Window-show(): Promise&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.WindowManager.WindowManager.Core
 

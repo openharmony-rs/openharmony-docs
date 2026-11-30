@@ -27,7 +27,7 @@
 
 ## 接口说明
 
-详细接口见[Pasteboard文档](../../reference/apis-basic-services-kit/c-apis/capi-pasteboard.md)。
+详细接口见[Pasteboard文档](../../reference/apis-basic-services-kit/c-apis/capi-basic-services-kit-pasteboard.md)。
 
 | 接口名称                                                     | 描述                                                    |
 | ------------------------------------------------------------ | ------------------------------------------------------- |

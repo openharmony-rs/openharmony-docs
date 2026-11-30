@@ -106,7 +106,7 @@ enum ArkUI_ObjectFit
 | ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_START = 12 | 图片大小不变，在Image组件中底部起始端对齐。<br>**起始版本：** 12<br><!--Device-ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_START = 12--><!--Device-ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_START = 12-End--> |
 | ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM = 13 | 图片大小不变，在Image组件中底部横向居中对齐。<br>**起始版本：** 12<br><!--Device-ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM = 13--><!--Device-ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM = 13-End--> |
 | ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_END = 14 | 图片大小不变，在Image组件中底部尾端对齐。<br>**起始版本：** 12<br><!--Device-ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_END = 14--><!--Device-ARKUI_OBJECT_FIT_NONE_AND_ALIGN_BOTTOM_END = 14-End--> |
-| ARKUI_OBJECT_FIT_NONE_MATRIX = 15 | 不改变图像原始大小，在Image组件中需要配合[ArkUI_NodeAttributeType](capi-native-node-h.md#arkui_nodeattributetype)中的NODE_IMAGE_IMAGE_MATRIX使用， 通过矩阵变换控制图像的显示效果（如缩放、旋转、平移等）。 若不配合NODE_IMAGE_IMAGE_MATRIX使用，该枚举值将无法生效。<br>**起始版本：** 21<br><!--Device-ARKUI_OBJECT_FIT_NONE_MATRIX = 15--><!--Device-ARKUI_OBJECT_FIT_NONE_MATRIX = 15-End--> |
+| ARKUI_OBJECT_FIT_NONE_MATRIX = 15 | 不改变图像原始大小，在Image组件中需要配合[ArkUI_NodeAttributeType](capi-native-node-h.md)中的NODE_IMAGE_IMAGE_MATRIX使用， 通过矩阵变换控制图像的显示效果（如缩放、旋转、平移等）。 若不配合NODE_IMAGE_IMAGE_MATRIX使用，该枚举值将无法生效。<br>**起始版本：** 21<br><!--Device-ARKUI_OBJECT_FIT_NONE_MATRIX = 15--><!--Device-ARKUI_OBJECT_FIT_NONE_MATRIX = 15-End--> |
 
 ### ArkUI_ImageInterpolation
 

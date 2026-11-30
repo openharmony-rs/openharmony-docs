@@ -10,7 +10,7 @@ declare class TextAttribute extends CommonMethod<TextAttribute>
 
 **起始版本：** 7
 
-<!--Device-unnamed-declare class TextAttribute extends CommonMethod<TextAttribute>--><!--Device-unnamed-declare class TextAttribute extends CommonMethod<TextAttribute>-End-->
+<!--Device-unnamed-declare class TextAttribute extends CommonMethod&lt;TextAttribute&gt;--><!--Device-unnamed-declare class TextAttribute extends CommonMethod&lt;TextAttribute&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -130,7 +130,7 @@ compressLeadingPunctuation(enabled: Optional<boolean>)
 
 **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-compressLeadingPunctuation(enabled: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-compressLeadingPunctuation(enabled: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-compressLeadingPunctuation(enabled: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-compressLeadingPunctuation(enabled: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -154,7 +154,7 @@ contentTransition(transition: Optional<ContentTransition>)
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-contentTransition(transition: Optional<ContentTransition>): TextAttribute--><!--Device-TextAttribute-contentTransition(transition: Optional<ContentTransition>): TextAttribute-End-->
+<!--Device-TextAttribute-contentTransition(transition: Optional&lt;ContentTransition&gt;): TextAttribute--><!--Device-TextAttribute-contentTransition(transition: Optional&lt;ContentTransition&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -185,7 +185,7 @@ copyOption(value: CopyOptions)
 - 默认情况下，长按选中文本可拖拽。若要取消此功能，可将 `draggable` 设置为 `false`。  
 - 若需要支持Ctrl+C复制，需同时设置[textSelectable](#textselectable)为TextSelectableMode.SELECTABLE_FOCUSABLE。
 
-此时Text会监听onClick事件，手势事件为非冒泡事件，若需要点击Text组件区域响应父组件的点击手势事件，建议在父组件上使用[parallelGesture](arkts-arkui-common-comp-commonmethod-c.md#parallelgesture)绑定手势识别，也可参考[示例7（设置文本识别）](../../../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#示例7设置文本识别)。
+此时Text会监听onClick事件，手势事件为非冒泡事件，若需要点击Text组件区域响应父组件的点击手势事件，建议在父组件上使用[parallelGesture](arkts-arkui-common-comp-commonmethod-c.md#parallelgesture)绑定手势识别，也可参考示例7（设置文本识别）。
 
 由于卡片没有长按事件，此场景下长按文本，不会弹出文本选择菜单。
 
@@ -373,7 +373,7 @@ enableAutoSpacing(enabled: Optional<boolean>)
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-enableAutoSpacing(enabled: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-enableAutoSpacing(enabled: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-enableAutoSpacing(enabled: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-enableAutoSpacing(enabled: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -505,7 +505,7 @@ fallbackLineSpacing(enabled: Optional<boolean>)
 
 **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-fallbackLineSpacing(enabled: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-fallbackLineSpacing(enabled: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-fallbackLineSpacing(enabled: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-fallbackLineSpacing(enabled: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -632,11 +632,11 @@ fontFeature(value: string)
 
 设置文字特性效果，比如数字等宽的特性。
 
-格式为：normal \| \<feature-tag-value\>
+格式为：normal \| \&lt;feature-tag-value\&gt;
 
-\<feature-tag-value\>的格式为：\<string\> \[ \<integer\> \| on \| off ]
+\&lt;feature-tag-value\&gt;的格式为：\&lt;string\&gt; \[ \&lt;integer\&gt; \| on \| off ]
 
-\<feature-tag-value\>的个数可以有多个，中间用','隔开。
+\&lt;feature-tag-value\&gt;的个数可以有多个，中间用','隔开。
 
 例如，使用等宽数字的输入格式为："ss01" on。
 
@@ -669,7 +669,7 @@ fontFeature(value: string)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | string | 是 | 文字特性效果，格式为：normal &#124; <feature-tag-value>。<feature-tag-value>的格式为：<string> [<integer> &#124; on &#124; off]，多个之间用','隔开。例如："ss01" on。 |
+| value | string | 是 | 文字特性效果，格式为：normal &#124; &lt;feature-tag-value&gt;。&lt;feature-tag-value&gt;的格式为：&lt;string&gt; [&lt;integer&gt; &#124; on &#124; off]，多个之间用','隔开。例如："ss01" on。 |
 
 ## fontSize
 
@@ -739,7 +739,7 @@ fontVariations(fontVariations: Array<FontVariation>)
 
 **卡片能力：** 从API版本26.0.1开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextAttribute-fontVariations(fontVariations: Array<FontVariation>): TextAttribute--><!--Device-TextAttribute-fontVariations(fontVariations: Array<FontVariation>): TextAttribute-End-->
+<!--Device-TextAttribute-fontVariations(fontVariations: Array&lt;FontVariation&gt;): TextAttribute--><!--Device-TextAttribute-fontVariations(fontVariations: Array&lt;FontVariation&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -888,7 +888,7 @@ includeFontPadding(include: Optional<boolean>)
 
 **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-includeFontPadding(include: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-includeFontPadding(include: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-includeFontPadding(include: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-includeFontPadding(include: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -952,7 +952,7 @@ letterSpacing(value: number | ResourceStr)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | 文本字符间距。<br>单位：[fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位) <br>从API version 20开始，支持Resource类型。<br>**适用版本：** 20 |
+| value | number &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | 文本字符间距。<br>单位：fp <br>从API version 20开始，支持Resource类型。<br>**适用版本：** 20 |
 
 ## lineBreakStrategy
 
@@ -1114,7 +1114,7 @@ marqueeOptions(options: Optional<TextMarqueeOptions>)
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-marqueeOptions(options: Optional<TextMarqueeOptions>): TextAttribute--><!--Device-TextAttribute-marqueeOptions(options: Optional<TextMarqueeOptions>): TextAttribute-End-->
+<!--Device-TextAttribute-marqueeOptions(options: Optional&lt;TextMarqueeOptions&gt;): TextAttribute--><!--Device-TextAttribute-marqueeOptions(options: Optional&lt;TextMarqueeOptions&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1180,7 +1180,7 @@ maxFontSize小于等于0或者maxFontSize小于minFontSize时，自适应字号�
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 文本最大显示字号。<br>取值范围：大于0且大于等于minFontSize。<br>单位：[fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位) <br>**说明：** <br>设置的值≤0或小于minFontSize时，自适应字号不生效，此时按照fontSize属性的值生效。 |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 文本最大显示字号。<br>取值范围：大于0且大于等于minFontSize。<br>单位：fp <br>**说明：** <br>设置的值≤0或小于minFontSize时，自适应字号不生效，此时按照fontSize属性的值生效。 |
 
 ## maxLineHeight
 
@@ -1292,7 +1292,7 @@ minFontSize小于或等于0时，自适应字号不生效，此时按照[fontSiz
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 文本最小显示字号。<br>取值范围：大于0。<br>单位：[fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位) <br>**说明：** <br>设置的值≤0时，自适应字号不生效，此时按照fontSize属性的值生效。 |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 文本最小显示字号。<br>取值范围：大于0。<br>单位：fp <br>**说明：** <br>设置的值≤0时，自适应字号不生效，此时按照fontSize属性的值生效。 |
 
 ## minLineHeight
 
@@ -1342,7 +1342,7 @@ minLines(minLines: Optional<number>)
 
 **卡片能力：** 从API版本22开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextAttribute-minLines(minLines: Optional<number>): TextAttribute--><!--Device-TextAttribute-minLines(minLines: Optional<number>): TextAttribute-End-->
+<!--Device-TextAttribute-minLines(minLines: Optional&lt;number&gt;): TextAttribute--><!--Device-TextAttribute-minLines(minLines: Optional&lt;number&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1390,7 +1390,7 @@ onMarqueeStateChange(callback: Callback<MarqueeState>)
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-onMarqueeStateChange(callback: Callback<MarqueeState>): TextAttribute--><!--Device-TextAttribute-onMarqueeStateChange(callback: Callback<MarqueeState>): TextAttribute-End-->
+<!--Device-TextAttribute-onMarqueeStateChange(callback: Callback&lt;MarqueeState&gt;): TextAttribute--><!--Device-TextAttribute-onMarqueeStateChange(callback: Callback&lt;MarqueeState&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1448,7 +1448,7 @@ onWillCopy(callback: Callback<string, boolean>)
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-onWillCopy(callback: Callback<string, boolean>): TextAttribute--><!--Device-TextAttribute-onWillCopy(callback: Callback<string, boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-onWillCopy(callback: Callback&lt;string, boolean&gt;): TextAttribute--><!--Device-TextAttribute-onWillCopy(callback: Callback&lt;string, boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1480,7 +1480,7 @@ optimizeTrailingSpace(optimize: Optional<boolean>)
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-optimizeTrailingSpace(optimize: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-optimizeTrailingSpace(optimize: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-optimizeTrailingSpace(optimize: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-optimizeTrailingSpace(optimize: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1504,7 +1504,7 @@ orphanCharOptimization(enabled: Optional<boolean>)
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-orphanCharOptimization(enabled: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-orphanCharOptimization(enabled: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-orphanCharOptimization(enabled: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-orphanCharOptimization(enabled: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1554,7 +1554,7 @@ punctuationOverflow(enabled: Optional<boolean>)
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-punctuationOverflow(enabled: Optional<boolean>): TextAttribute--><!--Device-TextAttribute-punctuationOverflow(enabled: Optional<boolean>): TextAttribute-End-->
+<!--Device-TextAttribute-punctuationOverflow(enabled: Optional&lt;boolean&gt;): TextAttribute--><!--Device-TextAttribute-punctuationOverflow(enabled: Optional&lt;boolean&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1689,7 +1689,7 @@ strokeColor(color: Optional<ResourceColor>)
 
 **卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextAttribute-strokeColor(color: Optional<ResourceColor>): TextAttribute--><!--Device-TextAttribute-strokeColor(color: Optional<ResourceColor>): TextAttribute-End-->
+<!--Device-TextAttribute-strokeColor(color: Optional&lt;ResourceColor&gt;): TextAttribute--><!--Device-TextAttribute-strokeColor(color: Optional&lt;ResourceColor&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1721,7 +1721,7 @@ strokeJoinStyle(strokeJoinStyle: StrokeJoinStyle | undefined)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| strokeJoinStyle | [StrokeJoinStyle](../arkts-apis/arkts-arkui-strokejoinstyle-e.md) &#124; undefined | 是 | 文本描边拐角样式。<br>值为**undefined**时，按**StrokeJoinStyle.MITER_JOIN**处理。具体枚举值及其说明请参考[StrokeJoinStyle](../../../reference/apis-arkui/arkui-ts/ts-text-common.md#strokejoinstyle)。 |
+| strokeJoinStyle | [StrokeJoinStyle](../arkts-apis/arkts-arkui-strokejoinstyle-e.md) &#124; undefined | 是 | 文本描边拐角样式。<br>值为**undefined**时，按**StrokeJoinStyle.MITER_JOIN**处理。具体枚举值及其说明请参考StrokeJoinStyle。 |
 
 ## strokeWidth
 
@@ -1739,7 +1739,7 @@ strokeWidth(width: Optional<LengthMetrics>)
 
 **卡片能力：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextAttribute-strokeWidth(width: Optional<LengthMetrics>): TextAttribute--><!--Device-TextAttribute-strokeWidth(width: Optional<LengthMetrics>): TextAttribute-End-->
+<!--Device-TextAttribute-strokeWidth(width: Optional&lt;LengthMetrics&gt;): TextAttribute--><!--Device-TextAttribute-strokeWidth(width: Optional&lt;LengthMetrics&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1763,7 +1763,7 @@ tailIndents(value: Optional<LengthMetrics | Array<LengthMetrics>>)
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-tailIndents(value: Optional<LengthMetrics | Array<LengthMetrics>>): TextAttribute--><!--Device-TextAttribute-tailIndents(value: Optional<LengthMetrics | Array<LengthMetrics>>): TextAttribute-End-->
+<!--Device-TextAttribute-tailIndents(value: Optional&lt;LengthMetrics | Array&lt;LengthMetrics&gt;&gt;): TextAttribute--><!--Device-TextAttribute-tailIndents(value: Optional&lt;LengthMetrics | Array&lt;LengthMetrics&gt;&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1853,7 +1853,7 @@ textContentAlign(textContentAlign: Optional<TextContentAlign>)
 
 **原子化服务API：** 从API版本21开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-textContentAlign(textContentAlign: Optional<TextContentAlign>): TextAttribute--><!--Device-TextAttribute-textContentAlign(textContentAlign: Optional<TextContentAlign>): TextAttribute-End-->
+<!--Device-TextAttribute-textContentAlign(textContentAlign: Optional&lt;TextContentAlign&gt;): TextAttribute--><!--Device-TextAttribute-textContentAlign(textContentAlign: Optional&lt;TextContentAlign&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1909,7 +1909,7 @@ textIndent(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 首行文本缩进。<br>单位：[fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位) <br>取值范围：大于等于0。设置负数时，按默认值处理。 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 首行文本缩进。<br>单位：fp <br>取值范围：大于等于0。设置负数时，按默认值处理。 |
 
 ## textOverflow
 
@@ -1928,7 +1928,7 @@ textOverflow(options: TextOverflowOptions)
 字母为单位进行截断，可设置wordBreak属性为WordBreak.BREAK_ALL。  
 - 折行规则参考[lineBreakStrategy](#linebreakstrategy)。该属性在[wordBreak](#wordbreak)不等  
 于WordBreak.BREAK_ALL的时候生效，不支持连词符。  
-- 从API version 11开始，建议优先组合[textOverflow](#textoverflow)和[wordBreak](#wordbreak)属性来设置截断方式，具体详见[示例4（设置文本断行及折行）](../../../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#示例4设置文本断行及折行)<!--RP1--><!--RP1 End-->。
+- 从API version 11开始，建议优先组合[textOverflow](#textoverflow)和[wordBreak](#wordbreak)属性来设置截断方式，具体详见示例4（设置文本断行及折行）<!--RP1--><!--RP1 End-->。
 
 当TextOverflowOptions设置为TextOverflow.MARQUEE时：
 
@@ -2001,7 +2001,7 @@ textShadow(value: ShadowOptions | Array<ShadowOptions>)
 
 **卡片能力：** 从API版本10开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextAttribute-textShadow(value: ShadowOptions | Array<ShadowOptions>): TextAttribute--><!--Device-TextAttribute-textShadow(value: ShadowOptions | Array<ShadowOptions>): TextAttribute-End-->
+<!--Device-TextAttribute-textShadow(value: ShadowOptions | Array&lt;ShadowOptions&gt;): TextAttribute--><!--Device-TextAttribute-textShadow(value: ShadowOptions | Array&lt;ShadowOptions&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2031,7 +2031,7 @@ textVerticalAlign(textVerticalAlign: Optional<TextVerticalAlign>)
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextAttribute-textVerticalAlign(textVerticalAlign: Optional<TextVerticalAlign>): TextAttribute--><!--Device-TextAttribute-textVerticalAlign(textVerticalAlign: Optional<TextVerticalAlign>): TextAttribute-End-->
+<!--Device-TextAttribute-textVerticalAlign(textVerticalAlign: Optional&lt;TextVerticalAlign&gt;): TextAttribute--><!--Device-TextAttribute-textVerticalAlign(textVerticalAlign: Optional&lt;TextVerticalAlign&gt;): TextAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

@@ -49,7 +49,7 @@ target_link_libraries(entry PUBLIC libavmetadata_extractor.so libnative_media_co
 
 开发者通过引入[avimage_generator.h](../../reference/apis-media-kit/c-apis/capi-avimage-generator-h.md)、[avimage_generator_base.h](../../reference/apis-media-kit/c-apis/capi-avimage-generator-base-h.md)和[native_averrors.h](../../reference/apis-avcodec-kit/c-apis/capi-native-averrors-h.md)头文件，使用获取视频帧相关API。
 
-详细的API说明请参考[AVImageGenerator API参考](../../reference/apis-media-kit/c-apis/capi-avimagegenerator.md)。
+详细的API说明请参考[AVImageGenerator API参考](../../reference/apis-media-kit/c-apis/capi-media-kit-avimagegenerator.md)。
 
 1. 使用OH_AVImageGenerator_Create()创建实例。
    ```c

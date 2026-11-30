@@ -17,7 +17,7 @@
 
 ## 接口说明
 
-以下是系统字体相关的常用接口和结构体，详细接口说明请参考[Drawing](../reference/apis-arkgraphics2d/c-apis/capi-drawing.md)。
+以下是系统字体相关的常用接口和结构体，详细接口说明请参考[Drawing](../reference/apis-arkgraphics2d/c-apis/capi-arkgraphics2d-drawing.md)。
 
 | 接口名 | 描述 | 
 | -------- | -------- |

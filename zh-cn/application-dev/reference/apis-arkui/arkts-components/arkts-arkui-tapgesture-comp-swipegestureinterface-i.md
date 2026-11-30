@@ -10,7 +10,7 @@ interface SwipeGestureInterface extends GestureInterface<SwipeGestureInterface>
 
 **起始版本：** 8
 
-<!--Device-unnamed-interface SwipeGestureInterface extends GestureInterface<SwipeGestureInterface>--><!--Device-unnamed-interface SwipeGestureInterface extends GestureInterface<SwipeGestureInterface>-End-->
+<!--Device-unnamed-interface SwipeGestureInterface extends GestureInterface&lt;SwipeGestureInterface&gt;--><!--Device-unnamed-interface SwipeGestureInterface extends GestureInterface&lt;SwipeGestureInterface&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -20,7 +20,7 @@ interface SwipeGestureInterface extends GestureInterface<SwipeGestureInterface>
 (value?: { fingers?: number; direction?: SwipeDirection; speed?: number }): SwipeGestureInterface
 ```
 
-继承自[GestureInterface<T>](arkts-arkui-tapgesture-comp-gestureinterface-i.md)，设置快滑手势事件。
+继承自[GestureInterface&lt;T&gt;](arkts-arkui-tapgesture-comp-gestureinterface-i.md)，设置快滑手势事件。
 
 **起始版本：** 8
 

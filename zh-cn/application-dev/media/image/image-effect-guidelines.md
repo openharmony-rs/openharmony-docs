@@ -17,7 +17,7 @@ ImageEffect提供了一系列接口用于图像的编辑。开发者可以通过
 
 ## 接口说明
 
-详细的接口说明请参考[ImageEffect](../../reference/apis-image-kit/c-apis/capi-imageeffect.md)。
+详细的接口说明请参考[ImageEffect](../../reference/apis-image-kit/c-apis/capi-image-kit-imageeffect.md)。
 
 ## 开发步骤
 
@@ -154,7 +154,7 @@ target_link_libraries(entry PUBLIC
 
    XComponent模块的具体使用方法请参考[XComponent组件参考](../../reference/apis-arkui/arkts-apis/arkts-arkui-typenode-xcomponent-t.md)。
 
-   NativeWindow模块的具体使用方法请参考[OHNativeWindow](../../reference/apis-arkgraphics2d/c-apis/capi-nativewindow.md)。
+   NativeWindow模块的具体使用方法请参考[OHNativeWindow](../../reference/apis-arkgraphics2d/c-apis/capi-arkgraphics2d-nativewindow.md)。
 
    Camera的具体使用方法请参考[Camera预览参考](../camera/native-camera-preview.md)。
 

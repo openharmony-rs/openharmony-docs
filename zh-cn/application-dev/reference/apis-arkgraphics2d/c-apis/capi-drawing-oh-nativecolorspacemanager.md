@@ -1,4 +1,4 @@
-# OH_NativeColorSpaceManager
+# OH_NativeColorSpaceManager（drawing）
 
 ```c
 typedef struct OH_NativeColorSpaceManager OH_NativeColorSpaceManager

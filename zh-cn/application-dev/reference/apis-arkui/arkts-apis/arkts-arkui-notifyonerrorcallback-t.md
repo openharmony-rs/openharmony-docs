@@ -4,7 +4,7 @@
 export type NotifyOnErrorCallback = (error: RecoverableStorageError) => void
 ```
 
-定义用于上报[RecoverableStorage](../../../ui/state-management/arkts-new-recoverablestorage.md)错误的回调。回调在UI线程执行，回调内不应抛出异常。
+定义用于上报RecoverableStorage错误的回调。回调在UI线程执行，回调内不应抛出异常。
 
 **起始版本：** 26.1.0
 

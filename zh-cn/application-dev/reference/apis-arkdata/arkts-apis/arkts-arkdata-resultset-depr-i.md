@@ -230,7 +230,7 @@ getLong(columnIndex: number): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | 以Long形式返回指定列的值。<br>该接口支持的数据范围是：Number.MIN_SAFE_INTEGER ~ Number.MAX_SAFE_INTEGER，若超出该范围，建议使用[getDouble](../../../reference/apis-arkdata/js-apis-data-resultset.md#getdouble)。 |
+| number | 以Long形式返回指定列的值。<br>该接口支持的数据范围是：Number.MIN_SAFE_INTEGER ~ Number.MAX_SAFE_INTEGER，若超出该范围，建议使用getDouble。 |
 
 **示例**
 
@@ -572,7 +572,7 @@ columnCount: number
 columnNames: Array<string>
 ```
 
-columnNames: Array<string>
+columnNames: Array&lt;string&gt;
 
 获取结果集中所有列的名称。
 
@@ -584,7 +584,7 @@ columnNames: Array<string>
 
 **替代接口：** [columnNames](arkts-arkdata-relationalstore-resultset-i.md#columnnames)
 
-<!--Device-ResultSet-columnNames: Array<string>--><!--Device-ResultSet-columnNames: Array<string>-End-->
+<!--Device-ResultSet-columnNames: Array&lt;string&gt;--><!--Device-ResultSet-columnNames: Array&lt;string&gt;-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 

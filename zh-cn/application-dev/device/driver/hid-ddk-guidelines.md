@@ -63,7 +63,7 @@ HidDdk（HID Driver Development Kit）是为开发者提供的HID设备驱动程
 | int32_t OH_Hid_GetReport(Hid_DeviceHandle *dev, Hid_ReportType reportType, uint8_t *data, uint32_t buffSize) | 获取设备报告。 |
 | int32_t OH_Hid_GetReportDescriptor(Hid_DeviceHandle *dev, uint8_t *buf, uint32_t buffSize, uint32_t *bytesRead) | 获取设备报告描述符。 |
 
-详细的接口说明请参考[HidDdk](../../reference/apis-driver-development-kit/c-apis/capi-hidddk.md)。
+详细的接口说明请参考[HidDdk](../../reference/apis-driver-development-kit/c-apis/capi-driver-development-kit-hidddk.md)。
 
 ## 开发步骤
 

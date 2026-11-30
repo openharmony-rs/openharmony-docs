@@ -40,8 +40,8 @@ GenericsTask的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| func | (...args: A) =&gt; R &#124; Promise&lt;R&gt; | 是 | 待执行的函数，必须使用[@Concurrent装饰器](../../../arkts-utils/taskpool-introduction.md#concurrent装饰器)装饰，支持的函数返回值类型请参考[序列化支持类型](../../../reference/apis-arkts/js-apis-taskpool.md#序列化支持类型)。 |
-| args | A | 是 | 任务执行函数的入参，支持的参数类型请参考[序列化支持类型](../../../reference/apis-arkts/js-apis-taskpool.md#序列化支持类型)。默认值为undefined。 |
+| func | (...args: A) =&gt; R &#124; Promise&lt;R&gt; | 是 | 待执行的函数，必须使用[@Concurrent装饰器](../../../arkts-utils/taskpool-introduction.md#concurrent装饰器)装饰，支持的函数返回值类型请参考[序列化支持类型](arkts-arkts-taskpool.md)。 |
+| args | A | 是 | 任务执行函数的入参，支持的参数类型请参考[序列化支持类型](arkts-arkts-taskpool.md)。默认值为undefined。 |
 
 **错误码：**
 
@@ -96,8 +96,8 @@ GenericsTask的构造函数，可以指定任务名称。
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | name | string | 是 | 泛型任务名称。 |
-| func | (...args: A) =&gt; R &#124; Promise&lt;R&gt; | 是 | 待执行的函数，必须使用[@Concurrent装饰器](../../../arkts-utils/taskpool-introduction.md#concurrent装饰器)装饰，支持的函数返回值类型请参考[序列化支持类型](../../../reference/apis-arkts/js-apis-taskpool.md#序列化支持类型)。 |
-| args | A | 是 | 任务执行传入函数的入参，支持的参数类型请参考[序列化支持类型](../../../reference/apis-arkts/js-apis-taskpool.md#序列化支持类型)。默认值为undefined。 |
+| func | (...args: A) =&gt; R &#124; Promise&lt;R&gt; | 是 | 待执行的函数，必须使用[@Concurrent装饰器](../../../arkts-utils/taskpool-introduction.md#concurrent装饰器)装饰，支持的函数返回值类型请参考[序列化支持类型](arkts-arkts-taskpool.md)。 |
+| args | A | 是 | 任务执行传入函数的入参，支持的参数类型请参考[序列化支持类型](arkts-arkts-taskpool.md)。默认值为undefined。 |
 
 **错误码：**
 

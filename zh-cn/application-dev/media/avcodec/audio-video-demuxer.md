@@ -29,7 +29,7 @@
 
 ## 开发指导
 
-详细的API说明参考[AVDemuxer](../../reference/apis-avcodec-kit/c-apis/capi-avdemuxer.md)和[AVSource](../../reference/apis-avcodec-kit/c-apis/capi-avsource.md)
+详细的API说明参考[AVDemuxer](../../reference/apis-avcodec-kit/c-apis/capi-avcodec-kit-avdemuxer.md)和[AVSource](../../reference/apis-avcodec-kit/c-apis/capi-avcodec-kit-avsource.md)
 
 > **说明**
 >

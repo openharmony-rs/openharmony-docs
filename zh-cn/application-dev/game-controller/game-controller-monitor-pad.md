@@ -24,7 +24,7 @@ Game Controller Kit支持的手柄键位参考图如下：
 
 ## 接口说明
 
-接口详细介绍请参考[GameController](../reference/apis-game-controller-kit/c-apis/capi-gamecontroller.md)。
+接口详细介绍请参考[GameController](../reference/apis-game-controller-kit/c-apis/capi-game-controller-kit-gamecontroller.md)。
 
 | 接口名 | 描述 | 
 | -------- | -------- |

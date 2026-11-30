@@ -13,7 +13,7 @@
 
 - Surface模式
 
-  编码器通过[NativeWindow](../../reference/apis-arkgraphics2d/c-apis/capi-nativewindow.md)来获取输入数据，可以与其他模块对接（如相机模块）。适用于与相机、屏幕录制等数据源直接对接的编码场景。
+  编码器通过[NativeWindow](../../reference/apis-arkgraphics2d/c-apis/capi-arkgraphics2d-nativewindow.md)来获取输入数据，可以与其他模块对接（如相机模块）。适用于与相机、屏幕录制等数据源直接对接的编码场景。
 
 - Buffer模式
 
@@ -400,7 +400,7 @@ target_link_libraries(sample PUBLIC libnative_media_venc.so)
    // 通过OHNativeWindow*变量类型，可通过生产者接口获取待填充数据地址。
    ```
 
-   OHNativeWindow*变量类型的使用方法请参考图形子系统 [OHNativeWindow](../../reference/apis-arkgraphics2d/c-apis/capi-nativewindow.md)。
+   OHNativeWindow*变量类型的使用方法请参考图形子系统 [OHNativeWindow](../../reference/apis-arkgraphics2d/c-apis/capi-arkgraphics2d-nativewindow.md)。
 
 7. 调用OH_VideoEncoder_Prepare()编码器就绪。
 

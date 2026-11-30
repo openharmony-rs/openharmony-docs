@@ -6,7 +6,7 @@
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
 
-使用[AVPlayer](../../reference/apis-media-kit/c-apis/capi-avplayer.md)可以实现端到端播放原始媒体资源，本开发指导将以完整地播放一个视频作为示例，向开发者讲解AVPlayer视频播放相关功能。
+使用[AVPlayer](../../reference/apis-media-kit/c-apis/capi-media-kit-avplayer.md)可以实现端到端播放原始媒体资源，本开发指导将以完整地播放一个视频作为示例，向开发者讲解AVPlayer视频播放相关功能。
 
 播放的全流程包含：创建AVPlayer，设置回调监听函数，设置播放资源，设置播放参数（音量/倍速/焦点模式），设置播放窗口，播放控制（播放/暂停/跳转/停止），重置，销毁播放器实例。
 
@@ -50,7 +50,7 @@ target_link_libraries(sample PUBLIC libhilog_ndk.z.so)
 
 开发者通过引入[avplayer.h](../../reference/apis-media-kit/c-apis/capi-avplayer-h.md)、[avplayer_base.h](../../reference/apis-media-kit/c-apis/capi-avplayer-base-h.md)和[native_averrors.h](../../reference/apis-avcodec-kit/c-apis/capi-native-averrors-h.md)头文件，使用视频播放相关API。
 
-详细的API说明请参考[AVPlayer API](../../reference/apis-media-kit/c-apis/capi-avplayer.md)。
+详细的API说明请参考[AVPlayer API](../../reference/apis-media-kit/c-apis/capi-media-kit-avplayer.md)。
 
 1. 创建AVPlayer实例：调用OH_AVPlayer_Create()，AVPlayer初始化为[AV_IDLE](../../reference/apis-media-kit/c-apis/capi-avplayer-base-h.md#avplayerstate)状态。
 

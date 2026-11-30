@@ -157,5 +157,5 @@ NotificationSubscriberExtensionAbility不支持以下模块的引用。
 | Notification Kit | [@ohos.notificationManager](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager.md) |
 | ArkUI | [@ohos.prompt](../../apis-arkui/arkts-apis/arkts-arkui-prompt.md) |
 | ArkUI | [@ohos.promptAction](../../apis-arkui/arkts-apis/arkts-arkui-promptaction.md) |
-| Telephony Kit | [telephony.voipCall](../../apis-telephony-kit/arkts-apis/arkts-telephony-voipcall.md) |
+| Telephony Kit | telephony.voipCall |
 | ArkUI | [@ohos.window](../../apis-arkui/arkts-apis/arkts-arkui-window.md) |

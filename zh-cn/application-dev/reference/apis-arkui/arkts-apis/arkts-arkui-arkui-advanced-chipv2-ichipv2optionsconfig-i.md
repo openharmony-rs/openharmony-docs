@@ -511,7 +511,7 @@ ChipV2点击事件回调函数。
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-IChipV2OptionsConfig-onClicked?: Callback<void>--><!--Device-IChipV2OptionsConfig-onClicked?: Callback<void>-End-->
+<!--Device-IChipV2OptionsConfig-onClicked?: Callback&lt;void&gt;--><!--Device-IChipV2OptionsConfig-onClicked?: Callback&lt;void&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -585,7 +585,7 @@ ChipV2尺寸。
 
 默认值：ChipV2Size.NORMAL
 
-SizeT<LengthMetrics>类型参数不支持百分比设置，异常值按默认值处理。
+SizeT&lt;LengthMetrics&gt;类型参数不支持百分比设置，异常值按默认值处理。
 
 **说明：** [适老化](../../../ui/arkui-support-for-aging-adaptation.md)在size指定具体宽高时不生效，size设置为{ height: 0, width: 0 }除外。
 
@@ -597,7 +597,7 @@ SizeT<LengthMetrics>类型参数不支持百分比设置，异常值按默认值
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-IChipV2OptionsConfig-size?: ChipV2Size | SizeT<LengthMetrics>--><!--Device-IChipV2OptionsConfig-size?: ChipV2Size | SizeT<LengthMetrics>-End-->
+<!--Device-IChipV2OptionsConfig-size?: ChipV2Size | SizeT&lt;LengthMetrics&gt;--><!--Device-IChipV2OptionsConfig-size?: ChipV2Size | SizeT&lt;LengthMetrics&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

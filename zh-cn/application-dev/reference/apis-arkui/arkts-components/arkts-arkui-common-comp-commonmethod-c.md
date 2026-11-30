@@ -8,7 +8,7 @@ CommonMethod.
 
 **起始版本：** 11
 
-<!--Device-unnamed-declare class CommonMethod<T>--><!--Device-unnamed-declare class CommonMethod<T>-End-->
+<!--Device-unnamed-declare class CommonMethod&lt;T&gt;--><!--Device-unnamed-declare class CommonMethod&lt;T&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -92,7 +92,7 @@ accessibilityCustomActions(actions: Array<AccessibilityCustomAction> | undefined
 
 **卡片能力：** 从API版本26.0.0开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-accessibilityCustomActions(actions: Array<AccessibilityCustomAction> | undefined): T--><!--Device-CommonMethod-accessibilityCustomActions(actions: Array<AccessibilityCustomAction> | undefined): T-End-->
+<!--Device-CommonMethod-accessibilityCustomActions(actions: Array&lt;AccessibilityCustomAction&gt; | undefined): T--><!--Device-CommonMethod-accessibilityCustomActions(actions: Array&lt;AccessibilityCustomAction&gt; | undefined): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -740,7 +740,7 @@ align(value: Alignment): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [Alignment](../arkts-apis/arkts-arkui-alignment-e.md) | 是 | 设置当前组件绘制区域内的子组件的对齐方式。<br>只在Stack, [FolderStack](arkts-arkui-folderstack-comp.md), [Shape](arkts-arkui-shape-comp.md), Button, Marquee, [StepperItem](arkts-arkui-stepperitem-comp.md), Text, TextArea, TextInput, [RichEditor](arkts-arkui-richeditor-comp.md), Hyperlink, SymbolGlyph, ListItem, GridItem, Scroll, FlowItem, [ImageAnimator](arkts-arkui-imageanimator-comp.md), LoadingProgress, [PatternLock](arkts-arkui-patternlock-comp.md), Progress, QRCode, TextClock, TextTimer, MenuItem, Toggle, Checkbox, and [NodeContainer](arkts-arkui-nodecontainer-comp-attribute.md#nodecontainer)中生效，其中和文本相关的组件Marquee、Text、TextArea、TextInput、RichEditor、Hyperlink的align结果参考[textAlign](ts-basic- components-text.md#textalign)。<br>不支持textAlign属性的组件则无法设置水平方向的文字对齐。<br>默认值：Alignment.Center<br>**说明：** <br>该属性在[Stack](ts-container-stack.md)组件上支持镜像能力，在其他组件上不支持镜像能力。<br>在Stack中该属性与alignContent效果一致，只能设置子组件在当前组件内的对齐方式。 |
+| value | [Alignment](../arkts-apis/arkts-arkui-alignment-e.md) | 是 | 设置当前组件绘制区域内的子组件的对齐方式。<br>只在Stack, [FolderStack](arkts-arkui-folderstack-comp.md), [Shape](arkts-arkui-shape-comp.md), Button, Marquee, [StepperItem](arkts-arkui-stepperitem-comp.md), Text, TextArea, TextInput, [RichEditor](arkts-arkui-richeditor-comp.md), Hyperlink, SymbolGlyph, ListItem, GridItem, Scroll, FlowItem, [ImageAnimator](arkts-arkui-imageanimator-comp.md), LoadingProgress, [PatternLock](arkts-arkui-patternlock-comp.md), Progress, QRCode, TextClock, TextTimer, MenuItem, Toggle, Checkbox, and [NodeContainer](arkts-arkui-nodecontainer-comp-attribute.md)中生效，其中和文本相关的组件Marquee、Text、TextArea、TextInput、RichEditor、Hyperlink的align结果参考textAlign。<br>不支持textAlign属性的组件则无法设置水平方向的文字对齐。<br>默认值：Alignment.Center<br>**说明：** <br>该属性在Stack组件上支持镜像能力，在其他组件上不支持镜像能力。<br>在Stack中该属性与alignContent效果一致，只能设置子组件在当前组件内的对齐方式。 |
 
 **返回值：**
 
@@ -886,7 +886,7 @@ allowDrop(value: Array<UniformDataType>  | null | Array<string>): T
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-allowDrop(value: Array<UniformDataType> | null | Array<string>): T--><!--Device-CommonMethod-allowDrop(value: Array<UniformDataType> | null | Array<string>): T-End-->
+<!--Device-CommonMethod-allowDrop(value: Array&lt;UniformDataType&gt; | null | Array&lt;string&gt;): T--><!--Device-CommonMethod-allowDrop(value: Array&lt;UniformDataType&gt; | null | Array&lt;string&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -894,7 +894,7 @@ allowDrop(value: Array<UniformDataType>  | null | Array<string>): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Array&lt;[UniformDataType](arkts-arkui-common-comp-uniformdatatype-t.md)&gt; &#124; null &#124; Array&lt;string&gt; | 是 | 设置该组件上允许落入的数据类型。从API version 12开始，允许设置成null使该组件不接受所有的数据类型。从API version 23开始，支持设置自定义数据类型Array<string>，自定义数据类型为应用自行定义的数据类型字符串，字符串无明确格式要求，但不应与UniformDataType标准类型格式重复，建议以易记易区分为原则来定义。<br>**适用版本：** 23 |
+| value | Array&lt;[UniformDataType](arkts-arkui-common-comp-uniformdatatype-t.md)&gt; &#124; null &#124; Array&lt;string&gt; | 是 | 设置该组件上允许落入的数据类型。从API version 12开始，允许设置成null使该组件不接受所有的数据类型。从API version 23开始，支持设置自定义数据类型Array&lt;string&gt;，自定义数据类型为应用自行定义的数据类型字符串，字符串无明确格式要求，但不应与UniformDataType标准类型格式重复，建议以易记易区分为原则来定义。<br>**适用版本：** 23 |
 
 **返回值：**
 
@@ -1023,7 +1023,7 @@ attributeModifier(modifier: AttributeModifier<T>): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-attributeModifier(modifier: AttributeModifier<T>): T--><!--Device-CommonMethod-attributeModifier(modifier: AttributeModifier<T>): T-End-->
+<!--Device-CommonMethod-attributeModifier(modifier: AttributeModifier&lt;T&gt;): T--><!--Device-CommonMethod-attributeModifier(modifier: AttributeModifier&lt;T&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1086,7 +1086,7 @@ backdropBlur(radius: Optional<number>, options?: BlurOptions): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-backdropBlur(radius: Optional<number>, options?: BlurOptions): T--><!--Device-CommonMethod-backdropBlur(radius: Optional<number>, options?: BlurOptions): T-End-->
+<!--Device-CommonMethod-backdropBlur(radius: Optional&lt;number&gt;, options?: BlurOptions): T--><!--Device-CommonMethod-backdropBlur(radius: Optional&lt;number&gt;, options?: BlurOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1119,7 +1119,7 @@ backdropBlur(radius: Optional<number>, options?: BlurOptions, sysOptions?: Syste
 
 **卡片能力：** 从API版本19开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-backdropBlur(radius: Optional<number>, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-backdropBlur(radius: Optional<number>, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
+<!--Device-CommonMethod-backdropBlur(radius: Optional&lt;number&gt;, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-backdropBlur(radius: Optional&lt;number&gt;, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1228,7 +1228,7 @@ backgroundBlurStyle(style: Optional<BlurStyle>, options?: BackgroundBlurStyleOpt
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-backgroundBlurStyle(style: Optional<BlurStyle>, options?: BackgroundBlurStyleOptions): T--><!--Device-CommonMethod-backgroundBlurStyle(style: Optional<BlurStyle>, options?: BackgroundBlurStyleOptions): T-End-->
+<!--Device-CommonMethod-backgroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: BackgroundBlurStyleOptions): T--><!--Device-CommonMethod-backgroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: BackgroundBlurStyleOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1261,7 +1261,7 @@ backgroundBlurStyle(style: Optional<BlurStyle>, options?: BackgroundBlurStyleOpt
 
 **卡片能力：** 从API版本19开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-backgroundBlurStyle(style: Optional<BlurStyle>, options?: BackgroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-backgroundBlurStyle(style: Optional<BlurStyle>, options?: BackgroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
+<!--Device-CommonMethod-backgroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: BackgroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-backgroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: BackgroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1323,7 +1323,7 @@ backgroundBrightness(options: Optional<BackgroundBrightnessOptions>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-backgroundBrightness(options: Optional<BackgroundBrightnessOptions>): T--><!--Device-CommonMethod-backgroundBrightness(options: Optional<BackgroundBrightnessOptions>): T-End-->
+<!--Device-CommonMethod-backgroundBrightness(options: Optional&lt;BackgroundBrightnessOptions&gt;): T--><!--Device-CommonMethod-backgroundBrightness(options: Optional&lt;BackgroundBrightnessOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1390,7 +1390,7 @@ backgroundColor(color: Optional<ResourceColor>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-backgroundColor(color: Optional<ResourceColor>): T--><!--Device-CommonMethod-backgroundColor(color: Optional<ResourceColor>): T-End-->
+<!--Device-CommonMethod-backgroundColor(color: Optional&lt;ResourceColor&gt;): T--><!--Device-CommonMethod-backgroundColor(color: Optional&lt;ResourceColor&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1428,7 +1428,7 @@ backgroundColor(color: Optional<ResourceColor | ColorMetrics>): T
 
 **卡片能力：** 从API版本20开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-backgroundColor(color: Optional<ResourceColor | ColorMetrics>): T--><!--Device-CommonMethod-backgroundColor(color: Optional<ResourceColor | ColorMetrics>): T-End-->
+<!--Device-CommonMethod-backgroundColor(color: Optional&lt;ResourceColor | ColorMetrics&gt;): T--><!--Device-CommonMethod-backgroundColor(color: Optional&lt;ResourceColor | ColorMetrics&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1493,7 +1493,7 @@ backgroundEffect(options: Optional<BackgroundEffectOptions>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-backgroundEffect(options: Optional<BackgroundEffectOptions>): T--><!--Device-CommonMethod-backgroundEffect(options: Optional<BackgroundEffectOptions>): T-End-->
+<!--Device-CommonMethod-backgroundEffect(options: Optional&lt;BackgroundEffectOptions&gt;): T--><!--Device-CommonMethod-backgroundEffect(options: Optional&lt;BackgroundEffectOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1529,7 +1529,7 @@ backgroundEffect(options: Optional<BackgroundEffectOptions>, sysOptions?: System
 
 **原子化服务API：** 从API版本19开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-backgroundEffect(options: Optional<BackgroundEffectOptions>, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-backgroundEffect(options: Optional<BackgroundEffectOptions>, sysOptions?: SystemAdaptiveOptions): T-End-->
+<!--Device-CommonMethod-backgroundEffect(options: Optional&lt;BackgroundEffectOptions&gt;, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-backgroundEffect(options: Optional&lt;BackgroundEffectOptions&gt;, sysOptions?: SystemAdaptiveOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1896,7 +1896,7 @@ bindContextMenuByIsShow(isShow: boolean, content: CustomBuilder | Array<MenuElem
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-bindContextMenuByIsShow(isShow: boolean, content: CustomBuilder | Array<MenuElement>, options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuByIsShow(isShow: boolean, content: CustomBuilder | Array<MenuElement>, options?: ContextMenuOptions): T-End-->
+<!--Device-CommonMethod-bindContextMenuByIsShow(isShow: boolean, content: CustomBuilder | Array&lt;MenuElement&gt;, options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuByIsShow(isShow: boolean, content: CustomBuilder | Array&lt;MenuElement&gt;, options?: ContextMenuOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1929,7 +1929,7 @@ bindContextMenuByResponseType(content: CustomBuilder | Array<MenuElement>, respo
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-bindContextMenuByResponseType(content: CustomBuilder | Array<MenuElement>, responseType: ResponseType,      options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuByResponseType(content: CustomBuilder | Array<MenuElement>, responseType: ResponseType,      options?: ContextMenuOptions): T-End-->
+<!--Device-CommonMethod-bindContextMenuByResponseType(content: CustomBuilder | Array&lt;MenuElement&gt;, responseType: ResponseType,      options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuByResponseType(content: CustomBuilder | Array&lt;MenuElement&gt;, responseType: ResponseType,      options?: ContextMenuOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1961,7 +1961,7 @@ bindContextMenuWithResponse(content: CustomBuilderT<ResponseType> | undefined, o
 
 **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT<ResponseType> | undefined, options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT<ResponseType> | undefined, options?: ContextMenuOptions): T-End-->
+<!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT&lt;ResponseType&gt; | undefined, options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT&lt;ResponseType&gt; | undefined, options?: ContextMenuOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1993,7 +1993,7 @@ bindContextMenuWithResponse(content: CustomBuilderT<ResponseType> | Array<MenuEl
 
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT<ResponseType> | Array<MenuElement> | undefined,    options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT<ResponseType> | Array<MenuElement> | undefined,    options?: ContextMenuOptions): T-End-->
+<!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT&lt;ResponseType&gt; | Array&lt;MenuElement&gt; | undefined,    options?: ContextMenuOptions): T--><!--Device-CommonMethod-bindContextMenuWithResponse(content: CustomBuilderT&lt;ResponseType&gt; | Array&lt;MenuElement&gt; | undefined,    options?: ContextMenuOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2028,7 +2028,7 @@ Menu control
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions): T--><!--Device-CommonMethod-bindMenu(content: Array<MenuElement> | CustomBuilder, options?: MenuOptions): T-End-->
+<!--Device-CommonMethod-bindMenu(content: Array&lt;MenuElement&gt; | CustomBuilder, options?: MenuOptions): T--><!--Device-CommonMethod-bindMenu(content: Array&lt;MenuElement&gt; | CustomBuilder, options?: MenuOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2059,7 +2059,7 @@ Menu control
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-bindMenu(isShow: boolean, content: Array<MenuElement> | CustomBuilder, options?: MenuOptions): T--><!--Device-CommonMethod-bindMenu(isShow: boolean, content: Array<MenuElement> | CustomBuilder, options?: MenuOptions): T-End-->
+<!--Device-CommonMethod-bindMenu(isShow: boolean, content: Array&lt;MenuElement&gt; | CustomBuilder, options?: MenuOptions): T--><!--Device-CommonMethod-bindMenu(isShow: boolean, content: Array&lt;MenuElement&gt; | CustomBuilder, options?: MenuOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2222,7 +2222,7 @@ blendMode(mode: Optional<BlendMode>, type?: BlendApplyType): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-blendMode(mode: Optional<BlendMode>, type?: BlendApplyType): T--><!--Device-CommonMethod-blendMode(mode: Optional<BlendMode>, type?: BlendApplyType): T-End-->
+<!--Device-CommonMethod-blendMode(mode: Optional&lt;BlendMode&gt;, type?: BlendApplyType): T--><!--Device-CommonMethod-blendMode(mode: Optional&lt;BlendMode&gt;, type?: BlendApplyType): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2286,7 +2286,7 @@ blur(blurRadius: Optional<number>, options?: BlurOptions): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-blur(blurRadius: Optional<number>, options?: BlurOptions): T--><!--Device-CommonMethod-blur(blurRadius: Optional<number>, options?: BlurOptions): T-End-->
+<!--Device-CommonMethod-blur(blurRadius: Optional&lt;number&gt;, options?: BlurOptions): T--><!--Device-CommonMethod-blur(blurRadius: Optional&lt;number&gt;, options?: BlurOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2319,7 +2319,7 @@ blur(blurRadius: Optional<number>, options?: BlurOptions, sysOptions?: SystemAda
 
 **卡片能力：** 从API版本19开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-blur(blurRadius: Optional<number>, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-blur(blurRadius: Optional<number>, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
+<!--Device-CommonMethod-blur(blurRadius: Optional&lt;number&gt;, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-blur(blurRadius: Optional&lt;number&gt;, options?: BlurOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2612,7 +2612,7 @@ brightness(brightness: Optional<number>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-brightness(brightness: Optional<number>): T--><!--Device-CommonMethod-brightness(brightness: Optional<number>): T-End-->
+<!--Device-CommonMethod-brightness(brightness: Optional&lt;number&gt;): T--><!--Device-CommonMethod-brightness(brightness: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2737,7 +2737,7 @@ clickEffect(effect: Optional<ClickEffect | null>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-clickEffect(effect: Optional<ClickEffect | null>): T--><!--Device-CommonMethod-clickEffect(effect: Optional<ClickEffect | null>): T-End-->
+<!--Device-CommonMethod-clickEffect(effect: Optional&lt;ClickEffect | null&gt;): T--><!--Device-CommonMethod-clickEffect(effect: Optional&lt;ClickEffect | null&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2801,7 +2801,7 @@ clip(clip: Optional<boolean>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-clip(clip: Optional<boolean>): T--><!--Device-CommonMethod-clip(clip: Optional<boolean>): T-End-->
+<!--Device-CommonMethod-clip(clip: Optional&lt;boolean&gt;): T--><!--Device-CommonMethod-clip(clip: Optional&lt;boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2917,7 +2917,7 @@ clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): 
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T--><!--Device-CommonMethod-clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T-End-->
+<!--Device-CommonMethod-clipShape(shape: Optional&lt;CircleShape | EllipseShape | PathShape | RectShape&gt;): T--><!--Device-CommonMethod-clipShape(shape: Optional&lt;CircleShape | EllipseShape | PathShape | RectShape&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2979,7 +2979,7 @@ colorBlend(color: Optional<Color | string | Resource>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-colorBlend(color: Optional<Color | string | Resource>): T--><!--Device-CommonMethod-colorBlend(color: Optional<Color | string | Resource>): T-End-->
+<!--Device-CommonMethod-colorBlend(color: Optional&lt;Color | string | Resource&gt;): T--><!--Device-CommonMethod-colorBlend(color: Optional&lt;Color | string | Resource&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3111,7 +3111,7 @@ contrast(contrast: Optional<number>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-contrast(contrast: Optional<number>): T--><!--Device-CommonMethod-contrast(contrast: Optional<number>): T-End-->
+<!--Device-CommonMethod-contrast(contrast: Optional&lt;number&gt;): T--><!--Device-CommonMethod-contrast(contrast: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3145,7 +3145,7 @@ API版本26.0.0之前，[自定义组件](../../../ui/state-management/arkts-cre
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-customProperty(name: string, value: Optional<Object>): T--><!--Device-CommonMethod-customProperty(name: string, value: Optional<Object>): T-End-->
+<!--Device-CommonMethod-customProperty(name: string, value: Optional&lt;Object&gt;): T--><!--Device-CommonMethod-customProperty(name: string, value: Optional&lt;Object&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3274,7 +3274,7 @@ doubleSided(value: Optional<boolean>): T
 
 **卡片能力：** 从API版本26.0.0开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-doubleSided(value: Optional<boolean>): T--><!--Device-CommonMethod-doubleSided(value: Optional<boolean>): T-End-->
+<!--Device-CommonMethod-doubleSided(value: Optional&lt;boolean&gt;): T--><!--Device-CommonMethod-doubleSided(value: Optional&lt;boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3537,7 +3537,7 @@ expandSafeArea(types?: Array<SafeAreaType>, edges?: Array<SafeAreaEdge>): T
 > 
 > - 组件延伸到避让区时，在避让区的事件如点击事件等可能会被系统拦截，优先给状态栏等系统组件响应。
 > 
-> - 滚动类容器内的组件不建议设置expandSafeArea属性，如果设置，需要按照组件嵌套关系，将当前节点到滚动类祖先容器间所有直接节点设置expandSafeArea属性， 否则expandSafeArea属性在滚动后可能会失效，写法参考[示例7](#示例7滚动类容器扩展安全区)。
+> - 滚动类容器内的组件不建议设置expandSafeArea属性，如果设置，需要按照组件嵌套关系，将当前节点到滚动类祖先容器间所有直接节点设置expandSafeArea属性， 否则expandSafeArea属性在滚动后可能会失效，写法参考示例7。
 > 
 > - expandSafeArea属性仅作用于当前组件，不会向父组件或子组件传递，因此使用过程中，所有相关组件均需配置。
 > 
@@ -3551,7 +3551,7 @@ expandSafeArea(types?: Array<SafeAreaType>, edges?: Array<SafeAreaEdge>): T
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-expandSafeArea(types?: Array<SafeAreaType>, edges?: Array<SafeAreaEdge>): T--><!--Device-CommonMethod-expandSafeArea(types?: Array<SafeAreaType>, edges?: Array<SafeAreaEdge>): T-End-->
+<!--Device-CommonMethod-expandSafeArea(types?: Array&lt;SafeAreaType&gt;, edges?: Array&lt;SafeAreaEdge&gt;): T--><!--Device-CommonMethod-expandSafeArea(types?: Array&lt;SafeAreaType&gt;, edges?: Array&lt;SafeAreaEdge&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3640,7 +3640,7 @@ flexShrink(value: number): T
 
 > **说明：** 
 > 
-> 使用[getInspectorByKey](ts-universal-attributes-component-id.md#getinspectorbykey9)获取**flexShrink**属性时，如果该节点未设置**flexShrink**属性，默认返回**1**（与Flex容器的默认值一致，但与Column和Row容器的默认值**0**不同）。
+> 使用getInspectorByKey获取**flexShrink**属性时，如果该节点未设置**flexShrink**属性，默认返回**1**（与Flex容器的默认值一致，但与Column和Row容器的默认值**0**不同）。
 
 **起始版本：** 7
 
@@ -3895,7 +3895,7 @@ foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOpt
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOptions): T--><!--Device-CommonMethod-foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOptions): T-End-->
+<!--Device-CommonMethod-foregroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: ForegroundBlurStyleOptions): T--><!--Device-CommonMethod-foregroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: ForegroundBlurStyleOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3932,7 +3932,7 @@ foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOpt
 
 **原子化服务API：** 从API版本19开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
+<!--Device-CommonMethod-foregroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: ForegroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T--><!--Device-CommonMethod-foregroundBlurStyle(style: Optional&lt;BlurStyle&gt;, options?: ForegroundBlurStyleOptions, sysOptions?: SystemAdaptiveOptions): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -3941,7 +3941,7 @@ foregroundBlurStyle(style: Optional<BlurStyle>, options?: ForegroundBlurStyleOpt
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[BlurStyle](arkts-arkui-common-comp-blurstyle-e.md)&gt; | 是 | 内容模糊样式。<br>当style的值为undefined时，恢复为无模糊的内容。 |
-| options | [ForegroundBlurStyleOptions](arkts-arkui-common-comp-foregroundblurstyleoptions-i.md) | 否 | 内容模糊选项。不传入时使用系统默认模糊效果配置，默认值请参考[ForegroundBlurStyleOptions](../../../reference/apis-arkui/arkui-ts/ts-universal-attributes-foreground-blur-style.md#foregroundblurstyleoptions对象说明)。 |
+| options | [ForegroundBlurStyleOptions](arkts-arkui-common-comp-foregroundblurstyleoptions-i.md) | 否 | 内容模糊选项。不传入时使用系统默认模糊效果配置，默认值请参考ForegroundBlurStyleOptions。 |
 | sysOptions | [SystemAdaptiveOptions](arkts-arkui-common-comp-systemadaptiveoptions-i.md) | 否 | 系统自适应调节参数，用于控制是否启用系统对模糊效果的自适应调整。<br>默认值：{ disableSystemAdaptation: false } |
 
 **返回值：**
@@ -3994,7 +3994,7 @@ foregroundColor(color: Optional<ResourceColor | ColoringStrategy>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-foregroundColor(color: Optional<ResourceColor | ColoringStrategy>): T--><!--Device-CommonMethod-foregroundColor(color: Optional<ResourceColor | ColoringStrategy>): T-End-->
+<!--Device-CommonMethod-foregroundColor(color: Optional&lt;ResourceColor | ColoringStrategy&gt;): T--><!--Device-CommonMethod-foregroundColor(color: Optional&lt;ResourceColor | ColoringStrategy&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4126,7 +4126,7 @@ freeze(freeze: Optional<boolean>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-freeze(freeze: Optional<boolean>): T--><!--Device-CommonMethod-freeze(freeze: Optional<boolean>): T-End-->
+<!--Device-CommonMethod-freeze(freeze: Optional&lt;boolean&gt;): T--><!--Device-CommonMethod-freeze(freeze: Optional&lt;boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4312,7 +4312,7 @@ grayscale(grayscale: Optional<number>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-grayscale(grayscale: Optional<number>): T--><!--Device-CommonMethod-grayscale(grayscale: Optional<number>): T-End-->
+<!--Device-CommonMethod-grayscale(grayscale: Optional&lt;number&gt;): T--><!--Device-CommonMethod-grayscale(grayscale: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4532,7 +4532,7 @@ hueRotate(rotation: Optional<number | string>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-hueRotate(rotation: Optional<number | string>): T--><!--Device-CommonMethod-hueRotate(rotation: Optional<number | string>): T-End-->
+<!--Device-CommonMethod-hueRotate(rotation: Optional&lt;number | string&gt;): T--><!--Device-CommonMethod-hueRotate(rotation: Optional&lt;number | string&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4604,7 +4604,7 @@ ignoreLayoutSafeArea(types?: Array<LayoutSafeAreaType>, edges?: Array<LayoutSafe
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-ignoreLayoutSafeArea(types?: Array<LayoutSafeAreaType>, edges?: Array<LayoutSafeAreaEdge>): T--><!--Device-CommonMethod-ignoreLayoutSafeArea(types?: Array<LayoutSafeAreaType>, edges?: Array<LayoutSafeAreaEdge>): T-End-->
+<!--Device-CommonMethod-ignoreLayoutSafeArea(types?: Array&lt;LayoutSafeAreaType&gt;, edges?: Array&lt;LayoutSafeAreaEdge&gt;): T--><!--Device-CommonMethod-ignoreLayoutSafeArea(types?: Array&lt;LayoutSafeAreaType&gt;, edges?: Array&lt;LayoutSafeAreaEdge&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4697,7 +4697,7 @@ invert(options: Optional<number | InvertOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-invert(options: Optional<number | InvertOptions>): T--><!--Device-CommonMethod-invert(options: Optional<number | InvertOptions>): T-End-->
+<!--Device-CommonMethod-invert(options: Optional&lt;number | InvertOptions&gt;): T--><!--Device-CommonMethod-invert(options: Optional&lt;number | InvertOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4759,7 +4759,7 @@ keyboardShortcut(value: string | FunctionKey, keys: Array<ModifierKey>, action?:
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-keyboardShortcut(value: string | FunctionKey, keys: Array<ModifierKey>, action?: () => void): T--><!--Device-CommonMethod-keyboardShortcut(value: string | FunctionKey, keys: Array<ModifierKey>, action?: () => void): T-End-->
+<!--Device-CommonMethod-keyboardShortcut(value: string | FunctionKey, keys: Array&lt;ModifierKey&gt;, action?: () => void): T--><!--Device-CommonMethod-keyboardShortcut(value: string | FunctionKey, keys: Array&lt;ModifierKey&gt;, action?: () => void): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4885,7 +4885,7 @@ lightUpEffect(degree: Optional<number>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-lightUpEffect(degree: Optional<number>): T--><!--Device-CommonMethod-lightUpEffect(degree: Optional<number>): T-End-->
+<!--Device-CommonMethod-lightUpEffect(degree: Optional&lt;number&gt;): T--><!--Device-CommonMethod-lightUpEffect(degree: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -4947,7 +4947,7 @@ linearGradient(options: Optional<LinearGradientOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-linearGradient(options: Optional<LinearGradientOptions>): T--><!--Device-CommonMethod-linearGradient(options: Optional<LinearGradientOptions>): T-End-->
+<!--Device-CommonMethod-linearGradient(options: Optional&lt;LinearGradientOptions&gt;): T--><!--Device-CommonMethod-linearGradient(options: Optional&lt;LinearGradientOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5008,7 +5008,7 @@ linearGradientBlur(blurRadius: Optional<number>, options: Optional<LinearGradien
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-linearGradientBlur(blurRadius: Optional<number>, options: Optional<LinearGradientBlurOptions>): T--><!--Device-CommonMethod-linearGradientBlur(blurRadius: Optional<number>, options: Optional<LinearGradientBlurOptions>): T-End-->
+<!--Device-CommonMethod-linearGradientBlur(blurRadius: Optional&lt;number&gt;, options: Optional&lt;LinearGradientBlurOptions&gt;): T--><!--Device-CommonMethod-linearGradientBlur(blurRadius: Optional&lt;number&gt;, options: Optional&lt;LinearGradientBlurOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5131,7 +5131,7 @@ mask(mask: Optional<ProgressMask>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-mask(mask: Optional<ProgressMask>): T--><!--Device-CommonMethod-mask(mask: Optional<ProgressMask>): T-End-->
+<!--Device-CommonMethod-mask(mask: Optional&lt;ProgressMask&gt;): T--><!--Device-CommonMethod-mask(mask: Optional&lt;ProgressMask&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5245,7 +5245,7 @@ maskShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): 
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-maskShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T--><!--Device-CommonMethod-maskShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape>): T-End-->
+<!--Device-CommonMethod-maskShape(shape: Optional&lt;CircleShape | EllipseShape | PathShape | RectShape&gt;): T--><!--Device-CommonMethod-maskShape(shape: Optional&lt;CircleShape | EllipseShape | PathShape | RectShape&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5397,7 +5397,7 @@ motionBlur(motionBlur: Optional<MotionBlurOptions>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-motionBlur(motionBlur: Optional<MotionBlurOptions>): T--><!--Device-CommonMethod-motionBlur(motionBlur: Optional<MotionBlurOptions>): T-End-->
+<!--Device-CommonMethod-motionBlur(motionBlur: Optional&lt;MotionBlurOptions&gt;): T--><!--Device-CommonMethod-motionBlur(motionBlur: Optional&lt;MotionBlurOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5455,7 +5455,7 @@ mouseResponseRegion(value: Array<Rectangle> | Rectangle): T
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-mouseResponseRegion(value: Array<Rectangle> | Rectangle): T--><!--Device-CommonMethod-mouseResponseRegion(value: Array<Rectangle> | Rectangle): T-End-->
+<!--Device-CommonMethod-mouseResponseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T--><!--Device-CommonMethod-mouseResponseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5485,7 +5485,7 @@ nextFocus(nextStep: Optional<FocusMovement>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-nextFocus(nextStep: Optional<FocusMovement>): T--><!--Device-CommonMethod-nextFocus(nextStep: Optional<FocusMovement>): T-End-->
+<!--Device-CommonMethod-nextFocus(nextStep: Optional&lt;FocusMovement&gt;): T--><!--Device-CommonMethod-nextFocus(nextStep: Optional&lt;FocusMovement&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5515,7 +5515,7 @@ obscured(reasons: Array<ObscuredReasons>): T
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-obscured(reasons: Array<ObscuredReasons>): T--><!--Device-CommonMethod-obscured(reasons: Array<ObscuredReasons>): T-End-->
+<!--Device-CommonMethod-obscured(reasons: Array&lt;ObscuredReasons&gt;): T--><!--Device-CommonMethod-obscured(reasons: Array&lt;ObscuredReasons&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5805,7 +5805,7 @@ onAttach(callback: Callback<void>): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onAttach(callback: Callback<void>): T--><!--Device-CommonMethod-onAttach(callback: Callback<void>): T-End-->
+<!--Device-CommonMethod-onAttach(callback: Callback&lt;void&gt;): T--><!--Device-CommonMethod-onAttach(callback: Callback&lt;void&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5835,7 +5835,7 @@ onAxisEvent(event: Callback<AxisEvent>): T
 
 **原子化服务API：** 从API版本17开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onAxisEvent(event: Callback<AxisEvent>): T--><!--Device-CommonMethod-onAxisEvent(event: Callback<AxisEvent>): T-End-->
+<!--Device-CommonMethod-onAxisEvent(event: Callback&lt;AxisEvent&gt;): T--><!--Device-CommonMethod-onAxisEvent(event: Callback&lt;AxisEvent&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5899,7 +5899,7 @@ onChildTouchTest(event: (value: Array<TouchTestInfo>) => TouchResult): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onChildTouchTest(event: (value: Array<TouchTestInfo>) => TouchResult): T--><!--Device-CommonMethod-onChildTouchTest(event: (value: Array<TouchTestInfo>) => TouchResult): T-End-->
+<!--Device-CommonMethod-onChildTouchTest(event: (value: Array&lt;TouchTestInfo&gt;) => TouchResult): T--><!--Device-CommonMethod-onChildTouchTest(event: (value: Array&lt;TouchTestInfo&gt;) => TouchResult): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -5987,7 +5987,7 @@ onClick(event: Callback<ClickEvent>, distanceThreshold: number): T
 
 **卡片能力：** 从API版本12开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-onClick(event: Callback<ClickEvent>, distanceThreshold: number): T--><!--Device-CommonMethod-onClick(event: Callback<ClickEvent>, distanceThreshold: number): T-End-->
+<!--Device-CommonMethod-onClick(event: Callback&lt;ClickEvent&gt;, distanceThreshold: number): T--><!--Device-CommonMethod-onClick(event: Callback&lt;ClickEvent&gt;, distanceThreshold: number): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6018,7 +6018,7 @@ onDetach(callback: Callback<void>): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onDetach(callback: Callback<void>): T--><!--Device-CommonMethod-onDetach(callback: Callback<void>): T-End-->
+<!--Device-CommonMethod-onDetach(callback: Callback&lt;void&gt;): T--><!--Device-CommonMethod-onDetach(callback: Callback&lt;void&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6052,7 +6052,7 @@ onDigitalCrown(handler: Optional<Callback<CrownEvent>>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onDigitalCrown(handler: Optional<Callback<CrownEvent>>): T--><!--Device-CommonMethod-onDigitalCrown(handler: Optional<Callback<CrownEvent>>): T-End-->
+<!--Device-CommonMethod-onDigitalCrown(handler: Optional&lt;Callback&lt;CrownEvent&gt;&gt;): T--><!--Device-CommonMethod-onDigitalCrown(handler: Optional&lt;Callback&lt;CrownEvent&gt;&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6228,7 +6228,7 @@ onDragSpringLoading(callback: Callback<SpringLoadingContext> | null, configurati
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onDragSpringLoading(callback: Callback<SpringLoadingContext> | null, configuration?: DragSpringLoadingConfiguration): T--><!--Device-CommonMethod-onDragSpringLoading(callback: Callback<SpringLoadingContext> | null, configuration?: DragSpringLoadingConfiguration): T-End-->
+<!--Device-CommonMethod-onDragSpringLoading(callback: Callback&lt;SpringLoadingContext&gt; | null, configuration?: DragSpringLoadingConfiguration): T--><!--Device-CommonMethod-onDragSpringLoading(callback: Callback&lt;SpringLoadingContext&gt; | null, configuration?: DragSpringLoadingConfiguration): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6385,7 +6385,7 @@ onFocusAxisEvent(event: Callback<FocusAxisEvent>): T
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onFocusAxisEvent(event: Callback<FocusAxisEvent>): T--><!--Device-CommonMethod-onFocusAxisEvent(event: Callback<FocusAxisEvent>): T-End-->
+<!--Device-CommonMethod-onFocusAxisEvent(event: Callback&lt;FocusAxisEvent&gt;): T--><!--Device-CommonMethod-onFocusAxisEvent(event: Callback&lt;FocusAxisEvent&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6572,7 +6572,7 @@ onHoverMove(event: Callback<HoverEvent>): T
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onHoverMove(event: Callback<HoverEvent>): T--><!--Device-CommonMethod-onHoverMove(event: Callback<HoverEvent>): T-End-->
+<!--Device-CommonMethod-onHoverMove(event: Callback&lt;HoverEvent&gt;): T--><!--Device-CommonMethod-onHoverMove(event: Callback&lt;HoverEvent&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6630,7 +6630,7 @@ onKeyEvent(event: Callback<KeyEvent, boolean>): T
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onKeyEvent(event: Callback<KeyEvent, boolean>): T--><!--Device-CommonMethod-onKeyEvent(event: Callback<KeyEvent, boolean>): T-End-->
+<!--Device-CommonMethod-onKeyEvent(event: Callback&lt;KeyEvent, boolean&gt;): T--><!--Device-CommonMethod-onKeyEvent(event: Callback&lt;KeyEvent, boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6662,7 +6662,7 @@ onKeyEventDispatch(event: Callback<KeyEvent, boolean>): T
 
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onKeyEventDispatch(event: Callback<KeyEvent, boolean>): T--><!--Device-CommonMethod-onKeyEventDispatch(event: Callback<KeyEvent, boolean>): T-End-->
+<!--Device-CommonMethod-onKeyEventDispatch(event: Callback&lt;KeyEvent, boolean&gt;): T--><!--Device-CommonMethod-onKeyEventDispatch(event: Callback&lt;KeyEvent, boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6694,7 +6694,7 @@ onKeyPreIme(event: Callback<KeyEvent, boolean>): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onKeyPreIme(event: Callback<KeyEvent, boolean>): T--><!--Device-CommonMethod-onKeyPreIme(event: Callback<KeyEvent, boolean>): T-End-->
+<!--Device-CommonMethod-onKeyPreIme(event: Callback&lt;KeyEvent, boolean&gt;): T--><!--Device-CommonMethod-onKeyPreIme(event: Callback&lt;KeyEvent, boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6751,8 +6751,8 @@ onNeedSoftkeyboard(onNeedSoftkeyboardCallback: OnNeedSoftkeyboardCallback | unde
 > **说明：** 
 > 输入框组件使用该接口并将返回值设置为`false`时，点击输入框将不会拉起键盘。
 > Web组件使用该方法时，如果返回值为`true`，Web组件会判断组件中是否有可编辑节点，如果有可编辑节点才会保留键盘，如果返回值为`false`，无论是否有可编辑节点，键盘都不会保留。
-> XComponent组件使用该方法时，如果返回值为`true`且XComponent组件使用 [OH_ArkUI_XComponent_SetNeedSoftKeyboard()](../../../reference/apis-arkui/capi-native-interface-xcomponent-h.md#oh_arkui_xcomponent_setneedsoftkeyboard)设置了需要键盘，才会保留键盘，如果返回值为`false`，无论组件如何设置，键盘都不会保留。
-> 当返回值为`true`时，应用的自绘制输入框需要在获焦时主动调用 [attach](../../apis-ime-kit/arkts-apis/arkts-ime-inputmethod-inputmethodcontroller-i.md#attach-3)方法，建立输入法框架和输入法应用的通信，否则点击键盘会失去响应。说明：失焦时输入法框架和输入法应用的通信会断开，获焦时需要重新建立通信。
+> XComponent组件使用该方法时，如果返回值为`true`且XComponent组件使用 OH_ArkUI_XComponent_SetNeedSoftKeyboard()设置了需要键盘，才会保留键盘，如果返回值为`false`，无论组件如何设置，键盘都不会保留。
+> 当返回值为`true`时，应用的自绘制输入框需要在获焦时主动调用 [attach](../../apis-ime-kit/arkts-apis/arkts-ime-inputmethod-inputmethodcontroller-i.md)方法，建立输入法框架和输入法应用的通信，否则点击键盘会失去响应。说明：失焦时输入法框架和输入法应用的通信会断开，获焦时需要重新建立通信。
 > 该接口只适用于对输入法应用接续的场景，对自定义键盘不生效。自定义键盘接续详见[setCustomKeyboardContinueFeature](../arkts-apis/arkts-arkui-arkui-uicontext-uicontext-c.md#setcustomkeyboardcontinuefeature)。
 
 **起始版本：** 24
@@ -6769,7 +6769,7 @@ onNeedSoftkeyboard(onNeedSoftkeyboardCallback: OnNeedSoftkeyboardCallback | unde
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| onNeedSoftkeyboardCallback | [OnNeedSoftkeyboardCallback](arkts-arkui-common-comp-onneedsoftkeyboardcallback-t.md) &#124; undefined | 是 | 事件触发时执行的回调，系统会根据回调的返回值决定是否需要键盘。<br>设置为undefined时，不会触发回调，输入框类组件行为等同返回true。其他组件行为等同返回false。前提条件：组件需可获焦，否则本接口不生效。当返回值为true时，自绘制输入框需在获焦时主动调用[attach](../../apis-ime-kit/arkts-apis/arkts-ime-inputmethod-inputmethodcontroller-i.md#attach-3)方法建立输入法通信，否则点击键盘会失去响应。 |
+| onNeedSoftkeyboardCallback | [OnNeedSoftkeyboardCallback](arkts-arkui-common-comp-onneedsoftkeyboardcallback-t.md) &#124; undefined | 是 | 事件触发时执行的回调，系统会根据回调的返回值决定是否需要键盘。<br>设置为undefined时，不会触发回调，输入框类组件行为等同返回true。其他组件行为等同返回false。前提条件：组件需可获焦，否则本接口不生效。当返回值为true时，自绘制输入框需在获焦时主动调用[attach](../../apis-ime-kit/arkts-apis/arkts-ime-inputmethod-inputmethodcontroller-i.md)方法建立输入法通信，否则点击键盘会失去响应。 |
 
 **返回值：**
 
@@ -6795,7 +6795,7 @@ onPreDrag(callback: Callback<PreDragStatus>): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onPreDrag(callback: Callback<PreDragStatus>): T--><!--Device-CommonMethod-onPreDrag(callback: Callback<PreDragStatus>): T-End-->
+<!--Device-CommonMethod-onPreDrag(callback: Callback&lt;PreDragStatus&gt;): T--><!--Device-CommonMethod-onPreDrag(callback: Callback&lt;PreDragStatus&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6895,7 +6895,7 @@ onTouchIntercept(callback: Callback<TouchEvent, HitTestMode>): T
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onTouchIntercept(callback: Callback<TouchEvent, HitTestMode>): T--><!--Device-CommonMethod-onTouchIntercept(callback: Callback<TouchEvent, HitTestMode>): T-End-->
+<!--Device-CommonMethod-onTouchIntercept(callback: Callback&lt;TouchEvent, HitTestMode&gt;): T--><!--Device-CommonMethod-onTouchIntercept(callback: Callback&lt;TouchEvent, HitTestMode&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -6994,13 +6994,13 @@ onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback): T
 > 
 > - 不支持非挂树节点的可见面积变化计算。例如，预加载的节点、通过[overlay](#overlay)能力挂载的自定义节点。
 > 
-> - 不支持[scale](#scale-1)属性，如果想要支持[scale](#scale-1)，则需使用[onVisibleAreaChange<sup>22+</sup>](#onvisibleareachange-2)，将measureFromViewport设置为true。
+> - 不支持[scale](#scale-1)属性，如果想要支持[scale](#scale-1)，则需使用onVisibleAreaChange<sup>22+</sup>，将measureFromViewport设置为true。
 
 **起始版本：** 9
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback): T--><!--Device-CommonMethod-onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback): T-End-->
+<!--Device-CommonMethod-onVisibleAreaChange(ratios: Array&lt;number&gt;, event: VisibleAreaChangeCallback): T--><!--Device-CommonMethod-onVisibleAreaChange(ratios: Array&lt;number&gt;, event: VisibleAreaChangeCallback): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7031,7 +7031,7 @@ onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback, mea
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback, measureFromViewport: boolean): T--><!--Device-CommonMethod-onVisibleAreaChange(ratios: Array<number>, event: VisibleAreaChangeCallback, measureFromViewport: boolean): T-End-->
+<!--Device-CommonMethod-onVisibleAreaChange(ratios: Array&lt;number&gt;, event: VisibleAreaChangeCallback, measureFromViewport: boolean): T--><!--Device-CommonMethod-onVisibleAreaChange(ratios: Array&lt;number&gt;, event: VisibleAreaChangeCallback, measureFromViewport: boolean): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7095,7 +7095,7 @@ opacity(opacity: Optional<number | Resource>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-opacity(opacity: Optional<number | Resource>): T--><!--Device-CommonMethod-opacity(opacity: Optional<number | Resource>): T-End-->
+<!--Device-CommonMethod-opacity(opacity: Optional&lt;number | Resource&gt;): T--><!--Device-CommonMethod-opacity(opacity: Optional&lt;number | Resource&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7159,7 +7159,7 @@ outline(options: Optional<OutlineOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-outline(options: Optional<OutlineOptions>): T--><!--Device-CommonMethod-outline(options: Optional<OutlineOptions>): T-End-->
+<!--Device-CommonMethod-outline(options: Optional&lt;OutlineOptions&gt;): T--><!--Device-CommonMethod-outline(options: Optional&lt;OutlineOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7223,7 +7223,7 @@ outlineColor(color: Optional<ResourceColor | EdgeColors | LocalizedEdgeColors>):
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-outlineColor(color: Optional<ResourceColor | EdgeColors | LocalizedEdgeColors>): T--><!--Device-CommonMethod-outlineColor(color: Optional<ResourceColor | EdgeColors | LocalizedEdgeColors>): T-End-->
+<!--Device-CommonMethod-outlineColor(color: Optional&lt;ResourceColor | EdgeColors | LocalizedEdgeColors&gt;): T--><!--Device-CommonMethod-outlineColor(color: Optional&lt;ResourceColor | EdgeColors | LocalizedEdgeColors&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7287,7 +7287,7 @@ outlineRadius(radius: Optional<Dimension | OutlineRadiuses>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-outlineRadius(radius: Optional<Dimension | OutlineRadiuses>): T--><!--Device-CommonMethod-outlineRadius(radius: Optional<Dimension | OutlineRadiuses>): T-End-->
+<!--Device-CommonMethod-outlineRadius(radius: Optional&lt;Dimension | OutlineRadiuses&gt;): T--><!--Device-CommonMethod-outlineRadius(radius: Optional&lt;Dimension | OutlineRadiuses&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7351,7 +7351,7 @@ outlineStyle(style: Optional<OutlineStyle | EdgeOutlineStyles>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-outlineStyle(style: Optional<OutlineStyle | EdgeOutlineStyles>): T--><!--Device-CommonMethod-outlineStyle(style: Optional<OutlineStyle | EdgeOutlineStyles>): T-End-->
+<!--Device-CommonMethod-outlineStyle(style: Optional&lt;OutlineStyle | EdgeOutlineStyles&gt;): T--><!--Device-CommonMethod-outlineStyle(style: Optional&lt;OutlineStyle | EdgeOutlineStyles&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7415,7 +7415,7 @@ outlineWidth(width: Optional<Dimension | EdgeOutlineWidths>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-outlineWidth(width: Optional<Dimension | EdgeOutlineWidths>): T--><!--Device-CommonMethod-outlineWidth(width: Optional<Dimension | EdgeOutlineWidths>): T-End-->
+<!--Device-CommonMethod-outlineWidth(width: Optional&lt;Dimension | EdgeOutlineWidths&gt;): T--><!--Device-CommonMethod-outlineWidth(width: Optional&lt;Dimension | EdgeOutlineWidths&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7544,7 +7544,7 @@ pixelRound(value: PixelRoundPolicy): T
 > 
 > - 在API version 11，本接口采用半像素对齐方式（即0\~0.25取0，0.25\~0.75取0.5，0.75\~1.0取1）。该方式通过保留0.5像素值来减少连续取整可能带来的累积误差。从API version 12开始，未设置取整策略的方向默认采用四舍五入的取整方式，并支持通过PixelRoundCalcPolicy.NO_FORCE_ROUND关闭指定方向的像素取整。
 > 
-> - 从API version12开始，该接口支持在[attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier)中调用。
+> - 从API version12开始，该接口支持在attributeModifier中调用。
 
 正常计算时，上下方向与组件高度相对应，左右方向（镜像的起始方向称为左）与宽度相对应。为方便描述将两组方向称为左上和右下。
 
@@ -7620,7 +7620,7 @@ pixelStretchEffect(options: Optional<PixelStretchEffectOptions>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-pixelStretchEffect(options: Optional<PixelStretchEffectOptions>): T--><!--Device-CommonMethod-pixelStretchEffect(options: Optional<PixelStretchEffectOptions>): T-End-->
+<!--Device-CommonMethod-pixelStretchEffect(options: Optional&lt;PixelStretchEffectOptions&gt;): T--><!--Device-CommonMethod-pixelStretchEffect(options: Optional&lt;PixelStretchEffectOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7758,7 +7758,7 @@ radialGradient(options: Optional<RadialGradientOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-radialGradient(options: Optional<RadialGradientOptions>): T--><!--Device-CommonMethod-radialGradient(options: Optional<RadialGradientOptions>): T-End-->
+<!--Device-CommonMethod-radialGradient(options: Optional&lt;RadialGradientOptions&gt;): T--><!--Device-CommonMethod-radialGradient(options: Optional&lt;RadialGradientOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7822,7 +7822,7 @@ renderFit(fitMode: Optional<RenderFit>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-renderFit(fitMode: Optional<RenderFit>): T--><!--Device-CommonMethod-renderFit(fitMode: Optional<RenderFit>): T-End-->
+<!--Device-CommonMethod-renderFit(fitMode: Optional&lt;RenderFit&gt;): T--><!--Device-CommonMethod-renderFit(fitMode: Optional&lt;RenderFit&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7896,7 +7896,7 @@ renderGroup(isGroup: Optional<boolean>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-renderGroup(isGroup: Optional<boolean>): T--><!--Device-CommonMethod-renderGroup(isGroup: Optional<boolean>): T-End-->
+<!--Device-CommonMethod-renderGroup(isGroup: Optional&lt;boolean&gt;): T--><!--Device-CommonMethod-renderGroup(isGroup: Optional&lt;boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7926,7 +7926,7 @@ responseRegion(value: Array<Rectangle> | Rectangle): T
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-responseRegion(value: Array<Rectangle> | Rectangle): T--><!--Device-CommonMethod-responseRegion(value: Array<Rectangle> | Rectangle): T-End-->
+<!--Device-CommonMethod-responseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T--><!--Device-CommonMethod-responseRegion(value: Array&lt;Rectangle&gt; | Rectangle): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -7956,7 +7956,7 @@ responseRegionList(regions: Array<ResponseRegion>): T
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-responseRegionList(regions: Array<ResponseRegion>): T--><!--Device-CommonMethod-responseRegionList(regions: Array<ResponseRegion>): T-End-->
+<!--Device-CommonMethod-responseRegionList(regions: Array&lt;ResponseRegion&gt;): T--><!--Device-CommonMethod-responseRegionList(regions: Array&lt;ResponseRegion&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8119,7 +8119,7 @@ rotate(options: Optional<RotateOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-rotate(options: Optional<RotateOptions>): T--><!--Device-CommonMethod-rotate(options: Optional<RotateOptions>): T-End-->
+<!--Device-CommonMethod-rotate(options: Optional&lt;RotateOptions&gt;): T--><!--Device-CommonMethod-rotate(options: Optional&lt;RotateOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8151,7 +8151,7 @@ rotate(options: Optional<RotateOptions | RotateAngleOptions>): T
 
 **卡片能力：** 从API版本20开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-rotate(options: Optional<RotateOptions | RotateAngleOptions>): T--><!--Device-CommonMethod-rotate(options: Optional<RotateOptions | RotateAngleOptions>): T-End-->
+<!--Device-CommonMethod-rotate(options: Optional&lt;RotateOptions | RotateAngleOptions&gt;): T--><!--Device-CommonMethod-rotate(options: Optional&lt;RotateOptions | RotateAngleOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8249,7 +8249,7 @@ saturate(saturate: Optional<number>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-saturate(saturate: Optional<number>): T--><!--Device-CommonMethod-saturate(saturate: Optional<number>): T-End-->
+<!--Device-CommonMethod-saturate(saturate: Optional&lt;number&gt;): T--><!--Device-CommonMethod-saturate(saturate: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8311,7 +8311,7 @@ scale(options: Optional<ScaleOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-scale(options: Optional<ScaleOptions>): T--><!--Device-CommonMethod-scale(options: Optional<ScaleOptions>): T-End-->
+<!--Device-CommonMethod-scale(options: Optional&lt;ScaleOptions&gt;): T--><!--Device-CommonMethod-scale(options: Optional&lt;ScaleOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8373,7 +8373,7 @@ sepia(sepia: Optional<number>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-sepia(sepia: Optional<number>): T--><!--Device-CommonMethod-sepia(sepia: Optional<number>): T-End-->
+<!--Device-CommonMethod-sepia(sepia: Optional&lt;number&gt;): T--><!--Device-CommonMethod-sepia(sepia: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8435,7 +8435,7 @@ shadow(options: Optional<ShadowOptions | ShadowStyle>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-shadow(options: Optional<ShadowOptions | ShadowStyle>): T--><!--Device-CommonMethod-shadow(options: Optional<ShadowOptions | ShadowStyle>): T-End-->
+<!--Device-CommonMethod-shadow(options: Optional&lt;ShadowOptions | ShadowStyle&gt;): T--><!--Device-CommonMethod-shadow(options: Optional&lt;ShadowOptions | ShadowStyle&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8556,7 +8556,7 @@ sharedTransition(id: string, options?: sharedTransitionOptions): T
 shouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback): T
 ```
 
-提供系统内置手势与响应链上其他组件的手势设置并行关系的回调事件。此接口对应的C API接口为[setInnerGestureParallelTo](../../../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-1.md#setinnergestureparallelto)。
+提供系统内置手势与响应链上其他组件的手势设置并行关系的回调事件。此接口对应的C API接口为setInnerGestureParallelTo。
 
 **起始版本：** 12
 
@@ -8586,7 +8586,7 @@ shouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWit
 shouldRecognizerParallelWith(callback: ShouldRecognizerParallelWithCallback): T
 ```
 
-提供手势与响应链上其他组件的手势设置并行关系的回调事件。使用callback异步回调。此接口对应的C API接口为[setGestureParallelTo](../../../reference/apis-arkui/capi-arkui-nativemodule-arkui-nativegestureapi-3.md#setgestureparallelto)。
+提供手势与响应链上其他组件的手势设置并行关系的回调事件。使用callback异步回调。此接口对应的C API接口为setGestureParallelTo。
 
 **起始版本：** 26.0.0
 
@@ -8716,7 +8716,7 @@ sphericalEffect(effect: Optional<number>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-sphericalEffect(effect: Optional<number>): T--><!--Device-CommonMethod-sphericalEffect(effect: Optional<number>): T-End-->
+<!--Device-CommonMethod-sphericalEffect(effect: Optional&lt;number&gt;): T--><!--Device-CommonMethod-sphericalEffect(effect: Optional&lt;number&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8812,7 +8812,7 @@ sweepGradient(options: Optional<SweepGradientOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-sweepGradient(options: Optional<SweepGradientOptions>): T--><!--Device-CommonMethod-sweepGradient(options: Optional<SweepGradientOptions>): T-End-->
+<!--Device-CommonMethod-sweepGradient(options: Optional&lt;SweepGradientOptions&gt;): T--><!--Device-CommonMethod-sweepGradient(options: Optional&lt;SweepGradientOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -8858,7 +8858,7 @@ systemBarEffect(): T
 systemMaterial(material: SystemUiMaterial | undefined): T
 ```
 
-设置组件的系统材质。不同系统材质对应不同的属性影响效果，该接口可以影响背景色[backgroundColor](#backgroundcolor-1)、边框颜色[borderColor](#bordercolor)、边框宽度[borderWidth](#borderwidth)、阴影[shadow](#shadow-1)、材质层滤镜[materialFilter](#materialfilter)效果，影响的属性与设备材质等级相关，参考[ImmersiveMaterial](../arkts-apis/arkts-arkui-uimaterial-immersivematerial-c.md)。[ImmersiveMaterial](../arkts-apis/arkts-arkui-uimaterial-immersivematerial-c.md)只有支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[isImmersiveMaterialSupported](../arkts-apis/arkts-arkui-uimaterial-isimmersivematerialsupported-f.md)判断设备是否支持沉浸式材质。使用示例请参考[示例1（设置沉浸式系统材质）](../../../reference/apis-arkui/arkts-apis-uimaterial.md#示例1设置沉浸式系统材质)。
+设置组件的系统材质。不同系统材质对应不同的属性影响效果，该接口可以影响背景色[backgroundColor](#backgroundcolor-1)、边框颜色[borderColor](#bordercolor)、边框宽度[borderWidth](#borderwidth)、阴影[shadow](#shadow-1)、材质层滤镜[materialFilter](#materialfilter)效果，影响的属性与设备材质等级相关，参考[ImmersiveMaterial](../arkts-apis/arkts-arkui-uimaterial-immersivematerial-c.md)。[ImmersiveMaterial](../arkts-apis/arkts-arkui-uimaterial-immersivematerial-c.md)只有支持沉浸式材质的设备上设置才有效果，在不支持沉浸式材质的设备上可设置但无效果，可通过[isImmersiveMaterialSupported](../arkts-apis/arkts-arkui-uimaterial-isimmersivematerialsupported-f.md)判断设备是否支持沉浸式材质。使用示例请参考[示例1（设置沉浸式系统材质）](../arkts-apis/arkts-arkui-arkui-uimaterial.md#示例1设置沉浸式系统材质)。
 
 > **说明：** 
 > 
@@ -9028,7 +9028,7 @@ transform(transform: Optional<object>): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-transform(transform: Optional<object>): T--><!--Device-CommonMethod-transform(transform: Optional<object>): T-End-->
+<!--Device-CommonMethod-transform(transform: Optional&lt;object&gt;): T--><!--Device-CommonMethod-transform(transform: Optional&lt;object&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -9058,7 +9058,7 @@ transform3D(transform: Optional<Matrix4Transit>): T
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-transform3D(transform: Optional<Matrix4Transit>): T--><!--Device-CommonMethod-transform3D(transform: Optional<Matrix4Transit>): T-End-->
+<!--Device-CommonMethod-transform3D(transform: Optional&lt;Matrix4Transit&gt;): T--><!--Device-CommonMethod-transform3D(transform: Optional&lt;Matrix4Transit&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -9124,7 +9124,7 @@ transition(effect: TransitionEffect, onFinish: Optional<TransitionFinishCallback
 
 **卡片能力：** 从API版本12开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-transition(effect: TransitionEffect, onFinish: Optional<TransitionFinishCallback>): T--><!--Device-CommonMethod-transition(effect: TransitionEffect, onFinish: Optional<TransitionFinishCallback>): T-End-->
+<!--Device-CommonMethod-transition(effect: TransitionEffect, onFinish: Optional&lt;TransitionFinishCallback&gt;): T--><!--Device-CommonMethod-transition(effect: TransitionEffect, onFinish: Optional&lt;TransitionFinishCallback&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -9187,7 +9187,7 @@ translate(translate: Optional<TranslateOptions>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-translate(translate: Optional<TranslateOptions>): T--><!--Device-CommonMethod-translate(translate: Optional<TranslateOptions>): T-End-->
+<!--Device-CommonMethod-translate(translate: Optional&lt;TranslateOptions&gt;): T--><!--Device-CommonMethod-translate(translate: Optional&lt;TranslateOptions&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -9248,7 +9248,7 @@ useEffect(useEffect: Optional<boolean>, effectType?: EffectType): T
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-CommonMethod-useEffect(useEffect: Optional<boolean>, effectType?: EffectType): T--><!--Device-CommonMethod-useEffect(useEffect: Optional<boolean>, effectType?: EffectType): T-End-->
+<!--Device-CommonMethod-useEffect(useEffect: Optional&lt;boolean&gt;, effectType?: EffectType): T--><!--Device-CommonMethod-useEffect(useEffect: Optional&lt;boolean&gt;, effectType?: EffectType): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -9343,7 +9343,7 @@ useShadowBatching(use: Optional<boolean>): T
 
 **卡片能力：** 从API版本18开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CommonMethod-useShadowBatching(use: Optional<boolean>): T--><!--Device-CommonMethod-useShadowBatching(use: Optional<boolean>): T-End-->
+<!--Device-CommonMethod-useShadowBatching(use: Optional&lt;boolean&gt;): T--><!--Device-CommonMethod-useShadowBatching(use: Optional&lt;boolean&gt;): T-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -9652,7 +9652,7 @@ useSizeType(value: {
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | {     xs?: number &#124; { span: number; offset: number };     sm?: number &#124; { span: number; offset: number };     md?: number &#124; { span: number; offset: number };     lg?: number &#124; { span: number; offset: number };   } | 是 | 设置在特定设备宽度类型下的占用列数和偏移列数，span：占用列数（需为非负整数）。传入负数或超出GridContainer总列数时，使用默认值；offset：偏移列数（需为非负整数）。传入负数时，使用默认值0。<br>当值为number类型时，仅设置列数，当格式如{"span":&nbsp;1,&nbsp;"offset":&nbsp;0}时，指同时设置占用列数与偏移列数。<br>-&nbsp;xs：指设备宽度类型为SizeType.XS（&lt;320vp）时的占用列数和偏移列数。<br>-&nbsp;sm：指设备宽度类型为SizeType.SM（320vp-600vp）时的占用列数和偏移列数。<br>-&nbsp;md：指设备宽度类型为SizeType.MD（600vp-840vp）时的占用列数和偏移列数。<br>-&nbsp;lg：指设备宽度类型为SizeType.LG（≥840vp）时的占用列数和偏移列数。<br>各尺寸类型的详细断点配置请参见[GridContainer](ts-container-gridcontainer.md)。<br>**说明：** <br>- 调用该属性时，其父组件或祖先组件必须是GridContainer。 |
+| value | {     xs?: number &#124; { span: number; offset: number };     sm?: number &#124; { span: number; offset: number };     md?: number &#124; { span: number; offset: number };     lg?: number &#124; { span: number; offset: number };   } | 是 | 设置在特定设备宽度类型下的占用列数和偏移列数，span：占用列数（需为非负整数）。传入负数或超出GridContainer总列数时，使用默认值；offset：偏移列数（需为非负整数）。传入负数时，使用默认值0。<br>当值为number类型时，仅设置列数，当格式如{"span":&nbsp;1,&nbsp;"offset":&nbsp;0}时，指同时设置占用列数与偏移列数。<br>-&nbsp;xs：指设备宽度类型为SizeType.XS（&lt;320vp）时的占用列数和偏移列数。<br>-&nbsp;sm：指设备宽度类型为SizeType.SM（320vp-600vp）时的占用列数和偏移列数。<br>-&nbsp;md：指设备宽度类型为SizeType.MD（600vp-840vp）时的占用列数和偏移列数。<br>-&nbsp;lg：指设备宽度类型为SizeType.LG（≥840vp）时的占用列数和偏移列数。<br>各尺寸类型的详细断点配置请参见GridContainer。<br>**说明：** <br>- 调用该属性时，其父组件或祖先组件必须是GridContainer。 |
 
 **返回值：**
 

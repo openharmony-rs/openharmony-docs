@@ -54,7 +54,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
    #include <native_drawing/drawing_surface.h>
    ```
 
-3. 从XComponent对应的NativeWindow中获取BufferHandle对象。NativeWindow相关的API请参考[NativeWindow](../reference/apis-arkgraphics2d/c-apis/capi-nativewindow.md)。
+3. 从XComponent对应的NativeWindow中获取BufferHandle对象。NativeWindow相关的API请参考[NativeWindow](../reference/apis-arkgraphics2d/c-apis/capi-arkgraphics2d-nativewindow.md)。
 
    <!-- @[ndk_graphics_draw_get_buffer_handle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
    

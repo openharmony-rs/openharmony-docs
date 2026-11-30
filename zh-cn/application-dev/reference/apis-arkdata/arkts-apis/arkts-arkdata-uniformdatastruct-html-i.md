@@ -42,7 +42,7 @@ details?: Record<string, string>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-HTML-details?: Record<string, string>--><!--Device-HTML-details?: Record<string, string>-End-->
+<!--Device-HTML-details?: Record&lt;string, string&gt;--><!--Device-HTML-details?: Record&lt;string, string&gt;-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
 
@@ -52,7 +52,7 @@ details?: Record<string, string>
 htmlContent: string
 ```
 
-HTML格式的内容文本，支持标准HTML标签。可以是完整的HTML文档或HTML片段。长度限制为20MB。建议使用UTF-8编码。例如：<div>标题</div>。
+HTML格式的内容文本，支持标准HTML标签。可以是完整的HTML文档或HTML片段。长度限制为20MB。建议使用UTF-8编码。例如：&lt;div&gt;标题&lt;/div&gt;。
 
 **类型：** string
 
@@ -114,6 +114,6 @@ uriAuthorizationPolicies?: Array<number>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-HTML-uriAuthorizationPolicies?: Array<int>--><!--Device-HTML-uriAuthorizationPolicies?: Array<int>-End-->
+<!--Device-HTML-uriAuthorizationPolicies?: Array&lt;int&gt;--><!--Device-HTML-uriAuthorizationPolicies?: Array&lt;int&gt;-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.UDMF.Core

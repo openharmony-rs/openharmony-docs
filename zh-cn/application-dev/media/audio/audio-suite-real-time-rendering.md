@@ -6,11 +6,11 @@
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
-从API version 22开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)给开发者提供音频编创的实时预览能力（API version 22只支持均衡器效果，API version 23及以后支持其他效果）。例如，可以使用均衡器中预置的音效，改变音乐的风格。
+从API version 22开始，[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)给开发者提供音频编创的实时预览能力（API version 22只支持均衡器效果，API version 23及以后支持其他效果）。例如，可以使用均衡器中预置的音效，改变音乐的风格。
 
 ## 开发基础配置
 
-开发者使用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)提供的实时预览能力，添加对应的头文件。
+开发者使用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)提供的实时预览能力，添加对应的头文件。
 
 ### 在CMake脚本中链接动态库
 
@@ -34,7 +34,7 @@ target_link_libraries(sample PUBLIC libohaudio.so libohaudiosuite.so)
 
 ### 接口调用
 
-详细的API说明请参考[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)。
+详细的API说明请参考[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)。
 
 ### 均衡器效果
 
@@ -44,7 +44,7 @@ target_link_libraries(sample PUBLIC libohaudio.so libohaudiosuite.so)
 
 开发者可以通过以下步骤来实现一个简单的均衡器效果节点实时预览功能。此处以均衡器效果为例演示实时预览流程，其他效果节点的详细说明请参考[音频效果(C/C++)](audio-suite-effects.md)。
 
-1. 在初始化时，创建[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)管线（包括输入节点、均衡器节点、输出节点）。
+1. 在初始化时，创建[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)管线（包括输入节点、均衡器节点、输出节点）。
   
    <!-- @[audioSuite_AudioDataInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioSuiteSample/entry/src/main/cpp/pcm_file_utils.h) -->
    
@@ -153,7 +153,7 @@ target_link_libraries(sample PUBLIC libohaudio.so libohaudiosuite.so)
    > + 离线编辑：OH_AudioSuite_PipelineWorkMode::AUDIOSUITE_PIPELINE_EDIT_MODE
 
 
-2. 创建OH_AudioRendererStruct实例，并在其`AudioRendererOnWriteData()`回调函数中调用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)管线的OH_AudioSuiteEngine_RenderFrame()接口来处理数据。
+2. 创建OH_AudioRendererStruct实例，并在其`AudioRendererOnWriteData()`回调函数中调用[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)管线的OH_AudioSuiteEngine_RenderFrame()接口来处理数据。
 
    > **注意：**
    >

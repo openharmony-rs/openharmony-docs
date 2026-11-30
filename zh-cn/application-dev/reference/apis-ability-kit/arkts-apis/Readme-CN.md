@@ -676,7 +676,6 @@
   - [OnWillInsightIntentExecuteCallBackFn](arkts-ability-insightintentprovider-onwillinsightintentexecutecallbackfn-t.md)
 - [@ohos.app.ability.InteropAbilityLifecycleCallback](arkts-ability-app-ability-interopabilitylifecyclecallback.md)
   - [InteropAbilityLifecycleCallback](arkts-ability-app-ability-interopabilitylifecyclecallback-interopabilitylifecyclecallback-i.md)
-  - [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
   - [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
 - [@ohos.app.ability.kioskManager（Kiosk模式管理）](arkts-ability-app-ability-kioskmanager.md)
   - [enterKioskMode](arkts-ability-kioskmanager-enterkioskmode-f.md)
@@ -1713,10 +1712,6 @@
 - app<!--arkts-abilitykit-app-->
   - [appVersionInfo（AppVersionInfo）](arkts-ability-appversioninfo.md)
     - [AppVersionInfo](arkts-ability-appversioninfo-depr-i.md)
-  - [context（FA模型的上下文基类）](arkts-ability-context.md)
-    - [Context](arkts-ability-context-depr-i.md)
-    - [PermissionOptions](arkts-ability-context-permissionoptions-depr-i.md)
-    - [PermissionRequestResult](arkts-ability-context-permissionrequestresult-depr-i.md)
   - [processInfo](arkts-ability-processinfo.md)
     - [ProcessInfo](arkts-ability-processinfo-depr-i.md)
 - application<!--arkts-abilitykit-application-->
@@ -1846,6 +1841,9 @@
     - [ToolEventType](arkts-ability-clitoolevent-tooleventtype-e.md)
   - [Context（Stage模型的上下文基类）](arkts-ability-context.md)
     - [Context](arkts-ability-context-c.md)
+    - [deprecated Context](arkts-ability-context-depr-i.md)
+    - [deprecated PermissionOptions](arkts-ability-context-permissionoptions-depr-i.md)
+    - [deprecated PermissionRequestResult](arkts-ability-context-permissionrequestresult-depr-i.md)
     <!--Del-->
     - [Context（系统接口）](arkts-ability-context-c-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -2020,14 +2018,6 @@
   - [ProcessRunningInfo（ProcessRunningInfo）](arkts-ability-processrunninginfo.md)
     - [ProcessRunningInfo](arkts-ability-processrunninginfo-i.md)
 - bundle<!--arkts-abilitykit-bundle-->
-  - [abilityInfo（AbilityInfo）](arkts-ability-abilityinfo.md)
-    - [AbilityInfo](arkts-ability-abilityinfo-depr-i.md)
-  - [applicationInfo（ApplicationInfo）](arkts-ability-applicationinfo.md)
-    - [ApplicationInfo](arkts-ability-applicationinfo-depr-i.md)
-  - [bundleInfo（BundleInfo）](arkts-ability-bundleinfo.md)
-    - [BundleInfo](arkts-ability-bundleinfo-depr-i.md)
-    - [ReqPermissionDetail](arkts-ability-bundleinfo-reqpermissiondetail-depr-i.md)
-    - [UsedScene](arkts-ability-bundleinfo-usedscene-depr-i.md)
   <!--Del-->
   - [bundleInstaller（BundleInstaller）](arkts-ability-bundleinstaller.md)<!--DelEnd-->
     <!--Del-->
@@ -2042,10 +2032,6 @@
     - [BundleStatusCallback（系统接口）](arkts-ability-bundlestatuscallback-depr-i-sys.md)<!--DelEnd-->
   - [customizeData（CustomizeData）](arkts-ability-customizedata.md)
     - [CustomizeData](arkts-ability-customizedata-depr-i.md)
-  - [elementName（ElementName）](arkts-ability-elementname.md)
-    - [ElementName](arkts-ability-elementname-depr-i.md)
-  - [hapModuleInfo（HapModuleInfo）](arkts-ability-hapmoduleinfo.md)
-    - [HapModuleInfo](arkts-ability-hapmoduleinfo-depr-i.md)
   <!--Del-->
   - [launcherAbilityInfo（LauncherAbilityInfo）](arkts-ability-launcherabilityinfo.md)<!--DelEnd-->
     <!--Del-->
@@ -2060,16 +2046,14 @@
   - [remoteAbilityInfo（RemoteAbilityInfo）](arkts-ability-remoteabilityinfo.md)<!--DelEnd-->
     <!--Del-->
     - [RemoteAbilityInfo（系统接口）](arkts-ability-remoteabilityinfo-depr-i-sys.md)<!--DelEnd-->
-  - [shortcutInfo（ShortcutInfo）](arkts-ability-shortcutinfo.md)
-    - [ShortcutInfo](arkts-ability-shortcutinfo-depr-i.md)
-    <!--Del-->
-    - [ShortcutWant（系统接口）](arkts-ability-shortcutinfo-shortcutwant-depr-i-sys.md)<!--DelEnd-->
 - bundleManager<!--arkts-abilitykit-bundlemanager-->
   - [AbilityInfo（AbilityInfo）](arkts-ability-abilityinfo.md)
     - [AbilityInfo](arkts-ability-abilityinfo-i.md)
+    - [deprecated AbilityInfo](arkts-ability-abilityinfo-depr-i.md)
     - [WindowSize](arkts-ability-abilityinfo-windowsize-i.md)
   - [ApplicationInfo（ApplicationInfo）](arkts-ability-applicationinfo.md)
     - [ApplicationInfo](arkts-ability-applicationinfo-i.md)
+    - [deprecated ApplicationInfo](arkts-ability-applicationinfo-depr-i.md)
     <!--Del-->
     - [ApplicationInfo（系统接口）](arkts-ability-applicationinfo-i-sys.md)<!--DelEnd-->
     - [ModuleMetadata](arkts-ability-applicationinfo-modulemetadata-i.md)
@@ -2090,6 +2074,9 @@
     <!--Del-->
     - [BundleExtensionPolicyInfo（系统接口）](arkts-ability-bundleinfo-bundleextensionpolicyinfo-i-sys.md)<!--DelEnd-->
     - [BundleInfo](arkts-ability-bundleinfo-i.md)
+    - [deprecated BundleInfo](arkts-ability-bundleinfo-depr-i.md)
+    - [deprecated ReqPermissionDetail](arkts-ability-bundleinfo-reqpermissiondetail-depr-i.md)
+    - [deprecated UsedScene](arkts-ability-bundleinfo-usedscene-depr-i.md)
     <!--Del-->
     - [BundleInfo（系统接口）](arkts-ability-bundleinfo-i-sys.md)<!--DelEnd-->
     <!--Del-->
@@ -2135,12 +2122,14 @@
     - [DispatchInfo（系统接口）](arkts-ability-dispatchinfo-i-sys.md)<!--DelEnd-->
   - [ElementName（ElementName）](arkts-ability-elementname.md)
     - [ElementName](arkts-ability-elementname-i.md)
+    - [deprecated ElementName](arkts-ability-elementname-depr-i.md)
   - [ExtensionAbilityInfo（ExtensionAbilityInfo）](arkts-ability-extensionabilityinfo.md)
     - [ExtensionAbilityInfo](arkts-ability-extensionabilityinfo-i.md)
   - [HapModuleInfo（HapModuleInfo）](arkts-ability-hapmoduleinfo.md)
     - [DataItem](arkts-ability-hapmoduleinfo-dataitem-i.md)
     - [Dependency](arkts-ability-hapmoduleinfo-dependency-i.md)
     - [HapModuleInfo](arkts-ability-hapmoduleinfo-i.md)
+    - [deprecated HapModuleInfo](arkts-ability-hapmoduleinfo-depr-i.md)
     <!--Del-->
     - [HapModuleInfo（系统接口）](arkts-ability-hapmoduleinfo-i-sys.md)<!--DelEnd-->
     - [PreloadItem](arkts-ability-hapmoduleinfo-preloaditem-i.md)
@@ -2179,6 +2168,9 @@
   - [ShortcutInfo（ShortcutInfo）](arkts-ability-shortcutinfo.md)
     - [ParameterItem](arkts-ability-shortcutinfo-parameteritem-i.md)
     - [ShortcutInfo](arkts-ability-shortcutinfo-i.md)
+    - [deprecated ShortcutInfo](arkts-ability-shortcutinfo-depr-i.md)
+    <!--Del-->
+    - [deprecated ShortcutWant（系统接口）](arkts-ability-shortcutinfo-shortcutwant-depr-i-sys.md)<!--DelEnd-->
     - [ShortcutWant](arkts-ability-shortcutinfo-shortcutwant-i.md)
     <!--Del-->
     - [ShortcutWant（系统接口）](arkts-ability-shortcutinfo-shortcutwant-i-sys.md)<!--DelEnd-->

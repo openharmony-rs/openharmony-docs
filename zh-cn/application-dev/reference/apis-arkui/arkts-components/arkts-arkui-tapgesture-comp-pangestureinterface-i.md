@@ -10,7 +10,7 @@ interface PanGestureInterface extends GestureInterface<PanGestureInterface>
 
 **起始版本：** 7
 
-<!--Device-unnamed-interface PanGestureInterface extends GestureInterface<PanGestureInterface>--><!--Device-unnamed-interface PanGestureInterface extends GestureInterface<PanGestureInterface>-End-->
+<!--Device-unnamed-interface PanGestureInterface extends GestureInterface&lt;PanGestureInterface&gt;--><!--Device-unnamed-interface PanGestureInterface extends GestureInterface&lt;PanGestureInterface&gt;-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -20,7 +20,7 @@ interface PanGestureInterface extends GestureInterface<PanGestureInterface>
 (value?: { fingers?: number; direction?: PanDirection; distance?: number } | PanGestureOptions): PanGestureInterface
 ```
 
-创建滑动手势对象。继承自[GestureInterface<T>](arkts-arkui-tapgesture-comp-gestureinterface-i.md)。
+创建滑动手势对象。继承自[GestureInterface&lt;T&gt;](arkts-arkui-tapgesture-comp-gestureinterface-i.md)。
 
 **起始版本：** 7
 
@@ -114,7 +114,7 @@ onActionCancel(event: Callback<GestureEvent>): PanGestureInterface
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PanGestureInterface-onActionCancel(event: Callback<GestureEvent>): PanGestureInterface--><!--Device-PanGestureInterface-onActionCancel(event: Callback<GestureEvent>): PanGestureInterface-End-->
+<!--Device-PanGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): PanGestureInterface--><!--Device-PanGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): PanGestureInterface-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

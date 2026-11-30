@@ -618,4 +618,4 @@ Pipeline [ID: 1]                         // 管线唯一标识符。
 - 耳返须处于可用状态（AVAILABLE_IDLE或AVAILABLE_RUNNING）时，才能查询到完整的快照信息。
 - 调用会话快照接口前，需要先创建并激活音频会话，否则无法获取到完整的快照信息。
 - 当`pipeline`参数为NULL时，输出引擎下所有管线的信息。
-- 节点属性配置的具体参数因节点类型而异，详见[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-ohaudiosuite.md)中各节点的说明。
+- 节点属性配置的具体参数因节点类型而异，详见[OHAudioSuite](../../reference/apis-audio-kit/c-apis/capi-audio-kit-ohaudiosuite.md)中各节点的说明。

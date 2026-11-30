@@ -36,7 +36,7 @@ AVRecorder支持开发音频或视频单独录制，集成了音频捕获、音�
 
 开发者通过引入[avrecorder.h](../../reference/apis-media-kit/c-apis/capi-avrecorder-h.md)、[avrecorder_base.h](../../reference/apis-media-kit/c-apis/capi-avrecorder-base-h.md)和[native_averrors.h](../../reference/apis-avcodec-kit/c-apis/capi-native-averrors-h.md)头文件，使用音频录制相关API。
 
-AVRecorder详细的API说明请参考[AVRecorder API参考](../../reference/apis-media-kit/c-apis/capi-avrecorder.md)。
+AVRecorder详细的API说明请参考[AVRecorder API参考](../../reference/apis-media-kit/c-apis/capi-media-kit-avrecorder.md)。
 
 
 在CMake脚本中链接动态库。

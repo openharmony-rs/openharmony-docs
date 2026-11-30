@@ -4,7 +4,7 @@
 export declare interface RecoverableStorageError
 ```
 
-定义[RecoverableStorage](../../../ui/state-management/arkts-new-recoverablestorage.md)回调上报的错误信息。
+定义RecoverableStorage回调上报的错误信息。
 
 **起始版本：** 26.1.0
 

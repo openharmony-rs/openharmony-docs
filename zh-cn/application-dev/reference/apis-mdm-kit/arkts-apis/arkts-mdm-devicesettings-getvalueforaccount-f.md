@@ -116,4 +116,4 @@ function getValueForAccount(item: SettingsItem, accountId: number): string
 
 **示例**
 
-参见 [getValueForAccount](#getvalueforaccount)
+参见 getValueForAccount
