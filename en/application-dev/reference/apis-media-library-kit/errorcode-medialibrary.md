@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=d3d9f35f6b9dee26225fc04e6503e704f89bd297 translatedAt=2026-11-26T12:40:52.970Z pushedAt=2026-11-27T10:41:16.008Z nl=1 -->
 
 > **NOTE**
 >
@@ -29,6 +30,25 @@ The context object does not exist.
 
 Use the correct context.
 <!--DelEnd-->
+
+## 23800108 Specified Asset Not Found
+
+**Error Message**
+
+The specified asset does not exist.
+
+**Description**
+
+The specified asset does not exist.
+
+**Possible Causes**
+
+1. The image or video has already been deleted.
+2. The source of the PhotoAsset object is untrusted; it is not a struct returned by a media library query.
+
+**Solution**
+
+When this error code is returned, it is recommended to skip the handling of the image and video.
 
 ## 23800301 System Internal Error
 

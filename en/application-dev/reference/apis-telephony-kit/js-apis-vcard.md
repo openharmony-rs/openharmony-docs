@@ -5,6 +5,7 @@
 <!--Designer: @ghxbob-->
 <!--Tester: @weitiantian-->
 <!--Adviser: @zhang_yixin13-->
+<!-- md-trans-meta sourceCommit=8dc239a58a179b40ebad6b1ba940096e9e0df0e0 translatedAt=2026-11-26T13:26:21.825Z pushedAt=2026-11-27T10:42:09.666Z nl=1 -->
 
 VCard is a file format standard for electronic business cards. It contains information such as names, addresses, phone numbers, URLs, logos, and photos. The VCard module provides the VCard management functions, including importing VCard files to the contact database and exporting contact data to VCard files.
 
@@ -34,7 +35,7 @@ Imports a VCard file (that is, **.vcf** file) to the contact database. This meth
 | -------- | --------------------------- | ---- | -------------------------------------- |
 | context   | [Context](../apis-ability-kit/js-apis-inner-application-context.md)   | Yes  | Application context.|
 | filePath   | string                      | Yes  | URL of the VCard file (VCF).|
-| accountId | number | Yes                 | Contact account ID.|
+| accountId | number | Yes | Contact account ID.<br>The value is limited to an integer. |
 | callback | AsyncCallback&lt;void&gt; | Yes  |Callback used to return the result.  |
 
 **Error codes**:
@@ -85,7 +86,7 @@ Imports a VCard file (that is, **.vcf** file) to the contact database. This meth
 | -------- | --------------------------- | ---- | -------------------------------------- |
 | context   | [Context](../apis-ability-kit/js-apis-inner-application-context.md)      | Yes  | Application context.|
 | filePath   | string                      | Yes  | URL of the VCard file (VCF).|
-| accountId   | number                      | No  | Contact account ID. If this parameter is not passed, the default account is used.|
+| accountId   | number                      | No   | Contact account ID. If not passed, the default account is used.<br>The value is limited to an integer.|
 
 **Return value**
 

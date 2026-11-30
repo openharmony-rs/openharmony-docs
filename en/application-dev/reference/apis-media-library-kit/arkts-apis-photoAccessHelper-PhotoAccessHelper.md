@@ -6,6 +6,7 @@
 <!--Designer: @guxinggang; @liweilu1-->
 <!--Tester: @wangbeibei; @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=c99151be90c09adad63ed1d0a3cd1e1d934d8439 translatedAt=2026-11-26T12:42:52.749Z pushedAt=2026-11-27T10:41:05.787Z nl=1 -->
 
 The **PhotoAccessHelper** interface provides access management capabilities for image and video resources. It allows you to obtain, create, and delete media assets, manage albums, and listen for asset changes.
 
@@ -79,7 +80,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
         console.info('photoAsset.displayName : ' + photoAsset.displayName);
       }
     } else {
-      console.error(`fetchResult fail with error: ${err.code}, ${err.message}`);
+      console.error(`failed to fetchResult`);
     }
   });
 }
@@ -734,7 +735,7 @@ Unregistering a listener for the specified URI Multiple listeners can be registe
 | Name  | Type                                       | Mandatory| Description                                                        |
 | -------- | ------------------------------------------- | ---- | ------------------------------------------------------------ |
 | uri      | string                                      | Yes  | URI of the photo asset, URI of the album, or [DefaultChangeUri](arkts-apis-photoAccessHelper-e.md#defaultchangeuri).|
-| callback | Callback&lt;[ChangeData](arkts-apis-photoAccessHelper-i.md#changedata)&gt; | No  | Callback to unregister. If this parameter is not specified, all the callbacks for listening for the URI will be canceled. **NOTE**: The specified callback unregistered will not be invoked when the data changes.|
+| callback | Callback&lt;[ChangeData](arkts-apis-photoAccessHelper-i.md#changedata)&gt; | No  | Callback to unregister, which is registered using [registerChange](#registerchange). If this parameter is not specified, all the callbacks for listening for the URI will be canceled. **NOTE**: The specified callback unregistered will not be invoked when the data changes.|
 
 **Error codes**
 
@@ -917,11 +918,13 @@ showAssetsCreationDialog(srcFileUris: Array&lt;string&gt;, photoCreationConfigs:
 
 Displays a dialog box for the user to confirm whether to save the images or videos. If the user agrees to save the images or videos, this API returns a list of URIs that have been created and granted save permissions (this list is permanent), and the application can use these URIs to write the images or videos. If the user declines to save the images or videos, this API returns an empty list.
 
-The dialog box must display the application name, but this cannot be directly obtained. Therefore, before calling this API, ensure that the **label** and **icon** items are configured in the **abilities** tag in the [module.json5 configuration file](../../../application-dev/quick-start/module-configuration-file.md). Note that the icon is not affected by the **icon** item in the **abilities** tag and cannot be modified.
+The dialog box must display the application name, but this cannot be directly obtained. Therefore, before calling this API, you must ensure that the **`label`** and **`icon`** items are configured in the **`abilities`** tag in the [module.json5 configuration file](../../../application-dev/quick-start/module-configuration-file.md). Note that the icon is not affected by the **`icon`** item in the `abilities` tag and cannot be modified.
 
 > **NOTE**
 >
-> If the passed URI is a sandbox path, images or videos can be saved but cannot be previewed.
+> - When the passed-in URI is a sandbox path, images/videos can be saved normally, but without UI preview.
+> - Difference between this API and **showAssetsCreationDialogEx**: **showAssetsCreationDialog** uses **PhotoCreationConfig** for configuration, while **showAssetsCreationDialogEx** uses **CreationSetting** for configuration.
+> - Difference between this API and **showSingleAssetCreationDialogEx**: **showAssetsCreationDialog** supports batch saving of images (at most 100), while **showSingleAssetCreationDialogEx** only supports saving a single asset. Use this API for batch saving. To control the image display mode when saving a single asset, use **showSingleAssetCreationDialogEx**.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -954,8 +957,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
 
 ```ts
-import { dataSharePredicates } from '@kit.ArkData';
-
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   console.info('ShowAssetsCreationDialogDemo.');
 
@@ -975,7 +976,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let desFileUris: Array<string> = await phAccessHelper.showAssetsCreationDialog(srcFileUris, photoCreationConfigs);
     console.info('showAssetsCreationDialog success, data is ' + desFileUris);
   } catch (err) {
-    console.error('showAssetsCreationDialog failed, errCode is ' + err.code + ', errMsg is ' + err.message);
+    console.error(`showAssetsCreationDialog failed. Code: ${err.code}, message: ${err.message}`);
   }
 }
 ```
@@ -988,9 +989,10 @@ Displays a dialog box for the user to confirm whether to save the images or vide
 
 > **NOTE**
 >
-> - If the user agrees, the list of created URIs with the save permission granted is returned. The list is permanently valid and supports image or video writing. If the user rejects, an empty list is returned.
-> - The application name and icon need to be displayed in the dialog box. The name and icon need to be configured in the **label** and **icon** items in the **abilities** tag of the [module.json5 configuration file](../../../application-dev/quick-start/module-configuration-file.md).
-> - When the passed URI is a sandbox path, images or videos can be saved properly, but the preview is not displayed.
+> - Difference between this API and **showAssetsCreationDialog**: **showAssetsCreationDialogEx** uses **CreationSetting** for configuration, while **showAssetsCreationDialog** uses **PhotoCreationConfig** for configuration.
+> - After the user agrees, this API returns a list of URIs that have been created and granted the save permission. This list is permanently valid and supports writing images/videos. If the user rejects, an empty list is returned.
+> - The dialog box must display the application name. The developer must configure the **`label`** and **`icon`** items in the **`abilities`** tag in the [module.json5 Configuration File](../../../application-dev/quick-start/module-configuration-file.md).
+> - When the passed-in URI is a sandbox path, images or videos can be saved normally, but without UI preview.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -1024,8 +1026,6 @@ For details about the error codes, see [Media Library Error Codes](errorcode-med
 For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
 
 ```ts 
-import { dataSharePredicates } from '@kit.ArkData';
-
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) { 
   console.info('ShowAssetsCreationDialogExDemo.'); 
 
@@ -1034,17 +1034,17 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let srcFileUris: Array<string> = [
       'file://fileUriDemo1' // The URI here is an example only.
     ];
-    let photoCreationConfigs: Array<photoAccessHelper.CreationSetting> = [
+    let creationConfigs: Array<photoAccessHelper.CreationSetting> = [
       {
         title: 'test2', // Optional.
         fileNameExtension: 'jpg',
         photoType: photoAccessHelper.PhotoType.IMAGE
       }
     ];
-    let desFileUris: Array<string> = await phAccessHelper.showAssetsCreationDialogEx(srcFileUris, photoCreationConfigs);
+    let desFileUris: Array<string> = await phAccessHelper.showAssetsCreationDialogEx(srcFileUris, creationConfigs);
     console.info('showAssetsCreationDialogEx success, data is ' + desFileUris);
   } catch (err) {
-    console.error('showAssetsCreationDialogEx failed, errCode is ' + err.code + ', errMsg is ' + err.message);
+    console.error(`showAssetsCreationDialogEx failed. Code: ${err.code}, message: ${err.message}`);
   }
 }
 ```
@@ -1057,9 +1057,10 @@ Displays a dialog box for the user to confirm whether to save an image or video.
 
 > **NOTE**
 >
-> - If the user agrees to save the images or videos, this API returns a URI that has been created and granted with the save permission (this URI is permanent), and the application can use this URI to write the image or video. If the user declines to save the image or video, this API returns an empty string.
-> - The dialog box must display the application name, but this cannot be directly obtained. Therefore, before calling this API, ensure that the **label** and **icon** items are configured in the **abilities** tag in the [module.json5 configuration file](../../../application-dev/quick-start/module-configuration-file.md). Note that the icon is not affected by the **icon** item in the **abilities** tag and cannot be modified.
-> - If the passed URI is a sandbox path, images or videos can be saved but cannot be previewed.
+> - Difference between this API and **showAssetsCreationDialog**: **showSingleAssetCreationDialogEx** only supports saving a single asset, while **showAssetsCreationDialog** supports batch saving of images (at most 100). To save a single asset and control the image display mode, use **showSingleAssetCreationDialogEx**.
+> - If the user agrees to save, this API returns a URI that has been created and granted the save permission (this URI takes effect permanently). The application can use this URI to write images or videos. If the user rejects, an empty string is returned.
+> - The dialog box must display the application name, but this cannot be directly obtained. Therefore, before calling this API, you must ensure that the **`label`** and **`icon`** items are configured in the **`abilities`** tag in the [module.json5 Configuration File](../../../application-dev/quick-start/module-configuration-file.md). Note that the icon is not affected by the `icon` item in the `abilities` tag and cannot be modified.
+> - When the passed-in URI is a sandbox path, images/videos can be saved normally, but without UI preview.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -1079,7 +1080,7 @@ Displays a dialog box for the user to confirm whether to save an image or video.
 
 | Type                                   | Description             |
 | --------------------------------------- | ----------------- |
-| Promise&lt;string&gt; | Promise used to return the URI of the media library file to the application. The URIs are granted with the permission for the application to write data. If the URIs fail to be generated, a batch creation error code will be returned.<br>The return values are as follows:<br>- **-3006**: Invalid characters, which are not allowed.<br>-**-2004**: The image type does not match the file name extension.<br>-**-203**: Invalid file operation.|
+| Promise&lt;string&gt; | Promise used to return a URI. The URI is granted with the permission for the application to write activation. Normally, an available media library URI string is returned. If the URI fails to be generated, a batch creation error code will be returned.<br>The return values are as follows:<br>- **-3006**: Invalid characters, which are not allowed.<br>- **-2004**: The image type does not match the file name extension.<br>- **-203**: Invalid file operation. |
 
 **Error codes**
 
@@ -1094,8 +1095,6 @@ For details about the error codes, see [Media Library Error Codes](errorcode-med
 For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
 
 ```ts
-import { dataSharePredicates } from '@kit.ArkData';
-
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   console.info('ShowSingleAssetCreationDialogExDemo.');
 
@@ -1111,7 +1110,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     let desFileUri: string = await phAccessHelper.showSingleAssetCreationDialogEx(srcFileUri, photoCreationConfig, isImageFullyDisplayed);
     console.info('showSingleAssetCreationDialogEx success, data is ' + desFileUri);
   } catch (err) {
-    console.error('showSingleAssetCreationDialogEx failed, errCode is ' + err.code + ', errMsg is ' + err.message);
+    console.error(`showSingleAssetCreationDialogEx failed. Code: ${err.code}, message: ${err.message}`);
   }
 }
 ```
@@ -1120,9 +1119,13 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 createAssetWithShortTermPermission(photoCreationConfig: PhotoCreationConfig): Promise&lt;string&gt;
 
-Creates an asset with a temporary permission of the given period. When this API is called by an application for the first time, a dialog box will be displayed for the user to confirm whether to save the asset. If the user agrees to save the asset, the asset instance will be created and the file URI granted with the save permission will be returned. The application can write the asset based on the URI.
+After the application calls this API, a save confirmation dialog box is displayed on the first call. After the user agrees to save, this API returns a URI that has been created and granted the save permission. The application can use this URI to write images/videos.
 
 Within 5 minutes after the user agrees to save the asset, if the same application calls this API again, the authorized URI can be automatically returned without the need to display the confirmation dialog box. Exiting the application will terminate the authorization, and the user need to re-trigger the dialog box for authorization confirmation when the application is re-launched.
+
+> **NOTE**
+>
+> Difference between this API and **createAssetWithShortTermPermissionEx**: **createAssetWithShortTermPermission** uses **PhotoCreationConfig** for configuration, while **createAssetWithShortTermPermissionEx** uses **CreationSetting** for configuration.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -1132,13 +1135,13 @@ Within 5 minutes after the user agrees to save the asset, if the same applicatio
 
 | Name  | Type                                                                  | Mandatory| Description                     |
 | -------- |----------------------------------------------------------------------| ---- | ------------------------- |
-| photoCreationConfig | [PhotoCreationConfig](arkts-apis-photoAccessHelper-i.md#photocreationconfig12); | Yes| Configuration for saving a media asset (image or video) to the media library, including the file name.<br>**NOTE**<br>If a **subtype** option is passed, the configuration does not take effect. Only DEFAULT images can be saved.|
+| photoCreationConfig | [PhotoCreationConfig](arkts-apis-photoAccessHelper-i.md#photocreationconfig12) | Yes | Configuration for saving a media asset (image or video) to the media library, including the file name.<br>**NOTE**<br>If a **subtype** option is passed, the configuration does not take effect. Only DEFAULT images can be saved. |
 
 **Return value**
 
 | Type                                   | Description             |
 | --------------------------------------- | ----------------- |
-| Promise&lt;string&gt; | Promise used to return the URI of the asset saved. The URIs are granted with the permission for the application to write data. If the URIs fail to be generated, a batch creation error code will be returned.<br>The error code **-3006** means that there are invalid characters; **-2004** means that the image type does not match the file name extension; **-203** means that the file operation is abnormal.|
+| Promise&lt;string&gt; | Promise used to return the URI of the media library file returned to the application. The URI has granted authorization to the application and supports the application writing activation. If the URI fails to be generated, a batch creation error code will be returned.<br>The error code **-3006** indicates that illegal characters are not allowed; **-2004** indicates that the image type does not match the suffix; **-203** indicates a file operation exception. |
 
 **Error codes**
 
@@ -1186,7 +1189,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
         fileIo.closeSync(srcFile);
         fileIo.closeSync(resultFile);
     } catch (err) {
-        console.error('createAssetWithShortTermPermission failed, errCode is ' + err.code + ', errMsg is ' + err.message);
+        console.error(`createAssetWithShortTermPermission failed. Code: ${err.code}, message: ${err.message}`);
     }
     
 }
@@ -1200,8 +1203,9 @@ Displays the dialog box for the first time for the user to confirm whether to sa
 
 > **NOTE**
 >
-> - After the user agrees to save the asset, the API returns the URI of the created asset that has the save permission. The application can use the URI to write the image or video.
-> - Within 5 minutes after the user agrees to save the asset, if the same application calls this API again, the system directly returns the authorized URI for the application to save the image or video without displaying a confirmation dialog box. Exiting the application will terminate the authorization, and the user need to re-trigger the dialog box for authorization confirmation when the application is re-launched.
+> - Difference between this API and **createAssetWithShortTermPermission**: **createAssetWithShortTermPermissionEx** uses **CreationSetting** for configuration, while **createAssetWithShortTermPermission** uses **PhotoCreationConfig** for configuration.
+> - After the user agrees to save, this API returns a URI that has been created and granted the save permission. The application can use this URI to write images/videos.
+> - Within 5 minutes after the user agrees, if the same application calls this API again, the system directly returns the authorized URI without displaying the confirmation dialog box, so that the application can save images/videos. Exiting the application ends the authorization, and re-entering requires the dialog to pop up again for authorization confirmation.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -1236,6 +1240,10 @@ requestPhotoUrisReadPermission(srcFileUris: Array&lt;string&gt;): Promise&lt;Arr
 
 <!--RP1--><!--RP1End-->Grants the read permission for unauthorized URIs, returning a list of URIs that have been created and granted the permission.
 
+> **NOTE**
+>
+> Difference between this API and **requestPhotoUrisReadPermissionEx**: **requestPhotoUrisReadPermission** only returns the authorized URI list, while **requestPhotoUrisReadPermissionEx** returns **RequestReadPermissionResult**, which contains the authorized URI list and the invalid URI list, making it easier for developers to identify invalid URIs. Since API version 23, use **requestPhotoUrisReadPermissionEx** preferentially to obtain a more complete authorization result.
+
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
@@ -1266,8 +1274,6 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
 
 ```ts
-import { dataSharePredicates } from '@kit.ArkData';
-
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
   console.info('requestPhotoUrisReadPermissionDemo.');
 
@@ -1279,7 +1285,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
     let desFileUris: Array<string> = await phAccessHelper.requestPhotoUrisReadPermission(srcFileUris);
     console.info('requestPhotoUrisReadPermission success, data is ' + desFileUris);
   } catch (err) {
-    console.error('requestPhotoUrisReadPermission failed, errCode is ' + err.code + ', errMsg is ' + err.message);
+    console.error(`requestPhotoUrisReadPermission failed. Code: ${err.code}, message: ${err.message}`);
   }
 }
 ```
@@ -1302,13 +1308,13 @@ It contains the list of URIs that have been created and granted the save permiss
 
 | Name  | Type                                                                  | Mandatory| Description                     |
 | -------- |----------------------------------------------------------------------| ---- | ------------------------- |
-| srcFileUris | Array&lt;string&gt; | Yes| [URIs](../../file-management/user-file-uri-intro.md#media-file-uri) of the images or videos to be granted with the permission.<br>**NOTE**<br>Only image and video URIs are supported, and the maximum number of URIs is 100.|
+| srcFileUris | Array&lt;string&gt; | Yes | [URIs](../../file-management/user-file-uri-intro.md#media-file-uri) of the images or videos to be granted with the permission.<br>**NOTE**<br>Only image and video URIs are supported, and the maximum number of URIs is 100.|
 
 **Return value**
 
 | Type                                   | Description             |
 | --------------------------------------- | ----------------- |
-| Promise&lt;RequestReadPermissionResult&gt; | Promise used to return the list of URIs granted with the permission and the list of invalid URIs.|
+| Promise&lt;RequestReadPermissionResult&gt; | Promise used to return the list of authorized URIs and the list of invalid URIs. |
 
 **Error codes**
 
@@ -1316,14 +1322,13 @@ For details about the error codes, see [Media Library Error Codes](errorcode-med
 
 | ID| Error Message|
 | -------- | ---------------------------------------- |
-| 23800301 |  Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+| 23800301 |  Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
 **Example**
 
 For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
 
 ```ts
-import { dataSharePredicates } from '@kit.ArkData';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
@@ -1337,12 +1342,12 @@ console.info('requestPhotoUrisReadPermissionExDemo.');
     let requestReadPermissionResult: photoAccessHelper.RequestReadPermissionResult = await phAccessHelper.requestPhotoUrisReadPermissionEx(srcFileUris);
     console.info('requestPhotoUrisReadPermissionEx success, data is ' + requestReadPermissionResult);
   } catch (err) {
-    console.error('requestPhotoUrisReadPermissionEx failed, errCode is ' + err.code + ', errMsg is ' + err.message);
+    console.error(`requestPhotoUrisReadPermissionEx failed. Code: ${err.code}, message: ${err.message}`);
   }
 }
 ```
 
-## getSupportedPhotoFormats<sup>18+</sup> 
+## getSupportedPhotoFormats<sup>18+</sup>
 
 getSupportedPhotoFormats(photoType: PhotoType): Promise&lt;Array&lt;string&gt;&gt;
 
@@ -1402,7 +1407,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, phot
 }
 ```
 
-## on('photoChange')<sup>20+</sup> 
+## on('photoChange')<sup>20+</sup>
 
 on(type: 'photoChange', callback: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -1460,7 +1465,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-## off('photoChange')<sup>20+</sup> 
+## off('photoChange')<sup>20+</sup>
 
 off(type: 'photoChange', callback?: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -1521,7 +1526,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-## on('photoAlbumChange')<sup>20+</sup> 
+## on('photoAlbumChange')<sup>20+</sup>
 
 on(type: 'photoAlbumChange', callback: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -1579,7 +1584,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-## off('photoAlbumChange')<sup>20+</sup> 
+## off('photoAlbumChange')<sup>20+</sup>
 
 off(type: 'photoAlbumChange', callback?: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -1644,7 +1649,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 
 getPhotoPickerComponentDefaultAlbumName(): Promise&lt;string&gt;
 
-Obtains the name of the album that the **PhotoPickerComponent** shows by default. The name string is localized to match the current system language. This API uses a promise to return the result.
+When the application uses the photo picker component to select photos, it can call this API to obtain the album name string of the album displayed by the component by default. The album name is returned in the language corresponding to the current system language setting. This API uses a promise to return the result asynchronously.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -1688,7 +1693,7 @@ createDeleteRequest(uriList: Array&lt;string&gt;, callback: AsyncCallback&lt;voi
 
 Creates a dialog box for deleting media files. This API uses an asynchronous callback to return the result. The deleted media files are moved to the trash.
 
-> **NOTE**
+> **NOTE** 
 >
 > This API is supported since API version 10 and deprecated since API version 11. You are advised to use [MediaAssetChangeRequest.deleteAssets](arkts-apis-photoAccessHelper-MediaAssetChangeRequest.md#deleteassets11-1) instead.
 
@@ -1730,22 +1735,26 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     fetchColumns: [],
     predicates: predicates
   };
+  let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> | undefined = undefined;
   try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
+    fetchResult = await phAccessHelper.getAssets(fetchOptions);
     let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
     if (asset === undefined) {
       console.error('asset not exist');
       return;
     }
     phAccessHelper.createDeleteRequest([asset.uri], (err) => {
-      if (err === undefined) {
-        console.info('createDeleteRequest successfully');
-      } else {
+      if (err) {
         console.error(`createDeleteRequest failed with error: ${err.code}, ${err.message}`);
+      } else {
+        console.info('createDeleteRequest successfully');
       }
     });
   } catch (err) {
     console.error(`fetch failed, error: ${err.code}, ${err.message}`);
+  } finally {
+    // Release the resource after use.
+    fetchResult?.close();
   }
 }
 ```
@@ -1774,7 +1783,7 @@ Creates a dialog box for deleting media files. This API uses a promise to return
 
 | Type                                   | Description             |
 | --------------------------------------- | ----------------- |
-| Promise&lt;void&gt;| Promise that returns no value.|
+| Promise&lt;void&gt;|  Promise that returns no value. |
 
 **Error codes**
 
@@ -1803,8 +1812,9 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     fetchColumns: [],
     predicates: predicates
   };
+  let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> | undefined = undefined;
   try {
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
+    fetchResult = await phAccessHelper.getAssets(fetchOptions);
     let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
     if (asset === undefined) {
       console.error('asset not exist');
@@ -1814,6 +1824,9 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     console.info('createDeleteRequest successfully');
   } catch (err) {
     console.error(`createDeleteRequest failed with error: ${err.code}, ${err.message}`);
+  } finally {
+    // Release the resource after use.
+    fetchResult?.close();
   }
 }
 ```
@@ -1916,7 +1929,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 }
 ```
 
-## onSinglePhotoChange<sup>23+</sup> 
+## onSinglePhotoChange<sup>23+</sup>
 
 onSinglePhotoChange(asset: PhotoAsset, callback: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -1987,7 +2000,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-## offSinglePhotoChange<sup>23+</sup> 
+## offSinglePhotoChange<sup>23+</sup>
 
 offSinglePhotoChange(asset?: PhotoAsset, callback?: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2077,7 +2090,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-## onSinglePhotoAlbumChange<sup>23+</sup> 
+## onSinglePhotoAlbumChange<sup>23+</sup>
 
 onSinglePhotoAlbumChange(album: Album, callback: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -2092,7 +2105,7 @@ Registers a listener for changes of a single common asset. This API uses an asyn
 | Name  | Type                  | Mandatory| Description     |
 |-----------|-------------------------|-----------|-----------------|
 | album | Album | Yes| Album to be listened for. After the registration is complete, any change to the albums is returned through the callback.|
-| callback  | Callback&lt;[AlbumChangeInfos](arkts-apis-photoAccessHelper-i.md#albumchangeinfos20)&gt; | Yes| Callback used to return the album information after change, which is [PhotoAssetChangeInfos](arkts-apis-photoAccessHelper-i.md#photoassetchangeinfos20).<br>**NOTE**<br>This API can be used to register multiple different callbacks.|
+| callback  | Callback&lt;[AlbumChangeInfos](arkts-apis-photoAccessHelper-i.md#albumchangeinfos20)&gt; | Yes | Callback used to return the changed media album information.<br>**Note:**<br>This API can register multiple different callbacks for listening.|
 
 **Error codes**
 
@@ -2146,7 +2159,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-## offSinglePhotoAlbumChange<sup>23+</sup> 
+## offSinglePhotoAlbumChange<sup>23+</sup>
 
 offSinglePhotoAlbumChange(album?: Album, callback?: Callback&lt;AlbumChangeInfos&gt;): void
 

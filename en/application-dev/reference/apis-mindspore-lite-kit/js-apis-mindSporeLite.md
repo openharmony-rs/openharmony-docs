@@ -6,7 +6,7 @@
 <!--Designer: @zhuguodong8; @jjfeing-->
 <!--Tester: @principal87-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=dca31322189f91fc40f262b55618120da7c83182 translatedAt=2026-11-13T04:12:24.249Z pushedAt=2026-11-13T11:02:28.479Z nl=1 -->
+<!-- md-trans-meta sourceCommit=14c40471d623d5e027e505cbde1d40f050a38445 translatedAt=2026-11-26T12:59:01.155Z pushedAt=2026-11-27T10:41:40.316Z nl=1 -->
 
 MindSpore Lite is a lightweight, high-performance on-device AI engine. It provides standard model inference and training APIs, and is built with high-performance operator libraries for general-purpose hardware. It supports the Neural Network Runtime Kit to enable AI-dedicated chips for accelerated inference, helping build all-scenario intelligent applications.
 
@@ -861,7 +861,7 @@ import { common } from '@kit.AbilityKit';
 import { UIContext } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Preprocessed model input activation file name.
+// Preprocessed model input data file name.
 let inputName = 'input_data.bin';
 let modelFile: string = '/path/to/xxx.ms';
 let globalContext = new UIContext().getHostContext() as common.UIAbilityContext;
@@ -927,7 +927,7 @@ import { common } from '@kit.AbilityKit';
 import { UIContext } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Preprocessed model input activation file name.
+// Preprocessed model input data file name.
 let inputName = 'input_data.bin';
 let modelFile = '/path/to/xxx.ms';
 let globalContext = new UIContext().getHostContext() as common.UIAbilityContext;
@@ -1372,7 +1372,7 @@ import { common } from '@kit.AbilityKit';
 import { UIContext } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Preprocessed model input activation file name.
+// Preprocessed model input data file name.
 let inputName = 'input_data.bin';
 let modelFile = '/path/to/xxx.ms';
 let globalContext = new UIContext().getHostContext() as common.UIAbilityContext;
@@ -1435,7 +1435,7 @@ import { common } from '@kit.AbilityKit';
 import { UIContext } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Preprocessed model input activation file name.
+// Preprocessed model input data file name.
 let inputName = 'input_data.bin';
 let modelFile = '/path/to/xxx.ms';
 let globalContext = new UIContext().getHostContext() as common.UIAbilityContext;
@@ -1492,7 +1492,7 @@ Data layout of the tensor.
 
 | Name           | Value   | Description                  |
 | -------------- | ---- | --------------------- |
-| DEFAULT_FORMAT | -1   | Unknown data layout.    |
+| DEFAULT_FORMAT | -1   | Default data layout.    |
 | NCHW           | 0    | Data layout is NCHW.  |
 | NHWC           | 1    | Data layout is NHWC.  |
 | NHWC4          | 2    | Data layout is NHWC4. |

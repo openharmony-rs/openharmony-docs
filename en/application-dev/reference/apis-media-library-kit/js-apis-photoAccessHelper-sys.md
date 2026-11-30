@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=9576b175b8579f7c44d00dfae13f371b0272c7f4 translatedAt=2026-11-26T12:48:06.295Z pushedAt=2026-11-27T10:41:18.476Z nl=1 -->
 
 The module provides APIs for album management, including creating an album and accessing and modifying media data in an album.
 
@@ -27,6 +28,8 @@ Obtains a PhotoAccessHelper instance for the specified user, letting you access 
 ​**Model restriction**: This API can be used only in the stage model.
 
 **System API**: This is a system API.
+
+**Required permissions:** ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -2448,7 +2451,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   console.info('removeGalleryFormInfoDemo');
   let info: photoAccessHelper.GalleryFormInfo = {
-    // formId is a string consisting of only digits. When removing a widget, leave assertUris empty.
+    // formId is a string consisting of digits only. Leave assetUris blank when removing a card.
     formId: "20230116123"
   }
 
@@ -2596,7 +2599,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper,
 }
 ```
 
-### on('hiddenPhotoChange')<sup>20+</sup> 
+### on('hiddenPhotoChange')<sup>20+</sup>
 
 on(type: 'hiddenPhotoChange', callback: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2655,7 +2658,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
 }
 ```
 
-### off('hiddenPhotoChange')<sup>20+</sup> 
+### off('hiddenPhotoChange')<sup>20+</sup>
 
 off(type: 'hiddenPhotoChange', callback?: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2717,7 +2720,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
 }
 ```
 
-### on('trashedPhotoChange')<sup>20+</sup> 
+### on('trashedPhotoChange')<sup>20+</sup>
 
 on(type: 'trashedPhotoChange', callback: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2754,11 +2757,11 @@ For details about how to create a phAccessHelper instance, see the example provi
 ```ts
 
 let onCallback1 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback1 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback1 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 let onCallback2 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback2 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback2 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 
@@ -2776,7 +2779,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-### off('trashedPhotoChange')<sup>20+</sup> 
+### off('trashedPhotoChange')<sup>20+</sup>
 
 off(type: 'trashedPhotoChange', callback?: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2813,11 +2816,11 @@ For details about how to create a phAccessHelper instance, see the example provi
 ```ts
 
 let onCallback1 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback1 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback1 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 let onCallback2 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback2 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback2 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 
@@ -2838,7 +2841,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-### onAnalysisPhotoChange<sup>23+</sup> 
+### onAnalysisPhotoChange<sup>23+</sup>
 
 onAnalysisPhotoChange(callback: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2874,11 +2877,11 @@ For details about how to create a phAccessHelper instance, see the example provi
 ```ts
 
 let onCallback1 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback1 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback1 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 let onCallback2 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback2 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback2 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 
@@ -2896,7 +2899,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-### offAnalysisPhotoChange<sup>23+</sup> 
+### offAnalysisPhotoChange<sup>23+</sup>
 
 offAnalysisPhotoChange(callback?: Callback&lt;PhotoAssetChangeInfos&gt;): void
 
@@ -2932,11 +2935,11 @@ For details about how to create a phAccessHelper instance, see the example provi
 ```ts
 
 let onCallback1 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback1 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback1 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 let onCallback2 = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
-    console.info('onCallback2 success, changData: ' + JSON.stringify(changeData));
+    console.info('onCallback2 success, changeData: ' + JSON.stringify(changeData));
   // file had changed, do something.
 }
 
@@ -2957,7 +2960,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-### on('hiddenAlbumChange')<sup>20+</sup> 
+### on('hiddenAlbumChange')<sup>20+</sup>
 
 on(type: 'hiddenAlbumChange', callback: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -3016,7 +3019,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
 }
 ```
 
-### off('hiddenAlbumChange')<sup>20+</sup> 
+### off('hiddenAlbumChange')<sup>20+</sup>
 
 off(type: 'hiddenAlbumChange', callback?: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -3078,7 +3081,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
 }
 ```
 
-### on('trashedAlbumChange')<sup>20+</sup> 
+### on('trashedAlbumChange')<sup>20+</sup>
 
 on(type: 'trashedAlbumChange', callback: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -3137,7 +3140,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-### off('trashedAlbumChange')<sup>20+</sup> 
+### off('trashedAlbumChange')<sup>20+</sup>
 
 off(type: 'trashedAlbumChange', callback?: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -3199,7 +3202,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 }
 ```
 
-### onAnalysisAlbumChange<sup>23+</sup> 
+### onAnalysisAlbumChange<sup>23+</sup>
 
 onAnalysisAlbumChange(callback: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -3257,7 +3260,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper){
 }
 ```
 
-### offAnalysisAlbumChange<sup>23+</sup> 
+### offAnalysisAlbumChange<sup>23+</sup>
 
 offAnalysisAlbumChange(callback?: Callback&lt;AlbumChangeInfos&gt;): void
 
@@ -3368,7 +3371,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 }
 ```
 
-### getPhotoAlbums<sup>20+</sup> 
+### getPhotoAlbums<sup>20+</sup>
 
 getPhotoAlbums(options?: FetchOptions): Promise&lt;FetchResult&lt;Album&gt;&gt;
 
@@ -3434,7 +3437,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 }
 ```
 
-### getPhotoAlbumOrder<sup>20+</sup> 
+### getPhotoAlbumOrder<sup>20+</sup>
 
 getPhotoAlbumOrder(orderStyle: number, options?: FetchOptions): Promise&lt;FetchResult&lt;AlbumOrder&gt;&gt;
 
@@ -3500,7 +3503,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 }
 ```
 
-### setPhotoAlbumOrder<sup>20+</sup> 
+### setPhotoAlbumOrder<sup>20+</sup>
 
 setPhotoAlbumOrder(orderStyle: number, albumOrders: Array&lt;AlbumOrder&gt;): Promise&lt;void&gt;
 
@@ -3714,7 +3717,7 @@ To control the size of the database table space, the system automatically delete
 | --------------------- | --------------------------- |
 | Promise&lt;Map&lt;string, string&gt;&gt; | Promise used to return a map of URIs.|
 
-**Error codes**
+**Error codes** 
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
 
@@ -3725,7 +3728,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 23800151 | The scenario parameter verification fails. Possible causes: The size of input parameter exceeds 100 or is 0. |
 | 23800301 | Internal system error. It is recommended to retry and check the logs.Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
 
-**Example**
+**Example** 
 
 For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
 
@@ -4008,6 +4011,87 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     console.info('getPhotoAssets successfully');
   } catch (err) {
     console.error(`valuesArr failed: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### cloneWithShareAlbum
+
+cloneWithShareAlbum(owner: string, assets: PhotoAsset[], targetAlbum: Album, shareGroup: number, option?: BatchOperationOptions): Promise&lt;PhotoAsset[]&gt;
+
+Clones assets to a target album. This API is designed for interaction with shared albums and is allowed only in the following scenarios:
+
+1. Cloning from a regular album to a shared album.
+2. Cloning from a shared album to a regular album.
+3. Cloning from a shared album to a shared album.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name        | Type                                | Mandatory | Description                                                         |
+| ------------- | ----------------------------------- | ---- | ------------------------------------------------------------ |
+| owner        | string | Yes   | Owner of the shared album.                                           |
+| assets        | [PhotoAsset](#photoasset)[] | Yes   | Array of assets to be cloned.                                           |
+| targetAlbum        | [Album](#album) | Yes   | Target album.                                           |
+| shareGroup        | number | Yes   | Share group of the assets to be cloned. When cloning to a shared album, this value is written to the "share_group" field of the new asset.                                     |
+| option | [BatchOperationOptions](#batchoperationoptions) | No   | Option for performing a batch operation on the assets. If this parameter is not specified, automatic renaming is supported by default, and no progress information is returned. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;[PhotoAsset](#photoasset)[]&gt; | Promise used to return the list of assets that are successfully cloned. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. Asset to be cloned has been deleted or hidden;<br>2. Asset to be cloned is cloud pictures, which can not be cloned;<br>3. The Target Album does not exist.<br>4. Insufficient system space.<br>5. Automatic renaming is not supported.<br>6. The clone task is interrupted. |
+| 23800301 | Internal system error. It is recommended to retry and check the logs.<br>Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { dataSharePredicates } from '@kit.ArkData';
+
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  try {
+    // Obtain the asset to be cloned.
+    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+    let fetchOptions: photoAccessHelper.FetchOptions = {
+      fetchColumns: [photoAccessHelper.PhotoKeys.URI],
+      predicates: predicates
+    };
+    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
+    let assets: photoAccessHelper.PhotoAsset[] = await fetchResult.getAllObjects();
+    let shareGroup: number = 0;
+    // Query the target shared album.
+    let shareAlbumFetchOptions: photoAccessHelper.FetchOptions = {
+      fetchColumns: [],
+      predicates: predicates
+    };
+    let shareAlbumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums(shareAlbumFetchOptions);
+    let shareAlbum: photoAccessHelper.Album = await shareAlbumFetchResult.getFirstObject();
+    // Copy the asset to the target shared album.
+    let clonedAssets: photoAccessHelper.PhotoAsset[] = await phAccessHelper.cloneWithShareAlbum('ownerId', assets, shareAlbum, shareGroup);
+    console.info(`cloneWithShareAlbum successfully, clonedAssets count: ${clonedAssets.length}`);
+  } catch (err) {
+    console.error(`cloneWithShareAlbum failed with error: ${err.code}, ${err.message}`);
   }
 }
 ```
@@ -5150,6 +5234,382 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
     } catch (err) {
       console.error(`getAlbumIdByBundleName failed: ${err.code}, ${err.message}`);
     }
+}
+```
+
+### getShareAlbums
+
+getShareAlbums(options?: FetchOptions): Promise&lt;FetchResult&lt;Album&gt;&gt;
+
+Obtains shared albums.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+
+**Parameters**
+
+| Name  | Type    | Mandatory | Description                       |
+| ------- | ------- | ---- | -------------------------- |
+| options | [FetchOptions](arkts-apis-photoAccessHelper-i.md#fetchoptions) | No | Retrieval options. The default value is empty, which queries all shared albums. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;FetchResult&lt;[Album](#album)&gt;&gt; | Promise object used to return the fetch result of the album. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151     | The scenario parameter verification fails. Possible causes: 1. The column field does not support querying. 2. Filter conditions do not match expectations. |
+| 23800301     | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { dataSharePredicates } from '@kit.ArkData';
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  try {
+    // Configure the retrieval options.
+    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+    let fetchOption: photoAccessHelper.FetchOptions = {
+      fetchColumns: [],
+      predicates: predicates
+    };
+    // Query the shared album.
+    let shareAlbumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums(fetchOption);
+    if (shareAlbumFetchResult == undefined) {
+      console.info(`getShareAlbums failed, shareAlbumFetchResult is undefined`);
+      return;
+    }
+    let album = await shareAlbumFetchResult.getFirstObject();
+    console.info(`getShareAlbums success, albumName: ${album.albumName}`);
+    // Close the FetchResult.
+    shareAlbumFetchResult.close();
+  } catch (err) {
+    console.error(`getShareAlbums failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### onSharePhotoChange
+
+onSharePhotoChange(callback: Callback&lt;PhotoAssetChangeInfos&gt;): void
+
+Registers a listener for changes to shared images and videos. This API uses an asynchronous callback to return the result.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name   | Type                   | Mandatory | Description      |
+|-----------|-------------------------|-----------|-----------------|
+| callback  | Callback&lt;[PhotoAssetChangeInfos](arkts-apis-photoAccessHelper-i.md#photoassetchangeinfos20)&gt; | Yes | Callback used to return the changed shared images and videos.<br>**Note:**<br>Different callbacks can be registered for this API.|
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The same callback is registered repeatedly. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+class SharePhotoExample {
+  private helper: photoAccessHelper.PhotoAccessHelper;
+  private handleSharePhotoChange?: (changeData: photoAccessHelper.PhotoAssetChangeInfos) => void;
+
+  constructor(context: common.Context) {
+    this.helper = photoAccessHelper.getPhotoAccessHelper(context);
+  }
+
+  onSharePhotoChange = async () => {
+    try {
+      // Define the callback for shared image and video changes.
+      this.handleSharePhotoChange = (changeData: photoAccessHelper.PhotoAssetChangeInfos) => {
+        console.info(`Shared image and video change: ${JSON.stringify(changeData)}`);
+      };
+      // Register the listener for shared image and video changes.
+      this.helper.onSharePhotoChange(this.handleSharePhotoChange);
+      console.info('Shared image and video listener registered successfully');
+    } catch (err) {
+      console.error(`onSharePhotoChange failed::${(err as BusinessError).code}, ${(err as BusinessError).message} !`);
+    }
+  };
+}
+```
+
+### offSharePhotoChange
+
+offSharePhotoChange(callback?: Callback&lt;PhotoAssetChangeInfos&gt;): void
+
+Unregisters the listener for changes to shared images and videos.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Permission required:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name   | Type                   | Mandatory | Description      |
+|-----------|-------------------------|-----------|-----------------|
+| callback  | Callback&lt;[PhotoAssetChangeInfos](arkts-apis-photoAccessHelper-i.md#photoassetchangeinfos20)&gt; | No | Callback for the shared images and videos change event. It returns the callback listener specified when registering [onSharePhotoChange](#onsharephotochange). If left blank, all listeners for changes to shared images and videos are canceled. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The same callback is unregistered repeatedly. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+class SharePhotoExample {
+  private helper: photoAccessHelper.PhotoAccessHelper;
+  private handleSharePhotoChange?: (changeData: photoAccessHelper.PhotoAssetChangeInfos) => void;
+
+  constructor(context: common.Context) {
+    this.helper = photoAccessHelper.getPhotoAccessHelper(context);
+  }
+
+  offSharePhotoChange = async () => {
+    try {
+      // Register the listener for shared image and video changes first, then unregister it to demonstrate how to cancel the listener.
+      this.helper.onSharePhotoChange(this.handleSharePhotoChange);
+      this.helper.offSharePhotoChange(this.handleSharePhotoChange);
+      console.info('Shared image and video listener unregistered successfully');
+    } catch (err) {
+      console.error(`offSharePhotoChange failed::${(err as BusinessError).code}, ${(err as BusinessError).message} !`);
+    }
+  };
+}
+```
+
+### onShareAlbumChange
+
+onShareAlbumChange(callback: Callback&lt;AlbumChangeInfos&gt;): void
+
+Registers a listener for changes of a shared album. This API uses an asynchronous callback to return the result.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Permission required:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name   | Type                   | Mandatory | Description      |
+|-----------|-------------------------|-----------|-----------------|
+| callback  | Callback&lt;[AlbumChangeInfos](arkts-apis-photoAccessHelper-i.md#albumchangeinfos20)&gt; | Yes | Callback used to return the changed shared album information.<br>**Note:**<br>This API can register multiple different callbacks for listening.|
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The same callback is registered repeatedly. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+class ShareAlbumExample {
+  private helper: photoAccessHelper.PhotoAccessHelper;
+  private handleShareAlbumChange?: (changeData: photoAccessHelper.AlbumChangeInfos) => void;
+
+  constructor(context: common.Context) {
+    this.helper = photoAccessHelper.getPhotoAccessHelper(context);
+  }
+
+  onShareAlbumChange = async () => {
+    try {
+      // Define the callback for shared album changes.
+      this.handleShareAlbumChange = (changeData: photoAccessHelper.AlbumChangeInfos) => {
+        console.info(`Shared album change: ${JSON.stringify(changeData)}`);
+      };
+      // Register the listener for shared album changes.
+      this.helper.onShareAlbumChange(this.handleShareAlbumChange);
+      console.info('Shared album listener registered successfully');
+    } catch (err) {
+      console.error(`onShareAlbumChange failed::${(err as BusinessError).code}, ${(err as BusinessError).message} !`);
+    }
+  };
+}
+```
+
+### offShareAlbumChange
+
+offShareAlbumChange(callback?: Callback&lt;AlbumChangeInfos&gt;): void
+
+Unregisters the listener for shared album changes.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Permission required:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+|-----------|-------------------------|-----------|-----------------|
+| callback | Callback&lt;[AlbumChangeInfos](arkts-apis-photoAccessHelper-i.md#albumchangeinfos20)&gt; | No | Callback for the shared album change event, which is the callback specified when registering [onShareAlbumChange](#onsharealbumchange). If this parameter is left blank, all listeners for shared album changes are unregistered. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The same callback is unregistered repeatedly. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+class ShareAlbumExample {
+  private helper: photoAccessHelper.PhotoAccessHelper;
+  private handleShareAlbumChange?: (changeData: photoAccessHelper.AlbumChangeInfos) => void;
+
+  constructor(context: common.Context) {
+    this.helper = photoAccessHelper.getPhotoAccessHelper(context);
+  }
+
+  offShareAlbumChange = async () => {
+    try {
+      // Register the listener for shared album changes first, then unregister it to demonstrate how to cancel the listener.
+      this.helper.onShareAlbumChange(this.handleShareAlbumChange);
+      this.helper.offShareAlbumChange(this.handleShareAlbumChange);
+      console.info('Shared album listener unregistered successfully');
+    } catch (err) {
+      console.error(`offShareAlbumChange failed::${(err as BusinessError).code}, ${(err as BusinessError).message} !`);
+    }
+  };
+}
+```
+
+### applyShareAlbumChanges
+
+applyShareAlbumChanges(mediaChangeRequest: MediaShareAlbumChangeRequest): Promise&lt;Album|null&gt;
+
+Requests shared album changes and returns the target shared album after the change. This API uses a promise to return the result.
+
+The changes include modifying the shared album name, adding or removing shared album members, updating member status, and setting the shared album cover. They are set through the [MediaShareAlbumChangeRequest](#mediasharealbumchangerequest) object, and all changes take effect only after being submitted through this API.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions**: ohos.permission.WRITE_IMAGEVIDEO and ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name   | Type   | Mandatory | Description   |
+| -------- | ------ | ---- | ------ |
+| mediaChangeRequest | [MediaShareAlbumChangeRequest](#mediasharealbumchangerequest) | Yes | Shared album change request object. The changes are set through this object. |
+
+**Return value**
+
+| Type   | Description   |
+| -------- | -------- |
+| Promise&lt;[Album](#album)\|null&gt; | Promise used to return the target shared album after the change. null is returned if no album information is returned. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: 1. The mediaShareAlbumRequest is null. 2. The operator must be the owner of the share album when creating the album. 3. The operator must be the owner of the share album when adding share member. 4. The operator must be the owner of the share album or device owner of share album member when updating share member status. 5. The shared album member status update logic does not meet expectations. 6. The operator must be the owner of the share album when deleting share member. 7. The target Album is not exist. 8. The operator must be the owner of the share album when modifying the share album name. 9. The CoverUri is deleted or riskControlled. 10. The operator must be the owner of the share album when setting the cover of the album. 11. The operator must be the owner of the share album when resetting the cover of the album. 12. This member does not belong to the current shared album. |
+| 23800201 | Operation not supported. Possible causes: Request must be from share album. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+class ShareAlbumExample {
+  private helper: photoAccessHelper.PhotoAccessHelper;
+
+  constructor(context: common.Context) {
+    this.helper = photoAccessHelper.getPhotoAccessHelper(context);
+  }
+
+  applyShareAlbumChanges = async (album: photoAccessHelper.Album) => {
+    try {
+      // Create a shared album change request and modify the shared album name.
+      let changeRequest: photoAccessHelper.MediaShareAlbumChangeRequest =
+        new photoAccessHelper.MediaShareAlbumChangeRequest(album);
+      changeRequest.setShareAlbumName('com.example.owner', 'newShareAlbumName');
+      // Submit the shared album change request.
+      let targetAlbum: photoAccessHelper.Album | null = await this.helper.applyShareAlbumChanges(changeRequest);
+      console.info('applyShareAlbumChanges success');
+    } catch (err) {
+      console.error(`applyShareAlbumChanges failed::${(err as BusinessError).code}, ${(err as BusinessError).message} !`);
+    }
+  };
 }
 ```
 
@@ -7194,6 +7654,10 @@ Provides APIs to manage albums.
 | coverUriSource<sup>20+</sup>    | number | Yes   | Yes  | Source URI of the album cover.<br>**System API**: This is a system API.|
 | uploadStatus<sup>22+</sup>    | boolean | Yes   | No  | Whether the album can be synced to cloud storage or family storage. **true** if it can be synced, **false** otherwise.<br>**System API**: This is a system API.|
 | HIDDEN<sup>23+</sup>    | boolean | Yes   | Yes  | Whether the album is hidden. **true** if hidden, **false** otherwise.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
+| shareRiskType    | string | Yes    | Yes   | Risk control type of the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
+| shareRiskStatus    | [ShareAlbumRiskStatus](#sharealbumriskstatus) | Yes    | Yes   | Risk control status of the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
+| cloudId    | string | Yes    | Yes   | CloudId of the album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
+| shareAlbumOwner    | string | Yes    | Yes   | Owner of the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
 
 ### recoverAssets<sup>(deprecated)</sup>
 
@@ -10710,7 +11174,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 }
 ```
 
-### setSubTitle<sup>18+</sup> 
+### setSubTitle<sup>18+</sup>
 
 setSubTitle(title: string): void
 
@@ -10840,13 +11304,13 @@ async function example(context: Context) {
 }
 ```
 
-## MediaAnalysisAlbumChangeRequest<sup>18+</sup> 
+## MediaAnalysisAlbumChangeRequest<sup>18+</sup>
 
 Provides APIs for managing the analysis album change request.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-### constructor<sup>18+</sup> 
+### constructor<sup>18+</sup>
 
 constructor(album: Album)
 
@@ -10896,7 +11360,7 @@ async function example(context: Context) {
 }
 ```
 
-### setOrderPosition<sup>18+</sup> 
+### setOrderPosition<sup>18+</sup>
 
 setOrderPosition(assets: Array&lt;PhotoAsset&gt;, position: Array&lt;number&gt;): void
 
@@ -10970,7 +11434,7 @@ async function example(context: Context) {
 }
 ```
 
-### setRelationship<sup>21+</sup> 
+### setRelationship<sup>21+</sup>
 
 setRelationship(relationship: string): Promise&lt;void&gt;
 
@@ -11204,13 +11668,13 @@ async function example(context: Context) {
 }
 ```
 
-## MediaHighlightAlbumChangeRequest<sup>21+</sup> 
+## MediaHighlightAlbumChangeRequest<sup>21+</sup>
 
 Provides APIs for managing the media album change request. It inherits from [MediaAnalysisAlbumChangeRequest](#mediaanalysisalbumchangerequest18).
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-### constructor<sup>21+</sup> 
+### constructor<sup>21+</sup>
 
 constructor(album: Album)
 
@@ -11260,7 +11724,7 @@ async function example(context: Context) {
 }
 ```
 
-### setHighlightAttribute<sup>21+</sup> 
+### setHighlightAttribute<sup>21+</sup>
 
 setHighlightAttribute(attribute: HighlightAlbumChangeAttribute, value: string): void
 
@@ -11325,13 +11789,13 @@ async function example(context: Context) {
 }
 ```
 
-## AnalysisAlbum<sup>18+</sup> 
+## AnalysisAlbum<sup>18+</sup>
 
 Implements an **Analysis** album.
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-### constructor<sup>18+</sup> 
+### constructor<sup>18+</sup>
 
 constructor(album: Album)
 
@@ -11380,7 +11844,7 @@ async function example(context: Context) {
 }
 ```
 
-### getOrderPosition<sup>18+</sup> 
+### getOrderPosition<sup>18+</sup>
 
 getOrderPosition(assets: Array&lt;PhotoAsset&gt;): Promise&lt;Array&lt;number&gt;&gt;
 
@@ -11453,7 +11917,7 @@ async function example(context: Context) {
 }
 ```
 
-### getRelationship<sup>21+</sup> 
+### getRelationship<sup>21+</sup>
 
 getRelationship(): Promise&lt;string&gt;
 
@@ -11507,6 +11971,106 @@ async function getRelationshipExample(context: Context) {
   } catch (err) {
     console.error(`getRelationship error: ${err}`);
   }
+}
+```
+
+## MediaAssetManager<sup>11+</sup>
+
+The **MediaAssetManager** class is used for manipulating the read and write operations of media assets.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+### requestEnhancementImage
+
+static requestEnhancementImage(context: Context, asset: PhotoAsset, dataHandler: MediaAssetDataHandler&lt;image.ImageSource&gt;): Promise&lt;string&gt;
+
+Requests a local AI-enhanced image. If no corresponding AI-enhanced image has been generated for the local image, a local AI-enhanced image is generated immediately.
+
+This API can be used only for local AI enhancement, which is different from cloud AI enhancement.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions**: ohos.permission.READ_IMAGEVIDEO
+
+**Parameters**
+
+| Name            | Type                                                                                                        | Mandatory | Description                      |
+|----------------|-----------------------------------------------------------------------------------------------------------| ---- | ------------------------- |
+| context        | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context)                                                           | Yes   | Context of the Ability instance. |
+| asset         | [PhotoAsset](arkts-apis-photoAccessHelper-PhotoAsset.md)                                                                                | Yes   | Asset to be requested. |
+| dataHandler    | [MediaAssetDataHandler](arkts-apis-photoAccessHelper-MediaAssetDataHandler.md)&lt;[image.ImageSource](../apis-image-kit/arkts-apis-image-ImageSource.md)&gt; | Yes   | Callback used to return the result, where **image.ImageSource** contains the local AI-enhanced image data.|
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise\<string> | Promise used to return the request ID, which can be used to cancel the request through [cancelRequest](arkts-apis-photoAccessHelper-MediaAssetManager.md#cancelrequest12). |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800108      | The specified asset does not exist.        |
+| 23800151      | Scene parameters validate failed, possible causes: 1. The context is invalid. 2. The photoAsset does not support local AI enhancement.        |
+| 23800301      | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. The database is corrupted; 2. The file system is abnormal; 3. The IPC request timed out.         |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { dataSharePredicates } from '@kit.ArkData';
+import { image } from '@kit.ImageKit';
+
+class MediaHandler implements photoAccessHelper.MediaAssetDataHandler<image.ImageSource> {
+  onDataPrepared(data: image.ImageSource) {
+    if (data === undefined) {
+      console.error('Error occurred when preparing data');
+      return;
+    }
+    console.info('Succeeded in preparing enhancement image data');
+  }
+}
+
+async function example(context: Context) {
+  console.info('requestEnhancementImage');
+  // Construct the query conditions to obtain the photo assets in the Media Library that support local AI enhancement.
+  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+  let fetchOptions: photoAccessHelper.FetchOptions = {
+    fetchColumns: [],
+    predicates: predicates
+  };
+  // Create a data handler to receive the locally AI-enhanced image data.
+  const handler = new MediaHandler();
+  let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
+  phAccessHelper.getAssets(fetchOptions, async (err, fetchResult) => {
+    if (err) {
+      console.error(`Failed to get assets. Code: ${err.code}, message: ${err.message}`);
+      return;
+    }
+    console.info('Succeeded in getting assets');
+    // Obtain the first asset in the query result.
+    let photoAsset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
+    if (photoAsset === undefined) {
+      console.error('photoAsset is undefined');
+      return;
+    }
+    try {
+      // Request the locally AI-enhanced image. If it does not exist, generate it immediately. The returned requestId can be used to cancel the request through the cancelRequest API.
+      let requestId: string = await photoAccessHelper.MediaAssetManager.requestEnhancementImage(context, photoAsset, handler);
+      console.info('Succeeded in requesting enhancement image, requestId: ' + requestId);
+    } catch (err) {
+      console.error(`failed to requestEnhancementImage, error code is ${err.code}, message is ${err.message}`);
+    }
+  });
 }
 ```
 
@@ -11960,12 +12524,84 @@ async function example(context: Context) {
     } else if (taskStage == photoAccessHelper.CloudEnhancementTaskStage.TASK_STAGE_FAILED) {
       let errCode = cloudEnhancementTaskState.statusCode;
       let message = `task is failed, errCode: ${errCode}`;
-      console.info(message);
+      console.error(message);
     } else if (taskStage == photoAccessHelper.CloudEnhancementTaskStage.TASK_STAGE_COMPLETED) {
       console.info("task is completed");
     }
   } catch (err) {
     console.error(`queryCloudEnhancementTaskStateDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### queryLocalEnhancementTaskState
+
+queryLocalEnhancementTaskState(photoAsset: PhotoAsset): Promise&lt;LocalEnhancementTaskState&gt;
+
+Queries the local AI enhancement task status.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions**: ohos.permission.READ_IMAGEVIDEO
+
+**Parameters**
+
+| Name   | Type                      | Mandatory | Description       |
+| -------- | ------------------------- | ---- | ---------- |
+| photoAsset | [PhotoAsset](#photoasset) | Yes   | [PhotoAsset](#photoasset) whose local AI enhancement task status is to be queried. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise<[LocalEnhancementTaskState](#localenhancementtaskstate)> | Promise object that returns the local AI enhancement task status. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800108 | The specified asset does not exist. |
+| 23800151 | Scene parameters validate failed, possible causes: The photoAsset does not support local AI enhancement.  |
+| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. The database is corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { dataSharePredicates } from '@kit.ArkData';
+
+async function example(context: Context) {
+  console.info('queryLocalEnhancementTaskStateDemo');
+  // Construct the query conditions to obtain the photo assets in the Media Library that support local AI enhancement.
+  let photoPredicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+  let photoFetchOptions: photoAccessHelper.FetchOptions = {
+    fetchColumns: [],
+    predicates: photoPredicates
+  };
+  let phAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
+  try {
+    let fetchResult = await phAccessHelper.getAssets(photoFetchOptions);
+    // Obtain the last asset in the query result.
+    let asset = await fetchResult.getLastObject();
+    // Obtain the CloudEnhancement instance to query the local AI enhancement task status.
+    let localEnhancementInstance: photoAccessHelper.CloudEnhancement
+      = photoAccessHelper.CloudEnhancement.getCloudEnhancementInstance(context);
+    // Query the local AI enhancement task status and return the task progress and other information.
+    const localEnhancementTaskState: photoAccessHelper.LocalEnhancementTaskState
+      = await localEnhancementInstance.queryLocalEnhancementTaskState(asset);
+    let progress = localEnhancementTaskState.progress;
+    console.info(`local enhancement task progress: ${progress}`);
+  } catch (err) {
+    console.error(`queryLocalEnhancementTaskStateDemo failed with error: ${err.code}, ${err.message}`);
   }
 }
 ```
@@ -12771,7 +13407,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```ts
 let onCallback = (changeData: photoAccessHelper.CloudAssetDownloadProgressInfo) => {
-  console.info('batchdownload downloadProgressChange onCallback success, changData: ' + JSON.stringify(changeData));
+  console.info('batchdownload downloadProgressChange onCallback success, changeData: ' + JSON.stringify(changeData));
 }
 async function example(context: Context) {
   console.info('OnDownloadProgressChangeDemo');
@@ -13319,6 +13955,7 @@ Enumerates the album types,
 | Name                 | Value   | Description                       |
 | ------------------- | ---- | ------------------------- |
 | SMART<sup>11+</sup> | 4096 | Smart analysis album.<br>**System API**: This is a system API.|
+| SHARE               | 8192 | Shared album.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.<br>**System API:** This is a system API. |
 
 ## AlbumSubtype
 
@@ -13341,6 +13978,7 @@ Enumerate the album subtypes.
 | HIGHLIGHT<sup>12+</sup>           | 4104       | Highlights album. **System API**: This is a system API.        |
 | HIGHLIGHT_SUGGESTIONS<sup>12+</sup> | 4105     | Highlights suggestion album. **System API**: This is a system API.        |
 | CLOUD_ENHANCEMENT<sup>13+</sup> | 1032     | AI-powered cloud enhanced album. **System API**: This is a system API.        |
+| SHARE                             | 8193     | Shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.         |
 
 ## RequestPhotoType<sup>11+</sup>
 
@@ -13366,7 +14004,7 @@ Defines the key information about an image or video file.
 | ------------- | ------------------- | ---------------------------------------------------------- |
 | DATE_TRASHED  | 'date_trashed'  | Time when the file was deleted. The value is the number of seconds elapsed since the Epoch time. **System API**: This is a system API.                |
 | HIDDEN  | 'hidden'            | Whether the file is hidden. **System API**: This is a system API.                              |
-| CAMERA_SHOT_KEY  | 'camera_shot_key'  | Key for the Ultra Snapshot feature, which allows the camera to take photos or record videos with the screen off. (This parameter is available only for the system camera, and the key value is defined by the system camera.) **System API**: This is a system API.           |
+| CAMERA_SHOT_KEY  | 'camera_shot_key'  | Key for the Ultra Snapshot feature, which allows the camera to take photos or record videos with the screen off. (This parameter is available only for the system camera, and the key value is defined by the system camera.) **System API**: This is a system API.            |
 | USER_COMMENT  | 'user_comment'            | User comment information. **System API**: This is a system API.          |
 | DATE_YEAR<sup>11+</sup>  | 'date_year'            | Year when the file was created. **System API**: This is a system API.          |
 | DATE_MONTH<sup>11+</sup>  | 'date_month'            | Month when the file was created. **System API**: This is a system API.          |
@@ -13400,6 +14038,14 @@ Defines the key information about an image or video file.
 | HIDDEN_TIME | 'hidden_time'  | Time when the file was hidden. The value is the number of milliseconds elapsed since the epoch time (00:00:00 UTC on January 1, 1970).<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
 | FILE_HIDDEN | 'file_hidden' | Whether the file is hidden.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
 | ATTACHMENT_SIZE | 'attachment_size' | Size of the attachment file. The unit is bytes.<br>The default value is **0**, indicating that the attachment file size is not identified or the attachment file size is 0.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
+| LOCAL_ENHANCEMENT_ABILITY | 'local_enhancement_ability' | Type of the local AI enhancement task.<br>**Since**: 26.0.1<br>**System API**: This is a system API. |
+| LOCAL_ENHANCEMENT_STATUS | 'local_enhancement_status' | Status of the local AI enhancement task.<br>**Since**: 26.0.1<br>**System API**: This is a system API. |
+| SHARE_OWNER_INFO | 'share_owner_info' | Owner of the asset in the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API. |
+| SHARE_RISK_STATUS | 'share_risk_status' | Risk control status of the asset in the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API. |
+| SHARE_RISK_TYPE | 'share_risk_type' | Risk control type of the asset in the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API. |
+| SHARE_GROUP | 'share_group' | Share group of the asset in the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API. |
+| SHARE_DATE_DAY | 'share_date_day' | Share date of the asset in the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API. |
+| PHOTO_VISIBILITY | 'photo_visibility' | Visibility of the asset.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API. |
 
 
 ## AlbumKeys
@@ -13416,6 +14062,10 @@ Enumerates the album keys.
 | UPLOAD_STATUS<sup>22+</sup>     | 'upload_status'      | Synchronization status of the album.<br>**System API**: This is a system API.           |
 | HIDDEN<sup>23+</sup>     | 'hidden'      | Hidden status.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.           |
 | FILE_HIDDEN     | 'file_hidden'      | Hidden status of a folder in the file management.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.           |
+| SHARE_RISK_STATUS     | 'share_risk_status'      | Risk control status of the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.            |
+| SHARE_RISK_TYPE     | 'share_risk_type'      | Risk control type of the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.            |
+| SHARE_ALBUM_OWNER     | 'share_album_owner'      | Owner of the shared album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.            |
+| CLOUD_ID     | 'cloud_id'      | cloudId of the album.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.            |
 
 ## AlbumAttribute
 
@@ -14010,6 +14660,20 @@ Represents the cloud enhancement task information, which includes the cloud enha
 | expectedDuration  | number  | Yes| Yes| Queuing duration, in milliseconds. This parameter is mandatory when **taskStage** is **CloudEnhancementTaskStage.TASK_STAGE_EXECUTING**. |
 | statusCode  | number  | Yes| Yes| Status code. This parameter is mandatory when **taskStage** is **CloudEnhancementTaskStage.TASK_STAGE_FAILED**. |
 
+## LocalEnhancementTaskState
+
+Describes the local AI enhancement task status. This is the return type of the API for querying the local AI enhancement task status, and contains the progress information of the local AI enhancement task.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name    | Type                        | Read-Only | Optional | Description                                                         |
+| ---- | ------- | ---- |  ---- | ----- |
+| progress  | number  | Yes | No | Progress of the local AI enhancement task, ranging from 0 to 100.  |
+
 ## VideoEnhancementType<sup>13+</sup>
 
 Enumerates the types of segmented video enhancement.
@@ -14089,6 +14753,7 @@ Enumerates the modes used for deleting cloud media assets.
 | ----- |  ---- |  ---- |
 | RETAIN_FORCE |  0 |  Deletes the local metadata and thumbnail of the original files from the cloud.|
 | HDC_RETAIN_FORCE<sup>22+</sup> |  1 |  Deletes the local metadata and thumbnail of the original files from the home storage device.|
+| SHARE_RETAIN_FORCE |  2 |  Deletes the local metadata and thumbnail of the original shared file in the cloud and the shared album.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the Stage model. |
 
 ## CloudMediaAssetTaskStatus<sup>14+</sup>
 
@@ -14229,6 +14894,10 @@ Describes the information about a media asset.
 | displayName | string  | No| Yes| Display name of the media asset.<br>**System API**: This is a system API. |
 | size | number  | No| Yes| File size of the media asset, in bytes. The size of a moving photo includes the total size of the image and video.<br>**System API**: This is a system API. |
 | albumChangeInfos | [AlbumChangeInfo](#albumchangeinfo20)[]  | No| Yes| Smart album change information.<br>**System API**: This is a system API. |
+| shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | No | Yes | Risk status of the shared album asset. The value is an integer.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.  |
+| shareDateDay | number | No | Yes | Date when the shared album asset is shared. The value is an integer.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.  |
+| photoVisibility | number | No | Yes | Visibility of the image. The value is an integer.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.  |
+| shareGroup | number | No | Yes | Group of the shared album asset to be shared. The value is an integer.<br>**Since**: 26.0.1<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.  |
 
 ## PhotoAssetChangeData<sup>20+</sup>
 
@@ -14259,6 +14928,7 @@ Describes the information about an album.
 | albumOrder | number  | No| Yes| Sorting value of the album.<br>**System API**: This is a system API.|
 | HIDDEN<sup>23+</sup>    | boolean  | No| Yes| Whether the album is hidden. **true** if hidden, **false** otherwise.<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
 | lpath | string  | No| Yes| Virtual path of the album.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.<br>**System API**: This is a system API.|
+| shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | No | Yes | Risk status of the shared album.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.<br>**System API**: This API is a system API.|
 
 ## AlbumChangeData<sup>20+</sup>
 
@@ -14778,3 +15448,728 @@ Defines the progress of deep optimization of storage space.
 | ---- | ------- | ---- |  ---- | ----- |
 | state | [DeepOptimizeState](#deepoptimizestate)  | No| No| Current deep optimization status.|
 | progress  | number  |No|No| Progress of deep optimization, in percentage. The value range is [0, 100]. |
+
+## MemberInfo
+
+Describes information about a shared album member.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name                    | Type                | Read-Only | Optional | Description                          |
+| ----------------------- | ------------------- | ---- | ---- | -------------------------------- |
+| member    | string   | No | No   | Identity information of the shared album member. |
+| status    | [ShareMemberStatus](#sharememberstatus)   | No | No   | Status of the shared album member. |
+
+## ShareMemberStatus
+
+Enumerates the member status of a shared album.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name  |  Value |  Description |
+| ----- |  ---- |  ---- |
+| INVITING |  0 |  The member is being invited. |
+| ACCEPTED |  1 |  The member has accepted the invitation.  |
+| DECLINED |  2 |  The member has declined the invitation.  |
+| REQUESTING |  3 |  The member requests to join.  |
+
+## ShareAlbumRiskStatus
+
+Enumerates the risk statuses of a shared album.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name  |  Value |  Description |
+| ----- |  ---- |  ---- |
+| UNDER_REVIEW |  0 |  The shared album is under review.|
+| LOW_REVIEW_RISK |  1 |  The shared album has a low review risk.  |
+| HIGH_REVIEW_RISK |  2 |  The shared album has a high review risk.  |
+
+## ShareAlbumMemberInfo
+
+Describes information about a shared album member.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name                    | Type                | Read-Only | Optional | Description                          |
+| ----------------------- | ------------------- | ---- | ---- | -------------------------------- |
+| shareAlbumOwner    | string   | No | No   | Owner of the shared album. |
+| memberInfos    | [MemberInfo](#memberinfo)[]   | No | No   | Member information. |
+
+## MediaShareAlbumChangeRequest
+
+Indicates the change request for managing a shared album.
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+### Properties
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name           | Type    | Read-Only   | Optional  | Description   |
+| ------------ | ------ | ---- | ---- | ------- |
+| comment    | string | Yes    | No   | Used for type validation of [MediaChangeRequest](#mediachangerequest11).<br>If an object of a class (such as MediaShareAlbumChangeRequest) can be accessed, the class is an implementation class of MediaChangeRequest. |
+
+### constructor
+
+constructor(album: Album)
+
+Defines a constructor that creates a shared album change request object.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Permission required:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | ------------------------- | ---- | ---------- |
+| album | [Album](#album) | Yes | Shared album to change. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: the album is not share album. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  console.info('MediaShareAlbumChangeRequest constructorDemo');
+  try {
+    // Query the shared album.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // Create a shared album change request.
+    let shareAlbumChangeRequest: photoAccessHelper.MediaShareAlbumChangeRequest =
+      new photoAccessHelper.MediaShareAlbumChangeRequest(album);
+  } catch (err) {
+    console.error(`MediaShareAlbumChangeRequest constructorDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### setShareAlbumName
+
+setShareAlbumName(owner: string, name: string): void
+
+Sets the name of the shared album.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions**: ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ---------- | ------- | ---- | ---------------------------------- |
+| owner | string | Yes | OwnerId of the shared album creator. |
+| name | string | Yes | Name of the shared album to be set.<br>The album name string length ranges from 1 to 255. It must not contain the following invalid English characters:<br> . \ / : * ? " ' \` < > \| { } [ ]<br>English characters are case-insensitive. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The albums are not share album.<br>2. The album name must meet the following requirements:<br>The total length of the album name must be between 1 and 255 characters.<br>It must not contain any invalid characters, which are: . \ / : * ? " ' \` < > \| { } [ ] |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  console.info('setShareAlbumNameDemo');
+  try {
+    // Query the shared album.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // Create a shared album change request.
+    let shareAlbumChangeRequest: photoAccessHelper.MediaShareAlbumChangeRequest =
+      new photoAccessHelper.MediaShareAlbumChangeRequest(album);
+    // Set the shared album name.
+    shareAlbumChangeRequest.setShareAlbumName('ownerId', 'newShareAlbumName' + new Date().getTime());
+    // Submit the shared album change request.
+    await phAccessHelper.applyShareAlbumChanges(shareAlbumChangeRequest);
+    console.info('setShareAlbumName successfully');
+  } catch (err) {
+    console.error(`setShareAlbumNameDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### addShareMember
+
+addShareMember(owner: string, member: string, status: ShareMemberStatus): void
+
+Adds a shared album member.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ---------- | ------- | ---- | ---------------------------------- |
+| owner | string | Yes | Owner ID of the shared album creator. |
+| member | string | Yes | Shared album member to be added. |
+| status | [ShareMemberStatus](#sharememberstatus) | Yes | Status of the shared album member. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The albums are not share album. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  console.info('addShareMemberDemo');
+  try {
+    // Query the shared album.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // Create a shared album change request.
+    let shareAlbumChangeRequest: photoAccessHelper.MediaShareAlbumChangeRequest =
+      new photoAccessHelper.MediaShareAlbumChangeRequest(album);
+    // Add a shared album member.
+    shareAlbumChangeRequest.addShareMember('ownerId', 'memberId', photoAccessHelper.ShareMemberStatus.INVITING);
+    // Submit the shared album change request.
+    await phAccessHelper.applyShareAlbumChanges(shareAlbumChangeRequest);
+    console.info('addShareMember successfully');
+  } catch (err) {
+    console.error(`addShareMemberDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### updateShareMemberStatus
+
+updateShareMemberStatus(owner: string, member: string, status: ShareMemberStatus): void
+
+Updates the status of a shared album member.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name        | Type      | Mandatory   | Description                                 |
+| ---------- | ------- | ---- | ---------------------------------- |
+| owner | string | Yes   | OwnerId of the shared album creator. |
+| member | string | Yes   | Shared album member whose status is to be updated. |
+| status | [ShareMemberStatus](#sharememberstatus) | Yes   | Updated status of the shared album member. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The albums are not share album. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  console.info('updateShareMemberStatusDemo');
+  try {
+    // Query the shared album.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // Create a shared album change request.
+    let shareAlbumChangeRequest: photoAccessHelper.MediaShareAlbumChangeRequest =
+      new photoAccessHelper.MediaShareAlbumChangeRequest(album);
+    // Update the shared album member status.
+    shareAlbumChangeRequest.updateShareMemberStatus('ownerId', 'memberId',
+      photoAccessHelper.ShareMemberStatus.ACCEPTED);
+    // Submit the shared album change request.
+    await phAccessHelper.applyShareAlbumChanges(shareAlbumChangeRequest);
+    console.info('updateShareMemberStatus successfully');
+  } catch (err) {
+    console.error(`updateShareMemberStatusDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### deleteShareMember
+
+deleteShareMember(owner: string, member: string): void
+
+Deletes a shared album member.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ---------- | ------- | ---- | ---------------------------------- |
+| owner | string | Yes | OwnerId of the shared album creator. |
+| member | string | Yes | Shared album member to be deleted. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: The albums are not share album. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
+  console.info('deleteShareMemberDemo');
+  try {
+    // Query the shared album.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // Create a shared album change request.
+    let shareAlbumChangeRequest: photoAccessHelper.MediaShareAlbumChangeRequest =
+      new photoAccessHelper.MediaShareAlbumChangeRequest(album);
+    // Delete the shared album member.
+    shareAlbumChangeRequest.deleteShareMember('ownerId', 'memberId');
+    // Submit the shared album change request.
+    await phAccessHelper.applyShareAlbumChanges(shareAlbumChangeRequest);
+    console.info('deleteShareMember successfully');
+  } catch (err) {
+    console.error(`deleteShareMemberDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### deleteShareAlbum
+
+static deleteShareAlbum(context: Context, owner: string, albums: Album[]): Promise&lt;void&gt;
+
+Deletes a shared album. After deletion, the shared album and its member relationships no longer take effect.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions**: ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name            | Type                                                                                                        | Mandatory | Description                      |
+|----------------|-----------------------------------------------------------------------------------------------------------| ---- | ------------------------- |
+| context        | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context)                                                           | Yes   | Context of the Ability instance. |
+| owner         | string                                                                                | Yes   | OwnerId of the shared album creator. Only the creator can delete the shared album. |
+| albums        | [Album](#album)[] | Yes   | Shared albums to delete. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The context is null.<br>2. The albums are not share album.<br>3. The operator must be the owner of the share album when deleting the album. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes:<br>1. The database is corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
+  console.info('deleteShareAlbumDemo');
+  try {
+    // Query the shared album to be deleted.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // Delete the shared album.
+    await photoAccessHelper.MediaShareAlbumChangeRequest.deleteShareAlbum(context, 'ownerId', [album]);
+    console.info('deleteShareAlbum successfully');
+  } catch (err) {
+    console.error(`deleteShareAlbumDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### deleteMemberShareAlbum
+
+static deleteMemberShareAlbum(context: Context, owner: string, albums: Album[]): Promise&lt;void&gt;
+
+Deletes the shared album data on the local end when a member exits a shared album.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name            | Type                                                                                                        | Mandatory | Description                      |
+|----------------|-----------------------------------------------------------------------------------------------------------| ---- | ------------------------- |
+| context        | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context)                                                           | Yes   | Context of the Ability instance. |
+| owner         | string                                                                                | Yes   | OwnerId of the shared album creator. |
+| albums        | [Album](#album)[] | Yes   | Array of shared albums to exit. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes:<br>1. The context is null.<br>2. The albums are not share album.<br>3. The operator must be the member of the share album when deleting the local share album. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes:<br>1. The database is corrupted.<br>2. The file system is abnormal.<br>3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
+  console.info('deleteMemberShareAlbumDemo');
+  try {
+    // Query the shared album to be exited.
+    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getShareAlbums();
+    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
+    albumFetchResult.close();
+    // The member exits the shared album.
+    await photoAccessHelper.MediaShareAlbumChangeRequest.deleteMemberShareAlbum(context, 'ownerId', [album]);
+    console.info('deleteMemberShareAlbum successfully');
+  } catch (err) {
+    console.error(`deleteMemberShareAlbumDemo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
+
+### deleteShareAssets
+
+static deleteShareAssets(context: Context, owner: string, assets: string[]): Promise&lt;void&gt;
+
+Deletes assets in a shared album.
+
+> **NOTE**
+>
+> - The assets to be deleted must belong to the shared album.
+>
+> - The assets to be deleted are specified by URI. When the assets to be deleted belong to a shared album, only the owner of the shared album or the user who shared the assets can delete them.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| context | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context) | Yes | Instance context. |
+| owner | string | Yes | ID of the owner of the shared album. |
+| assets | string[] | Yes | Assets to be deleted. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: 1. The context is null. 2. The albums are not share album. 3. Asset uri array size is empty or bigger than 500. 4. When a deleted photo belongs to a shared album, only the album owner or the person who shared the photo can delete it. |
+| 23800301 | Internal system error. You are advised to retry and check the logs. Possible causes: 1. The database is corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { common } from '@kit.AbilityKit';
+
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: common.Context, owner: string, assets: string[]) {
+  console.info('deleteShareAssets');
+  try {
+    // Delete the asset in the shared album.
+    await photoAccessHelper.MediaShareAlbumChangeRequest.deleteShareAssets(context, owner, assets);
+    console.info('deleteShareAssets successfully');
+  } catch (err) {
+    const e: BusinessError = err as BusinessError;
+    console.error(`deleteShareAssets failed with error: ${e.code}, ${e.message}`);
+  }
+}
+```
+
+### createShareAlbum
+
+static createShareAlbum(context: Context, owner: string, name: string, cloudId: string, albumConfig: ValuesBucket): MediaShareAlbumChangeRequest | null
+
+Creates a **MediaShareAlbumChangeRequest** instance for a shared album.
+
+> **NOTE**
+>
+> The specifications of the shared album name to be created are as follows:
+>
+> - The album name string length is 1\~255.
+>
+> - The illegal English characters that are not allowed include: . \\ / : * ? " ' ` < > | { } [ ]
+>
+> - The album name is case-insensitive.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO and ohos.permission.WRITE_IMAGEVIDEO
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| -------- | -------- | -------- | -------- |
+| context | [Context](../apis-ability-kit/js-apis-inner-application-context.md#context) | Yes | Instance context. |
+| owner | string | Yes | Creator of the shared album. |
+| name | string | Yes | Shared album name. |
+| cloudId | string | Yes | Cloud ID of the shared album, which identifies the uniqueness of the album in the cloud. |
+| albumConfig | [ValuesBucket](#valuesbucket22) | Yes | Values to be written when creating the shared album, including the album creation time, lpath, and so on. |
+
+**Return value**
+
+| Type | Description |
+| -------- | -------- |
+| [MediaShareAlbumChangeRequest](#mediasharealbumchangerequest) \| null | A MediaShareAlbumChangeRequest instance is returned; null is returned if the operation fails. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: 1. The context is null. 2. The album name must meet the following requirements: The total length of the album name must be between 1 and 255 characters. It must not contain any invalid characters, which are: . \\ / : * ? " ' ` < > \| { } [ ] It is case-insensitive. 3. The lpath does not meet the uniqueness requirement. |
+
+**Example**
+
+For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { common } from '@kit.AbilityKit';
+
+function getCurrentTime(): string {
+  return new Date().getTime().toString();
+}
+
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: common.Context, owner: string, cloudId: string) {
+  console.info('createShareAlbum');
+  try {
+    // Configure the shared album parameters.
+    let albumName: string = 'newAlbumName' + new Date().getTime();
+    let lpath1: string = "/Photoshare" + "/phone" + "/" + albumName + "/" + getCurrentTime();
+    let albumConfig: photoAccessHelper.ValuesBucket = {
+      lpath: lpath1,
+      date_added: '1779010754000',
+      date_modified: '1779010751000'
+    };
+    // Create a shared album change request.
+    const albumChangeRequest = photoAccessHelper.MediaShareAlbumChangeRequest.createShareAlbum(context, owner, albumName, cloudId, albumConfig);
+    if (albumChangeRequest !== null) {
+      // Submit the shared album change request.
+      await phAccessHelper.applyShareAlbumChanges(albumChangeRequest);
+    }
+    console.info('apply createShareAlbum successfully');
+  } catch (err) {
+    const e: BusinessError = err as BusinessError;
+    console.error(`createShareAlbum failed with error: ${e.code}, ${e.message}`);
+  }
+}
+```
+
+### getShareAlbumMemberInfo
+
+static getShareAlbumMemberInfo(context: Context, owner: string, album: Album): Promise&lt;ShareAlbumMemberInfo&gt;
+
+Obtains the member information of a shared album.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Parameters**
+
+| Name  | Type    | Mandatory | Description                       |
+| ------- | ------- | ---- | -------------------------- |
+| context | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes   | Context of the instance. |
+| owner | string | Yes   | ID of the owner of the shared album.|
+| album | [Album](#album) | Yes   | Target album.|
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;[ShareAlbumMemberInfo](#sharealbummemberinfo)&gt; | Promise object that returns the member information of the shared album. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151 | The scenario parameter verification fails. Possible causes: 1. The context is null. 2. The albums are not share album. |
+| 23800301 | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted. 2. The file system is abnormal. 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
+
+```ts
+import { photoAccessHelper } from '@kit.MediaLibraryKit';
+
+async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context,
+  owner: string, album: photoAccessHelper.Album) {
+  console.info('getShareAlbumMemberInfo');
+  try {
+    // Obtain the member information of the shared album.
+    let shareMemberInfos = await photoAccessHelper.MediaShareAlbumChangeRequest.getShareAlbumMemberInfo(context, owner, album);
+    console.info('apply getShareAlbumMemberInfo successfully');
+  } catch (err) {
+    console.error(`getShareAlbumMemberInfo failed with error: ${err.code}, ${err.message}`);
+  }
+}
+```
