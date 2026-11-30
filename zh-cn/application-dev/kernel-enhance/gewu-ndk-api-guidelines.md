@@ -70,7 +70,7 @@ OH_QoS_GewuCreateSessionResult OH_QoS_GewuCreateSession(const char* attributes);
 
 ```json
 {
-    "model": "/data/storage/el2/base/files/qwen2/"
+    "model": "/data/storage/el2/base/files/Qwen2_5_0_5B_CPU_Q4/"
 }
 ```
 
@@ -190,13 +190,18 @@ OH_QoS_GewuErrorCode OH_QoS_GewuAbortRequest(OH_QoS_GewuSession session, OH_QoS_
 
 示例如下：
 
-```CPP
+<!-- @[GewuServiceCodeExample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/KernelEnhanceKit/GewuService/entry/src/main/cpp/napi_init.cpp) -->
+
+``` C++
+#include <string>
 #include <future>
+#include <chrono>
+#include <atomic>
+#include <memory>
 #define LOG_TAG "DEMO"
 #include <hilog/log.h>
 #include <nlohmann/json.hpp>
 #include <qos/qos.h>
-#include <string>
 
 #define DEMO_LOGD(fmt, ...) OH_LOG_DEBUG(LOG_APP, fmt, ##__VA_ARGS__)
 #define DEMO_LOGI(fmt, ...) OH_LOG_INFO(LOG_APP, fmt, ##__VA_ARGS__)
@@ -215,15 +220,25 @@ public:
 
     void Join()
     {
-        assert(future.valid());
         std::string stopReasonStr = future.get();
         DEMO_LOGI("stopReasonStr=%s", stopReasonStr.c_str());
+    }
+
+    /* 仅在未完成时置值，避免重复 set_value 导致崩溃 */
+    void Complete(const std::string &finishReason)
+    {
+        if (done) {
+            return;
+        }
+        done = true;
+        promise.set_value(finishReason);
     }
 
     std::promise<std::string> promise;
     std::future<std::string> future;
     std::string responseContent;
-    bool earlyAbort = false;
+    std::atomic<bool> earlyAbort { false };
+    std::atomic<bool> done { false };
 };
 
 /* 接收到推理结果时的回调函数 */
@@ -246,10 +261,10 @@ void OnChatResponse(void *context, const char *response)
         if (!finishReasonJson.is_null()) {
             /* finish */
             std::string finishReasonStr = finishReasonJson.get<std::string>();
-            chatContext->promise.set_value(finishReasonStr);
+            chatContext->Complete(finishReasonStr);
         } else if (chatContext->responseContent.find("\n") != std::string::npos) {
             /* customized stop */
-            chatContext->promise.set_value("customized");
+            chatContext->Complete("customized");
             chatContext->earlyAbort = true;
         } else {
             /* continue */
@@ -260,25 +275,25 @@ void OnChatResponse(void *context, const char *response)
     }
 }
 
-int Demo(void)
+static int CreateDemoSession(OH_QoS_GewuSession &session)
 {
-    DEMO_LOGI("Demo starts");
     json attrJson = {
         /* 模型文件位置，根据实际情况修改 */
-        {"model", "/data/storage/el2/base/files/qwen2-awq"},
+        {"model", "/data/storage/el2/base/files/Qwen2_5_0_5B_CPU_Q4"}
     };
     std::string attrStr = attrJson.dump(4);
 
-    /* 创建会话 */
     OH_QoS_GewuCreateSessionResult createResult = OH_QoS_GewuCreateSession(attrStr.c_str());
     if (createResult.error != OH_QOS_GEWU_OK) {
         DEMO_LOGE("failed to create session, error=%d", (int)createResult.error);
         return -1;
     }
-    OH_QoS_GewuSession session = createResult.session;
+    session = createResult.session;
+    return 0;
+}
 
-    /* 创建并提交请求 */
-    ChatContext context;
+static int SubmitDemoRequest(OH_QoS_GewuSession session, ChatContext &context, OH_QoS_GewuRequest &request)
+{
     json requestJson = {
         {"messages", json::array({
             {{"role", "developer"}, {"content", "You are a helpful assistant"}},
@@ -291,20 +306,49 @@ int Demo(void)
                                                                            OnChatResponse, &context);
     if (submitResult.error != OH_QOS_GEWU_OK) {
         DEMO_LOGE("failed to submit request, error=%d", (int)submitResult.error);
+        return -1;
+    }
+    request = submitResult.request;
+    return 0;
+}
+
+/* 自定义停止后主动中止请求 */
+static int AbortDemoRequest(OH_QoS_GewuSession session, OH_QoS_GewuRequest request, ChatContext &context)
+{
+    if (!context.earlyAbort) {
+        return 0;
+    }
+    OH_QoS_GewuErrorCode error = OH_QoS_GewuAbortRequest(session, request);
+    if (error != OH_QOS_GEWU_OK) {
+        DEMO_LOGE("failed to abort request, error=%d", (int)error);
+        return -1;
+    }
+    return 0;
+}
+
+int Demo(void)
+{
+    DEMO_LOGI("Demo starts");
+
+    /* 创建会话 */
+    OH_QoS_GewuSession session = OH_QOS_GEWU_INVALID_SESSION_ID;
+    if (CreateDemoSession(session) != 0) {
+        return -1;
+    }
+
+    /* 创建并提交请求 */
+    ChatContext context;
+    OH_QoS_GewuRequest request = OH_QOS_GEWU_INVALID_REQUEST_ID;
+    if (SubmitDemoRequest(session, context, request) != 0) {
         OH_QoS_GewuDestroySession(session);
         return -1;
     }
-    OH_QoS_GewuRequest request = submitResult.request;
     context.Join();
 
     /* 提前中止请求 */
-    if (context.earlyAbort) {
-        OH_QoS_GewuErrorCode error = OH_QoS_GewuAbortRequest(session, request);
-        if (error != OH_QOS_GEWU_OK) {
-            DEMO_LOGE("failed to abort request, error=%d", (int)error);
-            OH_QoS_GewuDestroySession(session);
-            return -1;
-        }
+    if (AbortDemoRequest(session, request, context) != 0) {
+        OH_QoS_GewuDestroySession(session);
+        return -1;
     }
 
     /* 打印结果 */

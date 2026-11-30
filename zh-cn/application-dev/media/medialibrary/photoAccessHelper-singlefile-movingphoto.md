@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍合一动态照片能力，包括判断、加载、拆分、合并合一动态照片及获取视频偏移量，便于动态照片的传输、备份、播放和编辑合成。"
+keywords: [合一动态照片, Single File Moving Photo, 动态照片合并, 动态照片拆分, isSingleFileMovingPhoto, loadSingleFileMovingPhoto, getVideoOffset, 视频偏移量, 动态照片传输]
+doctype: guide
+status: active
+---
+
 # 使用合一动态照片
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->

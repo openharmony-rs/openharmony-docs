@@ -1105,7 +1105,7 @@ editMenuOptions(editMenu: EditMenuOptions)
 
 | 参数名 | 类型                                          | 必填 | 说明                                          |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions) | 是   | 扩展菜单选项。 |
+| editMenu  | [EditMenuOptions](ts-text-common.md#editmenuoptions12) | 是   | 扩展菜单选项。 |
 
 ### enablePreviewText<sup>12+</sup>
 
@@ -2641,41 +2641,43 @@ struct TextInputExample {
     let befNumberNoSpace: string = this.removeSpace(this.text);
     this.actualCh = 0;
     if (befNumberNoSpace.length < this.telNumberNoSpace.length) { // 插入场景
-      for (let i = 0; i < this.lastCaretPosition; i++) {
-        if (this.text[i] != ' ') {
+      this.text.substring(0, this.lastCaretPosition).split('').forEach((ch: string) => {
+        if (ch != ' ') {
           this.actualCh += 1;
         }
-      }
+      })
       this.actualCh += this.telNumberNoSpace.length - befNumberNoSpace.length;
       console.info('actualCh: ' + this.actualCh);
-      for (let i = 0; i < nextText.length; i++) {
-        if (nextText[i] != ' ') {
+      nextText.split('').some((ch: string, i: number) => {
+        if (ch != ' ') {
           this.actualCh -= 1;
           if (this.actualCh <= 0) {
             this.nextCaret = i + 1;
-            break;
+            return true;
           }
         }
-      }
+        return false;
+      })
     } else if (befNumberNoSpace.length > this.telNumberNoSpace.length) { // 删除场景
       if (this.lastCaretPosition === this.text.length) {
         console.info('Caret at last, no need to change');
       } else if (this.lastCaretPosition === this.lastCaretPositionEnd) {
         // 按键盘上回退键逐个删除字符的场景
-        for (let i = this.lastCaretPosition; i < this.text.length; i++) {
-          if (this.text[i] != ' ') {
+        this.text.substring(this.lastCaretPosition).split('').forEach((ch: string) => {
+          if (ch != ' ') {
             this.actualCh += 1;
           }
-        }
-        for (let i = nextText.length - 1; i >= 0; i--) {
-          if (nextText[i] != ' ') {
+        })
+        nextText.split('').reverse().some((ch: string, reversedI: number) => {
+          if (ch != ' ') {
             this.actualCh -= 1;
             if (this.actualCh <= 0) {
-              this.nextCaret = i;
-              break;
+              this.nextCaret = nextText.length - 1 - reversedI;
+              return true;
             }
           }
-        }
+          return false;
+        })
       } else {
         // 剪切或通过手柄选择，一次删除多个字符
         this.nextCaret = this.lastCaretPosition; // 保持光标位置
@@ -4117,31 +4119,3 @@ struct ShaderColorStyle {
 
 ![TextInputShaderStyle](figures/textInputShaderStyle.png)
 
-### 示例34（设置文本选择的AI菜单）
-
-该示例通过[enableSelectedDataDetector](#enableselecteddatadetector22)，配置文本选择AI菜单功能。
-
-从API version 22开始，新增enableSelectedDataDetector。
-
-```ts
-// xxx.ets
-@Entry
-@Component
-struct Demo34 {
-  exampleText: string = '示例网址：www.example.com';
-
-  build() {
-    Column() {
-      Row() {
-        TextInput({ text: this.exampleText })
-          .copyOption(CopyOptions.LocalDevice)
-          .enableSelectedDataDetector(true)
-          .border({ width: 1, color: Color.Black })
-          .height(300)
-          .margin(10)
-      }
-    }
-  }
-}
-```
-<!--RP5--><!--RP5End-->
