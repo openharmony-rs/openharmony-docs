@@ -689,7 +689,7 @@ struct Index {
 
 ### 示例11（设置Select和下拉菜单沉浸光感效果）
 
-该示例通过调用[menuSystemMaterial](arkts-arkui-select-comp-attribute.md#menusystemmaterial)接口设置下拉菜单的系统材质，实现沉浸光感效果；通过SystemUiMaterial接口设置Select组件的系统材质，实现沉浸光感效果。
+该示例通过调用menuSystemMaterial接口设置下拉菜单的系统材质，实现沉浸光感效果；通过SystemUiMaterial接口设置Select组件的系统材质，实现沉浸光感效果。
 
 该示例配图为高算力设备强档效果，组件沉浸光感效果会根据设备算力与用户在系统中设置的沉浸光感效果自适应调整，开发者无需额外适配。
 
