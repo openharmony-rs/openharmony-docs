@@ -5033,4 +5033,3 @@ struct TabsTopFloatingStyleExample {
 ```
 
 ![tabsTopFloatingStyle](figures/tabsTopBar.PNG)
-
