@@ -413,8 +413,10 @@ resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
 | 37002003 | Model not supported. |
+| 37002004 | No new version available. |
 | 37003001 | Operation not allowed in current state. |
 | 37003002 | Download task not found. |
+| 37003004 | Network unavailable. |
 
 **示例：**
 
