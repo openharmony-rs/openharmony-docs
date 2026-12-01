@@ -5,7 +5,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e4a562ef6d9593b7adca32a1cb00cbbb662acea7 translatedAt=2026-11-09T10:24:32.692Z pushedAt=2026-11-09T11:25:51.559Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a97f1148dd76054477a13eed31951379a22f891a translatedAt=2026-11-30T08:30:36.033Z pushedAt=2026-11-30T10:49:26.830Z nl=1 -->
 
 ## Overview
 
@@ -932,7 +932,7 @@ Passes the self-mute state of the recording streams within the current audio ses
 
 | Type | Description |
 | -- | -- |
-| OH_AudioCommon_Result | Result code.<br>         **AUDIOCOMMON_RESULT_SUCCESS**: The function is executed successfully.<br>         **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: **audioSessionManager** is **nullptr**.<br>         **AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE**: The operation status is abnormal. No running recording stream exists in the current process.<br>         **AUDIOCOMMON_RESULT_ERROR_SYSTEM**: System exception, such as unexpected exit of the system service. |
+| OH_AudioCommon_Result | **AUDIOCOMMON_RESULT_SUCCESS**: The function is executed successfully.<br>         **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**: The **audioSessionManager** parameter is nullptr.<br>         **AUDIOCOMMON_RESULT_ERROR_ILLEGAL_STATE**: Invalid state. There are no active recording streams in the current process. |
 
 ### OH_AudioSessionManager_IsOtherMediaPlaying()
 

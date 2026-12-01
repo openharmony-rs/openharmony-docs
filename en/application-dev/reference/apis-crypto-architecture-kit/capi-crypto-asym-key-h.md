@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=6880d2f56c8c843a4e0891289949d33a585c117a translatedAt=2026-11-25T12:45:25.598Z pushedAt=2026-11-26T12:24:23.248Z nl=1 -->
+<!-- md-trans-meta sourceCommit=19541e01f8e4f9ac80618a89ba18f4c0722cd627 translatedAt=2026-11-30T07:59:46.314Z pushedAt=2026-11-30T11:39:57.932Z nl=1 -->
 
 ## Overview
 
@@ -203,7 +203,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoAsymKeyGenerat
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the asymmetric key algorithm, which cannot be null. The options are as follows:<br>- RSA algorithms supported since API version 12: **RSA512**, **RSA768**, **RSA1024**, **RSA2048**, **RSA3072**, **RSA4096**, and **RSA8192**. Multi-prime RSA algorithms are supported, for example, **RSA1024\|PRIMES_3**, **RSA4096\|PRIMES_4**, and **RSA8192\|PRIMES_5**.<br>- ECC algorithms supported since API version 12: **ECC224**, **ECC256**, **ECC384**, and **ECC521**.<br>- ECC BrainPool algorithms supported since API version 12: **ECC_BrainPoolP160r1**, **ECC_BrainPoolP160t1**, **ECC_BrainPoolP192r1**, **ECC_BrainPoolP192t1**, **ECC_BrainPoolP224r1**, **ECC_BrainPoolP224t1**, **ECC_BrainPoolP256r1**, **ECC_BrainPoolP256t1**, **ECC_BrainPoolP320r1**, **ECC_BrainPoolP320t1**, **ECC_BrainPoolP384r1**, **ECC_BrainPoolP384t1**, **ECC_BrainPoolP512r1**, and **ECC_BrainPoolP512t1**.<br>- **SM2_256**, **Ed25519**, and **X25519** are supported since API version 12.<br>- DSA series algorithms supported since API version 12: **DSA1024**, **DSA2048**, and **DSA3072**.<br>- DH algorithms supported since API version 12: **DH_modp1536**, **DH_modp2048**, **DH_modp3072**, **DH_modp4096**, **DH_modp6144**, **DH_modp8192**, **DH_ffdhe2048**, **DH_ffdhe3072**, **DH_ffdhe4096**, **DH_ffdhe6144**, and **DH_ffdhe8192**.<br>- **ECC_Secp256k1** supported since API version 14.<br>- **ECC192** supported since API version 26.0.0.|
+| const char *algoName | [in] Asymmetric key algorithm name, which cannot be NULL. The value can be one of the following:<br>- The RSA series is supported since API version 12: "RSA512", "RSA768", "RSA1024", "RSA2048", "RSA3072", "RSA4096", and "RSA8192". The multi-prime format is supported, for example: "RSA1024\|PRIMES_3", "RSA4096\|PRIMES_4", "RSA8192\|PRIMES_5".<br>- The ECC series is supported since API version 12: "ECC224", "ECC256", "ECC384", and "ECC521".<br>- The ECC BrainPool series is supported since API version 12: "ECC_BrainPoolP160r1", "ECC_BrainPoolP160t1", "ECC_BrainPoolP192r1", "ECC_BrainPoolP192t1", "ECC_BrainPoolP224r1", "ECC_BrainPoolP224t1", "ECC_BrainPoolP256r1", "ECC_BrainPoolP256t1", "ECC_BrainPoolP320r1", "ECC_BrainPoolP320t1", "ECC_BrainPoolP384r1", "ECC_BrainPoolP384t1", "ECC_BrainPoolP512r1", and "ECC_BrainPoolP512t1".<br>- "SM2_256", "Ed25519", and "X25519" are supported since API version 12.<br>- The DSA series is supported since API version 12: "DSA1024", "DSA2048", and "DSA3072".<br>- The DH series is supported since API version 12: "DH_modp1536", "DH_modp2048", "DH_modp3072", "DH_modp4096", "DH_modp6144", "DH_modp8192", "DH_ffdhe2048", "DH_ffdhe3072", "DH_ffdhe4096", "DH_ffdhe6144", and "DH_ffdhe8192".<br>- "ECC_Secp256k1" is supported since API version 14.<br>- "ECC192" is supported since API version 26.0.0. |
 | [OH_CryptoAsymKeyGenerator](capi-cryptoasymkeyapi-oh-cryptoasymkeygenerator.md) **ctx | Output parameter, indicating a pointer to the asymmetric key generator instance. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
@@ -404,7 +404,7 @@ Note: After the method is used, the memory for storing the **out** parameter mus
 | -- | -- |
 | [OH_CryptoPubKey](capi-cryptoasymkeyapi-oh-cryptopubkey.md) *key | Input parameter, indicating a public key. The value cannot be null.|
 | [Crypto_EncodingType](capi-crypto-asym-key-h.md#crypto_encodingtype) type | Input parameter, indicating the encoding type.|
-| const char *encodingStandard | Input parameter, indicating the encoding standard. The value can be **X509**. The value cannot be null.|
+| const char *encodingStandard | [in] Encoding standard. Supports "X509" or "PKCS1". Only RSA keys support "PKCS1". |
 | [Crypto_DataBlob](capi-cryptocommonapi-crypto-datablob.md) *out | Output parameter, indicating a pointer to the **Crypto_DataBlob** struct used to store the encoding result. The value cannot be null. Before calling this method, initialize **out** to 0. Do not set the **data** field of **out**.|
 
 **Returns**
@@ -673,7 +673,7 @@ Note: The created resource must be destroyed by calling [OH_CryptoAsymKeySpec_De
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the name of the asymmetric key specification algorithm, which cannot be null. The options are as follows:<br>- Since API version 20, **RSA**, **ECC**, **DSA**, **SM2**, **Ed25519**, **X25519**, and **DH** are supported.|
+| const char *algoName | [in] Input parameter, indicating the name of the asymmetric key specification algorithm, which cannot be null. The options are as follows:<br>- Since API version 20, **RSA**, **ECC**, **DSA**, **SM2**, **Ed25519**, **X25519**, and **DH** are supported. |
 | [CryptoAsymKeySpec_Type](capi-crypto-asym-key-h.md#cryptoasymkeyspec_type) type | Input parameter, indicating the specification type of an asymmetric key.|
 | [OH_CryptoAsymKeySpec](capi-cryptoasymkeyapi-oh-cryptoasymkeyspec.md) **spec | Output parameter, indicating a pointer to the asymmetric key specification. The value of **spec** cannot be null, but the value of ***spec** must be null.|
 

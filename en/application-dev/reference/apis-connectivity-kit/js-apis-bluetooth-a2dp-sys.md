@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=e8324ef5fd3d4446643eb11ce3638e554b4e701b translatedAt=2026-11-18T03:51:49.093Z pushedAt=2026-11-20T09:04:19.922Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:35:12.943Z pushedAt=2026-11-30T11:02:38.636Z nl=1 -->
 
 The **a2dp** module provides APIs for using the Bluetooth Advanced Audio Distribution Profile (A2DP), which defines how to stream high quality audio from one device to another over a Bluetooth connection.
 
@@ -49,7 +49,7 @@ Sets up an Advanced Audio Distribution Profile (A2DP) connection.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -72,7 +72,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.connect('XX:XX:XX:XX:XX:XX');
+    a2dpSrc.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -95,7 +95,7 @@ Disconnects an A2DP connection.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -118,7 +118,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.disconnect('XX:XX:XX:XX:XX:XX');
+    a2dpSrc.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -141,7 +141,7 @@ Checks whether a device supports the absolute volume capability. This API uses a
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes    | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;boolean&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the result indicating the support for absolute volume. If the operation fails, **err** is an error object. |
 
 
@@ -165,7 +165,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.isAbsoluteVolumeSupported('XX:XX:XX:XX:XX:XX', (err, supported) => {
+    a2dpSrc.isAbsoluteVolumeSupported('11:22:33:44:55:66', (err, supported) => {
         console.info('device support absolute volume ' + supported);
     });
 } catch (err) {
@@ -189,7 +189,7 @@ Checks whether a device supports the absolute volume capability. This API uses a
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -217,7 +217,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.isAbsoluteVolumeSupported('XX:XX:XX:XX:XX:XX').then((supported) => {
+    a2dpSrc.isAbsoluteVolumeSupported('11:22:33:44:55:66').then((supported) => {
         console.info('device support absolute volume ' + supported);
     });
 } catch (err) {
@@ -241,7 +241,7 @@ Checks whether the absolute volume capability is enabled for a device. Before us
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;boolean&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the result indicating whether the absolute volume capability is enabled. If the operation fails, **err** is an error object. |
 
 
@@ -265,7 +265,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.isAbsoluteVolumeEnabled('XX:XX:XX:XX:XX:XX', (err, enabled) => {
+    a2dpSrc.isAbsoluteVolumeEnabled('11:22:33:44:55:66', (err, enabled) => {
         console.info('device absolute volume enable ' + enabled);
     });
 } catch (err) {
@@ -289,7 +289,7 @@ Checks whether the absolute volume capability is enabled for a device. Before us
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -317,7 +317,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.isAbsoluteVolumeEnabled('XX:XX:XX:XX:XX:XX').then((enabled) => {
+    a2dpSrc.isAbsoluteVolumeEnabled('11:22:33:44:55:66').then((enabled) => {
         console.info('device absolute volume enable ' + enabled);
     });
 } catch (err) {
@@ -341,7 +341,7 @@ Enables the absolute volume capability for a device. Before using this API, use 
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes    | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object. |
 
 
@@ -365,7 +365,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.enableAbsoluteVolume('XX:XX:XX:XX:XX:XX', (err) => {
+    a2dpSrc.enableAbsoluteVolume('11:22:33:44:55:66', (err) => {
         if (err) {
             console.error("enableAbsoluteVolume error");
         }
@@ -391,7 +391,7 @@ Enables the absolute volume capability for a device. Before using this API, use 
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -419,7 +419,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.enableAbsoluteVolume('XX:XX:XX:XX:XX:XX').then(() => {
+    a2dpSrc.enableAbsoluteVolume('11:22:33:44:55:66').then(() => {
             console.info("enableAbsoluteVolume");
         }
     );
@@ -444,7 +444,7 @@ Disables the absolute volume capability for a device. Before using this API, use
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes    | Remote device address, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object. |
 
 
@@ -468,7 +468,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.disableAbsoluteVolume('XX:XX:XX:XX:XX:XX', (err) => {
+    a2dpSrc.disableAbsoluteVolume('11:22:33:44:55:66', (err) => {
         if (err) {
             console.error("disableAbsoluteVolume error");
         }
@@ -494,7 +494,7 @@ Disables the absolute volume capability for a device. Before using this API, use
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -522,7 +522,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.disableAbsoluteVolume('XX:XX:XX:XX:XX:XX').then(() => {
+    a2dpSrc.disableAbsoluteVolume('11:22:33:44:55:66').then(() => {
         console.info("disableAbsoluteVolume");
     });
 } catch (err) {
@@ -546,7 +546,7 @@ Obtains the current codec information.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes    | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -574,7 +574,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    let codecInfo : a2dp.CodecInfo = a2dpSrc.getCurrentCodecInfo('XX:XX:XX:XX:XX:XX');
+    let codecInfo : a2dp.CodecInfo = a2dpSrc.getCurrentCodecInfo('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -596,7 +596,7 @@ Obtains the full list of codecs supported by the device.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Address of the peer device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -624,7 +624,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    let codecInfoList : a2dp.CodecInfoList[] = a2dpSrc.getCurrentFullCodecInfo('XX:XX:XX:XX:XX:XX');
+    let codecInfoList : a2dp.CodecInfoList[] = a2dpSrc.getCurrentFullCodecInfo('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -646,7 +646,7 @@ Sets the current codec information.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | codecInfo | [CodecInfo](js-apis-bluetooth-a2dp.md#codecinfo11) | Yes    | Codec information to set. |
 
 **Error codes**
@@ -675,7 +675,7 @@ try {
         codecChannelMode: 2,
         codecSampleRate: 1
     }
-    a2dpSrc.setCurrentCodecInfo('XX:XX:XX:XX:XX:XX', codecInfo);
+    a2dpSrc.setCurrentCodecInfo('11:22:33:44:55:66', codecInfo);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -698,7 +698,7 @@ Disables auto play of music for the specified duration after a device is connect
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes    | Remote device address, for example, **11:22:33:44:55:66**. |
 | duration | number | Yes    | Interception duration, in milliseconds. The value range is [3000, 20000]. |
 
 **Return value**
@@ -728,7 +728,7 @@ import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
     let durationNumber = 1000;
-    a2dpSrc.disableAutoPlay('XX:XX:XX:XX:XX:XX', durationNumber).then(() => {
+    a2dpSrc.disableAutoPlay('11:22:33:44:55:66', durationNumber).then(() => {
         console.info("disableAutoPlay");
     });
 } catch (err) {
@@ -753,7 +753,7 @@ Enables auto play of music after a device is connected. This API uses a promise 
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -781,7 +781,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.enableAutoPlay('XX:XX:XX:XX:XX:XX').then(() => {
+    a2dpSrc.enableAutoPlay('11:22:33:44:55:66').then(() => {
         console.info("enableAutoPlay");
     });
 } catch (err) {
@@ -806,7 +806,7 @@ Obtains the auto-play disabled duration or auto play switch. This API uses a pro
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -834,7 +834,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.getAutoPlayDisabledDuration('XX:XX:XX:XX:XX:XX').then((data: number) => {
+    a2dpSrc.getAutoPlayDisabledDuration('11:22:33:44:55:66').then((data: number) => {
         console.info('number' + JSON.stringify(data));
     });
 } catch (err) {
@@ -877,7 +877,7 @@ Initiates an A2DP Sink connection to a remote device.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -900,7 +900,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSink = a2dp.createA2dpSnkProfile();
-    a2dpSink.connect('XX:XX:XX:XX:XX:XX');
+    a2dpSink.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -927,7 +927,7 @@ Disconnects the A2DP Sink from a remote device.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -949,7 +949,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSink = a2dp.createA2dpSnkProfile();
-    a2dpSink.disconnect('XX:XX:XX:XX:XX:XX');
+    a2dpSink.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
@@ -976,7 +976,7 @@ Obtains the playing state of a device.
 
 | Name    | Type     | Mandatory   | Description      |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes    | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -1004,7 +1004,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 try {
     let a2dpSink = a2dp.createA2dpSnkProfile();
-    let state = a2dpSink.getPlayingState('XX:XX:XX:XX:XX:XX');
+    let state = a2dpSink.getPlayingState('11:22:33:44:55:66');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

@@ -5,7 +5,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=5d4546b6921eec8bd5101746ef714372637c1af0 translatedAt=2026-11-25T13:32:31.302Z pushedAt=2026-11-26T12:24:23.372Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a87cd2021c29b9bf0decefc533b7c466ac59a0ee translatedAt=2026-11-30T08:24:04.307Z pushedAt=2026-11-30T11:59:24.872Z nl=1 -->
 
 > **NOTE**
 >
@@ -172,8 +172,8 @@ Describes the audio and video recording profile.
 | fileFormat       | [ContainerFormatType](arkts-apis-media-e.md#containerformattype8) | No  | No  | Container format of a file. This parameter is mandatory. Currently, the MP4, M4A, MP3, WAV, AMR, and AAC container formats are supported. The default container format for AAC audio is ADTS frame format. The AUDIO_MP3 encoding format is not supported within the MP4 container format.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | videoBitrate     | number                                       | No  | Yes  | Video encoding bit rate. This parameter is mandatory for video recording. The value range is [10000, 100000000], in bit/s. |
 | videoCodec       | [CodecMimeType](arkts-apis-media-e.md#codecmimetype8)             | No  | Yes  | Video encoding format. This parameter is mandatory for video recording. Currently, **VIDEO_AVC** and **VIDEO_HEVC** are supported.|
-| videoFrameWidth  | number                                       | No   | Yes   | Width of the video frame, required when video recording is selected. Value range: [176, 4096], in pixels (px).<br>**Atomic service API:** This API can be used in atomic services since API version 22.         |
-| videoFrameHeight | number                                       | No   | Yes   | Height of the video frame, required when video recording is selected. Value range: [144, 4096], in pixels (px).<br>**Atomic service API:** This API can be used in atomic services since API version 22.         |
+| videoFrameWidth  | number                                       | No   | Yes   | Width of the video frame, in pixels. This parameter is mandatory when video recording is selected. The value range is [176, 4096].         |
+| videoFrameHeight | number                                       | No   | Yes   | Height of the video frame, in pixels. This parameter is mandatory when video recording is selected. The value range is [144, 4096].         |
 | videoFrameRate   | number                                       | No  | Yes  | Video frame rate. This parameter is mandatory for video recording. The recommended value range is [1, 60], in frames per second (FPS).            |
 | isHdr<sup>11+</sup>            | boolean                        | No  | Yes  | HDR encoding. This parameter is optional for video recording. The default value of **isHdr** is **false**, and there is no requirement on the encoding format. When **isHdr** is set to **true**, the encoding format must be **video/hevc**.|
 | enableTemporalScale<sup>12+</sup>            | boolean                        | No  | Yes  | Whether temporal layered encoding is supported. This parameter is optional for video recording. The default value is **false**. If this parameter is set to **true**, some frames in the video output streams can be skipped without being encoded.|

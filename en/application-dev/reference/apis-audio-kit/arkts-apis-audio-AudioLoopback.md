@@ -1,12 +1,11 @@
 # Interface (AudioLoopback)
-
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @tom_guo-->
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5f9e806871621611605b568487a9f725a7d1bd04 translatedAt=2026-08-10T01:22:24.231Z pushedAt=2026-08-10T03:02:27.006Z -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-30T08:26:20.600Z pushedAt=2026-11-30T10:44:33.813Z nl=1 -->
 
 This interface provides APIs for audio monitoring.
 
