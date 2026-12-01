@@ -314,7 +314,7 @@
   - [OnSelectedIndexChange](arkts-arkui-onselectedindexchange-t.md)
   - [OnSelectedIndexesChange](arkts-arkui-onselectedindexeschange-t.md)
   - [SegmentButtonV2InteractionMode](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2interactionmode-e.md)
-- [@ohos.arkui.advanced.SelectionMenu（文本选择菜单，适用于[RichEditor](../arkts-components/arkts-arkui-richeditor-comp.md#richeditor)组件通过[bindSelectionMenu](../arkts-components/arkts-arkui-richeditor-comp-attribute.md#bindselectionmenu)或）](arkts-arkui-arkui-advanced-selectionmenu.md)
+- [@ohos.arkui.advanced.SelectionMenu](arkts-arkui-arkui-advanced-selectionmenu.md)
   - [SelectionMenu](arkts-arkui-arkui-advanced-selectionmenu-selectionmenu-f.md)
   - [EditorEventInfo](arkts-arkui-arkui-advanced-selectionmenu-editoreventinfo-i.md)
   - [EditorMenuOptions](arkts-arkui-arkui-advanced-selectionmenu-editormenuoptions-i.md)
