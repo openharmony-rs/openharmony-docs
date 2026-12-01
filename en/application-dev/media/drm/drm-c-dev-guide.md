@@ -6,7 +6,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @qin_wei_jie-->
-<!-- md-trans-meta sourceCommit=75e4d415ae0aa5a64aaac872b79ad9c25b972c67 translatedAt=2026-11-05T06:16:33.953Z pushedAt=2026-09-15T13:38:38.729Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0c98150ed3fd3fea3a0abde356930a4eaf3cb325 translatedAt=2026-12-01T04:14:13.956Z nl=1 -->
 
 ## When to Use
 
@@ -33,9 +33,14 @@ For detailed API descriptions, see [DRM](../../reference/apis-drm-kit/capi-drm.m
 
 2. Link the dynamic libraries in the CMake script.
 
-   ```txt
-   target_link_libraries(PUBLIC libnative_drm.so)
+   ``` cmake
+   target_link_libraries(sample PUBLIC libnative_drm.so)
    ```
+
+   > **NOTE**
+   >
+   > Replace **sample** with your actual project name as needed.
+   >
 
 3. Obtain the name and ID list of the DRM solutions supported by the device.
 
