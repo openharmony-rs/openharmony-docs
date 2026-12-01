@@ -14,11 +14,11 @@
 
 - **使用安全区域延伸**：页面正文与交互控件保留框架默认避让，不隐藏系统栏，仅需让背景、视频、局部栏位或滚动内容延伸至邻接的避让区域。下列场景可以组合应用于同一页面：
   - 让**背景或视频画面贴合窗口边缘**，前景控件仍留在安全区域内，参见[延伸背景和视频画面](#延伸背景和视频画面)。
-  - **按边延伸组件布局或叠加组件级避让**，多层连续邻接的避让区域可累计，参见[按边延伸组件布局](#按边延伸组件布局)。
+  - 在**系统与多层组件级避让区域中延伸组件**，连续邻接的避让区域可跨层累计，参见[多层避让区域中的组件延伸](#多层避让区域中的组件延伸)。
   - 让**导航栏、页签栏或自定义底栏与系统栏衔接**，可利用[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)、[Tabs](../reference/apis-arkui/arkui-ts/ts-container-tabs.md)的默认处理或按边延伸背景，参见[导航和页签衔接系统栏](#导航和页签衔接系统栏)。
-  - **放宽滚动内容的裁剪范围**，保持首尾停靠位置并让列表内容经过半透明栏位与系统栏下方，参见[滚动内容裁剪与停靠](#滚动内容裁剪与停靠)。
-  - 在**分栏或异质多区域页面中局部延伸**地图、头图等指定栏位，其余栏位保持避让，参见[分栏场景下局部延伸](#分栏场景下局部延伸)。
-  - **自适应窗口方向变化与挖孔避让**，随窗口状态自动重算避让边界，参见[自适应窗口变化](#自适应窗口变化)。
+  - 让**滚动内容延伸至半透明栏位与系统栏下方**，并在滚动至首尾时避让边缘栏位，参见[滚动内容的延伸与首尾避让](#滚动内容的延伸与首尾避让)。
+  - 在**多区域页面中局部延伸**地图、头图等指定区域，其余区域保持避让，参见[多区域页面的局部延伸](#多区域页面的局部延伸)。
+  - 在**屏幕旋转与挖孔避让场景下保持延伸**，随系统避让区域变化自动重算边界，参见[屏幕旋转时的延伸与挖孔避让](#屏幕旋转时的延伸与挖孔避让)。
 - **使用窗口级的沉浸式**：业务需要让整个应用窗口进入沉浸式状态、隐藏状态栏或导航区域、调整系统栏样式，或自行监听并计算窗口避让信息（如游戏、全屏观影或全局自管理避让的应用），请参见[窗口沉浸式](../windowmanager/immersive-window-feature.md)。
 
 ## 基本概念
@@ -60,7 +60,7 @@
 
 <img src="figures/safe-area-guide-adjacency.png" width="800" alt="左组无隔断，右组有普通内边距。两组各对照延伸前与延伸后。虚线表示延伸前的顶边，半透明填色表示新增范围。左组延伸到窗口顶边，右组止于父容器避让区域。">
 
-两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部避让区域依次接壤并形成连续邻接，延伸可跨越两层组件级避让区域直达窗口顶边。右组的普通内边距隔开了两层避让区域，延伸止于父容器安全区内边距的上沿。具体效果可通过“按边延伸组件布局”章节复现。
+两组都只开启顶部延伸。虚线保留目标组件的原顶边，半透明填色标出新增范围。左组的顶部避让区域依次接壤并形成连续邻接，延伸可跨越两层组件级避让区域直达窗口顶边。右组的普通内边距隔开了两层避让区域，延伸止于父容器安全区内边距的上沿。具体效果可通过“多层避让区域中的组件延伸”章节复现。
 
 需要在RTL界面中保持延伸方向的语义一致时，优先按逻辑边设置。`START`和`END`会随布局方向映射到物理边，顶部和底部仍分别使用`TOP`和`BOTTOM`。
 
@@ -121,7 +121,7 @@ ArkUI默认避让窗口顶部和底部的系统避让区域。目标组件在避
 
 ## 典型场景开发指导
 
-以下示例均基于[Stage模型](../application-models/stage-model-development-overview.md)，覆盖从基础背景延伸到滚动裁剪与窗口变化适配的典型组合。在DevEco Studio中打开[SafeAreaExpand示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/SafeAreaExpand)，选择`default`产品运行公开示例。移植时，请将对应模块的字符串、图片和视频资源一并复制到应用工程。运行效果图采用统一显示比例，在浏览器的新标签页中打开图片可查看设备原图。
+以下示例均基于[Stage模型](../application-models/stage-model-development-overview.md)，覆盖从基础背景延伸到滚动内容、多区域页面与屏幕旋转的典型组合。在DevEco Studio中打开[SafeAreaExpand示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/SafeAreaExpand)，选择`default`产品运行公开示例。移植时，请将对应模块的字符串、图片和视频资源一并复制到应用工程。运行效果图采用统一显示比例，在浏览器的新标签页中打开图片可查看设备原图。
 
 ### 延伸背景和视频画面
 
@@ -269,9 +269,9 @@ struct VideoArea {
 
 <img src="figures/safearea-video.jpeg" width="270" alt="视频画面覆盖窗口上下边缘，暂停按钮位于底部导航区域上方">
 
-### 按边延伸组件布局
+### 多层避让区域中的组件延伸
 
-需要改变组件的测量和定位时，可使用`ignoreLayoutSafeArea`按边延伸。页面仅有系统避让区域时，组件可向接壤的系统避让区域延伸。如果外层容器还通过`safeAreaPadding`为自定义标题或工具栏预留了组件级避让区域，只要各层避让区域连续接壤，延伸便可跨层累计。
+需要改变组件的测量和定位时，可使用`ignoreLayoutSafeArea`按边延伸。下文先介绍仅含单层系统避让区域的基础延伸，再介绍外层容器通过`safeAreaPadding`叠加组件级避让区域时的跨层连续延伸与隔断对照。只要各层避让区域连续接壤，延伸便可逐层累计。
 
 **延伸至系统避让区域**
 
@@ -577,7 +577,7 @@ struct CustomTabs {
 
 <img src="figures/safearea-custom-tabs.jpeg" width="270" alt="Saved页签处于选中状态，绿色栏背景延伸到底部导航区域">
 
-### 滚动内容裁剪与停靠
+### 滚动内容的延伸与首尾避让
 
 列表或聊天页面常带有半透明顶部标题栏和底部输入栏。使用`clipContent`放宽裁剪范围后，滚动子项经过栏位及系统栏下方时仍可保持可见，而滚动容器本身仍在安全区域内布局，确保首尾项完整停靠。页面仅调整单个滚动容器时可直接配置`clipContent`。若应用内多个[List](../reference/apis-arkui/arkui-ts/ts-container-list.md)需统一行为，可使用应用级默认策略。
 
@@ -946,11 +946,11 @@ struct DynamicBar {
 | <img src="figures/safearea-inset-closed.jpeg" width="270" alt="收起底部操作区并滚到底，末项停在按钮所在区域的上方"> | <img src="figures/safe-area-guide-inset.jpeg" width="270" alt="展开路线详情并滚到底，末项随操作区上沿一起抬高"> |
 <!--RP1End-->
 
-### 分栏场景下局部延伸
+### 多区域页面的局部延伸
 
-当页面由多个视觉特征不同的区域组成时（例如横屏左右分栏或上下异色图文页），通常无需整页统一延伸，而是仅对地图、头图等需要铺展的局部区域按边延伸，其余栏位维持默认避让。本例复用上文的`trail_map.svg`，使用`Row`、`Stack`、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)和`ignoreLayoutSafeArea`。
+当页面由多个视觉特征不同的区域组成时（例如横屏左右双区域或上下异色图文页），通常无需整页统一延伸，而是仅对地图、头图等需要铺展的局部区域按边延伸，其余区域维持默认避让。本例复用上文的`trail_map.svg`，使用`Row`、`Stack`、[Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)和`ignoreLayoutSafeArea`。
 
-横屏路线详情页同时展示左侧地图与右侧路线说明。将`ignoreLayoutSafeArea`仅设置在左栏的`Image`上，地名标签作为图像的兄弟组件留在左栏安全区域内，右栏文字与按钮继续按`Row`常规布局避让系统栏。在横屏下切换地图延伸状态时，仅左侧地图会延伸至上下窗口边缘，右侧内容保持不变。
+横屏路线详情页同时展示左侧地图与右侧路线说明。将`ignoreLayoutSafeArea`仅设置在左侧的`Image`上，地名标签作为图像的兄弟组件留在左侧安全区域内，右侧文字与按钮继续按`Row`常规布局避让系统栏。在横屏下切换地图延伸状态时，仅左侧地图会延伸至上下窗口边缘，右侧内容保持不变。
 
 <!-- @[safe_area_expand_columns](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Columns.ets) -->
 
@@ -1026,7 +1026,7 @@ struct Columns {
 }
 ```
 
-**图17** 横屏路线页中地图栏的局部延伸
+**图17** 横屏路线页中地图区域的局部延伸
 
 地图在安全区域内布局
 
@@ -1036,9 +1036,9 @@ struct Columns {
 
 <img src="figures/safe-area-guide-columns.jpeg" width="480" alt="左侧地图延伸至上下系统栏，右侧路线说明和按钮位置保持避让">
 
-### 自适应窗口变化
+### 屏幕旋转时的延伸与挖孔避让
 
-屏幕旋转或设备姿态切换会动态改变窗口尺寸、挖孔方位以及组件与系统避让区域的邻接关系。配合工程配置启用旋转和挖孔避让后，ArkUI会根据当前窗口的避让信息自动重算安全区域。地图背景继续向接壤的边延伸，路线卡片按新的安全区域重新定位并更新内容区尺寸。本例复用上文的`trail_map.svg`，使用`module.json5`配置和`background`（`LayoutSafeAreaEdge.ALL`）。
+屏幕旋转、折叠展开或窗口形态切换都会改变窗口四周的系统避让区域与挖孔位置。只要组件已配置相应边的延伸，ArkUI会随避让区域变化自动重算布局与绘制边界，无需手动维护避让尺寸。下面以横竖屏旋转与摄像头挖孔避让为例说明配置方式：启用旋转和挖孔避让后，地图背景继续向接壤的边延伸，路线卡片按新的安全区域重新定位并更新内容区尺寸。本例复用上文的`trail_map.svg`，使用`module.json5`配置和`background`（`LayoutSafeAreaEdge.ALL`）。
 
 - 要允许窗口自动旋转，在`module.json5`的`module.abilities`中将对应UIAbility的`orientation`设为`auto_rotation`，具体取值参见[启动方向配置](../quick-start/module-configuration-file.md#abilities标签)。
 - 要启用挖孔避让，在`module.metadata`中加入`{ "name": "avoid_cutout", "value": "true" }`，配置规则参见[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)。
