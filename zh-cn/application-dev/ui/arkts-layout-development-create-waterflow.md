@@ -588,7 +588,7 @@ export struct WaterFlowGroupingMixing {
     for (let i: int = 0; i < 15; ++i) {
       this.gridItems.push(i);
     }
-    // 所有分组的itemCount之和需要和WaterFlow下数据源的子节点总数相等，否则无法正常布局
+    // 所有分组的itemsCount之和需要和WaterFlow下数据源的子节点总数相等，否则无法正常布局
     let sectionOptions: SectionOptions[] = [this.oneColumnSection, this.twoColumnSection, this.lastSection];
     this.sections.splice(0, 0, sectionOptions);
   }
@@ -628,7 +628,7 @@ export struct WaterFlowGroupingMixing {
           if (last + 20 >= this.dataSource.totalCount()) {
             setTimeout(() => {
               this.dataSource.addNewItems(100);
-              // 增加数据后同步调整对应分组的itemCount
+              // 增加数据后同步调整对应分组的itemsCount
               this.twoColumnSection.itemsCount += 100;
               this.sections.update(1, this.twoColumnSection);
             }, 1000);
