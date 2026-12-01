@@ -97,6 +97,8 @@ export class LazyColumnLayoutAlgorithm extends LazyCustomLayoutAlgorithm {
 
 定义内边距变量用于存储容器的内边距信息。通过[getUserConfigPadding](../reference/apis-arkui/js-apis-arkui-frameNode.md#getuserconfigpadding12)方法获取用户设置的padding属性值，该方法返回的[LengthMetrics](../reference/apis-arkui/js-apis-arkui-graphics.md#lengthmetrics12)类型需要转换为像素值。
 
+<!-- @[lazy_custom_layout_algorithm_update_padding_convert](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/lazyCustomLayout/LazyColumnLayoutAlgorithm.ets) -->
+
 ``` TypeScript
 private updatePadding(self: FrameNode, constraint: LayoutConstraint): void {
   const padding = self.getUserConfigPadding();
