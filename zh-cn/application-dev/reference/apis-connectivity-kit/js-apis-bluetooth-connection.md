@@ -11,8 +11,8 @@ connection模块提供了蓝牙设备的配对、连接、状态查询、设备�
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
-
 
 
 ## 导入模块
@@ -32,6 +32,10 @@ type ProfileConnectionState = constant.ProfileConnectionState
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [constant.ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 蓝牙设备的Profile协议连接状态。 |
@@ -46,6 +50,10 @@ type ProfileId = constant.ProfileId
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
@@ -62,10 +70,13 @@ type ProfileUuids = constant.ProfileUuids
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [constant.ProfileUuids](js-apis-bluetooth-constant.md#profileuuids12) | 蓝牙Profile协议的UUID。 |
-
 
 ## MajorClass
 
@@ -76,6 +87,10 @@ type MajorClass = constant.MajorClass
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
@@ -92,6 +107,10 @@ type MajorMinorClass = constant.MajorMinorClass
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [constant.MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass) | 蓝牙设备的子类型。 |
@@ -107,10 +126,13 @@ type BluetoothAddress = common.BluetoothAddress
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：21
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [common.BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 蓝牙设备的地址信息。 |
-
 
 ## connection.pairDevice
 
@@ -127,6 +149,10 @@ pairDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -179,6 +205,10 @@ pairDevice(deviceId: string): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -237,6 +267,10 @@ pairDevice(deviceId: BluetoothAddress): Promise&lt;void&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：21
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型     | 必填   | 说明                                  |
@@ -282,7 +316,6 @@ try {
 }
 ```
 
-
 ## connection.cancelPairedDevice
 
 cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
@@ -291,13 +324,15 @@ cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
 
 删除行为因调用方的身份而异：对于第三方应用，删除配对前会弹出系统确认对话框，只有在用户确认对话框后，配对才会被移除。
 
-**起始版本**： 26.1.0
-
 **模型约束**： 此接口仅可在Stage模型下使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -351,13 +386,15 @@ cancelPairingDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 
 本接口用于取消正在进行的配对流程，对端设备未处于配对中时调用本接口会失败。
 
-**起始版本**： 26.1.0
-
 **模型约束**： 此接口仅可在Stage模型下使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -399,7 +436,6 @@ try {
 }
 ```
 
-
 ## connection.cancelPairingDevice
 
 cancelPairingDevice(deviceId: string): Promise&lt;void&gt;
@@ -408,13 +444,15 @@ cancelPairingDevice(deviceId: string): Promise&lt;void&gt;
 
 本接口用于取消正在进行的配对流程，对端设备未处于配对中时调用本接口会失败。
 
-**起始版本**： 26.1.0
-
 **模型约束**： 此接口仅可在Stage模型下使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -459,7 +497,6 @@ try {
 }
 ```
 
-
 ## connection.getRemoteDeviceName
 
 getRemoteDeviceName(deviceId: string): string
@@ -475,6 +512,10 @@ getRemoteDeviceName(deviceId: string): string
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -528,6 +569,10 @@ getRemoteDeviceName(deviceId: string, alias?: boolean): string
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -583,6 +628,10 @@ getRemoteDeviceClass(deviceId: string): DeviceClass
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名      | 类型     | 必填   | 说明                                |
@@ -630,6 +679,10 @@ getRemoteDeviceTransport(deviceId: string): BluetoothTransport
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -679,6 +732,10 @@ getRemoteProfileUuids(deviceId: string, callback: AsyncCallback&lt;Array&lt;Prof
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名      | 类型     | 必填   | 说明                                  |
@@ -713,7 +770,6 @@ try {
 
 ```
 
-
 ## connection.getRemoteProfileUuids<sup>12+</sup>
 
 getRemoteProfileUuids(deviceId: string): Promise&lt;Array&lt;ProfileUuids&gt;&gt;
@@ -727,6 +783,10 @@ getRemoteProfileUuids(deviceId: string): Promise&lt;Array&lt;ProfileUuids&gt;&gt
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -768,7 +828,6 @@ try {
 }
 ```
 
-
 ## connection.getLocalName
 
 getLocalName(): string
@@ -780,6 +839,10 @@ getLocalName(): string
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -823,6 +886,10 @@ getPairedDevices(): Array&lt;string&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -869,6 +936,10 @@ getPairState(deviceId: string): BondState
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -919,6 +990,10 @@ getProfileConnectionState(profileId?: ProfileId): ProfileConnectionState
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -973,6 +1048,10 @@ setDevicePairingConfirmation(deviceId: string, accept: boolean): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名    | 类型      | 必填   | 说明                               |
@@ -1022,6 +1101,10 @@ setDevicePinCode(deviceId: string, code: string, callback: AsyncCallback&lt;void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名    | 类型      | 必填   | 说明                               |
@@ -1069,6 +1152,10 @@ setDevicePinCode(deviceId: string, code: string): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -1129,6 +1216,10 @@ setLocalName(name: string): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.0.1
+
 **参数**：
 
 | 参数名  | 类型     | 必填   | 说明                    |
@@ -1159,10 +1250,11 @@ try {
 }
 ```
 
-
 ## connection.setBluetoothScanMode
 
-setBluetoothScanMode(mode: ScanMode, duration: number): void
+ArkTS-Dyn: setBluetoothScanMode(mode: ScanMode, duration: number): void
+
+ArkTS-Sta: setBluetoothScanMode(mode: ScanMode, duration: int): void
 
 设置蓝牙扫描模式，决定本机设备是否可被连接，或者可被发现。搭配[onScanModeChange](#connectiononscanmodechange23)接口使用，可实时监听蓝牙扫描模式变更事件。
 
@@ -1172,12 +1264,16 @@ setBluetoothScanMode(mode: ScanMode, duration: number): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名      | 类型                    | 必填   | 说明                           |
 | -------- | --------------------- | ---- | ---------------------------- |
 | mode     | [ScanMode](#scanmode) | 是    | 蓝牙扫描模式。当扫描模式为SCAN_MODE_GENERAL_DISCOVERABLE时，超出duration持续时间（不为0），扫描模式会重新设置为SCAN_MODE_CONNECTABLE。               |
-| duration | number                | 是    | 设备可被发现的持续时间，单位：ms。设置为0则表示持续可发现。 |
+| duration | ArkTS-Dyn: number<br>ArkTS-Sta: int                | 是    | 设备可被发现的持续时间，单位：ms。设置为0则表示持续可发现。 |
 
 **错误码**：
 
@@ -1216,6 +1312,10 @@ getBluetoothScanMode(): ScanMode
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -1265,6 +1365,10 @@ startBluetoothDiscovery(): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -1310,6 +1414,10 @@ stopBluetoothDiscovery(): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -1345,6 +1453,10 @@ isBluetoothDiscovering(): boolean
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -1391,6 +1503,10 @@ setRemoteDeviceName(deviceId: string, name: string): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -1447,6 +1563,10 @@ getRemoteDeviceBatteryInfo(deviceId: string): Promise&lt;BatteryInfo&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名    | 类型      | 必填   | 说明                               |
@@ -1497,6 +1617,12 @@ on(type: 'batteryChange', callback: Callback&lt;BatteryInfo&gt;): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.onBatteryChange](#connectiononbatterychange)。
+
+**ArkTS-Dyn起始版本**：12
+
 **参数**：
 
 | 参数名      | 类型                                  | 必填   | 说明                                     |
@@ -1527,6 +1653,48 @@ try {
 }
 ```
 
+## connection.onBatteryChange
+
+onBatteryChange(callback: Callback&lt;BatteryInfo&gt;): void
+
+订阅对端设备的电量信息变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.on('batteryChange')](#connectiononbatterychange12)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BatteryInfo&gt; | 是 | 回调函数，返回对端设备电量信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+let onReceiveEvent: (data: connection.BatteryInfo) => void = (data: connection.BatteryInfo) => {
+    console.info('BatteryInfo = '+ JSON.stringify(data));
+}
+try {
+    connection.onBatteryChange(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.off('batteryChange')<sup>12+</sup>
 
@@ -1539,6 +1707,12 @@ off(type: 'batteryChange', callback?: Callback&lt;BatteryInfo&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.offBatteryChange](#connectionoffbatterychange)。
+
+**ArkTS-Dyn起始版本**：12
 
 **参数**：
 
@@ -1571,6 +1745,49 @@ try {
 }
 ```
 
+## connection.offBatteryChange
+
+offBatteryChange(callback?: Callback&lt;BatteryInfo&gt;): void
+
+取消订阅对端设备的电量信息变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.off('batteryChange')](#connectionoffbatterychange12)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BatteryInfo&gt; | 否 | 回调函数，与[connection.onBatteryChange](#connectiononbatterychange)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+let onReceiveEvent: (data: connection.BatteryInfo) => void = (data: connection.BatteryInfo) => {
+    console.info('BatteryInfo = '+ JSON.stringify(data));
+}
+try {
+    connection.onBatteryChange( onReceiveEvent);
+    connection.offBatteryChange( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.on('bluetoothDeviceFind')
 
@@ -1588,6 +1805,12 @@ on(type: 'bluetoothDeviceFind', callback: Callback&lt;Array&lt;string&gt;&gt;): 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.onBluetoothDeviceFind](#connectiononbluetoothdevicefind-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1621,6 +1844,49 @@ try {
 }
 ```
 
+## connection.onBluetoothDeviceFind
+
+onBluetoothDeviceFind(callback: Callback&lt;Array&lt;string&gt;&gt;): void
+
+订阅发现远程蓝牙设备时上报的事件。使用callback异步回调。 如果应用有ohos.permission.GET_BLUETOOTH_PEERS_MAC，则对端设备地址类型为真实地址。 否则，对端设备地址类型为virtual。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.on('bluetoothDeviceFind')](#connectiononbluetoothdevicefind)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;Array&lt;string&gt;&gt; | 是 | 回调函数，返回发现的蓝牙设备地址列表。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: Array<string>) { // data为蓝牙设备地址集合。
+    console.info('bluetooth device find = '+ JSON.stringify(data));
+}
+try {
+    connection.onBluetoothDeviceFind(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.off('bluetoothDeviceFind')
 
@@ -1635,6 +1901,12 @@ off(type: 'bluetoothDeviceFind', callback?: Callback&lt;Array&lt;string&gt;&gt;)
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.offBluetoothDeviceFind](#connectionoffbluetoothdevicefind-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1668,6 +1940,50 @@ try {
 }
 ```
 
+## connection.offBluetoothDeviceFind
+
+offBluetoothDeviceFind(callback?: Callback&lt;Array&lt;string&gt;&gt;): void
+
+取消订阅蓝牙设备扫描结果上报事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.off('bluetoothDeviceFind')](#connectionoffbluetoothdevicefind)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;Array&lt;string&gt;&gt; | 否 | 回调函数，与[connection.onBluetoothDeviceFind](#connectiononbluetoothdevicefind-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: Array<string>) {
+    console.info('bluetooth device find = '+ JSON.stringify(data));
+}
+try {
+    connection.onBluetoothDeviceFind( onReceiveEvent);
+    connection.offBluetoothDeviceFind( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.on('bondStateChange')
 
@@ -1680,6 +1996,12 @@ on(type: 'bondStateChange', callback: Callback&lt;BondStateParam&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.onBondStateChange](#connectiononbondstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1713,6 +2035,49 @@ try {
 }
 ```
 
+## connection.onBondStateChange
+
+onBondStateChange(callback: Callback&lt;BondStateParam&gt;): void
+
+订阅绑定远端蓝牙设备上报的事件。使用callback异步回调。 如果应用有ohos.permission.GET_BLUETOOTH_PEERS_MAC，则对端设备地址类型为真实地址。 否则，对端设备地址类型为virtual。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.on('bondStateChange')](#connectiononbondstatechange)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BondStateParam&gt; | 是 | 回调函数，返回配对状态变化信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: connection.BondStateParam) { // data为回调函数入参，表示配对的状态。
+    console.info('pair state = '+ JSON.stringify(data));
+}
+try {
+    connection.onBondStateChange(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.off('bondStateChange')
 
@@ -1725,6 +2090,12 @@ off(type: 'bondStateChange', callback?: Callback&lt;BondStateParam&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.offBondStateChange](#connectionoffbondstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1759,6 +2130,50 @@ try {
 }
 ```
 
+## connection.offBondStateChange
+
+offBondStateChange(callback?: Callback&lt;BondStateParam&gt;): void
+
+取消订阅蓝牙配对状态变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.off('bondStateChange')](#connectionoffbondstatechange)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BondStateParam&gt; | 否 | 回调函数，与[connection.onBondStateChange](#connectiononbondstatechange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: connection.BondStateParam) {
+    console.info('bond state = '+ JSON.stringify(data));
+}
+try {
+    connection.onBondStateChange( onReceiveEvent);
+    connection.offBondStateChange( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.on('pinRequired')
 
@@ -1771,6 +2186,12 @@ on(type: 'pinRequired', callback: Callback&lt;PinRequiredParam&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.onPinRequired](#connectiononpinrequired-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1804,6 +2225,49 @@ try {
 }
 ```
 
+## connection.onPinRequired
+
+onPinRequired(callback: Callback&lt;PinRequiredParam&gt;): void
+
+订阅配对请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.on('pinRequired')](#connectiononpinrequired)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;PinRequiredParam&gt; | 是 | 回调函数，返回配对请求信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: connection.PinRequiredParam) { // data为配对请求参数。
+    console.info('pin required = '+ JSON.stringify(data));
+}
+try {
+    connection.onPinRequired(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.off('pinRequired')
 
@@ -1816,6 +2280,12 @@ off(type: 'pinRequired', callback?: Callback&lt;PinRequiredParam&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.offPinRequired](#connectionoffpinrequired-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1850,6 +2320,50 @@ try {
 }
 ```
 
+## connection.offPinRequired
+
+offPinRequired(callback?: Callback&lt;PinRequiredParam&gt;): void
+
+取消订阅配对请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.off('pinRequired')](#connectionoffpinrequired)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;PinRequiredParam&gt; | 否 | 回调函数，与[connection.onPinRequired](#connectiononpinrequired-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: connection.PinRequiredParam) {
+    console.info('pin required = '+ JSON.stringify(data));
+}
+try {
+    connection.onPinRequired( onReceiveEvent);
+    connection.offPinRequired( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.on('discoveryResult')<sup>18+</sup>
 
@@ -1864,6 +2378,12 @@ on(type: 'discoveryResult', callback: Callback&lt;Array&lt;DiscoveryResult&gt;&g
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.onDiscoveryResult](#connectionondiscoveryresult)。
+
+**ArkTS-Dyn起始版本**：12
 
 **参数**：
 
@@ -1897,6 +2417,49 @@ try {
 }
 ```
 
+## connection.onDiscoveryResult
+
+onDiscoveryResult(callback: Callback&lt;Array&lt;DiscoveryResult&gt;&gt;): void
+
+订阅蓝牙设备扫描结果上报事件。使用callback异步回调。<br>
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.on('discoveryResult')](#connectionondiscoveryresult18)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;Array&lt;DiscoveryResult&gt;&gt; | 是 | 回调函数，返回扫描结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+let onReceiveEvent: (data: Array<connection.DiscoveryResult>) => void = (data: Array<connection.DiscoveryResult>) => { // data为蓝牙设备扫描结果集合。
+    console.info('bluetooth device find = '+ JSON.stringify(data));
+}
+try {
+    connection.onDiscoveryResult(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.off('discoveryResult')<sup>18+</sup>
 
@@ -1909,6 +2472,12 @@ off(type: 'discoveryResult', callback?: Callback&lt;Array&lt;DiscoveryResult&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[connection.offDiscoveryResult](#connectionoffdiscoveryresult)。
+
+**ArkTS-Dyn起始版本**：12
 
 **参数**：
 
@@ -1942,6 +2511,50 @@ try {
 }
 ```
 
+## connection.offDiscoveryResult
+
+offDiscoveryResult(callback?: Callback&lt;Array&lt;DiscoveryResult&gt;&gt;): void
+
+取消订阅蓝牙设备扫描结果上报事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[connection.off('discoveryResult')](#connectionoffdiscoveryresult18)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;Array&lt;DiscoveryResult&gt;&gt; | 否 | 回调函数，与[connection.onDiscoveryResult](#connectionondiscoveryresult)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+let onReceiveEvent: (data: Array<connection.DiscoveryResult>) => void = (data: Array<connection.DiscoveryResult>) => { // data为蓝牙设备扫描结果集合。
+    console.info('bluetooth device find = '+ JSON.stringify(data));
+}
+try {
+    connection.onDiscoveryResult( onReceiveEvent);
+    connection.offDiscoveryResult( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## connection.onScanModeChange<sup>23+</sup>
 
@@ -1954,6 +2567,10 @@ onScanModeChange(callback: Callback&lt;ScanMode&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -1984,7 +2601,6 @@ try {
 }
 ```
 
-
 ## connection.offScanModeChange<sup>23+</sup>
 
 offScanModeChange(callback?: Callback&lt;ScanMode&gt;): void
@@ -1996,6 +2612,10 @@ offScanModeChange(callback?: Callback&lt;ScanMode&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -2026,10 +2646,11 @@ try {
 }
 ```
 
-
 ## connection.getLastConnectionTime<sup>15+</sup>
 
-getLastConnectionTime(deviceId: string): Promise&lt;number&gt;
+ArkTS-Dyn: getLastConnectionTime(deviceId: string): Promise&lt;number&gt;
+
+ArkTS-Sta: getLastConnectionTime(deviceId: string): Promise&lt;long&gt;
 
 获取对端蓝牙设备最近一次连接的时间点。使用Promise异步回调。
 
@@ -2038,6 +2659,10 @@ getLastConnectionTime(deviceId: string): Promise&lt;number&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -2049,7 +2674,7 @@ getLastConnectionTime(deviceId: string): Promise&lt;number&gt;
 
 | 类型                  | 说明         |
 | ------------------- | ------------- |
-| Promise&lt;number&gt; | Promise对象，返回对端蓝牙设备最近一次连接的时间点，格式为秒级的UNIX时间戳。 |
+| ArkTS-Dyn: Promise&lt;number&gt;<br>ArkTS-Sta: Promise&lt;long&gt; | Promise对象，返回对端蓝牙设备最近一次连接的时间点，格式为秒级的UNIX时间戳。 |
 
 **错误码**：
 
@@ -2065,6 +2690,8 @@ getLastConnectionTime(deviceId: string): Promise&lt;number&gt;
 
 **示例**：
 
+ArkTS-Dyn示例：
+
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 // promise
@@ -2074,6 +2701,20 @@ try {
     });
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import connection from '@ohos.bluetooth.connection';
+try {
+    await connection.getLastConnectionTime("00:11:22:33:44:55").then((time: long) => {
+        console.info("getLastConnectionTime result:" + JSON.stringify(time));
+    });
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }
 ```
 
@@ -2093,6 +2734,10 @@ connectAllowedProfiles(deviceId: string, callback: AsyncCallback&lt;void&gt;): v
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -2131,7 +2776,6 @@ try {
 }
 ```
 
-
 ## connection.connectAllowedProfiles<sup>16+</sup>
 
 connectAllowedProfiles(deviceId: string): Promise&lt;void&gt;
@@ -2148,6 +2792,10 @@ connectAllowedProfiles(deviceId: string): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -2197,13 +2845,15 @@ disconnectAllowedProfiles(deviceId: string): Promise&lt;void&gt;
 - 非系统应用调用该接口需要与接口[connection.connectAllowedProfiles](#connectionconnectallowedprofiles16)配合使用，直接调用该接口会抛出错误码2900099。非系统应用调用该接口仅允许断开A2DP和HFP两类Profile，其他Profile涉及系统应用功能，仅限系统应用操作。
 - 系统应用可直接调用该接口，断开当前连接的全部Profile，包括A2DP，HFP，HID，PAN等。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -2260,6 +2910,10 @@ getVirtualAddressByHash(algorithmType: HashAlgorithmType, hashValue: string): st
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：24
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名     | 类型    | 必填  | 说明                                 |
@@ -2306,13 +2960,15 @@ onAclStateChange(callback: Callback&lt;AclStateResult&gt;): void
 
 订阅蓝牙ACL链路连接状态变化事件。当触发蓝牙ACL链路连接或断开时，如订阅此事件，则会收到携带对应设备的地址与连接状态的回调函数。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -2349,13 +3005,15 @@ offAclStateChange(callback?: Callback&lt;AclStateResult&gt;): void
 
 取消订阅蓝牙ACL链路连接状态变化事件。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -2396,10 +3054,10 @@ try {
 
 | 名称       | 类型   | 只读 | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
-| deviceId | string      | 否    | 否    | 配对中的对端设备地址。 |
-| state    | [BondState](#bondstate)   | 否    | 否    | 配对状态。 |
-| cause<sup>12+</sup>| [UnbondCause](#unbondcause12) | 否 | 否 | 配对失败的原因。|
-| causeMessage | string | 否 | 是 | 配对失败的具体原因，例如：本端业务主动删除配对时，返回：USER_REMOVED。<br> **起始版本**：26.0.0  |
+| deviceId | string | 否 | 否 | 配对中的对端设备地址。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| state | [BondState](#bondstate) | 否 | 否 | 配对状态。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| cause<sup>12+</sup> | [UnbondCause](#unbondcause12) | 否 | 否 | 配对失败的原因。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| causeMessage | string | 否 | 是 | 配对失败的具体原因，例如：本端业务主动删除配对时，返回：USER_REMOVED。<br> **起始版本**：26.0.0<br>**ArkTS-Dyn起始版本**：26.0.0<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## PinRequiredParam
@@ -2410,11 +3068,14 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | deviceId | string | 否    | 否    | 要配对的对端设备地址。 |
 | pinCode  | string | 否    | 否    | 配对过程中的密钥。   |
-
 
 
 ## DeviceClass
@@ -2425,11 +3086,15 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称              | 类型                                | 只读   | 可选   | 说明               |
 | --------------- | ----------------------------------- | ---- | ---- | ---------------- |
 | majorClass      | [MajorClass](js-apis-bluetooth-constant.md#majorclass)           | 否    | 否    | 主要类型。是蓝牙标准协议中定义的类型字段。   |
 | majorMinorClass | [MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass) | 否    | 否    | 子类型，是在主要类型基础上进一步细分的类型。是蓝牙标准协议中定义的类型字段。 |
-| classOfDevice   | number                              | 否    | 否    | 设备类型。是蓝牙标准协议中定义的类型字段，包含了[MajorClass](js-apis-bluetooth-constant.md#majorclass)、[MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass)和支持的主要服务这三种设备信息。          |
+| classOfDevice | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 设备类型。是蓝牙标准协议中定义的类型字段，包含了[MajorClass](js-apis-bluetooth-constant.md#majorclass)、[MajorMinorClass](js-apis-bluetooth-constant.md#majorminorclass)和支持的主要服务这三种设备信息。 |
 
 
 ## BatteryInfo<sup>12+</sup>
@@ -2440,14 +3105,18 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
-| batteryLevel  | number | 否    | 否    | 表示设备的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。   |
-| leftEarBatteryLevel  | number | 否    | 否    | 若是蓝牙耳机设备类型，表示左侧耳机的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。   |
+| batteryLevel | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 表示设备的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。 |
+| leftEarBatteryLevel | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 若是蓝牙耳机设备类型，表示左侧耳机的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。 |
 | leftEarChargeState  | [DeviceChargeState](#devicechargestate12) | 否    | 否    | 若是蓝牙耳机设备类型，表示左侧耳机的充电状态。   |
-| rightEarBatteryLevel  | number | 否    | 否    | 若是蓝牙耳机设备类型，表示右侧耳机的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。   |
+| rightEarBatteryLevel | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 若是蓝牙耳机设备类型，表示右侧耳机的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。 |
 | rightEarChargeState  | [DeviceChargeState](#devicechargestate12) | 否    | 否    | 若是蓝牙耳机设备类型，表示右侧耳机的充电状态。   |
-| boxBatteryLevel  | number | 否    | 否    | 若是蓝牙耳机设备类型，表示耳机仓的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。   |
+| boxBatteryLevel | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 若是蓝牙耳机设备类型，表示耳机仓的电量值，有效取值范围[0, 100]，单位：%，表示电量百分比；如果该值为-1，表示没有电量信息。 |
 | boxChargeState  | [DeviceChargeState](#devicechargestate12) | 否    | 否    | 若是蓝牙耳机设备类型，表示耳机仓的充电状态。   |
 
 
@@ -2461,10 +3130,10 @@ try {
 
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
-| TRANSPORT_BR_EDR   | 0 | 传统蓝牙（Basic Rate/Enhanced Data Rate，BR/EDR）设备传输方式。  |
-| TRANSPORT_LE  | 1 | 低功耗蓝牙（Bluetooth Low Energy，BLE）设备传输方式。  |
-| TRANSPORT_DUAL<sup>20+</sup>  | 2 | 同时支持传统蓝牙（BR/EDR）和低功耗蓝牙（BLE）的双模设备传输方式。设备可以根据需要选择使用传统蓝牙（BR/EDR）或低功耗蓝牙（BLE）进行通信。  |
-| TRANSPORT_UNKNOWN<sup>20+</sup>  | 3 | 未知的设备传输方式。  |
+| TRANSPORT_BR_EDR | 0 | 传统蓝牙（Basic Rate/Enhanced Data Rate，BR/EDR）设备传输方式。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| TRANSPORT_LE | 1 | 低功耗蓝牙（Bluetooth Low Energy，BLE）设备传输方式。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| TRANSPORT_DUAL<sup>20+</sup> | 2 | 同时支持传统蓝牙（BR/EDR）和低功耗蓝牙（BLE）的双模设备传输方式。设备可以根据需要选择使用传统蓝牙（BR/EDR）或低功耗蓝牙（BLE）进行通信。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：26.1.0 |
+| TRANSPORT_UNKNOWN<sup>20+</sup> | 3 | 未知的设备传输方式。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## ScanMode
@@ -2475,14 +3144,18 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                                       | 值  | 说明              |
 | ---------------------------------------- | ---- | --------------- |
-| SCAN_MODE_NONE                           | 0    | 不可发现、不可连接模式。         |
-| SCAN_MODE_CONNECTABLE                    | 1    | 可连接模式。        |
-| SCAN_MODE_GENERAL_DISCOVERABLE           | 2    | 通用可发现模式，可被长时间发现。    |
-| SCAN_MODE_LIMITED_DISCOVERABLE           | 3    | 有限可发现模式，持续一定时间。    |
-| SCAN_MODE_CONNECTABLE_GENERAL_DISCOVERABLE | 4    | 可连接及通用可发现模式。 |
-| SCAN_MODE_CONNECTABLE_LIMITED_DISCOVERABLE | 5    | 可连接及有限可发现模式。 |
+| SCAN_MODE_NONE | 0 | 不可发现、不可连接模式。 |
+| SCAN_MODE_CONNECTABLE | 1 | 可连接模式。 |
+| SCAN_MODE_GENERAL_DISCOVERABLE | 2 | 通用可发现模式，可被长时间发现。 |
+| SCAN_MODE_LIMITED_DISCOVERABLE | 3 | 有限可发现模式，持续一定时间。 |
+| SCAN_MODE_CONNECTABLE_GENERAL_DISCOVERABLE | 4 | 可连接及通用可发现模式。 |
+| SCAN_MODE_CONNECTABLE_LIMITED_DISCOVERABLE | 5 | 可连接及有限可发现模式。 |
 
 
 ## BondState
@@ -2495,11 +3168,15 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| BOND_STATE_INVALID | 0    | 未配对状态。 |
-| BOND_STATE_BONDING | 1    | 配对中的状态。  |
-| BOND_STATE_BONDED  | 2    | 已配对状态。   |
+| BOND_STATE_INVALID | 0 | 未配对状态。 |
+| BOND_STATE_BONDING | 1 | 配对中的状态。 |
+| BOND_STATE_BONDED | 2 | 已配对状态。 |
 
 
 ## UnbondCause<sup>12+</sup>
@@ -2510,13 +3187,17 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| USER_REMOVED        | 0    | 用户主动移除设备。若配对状态[BondState](#bondstate)是已配对，也表示配对成功。|
-| REMOTE_DEVICE_DOWN  | 1    | 对端设备不在线。例如：对端设备蓝牙是关闭的。|
-| AUTH_FAILURE        | 2    | 鉴权失败。例如：两端设备密钥不匹配。|
-| AUTH_REJECTED       | 3    | 鉴权被拒绝。例如：对端设备拒绝了配对请求。 |
-| INTERNAL_ERROR      | 4    | 内部错误。例如：设备不支持配对、配对过程超时等异常。 |
+| USER_REMOVED | 0 | 用户主动移除设备。若配对状态[BondState](#bondstate)是已配对，也表示配对成功。 |
+| REMOTE_DEVICE_DOWN | 1 | 对端设备不在线。例如：对端设备蓝牙是关闭的。 |
+| AUTH_FAILURE | 2 | 鉴权失败。例如：两端设备密钥不匹配。 |
+| AUTH_REJECTED | 3 | 鉴权被拒绝。例如：对端设备拒绝了配对请求。 |
+| INTERNAL_ERROR | 4 | 内部错误。例如：设备不支持配对、配对过程超时等异常。 |
 
 
 ## DeviceChargeState<sup>12+</sup>
@@ -2527,12 +3208,16 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| DEVICE_NORMAL_CHARGE_NOT_CHARGED        | 0    | 不支持超级快充能力的设备当前处于未充电状态。|
-| DEVICE_NORMAL_CHARGE_IN_CHARGING       | 1    | 不支持超级快充能力的设备当前处于充电状态。|
-| DEVICE_SUPER_CHARGE_NOT_CHARGED        | 2    | 支持超级快充能力的设备当前处于未充电状态。|
-| DEVICE_SUPER_CHARGE_IN_CHARGING       | 3    | 支持超级快充能力的设备当前处于充电状态。|
+| DEVICE_NORMAL_CHARGE_NOT_CHARGED | 0 | 不支持超级快充能力的设备当前处于未充电状态。 |
+| DEVICE_NORMAL_CHARGE_IN_CHARGING | 1 | 不支持超级快充能力的设备当前处于充电状态。 |
+| DEVICE_SUPER_CHARGE_NOT_CHARGED | 2 | 支持超级快充能力的设备当前处于未充电状态。 |
+| DEVICE_SUPER_CHARGE_IN_CHARGING | 3 | 支持超级快充能力的设备当前处于充电状态。 |
 
 ## DiscoveryResult<sup>18+</sup>
 
@@ -2545,11 +3230,11 @@ try {
 <!--Table: 15%; 15%; 10%; 10%; 50%-->
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
-| deviceId    | string      | 否    | 否    | 扫描到的设备地址。<br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。<br>- 已配对的地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。|
-| rssi     | number      | 否    | 否    | 扫描到的设备信号强度，单位：dBm。|
-| deviceName     | string      | 否    | 否    | 扫描到的设备名称。|
-| deviceClass     | [DeviceClass](#deviceclass)      | 否    | 否    | 扫描到的设备类型。|
-| transport      | [BluetoothTransport](#bluetoothtransport)      | 否    | 是    | 扫描到的设备的传输类型。<br>默认为TRANSPORT_UNKNOWN<br>**起始版本**： 26.1.0 |
+| deviceId | string | 否 | 否 | 扫描到的设备地址。<br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。<br>- 已配对的地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| rssi | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 扫描到的设备信号强度，单位：dBm。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| deviceName | string | 否 | 否 | 扫描到的设备名称。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| deviceClass | [DeviceClass](#deviceclass) | 否 | 否 | 扫描到的设备类型。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| transport | [BluetoothTransport](#bluetoothtransport) | 否 | 是 | 扫描到的设备的传输类型。<br>默认为TRANSPORT_UNKNOWN<br>**起始版本**： 26.1.0<br>**ArkTS-Dyn起始版本**：26.1.0<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 ## HashAlgorithmType<sup>24+</sup>
 
@@ -2561,38 +3246,45 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：24
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| HASH_ALGORITHM_SHA256        | 0    | SHA256哈希算法。|
+| HASH_ALGORITHM_SHA256 | 0 | SHA256哈希算法。 |
 
 
 ## AclStateResult
 
 描述ACL连接状态的参数结构。
 
-**起始版本**：26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 | 名称       | 类型   | 只读 | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | deviceId | string      | 否    | 否    | 表示对端设备的地址，例如："11:22:33:44:55:66"。 |
 | state    | [AclState](#aclstate)   | 否    | 否    | 连接状态。 |
 
-
 ## AclState
 
 枚举，表示ACL连接状态。
-
-**起始版本**：26.0.0
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| STATE_CONNECTED        | 0    | ACL链路已连接。|
-| STATE_DISCONNECTED        | 1    | ACL链路已断开连接。|
+| STATE_CONNECTED | 0 | ACL链路已连接。 |
+| STATE_DISCONNECTED | 1 | ACL链路已断开连接。 |

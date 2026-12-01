@@ -11,6 +11,7 @@
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 ## 导入模块
@@ -32,6 +33,10 @@ type ProfileConnectionState = constant.ProfileConnectionState
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [constant.ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 本端和对端蓝牙设备间的Profile连接状态。 |
@@ -46,10 +51,10 @@ type ProfileConnectionState = constant.ProfileConnectionState
 
 | 名称     | 类型                           | 只读 | 可选 | 说明                            |
 | -------- | ----------------------------- | ---- | ---- | ------------------------------- |
-| deviceId | string                        | 否   | 否   | 对端设备地址，例如："11:22:33:44:55:66"。   |
-| state    | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate)        | 否   | 否   | Profile连接状态。 |
-| cause<sup>12+</sup>| [DisconnectCause](#disconnectcause12) | 否 | 否 | Profile断开连接的原因。|
-| role| [PanRole](#panrole) | 否 | 是 | 当前对端设备对应的[PAN](../../connectivity/bluetooth/terminology.md#pan)角色。仅PAN Profile连接状态发生变化时返回该字段，非PAN场景下该字段不存在。<br> **起始版本**：26.0.0|
+| deviceId | string | 否 | 否 | 对端设备地址，例如："11:22:33:44:55:66"。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| state | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 否 | 否 | Profile连接状态。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| cause<sup>12+</sup> | [DisconnectCause](#disconnectcause12) | 否 | 否 | Profile断开连接的原因。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| role | [PanRole](#panrole) | 否 | 是 | 当前对端设备对应的[PAN](../../connectivity/bluetooth/terminology.md#pan)角色。仅PAN Profile连接状态发生变化时返回该字段，非PAN场景下该字段不存在。<br> **起始版本**：26.0.0<br>**ArkTS-Dyn起始版本**：26.0.0<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 ## DisconnectCause<sup>12+</sup>
 
@@ -59,29 +64,35 @@ type ProfileConnectionState = constant.ProfileConnectionState
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| USER_DISCONNECT            | 0    | 用户主动断开连接。|
-| CONNECT_FROM_KEYBOARD      | 1    | 连接请求需从键盘侧发起。|
-| CONNECT_FROM_MOUSE         | 2    | 连接请求需从鼠标侧发起。|
-| CONNECT_FROM_CAR           | 3    | 连接请求需从车机侧发起。|
-| TOO_MANY_CONNECTED_DEVICES | 4    | 当前连接数量超过上限。|
-| CONNECT_FAIL_INTERNAL      | 5    | 内部错误。|
+| USER_DISCONNECT | 0 | 用户主动断开连接。 |
+| CONNECT_FROM_KEYBOARD | 1 | 连接请求需从键盘侧发起。 |
+| CONNECT_FROM_MOUSE | 2 | 连接请求需从鼠标侧发起。 |
+| CONNECT_FROM_CAR | 3 | 连接请求需从车机侧发起。 |
+| TOO_MANY_CONNECTED_DEVICES | 4 | 当前连接数量超过上限。 |
+| CONNECT_FAIL_INTERNAL | 5 | 内部错误。 |
 
 ## PanRole
 
 枚举，PAN的不同角色。
 
-**起始版本**：26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| ROLE_PANNAP            | 0    |[NAP](../../connectivity/bluetooth/terminology.md#nap)角色。 |
-| ROLE_PANU      | 1    |[PANU](../../connectivity/bluetooth/terminology.md#panu)角色。 |
+| ROLE_PANNAP | 0 | [NAP](../../connectivity/bluetooth/terminology.md#nap)角色。 |
+| ROLE_PANU | 1 | [PANU](../../connectivity/bluetooth/terminology.md#panu)角色。 |
 
 
 ## BaseProfile.getConnectedDevices
@@ -95,6 +106,10 @@ getConnectedDevices(): Array&lt;string&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -144,6 +159,10 @@ getConnectionState(deviceId: string): ProfileConnectionState
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -197,6 +216,12 @@ on(type: 'connectionStateChange', callback: Callback&lt;StateChangeParam&gt;): v
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[BaseProfile.onConnectionStateChange](#baseprofileonconnectionstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -231,6 +256,52 @@ try {
 }
 ```
 
+## BaseProfile.onConnectionStateChange
+
+onConnectionStateChange(callback: Callback&lt;StateChangeParam&gt;): void
+
+订阅Profile的连接状态变化事件。使用callback异步回调。例如，在蓝牙音频应用中，当耳机连接或断开时实时更新播放界面状态或提示用户。从API版本26.0.0开始，如果应用使用ohos.permission.GET_BLUETOOTH_PEERS_MAC权限，则对端设备地址的类型为真实类型，否则对端设备地址的类型为虚拟类型。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[BaseProfile.on('connectionStateChange')](#baseprofileonconnectionstatechange)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;StateChangeParam&gt; | 是 | 回调函数，返回Profile连接状态变化信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { a2dp } from '@kit.ConnectivityKit';
+
+function onReceiveEvent(data: baseProfile.StateChangeParam) {
+    console.info('a2dp state = '+ JSON.stringify(data));
+}
+try {
+    let a2dpSrc = a2dp.createA2dpSrcProfile(); // 以a2dp举例
+    a2dpSrc.onConnectionStateChange(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## BaseProfile.off('connectionStateChange')
 
 off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#statechangeparam)&gt;): void
@@ -242,6 +313,12 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[BaseProfile.offConnectionStateChange](#baseprofileoffconnectionstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -273,6 +350,53 @@ try {
     let a2dpSrc = a2dp.createA2dpSrcProfile(); // 以a2dp举例
     a2dpSrc.on('connectionStateChange', onReceiveEvent);
     a2dpSrc.off('connectionStateChange', onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+## BaseProfile.offConnectionStateChange
+
+offConnectionStateChange(callback?: Callback&lt;StateChangeParam&gt;): void
+
+取消订阅Profile的连接状态变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[BaseProfile.off('connectionStateChange')](#baseprofileoffconnectionstatechange)。
+
+**ArkTS-Sta起始版本**：23
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;StateChangeParam&gt; | 否 | 回调函数，与[BaseProfile.onConnectionStateChange](#baseprofileonconnectionstatechange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { a2dp } from '@kit.ConnectivityKit';
+
+function onReceiveEvent(data: baseProfile.StateChangeParam) {
+    console.info('a2dp state = '+ JSON.stringify(data));
+}
+try {
+    let a2dpSrc = a2dp.createA2dpSrcProfile(); // 以a2dp举例
+    a2dpSrc.onConnectionStateChange( onReceiveEvent);
+    a2dpSrc.offConnectionStateChange( onReceiveEvent);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
 }

@@ -37,6 +37,10 @@ enableBluetooth(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -73,6 +77,10 @@ disableBluetooth(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -108,6 +116,10 @@ getLocalName(): string
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **返回值：**
 
@@ -151,6 +163,10 @@ getState(): BluetoothState
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                                | 说明        |
@@ -192,6 +208,10 @@ getBtConnectionState(): ProfileConnectionState
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **返回值：**
 
@@ -235,6 +255,10 @@ setLocalName(name: string): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -280,6 +304,10 @@ pairDevice(deviceId: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                  |
@@ -324,6 +352,10 @@ getProfileConnectionState(profileId: ProfileId): ProfileConnectionState
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -377,6 +409,10 @@ getRemoteDeviceName(deviceId: string): string
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                |
@@ -426,6 +462,10 @@ getRemoteDeviceClass(deviceId: string): DeviceClass
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -477,6 +517,10 @@ getPairedDevices(): Array&lt;string&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                  | 说明            |
@@ -519,6 +563,10 @@ setBluetoothScanMode(mode: ScanMode, duration: number): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -566,6 +614,10 @@ getBluetoothScanMode(): ScanMode
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                    | 说明      |
@@ -609,6 +661,10 @@ startBluetoothDiscovery(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -651,6 +707,10 @@ stopBluetoothDiscovery(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -687,6 +747,10 @@ setDevicePairingConfirmation(device: string, accept: boolean): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH（该权限仅系统应用可申请）
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -738,6 +802,10 @@ on(type: 'bluetoothDeviceFind', callback: Callback&lt;Array&lt;string&gt;&gt;): 
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                  | 必填   | 说明                                     |
@@ -770,7 +838,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.off('bluetoothDeviceFind')<sup>(deprecated)</sup>
 
 off(type: 'bluetoothDeviceFind', callback?: Callback&lt;Array&lt;string&gt;&gt;): void
@@ -783,6 +850,10 @@ off(type: 'bluetoothDeviceFind', callback?: Callback&lt;Array&lt;string&gt;&gt;)
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -816,7 +887,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.on('pinRequired')<sup>(deprecated)</sup>
 
 on(type: 'pinRequired', callback: Callback&lt;PinRequiredParam&gt;): void
@@ -829,6 +899,10 @@ on(type: 'pinRequired', callback: Callback&lt;PinRequiredParam&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -862,7 +936,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.off('pinRequired')<sup>(deprecated)</sup>
 
 off(type: 'pinRequired', callback?: Callback&lt;PinRequiredParam&gt;): void
@@ -875,6 +948,10 @@ off(type: 'pinRequired', callback?: Callback&lt;PinRequiredParam&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -909,7 +986,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.on('bondStateChange')<sup>(deprecated)</sup>
 
 on(type: 'bondStateChange', callback: Callback&lt;BondStateParam&gt;): void
@@ -922,6 +998,10 @@ on(type: 'bondStateChange', callback: Callback&lt;BondStateParam&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -955,7 +1035,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.off('bondStateChange')<sup>(deprecated)</sup>
 
 off(type: 'bondStateChange', callback?: Callback&lt;BondStateParam&gt;): void
@@ -968,6 +1047,10 @@ off(type: 'bondStateChange', callback?: Callback&lt;BondStateParam&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1002,7 +1085,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.on('stateChange')<sup>(deprecated)</sup>
 
 on(type: 'stateChange', callback: Callback&lt;BluetoothState&gt;): void
@@ -1015,6 +1097,10 @@ on(type: 'stateChange', callback: Callback&lt;BluetoothState&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1048,7 +1134,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.off('stateChange')<sup>(deprecated)</sup>
 
 off(type: 'stateChange', callback?: Callback&lt;BluetoothState&gt;): void
@@ -1061,6 +1146,10 @@ off(type: 'stateChange', callback?: Callback&lt;BluetoothState&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1095,7 +1184,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.sppListen<sup>(deprecated)</sup>
 
 sppListen(name: string, option: SppOption, callback: AsyncCallback&lt;number&gt;): void
@@ -1108,6 +1196,10 @@ sppListen(name: string, option: SppOption, callback: AsyncCallback&lt;number&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1163,6 +1255,10 @@ sppAccept(serverSocket: number, callback: AsyncCallback&lt;number&gt;): void
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[socket.sppAccept](js-apis-bluetooth-socket.md#socketsppaccept)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1226,6 +1322,10 @@ sppConnect(device: string, option: SppOption, callback: AsyncCallback&lt;number&
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                          | 必填   | 说明                             |
@@ -1282,6 +1382,10 @@ sppCloseServerSocket(socket: number): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明              |
@@ -1329,6 +1433,10 @@ sppCloseClientSocket(socket: number): void
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[socket.sppCloseClientSocket](js-apis-bluetooth-socket.md#socketsppcloseclientsocket)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1378,6 +1486,10 @@ sppWrite(clientSocket: number, data: ArrayBuffer): void
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[socket.sppWrite](js-apis-bluetooth-socket.md#socketsppwrite)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1432,6 +1544,10 @@ on(type: 'sppRead', clientSocket: number, callback: Callback&lt;ArrayBuffer&gt;)
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名          | 类型                          | 必填   | 说明                         |
@@ -1475,7 +1591,6 @@ try {
 }
 ```
 
-
 ## bluetoothManager.off('sppRead')<sup>(deprecated)</sup>
 
 off(type: 'sppRead', clientSocket: number, callback?: Callback&lt;ArrayBuffer&gt;): void
@@ -1486,6 +1601,10 @@ off(type: 'sppRead', clientSocket: number, callback?: Callback&lt;ArrayBuffer&gt
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[socket.off('sppRead')](js-apis-bluetooth-socket.md#socketoffsppread)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1535,6 +1654,10 @@ getProfileInstance(profileId: ProfileId): A2dpSourceProfile | HandsFreeAudioGate
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名       | 类型        | 必填   | 说明                                    |
@@ -1583,6 +1706,10 @@ createGattServer(): GattServer
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                        | 说明                                   |
@@ -1606,6 +1733,10 @@ createGattClientDevice(deviceId: string): GattClientDevice
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.createGattClientDevice](js-apis-bluetooth-ble.md#blecreategattclientdevice)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1653,6 +1784,10 @@ getConnectedBLEDevices(): Array&lt;string&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                  | 说明                  |
@@ -1695,6 +1830,10 @@ startBLEScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1755,6 +1894,10 @@ stopBLEScan(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -1791,6 +1934,10 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): vo
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1837,6 +1984,10 @@ off(type: 'BLEDeviceFind', callback?: Callback&lt;Array&lt;ScanResult&gt;&gt;): 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1890,6 +2041,10 @@ getConnectionDevices(): Array&lt;string&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                  | 说明            |
@@ -1933,6 +2088,10 @@ getDeviceState(device: string): ProfileConnectionState
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -1994,6 +2153,10 @@ connect(device: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -2039,6 +2202,10 @@ disconnect(device: string): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2086,6 +2253,10 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -2130,6 +2301,10 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2176,6 +2351,10 @@ getPlayingState(device: string): PlayingState
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2236,6 +2415,10 @@ connect(device: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -2281,6 +2464,10 @@ disconnect(device: string): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2328,6 +2515,10 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -2373,6 +2564,10 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2424,6 +2619,10 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -2468,6 +2667,10 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2525,6 +2728,10 @@ on(type: 'connectionStateChange', callback: Callback&lt;[StateChangeParam](#stat
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -2569,6 +2776,10 @@ off(type: 'connectionStateChange', callback?: Callback&lt;[StateChangeParam](#st
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2623,6 +2834,10 @@ startAdvertising(setting: AdvertiseSetting, advData: AdvertiseData, advResponse?
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2707,6 +2922,10 @@ stopAdvertising(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -2744,6 +2963,10 @@ server端添加服务。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2814,6 +3037,10 @@ removeService(serviceUuid: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名         | 类型     | 必填   | 说明                                       |
@@ -2860,6 +3087,10 @@ close(): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -2897,6 +3128,10 @@ server端特征值发生变化时，主动通知已连接的client设备。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -2958,6 +3193,10 @@ server端回复client端的读写请求。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名            | 类型                                | 必填   | 说明              |
@@ -3014,6 +3253,10 @@ server端订阅特征值读请求事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3072,6 +3315,10 @@ server端取消订阅特征值读请求事件。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -3114,6 +3361,10 @@ server端订阅特征值写请求事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3175,6 +3426,10 @@ server端取消订阅特征值写请求事件。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -3217,6 +3472,10 @@ server端订阅描述符读请求事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3275,6 +3534,10 @@ server端取消订阅描述符读请求事件。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -3317,6 +3580,10 @@ server端订阅描述符写请求事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3378,6 +3645,10 @@ server端取消订阅描述符写请求事件。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -3420,6 +3691,10 @@ server端订阅BLE连接状态变化事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3467,6 +3742,10 @@ server端取消订阅BLE连接状态变化事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3519,6 +3798,10 @@ client端发起连接远端蓝牙低功耗设备。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -3557,6 +3840,10 @@ client端断开与远端蓝牙低功耗设备的连接。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **错误码**：
 
 以下错误码的详细介绍请参见[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -3594,6 +3881,10 @@ close(): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **错误码**：
 
@@ -3634,6 +3925,10 @@ client端获取蓝牙低功耗设备的所有服务，即服务发现。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3693,6 +3988,10 @@ client端获取蓝牙低功耗设备的所有服务，即服务发现。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                                       | 说明                          |
@@ -3740,6 +4039,10 @@ client端读取蓝牙低功耗设备特定服务的特征值。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -3812,6 +4115,10 @@ client端读取蓝牙低功耗设备特定服务的特征值。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名            | 类型                                      | 必填   | 说明       |
@@ -3879,6 +4186,10 @@ client端读取蓝牙低功耗设备特定的特征包含的描述符。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名        | 类型                                       | 必填   | 说明                      |
@@ -3942,6 +4253,10 @@ client端读取蓝牙低功耗设备特定的特征包含的描述符。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名        | 类型                              | 必填   | 说明       |
@@ -4001,6 +4316,10 @@ client端向低功耗蓝牙设备写入特定的特征值。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -4062,6 +4381,10 @@ client端向低功耗蓝牙设备特定的描述符写入二进制数据。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名        | 类型                              | 必填   | 说明                 |
@@ -4116,6 +4439,10 @@ client协商远端蓝牙低功耗设备的最大传输单元（Maximum Transmiss
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名  | 类型     | 必填   | 说明             |
@@ -4159,6 +4486,10 @@ setNotifyCharacteristicChanged(characteristic: BLECharacteristic, enable: boolea
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -4222,6 +4553,10 @@ on(type: 'BLECharacteristicChange', callback: Callback&lt;BLECharacteristic&gt;)
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -4269,6 +4604,10 @@ off(type: 'BLECharacteristicChange', callback?: Callback&lt;BLECharacteristic&gt
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -4310,6 +4649,10 @@ client端订阅蓝牙低功耗设备的连接状态变化事件。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -4357,6 +4700,10 @@ off(type: 'BLEConnectionStateChange', callback?: Callback&lt;BLEConnectChangedSt
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -4398,6 +4745,10 @@ client获取远端蓝牙低功耗设备名。
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -4448,6 +4799,10 @@ client获取远端蓝牙低功耗设备名。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                    | 说明                                 |
@@ -4495,6 +4850,10 @@ client获取远端蓝牙低功耗设备的信号强度 (Received Signal Strength
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -4544,6 +4903,10 @@ client获取远端蓝牙低功耗设备的信号强度 (Received Signal Strength
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **返回值：**
 
 | 类型                    | 说明                                |
@@ -4585,14 +4948,16 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                                       | 值  | 说明              |
 | ---------------------------------------- | ---- | --------------- |
-| SCAN_MODE_NONE                           | 0    | 没有扫描模式。         |
-| SCAN_MODE_CONNECTABLE                    | 1    | 可连接扫描模式。        |
-| SCAN_MODE_GENERAL_DISCOVERABLE           | 2    | general发现模式。    |
-| SCAN_MODE_LIMITED_DISCOVERABLE           | 3    | limited发现模式。    |
-| SCAN_MODE_CONNECTABLE_GENERAL_DISCOVERABLE | 4    | 可连接general发现模式。 |
-| SCAN_MODE_CONNECTABLE_LIMITED_DISCOVERABLE | 5    | 可连接limited发现模式。 |
+| SCAN_MODE_NONE | 0 | 没有扫描模式。 |
+| SCAN_MODE_CONNECTABLE | 1 | 可连接扫描模式。 |
+| SCAN_MODE_GENERAL_DISCOVERABLE | 2 | general发现模式。 |
+| SCAN_MODE_LIMITED_DISCOVERABLE | 3 | limited发现模式。 |
+| SCAN_MODE_CONNECTABLE_GENERAL_DISCOVERABLE | 4 | 可连接general发现模式。 |
+| SCAN_MODE_CONNECTABLE_LIMITED_DISCOVERABLE | 5 | 可连接limited发现模式。 |
 
 ## BondState<sup>(deprecated)</sup>
 
@@ -4603,11 +4968,13 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| BOND_STATE_INVALID | 0    | 无效的配对。 |
-| BOND_STATE_BONDING | 1    | 正在配对。  |
-| BOND_STATE_BONDED  | 2    | 已配对。   |
+| BOND_STATE_INVALID | 0 | 无效的配对。 |
+| BOND_STATE_BONDING | 1 | 正在配对。 |
+| BOND_STATE_BONDED | 2 | 已配对。 |
 
 
 ## SppOption<sup>(deprecated)</sup>
@@ -4618,6 +4985,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[socket.SppOption](js-apis-bluetooth-socket.md#sppoptions)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称     | 类型                | 只读   | 可选   | 说明          |
 | ------ | ------------------- | ---- | ---- | ----------- |
@@ -4635,9 +5004,11 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称         | 值  | 说明            |
 | ---------- | ---- | ------------- |
-| SPP_RFCOMM | 0    | 表示rfcomm链路类型。 |
+| SPP_RFCOMM | 0 | 表示rfcomm链路类型。 |
 
 
 ## GattService<sup>(deprecated)</sup>
@@ -4648,6 +5019,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.GattService](js-apis-bluetooth-ble.md#gattservice)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称              | 类型                                     | 只读   | 可选   | 说明                                       |
 | --------------- | ---------------------------------------- | ---- | ---- | ---------------------------------------- |
@@ -4666,6 +5039,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                  | 类型                                     | 只读   | 可选   | 说明                                 |
 | ------------------- | ---------------------------------------- | ---- | ---- | ---------------------------------------- |
 | serviceUuid         | string                                   | 否    | 否    | 特定服务（service）的UUID，例如：00001888-0000-1000-8000-00805f9b34fb。 |
@@ -4682,6 +5057,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.BLEDescriptor](js-apis-bluetooth-ble.md#bledescriptor)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称                 | 类型        | 只读   | 可选   | 说明                                       |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
@@ -4700,6 +5077,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                  | 类型        | 只读   | 可选   | 说明                                       |
 | ------------------- | ----------- | ---- | ---- | ---------------------------------------- |
 | serviceUuid         | string      | 否    | 否    | 特定服务（service）的UUID，例如：00001888-0000-1000-8000-00805f9b34fb。 |
@@ -4716,6 +5095,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.CharacteristicReadRequest](js-apis-bluetooth-ble.md#characteristicreadrequest)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称                 | 类型   | 只读   | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
@@ -4734,6 +5115,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.CharacteristicWriteRequest](js-apis-bluetooth-ble.md#characteristicwriterequest)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称                 | 类型   | 只读   | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
@@ -4756,6 +5139,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                 | 类型   | 只读   | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
 | deviceId           | string | 否    | 否    | 表示发送描述符读请求的远端设备地址，例如："11:22:33:44:55:66"。 |
@@ -4774,6 +5159,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.DescriptorWriteRequest](js-apis-bluetooth-ble.md#descriptorwriterequest)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称                 | 类型        | 只读   | 可选   | 说明                                       |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
@@ -4797,6 +5184,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称       | 类型        | 只读   | 可选   | 说明                                     |
 | -------- | ----------- | ---- | ---- | -------------------------------------- |
 | deviceId | string      | 否    | 否    | 表示远端设备地址，例如："11:22:33:44:55:66"。       |
@@ -4815,6 +5204,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称     | 类型                                          | 只读 | 可选 | 说明                                          |
 | -------- | ------------------------------------------------- | ---- | ---- | --------------------------------------------- |
 | deviceId | string                                            | 否   | 否   | 表示远端设备地址，例如："11:22:33:44:55:66"。 |
@@ -4830,12 +5221,14 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                  | 值  | 说明             |
 | ------------------- | ---- | -------------- |
-| STATE_DISCONNECTED  | 0    | 表示profile已断连。  |
-| STATE_CONNECTING    | 1    | 表示profile正在连接。 |
-| STATE_CONNECTED     | 2    | 表示profile已连接。  |
-| STATE_DISCONNECTING | 3    | 表示profile正在断连。 |
+| STATE_DISCONNECTED | 0 | 表示profile已断连。 |
+| STATE_CONNECTING | 1 | 表示profile正在连接。 |
+| STATE_CONNECTED | 2 | 表示profile已连接。 |
+| STATE_DISCONNECTING | 3 | 表示profile正在断连。 |
 
 
 ## ScanFilter<sup>(deprecated)</sup>
@@ -4846,6 +5239,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.ScanFilter](js-apis-bluetooth-ble.md#scanfilter)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称                                     | 类型    | 只读 | 可选 | 说明                                                         |
 | ---------------------------------------- | ----------- | ---- | ---- | ------------------------------------------------------------ |
@@ -4871,6 +5266,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称        | 类型                    | 只读   | 可选   | 说明                                     |
 | --------- | ----------------------- | ---- | ---- | -------------------------------------- |
 | interval  | number                  | 否    | 是    | 表示扫描结果上报延迟时间，默认值为0。                    |
@@ -4887,11 +5284,13 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                    | 值  | 说明           |
 | --------------------- | ---- | ------------ |
-| SCAN_MODE_LOW_POWER   | 0    | 表示低功耗模式，默认值。 |
-| SCAN_MODE_BALANCED    | 1    | 表示均衡模式。      |
-| SCAN_MODE_LOW_LATENCY | 2    | 表示低延迟模式。     |
+| SCAN_MODE_LOW_POWER | 0 | 表示低功耗模式，默认值。 |
+| SCAN_MODE_BALANCED | 1 | 表示均衡模式。 |
+| SCAN_MODE_LOW_LATENCY | 2 | 表示低延迟模式。 |
 
 
 ## MatchMode<sup>(deprecated)</sup>
@@ -4903,10 +5302,12 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                    | 值  | 说明                                       |
 | --------------------- | ---- | ---------------------------------------- |
-| MATCH_MODE_AGGRESSIVE | 1    | 表示硬件上报扫描结果门限较低，比如扫描到的功率较低或者一段时间扫描到的次数较少也触发上报，默认值。 |
-| MATCH_MODE_STICKY     | 2    | 表示硬件上报扫描结果门限较高，更高的功率门限以及扫描到多次才会上报。       |
+| MATCH_MODE_AGGRESSIVE | 1 | 表示硬件上报扫描结果门限较低，比如扫描到的功率较低或者一段时间扫描到的次数较少也触发上报，默认值。 |
+| MATCH_MODE_STICKY | 2 | 表示硬件上报扫描结果门限较高，更高的功率门限以及扫描到多次才会上报。 |
 
 
 ## ScanResult<sup>(deprecated)</sup>
@@ -4917,6 +5318,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.ScanResult](js-apis-bluetooth-ble.md#scanresult)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称       | 类型        | 只读   | 可选   | 说明                                 |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
@@ -4934,15 +5337,17 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                    | 值  | 说明                 |
 | --------------------- | ---- | ------------------ |
-| STATE_OFF             | 0    | 表示蓝牙已关闭。           |
-| STATE_TURNING_ON      | 1    | 表示蓝牙正在打开。          |
-| STATE_ON              | 2    | 表示蓝牙已打开。           |
-| STATE_TURNING_OFF     | 3    | 表示蓝牙正在关闭。          |
-| STATE_BLE_TURNING_ON  | 4    | 表示蓝牙正在打开LE-only模式。 |
-| STATE_BLE_ON          | 5    | 表示蓝牙正处于LE-only模式。  |
-| STATE_BLE_TURNING_OFF | 6    | 表示蓝牙正在关闭LE-only模式。 |
+| STATE_OFF | 0 | 表示蓝牙已关闭。 |
+| STATE_TURNING_ON | 1 | 表示蓝牙正在打开。 |
+| STATE_ON | 2 | 表示蓝牙已打开。 |
+| STATE_TURNING_OFF | 3 | 表示蓝牙正在关闭。 |
+| STATE_BLE_TURNING_ON | 4 | 表示蓝牙正在打开LE-only模式。 |
+| STATE_BLE_ON | 5 | 表示蓝牙正处于LE-only模式。 |
+| STATE_BLE_TURNING_OFF | 6 | 表示蓝牙正在关闭LE-only模式。 |
 
 
 ## AdvertiseSetting<sup>(deprecated)</sup>
@@ -4953,6 +5358,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.AdvertiseSetting](js-apis-bluetooth-ble.md#advertisesetting)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称          | 类型    | 只读   | 可选   | 说明                                       |
 | ----------- | ------- | ---- | ---- | ---------------------------------------- |
@@ -4970,6 +5377,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称              | 类型                                     | 只读   | 可选   | 说明                          |
 | --------------- | ---------------------------------------- | ---- | ---- | --------------------------- |
 | serviceUuids    | Array&lt;string&gt;                      | 否    | 否    | 表示要广播的服务&nbsp;UUID&nbsp;列表。 |
@@ -4986,6 +5395,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称               | 类型                | 只读   | 可选   | 说明                 |
 | ---------------- | ------------------- | ---- | ---- | ------------------ |
 | manufactureId    | number  | 否    | 否    | 表示制造商的ID，由蓝牙SIG分配。 |
@@ -5000,6 +5411,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[ble.ServiceData](js-apis-bluetooth-ble.md#servicedata)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称           | 类型        | 只读   | 可选   | 说明         |
 | ------------ | ----------- | ---- | ---- | ---------- |
@@ -5016,6 +5429,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
 | deviceId | string | 否    | 否    | 表示要配对的设备ID。 |
@@ -5030,6 +5445,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[connection.BondStateParam](js-apis-bluetooth-connection.md#bondstateparam)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称       | 类型   | 只读   | 可选   | 说明          |
 | -------- | ------ | ---- | ---- | ----------- |
@@ -5046,6 +5463,8 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称     | 类型                                          | 只读 | 可选 | 说明                            |
 | -------- | ------------------------------------------------- | ---- | ---- | ------------------------------- |
 | deviceId | string                                            | 否   | 否   | 表示蓝牙设备地址。              |
@@ -5060,6 +5479,8 @@ try {
 > 从API version 9开始支持，从API version 10开始废弃。建议使用[connection.DeviceClass](js-apis-bluetooth-connection.md#deviceclass)替代。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
+
+**ArkTS-Dyn起始版本**：9
 
 | 名称              | 类型                                | 只读   | 可选   | 说明               |
 | --------------- | ----------------------------------- | ---- | ---- | ---------------- |
@@ -5077,19 +5498,21 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                  | 值    | 说明         |
 | ------------------- | ------ | ---------- |
-| MAJOR_MISC          | 0x0000 | 表示杂项设备。    |
-| MAJOR_COMPUTER      | 0x0100 | 表示计算机设备。   |
-| MAJOR_PHONE         | 0x0200 | 表示手机设备。    |
-| MAJOR_NETWORKING    | 0x0300 | 表示网络设备。    |
-| MAJOR_AUDIO_VIDEO   | 0x0400 | 表示音频和视频设备。 |
-| MAJOR_PERIPHERAL    | 0x0500 | 表示外围设备。    |
-| MAJOR_IMAGING       | 0x0600 | 表示成像设备。    |
-| MAJOR_WEARABLE      | 0x0700 | 表示可穿戴设备。   |
-| MAJOR_TOY           | 0x0800 | 表示玩具设备。    |
-| MAJOR_HEALTH        | 0x0900 | 表示健康设备。    |
-| MAJOR_UNCATEGORIZED | 0x1F00 | 表示未分类设备。   |
+| MAJOR_MISC | 0x0000 | 表示杂项设备。 |
+| MAJOR_COMPUTER | 0x0100 | 表示计算机设备。 |
+| MAJOR_PHONE | 0x0200 | 表示手机设备。 |
+| MAJOR_NETWORKING | 0x0300 | 表示网络设备。 |
+| MAJOR_AUDIO_VIDEO | 0x0400 | 表示音频和视频设备。 |
+| MAJOR_PERIPHERAL | 0x0500 | 表示外围设备。 |
+| MAJOR_IMAGING | 0x0600 | 表示成像设备。 |
+| MAJOR_WEARABLE | 0x0700 | 表示可穿戴设备。 |
+| MAJOR_TOY | 0x0800 | 表示玩具设备。 |
+| MAJOR_HEALTH | 0x0900 | 表示健康设备。 |
+| MAJOR_UNCATEGORIZED | 0x1F00 | 表示未分类设备。 |
 
 
 ## MajorMinorClass<sup>(deprecated)</sup>
@@ -5101,94 +5524,96 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                                       | 值    | 说明              |
 | ---------------------------------------- | ------ | --------------- |
-| COMPUTER_UNCATEGORIZED                   | 0x0100 | 表示未分类计算机设备。     |
-| COMPUTER_DESKTOP                         | 0x0104 | 表示台式计算机设备。      |
-| COMPUTER_SERVER                          | 0x0108 | 表示服务器设备。        |
-| COMPUTER_LAPTOP                          | 0x010C | 表示便携式计算机设备。     |
-| COMPUTER_HANDHELD_PC_PDA                 | 0x0110 | 表示手持式计算机设备。     |
-| COMPUTER_PALM_SIZE_PC_PDA                | 0x0114 | 表示掌上电脑设备。       |
-| COMPUTER_WEARABLE                        | 0x0118 | 表示可穿戴计算机设备。     |
-| COMPUTER_TABLET                          | 0x011C | 表示平板电脑设备。       |
-| PHONE_UNCATEGORIZED                      | 0x0200 | 表示未分类手机设备。      |
-| PHONE_CELLULAR                           | 0x0204 | 表示便携式手机设备。      |
-| PHONE_CORDLESS                           | 0x0208 | 表示无线电话设备。       |
-| PHONE_SMART                              | 0x020C | 表示智能手机设备。       |
-| PHONE_MODEM_OR_GATEWAY                   | 0x0210 | 表示调制解调器或网关手机设备。 |
-| PHONE_ISDN                               | 0x0214 | 表示ISDN手机设备。     |
-| NETWORK_FULLY_AVAILABLE                  | 0x0300 | 表示网络完全可用设备。     |
-| NETWORK_1_TO_17_UTILIZED                 | 0x0320 | 表示使用网络1到17设备。   |
-| NETWORK_17_TO_33_UTILIZED                | 0x0340 | 表示使用网络17到33设备。  |
-| NETWORK_33_TO_50_UTILIZED                | 0x0360 | 表示使用网络33到50设备。  |
-| NETWORK_60_TO_67_UTILIZED                | 0x0380 | 表示使用网络60到67设备。  |
-| NETWORK_67_TO_83_UTILIZED                | 0x03A0 | 表示使用网络67到83设备。  |
-| NETWORK_83_TO_99_UTILIZED                | 0x03C0 | 表示使用网络83到99设备。  |
-| NETWORK_NO_SERVICE                       | 0x03E0 | 表示网络无服务设备。      |
-| AUDIO_VIDEO_UNCATEGORIZED                | 0x0400 | 表示未分类音频视频设备。    |
-| AUDIO_VIDEO_WEARABLE_HEADSET             | 0x0404 | 表示可穿戴式音频视频设备。   |
-| AUDIO_VIDEO_HANDSFREE                    | 0x0408 | 表示免提音频视频设备。     |
-| AUDIO_VIDEO_MICROPHONE                   | 0x0410 | 表示麦克风音频视频设备。    |
-| AUDIO_VIDEO_LOUDSPEAKER                  | 0x0414 | 表示扬声器音频视频设备。    |
-| AUDIO_VIDEO_HEADPHONES                   | 0x0418 | 表示头戴式音频视频设备。    |
-| AUDIO_VIDEO_PORTABLE_AUDIO               | 0x041C | 表示便携式音频视频设备。    |
-| AUDIO_VIDEO_CAR_AUDIO                    | 0x0420 | 表示汽车音频视频设备。     |
-| AUDIO_VIDEO_SET_TOP_BOX                  | 0x0424 | 表示机顶盒音频视频设备。    |
-| AUDIO_VIDEO_HIFI_AUDIO                   | 0x0428 | 表示高保真音响设备。      |
-| AUDIO_VIDEO_VCR                          | 0x042C | 表示录像机音频视频设备。    |
-| AUDIO_VIDEO_VIDEO_CAMERA                 | 0x0430 | 表示照相机音频视频设备。    |
-| AUDIO_VIDEO_CAMCORDER                    | 0x0434 | 表示摄像机音频视频设备。    |
-| AUDIO_VIDEO_VIDEO_MONITOR                | 0x0438 | 表示监视器音频视频设备。    |
-| AUDIO_VIDEO_VIDEO_DISPLAY_AND_LOUDSPEAKER | 0x043C | 表示视频显示器和扬声器设备。  |
-| AUDIO_VIDEO_VIDEO_CONFERENCING           | 0x0440 | 表示音频视频会议设备。     |
-| AUDIO_VIDEO_VIDEO_GAMING_TOY             | 0x0448 | 表示游戏玩具音频视频设备。   |
-| PERIPHERAL_NON_KEYBOARD_NON_POINTING     | 0x0500 | 表示非键盘非指向外围设备。   |
-| PERIPHERAL_KEYBOARD                      | 0x0540 | 表示外设键盘设备。       |
-| PERIPHERAL_POINTING_DEVICE               | 0x0580 | 表示定点装置外围设备。     |
-| PERIPHERAL_KEYBOARD_POINTING             | 0x05C0 | 表示键盘指向外围设备。     |
-| PERIPHERAL_UNCATEGORIZED                 | 0x0500 | 表示未分类外围设备。      |
-| PERIPHERAL_JOYSTICK                      | 0x0504 | 表示周边操纵杆设备。      |
-| PERIPHERAL_GAMEPAD                       | 0x0508 | 表示周边游戏板设备。      |
-| PERIPHERAL_REMOTE_CONTROL                | 0x05C0 | 表示远程控制外围设备。     |
-| PERIPHERAL_SENSING_DEVICE                | 0x0510 | 表示外围传感设备设备。     |
-| PERIPHERAL_DIGITIZER_TABLET              | 0x0514 | 表示外围数字化仪平板电脑设备。 |
-| PERIPHERAL_CARD_READER                   | 0x0518 | 表示外围读卡器设备。      |
-| PERIPHERAL_DIGITAL_PEN                   | 0x051C | 表示外设数码笔设备。      |
-| PERIPHERAL_SCANNER_RFID                  | 0x0520 | 表示射频识别扫描仪外围设备。  |
-| PERIPHERAL_GESTURAL_INPUT                | 0x0522 | 表示手势输入外围设备。     |
-| IMAGING_UNCATEGORIZED                    | 0x0600 | 表示未分类的图像设备。     |
-| IMAGING_DISPLAY                          | 0x0610 | 表示图像显示设备。       |
-| IMAGING_CAMERA                           | 0x0620 | 表示成像照相机设备。      |
-| IMAGING_SCANNER                          | 0x0640 | 表示成像扫描仪设备。      |
-| IMAGING_PRINTER                          | 0x0680 | 表示成像打印机设备。      |
-| WEARABLE_UNCATEGORIZED                   | 0x0700 | 表示未分类的可穿戴设备。    |
-| WEARABLE_WRIST_WATCH                     | 0x0704 | 表示可穿戴腕表设备。      |
-| WEARABLE_PAGER                           | 0x0708 | 表示可穿戴寻呼机设备。     |
-| WEARABLE_JACKET                          | 0x070C | 表示夹克可穿戴设备。      |
-| WEARABLE_HELMET                          | 0x0710 | 表示可穿戴头盔设备。      |
-| WEARABLE_GLASSES                         | 0x0714 | 表示可穿戴眼镜设备。      |
-| TOY_UNCATEGORIZED                        | 0x0800 | 表示未分类的玩具设备。     |
-| TOY_ROBOT                                | 0x0804 | 表示玩具机器人设备。      |
-| TOY_VEHICLE                              | 0x0808 | 表示玩具车设备。        |
-| TOY_DOLL_ACTION_FIGURE                   | 0x080C | 表示人形娃娃玩具设备。     |
-| TOY_CONTROLLER                           | 0x0810 | 表示玩具控制器设备。      |
-| TOY_GAME                                 | 0x0814 | 表示玩具游戏设备。       |
-| HEALTH_UNCATEGORIZED                     | 0x0900 | 表示未分类健康设备。      |
-| HEALTH_BLOOD_PRESSURE                    | 0x0904 | 表示血压健康设备。       |
-| HEALTH_THERMOMETER                       | 0x0908 | 表示温度计健康设备。      |
-| HEALTH_WEIGHING                          | 0x090C | 表示体重健康设备。       |
-| HEALTH_GLUCOSE                           | 0x0910 | 表示葡萄糖健康设备。      |
-| HEALTH_PULSE_OXIMETER                    | 0x0914 | 表示脉搏血氧仪健康设备。    |
-| HEALTH_PULSE_RATE                        | 0x0918 | 表示脉搏率健康设备。      |
-| HEALTH_DATA_DISPLAY                      | 0x091C | 表示数据显示健康设备。     |
-| HEALTH_STEP_COUNTER                      | 0x0920 | 表示计步器健康设备。    |
-| HEALTH_BODY_COMPOSITION_ANALYZER         | 0x0924 | 表示身体成分分析仪健康设备。  |
-| HEALTH_PEAK_FLOW_MONITOR                  | 0x0928 | 表示峰值流量监控仪健康设备。      |
-| HEALTH_MEDICATION_MONITOR                | 0x092C | 表示药物监视仪健康设备。    |
-| HEALTH_KNEE_PROSTHESIS                   | 0x0930 | 表示膝盖假肢健康设备。     |
-| HEALTH_ANKLE_PROSTHESIS                  | 0x0934 | 表示脚踝假肢健康设备。     |
-| HEALTH_GENERIC_HEALTH_MANAGER            | 0x0938 | 表示通用健康管理设备。     |
-| HEALTH_PERSONAL_MOBILITY_DEVICE          | 0x093C | 表示个人移动健康设备。     |
+| COMPUTER_UNCATEGORIZED | 0x0100 | 表示未分类计算机设备。 |
+| COMPUTER_DESKTOP | 0x0104 | 表示台式计算机设备。 |
+| COMPUTER_SERVER | 0x0108 | 表示服务器设备。 |
+| COMPUTER_LAPTOP | 0x010C | 表示便携式计算机设备。 |
+| COMPUTER_HANDHELD_PC_PDA | 0x0110 | 表示手持式计算机设备。 |
+| COMPUTER_PALM_SIZE_PC_PDA | 0x0114 | 表示掌上电脑设备。 |
+| COMPUTER_WEARABLE | 0x0118 | 表示可穿戴计算机设备。 |
+| COMPUTER_TABLET | 0x011C | 表示平板电脑设备。 |
+| PHONE_UNCATEGORIZED | 0x0200 | 表示未分类手机设备。 |
+| PHONE_CELLULAR | 0x0204 | 表示便携式手机设备。 |
+| PHONE_CORDLESS | 0x0208 | 表示无线电话设备。 |
+| PHONE_SMART | 0x020C | 表示智能手机设备。 |
+| PHONE_MODEM_OR_GATEWAY | 0x0210 | 表示调制解调器或网关手机设备。 |
+| PHONE_ISDN | 0x0214 | 表示ISDN手机设备。 |
+| NETWORK_FULLY_AVAILABLE | 0x0300 | 表示网络完全可用设备。 |
+| NETWORK_1_TO_17_UTILIZED | 0x0320 | 表示使用网络1到17设备。 |
+| NETWORK_17_TO_33_UTILIZED | 0x0340 | 表示使用网络17到33设备。 |
+| NETWORK_33_TO_50_UTILIZED | 0x0360 | 表示使用网络33到50设备。 |
+| NETWORK_60_TO_67_UTILIZED | 0x0380 | 表示使用网络60到67设备。 |
+| NETWORK_67_TO_83_UTILIZED | 0x03A0 | 表示使用网络67到83设备。 |
+| NETWORK_83_TO_99_UTILIZED | 0x03C0 | 表示使用网络83到99设备。 |
+| NETWORK_NO_SERVICE | 0x03E0 | 表示网络无服务设备。 |
+| AUDIO_VIDEO_UNCATEGORIZED | 0x0400 | 表示未分类音频视频设备。 |
+| AUDIO_VIDEO_WEARABLE_HEADSET | 0x0404 | 表示可穿戴式音频视频设备。 |
+| AUDIO_VIDEO_HANDSFREE | 0x0408 | 表示免提音频视频设备。 |
+| AUDIO_VIDEO_MICROPHONE | 0x0410 | 表示麦克风音频视频设备。 |
+| AUDIO_VIDEO_LOUDSPEAKER | 0x0414 | 表示扬声器音频视频设备。 |
+| AUDIO_VIDEO_HEADPHONES | 0x0418 | 表示头戴式音频视频设备。 |
+| AUDIO_VIDEO_PORTABLE_AUDIO | 0x041C | 表示便携式音频视频设备。 |
+| AUDIO_VIDEO_CAR_AUDIO | 0x0420 | 表示汽车音频视频设备。 |
+| AUDIO_VIDEO_SET_TOP_BOX | 0x0424 | 表示机顶盒音频视频设备。 |
+| AUDIO_VIDEO_HIFI_AUDIO | 0x0428 | 表示高保真音响设备。 |
+| AUDIO_VIDEO_VCR | 0x042C | 表示录像机音频视频设备。 |
+| AUDIO_VIDEO_VIDEO_CAMERA | 0x0430 | 表示照相机音频视频设备。 |
+| AUDIO_VIDEO_CAMCORDER | 0x0434 | 表示摄像机音频视频设备。 |
+| AUDIO_VIDEO_VIDEO_MONITOR | 0x0438 | 表示监视器音频视频设备。 |
+| AUDIO_VIDEO_VIDEO_DISPLAY_AND_LOUDSPEAKER | 0x043C | 表示视频显示器和扬声器设备。 |
+| AUDIO_VIDEO_VIDEO_CONFERENCING | 0x0440 | 表示音频视频会议设备。 |
+| AUDIO_VIDEO_VIDEO_GAMING_TOY | 0x0448 | 表示游戏玩具音频视频设备。 |
+| PERIPHERAL_NON_KEYBOARD_NON_POINTING | 0x0500 | 表示非键盘非指向外围设备。 |
+| PERIPHERAL_KEYBOARD | 0x0540 | 表示外设键盘设备。 |
+| PERIPHERAL_POINTING_DEVICE | 0x0580 | 表示定点装置外围设备。 |
+| PERIPHERAL_KEYBOARD_POINTING | 0x05C0 | 表示键盘指向外围设备。 |
+| PERIPHERAL_UNCATEGORIZED | 0x0500 | 表示未分类外围设备。 |
+| PERIPHERAL_JOYSTICK | 0x0504 | 表示周边操纵杆设备。 |
+| PERIPHERAL_GAMEPAD | 0x0508 | 表示周边游戏板设备。 |
+| PERIPHERAL_REMOTE_CONTROL | 0x05C0 | 表示远程控制外围设备。 |
+| PERIPHERAL_SENSING_DEVICE | 0x0510 | 表示外围传感设备设备。 |
+| PERIPHERAL_DIGITIZER_TABLET | 0x0514 | 表示外围数字化仪平板电脑设备。 |
+| PERIPHERAL_CARD_READER | 0x0518 | 表示外围读卡器设备。 |
+| PERIPHERAL_DIGITAL_PEN | 0x051C | 表示外设数码笔设备。 |
+| PERIPHERAL_SCANNER_RFID | 0x0520 | 表示射频识别扫描仪外围设备。 |
+| PERIPHERAL_GESTURAL_INPUT | 0x0522 | 表示手势输入外围设备。 |
+| IMAGING_UNCATEGORIZED | 0x0600 | 表示未分类的图像设备。 |
+| IMAGING_DISPLAY | 0x0610 | 表示图像显示设备。 |
+| IMAGING_CAMERA | 0x0620 | 表示成像照相机设备。 |
+| IMAGING_SCANNER | 0x0640 | 表示成像扫描仪设备。 |
+| IMAGING_PRINTER | 0x0680 | 表示成像打印机设备。 |
+| WEARABLE_UNCATEGORIZED | 0x0700 | 表示未分类的可穿戴设备。 |
+| WEARABLE_WRIST_WATCH | 0x0704 | 表示可穿戴腕表设备。 |
+| WEARABLE_PAGER | 0x0708 | 表示可穿戴寻呼机设备。 |
+| WEARABLE_JACKET | 0x070C | 表示夹克可穿戴设备。 |
+| WEARABLE_HELMET | 0x0710 | 表示可穿戴头盔设备。 |
+| WEARABLE_GLASSES | 0x0714 | 表示可穿戴眼镜设备。 |
+| TOY_UNCATEGORIZED | 0x0800 | 表示未分类的玩具设备。 |
+| TOY_ROBOT | 0x0804 | 表示玩具机器人设备。 |
+| TOY_VEHICLE | 0x0808 | 表示玩具车设备。 |
+| TOY_DOLL_ACTION_FIGURE | 0x080C | 表示人形娃娃玩具设备。 |
+| TOY_CONTROLLER | 0x0810 | 表示玩具控制器设备。 |
+| TOY_GAME | 0x0814 | 表示玩具游戏设备。 |
+| HEALTH_UNCATEGORIZED | 0x0900 | 表示未分类健康设备。 |
+| HEALTH_BLOOD_PRESSURE | 0x0904 | 表示血压健康设备。 |
+| HEALTH_THERMOMETER | 0x0908 | 表示温度计健康设备。 |
+| HEALTH_WEIGHING | 0x090C | 表示体重健康设备。 |
+| HEALTH_GLUCOSE | 0x0910 | 表示葡萄糖健康设备。 |
+| HEALTH_PULSE_OXIMETER | 0x0914 | 表示脉搏血氧仪健康设备。 |
+| HEALTH_PULSE_RATE | 0x0918 | 表示脉搏率健康设备。 |
+| HEALTH_DATA_DISPLAY | 0x091C | 表示数据显示健康设备。 |
+| HEALTH_STEP_COUNTER | 0x0920 | 表示计步器健康设备。 |
+| HEALTH_BODY_COMPOSITION_ANALYZER | 0x0924 | 表示身体成分分析仪健康设备。 |
+| HEALTH_PEAK_FLOW_MONITOR | 0x0928 | 表示峰值流量监控仪健康设备。 |
+| HEALTH_MEDICATION_MONITOR | 0x092C | 表示药物监视仪健康设备。 |
+| HEALTH_KNEE_PROSTHESIS | 0x0930 | 表示膝盖假肢健康设备。 |
+| HEALTH_ANKLE_PROSTHESIS | 0x0934 | 表示脚踝假肢健康设备。 |
+| HEALTH_GENERIC_HEALTH_MANAGER | 0x0938 | 表示通用健康管理设备。 |
+| HEALTH_PERSONAL_MOBILITY_DEVICE | 0x093C | 表示个人移动健康设备。 |
 
 
 ## PlayingState<sup>(deprecated)</sup>
@@ -5200,10 +5625,12 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                | 值    | 说明      |
 | ----------------- | ------ | ------- |
-| STATE_NOT_PLAYING | 0 | 表示未播放。  |
-| STATE_PLAYING     | 1 | 表示正在播放。 |
+| STATE_NOT_PLAYING | 0 | 表示未播放。 |
+| STATE_PLAYING | 1 | 表示正在播放。 |
 
 
 ## ProfileId<sup>(deprecated)</sup>
@@ -5215,9 +5642,11 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core。
 
+**ArkTS-Dyn起始版本**：9
+
 | 名称                               | 值    | 说明              |
 | -------------------------------- | ------ | --------------- |
-| PROFILE_A2DP_SOURCE              | 1 | 表示A2DP profile。 |
-| PROFILE_HANDS_FREE_AUDIO_GATEWAY | 4 | 表示HFP profile。  |
-| PROFILE_HID_HOST | 6 | 表示HID profile。  |
-| PROFILE_PAN_NETWORK | 7 | 表示PAN profile。  |
+| PROFILE_A2DP_SOURCE | 1 | 表示A2DP profile。 |
+| PROFILE_HANDS_FREE_AUDIO_GATEWAY | 4 | 表示HFP profile。 |
+| PROFILE_HID_HOST | 6 | 表示HID profile。 |
+| PROFILE_PAN_NETWORK | 7 | 表示PAN profile。 |

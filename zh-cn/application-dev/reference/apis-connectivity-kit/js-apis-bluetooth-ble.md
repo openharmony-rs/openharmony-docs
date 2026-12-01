@@ -10,9 +10,10 @@
 本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，支持发起BLE扫描、发送BLE广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的连接和传输数据。适用于智能穿戴设备、健康监测、物联网设备互联等低功耗短距离无线通信场景，有助于降低设备功耗、延长续航时间。
 
 > **说明：**
+>
+> - 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > - 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > - 接口中涉及的[UUID](../../connectivity/bluetooth/terminology.md#uuid)服务，可以通过工具函数[util.generateRandomUUID](../apis-arkts/js-apis-util.md#utilgeneraterandomuuid9)生成。
-
 
 
 ## 导入模块
@@ -34,6 +35,10 @@ type ProfileConnectionState = constant.ProfileConnectionState
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [constant.ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 蓝牙设备的profile连接状态。 |
@@ -48,10 +53,13 @@ type BluetoothAddress = common.BluetoothAddress
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [common.BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 蓝牙设备的地址信息。 |
-
 
 ## BluetoothTransport
 
@@ -59,18 +67,19 @@ type BluetoothTransport = connection.BluetoothTransport
 
 表示远端设备的传输类型。
 
-**起始版本**：26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
 | [connection.BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | 远端设备的传输类型。 |
-
 
 ## ble.createGattServer
 
@@ -84,6 +93,10 @@ createGattServer(): GattServer
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -113,6 +126,10 @@ createGattClientDevice(deviceId: string): GattClientDevice
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -156,13 +173,15 @@ createGattClientDevice(deviceId: string, setting: GattSetting): GattClientDevice
 - 通过[GattSetting](#gattsetting)设置连接的传输类型transport时，若不清楚设备的传输类型[BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport)，默认为[TRANSPORT_LE](js-apis-bluetooth-connection.md#bluetoothtransport)，但不能设置为[TRANSPORT_UNKNOWN](js-apis-bluetooth-connection.md#bluetoothtransport)（未知的设备传输方式），否则无法成功创建[GattClientDevice](#gattclientdevice)实例。
 - 若支持远端设备可用时自动连接，即GattSetting参数autoConnect设为true时，对端的[蓝牙设备地址类型](../../connectivity/bluetooth/bluetooth-overview.md#蓝牙设备地址类型)须为Public Address（公共设备地址）、Static Random Address（静态随机地址）或者是通过[connection.pairDevice](js-apis-bluetooth-connection.md#connectionpairdevice)配对后的Resolvable Private Address（可解析私有地址）。未配对的Resolvable Private Address（可解析私有地址）不支持远端设备可用时自动连接，调用connect也无法连接到对端设备。
 
-**起始版本**：26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -200,7 +219,6 @@ try {
 }
 ```
 
-
 ## ble.getConnectedBLEDevices
 
 getConnectedBLEDevices(): Array&lt;string&gt;
@@ -213,6 +231,10 @@ getConnectedBLEDevices(): Array&lt;string&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -258,6 +280,10 @@ getConnectedBLEDevices(profile: BleProfile): Array&lt;string&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：21
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名     | 类型                                     | 必填   | 说明                                  |
@@ -292,10 +318,11 @@ try {
 }
 ```
 
-
 ## ble.startBLEScan
 
-startBLEScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): void
+ArkTS-Dyn: startBLEScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): void
+
+ArkTS-Sta: startBLEScan(filters: Array&lt;ScanFilter&gt; | null, options?: ScanOptions): void
 
 发起BLE扫描流程。
 - 扫描结果会通过[ble.on('BLEDeviceFind')](#bleonbledevicefind)的回调函数获取到。只能扫描BLE设备，调用[ble.stopBLEScan](#blestopblescan)可以停止该方法开启的扫描流程。
@@ -310,11 +337,15 @@ startBLEScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名     | 类型                                     | 必填   | 说明                                  |
 | ------- | -------------------------------------- | ---- | ----------------------------------- |
-| filters | Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 表示扫描结果过滤策略集合，符合过滤条件的设备会被保留。<br>-若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。 |
+| filters | ArkTS-Dyn: Array&lt;[ScanFilter](#scanfilter)&gt;<br>ArkTS-Sta: Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 表示扫描结果过滤策略集合，符合过滤条件的设备会被保留。<br>-若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。 |
 | options | [ScanOptions](#scanoptions)            | 否    | 表示扫描的参数配置。不填写时使用默认配置。                     |
 
 **错误码**：
@@ -379,6 +410,10 @@ stopBLEScan(): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **错误码**：
 
 以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -422,6 +457,10 @@ startAdvertising(setting: AdvertiseSetting, advData: AdvertiseData, advResponse?
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -513,6 +552,10 @@ stopAdvertising(): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **错误码**：
 
 以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -538,7 +581,9 @@ try {
 
 ## ble.startAdvertising<sup>11+</sup>
 
-startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&lt;number&gt;): void
+ArkTS-Dyn: startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&lt;number&gt;): void
+
+ArkTS-Sta: startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&lt;int&gt;): void
 
 首次启动发送BLE广播报文。使用Callback异步回调。
 - 启动成功后，蓝牙子系统会分配相关资源，并使用Callback异步返回该广播的标识。
@@ -556,12 +601,16 @@ startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&l
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名               | 类型                                    | 必填  | 说明                             |
 | ------------------- | --------------------------------------- | ----- | ------------------------------- |
 | advertisingParams   | [AdvertisingParams](#advertisingparams11) | 是    | 启动BLE广播的相关参数。           |
-| callback            | AsyncCallback&lt;number&gt;             | 是    | 回调函数。当广播启动成功，err为undefined，data为分配的广播ID标识；否则为错误对象。 |
+| callback            | ArkTS-Dyn: AsyncCallback&lt;number&gt;<br>ArkTS-Sta: AsyncCallback&lt;int&gt;             | 是    | 回调函数。当广播启动成功，err为undefined，data为分配的广播ID标识；否则为错误对象。 |
 
 **错误码**：
 
@@ -579,6 +628,8 @@ startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&l
 |2902054 | The length of the advertising data exceeds the upper limit.<br>适用版本：20+        |
 
 **示例**：
+
+ArkTS-Dyn示例：
 
 ```js
 let manufactureValueBuffer = new Uint8Array(4);
@@ -641,10 +692,73 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import ble from '@ohos.bluetooth.ble';
+let manufactureValueBuffer = new Uint8Array(4);
+manufactureValueBuffer[0] = 1;
+manufactureValueBuffer[1] = 2;
+manufactureValueBuffer[2] = 3;
+manufactureValueBuffer[3] = 4;
+
+let serviceValueBuffer = new Uint8Array(4);
+serviceValueBuffer[0] = 4;
+serviceValueBuffer[1] = 6;
+serviceValueBuffer[2] = 7;
+serviceValueBuffer[3] = 8;
+console.info('manufactureValueBuffer = ' + JSON.stringify(manufactureValueBuffer));
+console.info('serviceValueBuffer = ' + JSON.stringify(serviceValueBuffer));
+try {
+    let setting: ble.AdvertiseSetting = {
+        interval: 150,
+        txPower: 0,
+        connectable: true
+    };
+    let manufactureDataUnit: ble.ManufactureData = {
+        manufactureId: 4567,
+        manufactureValue: manufactureValueBuffer.buffer
+    };
+    let serviceDataUnit: ble.ServiceData = {
+        serviceUuid: "00001888-0000-1000-8000-00805f9b34fb",
+        serviceValue: serviceValueBuffer.buffer
+    };
+    let advData: ble.AdvertiseData = {
+        serviceUuids: ["00001888-0000-1000-8000-00805f9b34fb"],
+        manufactureData: [manufactureDataUnit],
+        serviceData: [serviceDataUnit]
+    };
+    let advResponse: ble.AdvertiseData = {
+        serviceUuids: ["00001888-0000-1000-8000-00805f9b34fb"],
+        manufactureData: [manufactureDataUnit],
+        serviceData: [serviceDataUnit]
+    };
+    let advertisingParams: ble.AdvertisingParams = {
+        advertisingSettings: setting,
+        advertisingData: advData,
+        advertisingResponse: advResponse,
+        duration: 0
+    }
+    ble.startAdvertising(advertisingParams, (err: BusinessError<void> | null, outAdvHandle: int | undefined) => {
+        if (err?.code) {
+            return;
+        } else {
+            advHandle = outAdvHandle;
+            console.info('advHandle: ' + JSON.stringify(advHandle));
+        }
+    });
+} catch (err: BusinessError) {
+console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+}
+```
+
 
 ## ble.startAdvertising<sup>11+</sup>
 
-startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
+ArkTS-Dyn: startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
+
+ArkTS-Sta: startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;int&gt;
 
 首次启动发送BLE广播报文。使用Promise异步回调。
 - 启动成功后，蓝牙子系统会分配相关资源，并使用Promise异步返回该广播的标识。
@@ -662,6 +776,10 @@ startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名               | 类型                                   | 必填  | 说明                    |
@@ -672,7 +790,7 @@ startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
 
 | 类型                       | 说明                            |
 | -------------------------- | ------------------------------- |
-| Promise&lt;number&gt;      | 广播ID标识，通过promise形式获取。 |
+| ArkTS-Dyn: Promise&lt;number&gt;<br>ArkTS-Sta: Promise&lt;int&gt;      | 广播ID标识，通过promise形式获取。 |
 
 **错误码**：
 
@@ -764,6 +882,10 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams, callback: As
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -872,6 +994,10 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise&lt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -984,6 +1110,10 @@ disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, callback:
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名                    | 类型                                                   | 必填  | 说明                             |
@@ -1094,6 +1224,10 @@ disableAdvertising(advertisingDisableParams: AdvertisingDisableParams): Promise&
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名                    | 类型                                                   | 必填  | 说明                             |
@@ -1195,7 +1329,9 @@ try {
 
 ## ble.stopAdvertising<sup>11+</sup>
 
-stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): void
+ArkTS-Dyn: stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): void
+
+ArkTS-Sta: stopAdvertising(advertisingId: int, callback: AsyncCallback&lt;void&gt;): void
 
 完全停止发送BLE广播。使用Callback异步回调。
 - 与API version 11开始支持的[ble.startAdvertising](#blestartadvertising11)搭配使用，会释放已经申请的广播资源。
@@ -1209,11 +1345,15 @@ stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): voi
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名                    | 类型                          | 必填  | 说明                         |
 | ------------------------- | ---------------------------- | ----- | --------------------------- |
-| advertisingId             | number                       | 是    | 需要停止的广播ID标识。        |
+| advertisingId             | ArkTS-Dyn: number<br>ArkTS-Sta: int         | 是    | 需要停止的广播ID标识。        |
 | callback                  | AsyncCallback&lt;void&gt;    | 是    | 回调函数。当完全停止广播成功，err为undefined，否则为错误对象。                   |
 
 **错误码**：
@@ -1297,10 +1437,11 @@ try {
 }
 ```
 
-
 ## ble.stopAdvertising<sup>11+</sup>
 
-stopAdvertising(advertisingId: number): Promise&lt;void&gt;
+ArkTS-Dyn: stopAdvertising(advertisingId: number): Promise&lt;void&gt;
+
+ArkTS-Sta: stopAdvertising(advertisingId: int): Promise&lt;void&gt;
 
 完全停止发送BLE广播。使用Promise异步回调。
 - 与API version 11开始支持的[ble.startAdvertising](#blestartadvertising11)搭配使用，会释放已经申请的广播资源。
@@ -1314,11 +1455,15 @@ stopAdvertising(advertisingId: number): Promise&lt;void&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名                    | 类型                          | 必填  | 说明                         |
 | ------------------------- | ---------------------------- | ----- | --------------------------- |
-| advertisingId             | number                       | 是    | 需要停止的广播ID标识。        |
+| advertisingId             | ArkTS-Dyn: number<br>ArkTS-Sta: int         | 是    | 需要停止的广播ID标识。        |
 
 **返回值**：
 
@@ -1406,7 +1551,6 @@ try {
 }
 ```
 
-
 ## ble.on('advertisingStateChange')<sup>11+</sup>
 
 on(type: 'advertisingStateChange', callback: Callback&lt;AdvertisingStateChangeInfo&gt;): void
@@ -1418,6 +1562,12 @@ on(type: 'advertisingStateChange', callback: Callback&lt;AdvertisingStateChangeI
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[ble.onAdvertisingStateChange](#bleonadvertisingstatechange)。
+
+**ArkTS-Dyn起始版本**：11
 
 **参数**：
 
@@ -1451,6 +1601,49 @@ try {
 }
 ```
 
+## ble.onAdvertisingStateChange
+
+onAdvertisingStateChange(callback: Callback&lt;AdvertisingStateChangeInfo&gt;): void
+
+订阅BLE广播状态。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;AdvertisingStateChangeInfo&gt; | 是 | 回调函数，返回广播状态信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: ble.AdvertisingStateChangeInfo) {
+    console.info('bluetooth advertising state = ' + JSON.stringify(data));
+}
+try {
+    ble.onAdvertisingStateChange(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## ble.off('advertisingStateChange')<sup>11+</sup>
 
@@ -1463,6 +1656,12 @@ off(type: 'advertisingStateChange', callback?: Callback&lt;AdvertisingStateChang
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[ble.offAdvertisingStateChange](#bleoffadvertisingstatechange)。
+
+**ArkTS-Dyn起始版本**：11
 
 **参数**：
 
@@ -1497,6 +1696,50 @@ try {
 }
 ```
 
+## ble.offAdvertisingStateChange
+
+offAdvertisingStateChange(callback?: Callback&lt;AdvertisingStateChangeInfo&gt;): void
+
+取消订阅BLE广播状态。使用callback异步回调。广播停止或启动将不再收到通知。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[ble.off('advertisingStateChange')](#bleoffadvertisingstatechange11)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;AdvertisingStateChangeInfo&gt; | 否 | 回调函数，与[ble.onAdvertisingStateChange](#bleonadvertisingstatechange)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: ble.AdvertisingStateChangeInfo) {
+    console.info('bluetooth advertising state = ' + JSON.stringify(data));
+}
+try {
+    ble.onAdvertisingStateChange( onReceiveEvent);
+    ble.offAdvertisingStateChange( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## ble.on('BLEDeviceFind')
 
@@ -1511,6 +1754,12 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): vo
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[ble.onBLEDeviceFind](#bleonbledevicefind-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -1544,6 +1793,49 @@ try {
 }
 ```
 
+## ble.onBLEDeviceFind
+
+onBLEDeviceFind(callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): void
+
+订阅BLE设备扫描结果上报事件。使用callback异步回调。 如果应用使用ohos.permission.GET_BLUETOOTH_PEERS_MAC权限，则对端设备地址的类型为真实类型。 否则，对端设备地址的类型为虚拟类型。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[ble.on('BLEDeviceFind')](#bleonbledevicefind)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;Array&lt;ScanResult&gt;&gt; | 是 | 回调函数，返回扫描结果的集合。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: Array<ble.ScanResult>) {
+    console.info('bluetooth device find = '+ JSON.stringify(data));
+}
+try {
+    ble.onBLEDeviceFind(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## ble.off('BLEDeviceFind')
 
@@ -1560,6 +1852,12 @@ off(type: 'BLEDeviceFind', callback?: Callback&lt;Array&lt;ScanResult&gt;&gt;): 
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[ble.offBLEDeviceFind](#bleoffbledevicefind-1)。
+
+**ArkTS-Dyn起始版本**：10
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -1570,7 +1868,6 @@ off(type: 'BLEDeviceFind', callback?: Callback&lt;Array&lt;ScanResult&gt;&gt;): 
 **错误码**：
 
 以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
@@ -1594,6 +1891,50 @@ try {
 }
 ```
 
+## ble.offBLEDeviceFind
+
+offBLEDeviceFind(callback?: Callback&lt;Array&lt;ScanResult&gt;&gt;): void
+
+取消订阅BLE设备扫描结果上报事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[ble.off('BLEDeviceFind')](#bleoffbledevicefind)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;Array&lt;ScanResult&gt;&gt; | 否 | 回调函数，与[ble.onBLEDeviceFind](#bleonbledevicefind-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+function onReceiveEvent(data: Array<ble.ScanResult>) {
+    console.info('bluetooth device find = '+ JSON.stringify(data));
+}
+try {
+    ble.onBLEDeviceFind( onReceiveEvent);
+    ble.offBLEDeviceFind( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ## GattServer
 
@@ -1616,6 +1957,10 @@ server端添加服务。该操作会在蓝牙子系统中注册该服务，表�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -1686,6 +2031,10 @@ removeService(serviceUuid: string): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名         | 类型     | 必填   | 说明                                       |
@@ -1724,8 +2073,6 @@ removeAllServices(): void
 
 删除server端所有服务。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
@@ -1733,6 +2080,10 @@ removeAllServices(): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **错误码**：
 
@@ -1756,7 +2107,6 @@ try {
 }
 ```
 
-
 ### getService<sup>22+</sup>
 
 getService(serviceUuid: string): GattService
@@ -1771,6 +2121,10 @@ getService(serviceUuid: string): GattService
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -1814,7 +2168,6 @@ try {
 }
 ```
 
-
 ### getServices<sup>22+</sup>
 
 getServices(): GattService[]
@@ -1828,6 +2181,10 @@ server端获取本端已添加的服务能力。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -1863,7 +2220,6 @@ try {
 }
 ```
 
-
 ### close
 
 close(): void
@@ -1877,6 +2233,10 @@ close(): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **错误码**：
 
@@ -1914,8 +2274,6 @@ connect(deviceId: string, autoConnect?: boolean): void
 - 当server端想要断开连接时，可主动调用[disconnect](#disconnect)。
 - 调用该接口进行直接连接（[autoConnect](#gattsetting)为false）时，若连接未成功建立，最多等待30秒后会返回超时失败。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
@@ -1923,6 +2281,10 @@ connect(deviceId: string, autoConnect?: boolean): void
 **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -1956,7 +2318,6 @@ try {
 }
 ```
 
-
 ### disconnect
 
 disconnect(deviceId: string): void
@@ -1965,8 +2326,6 @@ disconnect(deviceId: string): void
 
 可通过订阅[on('connectionStateChange')](#onconnectionstatechange)事件来感知连接状态。
 
-**起始版本**：26.0.0
-
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
@@ -1974,6 +2333,10 @@ disconnect(deviceId: string): void
 **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -2005,7 +2368,6 @@ try {
 }
 ```
 
-
 ### notifyCharacteristicChanged
 
 notifyCharacteristicChanged(deviceId: string, notifyCharacteristic: NotifyCharacteristic, callback: AsyncCallback&lt;void&gt;): void
@@ -2024,6 +2386,10 @@ server端发送特征值变化通知或者指示给client端。使用Callback异
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -2090,6 +2456,10 @@ server端发送特征值变化通知或者指示给client端。使用Promise异�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -2160,6 +2530,10 @@ client请求是指通过下述接口订阅回调收到的请求消息：
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名            | 类型                                | 必填   | 说明              |
@@ -2217,6 +2591,12 @@ server端订阅client的特征值读请求事件，server端收到该事件后�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onCharacteristicRead](#oncharacteristicread-1)。
+
+**ArkTS-Dyn起始版本**：10
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                    |
@@ -2259,6 +2639,59 @@ function ReadCharacteristicReq(characteristicReadRequest: ble.CharacteristicRead
 gattServer.on('characteristicRead', ReadCharacteristicReq);
 ```
 
+### onCharacteristicRead
+
+onCharacteristicRead(callback: Callback&lt;CharacteristicReadRequest&gt;): void
+
+server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse](#sendresponse)接口回复client。使用callback异步回调。如果应用使用ohos.permission.GET_BLUETOOTH_PEERS_MAC权限，则对端设备地址的类型为真实类型。否则，对端设备地址的类型为虚拟类型。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('characteristicRead')](#oncharacteristicread)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;CharacteristicReadRequest&gt; | 是 | 回调函数，返回client端发送的读请求数据。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+let arrayBufferCCC = new ArrayBuffer(8);
+let cccValue = new Uint8Array(arrayBufferCCC);
+cccValue[0] = 1;
+let gattServer: ble.GattServer = ble.createGattServer();
+function ReadCharacteristicReq(characteristicReadRequest: ble.CharacteristicReadRequest) {
+    let deviceId: string = characteristicReadRequest.deviceId;
+    let transId: number = characteristicReadRequest.transId;
+    let offset: number = characteristicReadRequest.offset;
+    let characteristicUuid: string = characteristicReadRequest.characteristicUuid;
+
+    let serverResponse: ble.ServerResponse = {deviceId: deviceId, transId: transId, status: 0, offset: offset, value:arrayBufferCCC};
+
+    try {
+        gattServer.sendResponse(serverResponse);
+    } catch (err) {
+        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    }
+}
+gattServer.onCharacteristicRead(ReadCharacteristicReq);
+```
 
 ### off('characteristicRead')
 
@@ -2273,6 +2706,12 @@ server端取消订阅client的特征值读请求事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offCharacteristicRead](#offcharacteristicread-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2303,6 +2742,46 @@ try {
 }
 ```
 
+### offCharacteristicRead
+
+offCharacteristicRead(callback?: Callback&lt;CharacteristicReadRequest&gt;): void
+
+server端取消订阅client的特征值读请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('characteristicRead')](#offcharacteristicread)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;CharacteristicReadRequest&gt; | 否 | 回调函数，与[onCharacteristicRead](#oncharacteristicread-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.offCharacteristicRead();
+} catch (err) {
+    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+}
+```
 
 ### on('characteristicWrite')
 
@@ -2317,6 +2796,12 @@ server端订阅client的特征值写请求事件，server端收到该事件后�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onCharacteristicWrite](#oncharacteristicwrite-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2363,6 +2848,62 @@ function WriteCharacteristicReq(characteristicWriteRequest: ble.CharacteristicWr
 gattServer.on('characteristicWrite', WriteCharacteristicReq);
 ```
 
+### onCharacteristicWrite
+
+onCharacteristicWrite(callback: Callback&lt;CharacteristicWriteRequest&gt;): void
+
+server端订阅client的特征值写请求事件，server端收到该事件后需要根据[CharacteristicWriteRequest](#characteristicwriterequest)中的needRsp决定是否调用[sendResponse](#sendresponse)接口回复client。使用callback异步回调。如果应用使用ohos.permission.GET_BLUETOOTH_PEERS_MAC权限，则对端设备地址的类型为真实类型。否则，对端设备地址的类型为虚拟类型。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('characteristicWrite')](#oncharacteristicwrite)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;CharacteristicWriteRequest&gt; | 是 | 回调函数，返回client端发送的写请求数据。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+let arrayBufferCCC = new ArrayBuffer(8);
+let cccValue = new Uint8Array(arrayBufferCCC);
+let gattServer: ble.GattServer = ble.createGattServer();
+function WriteCharacteristicReq(characteristicWriteRequest: ble.CharacteristicWriteRequest) {
+    let deviceId: string = characteristicWriteRequest.deviceId;
+    let transId: number = characteristicWriteRequest.transId;
+    let offset: number = characteristicWriteRequest.offset;
+    let isPrepared: boolean = characteristicWriteRequest.isPrepared;
+    let needRsp: boolean = characteristicWriteRequest.needRsp;
+    let value: Uint8Array =  new Uint8Array(characteristicWriteRequest.value);
+    let characteristicUuid: string = characteristicWriteRequest.characteristicUuid;
+
+    cccValue[0] = value[0];
+    let serverResponse: ble.ServerResponse = {deviceId: deviceId, transId: transId, status: 0, offset: offset, value:arrayBufferCCC};
+
+    try {
+        gattServer.sendResponse(serverResponse);
+    } catch (err) {
+        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    }
+}
+gattServer.onCharacteristicWrite(WriteCharacteristicReq);
+```
 
 ### off('characteristicWrite')
 
@@ -2377,6 +2918,12 @@ server端取消订阅client的特征值写请求事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offCharacteristicWrite](#offcharacteristicwrite-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2407,6 +2954,46 @@ try {
 }
 ```
 
+### offCharacteristicWrite
+
+offCharacteristicWrite(callback?: Callback&lt;CharacteristicWriteRequest&gt;): void
+
+server端取消订阅client的特征值写请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('characteristicWrite')](#offcharacteristicwrite)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;CharacteristicWriteRequest&gt; | 否 | 回调函数，与[onCharacteristicWrite](#oncharacteristicwrite-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.offCharacteristicWrite();
+} catch (err) {
+    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+}
+```
 
 ### on('descriptorRead')
 
@@ -2421,6 +3008,12 @@ server端订阅client的描述符读请求事件，server端收到该事件后�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onDescriptorRead](#ondescriptorread-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2464,6 +3057,59 @@ function ReadDescriptorReq(descriptorReadRequest: ble.DescriptorReadRequest) {
 gattServer.on('descriptorRead', ReadDescriptorReq);
 ```
 
+### onDescriptorRead
+
+onDescriptorRead(callback: Callback&lt;DescriptorReadRequest&gt;): void
+
+server端订阅client的描述符读请求事件，server端收到该事件后需要调用[sendResponse](#sendresponse)接口回复client。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('descriptorRead')](#ondescriptorread)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;DescriptorReadRequest&gt; | 是 | 回调函数，返回client端发送的描述符读请求数据。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+let arrayBufferDesc = new ArrayBuffer(8);
+let descValue = new Uint8Array(arrayBufferDesc);
+descValue[0] = 1;
+let gattServer: ble.GattServer = ble.createGattServer();
+function ReadDescriptorReq(descriptorReadRequest: ble.DescriptorReadRequest) {
+    let deviceId: string = descriptorReadRequest.deviceId;
+    let transId: number = descriptorReadRequest.transId;
+    let offset: number = descriptorReadRequest.offset;
+    let descriptorUuid: string = descriptorReadRequest.descriptorUuid;
+
+    let serverResponse: ble.ServerResponse = {deviceId: deviceId, transId: transId, status: 0, offset: offset, value:arrayBufferDesc};
+
+    try {
+        gattServer.sendResponse(serverResponse);
+    } catch (err) {
+        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    }
+}
+gattServer.onDescriptorRead(ReadDescriptorReq);
+```
 
 ### off('descriptorRead')
 
@@ -2478,6 +3124,12 @@ server端取消订阅client的描述符读请求事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offDescriptorRead](#offdescriptorread-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2508,6 +3160,46 @@ try {
 }
 ```
 
+### offDescriptorRead
+
+offDescriptorRead(callback?: Callback&lt;DescriptorReadRequest&gt;): void
+
+server端取消订阅client的描述符读请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('descriptorRead')](#offdescriptorread)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;DescriptorReadRequest&gt; | 否 | 回调函数，与[onDescriptorRead](#ondescriptorread-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.offDescriptorRead();
+} catch (err) {
+    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+}
+```
 
 ### on('descriptorWrite')
 
@@ -2522,6 +3214,12 @@ server端订阅client的描述符写请求事件，server端收到该事件后�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onDescriptorWrite](#ondescriptorwrite-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2568,6 +3266,62 @@ function WriteDescriptorReq(descriptorWriteRequest: ble.DescriptorWriteRequest) 
 gattServer.on('descriptorWrite', WriteDescriptorReq);
 ```
 
+### onDescriptorWrite
+
+onDescriptorWrite(callback: Callback&lt;DescriptorWriteRequest&gt;): void
+
+server端订阅client的描述符写请求事件，server端收到该事件后需要根据[DescriptorWriteRequest](#descriptorwriterequest)里的needRsp决定是否调用[sendResponse](#sendresponse)接口回复client。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('descriptorWrite')](#ondescriptorwrite)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;DescriptorWriteRequest&gt; | 是 | 回调函数，返回client端发送的描述符写请求数据。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+let arrayBufferDesc = new ArrayBuffer(8);
+let descValue = new Uint8Array(arrayBufferDesc);
+let gattServer: ble.GattServer = ble.createGattServer();
+function WriteDescriptorReq(descriptorWriteRequest: ble.DescriptorWriteRequest) {
+    let deviceId: string = descriptorWriteRequest.deviceId;
+    let transId: number = descriptorWriteRequest.transId;
+    let offset: number = descriptorWriteRequest.offset;
+    let isPrepared: boolean = descriptorWriteRequest.isPrepared;
+    let needRsp: boolean = descriptorWriteRequest.needRsp;
+    let value: Uint8Array = new Uint8Array(descriptorWriteRequest.value);
+    let descriptorUuid: string = descriptorWriteRequest.descriptorUuid;
+
+    descValue[0] = value[0];
+    let serverResponse: ble.ServerResponse = {deviceId: deviceId, transId: transId, status: 0, offset: offset, value:arrayBufferDesc};
+
+    try {
+        gattServer.sendResponse(serverResponse);
+    } catch (err) {
+        console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+    }
+}
+gattServer.onDescriptorWrite(WriteDescriptorReq);
+```
 
 ### off('descriptorWrite')
 
@@ -2582,6 +3336,12 @@ server端取消订阅client的描述符写请求事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offDescriptorWrite](#offdescriptorwrite-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2612,6 +3372,46 @@ gattServer.off('descriptorWrite');
 }
 ```
 
+### offDescriptorWrite
+
+offDescriptorWrite(callback?: Callback&lt;DescriptorWriteRequest&gt;): void
+
+server端取消订阅client的描述符写请求事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('descriptorWrite')](#offdescriptorwrite)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;DescriptorWriteRequest&gt; | 否 | 回调函数，与[onDescriptorWrite](#ondescriptorwrite-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+let gattServer: ble.GattServer = ble.createGattServer();
+gattServer.offDescriptorWrite();
+} catch (err) {
+    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+}
+```
 
 ### on('connectionStateChange')
 
@@ -2626,6 +3426,12 @@ server端订阅GATT profile协议的连接状态变化事件。使用Callback异
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onConnectionStateChange](#onconnectionstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2661,6 +3467,51 @@ try {
 }
 ```
 
+### onConnectionStateChange
+
+onConnectionStateChange(callback: Callback&lt;BLEConnectionChangeState&gt;): void
+
+server端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('connectionStateChange')](#onconnectionstatechange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BLEConnectionChangeState&gt; | 是 | 回调函数，返回server端连接状态变化信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { constant } from '@kit.ConnectivityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+let connected = (bleConnectionChangeState: ble.BLEConnectionChangeState) => {
+    let deviceId: string = bleConnectionChangeState.deviceId;
+    let status: constant.ProfileConnectionState = bleConnectionChangeState.state;
+}
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.onConnectionStateChange(connected);
+} catch (err) {
+    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+}
+```
 
 ### off('connectionStateChange')
 
@@ -2675,6 +3526,12 @@ server端取消订阅GATT profile协议的连接状态变化事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offConnectionStateChange](#offconnectionstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2705,6 +3562,46 @@ try {
 }
 ```
 
+### offConnectionStateChange
+
+offConnectionStateChange(callback?: Callback&lt;BLEConnectionChangeState&gt;): void
+
+server端取消订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('connectionStateChange')](#offconnectionstatechange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;StateChangeParam&gt; | 否 | 回调函数，与[onConnectionStateChange](#onconnectionstatechange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.offConnectionStateChange();
+} catch (err) {
+    console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
+}
+```
 
 ### on('BLEMtuChange')
 
@@ -2717,6 +3614,12 @@ server端订阅MTU（最大传输单元）大小变更事件。使用Callback异
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onBLEMtuChange](#onblemtuchange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2749,6 +3652,48 @@ try {
 }
 ```
 
+### onBLEMtuChange
+
+onBLEMtuChange(callback: Callback&lt;int&gt;): void
+
+client端订阅MTU（最大传输单元）大小变更事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('BLEMtuChange')](#onblemtuchange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;int&gt; | 是 | 回调函数，返回server端MTU大小变更信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.onBLEMtuChange((mtu: number) => {
+    console.info('BLEMtuChange, mtu: ' + mtu);
+    });
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### off('BLEMtuChange')
 
@@ -2761,6 +3706,12 @@ server端取消订阅MTU（最大传输单元）大小变更事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offBLEMtuChange](#offblemtuchange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -2791,6 +3742,47 @@ try {
 }
 ```
 
+### offBLEMtuChange
+
+offBLEMtuChange(callback?: Callback&lt;int&gt;): void
+
+client端取消订阅MTU（最大传输单元）大小变更事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('BLEMtuChange')](#offblemtuchange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;int&gt; | 否 | 回调函数，与[onBLEMtuChange](#onblemtuchange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattServer: ble.GattServer = ble.createGattServer();
+    gattServer.offBLEMtuChange();
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ### getConnectedState<sup>22+</sup>
 
 getConnectedState(deviceId: string): ProfileConnectionState
@@ -2802,6 +3794,10 @@ getConnectedState(deviceId: string): ProfileConnectionState
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -2854,6 +3850,10 @@ readPhy(deviceId: string): Promise&lt;PhyValue&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -2909,6 +3909,10 @@ server端设置和指定设备连接链路的物理通道类型。使用Promise�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -2962,6 +3966,10 @@ onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -3003,6 +4011,10 @@ offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -3032,7 +4044,6 @@ try {
 }
 ```
 
-
 ## GattClientDevice
 
 GATT客户端类，提供了和服务端进行连接和数据传输等操作方法。
@@ -3057,6 +4068,10 @@ client端主动发起和server蓝牙设备的GATT协议连接。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **错误码**：
 
@@ -3099,6 +4114,10 @@ client断开与远端蓝牙低功耗设备的连接。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **错误码**：
 
 以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
@@ -3137,6 +4156,10 @@ close(): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **错误码**：
 
@@ -3178,6 +4201,10 @@ client获取server端设备名称。使用Callback异步回调。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -3238,6 +4265,10 @@ client获取server端设备名称。使用Promise异步回调。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **返回值**：
 
@@ -3306,6 +4337,10 @@ client获取server端支持的所有服务能力，即服务发现流程。使�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                       |
@@ -3358,7 +4393,6 @@ try {
 }
 ```
 
-
 ### getServices
 
 getServices(): Promise&lt;Array&lt;GattService&gt;&gt;
@@ -3374,6 +4408,10 @@ client端获取server端支持的所有服务能力，即服务发现流程。�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -3417,7 +4455,6 @@ try {
 }
 ```
 
-
 ### refreshServices
 
 refreshServices(): Promise&lt;void&gt;
@@ -3428,14 +4465,15 @@ client端刷新已连接server端设备的服务信息。使用Promise异步回�
 - 需先调用[connect](#connect)方法，待GATT profile连接成功后方可使用；建议已通过[getServices](#getservices)方法获取过服务信息后再调用本接口。
 - 调用本接口会重新触发服务发现，属于耗时操作，建议在服务发现失败后尝试恢复等场景调用。比如：设备MTU异常导致服务发现失败场景；server端添加或删除服务时，client端未感知场景等。
 
-
-**起始版本**： 26.1.0
-
 **模型约束**： 此接口仅可在Stage模型下使用。
 
 **需要权限**： ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**： SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：26.1.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -3484,7 +4522,6 @@ try {
 }
 ```
 
-
 ### readCharacteristicValue
 
 readCharacteristicValue(characteristic: BLECharacteristic, callback: AsyncCallback&lt;BLECharacteristic&gt;): void
@@ -3501,6 +4538,10 @@ client端从指定的server端特征值读取数据。使用Callback异步回调
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -3565,7 +4606,6 @@ try {
 }
 ```
 
-
 ### readCharacteristicValue
 
 readCharacteristicValue(characteristic: BLECharacteristic): Promise&lt;BLECharacteristic&gt;
@@ -3580,6 +4620,10 @@ client端从指定的server端特征值读取数据。使用Promise异步回调�
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -3656,6 +4700,10 @@ client端从指定的server端描述符读取数据。使用Callback异步回调
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名        | 类型                                       | 必填   | 说明                      |
@@ -3728,6 +4776,10 @@ client端从指定的server端描述符读取数据。使用Promise异步回调�
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名        | 类型                              | 必填   | 说明       |
@@ -3798,6 +4850,10 @@ client端向指定的server端特征值写入数据。使用Callback异步回调
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名            | 类型                                      | 必填   | 说明                  |
@@ -3858,7 +4914,6 @@ try {
 }
 ```
 
-
 ### writeCharacteristicValue
 
 writeCharacteristicValue(characteristic: BLECharacteristic, writeType: GattWriteType): Promise&lt;void&gt;
@@ -3875,6 +4930,10 @@ client端向指定的server端特征值写入数据。使用Promise异步回调�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -3935,7 +4994,6 @@ try {
 }
 ```
 
-
 ### writeDescriptorValue
 
 writeDescriptorValue(descriptor: BLEDescriptor, callback: AsyncCallback&lt;void&gt;): void
@@ -3953,6 +5011,10 @@ client端向指定的server端描述符写入数据。使用Callback异步回调
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -4007,7 +5069,6 @@ try {
 }
 ```
 
-
 ### writeDescriptorValue
 
 writeDescriptorValue(descriptor: BLEDescriptor): Promise&lt;void&gt;
@@ -4025,6 +5086,10 @@ client端向指定的server端描述符写入数据。使用Promise异步回调�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -4080,10 +5145,11 @@ try {
 }
 ```
 
-
 ### getRssiValue
 
-getRssiValue(callback: AsyncCallback&lt;number&gt;): void
+ArkTS-Dyn: getRssiValue(callback: AsyncCallback&lt;number&gt;): void
+
+ArkTS-Sta: getRssiValue(callback: AsyncCallback&lt;int&gt;): void
 
 client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用Callback异步回调。<br>
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
@@ -4096,11 +5162,15 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型                          | 必填   | 说明                             |
 | -------- | --------------------------- | ---- | ------------------------------ |
-| callback | AsyncCallback&lt;number&gt; | 是    | 回调函数。获取链路信号强度成功，err为undefined，data为获取到的信号强度值，单位：dBm；否则为错误对象。 |
+| callback | ArkTS-Dyn: AsyncCallback&lt;number&gt;<br>ArkTS-Sta: AsyncCallback&lt;int&gt; | 是 | 回调函数。获取链路信号强度成功，err为undefined，data为获取到的信号强度值，单位：dBm；否则为错误对象。 |
 
 **错误码**：
 
@@ -4117,6 +5187,8 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 
 **示例**：
 
+ArkTS-Dyn示例：
+
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // callback
@@ -4132,10 +5204,30 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import ble from '@ohos.bluetooth.ble';
+
+// callback
+try {
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
+    gattClient.connect();
+    gattClient.getRssiValue((err: BusinessError, data: int) => {
+        console.info('rssi err ' + JSON.stringify(err));
+        console.info('rssi value' + JSON.stringify(data));
+    })
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### getRssiValue
 
-getRssiValue(): Promise&lt;number&gt;
+ArkTS-Dyn: getRssiValue(): Promise&lt;number&gt;
+
+ArkTS-Sta: getRssiValue(): Promise&lt;int&gt;
 
 client端获取GATT连接链路信号强度 (Received Signal Strength Indication, RSSI)。使用Promise异步回调。<br>
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
@@ -4148,11 +5240,15 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **返回值**：
 
 | 类型                    | 说明                                |
 | --------------------- | --------------------------------- |
-| Promise&lt;number&gt; | Promise对象。返回链路的信号强度，单位：dBm。 |
+| ArkTS-Dyn: Promise&lt;number&gt;<br>ArkTS-Sta: Promise&lt;int&gt; | Promise对象。返回链路的信号强度，单位：dBm。 |
 
 **错误码**：
 
@@ -4169,6 +5265,8 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 
 **示例**：
 
+ArkTS-Dyn示例：
+
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // promise
@@ -4182,15 +5280,33 @@ try {
 }
 ```
 
+ArkTS-Sta示例：
+
+```ts
+import { BusinessError } from '@ohos.base';
+import ble from '@ohos.bluetooth.ble';
+
+// promise
+try {
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
+    gattClient.getRssiValue().then((data: int) => {
+        console.info('rssi' + JSON.stringify(data));
+    })
+} catch (err: BusinessError) {
+console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### setBLEMtuSize
 
-setBLEMtuSize(mtu: number): void
+ArkTS-Dyn: setBLEMtuSize(mtu: number): void
+
+ArkTS-Sta: setBLEMtuSize(mtu: int): void
 
 client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。<br>
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。<br>
 - 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。<br>
-- 通过[on('BLEMtuChange')](#onblemtuchange-1)，订阅MTU协商结果。<br>
+- 通过[on('BLEMtuChange')](#onblemtuchange-2)，订阅MTU协商结果。<br>
 - 如果未协商，MTU大小默认为23字节。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -4201,11 +5317,15 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名  | 类型     | 必填   | 说明             |
 | ---- | ------ | ---- | -------------- |
-| mtu  | number | 是    | 需要协商的mtu大小，取值范围：[23, 517]，单位：Byte。 |
+| mtu  | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是    | 需要协商的mtu大小，取值范围：[23, 517]，单位：Byte。 |
 
 **错误码**：
 
@@ -4234,15 +5354,15 @@ try {
 
 ### setBLEMtu
 
-setBLEMtu(mtu: number): Promise&lt;number&gt;
+ArkTS-Dyn: setBLEMtu(mtu: number): Promise&lt;number&gt;
 
-client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-1)事件获取协商结果。<br>
+ArkTS-Sta: setBLEMtu(mtu: int): Promise&lt;int&gt;
+
+client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-2)事件获取协商结果。<br>
 - 需先调用[connect](#connect-1)方法，等GATT profile连接成功后才能使用。<br>
 - 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。
 - 需保证入参符合取值范围，不在取值范围内会直接返回异常。<br>
 - 如果未协商，MTU大小默认为23字节。
-
-**起始版本**：26.0.0
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -4252,18 +5372,21 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名  | 类型     | 必填   | 说明             |
 | ---- | ------ | ---- | -------------- |
-| mtu  | number | 是    | 需要协商的mtu大小，取值范围：[23, 517]，单位：Byte。 |
+| mtu | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 需要协商的mtu大小，取值范围：[23, 517]，单位：Byte。 |
 
 **返回值**：
 
 | 类型                    | 说明                                |
 | --------------------- | --------------------------------- |
-| Promise&lt;number&gt; | Promise对象，返回实际协商成功的Mtu结果，单位：Byte。 |
-
+| ArkTS-Dyn: Promise&lt;number&gt;<br>ArkTS-Sta: Promise&lt;int&gt; | Promise对象，返回实际协商成功的Mtu结果，单位：Byte。 |
 
 **错误码**：
 
@@ -4277,7 +5400,6 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu
 |2900099 | Operation failed.                        |
 |2901003 | The connection is not established.                |
 
-
 **示例**：
 
 ```js
@@ -4290,7 +5412,6 @@ try {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
 ```
-
 
 ### setCharacteristicChangeNotification
 
@@ -4312,6 +5433,10 @@ client端启用或者禁用接收server端特征值内容变更通知的能力�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -4366,7 +5491,6 @@ try {
 
 ```
 
-
 ### setCharacteristicChangeNotification
 
 setCharacteristicChangeNotification(characteristic: BLECharacteristic, enable: boolean): Promise&lt;void&gt;
@@ -4387,6 +5511,10 @@ client端启用或者禁用接收server端特征值内容变更通知的能力�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -4440,7 +5568,6 @@ try {
 
 ```
 
-
 ### setCharacteristicChangeIndication
 
 setCharacteristicChangeIndication(characteristic: BLECharacteristic, enable: boolean, callback: AsyncCallback&lt;void&gt;): void
@@ -4461,6 +5588,10 @@ client端启用或者禁用接收server端特征值内容变更指示的能力�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -4537,6 +5668,10 @@ client端启用或者禁用接收server端特征值内容变更指示的能力�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名            | 类型                                      | 必填   | 说明                            |
@@ -4605,6 +5740,12 @@ client端订阅server端特征值变化事件。使用Callback异步回调。<br
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onBLECharacteristicChange](#onblecharacteristicchange-1)。
+
+**ArkTS-Dyn起始版本**：10
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -4639,6 +5780,51 @@ try {
 }
 ```
 
+### onBLECharacteristicChange
+
+onBLECharacteristicChange(callback: Callback&lt;BLECharacteristic&gt;): void
+
+client端订阅server端特征值变化事件。使用callback异步回调。<br>
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('BLECharacteristicChange')](#onblecharacteristicchange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BLECharacteristic&gt; | 是 | 回调函数，返回client端接收到的特征值变化数据。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+function CharacteristicChange(characteristicChangeReq: ble.BLECharacteristic) {
+    let serviceUuid: string = characteristicChangeReq.serviceUuid;
+    let characteristicUuid: string = characteristicChangeReq.characteristicUuid;
+    let value: Uint8Array = new Uint8Array(characteristicChangeReq.characteristicValue);
+}
+try {
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+    device.onBLECharacteristicChange(CharacteristicChange);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### off('BLECharacteristicChange')
 
@@ -4653,6 +5839,12 @@ client端取消订阅server端特征值变化事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offBLECharacteristicChange](#offblecharacteristicchange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -4683,6 +5875,46 @@ try {
 }
 ```
 
+### offBLECharacteristicChange
+
+offBLECharacteristicChange(callback?: Callback&lt;BLECharacteristic&gt;): void
+
+client端取消订阅server端特征值变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('BLECharacteristicChange')](#offblecharacteristicchange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BLECharacteristic&gt; | 否 | 回调函数，与[onBLECharacteristicChange](#onblecharacteristicchange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+    device.offBLECharacteristicChange();
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### on('BLEConnectionStateChange')
 
@@ -4697,6 +5929,12 @@ client端订阅GATT profile协议的连接状态变化事件。使用Callback异
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onBLEConnectionStateChange](#onbleconnectionstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -4731,6 +5969,50 @@ try {
 }
 ```
 
+### onBLEConnectionStateChange
+
+onBLEConnectionStateChange(callback: Callback&lt;BLEConnectionChangeState&gt;): void
+
+client端订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('BLEConnectionStateChange')](#onbleconnectionstatechange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BLEConnectionStateChange&gt; | 是 | 回调函数，返回client端连接状态变化信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
+    console.info('bluetooth connect state changed');
+    let connectState: ble.ProfileConnectionState = state.state;
+}
+try {
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+    device.onBLEConnectionStateChange(ConnectStateChanged);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### off('BLEConnectionStateChange')
 
@@ -4745,6 +6027,12 @@ client端取消订阅GATT profile协议的连接状态变化事件。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offBLEConnectionStateChange](#offbleconnectionstatechange-1)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -4775,6 +6063,46 @@ try {
 }
 ```
 
+### offBLEConnectionStateChange
+
+offBLEConnectionStateChange(callback?: Callback&lt;BLEConnectionChangeState&gt;): void
+
+client端取消订阅GATT profile协议的连接状态变化事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('BLEConnectionStateChange')](#offbleconnectionstatechange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;BLEConnectionStateChange&gt; | 否 | 回调函数，与[onBLEConnectionStateChange](#onbleconnectionstatechange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+    device.offBLEConnectionStateChange();
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### on('BLEMtuChange')
 
@@ -4789,6 +6117,12 @@ client端订阅MTU（最大传输单元）大小变更事件。使用Callback异
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onBLEMtuChange](#onblemtuchange-3)。
+
+**ArkTS-Dyn起始版本**：10
 
 **参数**：
 
@@ -4821,6 +6155,48 @@ try {
 }
 ```
 
+### onBLEMtuChange
+
+onBLEMtuChange(callback: Callback&lt;int&gt;): void
+
+client端订阅MTU（最大传输单元）大小变更事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('BLEMtuChange')](#onblemtuchange-2)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;int&gt; | 是 | 回调函数，返回client端MTU大小变更信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+    gattClient.onBLEMtuChange((mtu: number) => {
+      console.info('BLEMtuChange, mtu: ' + mtu);
+    });
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### off('BLEMtuChange')
 
@@ -4836,12 +6212,18 @@ client端取消订阅MTU（最大传输单元）大小变更事件。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offBLEMtuChange](#offblemtuchange-3)。
+
+**ArkTS-Dyn起始版本**：10
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
 | type     | string                                   | 是    | 事件回调类型，支持的事件为'BLEMtuChange'，表示MTU大小变更事件。 |
-| callback | Callback&lt;number&gt; | 否    | 指定取消订阅的回调函数通知。若传参，则需与[on('BLEMtuChange')](#onblemtuchange-1)中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。 |
+| callback | Callback&lt;number&gt; | 否    | 指定取消订阅的回调函数通知。若传参，则需与[on('BLEMtuChange')](#onblemtuchange-2)中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。 |
 
 **错误码**：
 
@@ -4865,6 +6247,46 @@ try {
 }
 ```
 
+### offBLEMtuChange
+
+offBLEMtuChange(callback?: Callback&lt;int&gt;): void
+
+client端取消订阅MTU（最大传输单元）大小变更事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('BLEMtuChange')](#offblemtuchange-2)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;int&gt; | 否 | 回调函数，与[onBLEMtuChange](#onblemtuchange-3)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+try {
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+    device.offBLEMtuChange();
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
 
 ### on('serviceChange')<sup>22+</sup>
 
@@ -4879,6 +6301,12 @@ client端设备订阅server端设备服务变化的通知事件，使用Callback
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onServiceChange](#onservicechange)。
+
+**ArkTS-Dyn起始版本**：22
 
 **参数**：
 
@@ -4913,6 +6341,51 @@ try {
 }
 ```
 
+### onServiceChange
+
+onServiceChange(callback: Callback&lt;void&gt;): void
+
+client端设备订阅server端设备服务变化的通知事件，使用callback异步回调。<br>
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('serviceChange')](#onservicechange22)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;void&gt; | 是 | 回调函数，返回server端服务变化信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function ServiceChangedEvent() : void {
+    console.info("service has changed.");
+}
+
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+// 需预先调用connect接口先连上server端设备
+try {
+    gattClient.onServiceChange(ServiceChangedEvent);
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+}
+```
 
 ### off('serviceChange')<sup>22+</sup>
 
@@ -4926,6 +6399,12 @@ client端设备取消订阅server端设备服务变化的通知事件。<br>
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offServiceChange](#offservicechange)。
+
+**ArkTS-Dyn起始版本**：22
 
 **参数**：
 
@@ -4960,6 +6439,51 @@ try {
 }
 ```
 
+### offServiceChange
+
+offServiceChange(callback?: Callback&lt;void&gt;): void
+
+client端设备取消订阅server端设备服务变化的通知事件。使用callback异步回调。<br>
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('serviceChange')](#offservicechange22)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;void&gt; | 否 | 回调函数，与[onServiceChange](#onservicechange)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+function ServiceChangedEvent() : void {
+    console.info("service has changed.");
+}
+
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+// 需预先调用connect接口先连上server端设备
+try {
+    gattClient.offServiceChange( ServiceChangedEvent);
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+}
+```
 
 ### getConnectedState<sup>22+</sup>
 
@@ -4972,6 +6496,10 @@ getConnectedState(): ProfileConnectionState
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -5016,6 +6544,10 @@ updateConnectionParam(param: ConnectionParam): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -5068,6 +6600,10 @@ readPhy(): Promise&lt;PhyValue&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **返回值**：
 
 | 类型                                       | 说明                         |
@@ -5114,6 +6650,10 @@ client端设置连接链路的物理通道类型。使用Promise异步回调。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -5166,6 +6706,10 @@ onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -5206,6 +6750,10 @@ offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -5248,6 +6796,10 @@ createBleScanner(): BleScanner
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
+
 **返回值**：
 
 | 类型 | 说明 |
@@ -5271,7 +6823,9 @@ BLE扫描类，提供了扫描相关的操作方法。<br>
 
 ### startScan<sup>15+</sup>
 
-startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;void&gt;
+ArkTS-Dyn: startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;void&gt;
+
+ArkTS-Sta: startScan(filters: Array&lt;ScanFilter&gt; | null, options?: ScanOptions): Promise&lt;void&gt;
 
 发起BLE扫描流程。使用Promise异步回调。<br>
 - 该接口只能扫描BLE设备。<br>
@@ -5286,12 +6840,16 @@ startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;v
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 <!--Table: auto; auto; 10%; 50%-->
 | 参数名     | 类型                                     | 必填   | 说明                                  |
 | ------- | -------------------------------------- | ---- | ----------------------------------- |
-| filters | Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 扫描BLE广播的过滤条件集合，符合过滤条件的设备会被上报。<br>- 若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。<br>- 围栏模式下（[ScanReportMode](#scanreportmode15)设置为FENCE_SENSITIVITY_LOW或FENCE_SENSITIVITY_HIGH时），该参数不可设置为null，需传入非空过滤器。<br>- 过滤器资源为所有应用共享，建议单个应用使用过滤器数量不超过3个，否则过滤器资源占满将导致开启扫描失败，返回2900009错误码。 |
+| filters | ArkTS-Dyn: Array&lt;[ScanFilter](#scanfilter)&gt;<br>ArkTS-Sta: Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 扫描BLE广播的过滤条件集合，符合过滤条件的设备会被上报。<br>- 若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。<br>- 围栏模式下（[ScanReportMode](#scanreportmode15)设置为FENCE_SENSITIVITY_LOW或FENCE_SENSITIVITY_HIGH时），该参数不可设置为null，需传入非空过滤器。<br>- 过滤器资源为所有应用共享，建议单个应用使用过滤器数量不超过3个，否则过滤器资源占满将导致开启扫描失败，返回2900009错误码。 |
 | options | [ScanOptions](#scanoptions)            | 否    | 扫描的配置参数。不填写时使用默认配置。                     |
 
 **返回值**：
@@ -5360,6 +6918,10 @@ stopScan(): Promise&lt;void&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
+
 **返回值**：
 
 | 类型                                       | 说明                         |
@@ -5406,6 +6968,12 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;ScanReport&gt;): void
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onBLEDeviceFind](#onbledevicefind)。
+
+**ArkTS-Dyn起始版本**：15
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                  |
@@ -5440,6 +7008,52 @@ try {
 }
 ```
 
+### onBLEDeviceFind
+
+onBLEDeviceFind(callback: Callback&lt;ScanReport&gt;): void
+
+订阅BLE设备扫描结果上报事件。使用callback异步回调。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('BLEDeviceFind')](#onbledevicefind15)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;ScanReport&gt; | 是 | 回调函数，返回扫描结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { ble } from '@kit.ConnectivityKit';
+function onReceiveEvent(scanReport: ble.ScanReport) {
+    console.info('bluetooth device find = '+ JSON.stringify(scanReport));
+}
+let bleScanner: ble.BleScanner = ble.createBleScanner();
+try {
+    bleScanner.onBLEDeviceFind(onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ### off('BLEDeviceFind')<sup>15+</sup>
 
 off(type: 'BLEDeviceFind', callback?: Callback&lt;ScanReport&gt;): void
@@ -5454,6 +7068,12 @@ off(type: 'BLEDeviceFind', callback?: Callback&lt;ScanReport&gt;): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offBLEDeviceFind](#offbledevicefind)。
+
+**ArkTS-Dyn起始版本**：15
 
 **参数**：
 
@@ -5490,6 +7110,53 @@ try {
 }
 ```
 
+### offBLEDeviceFind
+
+offBLEDeviceFind(callback?: Callback&lt;ScanReport&gt;): void
+
+取消订阅BLE设备扫描结果上报事件。使用callback异步回调。<br>
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('BLEDeviceFind')](#offbledevicefind15)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;ScanReport&gt; | 否 | 回调函数，与[onBLEDeviceFind](#onbledevicefind)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 801 | Capability not supported. |
+| 2900099 | Operation failed. |
+
+**示例**：
+
+```js
+import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
+import { ble } from '@kit.ConnectivityKit';
+function onReceiveEvent(scanReport: ble.ScanReport) {
+    console.info('bluetooth device find = '+ JSON.stringify(scanReport));
+}
+let bleScanner: ble.BleScanner = ble.createBleScanner();
+try {
+    bleScanner.onBLEDeviceFind( onReceiveEvent);
+    bleScanner.offBLEDeviceFind( onReceiveEvent);
+} catch (err) {
+    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ## GattService
 
 GATT服务结构定义，可包含多个特征值[BLECharacteristic](#blecharacteristic)和依赖的其他服务。
@@ -5500,13 +7167,16 @@ GATT服务结构定义，可包含多个特征值[BLECharacteristic](#blecharact
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称              | 类型                                     | 只读 | 可选   | 说明                                       |
 | --------------- | ---------------------------------------- |---- | ---- | ---------------------------------------- |
 | serviceUuid     | string                                   | 否 | 否    | 服务UUID，标识一个GATT服务。例如：00001888-0000-1000-8000-00805f9b34fb。 |
 | isPrimary       | boolean                                  | 否 | 否    | 是否是主服务。true表示是主服务，false表示是次要服务。                |
 | characteristics | Array&lt;[BLECharacteristic](#blecharacteristic)&gt; | 否 | 否    | 当前服务包含的特征值列表。                             |
 | includeServices | Array&lt;[GattService](#gattservice)&gt; | 否 | 是    | 当前服务依赖的其它服务。若不设置此参数，则默认不依赖其它服务。                             |
-
 
 
 ## BLECharacteristic
@@ -5519,13 +7189,13 @@ GATT特征值结构定义，是服务[GattService](#gattservice)的核心数据�
 
 | 名称                  | 类型                                     | 只读 | 可选   | 说明                                 |
 | ------------------- | ---------------------------------------- | ---- | ---- | ---------------------------------------- |
-| serviceUuid         | string                                   | 否 | 否    | 特征值所属的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| characteristicUuid  | string                  | 否 | 否    | 特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| characteristicValue | ArrayBuffer                              | 否 | 否    | 特征值的数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                      |
-| descriptors         | Array&lt;[BLEDescriptor](#bledescriptor)&gt; | 否 | 否    | 特征值包含的描述符列表。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                |
-| properties  | [GattProperties](#gattproperties) | 否 | 是     | 特征值支持的属性。若不设置此参数，则使用默认属性值。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。     |
-| characteristicValueHandle<sup>18+</sup> | number                           | 否    | 是    | 特征值的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID特征值时，可以通过此句柄区分不同的特征值。若不设置此参数，则内容为undefined。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。                      |
-| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20)   | 否    | 是    | 特征值读写操作需要的权限。若不设置此参数，则使用默认权限值。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。                  |
+| serviceUuid | string | 否 | 否 | 特征值所属的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| characteristicUuid | string | 否 | 否 | 特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| characteristicValue | ArrayBuffer | 否 | 否 | 特征值的数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| descriptors | Array&lt;[BLEDescriptor](#bledescriptor)&gt; | 否 | 否 | 特征值包含的描述符列表。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| properties | [GattProperties](#gattproperties) | 否 | 是 | 特征值支持的属性。若不设置此参数，则使用默认属性值。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| characteristicValueHandle<sup>18+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 特征值的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID特征值时，可以通过此句柄区分不同的特征值。若不设置此参数，则内容为undefined。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：18<br>**ArkTS-Sta起始版本**：23 |
+| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20) | 否 | 是 | 特征值读写操作需要的权限。若不设置此参数，则使用默认权限值。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：23 |
 
 
 ## BLEDescriptor
@@ -5538,12 +7208,12 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                 | 类型        | 只读 | 可选   | 说明                                       |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
-| serviceUuid        | string      | 否 | 否    | 特征值所属的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| characteristicUuid | string      | 否 | 否    | 描述符所属的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| descriptorUuid     | string      | 否 | 否    | 描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| descriptorValue    | ArrayBuffer | 否 | 否    | 描述符的数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                              |
-| descriptorHandle<sup>18+</sup> | number        | 否    | 是    | 描述符的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID描述符时，可以通过此句柄区分不同的描述符。若不设置此参数，则内容为undefined。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。                      |
-| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20)       | 否    | 是    | 描述符读写操作需要的权限。若不设置此参数，则使用默认权限值。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。                  |
+| serviceUuid | string | 否 | 否 | 特征值所属的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| characteristicUuid | string | 否 | 否 | 描述符所属的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| descriptorUuid | string | 否 | 否 | 描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| descriptorValue | ArrayBuffer | 否 | 否 | 描述符的数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| descriptorHandle<sup>18+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 描述符的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID描述符时，可以通过此句柄区分不同的描述符。若不设置此参数，则内容为undefined。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：18<br>**ArkTS-Sta起始版本**：23 |
+| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20) | 否 | 是 | 描述符读写操作需要的权限。若不设置此参数，则使用默认权限值。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：23 |
 
 
 ## NotifyCharacteristic
@@ -5555,6 +7225,10 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 | 名称                  | 类型        | 只读 | 可选   | 说明                                       |
 | ------------------- | ----------- | ---- | ---- | ---------------------------------------- |
@@ -5574,11 +7248,15 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 类型   | 只读 | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
 | deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
-| transId            | number | 否 | 否    | client端读请求的标识符，server端回复时需填写相同的transId。       |
-| offset             | number | 否 | 否    | client端读数据的偏移值。例如：k表示从第k个字节开始读。<br>server端回复响应时需填写相同的offset。 |
+| transId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端读请求的标识符，server端回复时需填写相同的transId。 |
+| offset | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端读数据的偏移值。例如：k表示从第k个字节开始读。<br>server端回复响应时需填写相同的offset。 |
 | characteristicUuid | string | 否 | 否    | client端需要读取的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。 |
 | serviceUuid        | string | 否 | 否    | 特征值所属的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。 |
 
@@ -5593,11 +7271,15 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 类型   | 只读 | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
 | deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
-| transId            | number | 否 | 否    | client端写请求的标识符，server端回复时需填写相同的transId。       |
-| offset             | number | 否 | 否    | client端写数据的偏移值。例如：k表示从第k个字节开始写。<br>server端回复时需填写相同的offset。 |
+| transId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端写请求的标识符，server端回复时需填写相同的transId。 |
+| offset | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端写数据的偏移值。例如：k表示从第k个字节开始写。<br>server端回复时需填写相同的offset。 |
 | isPrepared             | boolean | 否 | 否    | 收到client端写请求后，是否立即回复。<br>true表示稍后回复，false表示立即回复。 |
 | needRsp             | boolean | 否 | 否    | 是否需要回复client端。<br>true表示需要回复，false表示不需要回复。 |
 | value             | ArrayBuffer | 否 | 否    | client端需要给特征值写入的数据。 |
@@ -5615,11 +7297,15 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 类型   | 只读 | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
 | deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
-| transId            | number | 否 | 否    | client端读请求的标识符，server端回复时需填写相同的transId。       |
-| offset             | number | 否 | 否    | client端读数据的偏移值。例如：k表示从第k个字节开始读。<br>server端回复响应时需填写相同的offset。 |
+| transId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端读请求的标识符，server端回复时需填写相同的transId。 |
+| offset | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端读数据的偏移值。例如：k表示从第k个字节开始读。<br>server端回复响应时需填写相同的offset。 |
 | descriptorUuid     | string | 否 | 否    | client端需要读取的描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。 |
 | characteristicUuid | string | 否 | 否    | 描述符所属的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。 |
 | serviceUuid        | string | 否 | 否    | 特征值所属的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。 |
@@ -5635,11 +7321,15 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 类型        | 只读 | 可选   | 说明                                       |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
 | deviceId           | string      | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
-| transId            | number      | 否 | 否    | client端写请求的标识符，server端回复时需填写相同的transId。       |
-| offset             | number      | 否 | 否    | client端写数据的偏移值。例如：k表示从第k个字节开始写。<br>server端回复时需填写相同的offset。 |
+| transId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端写请求的标识符，server端回复时需填写相同的transId。 |
+| offset | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端写数据的偏移值。例如：k表示从第k个字节开始写。<br>server端回复时需填写相同的offset。 |
 | isPrepared         | boolean     | 否 | 否    | 收到client端写请求后，是否立即回复。<br>true表示稍后回复，false表示立即回复。                             |
 | needRsp            | boolean     | 否 | 否    | 是否需要回复client端。<br>true表示需要回复，false表示不需要回复。                       |
 | value              | ArrayBuffer | 否 | 否    | client端需要给描述符写入的数据。                           |
@@ -5658,12 +7348,16 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称       | 类型        | 只读 | 可选   | 说明                                     |
 | -------- | ----------- | ---- |  ---- | -------------------------------------- |
 | deviceId | string      | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。       |
-| transId  | number      | 否 | 否    | 收到client端请求的标识符，与订阅client端读或者写请求事件携带的transId保持一致。        |
-| status   | number      | 否 | 否    | 响应的状态，设置为0即可，表示正常。                   |
-| offset   | number      | 否 | 否    | client端读或者写请求的数据偏移值，与订阅client端读或者写请求事件携带的offset保持一致。 |
+| transId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 收到client端请求的标识符，与订阅client端读或者写请求事件携带的transId保持一致。 |
+| status | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 响应的状态，设置为0即可，表示正常。 |
+| offset | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | client端读或者写请求的数据偏移值，与订阅client端读或者写请求事件携带的offset保持一致。 |
 | value    | ArrayBuffer | 否 | 否    | 回复的数据。                          |
 
 
@@ -5677,10 +7371,10 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称     | 类型                                          | 只读 | 可选 | 说明                                          |
 | -------- | ------------------------------------------------- | ---- | ---- | --------------------------------------------- |
-| deviceId | string                                            | 否 | 否   | 对端蓝牙设备地址。例如："11:22:33:44:55:66"。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| state    | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 否 | 否   | GATT profile连接状态。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| reason<sup>20+</sup>    | [GattDisconnectReason](#gattdisconnectreason20) | 否 | 是   | GATT链路断连原因，仅在连接状态为 [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate) 时提供，其他连接状态下断连原因默认为undefined。<br> **原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。|
-| reasonMessage    | string | 否 | 是   | GATT链路断连原因，仅在连接状态为 [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate) 时提供，其他连接状态下断连原因默认为undefined。例如：本端主动断开连接时，返回：0X16_LOCAL_HOST。 **起始版本**：26.0.0 <br> **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。|
+| deviceId | string | 否 | 否 | 对端蓝牙设备地址。例如："11:22:33:44:55:66"。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| state | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 否 | 否 | GATT profile连接状态。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| reason<sup>20+</sup> | [GattDisconnectReason](#gattdisconnectreason20) | 否 | 是 | GATT链路断连原因，仅在连接状态为 [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate) 时提供，其他连接状态下断连原因默认为undefined。<br> **原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：26.1.0 |
+| reasonMessage | string | 否 | 是 | GATT链路断连原因，仅在连接状态为 [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate) 时提供，其他连接状态下断连原因默认为undefined。例如：本端主动断开连接时，返回：0X16_LOCAL_HOST。 **起始版本**：26.0.0 <br> **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：26.0.0<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## ScanResult
@@ -5694,18 +7388,18 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 <!--Table: auto; auto; 10%; 10%; 60%-->
 | 名称       | 类型        | 只读 | 可选   | 说明                                 |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
-| deviceId | string      | 否 | 否    | 扫描到的蓝牙设备地址。例如："11:22:33:44:55:66"。<br>基于信息安全考虑，若应用开启扫描时没有在[ScanFilter](#scanfilter)中配置[实际MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)，则此处获取的设备地址为[虚拟MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)。<br>- 若和该设备地址配对成功后，该地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。|
-| address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 扫描到的蓝牙设备地址信息，包括地址与地址类型。若不设置此参数，则内容为undefined。|
-| rssi     | number      | 否 | 否    | 扫描到的设备信号强度，单位：dBm。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| data     | ArrayBuffer | 否 | 否    | 扫描到的设备发送的原始未解析的广播报文内容。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| deviceName | string | 否 | 否    | 扫描到的设备名称，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x09。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| connectable  | boolean | 否 | 否    | 扫描到的设备是否可连接。true表示可连接，false表示不可连接。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| advertiseFlags<sup>22+</sup>  | number | 否 | 是    | 扫描到的设备广播标记位，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x01。若广播报文中携带标记位，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。  |
-| manufacturerDataMap<sup>22+</sup>  | Map\<number, Uint8Array> | 否 | 是    | 扫描到的设备制造商数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0xFF。若广播报文中携带设备制造商数据，则该字段有值，否则内容为undefined。<br>- Map的key表示制造商ID，value表示对应制造商数据的具体内容。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。  |
-| serviceDataMap<sup>22+</sup>  | Map\<string, Uint8Array> | 否 | 是    | 扫描到的设备服务数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x16。若广播报文中携带设备服务数据，则该字段有值，否则内容为undefined。<br>- Map的key表示服务UUID，value表示对应UUID服务的具体内容。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
-| serviceUuids<sup>22+</sup>  | string[] | 否 | 是    | 扫描到的设备服务UUID集合，从原始数据data字段中解析而来，在蓝牙协议中，16-bit UUID的广播数据类型为0x03，32-bit UUID类型为0x05，128-bit UUID类型为0x07。若广播报文中携带设备服务UUID，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
-| txPowerLevel<sup>22+</sup>  | number | 否 | 是    | 扫描到的设备广播发送功率，单位：dBm，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x0A。若广播报文中携带设备广播发送功率，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
-| advertisingDataMap<sup>22+</sup>  | Map\<number, Uint8Array> | 否 | 是    | 扫描到的设备广播数据集，从原始数据data字段中解析而来。<br>- Map的key表示广播数据类型，value表示对应数据类型的具体内容，如advertisingDataMap字段中key为0x0A的对应value含义为txPowerLevel值。<br>- 若广播报文中携带任意广播数据内容，则该字段有值，否则内容为undefined。 <br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。    |
+| deviceId | string | 否 | 否 | 扫描到的蓝牙设备地址。例如："11:22:33:44:55:66"。<br>基于信息安全考虑，若应用开启扫描时没有在[ScanFilter](#scanfilter)中配置[实际MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)，则此处获取的设备地址为[虚拟MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)。<br>- 若和该设备地址配对成功后，该地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 扫描到的蓝牙设备地址信息，包括地址与地址类型。若不设置此参数，则内容为undefined。<br>**ArkTS-Dyn起始版本**：23<br>**ArkTS-Sta起始版本**：26.1.0 |
+| rssi | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 扫描到的设备信号强度，单位：dBm。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| data | ArrayBuffer | 否 | 否 | 扫描到的设备发送的原始未解析的广播报文内容。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| deviceName | string | 否 | 否 | 扫描到的设备名称，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x09。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| connectable | boolean | 否 | 否 | 扫描到的设备是否可连接。true表示可连接，false表示不可连接。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| advertiseFlags<sup>22+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 扫描到的设备广播标记位，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x01。若广播报文中携带标记位，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：22<br>**ArkTS-Sta起始版本**：26.1.0 |
+| manufacturerDataMap<sup>22+</sup> | Map&lt;number, Uint8Array&gt; | 否 | 是 | 扫描到的设备制造商数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0xFF。若广播报文中携带设备制造商数据，则该字段有值，否则内容为undefined。<br>- Map的key表示制造商ID，value表示对应制造商数据的具体内容。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：22<br>**ArkTS-Sta起始版本**：26.1.0 |
+| serviceDataMap<sup>22+</sup> | Map&lt;string, Uint8Array&gt; | 否 | 是 | 扫描到的设备服务数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x16。若广播报文中携带设备服务数据，则该字段有值，否则内容为undefined。<br>- Map的key表示服务UUID，value表示对应UUID服务的具体内容。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：22<br>**ArkTS-Sta起始版本**：26.1.0 |
+| serviceUuids<sup>22+</sup> | string[] | 否 | 是 | 扫描到的设备服务UUID集合，从原始数据data字段中解析而来，在蓝牙协议中，16-bit UUID的广播数据类型为0x03，32-bit UUID类型为0x05，128-bit UUID类型为0x07。若广播报文中携带设备服务UUID，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：22<br>**ArkTS-Sta起始版本**：26.1.0 |
+| txPowerLevel<sup>22+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 扫描到的设备广播发送功率，单位：dBm，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x0A。若广播报文中携带设备广播发送功率，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：22<br>**ArkTS-Sta起始版本**：26.1.0 |
+| advertisingDataMap<sup>22+</sup> | Map&lt;number, Uint8Array&gt; | 否 | 是 | 扫描到的设备广播数据集，从原始数据data字段中解析而来。<br>- Map的key表示广播数据类型，value表示对应数据类型的具体内容，如advertisingDataMap字段中key为0x0A的对应value含义为txPowerLevel值。<br>- 若广播报文中携带任意广播数据内容，则该字段有值，否则内容为undefined。 <br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：22<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## AdvertiseSetting
@@ -5718,10 +7412,10 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称          | 类型    | 只读 | 可选   | 说明                                       |
 | ----------- | ------- | ---- | ---- | ---------------------------------------- |
-| interval    | number  | 否 | 是    | 广播发送间隔。<br>取值范围：[32, 16777215]，单位：slot（时间槽），一个slot代表0.625毫秒，默认值为1600。<br>其中传统广播的最大值是16384。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| txPower     | number  | 否 | 是    | 广播发送功率。取值范围：[-127, 1]，单位：dBm，默认值为-7。<br>考虑到发送广播的性能和功耗，建议高档取值为1，中档取为-7，低档取值为-15。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。   |
-| connectable | boolean | 否 | 是    | 是否是可连接广播。true表示发送可连接广播，false表示发送不可连接广播，默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                   |
-| isExtended  | boolean | 否 | 是    | 是否使用扩展广播。false表示使用传统广播，报文最大长度为31个字节；true表示使用扩展广播，报文最大长度由蓝牙芯片能力决定。默认值为false。<br>**起始版本**：26.0.0 <br>**原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**模型约束**：此接口仅可在Stage模型下使用。                 |
+| interval | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 广播发送间隔。<br>取值范围：[32, 16777215]，单位：slot（时间槽），一个slot代表0.625毫秒，默认值为1600。<br>其中传统广播的最大值是16384。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| txPower | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 广播发送功率。取值范围：[-127, 1]，单位：dBm，默认值为-7。<br>考虑到发送广播的性能和功耗，建议高档取值为1，中档取为-7，低档取值为-15。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| connectable | boolean | 否 | 是 | 是否是可连接广播。true表示发送可连接广播，false表示发送不可连接广播，默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| isExtended | boolean | 否 | 是 | 是否使用扩展广播。false表示使用传统广播，报文最大长度为31个字节；true表示使用扩展广播，报文最大长度由蓝牙芯片能力决定。默认值为false。<br>**起始版本**：26.0.0 <br>**原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**模型约束**：此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本**：26.0.0<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## AdvertiseData
@@ -5737,12 +7431,12 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 <!--Table: 15%; 15%; 8%; 8%; 54%-->
 | 名称              | 类型                                     | 只读 | 可选   | 说明                          |
 | --------------- | ---------------------------------------- | ---- | ---- | --------------------------- |
-| serviceUuids    | Array&lt;string&gt;                      | 否 | 否    | 要携带的服务UUID。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| manufactureData | Array&lt;[ManufactureData](#manufacturedata)&gt; | 否 | 否    | 要携带的制造商数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。           |
-| serviceData     | Array&lt;[ServiceData](#servicedata)&gt; | 否 | 否    | 要携带的服务数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。               |
-| includeDeviceName | boolean     | 否 | 是    | 是否携带本机的设备名称作为广播名称。<br>true表示携带，false表示不携带，默认值为false。<br>若应用需要自定义广播名称，可通过advertiseName进行设置。本参数不可与advertiseName同时使用。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。        |
-| includeTxPower<sup>18+</sup> | boolean     | 否    | 是    | 是否携带广播发送功率。<br>true表示携带广播发送功率，false表示不携带广播发送功率，默认值为false。<br>携带该值后，广播报文长度将多占用3个字节。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。      |
-| advertiseName<sup>23+</sup> | string     | 否    | 是    | 要携带的自定义广播名称。若不设置此参数，则默认不携带自定义广播名称。<br>不可与includeDeviceName同时使用。<br>**需要权限**：[ohos.permission.MANAGE_BLUETOOTH_ADVERTISER_NAME](../../security/AccessToken/restricted-permissions.md#ohospermissionmanage_bluetooth_advertiser_name)<br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。      |
+| serviceUuids | Array&lt;string&gt; | 否 | 否 | 要携带的服务UUID。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| manufactureData | Array&lt;[ManufactureData](#manufacturedata)&gt; | 否 | 否 | 要携带的制造商数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceData | Array&lt;[ServiceData](#servicedata)&gt; | 否 | 否 | 要携带的服务数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| includeDeviceName | boolean | 否 | 是 | 是否携带本机的设备名称作为广播名称。<br>true表示携带，false表示不携带，默认值为false。<br>若应用需要自定义广播名称，可通过advertiseName进行设置。本参数不可与advertiseName同时使用。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| includeTxPower<sup>18+</sup> | boolean | 否 | 是 | 是否携带广播发送功率。<br>true表示携带广播发送功率，false表示不携带广播发送功率，默认值为false。<br>携带该值后，广播报文长度将多占用3个字节。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：18<br>**ArkTS-Sta起始版本**：23 |
+| advertiseName<sup>23+</sup> | string | 否 | 是 | 要携带的自定义广播名称。若不设置此参数，则默认不携带自定义广播名称。<br>不可与includeDeviceName同时使用。<br>**需要权限**：[ohos.permission.MANAGE_BLUETOOTH_ADVERTISER_NAME](../../security/AccessToken/restricted-permissions.md#ohospermissionmanage_bluetooth_advertiser_name)<br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：23<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 ## AdvertisingParams<sup>11+</sup>
 
@@ -5754,12 +7448,16 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                | 类型                             | 只读 | 可选  | 说明                      |
 | ------------------- | ------------------------------- | ----- | ----- | ------------------------ |
 | advertisingSettings<sup>11+</sup> | [AdvertiseSetting](#advertisesetting) | 否 | 否    | 广播的发送参数。    |
 | advertisingData<sup>11+</sup>    | [AdvertiseData](#advertisedata) | 否 | 否    | 需要发送的广播报文数据内容。      |
 | advertisingResponse<sup>11+</sup> | [AdvertiseData](#advertisedata) | 否 | 是    | 回复扫描请求的广播报文数据内容。若不填写，则不携带扫描回复广播报文。在扩展广播模式下（isExtended为true时），与connectable不能共存：connectable为true时本参数需为空，connectable为false时本参数不能为空。 |
-| duration<sup>11+</sup>    | number   | 否 | 是    | 发送广播的持续时间。取值范围：[1, 65535]，单位：10ms。<br>如果未指定此参数或者将其设置为0，则会持续发送广播。    |
+| duration<sup>11+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 发送广播的持续时间。取值范围：[1, 65535]，单位：10ms。<br>如果未指定此参数或者将其设置为0，则会持续发送广播。 |
 
 ## AdvertisingEnableParams<sup>11+</sup>
 
@@ -5769,10 +7467,14 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                | 类型                   | 只读 | 可选  | 说明                      |
 | ------------------- | --------------------- | ----- | ----- | ------------------------ |
-| advertisingId       | number                | 否 | 否    | 需要启动的广播标识。该值由[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。     |
-| duration            | number                | 否 | 是    | 发送广播的持续时间。取值范围：[1, 65535]，单位：10ms。<br>如果未指定此参数或者将其设置为0，则会持续发送广播。   |
+| advertisingId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 需要启动的广播标识。该值由[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。 |
+| duration | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 发送广播的持续时间。取值范围：[1, 65535]，单位：10ms。<br>如果未指定此参数或者将其设置为0，则会持续发送广播。 |
 
 ## AdvertisingDisableParams<sup>11+</sup>
 
@@ -5782,9 +7484,13 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                | 类型                   | 只读 | 可选  | 说明                      |
 | ------------------- | --------------------- | ----- | ----- | ------------------------ |
-| advertisingId       | number                | 否 | 否    | 需要停止的广播标识。该值由[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。     |
+| advertisingId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 需要停止的广播标识。该值由[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。 |
 
 ## AdvertisingStateChangeInfo<sup>11+</sup>
 
@@ -5794,9 +7500,13 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                | 类型                                     | 只读 | 可选   | 说明                      |
 | ------------------- | --------------------------------------- | ----- | ----- | ------------------------ |
-| advertisingId       | number                                  | 否 | 否    |首次启动广播时会分配该值，后续用于标识当前操作的广播。           |
+| advertisingId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 首次启动广播时会分配该值，后续用于标识当前操作的广播。 |
 | state               | [AdvertisingState](#advertisingstate11)   | 否 | 否    | 操作广播后，收到的BLE广播状态。             |
 
 ## ManufactureData
@@ -5809,9 +7519,13 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称               | 类型                | 只读 | 可选   | 说明                 |
 | ---------------- | ------------------- | ---- | ---- | ------------------ |
-| manufactureId    | number  | 否 | 否    | 制造商的标识，由蓝牙技术联盟分配。 |
+| manufactureId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 制造商的标识，由蓝牙技术联盟分配。 |
 | manufactureValue | ArrayBuffer         | 否 | 否    | 制造商特定的数据。     |
 
 
@@ -5824,6 +7538,10 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 | 名称           | 类型        | 只读 | 可选   | 说明         |
 | ------------ | ----------- | ---- | ---- | ---------- |
@@ -5842,19 +7560,19 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 <!--Table: 19%; 13%; 8%; 8%; 52%-->
 | 名称                                     | 类型    | 只读 | 可选  | 说明                                                         |
 | ------------------------------------------ | -------- | ---- | ---- | ------------------------------------------------------------ |
-| deviceId                                 | string      | 否 | 是    | 过滤该BLE设备地址的广播报文。例如："11:22:33:44:55:66"。若同时设置了address参数，则以address参数为准，deviceId不生效。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。  |
-| address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 过滤该BLE设备地址和地址类型的广播报文。<br>与deviceId相比，本参数支持同时指定BLE设备地址和地址类型来对BLE广播报文进行过滤。<br>若deviceId与本参数同时指定，本参数生效，deviceId不生效。|
-| name                                     | string      | 否 | 是    | 过滤该BLE设备名称的广播报文。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。    |
-| serviceUuid                              | string      | 否 | 是    | 过滤包含该服务UUID的广播报文，serviceUuid通常在外围设备的广播报文中携带，表示外围设备支持的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| serviceUuidMask             | string      | 否 | 是     | 搭配serviceUuid过滤器使用，可设置过滤部分服务UUID。例如：FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| serviceSolicitationUuid     | string      | 否 | 是     | 过滤包含该服务请求UUID的广播报文，serviceSolicitationUuid通常在中心设备的广播报文中携带，表示中心设备希望搜索到的服务UUID。例如：00001888-0000-1000-8000-00805F9B34FB。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| serviceSolicitationUuidMask | string      | 否 | 是     | 搭配serviceSolicitationUuid过滤器使用，可设置过滤部分服务请求UUID。例如：FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| serviceData                 | ArrayBuffer | 否 | 是     | 过滤包含该服务数据的广播报文。例如：[0x90,0x00,0xF1,0xF2]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| serviceDataMask             | ArrayBuffer | 否 | 是     | 搭配serviceData过滤器使用，可设置过滤部分服务数据。例如：[0xFF,0xFF,0xFF,0xFF]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| manufactureId               | number      | 否 | 是     | 过滤包含该制造商标识符的广播报文。例如：0x0006。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| manufactureData             | ArrayBuffer | 否 | 是     | 搭配manufactureId过滤器使用，过滤包含该制造商数据的广播报文。例如：[0x1F,0x2F,0x3F]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| manufactureDataMask         | ArrayBuffer | 否 | 是     | 搭配manufactureData过滤器使用，可设置过滤部分制造商数据。例如：[0xFF,0xFF,0xFF]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| rssiThreshold<sup>23+</sup>    | number      | 否 | 是     | 过滤信号强度大于或等于该信号强度门限值的广播报文，蓝牙协议上规定可设置范围为[-128, 127]，单位：dBm，建议设置[-90, 127]范围内的门限值。 <br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。 |
+| deviceId | string | 否 | 是 | 过滤该BLE设备地址的广播报文。例如："11:22:33:44:55:66"。若同时设置了address参数，则以address参数为准，deviceId不生效。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 过滤该BLE设备地址和地址类型的广播报文。<br>与deviceId相比，本参数支持同时指定BLE设备地址和地址类型来对BLE广播报文进行过滤。<br>若deviceId与本参数同时指定，本参数生效，deviceId不生效。<br>**ArkTS-Dyn起始版本**：23<br>**ArkTS-Sta起始版本**：26.1.0 |
+| name | string | 否 | 是 | 过滤该BLE设备名称的广播报文。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceUuid | string | 否 | 是 | 过滤包含该服务UUID的广播报文，serviceUuid通常在外围设备的广播报文中携带，表示外围设备支持的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceUuidMask | string | 否 | 是 | 搭配serviceUuid过滤器使用，可设置过滤部分服务UUID。例如：FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceSolicitationUuid | string | 否 | 是 | 过滤包含该服务请求UUID的广播报文，serviceSolicitationUuid通常在中心设备的广播报文中携带，表示中心设备希望搜索到的服务UUID。例如：00001888-0000-1000-8000-00805F9B34FB。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceSolicitationUuidMask | string | 否 | 是 | 搭配serviceSolicitationUuid过滤器使用，可设置过滤部分服务请求UUID。例如：FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceData | ArrayBuffer | 否 | 是 | 过滤包含该服务数据的广播报文。例如：[0x90,0x00,0xF1,0xF2]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| serviceDataMask | ArrayBuffer | 否 | 是 | 搭配serviceData过滤器使用，可设置过滤部分服务数据。例如：[0xFF,0xFF,0xFF,0xFF]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| manufactureId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 过滤包含该制造商标识符的广播报文。例如：0x0006。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| manufactureData | ArrayBuffer | 否 | 是 | 搭配manufactureId过滤器使用，过滤包含该制造商数据的广播报文。例如：[0x1F,0x2F,0x3F]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| manufactureDataMask | ArrayBuffer | 否 | 是 | 搭配manufactureData过滤器使用，可设置过滤部分制造商数据。例如：[0xFF,0xFF,0xFF]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| rssiThreshold<sup>23+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 过滤信号强度大于或等于该信号强度门限值的广播报文，蓝牙协议上规定可设置范围为[-128, 127]，单位：dBm，建议设置[-90, 127]范围内的门限值。 <br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：23<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## ScanOptions
@@ -5868,12 +7586,12 @@ BLE扫描的配置参数。
 <!--Table: auto; auto; 10%; 10%; 60%-->
 | 名称        | 类型                    | 只读 | 可选   | 说明                                     |
 | --------- | ----------------------- | ---- | ---- | -------------------------------------- |
-| interval  | number                  | 否 | 是    | 扫描结果上报的延迟时间，单位：ms，默认值为0。搭配[ScanReportMode](#scanreportmode15)使用。<br>- 在常规或围栏扫描上报模式下，该值不生效，扫描到符合过滤条件的广播报文后立即上报。<br>- 在批量扫描上报模式下，该值生效，扫描到符合过滤条件的广播报文后，会存入缓存队列，延迟上报。若不设置该值或设置在[0, 5000)范围内，蓝牙子系统会默认设置延迟时间为5000ms。延迟时间内，若符合过滤条件的广播报文数量超过硬件缓存能力，蓝牙子系统会提前上报扫描结果。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                     |
-| dutyMode  | [ScanDuty](#scanduty)   | 否 | 是    | 扫描模式，默认值为SCAN_MODE_LOW_POWER。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。        |
-| matchMode | [MatchMode](#matchmode) | 否 | 是    | 硬件的过滤匹配模式，默认值为MATCH_MODE_AGGRESSIVE。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| phyType<sup>12+</sup> | [PhyType](#phytype12) | 否 | 是    | 扫描中使用的物理通道类型，默认值为PHY_LE_1M。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| reportMode<sup>15+</sup> | [ScanReportMode](#scanreportmode15) | 否 | 是    | 扫描结果数据上报模式，默认值为NORMAL。<br>**原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。 |
-| isExtended | boolean  | 否 | 是    | 是否使用扩展扫描。false表示使用传统扫描；true表示使用扩展扫描。默认值为false。<br>**起始版本**：26.0.0 <br>**原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**模型约束**：此接口仅可在Stage模型下使用。                 |
+| interval | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 扫描结果上报的延迟时间，单位：ms，默认值为0。搭配[ScanReportMode](#scanreportmode15)使用。<br>- 在常规或围栏扫描上报模式下，该值不生效，扫描到符合过滤条件的广播报文后立即上报。<br>- 在批量扫描上报模式下，该值生效，扫描到符合过滤条件的广播报文后，会存入缓存队列，延迟上报。若不设置该值或设置在[0, 5000)范围内，蓝牙子系统会默认设置延迟时间为5000ms。延迟时间内，若符合过滤条件的广播报文数量超过硬件缓存能力，蓝牙子系统会提前上报扫描结果。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| dutyMode | [ScanDuty](#scanduty) | 否 | 是 | 扫描模式，默认值为SCAN_MODE_LOW_POWER。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| matchMode | [MatchMode](#matchmode) | 否 | 是 | 硬件的过滤匹配模式，默认值为MATCH_MODE_AGGRESSIVE。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| phyType<sup>12+</sup> | [PhyType](#phytype12) | 否 | 是 | 扫描中使用的物理通道类型，默认值为PHY_LE_1M。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：12<br>**ArkTS-Sta起始版本**：23 |
+| reportMode<sup>15+</sup> | [ScanReportMode](#scanreportmode15) | 否 | 是 | 扫描结果数据上报模式，默认值为NORMAL。<br>**原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：15<br>**ArkTS-Sta起始版本**：23 |
+| isExtended | boolean | 否 | 是 | 是否使用扩展扫描。false表示使用传统扫描；true表示使用扩展扫描。默认值为false。<br>**起始版本**：26.0.0 <br>**原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**模型约束**：此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本**：26.0.0<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 
 ## GattProperties
@@ -5887,14 +7605,14 @@ BLE扫描的配置参数。
 <!--Table: 10%; 10%; 10%; 10%; 60%-->
 | 名称       | 类型  | 只读 | 可选   | 说明          |
 | -------- | ------ |---- |---- | ----------- |
-| write    | boolean | 否 | 是  | 该特征值是否支持写入操作。<br>true表示支持，且被写入时需要回复对端设备，false表示不支持。默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| writeNoResponse | boolean | 否 | 是   | 该特征值是否支持写入操作。<br>true表示支持，且被写入时无需回复对端设备，false表示不支持。默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| read | boolean   | 否 |  是    | 该特征值是否支持读取操作。<br>true表示支持，false表示不支持。默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| notify | boolean   | 否 | 是    | 该特征值是否支持主动向对端设备通知特征值内容。<br>true表示支持，且对端设备不需要回复确认，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| indicate | boolean   | 否 | 是    | 该特征值是否支持向对端设备指示特征值内容。<br>true表示支持，对端设备需要回复确认，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| broadcast<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否支持作为广播内容由server端发送。<br>true表示支持，server端可将特征值内容以[ServiceData](#servicedata)类型在广播报文中携带，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
-| authenticatedSignedWrite<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否支持签名写入操作，通过对写入内容进行签名校验替代加密流程。<br>true表示支持，且该特征值权限[GattPermissions](#gattpermissions20)中的writeSigned或writeSignedMitm需设置为true，否则该属性不生效，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
-| extendedProperties<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否存在扩展属性。<br>true表示存在扩展属性；false表示不存在扩展属性。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
+| write | boolean | 否 | 是 | 该特征值是否支持写入操作。<br>true表示支持，且被写入时需要回复对端设备，false表示不支持。默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| writeNoResponse | boolean | 否 | 是 | 该特征值是否支持写入操作。<br>true表示支持，且被写入时无需回复对端设备，false表示不支持。默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| read | boolean | 否 | 是 | 该特征值是否支持读取操作。<br>true表示支持，false表示不支持。默认值为true。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| notify | boolean | 否 | 是 | 该特征值是否支持主动向对端设备通知特征值内容。<br>true表示支持，且对端设备不需要回复确认，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| indicate | boolean | 否 | 是 | 该特征值是否支持向对端设备指示特征值内容。<br>true表示支持，对端设备需要回复确认，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：10<br>**ArkTS-Sta起始版本**：23 |
+| broadcast<sup>20+</sup> | boolean | 否 | 是 | 该特征值是否支持作为广播内容由server端发送。<br>true表示支持，server端可将特征值内容以[ServiceData](#servicedata)类型在广播报文中携带，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：23 |
+| authenticatedSignedWrite<sup>20+</sup> | boolean | 否 | 是 | 该特征值是否支持签名写入操作，通过对写入内容进行签名校验替代加密流程。<br>true表示支持，且该特征值权限[GattPermissions](#gattpermissions20)中的writeSigned或writeSignedMitm需设置为true，否则该属性不生效，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：23 |
+| extendedProperties<sup>20+</sup> | boolean | 否 | 是 | 该特征值是否存在扩展属性。<br>true表示存在扩展属性；false表示不存在扩展属性。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：23 |
 
 
 ## GattPermissions<sup>20+</sup>
@@ -5906,6 +7624,10 @@ BLE扫描的配置参数。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：23
 
 <!--Table: 19%; 10%; 8%; 8%; 55%-->
 | 名称       | 类型  | 只读 | 可选   | 说明          |
@@ -5927,13 +7649,15 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称       | 类型  | 只读 | 可选   | 说明          |
 | -------- | ------ |---- |---- | ----------- |
 | txPhy | [BlePhy](#blephy23)| 否 | 否 | 发送端物理通道类型。 |
 | rxPhy | [BlePhy](#blephy23)| 否 | 否 | 接收端物理通道类型。 |
 | phyMode | [CodedPhyMode](#codedphymode23)| 否 | 是 | 用于指定物理通道类型为[BLE_PHY_CODED](#blephy23)的编码方式。<br>默认值为0，表示不指定明确的编码方式，由蓝牙子系统决定。 |
-
-
 
 ## GattWriteType
 
@@ -5945,10 +7669,14 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                                   | 值    | 说明              |
 | ------------------------------------| ------ | --------------- |
-| WRITE               | 1 | 写入特征值后，对端蓝牙设备需要回复确认。   |
-| WRITE_NO_RESPONSE   | 2 | 写入特征值后，对端蓝牙设备不需要回复。  |
+| WRITE | 1 | 写入特征值后，对端蓝牙设备需要回复确认。 |
+| WRITE_NO_RESPONSE | 2 | 写入特征值后，对端蓝牙设备不需要回复。 |
 
 
 ## ScanDuty
@@ -5961,11 +7689,15 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                    | 值  | 说明           |
 | --------------------- | ---- | ------------ |
-| SCAN_MODE_LOW_POWER   | 0    | 低功耗模式，扫描性能较低，功耗也较低。 |
-| SCAN_MODE_BALANCED    | 1    | 均衡模式，平衡扫描性能和功耗。      |
-| SCAN_MODE_LOW_LATENCY | 2    | 低延迟模式，扫描性能较高，但功耗也较高。     |
+| SCAN_MODE_LOW_POWER | 0 | 低功耗模式，扫描性能较低，功耗也较低。 |
+| SCAN_MODE_BALANCED | 1 | 均衡模式，平衡扫描性能和功耗。 |
+| SCAN_MODE_LOW_LATENCY | 2 | 低延迟模式，扫描性能较高，但功耗也较高。 |
 
 
 ## MatchMode
@@ -5978,10 +7710,14 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                    | 值  | 说明                                       |
 | --------------------- | ---- | ---------------------------------------- |
-| MATCH_MODE_AGGRESSIVE | 1    | 当广播报文信号强度较低或者短时间内广播报文的发送次数较少时，可以更快地上报。 |
-| MATCH_MODE_STICKY     | 2    | 广播报文信号强度较高或者短时间内广播报文的发送次数较多时，才会上报。       |
+| MATCH_MODE_AGGRESSIVE | 1 | 当广播报文信号强度较低或者短时间内广播报文的发送次数较少时，可以更快地上报。 |
+| MATCH_MODE_STICKY | 2 | 广播报文信号强度较高或者短时间内广播报文的发送次数较多时，才会上报。 |
 
 ## AdvertisingState<sup>11+</sup>
 
@@ -5991,12 +7727,16 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| STARTED<sup>11+</sup>   | 1    | 调用[startAdvertising](#blestartadvertising11)方法后，广播首次启动成功，且会分配相关资源。       |
-| ENABLED<sup>11+</sup>   | 2    | 调用[enableAdvertising](#bleenableadvertising11)方法后，广播启动成功。       |
-| DISABLED<sup>11+</sup>  | 3    | 调用[disableAdvertising](#bledisableadvertising11)方法后，广播停止成功。       |
-| STOPPED<sup>11+</sup>    | 4    | 调用[stopAdvertising](#blestopadvertising11)方法后，广播停止成功，且会释放首次启动广播时分配的相关资源。       |
+| STARTED<sup>11+</sup> | 1 | 调用[startAdvertising](#blestartadvertising11)方法后，广播首次启动成功，且会分配相关资源。 |
+| ENABLED<sup>11+</sup> | 2 | 调用[enableAdvertising](#bleenableadvertising11)方法后，广播启动成功。 |
+| DISABLED<sup>11+</sup> | 3 | 调用[disableAdvertising](#bledisableadvertising11)方法后，广播停止成功。 |
+| STOPPED<sup>11+</sup> | 4 | 调用[stopAdvertising](#blestopadvertising11)方法后，广播停止成功，且会释放首次启动广播时分配的相关资源。 |
 
 ## PhyType<sup>12+</sup>
 
@@ -6008,10 +7748,14 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| PHY_LE_1M<sup>12+</sup>   | 1    | 使用1M PHY类型扫描。       |
-| PHY_LE_ALL_SUPPORTED<sup>12+</sup>   | 255    | 使用所有支持的PHY类型扫描。    |
+| PHY_LE_1M<sup>12+</sup> | 1 | 使用1M PHY类型扫描。 |
+| PHY_LE_ALL_SUPPORTED<sup>12+</sup> | 255 | 使用所有支持的PHY类型扫描。 |
 
 ## ScanReport<sup>15+</sup>
 
@@ -6022,6 +7766,10 @@ BLE扫描的配置参数。
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：15
+
+**ArkTS-Sta起始版本**：23
 
 | 名称      | 类型                  |只读   |可选   | 说明                                     |
 | --------- | ----------------------- | ---- | ---- | ------------------------------ |
@@ -6038,9 +7786,9 @@ BLE扫描的配置参数。
 
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| ON_FOUND  | 1    | 扫描到符合过滤条件的BLE广播报文时，触发上报，可搭配常规和围栏上报模式使用。 <br> **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。      |
-| ON_LOST | 2    | 当不再扫描到符合过滤条件的BLE广播报文时，触发上报，只搭配围栏上报模式使用。 <br> **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用    |
-| ON_BATCH<sup>19+</sup> | 3    | 扫描到符合过滤条件的BLE广播报文时，以[ScanOptions](#scanoptions)中的interval字段为周期触发上报，只搭配批量上报模式（[BATCH](#scanreportmode15)）使用。 <br> **原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用    |
+| ON_FOUND | 1 | 扫描到符合过滤条件的BLE广播报文时，触发上报，可搭配常规和围栏上报模式使用。 <br> **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：15<br>**ArkTS-Sta起始版本**：23 |
+| ON_LOST | 2 | 当不再扫描到符合过滤条件的BLE广播报文时，触发上报，只搭配围栏上报模式使用。 <br> **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用<br>**ArkTS-Dyn起始版本**：15<br>**ArkTS-Sta起始版本**：23 |
+| ON_BATCH<sup>19+</sup> | 3 | 扫描到符合过滤条件的BLE广播报文时，以[ScanOptions](#scanoptions)中的interval字段为周期触发上报，只搭配批量上报模式（[BATCH](#scanreportmode15)）使用。 <br> **原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用<br>**ArkTS-Dyn起始版本**：19<br>**ArkTS-Sta起始版本**：26.1.0 |
 
 ## GattDisconnectReason<sup>20+</sup>
 
@@ -6052,12 +7800,16 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| CONN_TIMEOUT   | 1    | 连接超时。       |
-| CONN_TERMINATE_PEER_USER   | 2    | 对端设备主动断开连接。    |
-| CONN_TERMINATE_LOCAL_HOST   | 3    | 本端设备主动断开连接。    |
-| CONN_UNKNOWN   | 4    | 未知断连原因。    |
+| CONN_TIMEOUT | 1 | 连接超时。 |
+| CONN_TERMINATE_PEER_USER | 2 | 对端设备主动断开连接。 |
+| CONN_TERMINATE_LOCAL_HOST | 3 | 本端设备主动断开连接。 |
+| CONN_UNKNOWN | 4 | 未知断连原因。 |
 
 ## BleProfile<sup>21+</sup>
 
@@ -6067,11 +7819,15 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：21
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| GATT   | 1    | 当前设备在GATT链路中同时作为client端和server端。       |
-| GATT_CLIENT   | 2    | 当前设备在GATT链路中作为client端。    |
-| GATT_SERVER   | 3    | 当前设备在GATT链路中作为server端。    |
+| GATT | 1 | 当前设备在GATT链路中同时作为client端和server端。 |
+| GATT_CLIENT | 2 | 当前设备在GATT链路中作为client端。 |
+| GATT_SERVER | 3 | 当前设备在GATT链路中作为server端。 |
 
 ## ScanReportMode<sup>15+</sup>
 
@@ -6084,10 +7840,10 @@ BLE扫描的配置参数。
 <!--Table: 20%; 10%; 70%-->
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| NORMAL  | 1    | 常规扫描上报模式，扫描到符合过滤条件的BLE广播报文后就会立刻上报。<br>**原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。       |
-| BATCH<sup>19+</sup>  | 2    | 批量扫描上报模式。<br>- 该模式需要使用[BleScanner](#blescanner15)类下的接口发起扫描。<br>- 该模式可通过降低蓝牙芯片上报扫描结果频率，使系统更长时间地保持在休眠状态，从而降低整机功耗。<br>- 该模式下，扫描到符合过滤条件的BLE广播报文后不会立刻上报，需要缓存一段时间（[ScanOptions](#scanoptions)中的interval字段）后上报。 <br>**原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用。       |
-| FENCE_SENSITIVITY_LOW<sup>18+</sup>  | 10    | 低灵敏度围栏上报模式。<br>- 围栏模式表示只在广播进入或离开围栏时上报。<br>- 扫描到的广播信号强度高且广播数量多时，可进入低灵敏度围栏。<br>- 首次扫描到广播即进入围栏，触发一次上报。<br>- 一段时间内扫描不到广播即离开围栏，触发一次上报。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。    |
-| FENCE_SENSITIVITY_HIGH<sup>18+</sup>  | 11    | 高灵敏度围栏上报模式。<br>- 围栏模式表示只在广播进入或离开围栏时上报。<br>- 扫描到的广播信号强度低且广播数量少时，可进入高灵敏度围栏。<br>- 首次扫描到广播即进入围栏，触发一次上报。<br>- 一段时间内扫描不到广播即离开围栏，触发一次上报。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。    |
+| NORMAL | 1 | 常规扫描上报模式，扫描到符合过滤条件的BLE广播报文后就会立刻上报。<br>**原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：15<br>**ArkTS-Sta起始版本**：23 |
+| BATCH<sup>19+</sup> | 2 | 批量扫描上报模式。<br>- 该模式需要使用[BleScanner](#blescanner15)类下的接口发起扫描。<br>- 该模式可通过降低蓝牙芯片上报扫描结果频率，使系统更长时间地保持在休眠状态，从而降低整机功耗。<br>- 该模式下，扫描到符合过滤条件的BLE广播报文后不会立刻上报，需要缓存一段时间（[ScanOptions](#scanoptions)中的interval字段）后上报。 <br>**原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：19<br>**ArkTS-Sta起始版本**：23 |
+| FENCE_SENSITIVITY_LOW<sup>18+</sup> | 10 | 低灵敏度围栏上报模式。<br>- 围栏模式表示只在广播进入或离开围栏时上报。<br>- 扫描到的广播信号强度高且广播数量多时，可进入低灵敏度围栏。<br>- 首次扫描到广播即进入围栏，触发一次上报。<br>- 一段时间内扫描不到广播即离开围栏，触发一次上报。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：18<br>**ArkTS-Sta起始版本**：23 |
+| FENCE_SENSITIVITY_HIGH<sup>18+</sup> | 11 | 高灵敏度围栏上报模式。<br>- 围栏模式表示只在广播进入或离开围栏时上报。<br>- 扫描到的广播信号强度低且广播数量少时，可进入高灵敏度围栏。<br>- 首次扫描到广播即进入围栏，触发一次上报。<br>- 一段时间内扫描不到广播即离开围栏，触发一次上报。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本**：18<br>**ArkTS-Sta起始版本**：23 |
 
 ## ConnectionParam<sup>22+</sup>
 
@@ -6097,11 +7853,15 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：22
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| LOW_POWER  | 1    |  低功耗模式，传输数据速度慢，但功耗少。   |
-| BALANCED   | 2    |  均衡模式，平衡延迟和功耗，如果没有请求连接参数更新，这是默认值。 |
-| HIGH       | 3    |  高速率模式，传输数据速度快，但功耗多。<br>- 当需要快速传输大量数据时应采用该连接参数，传输完成后，应请求BALANCED连接参数，以减少功耗。  |
+| LOW_POWER | 1 | 低功耗模式，传输数据速度慢，但功耗少。 |
+| BALANCED | 2 | 均衡模式，平衡延迟和功耗，如果没有请求连接参数更新，这是默认值。 |
+| HIGH | 3 | 高速率模式，传输数据速度快，但功耗多。<br>- 当需要快速传输大量数据时应采用该连接参数，传输完成后，应请求BALANCED连接参数，以减少功耗。 |
 
 ## BlePhy<sup>23+</sup>
 
@@ -6111,11 +7871,15 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| BLE_PHY_1M  | 1 | 1M物理通道类型，理论数据速率为1Mbit/s。 |
-| BLE_PHY_2M  | 2 | 2M物理通道类型，理论数据速率为2Mbit/s。 |
-| BLE_PHY_CODED  | 3 | CODED物理通道类型，适用于低速但覆盖范围广的场景。 |
+| BLE_PHY_1M | 1 | 1M物理通道类型，理论数据速率为1Mbit/s。 |
+| BLE_PHY_2M | 2 | 2M物理通道类型，理论数据速率为2Mbit/s。 |
+| BLE_PHY_CODED | 3 | CODED物理通道类型，适用于低速但覆盖范围广的场景。 |
 
 ## CodedPhyMode<sup>23+</sup>
 
@@ -6125,22 +7889,28 @@ BLE扫描的配置参数。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：23
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称      | 值    | 说明                           |
 | --------  | ---- | ------------------------------ |
-| BLE_PHY_CODED_S2 | 1 | 每发送1位有效数据，会添加1位冗余信息。传输速度较快，抗干扰较强，适合中等距离（10 - 100m），理论数据速率为500Kbit/s。|
-| BLE_PHY_CODED_S8 | 2 | 每发送1位有效数据，会添加7位冗余信息。传输速度较慢，抗干扰更强，适合远距离（100 - 300m），理论数据速率为125Kbit/s。|
+| BLE_PHY_CODED_S2 | 1 | 每发送1位有效数据，会添加1位冗余信息。传输速度较快，抗干扰较强，适合中等距离（10 - 100m），理论数据速率为500Kbit/s。 |
+| BLE_PHY_CODED_S8 | 2 | 每发送1位有效数据，会添加7位冗余信息。传输速度较慢，抗干扰更强，适合远距离（100 - 300m），理论数据速率为125Kbit/s。 |
 
 ## GattSetting
 
 描述GATT连接的参数。
-
-**起始版本**：26.0.0
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 | 名称                  | 类型        | 只读 | 可选   | 说明                                       |
 | ------------------- | ----------- | ---- | ---- | ---------------------------------------- |
