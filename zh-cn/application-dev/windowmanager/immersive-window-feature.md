@@ -226,7 +226,7 @@ interface AvoidAreaInsets {
    - [避让区边衬方案](#避让区边衬方案)：适用于只关心四个方向需避让多少距离的通用布局场景。
    - [使用@Env响应式环境变量](#使用env响应式环境变量)：适用于希望由系统驱动避让区域动态更新的场景。
 
-#### 精确避让方案
+**精确避让方案**
 
 通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
 
@@ -272,7 +272,8 @@ export default class EntryAbility extends UIAbility {
       // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
       AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
     } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
+        'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
     }
   }
 }
@@ -343,7 +344,7 @@ struct Index {
 }
 ```
 
-#### 避让区边衬方案
+**避让区边衬方案**
 
 通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。
 
@@ -367,7 +368,9 @@ export default class EntryAbility extends UIAbility {
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.updateAvoidAreaInsets(this.mainWindow);
       this.mainWindow.onAvoidAreaInsetsChange(() => {
-        this.updateAvoidAreaInsets(this.mainWindow!);
+        if (this.mainWindow) {
+          this.updateAvoidAreaInsets(this.mainWindow);
+        }
       });
     } catch (err) {
       hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]',
@@ -451,7 +454,8 @@ class RotationEntryAbility extends UIAbility {
         this.updateLayout();
       });
     } catch (err) {
-      hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_RotationAdaptation]',
+        'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
     }
   }
 
@@ -473,7 +477,7 @@ class RotationEntryAbility extends UIAbility {
 }
 ```
 
-#### 使用@Env响应式环境变量
+**使用@Env响应式环境变量**
 
 还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
