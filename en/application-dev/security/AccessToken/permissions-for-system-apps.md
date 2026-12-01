@@ -6678,6 +6678,50 @@ Allows an application to read recording files from the file manager directory.
 
 **Valid since**: 20
 
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+Allows a system application to access the head-up display(HUD) management service.
+
+With this permission, the application can turn the HUD on/off, adjust its height and brightness, and retrieve HUD calibration parameters.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+Allows a system application to integrate with driver safety distraction mitigation capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+Allows a system application to integrate with driver safety and vehicle control safety capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
 
 Allows an application to write recording files to the file manager directory.
