@@ -35,8 +35,6 @@
    let canvas = context.canvas;
    ```
 
-   <!-- -->
-
 2. 初始化文本样式。
 
    <!-- @[arkts_multi_language_text_drawing_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -55,8 +53,6 @@
    };
    ```
 
-   <!-- -->
-
 3. 初始化段落样式。
 
    <!-- @[arkts_multi_language_text_drawing_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -66,8 +62,6 @@
      textStyle: myTextStyle,
    };
    ```
-
-   <!-- -->
 
 4. 初始化段落对象，并添加文本。
 
@@ -82,8 +76,6 @@
    paragraphBuilder.addText('你好，世界');
    ```
 
-   <!-- -->
-
 5. 排版段落并进行文本绘制。
 
    <!-- @[arkts_multi_language_text_drawing_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -96,8 +88,6 @@
    // 绘制文本
    paragraph.paint(canvas, 10, 0);
    ```
-
-   <!-- -->
 
 
 
@@ -127,8 +117,6 @@
    let canvas = context.canvas;
    ```
 
-   <!-- -->
-
 2. 初始化文本样式。
 
    <!-- @[arkts_multi_line_text_drawing_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -147,8 +135,6 @@
    };
    ```
 
-   <!-- -->
-
 3. 初始化段落样式。
 
    <!-- @[arkts_multi_line_text_drawing_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -165,8 +151,6 @@
    };
    ```
 
-   <!-- -->
-
 4. 初始化段落对象，并添加文本。
 
    <!-- @[arkts_multi_line_text_drawing_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -182,8 +166,6 @@
      'Hello World Hello World Hello World Hello World Hello World ');
    ```
 
-   <!-- -->
-
 5. 排版段落并进行文本绘制。
 
    <!-- @[arkts_multi_line_text_drawing_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -196,8 +178,6 @@
    // 绘制文本
    paragraph.paint(canvas, 10, 0);
    ```
-
-   <!-- -->
 
 
 
