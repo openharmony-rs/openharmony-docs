@@ -261,21 +261,6 @@ export default class EntryAbility extends UIAbility {
           AppStorage.setOrCreate('cutoutAvoidArea', option.area);
         }
       });
-
-      // 旋转/折叠开合时多种避让区同时变化，avoidAreaChange每次只回调一种类型会产生中间态，
-      // 通过windowSizeChange一次性重新查询挖孔避让区，确保各方向避让值同步更新
-      this.mainWindow.on('windowSizeChange', () => {
-        if (!this.mainWindow) {
-          return;
-        }
-        try {
-          AppStorage.setOrCreate('cutoutAvoidArea',
-            this.mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
-        } catch (err) {
-          hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
-            'Failed to refresh cutout area on size change. Cause: %{public}s', JSON.stringify(err));
-        }
-      });
     } catch (err) {
       hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
         'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
@@ -436,39 +421,12 @@ struct Index {
   mainWindow: window.Window | undefined = undefined;
   build() {
     Column() {
-      // 避让顶部
-      Row() {
-        Text($r('app.string.top_container'))
-          .fontSize(40)
-          .textAlign(TextAlign.Center)
-          .width('100%')
-      }
-      .backgroundColor($r('app.color.top_container_background'))
-      .padding({
-        top: this.getUIContext().px2vp(this.topAvoidHeight),
-        bottom: 0,
-        left: this.getUIContext().px2vp(this.leftAvoidWidth),
-        right: this.getUIContext().px2vp(this.rightAvoidWidth)
-      })
-
-      // 避让底部
-      Row() {
-        Text($r('app.string.bottom_container'))
-          .fontSize(40)
-          .textAlign(TextAlign.Center)
-          .width('100%')
-      }
-      .backgroundColor($r('app.color.bottom_container_background'))
-      .padding({
-        top: 0,
-        bottom: this.getUIContext().px2vp(this.bottomAvoidHeight),
-        left: this.getUIContext().px2vp(this.leftAvoidWidth),
-        right: this.getUIContext().px2vp(this.rightAvoidWidth)
-      })
     }
     .width('100%')
     .height('100%')
     .padding({
+      top: this.getUIContext().px2vp(this.topAvoidHeight),
+      bottom: this.getUIContext().px2vp(this.bottomAvoidHeight),
       left: this.getUIContext().px2vp(this.leftAvoidWidth),
       right: this.getUIContext().px2vp(this.rightAvoidWidth)
     })
@@ -479,44 +437,30 @@ struct Index {
 }
 ```
 
-旋转场景下，窗口尺寸和避让区边衬均会发生变化，开发者需要注册[on('windowSizeChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onwindowsizechange7)和[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化并对窗口内容做动态布局。由于两个回调独立触发、不保证同时完成，开发者可以在各自回调中缓存另一回调的最新值，任一回调触发时都使用最新缓存的窗口尺寸和避让区边衬重新布局。
+旋转场景下，避让区边衬会随窗口方向变化，开发者可注册[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
 
 <!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
 ``` TypeScript
 class RotationEntryAbility extends UIAbility {
   private mainWindow: window.Window | undefined = undefined;
-  // 缓存窗口尺寸和避让区边衬
-  private windowSize: window.Size = { width: 0, height: 0 };
-  private avoidAreaInsets: window.AvoidAreaInsets = { top: 0, left: 0, right: 0, bottom: 0 };
+
+  onWindowStageDestroy(): void {
+    this.mainWindow?.offAvoidAreaInsetsChange();
+  }
 
   private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
     try {
       this.mainWindow = windowStage.getMainWindowSync();
       await this.mainWindow.setWindowLayoutFullScreen(true);
 
-      // 初始化缓存
-      this.windowSize = this.mainWindow.getWindowProperties().windowRect;
-      this.avoidAreaInsets = this.mainWindow.getAvoidAreaInsets();
+      // 初始获取避让区边衬并更新布局
       this.updateLayout();
 
-      // 监听窗口尺寸变化
-      const sizeCallback = (size: window.Size): void => {
-        this.windowSize = size;
+      // 监听避让区边衬变化，旋转/折叠时窗口尺寸随之更新，在回调中获取最新窗口尺寸
+      this.mainWindow.onAvoidAreaInsetsChange(() => {
         this.updateLayout();
-      };
-      this.mainWindow.on('windowSizeChange', sizeCallback);
-
-      // 监听避让区边衬变化
-      const insetsCallback = (): void => {
-        const insets: window.AvoidAreaInsets | undefined = this.mainWindow?.getAvoidAreaInsets();
-        if (!insets) {
-          return;
-        }
-        this.avoidAreaInsets = insets;
-        this.updateLayout();
-      };
-      this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
+      });
     } catch (err) {
       hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
     }
@@ -524,8 +468,11 @@ class RotationEntryAbility extends UIAbility {
 
   // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
   private updateLayout(): void {
-    const { width, height } = this.windowSize;
-    const { top, left, right, bottom } = this.avoidAreaInsets;
+    if (!this.mainWindow) {
+      return;
+    }
+    const { width, height } = this.mainWindow.getWindowProperties().windowRect;
+    const { top, left, right, bottom } = this.mainWindow.getAvoidAreaInsets();
     // 根据最新的尺寸和边衬计算布局，例如更新AppStorage供UI组件使用
     AppStorage.setOrCreate('windowWidth', width);
     AppStorage.setOrCreate('windowHeight', height);
