@@ -124,7 +124,7 @@ checkModelUpdate(modelInfo: ModelInfo): Promise&lt;boolean&gt;
 
 | 参数名    | 类型                    | 必填 | 说明 |
 | --------- | ----------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。 |
+| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。<br>若不传[ModelInfo](#modelinfo)的modelVersion，则基于已安装版本进行检查。 |
 
 **返回值：**
 
@@ -140,7 +140,6 @@ checkModelUpdate(modelInfo: ModelInfo): Promise&lt;boolean&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
@@ -208,7 +207,6 @@ getInstallModelInfo(modelName: string): Promise&lt;ModelStatusInfo&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
@@ -277,7 +275,6 @@ downloadModel(modelInfo: ModelInfo): Promise&lt;void&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
@@ -345,7 +342,6 @@ pauseDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
@@ -408,7 +404,6 @@ resumeDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
@@ -479,7 +474,6 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37001002 | Model processing failed. |
@@ -537,7 +531,6 @@ onModelStatusChange(modelName: string, callback: Callback&lt;ModelStatusInfo&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37002003 | Model not supported. |
@@ -592,7 +585,6 @@ offModelStatusChange(modelName?: string, callback?: Callback&lt;ModelStatusInfo&
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 
@@ -636,7 +628,7 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 
 | 参数名     | 类型                                      | 必填 | 说明 |
 | ---------- | ----------------------------------------- | ---- | ---- |
-| modelInfo | [ModelInfo](#modelinfo) | 是   | 表示模型信息。<br>若不传[ModelInfo](#modelinfo)的modelVersion，则基于已安装版本进行检查。 |
+| modelInfo  | [ModelInfo](#modelinfo)                   | 是   | 表示模型信息。 |
 | authResult | [DownloadAuthResult](#downloadauthresult) | 是   | 表示授权结果。 |
 
 **返回值：**
@@ -653,7 +645,6 @@ downloadWithAuthorization(modelInfo: ModelInfo, authResult: DownloadAuthResult):
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 
@@ -713,7 +704,6 @@ reportModelUsage(modelName: string): Promise&lt;void&gt;
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission verification failed. A non-system application calls a system API. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
 | 37001001 | Internal service error. |
 | 37002001 | Model not found. |
