@@ -418,4 +418,3 @@ if (result == AUDIOSTREAM_SUCCESS) {
 
 - [低时延音频播放(C/C++)](audio-fast-playback.md)
 - [选择合适的播放流类型](using-right-streamusage-for-playback.md)
-- [音频工作组管理](audio-workgroup.md)

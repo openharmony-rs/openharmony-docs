@@ -122,6 +122,5 @@ SoundPlayer提供系统音效播放功能，适用于拍照或录像提示音，
 
 ## 相关资源
 
-- [使用TonePlayer开发音频播放功能(仅对系统应用开放)](using-toneplayer-for-playback-sys.md)
 - [音频播放开发概述](audio-playback-overview.md)
 - [选择合适的播放流类型](using-right-streamusage-for-playback.md)

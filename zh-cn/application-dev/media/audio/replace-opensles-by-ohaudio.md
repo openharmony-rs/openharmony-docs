@@ -202,5 +202,3 @@ OH_AudioRenderer_Release(audioRenderer);
 
 - [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
 - [推荐使用OHAudio开发音频录制功能(C/C++)](using-ohaudio-for-recording.md)
-- [使用OpenSL ES开发音频播放功能(C/C++)](using-opensl-es-for-playback.md)
-- [使用OpenSL ES开发音频录制功能(C/C++)](using-opensl-es-for-recording.md)
