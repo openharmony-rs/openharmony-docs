@@ -75,8 +75,6 @@ import { behaviorAwareness } from '@kit.MultimodalAwarenessKit';
 | LOCATION | 'location' | 位置信息，包括位置、围栏进出状态。|
 | APP_LAUNCH | 'appLaunch' | 打开应用。|
 | APP_EXIT | 'appExit' | 退出应用。|
-| APP_USAGE_SINGLE | 'appUsageSingle' | 单次使用应用。|
-| APP_USAGE_DAILY | 'appUsageDaily' | 当日使用应用。|
 | ALARM_DISMISS | 'alarmDismiss' | 关闭闹钟。|
 | CHARGE_START | 'chargeStart' | 开始充电。|
 | CHARGE_END | 'chargeEnd' | 结束充电。|
@@ -343,8 +341,6 @@ import { behaviorAwareness } from '@kit.MultimodalAwarenessKit';
 | packageName | string | 否 | 是 | 应用包名（应用类事件）。默认值：空。 |
 | appName | string | 否 | 是 | 应用名称。默认值：空。 |
 | appId | string | 否 | 是 | 应用ID（应用类事件）。默认值：空。 |
-| durationThreshold | number | 否 | 是 | 单次使用时长阈值。单位：min。取值限定为整数。默认值：空。 |
-| dailyDurationThreshold | number | 否 | 是 | 日使用时长阈值（应用时长事件）。单位：min。取值应为[0,1440]内的整数。默认值：空。 |
 | batteryThreshold | number | 否 | 是 | 电池阈值。单位：%。取值应为[0,100]内的整数。默认值：空。 |
 | level | number | 否 | 是 | 电池百分比。单位：%。取值应为[0,100]内的整数。默认值：空。 |
 | bluetoothDeviceType | [BluetoothDeviceType](#bluetoothdevicetype) | 否 | 是 | 蓝牙设备类型（蓝牙类事件）。默认值：空。 |
