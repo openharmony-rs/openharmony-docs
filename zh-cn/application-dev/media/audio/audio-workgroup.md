@@ -83,3 +83,9 @@ OH_AudioWorkgroup_RemoveThread(grp, g_tokenId);
 OH_AudioResourceManager_ReleaseWorkgroup(resMgr, grp);
 grp = nullptr;
 ```
+
+## 相关资源
+
+- [提升音频性能体验](audio-performance.md)
+- [播放卡顿、杂音定位指导](audio-playback-performance-troubleshooting.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)

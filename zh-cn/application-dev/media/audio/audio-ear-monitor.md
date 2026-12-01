@@ -280,3 +280,9 @@ OH_AudioStreamBuilder_GenerateRenderer(builder, &audioRenderer);
 ``` C++
 OH_AudioStreamBuilder_Destroy(builder);
 ```
+
+## 相关资源
+
+- [实现低时延耳返](audio-ear-monitor-loopback.md)
+- [推荐使用OHAudio开发音频录制功能(C/C++)](using-ohaudio-for-recording.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)

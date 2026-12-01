@@ -125,3 +125,6 @@ status: active
        });
    }
    ```
+## 相关资源
+
+- [音频播放开发概述](audio-playback-overview.md)

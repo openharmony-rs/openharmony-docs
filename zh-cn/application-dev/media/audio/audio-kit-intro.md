@@ -136,3 +136,10 @@ audio模块下的接口支持PCM编码，包括AudioRenderer、AudioCapturer、T
 - [音频管理（ArkTS）（API10）](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/BasicFeature/Media/Audio)
 
 <!--RP1--><!--RP1End-->
+
+## 相关资源
+
+- [Audio Kit指南配套示例代码](audio-kit-samples.md)
+- [音频播放开发概述](audio-playback-overview.md)
+- [音频录制开发概述](audio-recording-overview.md)
+- [Audio Kit术语](audio-glossary.md)

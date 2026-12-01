@@ -173,3 +173,9 @@ AudioHaptic提供音频与振动协同播放及管理的方法，适用于需要
      // ...
    });
    ```
+
+## 相关资源
+
+- [音频播放开发概述](audio-playback-overview.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)
+- [音频时延管理](audio-latency.md)

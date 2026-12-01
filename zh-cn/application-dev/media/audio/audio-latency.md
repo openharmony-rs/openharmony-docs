@@ -51,3 +51,9 @@ OH_AudioRenderer_GetLatencyMode(audioRenderer, &latencyMode);
 - 系统低时延资源已被全部占用。
 
 游戏类应用对时延要求较高，建议使用低时延模式。
+
+## 相关资源
+
+- [低时延音频播放(C/C++)](audio-fast-playback.md)
+- [低时延音频录制(C/C++)](audio-fast-recording.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)

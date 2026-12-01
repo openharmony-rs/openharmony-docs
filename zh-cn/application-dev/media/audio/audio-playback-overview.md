@@ -42,3 +42,10 @@ status: active
 如果应用不满足上述接入规范，退至后台播放时会被系统静音并冻结，无法在后台正常播放。直到应用重新切回前台时，才会被解除静音并恢复播放。
 
 详细的适配指南可参考[后台播放](./../avsession/avsession-background-scene.md)。
+
+## 相关资源
+
+- [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
+- [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
+- [选择合适的播放流类型](using-right-streamusage-for-playback.md)
+- [音频焦点和音频会话开发概述](audio-playback-concurrency-audio-session-overview.md)

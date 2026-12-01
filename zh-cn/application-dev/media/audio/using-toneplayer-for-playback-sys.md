@@ -147,3 +147,8 @@ function TonePlayerPromise(): void {
   }, 200) as number;
 }
 ```
+
+## 相关资源
+
+- [使用SoundPlayer开发系统音效播放功能](using-soundplayer-for-playback.md)
+- [音频播放开发概述](audio-playback-overview.md)
