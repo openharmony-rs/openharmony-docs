@@ -248,8 +248,6 @@ safeAreaPadding(paddingValue: Padding | LengthMetrics | LocalizedPadding): T
 > 
 > 当父辈和祖先容器设置了组件级安全区域时，子组件可以感知并利用该区域，称该区域为累计安全区延伸（accumulatedSafeAreaExpand，下文简称SAE），表示子组件在四个方向上各可延伸的长度。当祖辈与更上一级祖辈的safeAreaPadding相邻接（即未被margin、border、padding分隔）时，SAE将递归地向外累积，直至不存在相邻的更外层safeAreaPadding或递归至页面容器外。系统级避让区域（如状态栏、导航条、挖孔区等，详情参见[安全区域](./ts-universal-attributes-expand-safe-area.md)中的说明）可视为页面容器特有的safeAreaPadding，同样参与该延伸范围的计算。
 >
-> 横向逻辑边`start`和`end`分别表示起始边和结束边，在从右到左（RTL）的布局中对应右侧和左侧。扣除边框和普通内边距后，若某一轴的剩余空间不足以容纳两侧的安全区内边距，纵向先上后下。横向按物理边设置时先左后右，按逻辑边设置时先起始边后结束边。
->
 >通过与其他属性配合使用，可对上述计算得到的组件级安全区区域加以利用。例如，对子组件设置[ignoreLayoutSafeArea](./ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)属性，即可利用SAE延伸组件的布局范围。
 
 ## layoutWeight
