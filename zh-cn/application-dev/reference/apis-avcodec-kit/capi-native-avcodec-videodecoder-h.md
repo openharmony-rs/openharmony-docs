@@ -900,6 +900,5 @@ OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCod
 
 | 类型 | 说明 |
 | -- | -- |
-| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | 接口执行成功返回AV_ERR_OK，否则返回错误码。详情请参见[OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode)。<br>不同返回值及其可能的原因如下：<br>AV_ERR_RECLAIM：实例已被系统回收。
-<br>AV_ERR_INVALID_STATE，在无效状态下调用了该接口。<br>AV_ERR_INVALID_VAL，错误原因：1. 输入的codec指针不是解码器实例或为空。2. 回调值为NULL。<br>AV_ERR_OPERATE_NOT_PERMIT：重复注册。 |
+| [OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode) | 接口执行成功返回AV_ERR_OK，否则返回错误码。详情请参见[OH_AVErrCode](capi-native-averrors-h.md#oh_averrcode)。<br>不同返回值及其可能的原因如下：<br>AV_ERR_RECLAIM：实例已被系统回收。<br>AV_ERR_INVALID_STATE，在无效状态下调用了该接口。<br>AV_ERR_INVALID_VAL，错误原因：1. 输入的codec指针不是解码器实例或为空。2. 回调值为NULL。<br>AV_ERR_OPERATE_NOT_PERMIT：重复注册。 |
 
