@@ -1387,9 +1387,9 @@ import {
   BarMode,
   GestureRecognizer,
   GestureControl,
-  ForEach
+  ForEach,
+  State
 } from '@kit.ArkUI'
-import { State } from '@ohos.arkui.stateManagement'
 
 // xxx.ets
 @Entry
