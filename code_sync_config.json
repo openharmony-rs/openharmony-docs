@@ -75051,14 +75051,14 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp",
 				"functions":[
 					{
-						"end_line":400,
+						"end_line":496,
 						"name":"ui_command_inject_native",
-						"start_line":358
+						"start_line":454
 					},
 					{
-						"end_line":356,
+						"end_line":452,
 						"name":"ui_command_completion",
-						"start_line":336
+						"start_line":432
 					}
 				]
 			},
@@ -75076,9 +75076,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/CommandPage.ets",
 				"functions":[
 					{
-						"end_line":67,
+						"end_line":71,
 						"name":"ui_command_submit_ets",
-						"start_line":50
+						"start_line":54
 					}
 				]
 			}
@@ -75096,19 +75096,19 @@
 						"start_line":230
 					},
 					{
-						"end_line":279,
+						"end_line":375,
 						"name":"ui_tree_sync",
-						"start_line":254
+						"start_line":350
 					},
 					{
-						"end_line":334,
+						"end_line":430,
 						"name":"ui_tree_async",
-						"start_line":309
+						"start_line":405
 					},
 					{
-						"end_line":307,
+						"end_line":403,
 						"name":"ui_tree_complete",
-						"start_line":281
+						"start_line":377
 					}
 				]
 			},
@@ -75121,9 +75121,9 @@
 						"start_line":18
 					},
 					{
-						"end_line":79,
+						"end_line":86,
 						"name":"ui_tree_parse_find",
-						"start_line":49
+						"start_line":56
 					}
 				]
 			},
@@ -75131,9 +75131,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/TreePage.ets",
 				"functions":[
 					{
-						"end_line":77,
+						"end_line":78,
 						"name":"ui_tree_page_collect",
-						"start_line":46
+						"start_line":48
 					}
 				]
 			}
@@ -75146,9 +75146,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp",
 				"functions":[
 					{
-						"end_line":400,
+						"end_line":496,
 						"name":"ui_command_inject_native",
-						"start_line":358
+						"start_line":454
 					}
 				]
 			}
