@@ -245,13 +245,13 @@ ToolBarFloatingConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined，即不显示自定义文本。<br/>**装饰器类型：** @Trace |
+| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>**装饰器类型：** @Trace |
 | icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用首个激活态子项的图标，无激活态子项时使用首个非激活态子项的图标。<br/>默认值：undefined。<br/>**装饰器类型：** @Trace |
 | textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：$r('sys.color.font_primary')。<br/>**装饰器类型：** @Trace |
 | iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：$r('sys.color.icon_primary')。<br/>**装饰器类型：** @Trace |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。<br/>**装饰器类型：** @Trace |
 | iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，表示不设置图标尺寸，图标使用默认尺寸。<br/>**装饰器类型：** @Trace |
-| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined。<br/>**装饰器类型：** @Trace |
+| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：工具栏交叉轴长度（最小为36vp）。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -287,13 +287,13 @@ ToolBarMinimizeConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined，即不显示自定义文本。 |
+| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。 |
 | icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用首个激活态子项的图标，无激活态子项时使用首个非激活态子项的图标。<br/>默认值：undefined。 |
 | textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：$r('sys.color.font_primary')。 |
 | iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：$r('sys.color.icon_primary')。 |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。 |
 | iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，表示不设置图标尺寸，图标使用默认尺寸。 |
-| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined。 |
+| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：工具栏交叉轴长度（最小为36vp）。 |
 
 ## ToolBarController
 
@@ -527,7 +527,7 @@ show(): void
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
-| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动显隐的滚动控制器。<br/>默认值：undefined，即不使用滚动控制器。 |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动显隐的滚动控制器。<br/>默认值：undefined，表示无滚动控制器。 |
 | hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏/显示的滚动偏移阈值。<br/>默认值：56vp。<br/>异常值按默认值处理。 |
 | onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 驱动显隐的滚动回调。与通用滚动组件的onWillScroll回调匹配，可直接传它们的onWillScroll属性。 |
 | onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 驱动显隐的滚动停止回调。 |
@@ -552,8 +552,8 @@ constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 初始隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。 |
-| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动显隐的滚动控制器。<br/>默认值：undefined，即不使用滚动控制器。 |
-| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 偏移阈值。<br/>默认值：56vp。 |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动显隐的滚动控制器。<br/>默认值：undefined，表示无滚动控制器。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 偏移阈值，默认单位为vp。<br/>默认值：56vp。 |
 
 **示例：**
 
@@ -816,9 +816,9 @@ type ToolBarDockCallback = (area: DockArea, direction: Axis) => void
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | dockOffset | [ToolBarDockOffsetOptions](#toolbardockoffsetoptions) | 否 | 是 | 工具栏与容器各边之间的停靠偏移。边停靠时使用对应边的偏移，角停靠时分别使用两条邻边的偏移。<br/>单位：vp。<br/>默认值：undefined，即各边使用默认偏移。<br/>**装饰器类型：** @Trace |
-| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 多个工具栏之间的间距。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。<br/>**装饰器类型：** @Trace |
+| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 工具栏之间的避让间隔。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。<br/>**装饰器类型：** @Trace |
 | safeArea | [ToolBarSafeAreaOptions](#toolbarsafeareaoptions) | 否 | 是 | 业务内容的逐边避让策略，用于容器内业务内容与工具栏之间的布局避让。<br/>默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。<br/>**装饰器类型：** @Trace |
-| adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 跟手模式。<br/>默认值：HandednessAdaptationMode.NONE。<br/>**装饰器类型：** @Trace |
+| adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 接入智感握姿模式。<br/>默认值：HandednessAdaptationMode.NONE。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -855,9 +855,9 @@ ToolBarContainerConfigs的构造函数。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | dockOffset | [ToolBarDockOffsetOptions](#toolbardockoffsetoptions) | 否 | 是 | 工具栏与容器各边之间的停靠偏移。<br/>单位：vp。<br/>默认值：undefined，即各边使用默认偏移。 |
-| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 多个工具栏之间的间距。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。 |
+| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 工具栏之间的避让间隔。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。 |
 | safeArea | [ToolBarSafeAreaOptions](#toolbarsafeareaoptions) | 否 | 是 | 业务内容的逐边避让策略。<br/>默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。 |
-| adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 跟手模式。<br/>默认值：HandednessAdaptationMode.NONE。 |
+| adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 接入智感握姿模式。<br/>默认值：HandednessAdaptationMode.NONE。 |
 
 ## ToolBarDockOffsetOptions
 
@@ -899,7 +899,7 @@ ToolBarContainerConfigs的构造函数。
 
 ## HandednessAdaptationMode
 
-跟手模式枚举。适配仅在容器宽度大于600vp、容器内只有一个工具栏且工具栏不处于FIXED状态时生效，与[ToolBarFloatingConfigs](#toolbarfloatingconfigs)中的draggable是否开启无关。垂直停靠在左右侧时，工具栏根据操作手调整到对应侧；水平停靠时，工具栏调整到操作手对应边的相邻角。
+智感握姿适配模式枚举。适配仅在容器宽度大于600vp、容器内只有一个工具栏且工具栏不处于FIXED状态时生效，与[ToolBarFloatingConfigs](#toolbarfloatingconfigs)中的draggable是否开启无关。垂直停靠在左右侧时，工具栏根据操作手调整到对应侧；水平停靠时，工具栏调整到操作手对应边的相邻角。
 
 **起始版本：** 26.1.0
 
@@ -911,8 +911,8 @@ ToolBarContainerConfigs的构造函数。
 
 | 名称 | 值 | 说明 |
 | ---- | -- | ---- |
-| NONE | 0 | 不启用跟手。 |
-| DEFAULT | 1 | 启用跟手。 |
+| NONE | 0 | 工具栏不启用智感握姿。 |
+| DEFAULT | 1 | 工具栏启用默认智感握姿适配。 |
 
 ## ToolBarState
 
@@ -949,8 +949,8 @@ ToolBarContainerConfigs的构造函数。
 | DEFAULT | 0 | 不跟随滚动隐藏/显示。 |
 | SCROLL_UP | 1 | 内容向上滚动时隐藏工具栏。 |
 | SCROLL_DOWN | 2 | 内容向下滚动时隐藏工具栏。 |
-| SCROLL_UP_WITHMINI | 3 | 内容向上滚动时隐藏工具栏，并支持工具栏最小化态隐藏。 |
-| SCROLL_DOWN_WITHMINI | 4 | 内容向下滚动时隐藏工具栏，并支持工具栏最小化态隐藏。 |
+| SCROLL_UP_WITHMINI | 3 | 内容向上滚动时隐藏工具栏，并支持最小化为浮标的工具栏隐藏。 |
+| SCROLL_DOWN_WITHMINI | 4 | 内容向下滚动时隐藏工具栏，并支持最小化为浮标的工具栏隐藏。 |
 
 ## DockArea
 
