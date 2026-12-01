@@ -1279,6 +1279,182 @@ onContentDidScroll(handler: OnTabsContentDidScrollCallback | undefined)
 | ------ | ---- | ---- | ---- |
 | handler | [OnTabsContentDidScrollCallback](#ontabscontentdidscrollcallback23) \| undefined | 是 | Tabs滑动时触发的回调。<br/>取值为undefined时，不使用回调函数。 |
 
+### onShouldBuiltInRecognizerParallelWith
+
+ArkTS-Dyn: onShouldBuiltInRecognizerParallelWith(callback: Optional\<ShouldBuiltInRecognizerParallelWithCallback>)
+ 
+ArkTS-Sta: onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined)
+ 
+设置Tabs组件内置手势与响应链上其他手势的并行识别关系回调。行为与通用属性[shouldBuiltInRecognizerParallelWith](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwith)一致，仅针对Tabs内容区的内置[GestureType](ts-gesture-common.md#gesturetype11).PAN_GESTURE类型手势识别器生效。
+ 
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+ 
+**参数：**
+ 
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | ArkTS-Dyn: Optional\<[ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback)>  <br > ArkTS-Sta: [ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback) \| undefined | 是 | 与Tabs内置滑动手势进行并行识别时触发的回调。回调接收当前内置识别器current和响应链上更高优先级的其他识别器列表others，返回需要与Tabs内置手势建立并行关系的识别器：返回others中的某个识别器，表示该识别器与内置滑动手势并行识别；返回undefined或返回的识别器不在current和others中时，不进行并行识别。将callback参数设置为undefined时清除已设置的回调。 |
+ 
+**示例：**
+ 
+本示例通过[onShouldBuiltInRecognizerParallelWith](#onshouldbuiltinrecognizerparallelwith)将Scroll的内置Pan手势识别器与Tabs内置滑动手势建立并行识别关系，同时禁用Scroll的滑动手势使其不响应滑动，实现滑动时仅Tabs内置滑动手势可响应PAN手势。
+
+ArkTS-Dyn示例：
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct TabsParallelExample {
+  private arr: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+ 
+  build() {
+    Tabs() {
+      TabContent() {
+        // 内部横向滚动容器
+        Scroll() {
+          Row() {
+            ForEach(this.arr, (item: number) => {
+              Text(`${item}`)
+                .width(150)
+                .height('100%')
+                .textAlign(TextAlign.Center)
+                .fontSize(20)
+                .backgroundColor(0xFFFFFF)
+                .borderRadius(12)
+                .margin({ left: 10 })
+            }, (item: number) => item.toString())
+          }
+          .height('100%')
+        }
+        .id('inner')
+        .width('100%')
+        .height('100%')
+        .scrollable(ScrollDirection.Horizontal)
+        .scrollBar(BarState.On)
+        .edgeEffect(EdgeEffect.None)
+      }
+      .tabBar('Tab1')
+ 
+      TabContent() {
+        Text('Tab2 Content')
+          .width('100%')
+          .height('100%')
+          .textAlign(TextAlign.Center)
+          .fontSize(20)
+      }
+      .tabBar('Tab2')
+    }
+    .barMode(BarMode.Fixed)
+    .onShouldBuiltInRecognizerParallelWith((current: GestureRecognizer, others: Array<GestureRecognizer>): GestureRecognizer | undefined => {
+      // 查找TabContent内Scroll组件的内置Pan手势识别器，与Tabs内置滑动手势建立并行识别
+      for (let i = 0; i < others.length; i++) {
+        let target = others[i].getEventTargetInfo();
+        if (target && target.getId() == 'inner' && others[i].isBuiltIn() &&
+          others[i].getType() == GestureControl.GestureType.PAN_GESTURE) {
+          others[i].setEnabled(false); // 禁用子组件Scroll的内置滑动手势，使其不响应滑动
+          return others[i]; // 返回Scroll的识别器，使其与Tabs内置滑动手势并行识别
+        }
+      }
+      return undefined; // 不需要并行时返回undefined
+    })
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+// xxx.ets
+import {
+  Entry,
+  Component,
+  Text,
+  Tabs,
+  TabContent,
+  Scroll,
+  Row,
+  TextAlign,
+  ScrollDirection,
+  BarState,
+  EdgeEffect,
+  BarMode,
+  GestureRecognizer,
+  GestureControl,
+  ForEach,
+  State
+} from '@kit.ArkUI';
+
+// xxx.ets
+@Entry
+@Component
+struct TabsParallelExample {
+  private arr: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  build() {
+    Tabs() {
+      TabContent() {
+        // 内部横向滚动容器
+        Scroll() {
+          Row() {
+            ForEach(this.arr, (item: number) => {
+              Text(`${item}`)
+                .width(150)
+                .height('100%')
+                .textAlign(TextAlign.Center)
+                .fontSize(20)
+                .backgroundColor(0xFFFFFF)
+                .borderRadius(12)
+                .margin({ left: 10 })
+            }, (item: number) => item.toString())
+          }
+          .height('100%')
+        }
+        .id('inner')
+        .width('100%')
+        .height('100%')
+        .scrollable(ScrollDirection.Horizontal)
+        .scrollBar(BarState.On)
+        .edgeEffect(EdgeEffect.None)
+      }
+      .tabBar('Tab1')
+
+      TabContent() {
+        Text('Tab2 Content')
+          .width('100%')
+          .height('100%')
+          .textAlign(TextAlign.Center)
+          .fontSize(20)
+      }
+      .tabBar('Tab2')
+    }
+    .barMode(BarMode.Fixed)
+    .onShouldBuiltInRecognizerParallelWith(
+      (current: GestureRecognizer, others: Array<GestureRecognizer>): GestureRecognizer => {
+        // 查找TabContent内Scroll组件的内置Pan手势识别器，与Tabs内置滑动手势建立并行识别
+        for (let i = 0; i < others.length; i++) {
+          let target = others[i].getEventTargetInfo();
+          if (target && target.getId() == 'inner' && others[i].isBuiltIn() &&
+            others[i].getType() == GestureControl.GestureType.PAN_GESTURE) {
+            others[i].setEnabled(false); // 禁用子组件Scroll的内置滑动手势，使其不响应滑动
+            return others[i]; // 返回Scroll的识别器，使其与Tabs内置滑动手势并行识别
+          }
+        }
+        return current;
+      })
+  }
+}
+```
+
+
 ## OnTabsAnimationStartCallback<sup>18+</sup>
 
 ArkTS-Dyn: type OnTabsAnimationStartCallback = (index: number, targetIndex: number, extraInfo: TabsAnimationEvent) => void
