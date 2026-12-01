@@ -365,33 +365,22 @@ export default class EntryAbility extends UIAbility {
       this.mainWindow = windowStage.getMainWindowSync();
       AppStorage.setOrCreate('mainWindow', this.mainWindow);
       await this.mainWindow.setWindowLayoutFullScreen(true);
-      this.initAvoidAreaInsets(this.mainWindow);
-      const insetsCallback = (): void => {
-        const insets: window.AvoidAreaInsets | undefined = this.mainWindow?.getAvoidAreaInsets();
-        if (!insets) {
-          return;
-        }
-        AppStorage.setOrCreate('topAvoidHeight', insets.top);
-        AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
-        AppStorage.setOrCreate('leftAvoidWidth', insets.left);
-        AppStorage.setOrCreate('rightAvoidWidth', insets.right);
-      };
-      this.mainWindow.onAvoidAreaInsetsChange(insetsCallback);
+      this.updateAvoidAreaInsets(this.mainWindow);
+      this.mainWindow.onAvoidAreaInsetsChange(() => {
+        this.updateAvoidAreaInsets(this.mainWindow!);
+      });
     } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]', 'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]',
+        'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
     }
   }
 
-  private initAvoidAreaInsets(win: window.Window): void {
-    try {
-      const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
-      AppStorage.setOrCreate('topAvoidHeight', insets.top);
-      AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
-      AppStorage.setOrCreate('leftAvoidWidth', insets.left);
-      AppStorage.setOrCreate('rightAvoidWidth', insets.right);
-    } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]', 'Failed to init avoid area insets. Cause: %{public}s', JSON.stringify(err));
-    }
+  private updateAvoidAreaInsets(win: window.Window): void {
+    const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
+    AppStorage.setOrCreate('topAvoidHeight', insets.top);
+    AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
+    AppStorage.setOrCreate('leftAvoidWidth', insets.left);
+    AppStorage.setOrCreate('rightAvoidWidth', insets.right);
   }
 }
 ```
