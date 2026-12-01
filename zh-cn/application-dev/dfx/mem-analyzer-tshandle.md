@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`tshandle`是mem-analyzer工具的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。ArkTS句柄指native侧持有ArkTS对象的引用：GlobalHandle为全局引用，对应通过NAPI接口（如`napi_create_reference`）创建的[napi_ref](../napi/use-napi-life-cycle.md#napi_ref)，需手动释放；LocalHandle为native调用过程中的局部引用。
+`tshandle`是mem-analyzer工具的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。ArkTS句柄指native侧持有ArkTS对象的引用：GlobalHandle为全局引用，对应通过NAPI接口（如`napi_create_reference`）创建的[napi_ref](../napi/use-napi-life-cycle.md#napi_ref)，需手动释放；LocalHandle为局部引用，对应通过NAPI接口（如`napi_create_object`）创建的[napi_value](../napi/napi-data-types-interfaces.md#napi_value)。
 
 `tshandle`子命令的主要功能是解析跨语言内存日志文件，提取ArkTS句柄（GlobalHandle与LocalHandle）的分配调用栈信息，并将句柄地址关联至ArkTS堆快照中的对象，得到每个ArkTS对象占用的内存大小，然后按对象进行聚合，识别出被句柄引用的热点对象，生成下游调用链等可视化分析报告。
 
@@ -28,7 +28,7 @@
 mem-analyzer tshandle [参数] <文件路径>
 ```
 
-`<文件路径>`为待分析的跨语言内存日志文件，来自[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)采集的跨语言内存日志压缩包（ZIP格式）。tshandle子命令忽略文件扩展名，默认将输入内容视为ZIP格式处理；一次仅分析一个文件。若文件内容不是有效的ZIP格式或缺少必需的`.htrace`文件，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
+`<文件路径>`指定待分析的跨语言内存日志文件，即[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)采集的跨语言内存日志压缩包（ZIP格式）。tshandle子命令忽略文件扩展名，默认将输入内容按ZIP格式处理，且一次仅分析一个文件。若文件不是有效的ZIP格式或缺少必需的`.htrace`文件，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
 
 ZIP包内文件说明如下：
 
@@ -122,7 +122,7 @@ mem-analyzer tshandle -S ./so_symbols handle_data.zip
 
 ### 自动打开报告
 
-使用`-o`参数能在命令执行完成后自动使用系统默认程序打开生成的结果文件：默认打开[HTML报告](#分析模式html格式)，使用`-p`或`-f json`时打开JSON文件。示例命令如下：
+使用`-o`参数能在命令执行完成后自动使用操作系统关联的默认程序打开生成的结果文件（如默认浏览器打开HTML报告）：默认打开[HTML报告](#分析模式html格式)，使用`-p`或`-f json`时打开JSON文件。示例命令如下：
 
 ```bash
 mem-analyzer tshandle -o handle_data.zip
@@ -157,7 +157,7 @@ tshandle生成的HTML报告为自包含的交互式报告，标题为“资源�
 1. **Top对象表格**：列包括详情、大小、数量、占比、TOP对象名。每行可点击展开详情。
 
 2. **对象详情**（可折叠）：
-   - **调用链**：展示最多3条调用链，每条以`→`连接帧名，附带大小与占比，支持复制。
+   - **调用链**：展示最多3条调用链，每条以`→`连接栈帧名，附带大小与占比，支持复制。
    - **下游调用链**：展示目标对象的下游调用链冰柱图。
 
 3. **图表操作**：
@@ -185,7 +185,7 @@ tshandle生成的HTML报告为自包含的交互式报告，标题为“资源�
 **定位可疑泄漏问题建议**：
 
 - 优先从“TOP GlobalHandle（应用栈）引用ArkTS对象分析报告”标签页入手，关注排行靠前、占比高的对象。
-- 展开对应行查看调用链，沿调用者方向找到最贴近业务代码的帧（应用`.so`中的函数或绿色标识的ArkTS函数），该调用链通常即为创建句柄并持有对象的业务侧来源。
+- 展开对应行查看调用链，沿调用者方向找到最贴近业务代码的栈帧（应用`.so`中的函数或绿色标识的ArkTS函数），该调用链通常即为创建句柄并持有对象的业务侧来源。
 - 同一对象可能同时出现在应用栈与系统栈标签页（两部分大小之和为该对象全部引用大小）；若排行靠前的对象集中在系统栈标签页，可结合对象名与业务场景判断是否为框架内部持有，再检查业务侧是否存在未释放的引用。
 - 排查LocalHandle相关泄漏时，查看“TOP LocalHandle引用ArkTS对象分析报告”标签页并展开调用链定位来源。
 - 修复后在相同场景下重新采集分析，对比对象的大小与占比变化，验证泄漏是否消除。
@@ -379,23 +379,23 @@ tshandle生成的HTML报告为自包含的交互式报告，标题为“资源�
 
 | 错误信息 | 原因 | 解决方法 |
 |---|---|---|
-| `Error: tshandle requires a zip file.` | 命令行参数缺少跨语言内存日志文件。 | 命令行参数补充待分析的跨语言内存日志文件路径。 |
-| `Error: Failed to open ZIP file: <path>` | 输入文件不存在或不是有效的ZIP格式。 | 确认文件路径正确且为有效的ZIP格式。 |
-| `Error: Unsafe entry path in ZIP: <entry>` | ZIP包内包含不安全的条目路径（如绝对路径、`..`路径）。 | 确认ZIP包来源可信且内容完整。 |
-| `Error: No .htrace file found in extracted ZIP` | ZIP包内缺少必需的`.htrace`文件。 | 重新通过hiprofiler抓取跨语言内存日志文件。 |
-| `Warning: No .rawheap file found in ZIP` | ZIP包内缺少`.rawheap`文件。 | 缺失时跳过ArkTS对象关联分析；如需完整分析，重新抓取。 |
-| `Warning: No addr file found in ZIP` | ZIP包内缺少地址映射文件。 | 缺失时跳过ArkTS对象关联分析；如需完整分析，重新抓取。 |
-| `Warning: No ARK handle call stacks found (returning empty call stacks)` | htrace文件中没有ArkTS句柄事件数据。 | 确认采集时已开启ArkTS句柄采集；发生时分析继续，报告中显示“无分析数据”。 |
-| `Error: Format '<fmt>' is not supported in analysis mode. Skipping.` | `-f`在分析模式指定了不支持的格式。 | `-f`指定支持的数据格式（`html`或`json`）。 |
-| `Error: Format '<fmt>' is not supported in parse-only mode. Skipping.` | `-f`在解析模式指定了不支持的格式。 | 解析模式仅支持`json`格式。 |
+| `Error: tshandle requires a zip file.` | 命令行未提供跨语言内存日志文件。 | 在命令行参数中补充待分析的跨语言内存日志文件路径。 |
+| `Error: Failed to open ZIP file: <path>` | 输入文件不存在，或不是有效的ZIP文件。 | 确认文件路径正确，且文件为有效ZIP格式。 |
+| `Error: Unsafe entry path in ZIP: <entry>` | ZIP包内存在不安全的条目路径，如绝对路径或包含`..`的路径。 | 确认ZIP包来源可信且内容完整。 |
+| `Error: No .htrace file found in extracted ZIP` | ZIP包内缺少必需的`.htrace`文件。 | 通过hiprofiler重新抓取跨语言内存日志文件。 |
+| `Warning: No .rawheap file found in ZIP` | ZIP包内缺少`.rawheap`文件。 | 缺失时将跳过ArkTS对象关联分析；如需完整分析，请重新抓取。 |
+| `Warning: No addr file found in ZIP` | ZIP包内缺少地址映射文件。 | 缺失时将跳过ArkTS对象关联分析；如需完整分析，请重新抓取。 |
+| `Warning: No ARK handle call stacks found (returning empty call stacks)` | htrace文件中没有ArkTS句柄事件数据。 | 确认采集时已开启ArkTS句柄采集；该警告发生时分析流程不会中断，仍会生成报告，报告中显示“无分析数据”。 |
+| `Error: Format '<fmt>' is not supported in analysis mode. Skipping.` | `-f`在分析模式下指定了不支持的格式。 | 分析模式仅支持`html`和`json`格式。 |
+| `Error: Format '<fmt>' is not supported in parse-only mode. Skipping.` | `-f`在解析模式下指定了不支持的格式。 | 解析模式仅支持`json`格式。 |
 | `Invalid integer value: <s>` | `-n`指定了非整数值。 | `-n`指定有效的整数值。 |
 | `Unknown option: <opt>` | 指定了不支持的参数。 | 使用`-h, --help`查看支持的参数。 |
-| `Error: tool broken: trace_streamer not found.` | 工具文件缺失或损坏。 | 重新下载解压工具包。 |
+| `Error: tool broken: trace_streamer not found.` | 工具文件缺失或损坏。 | 重新下载并解压工具包。 |
 | `Error: trace file parse fail: trace_streamer conversion failed with code: <N>` | trace_streamer转换失败。 | 查看完整错误信息，确认ZIP包内htrace文件有效。 |
-| `Error: Source map file or directory does not exist: <path>` | `--sourcemap`指定的路径不存在。 | 确认路径正确；路径错误时将跳过反混淆，使用原始快照继续分析。 |
-| `Error: nameCache file or directory does not exist: <path>` | `--namecache`指定的路径不存在。 | 确认路径正确；路径错误时将跳过反混淆，使用原始快照继续分析。 |
-| `Error: Unable to launch the default browser to open <path>` | `-o`打开结果文件失败。 | 手动打开输出文件。 |
-| `Error: Output file path exceeds <platform> limit (<N> chars).\n  Output file: <path>\n  Please move the input file or output directory to a shorter path.` | 输出文件路径超平台限制。Windows:260; macOS:1024; Linux:4096。 | 缩短输入文件名或输出目录路径。 |
-| `Error: Input path exceeds <platform> limit (<N> chars).\n  Input file: <path>\n  Please move the input file to a shorter path.` | 输入路径超平台限制。 | 缩短输入文件路径。 |
-| `Error: Cannot write to <path>` | 输出文件写入失败。 | 检查输出目录权限。 |
-| `Error: cannot create output directory: <outDir>` | 输出目录创建失败。 | 检查输出目录路径合法且有写入权限。 |
+| `Error: Source map file or directory does not exist: <path>` | `--sourcemap`指定的路径不存在。 | 确认路径正确；路径错误时将跳过反混淆，并使用原始快照继续分析。 |
+| `Error: nameCache file or directory does not exist: <path>` | `--namecache`指定的路径不存在。 | 确认路径正确；路径错误时将跳过反混淆，并使用原始快照继续分析。 |
+| `Error: Unable to launch the default browser to open <path>` | 使用`-o`打开结果文件失败。 | 手动打开输出文件。 |
+| `Error: Output file path exceeds <platform> limit (<N> chars).\n  Output file: <path>\n  Please move the input file or output directory to a shorter path.` | 输出文件路径超出平台长度限制：Windows为260字符，macOS为1024字符，Linux为4096字符。 | 请缩短输入文件名或输出目录路径。 |
+| `Error: Input path exceeds <platform> limit (<N> chars).\n  Input file: <path>\n  Please move the input file to a shorter path.` | 输入路径超出平台长度限制。 | 请缩短输入文件路径。 |
+| `Error: Cannot write to <path>` | 输出文件写入失败。 | 检查输出目录的写入权限。 |
+| `Error: cannot create output directory: <outDir>` | 输出目录创建失败。 | 检查输出目录路径是否合法，并确认具备写入权限。 |
