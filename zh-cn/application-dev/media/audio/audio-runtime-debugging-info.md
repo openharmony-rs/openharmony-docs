@@ -743,3 +743,8 @@ Pipeline [ID: 1]                         // 管线唯一标识符
 - 调用会话快照接口前，需要先创建并激活音频会话，否则可能无法获取到完整的快照信息。
 - 当`pipeline`参数为NULL时，输出引擎下所有管线的信息。
 - 节点属性配置的具体参数因节点类型而异，详见[OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md)中各节点的说明。
+
+## 相关资源
+
+- [播放无声定位指导](audio-playback-no-sound-troubleshooting.md)
+- [播放卡顿、杂音定位指导](audio-playback-performance-troubleshooting.md)
