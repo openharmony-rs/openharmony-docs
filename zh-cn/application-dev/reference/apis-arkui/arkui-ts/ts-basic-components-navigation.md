@@ -541,14 +541,14 @@ recoverable(recoverable: Optional&lt;boolean&gt;)
 
 recoverable(recoverable: Optional&lt;boolean&gt;, navDestinationRecoverable?: boolean)
 
-配置Navigation是否可恢复。如配置为可恢复，当应用进程异常退出并重新冷启动时，可自动创建该Navigation，并恢复至异常退出时的路由栈。同时，该接口可配置该Navigation下后续NavDestination页面默认是否可恢复。
+配置Navigation是否可恢复，以及该Navigation下的NavDestination页面是否默认可恢复。如配置为可恢复，当应用进程异常退出并重新冷启动时，可自动创建该Navigation或NavDestination，并恢复至异常退出时的路由栈。
 
 >  **说明：**
 >
-> 1. 使用该接口需要先设置Navigation的通用属性[id](ts-universal-attributes-component-id.md#id)，否则该接口无效。
-> 2. 该接口需要配合NavDestination的[recoverable](./ts-basic-components-navdestination.md#recoverable14)接口使用。
-> 3. 恢复的过程中不可序列化的信息会被丢弃，无法恢复，包括页面参数中函数、回调、Map/Set、Date、Proxy、类实例等无法序列化的字段，以及通过[pushPathByName](#pushpathbyname11)等入栈接口的onPop参数传入的回调等。可序列化数据的判断方式及无法序列化字段的处理方法请参考[处理无法序列化的字段](../../../application-models/app-restore-adaptation.md#处理无法序列化的字段)。
-> 4. 当应用退到后台，因系统资源不足等原因被系统终止后，如果某页面已配置为可恢复，当应用再次被唤醒至前台时，系统将自动恢复该页面。详细说明请参考[UIAbility备份恢复](../../../application-models/ability-recover-guideline.md)，详细使用请参考[示例18](#示例18设置navigation可恢复)。
+> - 使用该接口需要先设置Navigation的通用属性[id](ts-universal-attributes-component-id.md#id)，否则该接口无效。
+> - 该接口需与NavDestination的[recoverable](./ts-basic-components-navdestination.md#recoverable14)接口配合使用：本接口设置为可恢复后，配置为可恢复的NavDestination页面才会被恢复；本接口未设置为可恢复时，NavDestination的[recoverable](./ts-basic-components-navdestination.md#recoverable14)配置不生效。
+> - 恢复的过程中不可序列化的信息会被丢弃，无法恢复，包括页面参数中函数、回调、Map/Set、Date、Proxy、类实例等无法序列化的字段，以及通过[pushPathByName](#pushpathbyname11)等入栈接口的onPop参数传入的回调等。可序列化数据的判断方式及无法序列化字段的处理方法请参考[处理无法序列化的字段](../../../application-models/app-restore-adaptation.md#处理无法序列化的字段)。
+> - 当应用退到后台，因系统资源不足等原因被系统终止后，如果某页面已配置为可恢复，当应用再次被唤醒至前台时，系统将自动恢复该页面。详细说明请参考[UIAbility备份恢复](../../../application-models/ability-recover-guideline.md)，详细使用请参考[示例18](#示例18设置navigation可恢复)。
 
 **起始版本：** 26.1.0
 
@@ -561,7 +561,7 @@ recoverable(recoverable: Optional&lt;boolean&gt;, navDestinationRecoverable?: bo
 | 参数名 | 类型         | 必填 | 说明               |
 | ------ | -------------- | ---- | ------------------ |
 | recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | 是   | Navigation是否可恢复，默认为不可恢复。<br/>true：路由栈可恢复；false：路由栈不可恢复。<br/>传入参数非法时，按false处理。|
-| navDestinationRecoverable | boolean | 否 | 该Navigation下的NavDestination页面默认是否可恢复。未显式设置[recoverable](./ts-basic-components-navdestination.md#recoverable14)的后续NavDestination页面，以此值作为默认值。<br/>true：页面默认可恢复<br/>false：页面默认不可恢复<br/>不设置该参数时，使用模块元数据中配置的默认值。模块元数据通过[module.json5配置文件](../../../quick-start/module-configuration-file.md#metadata标签)的metadata标签配置：当metadata项的name为navDestinationRecoverableDefault、value为false时，页面默认不可恢复；未配置该metadata项或value不为false时，页面默认可恢复。|
+| navDestinationRecoverable | boolean | 否 | 该Navigation下的NavDestination页面是否默认可恢复。未显式设置[recoverable](./ts-basic-components-navdestination.md#recoverable14)的NavDestination页面，以此值作为默认值。<br/>true：页面默认可恢复<br/>false：页面默认不可恢复<br/>不设置该参数时，使用模块元数据中配置的默认值。模块元数据通过[module.json5配置文件](../../../quick-start/module-configuration-file.md#metadata标签)的metadata标签配置：当metadata项的name为navDestinationRecoverableDefault、value为false时，页面默认不可恢复；未配置该metadata项或value不为false时，页面默认可恢复。|
 
 ### enableDragBar<sup>14+</sup>
 
