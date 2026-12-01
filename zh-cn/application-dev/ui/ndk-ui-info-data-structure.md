@@ -72,7 +72,7 @@ JSONWrapper关键接口如下表所示。具体API说明详见API参考[ui_json_
 ``` C++
 napi_value InjectCommand(napi_env env, napi_callback_info info)
 {
-    napi_value args[3];
+    napi_value args[COMMAND_ARG_COUNT];
     if (!Arguments(env, info, COMMAND_ARG_COUNT, args)) {
         return nullptr;
     }

@@ -207,7 +207,7 @@ Request CreateRequest(napi_env env, napi_value options)
 ``` C++
 napi_value CollectTree(napi_env env, napi_callback_info info)
 {
-    napi_value args[2];
+    napi_value args[TREE_ARG_COUNT];
     if (!Arguments(env, info, TREE_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -240,7 +240,7 @@ CollectTreeAsync仍从目标UI线程提交，返回示例自行封装的Promise�
 ``` C++
 napi_value CollectTreeAsync(napi_env env, napi_callback_info info)
 {
-    napi_value args[2];
+    napi_value args[TREE_ARG_COUNT];
     if (!Arguments(env, info, TREE_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -289,7 +289,7 @@ void OnTree(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode cod
         if (value) {
             napi_resolve_deferred(job->owner->env, job->deferred, value);
         } else {
-            Reject(job, "JSON bridge", -1);
+            Reject(job, "JSON bridge", BRIDGE_ERROR);
         }
     }
     napi_close_handle_scope(job->owner->env, scope);
@@ -321,7 +321,7 @@ export interface TreeEnvelope {
 
 ``` TypeScript
 export function parseTree(value: string): TreeEnvelope {
-  const tree = JSON.parse(value) as TreeEnvelope;
+  const tree: TreeEnvelope = JSON.parse(value) as TreeEnvelope;
   if (tree.schemaVersion !== 1) {
     throw new Error('Unsupported tree schema');
   }
@@ -334,7 +334,7 @@ export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | un
   }
   const nodes: TreeNode[] = [tree.treeInfo];
   while (nodes.length > 0) {
-    const node = nodes.pop();
+    const node: TreeNode | undefined = nodes.pop();
     if (node === undefined) {
       continue;
     }
@@ -361,19 +361,22 @@ private async collect(asynchronous: boolean): Promise<void> {
   this.busy = true;
   const options: TreeOptions = {
     visibleOnly: this.visibleOnly, filterLayout: this.filterLayout,
+    filterOccluded: this.filterOccluded, occlusionThreshold: this.occlusionThreshold,
     interaction: this.interaction, accessibility: this.accessibility,
     visual: this.visual, functional: this.functional
   };
   try {
-    const context = this.getUIContext();
-    const value = asynchronous ? await nativeUi.collectTreeAsync(context, options) :
-      nativeUi.collectTree(context, options);
+    const context: UIContext = this.getUIContext();
+    const value: string = asynchronous ? await collectTreeAsync(context, options) : collectTree(context, options);
     if (!this.active) { return; }
-    const tree = parseTree(value);
-    const target = findNode(tree, 'treeTarget');
-    const hidden = findNode(tree, 'hiddenTarget');
+    const tree: TreeEnvelope = parseTree(value);
+    const target: TreeNode | undefined = findNode(tree, 'treeTarget');
+    const hidden: TreeNode | undefined = findNode(tree, 'hiddenTarget');
+    const occluded: TreeNode | undefined = findNode(tree, 'occludedTarget');
+    const faint: TreeNode | undefined = findNode(tree, 'occludedFaintTarget');
     this.status = `schema=${tree.schemaVersion}; target=${target !== undefined}; ` +
-      `hidden=${hidden !== undefined}; nodes=${countNodes(tree)}`;
+      `hidden=${hidden !== undefined}; occluded=${occluded !== undefined}; ` +
+      `faint=${faint !== undefined}; nodes=${countNodes(tree)}`;
     this.result = target === undefined ? value.slice(0, OUTPUT_LIMIT) :
       JSON.stringify(target, null, 2).slice(0, OUTPUT_LIMIT);
   } catch (error) {

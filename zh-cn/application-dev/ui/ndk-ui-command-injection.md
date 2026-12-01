@@ -119,7 +119,7 @@ Arguments、ReadNodeId、GetContext、AddPending、RejectSubmission及参数计�
 ``` C++
 napi_value InjectCommand(napi_env env, napi_callback_info info)
 {
-    napi_value args[3];
+    napi_value args[COMMAND_ARG_COUNT];
     if (!Arguments(env, info, COMMAND_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -182,7 +182,7 @@ void OnCommand(OH_ArkUI_NativeModule_UIEventInjection_ResultCode resultCode, voi
     if (napi_create_object(env, &result) == napi_ok && NumberProperty(env, result, "result", resultCode)) {
         napi_resolve_deferred(env, job->deferred, result);
     } else {
-        Reject(job, "command bridge", -1);
+        Reject(job, "command bridge", BRIDGE_ERROR);
     }
     napi_close_handle_scope(env, scope);
 }
@@ -208,10 +208,10 @@ private async submit(): Promise<void> {
   this.busy = true;
   this.status = 'pending';
   try {
-    const context = this.getUIContext();
-    const tree = parseTree(nativeUi.collectTree(context, FULL_TREE));
-    const id = requireNodeId(tree, 'commandTarget');
-    const value = await nativeUi.injectCommand(context, id, this.command);
+    const context: UIContext = this.getUIContext();
+    const tree: TreeEnvelope = parseTree(collectTree(context, FULL_TREE));
+    const id: number = requireNodeId(tree, 'commandTarget');
+    const value: CommandResult = await injectCommand(context, id, this.command);
     if (this.active) { this.status = `result=${value.result}; node=${id}`; }
   } catch (error) {
     if (this.active) { this.status = failure(error); }
