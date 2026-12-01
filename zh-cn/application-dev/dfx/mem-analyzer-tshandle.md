@@ -23,12 +23,6 @@
 >
 > 此功能仅识别出被句柄引用的热点对象和调用链信息。使用者需根据实际情况判断是否发生内存泄漏，以及具体泄漏点。
 
-## 环境要求
-
-- 根据hdc命令行工具指导，完成[环境准备](hdc.md#环境准备)，并正常连接设备（仅采集跨语言内存日志时需要，tshandle分析本身无需连接设备）。
-- 从mem-analyzer[发布件](https://gitcode.com/openharmony/developtools_profiler/releases)获取工具。
-- 跨语言内存日志需在API 26.0.0及以上版本的设备上通过hiprofiler采集，低版本设备不支持，采集方法见[抓取指定进程三合一维测日志](hiprofiler.md#抓取指定进程三合一维测日志)。
-
 ## 参数列表
 
 `tshandle`子命令的使用方式如下：
