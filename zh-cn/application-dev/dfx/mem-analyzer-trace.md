@@ -28,7 +28,7 @@
 mem-analyzer trace [参数] <文件路径>
 ```
 
-`<文件路径>`为待分析的htrace日志文件，来自[hiprofiler](hiprofiler.md)采集的原生内存日志文件，包含调用栈数据。trace子命令忽略文件扩展名，默认视为htrace格式处理，一次仅分析一个文件。若文件内容不是有效的htrace格式，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
+`<文件路径>`指定待分析的htrace日志文件，即[hiprofiler](hiprofiler.md)采集的原生内存日志文件，包含调用栈数据。trace子命令忽略文件扩展名，默认将输入内容按htrace格式处理，且一次仅分析一个文件。若文件不是有效的htrace格式，分析流程将异常终止，错误信息和解决方案见[报错说明](#报错说明)。
 
 trace子命令支持的参数及其功能如下：
 
@@ -126,7 +126,7 @@ mem-analyzer trace -S ./so_symbols -c nativeheap profile.htrace
 
 ### 自动打开报告
 
-使用`-o`参数能在命令执行完成后自动使用系统默认程序打开生成的结果文件：默认打开[HTML报告](#分析模式html格式)，使用`-p`或`-f json`时打开JSON文件。示例命令如下：
+使用`-o`参数能在命令执行完成后自动使用操作系统关联的默认程序打开生成的结果文件（如默认浏览器打开HTML报告）：默认打开[HTML报告](#分析模式html格式)，使用`-p`或`-f json`时打开JSON文件。示例命令如下：
 
 ```bash
 mem-analyzer trace -o -c nativeheap profile.htrace
@@ -294,7 +294,7 @@ trace生成的HTML报告为自包含的交互式报告，标题为“资源泄�
 1. **Top符号表格**：列包括详情、大小、次数、占比、TOP函数、完整路径（fd/thread类别无“大小”列）。每行可点击展开详情。
 
 2. **符号详情**（可折叠）：
-   - **调用链**：展示最多3条调用链，每条以`→`连接帧名，附带大小（fd/thread类别为次数）与占比，支持复制。
+   - **调用链**：展示最多3条调用链，每条以`→`连接栈帧名，附带大小（fd/thread类别为次数）与占比，支持复制。
    - **上游调用栈**：展示目标符号的上游调用者。
    - **下游调用栈**：展示目标符号的下游被调用者。
 
@@ -317,7 +317,7 @@ trace生成的HTML报告为自包含的交互式报告，标题为“资源泄�
 **定位可疑泄漏问题建议**：
 
 - 优先从“TOP应用函数分析报告”标签页（或使用`-s app-only`）入手，关注排行靠前、占比高的应用层函数。
-- 展开对应行查看调用链与上游调用栈，沿调用者方向找到最贴近业务代码的帧（应用`.so`中的函数或绿色标识的ArkTS函数），通常即为泄漏分配点的调用方。
+- 展开对应行查看调用链与上游调用栈，沿调用者方向找到最贴近业务代码的栈帧（应用`.so`中的函数或绿色标识的ArkTS函数），通常即为泄漏分配点的调用方。
 - 若排行靠前的是系统层函数，展开其上游调用栈向上查找应用层帧，定位业务侧的调用来源。
 - 修复后在相同场景下重新采集分析，对比大小与占比变化，验证泄漏是否消除。
 
@@ -498,15 +498,15 @@ trace生成的HTML报告为自包含的交互式报告，标题为“资源泄�
 
 | 错误信息 | 原因 | 解决方法 |
 |---|---|---|
-| `Error: trace requires a htrace file.` | 命令行参数缺少htrace文件。 | 命令行参数补充待分析的htrace文件路径。 |
+| `Error: trace requires a htrace file.` | 命令行未提供htrace文件。 | 在命令行参数中补充待分析的htrace文件路径。 |
 | `Error: invalid type '<category>'. Valid values: nativeheap, mmap, dma, ashmem, fd, thread` | `-c` 指定了不支持的类别。 | 使用有效类别值。 |
-| `Error: Format '<fmt>' is not supported in <mode> mode. Skipping.` | `-f` 指定的格式不支持。 | `-f` 指定支持的数据格式。 |
+| `Error: Format '<fmt>' is not supported in <mode> mode. Skipping.` | 分析模式或解析模式下`-f`指定了不支持的格式。 | 分析模式支持`html`和`json`格式，解析模式仅支持`json`格式。 |
 | `Error: Cannot open leak file: <path>` | `-l` 指定的泄漏文件不存在或无法打开。 | 确认文件路径正确且有读取权限。 |
 | `Error: Invalid leak file magic (expected NSNAP1.0): <path>`<br>`Error: Leak file too short for magic: <path>`<br>`Error: Leak file too short for count: <path>` | 泄漏文件不是通过hiprofiler开启NativeLeaks特性生成的快照文件（文件头格式不符或文件过短）。 | 重新通过开启NativeLeaks特性抓取快照文件。 |
 | `Error: Leak file truncated: declared count <N> exceeds file capacity (<M> bytes): <path>`<br>`Error: Leak file truncated at entry <N> (expected <M>)`<br>`Error: Leak file too large (<N> bytes): <path>` | 泄漏文件内容不完整、损坏或超过4GiB大小上限。 | 重新抓取快照文件。 |
-| `Error: Unable to launch the default browser to open <path>` | `-o` 打开结果文件失败。 | 手动打开输出文件。 |
-| `Error: Output file path exceeds <platform> limit (<N> chars).\n  Output file: <path>\n  Please move the input file or output directory to a shorter path.` | 输出HTML路径超平台限制。Windows：260；macOS：1024；Linux：4096。 | 缩短输入文件名或输出目录路径。 |
-| `Error: Input path exceeds <platform> limit (<N> chars).\n  Input file: <path>\n  Please move the input file to a shorter path.` | 输入htrace的路径超平台限制。 | 缩短输入文件路径。 |
+| `Error: Unable to launch the default browser to open <path>` | 使用`-o`打开结果文件失败。 | 手动打开输出文件。 |
+| `Error: Output file path exceeds <platform> limit (<N> chars).\n  Output file: <path>\n  Please move the input file or output directory to a shorter path.` | 输出文件路径超出平台长度限制：Windows为260字符，macOS为1024字符，Linux为4096字符。 | 请缩短输入文件名或输出目录路径。 |
+| `Error: Input path exceeds <platform> limit (<N> chars).\n  Input file: <path>\n  Please move the input file to a shorter path.` | 输入htrace的路径超出平台长度限制。 | 请缩短输入文件路径。 |
 | `Error: invalid htrace file: signature incorrect` | htrace文件格式不正确或文件损坏。 | 确认文件为有效的htrace格式。 |
 | `Error: tool broken: trace_streamer not found.` | 工具文件缺失或损坏。 | 重新下载解压工具包。 |
 | `Error: trace file parse fail: trace_streamer conversion failed with code: <N>` | trace_streamer转换失败。 | 查看完整错误信息，确认htrace文件有效。 |
@@ -515,5 +515,5 @@ trace生成的HTML报告为自包含的交互式报告，标题为“资源泄�
 | `No valid call stack data found, Generating empty report.` | 没有申请未释放的记录。 | 正常场景，生成空的分析报告。 |
 | `Error: Failed to load trace_analyzer_config.json: cannot open file: <path>` | 配置文件存在但无法打开。 | 检查文件权限。 |
 | `Error: Failed to load trace_analyzer_config.json: JSON parse htrace config error: <errMsg>` | 配置文件不是合法JSON。 | 修正JSON语法，或使用对应版本的原始配置文件。 |
-| `Error: Cannot write to <path>` | 输出文件写入失败。 | 检查输出目录权限。 |
-| `Error: cannot create output directory: <outDir>` | 输出目录创建失败。 | 检查输出目录路径合法且有写入权限。 |
+| `Error: Cannot write to <path>` | 输出文件写入失败。 | 检查输出目录的写入权限。 |
+| `Error: cannot create output directory: <outDir>` | 输出目录创建失败。 | 检查输出目录路径是否合法，并确认具备写入权限。 |
