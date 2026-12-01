@@ -210,7 +210,7 @@ interface Rect {
      import { hilog } from '@kit.PerformanceAnalysisKit';
      import { window } from '@kit.ArkUI';
      
-     const DOMAIN = 0x0000;
+     const DOMAIN = 0xF811;
      
      export default class EntryAbility extends UIAbility {
        // ...
@@ -221,68 +221,24 @@ interface Rect {
            AppStorage.setOrCreate('mainWindow', this.mainWindow);
            await this.mainWindow.setWindowLayoutFullScreen(true);
            this.initSafeArea(this.mainWindow);
+           // 精确避让方案：按需只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
            this.mainWindow.on('avoidAreaChange', (option) => {
-             switch (option.type) {
-               // 监听状态栏避让区域
-               case window.AvoidAreaType.TYPE_SYSTEM: {
-                 const topHeight = Math.max(option.area.topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
-                 AppStorage.setOrCreate('topAvoidHeight', topHeight);
-                 break;
-               }
-               // 监听挖孔区避让区域
-               case window.AvoidAreaType.TYPE_CUTOUT: {
-                 this.handleCutoutAvoidArea(option.area);
-                 break;
-               }
-               // 监听底部导航区避让区域
-               case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR: {
-                 const bottomHeight = Math.max(option.area.bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
-                 AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-                 break;
-               }
-               default: {
-                 break;
-               }
+             if (option.type === window.AvoidAreaType.TYPE_CUTOUT) {
+               AppStorage.setOrCreate('cutoutAvoidArea', option.area);
              }
            });
          } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+           hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
+             'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
          }
        }
      
        private initSafeArea(win: window.Window): void {
          try {
-           // 获取状态栏避让区域
-           const systemAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-           // 获取底部导航区避让区域
-           const navigationAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-           // 获取挖孔区避让区域
-           const cutoutAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
-     
-           AppStorage.setOrCreate('topAvoidHeight', systemAvoidArea.topRect.height);
-           AppStorage.setOrCreate('bottomAvoidHeight', navigationAvoidArea.bottomRect.height);
-           AppStorage.setOrCreate('leftAvoidWidth', 0);
-           AppStorage.setOrCreate('rightAvoidWidth', 0);
-           this.handleCutoutAvoidArea(cutoutAvoidArea);
+           // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
+           AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
          } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
-         }
-       }
-     
-       private handleCutoutAvoidArea(cutoutAvoidArea: window.AvoidArea): void {
-         if (cutoutAvoidArea.topRect.height > 0) {
-           const topHeight = Math.max(AppStorage.get<number>('topAvoidHeight') ?? 0, cutoutAvoidArea.topRect.height);
-           AppStorage.setOrCreate('topAvoidHeight', topHeight);
-         }
-         if (cutoutAvoidArea.bottomRect.height > 0) {
-           const bottomHeight = Math.max(AppStorage.get<number>('bottomAvoidHeight') ?? 0, cutoutAvoidArea.bottomRect.height);
-           AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-         }
-         if (cutoutAvoidArea.leftRect.width > 0) {
-           AppStorage.setOrCreate('leftAvoidWidth', cutoutAvoidArea.leftRect.width);
-         }
-         if (cutoutAvoidArea.rightRect.width > 0) {
-           AppStorage.setOrCreate('rightAvoidWidth', cutoutAvoidArea.rightRect.width);
+           hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
          }
        }
      }
@@ -300,7 +256,7 @@ interface Rect {
      import { window } from '@kit.ArkUI';
      import { hilog } from '@kit.PerformanceAnalysisKit';
      
-     const DOMAIN = 0x0000;
+     const DOMAIN = 0xF811;
      
      @Entry
      @Component
@@ -316,8 +272,6 @@ interface Rect {
        rightAvoidWidth: number = 0;
        @StorageLink('mainWindow')
        mainWindow: window.Window | undefined = undefined;
-       // ...
-     }
      ```
 
 3. 布局中的系统界面元素需要避让状态栏和导航区域，否则可能产生UI元素重叠等情况。
@@ -336,7 +290,22 @@ interface Rect {
       import { window } from '@kit.ArkUI';
       import { hilog } from '@kit.PerformanceAnalysisKit';
       
-      const DOMAIN = 0x0000;
+      const DOMAIN = 0xF811;
+      const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
+      const EMPTY_AVOID_AREA: window.AvoidArea = {
+        visible: false, topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
+      };
+      
+      // 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
+      // 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
+      const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
+        return {
+          top: area.topRect.height > 0 ? area.topRect.height + area.topRect.top : 0,
+          bottom: area.bottomRect.height > 0 ? winHeight - area.bottomRect.top : 0,
+          left: area.leftRect.width > 0 ? area.leftRect.left + area.leftRect.width : 0,
+          right: area.rightRect.width > 0 ? winWidth - area.rightRect.left : 0,
+        };
+      };
       
       @Entry
       @Component
@@ -344,100 +313,38 @@ interface Rect {
         // ...
         build() {
           Column() {
-            // 避让顶部和挖孔区域
             Row() {
-              Text('Top Container')
+              Text($r('app.string.top_container'))
                 .fontSize(40)
                 .textAlign(TextAlign.Center)
                 .width('100%')
             }
-            .backgroundColor('#2786d9')
+            .backgroundColor($r('app.color.top_container_background'))
             .padding({
-              top: this.getUIContext().px2vp(this.topAvoidHeight) + 10,
-              bottom: 10,
-              // 避让挖孔区域
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
+              top: this.getUIContext().px2vp(this.avoidPadding.top)
             })
       
-            Scroll() {
-              Column({ space: 12 }) {
-                Row() {
-                  Text(this.text)
-                    .fontSize(20)
-                }
+            // ...
       
-                Divider()
-      
-                Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-                Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-                Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-                Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-                Text(`preferredOrientation: ${this.orientationText}`)
-                Text(this.statusText)
-                  .fontColor('#666666')
-      
-                Row({ space: 8 }) {
-                  Button('Auto Rotation')
-                    .layoutWeight(1)
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-                    })
-      
-                  Button('Portrait')
-                    .layoutWeight(1)
-                    .backgroundColor('#0A7A5A')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-                    })
-      
-                  Button('Landscape')
-                    .layoutWeight(1)
-                    .backgroundColor('#AD5C00')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-                    })
-                }
-                .width('100%')
-      
-                Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-                  .fontColor('#666666')
-              }
-              .width('100%')
-            }
-            .backgroundColor(Color.White)
-            .padding(20)
-            .borderRadius(15)
-            .width('80%')
-            .margin({
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
-            })
-            .layoutWeight(1)
-            // 避让底部和挖孔区域
             Row() {
-              Text('Bottom Container')
+              Text($r('app.string.bottom_container'))
                 .fontSize(40)
                 .textAlign(TextAlign.Center)
                 .width('100%')
             }
-            .backgroundColor('#96dffa')
+            .backgroundColor($r('app.color.bottom_container_background'))
             .padding({
-              top: 10,
-              bottom: this.getUIContext().px2vp(this.bottomAvoidHeight) + 10,
-              // 避让挖孔区域
-              left: this.getUIContext().px2vp(this.leftAvoidWidth),
-              right: this.getUIContext().px2vp(this.rightAvoidWidth)
+              bottom: this.getUIContext().px2vp(this.avoidPadding.bottom)
             })
           }
           .width('100%')
           .height('100%')
           .padding({
-            left: this.getUIContext().px2vp(this.leftAvoidWidth),
-            right: this.getUIContext().px2vp(this.rightAvoidWidth)
+            left: this.getUIContext().px2vp(this.avoidPadding.left),
+            right: this.getUIContext().px2vp(this.avoidPadding.right)
           })
           .alignItems(HorizontalAlign.Center)
-          .backgroundColor('#d5d5d5')
+          .backgroundColor($r('app.color.page_background'))
           .justifyContent(FlexAlign.SpaceBetween)
         }
       }
@@ -448,88 +355,34 @@ interface Rect {
       <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
       
       ``` TypeScript
-       // ...
         build() {
           Column() {
             Row() {
-              Text('Top Container')
+              Text($r('app.string.top_container'))
                 .fontSize(40)
                 .textAlign(TextAlign.Center)
                 .width('100%')
             }
-            .backgroundColor('#2786d9')
+            .backgroundColor($r('app.color.top_container_background'))
             .padding({
-              top: this.avoidAreasVp.statusBar.topRect.height + 10,
-              bottom: 10,
+              top: this.avoidAreasVp.statusBar.topRect.height,
+              bottom: 0,
               left: this.avoidAreasVp.cutout.leftRect.width,
               right: this.avoidAreasVp.cutout.rightRect.width
             })
       
-            Scroll() {
-              Column({ space: 12 }) {
-                Row() {
-                  Text(this.text)
-                    .fontSize(20)
-                }
-      
-                Divider()
-      
-                Text(`topAvoidHeight: ${this.topAvoidHeight}`)
-                Text(`bottomAvoidHeight: ${this.bottomAvoidHeight}`)
-                Text(`leftAvoidWidth: ${this.leftAvoidWidth}`)
-                Text(`rightAvoidWidth: ${this.rightAvoidWidth}`)
-                Text(`preferredOrientation: ${this.orientationText}`)
-                Text(this.statusText)
-                  .fontColor('#666666')
-      
-                Row({ space: 8 }) {
-                  Button('Auto Rotation')
-                    .layoutWeight(1)
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.AUTO_ROTATION, 'AUTO_ROTATION');
-                    })
-      
-                  Button('Portrait')
-                    .layoutWeight(1)
-                    .backgroundColor('#0A7A5A')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.PORTRAIT, 'PORTRAIT');
-                    })
-      
-                  Button('Landscape')
-                    .layoutWeight(1)
-                    .backgroundColor('#AD5C00')
-                    .onClick(() => {
-                      void this.setOrientation(window.Orientation.LANDSCAPE, 'LANDSCAPE');
-                    })
-                }
-                .width('100%')
-      
-                Text('Cutout test: rotate the app and observe whether leftAvoidWidth / rightAvoidWidth change on a cutout device.')
-                  .fontColor('#666666')
-              }
-              .width('100%')
-            }
-            .backgroundColor(Color.White)
-            .padding(20)
-            .borderRadius(15)
-            .width('80%')
-            .margin({
-              left: this.avoidAreasVp.cutout.leftRect.width,
-              right: this.avoidAreasVp.cutout.rightRect.width
-            })
-            .layoutWeight(1)
+            // ...
       
             Row() {
-              Text('Bottom Container')
+              Text($r('app.string.bottom_container'))
                 .fontSize(40)
                 .textAlign(TextAlign.Center)
                 .width('100%')
             }
-            .backgroundColor('#96dffa')
+            .backgroundColor($r('app.color.bottom_container_background'))
             .padding({
-              top: 10,
-              bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height + 10,
+              top: 0,
+              bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
               left: this.avoidAreasVp.cutout.leftRect.width,
               right: this.avoidAreasVp.cutout.rightRect.width
             })
@@ -541,7 +394,7 @@ interface Rect {
             right: this.avoidAreasVp.cutout.rightRect.width
           })
           .alignItems(HorizontalAlign.Center)
-          .backgroundColor('#d5d5d5')
+          .backgroundColor($r('app.color.page_background'))
           .justifyContent(FlexAlign.SpaceBetween)
         }
       }
