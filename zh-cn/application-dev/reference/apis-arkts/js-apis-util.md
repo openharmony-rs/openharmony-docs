@@ -668,6 +668,8 @@ import { util } from '@kit.ArkTS';
 
 // 不传入参数，使用默认紧急程度LOW
 util.ArkTSVM.hintGC();
+// 指定紧急程度为LOW，适用于期望主动触发GC回收已死亡对象且内存压力可控的场景
+util.ArkTSVM.hintGC(util.UrgencyLevel.LOW);
 // 指定紧急程度为MEDIUM
 util.ArkTSVM.hintGC(util.UrgencyLevel.MEDIUM);
 // 指定紧急程度为HIGH，适用于应用内存压力极高的场景
