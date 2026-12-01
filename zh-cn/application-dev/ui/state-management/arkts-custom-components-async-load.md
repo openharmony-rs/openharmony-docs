@@ -51,41 +51,7 @@
 
 ### 避免重型组件阻塞首帧
 
-构建耗时较长的自定义组件启用异步加载后，页面首帧仅构建页面其余部分，组件内容在后续空闲时段完成。
-
-#### 在构造期启用异步加载
-
-在构建耗时较长的自定义组件的\@ComponentInit装饰函数（组件构造期执行）中调用enableAsyncLoad启用异步加载，仅首次调用生效。启用后组件进入异步加载，首帧不构建实际内容：
-
-```ts
-@ComponentV2
-struct HeavyComponent {
-  @ComponentInit
-  init() {
-    // 仅构造期调用生效：组件进入异步加载，首帧不构建实际内容
-    UIUtils.getCustomComponentContext(this).enableAsyncLoad();
-  }
-}
-```
-
-#### 在页面中使用组件
-
-页面侧无需任何额外配置，直接使用该组件：首帧仅构建页面其余部分并正常呈现，组件实际内容在后续空闲时段分片构建：
-
-```ts
-@Entry
-@ComponentV2
-struct Index {
-  build() {
-    Column() {
-      Text('页面其余内容首帧正常呈现')
-      HeavyComponent()
-    }
-  }
-}
-```
-
-#### 完整示例
+构建耗时较长的自定义组件启用异步加载后，首帧仅构建页面其余部分，实际内容在后续空闲时段完成。
 
 <!-- @[AsyncLoadBasic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AsyncLoad/entry/src/main/ets/pages/AsyncLoadBasic.ets) -->
 
@@ -123,13 +89,13 @@ struct Index {
 }
 ```
 
-![image](figures/AsyncLoadBasic.gif)
+![异步加载基本示例效果](figures/AsyncLoadBasic.gif)
 
 ### 配置占位组件，降低加载完成前的视觉空白
 
 未配置占位时，异步加载完成前组件位置不显示内容。配置占位组件后，加载期间显示占位（如加载提示、骨架样式等静态渲染内容），加载完成后自动替换为实际内容。
 
-#### 定义占位模板
+**定义占位模板**
 
 占位模板须为全局、无参、只读静态渲染的受限[\@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容，不得访问响应式状态、注册手势/动画/回调——动画组件（如LoadingProgress）不可用，违反约束的模板无法注册成功：
 
@@ -147,13 +113,13 @@ function HeavyPlaceholder() {
 }
 ```
 
-#### 注册占位模板
+**注册占位模板**
 
 占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面aboutToAppear中注册占位模板，aboutToDisappear中注销：
 
 ```ts
 aboutToAppear() {
-  // 先注册占位模板（注册表经getPlaceholderRegister获取，按UI实例隔离）
+  // 先注册占位模板（注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离）
   this.getUIContext().getPlaceholderRegister()
     .register('heavyPlaceholder', wrapBuilder(HeavyPlaceholder));
 }
@@ -163,9 +129,9 @@ aboutToDisappear() {
 }
 ```
 
-#### 启用异步加载并绑定占位
+**启用异步加载并绑定占位**
 
-在组件构造期调用enableAsyncLoad时通过placeholder绑定占位模板：id须与注册的模板id一致；size为占位建议尺寸，数字单位为vp，越接近实际内容尺寸，占位替换为实际内容时视觉跳动越小：
+在组件构造期调用enableAsyncLoad时通过placeholder绑定占位模板：id须与注册的模板id一致；size为布局建议尺寸，数字单位为vp，越接近实际内容尺寸，占位替换为实际内容时视觉跳动越小：
 
 ```ts
 UIUtils.getCustomComponentContext(this).enableAsyncLoad({
@@ -176,7 +142,7 @@ UIUtils.getCustomComponentContext(this).enableAsyncLoad({
 });
 ```
 
-#### 完整示例
+**完整示例**
 
 <!-- @[AsyncLoadPlaceholder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AsyncLoad/entry/src/main/ets/pages/AsyncLoadPlaceholder.ets) -->
 
@@ -245,20 +211,20 @@ struct Index {
 }
 ```
 
-![image](figures/AsyncLoadPlaceholder.gif)
+![异步加载占位组件示例效果](figures/AsyncLoadPlaceholder.gif)
 
 ### 按内容特点选择超时策略
 
-超时阈值决定“空闲等待”与“强制完成”的平衡，按组件内容特点选择。超时计时自异步加载生效（组件在首帧注册异步加载）起算，至实际内容构建完成。
+超时阈值决定“空闲等待”与“强制加载”的平衡，可按组件内容特点选择。超时计时自异步加载生效（组件在首帧注册异步加载）起算，至实际内容构建完成。
 
-#### 选择超时策略
+**选择超时策略**
 
 - **默认1000 ms**：适合大多数场景，兼顾转场流畅与呈现及时性。
 - **较小的正值**：内容较轻、希望尽快稳定呈现的组件，可适当调小。
 - **0**：不等待空闲，组件在后续帧中被强制加载——适合内容轻但对呈现时机敏感的场景，此时异步加载主要收益是避开首帧。
 - **负数（含正/负无穷大）**：永不超时，持续等待空闲完成——适合配合占位组件做长时间加载呈现（如骨架屏）的耗时较长的内容。等待持续至加载完成或组件销毁（如用户离开页面）为止：销毁时若仍未完成，框架取消后续构建并清理状态，不再继续加载、无残留显示。
 
-#### 启用异步加载并配置超时
+**启用异步加载并配置超时**
 
 在组件构造期调用enableAsyncLoad时按所选策略配置timeout，不配置时默认1000 ms：
 
@@ -276,7 +242,7 @@ UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: 0 });
 UIUtils.getCustomComponentContext(this).enableAsyncLoad({ timeout: -1 });
 ```
 
-#### 完整示例
+**完整示例**
 
 <!-- @[AsyncLoadTimeout](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/AsyncLoad/entry/src/main/ets/pages/AsyncLoadTimeout.ets) -->
 
@@ -307,5 +273,5 @@ struct Index {
 }
 ```
 
-![image](figures/AsyncLoadTimeout.gif)
+![异步加载超时策略示例效果](figures/AsyncLoadTimeout.gif)
 

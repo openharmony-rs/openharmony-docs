@@ -41,7 +41,7 @@
 
 3. 在首次渲染的时候，执行build函数渲染系统组件，如果子组件为自定义组件，则创建自定义组件的实例。在首次渲染的过程中，框架会记录状态变量和组件的映射关系，当状态变量改变时，驱动其相关的组件刷新。
 
-启用[自定义组件异步加载](arkts-static-custom-components-async-load.md)时，上述时序会发生变化：实际内容构建推迟至首帧之后的空闲时段执行，\@ComponentAppear等生命周期回调时序相应推迟，详见该章节。
+启用[自定义组件异步加载](arkts-static-custom-components-async-load.md)时，上述时序会发生变化：实际内容构建推迟至首帧之后的空闲时段执行，\@ComponentAppear等生命周期回调时序相应推迟，详见[约束与限制](arkts-static-custom-components-async-load.md#约束与限制)。
 
 ### 自定义组件的删除
 

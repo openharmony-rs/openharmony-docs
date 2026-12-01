@@ -108,7 +108,7 @@ struct被\@Component装饰后具备组件化能力，需实现build方法描述U
   ```
 
 ### build()函数
-build()函数用于定义自定义组件的声明式UI描述，自定义组件必须实现build()函数。若build()函数构建耗时较长（如深层嵌套、大量子组件），可启用[自定义组件异步加载](arkts-static-custom-components-async-load.md)，将实际内容的构建推迟至首帧之后的空闲时段执行，避免挤占首帧渲染预算。
+build()函数用于定义自定义组件的声明式UI描述，自定义组件必须实现build()函数。若build()函数构建耗时较长（如深层嵌套、大量子组件），可启用[自定义组件异步加载](arkts-static-custom-components-async-load.md)，将实际内容的构建推迟至首帧之后的空闲时段执行，避免挤占帧内渲染预算。
 
   ```typescript
   'use static'
