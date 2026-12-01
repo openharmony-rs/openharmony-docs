@@ -540,7 +540,7 @@ MultithreadingDetectionOptions是一个接口类，用于配置[ArkTSVM.setMulti
 
 ## UrgencyLevel
 
-枚举，表示提示触发GC的紧急程度。
+枚举，表示提示触发GC（Garbage Collection，垃圾回收）的紧急程度。
 
 **起始版本：** 26.1.0
 
@@ -551,7 +551,7 @@ MultithreadingDetectionOptions是一个接口类，用于配置[ArkTSVM.setMulti
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |
 | LOW | 0 | 紧急程度低，GC触发阈值较高，但仍低于正常情况下的GC触发阈值。适用于开发者期望主动触发GC回收已死亡的对象，且应用的ArkTS内存压力仍然可控的场景。|
-| MEDIUM | 1 | 紧急程度中等，GC触发阈值介于LOW和HIGH之间。|
+| MEDIUM | 1 | 紧急程度中等，GC触发阈值介于LOW和HIGH之间。适用于应用的ArkTS内存压力较高，开发者希望在性能开销可控的前提下加快回收内存的场景。|
 | HIGH | 2 | 紧急程度高，GC触发阈值低。适用于应用的ArkTS内存压力已经非常高，开发者期望系统尽可能快地触发GC去回收内存的场景。|
 
 ## ArkTSVM<sup>23+</sup>
@@ -645,11 +645,11 @@ static hintGC(level?: UrgencyLevel): void
 
 提示当前ArkTS虚拟机主动触发GC。虚拟机会根据当前内存状态和紧急程度决定是否触发GC，因此调用本接口不保证一定会触发GC。
 
+**起始版本：** 26.1.0
+
 > **说明：**
 >
 > 不推荐高频调用此接口，因为GC可能带来较高的性能开销。
-
-**起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
