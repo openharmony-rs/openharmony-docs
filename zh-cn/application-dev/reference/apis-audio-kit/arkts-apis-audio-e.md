@@ -463,9 +463,9 @@
 
 | 名称                 | 值   | 说明                             |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC | 0 | 默认值。媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不支持应用录制其他应用的VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)），这些音频流也不会被屏幕投射。 |
-| PRIVACY_TYPE_PRIVATE | 1 | 与音频流用途无关，媒体类音频和VoIP类音频均不可以被其他应用录制或屏幕投射。 |
-| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | 仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制和屏幕投射；VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）可以被屏幕投射，但不可以被其他应用录制。 |
+| PRIVACY_TYPE_PUBLIC | 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流，为默认值。媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不支持应用录制其他应用的VoIP类音频流（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)），这些VoIP类音频流也不会被屏幕投射。 |
+| PRIVACY_TYPE_PRIVATE | 1 | 表示音频流不可以被其他应用录制或屏幕投射。 |
+| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制和屏幕投射；VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）可以被屏幕投射，但不可以被其他应用录制。 |
 
 ## ChannelBlendMode<sup>11+</sup>
 
