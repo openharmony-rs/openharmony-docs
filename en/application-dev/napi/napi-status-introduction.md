@@ -2,10 +2,11 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=56018f6ffff52c7787a259b8de076f4a479d4c06 translatedAt=2026-11-28T08:33:21.459Z nl=1 -->
 
 ## Overview
 
@@ -298,11 +299,11 @@ Specifically, most Node-APIs return a status code enumeration of the **napi_stat
 | napi_get_element | Obtains the element at the specified index of an object.| napi_invalid_arg | The input parameter **result** is **nullptr**.| Ensure that the input parameter is correct.|
 | napi_get_element | Obtains the element at the specified index of an object.| napi_object_expected | The input parameter **object** is not of the ArkTS object type.| Ensure that the input parameter is correct.|
 | napi_get_element | Obtains the element at the specified index of an object.| napi_pending_exception | An uncaught ArkTS exception occurs before or during the API call.| Handle the exception based on the exception information (HiLog/crash stack).|
-| napi_has_element | Obtains the element if the object has an element at the specified index.| napi_invalid_arg | The input parameter **env** is **nullptr**.| Ensure that the input parameter is correct.|
-| napi_has_element | Obtains the element if the object has an element at the specified index.| napi_invalid_arg | The input parameter **object** is **nullptr**.| Ensure that the input parameter is correct.|
-| napi_has_element | Obtains the element if the object has an element at the specified index.| napi_invalid_arg | The input parameter **result** is **nullptr**.| Ensure that the input parameter is correct.|
-| napi_has_element | Obtains the element if the object has an element at the specified index.| napi_object_expected | The input parameter **object** is not of the ArkTS object type.| Ensure that the input parameter is correct.|
-| napi_has_element | Obtains the element if the object has an element at the specified index.| napi_pending_exception | An uncaught ArkTS exception occurs before or during the API call.| Handle the exception based on the exception information (HiLog/crash stack).|
+| napi_has_element | Checks whether the given object has an element at the specified index.| napi_invalid_arg | The input parameter **env** is **nullptr**.| Ensure that the input parameter is correct.|
+| napi_has_element | Checks whether the given object has an element at the specified index.| napi_invalid_arg | The input parameter **object** is **nullptr**.| Ensure that the input parameter is correct.|
+| napi_has_element | Checks whether the given object has an element at the specified index.| napi_invalid_arg | The input parameter **result** is **nullptr**.| Ensure that the input parameter is correct.|
+| napi_has_element | Checks whether the given object has an element at the specified index.| napi_object_expected | The input parameter **object** is not of the ArkTS object type.| Ensure that the input parameter is correct.|
+| napi_has_element | Checks whether the given object has an element at the specified index.| napi_pending_exception | An uncaught ArkTS exception occurs before or during the API call.| Handle the exception based on the exception information (HiLog/crash stack).|
 | napi_delete_element | Deletes the element at the specified index of an object.| napi_invalid_arg | The input parameter **env** is **nullptr**.| Ensure that the input parameter is correct.|
 | napi_delete_element | Deletes the element at the specified index of an object.| napi_invalid_arg | The input parameter **object** is **nullptr**.| Ensure that the input parameter is correct.|
 | napi_delete_element | Deletes the element at the specified index of an object.| napi_object_expected | The input parameter **object** is not of the ArkTS object type.| Ensure that the input parameter is correct.|

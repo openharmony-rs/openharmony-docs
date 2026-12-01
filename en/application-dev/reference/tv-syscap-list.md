@@ -6,15 +6,16 @@
 <!--Designer: @lingminghw-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=1abc7c0b3235ffe138217e5bbf9f94cbf74563cf translatedAt=2026-11-25T14:25:38.950Z pushedAt=2026-11-27T10:04:21.580Z nl=1 -->
 
 SystemCapability (SysCap) is a standalone feature in the operating system.
 
-Before using an API for development, you are advised to familiarize yourself with [SysCap](syscap.md), and then consult the following tables to see whether the SysCap set required for the API is supported by the target device type.
+Before using an API for development, you are advised to read [SystemCapability Usage Guide](syscap.md) to learn the definition and usage guide of SysCap. Then, use the table below to determine whether a specific capability set is supported on a device, so as to improve development efficiency.
 
 > **NOTE**
 >
-> This list outlines the minimum system capabilities supported by the current version of TVs. You can refer to the **tv.json** file in the SDK for details.
-> When developing applications for the current version of TVs using the APIs corresponding to the system capabilities listed, you can call these APIs directly without needing to perform a **canIUse()** check beforehand.
+> This list enumerates the minimum system capability set supported by the TV device type in the current version. Developers can query it through the tv.json file in the SDK.
+> When developing a TV application for the current version using the APIs corresponding to the system capability sets in this list, developers can call them directly without performing the canIUse() isolation check before use.
 
 - SystemCapability.Ability.AbilityBase
 - SystemCapability.Ability.AbilityRuntime.AbilityCore
@@ -22,7 +23,7 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.Ability.AbilityRuntime.FAModel
 - SystemCapability.Ability.AbilityRuntime.Mission
 - SystemCapability.Ability.AbilityRuntime.QuickFix
-- SystemCapability.Ability.AbilityTools.AbilityAssistant
+- SystemCapability.Ability.AgentRuntime.Core
 - SystemCapability.Ability.AppExtension.PhotoEditorExtension
 - SystemCapability.Ability.AppStartup
 - SystemCapability.Security.AccessToken
@@ -147,8 +148,6 @@ Before using an API for development, you are advised to familiarize yourself wit
 - SystemCapability.FileManagement.PhotoAccessHelper.Core
 - SystemCapability.FileManagement.UserFileManager.Core
 - SystemCapability.FileManagement.UserFileManager.DistributedCore
-- SystemCapability.Multimedia.MediaLibrary.Core
-- SystemCapability.Multimedia.MediaLibrary.DistributedCore
 - SystemCapability.Sensors.MiscDevice
 - SystemCapability.ArkCompiler.JSVM
 - SystemCapability.ArkUI.ArkUI.Napi

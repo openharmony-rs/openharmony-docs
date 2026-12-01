@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e043fa6283e20117e939754fa590740df7e56af9 translatedAt=2026-11-18T03:06:55.509Z pushedAt=2026-11-19T08:41:36.979Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e70df69d2befc780b0604b38104c3b0349b6b839 translatedAt=2026-11-30T08:27:37.688Z pushedAt=2026-11-30T10:44:39.300Z nl=1 -->
 
 This interface provides APIs for audio rendering.
 
@@ -2704,7 +2704,7 @@ Sets the playback loudness. This API uses a promise to return the result.
 > **NOTE**
 >
 > - This API applies only to audio streams of the [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [STREAM_USAGE_MOVIE](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), or [STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) type.
-> - Loudness settings are not supported for high-definition channels.
+> - Starting from API version 26.0.0, this API supports loudness settings for high-definition channels. It is not supported in earlier versions.
 > - Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer length.
 > - You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
 

@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=231a0f852838e757ab03536e79d2ff209c5f5457 translatedAt=2026-10-08T12:14:55.345Z pushedAt=2026-10-12T10:49:48.324Z -->
+<!-- md-trans-meta sourceCommit=0bb783549fd2de8710e81e25a52cddfe618428f1 translatedAt=2026-11-30T08:28:12.589Z pushedAt=2026-11-30T10:46:49.610Z nl=1 -->
 
 ## Overview
 
@@ -74,6 +74,10 @@ Usage requirements: In this callback, you must register the callbacks for input 
 | Type | Description |
 | -- | -- |
 | bool | true if the stream is opened successfully;<br>false otherwise. |
+
+**See also**
+ 
+[OH_AudioAccessoryInputStreamManager_RegisterStartCallback()](capi-native-audio-accessory-input-stream-manager-h.md#oh_audioaccessoryinputstreammanager_registerstartcallback)
 
 ### OH_AudioAccessoryInputStream_StartCallback()
 

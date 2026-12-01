@@ -5,7 +5,7 @@
 <!--Designer: @yaozhupeng-->
 <!--Tester: @zhaoxiaoguang2-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8d7672aab1e1cd4af662bf1d8a21478692a95cb2 translatedAt=2026-11-13T03:29:08.322Z pushedAt=2026-11-13T10:37:29.237Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4a1fa3b4c6f4b7523b2d67b888ed78c656070001 translatedAt=2026-11-30T08:09:43.999Z pushedAt=2026-11-30T11:55:36.483Z nl=1 -->
 
 ## Overview
 
@@ -188,6 +188,10 @@ Currently, only BGRA input streams are supported. For a PixelMap in RGBA format 
 | Type| Description|
 | -- | -- |
 | int32_t | Result code defined in [IRNdkErrCode](capi-image-mdk-common-h.md#irndkerrcode):<br>**IMAGE_RESULT_SUCCESS**: The operation is successful.<br>**IMAGE_RESULT_BAD_PARAMETER**: A parameter is incorrect.<br> **IMAGE_RESULT_JNI_ENV_ABNORMAL**: The JNI environment is abnormal.<br> **IMAGE_RESULT_GET_DATA_ABNORMAL**: An error occurs during image data retrieval.<br> **IMAGE_RESULT_CHECK_FORMAT_ERROR**: The format check fails.<br> **IMAGE_RESULT_DATA_ABNORMAL**: The image input data is incorrect.<br>**IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL**: Data in the shared memory is incorrect.<br> **IMAGE_RESULT_DATA_UNSUPPORT**: The attribute is invalid or the image data is not supported.<br> **IMAGE_RESULT_UNKNOWN_FORMAT**: The image format is unknown.|
+
+**See also**
+
+[OH_PixelMap_CreatePixelMapWithStride()](#oh_pixelmap_createpixelmapwithstride)
 
 ### OH_PixelMap_CreateAlphaPixelMap()
 

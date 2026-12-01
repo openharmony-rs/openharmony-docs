@@ -2,10 +2,11 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=62bc4f23d24b83a1b01a0a5be01e7684232ae4a4 translatedAt=2026-11-25T11:52:52.668Z pushedAt=2026-11-28T02:03:36.784Z nl=1 -->
 
 Implements a shadow layer.
 
@@ -37,9 +38,9 @@ Creates a **ShadowLayer** object.
 
 | Name    | Type     | Mandatory| Description                                |
 | ---------- | -------- | ---- | ----------------------------------- |
-| blurRadius  | number   | Yes  | Radius of the shadow layer. The value must be a floating point number greater than 0.    |
-| x           | number   | Yes  | Offset on the X axis. The value is a floating point number.       |
-| y           | number   | Yes  | Offset on the Y axis. The value is a floating point number.       |
+| blurRadius  | number   | Yes   | Shadow blur radius, which must be a floating-point number greater than 0. In physical pixels (px).     |
+| x           | number   | Yes   | Offset point on the x-axis. This parameter is a floating-point number. In physical pixels (px).        |
+| y           | number   | Yes   | Offset point on the Y-axis. This parameter is a floating-point number. In physical pixels (px).        |
 | color       | [common2D.Color](js-apis-graphics-common2D.md#color) | Yes  | Color in ARGB format. The value of each color channel is an integer ranging from 0 to 255.|
 
 **Returns**
@@ -83,9 +84,9 @@ Creates a **ShadowLayer** object.
 
 | Name    | Type     | Mandatory| Description                                |
 | ---------- | -------- | ---- | ----------------------------------- |
-| blurRadius  | number   | Yes  | Radius of the shadow layer. The value must be a floating point number greater than 0.    |
-| x           | number   | Yes  | Offset on the X axis. The value is a floating point number.       |
-| y           | number   | Yes  | Offset on the Y axis. The value is a floating point number.       |
+| blurRadius  | number   | Yes   | Shadow blur radius, which must be a floating-point number greater than 0. In physical pixels (px).     |
+| x           | number   | Yes   | Offset point on the x-axis. This parameter is a floating-point number. In physical pixels (px).        |
+| y           | number   | Yes   | Offset point on the y-axis. This parameter is a floating-point number. In physical pixels (px).        |
 | color       | [common2D.Color](js-apis-graphics-common2D.md#color) \| number   | Yes  | Color, represented by an unsigned integer in hexadecimal ARGB format. |
 
 **Returns**

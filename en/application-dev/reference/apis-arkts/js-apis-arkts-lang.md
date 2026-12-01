@@ -5,7 +5,7 @@
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=cc99e5187aa152bc96569f8b87fca412b6552a60 translatedAt=2026-11-04T10:39:56.150Z pushedAt=2026-11-04T10:42:48.488Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-25T13:01:46.093Z pushedAt=2026-11-27T03:06:32.394Z nl=1 -->
 
 This module provides the basic type definitions of the ArkTS language, supporting cross-thread transfer of data structures, annotation retention policy control, and other features. Currently, it provides the ISendable type, the RetentionPolicy enum type, and the Retention annotation.
 
@@ -51,7 +51,7 @@ class CustomData implements lang.ISendable {
 ```
 
 ## RetentionPolicy<sup>24+</sup>
-Describes the enum type for the retention policy of [annotations](../../quick-start/introduction-to-arkts.md#annotation). Its enum values are used together with [Retention](#retention24) to specify the lifecycle of an annotation.
+Enumerates the retention policy types of [annotation](../../quick-start/arkts-language-guide-annotations.md#definition-and-purpose-of-annotations). The enum values are used together with [Retention](#retention24) to specify the lifecycle of an annotation.
 
 **Model restriction**: This API can be used only in the stage model.
 

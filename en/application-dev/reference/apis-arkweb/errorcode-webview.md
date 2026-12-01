@@ -1,10 +1,11 @@
 # Webview Error Codes
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
-<!--Owner: @zourongchun-->
+<!--Owner: @hwt00888022-->
 <!--Designer: @kurli1-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
+<!-- md-trans-meta sourceCommit=058631a952847490cd69834d7fb662ea9b641f0d translatedAt=2026-11-25T14:20:49.377Z pushedAt=2026-11-27T10:01:25.374Z nl=1 -->
 
 > **NOTE**
 >
@@ -18,7 +19,7 @@ Init error. The WebviewController must be associated with a Web component.
 
 **Description**
 
-This error code is reported when the **WebviewController** object is not associated with any **Web** component.
+The WebviewController is not associated with a specific Web component, so the operation cannot be performed.
 
 **Possible Causes**
 
@@ -51,7 +52,9 @@ The URL is incorrect. Possible causes are as follows:
 
 **Solution**
 
-Check whether the URL is correct and contains a maximum of 2 × 1024 × 1024 characters.
+1. Check whether the URL is correct and contains a maximum of 2\*1024\*1024 characters.
+
+2. If the error "No valid cookie found" is reported, check whether the cookie configuration for the specified URL is valid. If necessary, check the cookie permission or reset the cookie.
 
 
 ## 17100003 Incorrect Resource Path
@@ -103,7 +106,7 @@ The provided cookie value is invalid. It must follow the format specified in RFC
 
 **Description**
 
-This error code is reported when the cookie value type is invalid.
+The cookie value format is invalid.
 
 **Possible Causes**
 
@@ -111,7 +114,7 @@ The cookie value type is not supported.
 
 **Solution**
 
-Verify the cookie value type.
+Check whether the input cookie value complies with RFC 6265, and ensure that it does not contain illegal content such as control characters or separators.
 
 
 ## 17100006 Message Port Callback Cannot Be Registered
@@ -339,9 +342,7 @@ This error code is reported when the **WebResourceHandler** object is invalid.
 **Possible Causes**
 
 1. The corresponding request is not intercepted in **WebSchemeHandler**.
-
 2. The request is intercepted before the response body is constructed, and the request is ended due to some reasons.
-
 3. The **WebResourceHandler** object has called **didFinish** and **didFail**.
 
 
@@ -384,6 +385,24 @@ Some port numbers (for example, port numbers less than 1024) are well-known or s
 **Solution**
 
 Check whether the port number is within the allowed range.
+
+## 17100024 AIPageCommand Format Error
+
+**Error Message**
+
+Command format error. The command parameter does not conform to the JSON format requirements.
+
+**Description**
+
+AIPageCommand parameter format error.
+
+**Possible Causes**
+
+When [WebviewController.executeAIPageCommand](arkts-apis-webview-WebviewController.md#executeaipagecommand) is called, the command parameter passed in is not a valid JSON object string, or the command fields do not meet the format requirements.
+
+**Procedure**
+
+Check whether the command parameter is a valid JSON object string, and confirm that the JSON object contains a method field of the string type.
 
 ## 17100101 Incorrect Network Error Code
 

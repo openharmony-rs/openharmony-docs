@@ -6,7 +6,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3a7084fa36f3aa40ad1ae670f066e28c8494300a translatedAt=2026-08-06T10:47:06.824Z pushedAt=2026-08-06T10:59:45.597Z -->
+<!-- md-trans-meta sourceCommit=0dcaf0d529b407e43f9f231833a26d3ac625cf84 translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 The **AudioRenderer** is used to play Pulse Code Modulation (PCM) audio data. Unlike the [AVPlayer](../media/using-avplayer-for-playback.md), the **AudioRenderer** can perform data preprocessing before audio input. Therefore, it is more suitable if you have extensive audio development experience and want to implement more flexible playback features.
 
@@ -92,12 +92,12 @@ The following examples are code snippets. For the [complete sample](https://gitc
      > 
      > - Once the callback function finishes its execution, the audio service queues the data in the buffer for playback. Therefore, do not change the buffered data outside the callback. Regarding the last frame, if there is insufficient data to completely fill the buffer, you must concatenate the available data with padding to ensure that the buffer is full. This prevents any residual dirty data in the buffer from adversely affecting the playback effect.
 
-     <!-- @[init_oncallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->
+     <!-- @[init_oncallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleJS/entry/src/main/ets/pages/renderer.ets) -->  
 
      ``` TypeScript
      import { audio } from '@kit.AudioKit';
      import { BusinessError } from '@kit.BasicServicesKit';
-     import { fileIo as fs } from '@kit.CoreFileKit';
+     import { fileIo } from '@kit.CoreFileKit';
      import { common } from '@kit.AbilityKit';
      // ...
      class Options {
@@ -116,7 +116,7 @@ The following examples are code snippets. For the [complete sample](https://gitc
            return audio.AudioDataCallbackResult.INVALID;
          }
          try {
-           let bufferLength = fs.readSync(file.fd, buffer, options);
+           let bufferLength = fileIo.readSync(file.fd, buffer, options);
            bufferSize += buffer.byteLength;
            // The system determines the buffer is valid and plays it normally.
            // ...

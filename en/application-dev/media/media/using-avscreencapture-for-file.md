@@ -6,7 +6,7 @@
 <!--Designer: @yxc2-->
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
-<!-- md-trans-meta sourceCommit=9debe03e456cd9546017cca228787eecf595247b translatedAt=2026-08-22T02:10:41.480Z pushedAt=2026-08-22T06:48:53.422Z -->
+<!-- md-trans-meta sourceCommit=af8a9298b690e6f476943d9b0d4f069f5a3f82ee translatedAt=2026-11-28T08:00:58.641Z nl=2 -->
 
 Screen capture is mainly used to record the main screen.
 

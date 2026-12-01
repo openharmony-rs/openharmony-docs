@@ -5,15 +5,15 @@
 <!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=6537bb99ea3084554b976340d2f07296ebe62ba7 translatedAt=2026-11-13T04:12:09.457Z pushedAt=2026-11-13T10:52:25.968Z nl=1 -->
+<!-- md-trans-meta sourceCommit=965981b468edb647e4b142202db2ac6f646c8202 translatedAt=2026-11-26T13:15:06.176Z pushedAt=2026-11-27T10:41:45.427Z nl=1 -->
 
-The **@ohos.sensor** module is a sensor service module provided by HarmonyOS in Sensor Service Kit. This page describes the system APIs of this module, which support subscribing to and unsubscribing from color sensor and SAR sensor data.
+The @ohos.sensor module is the sensor service module provided by HarmonyOS and belongs to SensorServiceKit. This page describes the system APIs of this module, which support subscribing to and unsubscribing from the activation of the color sensor and absorption ratio (SAR) sensor.
 
 > **NOTE**
 >
 > The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
-> This page contains only the system APIs of this module. For other public APIs, see [@ohos.sensor (Sensor)](js-apis-sensor.md).
+> This topic describes only system APIs provided by the module. For details about its public APIs, see [@ohos.sensor (Sensor)](js-apis-sensor.md).
 
 ## Modules to Import
 
@@ -35,17 +35,17 @@ This API is used when you need to obtain the ambient light intensity and color t
 
 **Parameters**
 
-| Name  | Type                                             | Mandatory| Description                                                       |
+| Name     | Type                                              | Mandatory | Description                                                        |
 | -------- | ------------------------------------------------- | ---- | ----------------------------------------------------------- |
-| type     | [SensorId](#sensorid9).COLOR                      | Yes  | Sensor type. The value is fixed at **SensorId.COLOR**.                     |
-| callback | Callback&lt;[ColorResponse](#colorresponse10)&gt; | Yes  | Callback used to report the sensor data, which is a **ColorResponse** object.        |
-| options  | [Options](js-apis-sensor.md#options)              | No  | Optional parameters used to set the reporting frequency of the sensor, in nanoseconds. The default value is **200000000**. If this parameter is not passed, the default frequency is used.|
+| type     | [SensorId](#sensorid9).COLOR                      | Yes   | Sensor type. The value is fixed at **SensorId.COLOR**.                      |
+| callback | Callback&lt;[ColorResponse](#colorresponse10)&gt; | Yes   | Callback used to report the sensor data, which is a **ColorResponse** object.         |
+| options  | [Options](js-apis-sensor.md#options)              | No   | Optional parameters used to set the reporting frequency of the sensor, in nanoseconds. The default value is **200000000**. If this parameter is not passed, the default frequency is used. |
 
 **Error codes**
 
 For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md) and [Universal Error Codes](../errorcode-universal.md). Error codes and error information are reported as exceptions. You need to use **try catch** to capture the exceptions that may occur during an API call.
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API. <br>Applicable versions: 11+ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
@@ -85,17 +85,17 @@ This API can be used to monitor the SAR of a device to implement functions such 
 
 **Parameters**
 
-| Name  | Type                                         | Mandatory| Description                                                       |
+| Name     | Type                                          | Mandatory | Description                                                        |
 | -------- | --------------------------------------------- | ---- | ----------------------------------------------------------- |
-| type     | [SensorId](#sensorid9).SAR                    | Yes  | Sensor type. The value is fixed at **SensorId.SAR**.                       |
-| callback | Callback&lt;[SarResponse](#sarresponse10)&gt; | Yes  | Callback used to report the sensor data, which is a **SarResponse** object.          |
-| options  | [Options](js-apis-sensor.md#options)          | No  | Optional parameters used to set the reporting frequency of the sensor, in nanoseconds. The default value is **200000000**. If this parameter is not passed, the default frequency is used.|
+| type     | [SensorId](#sensorid9).SAR                    | Yes   | Sensor type. The value is fixed at **SensorId.SAR**.                        |
+| callback | Callback&lt;[SarResponse](#sarresponse10)&gt; | Yes   | Callback used to report the sensor data, which is a **SarResponse** object.           |
+| options  | [Options](js-apis-sensor.md#options)          | No   | Optional parameters used to set the reporting frequency of the sensor, in nanoseconds. The default value is **200000000**. If this parameter is not passed, the default frequency is used. |
 
 **Error codes**
 
 For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md) and [Universal Error Codes](../errorcode-universal.md). Error codes and error information are reported as exceptions. You need to use **try catch** to capture the exceptions that may occur during an API call.
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API. <br>Applicable versions: 11+ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
@@ -136,18 +136,18 @@ After this method is called, the callback registered using **sensor.on(sensor.Se
 
 **Parameters**
 
-| Name  | Type                                                    | Mandatory| Description                                                        |
+| Name     | Type                                                     | Mandatory | Description                                                         |
 | -------- |--------------------------------------------------------| ---- | ------------------------------------------------------------ |
-| type     | [SensorId](#sensorid9).COLOR                           | Yes  | Sensor type. The value is fixed at **SensorId.COLOR**.                      |
-| callback | Callback&lt;[ColorResponse](#colorresponse10)&gt;      | No  | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type are unregistered.|
+| type     | [SensorId](#sensorid9).COLOR                           | Yes   | Sensor type. The value is fixed at **SensorId.COLOR**.                       |
+| callback | Callback&lt;[ColorResponse](#colorresponse10)&gt;      | No   | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type are unregistered. |
 
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md). Error codes and error information are reported as exceptions. You need to use **try catch** to capture the exceptions that may occur during an API call.
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
-| 202      | Permission verification failed. A non-system application calls a system API. <br>Applicable version: 11+ |
+| 202      | Permission verification failed. A non-system application calls a system API. <br>Applicable versions: 11+ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **Example**
@@ -167,9 +167,9 @@ function callback2(data: object) {
 try {
   sensor.on(sensor.SensorId.COLOR, callback1);
   sensor.on(sensor.SensorId.COLOR, callback2);
-  // Unsubscribe from callback1.
+  // Cancel only the registration of callback1.
   sensor.off(sensor.SensorId.COLOR, callback1);
-  // Unsubscribe from all callbacks of the SensorId.COLOR type.
+  // Unregister all callbacks of SensorId.COLOR.
   sensor.off(sensor.SensorId.COLOR);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
@@ -193,17 +193,17 @@ After this API is called, the callback function of the color sensor on the speci
 
 **Parameters**
 
-| Name  | Type                                                    | Mandatory| Description                                                        |
+| Name     | Type                                                     | Mandatory | Description                                                         |
 | -------- |--------------------------------------------------------| ---- | ------------------------------------------------------------ |
-| type     | [SensorId](#sensorid9).COLOR                           | Yes  | Sensor type. The value is fixed at **SensorId.COLOR**.                      |
-| sensorInfoParam | [SensorInfoParam](js-apis-sensor.md#sensorinfoparam19) |  No| Sensor parameters, including **deviceId** and **sensorIndex**. The default value of **deviceId** is **-1**, indicating the local device. The default value of **sensorIndex** is **0**, indicating the default sensor. If this parameter is not passed, the callback on the local device is canceled by default.|
-| callback | Callback&lt;[ColorResponse](#colorresponse10)&gt;      | No  | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type on the specified device are unregistered.|
+| type     | [SensorId](#sensorid9).COLOR                           | Yes   | Sensor type. The value is fixed at **SensorId.COLOR**.                       |
+| sensorInfoParam | [SensorInfoParam](js-apis-sensor.md#sensorinfoparam19) |  No | Sensor parameters, including **deviceId** and **sensorIndex**. The default value of **deviceId** is **-1**, indicating the local device. The default value of **sensorIndex** is **0**, indicating the default sensor. If this parameter is not passed, the callback on the local device is canceled by default. |
+| callback | Callback&lt;[ColorResponse](#colorresponse10)&gt;      | No   | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type on the specified device are unregistered. |
 
 **Error codes**
 
 For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md) and [Universal Error Codes](../errorcode-universal.md). Error codes and error information are reported as exceptions. You need to use **try catch** to capture the exceptions that may occur during an API call.
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API. |
 | 14500101 | Service exception.Possible causes:1. Sensor hdf service exception;2. Sensor service ipc exception;3. Sensor data channel exception. |
@@ -216,11 +216,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 enum Ret { OK, Failed = -1 }
 
-// Sensor callback
+// Sensor callback.
 const sensorCallback = (response: sensor.ColorResponse) => {
   console.info(`callback response: ${JSON.stringify(response)}`);
 }
-// Sensor type
+// Sensor listening type.
 const sensorType = sensor.SensorId.COLOR;
 const sensorInfoParam: sensor.SensorInfoParam = {};
 
@@ -232,11 +232,11 @@ function sensorSubscribe(): Ret {
     if (!sensorList.length) {
       return Ret.Failed;
     }
-    // Obtain the target sensor based on the actual service logic.
+    // Obtain the target sensor based on actual business logic.
     const targetSensor = sensorList
-      // Filter all sensors with deviceId 1 and sensorId 2 as required. This example is for reference only. You need to adjust the filtering logic accordingly.
+      // Filter all sensors with deviceId 1 and sensorId 2 on demand. The example here is for demonstration only, and developers need to adjust the filtering logic themselves.
       .filter((sensor: sensor.Sensor) => sensor.deviceId === 1 && sensor.sensorId === 2)
-      // Select the sensor with sensorIndex 0 among all sensors of the same type.
+      // For multiple sensors of the same type that may exist, select the sensor with sensorIndex 0.
       .find((sensor: sensor.Sensor) => sensor.sensorIndex === 0);
     if (!targetSensor) {
       return Ret.Failed;
@@ -282,16 +282,16 @@ After this method is called, the callback registered using **sensor.on(sensor.Se
 
 **Parameters**
 
-| Name  | Type                                         | Mandatory| Description                                                        |
+| Name     | Type                                          | Mandatory | Description                                                         |
 | -------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
-| type     | [SensorId](#sensorid9).SAR                    | Yes  | Sensor type. The value is fixed at **SensorId.SAR**.                        |
-| callback | Callback&lt;[SarResponse](#sarresponse10)&gt; | No  | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type are unregistered.|
+| type     | [SensorId](#sensorid9).SAR                    | Yes   | Sensor type. The value is fixed at **SensorId.SAR**.                         |
+| callback | Callback&lt;[SarResponse](#sarresponse10)&gt; | No   | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type are unregistered. |
 
 **Error codes**
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md). Error codes and error information are reported as exceptions. You need to use **try catch** to capture the exceptions that may occur during an API call.
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 202      | Permission verification failed. A non-system application calls a system API. <br>Applicable versions: 11+ |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
@@ -313,9 +313,9 @@ function callback2(data: object) {
 try {
   sensor.on(sensor.SensorId.SAR, callback1);
   sensor.on(sensor.SensorId.SAR, callback2);
-  // Unsubscribe from callback1.
+  // Cancel only the registration of callback1.
   sensor.off(sensor.SensorId.SAR, callback1);
-  // Unsubscribe from all callbacks of the SensorId.SAR type.
+  // Unregister all callbacks of SensorId.SAR.
   sensor.off(sensor.SensorId.SAR);
 } catch (error) {
   let e: BusinessError = error as BusinessError;
@@ -339,17 +339,17 @@ After this API is called, the callback function of the SAR sensor on the specifi
 
 **Parameters**
 
-| Name  | Type                                         | Mandatory| Description                                                        |
+| Name     | Type                                          | Mandatory | Description                                                         |
 | -------- | --------------------------------------------- | ---- | ------------------------------------------------------------ |
-| type     | [SensorId](#sensorid9).SAR                    | Yes  | Sensor type. The value is fixed at **SensorId.SAR**.                        |
-| sensorInfoParam | [SensorInfoParam](js-apis-sensor.md#sensorinfoparam19) |  No| Sensor parameters, including **deviceId** and **sensorIndex**. The default value of **deviceId** is **-1**, indicating the local device. The default value of **sensorIndex** is **0**, indicating the default sensor. If this parameter is not passed, the callback on the local device is canceled by default.|
-| callback | Callback&lt;[SarResponse](#sarresponse10)&gt; | No  | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type on the specified device are unregistered.|
+| type     | [SensorId](#sensorid9).SAR                    | Yes   | Sensor type. The value is fixed at **SensorId.SAR**.                         |
+| sensorInfoParam | [SensorInfoParam](js-apis-sensor.md#sensorinfoparam19) |  No | Sensor parameters, including **deviceId** and **sensorIndex**. The default value of **deviceId** is **-1**, indicating the local device. The default value of **sensorIndex** is **0**, indicating the default sensor. If this parameter is not passed, the callback on the local device is canceled by default. |
+| callback | Callback&lt;[SarResponse](#sarresponse10)&gt; | No   | Callback to be unregistered. If this parameter is not specified, all callbacks of the specified sensor type on the specified device are unregistered. |
 
 **Error codes**
 
 For details about the error codes, see [Sensor Error Codes](errorcode-sensor.md) and [Universal Error Codes](../errorcode-universal.md). Error codes and error information are reported as exceptions. You need to use **try catch** to capture the exceptions that may occur during an API call.
 
-| ID| Error Message                                                                                                                                   |
+| ID | Error Message                                                                                                                                    |
 | -------- |-----------------------------------------------------------------------------------------------------------------------------------------|
 | 202      | Permission verification failed. A non-system application calls a system API.                                                                  |
 | 14500101 | Service exception.Possible causes:1. Sensor hdf service exception;2. Sensor service ipc exception;3. Sensor data channel exception. |
@@ -362,11 +362,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 enum Ret { OK, Failed = -1 }
 
-// Sensor callback
+// Sensor callback.
 const sensorCallback = (response: sensor.SarResponse) => {
   console.info(`callback response: ${JSON.stringify(response)}`);
 }
-// Sensor type
+// Sensor listening type.
 const sensorType = sensor.SensorId.SAR;
 const sensorInfoParam: sensor.SensorInfoParam = {};
 
@@ -378,11 +378,11 @@ function sensorSubscribe(): Ret {
     if (!sensorList.length) {
       return Ret.Failed;
     }
-    // Obtain the target sensor based on the actual service logic.
+    // Obtain the target sensor based on actual business logic.
     const targetSensor = sensorList
-      // Filter all sensors with deviceId 1 and sensorId 2 as required. This example is for reference only. You need to adjust the filtering logic accordingly.
+      // Filter all sensors with deviceId 1 and sensorId 2 on demand. The example here is for demonstration only, and developers need to adjust the filtering logic themselves.
       .filter((sensor: sensor.Sensor) => sensor.deviceId === 1 && sensor.sensorId === 2)
-      // Select the sensor with sensorIndex 0 among all sensors of the same type.
+      // For multiple sensors of the same type that may exist, select the sensor with sensorIndex 0.
       .find((sensor: sensor.Sensor) => sensor.sensorIndex === 0);
     if (!targetSensor) {
       return Ret.Failed;
@@ -420,10 +420,10 @@ Enumerates the sensor types.
 
 **System API**: This is a system API.
 
-| Name               | Value  | Description                                           |
+| Name                | Value   | Description                                            |
 | ------------------- | ---- | ----------------------------------------------- |
-| COLOR<sup>10+</sup> | 14   | Color sensor. Subscribes to or unsubscribes from the color sensor data. The reported data is a [ColorResponse](#colorresponse10) object, which contains the light intensity and color temperature information.    |
-| SAR<sup>10+</sup>   | 15   | Sodium Adsorption Ratio (SAR) sensor. Subscribes to or unsubscribes from the SAR sensor data. The reported data is a [SarResponse](#sarresponse10) object, which contains the SAR information.|
+| COLOR<sup>10+</sup> | 14   | Color sensor. Subscribes to or unsubscribes from the color sensor data. The reported data is a [ColorResponse](#colorresponse10) object, which contains the light intensity and color temperature information.     |
+| SAR<sup>10+</sup>   | 15   | Sodium Adsorption Ratio (SAR) sensor. Subscribes to or unsubscribes from the SAR sensor data. The reported data is a [SarResponse](#sarresponse10) object, which contains the SAR information. |
 
 ## ColorResponse<sup>10+</sup>
 
@@ -434,10 +434,10 @@ Describes the color sensor data. It extends from [Response](js-apis-sensor.md#re
 **System API**: This is a system API.
 
 
-| Name            | Type  | Read-Only| Optional| Description                         |
+| Name             | Type   | Read-Only | Optional | Description                          |
 | ---------------- | ------ | ---- | ---- | ----------------------------- |
-| lightIntensity   | number | No  | No  | Light intensity, in lux. Value range: The value is the actually reported physical quantity, which is determined by the hardware sensor. The typical indoor ambient light intensity ranges from 300 lux to 500 lux, and the outdoor sunlight intensity can reach over 10,000 lux.|
-| colorTemperature | number | No  | No  | Color temperature, in K (Kelvin). Value range: The value is the actually reported physical quantity, which is determined by the hardware sensor. In general, the color temperature of warm white light is 2700 to 3000 K, of neutral white light is 4000–5000 K, and of cool white light is above 6500 K.    |
+| lightIntensity   | number | No   | No   | Light intensity, in lux. Value range: The value is the actually reported physical quantity, which is determined by the hardware sensor. The typical indoor ambient light intensity ranges from 300 lux to 500 lux, and the outdoor sunlight intensity can reach over 10,000 lux. |
+| colorTemperature | number | No   | No   | Color temperature, in K (Kelvin). Value range: The value is the actually reported physical quantity, which is determined by the hardware sensor. In general, the color temperature of warm white light is 2700 to 3000 K, of neutral white light is 4000–5000 K, and of cool white light is above 6500 K.     |
 
 ## SarResponse<sup>10+</sup>
 
@@ -448,6 +448,6 @@ Describes the SAR sensor data. It extends from [Response](js-apis-sensor.md#resp
 **System API**: This is a system API.
 
 
-| Name           | Type  | Read-Only| Optional| Description                           |
+| Name            | Type   | Read-Only | Optional | Description                            |
 | --------------- | ------ | ---- | ---- | ------------------------------- |
-| absorptionRatio | number | No  | No  | Absorption ratio, in W/kg. Value range: The value is the actually reported physical quantity, which is determined by the hardware sensor.|
+| absorptionRatio | number | No   | No   | Absorption ratio, in W/kg. Value range: The value is the actually reported physical quantity, which is determined by the hardware sensor. |

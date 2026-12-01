@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ddf0648fd626d654edd412186b48ab04cc95ba6f translatedAt=2026-11-18T03:07:22.815Z pushedAt=2026-11-19T08:42:13.348Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9cc65bb20105b269efca605e3608f6e1e9debcb2 translatedAt=2026-11-30T08:28:13.598Z pushedAt=2026-11-30T10:46:38.078Z nl=1 -->
 
 > **NOTE**
 >
@@ -541,7 +541,7 @@ Enumerates the types of audio streams captured.
 | SOURCE_TYPE_MIC                              | 0      | Mic source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
 | SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup>   | 1      | Voice recognition source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core |
 | SOURCE_TYPE_PLAYBACK_CAPTURE<sup>(deprecated)</sup>   | 2 | Internal audio recording source.<br>**System capability**: SystemCapability.Multimedia.Audio.PlaybackCapture<br> This API is supported since API version 10 and deprecated since API version 12. You are advised to use [AVScreenCapture](../apis-media-kit/capi-avscreencapture.md) instead. |
-| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | Audio source for voice call scenarios. When recording is started with this stream type, the 3A algorithms are triggered and enabled.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
+| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | Audio source of the voice call scenario.<br/> Before API version 23, the 3A algorithm cannot be enabled by starting recording separately; the 3A algorithm is enabled only when playback of the [StreamUsage](#streamusage).STREAM_USAGE_VOICE_COMMUNICATION or [StreamUsage](#streamusage).STREAM_USAGE_VIDEO_COMMUNICATION type is used simultaneously. Since API version 23, the 3A algorithm is also enabled when recording of this type is started separately.<br/>**System capability:** SystemCapability.Multimedia.Audio.Core |
 | SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup>      | 10     | Voice message source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
 | SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | Video recording source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
 | SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  Audio source for raw microphone recording, where the system does not perform any algorithm processing.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|

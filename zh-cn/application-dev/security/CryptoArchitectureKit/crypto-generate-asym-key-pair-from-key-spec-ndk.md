@@ -20,7 +20,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 
 对应的算法规格请查看[非对称密钥生成和转换规格：RSA](crypto-key-generation-conversion.md#rsa)。
 
-1. 调用[OH_CryptoAsymKeySpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_create)，指定算法名为"RSA"， 密钥参数类型为CRYPTO_ASYM_KEY_PUBLIC_KEY_SPEC，创建参数对象（keySpec）。
+1. 调用[OH_CryptoAsymKeySpec_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-asym-key-h.md#oh_cryptoasymkeyspec_create)，指定算法名为"RSA"， 密钥参数类型为CRYPTO_ASYM_KEY_KEY_PAIR_SPEC，创建参数对象（keySpec）。
 
 2. 指定uint8_t类型的RSA密钥对数据（pk、sk、n），分别封装成[Crypto_DataBlob](../../reference/apis-crypto-architecture-kit/capi-cryptocommonapi-crypto-datablob.md)。
 
@@ -76,8 +76,10 @@ size_t RsaConvertHex(uint8_t* dest, size_t count, const char* src)
 struct RsaParams {
     Crypto_DataBlob nData;
     Crypto_DataBlob eData;
+    Crypto_DataBlob dData;
     uint8_t n[1024];
     uint8_t e[20];
+    uint8_t d[1024];
 };
 
 static void PrepareRsaParams(RsaParams *params)
@@ -89,22 +91,36 @@ static void PrepareRsaParams(RsaParams *params)
     "388da8cf8c64eefe1c5a0f5ab8057c39fa5c0589c3e253f0960332300f94bea44877b588e1edbde97cf2360727a09b775262d"
     "7ee552b3319b9266f05a25";
     std::string eStr = "010001";
+    std::string dStr = "6a7df2ca63ead4dda191d614b6b385e0d9056a3d6d5cfe07db1daabee022db08212d97613d3328e0267c"
+    "9dd23d787abde2afcb306aeb7dfce69246cc73f5c87fdf06030179a2114b767db1f083ff841c025d7dc00cd82435b9a90f6953"
+    "69e94df23d2ce458bc3b3283ad8bba2b8fa1ba62e2dce9accff3799aae7c840016f3ba8e0048c0b6cc4339af7161003a5beb864"
+    "a0164b2c1c9237b64bc87556994351b27506c33d4bcdfce0f9c491a7d6b0628c7c852be4f0a9c3132b2ed3a2c8881e9aab07e2"
+    "0e17deb074691be677776a78b5c502e05d9bdde72126b3738695e2dd1a0a98a14247c65d8a7ee79432a092cb0721a12df798e4"
+    "4f7cfce0c498147a9b1";
     
     size_t nLen = RsaConvertHex(params->n, nStr.size() / SPLIT_SIZE, nStr.c_str());
     size_t eLen = RsaConvertHex(params->e, eStr.size() / SPLIT_SIZE, eStr.c_str());
+    size_t dLen = RsaConvertHex(params->d, dStr.size() / SPLIT_SIZE, dStr.c_str());
     
     params->nData = {.data = params->n, .len = nLen};
     params->eData = {.data = params->e, .len = eLen};
+    params->dData = {.data = params->d, .len = dLen};
 }
 
 static OH_Crypto_ErrCode CreateRsaKeySpec(RsaParams *params, OH_CryptoAsymKeySpec **keySpec)
 {
-    OH_Crypto_ErrCode ret = OH_CryptoAsymKeySpec_Create("RSA", CRYPTO_ASYM_KEY_PUBLIC_KEY_SPEC, keySpec);
+    OH_Crypto_ErrCode ret = OH_CryptoAsymKeySpec_Create("RSA", CRYPTO_ASYM_KEY_KEY_PAIR_SPEC, keySpec);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
     }
     
     ret = OH_CryptoAsymKeySpec_SetParam(*keySpec, CRYPTO_RSA_E_DATABLOB, &params->eData);
+    if (ret != CRYPTO_SUCCESS) {
+        OH_CryptoAsymKeySpec_Destroy(*keySpec);
+        return ret;
+    }
+    
+    ret = OH_CryptoAsymKeySpec_SetParam(*keySpec, CRYPTO_RSA_D_DATABLOB, &params->dData);
     if (ret != CRYPTO_SUCCESS) {
         OH_CryptoAsymKeySpec_Destroy(*keySpec);
         return ret;
@@ -149,7 +165,7 @@ static OH_Crypto_ErrCode ValidateRsaKeyPair(OH_CryptoKeyPair *keyPair)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestRsaGenKeyPairBySpec()
+OH_Crypto_ErrCode DoTestRsaGenKeyPairBySpec()
 {
     RsaParams params = {};
     PrepareRsaParams(&params);
@@ -441,7 +457,7 @@ static OH_Crypto_ErrCode ValidateEccKeyPair(OH_CryptoKeyPair *keyPair)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestEccGenKeyPairBySpec()
+OH_Crypto_ErrCode DoTestEccGenKeyPairBySpec()
 {
     EccParams params = {};
     PrepareEccParams(&params);
@@ -643,7 +659,7 @@ static OH_Crypto_ErrCode ValidateSm2KeyPair(OH_CryptoKeyPair *keyPair)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestSm2GenKeyPairBySpec()
+OH_Crypto_ErrCode DoTestSm2GenKeyPairBySpec()
 {
     Sm2Params params = {};
     PrepareSm2Params(&params);

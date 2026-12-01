@@ -1,10 +1,10 @@
 # DeviceManager
 <!--Kit: Distributed Service Kit-->
-<!--Subsystem: DistributedSched-->
+<!--Subsystem: DistributedHardware-->
 <!--Owner: @liwei_hw-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 概述
 

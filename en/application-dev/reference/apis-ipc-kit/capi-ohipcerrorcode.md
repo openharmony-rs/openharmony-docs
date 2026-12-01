@@ -5,7 +5,7 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ee518410be777e8e38dd982268c837f0a42a60e8 translatedAt=2026-11-04T03:42:36.821Z pushedAt=2026-11-04T10:13:14.849Z nl=1 -->
+<!-- md-trans-meta sourceCommit=60e616eb84dc5ae1b6f10cbec743942e964e1486 translatedAt=2026-11-25T13:25:15.517Z pushedAt=2026-11-26T12:24:23.346Z nl=1 -->
 
 ## Overview
 
@@ -19,4 +19,4 @@ Defines the IPC error codes, which are used to identify and handle various error
 
 | Name | Description |
 | ---- | ---- |
-| [ipc_error_code.h](capi-ipc-error-code-h.md) | Defines IPC error code constants, including definitions and descriptions of various error codes that may occur during inter-process communication, for you to use in IPC development. |
+| [ipc_error_code.h](capi-ipc-error-code-h.md) | Provides unified error code definitions for identifying various errors during communication. Developers can quickly locate the cause of a problem based on the returned error code (such as parameter error, serialization failure, buffer allocation failure, and remote object death), and take corresponding handling measures. |

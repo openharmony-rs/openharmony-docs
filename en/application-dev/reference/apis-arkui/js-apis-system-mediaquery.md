@@ -1,10 +1,11 @@
 # @system.mediaquery (Media Query)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @zju_ljz-->
-<!--Designer: @lanshouren-->
+<!--Owner: @song-song-song-->
+<!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=45ec2d938cfede23d9ca90fe41c0d1f3e7b2b01d translatedAt=2026-11-27T03:50:05.387Z pushedAt=2026-11-28T03:42:27.833Z nl=1 -->
 
 The **mediaquery** module provides different styles for different media types.
 
@@ -40,7 +41,7 @@ Creates a **MediaQueryList** object based on the query condition.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name      | Type    | Mandatory  | Description      |
 | --------- | ------ | ---- | -------- |
@@ -84,7 +85,7 @@ Represents media query list information.
 | ------- | ------- | ---- |---- | ----------------- |
 | media   | string  | Yes|  Yes   | Serialized media query condition.|
 | matches | boolean | Yes|  Yes    | Matching result. The value **true** means that the query condition is met, and **false** means the opposite.           |
-| onchange | (matches: boolean) => void | Yes|  Yes    | Callback invoked when the match result changes. **matches** indicates whether the media query condition is met. The value **true** means that the query condition is met, and **false** means the opposite.|
+| onchange | (matches: boolean) => void | Yes|  Yes    | Callback invoked when the matching result changes. **matches** indicates whether the media query condition is met. The value **true** means that the query condition is met, and **false** means the opposite.|
 
 
 ### MediaQueryList.addListener

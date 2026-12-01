@@ -2,11 +2,14 @@
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @aohui-->
-<!--Designer: @yaomingliu-->
+<!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
+<!-- md-trans-meta sourceCommit=835db765db51be1e58d3e6bef19d69bd3ac2ae4a translatedAt=2026-11-25T13:31:10.422Z pushedAt=2026-11-27T09:01:15.958Z nl=1 -->
 
-Represents the body of the data being sent in POST and PUT requests. It accepts data of the BYTES, FILE, BLOB, and CHUNKED types. Note that other APIs in this class can be called only after [initialize](#initialize12) is called successfully.
+WebHttpBodyStream is an HTTP request body data stream object used to read the request body data of POST, PUT, and other requests in custom scheme interception scenarios. This object is obtained through the getHttpBodyStream method of WebSchemeHandlerRequest and supports data of the BYTES, FILE, BLOB, and CHUNKED types. Developers can use this API to read uplink data in a custom protocol interceptor, enabling inspection or forwarding of the request body. Note: Other APIs in this class can be called only after [initialize](#initialize12) succeeds.
+
+WebHttpBodyStream works in conjunction with [WebSchemeHandlerRequest](./arkts-apis-webview-WebSchemeHandlerRequest.md): WebSchemeHandlerRequest represents the intercepted request, and WebHttpBodyStream represents the HTTP body data stream of that request. By reading data from the stream, developers can obtain the complete request body content.
 
 > **NOTE**
 >
@@ -67,7 +70,7 @@ struct WebComponent {
             let postData = buffer.from(this.htmlData);
             this.controller.postUrl('https://www.example.com', postData.buffer);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'https://www.example.com', controller: this.controller })
@@ -104,7 +107,7 @@ struct WebComponent {
                   console.info("[schemeHandler] onRequestStart has no http body stream");
                 }
               } catch (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
               }
 
               return false;
@@ -116,7 +119,7 @@ struct WebComponent {
 
             this.controller.setWebSchemeHandler('https', this.schemeHandler);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
         .javaScriptAccess(true)
@@ -139,7 +142,7 @@ Reads data from this **WebHttpBodyStream** instance.
 
 | Name  | Type   |  Mandatory | Description                      |
 | --------| ------- | ---- | ---------------------------|
-|  size | number | Yes  | Number of bytes obtained from the **WebHttpBodyStream** instance.|
+|  size | number | Yes   | Number of bytes to read from the WebHttpBodyStream. Unit: byte. |
 
 **Return value**
 
@@ -171,7 +174,7 @@ Obtains the size of data in this **WebHttpBodyStream** instance. This API always
 
 | Type  | Description                     |
 | ------ | ------------------------- |
-| number | Size of data in the current **WebHttpBodyStream** instance.|
+| number | Data size of the WebHttpBodyStream, in bytes. |
 
 **Example**
 
@@ -189,7 +192,7 @@ Reads the current read position in this **WebHttpBodyStream** instance.
 
 | Type  | Description                     |
 | ------ | ------------------------- |
-| number | Current read position in the **WebHttpBodyStream** instance.|
+| number | Current read position in WebHttpBodyStream. Unit: Byte. |
 
 **Example**
 

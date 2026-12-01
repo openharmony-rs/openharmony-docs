@@ -64,7 +64,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "file.h"
 
 // 参数赋值函数
-static OH_Crypto_ErrCode doChaCha20SetParams(Crypto_DataBlob *ivBlob, OH_CryptoSymCipherParams **params)
+static OH_Crypto_ErrCode DoChaCha20SetParams(Crypto_DataBlob *ivBlob, OH_CryptoSymCipherParams **params)
 {
     OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
     if (ret != CRYPTO_SUCCESS) {
@@ -80,10 +80,11 @@ static OH_Crypto_ErrCode doChaCha20SetParams(Crypto_DataBlob *ivBlob, OH_CryptoS
 }
 
 // 加密函数
-static OH_Crypto_ErrCode doChaCha20Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *msgBlob, Crypto_DataBlob *encData)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
+    Crypto_DataBlob finalOut = {.data = nullptr, .len = 0};
     OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("ChaCha20", &encCtx);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
@@ -92,21 +93,28 @@ static OH_Crypto_ErrCode doChaCha20Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSym
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Final(encCtx, msgBlob, encData);
+    ret = OH_CryptoSymCipher_Update(encCtx, msgBlob, encData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    // 加密数据已通过update传入，此处data传入null。
+    ret = OH_CryptoSymCipher_Final(encCtx, nullptr, &finalOut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
 end:
+    OH_Crypto_FreeDataBlob(&finalOut);
     OH_CryptoSymCipher_Destroy(encCtx);
     return ret;
 }
 
 // 解密函数
-static OH_Crypto_ErrCode doChaCha20Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *encData, Crypto_DataBlob *decData)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
+    Crypto_DataBlob finalOut = {.data = nullptr, .len = 0};
     OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("ChaCha20", &decCtx);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
@@ -115,17 +123,23 @@ static OH_Crypto_ErrCode doChaCha20Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSym
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Final(decCtx, encData, decData);
+    ret = OH_CryptoSymCipher_Update(decCtx, encData, decData);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    // 解密数据已通过update传入，此处data传入null。
+    ret = OH_CryptoSymCipher_Final(decCtx, nullptr, &finalOut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
 end:
+    OH_Crypto_FreeDataBlob(&finalOut);
     OH_CryptoSymCipher_Destroy(decCtx);
     return ret;
 }
 
-OH_Crypto_ErrCode doTestChaCha20()
+OH_Crypto_ErrCode DoTestChaCha20()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -147,19 +161,19 @@ OH_Crypto_ErrCode doTestChaCha20()
     }
 
     // 参数赋值。
-    ret = doChaCha20SetParams(&ivBlob, &params);
+    ret = DoChaCha20SetParams(&ivBlob, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // 加密。
-    ret = doChaCha20Encrypt(keyCtx, params, &msgBlob, &encData);
+    ret = DoChaCha20Encrypt(keyCtx, params, &msgBlob, &encData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // 解密。
-    ret = doChaCha20Decrypt(keyCtx, params, &encData, &decData);
+    ret = DoChaCha20Decrypt(keyCtx, params, &encData, &decData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
@@ -223,7 +237,7 @@ end:
 #include "file.h"
 
 // 参数赋值函数
-static OH_Crypto_ErrCode doChaCha20Poly1305SetParams(Crypto_DataBlob *ivData, Crypto_DataBlob *aadData,
+static OH_Crypto_ErrCode DoChaCha20Poly1305SetParams(Crypto_DataBlob *ivData, Crypto_DataBlob *aadData,
     Crypto_DataBlob *tagData, OH_CryptoSymCipherParams **params)
 {
     OH_Crypto_ErrCode ret = OH_CryptoSymCipherParams_Create(params);
@@ -251,7 +265,7 @@ end:
 }
 
 // 加密函数
-static OH_Crypto_ErrCode doChaCha20Poly1305Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Poly1305Encrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *msgBlob, Crypto_DataBlob *outUpdate, Crypto_DataBlob *tagOutPut)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
@@ -278,7 +292,7 @@ end:
 }
 
 // 解密函数
-static OH_Crypto_ErrCode doChaCha20Poly1305Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoChaCha20Poly1305Decrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *tagOutPut, Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
@@ -304,7 +318,7 @@ end:
     return ret;
 }
 
-OH_Crypto_ErrCode doTestChaCha20Poly1305()
+OH_Crypto_ErrCode DoTestChaCha20Poly1305()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -315,7 +329,7 @@ OH_Crypto_ErrCode doTestChaCha20Poly1305()
 
     uint8_t aad[8] = {1, 2, 3, 4, 5, 6, 7, 8};
     uint8_t tag[16] = {0};
-    uint8_t iv[12] = {1, 2, 4, 12, 3, 4, 2, 3, 3, 2, 0, 4}; // iv使用安全随机数生成。
+    uint8_t iv[12] = {1, 2, 4, 12, 3, 4, 2, 3, 3, 2, 0, 4};
     Crypto_DataBlob ivData = {.data = iv, .len = sizeof(iv)};
     Crypto_DataBlob aadData = {.data = aad, .len = sizeof(aad)};
     Crypto_DataBlob tagData = {.data = tag, .len = sizeof(tag)};
@@ -332,19 +346,19 @@ OH_Crypto_ErrCode doTestChaCha20Poly1305()
     }
 
     // 参数赋值。
-    ret = doChaCha20Poly1305SetParams(&ivData, &aadData, &tagData, &params);
+    ret = DoChaCha20Poly1305SetParams(&ivData, &aadData, &tagData, &params);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // 加密。
-    ret = doChaCha20Poly1305Encrypt(keyCtx, params, &msgBlob, &outUpdate, &tagOutPut);
+    ret = DoChaCha20Poly1305Encrypt(keyCtx, params, &msgBlob, &outUpdate, &tagOutPut);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // 解密。
-    ret = doChaCha20Poly1305Decrypt(keyCtx, params, &tagOutPut, &outUpdate, &decUpdate);
+    ret = DoChaCha20Poly1305Decrypt(keyCtx, params, &tagOutPut, &outUpdate, &decUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }

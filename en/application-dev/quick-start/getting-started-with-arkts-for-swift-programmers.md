@@ -2,15 +2,15 @@
 
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @oatuwwutao-->
-<!--Designer: @oatuwwutao-->
+<!--Owner: @jokerxd-liu-->
+<!--Designer: @huyunhui1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=9389b4377843102b8f7fb1d104bdafe9f6f56511 translatedAt=2026-08-26T03:00:16.586Z pushedAt=2026-08-26T03:51:56.262Z -->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-30T07:38:54.486Z nl=2 -->
 
 ArkTS is a new programming language that brings new development experience and opportunities to developers familiar with Swift. It inherits the features of modern languages in terms of syntax and programming paradigms, and is deeply optimized for the ecosystem. Understanding the differences and commonalities between Swift and ArkTS can help you quickly get started with application development and avoid common programming pitfalls.
 
-This document introduces ArkTS by comparing it with Swift. For more details, see [Introduction to ArkTS](./introduction-to-arkts.md).
+This document introduces ArkTS by comparing it with Swift. For more details, see [ArkTS Syntax](./arkts-language-guide-basics.md).
 
 ## Exploring the Differences Between Swift and ArkTS
 
@@ -139,8 +139,8 @@ The class system of ArkTS is similar to that of Swift in syntax, but it offers m
 
 | Feature      |Swift Implementation     | ArkTS Implementation           | Description                         |
 |------------|------------|------------------|-------------------------------|
-| Namespace organization   | Nested structure/inner class    | **namespace** keyword or module file structure          | Supports the mixed mode of explicit namespace and modular organization.  |
-| Inheritance mechanism       | Class-based inheritance mechanism       | Prototype chain-based inheritance mechanism          | Similar syntax with differential underlying mechanism.       |
+| Namespace organization   | Nested structure/inner class.    | **namespace** keyword or module file structure          | Supports the mixed mode of explicit namespace and modular organization.  |
+| Inheritance mechanism       | Class-based inheritance mechanism.       | Prototype chain-based inheritance mechanism          | Similar syntax with differential underlying mechanism.       |
 | Class member visibility | public/private/internal | public/private/protected | Swift uses `internal` to control visibility within a module, while ArkTS uses `protected` to control visibility within a class and its subclasses, and controls the visibility scope through module exports. |
 
 **Namespace management**

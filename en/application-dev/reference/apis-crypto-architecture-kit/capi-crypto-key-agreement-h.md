@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=150a7a662f4788ffc4e67a88df18bf40e78c9187 translatedAt=2026-11-30T08:04:14.453Z pushedAt=2026-11-30T11:44:48.445Z nl=1 -->
 
 ## Overview
 
@@ -57,8 +58,8 @@ Note: The created resource must be destroyed by calling [OH_CryptoKeyAgreement_D
 
 | Name| Description|
 | -- | -- |
-| const char *algoName | Input parameter, indicating the key agreement algorithm name, which cannot be null. The options are as follows:<br>- ECDH algorithms supported since API version 20: **ECC224**, **ECC256**, **ECC384**, and **ECC521**.<br>- ECDH BrainPool algorithms supported since API version 20: **ECC_BrainPoolP160r1**, **ECC_BrainPoolP160t1**, **ECC_BrainPoolP192r1**, **ECC_BrainPoolP192t1**, **ECC_BrainPoolP224r1**, **ECC_BrainPoolP224t1**, **ECC_BrainPoolP256r1**, **ECC_BrainPoolP256t1**, **ECC_BrainPoolP320r1**, **ECC_BrainPoolP320t1**, **ECC_BrainPoolP384r1**, **ECC_BrainPoolP384t1**, **ECC_BrainPoolP512r1**, and **ECC_BrainPoolP512t1**.<br>- Since API version 20, **ECC_Secp256k1** is supported.<br>- Since API version 20, **X25519** is supported.<br>- DH algorithms supported since API version 20: **DH_modp1536**, **DH_modp2048**, **DH_modp3072**, **DH_modp4096**, **DH_modp6144**, **DH_modp8192**, **DH_ffdhe2048**, **DH_ffdhe3072**, **DH_ffdhe4096**, **DH_ffdhe6144**, and **DH_ffdhe8192**.<br>- Since API version 26.0.0, **ECC192** is supported.|
-| [OH_CryptoKeyAgreement](capi-cryptokeyagreementapi-oh-cryptokeyagreement.md) **ctx | Output parameter, indicating a pointer to the key agreement context. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
+| const char *algoName | [in] Key agreement algorithm name, which cannot be null. The options are as follows:<br>- ECDH algorithms supported since API version 20: **ECC224**, **ECC256**, **ECC384**, and **ECC521**.<br>- ECDH BrainPool algorithms supported since API version 20: **ECC_BrainPoolP160r1**, **ECC_BrainPoolP160t1**, **ECC_BrainPoolP192r1**, **ECC_BrainPoolP192t1**, **ECC_BrainPoolP224r1**, **ECC_BrainPoolP224t1**, **ECC_BrainPoolP256r1**, **ECC_BrainPoolP256t1**, **ECC_BrainPoolP320r1**, **ECC_BrainPoolP320t1**, **ECC_BrainPoolP384r1**, **ECC_BrainPoolP384t1**, **ECC_BrainPoolP512r1**, and **ECC_BrainPoolP512t1**.<br>- Since API version 20, **ECC_Secp256k1** is supported.<br>- Since API version 20, **X25519** is supported.<br>- DH algorithms supported since API version 20: **DH_modp1536**, **DH_modp2048**, **DH_modp3072**, **DH_modp4096**, **DH_modp6144**, **DH_modp8192**, **DH_ffdhe2048**, **DH_ffdhe3072**, **DH_ffdhe4096**, **DH_ffdhe6144**, and **DH_ffdhe8192**.<br>- Since API version 26.0.0, **ECC192** is supported. |
+| [OH_CryptoKeyAgreement](capi-cryptokeyagreementapi-oh-cryptokeyagreement.md) **ctx | [out]  Pointer to the key agreement context. The value of **ctx** cannot be null, but the value of ***ctx** must be null.|
 
 **Returns**
 
@@ -117,3 +118,5 @@ Destroys the key agreement context.
 | Name| Description|
 | -- | -- |
 | [OH_CryptoKeyAgreement](capi-cryptokeyagreementapi-oh-cryptokeyagreement.md) *ctx | Input parameter, indicating a pointer to the key agreement context.|
+
+

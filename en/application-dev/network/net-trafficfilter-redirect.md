@@ -5,7 +5,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=5b27c1d3d5748b0ebef53e0f45b01062839ff0d5 translatedAt=2026-11-05T06:16:33.965Z pushedAt=2026-11-05T06:16:33.965Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8ccce14e9b42ef6bb3eb99c1b4b3ca16a3cfdea0 translatedAt=2026-11-30T07:00:46.802Z nl=1 -->
 
 ## When to Use
 
@@ -16,6 +16,8 @@ Network traffic redirection intercepts TCP packets in the kernel network protoco
 - Transparent VPN proxies: Transparently direct application traffic that requires a proxy to a local or remote proxy service.
 
 > **NOTE**
+>
+> Network traffic redirection is supported since API version 26.0.0.
 >
 > Traffic redirection requires system permissions. Declare `ohos.permission.kernel.TRAFFIC_FILTER` in `module.json5` and call the C APIs from native code.
 

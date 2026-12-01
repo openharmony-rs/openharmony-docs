@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ab463549ba53ac7ad9c9f586570526c5d592d467 translatedAt=2026-10-09T13:15:56.081Z pushedAt=2026-10-10T07:12:09.085Z -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:55:05.686Z pushedAt=2026-11-30T11:37:45.640Z nl=1 -->
 
 The **Bluetooth** module provides classic Bluetooth capabilities and [Bluetooth Low Energy (BLE)](../../connectivity/bluetooth/terminology.md#ble) scan and advertising.
 
@@ -285,7 +285,7 @@ Initiates Bluetooth pairing.
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the remote device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the paired remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -306,7 +306,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     // The address can be scanned.
-    bluetoothManager.pairDevice("XX:XX:XX:XX:XX:XX");
+    bluetoothManager.pairDevice("11:22:33:44:55:66");
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -382,7 +382,7 @@ Obtains the name of the remote Bluetooth device.
 
 | Name     | Type    | Mandatory  | Description                               |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -408,7 +408,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let remoteDeviceName: string = bluetoothManager.getRemoteDeviceName("XX:XX:XX:XX:XX:XX");
+    let remoteDeviceName: string = bluetoothManager.getRemoteDeviceName("11:22:33:44:55:66");
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -432,7 +432,7 @@ Obtains the class of the remote Bluetooth device.
 
 | Name     | Type    | Mandatory  | Description                               |
 | -------- | ------ | ---- | --------------------------------- |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -458,7 +458,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let remoteDeviceClass: bluetoothManager.DeviceClass  = bluetoothManager.getRemoteDeviceClass("XX:XX:XX:XX:XX:XX");
+    let remoteDeviceClass: bluetoothManager.DeviceClass  = bluetoothManager.getRemoteDeviceClass("11:22:33:44:55:66");
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -693,7 +693,7 @@ Sets the device pairing confirmation.
 
 | Name   | Type     | Mandatory  | Description                              |
 | ------ | ------- | ---- | -------------------------------- |
-| device | string  | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| device | string | Yes | Remote device address, for example, **11:22:33:44:55:66**. |
 | accept | boolean | Yes   | Whether to accept the pairing request. The value **true** means to accept the pairing request, and the value **false** means the opposite.       |
 
 **Error codes**
@@ -1231,7 +1231,7 @@ Initiates an SPP connection to a remote device from the client.
 
 | Name     | Type                         | Mandatory  | Description                            |
 | -------- | --------------------------- | ---- | ------------------------------ |
-| device   | string                      | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| device   | string                      | Yes    | Peer device address, for example, **11:22:33:44:55:66**. |
 | option   | [SppOption](#sppoptiondeprecated)     | Yes   | Configuration for connecting to the SPP client.                 |
 | callback | AsyncCallback&lt;number&gt; | Yes   | Callback used to return the client socket ID.       |
 
@@ -1265,7 +1265,7 @@ function clientSocket(code: BusinessError, number: number) {
 }
 let sppOption: bluetoothManager.SppOption = {uuid: '00001810-0000-1000-8000-00805F9B34FB', secure: false, type: 0};
 try {
-    bluetoothManager.sppConnect('XX:XX:XX:XX:XX:XX', sppOption, clientSocket);
+    bluetoothManager.sppConnect('11:22:33:44:55:66', sppOption, clientSocket);
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -1612,7 +1612,7 @@ Creates a **GattClientDevice** instance.
 
 | Name     | Type    | Mandatory  | Description                                  |
 | -------- | ------ | ---- | ------------------------------------ |
-| deviceId | string | Yes   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes    | Peer device address, &nbsp;for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -1634,7 +1634,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device: bluetoothManager.GattClientDevice = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: bluetoothManager.GattClientDevice = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -1727,7 +1727,7 @@ function onReceiveEvent(data: Array<bluetoothManager.ScanResult>) {
 try {
     bluetoothManager.BLE.on("BLEDeviceFind", onReceiveEvent);
     let scanfilter: bluetoothManager.ScanFilter = {
-        deviceId:"XX:XX:XX:XX:XX:XX",
+        deviceId:"11:22:33:44:55:66",
         name:"test",
         serviceUuid:"00001888-0000-1000-8000-00805f9b34fb"
     };
@@ -1967,7 +1967,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     let a2dpSrc: bluetoothManager.A2dpSourceProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_A2DP_SOURCE) as bluetoothManager.A2dpSourceProfile;
-    let ret: bluetoothManager.ProfileConnectionState = a2dpSrc.getDeviceState('XX:XX:XX:XX:XX:XX');
+    let ret: bluetoothManager.ProfileConnectionState = a2dpSrc.getDeviceState('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2021,7 +2021,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     let a2dpSrc: bluetoothManager.A2dpSourceProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_A2DP_SOURCE) as bluetoothManager.A2dpSourceProfile;
-    a2dpSrc.connect('XX:XX:XX:XX:XX:XX');
+    a2dpSrc.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2067,7 +2067,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     let a2dpSrc: bluetoothManager.A2dpSourceProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_A2DP_SOURCE) as bluetoothManager.A2dpSourceProfile;
-    a2dpSrc.disconnect('XX:XX:XX:XX:XX:XX');
+    a2dpSrc.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2209,7 +2209,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     let a2dpSrc: bluetoothManager.A2dpSourceProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_A2DP_SOURCE) as bluetoothManager.A2dpSourceProfile;
-    let state: bluetoothManager.PlayingState  = a2dpSrc.getPlayingState('XX:XX:XX:XX:XX:XX');
+    let state: bluetoothManager.PlayingState  = a2dpSrc.getPlayingState('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2263,7 +2263,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     let hfpAg: bluetoothManager.HandsFreeAudioGatewayProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_HANDS_FREE_AUDIO_GATEWAY) as bluetoothManager.HandsFreeAudioGatewayProfile;
-    hfpAg.connect('XX:XX:XX:XX:XX:XX');
+    hfpAg.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2309,7 +2309,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 try {
     let hfpAg: bluetoothManager.HandsFreeAudioGatewayProfile = bluetoothManager.getProfileInstance(bluetoothManager.ProfileId.PROFILE_HANDS_FREE_AUDIO_GATEWAY) as bluetoothManager.HandsFreeAudioGatewayProfile;
-    hfpAg.disconnect('XX:XX:XX:XX:XX:XX');
+    hfpAg.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2903,7 +2903,7 @@ Notifies the connected client device when a characteristic value changes.
 
 | Name                 | Type                                      | Mandatory  | Description                                     |
 | -------------------- | ---------------------------------------- | ---- | --------------------------------------- |
-| deviceId             | string                                   | Yes   | Address of the client that receives notifications, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId             | string                                   | Yes    | Device address of the client that receives the notification, for example, **11:22:33:44:55:66**. |
 | notifyCharacteristic | [NotifyCharacteristic](#notifycharacteristicdeprecated) | Yes   | New characteristic value.                              |
 
 **Error codes**
@@ -2939,7 +2939,7 @@ let notifyCharacteristic: bluetoothManager.NotifyCharacteristic = {serviceUuid: 
   characteristicUuid: '00001821-0000-1000-8000-00805F9B34FB', characteristicValue: characteristic.characteristicValue, confirm: false};
 let server = bluetoothManager.BLE.createGattServer();
 try {
-    server.notifyCharacteristicChanged('XX:XX:XX:XX:XX:XX', notifyCharacteristic);
+    server.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacteristic);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
 }
@@ -2987,7 +2987,7 @@ let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
 cccValue[0] = 1;
 let serverResponse: bluetoothManager.ServerResponse = {
-    deviceId: 'XX:XX:XX:XX:XX:XX',
+    deviceId: '11:22:33:44:55:66',
     transId: 0,
     status: 0,
     offset: 0,
@@ -3537,7 +3537,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.connect();
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -3575,7 +3575,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.disconnect();
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -3613,7 +3613,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.close();
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -3672,7 +3672,7 @@ function getServices(code: BusinessError, gattServices: Array<bluetoothManager.G
 }
 
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.connect();
     device.getServices(getServices);
 } catch (err) {
@@ -3718,7 +3718,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 // Promise
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.connect();
     device.getServices().then(result => {
         console.info("getServices successfully:" + JSON.stringify(result));
@@ -3792,7 +3792,7 @@ let characteristic: bluetoothManager.BLECharacteristic = {serviceUuid: '00001810
     characteristicValue: bufferCCC, descriptors:descriptors};
 
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic, readCcc);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -3859,7 +3859,7 @@ let characteristic: bluetoothManager.BLECharacteristic = {serviceUuid: '00001810
     characteristicValue: bufferCCC, descriptors:descriptors};
 
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -3922,7 +3922,7 @@ let descriptor: bluetoothManager.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor, readDesc);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -3982,7 +3982,7 @@ let descriptor: bluetoothManager.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4042,7 +4042,7 @@ let characteristic: bluetoothManager.BLECharacteristic = {serviceUuid: '00001810
     characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
     characteristicValue: bufferCCC, descriptors:descriptors};
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4096,7 +4096,7 @@ let descriptor: bluetoothManager.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4140,7 +4140,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.setBLEMtuSize(128);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4201,7 +4201,7 @@ let characteristic: bluetoothManager.BLECharacteristic = {serviceUuid: '00001810
     characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
     characteristicValue: bufferCCC, descriptors:descriptors};
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.setNotifyCharacteristicChanged(characteristic, false);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4249,7 +4249,7 @@ function CharacteristicChange(characteristicChangeReq: ble.BLECharacteristic) {
     let value: Uint8Array = new Uint8Array(characteristicChangeReq.characteristicValue);
 }
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLECharacteristicChange', CharacteristicChange);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4291,7 +4291,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLECharacteristicChange');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4337,7 +4337,7 @@ function ConnectStateChanged(state: bluetoothManager.BLEConnectChangedState) {
     let connectState: bluetoothManager.ProfileConnectionState = state.state;
 }
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLEConnectionStateChange', ConnectStateChanged);
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4379,7 +4379,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 ```js
 import { BusinessError } from '@ohos.base';
 try {
-    let device = bluetoothManager.BLE.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device = bluetoothManager.BLE.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEConnectionStateChange');
 } catch (err) {
     console.error("errCode:" + (err as BusinessError).code + ",errMessage:" + (err as BusinessError).message);
@@ -4424,7 +4424,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 // callback
 try {
-    let gattClient = bluetoothManager.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient = bluetoothManager.BLE.createGattClientDevice("11:22:33:44:55:66");
     gattClient.connect();
     let deviceName = gattClient.getDeviceName((err, data)=> {
         console.info('device name err ' + JSON.stringify(err));
@@ -4473,7 +4473,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 // promise
 try {
-    let gattClient = bluetoothManager.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient = bluetoothManager.BLE.createGattClientDevice("11:22:33:44:55:66");
     gattClient.connect();
     let deviceName = gattClient.getDeviceName().then((data) => {
         console.info('device name' + JSON.stringify(data));
@@ -4520,7 +4520,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 // callback
 try {
-    let gattClient = bluetoothManager.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient = bluetoothManager.BLE.createGattClientDevice("11:22:33:44:55:66");
     gattClient.connect();
     let rssi = gattClient.getRssiValue((err: BusinessError, data: number)=> {
         console.info('rssi err ' + JSON.stringify(err));
@@ -4568,7 +4568,7 @@ For details about the error codes, see [Bluetooth Error Codes](errorcode-bluetoo
 import { BusinessError } from '@ohos.base';
 // promise
 try {
-    let gattClient = bluetoothManager.BLE.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient = bluetoothManager.BLE.createGattClientDevice("11:22:33:44:55:66");
     let rssi = gattClient.getRssiValue().then((data: number) => {
         console.info('rssi' + JSON.stringify(data));
     })
@@ -4720,7 +4720,7 @@ Defines the parameters of the **CharacteristicReadReq** event received by the se
 
 | Name                | Type  | Read-Only  | Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No   | No   | Address of the remote device that sends the **CharacteristicReadReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string | No    | No    | Address of the remote device that sends the characteristic read request, for example, **11:22:33:44:55:66**. |
 | transId            | number | No   | No   | Transmission ID of the read request. The response returned by the server must use the same transmission ID.      |
 | offset             | number | No   | No   | Start position from which the characteristic value is read. For example, **k** means to read from the kth byte. The response returned by the server must use the same offset.|
 | characteristicUuid | string | No   | No   | UUID of the characteristic, for example, **00002a11-0000-1000-8000-00805f9b34fb**.|
@@ -4738,7 +4738,7 @@ Defines the parameters of the **CharacteristicWriteReq** event received by the s
 
 | Name                | Type  | Read-Only  | Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No   | No   | Address of the remote device that sends the **CharacteristicWriteReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string | No    | No    | Address of the remote device that sends the characteristic write request, for example, **11:22:33:44:55:66**. |
 | transId            | number | No   | No   | Transmission ID of the write request. The response returned by the server must use the same transmission ID.      |
 | offset             | number | No   | No   | Start position for writing the characteristic value. For example, **k** means to write from the kth byte. The response returned by the server must use the same offset.|
 | isPrep             | boolean | No   | No   | Whether the write request is executed immediately. The value **true** means to execute the write request immediately.|
@@ -4759,7 +4759,7 @@ Defines the parameters of the **DescriptorReadReq** event received by the server
 
 | Name                | Type  | Read-Only  | Optional  | Description                                      |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | No   | No   | Address of the remote device that sends the **DescriptorReadReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string | No    | No    | Address of the remote device that sends the descriptor read request, for example, **11:22:33:44:55:66**. |
 | transId            | number | No   | No   | Transmission ID of the read request. The response returned by the server must use the same transmission ID.      |
 | offset             | number | No   | No   | Start position from which the descriptor is read. For example, **k** means to read from the kth byte. The response returned by the server must use the same offset.|
 | descriptorUuid     | string | No   | No   | UUID of the descriptor, for example, **00002902-0000-1000-8000-00805f9b34fb**.|
@@ -4778,7 +4778,7 @@ Defines the parameters of the **DescriptorWriteReq** event received by the serve
 
 | Name                | Type       | Read-Only  | Optional  | Description                                      |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
-| deviceId           | string      | No   | No   | Address of the remote device that sends the **DescriptorWriteReq** event, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId           | string      | No    | No    |  Address of the remote device that sends the descriptor write request, for example, **11:22:33:44:55:66**. |
 | transId            | number      | No   | No   | Transmission ID of the write request. The response returned by the server must use the same transmission ID.      |
 | offset             | number      | No   | No   | Start position for writing the descriptor. For example, **k** means to write from the kth byte. The response returned by the server must use the same offset.|
 | isPrep             | boolean     | No   | No   | Whether the write request is executed immediately.                            |
@@ -4800,7 +4800,7 @@ Defines the parameters of the server's response to the GATT client's read/write 
 
 | Name      | Type       | Read-Only  | Optional  | Description                                    |
 | -------- | ----------- | ---- | ---- | -------------------------------------- |
-| deviceId | string      | No   | No   | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.      |
+| deviceId | string | No | No | Remote device address, for example, **11:22:33:44:55:66**. |
 | transId  | number      | No   | No   | Transmission ID of the request. The value must be the same as the ID carried in the read/write request received.       |
 | status   | number      | No   | No   | Response state. Set this parameter to **0**, which indicates a normal response.                  |
 | offset   | number      | No   | No   | Start read/write position. The value must be the same as the offset carried in the read/write request.|
@@ -4818,7 +4818,7 @@ Defines the parameters of **BLEConnectChangedState**.
 
 | Name    | Type                                         | Read-Only| Optional| Description                                         |
 | -------- | ------------------------------------------------- | ---- | ---- | --------------------------------------------- |
-| deviceId | string                                            | No  | No  | Address of the remote device, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string                                            | No   | No   | Remote device address, for example, **11:22:33:44:55:66**. |
 | state    | [ProfileConnectionState](#profileconnectionstatedeprecated) | No  | No  | BLE connection state.                      |
 
 
@@ -4850,7 +4850,7 @@ Defines the scan filter parameters.
 
 | Name                                    | Type   | Read-Only| Optional| Description                                                        |
 | ---------------------------------------- | ----------- | ---- | ---- | ------------------------------------------------------------ |
-| deviceId                                 | string      | No  | Yes  | Address of the BLE device to filter, for example, XX:XX:XX:XX:XX:XX.          |
+| deviceId                                 | string      | No   | Yes   | BLE device address to filter, for example, **11:22:33:44:55:66**.           |
 | name                                     | string      | No  | Yes  | Name of the BLE device to filter.                                       |
 | serviceUuid                              | string      | No  | Yes  | Service UUID of the device to filter, for example, **00001888-0000-1000-8000-00805f9b34fb**.|
 | serviceUuidMask             | string      | No  | Yes  | Service UUID mask of the device to filter, for example, **FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF**.|
@@ -4921,7 +4921,7 @@ Defines the scan result.
 
 | Name      | Type       | Read-Only  | Optional  | Description                                |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
-| deviceId | string      | No   | No   | Address of the device discovered, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string      | No    | No    | Scanned device address, for example, **11:22:33:44:55:66**. |
 | rssi     | number      | No   | No   | RSSI of the device.                   |
 | data     | ArrayBuffer | No   | No   | Advertisement packets sent by the device.                   |
 

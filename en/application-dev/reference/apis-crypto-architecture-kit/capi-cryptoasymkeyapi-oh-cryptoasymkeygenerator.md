@@ -6,6 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
+<!-- md-trans-meta sourceCommit=924ea7428d6429477949f70ac874b810cf1118f1 translatedAt=2026-11-25T12:46:57.618Z pushedAt=2026-11-26T12:24:23.252Z nl=1 -->
 
 ```c
 typedef struct OH_CryptoAsymKeyGenerator OH_CryptoAsymKeyGenerator
@@ -20,3 +21,4 @@ Defines a struct for an asymmetric key generator.
 **Related module**: [CryptoAsymKeyApi](capi-cryptoasymkeyapi.md)
 
 **Header file:** [crypto_asym_key.h](capi-crypto-asym-key-h.md)
+

@@ -6,7 +6,7 @@
 <!--Designer: @ychen3--->
 <!--Tester: @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=21434ce8d323ecbd7d67463989a2ef075be92cec translatedAt=2026-08-12T06:28:49.580Z pushedAt=2026-08-12T10:01:05.227Z -->
+<!-- md-trans-meta sourceCommit=9993676b4959355919ad1fb31eb2269a2c3fc472 translatedAt=2026-11-28T08:48:22.200Z nl=2 -->
 
 The OpenHarmony NDK provides dynamic and static library files of OpenMP so that you can use OpenMP in native applications. This topic guides you through on how to call library files in [DevEco Studio](https://developer.huawei.com/consumer/en/deveco-studio/) to use OpenMP. For details about the APIs and examples, see [clang-OpenMPSupport](https://clang.llvm.org/docs/OpenMPSupport.html).
 
@@ -40,7 +40,7 @@ target_link_libraries(entry PUBLIC libomp.a libace_napi.z.so libhilog_ndk.z.so)
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
       "arguments": "",
-      "cppFlags": "-static-openmp -fopenmp",
+      "cppFlags": "-static-openmp -fopenmp"
     }
   }
 ```
@@ -60,7 +60,7 @@ target_link_libraries(entry PUBLIC libomp.so libace_napi.z.so libhilog_ndk.z.so)
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
       "arguments": "",
-      "cppFlags": "-fopenmp",
+      "cppFlags": "-fopenmp"
     }
   }
 ```
@@ -155,7 +155,7 @@ struct Index {
 
 ### Running the Application and Verifying the Result
 
-Check the device connection and [sign the application](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/ide-signing-V5) information. Click the **Run** button in the upper right corner of DevEco Studio. After the application is started, the **Hello OpenMP** page is displayed on the device. Tap **Hello OpenMP** and view the **Log** page on DevEco Studio. You can see multiple "Hello OpenMP!" messages.  
+Check the device connection and [sign the application](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-signing-auto?docScope=all) information. Click the **Run** button in the upper right corner of DevEco Studio. After the application is started, the **Hello OpenMP** page is displayed on the device. Tap **Hello OpenMP** and view the **Log** page on DevEco Studio. You can see multiple "Hello OpenMP!" messages.  
 
 ![image1](./figures/omp-result.png)
 

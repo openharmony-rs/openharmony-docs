@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8a0e36109bea79cc35522d2aee4c1b8ad683b256 translatedAt=2026-11-18T03:56:33.448Z pushedAt=2026-11-20T09:07:55.963Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a2cc7f7c1fbcf2a1868db7c5951217995eb49873 translatedAt=2026-11-30T07:35:41.576Z pushedAt=2026-11-30T11:04:14.731Z nl=1 -->
 
 The **baseProfile** module provides common methods for basic Bluetooth [profiles](../../connectivity/bluetooth/terminology.md#profile), including setting and obtaining connection strategies. These methods are inherited by Bluetooth profile modules (such as [A2DP](../../connectivity/bluetooth/terminology.md#a2dp) and [HFP](../../connectivity/bluetooth/terminology.md#hfp)) to help you manage connection strategies for Bluetooth devices.
 
@@ -59,7 +59,7 @@ Sets the profile connection strategy for this device. This API uses an asynchron
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Indicates the address of the remote device to be paired, for example, **11:22:33:44:55:66**. |
 | strategy | [ConnectionStrategy](#connectionstrategy)   | Yes   |Profile connection strategy to set.|
 | callback | AsyncCallback&lt;void&gt;  | Yes   | Callback used to return the result. If the operation is successful, **err** is **undefined**. Otherwise, **err** is an error object.|
 
@@ -85,7 +85,7 @@ import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.setConnectionStrategy('XX:XX:XX:XX:XX:XX', 0, (err: BusinessError) => {
+    a2dpSrc.setConnectionStrategy('11:22:33:44:55:66', 0, (err: BusinessError) => {
         console.error('setConnectionStrategy, err: ' + JSON.stringify(err));
     });
 } catch (err) {
@@ -111,7 +111,7 @@ Sets the profile connection strategy for this device. This API uses a promise to
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Indicates the address of the remote device to be paired, for example, **11:22:33:44:55:66**. |
 | strategy | [ConnectionStrategy](#connectionstrategy)   | Yes   |Profile connection strategy to set.|
 
 **Return value**
@@ -142,7 +142,7 @@ import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.setConnectionStrategy('XX:XX:XX:XX:XX:XX', 1).then(() => {
+    a2dpSrc.setConnectionStrategy('11:22:33:44:55:66', 1).then(() => {
         console.info('setConnectionStrategy');
     }, (err: BusinessError) => {
         console.error('setConnectionStrategy errCode: ' + err.code + ', errMessage: ' + err.message);
@@ -170,7 +170,7 @@ Obtains the profile connection strategy. This API uses an asynchronous callback 
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Indicates the address of the remote device to be paired, for example, **11:22:33:44:55:66**. |
 | callback | AsyncCallback&lt;[ConnectionStrategy](#connectionstrategy)&gt; | Yes    | Callback used to return the result. If the connection strategy is obtained successfully, **err** is **undefined** and data is the connection strategy obtained. Otherwise, **err** is an error object. |
 
 **Error codes**
@@ -195,7 +195,7 @@ import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.getConnectionStrategy('XX:XX:XX:XX:XX:XX', (err: BusinessError, data: baseProfile.ConnectionStrategy) => {
+    a2dpSrc.getConnectionStrategy('11:22:33:44:55:66', (err: BusinessError, data: baseProfile.ConnectionStrategy) => {
         console.info('getConnectionStrategy, err: ' + JSON.stringify(err) + ', data: ' + JSON.stringify(data));
     });
 } catch (err) {
@@ -221,7 +221,7 @@ Obtains the profile connection strategy. This API uses a promise to return the r
 
 | Name     | Type    | Mandatory  | Description                                 |
 | -------- | ------ | ---- | ----------------------------------- |
-| deviceId | string | Yes   | Address of the device to pair, for example, XX:XX:XX:XX:XX:XX.|
+| deviceId | string | Yes | Indicates the address of the remote device to be paired, for example, **11:22:33:44:55:66**. |
 
 **Return value**
 
@@ -251,7 +251,7 @@ import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 import { a2dp } from '@kit.ConnectivityKit';
 try {
     let a2dpSrc = a2dp.createA2dpSrcProfile();
-    a2dpSrc.getConnectionStrategy('XX:XX:XX:XX:XX:XX').then((data: baseProfile.ConnectionStrategy) => {
+    a2dpSrc.getConnectionStrategy('11:22:33:44:55:66').then((data: baseProfile.ConnectionStrategy) => {
         console.info('getConnectionStrategy');
     }, (err: BusinessError) => {
         console.error('getConnectionStrategy errCode: ' + err.code + ', errMessage: ' + err.message);

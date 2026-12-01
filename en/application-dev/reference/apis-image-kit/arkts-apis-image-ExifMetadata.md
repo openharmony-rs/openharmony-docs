@@ -5,6 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=fbc6db998fe178aa4747cba5ad8bd3bf9b53e4bb translatedAt=2026-11-25T12:57:50.297Z pushedAt=2026-11-26T12:24:23.285Z nl=1 -->
 
 ExifMetadata implements Metadata
 
@@ -12,7 +13,9 @@ Exchangeable Image File Format (Exif) metadata.
 
 > **NOTE**
 >
-> The initial APIs of this module are supported since API version 23. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+> - The initial APIs of this module are supported since API version 23. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+>
+> - When an application queries media library images through [PhotoAccessHelper](../apis-media-library-kit/arkts-apis-photoAccessHelper-PhotoAccessHelper.md), before reading GPS-related properties such as **gpsLatitude**, **gpsLongitude**, **gpsAltitude**, and **gpsTimestamp**, it must declare and request the [ohos.permission.MEDIA_LOCATION](../../security/AccessToken/permissions-for-all-user.md#ohospermissionmedia_location) permission from the user. If the GPS-related properties are all returned as 0 or empty, check whether the permission has been granted, and confirm whether the original image contains GPS information.
 
 ## Modules to Import
 
@@ -309,11 +312,11 @@ async function exifMetadataSetProperties(context: Context) {
   let imageSource = image.createImageSource(fd);
   let metaData = await imageSource.readImageMetadata(["ImageWidth", "ImageLength"]);
   if (metaData != undefined && metaData.exifMetadata != undefined) {
-    let setkey: Record<string, string | null> = {
+    let setKey: Record<string, string | null> = {
       "ImageWidth": "200",
       "ImageLength": "300"
     };
-    await metaData.exifMetadata.setProperties(setkey).then(async () => {
+    await metaData.exifMetadata.setProperties(setKey).then(async () => {
       console.info('Succeeded in setting properties.');
     }).catch((error: BusinessError) => {
       console.error(`Failed to set metadata Properties. code is ${error.code}, message is ${error.message}`);

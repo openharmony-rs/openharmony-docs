@@ -7,9 +7,9 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API version 18开始，支持证书CMS签名。
+从API版本18开始，支持证书CMS签名。
 
-从API version 22开始，支持证书CMS封装。
+从API版本22开始，支持证书CMS封装。
 
 PKCS #7是用于存储签名或加密数据的标准语法。CMS（Cryptographic Message Syntax，加密消息语法）作为PKCS #7的扩展，支持的数据类型包括数据、签名数据、封装数据、签名和封装数据、摘要数据以及加密数据。该标准常用于保护数据的完整性和机密性。
 
@@ -130,7 +130,6 @@ async function testPkcs7SignByPromise() {
 <!-- @[create-cms-sign-object-sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateCmsSignObjectSync.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -195,20 +194,20 @@ async function testPkcs7SignBySync() {
     };
     // addCert设置为true时，第二次addSigner或者addCert增加相同的证书，会报错。
     let config: cert.CmsSignerConfig = {
-      mdName:'SHA256',
-      addCert:false,
-      addAttr:false,
-      addSmimeCapAttr:false
-    }
+      mdName: 'SHA256',
+      addCert: false,
+      addAttr: false,
+      addSmimeCapAttr: false
+    };
     cmsGenerator.addSigner(x509Cert, privateKeyInfo, config);
     console.info('testPkcs7SignBySync addSigner result: success.');
     cmsGenerator.addCert(x509Cert);
     console.info('testPkcs7SignBySync addCert result: success.');
     let content = new Uint8Array([1,2,3,4]);
     let optionsFinal: cert.CmsGeneratorOptions = {
-      contentDataFormat : cert.CmsContentDataFormat.BINARY,
-      outFormat : cert.CmsFormat.DER,
-      isDetached : false
+      contentDataFormat: cert.CmsContentDataFormat.BINARY,
+      outFormat: cert.CmsFormat.DER,
+      isDetached: false
     };
     let output = cmsGenerator.doFinalSync(content, optionsFinal);
     console.info('testPkcs7SignBySync doFinalSync result: success, output = %s.', output);

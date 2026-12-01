@@ -5,8 +5,9 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=ffe8050b9fa59cf1b912a16d36e0318984a5628b translatedAt=2026-11-26T12:36:29.543Z pushedAt=2026-11-27T10:40:55.710Z nl=1 -->
 
-MediaAssetChangeRequest implements [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11).
+The **MediaAssetChangeRequest** class implements the [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11) API.
 
 MediaAssetChangeRequest represents a media asset change request.
 

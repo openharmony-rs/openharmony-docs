@@ -61,7 +61,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <cstdio>
 #include "file.h"
 
-OH_Crypto_ErrCode doTestRandomNumber()
+OH_Crypto_ErrCode DoTestRandomNumber()
 {
     // 创建随机数生成器。
     OH_CryptoRand *rand = nullptr;

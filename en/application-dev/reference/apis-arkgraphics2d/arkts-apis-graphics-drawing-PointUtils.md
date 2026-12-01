@@ -2,12 +2,13 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=8ed03ffe90bb2522b0df0e44ac852e6dea1907ea translatedAt=2026-11-25T11:42:39.445Z pushedAt=2026-11-27T02:50:11.215Z nl=1 -->
 
-Provides tools for processing coordinate points.
+This class is a utility class that provides coordinate point processing, supporting operations such as negating and offsetting coordinate points. It is applicable to graphics drawing scenarios where coordinate point transformation is required.
 
 > **NOTE**
 >

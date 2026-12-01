@@ -5,11 +5,11 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=98355c316452dae3a7c90b55e4a4861818921408 translatedAt=2026-11-04T03:41:10.059Z pushedAt=2026-11-04T10:13:14.843Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7e84ccbcf0aa9693d20d595612155b441fee6195 translatedAt=2026-11-25T13:24:26.321Z pushedAt=2026-11-26T12:24:23.343Z nl=1 -->
 
 ## Overview
 
-Provides an entry to the IPC header files for you to reference. IPC stands for inter-process communication. IPC Kit provides the inter-process communication capability, supporting cross-process data transmission and method calling, helping you quickly build stable and reliable inter-process communication capabilities. You can reference the **ipc_kit.h** header file and use the APIs provided by IPC Kit to develop inter-process communication. Typical use scenarios include multi-process collaboration, inter-service communication, and cross-process data sharing.
+Provides inter-process communication capabilities, including cross-process data transfer and method invocation, helping developers quickly build stable and reliable communication mechanisms. Developers can use the related APIs for development by including this header file (ipc_kit.h). Typical use cases include multi-process collaboration, inter-service communication, and cross-process data sharing.
 
 **File to include**: <IPCKit/ipc_kit.h>
 

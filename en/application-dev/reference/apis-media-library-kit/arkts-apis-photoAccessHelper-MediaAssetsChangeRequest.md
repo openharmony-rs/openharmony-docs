@@ -5,15 +5,17 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=28c81be11ef0ed2cdec47ce8544bf69833833feb translatedAt=2026-11-26T12:37:55.394Z pushedAt=2026-11-27T10:41:02.060Z nl=1 -->
 
-MediaAssetsChangeRequest implements [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11).
+The **MediaAssetsChangeRequest** class implements the [MediaChangeRequest](arkts-apis-photoAccessHelper-i.md#mediachangerequest11) API.
 
 Represents a request for changing multiple media assets.
 
+**Since**: 26.0.0
+
 > **NOTE**
 >
-> - The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
-> - The initial APIs of this class are supported since API version 26.0.0.
+> The initial APIs of this module are supported since API version 10. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
 ## Modules to Import
 
@@ -110,7 +112,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
   let photoAssetList: Array<photoAccessHelper.PhotoAsset> = await fetchResult.getAllObjects();
   let assetsChangeRequest: photoAccessHelper.MediaAssetsChangeRequest = new photoAccessHelper.MediaAssetsChangeRequest(photoAssetList);
   assetsChangeRequest.setFavorite(true);
-  phAccessHelper.applyChanges(assetsChangeRequest).then(() => {
+  phAccessHelper.applyChanges(assetsChangeRequest as Object as photoAccessHelper.MediaChangeRequest).then(() => {
     console.info('apply setFavorite successfully');
   }).catch((err: BusinessError) => {
     console.error(`apply setFavorite failed with error: ${err.code}, ${err.message}`);

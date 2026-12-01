@@ -6,7 +6,7 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0b39df651d0906d9843f91519ac927b5893c788f translatedAt=2026-08-04T13:29:26.352Z pushedAt=2026-08-05T06:57:21.035Z -->
+<!-- md-trans-meta sourceCommit=7e149378086723215746dc593ef294bdbf7c4bce translatedAt=2026-11-28T07:39:33.054Z nl=2 -->
 
 ## Basic Concepts
 
@@ -33,7 +33,7 @@ IPC and RPC use the client-server model. In this model, the client process obtai
 
 ## Constraints
 
-- A maximum of 200 KB data can be transferred in cross-process communication on a single device. If the amount of data to be transmitted is larger than 200 KB, use [anonymous shared memory](../reference/apis-ipc-kit/js-apis-rpc.md#ashmem8).
+- A maximum of 200 KB data can be transferred in cross-process communication on a single device. If the amount of data to be transmitted is larger than 200 KB, use [Ashmem](../reference/apis-ipc-kit/js-apis-rpc.md#ashmem8) (anonymous shared memory).
 
 - Subscription to [death notifications](subscribe-remote-state.md) of anonymous stub objects (not registered with SAMgr) is not supported in RPC.
 

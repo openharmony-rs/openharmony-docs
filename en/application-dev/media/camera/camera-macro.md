@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=c9144855b86efdcf0534814a26f7730eb965995f translatedAt=2026-11-28T08:05:01.373Z nl=1 -->
 
 Starting from API version 19, you can configure macro photography. This feature allows the camera to focus closely and capture detailed images of small objects through optimized optical design and algorithms.
 
@@ -27,12 +28,14 @@ Read [Camera](../../reference/apis-camera-kit/arkts-apis-camera.md) for the API 
     
 3. Call [enableMacro](../../reference/apis-camera-kit/arkts-apis-camera-Macro.md#enablemacro19) to enable or disable macro photography.
 
-   ```ts
-   function EnableMacro(photoSession: camera.PhotoSession): void {
-      let isSupported: boolean = photoSession.isMacroSupported();
-      if (isSupported) {
-         photoSession.enableMacro(true);
-      }
+   <!-- @[camera_enableMacro](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   enableMacro(photoSession: camera.PhotoSession): void {
+     let isSupported: boolean = photoSession.isMacroSupported();
+     if (isSupported) {
+       photoSession.enableMacro(true);
+     }
    }
    ```
 
@@ -42,22 +45,25 @@ Read [Camera](../../reference/apis-camera-kit/arkts-apis-camera.md) for the API 
 Starting from API version 20, you can listen for macro photography status changes.
 
 Call [on('macroStatusChanged')](../../reference/apis-camera-kit/arkts-apis-camera-PhotoSession.md#onmacrostatuschanged20) to listen for the macroStatusChanged event to track changes in macro photography.
-   ```ts
-   function callback(err: BusinessError, macroStatus: boolean): void {
-      if (err !== undefined && err.code !== 0) {
-         console.error(`Callback Error, errorCode: ${err.code}`);
-         return;
-      }
-      console.info(`Macro state: ${macroStatus}`);
-   }
 
+   <!-- @[camera_macroStatusChange](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/PhotoSameSource/entry/src/main/ets/mode/CameraService.ets) -->
+
+   ``` TypeScript
+   macroStatusCallback(err: BusinessError, macroStatus: boolean): void {
+     if (err !== undefined && err.code !== 0) {
+       console.error(`Callback Error, errorCode: ${err.code}`);
+       return;
+     }
+     console.info(`Macro state: ${macroStatus}`);
+   }
+ 
    // Register a callback.
-   function registerMacroStatusChanged(photoSession: camera.PhotoSession): void {
-      photoSession.on('macroStatusChanged', callback);
+   registerMacroStatusChanged(photoSession: camera.PhotoSession): void {
+     photoSession.on('macroStatusChanged', this.macroStatusCallback);
    }
-
+ 
    // Stop the listening.
-   function unregisterMacroStatusChanged(photoSession: camera.PhotoSession): void {
-      photoSession.off('macroStatusChanged');
+   unregisterMacroStatusChanged(photoSession: camera.PhotoSession): void {
+     photoSession.off('macroStatusChanged');
    }
-   ```  
+   ```

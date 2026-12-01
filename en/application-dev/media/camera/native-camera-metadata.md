@@ -5,7 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=132342cdd19e09e8d1c7a964e48a57b6cf30fc8d translatedAt=2026-09-28T02:44:41.385Z pushedAt=2026-09-29T08:24:28.160Z -->
+<!-- md-trans-meta sourceCommit=e76636f4dfde0fa0c89140ab20c637f9273545a8 translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Metadata is the description and context of image information returned by the camera application. It provides detailed data for the image information, such as the coordinates of a viewfinder frame for identifying a portrait in a photo or video.
 
@@ -42,6 +42,7 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
    #include "ohcamera/video_output.h"
    #include "napi/native_api.h"
    #include "ohcamera/camera_manager.h"
+   #include "ohcamera/camera_device.h"
    #include <window_manager/oh_display_info.h>
    #include <window_manager/oh_display_manager.h>
    
@@ -109,17 +110,17 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
 5. Configure the session. After the configuration, call [OH_CaptureSession_Start()](../../reference/apis-camera-kit/capi-capture-session-h.md#oh_capturesession_start) to output metadata. If the call fails, an error code is returned. For details about the error code types, see [Camera_ErrorCode](../../reference/apis-camera-kit/capi-camera-h.md#camera_errorcode).
 
    <!-- @[add_metadata_output](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Camera/NDKPhotoVideoSample/entry/src/main/cpp/camera_manager.cpp) -->
-   
+
    ``` C++
    // Start configuring the session.
    Camera_ErrorCode ret = OH_CaptureSession_BeginConfig(captureSession_);
-   
+
    // Add the camera input stream to the session.
    ret = OH_CaptureSession_AddInput(captureSession_, cameraInput_);
-   
+
    // Add the camera preview stream to the session.
    ret = OH_CaptureSession_AddPreviewOutput(captureSession_, previewOutput_);
-   
+
    if (isVideo_) {
        // Add the camera video stream to the session.
        AddVideoOutput();
@@ -136,11 +137,11 @@ For detailed API descriptions, see [OH_Camera](../../reference/apis-camera-kit/c
        OH_NativeBuffer_ColorSpace colorSpace = OH_NativeBuffer_ColorSpace::OH_COLORSPACE_P3_FULL;
        SetColorSpace(colorSpace);
    }
-   
+
    // Commit the session configuration.
    ret = OH_CaptureSession_CommitConfig(captureSession_);
    // ...
-   
+
    InitPreviewRotation();
    // Start the session.
    OH_LOG_INFO(LOG_APP, "session start");

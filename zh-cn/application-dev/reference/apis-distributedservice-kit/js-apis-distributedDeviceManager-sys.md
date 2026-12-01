@@ -4,7 +4,7 @@
 <!--Owner: @hwzhangchuang-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供分布式设备管理能力。
 
@@ -609,7 +609,7 @@ getLocalDisplayDeviceName(maxNameLength: number): Promise&lt;string&gt;
 
   | 类型                                                       | 说明                               |
   | ---------------------------------------------------------- | ---------------------------------- |
-  | Promise&lt;string&gt; | 指定名称长度最大字节数的本机设备显示名。 |
+  | Promise&lt;string&gt; | 本机设备显示名，长度不超过maxNameLength指定的字节数。 |
 
 **错误码：**
 
@@ -844,7 +844,7 @@ getIdentificationByDeviceIds(deviceIds: Array&lt;string&gt;): Array&lt;DeviceIde
 
   | 参数名       | 类型                  | 必填  | 说明               |
   | ------------- |---------------------| ---- |------------------|
-  |   deviceIds      | Array&lt;string&gt; |  是   | 应用程序可以获取的设备ID列表。 |
+  |   deviceIds      | Array&lt;string&gt; |  是   | 应用程序可以获取的设备ID列表。<br>列表最大数量为50，且每个设备ID不能为空字符串，最大长度为96字符。 |
 
 **返回值：**
 
@@ -963,7 +963,7 @@ restoreLocalDeivceName(): void
   }
   ```
 
-### getOsTypeByNetworkId
+### getOsTypeByNetworkId<sup>26.0.1+</sup>
 
 getOsTypeByNetworkId(networkId: string): number
 

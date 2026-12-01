@@ -10,8 +10,8 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
 
 ## 检查权限和网络状态
 如果应用未开启联网或文件访问权限或者设备网络状态不佳，将导致Web组件加载失败。
-* 确认设备网络状态：检查设备是否连接网络，验证内置浏览器能否正常访问网页（适用于在线页面场景）。
-* 添加网络权限：确保应用已声明 ohos.permission.INTERNET 权限（在线页面必需）。
+- 确认设备网络状态：检查设备是否连接网络，验证内置浏览器能否正常访问网页（适用于在线页面场景）。
+- 添加网络权限：确保应用已声明 ohos.permission.INTERNET 权限（在线页面必需）。
 
     <!-- @[INTERNET](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/module.json5) -->
     
@@ -23,7 +23,7 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
     ],
     ```
 
-* 开启相关权限：
+- 开启相关权限：
     | 名称   | 说明  |
     | ----   | -------------------------------- |
     | [domStorageAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#domstorageaccess) | 设置是否开启文档对象模型存储接口（DOM Storage API）权限，若不开启，无法使用localStorage存储数据，任何调用localStorage的代码都将失效，依赖本地存储的功能会异常。 |
@@ -162,24 +162,24 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
 
     1. 应用文件目录通过[Context.filesDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-       * /data/storage/el2/base/files/example
-       * /data/storage/el2/base/haps/entry/files/example
+       - /data/storage/el2/base/files/example
+       - /data/storage/el2/base/haps/entry/files/example
 
     2. 应用资源目录通过[Context.resourceDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-       * /data/storage/el1/bundle/entry/resources/resfile
-       * /data/storage/el1/bundle/entry/resources/resfile/example
+       - /data/storage/el1/bundle/entry/resources/resfile
+       - /data/storage/el1/bundle/entry/resources/resfile/example
 
     3. 从API version 21开始，还包括了应用缓存目录通过[Context.cacheDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-       * /data/storage/el2/base/cache
-       * /data/storage/el2/base/haps/entry/cache/example
-       * 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
+       - /data/storage/el2/base/cache
+       - /data/storage/el2/base/haps/entry/cache/example
+       - 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
 
     4. 从API version 21开始，还包括了应用临时目录通过[Context.tempDir](../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取，其子目录示例如下：
 
-       * /data/storage/el2/base/temp
-       * /data/storage/el2/base/haps/entry/temp/example
+       - /data/storage/el2/base/temp
+       - /data/storage/el2/base/haps/entry/temp/example
 
     当路径列表中的任一路径不满足上述条件时，系统将抛出异常码401，并判定路径列表设置失败。如果路径列表设置为空，file协议的可访问范围将遵循[fileAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#fileaccess)规则，具体示例如下。
 
@@ -324,5 +324,5 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
 
 
 ## Cookie常见问题定位
-* 若Cookie的SameSite属性未显式指定，默认值为Lax。此时，Cookie仅在用户直接导航至源站点时发送，不会在跨站请求（如通过第三方链接跳转）中传递。若需允许跨站请求携带Cookie，需将SameSite设置为None，必须同时设置Secure属性，确保Cookie仅通过HTTPS协议加密传输，防止在HTTP明文连接中被窃取或篡改。
-* 排查[putAcceptThirdPartyCookieEnabled()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#putacceptthirdpartycookieenabled)是否使能。若未使能，需设置[putAcceptThirdPartyCookieEnabled()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#putacceptthirdpartycookieenabled)为true，使web组件实例允许发送和接收第三方Cookie。Cookie每30s周期性保存到磁盘中，设置Cookie后，30s内退出应用可能会导致Cookie没有及时落盘而丢失。此时可以使用接口[saveCookieAsync()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#savecookieasync)进行强制落盘（PC/2in1和Tablet设备不会持久化session cookie，即使调用saveCookieAsync()，也不会将session cookie写入磁盘）。
+- 若Cookie的SameSite属性未显式指定，默认值为Lax。此时，Cookie仅在用户直接导航至源站点时发送，不会在跨站请求（如通过第三方链接跳转）中传递。若需允许跨站请求携带Cookie，需将SameSite设置为None，必须同时设置Secure属性，确保Cookie仅通过HTTPS协议加密传输，防止在HTTP明文连接中被窃取或篡改。
+- 排查[putAcceptThirdPartyCookieEnabled()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#putacceptthirdpartycookieenabled)是否使能。若未使能，需设置[putAcceptThirdPartyCookieEnabled()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#putacceptthirdpartycookieenabled)为true，使web组件实例允许发送和接收第三方Cookie。Cookie每30s周期性保存到磁盘中，设置Cookie后，30s内退出应用可能会导致Cookie没有及时落盘而丢失。此时可以使用接口[saveCookieAsync()](../reference/apis-arkweb/arkts-apis-webview-WebCookieManager.md#savecookieasync)进行强制落盘（PC/2in1和Tablet设备不会持久化session cookie，即使调用saveCookieAsync()，也不会将session cookie写入磁盘）。

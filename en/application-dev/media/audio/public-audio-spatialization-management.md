@@ -2,10 +2,10 @@
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @tom_guo-->
-<!--Designer: @trytocalm-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4f1c8255a01ee78f4e251fb96f1c97a4f8bd7361 translatedAt=2026-09-14T09:43:19.374Z pushedAt=2026-09-15T13:37:03.852Z -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-28T08:05:01.373Z nl=2 -->
 
 Starting from API version 18, you can query the spatial audio capabilities and subscribe to their status changes.
 

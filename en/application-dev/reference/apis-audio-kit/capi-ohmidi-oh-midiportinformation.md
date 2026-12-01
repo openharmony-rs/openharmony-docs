@@ -1,11 +1,11 @@
 # OH_MIDIPortInformation
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=796e657e124d093b7b780c5062bd98704309a4ca translatedAt=2026-11-09T10:27:52.203Z pushedAt=2026-11-09T11:32:35.913Z nl=1 -->
+<!-- md-trans-meta sourceCommit=90cd9851bfe42a2fa994ee484626b4aa7dda772b translatedAt=2026-11-30T08:34:14.244Z pushedAt=2026-11-30T10:51:24.049Z nl=1 -->
 
 ```c
 typedef struct {...} OH_MIDIPortInformation

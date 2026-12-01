@@ -1,23 +1,25 @@
-# Configuring the Application Shared Directory
+# Configuring the Scope of Authorizable App Sandbox Directories
 <!--Kit: Core File Kit-->
 <!--Subsystem: Security-->
 <!--Owner: @renzehua-->
 <!--Designer: @renzehua; @huangjieliang; @zhanganxiang-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=222882b330cde16b5fc088a9ddb28152a61535a2 translatedAt=2026-11-05T00:54:18.360Z pushedAt=2026-09-15T13:12:15.406Z nl=2 -->
+<!-- md-trans-meta sourceCommit=f3fe70068e9d696cc2687d4f8a1f3e6fd6aa58f5 translatedAt=2026-11-30T08:18:15.397Z nl=2 -->
 
-From API version 23, the system supports shared directory configuration. In the [app file sharing](share-app-file.md) scenario, you can [configure the shared directory](#configuring-the-shared-directory). After configuration, only files in the shared directory can be shared by users with other apps for viewing, preventing sensitive app data from being leaked. This configuration takes effect only on phones and tablets.
+## Configuring Sandbox Sharing Scopes
+
+Starting from API version 23, the system supports configuring sandbox sharing scopes. Once you configure these scopes, the system checks them whenever your app [grants another app access to a file](share-app-file.md), whether sharing is initiated by a user or authorization is initiated by the app itself. Only authorizations for files within the configured scopes are allowed, preventing sensitive app data from being leaked. The configuration is written to the system when the app is installed and takes effect only on phones and tablets.
 
 > **NOTE**
 >
-> Starting from API version 26.0.0, the configurable shared directory scope is expanded. Configure the shared directory based on the latest scope. The following configuration guide applies to version 26.0.0.
+> Starting from API version 26.0.0, the configurable sharing scopes are expanded. Configure sharing scopes based on the latest supported range. The following configuration guide applies to version 26.0.0.
+>
+> If sharing scopes (`scopes`) are not configured, the system does not check the scopes and allows the corresponding file URIs to be shared by default.
+>
+> Configuring sharing scopes is recommended even if your app does not need to share files. Once scopes are configured, the default behavior changes from allowing all sharing to allowing sharing only within the configured scopes. To block all sharing for protection, configure a path that meets the format requirements but does not correspond to any actual sharing path.
 
-Starting from API version 26.0.0, the system supports configuring app-donated sandbox directories. When a shared directory is configured, you can [configure the donated sandbox directory](#configuring-the-donated-sandbox-directory). The donated directory is a subdirectory of the shared directory. After the app configures the donated directory, system apps such as file manager can access and operate on the file data in it. This configuration takes effect only on phones and tablets. This document only describes how to integrate this capability; the actual behavior depends on the system app implementation. System apps are gradually integrating the capability, and the specific interaction experience depends on their implementation.
-
-## How to Develop
-
-1. Add the **shareFiles** tag to the **module** tag in the application module-level configuration file [src/main/module.json5](../quick-start/module-configuration-file.md) to restrict permissions for sandbox shared directories. If no shared directory is configured, the application is allowed to share files in its own sandbox by default.
+1. Add the **shareFiles** tag to the **module** tag in the application module-level configuration file [src/main/module.json5](../quick-start/module-configuration-file.md):
 
    **shareFiles tag**
 
@@ -31,29 +33,14 @@ Starting from API version 26.0.0, the system supports configuring app-donated sa
    }
    ```
 
-2. Define the configuration file `share_files.json` in the `resources/base/profile` directory in the development view to specify the permission information of all shared paths in the current module.
+2. Define a resource configuration file in the `resources/base/profile` directory in the development view. The default file name is `share_files.json`; you can use another name that complies with system naming rules, but it must match the file name configured in the `shareFiles` tag. Configure the sharing paths and permissions in the `scopes` tag.
 
-   The file name can be changed to one that complies with system naming rules, but it must be consistent with the file name configured in the `shareFiles` tag.
+Fields of the `scopes` tag:
 
-   **Description of the share_files tag**
-
-   | Property| Description| Data Type| Mandatory|
-   | -------- | -------- | -------- | -------- |
-   | scopes | Scope allowed for sharing. For details, see [Configuring the Shared Directory](#configuring-the-shared-directory). | Array of objects | No |
-   | sharingOSPath | Sandbox directory donated by the app to the operating system. For details, see [Configuring the Donated Sandbox Directory](#configuring-the-donated-sandbox-directory). | String | No |
-   | sharingOSSubpath | Subdirectory of the sandbox directory donated by the app to the operating system. For details, see [Configuring the Donated Sandbox Directory](#configuring-the-donated-sandbox-directory). | String | No |
-   | sharingOSPermission | Access permission for the sandbox directory donated by the app to the operating system. For details, see [Configuring the Donated Sandbox Directory](#configuring-the-donated-sandbox-directory). | String | No |
-
-   > **NOTE**
-   >
-   > If the configuration is modified during an app update, the new configuration takes effect for management, and temporary shared file permissions remain unaffected.
-
-### Configuring the Shared Directory
-
-   | Name | Description | Type | Mandatory |
-   | -------- | -------- | -------- | -------- |
-   | path | Shared path configuration. The first level of the path supports el1 to el5 encryption directories, and the second level supports only the following directories:<br/>- `base`<br/>- `distributedfiles`<br/>- `cloud`<br/>For detailed restrictions, see [Path Restrictions](#path-restrictions).<br/>**Since:** 26.0.0 | string | Mandatory when `scopes` is present |
-   | permission | Shared path permission. The following values are supported:<br/>- `r`: read-only.<br/>- `r+w`: read-write.<br/>**Since:** 23 | string | Mandatory when `scopes` is present |
+| Name | Description | Type | Mandatory |
+| -------- | -------- | -------- | -------- |
+| path | Sharing path configuration. The first level of the path supports el1 to el5 encryption directories, and the second level supports only the following directories:<br/>- `base`<br/>- `distributedfiles`<br/>- `cloud`<br/>For detailed restrictions, see [Path Restrictions](#path-restrictions).<br/>**Since:** 26.0.0 | string | Mandatory when `scopes` is present |
+| permission | Sharing path permission. The following values are supported:<br/>- `r`: read-only.<br/>- `r+w`: read-write.<br/>**Since:** 23 | string | Mandatory when `scopes` is present |
 
 ### Path Restrictions
 
@@ -68,39 +55,53 @@ Starting from API version 26.0.0, the system supports configuring app-donated sa
    - The path must start with `/`. The characters `.`, `..`, and `\0` are not allowed, and the path must not end with `/`.
 
 4. Parent-child directory restriction:
-   - When a parent directory is configured, child directories must not be configured.
-   - For example, if `/el2/base/parentsA` is configured, `/el2/base/parentsA/childrenA` must not be configured, but `/el2/base/parentsB/childrenB` is allowed.
+   - If a path is already configured, its child directories must not be configured.
+   - For example, if `/el2/base/files` is configured, `/el2/base/files/documents` (a child directory of the configured path) must not be configured, but `/el2/base/cache` (which has no parent-child relationship with the configured path) is allowed.
 
-5. Verification method and locating:
-   - To maintain compatibility with earlier system versions, if any path configuration of an app does not comply with the path restrictions, all configured paths of the app are automatically cleared. You can search the system log for related errors using the keyword: "TransAndSetToMapInner failed for bundle".
+Example of `share_files.json` for configuring sharing scopes:
 
-### Configuring the Donated Sandbox Directory
-   When an app needs to donate a sandbox directory to the operating system, fill in the three fields `sharingOSPath`, `sharingOSSubpath`, and `sharingOSPermission` in the configuration file `share_files.json`.
+``` json
+{
+  "share_files": {
+    "scopes": [
+      {
+        "path": "/el2/base/files",
+        "permission": "r+w"
+      },
+      {
+        "path": "/el3/distributedfiles/files/tmp",
+        "permission": "r+w"
+      }
+    ]
+  }
+}
+```
 
-   | Name | Description | Type |
-   | -------- | -------- | -------- |
-   | sharingOSPath | Sandbox directory donated by the app to the operating system. The value must be a `path` value already configured in the `scopes` list. If this field is not configured, no directory is donated to the operating system, and system apps such as File Manager and FilePicker cannot view the sandbox directory donated by the app.<br/>**Since:** 26.0.0 | String |
-   | sharingOSSubpath | Subdirectory of the sandbox directory donated by the app to the operating system. Mandatory only when `sharingOSPath` is configured. The length must not exceed 32 characters. The path formed by concatenating `sharingOSPath` + `sharingOSSubpath` is used as the directory donated to the operating system. An empty string `""` means that `sharingOSPath` is donated directly. If the value contains characters, it must start with `/`. The characters `.`, `..`, and `\0` are not allowed.<br/>**Since:** 26.0.0 | String |
-   | sharingOSPermission | Access permission for the sandbox directory donated by the app to the operating system. Mandatory only when `sharingOSPath` is configured. The permission must be a subset of the `permission` of the corresponding path in `scopes` and must not exceed the originally configured permission.<br/>**Since:** 26.0.0 | String |
+> **NOTE**
+>
+> If the configuration changes during an app update, the system applies the new configuration. Persisted permissions that do not comply with the new configuration cannot be activated. Temporary permissions for files already shared remain unaffected.
 
-   Example of **share_files.json**:
+### Troubleshooting
 
-   ``` json
-   {
-     "share_files": {
-       "scopes": [
-         {
-           "path": "/el2/base/files",
-           "permission": "r+w"
-         },
-         {
-           "path": "/el3/distributedfiles/files/tmp",
-           "permission": "r+w"
-         }
-       ],
-       "sharingOSPath" : "/el2/base/files",
-       "sharingOSSubpath" : "/subdir",
-       "sharingOSPermission": "r"
-     }
-   }
-   ```
+If sharing does not behave as expected, check the configuration at the following stages.
+
+**Development and packaging**
+
+DevEco Studio and the packaging tool statically validate the format and values of `scopes`, including path depth, path count, parent-child directory relationships, and character restrictions. If validation fails, the build reports an error. Correct the configuration file based on the build error message and try again.
+
+**Runtime**
+
+The system loads the sharing configuration when the app is installed or updated. To maintain compatibility with earlier system versions, if any path does not comply with the path restrictions, the system automatically clears all configured paths for the app, and sharing reverts to its unconfigured state. If sharing is blocked unexpectedly or is not blocked as expected, use hdc to filter the sandbox management service's system logs and identify the cause:
+
+``` bash
+hdc shell hilog | grep SandboxManagerShare
+```
+
+| Log Keyword | Cause and Recommended Action |
+| ---------- | ---------- |
+| TransAndSetToMapInner failed for bundle xxx, invalid path: yyy | A configured path is invalid. The log identifies the invalid path. Correct the configuration, then rebuild and reinstall the app. Otherwise, all configured paths for the app become invalid and cannot block sharing. |
+| TransAndSetToMapInner failed for bundle xxx, exceeds limit | The number of paths exceeds the limit of 20. Reduce the number of configured paths. |
+| json parse error | The JSON format is invalid. Check for syntax errors such as extra commas or missing quotation marks. |
+| json size exceeds limit | The configuration exceeds the size limit of 5 MB. Reduce its size. |
+| scopes is not an array / path is not a string / permission is not a string | The `scopes` structure or a field type is incorrect. Check the format of `share_files.json`. |
+| path not allowed to set policy | The sharing request was blocked because the path is outside `scopes` or the requested permission exceeds the configured permissions. Paths are masked in the log. Compare the app's sharing request with the `scopes` configuration, then adjust the sharing path or expand `scopes` and its permissions. |

@@ -5,7 +5,7 @@
 <!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=5191f5de3eca0919d8d5e44823dbef1bf6b74270 translatedAt=2026-11-04T10:57:30.656Z pushedAt=2026-11-04T11:21:29.329Z nl=1 -->
+<!-- md-trans-meta sourceCommit=835db765db51be1e58d3e6bef19d69bd3ac2ae4a translatedAt=2026-11-25T13:25:24.372Z pushedAt=2026-11-27T03:30:24.362Z nl=1 -->
 
 ProxyController is a static class in the ArkWeb framework used to manage the proxy configuration of all Web components in an app. With ProxyController, developers can uniformly set or remove proxy configurations for all Web requests in the app, which is suitable for scenarios where Web traffic needs to be routed to a specific proxy server (such as enterprise network environments, content filtering, and traffic monitoring).
 
@@ -97,24 +97,24 @@ struct WebComponent {
           try {
             proxyConfig.insertProxyRule("https://proxy.XXX.com", webview.ProxySchemeFilter.MATCH_ALL_SCHEMES);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
           try {
             proxyConfig.insertDirectRule(webview.ProxySchemeFilter.MATCH_HTTP);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
           try {
             proxyConfig.insertBypassRule("*.example.com");
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
           proxyConfig.clearImplicitRules();
           proxyConfig.bypassHostnamesWithoutPeriod();
           try {
             proxyConfig.enableReverseBypass(true);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
           let bypassRules = proxyConfig.getBypassRules();
           for (let i = 0; i < bypassRules.length; i++) {
@@ -132,7 +132,7 @@ struct WebComponent {
               console.info("PROXYCONTROLLER proxy changed");
             });
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
         Button("loadUrl-https").onClick(()=>{
@@ -147,7 +147,7 @@ struct WebComponent {
             console.info("PROXYCONTROLLER proxy changed");
           });
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
         Web({ src: 'www.example.com', controller: this.controller})

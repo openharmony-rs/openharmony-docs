@@ -6,7 +6,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0c35e2da2a6ef71cfecc03dfb2bbc3c0f3345833 translatedAt=2026-11-18T04:03:28.854Z pushedAt=2026-11-20T09:22:49.287Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a1c1a8ed45e644f959949edbeec07ce2b23a0056 translatedAt=2026-11-30T07:45:19.592Z pushedAt=2026-11-30T11:25:54.600Z nl=1 -->
 
 The PAN module provides methods for accessing [Personal Area Networking (PAN)](../../connectivity/bluetooth/terminology.md#pan). It supports the two roles of [personal area network user (PANU)](../../connectivity/bluetooth/terminology.md#panu) and [network access point (NAP)](../../connectivity/bluetooth/terminology.md#nap). A PANU device can initiate a connection to an NAP device to achieve network sharing.
 
@@ -48,7 +48,7 @@ Sends a PAN service connection request to a specified device when the local devi
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | MAC address of the remote device. For example: "XX:XX:XX:XX:XX:XX". |
+| deviceId | string | Yes | MAC address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -68,7 +68,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let panProfile: pan.PanProfile = pan.createPanProfile();
-    panProfile.connect('XX:XX:XX:XX:XX:XX');
+    panProfile.connect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -93,7 +93,7 @@ Disconnects from the PAN service of the currently connected device and releases 
 
 | Name   | Type    | Mandatory  | Description     |
 | ------ | ------ | ---- | ------- |
-| deviceId | string | Yes | Address of the remote device, for example, XX:XX:XX:XX:XX:XX. |
+| deviceId | string | Yes | Address of the remote device, for example, **11:22:33:44:55:66**. |
 
 **Error codes**
 
@@ -115,7 +115,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```js
 try {
     let panProfile: pan.PanProfile = pan.createPanProfile();
-    panProfile.disconnect('XX:XX:XX:XX:XX:XX');
+    panProfile.disconnect('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }

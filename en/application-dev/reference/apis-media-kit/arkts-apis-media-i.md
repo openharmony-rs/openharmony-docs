@@ -5,6 +5,7 @@
 <!--Designer: @chris2981-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @zzs911-->
+<!-- md-trans-meta sourceCommit=a87cd2021c29b9bf0decefc533b7c466ac59a0ee translatedAt=2026-11-30T08:24:04.307Z pushedAt=2026-11-30T11:59:24.872Z nl=1 -->
 
 > **NOTE**
 >
@@ -171,12 +172,14 @@ Describes the audio and video recording profile.
 | fileFormat       | [ContainerFormatType](arkts-apis-media-e.md#containerformattype8) | No  | No  | Container format of a file. This parameter is mandatory. Currently, the MP4, M4A, MP3, WAV, AMR, and AAC container formats are supported. The default container format for AAC audio is ADTS frame format. The AUDIO_MP3 encoding format is not supported within the MP4 container format.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | videoBitrate     | number                                       | No  | Yes  | Video encoding bit rate. This parameter is mandatory for video recording. The value range is [10000, 100000000], in bit/s. |
 | videoCodec       | [CodecMimeType](arkts-apis-media-e.md#codecmimetype8)             | No  | Yes  | Video encoding format. This parameter is mandatory for video recording. Currently, **VIDEO_AVC** and **VIDEO_HEVC** are supported.|
-| videoFrameWidth  | number                                       | No  | Yes  | Width of a video frame. This parameter is mandatory for video recording. The value range is [176, 4096], in pixels.        |
-| videoFrameHeight | number                                       | No  | Yes  | Height of a video frame. This parameter is mandatory for video recording. The value range is [144, 4096], in pixels.        |
+| videoFrameWidth  | number                                       | No   | Yes   | Width of the video frame, in pixels. This parameter is mandatory when video recording is selected. The value range is [176, 4096].         |
+| videoFrameHeight | number                                       | No   | Yes   | Height of the video frame, in pixels. This parameter is mandatory when video recording is selected. The value range is [144, 4096].         |
 | videoFrameRate   | number                                       | No  | Yes  | Video frame rate. This parameter is mandatory for video recording. The recommended value range is [1, 60], in frames per second (FPS).            |
 | isHdr<sup>11+</sup>            | boolean                        | No  | Yes  | HDR encoding. This parameter is optional for video recording. The default value of **isHdr** is **false**, and there is no requirement on the encoding format. When **isHdr** is set to **true**, the encoding format must be **video/hevc**.|
 | enableTemporalScale<sup>12+</sup>            | boolean                        | No  | Yes  | Whether temporal layered encoding is supported. This parameter is optional for video recording. The default value is **false**. If this parameter is set to **true**, some frames in the video output streams can be skipped without being encoded.|
-| enableBFrame<sup>20+</sup>            | boolean                        | No  | Yes  | Whether B-frame encoding is enabled for video recording. **true** if enabled (valid only when the video encoding format is H.265 and the device hardware supports B-frame encoding), **false** otherwise.<br>This parameter is optional in video recording scenarios. The default value is **false**.|
+| enableBFrame<sup>20+</sup>            | boolean                        | No   | Yes   | Whether to enable B-frame encoding during video recording. It takes effect only when the video encoding format is H.265 and the device hardware supports it. The value true indicates that B-frame encoding is enabled, and the value false indicates that B-frame encoding is not enabled.<br>This parameter is optional in the video recording scenario, and the default value is false.|
+| enableStableQualityMode            | boolean                        | No   | Yes   | Whether to enable the stable quality mode of video encoding. It takes effect only when the video encoding format is H.265 and the device hardware supports it. The value true indicates enable, and the value false indicates not enabled.<br>This parameter is optional in the video recording scenario, and the default value is false.<br>**Since:** 26.0.1|
+| sqrFactor            | number                        | No   | Yes   | Sets the quality parameter of the SQR rate control mode.<br>The value must be an integer, and the value range is [0, 51]. A smaller value indicates a higher encoding output bit rate and higher image quality.<br>enableStableQualityMode must be set to true first for the quality parameter of the SQR rate control mode to take effect.<br>This parameter is optional in the video recording scenario. The default value is dynamically configured by the underlying layer according to the device platform and resolution.<br>**Since:** 26.0.1 <br>**Model restriction:** This API can only be used in the Stage model.|
 
 ### Audio Parameters
 
@@ -264,7 +267,7 @@ Defines the audio and video metadata.
 | dateTime | string | No| Yes| Time when the media asset is created. This property cannot be set for the AVRecorder.|
 | dateTimeFormat | string | No| Yes| Time when the media asset is created. The value is in the YYYY-MM-DD HH:mm:ss format. This property cannot be set for the AVRecorder.|
 | composer | string | No| Yes| Composer of the media asset. This property cannot be set for the AVRecorder.|
-| duration | string | No| Yes| Duration of the media asset. This property cannot be set for the AVRecorder.|
+| duration | string | No | Yes | Duration of the media resource, in milliseconds (ms). Setting this attribute is not supported for AVRecorder. |
 | genre | string | No| Yes| Type or genre of the media asset.|
 | hasAudio | string | No| Yes| Whether the media asset contains audio. This property cannot be set for the AVRecorder.|
 | hasVideo | string | No| Yes| Whether the media asset contains a video. This property cannot be set for the AVRecorder.|

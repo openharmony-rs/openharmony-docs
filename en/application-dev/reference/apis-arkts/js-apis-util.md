@@ -5,7 +5,7 @@
 <!--Designer: @Malzahar; @lijin1039-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=5328fe9d7aa9348c95725ba51d89ba4ad07c13d5 translatedAt=2026-11-16T06:01:12.405Z pushedAt=2026-11-16T06:31:14.286Z nl=1 -->
+<!-- md-trans-meta sourceCommit=95ad7401fa4d06c882f121dfadc4b99ff0414a0b translatedAt=2026-11-25T13:04:40.406Z pushedAt=2026-11-27T03:20:38.777Z nl=1 -->
 
 This module mainly provides common utility functions, implementing string encoding and decoding ([TextEncoder](#textencoder), [TextDecoder](#textdecoder)), rational number operations ([RationalNumber<sup>8+</sup>](#rationalnumber8)), buffer management ([LRUCache<sup>9+</sup>](#lrucache9)), range checking ([ScopeHelper<sup>9+</sup>](#scopehelper9)), Base64 encoding and decoding ([Base64Helper<sup>9+</sup>](#base64helper9)), built-in object type checking ([types<sup>8+</sup>](#types8)), method instrumentation and replacement ([Aspect<sup>11+</sup>](#aspect11)), virtual machine debugging capabilities ([ArkTSVM<sup>23+</sup>](#arktsvm23)), binary stream decoding ([StringDecoder<sup>12+</sup>](#stringdecoder12)), and heap memory threshold configuration ([HeapMemoryThreshold<sup>24+</sup>](#heapmemorythreshold24)). In addition, it provides utility functions such as obtaining the hash value of an object ([util.getHash<sup>12+</sup>](#utilgethash12)) and obtaining the main thread stack trace information ([util.getMainThreadStackTrace<sup>20+</sup>](#utilgetmainthreadstacktrace20)).
 
@@ -3623,6 +3623,7 @@ Performs Base64 encoding on the input Uint8Array byte array and returns a string
 **Example**
 
   ```ts
+  import { util } from '@kit.ArkTS';
   // MIME encoding
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3640,7 +3641,10 @@ Performs Base64 encoding on the input Uint8Array byte array and returns a string
   aW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZl
   aGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU=
    */
+  ```
 
+  ```ts
+  import { util } from '@kit.ArkTS';
   // BASIC encoding
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3656,7 +3660,10 @@ Performs Base64 encoding on the input Uint8Array byte array and returns a string
   /*
   Output result: result = TWFuaXNkaXN0aW5ndWlzaGVkbm90b25seWJ5aGlzcmVhc29uYnV0Ynl0aGlzc2luZ3VsYXJwYXNzaW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZlaGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU=
    */
+  ```
 
+  ```ts
+  import { util } from '@kit.ArkTS';
   // BASIC_URL_SAFE encoding
   let base64Helper = new util.Base64Helper();
   let array =
@@ -3672,6 +3679,10 @@ Performs Base64 encoding on the input Uint8Array byte array and returns a string
   /*
   Output result: result = TWFuaXNkaXN0aW5ndWlzaGVkbm90b25seWJ5aGlzcmVhc29uYnV0Ynl0aGlzc2luZ3VsYXJwYXNzaW9uZnJvbW90aGVyYW5pbWFsc3doaWNoaXNhbHVzdG9mdGhlbWluZGV4Y2VlZHN0aGVzaG9ydHZlaGVtZW5jZW9mYW55Y2FybmFscGxlYXN1cmU
    */
+  ```
+
+  ```ts
+  import { util } from '@kit.ArkTS';
   // MIME_URL_SAFE encoding
   let base64Helper = new util.Base64Helper();
   let array =

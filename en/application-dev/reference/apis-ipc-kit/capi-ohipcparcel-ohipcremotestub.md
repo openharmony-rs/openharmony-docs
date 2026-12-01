@@ -5,15 +5,15 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=98355c316452dae3a7c90b55e4a4861818921408 translatedAt=2026-11-04T03:43:20.822Z pushedAt=2026-11-04T10:13:14.852Z nl=1 -->
+<!-- md-trans-meta sourceCommit=60e616eb84dc5ae1b6f10cbec743942e964e1486 translatedAt=2026-11-25T13:26:35.970Z pushedAt=2026-11-26T12:24:23.351Z nl=1 -->
 
 ```c
-typedef struct OHIPCRemoteStub OHIPCRemoteStub;
+typedef struct OHIPCRemoteStub OHIPCRemoteStub
 ```
 
 ## Overview
 
-Defines an IPC remote service object. This struct is used to represent a remote service on the server. As the service agent of the server in IPC, it processes requests from the client and implements cross-process communication. **OHIPCRemoteStub** is a core struct provided by IPC Kit. It simplifies the IPC service development process and provides a unified request processing mechanism, helping you quickly implement cross-process communication capabilities.
+Defines an IPC remote service object. This struct is used to represent a remote service on the server. As the server entity in IPC, it processes requests from the client and implements cross-process communication. **OHIPCRemoteStub** is a core struct provided by IPC Kit. It simplifies the IPC service development process and provides a unified request processing mechanism, helping you quickly implement cross-process communication capabilities.
 
 **System capability:** SystemCapability.Communication.IPC.Core
 

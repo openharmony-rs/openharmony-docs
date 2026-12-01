@@ -2,10 +2,11 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=acc6fcbe5da6efbfc119eaf0b709cc4007100e03 translatedAt=2026-11-25T11:32:47.150Z pushedAt=2026-11-27T02:11:49.600Z nl=1 -->
 
 Implements an image filter.
 
@@ -37,8 +38,8 @@ Creates an image filter with a given blur effect.
 
 | Name         | Type   | Mandatory| Description                                                       |
 | --------------- | ------- | ---- | ----------------------------------------------------------- |
-| sigmaX | number | Yes  | Standard deviation of the Gaussian blur along the X axis. The value must be a floating point number greater than 0.|
-| sigmaY | number | Yes  | Standard deviation of the Gaussian blur along the Y axis. The value must be a floating point number greater than 0.|
+| sigmaX | number | Yes | Standard deviation of the Gaussian blur along the x-axis direction. The value must be greater than 0. This parameter is a floating point number. The unit is physical pixels (px). |
+| sigmaY | number | Yes | Standard deviation of the Gaussian blur along the y-axis direction. The value must be greater than 0. This parameter is a floating point number. The unit is physical pixels (px). |
 | tileMode | [TileMode](arkts-apis-graphics-drawing-e.md#tilemode12)| Yes  | Tile mode to apply to the edges.|
 | imageFilter | [ImageFilter](arkts-apis-graphics-drawing-ImageFilter.md) \| null | No  | Filter to which the image filter will be applied. The default value is null, indicating that the image filter is directly applied to the original image.|
 
@@ -83,7 +84,7 @@ Creates an image filter from a given image. You are advised not to use the funct
 
 | Type                 | Description          |
 | --------------------- | -------------- |
-| [ImageFilter](arkts-apis-graphics-drawing-ImageFilter.md) | Image filter created.|
+| [ImageFilter](arkts-apis-graphics-drawing-ImageFilter.md) | Returns the created image filter. Returns undefined if the passed-in image object is invalid. |
 
 **Example**
 
@@ -264,8 +265,8 @@ Creates an offset filter to translate the input filter based on the specified ve
 
 | Name         | Type   | Mandatory| Description                                                       |
 | --------------- | ------- | ---- | ----------------------------------------------------------- |
-| dx | number | Yes  | Horizontal translation distance. The value is a floating point number.|
-| dy | number | Yes  | Vertical translation distance. The value is a floating point number.|
+| dx | number | Yes | Distance to move along the x-axis. This parameter is a floating point number. The unit is physical pixel (px). |
+| dy | number | Yes | Distance to move along the y-axis. This parameter is a floating point number. The unit is physical pixel (px). |
 | input | [ImageFilter](arkts-apis-graphics-drawing-ImageFilter.md) \| null | No  | Filter to be translated. This parameter is left empty by default, which means that the drawing result without the filtering effect is translated.|
 
 **Returns**

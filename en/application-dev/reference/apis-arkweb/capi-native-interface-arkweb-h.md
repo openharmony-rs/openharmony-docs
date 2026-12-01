@@ -1,12 +1,11 @@
 # native_interface_arkweb.h
-
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
-<!--Owner: @zourongchun-->
+<!--Owner: @hwt00888022-->
 <!--Designer: @kurli1-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=b1d553dd79f837ce9235c60425a1c89d03b7f860 translatedAt=2026-08-25T13:03:36.712Z pushedAt=2026-08-26T12:29:13.359Z -->
+<!-- md-trans-meta sourceCommit=273ef4d0877c9f98982a8660ba5a127006dcd12b translatedAt=2026-11-25T14:06:53.990Z pushedAt=2026-11-27T09:29:40.515Z nl=1 -->
 
 ## Overview
 
@@ -35,6 +34,7 @@ native_interface_arkweb.h is the core entry header file of ArkWeb Native API. It
 | Name| typedef Keyword| Description|
 | -- | -- | -- |
 | [ArkWebEngineVersion](#arkwebengineversion) | ArkWebEngineVersion | ArkWeb kernel version. For details, see [M114 Kernel Adaptation Guide on OpenHarmony 6.0](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/web/ReleaseNote/CompatibleWithLegacyWebEngine_6.0.md), [M132 Kernel Adaptation Guide on OpenHarmony 7.0](https://gitcode.com/openharmony-tpc/chromium_src/blob/master/web/ReleaseNote/CompatibleWithLegacyWebEngine_7.0.md). |
+
 
 ### Functions
 
@@ -196,6 +196,7 @@ Loads and asynchronously executes a piece of JavaScript code in the context of t
 
 **Since**: 11
 
+
 **Parameters**
 
 | Name| Description|
@@ -217,6 +218,7 @@ Registers a list of object and function names, used to inject native objects int
 **System capability**: SystemCapability.Web.Webview.Core
 
 **Since**: 11
+
 
 **Parameters**
 
@@ -243,6 +245,7 @@ Deletes a registered object and its callback functions, used to clean up JavaScr
 
 **Since**: 11
 
+
 **Parameters**
 
 | Name| Description|
@@ -264,6 +267,7 @@ Sets the callback invoked when an object can be registered. Used when specific l
 
 **Since**: 11
 
+
 **Parameters**
 
 | Name| Description|
@@ -284,6 +288,7 @@ Obtains the callback used when a registered object is valid.
 **System capability**: SystemCapability.Web.Webview.Core
 
 **Since**: 11
+
 
 **Parameters**
 
@@ -311,6 +316,7 @@ Sets the callback invoked when the **Web** component is destroyed. Typical use c
 
 **Since**: 11
 
+
 **Parameters**
 
 | Name| Description|
@@ -331,6 +337,7 @@ Obtains the registered callback invoked when the **Web** component is destroyed.
 **System capability**: SystemCapability.Web.Webview.Core
 
 **Since**: 11
+
 
 **Parameters**
 
@@ -357,6 +364,7 @@ Loads data or a URL. This function must be called in the main thread. Typical us
 **System capability**: SystemCapability.Web.Webview.Core
 
 **Since**: 15
+
 
 **Parameters**
 
@@ -386,6 +394,7 @@ void OH_NativeArkWeb_RegisterAsyncThreadJavaScriptProxy(const char* webTag, cons
 Registers a JavaScript object that contains callback methods with return values. The object is injected into all frames of the current page, including all iframes, and can be accessed by the name specified in ArkWeb_ProxyObjectWithResult. The object takes effect in JavaScript only after the next page load or reload. These methods are executed in the worker thread of ArkWeb. Typical use cases: processing JavaScript calls and returning results in the worker thread, for example, performing time-consuming computations, asynchronous task processing, and complex business logic processing, to avoid blocking the main thread.
 
 **Since**: 20
+
 
 **Parameters**
 
@@ -430,7 +439,6 @@ Persists all cookies currently accessible through the CookieManager API to the d
 | Name | Description |
 | -- | -- |
 | [OH_ArkWeb_OnCookieSaveCallback](#oh_arkweb_oncookiesavecallback) callback | Callback invoked after the cookie is saved successfully or fails. When a callback is passed in, the operation result is received asynchronously using the callback, which is suitable for scenarios requiring asynchronous notification of the save result. When no callback is passed in, the behavior may vary depending on the specific implementation. |
-
 ### OH_NativeArkWeb_GetBlanklessInfoWithKey()
 
 ```c
@@ -530,6 +538,7 @@ In an applet or web application, when the content changes significantly during p
 | const char* key[] | List of key values for clearing Blankless optimization pages. The key values are those specified in [OH_NativeArkWeb_GetBlanklessInfoWithKey](#oh_nativearkweb_getblanklessinfowithkey).<br>Valid value range: the length does not exceed 2048, and the keys array length is less than or equal to 100. The key is the same as the one input to ArkWeb when loading the page.<br>Behavior for invalid values: if the key length exceeds 2048, the key does not take effect; if the length exceeds 100, the first 100 keys are used; if NULL, all caches are cleared. |
 | uint32_t size | Size of the keys array.<br>Valid value range: 0 to 100. If the value exceeds 100, the first 100 keys in the array are used.<br>Behavior for invalid values: if the value is greater than 100, the first 100 keys are used. |
 
+
 ### OH_NativeArkWeb_SetBlanklessLoadingCacheCapacity()
 
 ```c
@@ -600,6 +609,7 @@ Obtains the current ArkWeb kernel version.
 | -- | -- |
 | ArkWebEngineVersion | The current ArkWeb kernel version defined by [ArkWebEngineVersion](#arkwebengineversion).|
 
+
 ### OH_NativeArkWeb_IsActiveWebEngineEvergreen()
 
 ```c
@@ -628,10 +638,11 @@ void OH_NativeArkWeb_LazyInitializeWebEngineInCookieManager(bool lazy)
 
 Sets whether to defer the initialization of the ArkWeb kernel. If this method is not called, the ArkWeb kernel is not deferred for initialization by default. Typical use cases: the **Web** function is not needed immediately at app startup, and you want to delay kernel initialization to save startup resources; the app only needs to use CookieManager without **Web** component rendering for the time being. This API is a global static method and must be called before using the **Web** component and initializing the ArkWeb kernel; otherwise, the setting is invalid.
 
-> **NOTE**
+> **Description**
 >
-> - This API is a global static method and must be called before using the ArkWeb component and initializing the ArkWeb kernel; otherwise, the setting is invalid.
-> - This API applies only to APIs that initialize CookieManager when called, such as those in the [ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md) module. After this API is called, calling the applicable APIs skips the initialization of the ArkWeb kernel when initializing CookieManager, and you need to initialize the ArkWeb kernel later.
+> - This interface is a global static method. It must be called before using the ArkWeb component and initializing the ArkWeb kernel; otherwise, the setting is invalid.
+> - This interface applies only to interfaces that initialize CookieManager after being called, such as the interfaces in the [ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md) module. After this interface is called, calling an applicable interface skips initializing the ArkWeb kernel when initializing CookieManager. The ArkWeb kernel must be initialized separately later.
+> - Starting from API version 26.0.1, after this interface is called and set to true, the interfaces in the [ArkWeb_CookieManagerAPI](capi-web-arkweb-cookiemanagerapi.md) module can be used in non-UI threads.
 
 **Since**: 22
 

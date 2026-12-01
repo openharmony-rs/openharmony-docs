@@ -3,9 +3,9 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=eba46a583601faaae2404a4630e28d85cc91087a translatedAt=2026-11-05T00:49:58.892Z pushedAt=2026-11-05T00:49:58.892Z nl=1 -->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=3f603859ce2d915c811127d599290fb8c8175712 translatedAt=2026-11-30T08:18:15.397Z nl=1 -->
 
 
 ## Introduction
@@ -424,7 +424,7 @@ After application development is complete, you can install the application on de
 3. Tap the **sendData** button of the application on device A. The application on device B triggers the callback of the **on()** API to receive the byte streams.
 4. Tap the **sendImage** button of the application on device A. The application on device B triggers the callback of the **on()** API to receive the images.
 5. Tap the **createStream** button of the application on device A. The application on device B triggers the callback of the **on()** API to receive the transport streams.
-6. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The callback of the **connect()** API is triggered to report a disconnection event to the applications on both devices.
+6. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The callback of the **disconnect()** API is triggered to report a disconnection event to the applications on both devices.
 
 ## FAQs
 

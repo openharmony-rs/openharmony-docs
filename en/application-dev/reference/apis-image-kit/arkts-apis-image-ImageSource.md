@@ -5,7 +5,7 @@
 <!--Designer: @XiaoYao555-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=56d517a70521f1c84e53b23cc6fb0bf9a8a22100 translatedAt=2026-11-13T03:22:26.369Z pushedAt=2026-11-13T10:21:59.710Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fbc6db998fe178aa4747cba5ad8bd3bf9b53e4bb translatedAt=2026-11-25T13:01:27.069Z pushedAt=2026-11-26T12:24:23.293Z nl=1 -->
 
 Provides APIs to obtain image information.
 
@@ -816,7 +816,7 @@ Updates the incremental data. This API uses a promise to return the result.
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-async function UpdateDatay(imageSourceObj : image.ImageSource) {
+async function UpdateData(imageSourceObj : image.ImageSource) {
   const array: ArrayBuffer = new ArrayBuffer(100);
   try {
     // This API is asynchronous. Ensure the execution sequence when calling it.
@@ -853,7 +853,7 @@ Updates incremental data. This API uses an asynchronous callback to return the r
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-async function UpdateDatay(imageSourceObj : image.ImageSource) {
+async function UpdateData(imageSourceObj : image.ImageSource) {
   const array: ArrayBuffer = new ArrayBuffer(100);
   imageSourceObj.updateData(array, false, 0, 10, (err: BusinessError) => {
     if (err) {
@@ -1483,7 +1483,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-async function CreatePixelMapUsingAllocator(context : Context) {
+async function CreatePixelMapUsingAllocatorSync(context : Context) {
   // 'test.jpg' is for example only. Developers should replace it themselves; otherwise, imageSource creation failure will cause subsequent execution to fail.
   let filePath: string = context.filesDir + "/test.jpg";
   let imageSource = image.createImageSource(filePath);

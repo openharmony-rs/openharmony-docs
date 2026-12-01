@@ -5,7 +5,7 @@
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=51574740079c10a56b4cd2b890ddaf7acd69f369 translatedAt=2026-11-05T00:54:18.361Z pushedAt=2026-08-26T03:53:01.207Z nl=2 -->
+<!-- md-trans-meta sourceCommit=6dcb03392df2c352dc07401731c2eafed87a72b2 translatedAt=2026-11-30T07:38:54.486Z nl=1 -->
 
 <!--Del-->
 - Getting Started<!--quick-start-->
@@ -44,7 +44,23 @@
 - [Resource Categories and Access](resource-categories-and-access.md)
 - Learning ArkTS<!--learning-arkts-->
   - [Getting Started with ArkTS](arkts-get-started.md)
-  - [Introduction to ArkTS](introduction-to-arkts.md)
+  - ArkTS Syntax<!--arkts-language-guide-->
+    - [Basics](arkts-language-guide-basics.md)
+    - [Basic Operators](arkts-language-guide-basic-operators.md)
+    - [Advanced Operators](arkts-language-guide-advanced-operators.md)
+    - [Strings](arkts-language-guide-strings.md)
+    - [Control Statements](arkts-language-guide-control-statements.md)
+    - [Functions](arkts-language-guide-functions.md)
+    - [Type System](arkts-language-guide-types.md)
+    - [Collection Types](arkts-language-guide-collection-types.md)
+    - [Enums](arkts-language-guide-enums.md)
+    - [Classes](arkts-language-guide-classes.md)
+    - [Interfaces](arkts-language-guide-interfaces.md)
+    - [Generics](arkts-language-guide-generics.md)
+    - [Error Handling](arkts-language-guide-error-handling.md)
+    - [Concurrent Programming](arkts-language-guide-async-concurrency.md)
+    - [Annotations](arkts-language-guide-annotations.md)
+    - [Module System](arkts-language-guide-module-system.md)
   - [ArkTS Coding Style Guide](arkts-coding-style-guide.md)
   - Migration from TypeScript to ArkTS<!--typescript-to-arkts-migration-->
     - [ArkTS Migration Background](arkts-migration-background.md)

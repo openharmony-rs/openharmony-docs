@@ -2,10 +2,11 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
-<!--Designer: @wangyanglan-->
+<!--Owner: @dreamyhhh-->
+<!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=acc6fcbe5da6efbfc119eaf0b709cc4007100e03 translatedAt=2026-11-25T11:30:16.503Z pushedAt=2026-11-27T02:01:37.326Z nl=1 -->
 
 Defines a color filter.
 
@@ -222,7 +223,7 @@ Creates a color filter object with a 4*5 color matrix.
 
 | Type                       | Description              |
 | --------------------------- | ------------------ |
-| [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md) | Color filter.|
+| [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md) | Returns a color filter. Returns undefined if the creation fails. |
 
 **Error codes**
 

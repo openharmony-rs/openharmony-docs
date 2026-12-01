@@ -6,7 +6,7 @@
 <!--Designer: @andeszhang-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=fae04e78fd8904ef3ffb66b71d408ca039141566 translatedAt=2026-11-05T01:00:48.374Z pushedAt=2026-08-22T03:35:23.238Z nl=2 -->
+<!-- md-trans-meta sourceCommit=2cbda42c4c4d021b209c450c2aeca0f5cf7f2a86 translatedAt=2026-11-28T06:47:47.757Z nl=2 -->
 
 ## When to Use
 
@@ -165,7 +165,7 @@ The entry is the **InputMethodNdkDemo** function.
    #include "hilog/log.h"
    #include "inputmethod/inputmethod_controller_capi.h"
    
-    constexpr int32_t TEXTSIZE = 1024;
+   constexpr int32_t TEXTSIZE = 1024;
    
    static std::string g_strText;
    char g_strTextChar[TEXTSIZE];

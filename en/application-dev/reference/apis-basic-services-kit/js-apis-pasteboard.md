@@ -5,6 +5,7 @@
 <!--Designer: @zhusiyuan2-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @fang-jinxu-->
+<!-- md-trans-meta sourceCommit=3ab2f56a3b6fb0f172e4a49a533c633d2d0a784c translatedAt=2026-11-30T07:56:45.801Z pushedAt=2026-11-30T10:59:09.315Z nl=1 -->
 
 This module provides the capabilities of managing the system pasteboard to support the copy and paste functions. You can use the APIs of this module to operate pasteboard content of the plain text, HTML, URI, Want, pixel map, and other types.
 
@@ -28,14 +29,14 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name| Type| Value| Description          |
+| Name | Type | Value | Description |
 | ---- | ---- |-----|-------------|
-| MAX_RECORD_NUM<sup>7+</sup> | number | - | Maximum number of records in a **PasteData** object. In versions earlier than API version 10, the value is 512, indicating that no more records can be added once the number of records reaches 512.<br>Since API version 10, no limit is placed on the number of records in a **PasteData** object.|
-| MIMETYPE_TEXT_HTML<sup>7+</sup> | string | 'text/html'  | MIME type of the HTML content.|
-| MIMETYPE_TEXT_WANT<sup>7+</sup> | string | 'text/want'  | MIME type of the Want content.|
-| MIMETYPE_TEXT_PLAIN<sup>7+</sup> | string | 'text/plain' | MIME type of the plain text content.|
-| MIMETYPE_TEXT_URI<sup>7+</sup> | string | 'text/uri'   | MIME type of the URI content.|
-| MIMETYPE_PIXELMAP<sup>9+</sup> | string | 'pixelMap'   | MIME type of the pixel map.|
+| MAX_RECORD_NUM<sup>7+</sup> | number | - | Maximum number of records in a **PasteData** object. In versions earlier than API version 10, the value is 512, indicating that no more records can be added once the number of records reaches 512.<br>Since API version 10, no limit is placed on the number of records in a **PasteData** object. |
+| MIMETYPE_TEXT_HTML<sup>7+</sup> | string | 'text/html'  | MIME type of the HTML content. |
+| MIMETYPE_TEXT_WANT<sup>7+</sup> | string | 'text/want'  | MIME type of the Want content. |
+| MIMETYPE_TEXT_PLAIN<sup>7+</sup> | string | 'text/plain' | MIME type of the plain text content. |
+| MIMETYPE_TEXT_URI<sup>7+</sup> | string | 'text/uri'   | MIME type of the URI content. |
+| MIMETYPE_PIXELMAP<sup>9+</sup> | string | 'pixelMap'   | MIME type of the pixel map. |
 
 ## ValueType<sup>9+</sup>
 
@@ -47,22 +48,18 @@ Enumerates the value types.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | The value is of the string type.|
-| image.PixelMap | The value is of the [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) type.|
-| Want | The value is of the [Want](../apis-ability-kit/js-apis-app-ability-want.md) type.|
-| ArrayBuffer | The value is of the **ArrayBuffer** type.|
+| string | The value is of the string type. |
+| image.PixelMap | The value is of the [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) type. |
+| Want | The value is of the [Want](../apis-ability-kit/js-apis-app-ability-want.md) type. |
+| ArrayBuffer | The value is of the **ArrayBuffer** type. |
 
 ## pasteboard.createData<sup>9+</sup>
 
 createData(mimeType: string, value: ValueType): PasteData
 
-Creates a **PasteData** object of the specified type and creates a **PasteData** instance based on the input MIME type and data content. After this API is called, the system verifies the MIME type, encapsulates the data content, and returns a **PasteData** object that can be used in subsequent pasteboard operations. The value of **mimeType** can contain a maximum of 1024 bytes, and the value type must match the MIME type.
-
-**Use scenarios**: Use this method when you need to save data of a single type (such as plain text, HTML, or images) to the pasteboard.
-
-**Parameter selection suggestions**: Use the defined constant types (for example, **MIMETYPE_TEXT_PLAIN**) for **mimeType**. If you need to pass data in a custom format, you can use a custom MIME type.
+Creates a **PasteData** object of the specified type and creates a **PasteData** instance based on the input MIME type and data content. After this API is called, the system verifies the MIME type, encapsulates the data content, and returns a **PasteData** object that can be used in subsequent pasteboard operations. The value of **mimeType** can contain a maximum of 1024 bytes, and the value type must match the MIME type. Use this method when you need to save data of a single type (such as plain text, HTML, or images) to the pasteboard. Use the defined constant types (for example, **MIMETYPE_TEXT_PLAIN**) for **mimeType**. If you need to pass data in a custom format, you can use a custom MIME type.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -70,22 +67,22 @@ Creates a **PasteData** object of the specified type and creates a **PasteData**
 
 **Parameters**
 
-| Name| Type| Mandatory| Description                                                                                                    |
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- |--------------------------------------------------------------------------------------------------------|
-| mimeType | string | Yes| MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, WANT, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes.|
-| value | [ValueType](#valuetype9) | Yes| Content of custom data. You are advised to select a proper data type based on the actual scenario. Using a large data object will affect the app's copy and paste performance and memory usage. For the **ArrayBuffer** type, you are advised to set a proper data size. For the **PixelMap** type, you are advised to release objects that are no longer used in a timely manner.|
+| mimeType | string | Yes | MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes. |
+| value | [ValueType](#valuetype9) | Yes | Content of custom data. You are advised to select a proper data type based on the actual scenario. Using a large data object will affect the app's copy and paste performance and memory usage. For the **ArrayBuffer** type, you are advised to set a proper data size. For the **PixelMap** type, you are advised to release objects that are no longer used in a timely manner. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteData](#pastedata) |  **PasteData** object.|
+| [PasteData](#pastedata) | **PasteData** object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 
@@ -94,7 +91,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
   ```ts
   // Create an ArrayBuffer data object.
   let dataXml = new ArrayBuffer(256);
-  // Create a PasteData object of the custom MIME type.
+  // Create a pasteboard content object of a custom MIME type.
   let pasteData: pasteboard.PasteData = pasteboard.createData('app/xml', dataXml);
   ```
 
@@ -103,7 +100,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
   ```ts
   // Define the plain text content.
   let dataText = 'hello';
-  // Create a PasteData object of the plain text type.
+  // Create a pasteboard content object of the plain text type.
   let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, dataText);
   ```
 
@@ -111,36 +108,34 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 createData(data: Record&lt;string, ValueType&gt;): PasteData
 
-Creates a **PasteData** object that contains multiple types of data. Multiple MIME data records can be created at a time. After this API is called, the system parses multiple key-value pairs in the record and creates multiple **PasteDataRecord** records. The first MIME type is used as the default type. Data of non-default types is read using [getData](#getdata14).
-
-**Use scenarios**: When an application needs to copy multiple types of data (such as text, URI, and HTML) to the pasteboard at the same time, this API can be used to create a **PasteData** object that contains data of multiple MIME types.
+Creates a **PasteData** object that contains multiple types of data. Multiple MIME data records can be created at a time. After this API is called, the system parses multiple key-value pairs in the record and creates multiple **PasteDataRecord** records. The first MIME type is used as the default type. Data of non-default types is read using [getData](#getdata14). When an application needs to copy multiple types of data (such as text, URI, and HTML) to the pasteboard at the same time, this API can be used to create a **PasteData** object that contains data of multiple MIME types.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
 **Parameters**
 
-| Name| Type| Mandatory| Description |
+| **Name** | Type | **Mandatory** | Description |
 | -------- |------------------------------------------------| -------- |-----------|
-| data | [Record](../../quick-start/introduction-to-arkts.md#object-literal)&lt;string, [ValueType](#valuetype9)&gt;| Yes| The key of **Record** can be the MIME type corresponding to the pasteboard data, including HTML, WANT, plain text, URI, and PixelMap defined in [Constants](#constants). Alternatively, the key could be a custom MIME type, whose parameter, the length of **mimeType**, cannot exceed 1024 bytes.<br>The value of **Record** is the data corresponding to the MIME type specified in the key.<br>The first MIME type specified by the key-value in **Record** is used as the default MIME type of the first **PasteDataRecord** in the **PasteData** object. Data of non-default types can be read only by using the [getData](#getdata14) API.|
+| data | [Record](../../quick-start/arkts-language-guide-collection-types.md#recordkv-type)&lt;string, [ValueType](#valuetype9)&gt; | Yes | The key of **Record** can be the MIME type corresponding to the pasteboard data, including HTML, Want, plain text, URI, and pixel map defined in [Constants](#constants). Alternatively, the key could be a custom MIME type, whose parameter, the length of **mimeType**, cannot exceed 1024 bytes.<br>The value of **Record** is the data corresponding to the MIME type specified in the key.<br>The first MIME type specified by the key-value in **Record** is used as the default MIME type of the first **PasteDataRecord** in the **PasteData** object. Data of non-default types can be read only by using the [getData](#getdata14) API. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteData](#pastedata) |  **PasteData** object.|
+| [PasteData](#pastedata) | **PasteData** object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 
 **Example 1**
 
 ```ts
-// Create a PasteData object that contains multiple MIME types of data.
+// Create a pasteboard content object containing multiple MIME types.
 let pasteData: pasteboard.PasteData = pasteboard.createData({
     'text/plain': 'hello',
     'app/xml': new ArrayBuffer(256),
@@ -150,13 +145,13 @@ let pasteData: pasteboard.PasteData = pasteboard.createData({
 **Example 2**
 
 ```ts
-// Create a Record object to store multiple types of data.
+// Create a Record object to store data of multiple types.
 let record: Record<string, pasteboard.ValueType> = {};
-// Add plain text data.
+// Add plain text type data.
 record[pasteboard.MIMETYPE_TEXT_PLAIN] = 'hello';
-// Add URI data.
+// Add URI type data.
 record[pasteboard.MIMETYPE_TEXT_URI] = 'dataability:///com.example.myapplication1/user.txt';
-// Create a PasteData object.
+// Create a pasteboard content object.
 let pasteData: pasteboard.PasteData = pasteboard.createData(record);
 ```
 
@@ -165,8 +160,6 @@ let pasteData: pasteboard.PasteData = pasteboard.createData(record);
 createRecord(mimeType: string, value: ValueType): PasteDataRecord
 
 Creates a data record of the specified type and encapsulates the data record into a **PasteDataRecord** object. After this API is called, the system encapsulates data of the specified MIME type and returns records that can be added to the **PasteData** object. The value of **mimeType** contains a maximum of 1024 bytes. The value type must match the MIME type. For example, if the MIME type is **MIMETYPE_TEXT_PLAIN**, the value must be of the string type. The parameter cannot be empty.
-
-**API called in pairs**
 
 - The created record takes effect only after being added to the [PasteData](#pastedata) object using [addRecord](#addrecord7).
 - The typical process is as follows: Use [createData](#pasteboardcreatedata9) to create a **PasteData** object, use **createRecord** to create a record, and then use **addRecord** to add the record.
@@ -177,22 +170,22 @@ Creates a data record of the specified type and encapsulates the data record int
 
 **Parameters**
 
-| Name| Type| Mandatory| Description               |
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- |-------------------|
-| mimeType | string | Yes| MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, WANT, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes.|
-| value | [ValueType](#valuetype9) | Yes| Data content of the specified type. You are advised to select a proper data type based on the actual scenario. Using a large data object will affect the pasteboard performance and memory usage. For the **ArrayBuffer** type, you are advised to set a proper data size. For the **PixelMap** type, you are advised to release objects that are no longer used in a timely manner.|
+| mimeType | string | Yes | MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes. |
+| value | [ValueType](#valuetype9) | Yes | Data content of the specified type. You are advised to select a proper data type based on the actual scenario. Using a large data object will affect the pasteboard performance and memory usage. For the **ArrayBuffer** type, you are advised to set a proper data size. For the **PixelMap** type, you are advised to release objects that are no longer used in a timely manner. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | A new paste data record of a specified type.|
+| [PasteDataRecord](#pastedatarecord7) | A new paste data record of a specified type. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types;  3. Parameter verification failed. |
 
@@ -201,16 +194,16 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
   ```ts
   // Create an ArrayBuffer data object.
   let dataXml = new ArrayBuffer(256);
-  // Create a data record of a custom MIME type.
+  // Create a data entry of a custom MIME type.
   let pasteDataRecord: pasteboard.PasteDataRecord = pasteboard.createRecord('app/xml', dataXml);
   ```
 
 **Example 2**
 
   ```ts
-  // Create a PasteData object of the plain text type.
+  // Create a plain text pasteboard content object.
   let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
-  // Create an URI data record.
+  // Create a URI type data entry.
   let record: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_URI, 'file://com.example.myapplication1/data/storage/el2/base/files/file.txt');
   // Replace the first record in the pasteboard.
   pasteData.replaceRecord(0, record);
@@ -220,9 +213,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 getSystemPasteboard(): SystemPasteboard
 
-Obtains a **SystemPasteboard** object and returns a singleton instance of the pasteboard service. After this API is called, the **SystemPasteboard** object can be used to access the read, write, and listening functions of the pasteboard. The same instance is returned each time this API is called. Before calling this API, ensure that the pasteboard service is running properly.
-
-**Use scenarios**: Before performing any read or write operation on the pasteboard, you need to call this API to obtain the **SystemPasteboard** object.
+Obtains a **SystemPasteboard** object and returns a singleton instance of the pasteboard service. After this API is called, the **SystemPasteboard** object can be used to access the read, write, and listening functions of the pasteboard. The same instance is returned each time this API is called. Before calling this API, ensure that the pasteboard service is running properly. Before performing any read or write operation on the pasteboard, you need to call this API to obtain the **SystemPasteboard** object.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -230,14 +221,14 @@ Obtains a **SystemPasteboard** object and returns a singleton instance of the pa
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [SystemPasteboard](#systempasteboard) | **SystemPasteboard** object.|
+| [SystemPasteboard](#systempasteboard) | **SystemPasteboard** object. |
 
-**Example**
+**Example:**
 
 ```ts
-// Obtain the SystemPasteboard object.
+// Obtain the system pasteboard object. 
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 ```
 
@@ -249,11 +240,11 @@ Enumerates the pasteable ranges of pasteboard data.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name                              | Value | Description                                                                                 |
+| Name                               | Value  | Description                                                                                  |
 | ---------------------------------- | --- | ------------------------------------------------------------------------------------- |
-| INAPP                              | 0   | Only intra-application pasting is allowed.                                                             |
+| INAPP                              | 0   | Only intra-application pasting is allowed.                                                              |
 | LOCALDEVICE                        | 1   | Paste is allowed in any application.<!--RP1--><!--RP1End-->  |
-| CROSSDEVICE<sup>(deprecated)</sup> | 2   | Paste is allowed in any application across devices.<br>This API is deprecated since API version 12 without any alternative API or method. <!--RP2--><!--RP2End-->|
+| CROSSDEVICE<sup>(deprecated)</sup> | 2   | Paste is allowed in any application.<br>This API is deprecated since API version 12 without any alternative API or method. <!--RP2--><!--RP2End--> |
 
 ## pasteboard.createHtmlData<sup>(deprecated)</sup>
 
@@ -268,17 +259,17 @@ Creates a **PasteData** object of the HTML type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| htmlText | string | Yes| HTML text. The value must comply with the standard HTML format.|
+| htmlText | string | Yes | HTML text. The value must comply with the standard HTML format. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteData](#pastedata) | **PasteData** object.|
+| [PasteData](#pastedata) | **PasteData** object. |
 
-**Example**
+**Example:**
 
 ```ts
 let html = "<!DOCTYPE html>\n" + "<html>\n" + "<head>\n" + "<meta charset=\"utf-8\">\n" + "<title>HTML-PASTEBOARD_HTML</title>\n" + "</head>\n" + "<body>\n" + "    <h1>HEAD</h1>\n" + "    <p></p>\n" + "</body>\n" + "</html>";
@@ -298,17 +289,17 @@ Creates a **PasteData** object of the Want type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes| Want content.|
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes | Want content. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteData](#pastedata) | **PasteData** object.|
+| [PasteData](#pastedata) | **PasteData** object. |
 
-**Example**
+**Example:**
 
 ```ts
 import { Want } from '@kit.AbilityKit';
@@ -333,17 +324,17 @@ Creates a **PasteData** object of the plain text type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| text | string | Yes| Plain text.|
+| text | string | Yes | Plain text. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteData](#pastedata) | **PasteData** object.|
+| [PasteData](#pastedata) | **PasteData** object. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('content');
@@ -362,17 +353,17 @@ Creates a **PasteData** object of the URI type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| uri | string | Yes| URI text. The value must comply with the standard URI format.|
+| uri | string | Yes | URI text. The value must comply with the standard URI format. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteData](#pastedata) | **PasteData** object.|
+| [PasteData](#pastedata) | **PasteData** object. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createUriData('dataability:///com.example.myapplication1/user.txt');
@@ -391,17 +382,17 @@ Creates a **PasteDataRecord** object of the HTML text type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| htmlText | string | Yes| HTML text. The value must comply with the standard HTML format.|
+| htmlText | string | Yes | HTML text. The value must comply with the standard HTML format. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | **PasteDataRecord** object of the HTML text type.|
+| [PasteDataRecord](#pastedatarecord7) | **PasteDataRecord** object of the HTML text type. |
 
-**Example**
+**Example:**
 
 ```ts
 let html = "<!DOCTYPE html>\n" + "<html>\n" + "<head>\n" + "<meta charset=\"utf-8\">\n" + "<title>HTML-PASTEBOARD_HTML</title>\n" + "</head>\n" + "<body>\n" + "    <h1>HEAD</h1>\n" + "    <p></p>\n" + "</body>\n" + "</html>";
@@ -421,17 +412,17 @@ Creates a **PasteDataRecord** object of the Want type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes| Want content.|
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes | Want content. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | New **PasteDataRecord** object of the Want type.|
+| [PasteDataRecord](#pastedatarecord7) | New **PasteDataRecord** object of the Want type. |
 
-**Example**
+**Example:**
 
 ```ts
 import { Want } from '@kit.AbilityKit';
@@ -456,17 +447,17 @@ Creates a **PasteDataRecord** object of the plain text type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| text | string | Yes| Plain text.|
+| text | string | Yes | Plain text. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | New **PasteDataRecord** object of the plain text type.|
+| [PasteDataRecord](#pastedatarecord7) | New **PasteDataRecord** object of the plain text type. |
 
-**Example**
+**Example:**
 
 ```ts
 let record: pasteboard.PasteDataRecord = pasteboard.createPlainTextRecord('hello');
@@ -485,17 +476,17 @@ Creates a **PasteDataRecord** object of the URI type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| uri | string | Yes| URI text. The value must comply with the standard URI format.|
+| uri | string | Yes | URI text. The value must comply with the standard URI format. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | New **PasteDataRecord** object of the URI type.|
+| [PasteDataRecord](#pastedatarecord7) | New **PasteDataRecord** object of the URI type. |
 
-**Example**
+**Example:**
 
 ```ts
 let record: pasteboard.PasteDataRecord = pasteboard.createUriRecord('dataability:///com.example.myapplication1/user.txt');
@@ -510,14 +501,14 @@ Defines the properties of all data records on the pasteboard, including the time
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name| Type| Read-Only| Optional| Description|
+| Name | Type | Read-Only | Optional | Description |
 | -------- | -------- | -------- | -------- |-------------------------------|
-| additions | Record<string, object> | No| No| Additional property data. It does not allow for dynamic adding of properties. Properties can be added only by re-assigning values. This parameter is left empty by default. For details, see the example of **setProperty**.|
-| mimeTypes | Array&lt;string&gt; | Yes| No| Non-repeating data types of the data records on the pasteboard.|
-| tag | string | No| No| Custom tag. This parameter is left empty by default.|
-| timestamp | number | Yes| No| Timestamp when data is written to the pasteboard (unit: nanoseconds since the device is powered on).|
-| localOnly | boolean | No| No| Whether the pasteboard content is for local access only. The value **true** indicates that content is for local access only, and the value **false** indicates that cross-device data transfer is allowed. The default value is **false**. The value will be overwritten by the value of the **shareOption** attribute. You are advised to use the [ShareOption](#shareoption9) attribute instead.|
-| shareOption<sup>9+</sup> | [ShareOption](#shareoption9) | No| No| Pasteable ranges of pasteboard data. The default value is **CROSSDEVICE**. This parameter is mutually exclusive with **localOnly**. Setting **shareOption** affects the actual value of **localOnly**.|
+| additions | Record<string, object> | No | No | Additional property data. It does not allow for dynamic adding of properties. Properties can be added only by re-assigning values. This parameter is left empty by default. For details, see the example of **setProperty**. |
+| mimeTypes | Array&lt;string&gt; | Yes | No | Non-repeating data types of the data records on the pasteboard. |
+| tag | string | No | No | Custom tag. This parameter is left empty by default. |
+| timestamp | number | Yes | No | Timestamp when data is written to the pasteboard (unit: nanoseconds since the device is powered on). |
+| localOnly | boolean | No | No | Whether the pasteboard content is for local access only. The value **true** indicates that content is for local access only, and the value **false** indicates that cross-device data transfer is allowed. The default value is **false**. The value will be overwritten by the value of the **shareOption** attribute. You are advised to use the [ShareOption](#shareoption9) attribute instead. |
+| shareOption<sup>9+</sup> | [ShareOption](#shareoption9) | No | No | Pasteable ranges of pasteboard data. The default value is **CROSSDEVICE**. This parameter is mutually exclusive with **localOnly**. Setting **shareOption** affects the actual value of **localOnly**. |
 
 ## FileConflictOptions<sup>15+</sup>
 
@@ -527,10 +518,10 @@ Defines options for file copy conflicts.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name     | Value  | Description                                                        |
+| Name      | Value   | Description                                                         |
 | --------- | ---- | ------------------------------------------------------------ |
-| OVERWRITE | 0    | Overwrites the file with the same name in the destination path.                                |
-| SKIP      | 1    | Skips the file with the same name in the destination path. If **SKIP** is set, the copied data of the skipped file is not pasted to the application.|
+| OVERWRITE | 0    | Overwrites the file with the same name in the destination path.                                 |
+| SKIP      | 1    | Skips the file with the same name in the destination path. If **SKIP** is set, the copied data of the skipped file is not pasted to the application. |
 
 ## ProgressIndicator<sup>15+</sup>
 
@@ -540,10 +531,10 @@ Enumerates the progress indicator options. You can use the default progress indi
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name   | Value  | Description                    |
+| Name    | Value   | Description                     |
 | ------- | ---- | ------------------------ |
-| NONE    | 0    | The default progress indicator is not used.|
-| DEFAULT | 1    | The default progress indicator is used.  |
+| NONE    | 0    | The default progress indicator is not used. |
+| DEFAULT | 1    | The default progress indicator is used.   |
 
 ## ProgressInfo<sup>15+</sup>
 
@@ -553,9 +544,9 @@ Defines the progress information. This information is reported only when [Progre
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name    | Type  | Read-Only| Optional| Description                                                      |
+| Name     | Type   | Read-Only | Optional | Description                                                       |
 | -------- | ------ | ---- | ---- | ---------------------------------------------------------- |
-| progress | number | No  | No  | If the progress indicator provided by the system is not used, the system reports the progress percentage of the copy-and-paste task.|
+| progress | number | No   | No   | If the progress indicator provided by the system is not used, the system reports the progress percentage of the copy-and-paste task. |
 
 ## ProgressListener<sup>15+</sup>
 
@@ -569,9 +560,9 @@ Defines a listener for progress data changes. If the default progress indicator 
 
 **Parameters**
 
-| Name  | Type                           | Mandatory| Description                                                        |
+| **Name**   | Type                            | **Mandatory** | Description                                                         |
 | -------- | ------------------------------- | ---- | ------------------------------------------------------------ |
-| progress | [ProgressInfo](#progressinfo15) | Yes  | Defines the progress information. This information is reported only when [ProgressIndicator](#progressindicator15) is set to **NONE**.|
+| progress | [ProgressInfo](#progressinfo15) | Yes   | Defines the progress information. This information is reported only when [ProgressIndicator](#progressindicator15) is set to **NONE**. |
 
 ## ProgressSignal<sup>15+</sup>
 
@@ -589,7 +580,7 @@ Cancels an ongoing copy-and-paste task.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
@@ -623,7 +614,7 @@ struct PasteboardTest {
               systemPasteboard.getDataWithProgress(params).then((pasteData: pasteboard.PasteData) => {
                 console.info('getDataWithProgress success');
               }).catch((err: BusinessError) => {
-                console.error('Failed to get PasteData. Cause: ' + err.message);
+                console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
               })
           })
         }
@@ -641,13 +632,13 @@ Obtains parameters when an application uses the file copy capability provided by
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name               | Type                                         | Read-Only| Optional| Description                                                        |
+| Name                | Type                                          | Read-Only | Optional | Description                                                         |
 | ------------------- | -------------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| destUri             | string                                        | No| Yes| URI of the destination directory for the file copied. If file processing is not supported, this parameter is not required. If the application involves complex file processing policies or needs to distinguish file multipathing storage, you are advised not to set this parameter but let the application copy files by itself. This parameter is left empty by default.|
-| fileConflictOptions | [FileConflictOptions](#fileconflictoptions15) | No| Yes| Options used to resolve file copy conflicts. Set this parameter to **OVERWRITE** when the latest file content must be used in the destination URI. Set this parameter to **SKIP** when the original file in the destination URI needs to be retained to prevent accidental overwriting. The default value is **OVERWRITE**.|
-| progressIndicator   | [ProgressIndicator](#progressindicator15)     | No| No| Progress indicator options. You can use the default progress indicator as required. If this parameter is set to **DEFAULT**, the default system progress indicator is used. If this parameter is set to **NONE**, the app progress indicator is used. Only in the second case, the **progressListener** and **progressSignal** parameters are valid.|
-| progressListener    | [ProgressListener](#progresslistener15)       | No| Yes| Listener for progress data changes, which is used to obtain the pasting progress. This parameter is valid only when **progressIndicator** is set to **NONE**. When **progressIndicator** is set to **DEFAULT**, this parameter is invalid. By default, this parameter is left empty (the progress is not listened to).|
-| progressSignal      | [ProgressSignal](#progresssignal15)           | No| Yes| Function for canceling the paste task. This parameter is valid only when [ProgressIndicator](#progressindicator15) is set to **NONE**. This parameter is left empty by default.|
+| destUri             | string                                        | No | Yes | URI of the destination directory for the file copied. If file processing is not supported, this parameter is not required. If the application involves complex file processing policies or needs to distinguish file multipathing storage, you are advised not to set this parameter but let the application copy files by itself. This parameter is left empty by default. |
+| fileConflictOptions | [FileConflictOptions](#fileconflictoptions15) | No | Yes | Options used to resolve file copy conflicts. Set this parameter to **OVERWRITE** when the latest file content must be used in the destination URI. Set this parameter to **SKIP** when the original file in the destination URI needs to be retained to prevent accidental overwriting. The default value is **OVERWRITE**. |
+| progressIndicator   | [ProgressIndicator](#progressindicator15)     | No | No | Progress indicator options. You can use the default progress indicator as required. If this parameter is set to **DEFAULT**, the default system progress indicator is used. If this parameter is set to **NONE**, the app progress indicator is used. Only in the second case, the **progressListener** and **progressSignal** parameters are valid. |
+| progressListener    | [ProgressListener](#progresslistener15)       | No | Yes | Listener for progress data changes, which is used to obtain the pasting progress. This parameter is valid only when **progressIndicator** is set to **NONE**. When **progressIndicator** is set to **DEFAULT**, this parameter is invalid. By default, this parameter is left empty (the progress is not listened to). |
+| progressSignal      | [ProgressSignal](#progresssignal15)           | No | Yes | Function for canceling the paste task. This parameter is valid only when [ProgressIndicator](#progressindicator15) is set to **NONE**. This parameter is left empty by default. |
 
 ## PasteDataRecord<sup>7+</sup>
 
@@ -659,15 +650,15 @@ Provides **PasteDataRecord** APIs. A **PasteDataRecord** is an abstract definiti
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name| Type| Read-Only| Optional| Description|
+| Name | Type | Read-Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| htmlText| string | No| No| HTML text. The value must comply with the standard HTML format. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | No| No| Want content. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| mimeType | string | No| No| Default data type. Modifications to this attribute are invalid.|
-| plainText | string | No| No| Plain text. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| uri | string | No| No| URI text. The value must comply with the standard URI format. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| pixelMap<sup>9+</sup> | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | No| No| Pixel map. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14).|
-| data<sup>9+</sup> | Record<string, ArrayBuffer> | No| No| Content of custom data. Modifications to this attribute are invalid.|
+| htmlText| string | No | No | HTML text. The value must comply with the standard HTML format. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14). |
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | No | No | Want content. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14). |
+| mimeType | string | No | No | Default data type. Modifications to this attribute are invalid. |
+| plainText | string | No | No | Plain text. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14). |
+| uri | string | No | No | URI text. The value must comply with the standard URI format. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14). |
+| pixelMap<sup>9+</sup> | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | No | No | Pixel map. Modifications to this attribute are invalid. To update the attribute value, use [addEntry](#addentry14). |
+| data<sup>9+</sup> | Record<string, ArrayBuffer> | No | No | Content of custom data. Modifications to this attribute are invalid. |
 
 ### toPlainText<sup>9+</sup>
 
@@ -681,11 +672,11 @@ Forcibly converts HTML, plain, and URI content in **PasteDataRecord** to the pla
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | Plain text.|
+| string | Plain text. |
 
-**Example**
+**Example:**
 
 ```ts
 let record: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_HTML, '<html>hello</html>');
@@ -697,35 +688,35 @@ console.info(`Succeeded in converting to text. Text: ${text}`);
 
 addEntry(type: string, value: ValueType): void
 
-Adds custom data of an extra type to **PasteDataRecord**. The MIME type added using this method is not the default type of **Record**. You can only use the [getData](#getdata14) API to read the corresponding data.
+Adds data of an extra type to **PasteDataRecord**. The MIME type added using this method is not the default type of **Record**. You can only use the [getData](#getdata14) API to read the corresponding data.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
 **Parameters**
 
-| Name  | Type| Mandatory| Description               |
+| **Name**   | Type | **Mandatory** | Description                |
 |-------| -------- | -------- |-------------------|
-| type  | string | Yes| MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, WANT, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes. |
-| value | [ValueType](#valuetype9) | Yes| Content of custom data.         |
+| type  | string | Yes | MIME type of custom data. The value can be a predefined MIME type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The value of **mimeType** cannot exceed 1024 bytes.  |
+| value | [ValueType](#valuetype9) | Yes | Content of custom data.          |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
-// Build an HTML string.
+// Build the HTML content string.
 let html = "<!DOCTYPE html>\n" + "<html>\n" + "<head>\n" + "<meta charset=\"utf-8\">\n" + "<title>HTML-PASTEBOARD_HTML</title>\n" + "</head>\n" + "<body>\n" + "    <h1>HEAD</h1>\n" + "    <p></p>\n" + "</body>\n" + "</html>";
-// Create an URI data record.
+// Create a URI type data entry.
 let record: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_URI, 'dataability:///com.example.myapplication1/user.txt');
-// Add plain text data.
+// Add plain text type data.
 record.addEntry(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
-// Add HTML data.
+// Add HTML type data.
 record.addEntry(pasteboard.MIMETYPE_TEXT_HTML, html);
 ```
 
@@ -733,33 +724,31 @@ record.addEntry(pasteboard.MIMETYPE_TEXT_HTML, html);
 
 getValidTypes(types: Array&lt;string&gt;): Array&lt;string&gt;
 
-Obtains the intersection of the input MIME type and the MIME type of the pasteboard data.
-
-**Use scenarios**: Before pasting, check whether the pasteboard data formats include the formats supported by the app. For example, if the app supports only plain text and HTML, you can call this API to check whether the pasteboard data formats include these formats and determine whether to perform the paste operation based on the returned result.
+Obtains the intersection of the input MIME type and the MIME type of the pasteboard data. Before pasting, check whether the pasteboard data formats include the formats supported by the app. For example, if the app supports only plain text and HTML, you can call this API to check whether the pasteboard data formats include these formats and determine whether to perform the paste operation based on the returned result.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
 **Parameters**
 
-| Name  | Type| Mandatory| Description            |
+| **Name**   | Type | **Mandatory** | Description             |
 |-------| -------- | -------- |----------------|
-| types | Array&lt;string&gt; | Yes| MIME types. The value can be compared with the MIME types of the pasteboard data, and the matched MIME types are returned.|
+| types | Array&lt;string&gt; | Yes | MIME types. The value can be compared with the MIME types of the pasteboard data, and the matched MIME types are returned. |
 
 **Return value**
 
-| Type| Description                                  |
+| Type | Description                                   |
 | -------- |--------------------------------------|
-| Array&lt;string&gt; | Intersection of the input MIME type and the MIME type of the pasteboard data obtained.|
+| Array&lt;string&gt; | Intersection of the input MIME type and the MIME type of the pasteboard data obtained. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
 let html = "<!DOCTYPE html>\n" + "<html>\n" + "<head>\n" + "<meta charset=\"utf-8\">\n" + "<title>HTML-PASTEBOARD_HTML</title>\n" + "</head>\n" + "<body>\n" + "    <h1>HEAD</h1>\n" + "    <p></p>\n" + "</body>\n" + "</html>";
@@ -785,25 +774,25 @@ Obtains custom data of the specified MIME type from **PasteDataRecord**. This AP
 
 **Parameters**
 
-| Name | Type    |Mandatory| Description      |
+| **Name**  | Type     |**Mandatory** | Description       |
 |------|--------|-------- |----------|
-| type | string | Yes| MIME type. The value contains a maximum of 1024 bytes. If the value is out of range, error code 401 is returned.|
+| type | string | Yes | MIME type. The value contains a maximum of 1024 bytes. If the value is out of range, error code 401 is returned. |
 
 **Return value**
 
-| Type                                     | Description                                                                                                                  |
+| Type                                      | Description                                                                                                                   |
 |-----------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| Promise&lt;[ValueType](#valuetype9)&gt; | Promise used to return the custom data of the specified MIME type in **PasteDataRecord**.<br>If **PasteDataRecord** contains data of multiple MIME types, the non-**PasteDataRecord** data of the default MIME type can be obtained only through this API.|
+| Promise&lt;[ValueType](#valuetype9)&gt; | Promise used to return the custom data of the specified MIME type in **PasteDataRecord**.<br>If **PasteDataRecord** contains data of multiple MIME types, the non-**PasteDataRecord** data of the default MIME type can be obtained only through this API. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -816,13 +805,13 @@ record.getData(pasteboard.MIMETYPE_TEXT_PLAIN).then((value: pasteboard.ValueType
     let textPlainContent = value as string;
     console.info('Success to get text/plain value. value is: ' + textPlainContent);
 }).catch((err: BusinessError) => {
-    console.error('Failed to get text/plain value. Cause: ' + err.message);
+    console.error(`Failed to get text/plain value. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 record.getData(pasteboard.MIMETYPE_TEXT_URI).then((value: pasteboard.ValueType) => {
     let uri = value as string;
     console.info('Success to get text/uri value. value is: ' + uri);
 }).catch((err: BusinessError) => {
-    console.error('Failed to get text/uri value. Cause: ' + err.message);
+    console.error(`Failed to get text/uri value. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -839,19 +828,19 @@ Forcibly converts the content in a **PasteData** object to text. This API uses a
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;string&gt; | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the text obtained from the conversion. Otherwise, **err** is error information.|
+| callback | AsyncCallback&lt;string&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the text obtained from the conversion. Otherwise, **err** is error information. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -859,7 +848,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let record: pasteboard.PasteDataRecord = pasteboard.createUriRecord('dataability:///com.example.myapplication1/user.txt');
 record.convertToText((err: BusinessError, data: string) => {
     if (err) {
-        console.error(`Failed to convert to text. Cause: ${err.message}`);
+        console.error(`Failed to convert to text. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info(`Succeeded in converting to text. Data: ${data}`);
@@ -879,11 +868,11 @@ Forcibly converts the content in a **PasteData** object to text. This API uses a
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;string&gt; | Promise used to return the text obtained from the conversion.|
+| Promise&lt;string&gt; | Promise used to return the text obtained from the conversion. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -892,7 +881,7 @@ let record: pasteboard.PasteDataRecord = pasteboard.createUriRecord('dataability
 record.convertToText().then((data: string) => {
     console.info(`Succeeded in converting to text. Data: ${data}`);
 }).catch((err: BusinessError) => {
-    console.error(`Failed to convert to text. Cause: ${err.message}`);
+    console.error(`Failed to convert to text. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -916,24 +905,24 @@ Obtains the plain text of the primary record.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | Plain text. If the **PasteData** object does not contain plain text, **undefined** is returned by default.|
+| string | Plain text. If the **PasteData** object does not contain plain text, **undefined** is returned by default. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain the SystemPasteboard object.
+// Obtain the system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Asynchronously read the pasteboard data.
+// Read the pasteboard data asynchronously.
 systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
     // Obtain the plain text content from the pasteboard.
     let text: string = pasteData.getPrimaryText();
 }).catch((err: BusinessError) => {
-    // Handle the failure of obtaining the content.
-    console.error('Failed to get PasteData. Cause: ' + err.message);
+    // Process the case where the acquisition fails.
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -949,11 +938,11 @@ Obtains the HTML content of the primary record.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | HTML content. If the **PasteData** object does not contain HTML content, **undefined** is returned by default.|
+| string | HTML content. If the **PasteData** object does not contain HTML content, **undefined** is returned by default. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -962,7 +951,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
     let htmlText: string = pasteData.getPrimaryHtml();
 }).catch((err: BusinessError) => {
-    console.error('Failed to get PasteData. Cause: ' + err.message);
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -978,11 +967,11 @@ Obtains the **Want** object of the primary record.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Want object. If the **PasteData** object does not contain the **Want** object, **undefined** is returned by default.|
+| [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Want object. If the **PasteData** object does not contain the **Want** object, **undefined** is returned by default. |
 
-**Example**
+**Example:**
 
 ```ts
 import { Want } from '@kit.AbilityKit';
@@ -992,7 +981,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
     let want: Want = pasteData.getPrimaryWant();
 }).catch((err: BusinessError) => {
-    console.error('Failed to get PasteData. Cause: ' + err.message);
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -1008,11 +997,11 @@ Obtains the URI of the primary record.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | URI content. If the **PasteData** object does not contain the URI, **undefined** is returned by default.|
+| string | URI content. If the **PasteData** object does not contain the URI, **undefined** is returned by default. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1021,7 +1010,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
     let uri: string = pasteData.getPrimaryUri();
 }).catch((err: BusinessError) => {
-    console.error('Failed to get PasteData. Cause: ' + err.message);
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -1037,16 +1026,16 @@ Obtains the pixel map of the primary record.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | Pixel map. If the **PasteData** object does not contain the pixel map, **undefined** is returned by default.|
+| [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | Pixel map. If the **PasteData** object does not contain the pixel map, **undefined** is returned by default. |
 
-**Example**
+**Example:**
 
 ```ts
 import { image } from '@kit.ImageKit';
 
-// Create a buffer for storing image data.
+// Create an image data buffer.
 let buffer = new ArrayBuffer(128);
 // Define the image size.
 let realSize: image.Size = { height: 3, width: 5 };
@@ -1067,7 +1056,7 @@ image.createPixelMap(buffer, opt).then((pixelMap: image.PixelMap) => {
 
 addRecord(record: PasteDataRecord): void
 
-Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [PasteDataProperty](#pastedataproperty7). The parameters cannot be empty. Otherwise, the operation is invalid.
+Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [PasteDataProperty](#pastedataproperty7). The parameters cannot be empty. Otherwise, the operation fails.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1075,16 +1064,16 @@ Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [Pa
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| record | [PasteDataRecord](#pastedatarecord7) | Yes| Record to be added. After this parameter is set, the record is added to the pasteboard and the **mimeTypes** attribute list is updated.|
+| record | [PasteDataRecord](#pastedatarecord7) | Yes | Record to be added. After this parameter is set, the record is added to the pasteboard and the **mimeTypes** attribute list is updated. |
 
-**Example**
+**Example:**
 
 ```ts
-// Create a PasteData object of the URI type.
+// Create a pasteboard content object of the URI type.
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, 'dataability:///com.example.myapplication1/user.txt');
-// Create a data record of the plain text type.
+// Create a data entry of the plain text type.
 let textRecord: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
 let html: string = "<!DOCTYPE html>\n" + "<html>\n" + "<head>\n" + "<meta charset=\"utf-8\">\n" + "<title>HTML-PASTEBOARD_HTML</title>\n" + "</head>\n" + "<body>\n" + "    <h1>HEAD</h1>\n" + "    <p></p>\n" + "</body>\n" + "</html>";
 let htmlRecord: pasteboard.PasteDataRecord = pasteboard.createRecord(pasteboard.MIMETYPE_TEXT_HTML, html);
@@ -1096,9 +1085,7 @@ pasteData.addRecord(htmlRecord);
 
 addRecord(mimeType: string, value: ValueType): void
 
-Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [PasteDataProperty](#pastedataproperty7). The parameters cannot be empty. Otherwise, the operation fails.
-
-**Use scenarios**: Use this method to add additional data records to an existing **PasteData** object when the pasteboard needs to contain multiple types of data, for example, plain text and HTML.
+Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [PasteDataProperty](#pastedataproperty7). The parameters cannot be empty. Otherwise, the operation fails. Use this method to add additional data records to an existing **PasteData** object when the pasteboard needs to contain multiple types of data, for example, plain text and HTML.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1106,21 +1093,21 @@ Adds a data record to this pasteboard, and adds its type to **mimeTypes** in [Pa
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| mimeType | string | Yes| MIME type of data. The value contains a maximum of 1024 bytes. If the value is out of range, error code 401 is returned.|
-| value | [ValueType](#valuetype9) | Yes| Data content. After this parameter is set, the pasteboard data properties are updated, including the timestamp, data type, and pasteable scope.|
+| mimeType | string | Yes | MIME type of data. The value contains a maximum of 1024 bytes. If the value is out of range, error code 401 is returned. |
+| value | [ValueType](#valuetype9) | Yes | Data content. After this parameter is set, the pasteboard data properties are updated, including the timestamp, data type, and pasteable scope. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
-| 12900002 | The number of records exceeds the upper limit, <br>**Applicable versions**: 9|
+| 12900002 | The number of records exceeds the upper limit. <br>**Applicable versions**: 9 |
 
-**Example**
+**Example:**
 
   ```ts
   let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_URI, 'dataability:///com.example.myapplication1/user.txt');
@@ -1141,11 +1128,11 @@ Obtains MIME types of [PasteDataProperty](#pastedataproperty7) on the pasteboard
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Array&lt;string&gt; | Non-repeating data types of the data records on the pasteboard.|
+| Array&lt;string&gt; | Non-repeating data types of the data records on the pasteboard. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1164,11 +1151,11 @@ Obtains the data type of the primary record in this pasteboard.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | Data type of the primary record.|
+| string | Data type of the primary record. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1187,11 +1174,11 @@ Obtains the property of the pasteboard data.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataProperty](#pastedataproperty7) | Property of the pasteboard data.|
+| [PasteDataProperty](#pastedataproperty7) | Property of the pasteboard data. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1210,30 +1197,30 @@ Sets a [PasteDataProperty](#pastedataproperty7) object.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| property | [PasteDataProperty](#pastedataproperty7) | Yes| Data properties. After this parameter is set, the pasteboard data properties updated, including the timestamp, data type, and pasteable scope.|
+| property | [PasteDataProperty](#pastedataproperty7) | Yes | Data properties. After this parameter is set, the pasteboard data properties updated, including the timestamp, data type, and pasteable scope. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 // Define the type of the additional property.
 type AdditionType = Record<string, Record<string, Object>>;
 
-// Create a PasteData object of the HTML type.
+// Create an HTML-type pasteboard content object.
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_HTML, 'application/xml');
-// Obtain a PasteDataProperty object.
+// Obtain the pasteboard property object.
 let prop: pasteboard.PasteDataProperty = pasteData.getProperty();
 prop.shareOption = pasteboard.ShareOption.INAPP;
-// Note that attributes cannot be added to additions. Attributes can be added only by re-assigning values.
+// Note that appending properties to addition is not supported. The purpose of appending properties can only be achieved by reassigning the value.
 prop.additions = { 'TestOne': { 'Test': 123 }, 'TestTwo': { 'Test': 'additions' } } as AdditionType;
 prop.tag = 'TestTag';
 pasteData.setProperty(prop);
@@ -1282,26 +1269,26 @@ Obtains the record with a specific index from the pasteboard.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| index | number | Yes| Index of the target record. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 12900001 is triggered.|
+| index | number | Yes | Index of the target record. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 12900001 is triggered. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | Record with the specified index.|
+| [PasteDataRecord](#pastedatarecord7) | Record with the specified index. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
-| 12900001 | The index is out of the record. |
+| 12900001 | The index is out of range. |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1320,11 +1307,11 @@ Obtains the number of records in the pasteboard.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| number | Number of records.|
+| number | Number of records. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1335,7 +1322,7 @@ let count: number = pasteData.getRecordCount();
 
 getTag(): string
 
-Obtains the custom tag from the pasteboard. If no custom tag is set, null is returned.
+Obtains the custom tag from the pasteboard content. If no custom tag is set, an empty string is returned.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1343,11 +1330,11 @@ Obtains the custom tag from the pasteboard. If no custom tag is set, null is ret
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| string | Custom tag. If no custom tag is set, null is returned.|
+| string | Custom tag. If no custom tag is set, an empty string is returned. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1366,25 +1353,25 @@ Checks whether the pasteboard contains data of the specified MIME type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| mimeType | string | Yes| Type of the data to query. The value can be a predefined type listed in [Constants](#constants), including HTML, WANT, plain text, URI, and pixel map, or a custom MIME type. The length cannot exceed 1024 bytes.|
+| mimeType | string | Yes | Type of the data to query. The value can be a predefined type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The length of the data type string cannot exceed 1024 bytes. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| boolean | Returns **true** if the specified data type exists; returns **false** otherwise.|
+| boolean | Returns **true** if the specified data type exists; returns **false** otherwise. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1403,20 +1390,20 @@ Removes the record with a specific index from the pasteboard.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| index | number | Yes| Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 12900001 is triggered.|
+| index | number | Yes | Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 12900001 is triggered. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
-| 12900001 | The index is out of the record. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 12900001 | The index is out of range. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1435,21 +1422,21 @@ Replaces the record with a specific index from the pasteboard.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| index | number | Yes| Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 12900001 is triggered.|
-| record | [PasteDataRecord](#pastedatarecord7) | Yes| New record. After this parameter is set, the original record with the specified index is replaced.|
+| index | number | Yes | Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 12900001 is triggered. |
+| record | [PasteDataRecord](#pastedatarecord7) | Yes | New record. After this parameter is set, the original record with the specified index is replaced. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
-| 12900001 | The index is out of the record. |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 12900001 | The index is out of range. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -1461,11 +1448,7 @@ pasteData.replaceRecord(0, record);
 
 pasteStart(): void
 
-Notifies the pasteboard service to retain the cross-device channel before reading data from the pasteboard. Notifies the pasteboard service to retain the cross-device link before accessing cross-device data in the pasteboard. The cross-device link is used to connect to the peer device and transfer files from the peer device to the local device. If this API is not called, the cross-device link will be automatically disconnected 30 seconds later. It is applicable to the cross-device pasting scenario.
-
-**Use scenarios**: This API is used when you need to ensure that the cross-device channel for pasteboard data transfer remains connected for subsequent reading of the pasteboard data from the peer device.
-
-**API called in pairs**
+Notifies the pasteboard service to retain the cross-device channel before reading data from the pasteboard. Notifies the pasteboard service to retain the cross-device link before accessing cross-device data in the pasteboard. The cross-device link is used to connect to the peer device and transfer files from the peer device to the local device. If this API is not called, the cross-device link will be automatically disconnected 30 seconds later. It is applicable to the cross-device pasting scenario. This API is used when you need to ensure that the cross-device channel for pasteboard data transfer remains connected for subsequent reading of the pasteboard data from the peer device.
 
 - This API must be used with [pasteComplete](#pastecomplete12) in pairs.
 - Calling sequence: Call **pasteStart()** to notify the system to reserve the channel. After data processing is complete, call **pasteComplete()** to notify the system that the processing is complete.
@@ -1473,7 +1456,7 @@ Notifies the pasteboard service to retain the cross-device channel before readin
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1481,7 +1464,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) => {
     if (err) {
-        console.error('Failed to get PasteData. Cause: ' + err.message);
+        console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     pasteData.pasteStart();
@@ -1504,7 +1487,7 @@ For details about how to use **pasteComplete()** and other APIs, see the followi
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1512,7 +1495,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) => {
     if (err) {
-        console.error('Failed to get PasteData. Cause: ' + err.message);
+        console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     pasteData.pasteStart();
@@ -1535,11 +1518,11 @@ Adds an HTML record to this pasteboard, and adds **MIMETYPE_TEXT_HTML** to **mim
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| htmlText | string | Yes| HTML text. The value must comply with the standard HTML format.|
+| htmlText | string | Yes | HTML text. The value must comply with the standard HTML format. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1561,11 +1544,11 @@ Adds a Want record to this pasteboard, and adds **MIMETYPE_TEXT_WANT** to **mime
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes| Want object.|
+| want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | Yes | Want object. |
 
-**Example**
+**Example:**
 
 ```ts
 import { Want } from '@kit.AbilityKit';
@@ -1592,11 +1575,11 @@ Adds a plain text record to this pasteboard, and adds **MIMETYPE_TEXT_PLAIN** to
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| text | string | Yes| Plain text.|
+| text | string | Yes | Plain text. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1617,11 +1600,11 @@ Adds a URI record to this pasteboard, and adds **MIMETYPE_TEXT_URI** to **mimeTy
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| uri | string | Yes| URI content.|
+| uri | string | Yes | URI content. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1632,7 +1615,7 @@ pasteData.addUriRecord('dataability:///com.example.myapplication1/user.txt');
 
 getRecordAt(index: number): PasteDataRecord
 
-Obtains the record with a specific index from the pasteboard.
+Obtains the entry at the specified index in the pasteboard content.
 > **NOTE**
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [getRecord](#getrecord9) instead.
@@ -1641,25 +1624,25 @@ Obtains the record with a specific index from the pasteboard.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| index | number | Yes| Index of the target record. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 401 is returned.|
+| index | number | Yes | Index of the target record. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 401 is returned. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| [PasteDataRecord](#pastedatarecord7) | Record with the specified index.|
+| [PasteDataRecord](#pastedatarecord7) | Record with the specified index. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1670,7 +1653,7 @@ let record: pasteboard.PasteDataRecord = pasteData.getRecordAt(0);
 
 hasMimeType(mimeType: string): boolean
 
-Checks whether the pasteboard contains data of the specified type.
+Checks whether the pasteboard content contains the specified data type.
 > **NOTE**
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [hasType](#hastype9) instead.
@@ -1679,25 +1662,25 @@ Checks whether the pasteboard contains data of the specified type.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| mimeType | string | Yes| Type of the data to query. The value can be a predefined type listed in [Constants](#constants), including HTML, WANT, plain text, URI, and pixel map, or a custom MIME type. The length cannot exceed 1024 bytes.|
+| mimeType | string | Yes | Type of the data to query. The value can be a predefined type listed in [Constants](#constants), including HTML, Want, plain text, URI, and pixel map, or a custom MIME type. The length cannot exceed 1024 bytes. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| boolean | Returns **true** if the specified data type exists; returns **false** otherwise.|
+| boolean | Returns **true** if the specified data type exists; returns **false** otherwise. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1708,7 +1691,7 @@ let hasType: boolean = pasteData.hasMimeType(pasteboard.MIMETYPE_TEXT_PLAIN);
 
 removeRecordAt(index: number): boolean
 
-Removes the record with a specific index from the pasteboard.
+Removes the entry at the specified index from the pasteboard content.
 > **NOTE**
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [removeRecord](#removerecord9) instead.
@@ -1717,25 +1700,25 @@ Removes the record with a specific index from the pasteboard.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| index | number | Yes| Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 401 is returned.|
+| index | number | Yes | Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 401 is returned. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| boolean | The value **true** is returned if the record with the specified index is successfully removed; the value **false** is returned if the record fails to be removed (for example, the specified index does not exist or is out of range).|
+| boolean | The value **true** is returned if the record with the specified index is successfully removed; the value **false** is returned if the record fails to be removed (for example, the specified index does not exist or is out of range). |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1745,7 +1728,7 @@ let isRemove: boolean = pasteData.removeRecordAt(0);
 
 replaceRecordAt(index: number, record: PasteDataRecord): boolean
 
-Replaces the record with a specific index from the pasteboard.
+Replaces the entry at the specified index in the pasteboard content.
 > **NOTE**
 >
 > This API is supported since API version 7 and deprecated since API version 9. You are advised to use [replaceRecord](#replacerecord9) instead.
@@ -1754,18 +1737,18 @@ Replaces the record with a specific index from the pasteboard.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| index | number | Yes| Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 401 is returned.|
-| record | [PasteDataRecord](#pastedatarecord7) | Yes| New record.|
+| index | number | Yes | Specified index. The value ranges from 0 to the value of **getRecordCount()** minus 1. If the value is out of range, error code 401 is returned. |
+| record | [PasteDataRecord](#pastedatarecord7) | Yes | New record. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| boolean | The value **true** is returned if the record with the specified index is successfully replaced; the value **false** is returned if the record fails to be removed (for example, the specified index does not exist or is out of range, or the parameter is empty).|
+| boolean | The value **true** is returned if the record with the specified index is successfully replaced; the value **false** is returned if the record fails to be removed (for example, the specified index does not exist or is out of range, or the parameter is empty). |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('hello');
@@ -1775,7 +1758,7 @@ let isReplace: boolean = pasteData.replaceRecordAt(0, record);
 
 ## SystemPasteboard
 
-Provides **SystemPasteboard** APIs.
+**SystemPasteboard** object.
 
 Before calling any **SystemPasteboard** API, you must obtain a **SystemPasteboard** object using [getSystemPasteboard](#pasteboardgetsystempasteboard).
 
@@ -1787,11 +1770,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 
 on(type: 'update', callback: () =&gt;void): void
 
-Subscribes to the content change event of the system pasteboard. After this method is called, the system registers a listener in the pasteboard service. The callback is triggered when content is written, cleared, or modified in the pasteboard. Multiple listeners can be registered. You need to call **off('update')** to unsubscribe from the content change event at a proper time to release resources.
-
-**Use scenarios**: This API is called when an app needs to respond to pasteboard content changes in real time, for example, to automatically detect data in a specific format or to implement intelligent paste suggestions.
-
-**API called in pairs**
+Subscribes to the content change event of the system pasteboard. After this method is called, the system registers a listener in the pasteboard service. The callback is triggered when content is written, cleared, or modified in the pasteboard. Multiple listeners can be registered. You need to call **off('update')** to unsubscribe from the content change event at a proper time to release resources. This API is called when an app needs to respond to pasteboard content changes in real time, for example, to automatically detect data in a specific format or to implement intelligent paste suggestions.
 
 - Call [off('update')](#offupdate7) to unsubscribe from the content change event of the system pasteboard when it is no longer needed.
 - If the event is not unsubscribed from, the callback function will continuously listen for pasteboard changes, which may cause memory leaks or the callback being triggered from multiple times.
@@ -1801,25 +1780,25 @@ Subscribes to the content change event of the system pasteboard. After this meth
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| type | string | Yes| Event type. The value **'update'** indicates changes in the pasteboard content. Other values are invalid.|
-| callback | function | Yes| Callback invoked when the pasteboard content changes.|
+| type | string | Yes | Event type. The value **'update'** indicates changes in the pasteboard content. Other values are invalid. |
+| callback | function | Yes | Callback invoked when the pasteboard content changes. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
-// Obtain the SystemPasteboard object.
+// Obtain the system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Define a callback to be invoked when the pasteboard content changes.
+// Define the callback function for the pasteboard content change. 
 let listener = () => {
     console.info('The system pasteboard has changed.');
 };
@@ -1833,8 +1812,6 @@ off(type: 'update', callback?: () =&gt;void): void
 
 Unsubscribes from the system pasteboard content change event.
 
-**API called in pairs**
-
 - This API is used to unsubscribe from the event subscribed to by **on('update')**.
 - This API can be called only after an event has been subscribed to.
 - If the **callback** parameter is not specified, listening will be disabled for all callbacks registered by the current application.
@@ -1843,29 +1820,29 @@ Unsubscribes from the system pasteboard content change event.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description                                                     |
+| **Name** | Type | **Mandatory** | Description                                                      |
 | -------- | -------- | -------- |---------------------------------------------------------|
-| type | string | Yes| Event type. The value **'update'** indicates changes in the pasteboard content.                             |
-| callback | function | No| Callback invoked when the pasteboard content changes. If this parameter is not specified, listening will be disabled for all callbacks registered by the current application.|
+| type | string | Yes | Event type. The value **'update'** indicates changes in the pasteboard content.                              |
+| callback | function | No | Callback invoked when the pasteboard content changes. If this parameter is not specified, listening will be disabled for all callbacks registered by the current application.|
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
-// Obtain the SystemPasteboard object.
+// Obtain the system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Define a callback to be invoked when the pasteboard content changes.
+// Define the callback function for the pasteboard content change. 
 let listener = () => {
     console.info('The system pasteboard has changed.');
 };
-// Subscribe to the pasteboard content change event.
+// Unsubscribe from the pasteboard content change event.
 systemPasteboard.off('update', listener);
 ```
 
@@ -1873,9 +1850,7 @@ systemPasteboard.off('update', listener);
 
 clearData(callback: AsyncCallback&lt;void&gt;): void
 
-Clears the system pasteboard. This API uses an asynchronous callback to return the result. After this API is called, the system deletes all data from the pasteboard and triggers the registered listener callback **'update'**. After the pasteboard is cleared, it will contain no data, and **false** will be returned for **hasData**.
-
-**Use scenarios**: This API can be used to clear the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [clearDataSync](#cleardatasync11), this API does not block the UI thread and is more suitable for UI interactions.
+Clears the system pasteboard. This API uses an asynchronous callback to return the result. After this API is called, the system deletes all data from the pasteboard and triggers the registered listener callback **'update'**. After the pasteboard is cleared, it will contain no data, and **false** will be returned for **hasData**. This API can be used to clear the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [clearDataSync](#cleardatasync11), this API does not block the UI thread and is more suitable for UI interactions.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1883,27 +1858,27 @@ Clears the system pasteboard. This API uses an asynchronous callback to return t
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;void&gt; | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
-// Obtain the SystemPasteboard object.
+// Obtain the system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 // Clear the system pasteboard content.
 systemPasteboard.clearData((err, data) => {
     if (err) {
-        console.error(`Failed to clear the pasteboard. Cause: ${err.message}`);
+        console.error(`Failed to clear the pasteboard. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info('Succeeded in clearing the pasteboard.');
@@ -1922,11 +1897,11 @@ Clears the system pasteboard. This API uses a promise to return the result.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -1935,7 +1910,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.clearData().then((data: void) => {
     console.info('Succeeded in clearing the pasteboard.');
 }).catch((err: BusinessError) => {
-    console.error(`Failed to clear the pasteboard. Cause: ${err.message}`);
+    console.error(`Failed to clear the pasteboard. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -1943,15 +1918,7 @@ systemPasteboard.clearData().then((data: void) => {
 
 setData(data: PasteData, callback: AsyncCallback&lt;void&gt;): void
 
-Writes a **PasteData** object to the pasteboard. This API uses an asynchronous callback to return the result. After this API is called, the system writes the data of the **PasteData** object to the pasteboard. After the data is written successfully, other apps can read the data from the pasteboard. The written data will replace the existing data in the pasteboard.
-
-**Constraints**
-
-- If another copy or paste operation is in progress, error code 27787277 is returned.
-- If the copy operation is prohibited, error code 27787278 is returned.
-- The **PasteData** object cannot be empty.
-
-**Use scenarios**: This API can be used to write data to the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked. Unlike [setDataSync](#setdatasync11), **setData** does not block the UI thread.
+Writes a **PasteData** object to the pasteboard. This API uses an asynchronous callback to return the result. After this API is called, the system writes the data of the **PasteData** object to the pasteboard. After the data is written successfully, other apps can read the data from the pasteboard. The written data will replace the existing data in the pasteboard. This API can be used to write data to the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked. Unlike [setDataSync](#setdatasync11), **setData** does not block the UI thread.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1959,32 +1926,32 @@ Writes a **PasteData** object to the pasteboard. This API uses an asynchronous c
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| data | [PasteData](#pastedata) | Yes| **PasteData** object. After this parameter is set, the data is written to the system pasteboard for the app to read and paste.|
-| callback | AsyncCallback&lt;void&gt; | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
+| data | [PasteData](#pastedata) | Yes | **PasteData** object. After this parameter is set, the data is written to the system pasteboard for the app to read and paste. |
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 27787277 | Another copy or paste operation is in progress. |
 | 27787278 | Replication is prohibited. |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
-// Create a PasteData object of the plain text type.
+// Create a plain text pasteboard content object.
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'content');
-// Obtain the SystemPasteboard object.
+// Obtain the system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Write data to the system pasteboard.
+// Write the data to the system pasteboard.
 systemPasteboard.setData(pasteData, (err, data) => {
     if (err) {
-        console.error('Failed to set PasteData. Cause: ' + err.message);
+        console.error(`Failed to set PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info('Succeeded in setting PasteData.');
@@ -1995,9 +1962,7 @@ systemPasteboard.setData(pasteData, (err, data) => {
 
 setData(data: PasteData): Promise&lt;void&gt;
 
-Writes a **PasteData** object to the pasteboard. This API uses a promise to return the result.
-
-**Use scenarios**: This API can be used to write date to the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [setDataSync](#setdatasync11), this API does not block the UI thread and is more suitable for UI interactions.
+Writes a **PasteData** object to the pasteboard. This API uses a promise to return the result. This API can be used to write data to the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [setDataSync](#setdatasync11), this API does not block the UI thread and is more suitable for UI interactions.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2005,40 +1970,40 @@ Writes a **PasteData** object to the pasteboard. This API uses a promise to retu
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| data | [PasteData](#pastedata) | Yes| **PasteData** object. Before calling this API, ensure that no other copy or paste operation is in progress.|
+| data | [PasteData](#pastedata) | Yes | **PasteData** object. Before calling this API, ensure that no other copy or paste operation is in progress. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 27787277 | Another copy or paste operation is in progress. |
 | 27787278 | Replication is prohibited. |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Create a PasteData object of the plain text type.
+// Create a plain text pasteboard content object.
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'content');
-// Obtain the SystemPasteboard object.
+// Obtain a system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Write data to the system pasteboard.
+// Write the data to the system pasteboard.
 systemPasteboard.setData(pasteData).then((data: void) => {
     console.info('Succeeded in setting PasteData.');
 }).catch((err: BusinessError) => {
-    console.error('Failed to set PasteData. Cause: ' + err.message);
+    console.error(`Failed to set PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2048,7 +2013,9 @@ getData(callback: AsyncCallback&lt;PasteData&gt;): void
 
 Obtains data from the system pasteboard and encapsulates the data into a **PasteData** object. This API uses an asynchronous callback to return the result. After this API is called, the system reads the current content from the pasteboard service and returns a **PasteData** object using a callback. After the data is read successfully, the app can obtain the specific data content (such as text, HTML, and URI) using the **PasteData** object. This API can be used to read data from the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked. Compared with [getDataSync](#getdatasync11), **getData** does not block the UI thread and is suitable for processing a large amount of data or remote data.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD. While most applications must [request permissions to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md), those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+
+**Required permissions**: ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2056,31 +2023,31 @@ Obtains data from the system pasteboard and encapsulates the data into a **Paste
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;[PasteData](#pastedata)&gt; | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the system pasteboard data. Otherwise, **err** is an error object.|
+| callback | AsyncCallback&lt;[PasteData](#pastedata)&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the system pasteboard data. Otherwise, **err** is an error object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 27787277 | Another copy or paste operation is in progress. |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>**Applicable versions**: 12 and later|
+| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>**Applicable versions**: 12 and later |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain the SystemPasteboard object.
+// Obtain a system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) => {
     if (err) {
-        console.error('Failed to get PasteData. Cause: ' + err.message);
+        console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     // Obtain the plain text content from the pasteboard.
@@ -2092,11 +2059,11 @@ systemPasteboard.getData((err: BusinessError, pasteData: pasteboard.PasteData) =
 
 getData(): Promise&lt;PasteData&gt;
 
-Obtains data from the system pasteboard and encapsulates the data into a **PasteData** object. This API uses a promise to return the result. This API can be used to read data from the pasteboard asynchronously, such as when the UI response is required or the main thread should not be blocked.
+Reads the system pasteboard content and returns the pasteboard data encapsulated as a **PasteData** object. This API uses a promise to return the result. It is applicable to scenarios where the pasteboard content needs to be read asynchronously, such as response-first UI and avoiding blocking the main thread.
 
-**Use scenarios**: This API can be used when an app needs to read data from the pasteboard using [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata).
+To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD. While most applications must [request permissions to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md), those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+**Required permissions**: ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2104,32 +2071,32 @@ Obtains data from the system pasteboard and encapsulates the data into a **Paste
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;[PasteData](#pastedata)&gt; | Promise used to return the system pasteboard data.|
+| Promise&lt;[PasteData](#pastedata)&gt; | Promise used to return the system pasteboard data. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 27787277 | Another copy or paste operation is in progress. |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>**Applicable versions**: 12 and later|
+| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>**Applicable versions**: 12 and later |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain the SystemPasteboard object.
+// Obtain a system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getData().then((pasteData: pasteboard.PasteData) => {
     // Obtain the plain text content from the pasteboard.
     let text: string = pasteData.getPrimaryText();
 }).catch((err: BusinessError) => {
-    console.error('Failed to get PasteData. Cause: ' + err.message);
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2145,11 +2112,11 @@ Checks whether the pasteboard data is on a remote device. Transferring data acro
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| boolean | Returns the check result. The value **true** indicates that the pasteboard data is on a remote device, and **false** indicates the opposite. Default value: **false**.|
+| boolean | Returns the check result. The value **true** indicates that the pasteboard data is on a remote device, and **false** indicates the opposite. Default value: **false**. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2163,9 +2130,7 @@ console.info(`Succeeded in checking the remote data. Result: ${result}`);
 
 hasData(callback:  AsyncCallback&lt;boolean&gt;): void
 
-Checks whether the system pasteboard contains data. This API uses an asynchronous callback to return the result.
-
-**Use scenarios**: This API can be used to check whether the pasteboard contains data. asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [hasDataSync](#hasdatasync11), this API does not block the UI thread and is more suitable for UI interactions.
+Checks whether the system pasteboard contains data. This API uses an asynchronous callback to return the result. This API can be used to check whether the pasteboard contains data asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [hasDataSync](#hasdatasync11), this API does not block the UI thread and is more suitable for UI interactions.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2173,19 +2138,19 @@ Checks whether the system pasteboard contains data. This API uses an asynchronou
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;boolean&gt; | Yes| Callback used to return the result of whether pasteboard contains data. Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise.|
+| callback | AsyncCallback&lt;boolean&gt; | Yes | Callback used to return the result of whether pasteboard contains data. Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2193,7 +2158,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.hasData((err: BusinessError, data: boolean) => {
     if (err) {
-        console.error(`Failed to check the PasteData. Cause: ${err.message}`);
+        console.error(`Failed to check the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info(`Succeeded in checking the PasteData. Data: ${data}`);
@@ -2212,11 +2177,11 @@ Checks whether the system pasteboard contains data. This API uses a promise to r
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;boolean&gt; | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise.|
+| Promise&lt;boolean&gt; | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2225,7 +2190,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.hasData().then((data: boolean) => {
     console.info(`Succeeded in checking the PasteData. Data: ${data}`);
 }).catch((err: BusinessError) => {
-    console.error(`Failed to check the PasteData. Cause: ${err.message}`);
+    console.error(`Failed to check the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2242,25 +2207,25 @@ Clears the system pasteboard. This API uses an asynchronous callback to return t
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;void&gt; | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
+| callback | AsyncCallback&lt;void&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.clear((err, data) => {
     if (err) {
-        console.error(`Failed to clear the PasteData. Cause: ${err.message}`);
+        console.error(`Failed to clear the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info('Succeeded in clearing the PasteData.');
@@ -2280,11 +2245,11 @@ Clears the system pasteboard. This API uses a promise to return the result.
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2293,7 +2258,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.clear().then((data) => {
     console.info('Succeeded in clearing the PasteData.');
 }).catch((err: BusinessError) => {
-    console.error(`Failed to clear the PasteData. Cause: ${err.message}`);
+    console.error(`Failed to clear the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2310,29 +2275,29 @@ Obtains a **PasteData** object from the pasteboard. This API uses an asynchronou
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;[PasteData](#pastedata)&gt; | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the system pasteboard data. Otherwise, **err** is an error object.|
+| callback | AsyncCallback&lt;[PasteData](#pastedata)&gt; | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined** and **data** is the system pasteboard data. Otherwise, **err** is an error object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain the SystemPasteboard object.
+// Obtain a system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getPasteData((err: BusinessError, pasteData: pasteboard.PasteData) => {
     if (err) {
-        console.error('Failed to get PasteData. Cause: ' + err.message);
+        console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     // Obtain the plain text content from the pasteboard.
@@ -2353,23 +2318,23 @@ Obtains a **PasteData** object from the pasteboard. This API uses a promise to r
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;[PasteData](#pastedata)&gt; | Promise used to return the system pasteboard data.|
+| Promise&lt;[PasteData](#pastedata)&gt; | Promise used to return the system pasteboard data. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// Obtain the SystemPasteboard object.
+// Obtain a system pasteboard object.
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
-// Read the system clipboard content.
+// Read the system pasteboard content.
 systemPasteboard.getPasteData().then((pasteData: pasteboard.PasteData) => {
     // Obtain the plain text content from the pasteboard.
     let text: string = pasteData.getPrimaryText();
 }).catch((err: BusinessError) => {
-    console.error('Failed to get PasteData. Cause: ' + err.message);
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2386,19 +2351,19 @@ Checks whether the system pasteboard contains data. This API uses an asynchronou
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | AsyncCallback&lt;boolean&gt; | Yes| Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise.|
+| callback | AsyncCallback&lt;boolean&gt; | Yes | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2406,7 +2371,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.hasPasteData((err: BusinessError, data: boolean) => {
     if (err) {
-        console.error(`Failed to check the PasteData. Cause: ${err.message}`);
+        console.error(`Failed to check the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info(`Succeeded in checking the PasteData. Data: ${data}`);
@@ -2426,11 +2391,11 @@ Checks whether the system pasteboard contains data. This API uses a promise to r
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;boolean&gt; | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise.|
+| Promise&lt;boolean&gt; | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2439,7 +2404,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.hasPasteData().then((data: boolean) => {
     console.info(`Succeeded in checking the PasteData. Data: ${data}`);
 }).catch((err: BusinessError) => {
-    console.error(`Failed to check the PasteData. Cause: ${err.message}`);
+    console.error(`Failed to check the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2456,27 +2421,27 @@ Writes a **PasteData** object to the pasteboard. This API uses an asynchronous c
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| data | [PasteData](#pastedata) | Yes| **PasteData** object.|
-| callback | AsyncCallback&lt;void> | Yes| Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object.|
+| data | [PasteData](#pastedata) | Yes | **PasteData** object. |
+| callback | AsyncCallback&lt;void> | Yes | Callback used to return the result. If the operation is successful, **err** is **undefined**; otherwise, **err** is an error object. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createPlainTextData('content');
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.setPasteData(pasteData, (err, data) => {
     if (err) {
-        console.error('Failed to set PasteData. Cause: ' + err.message);
+        console.error(`Failed to set PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
         return;
     }
     console.info('Succeeded in setting PasteData.');
@@ -2495,17 +2460,17 @@ Writes a **PasteData** object to the pasteboard. This API uses a promise to retu
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| data | [PasteData](#pastedata) | Yes| **PasteData** object.|
+| data | [PasteData](#pastedata) | Yes | **PasteData** object. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2515,7 +2480,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.setPasteData(pasteData).then((data: void) => {
     console.info('Succeeded in setting PasteData.');
 }).catch((err: BusinessError) => {
-    console.error('Failed to set PasteData. Cause: ' + err.message);
+    console.error(`Failed to set PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 ### isRemoteData<sup>11+</sup>
@@ -2530,19 +2495,19 @@ Checks whether the data in the pasteboard is from another device. Transferring d
 
 **Return value**
 
-| Type   | Description                                 |
+| Type    | Description                                  |
 | ------- | ------------------------------------- |
-| boolean | Checks whether the data in the pasteboard is from another device. The value **true** indicates the data in the pasteboard is from another device; the value **false** indicates the data is from the local device.|
+| boolean | Checks whether the data in the pasteboard is from another device. The value **true** indicates the data in the pasteboard is from another device; the value **false** indicates the data is from the local device. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2550,7 +2515,7 @@ try {
     let result: boolean = systemPasteboard.isRemoteData();
     console.info(`Succeeded in checking the RemoteData. Result: ${result}`);
 } catch (err) {
-    console.error('Failed to check the RemoteData. Cause: ' + err.message);
+    console.error(`Failed to check the RemoteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };
 ```
 
@@ -2558,9 +2523,7 @@ try {
 
 getDataSource(): string
 
-Obtains the name of the application that provides data.
-
-**Use scenarios**: This API is used to identify the source app of pasteboard data. It is applicable to security audit, data tracking, and notifying users of the data source.
+Obtains the name of the app that provides the pasteboard data. This method is applicable to scenarios such as security audit, data tracking, and notifying users of the data source.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2568,19 +2531,19 @@ Obtains the name of the application that provides data.
 
 **Return value**
 
-| Type  | Description  |
+| Type   | Description   |
 | ------ | ------ |
-| string | Application name.|
+| string | Application name. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2588,7 +2551,7 @@ try {
     let result: string = systemPasteboard.getDataSource();
     console.info(`Succeeded in getting DataSource. Result: ${result}`);
 } catch (err) { 
-    console.error('Failed to get DataSource. Cause: ' + err.message);
+    console.error(`Failed to get DataSource. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };
 ```
 
@@ -2604,26 +2567,26 @@ Checks whether the pasteboard contains data of the specified type.
 
 **Parameters**
 
-| Name  | Type  | Mandatory| Description              |
+| **Name**   | Type   | **Mandatory** | Description               |
 | -------- | ------ | ---- | ------------------ |
-| mimeType | string | Yes  | Data type, which is used to check whether specific data of this type exists in the pasteboard. The length of **mimeType** cannot exceed 1024 bytes. If the length exceeds 1024 bytes, error code 401 is returned.|
+| mimeType | string | Yes   | Data type, which is used to check whether specific data of this type exists in the pasteboard. The length of **mimeType** cannot exceed 1024 bytes. If the length exceeds 1024 bytes, error code 401 is returned. |
 
 **Return value**
 
-| Type   | Description                                       |
+| Type    | Description                                        |
 | ------- | ------------------------------------------- |
-| boolean | Checks whether the pasteboard contains data of the specified type. The value **true** indicates the pasteboard contains data of the specified type; the value **false** indicates the opposite.|
+| boolean | Checks whether the pasteboard contains data of the specified type. The value **true** indicates the pasteboard contains data of the specified type; the value **false** indicates the opposite. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401 | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2631,7 +2594,7 @@ try {
     let result: boolean = systemPasteboard.hasDataType(pasteboard.MIMETYPE_TEXT_PLAIN);
     console.info(`Succeeded in checking the DataType. Result: ${result}`);
 } catch (err) {
-    console.error('Failed to check the DataType. Cause: ' + err.message);
+    console.error(`Failed to check the DataType. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };
 ```
 
@@ -2639,23 +2602,21 @@ try {
 
 clearDataSync(): void
 
-Clears data in the system pasteboard. This API returns the result synchronously.
-
-**Use scenarios**: This API is used to clear the pasteboard data synchronously in a key service process or confirm the clearing result immediately.
+Clears data in the system pasteboard. This API returns the result synchronously. This API is used to clear the pasteboard data synchronously in a key service process or confirm the clearing result immediately.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2663,7 +2624,7 @@ try {
     systemPasteboard.clearDataSync();
     console.info('Succeeded in clearing the pasteboard.');
 } catch (err) {
-    console.error('Failed to clear the pasteboard. Cause: ' + err.message);
+    console.error(`Failed to clear the pasteboard. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };
 ```
 
@@ -2673,7 +2634,9 @@ getDataSync(): PasteData
 
 Reads data in the system pasteboard. This API returns the result synchronously. This API is used to obtain pasteboard data synchronously in key service processes or process pasteboard data immediately. Do not call this API on the UI thread to prevent blocking the UI. Use the asynchronous API [getData](#getdata9) to process a large amount of data or remote data.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD. While most applications must [request permissions to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md), those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+
+**Required permissions**: ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2681,20 +2644,20 @@ Reads data in the system pasteboard. This API returns the result synchronously. 
 
 **Return value**
 
-| Type                   | Description                |
+| Type                    | Description                 |
 | ----------------------- | -------------------- |
-| [PasteData](#pastedata) | Data in the system pasteboard.|
+| [PasteData](#pastedata) | Data in the system pasteboard. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 12900005 | Excessive processing time for internal data. |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>**Applicable versions**: 12 and later|
+| 201      | Permission verification failed. The application does not have the permission required to call the API. <br>**Applicable versions**: 12 and later |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2702,7 +2665,7 @@ try {
     let result: pasteboard.PasteData = systemPasteboard.getDataSync();
     console.info('Succeeded in getting PasteData.');
 } catch (err) {
-    console.error('Failed to get PasteData. Cause:' + err.message);
+    console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };   
 ```
 
@@ -2710,9 +2673,7 @@ try {
 
 setDataSync(data: PasteData): void
 
-Writes data to the system pasteboard. This API returns the result synchronously.
-
-**Use scenarios**: This API can be used to write data to the pasteboard synchronously in key service processes or confirm the write result immediately.
+Writes data to the system pasteboard. This API returns the result synchronously. This API can be used to write data to the pasteboard synchronously in key service processes or confirm the write result immediately.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -2720,20 +2681,20 @@ Writes data to the system pasteboard. This API returns the result synchronously.
 
 **Parameters**
 
-| Name| Type                   | Mandatory| Description            |
+| **Name** | Type                    | **Mandatory** | Description             |
 | ------ | ----------------------- | ---- | ---------------- |
-| data   | [PasteData](#pastedata) | Yes  | Data to be written to the pasteboard.|
+| data   | [PasteData](#pastedata) | Yes   | Data to be written to the pasteboard. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 let pasteData: pasteboard.PasteData = pasteboard.createData(pasteboard.MIMETYPE_TEXT_PLAIN, 'hello');
@@ -2742,7 +2703,7 @@ try {
     systemPasteboard.setDataSync(pasteData);
     console.info('Succeeded in setting PasteData.');
 } catch (err) {
-    console.error('Failed to set PasteData. Cause:' + err.message);
+    console.error(`Failed to set PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };  
 ```
 
@@ -2758,19 +2719,19 @@ Checks whether the system pasteboard contains data. This API returns the result 
 
 **Return value**
 
-| Type   | Description                                                                   |
+| Type    | Description                                                                    |
 | ------- | ----------------------------------------------------------------------- |
-| boolean | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise.|
+| boolean | Callback used to return the result. Returns **true** if the system pasteboard contains data; returns **false** otherwise. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2778,7 +2739,7 @@ try {
     let result: boolean = systemPasteboard.hasDataSync();
     console.info(`Succeeded in checking the PasteData. Result: ${result}`);
 } catch (err) {
-    console.error('Failed to check the PasteData. Cause: ' + err.message);
+    console.error(`Failed to check the PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };    
 ```
 
@@ -2786,11 +2747,11 @@ try {
 
 getUnifiedData(): Promise&lt;unifiedDataChannel.UnifiedData&gt;
 
-Obtains a **PasteData** object from the pasteboard. This API uses a promise to return the result.
+Obtains a **PasteData** object from the pasteboard. This API uses a promise to return the result. This API is used for cross-app data exchange using [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata). This API can be used to share data with other apps that support **UnifiedData** or process complex data of multiple types. Compared with [getData](#getdata9), **getUnifiedData** provides more standard data formats.
 
-**Use scenarios**: This API is used for cross-app data exchange using [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata). This API can be used to share data with other apps that support **UnifiedData** or process complex data of multiple types. Compared with [getData](#getdata14), **getUnifiedData** provides more standard data formats.
+To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD. While most applications must [request permissions to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md), those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+**Required permissions**: ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2798,20 +2759,20 @@ Obtains a **PasteData** object from the pasteboard. This API uses a promise to r
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;[unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata)&gt; | Promise used to return the system pasteboard data.|
+| Promise&lt;[unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata)&gt; | Promise used to return the system pasteboard data. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 27787277 | Another copy or paste operation is in progress. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2827,7 +2788,7 @@ systemPasteboard.getUnifiedData().then((data) => {
         }
     }
 }).catch((err: BusinessError) => {
-    console.error('Failed to get UnifiedData. Cause: ' + err.message);
+    console.error(`Failed to get UnifiedData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2835,11 +2796,11 @@ systemPasteboard.getUnifiedData().then((data) => {
 
 getUnifiedDataSync(): unifiedDataChannel.UnifiedData
 
-Reads data in the system pasteboard. This API returns the result synchronously.
+Reads data in the system pasteboard. This API returns the result synchronously. This API is used for cross-app data exchange using **UnifiedData**. This API can be used to immediately obtain data from the pasteboard in key service processes and share the data with other apps that support **UnifiedData**. The delay in obtaining data from the pasteboard is affected by the data volume and network environment. Therefore, calling this API may take a long time. You are advised to call this API in non-UI threads.
 
-**Use scenarios**: This API is used for cross-app data exchange using **UnifiedData**. This API can be used to immediately obtain data from the pasteboard in key service processes and share the data with other apps that support **UnifiedData**. The delay in obtaining data from the pasteboard is affected by the data volume and network environment. Therefore, calling this API may take a long time. You are advised to call this API in non-UI threads.
+To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD. While most applications must [request permissions to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md), those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+**Required permissions**: ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -2847,20 +2808,20 @@ Reads data in the system pasteboard. This API returns the result synchronously.
 
 **Return value**
 
-| Type                | Description                |
+| Type                 | Description                 |
 | -------------------- | -------------------- |
-| [unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) | Data in the system pasteboard.|
+| [unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) | Data in the system pasteboard. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 import { unifiedDataChannel } from '@kit.ArkData';
@@ -2870,7 +2831,7 @@ try {
     let result: unifiedDataChannel.UnifiedData = systemPasteboard.getUnifiedDataSync();
     console.info('Succeeded in getting UnifiedData.');
 } catch (err) {
-    console.error('Failed to get UnifiedData. Cause:' + err.message);
+    console.error(`Failed to get UnifiedData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };   
 ```
 
@@ -2878,9 +2839,7 @@ try {
 
 setUnifiedData(data: unifiedDataChannel.UnifiedData): Promise&lt;void&gt;
 
-Writes a **PasteData** object to the pasteboard. This API uses a promise to return the result.
-
-**Use scenarios**: This API can be used to write date to the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [setUnifiedDataSync](#setunifieddatasync12), this API does not block the UI thread and is more suitable for UI interactions.
+Writes a **PasteData** object to the pasteboard. This API uses a promise to return the result. This API can be used to write data to the pasteboard asynchronously without blocking the main thread, such as the interaction process that requires the UI response. Unlike the synchronous API [setUnifiedDataSync](#setunifieddatasync12), this API does not block the UI thread and is more suitable for UI interactions.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -2888,50 +2847,50 @@ Writes a **PasteData** object to the pasteboard. This API uses a promise to retu
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| data | [unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) | Yes| Data to be written to the pasteboard. Before calling this API, ensure that no other copy or paste operation is in progress.|
+| data | [unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) | Yes | Data to be written to the pasteboard. Before calling this API, ensure that no other copy or paste operation is in progress. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;void&gt; | Promise that returns no value.|
+| Promise&lt;void&gt; | Promise that returns no value. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 | 27787277 | Another copy or paste operation is in progress. |
 | 27787278 | Replication is prohibited. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { unifiedDataChannel, uniformDataStruct, uniformTypeDescriptor } from '@kit.ArkData';
 
-// Create a data structure object of the plain text type.
+// Create a plain text activation structure object.
 let plainText : uniformDataStruct.PlainText = {
     uniformDataType: uniformTypeDescriptor.UniformDataType.PLAIN_TEXT,
     textContent : 'PLAINTEXT_CONTENT',
     abstract : 'PLAINTEXT_ABSTRACT',
 }
-// Create a UnifiedRecord object.
+// Create a unified data record object.
 let record = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT, plainText);
-// Create a UnifiedData object.
+// Create a unified data object.
 let data = new unifiedDataChannel.UnifiedData();
-// Add the data record to the UnifiedData object.
+// Add the data record to the unified data object.
 data.addRecord(record);
 
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
 systemPasteboard.setUnifiedData(data).then((data: void) => {
     console.info('Succeeded in setting UnifiedData.');
 }).catch((err: BusinessError) => {
-    console.error('Failed to setUnifiedData. Cause: ' + err.message);
+    console.error(`Failed to setUnifiedData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -2939,9 +2898,7 @@ systemPasteboard.setUnifiedData(data).then((data: void) => {
 
 setUnifiedDataSync(data: unifiedDataChannel.UnifiedData): void
 
-Writes data to the system pasteboard. This API returns the result synchronously.
-
-**Use scenarios**: This API is used for cross-app data exchange using **UnifiedData**. This API can be used to immediately write data to the pasteboard in key service processes and share the data with other apps that support [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata).
+Writes data to the system pasteboard. This API returns the result synchronously. This API is used for cross-app data exchange using **UnifiedData**. This API can be used to immediately write data to the pasteboard in key service processes and share the data with other apps that support [UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata).
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
@@ -2949,38 +2906,38 @@ Writes data to the system pasteboard. This API returns the result synchronously.
 
 **Parameters**
 
-| Name| Type       | Mandatory| Description            |
+| **Name** | Type | **Mandatory** | Description |
 | ------ | ----------- | ---- | ---------------- |
-| data   | [unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) | Yes  | Data to be written to the pasteboard. Cross-app data exchange is supported. Other apps can read the data using **unifiedDataChannel**.|
+| data | [unifiedDataChannel.UnifiedData](../apis-arkdata/js-apis-data-unifiedDataChannel.md#unifieddata) | Yes | Data to be written to the pasteboard. Cross-app data exchange is supported. Other apps can read the data using **unifiedDataChannel**. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 401      | Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
 | 12900005 | Excessive processing time for internal data. |
 
-**Example**
+**Example:**
 
 ```ts
 import { unifiedDataChannel } from '@kit.ArkData';
 
-// Create a UnifiedData object.
+// Create a unified data object.
 let plainTextData = new unifiedDataChannel.UnifiedData();
-// Create a data object of the plain text type.
+// Create a plain text data object.
 let plainText = new unifiedDataChannel.PlainText();
-// Set the detailed information about the plain text.
+// Set the detailed information of the plain text.
 plainText.details = {
     Key: 'delayPlaintext',
     Value: 'delayPlaintext',
 };
 // Set the text content.
 plainText.textContent = 'delayTextContent';
-// Set the abstract content.
+// Set the summary content.
 plainText.abstract = 'delayTextContent';
-// Add the data record to the UnifiedData object.
+// Add the data record to the unified data object.
 plainTextData.addRecord(plainText);
 
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -2988,7 +2945,7 @@ try {
     systemPasteboard.setUnifiedDataSync(plainTextData);
     console.info('Succeeded in setting UnifiedData.');
 } catch (err) {
-    console.error('Failed to set UnifiedData. Cause:' + err.message);
+    console.error(`Failed to set UnifiedData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };
 ```
 
@@ -2996,15 +2953,10 @@ try {
 
 setAppShareOptions(shareOptions: ShareOption): void
 
-Sets pasteable range of pasteboard data for applications.
-
-**Use scenarios**: This API can be used to globally restrict the pasteable scope of pasteboard data generated by the app. For example, a financial app needs to protect sensitive user information.
-
-**API called in pairs**
+Sets pasteable range of pasteboard data for applications. This API can be used to globally restrict the pasteable scope of pasteboard data generated by the app. For example, a financial app needs to protect sensitive user information.
 
 - This API is used together with **removeAppShareOptions()**.
 - To delete the configured sharing scope, call **removeAppShareOptions()**.
-- The sharing scope must be deleted from the same place where it was set, ensuring consistency between the setting and deletion of the sharing scope.
 
 **Required permissions**: ohos.permission.MANAGE_PASTEBOARD_APP_SHARE_OPTION
 
@@ -3012,21 +2964,21 @@ Sets pasteable range of pasteboard data for applications.
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| shareOptions | [ShareOption](#shareoption9) | Yes| Pasteable range. Only **pasteboard.ShareOption.INAPP** is allowed. If other values are passed, error code 401 is returned.|
+| shareOptions | [ShareOption](#shareoption9) | Yes | Pasteable range. Only the enum values defined in **pasteboard.ShareOption** are allowed. If other values are passed, error code 401 is returned. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 12900006 | Settings already exist. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -3042,11 +2994,7 @@ try {
 
 removeAppShareOptions(): void
 
-Deletes the global pasteable range of the application.
-
-**Use scenarios**: This API can be used to delete the previously set pasteable scope and restore the default pasteable scope for pasteboard data.
-
-**API called in pairs**
+Deletes the global pasteable range of the application. This API can be used to delete the previously set pasteable scope and restore the default pasteable scope for pasteboard data.
 
 - This API must be used together with **setAppShareOptions()**.
 - The sharing scope set by **setAppShareOptions()** is deleted.
@@ -3056,15 +3004,15 @@ Deletes the global pasteable range of the application.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
 | 201 | Permission verification failed. The application does not have the permission required to call the API. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -3081,45 +3029,43 @@ Describes the modes supported by the pasteboard.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
-| Name                              | Value | Description                                                                                 |
+| Name                               | Value  | Description                                                                                  |
 | ---------------------------------- | --- | ------------------------------------------------------------------------------------- |
-| URL                              | 0   | URL.                                                             |
-| NUMBER                        | 1   | Number.                                                   |
-| EMAIL_ADDRESS | 2   | Email address.|
-| HTTP_URL<sup>24+</sup> | 3   | HTTP URL.<br> **Model restriction**: This API can be used only in the stage model.|
-| FLIGHT_NUMBER<sup>24+</sup> | 4   | Flight number.<br> **Model restriction**: This API can be used only in the stage model.|
+| URL                              | 0   | URL.                                                              |
+| NUMBER                        | 1   | Number.                                                    |
+| EMAIL_ADDRESS | 2   | Email address. |
+| HTTP_URL<sup>24+</sup> | 3   | HTTP URL.<br> **Model restriction**: This API can be used only in the stage model. |
+| FLIGHT_NUMBER<sup>24+</sup> | 4   | Flight number.<br> **Model restriction**: This API can be used only in the stage model. |
 
 ### detectPatterns<sup>13+</sup>
 
 detectPatterns(patterns: Array&lt;Pattern&gt;): Promise&lt;Array&lt;Pattern&gt;&gt;
 
-Detects [patterns](#pattern13) on the local pasteboard. This API uses a promise to return the result. The local pasteboard data refers to the pasteboard data on the current device, excluding the pasteboard data transferred across devices.
-
-**Use scenarios**: This API can be used to check whether the pasteboard contains specific types of data (such as URLs, email addresses, and phone numbers) before pasting, so that the app can perform corresponding processing or provide intelligent prompts.
+Detects [patterns](#pattern13) on the local pasteboard. This API uses a promise to return the result. The local pasteboard data refers to the pasteboard data on the current device, excluding the pasteboard data transferred across devices. This API can be used to check whether the pasteboard contains specific types of data (such as URLs, email addresses, and phone numbers) before pasting, so that the app can perform corresponding processing or provide intelligent prompts.
 
 **System capability**: SystemCapability.MiscServices.Pasteboard
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| patterns | Array&lt;[Pattern](#pattern13)&gt; | Yes| Patterns to be detected in the pasteboard, which is used to check whether the pasteboard data complies with a specific format. The options are **URL**, **NUMBER**, and **EMAIL_ADDRESS**. The number of elements in the array is not limited, and the element value must be an enumerated value of **Pattern**. If an invalid value is passed, error code 401 is returned.|
+| patterns | Array&lt;[Pattern](#pattern13)&gt; | Yes | Patterns to be detected in the pasteboard, which is used to check whether the pasteboard data complies with a specific format. The options are **URL**, **NUMBER**, and **EMAIL_ADDRESS**. The number of elements in the array is not limited, and the element value must be an enumerated value of **Pattern**. If an invalid value is passed, error code 401 is returned. |
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;Array&lt;[Pattern](#pattern13)&gt;&gt; | Promise used to return the detected pattern.|
+| Promise&lt;Array&lt;[Pattern](#pattern13)&gt;&gt; | Promise used to return the detected pattern. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
 
-| ID| Error Message|
+| ID | Error Message |
 | -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. 3. Parameter verification failed. |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
-**Example**
+**Example:**
 
 ```ts
 import { pasteboard } from '@kit.BasicServicesKit'
@@ -3128,13 +3074,13 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 let patterns: Array<pasteboard.Pattern> = [pasteboard.Pattern.URL, pasteboard.Pattern.EMAIL_ADDRESS];
 
 systemPasteboard.detectPatterns(patterns).then((data: Array<pasteboard.Pattern>) => {
-    if (patterns.sort().join('')==data.sort().join('')) {
+    if (patterns.sort().join('') == data.sort().join('')) {
       console.info('All needed patterns detected, next get data');
       try {
         let result: pasteboard.PasteData = systemPasteboard.getDataSync();
         console.info('Succeeded in getting PasteData.');
       } catch (err) {
-        console.error('Failed to get PasteData. Cause:' + err.message);
+        console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
       };
     } else {
       console.info("Not all needed patterns detected, no need to get data.");
@@ -3154,11 +3100,11 @@ Obtains the MIME type from the pasteboard. This API uses a promise to return the
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| Promise&lt;Array&lt;string&gt;&gt; | Promise used to return the read MIME type.|
+| Promise&lt;Array&lt;string&gt;&gt; | Promise used to return the read MIME type. |
 
-**Example**
+**Example:**
 
 ```ts
 import { pasteboard, BusinessError } from '@kit.BasicServicesKit'
@@ -3167,7 +3113,7 @@ const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteb
 systemPasteboard.getMimeTypes().then((data: Array<string>) => {
     console.info('Succeeded in getting mimeTypes. mimeTypes: ' + data.sort().join(','));
 }).catch((err: BusinessError) => {
-    console.error('Failed to get mimeTypes. Cause: ' + err.message);
+    console.error(`Failed to get mimeTypes. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 });
 ```
 
@@ -3175,11 +3121,11 @@ systemPasteboard.getMimeTypes().then((data: Array<string>) => {
 
 getDataWithProgress(params: GetDataParams): Promise&lt;PasteData&gt;
 
-Obtains the pasteboard data and progress. This API uses a promise to return the result. Folders cannot be copied. For the copy operation of large files, you are advised to register a listener to track the copy progress and prevent long waiting time on the UI thread. You are also advised to set a proper destination path to ensure sufficient storage space.
+Obtains the pasteboard data and progress. This API uses a promise to return the result. Folders cannot be copied. For the copy operation of large files, you are advised to register a listener to track the copy progress and prevent long waiting time on the UI thread. You are also advised to set a proper destination path to ensure sufficient storage space. This method is applicable to the large file pasting scenario. In this scenario, you can use this callback to display the copy progress or monitor the copy process to cancel the operation when necessary.
 
-**Use scenarios**: This API can be used display the copy progress or listen for the copy process to cancel the operation if necessary during pasting of large files.
+To use the custom control to access the pasteboard content, you must [request the permission to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md). Those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
 
-**Required permissions**: ohos.permission.READ_PASTEBOARD. While most applications must [request permissions to access the pasteboard](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md), those using [PasteButton](../../security/AccessToken/pastebutton.md) can access the pasteboard content without permission requests.
+**Required permissions**: ohos.permission.READ_PASTEBOARD
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -3187,21 +3133,21 @@ Obtains the pasteboard data and progress. This API uses a promise to return the 
 
 **Parameters**
 
-| Name| Type                             | Mandatory| Description                                                        |
+| **Name** | Type | **Mandatory** | Description |
 | ------ | --------------------------------- | ---- | ------------------------------------------------------------ |
-| params | [GetDataParams](#getdataparams15) | Yes  | Parameters required when an application uses the file copy capability provided by the pasteboard, including the destination path, file conflict options, and progress indicator types.|
+| params | [GetDataParams](#getdataparams15) | Yes | Parameters required when an application uses the file copy capability provided by the pasteboard, including the destination path, file conflict options, and progress indicator types. |
 
 **Return value**
 
-| Type                                  | Description                             |
+| Type | Description |
 | -------------------------------------- | --------------------------------- |
-| Promise&lt;[PasteData](#pastedata)&gt; | Promise used to return the system pasteboard data.|
+| Promise&lt;[PasteData](#pastedata)&gt; | Promise used to return the system pasteboard data. |
 
-**Error codes**
+**Error codes**:
 
 For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteboard.md).
 
-| ID| Error Message                                                    |
+| ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error.                                             |
@@ -3211,7 +3157,7 @@ For details about the error codes, see [Pasteboard Error Codes](errorcode-pasteb
 | 12900009 | Progress exits abnormally.                                   |
 | 12900010 | System error occurred during paste execution.                |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
@@ -3230,7 +3176,7 @@ struct PasteboardTest {
               let systemPasteboard = pasteboard.getSystemPasteboard();
               await systemPasteboard.setData(pasteData);
               let progressListenerInfo = (progress: pasteboard.ProgressInfo) => {
-                console.info('progressListener success, progress:' + progress.progress);
+                console.info(`progressListener success, progress: ${progress.progress}`);
               };
               let destPath: string = '/data/storage/el2/base/files/';
               let destUri : string = fileUri.getUriFromPath(destPath);
@@ -3243,7 +3189,7 @@ struct PasteboardTest {
               systemPasteboard.getDataWithProgress(params).then((pasteData: pasteboard.PasteData) => {
                 console.info('getDataWithProgress success');
               }).catch((err: BusinessError) => {
-                console.error('Failed to get PasteData. Cause: ' + err.message);
+                console.error(`Failed to get PasteData. errorCode: ${err.code}, errorMessage: ${err.message}.`);
               })
           })
         }
@@ -3271,11 +3217,11 @@ When the system is restarted, or the pasteboard service is restarted due to an e
 
 **Return value**
 
-| Type| Description|
+| Type | Description |
 | -------- | -------- |
-| number | The number of pasteboard content changes obtained.|
+| number | The number of pasteboard content changes obtained. |
 
-**Example**
+**Example:**
 
 ```ts
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
@@ -3285,7 +3231,7 @@ try {
     let result : number = systemPasteboard.getChangeCount();
     console.info(`Succeeded in getting the ChangeCount. Result: ${result}`);
 } catch (err) {
-    console.error(`Failed to get the ChangeCount. Cause: ${err.message}`);
+    console.error(`Failed to get the ChangeCount. errorCode: ${err.code}, errorMessage: ${err.message}.`);
 };
 ```
 ### UpdateCallback<sup>22+</sup>
@@ -3302,8 +3248,6 @@ onRemoteUpdate(callback: UpdateCallback): void
 
 Subscribes to the content change events of the pasteboard on a remote device. This callback is triggered when the pasteboard content on the remote device changes.
 
-**API called in pairs**
-
 - Call [offRemoteUpdate](#offremoteupdatecallback-updatecallback22) to unsubscribe from the content change event of the pasteboard when it is no longer needed.
 - If the event is not unsubscribed from, the callback function will continuously listen for remote changes, which may cause memory leaks.
 - You are advised to unsubscribe from the event when the component or page is destroyed.
@@ -3312,11 +3256,11 @@ Subscribes to the content change events of the pasteboard on a remote device. Th
 
 **Parameters**
 
-| Name| Type| Mandatory| Description|
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- | -------- |
-| callback | [UpdateCallback](#updatecallback22) | Yes| Callback invoked when the pasteboard content changes. The listener parameters are not specified. The callback is used to listen for cross-device pasteboard data update events, which is triggered when the pasteboard data on a remote device changes.|
+| callback | [UpdateCallback](#updatecallback22) | Yes | Callback invoked when the pasteboard content changes. The listener parameters are not specified. The callback is used to listen for cross-device pasteboard data update events, which is triggered when the pasteboard data on a remote device changes. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();
@@ -3332,8 +3276,6 @@ offRemoteUpdate(callback?: UpdateCallback): void
 
 Unsubscribes from the content change events of the pasteboard on a remote device.
 
-**API called in pairs**
-
 - This API is used to unsubscribe from the event subscribed to by **onRemoteUpdate()**.
 - This API can be called only after an event has been subscribed to.
 - If the **callback** parameter is not specified, remote listening will be disabled for all callbacks registered by the current application.
@@ -3342,11 +3284,11 @@ Unsubscribes from the content change events of the pasteboard on a remote device
 
 **Parameters**
 
-| Name| Type| Mandatory| Description                                                     |
+| **Name** | Type | **Mandatory** | Description |
 | -------- | -------- | -------- |---------------------------------------------------------|
-| callback | [UpdateCallback](#updatecallback22) | No| Callback to be invoked when the pasteboard content on the remote device changes. If this parameter is not specified, remote listening will be disabled for all callbacks registered by the current application.|
+| callback | [UpdateCallback](#updatecallback22) | No | Callback to be invoked when the pasteboard content on the remote device changes. If this parameter is not specified, remote listening will be disabled for all callbacks registered by the current application. |
 
-**Example**
+**Example:**
 
 ```ts
 const systemPasteboard: pasteboard.SystemPasteboard = pasteboard.getSystemPasteboard();

@@ -5,6 +5,7 @@
 <!--Designer: @liweilu1-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=4994c9f222744e49626c321fc3787c8c52442757 translatedAt=2026-11-26T12:44:13.999Z pushedAt=2026-11-27T10:41:21.357Z nl=1 -->
 
 The module provides APIs for album management, including creating an album and accessing and modifying media data in an album, based on a [Sendable](../../arkts-utils/arkts-sendable.md) object.
 
@@ -28,6 +29,8 @@ Obtains a PhotoAccessHelper instance for the specified user, letting you access 
 ​**Model restriction**: This API can be used only in the stage model.
 
 **System API**: This is a system API.
+
+**Required permissions:** ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
 
 **System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -357,6 +360,80 @@ async function example(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelp
 }
 ```
 
+
+### getShareAlbums
+
+getShareAlbums(options?: photoAccessHelper.FetchOptions): Promise&lt;FetchResult&lt;Album&gt;&gt;
+
+Queries shared albums.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**Required permissions:** ohos.permission.MANAGE_SHARE_PHOTO
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**Parameters**
+
+| Name  | Type    | Mandatory | Description                       |
+| ------- | ------- | ---- | -------------------------- |
+| options | [FetchOptions](arkts-apis-photoAccessHelper-i.md#fetchoptions) | No | Fetch options. The default value is null, which queries all shared albums. |
+
+**Return value**
+
+| Type                                    | Description              |
+| --------------------------------------- | ----------------- |
+| Promise&lt;FetchResult&lt;[Album](#album)&gt;&gt; | Promise used to return the fetch result of the album. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Media Library Error Codes](errorcode-medialibrary.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 23800151     | The scenario parameter verification fails. Possible causes: 1. The column field does not support querying. 2. Filter conditions do not match expectations. |
+| 23800301     | Internal system error. It is recommended to retry and check the logs. Possible causes: 1. Database corrupted; 2. The file system is abnormal; 3. The IPC request timed out. |
+
+**Example**
+
+For details about how to create a **phAccessHelper** instance, see the example provided in [@ohos.file.sendablePhotoAccessHelper (Album Management Based on a Sendable Object)](js-apis-sendablePhotoAccessHelper.md).
+
+```ts
+import { photoAccessHelper, sendablePhotoAccessHelper} from '@kit.MediaLibraryKit'
+import { dataSharePredicates } from '@kit.ArkData' 
+
+async function example(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelper) {
+  console.info('getShareAlbums demo');
+  // Configure the retrieval option.
+  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
+  predicates.equalTo("album_name", "newAlbumName");
+  let fetchOption: photoAccessHelper.FetchOptions = {
+    fetchColumns: [],
+    predicates: predicates
+  };
+  try {
+    // Query the shared album.
+    let fetchResult = await phAccessHelper.getShareAlbums(fetchOption)
+    if (fetchResult == undefined) {
+      console.error(`getShareAlbums fetchResult is undefined`);
+      return;
+    }
+    let album = await fetchResult.getFirstObject();
+    console.info(`getShareAlbums successfully, albumName: ${album.albumName}`);
+    // Close FetchResult.
+    fetchResult.close();
+  } catch (err) {
+    console.error(`getShareAlbums failed: ${err.code}, ${err.message}`);
+  }
+}
+```
+
 ## PhotoAsset
 
 Provides APIs for encapsulating file asset attributes.
@@ -490,6 +567,21 @@ async function example(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelp
 
 Provides APIs to manage albums.
 
+### Properties
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name         | Type                          | Read-Only                         | Optional | Description             |
+| ------------ | ----------------------------- | ---------------------------- | ---- | ---------------- |
+| shareRiskType   | string                                        | Yes  | Yes   | Risk control type of the shared album.<br>**Model restriction**: This API can be used only in the stage model.   |
+| shareRiskStatus | [ShareAlbumRiskStatus](#sharealbumriskstatus) | Yes  | Yes   | Risk control status of the shared album.<br>**Model restriction**: This API can be used only in the stage model.   |
+| cloudId         | string                                        | Yes  | Yes   | Cloud ID of the album.<br>**Model restriction**: This API can be used only in the stage model.         |
+| shareAlbumOwner | string                                        | Yes  | Yes   | Owner of the shared album.<br>**Model restriction**: This API can be used only in the stage model.     |
+
 ### getFaceId<sup>13+</sup>
 
 getFaceId(): Promise\<string>
@@ -558,6 +650,7 @@ Enumerates the album types.
 | Name | Value  | Description                                          |
 | ----- | ---- | ---------------------------------------------- |
 | SMART | 4096 | Smart analysis album. **System API**: This is a system API.|
+| SHARE | 8192 | Shared album.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.<br>**System API**: This is a system API. |
 
 ## AlbumSubtype
 
@@ -580,3 +673,20 @@ Enumerate the album subtypes.
 | GROUP_PHOTO           | 4103 | Group photo album. **System API**: This is a system API.                |
 | HIGHLIGHT             | 4104 | Highlights album. **System API**: This is a system API.                |
 | HIGHLIGHT_SUGGESTIONS | 4105 | Highlights suggestion album. **System API**: This is a system API.            |
+| SHARE                 | 8193 | Shared album.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.<br>**System API**: This is a system API.                 |
+
+## ShareAlbumRiskStatus
+
+Enumerates the risk statuses of a shared album.
+
+**Since:** 26.0.1
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+| Name                  | Value | Description                                                |
+| --------------------- | ----- | ---------------------------------------------------------- |
+| UNDER_REVIEW          | 0 | Indicates a shared album is under review.  |
+| LOW_REVIEW_RISK       | 1 | Indicates a shared album has a low review risk.  |
+| HIGH_REVIEW_RISK      | 2 | Indicates a shared album has a high review risk.  |

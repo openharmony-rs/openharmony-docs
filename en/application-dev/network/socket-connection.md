@@ -6,7 +6,7 @@
 <!--Designer: @guo-min_net-->
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8afc34f10cffeb751b25bb9c79ee3a256aa4e3af translatedAt=2026-08-13T03:10:32.928Z pushedAt=2026-08-13T07:22:29.824Z -->
+<!-- md-trans-meta sourceCommit=5409790b37db5be80b294c6e8c521819921094ac translatedAt=2026-11-30T07:00:46.802Z nl=2 -->
 
 ## Overview
 
