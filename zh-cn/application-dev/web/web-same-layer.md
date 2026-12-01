@@ -124,18 +124,18 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
   **图2** 未使用Stack包裹，TextInput的位置错位
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput1.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput1.png)
 
   **图3** 使用Stack包裹，TextInput的位置正常
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput2.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput2.png)
 
 ## Web页面中同层渲染输入框
 在Web页面中，可以使用ArkUI系统的TextInput组件进行同层渲染。此处利用同层渲染展示三个输入框，渲染效果图如下：
 
 **图4** 同层渲染输入框
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-input.png)
+  ![web-same-layer-develop](figures/web-same-layer-input.png)
 
 1. 在Web页面中标记需要同层渲染的HTML标签。
 
@@ -1388,11 +1388,11 @@ struct Page{
   
   未设置arkwebnativestyle的display属性：
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay1.png)
+  ![web-same-layer](figures/web-same-layer-overlay1.png)
 
   设置arkwebnativestyle的display属性：
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay2.png)
+  ![web-same-layer](figures/web-same-layer-overlay2.png)
 
 ## 同层渲染纹理贴图对齐方式
 
@@ -1485,7 +1485,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   @Component
   struct ImageComponent {
     @Prop params: Params
-    private imageOne: Resource = $rawfile('demo.PNG');
+    private imageOne: Resource = $rawfile('demo.png');
     @State src: Resource = this.imageOne
     build() {
       Column(){
@@ -1610,7 +1610,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   ```
  
 ## 常见问题
-### 同层渲染组件被拉伸该如何解决？
+### 同层渲染组件被拉伸的解决方法
 
 - 组件高度过大
   
@@ -1651,10 +1651,10 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   }
   ```
 
-### 如何将同层渲染组件捕获到的事件透传到Web前端？
+### 将同层渲染组件捕获到的事件透传到Web前端的方法
 同层渲染手势事件通过[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)设置手势事件消费结果，可以选择系统组件侧或ArkWeb侧消费手势事件。如果要实现系统组件侧和ArkWeb侧同时消费手势事件，可以在[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)中将stopPropagation设置为false，即系统组件侧消费的同时可以将手势事件向上冒泡给ArkWeb。
 
-### 同层渲染页面显示该插件不支持该如何解决？
+### 同层渲染页面显示该插件不支持的解决方法
 
 - 同层渲染开关[enableNativeEmbedMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativeembedmode11)未开启
 
@@ -1672,7 +1672,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
   如果使用&lt;embed&gt;标签，需要显式书写embed，并且type类型以"native/"开头；如果使用&lt;object&gt;标签，需要注册&lt;object&gt;标签及type类型。
 
-### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位该如何解决？
+### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位的解决方法
 首先，需使用Stack包裹同层组件容器和BuilderNode。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
 <!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
  
