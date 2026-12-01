@@ -189,7 +189,7 @@ radiusWidth(rWidth: number \| string): RectShape
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| rWidth | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 | 
+| rWidth | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 | 
 
 **返回值：**
 
@@ -213,7 +213,7 @@ radiusHeight(rHeight: number \| string): RectShape
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| rHeight | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的高度。 <br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+| rHeight | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的高度。 <br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 **返回值：**
 
@@ -237,7 +237,7 @@ radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): RectSha
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 **返回值：**
 
@@ -263,9 +263,7 @@ constructor(options?: RectShapeOptions \| RoundRectShapeOptions)
 创建AnimatableRectShape对象。
 
 > **说明：**
-> - 构造函数参数中的radius/radiusWidth/radiusHeight与radius()/radiusWidth()/radiusHeight()方法设置的是同一属性。
-> - 方法调用会覆盖构造函数中设置的对应属性值。
-> - 建议优先通过构造函数设置初始参数，再通过对应方法修改或覆盖构造函数中设置的属性值。
+> - 构造函数参数中RectShapeOptions.radius、RoundRectShapeOptions.radiusWidth、RoundRectShapeOptions.radiusHeight，分别与[radius()](#radius)、[radiusWidth()](#radiuswidth)、[radiusHeight()](#radiusheight)方法设置的为同一属性。使用radius()、radiusWidth()、radiusHeight()方法设置的优先级更高，会覆盖构造函数中设置的对应属性值。
 
 **起始版本：** 26.1.0
 
@@ -280,6 +278,47 @@ constructor(options?: RectShapeOptions \| RoundRectShapeOptions)
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
 | options | [RectShapeOptions](#rectshapeoptions) &nbsp;\|&nbsp; [RoundRectShapeOptions](#roundrectshapeoptions) | 否 | 矩形形状参数。不传入时使用默认尺寸，默认宽度0vp，默认高度0vp，圆角半径默认值0vp。 |
+
+**示例：**
+
+该示例主要演示通过[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape)接口使用AnimatableRectShape对组件进行裁剪，并通过[animateTo](arkts-apis-uicontext-uicontext.md#animateto)对其宽高和圆角设置过渡动画效果。
+
+```ts
+import { AnimatableRectShape } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct AnimatableRectShapeExample {
+  @State clipWidth: number | string = 300;
+  @State clipHeight: number | string = 300;
+  @State clipRadius: number | string = 0;
+
+  build() {
+    Column({ space: 15 }) {
+      // $r('app.media.startIcon')需替换为开发者所需的资源文件
+      Image($r('app.media.startIcon'))
+        .clipShape(new AnimatableRectShape()
+          .width(this.clipWidth)
+          .height(this.clipHeight)
+          .radius(this.clipRadius))
+        .width('300vp').height('300vp')
+
+      Button('Start Animation')
+        .width('40%')
+        .onClick(() => {
+          this.getUIContext().animateTo({ duration: 1000, curve: Curve.EaseInOut }, () => {
+            this.clipWidth = 200;
+            this.clipHeight = 200;
+            this.clipRadius = 50;
+          })
+        })
+    }
+    .width('100%')
+    .margin({ top: 15 })
+  }
+}
+```
+![animatableRectShape](./figures/animatable_rect_shape.gif)
 
 ### radiusWidth
 
@@ -299,7 +338,7 @@ radiusWidth(rWidth: number \| string): AnimatableRectShape
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| rWidth | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 | 
+| rWidth | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 | 
 
 **返回值：**
 
@@ -325,7 +364,7 @@ radiusHeight(rHeight: number \| string): AnimatableRectShape
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| rHeight | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的高度。 <br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+| rHeight | number &nbsp;\|&nbsp; string | 是 | 矩形形状圆角半径的高度。 <br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 **返回值：**
 
@@ -337,7 +376,7 @@ radiusHeight(rHeight: number \| string): AnimatableRectShape
 
 radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): AnimatableRectShape
 
-设置矩形形状的圆角半径，设置后各角圆弧宽高相等（圆形弧）。与radiusWidth/radiusHeight分别设置圆弧宽高（允许椭圆弧）不同，radius可通过数组分别指定四个角的圆角半径值；需要圆形圆角时使用radius，需要椭圆形圆角时使用radiusWidth和radiusHeight。
+设置矩形形状的圆角半径，设置后各角圆弧宽高相等（圆形弧）。与[radiusWidth()](#radiuswidth)/[radiusHeight()](#radiusheight)分别设置圆弧宽高（允许椭圆弧）不同，radius()可通过数组分别指定四个角的圆角半径值；需要圆形圆角时使用radius()，需要椭圆形圆角时使用[radiusWidth()](#radiuswidth)和[radiusHeight()](#radiusheight)。
 
 **起始版本：** 26.1.0
 
@@ -351,7 +390,7 @@ radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): Animata
 
 | 参数名         | 类型                                               | 必填 | 说明                                         |
 | ----------- | -------------------------------------------------- | ---- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 **返回值：**
 
@@ -372,8 +411,8 @@ radius(radius: number | string | Array\<number &nbsp;\|&nbsp; string\>): Animata
 
 | 名称         | 类型                                               | 只读                                             | 可选                                             | 说明                                         |
 | ----------- | -------------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| width | number &nbsp;\|&nbsp; string | 否 | 是 | 形状的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。 <br>单位：vp<br>默认值：0vp<br>取值为异常值时按照0vp处理。<br>不设置时默认值为0vp。 |
-| height | number &nbsp;\|&nbsp; string | 否 | 是 | 形状的高度。 <br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。 <br>单位：vp<br>默认值：0vp<br>取值为异常值时按照0vp处理。<br>不设置时默认值为0vp。 |
+| width | number &nbsp;\|&nbsp; string | 否 | 是 | 形状的宽度。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。 <br>默认值：0vp<br>取值为异常值时按照0vp处理。<br>不设置时默认值为0vp。 |
+| height | number &nbsp;\|&nbsp; string | 否 | 是 | 形状的高度。 <br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。 <br>默认值：0vp<br>取值为异常值时按照0vp处理。<br>不设置时默认值为0vp。 |
 
 ## PathShapeOptions
 
@@ -403,7 +442,7 @@ RectShape 的构造函数参数。
 
 | 名称         | 类型                                               | 只读                                             | 可选                                             | 说明                                         |
 | ----------- | -------------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 否 | 是 | 矩形形状的圆角半径。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>取值为异常值时按照0vp处理。 |
+| radius | number &nbsp;\|&nbsp; string &nbsp;\|&nbsp; Array<number &nbsp;\|&nbsp; string> | 否 | 是 | 矩形形状的圆角半径。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>取值为异常值时按照0vp处理。 |
 
 ## RoundRectShapeOptions
 
@@ -419,8 +458,8 @@ RectShape 带有圆角半径的构造函数参数。
 
 | 名称         | 类型                                               | 只读                                             | 可选                                             | 说明                                         |
 | ----------- | -------------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
-| radiusWidth | number &nbsp;\|&nbsp; string | 否 | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>默认值：0vp<br>取值为异常值时按照0vp处理。 |
-| radiusHeight | number &nbsp;\|&nbsp; string | 否 | 是 | 矩形形状圆角半径的高度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkui-ts/ts-types.md#length)。<br>单位：vp<br>默认值：0vp<br>取值为异常值时按照0vp处理。 |
+| radiusWidth | number &nbsp;\|&nbsp; string | 否 | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>默认值：0vp<br>取值为异常值时按照0vp处理。 |
+| radiusHeight | number &nbsp;\|&nbsp; string | 否 | 是 | 矩形形状圆角半径的高度。<br> 类型为number时取值范围是[0, +∞)，单位为vp。<br>类型为string时，支持[Length](arkui-ts/ts-types.md#length)类型，单位为vp、px或fp。<br>默认值：0vp<br>取值为异常值时按照0vp处理。 |
 
 ## BaseShape
 
@@ -598,8 +637,6 @@ position(position: Position): T
 
 ## 示例
 
-### 示例1（使用clipShape和maskShape裁剪和遮罩图片）
-
 该示例主要演示通过[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape12)和[maskShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#maskshape12)将图片裁剪和遮罩成不同形状。
 
 ```ts
@@ -642,44 +679,3 @@ struct ShapeExample {
 ```
 
 ![shape](figures/shape.png)
-
-### 示例2（使用AnimatableRectShape设置过渡动画）
-
-该示例主要演示通过[clipShape](arkui-ts/ts-universal-attributes-sharp-clipping.md#clipshape)接口使用AnimatableRectShape对组件进行裁剪，并通过[animateTo](arkts-apis-uicontext-uicontext.md#animateto)对其宽高和圆角设置过渡动画效果。
-
-```ts
-import { AnimatableRectShape } from '@kit.ArkUI';
-
-@Entry
-@Component
-struct AnimatableRectShapeExample {
-  @State clipWidth: number | string = 300;
-  @State clipHeight: number | string = 300;
-  @State clipRadius: number | string = 0;
-
-  build() {
-    Column({ space: 15 }) {
-      // $r('app.media.startIcon')需替换为开发者所需的资源文件
-      Image($r('app.media.startIcon'))
-        .clipShape(new AnimatableRectShape()
-          .width(this.clipWidth)
-          .height(this.clipHeight)
-          .radius(this.clipRadius))
-        .width('300vp').height('300vp')
-
-      Button('Start Animation')
-        .width('40%')
-        .onClick(() => {
-          this.getUIContext().animateTo({ duration: 1000, curve: Curve.EaseInOut }, () => {
-            this.clipWidth = 200;
-            this.clipHeight = 200;
-            this.clipRadius = 50;
-          })
-        })
-    }
-    .width('100%')
-    .margin({ top: 15 })
-  }
-}
-```
-![animatableRectShape](./figures/animatable_rect_shape.gif)
