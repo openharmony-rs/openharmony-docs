@@ -75,11 +75,49 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode doTest3DesEcb()
+// 加密函数
+static OH_Crypto_ErrCode Do3DesEcbEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *input, Crypto_DataBlob *outUpdate)
+{
+    OH_CryptoSymCipher *encCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("3DES192|ECB|PKCS7", &encCtx); // 加密操作
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(encCtx, input, outUpdate);
+
+end:
+    OH_CryptoSymCipher_Destroy(encCtx);
+    return ret;
+}
+
+// 解密函数
+static OH_Crypto_ErrCode Do3DesEcbDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+    Crypto_DataBlob *outUpdate, Crypto_DataBlob *decUpdate)
+{
+    OH_CryptoSymCipher *decCtx = nullptr;
+    OH_Crypto_ErrCode ret = OH_CryptoSymCipher_Create("3DES192|ECB|PKCS7", &decCtx); // 解密操作
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
+    if (ret != CRYPTO_SUCCESS) {
+        goto end;
+    }
+    ret = OH_CryptoSymCipher_Final(decCtx, outUpdate, decUpdate);
+
+end:
+    OH_CryptoSymCipher_Destroy(decCtx);
+    return ret;
+}
+
+OH_Crypto_ErrCode DoTest3DesEcb()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
-    OH_CryptoSymCipher *encCtx = nullptr;
-    OH_CryptoSymCipher *decCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
     OH_CryptoSymCipherParams *params = nullptr;
     char *plainText = const_cast<char *>("this is test!");
@@ -98,34 +136,14 @@ OH_Crypto_ErrCode doTest3DesEcb()
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Create("3DES192|ECB|PKCS7", &encCtx); // 加密操作
+    ret = Do3DesEcbEncrypt(keyCtx, params, &input, &outUpdate);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
-    ret = OH_CryptoSymCipher_Init(encCtx, CRYPTO_ENCRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(encCtx, &input, &outUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Create("3DES192|ECB|PKCS7", &decCtx); // 解密操作
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Init(decCtx, CRYPTO_DECRYPT_MODE, keyCtx, params);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
-    ret = OH_CryptoSymCipher_Final(decCtx, &outUpdate, &decUpdate);
-    if (ret != CRYPTO_SUCCESS) {
-        goto end;
-    }
+    ret = Do3DesEcbDecrypt(keyCtx, params, &outUpdate, &decUpdate);
+
 end:
     OH_CryptoSymCipherParams_Destroy(params);
-    OH_CryptoSymCipher_Destroy(encCtx);
-    OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymKeyGenerator_Destroy(genCtx);
     OH_CryptoSymKey_Destroy(keyCtx);
     OH_Crypto_FreeDataBlob(&outUpdate);

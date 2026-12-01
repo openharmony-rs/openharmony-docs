@@ -42,7 +42,7 @@ static OH_Crypto_ErrCode GenerateSecret(OH_CryptoKeyAgreement *eccKeyAgreement, 
     return OH_CryptoKeyAgreement_GenerateSecret(eccKeyAgreement, privKey, pubKey, secret);
 }
 
-static OH_Crypto_ErrCode compareSecrets(const Crypto_DataBlob *secret1, const Crypto_DataBlob *secret2)
+static OH_Crypto_ErrCode CompareSecrets(const Crypto_DataBlob *secret1, const Crypto_DataBlob *secret2)
 {
     if ((secret1->len == secret2->len) &&
         (memcmp(secret1->data, secret2->data, secret1->len) == 0)) {
@@ -66,7 +66,7 @@ static OH_Crypto_ErrCode ConvertKeyPairByBlob(OH_CryptoAsymKeyGenerator *eccGen,
     return OH_CryptoAsymKeyGenerator_Convert(eccGen, CRYPTO_DER, &pubKeyBlob, &priKeyBlob, keyPair);
 }
 
-OH_Crypto_ErrCode doTestEcdhKeyAgreement()
+OH_Crypto_ErrCode DoTestEcdhKeyAgreement()
 {
     OH_CryptoAsymKeyGenerator *eccGen = nullptr;
     OH_CryptoKeyPair *keyPairA = nullptr;
@@ -108,7 +108,7 @@ OH_Crypto_ErrCode doTestEcdhKeyAgreement()
     }
 
     // 比较两次协商的结果。
-    ret = compareSecrets(&secret1, &secret2);
+    ret = CompareSecrets(&secret1, &secret2);
     if (ret != CRYPTO_SUCCESS) {
         printf("ecdh result is not equal\n");
         goto goto_cleanup;

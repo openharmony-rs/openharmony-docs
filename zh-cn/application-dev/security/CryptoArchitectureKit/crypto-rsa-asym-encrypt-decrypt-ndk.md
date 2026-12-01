@@ -46,7 +46,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
   #include "CryptoArchitectureKit/crypto_architecture_kit.h"
   #include <cstring>
   
-  static OH_Crypto_ErrCode doRsaEncrypt(const Crypto_DataBlob *plainData, OH_CryptoKeyPair **keyPair,
+  static OH_Crypto_ErrCode DoRsaEncrypt(const Crypto_DataBlob *plainData, OH_CryptoKeyPair **keyPair,
       OH_CryptoAsymKeyGenerator **keyGen, Crypto_DataBlob *encryptedData)
   {
       OH_Crypto_ErrCode ret = OH_CryptoAsymKeyGenerator_Create("RSA1024", keyGen);
@@ -87,7 +87,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
       return ret;
   }
   
-  static OH_Crypto_ErrCode doRsaDecrypt(const Crypto_DataBlob *encryptedData, OH_CryptoKeyPair *keyPair,
+  static OH_Crypto_ErrCode DoRsaDecrypt(const Crypto_DataBlob *encryptedData, OH_CryptoKeyPair *keyPair,
       const Crypto_DataBlob *expectedPlainData)
   {
       OH_CryptoAsymCipher *cipher = nullptr;
@@ -119,7 +119,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
       return ret;
   }
   
-  OH_Crypto_ErrCode doTestRsaEncDec()
+  OH_Crypto_ErrCode DoTestRsaEncDec()
   {
       const char *testData = "Hello, RSA!";
       Crypto_DataBlob plainData = {
@@ -131,12 +131,12 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
       OH_CryptoAsymKeyGenerator *keyGen = nullptr;
       Crypto_DataBlob encryptedData = { 0 };
   
-      OH_Crypto_ErrCode ret = doRsaEncrypt(&plainData, &keyPair, &keyGen, &encryptedData);
+      OH_Crypto_ErrCode ret = DoRsaEncrypt(&plainData, &keyPair, &keyGen, &encryptedData);
       if (ret != CRYPTO_SUCCESS) {
           return ret;
       }
   
-      ret = doRsaDecrypt(&encryptedData, keyPair, &plainData);
+      ret = DoRsaDecrypt(&encryptedData, keyPair, &plainData);
       OH_Crypto_FreeDataBlob(&encryptedData);
       OH_CryptoKeyPair_Destroy(keyPair);
       OH_CryptoAsymKeyGenerator_Destroy(keyGen);

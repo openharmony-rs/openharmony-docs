@@ -35,7 +35,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "CryptoArchitectureKit/crypto_sym_key.h"
 #include "file.h"
 
-OH_Crypto_ErrCode doTestDataConvertSymKey()
+OH_Crypto_ErrCode DoTestDataConvertSymKey()
 {
     const char *algName = "3DES192";
     OH_CryptoSymKeyGenerator *ctx = nullptr;
@@ -88,7 +88,7 @@ OH_Crypto_ErrCode doTestDataConvertSymKey()
 #include <cstring>
 #include "file.h"
 
-OH_Crypto_ErrCode testConvertHmacKey()
+OH_Crypto_ErrCode TestConvertHmacKey()
 {
     const char *algName = "HMAC";
     OH_CryptoSymKeyGenerator *ctx = nullptr;

@@ -35,14 +35,14 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 - 以下使用单次传入数据，获取摘要计算结果为例：
 
   <!-- @[message_digest_sha256_single_time](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageDigestComputation/entry/src/main/cpp/types/project/sha256/singleTime.cpp) -->
-
+  
   ``` C++
-
+  
   #include "CryptoArchitectureKit/crypto_common.h"
   #include "CryptoArchitectureKit/crypto_digest.h"
   #include <cstring>
-
-  OH_Crypto_ErrCode doTestSha256Md()
+  
+  OH_Crypto_ErrCode DoTestSha256Md()
   {
       OH_Crypto_ErrCode ret;
       OH_CryptoDigest *ctx = nullptr;
@@ -97,7 +97,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
   
   static constexpr int INT_640 = 640;
   
-  OH_Crypto_ErrCode doLoopSha256Md()
+  OH_Crypto_ErrCode DoLoopSha256Md()
   {
       OH_Crypto_ErrCode ret;
       OH_CryptoDigest *ctx = nullptr;
@@ -107,7 +107,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
       }
       Crypto_DataBlob out = {.data = nullptr, .len = 0};
       int mdLen = 0;
-      int isBlockSize = 20;
+      int blockSize = 20;
       int offset = 0;
   
       ret = OH_CryptoDigest_Create("SHA256", &ctx);
@@ -116,15 +116,15 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
           return ret;
       }
       do {
-          for (int i = 0; i < INT_640 / isBlockSize; i++) {
+          for (int i = 0; i < INT_640 / blockSize; i++) {
               Crypto_DataBlob in = {
                   .data = reinterpret_cast<uint8_t *>(testData + offset),
-                  .len = static_cast<size_t>(isBlockSize)};
+                  .len = static_cast<size_t>(blockSize)};
               ret = OH_CryptoDigest_Update(ctx, &in);
               if (ret != CRYPTO_SUCCESS) {
                   break;
               }
-              offset += isBlockSize;
+              offset += blockSize;
           }
           ret = OH_CryptoDigest_Final(ctx, &out);
           if (ret != CRYPTO_SUCCESS) {
