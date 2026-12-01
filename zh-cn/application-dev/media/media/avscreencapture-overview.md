@@ -1,7 +1,7 @@
 ---
 kits: ["Media Kit / 媒体服务"]
 description: "录屏开发概述（C/C++），汇总AVScreenCapture的能力总览、权限申请、输入源、输出方式、典型场景、开发流程及约束限制，帮助开发者快速了解屏幕录制开发全貌。"
-keywords: [屏幕录制, 录屏权限, 录屏写文件, 录屏取码流, 窗口级录屏, 指定屏幕录屏]
+keywords: [屏幕录制, 录屏权限, 录屏写文件, 录屏取码流, 录制指定屏幕, 录制指定窗口]
 doctype: guide
 status: active
 ---
@@ -126,8 +126,7 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 - **短距投屏/屏幕镜像**：采集屏幕原始码流（推荐Surface模式），经视频编码器低时延编码后投递到邻近设备显示，实现有线投屏、无线投屏、屏幕镜像等。通常指10米以内的多个设备间进行屏幕编码投递。编码参数推荐参见[各类场景的视频编码基础参数配置](../avcodec/video-encoding-configuration-typical-scenarios.md)中“低时延短距投屏场景”部分；镜像屏/虚拟屏相关概念参见[屏幕管理开发术语](../../displaymanager/display-terminology.md)。
 
 针对不同场景，开发者可结合以下能力进行精细化配置：
-- **窗口级录屏**：通过屏幕捕获Picker或指定窗口ID实现，详见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md)。
-- **指定屏幕录屏**：将录屏模式设为OH_CAPTURE_SPECIFIED_SCREEN，并通过displayId指定目标屏幕，适用于多屏设备上选择录制某个屏幕的场景，详情请参见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md#录制指定屏幕)。
+- **录制指定屏幕、窗口**：将录屏模式设为OH_CAPTURE_SPECIFIED_SCREEN，并通过displayId指定目标屏幕，适用于多屏设备上选择录制某个屏幕的场景；或将录屏模式设为OH_CAPTURE_SPECIFIED_WINDOW，通过屏幕捕获Picker或窗口ID指定目标窗口。详情请参见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md#录制指定屏幕)。
 - **矩形区域录制**（从API版本20开始）：通过OH_AVScreenCapture_SetCaptureArea指定矩形捕获区域。
 - **虚拟扩展屏录制**（从API版本26.0.1开始）：创建虚拟扩展屏幕并对其内容进行录制。
 
