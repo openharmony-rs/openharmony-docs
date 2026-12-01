@@ -29,9 +29,9 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | 名称      | 类型        | 只读 |  说明     |
 | --------------- | ------------------- | ---- | ---------------------|
 | batterySOC                                | number                                         | 是   | 表示当前设备剩余电池电量百分比，取值范围是[0，100]。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                           |
-| chargingStatus                            | [BatteryChargeState](#batterychargestate)      | 是   | 表示当前设备电池的充电状态。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。                               |
-| healthStatus                              | [BatteryHealthState](#batteryhealthstate)      | 是   | 表示当前设备电池的健康状态。                               |
-| pluggedType                               | [BatteryPluggedType](#batterypluggedtype)      | 是   | 表示当前设备连接的充电器类型。                             |
+| chargingStatus                            | [BatteryChargeState](#batterychargestate)      | 是   | 表示当前设备电池的充电状态。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。返回枚举值以外的值表示获取当前设备电池的充电状态失败。                               |
+| healthStatus                              | [BatteryHealthState](#batteryhealthstate)      | 是   | 表示当前设备电池的健康状态。返回枚举值以外的值表示获取当前设备电池的健康状态失败。                               |
+| pluggedType                               | [BatteryPluggedType](#batterypluggedtype)      | 是   | 表示当前设备连接的充电器类型。回枚举值以外的值表示获取当前设备连接的充电器类型失败。                             |
 | voltage                                   | number                                         | 是   | 表示当前设备电池的电压，单位微伏。                         |
 | technology                                | string                                         | 是   | 表示当前设备电池的技术型号。                               |
 | batteryTemperature                        | number                                         | 是   | 表示当前设备电池的温度，单位0.1摄氏度。                    |
@@ -87,7 +87,6 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | AC       | 1    | 表示连接的充电器类型为交流充电器。 |
 | USB      | 2    | 表示连接的充电器类型为USB。   |
 | WIRELESS | 3    | 表示连接的充电器类型为无线充电器。 |
-| BUTT     | 4    | 表示获取连接的充电器类型失败。 |
 
 ## BatteryChargeState
 
@@ -103,7 +102,6 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | ENABLE  | 1    | 表示电池充电状态为使能状态。  |
 | DISABLE | 2    | 表示电池充电状态为停止状态。  |
 | FULL    | 3    | 表示电池充电状态为已充满状态。 |
-| BUTT    | 4    | 表示获取电池充电状态失败。 |
 
 ## BatteryHealthState
 
@@ -119,7 +117,6 @@ import {batteryInfo} from '@kit.BasicServicesKit';
 | OVERVOLTAGE | 3    | 表示电池健康状态为过压。   |
 | COLD        | 4    | 表示电池健康状态为低温。   |
 | DEAD        | 5    | 表示电池健康状态为僵死状态。 |
-| BUTT        | 6    | 表示获取电池健康状态失败。 |
 
 ## BatteryCapacityLevel<sup>9+</sup>
 
