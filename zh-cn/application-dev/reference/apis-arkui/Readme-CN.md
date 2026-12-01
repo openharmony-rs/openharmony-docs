@@ -351,6 +351,9 @@
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
     - [ToolBarItem](arkui-ts/ts-basic-components-toolbaritem.md)
+    <!--Del-->
+    - [Tabs (系统接口)](arkui-ts/ts-container-tabs-sys.md)
+    <!--DelEnd-->
   - 按钮与选择<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
     - [ExtendableButton (可扩展的Button)](arkui-ts/ts-basic-components-extendablebutton.md)
