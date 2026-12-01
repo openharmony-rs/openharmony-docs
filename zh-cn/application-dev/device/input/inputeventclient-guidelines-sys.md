@@ -1,4 +1,4 @@
-# 事件注入（仅对系统应用开放）
+# 注入输入事件（仅对系统应用开放）
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

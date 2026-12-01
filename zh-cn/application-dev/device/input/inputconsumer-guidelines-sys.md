@@ -1,4 +1,4 @@
-# 全局快捷键（仅对系统应用开放）
+# 订阅全局快捷键（仅对系统应用开放）
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

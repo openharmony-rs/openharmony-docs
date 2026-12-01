@@ -1,4 +1,4 @@
-# 输入设备
+# 管理输入设备
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

@@ -1,4 +1,4 @@
-# 事件拦截（C/C++）
+# 拦截输入事件（C/C++）
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

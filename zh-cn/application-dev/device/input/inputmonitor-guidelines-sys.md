@@ -1,4 +1,4 @@
-# 输入监听（仅对系统应用开放）
+# 监听输入事件（仅对系统应用开放）
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
