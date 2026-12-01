@@ -75746,9 +75746,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/InputKit/NDKInputEventHook/entry/src/main/cpp/napi_init.cpp",
 				"functions":[
 					{
-						"end_line":114,
+						"end_line":116,
 						"name":"event_handler_create",
-						"start_line":66
+						"start_line":65
 					},
 					{
 						"end_line":234,
@@ -75756,9 +75756,9 @@
 						"start_line":116
 					},
 					{
-						"end_line":257,
+						"end_line":259,
 						"name":"event_handler_destroy",
-						"start_line":236
+						"start_line":238
 					}
 				]
 			}
