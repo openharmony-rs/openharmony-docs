@@ -1280,8 +1280,10 @@ onContentDidScroll(handler: OnTabsContentDidScrollCallback | undefined)
 | handler | [OnTabsContentDidScrollCallback](#ontabscontentdidscrollcallback23) \| undefined | 是 | Tabs滑动时触发的回调。<br/>取值为undefined时，不使用回调函数。 |
 
 ### onShouldBuiltInRecognizerParallelWith
+
+ArkTS-Dyn: onShouldBuiltInRecognizerParallelWith(callback: Optional\<ShouldBuiltInRecognizerParallelWithCallback>)
  
-onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined)
+ArkTS-Sta: onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined)
  
 设置Tabs组件内置手势与响应链上其他手势的并行识别关系回调。行为与通用属性[shouldBuiltInRecognizerParallelWith](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwith)一致，仅针对Tabs内容区的内置[GestureType](ts-gesture-common.md#gesturetype11).PAN_GESTURE类型手势识别器生效。
  
@@ -1299,7 +1301,7 @@ onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelW
  
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| callback | [ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback) \| undefined | 是 | 与Tabs内置滑动手势进行并行识别时触发的回调。回调接收当前内置识别器current和响应链上更高优先级的其他识别器列表others，返回需要与Tabs内置手势建立并行关系的识别器：返回others中的某个识别器，表示该识别器与内置滑动手势并行识别；返回undefined或返回的识别器不在current和others中时，不进行并行识别。将callback参数设置为undefined时清除已设置的回调。 |
+| callback | ArkTS-Dyn: Optional\<[ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback)>  <br > ArkTS-Sta: [ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback) \| undefined | 是 | 与Tabs内置滑动手势进行并行识别时触发的回调。回调接收当前内置识别器current和响应链上更高优先级的其他识别器列表others，返回需要与Tabs内置手势建立并行关系的识别器：返回others中的某个识别器，表示该识别器与内置滑动手势并行识别；返回undefined或返回的识别器不在current和others中时，不进行并行识别。将callback参数设置为undefined时清除已设置的回调。 |
  
 **示例：**
  
@@ -1389,7 +1391,7 @@ import {
   GestureControl,
   ForEach,
   State
-} from '@kit.ArkUI'
+} from '@kit.ArkUI';
 
 // xxx.ets
 @Entry
