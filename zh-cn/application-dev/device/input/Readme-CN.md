@@ -17,5 +17,5 @@
 - [系统预置全局快捷键（仅对系统应用开放）](shortkey-guidelines-sys.md)<!--DelEnd-->
 - [监听输入事件（C/C++）](monitor-guidelines.md)
 - [拦截输入事件（C/C++）](interceptor-guidelines.md)
-- [事件末端拦截再分发（C/C++）（PC/2in1）](eventhandler-guide.md)
+- [事件末端拦截再分发(C/C++)(PC/2in1)](eventhandler-guide.md)
 - [Input Kit术语](input-kit-glossary.md)

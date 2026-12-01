@@ -1,4 +1,4 @@
-# 事件末端拦截再分发（C/C++）（PC/2in1）
+# 事件末端拦截再分发(C/C++)(PC/2in1)
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
