@@ -524,7 +524,7 @@ recoverable(recoverable: Optional&lt;boolean&gt;)
 >
 > 1. 使用该接口需要先设置Navigation的通用属性[id](ts-universal-attributes-component-id.md#id)，否则该接口无效。
 > 2. 该接口需要配合NavDestination的[recoverable](./ts-basic-components-navdestination.md#recoverable14)接口使用。
-> 3. 恢复的过程中不可序列化的信息，例如不可序列化的参数与用户设置的onPop等，会被丢弃，无法恢复。
+> 3. 恢复的过程中不可序列化的信息会被丢弃，无法恢复，包括页面参数中函数、回调、Map/Set、Date、Proxy、类实例等无法序列化的字段，以及通过[pushPathByName](#pushpathbyname11)等入栈接口的onPop参数传入的回调等。可序列化数据的判断方式及无法序列化字段的处理方法请参考[处理无法序列化的字段](../../../application-models/app-restore-adaptation.md#处理无法序列化的字段)。
 > 4. 当应用退到后台，因系统资源不足等原因被系统终止后，如果某页面已配置为可恢复，当应用再次被唤醒至前台时，系统将自动恢复该页面。详细说明请参考[UIAbility备份恢复](../../../application-models/ability-recover-guideline.md)，详细使用请参考[示例18](#示例18设置navigation可恢复)。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -536,6 +536,32 @@ recoverable(recoverable: Optional&lt;boolean&gt;)
 | 参数名 | 类型         | 必填 | 说明               |
 | ------ | -------------- | ---- | ------------------ |
 | recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | 是   | Navigation是否可恢复，默认为不可恢复。<br/>true：路由栈可恢复；false：路由栈不可恢复。<br/>传入参数非法时，按false处理。|
+
+### recoverable
+
+recoverable(recoverable: Optional&lt;boolean&gt;, navDestinationRecoverable?: boolean)
+
+配置Navigation是否可恢复。如配置为可恢复，当应用进程异常退出并重新冷启动时，可自动创建该Navigation，并恢复至异常退出时的路由栈。同时，该接口可配置该Navigation下后续NavDestination页面默认是否可恢复。
+
+>  **说明：**
+>
+> 1. 使用该接口需要先设置Navigation的通用属性[id](ts-universal-attributes-component-id.md#id)，否则该接口无效。
+> 2. 该接口需要配合NavDestination的[recoverable](./ts-basic-components-navdestination.md#recoverable14)接口使用。
+> 3. 恢复的过程中不可序列化的信息会被丢弃，无法恢复，包括页面参数中函数、回调、Map/Set、Date、Proxy、类实例等无法序列化的字段，以及通过[pushPathByName](#pushpathbyname11)等入栈接口的onPop参数传入的回调等。可序列化数据的判断方式及无法序列化字段的处理方法请参考[处理无法序列化的字段](../../../application-models/app-restore-adaptation.md#处理无法序列化的字段)。
+> 4. 当应用退到后台，因系统资源不足等原因被系统终止后，如果某页面已配置为可恢复，当应用再次被唤醒至前台时，系统将自动恢复该页面。详细说明请参考[UIAbility备份恢复](../../../application-models/ability-recover-guideline.md)，详细使用请参考[示例18](#示例18设置navigation可恢复)。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：** 
+
+| 参数名 | 类型         | 必填 | 说明               |
+| ------ | -------------- | ---- | ------------------ |
+| recoverable  | [Optional](ts-universal-attributes-custom-property.md#optionalt)&lt;boolean&gt; | 是   | Navigation是否可恢复，默认为不可恢复。<br/>true：路由栈可恢复；false：路由栈不可恢复。<br/>传入参数非法时，按false处理。|
+| navDestinationRecoverable | boolean | 否 | 该Navigation下的NavDestination页面默认是否可恢复。未显式设置[recoverable](./ts-basic-components-navdestination.md#recoverable14)的后续NavDestination页面，以此值作为默认值。<br/>true：页面默认可恢复<br/>false：页面默认不可恢复<br/>不设置该参数时，使用模块元数据中配置的默认值。模块元数据通过[module.json5配置文件](../../../quick-start/module-configuration-file.md#metadata标签)的metadata标签配置：当metadata项的name为navDestinationRecoverableDefault、value为false时，页面默认不可恢复；未配置该metadata项或value不为false时，页面默认可恢复。|
 
 ### enableDragBar<sup>14+</sup>
 
@@ -2185,7 +2211,7 @@ Navigation分割线颜色及上下边距。
 | scrollEffectOptions | [ScrollEffectOptions](#scrolleffectoptions) | 否 | 是 | 标题栏滚动模糊效果选项。默认值undefined，不启用标题栏的滚动模糊。<br/>**起始版本：** 26.0.0<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | systemMaterial | [Material](#material) | 否    | 是    | 标题栏系统材质。默认值为undefined。系统材质效果取决于设备算力，详见[系统材质](../arkts-apis-uimaterial.md)。<br/>**起始版本：** 26.0.0<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
-> **systemMaterial属性说明**
+> **说明：**
 >
 > 标题栏材质生效的范围是：返回键背板，menu按钮背板，menu的更多弹窗的背板。当应用级系统材质开关配置为disable时，无论systemMaterial设置为何值，标题栏材质效果都不生效，应用级系统材质开关请参考[MaterialState](../arkts-apis-uimaterial.md#materialstate)。标题栏系统材质设置不同值的效果：
 >
@@ -5519,6 +5545,8 @@ export struct PageTwo {
 
 从API version 14开始，新增recoverable接口。
 
+从API版本26.1.0开始，[recoverable](#recoverable)接口新增navDestinationRecoverable参数，用于设置该Navigation下的NavDestination页面默认是否可恢复。本示例通过recoverable(true, true)演示该参数的使用，使该Navigation下后续NavDestination页面默认可恢复。
+
 ```ts
 // Index.ets
 import { SymbolGlyphModifier } from '@kit.ArkUI';
@@ -5590,7 +5618,8 @@ struct NavigationExample {
     .toolbarConfiguration(this.toolItems)
     .title('一级页面')
     .id('test')
-    .recoverable(true)
+    // 第二个参数为API版本26.1.0新增的navDestinationRecoverable参数，设置该Navigation下后续NavDestination页面默认可恢复
+    .recoverable(true, true)
   }
 }
 ```
@@ -5647,7 +5676,7 @@ export struct NavigationMenu {
     .backButtonIcon(new SymbolGlyphModifier($r('sys.symbol.ohos_star'))
     .fontColor([Color.Blue]))
     .menus(this.menuItems)
-    .recoverable(true)
+    // 此处未显式设置recoverable，该页面默认使用Navigation中navDestinationRecoverable参数设置的取值，即默认可恢复
   }
 }
 ```
