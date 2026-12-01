@@ -5,11 +5,11 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @zhangwenhan12-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0921892cc4e11d5994b47202929d914ab0d557e3 translatedAt=2026-11-12T03:33:50.133Z pushedAt=2026-11-12T09:23:39.681Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a38a73b5f1763cefaf367bae01bf31f6619032ae translatedAt=2026-11-28T07:10:10.364Z pushedAt=2026-11-30T10:55:22.246Z nl=1 -->
 
 A large number of data objects need to be encapsulated in large-scale applications. The use of internal state variables of data objects greatly affects the development efficiency of developers. This document describes common problems and solutions of data object state management.
 
-In state management, a class is wrapped by a layer of "proxy." When a member variable of a class is modified, the agent intercepts the operation and performs the following tasks:
+In state management, a class is wrapped by a layer of "proxy." When a member variable of a class is modified, the proxy intercepts the operation and performs the following tasks:
 
 - Update the data source synchronously to ensure that the original data is correctly modified.
 - Trigger UI refresh: Instruct all components that depend on this variable to re-render.
@@ -1245,7 +1245,7 @@ Below you can see how the preceding code snippet works.
 
 ![properly-use-state-management-to-develop-5](figures/properly-use-state-management-to-develop-5.gif)
 
-In the code there is a data source of the ChildList type. If you click **X** to delete some data and then click **Recover** to restore **ChildList**, the UI is not re-rendered after you click **X** again, and no "CompList ChildList change" log is printed.
+The above code maintains a data source of the ChildList type. After clicking the **X** button to delete some data and then clicking **Recover** to restore **ChildList**, when the **X** button is clicked again to delete data, the UI does not refresh, and no "CompList ChildList change" log is printed.
 
 In the code, the data source **childList** is re‑assigned via the **loadData** method of the **Ancestor** object.
 

@@ -5,7 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=fdf5215fffd09f20c5f300fc25df95a870931fdd translatedAt=2026-10-28T11:39:45.161Z pushedAt=2026-10-29T08:42:29.431Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2656c2ee0ea5118ed379145a0aee24d107f2be1f translatedAt=2026-11-28T06:19:03.011Z pushedAt=2026-11-30T11:38:12.502Z nl=1 -->
 
 This document categorizes components into four major scenarios: navigation components, popup components, button and selection components, and other components. It systematically describes how each component enables immersive lighting through the app-level switch and component-level configuration, covering the visual effects, setting methods, and adaptation points of immersive lighting, to help developers quickly complete component adaptation for immersive lighting.
 
@@ -71,9 +71,9 @@ For the effect of enabling immersive lighting for the component, see [showToast]
 
 ### Popup and Tips
 
-Popup and Tips support enabling immersive lighting through component-level enablement.
+Popup and Tips support enabling immersive light sensing only through the component-level enabling method.
 
-Application-level enablement: When the app-level switch is in [ENABLE](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate) mode, the popup does not enable immersive lighting by default.
+Application-level enabling: The current component does not support application-level enabling.
 
 Component-level enablement: The popup supports setting the immersive lighting effect through the systemMaterial field in [PopupOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#popupoptions); the floating tip is set through the systemMaterial field in [TipsOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-tips.md#tipsoptions).
 
@@ -101,13 +101,13 @@ Component-level enablement: The dialog box supports setting the immersive lighti
 - The popup opened by the [CalendarPicker](../reference/apis-arkui/arkui-ts/ts-basic-components-calendarpicker.md) component currently does not support enabling the immersive lighting effect. The immersive lighting effect set through universal attributes is reflected on the CalendarPicker component itself.
 - The immersive lighting effect of the [CalendarPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-calendarpicker-dialog.md), [DatePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-datepicker-dialog.md), [TextPickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-textpicker-dialog.md), and [TimePickerDialog](../reference/apis-arkui/arkui-ts/ts-methods-timepicker-dialog.md) components is the same as that of CustomDialog.
 
-For the effect of enabling immersive lighting on the component, see [Example 9: Setting the System Material of the Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#example-9-setting-the-immersive-light-effect-of-the-dialog-box), [Example 14: Setting the System Material of a Dialog box](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#example-14-setting-the-immersive-light-effect-of-a-dialog-box), and [Example 9: Setting the System Material of the Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#example-9-setting-the-system-material-of-the-dialog-box).
+For the effect of enabling immersive light sensing on the component, see [Example 8: Setting the Immersive Light Effect of the Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md#example-8-setting-the-immersive-light-effect-of-a-dialog-box), [Example 13: Setting the Immersive Light Effect of a Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#example-13-setting-the-immersive-light-effect-of-a-dialog-box), and [Example 8: Setting the Immersive Light Effect of a Dialog Box](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md#example-8-setting-the-immersive-light-effect-of-a-dialog-box).
 
 ### Half-modal (bindSheet)
 
 The bindSheet half-modal transition supports enabling immersive lighting only through component-level enablement.
 
-Application-level enablement: When the app-level switch is in [ENABLE](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate) mode, the bindSheet half-modal transition does not enable immersive lighting by default.
+Application-level enabling: The current component does not support application-level enabling.
 
 Component-level enablement: bindSheet supports setting the immersive lighting effect through the systemMaterial field in [SheetOptions](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions). The default value of systemMaterial is undefined, which means there is no default immersive lighting effect; it takes effect only after being explicitly set. After systemMaterial is set, the affected attributes such as background color [backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor), border color [borderColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-border.md#bordercolor), border width [borderWidth](../reference/apis-arkui/arkui-ts/ts-universal-attributes-border.md#borderwidth), and shadow [shadow](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadow) no longer take effect, and it is not recommended to use them together with the preceding attributes.
 
@@ -119,9 +119,9 @@ Button and selection components include Button, Select, Toggle, Slider, ChipGrou
 
 ### Button
 
-The button supports enabling immersive lighting through component-level enablement.
+The button supports enabling immersive light sensing only through the component-level enabling method.
 
-Application-level enablement: When the app-level switch is in [ENABLE](../reference/apis-arkui/arkts-apis-uimaterial.md#materialstate) mode, the button does not enable immersive lighting by default.
+Application-level enabling: The current component does not support application-level enabling.
 
 Component-level enablement: The button supports setting the immersive lighting effect for the [Button](../reference/apis-arkui/arkui-ts/ts-basic-components-button.md) component through the [systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial) attribute.
 

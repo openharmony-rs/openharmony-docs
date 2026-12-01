@@ -5,7 +5,7 @@
 <!--Designer: @VictorS67-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=3771eed7d1b608be53a497766203274bdad3faa1 translatedAt=2026-11-12T03:32:40.676Z pushedAt=2026-11-12T09:20:06.714Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5a29d34d04d5528162a622cd95f77cafd5b030fe translatedAt=2026-11-28T07:08:37.855Z pushedAt=2026-11-30T10:53:38.816Z nl=1 -->
 
 [\@Require](../../reference/apis-arkui/arkui-ts/ts-universal-require-dynamic.md#require) is a decorator that validates whether \@Prop, \@State, \@Provide, \@BuilderParam, \@Param, and regular variables (variables without stateless decorator modification) require constructor parameter passing.
 
@@ -25,7 +25,15 @@ When \@Require is applied to a regular variable or a variable decorated with [\@
 
 ## Constraints
 
-The \@Require decorator can only decorate a regular variable or a variable decorated with \@Prop, \@State, \@Provide, \@BuilderParam, or \@Param in a struct.
+1. The \@Require decorator can be used only to decorate \@Prop, \@State, \@Provide, \@BuilderParam, \@Param, and regular variables (variables not decorated by a state decorator) within a struct.
+
+2. Starting from API version 26.1.0, when a parent component constructs a child component, if `undefined` is passed to a non-nullable field decorated with \@Require, a WARN warning is output at compile time.
+
+   The following is an example of the warning:
+
+   ```ts
+   The type of property 'required_value' decorated with '@Require' is expected to be 'number', but is actually 'undefined' in the component constructor.
+   ```
 
 <!--RP1-->
 
