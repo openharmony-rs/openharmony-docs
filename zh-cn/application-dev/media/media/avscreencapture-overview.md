@@ -126,7 +126,7 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 - **短距投屏/屏幕镜像**：采集屏幕原始码流（推荐Surface模式），经视频编码器低时延编码后投递到邻近设备显示，实现有线投屏、无线投屏、屏幕镜像等。通常指10米以内的多个设备间进行屏幕编码投递。编码参数推荐参见[各类场景的视频编码基础参数配置](../avcodec/video-encoding-configuration-typical-scenarios.md)中“低时延短距投屏场景”部分；镜像屏/虚拟屏相关概念参见[屏幕管理开发术语](../../displaymanager/display-terminology.md)。
 
 针对不同场景，开发者可结合以下能力进行精细化配置：
-- **录制指定屏幕、窗口**：通过displayId指定目标屏幕，适用于多屏设备上选择录制某一屏幕的场景；也可通过屏幕捕获Picker或窗口ID指定目标窗口，聚焦特定窗口内容。详情请参见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md)。
+- **录制指定屏幕、窗口**：可通过屏幕捕获Picker或窗口ID指定目标窗口，聚焦特定内容。详情请参见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md)。
 - **矩形区域录制**（从API版本20开始）：通过OH_AVScreenCapture_SetCaptureArea指定矩形捕获区域。
 - **虚拟扩展屏录制**（从API版本26.0.1开始）：创建虚拟扩展屏幕并对其内容进行录制。
 
