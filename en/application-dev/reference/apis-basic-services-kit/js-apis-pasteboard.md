@@ -17,7 +17,7 @@ This module provides the capabilities of managing the system pasteboard to suppo
 
 This module provides APIs for system pasteboard management.
 
-Since API version 26.1.0, this module supports streaming file copy/paste: the copy side declares file metadata through [VirtualFileInfo](#virtualfileinfo) and registers an on-demand data callback ([onRead](#virtualfileinfo)), so a file can be copied without generating the complete file content in advance; the paste side obtains the file content directly through [getDataWithProgress](#getdatawithprogress15), or obtains the virtual file URI through [getPrimaryUri](#getprimaryuri) and reads the content on demand using [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md). In this process, the file content is fetched from the copy side on demand, avoiding loading a large file into the memory at once.
+Since API version 26.1.0, this module supports streaming file copy/paste: the copy side declares file metadata through [VirtualFileInfo](#virtualfileinfo) and registers an on-demand data callback ([onRead](#virtualfileinfo)), so a file can be copied without generating the complete file content in advance; the paste side obtains the file content directly through [getDataWithProgress](#getdatawithprogress15), or obtains the virtual file URI through [getPrimaryUri](#getprimaryuri7) and reads the content on demand using [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md). In this process, the file content is fetched from the copy side on demand, avoiding loading a large file into the memory at once.
 
 ## Modules to Import
 
@@ -40,9 +40,11 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | MIMETYPE_TEXT_URI<sup>7+</sup> | string | 'text/uri'   | MIME type of the URI content.|
 | MIMETYPE_PIXELMAP<sup>9+</sup> | string | 'pixelMap'   | MIME type of the pixel map.|
 
-## VirtualItemType<sup>26.1.0+</sup>
+## VirtualItemType
 
 Enumerates the virtual item types.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -53,9 +55,11 @@ Enumerates the virtual item types.
 | FILE | 0 | Virtual file type. The **type** of [VirtualFileItem](#virtualfileitem) takes this value. |
 | DIR | 1 | Virtual directory type. The **type** of [VirtualDirItem](#virtualdiritem) takes this value. |
 
-## VirtualBaseItem<sup>26.1.0+</sup>
+## VirtualBaseItem
 
 Represents the base type of virtual file and virtual directory items.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -73,9 +77,11 @@ Represents the base type of virtual file and virtual directory items.
 | type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type. The **type** of [VirtualFileItem](#virtualfileitem) is [FILE](#virtualitemtype), and the **type** of [VirtualDirItem](#virtualdiritem) is [DIR](#virtualitemtype).|
 | modifyTime | Date | No| No| Last modification time.|
 
-## VirtualFileItem<sup>26.1.0+</sup>
+## VirtualFileItem
 
 Represents the metadata of a virtual file, inheriting from [VirtualBaseItem](#virtualbaseitem).
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -93,9 +99,11 @@ Represents the metadata of a virtual file, inheriting from [VirtualBaseItem](#vi
 | type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type, which is fixed to [FILE](#virtualitemtype).|
 | size | long | No| Yes| File size, in bytes. This parameter is optional. If it is not specified, the copy side must return the file size in the [onStat](#virtualfileinfo) callback.|
 
-## VirtualDirItem<sup>26.1.0+</sup>
+## VirtualDirItem
 
 Represents the metadata of a virtual directory, inheriting from [VirtualBaseItem](#virtualbaseitem). A directory tree can be described through nested **subItems**.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -112,11 +120,13 @@ Represents the metadata of a virtual directory, inheriting from [VirtualBaseItem
 | type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type, which is fixed to [DIR](#virtualitemtype).|
 | subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | No| Yes| Child items of the directory. This parameter is optional.|
 
-## VirtualFileOnStat<sup>26.1.0+</sup>
+## VirtualFileOnStat
 
 type VirtualFileOnStat = (id: string) =&gt; Promise&lt;[VirtualFileItem](#virtualfileitem)&gt;
 
 Defines the callback used to obtain the metadata of a specified virtual file.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -126,11 +136,13 @@ Defines the callback used to obtain the metadata of a specified virtual file.
 | -------- | -------- | -------- | -------- |
 | id | string | Yes| Unique identifier of the virtual file to query.|
 
-## VirtualFileOnRead<sup>26.1.0+</sup>
+## VirtualFileOnRead
 
 type VirtualFileOnRead = (id: string, offset: long, length: int) =&gt; Promise&lt;Uint8Array&gt;
 
 Defines the callback used to read the content of a specified virtual file on demand. When the paste side reads the file content, the pasteboard fetches data of the specified range from the copy side through this callback, implementing streaming read.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -142,11 +154,13 @@ Defines the callback used to read the content of a specified virtual file on dem
 | offset | long | Yes| Start position of the data to read, in bytes.|
 | length | int | Yes| Length of the data to read, in bytes.|
 
-## VirtualFileOnCancel<sup>26.1.0+</sup>
+## VirtualFileOnCancel
 
 type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&gt;
 
 Defines the callback used to cancel the operations of specified virtual files. When a paste operation is cancelled, the pasteboard notifies the copy side through this callback to stop reading the corresponding file data.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 
@@ -156,9 +170,11 @@ Defines the callback used to cancel the operations of specified virtual files. W
 | -------- | -------- | -------- | -------- |
 | idList | Array&lt;string&gt; | Yes| List of unique identifiers of the virtual files whose operations are to be cancelled.|
 
-## VirtualFileInfo<sup>26.1.0+</sup>
+## VirtualFileInfo
 
 Represents the virtual file information, used for streaming file copy. After passing a **VirtualFileInfo** object to [createData](#pasteboardcreatedata9) (the MIME type must be [MIMETYPE_TEXT_URI](#constants)), [createRecord](#pasteboardcreaterecord9), or [addEntry](#addentry14) and calling **setData**, the app completes a streaming file copy without putting the complete file content into the pasteboard.
+
+**Since:** 26.1.0
 
 **Atomic service API**: This API can be used in atomic services since API version 26.1.0.
 

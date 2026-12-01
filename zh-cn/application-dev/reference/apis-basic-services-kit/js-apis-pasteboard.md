@@ -16,7 +16,7 @@
 
 本模块提供系统剪贴板管理能力。
 
-从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（[onRead](#virtualfileinfo)），无需生成完整文件即可完成复制；粘贴端通过[getDataWithProgress](#getdatawithprogress15)直接获取文件内容，或通过[getPrimaryUri](#getprimaryuri)获取虚拟文件URI后使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
+从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（[onRead](#virtualfileinfo)），无需生成完整文件即可完成复制；粘贴端通过[getDataWithProgress](#getdatawithprogress15)直接获取文件内容，或通过[getPrimaryUri](#getprimaryuri7)获取虚拟文件URI后使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
 
 ## 导入模块
 
@@ -39,9 +39,11 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | MIMETYPE_TEXT_URI<sup>7+</sup> | string | 'text/uri'   | URI内容的MIME类型定义。 |
 | MIMETYPE_PIXELMAP<sup>9+</sup> | string | 'pixelMap'   | PixelMap内容的MIME类型定义。 |
 
-## VirtualItemType<sup>26.1.0+</sup>
+## VirtualItemType
 
 表示虚拟文件的条目类型。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -52,9 +54,11 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | FILE | 0 | 表示虚拟文件类型。[VirtualFileItem](#virtualfileitem)的type取该值。 |
 | DIR | 1 | 表示虚拟目录类型。[VirtualDirItem](#virtualdiritem)的type取该值。 |
 
-## VirtualBaseItem<sup>26.1.0+</sup>
+## VirtualBaseItem
 
 表示虚拟文件和虚拟目录条目的公共基类。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -72,9 +76,11 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型。[VirtualFileItem](#virtualfileitem)的type为[FILE](#virtualitemtype)，[VirtualDirItem](#virtualdiritem)的type为[DIR](#virtualitemtype)。 |
 | modifyTime | Date | 否 | 否 | 最后一次修改时间。 |
 
-## VirtualFileItem<sup>26.1.0+</sup>
+## VirtualFileItem
 
 表示虚拟文件的元数据，继承自[VirtualBaseItem](#virtualbaseitem)。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -92,9 +98,11 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[FILE](#virtualitemtype)。 |
 | size | long | 否 | 是 | 文件大小，单位为字节。该参数可选。若不指定，则复制端必须在[onStat](#virtualfileinfo)回调中返回文件大小。 |
 
-## VirtualDirItem<sup>26.1.0+</sup>
+## VirtualDirItem
 
 表示虚拟目录的元数据，继承自[VirtualBaseItem](#virtualbaseitem)。通过嵌套的subItems可以描述目录树。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -111,11 +119,13 @@ import { pasteboard } from '@kit.BasicServicesKit';
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[DIR](#virtualitemtype)。 |
 | subItems | Array&lt;[VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem)&gt; | 否 | 是 | 目录的子条目。该参数可选。 |
 
-## VirtualFileOnStat<sup>26.1.0+</sup>
+## VirtualFileOnStat
 
 type VirtualFileOnStat = (id: string) =&gt; Promise&lt;[VirtualFileItem](#virtualfileitem)&gt;
 
 用于获取指定虚拟文件元数据的回调类型。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -125,11 +135,13 @@ type VirtualFileOnStat = (id: string) =&gt; Promise&lt;[VirtualFileItem](#virtua
 | -------- | -------- | -------- | -------- |
 | id | string | 是 | 待查询的虚拟文件的唯一标识。 |
 
-## VirtualFileOnRead<sup>26.1.0+</sup>
+## VirtualFileOnRead
 
 type VirtualFileOnRead = (id: string, offset: long, length: int) =&gt; Promise&lt;Uint8Array&gt;
 
 用于按需读取指定虚拟文件内容的回调类型。粘贴端读取文件内容时，剪贴板通过该回调向复制端按需获取指定区间的数据，从而实现流式读取。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -141,11 +153,13 @@ type VirtualFileOnRead = (id: string, offset: long, length: int) =&gt; Promise&l
 | offset | long | 是 | 读取的起始位置，单位为字节。 |
 | length | int | 是 | 读取的数据长度，单位为字节。 |
 
-## VirtualFileOnCancel<sup>26.1.0+</sup>
+## VirtualFileOnCancel
 
 type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&gt;
 
 用于取消指定虚拟文件操作的回调类型。粘贴操作取消时，剪贴板通过该回调通知复制端停止相应文件的数据读取。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
@@ -155,9 +169,11 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 | -------- | -------- | -------- | -------- |
 | idList | Array&lt;string&gt; | 是 | 待取消操作的虚拟文件的唯一标识列表。 |
 
-## VirtualFileInfo<sup>26.1.0+</sup>
+## VirtualFileInfo
 
 表示虚拟文件信息，用于流式文件复制。应用通过[createData](#pasteboardcreatedata9)（MIME类型须为[MIMETYPE_TEXT_URI](#常量)）、[createRecord](#pasteboardcreaterecord9)或[addEntry](#addentry14)传入VirtualFileInfo后调用setData，即可完成流式文件复制，无需将文件内容完整放入剪贴板。
+
+**起始版本：** 26.1.0
 
 **原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
