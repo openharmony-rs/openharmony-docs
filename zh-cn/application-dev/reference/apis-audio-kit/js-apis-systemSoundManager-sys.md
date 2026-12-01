@@ -97,7 +97,7 @@ import { systemSoundManager } from '@kit.AudioKit';
 | ERROR_TOO_MANY_FILES         | 20700005 | 文件个数超过限制错误。     |
 | ERROR_INSUFFICIENT_ROM       | 20700006 | ROM空间不足错误。     |
 | ERROR_INVALID_PARAM          | 20700007 | 参数非法错误。     |
-| ERROR_IO_ERROR               | 20700008 | I/O错误。     |
+| ERROR_IO_ERROR               | 20700008 | I/O错误。 <br> **适用版本：** 26.1.0+     |
 
 ## ToneCustomizedType<sup>12+</sup>
 
