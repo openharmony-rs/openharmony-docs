@@ -44,7 +44,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "CryptoArchitectureKit/crypto_digest.h"
 #include <cstring>
 
-OH_Crypto_ErrCode doTestSha3Md()
+OH_Crypto_ErrCode DoTestSha3Md()
 {
     OH_Crypto_ErrCode ret;
     OH_CryptoDigest *ctx = nullptr;
@@ -99,7 +99,7 @@ OH_Crypto_ErrCode doTestSha3Md()
 
 static constexpr int INT_640 = 640;
 
-OH_Crypto_ErrCode doLoopSha3Md()
+OH_Crypto_ErrCode DoLoopSha3Md()
 {
     OH_Crypto_ErrCode ret;
     OH_CryptoDigest *ctx = nullptr;

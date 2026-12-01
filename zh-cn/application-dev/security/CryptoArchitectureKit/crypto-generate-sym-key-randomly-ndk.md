@@ -32,7 +32,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "CryptoArchitectureKit/crypto_sym_key.h"
 #include "file.h"
 
-OH_Crypto_ErrCode testGenerateSymKey()
+OH_Crypto_ErrCode TestGenerateSymKey()
 {
     OH_CryptoSymKeyGenerator *ctx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -75,7 +75,7 @@ OH_Crypto_ErrCode testGenerateSymKey()
 #include "CryptoArchitectureKit/crypto_sym_key.h"
 #include "file.h"
 
-OH_Crypto_ErrCode testGenerateSM4Key()
+OH_Crypto_ErrCode TestGenerateSM4Key()
 {
     OH_CryptoSymKeyGenerator *ctx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;

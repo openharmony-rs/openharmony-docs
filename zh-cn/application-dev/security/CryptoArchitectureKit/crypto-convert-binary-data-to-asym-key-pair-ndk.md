@@ -45,7 +45,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
   #include "CryptoArchitectureKit/crypto_asym_key.h"
   #include "file.h"
   
-  OH_Crypto_ErrCode doTestDataConvertAsymKey()
+  OH_Crypto_ErrCode DoTestDataConvertAsymKey()
   {
       OH_CryptoAsymKeyGenerator *ctx = nullptr;
       OH_Crypto_ErrCode ret;
@@ -101,7 +101,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
   #include "CryptoArchitectureKit/crypto_asym_key.h"
   #include "file.h"
   
-  OH_Crypto_ErrCode doAsymEccConvert()
+  OH_Crypto_ErrCode DoAsymEccConvert()
   {
       OH_CryptoAsymKeyGenerator *ctx = nullptr;
       OH_Crypto_ErrCode ret;
@@ -158,7 +158,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
   #include "CryptoArchitectureKit/crypto_asym_key.h"
   #include "file.h"
   
-  OH_Crypto_ErrCode doAsymSm2Convert()
+  OH_Crypto_ErrCode DoAsymSm2Convert()
   {
       OH_CryptoAsymKeyGenerator *ctx = nullptr;
       OH_CryptoKeyPair *dupKeyPair = nullptr;
