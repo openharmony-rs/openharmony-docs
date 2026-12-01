@@ -1,14 +1,13 @@
 # SelectionContainer
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @xiangyuan6-->
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=1fff2d486e3243c0754f8adfd7ecd9495d7fddb9 translatedAt=2026-08-14T03:43:34.075Z pushedAt=2026-08-17T03:56:24.904Z -->
+<!-- md-trans-meta sourceCommit=de68298d28131f64a740c250ff7699d501561195 translatedAt=2026-11-28T08:05:11.150Z pushedAt=2026-12-01T08:17:56.679Z nl=1 -->
 
-The **SelectionContainer** component provides cross-node text selection, copying, and menu extension capabilities for multiple text nodes. It supports unified configuration of the caret color and background color of selected text, flexible text concatenation policies, and custom selection menus and menu extension options. It is suitable for scenarios where continuous text selection, unified copying, style customization, and menu extension are required across multiple **Text** components. It resolves the problem of fragmented text selection experience in multi-**Text** component scenarios and improves the user interaction experience in complex text layouts.
+The **SelectionContainer** component provides cross-node text selection, copying, and menu extension capabilities for multiple text nodes. It supports unified configuration of the caret color and highlight color of selected text, flexible text concatenation policies, and custom selection menus and menu extension options. It is suitable for scenarios where continuous text selection, unified copying, style customization, and menu extension are required across multiple **Text** components. It resolves the problem of fragmented text selection experience in multi-**Text** component scenarios and improves the user interaction experience in complex text layouts.
 
 > **NOTE**
 >
@@ -102,11 +101,11 @@ Sets the caret color of the selected text. If this attribute is not used, the de
 
 selectedBackgroundColor(color: Optional\<ResourceColor>)
 
-Sets the background color of the selected text. If this attribute is not used, the default background color of the selected text is **'#007DFF'** (blue). If the opacity is not set, the default opacity is 20%.
+Sets the highlight color of the selected text. If this API is not used, the default highlight color of the selected text is **'#007DFF'** (blue). If the color is not set with opacity or is set to fully opaque, 20% opacity is used by default.
 
 > **NOTE**
 >
-> - In the **SelectionContainer** container, this attribute is used to control the highlight color of the selected area of each  **Text** child component.
+> - In the **SelectionContainer** container, this attribute is used to control the highlight color of the selected area of each **Text** child component.
 > - If the **Text** child component has explicitly set [selectedBackgroundColor](ts-basic-components-text.md#selectedbackgroundcolor14), the configuration of the **Text** child component takes preference. Otherwise, use the configuration of **SelectionContainer**.
 
 **Since:** 26.0.0
@@ -119,7 +118,7 @@ Sets the background color of the selected text. If this attribute is not used, t
 
 | Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
-| color | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | Yes | Background color of the selected text. |
+| color | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | Yes | Highlight color for the selected text. |
 
 ### enableHapticFeedback
 
@@ -210,7 +209,6 @@ Sets the edit menu options for the selected text, including the menu text, icon,
 >
 > - When both [bindSelectionMenu](#bindselectionmenu) and **editMenuOptions** are set for the current scenario, **bindSelectionMenu** takes precedence and **editMenuOptions** does not take effect. **bindSelectionMenu** is used to fully customize the menu style and trigger conditions, with all menu items defined by you. **editMenuOptions** is used to add extension items on top of the system default menu, with the trigger conditions unchanged. It is recommended that you choose based on the required degree of customization.
 > - In the **SelectionContainer** container, the [editMenuOptions](ts-basic-components-text.md#editmenuoptions12) setting of the **Text** child component does not take effect, and the configuration of **SelectionContainer** is always used.
-
 
 **Since:** 26.0.0
 
@@ -371,7 +369,7 @@ Provides the custom edit menu options of **SelectionContainer**.
 
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
-| onCreateMenu | OnCreateMenuCallback | No | Yes | Triggered before each menu is displayed, used to pass the default menu item and return the processed menu item. The default value is empty, which does not trigger this callback. |
+| onCreateMenu | [OnCreateMenuCallback](ts-text-common.md#oncreatemenucallback) | No | Yes | Triggered before each menu is displayed, used to pass the default menu item and return the processed menu item. The default value is empty, which does not trigger this callback. |
 | onMenuItemClick | [OnMenuItemClickWithTextCallback](#onmenuitemclickwithtextcallback) | No | Yes | Triggered when a menu item is tapped, used to intercept the execution behavior of the system default menu. The default value is empty, which does not trigger this callback. |
 | onPrepareMenu | [OnPrepareMenuCallback](ts-text-common.md#onpreparemenucallback20) | No | Yes | Triggered after the selected text changes and before the menu is displayed. The menu data can be adjusted in this callback. The default value is empty, which does not trigger this callback. |
 
@@ -423,7 +421,7 @@ Provides the initial configuration options of the component.
 
 ### Example 1: Selecting Text Across Nodes and Copying the Text
 
-This example demonstrates how to select text across multiple **Text** components, concatenate the selected text, and handle copy callbacks by using [SelectionContainer](#apis), [copyOption](#copyoption), [textJoinStyle](#textjoinstyle), [onTextSelectionChange](#ontextselectionchange), [onWillCopy](#onwillcopy), and [onCopy](#oncopy). 
+This example demonstrates how to select text across multiple **Text** components, concatenate the selected text, and handle copy callbacks by using [SelectionContainer](#apis), [copyOption](#copyoption), [textJoinStyle](#textjoinstyle), [onTextSelectionChange](#ontextselectionchange), [onWillCopy](#onwillcopy), and [onCopy](#oncopy).
 
 Since API version 26.0.0, the **SelectionContainer** component and APIs such as **copyOption** are added.
 

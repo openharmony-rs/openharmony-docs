@@ -2,9 +2,10 @@
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @baosiyuan-->
-<!--Designer: @shiyu-hu-->
+<!--Designer: @aulight02-->
 <!--Tester: @abec123-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=d3ed6163ce2def8259fb083bfe14a9e8b67fe131 translatedAt=2026-11-28T07:43:14.511Z pushedAt=2026-11-30T08:23:06.236Z nl=1 -->
 
 The **MediaCachedImage** component, with APIs that inherit from [Image](ts-basic-components-image.md) and the added capability of loading texture resources (for system applications only), is typically used to display images in applications.
 
@@ -23,9 +24,11 @@ Obtains an image from the specified source for subsequent rendering and display.
 
 **System API**: This is a system API.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                    | Mandatory| Description                                                    |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -45,12 +48,14 @@ Describes texture stitching.
 
 **System API**: This is a system API.
 
+**Model restriction**: This API can be used only in the stage model.
+
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name   | Type| Mandatory| Description                                     |
-| ------- | --- | --- | ------------------------------------------ |
-| sources | Array&lt;string&gt; | Yes| URI array, indicating the textures to be stitched.|
-| column  | number | Yes| Column size, indicating the number of textures to be stitched in each row.   |
+| Name    | Type | Read-Only | Optional | Description                                      |
+| ------- | --- | --- | --- | ------------------------------------------ |
+| sources | Array&lt;string&gt; | No | No | URI array, indicating the textures to be stitched. |
+| column  | number | No | No | Column size, indicating the number of textures to be stitched in each row.<br>The value must be a positive integer; otherwise, the image cannot be loaded. |
 
 ## Example
 
@@ -89,5 +94,4 @@ struct MediaCachedImageExample {
 }
 ```
 
-<!--Del-->![en-us_image_0000001592882500] (figures/mediacachedimage-sample-picture.gif)
-<!--DelEnd-->
+![en-us_image_0000001592882500](figures/loadingImagesOfBasicTypes.gif)

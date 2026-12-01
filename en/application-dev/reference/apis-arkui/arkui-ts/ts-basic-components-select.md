@@ -5,12 +5,13 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3e90dc9a99fd804cc715bad3affccf0a33c3ae8b translatedAt=2026-11-28T08:03:47.149Z pushedAt=2026-12-01T07:07:14.209Z nl=1 -->
 
-The **Select** component provides a drop-down menu that allows users to select among multiple options.
+The **Select** component provides a drop-down menu that allows users to select among multiple options. The **Select** component allows you to set option icons, custom styles, and dividers. It is suitable for scenarios where multiple options need to be displayed in a limited space for users to select.
 
 >  **NOTE**
 >
->  This component is supported since API version 8. Updates will be marked with a superscript to indicate their earliest API version.
+>  This component is supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 
 ## Child Components
 
@@ -28,7 +29,7 @@ Select(options: Array\<SelectOption>)
 
 | Name | Type                                          | Mandatory| Description          |
 | ------- | ---------------------------------------------- | ---- | -------------- |
-| options | Array\<[SelectOption](#selectoption)\> | Yes  | Options of the drop-down menu.|
+| options | [Array](../../apis-arkts/arkts-apis-arkts-collections-Array.md)\<[SelectOption](#selectoption)\> | Yes  | Options of the drop-down menu.|
 
 ## SelectOption
 
@@ -39,8 +40,8 @@ Provides information about the drop-down menu options.
 | Name| Type                           | Read-Only| Optional| Description      |
 | ------ | ----------------------------------- | ---- | -------------- | -------------- |
 | value  | [ResourceStr](ts-types.md#resourcestr) | No | No| Value of the drop-down menu option.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| icon   | [ResourceStr](ts-types.md#resourcestr) | No  | Yes | Icon of the drop-down menu option.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| symbolIcon<sup>12+</sup>  |[SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md) | No  | Yes | Symbol icon of the drop-down menu option.<br>**symbolIcon** takes precedence over **icon**.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
+| icon   | [ResourceStr](ts-types.md#resourcestr) | No  | Yes | Icon of the drop-down menu option. The icon is not displayed by default.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
+| symbolIcon<sup>12+</sup>  |[SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md) | No  | Yes | Symbol icon of the drop-down menu option. The symbol icon is not displayed by default.<br>**symbolIcon** takes precedence over **icon**.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Model restriction**: This API can be used only in the stage model.|
 
 ## Attributes
 
@@ -50,7 +51,7 @@ In addition to the [universal attributes](ts-component-general-attributes.md), t
 
 selected(value: number | Resource)
 
-Sets the index of the initially selected option in the drop-down menu, where the first option has an index of 0. When **selected** is set to an invalid value or is not set, the default default **-1** is used, which indicates no selection. When **selected** is set to **undefined** or **null**, the first option is selected.
+Sets the index of the initially selected option in the drop-down menu, where the first option has an index of 0. If the **selected** attribute is not set, set to a negative number, set to a non-integer value, or set to a value beyond the index range, the default value **-1** is used, and no menu option is selected. If the attribute is set to **undefined** or **null**, the first option is selected.
 
 Since API version 10, this attribute supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).
 
@@ -60,7 +61,7 @@ Since API version 18, this attribute supports two-way binding through [!!](../..
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                    |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------ |
@@ -70,7 +71,7 @@ Since API version 18, this attribute supports two-way binding through [!!](../..
 
 selected(numCount: Optional<number | Resource>)
 
-Sets the index of the initially selected option in the drop-down menu, where the first option has an index of 0. When **selected** is set to an invalid value or is not set, the default default **-1** is used, which indicates no selection. When **selected** is set to **undefined** or **null**, the first option is selected.
+Sets the index of the initially selected option in the drop-down menu, where the first option has an index of 0. If the **selected** attribute is not set, set to a negative number, set to a non-integer value, or set to a value beyond the index range, the default value **-1** is used, and no menu option is selected. If the attribute is set to **undefined** or **null**, the first option is selected.
 
 This attribute supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md) and [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).
 
@@ -80,11 +81,11 @@ This attribute supports two-way binding through [$$](../../../ui/state-managemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| numCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number&nbsp;\|&nbsp;[Resource](ts-types.md#resource)> | Yes  | Index of the initially selected option.<br>When **numCount** is set to **undefined**, the first option is selected.|
+| numCount | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<number&nbsp;\|&nbsp;[Resource](ts-types.md#resource)> | Yes  | Index of the initially selected option. The index is zero-based.<br>If the value of **numCount** is **undefined** or **null**, the first option is selected.|
 
 ### value
 
@@ -100,11 +101,11 @@ Since API version 18, this attribute supports two-way binding through [!!](../..
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                | Mandatory| Description                    |
 | ------ | ---------------------------------------------------- | ---- | ------------------------ |
-| value  | [ResourceStr](ts-types.md#resourcestr)<sup>11+</sup> | Yes  | Text of the drop-down button.<br>Note: If the text exceeds the column width, it will be truncated.|
+| value  | [ResourceStr](ts-types.md#resourcestr)<sup>11+</sup> | Yes  | Text of the drop-down button.<br>**Note:** If the text length exceeds the column width, the text will be truncated and the excess part will be displayed as an ellipsis (...).|
 
 ### value<sup>18+</sup>
 
@@ -120,11 +121,11 @@ This attribute supports two-way binding through [$$](../../../ui/state-managemen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| resStr | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceStr](ts-types.md#resourcestr)> | Yes  | Text of the drop-down button.<br>If **resStr** is set to **undefined**, the previous value is retained.|
+| resStr | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceStr](ts-types.md#resourcestr)> | Yes  | Text of the drop-down button.<br>If **resStr** is set to **undefined**, the previous value is retained.<br>Note: If the text exceeds the column width, it will be truncated.|
 
 ### controlSize<sup>12+</sup>
 
@@ -138,7 +139,7 @@ Sets the size of the **Select** component.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                             |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------- |
@@ -164,11 +165,11 @@ Sets the size of the **Select** component. Compared with [controlSize](#controls
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| size   | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ControlSize](ts-basic-components-button.md#controlsize11)> | Yes  | Size of the **Select** component.<br>If **size** is set to **undefined**, the default value **ControlSize.NORMAL** is used.|
+| size   | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ControlSize](ts-basic-components-button.md#controlsize11)> | Yes  | Size of the **Select** component.<br>Default value: **ControlSize.NORMAL**<br>If the value of **size** is **undefined** or **null**, the default value **ControlSize.NORMAL** is used.|
 
 The priorities of **controlSize**, **width**, and **height** are as follows:
 
@@ -182,7 +183,7 @@ The priorities of **controlSize**, **width**, and **height** are as follows:
 
 menuItemContentModifier(modifier: ContentModifier\<MenuItemConfiguration>)
 
-Creates a content modifier for the drop-down menu. After **menuItemContentModifier** is applied, the drop-down menu content will be completely customized by the developer, and the **Select** component's attributes, including the divider, option color, and drop-down menu font color, will not take effect.
+Creates a content modifier for the drop-down menu. After **menuItemContentModifier** is applied, the drop-down menu content will be completely customized by the developer, and the **Select** component's attributes, including the divider, option color, and drop-down menu font color, will not take effect. This API is applicable when the drop-down menu needs to display complex layouts, such as mixed text and images, multi-line text, complex icons, or built-in controls.
 
 > **NOTE**
 >
@@ -220,13 +221,13 @@ Creates a content modifier for the drop-down menu. Compared with [menuItemConten
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| modifier | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ContentModifier](ts-universal-attributes-content-modifier.md#contentmodifiert)\<[MenuItemConfiguration](#menuitemconfiguration12)>> | Yes  | Content modifier to apply to the drop-down menu.<br>**modifier**: content modifier. You need a custom class to implement the **ContentModifier** API.<br>If the **modifier** value is set to **undefined**, no content modifier is applied.|
+| modifier | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ContentModifier](ts-universal-attributes-content-modifier.md#contentmodifiert)\<[MenuItemConfiguration](#menuitemconfiguration12)>> | Yes  | Content modifier to apply to the drop-down menu.<br>**modifier**: content modifier. You need a custom class to implement the **ContentModifier** API.<br>If the value of **modifier** is **undefined** or **null**, the content modifier is not used.|
 
 ### divider<sup>12+</sup>
 
 divider(options: Optional\<DividerOptions> | null)
 
-Sets the divider style. If this attribute is not set, the divider is displayed based on the default value.
+Sets the divider style. If this attribute is not set, the divider is displayed based on the default value. This attribute conflicts with **dividerStyle**. If both attributes are set, the latter attribute overwrites the former one based on the calling sequence.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -234,7 +235,7 @@ Sets the divider style. If this attribute is not set, the divider is displayed b
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type   | Mandatory| Description                                                                 |
 | ------ | ------- | ---- | --------------------------------------------------------------------- |
@@ -244,7 +245,7 @@ Sets the divider style. If this attribute is not set, the divider is displayed b
 
 dividerStyle(style: Optional\<DividerStyleOptions>)
 
-Sets the divider style. If this attribute is not set, the divider is displayed based on the default value. This attribute cannot be used together with the **divider** attribute. The last one called will take effect.
+Sets the divider style. If this attribute is not set, the divider is displayed based on the default value. This attribute conflicts with **divider**. If both attributes are set, the latter attribute overwrites the former one based on the calling sequence.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
@@ -257,7 +258,7 @@ Sets the divider style. If this attribute is not set, the divider is displayed b
 <!--Table: 10%; auto; 10%; auto-->
 | Name| Type   | Mandatory| Description                                                                 |
 | ------ | ------- | ---- | --------------------------------------------------------------------- |
-| style  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[DividerStyleOptions](ts-types.md#dividerstyleoptions12)>  | Yes  | Divider options.<br>1. If **DividerOptions** is set, the divider is displayed in the configured style.<br>Default value:<br>{<br>strokeWidth: '1px' , <br>color: '#33182431'<br>}<br>2. If this parameter is set to **null** or **undefined**, the default divider is displayed.<br>3. When **mode** is set to **FLOAT_ABOVE_MENU**, be careful with the **strokeWidth** settings to avoid covering text. The divider extends both upwards and downwards from the bottom of each item. When **mode** is **EMBEDDED_IN_MENU**, the divider expands to fill its own space within the menu.<br>4. The default values for **startMargin** and **endMargin** are consistent with the style of the divider when the **divider** attribute is not set. If the sum of **startMargin** and **endMargin** is equal to the value of **optionWidth**, the divider is not displayed. If the sum of **startMargin** and **endMargin** exceeds the value of **optionWidth**, the divider line is displayed in the default style.|
+| style  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[DividerStyleOptions](ts-types.md#dividerstyleoptions12)>  | Yes  | Divider style options.<br>1. If **DividerStyleOptions** is set, the divider is displayed in the configured style.<br>Default value:<br>{<br>strokeWidth: '1px' , <br>color: '#33182431'<br>}<br>2. If this parameter is set to **null** or **undefined**, the default divider is displayed.<br>3. When **mode** is set to **FLOAT_ABOVE_MENU**, be careful with the **strokeWidth** settings to avoid covering text. The divider extends both upwards and downwards from the bottom of each item. When **mode** is **EMBEDDED_IN_MENU**, the divider expands to fill its own space within the menu.<br>4. The default values for **startMargin** and **endMargin** are consistent with the style of the divider when the **divider** attribute is not set. If the sum of **startMargin** and **endMargin** is equal to the value of **optionWidth**, the divider is not displayed. If the sum of **startMargin** and **endMargin** exceeds the value of **optionWidth**, the divider line is displayed in the default style.|
 
 ### font
 
@@ -269,11 +270,11 @@ Sets the text style of the drop-down button. When **size** is set to **0**, the 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [Font](ts-types.md#font) | Yes  | Text style of the drop-down button.<br>For API versions 11 and earlier, the default value is as follows:<br>{<br>size:&nbsp;`$r('sys.float.ohos_id_text_size_button1')`,<br>weight:&nbsp;FontWeight.Medium<br>} <br>Since API version 12: The default value of **size** is **$r('sys.float.ohos_id_text_size_button2')** in the case of **controlSize.SMALL** and **$r('sys.float.ohos_id_text_size_button1')** in other cases.|
+| value  | [Font](ts-types.md#font) | Yes  | Text style of the drop-down button.<br>For API versions 11 and earlier, the default value is as follows:<br>{<br>size:&nbsp;`$r('sys.float.ohos_id_text_size_button1')`,<br>weight:&nbsp;FontWeight.Medium<br>} <br>Since API version 12, if [controlSize](#controlsize12) is set to **ControlSize.SMALL**, the default value of **size** is **$r('sys.float.ohos_id_text_size_button2')**. Otherwise, the value is **$r('sys.float.ohos_id_text_size_button1')**.|
 
 ### font<sup>18+</sup>
 
@@ -287,11 +288,11 @@ Sets the text style of the drop-down button. When **size** is set to **0**, the 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                                        | Mandatory| Description                                                        |
 | ---------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| selectFont | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[Font](ts-types.md#font)> | Yes  | Text style of the drop-down button.<br>If **controlSize** is set to **controlSize.SMALL**, the default value of **size** is **$r('sys.float.ohos_id_text_size_button2')**. Otherwise, the default value is **$r('sys.float.ohos_id_text_size_button1')**.<br>If **selectFont** is set to **undefined**, the default font style is used.|
+| selectFont | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[Font](ts-types.md#font)> | Yes  | Text style of the drop-down button.<br>If [controlSize](#controlsize12) is set to **ControlSize.SMALL**, the default value of **size** is **$r('sys.float.ohos_id_text_size_button2')**. Otherwise, the value is **$r('sys.float.ohos_id_text_size_button1')**.<br>If **selectFont** is set to **undefined**, the default font style is used.|
 
 ### fontColor
 
@@ -303,7 +304,7 @@ Sets the font color of the drop-down button.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -321,11 +322,11 @@ Sets the font color of the drop-down button. Compared with [fontColor](#fontcolo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| resColor | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | Yes  | Font color of the drop-down button.<br>When **resColor** is set to **undefined**, the default value is a blend of **$r('sys.color.ohos_id_color_text_primary')** with the opacity of **$r('sys.color.ohos_id_alpha_content_primary')**.<br>If **value** is set to **undefined**, the previous value is retained.|
+| resColor | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | Yes  | Font color of the drop-down button.<br>When **resColor** is set to **undefined**, the default value is a blend of **$r('sys.color.ohos_id_color_text_primary')** with the opacity of **$r('sys.color.ohos_id_alpha_content_primary')**.|
 
 ### selectedOptionBgColor
 
@@ -337,7 +338,7 @@ Sets the background color of the selected option in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -355,7 +356,7 @@ Sets the background color of the selected option in the drop-down menu. Compared
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -371,7 +372,7 @@ Sets the text font of the selected option in the drop-down menu. When **size** i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
@@ -389,7 +390,7 @@ Sets the text font of the selected option in the drop-down menu. When **size** i
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                                        | Mandatory| Description                                                        |
 | ---------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -405,7 +406,7 @@ Sets the font color of the selected option in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -423,7 +424,7 @@ Sets the font color of the selected option in the drop-down menu. Compared with 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -439,7 +440,7 @@ Sets the background color of options in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -457,11 +458,11 @@ Sets the background color of options in the drop-down menu. Compared with [optio
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| resColor | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | Yes  | Background color of options in the drop-down menu.<br>When the value of resColor is undefined, the background color of the drop-down menu item is Color.White.|
+| resColor | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[ResourceColor](ts-types.md#resourcecolor)> | Yes  | Background color of options in the drop-down menu.<br>When the value of **resColor** is **undefined**, the default value is **Color.White** for APIs earlier than version 11 and **Color.Transparent** for APIs of version 11 and later.|
 
 ### optionFont
 
@@ -473,7 +474,7 @@ Sets the text font of options in the drop-down menu. When **size** is set to **0
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                    | Mandatory| Description                                                        |
 | ------ | ------------------------ | ---- | ------------------------------------------------------------ |
@@ -493,7 +494,7 @@ Compared with [optionFont](#optionfont), this API supports the **undefined** typ
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name    | Type                                                        | Mandatory| Description                                                        |
 | ---------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -509,7 +510,7 @@ Sets the font color of options in the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -527,7 +528,7 @@ Sets the font color of options in the drop-down menu. Compared with [optionFontC
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -545,11 +546,11 @@ Sets the spacing between the text and arrow of a drop-down menu option. This att
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                        | Mandatory| Description                                            |
 | ------ | ---------------------------- | ---- | ------------------------------------------------ |
-| value  | [Length](ts-types.md#length) | Yes  | Spacing between the text and arrow of a drop-down menu option.<br>Default value: **8**<br>Note: For the string type, percentage values are not supported.|
+| value  | [Length](ts-types.md#length) | Yes  | Spacing between the text and arrow of a drop-down menu option.<br>Default value: **8vp**<br>Note: For the string type, percentage values are not supported.|
 
 ### space<sup>18+</sup>
 
@@ -563,11 +564,11 @@ Sets the spacing between the text and arrow of a drop-down menu option. This att
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name     | Type                                                        | Mandatory| Description                                                        |
 | ----------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| spaceLength | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[Length](ts-types.md#length)> | Yes  | Spacing between the text and arrow of an option.<br>If **spaceLength** is set to **undefined**, the default value **8** is used.|
+| spaceLength | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[Length](ts-types.md#length)> | Yes  | Spacing between the text and arrow of an option.<br>If **spaceLength** is set to **undefined**, the default value **8vp** is used.|
 
 ### arrowPosition<sup>10+</sup>
 
@@ -581,7 +582,7 @@ Sets the alignment between the text and arrow of an option.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                     | Mandatory| Description                                                        |
 | ------ | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -599,7 +600,7 @@ Sets the alignment between the text and arrow of an option. Compared with [arrow
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -617,12 +618,12 @@ Sets the alignment between the drop-down button and the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                     | Mandatory| Description                                                        |
 | --------- | ----------------------------------------- | ---- | ------------------------------------------------------------ |
 | alignType | [MenuAlignType](#menualigntype10) | Yes  | Alignment type.<br>Default value: **MenuAlignType.START**              |
-| offset    | [Offset](ts-types.md#offset)              | No  | Offset of the drop-down menu relative to the drop-down button after alignment based on the alignment type.<br> Default value: **{dx: 0, dy: 0}**|
+| offset    | [Offset](ts-types.md#offset)              | No  | Offset of the drop-down menu relative to the drop-down button after alignment based on the alignment type. The **dx** parameter controls the horizontal offset, and the **dy** parameter controls the vertical offset.<br> Default value: **{dx: 0, dy: 0}**|
 
 ### menuAlign<sup>18+</sup>
 
@@ -636,7 +637,7 @@ Sets the alignment between the drop-down button and the drop-down menu. Compared
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                                        | Mandatory| Description                                                        |
 | --------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -659,7 +660,7 @@ The **Select** component maintains 16 vp spacing from both left and right screen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description              |
 | ------ | ------------------------------------------------------------ | ---- | ------------------ |
@@ -681,7 +682,7 @@ The **Select** component maintains 16 vp spacing from both left and right screen
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -693,7 +694,7 @@ optionHeight(value: Dimension)
 
 Sets the maximum height for the drop-down menu. Percentage values are not supported. The default maximum height is 80% of the available screen height, and any custom maximum height setting must not exceed this limit.
 
-This attribute has no effect when set to abnormal values or zero.
+If this attribute is set to an invalid value or 0, it does not take effect.
 
 If the actual height of all drop-down menu options is less than the set height, the menu will automatically adjust to the actual content height.
 
@@ -703,7 +704,7 @@ If the actual height of all drop-down menu options is less than the set height, 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                | Mandatory| Description                    |
 | ------ | ------------------------------------ | ---- | ------------------------ |
@@ -715,7 +716,7 @@ optionHeight(height: Optional\<Dimension>)
 
 Sets the maximum height for the drop-down menu. Percentage values are not supported. The default maximum height is 80% of the available screen height, and any custom maximum height setting must not exceed this limit. Compared with [optionHeight](#optionheight11)<sup>11+</sup>, this API supports the **undefined** type for the **height** parameter.
 
-This attribute has no effect when set to abnormal values or zero.
+If this attribute is set to an invalid value or 0, it does not take effect.
 
 If the actual height of all drop-down menu options is less than the set height, the menu will automatically adjust to the actual content height.
 
@@ -725,11 +726,11 @@ If the actual height of all drop-down menu options is less than the set height, 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| height | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[Dimension](ts-types.md#dimension10)> | Yes  | Maximum height of the drop-down menu.<br>If **height** is set to **undefined**, the default value, which is 80% of the available screen height, is used.|
+| height | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[Dimension](ts-types.md#dimension10)> | Yes  | Maximum height of the drop-down menu.<br>If the value of **height** is **undefined**, this attribute does not take effect. The maximum height of the drop-down menu is set to the default value, that is, 80% of the available screen height.|
 
 ### menuBackgroundColor<sup>11+</sup>
 
@@ -747,11 +748,11 @@ Sets the background color of the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                      | Mandatory| Description                                                        |
 | ------ | ------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Background color of the drop-down menu.<br>Default value:<br>Versions earlier than API version 11: **$r('sys.color.ohos_id_color_card_bg')**<br>Since API version 11: **Color.Transparent**|
+| value  | [ResourceColor](ts-types.md#resourcecolor) | Yes  | Background color of the drop-down menu.<br>Default value: **$r('sys.color.ohos_id_color_card_bg')** for APIs earlier than version 11 and **Color.Transparent** for APIs of version 11 and later.|
 
 ### menuBackgroundColor<sup>18+</sup>
 
@@ -765,7 +766,7 @@ Sets the background color of the drop-down menu. Compared with [menuBackgroundCo
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -787,7 +788,7 @@ Sets the background blur style of the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -805,7 +806,7 @@ Sets the background blur style of the drop-down menu. Compared with [menuBackgro
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -823,7 +824,7 @@ Sets the avoidance mode for the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                     | Mandatory| Description                                                        |
 | --------- | ----------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -841,7 +842,7 @@ Sets the outline style for the drop-down menu.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -859,11 +860,11 @@ Sets whether to display the default selection icon.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| show  | boolean | Yes  | Whether to display the default selection icon.<br>**true**: The default icon is displayed. **false**: The default icon is not displayed. The background color is highlighted to indicate that the icon is selected.<br>Default value: **false**<br>When **show** is set to **true** and the background color of the selected option is set, both the background color of the selected option and the icon selected by default are displayed. If the background color of the selected item is not set via **selectedOptionBgColor**, the background color is not highlighted and only the icon selected by default is displayed.|
+| show  | boolean | Yes  | Whether to display the default selection icon.<br>**true**: display the default icon. **false**: do not display the default icon. The background color is highlighted to indicate that the icon is selected.<br>Default value: **false**<br>When **show** is set to **true** and the background color of the selected option is set, both the background color of the selected option and the icon selected by default are displayed. If the background color of the selected item is not set via **selectedOptionBgColor**, the background color is not highlighted and only the icon selected by default is displayed.|
 
 ### textModifier<sup>20+</sup>
 
@@ -881,7 +882,7 @@ Creates a text modifier to customize the text style of the **Select** button. Af
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -903,7 +904,7 @@ Creates an arrow modifier to customize the drop-down arrow icon style of the **S
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -915,7 +916,7 @@ optionTextModifier(modifier: Optional\<TextModifier>)
 
 Creates an option text modifier to customize the text style of unselected options in the drop-down menu. After **optionTextModifier** is applied, the unselected option text style will be completely customized by the developer.
 
-If both [optionFont](#optionfont) and **Font** of **optionTextModifier** are set, [optionFont](#optionfont) takes precedence. Any unspecified attributes in **optionFont** will use default values.
+If the font of both [optionFont](#optionfont) and **optionTextModifier** is set, [optionFont](#optionfont) takes precedence for styling unselected option text. Any unspecified attributes in **optionFont** will use default values.
 
 > **NOTE**
 >
@@ -927,7 +928,7 @@ If both [optionFont](#optionfont) and **Font** of **optionTextModifier** are set
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -939,7 +940,7 @@ selectedOptionTextModifier(modifier: Optional\<[TextModifier](ts-universal-attri
 
 Creates a selected-option text modifier to customize the text style of selected options in the drop-down menu. After **selectedOptionTextModifier** is applied, the selected-option text style will be completely customized by the developer.
 
-If both [selectedOptionFont](#selectedoptionfont) and **Font** of **selectedOptionTextModifier** are set, [selectedOptionFont](#selectedoptionfont) takes precedence. If **selectedOptionFont** is not set, [optionFont](#optionfont) settings are applied. Any unspecified attributes in **selectedOptionFont** or **optionFont** will use default values.
+If the font of both [selectedOptionFont](#selectedoptionfont) and **selectedOptionTextModifier** is set, [selectedOptionFont](#selectedoptionfont) takes precedence for styling selected option text. If [selectedOptionFont](#selectedoptionfont) is not set, [optionFont](#optionfont) settings are applied. Any unspecified attributes in [selectedOptionFont](#selectedoptionfont) or [optionFont](#optionfont) will use default values.
 
 > **NOTE**
 >
@@ -951,11 +952,11 @@ If both [selectedOptionFont](#selectedoptionfont) and **Font** of **selectedOpti
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| modifier  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextModifier](ts-universal-attributes-attribute-modifier.md#custom-modifier)>| Yes  | Selected-option text modifier to apply to the **Select** component for customizing the text style of selected options in the drop-down menu.<br>You can manage and maintain the text style as needed.<br> When the **modifier** value is **undefined**, no custom text style is applied to selected options in the drop-down menu.|
+| modifier  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextModifier](ts-universal-attributes-attribute-modifier.md#custom-modifier)>| Yes  | Sets the text font of the selected option in the drop-down menu.<br>You can manage and maintain the text style as needed.<br> When the **modifier** value is **undefined**, no custom text style is applied to selected options in the drop-down menu.|
 
 ### showInSubWindow<sup>20+</sup>
 
@@ -969,9 +970,7 @@ Sets whether the drop-down menu is displayed in the subwindow. If this API is no
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Device behavior difference**: This API is supported on PCs and 2-in-1 devices but not available on other devices.
-
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -989,11 +988,11 @@ Sets whether the drop-down menu avoids the soft keyboard. If this API is not use
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
-| mode  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[MenuKeyboardAvoidMode](ts-universal-attributes-menu.md#menukeyboardavoidmode23)> | Yes| Whether the drop-down menu avoids the soft keyboard. If the value is **undefined**, it is treated as **MenuKeyboardAvoidMode.NONE**.|
+| mode  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[MenuKeyboardAvoidMode](ts-universal-attributes-menu.md#menukeyboardavoidmode23)> | Yes| Whether the drop-down menu avoids the soft keyboard. If the value is **undefined**, it is treated as **MenuKeyboardAvoidMode.NONE**. For details about the effect of each enumerated value, see [MenuKeyboardAvoidMode](ts-universal-attributes-menu.md#menukeyboardavoidmode23).|
 
 ### minKeyboardAvoidDistance<sup>23+</sup>
 
@@ -1007,7 +1006,7 @@ Sets the minimum distance for the **Select** component to avoid the soft keyboar
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1017,7 +1016,7 @@ Sets the minimum distance for the **Select** component to avoid the soft keyboar
 
 menuBackgroundBlurStyleOptions(blurStyle: Optional\<BackgroundBlurStyleOptions>)
 
-Sets the background blur effect of the **Select** component.
+Sets the background blur style of the drop-down menu of the **Select** component.
 
 **Since:** 26.0.0
 
@@ -1027,17 +1026,17 @@ Sets the background blur effect of the **Select** component.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| blurStyle  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[BackgroundBlurStyleOptions](ts-universal-attributes-background.md#backgroundblurstyleoptions10)> | Yes  | Background blur effect of the **Select** component.|
+| blurStyle  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[BackgroundBlurStyleOptions](ts-universal-attributes-background.md#backgroundblurstyleoptions10)> | Yes  | Background blur style of the drop-down menu of the **Select** component.|
 
 ### menuBackgroundEffect
 
 menuBackgroundEffect(effect: Optional\<BackgroundEffectOptions>)
 
-Set background properties of the **Select** component.
+Sets the background effect of the drop-down menu of the **Select** component.
 
 **Since:** 26.0.0
 
@@ -1047,11 +1046,11 @@ Set background properties of the **Select** component.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                                        | Mandatory| Description                                      |
 | ------- | ------------------------------------------------------------ | ---- | ------------------------------------------ |
-| effect | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[BackgroundEffectOptions](ts-universal-attributes-background.md#backgroundeffectoptions11)> | Yes  | Background properties of the **Select** component, including the blur radius, brightness, saturation, and color.|
+| effect | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[BackgroundEffectOptions](ts-universal-attributes-background.md#backgroundeffectoptions11)> | Yes  | Background effect options of the drop-down menu of the **Select** component, including the blur radius, brightness, saturation, and color.|
 
 ### menuSystemMaterial
 
@@ -1067,7 +1066,7 @@ Sets the system material of the drop-down menu. Different system materials corre
 
 **Model restriction**: This API can be used only in the stage model.
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1114,10 +1113,10 @@ Enumerates the drop-down menu avoidance modes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-| Name               | Description            |
-| ------------------- | ------------------ |
-| COVER_TARGET        | If there is not enough space below the target component, cover the target component.|
-| AVOID_AROUND_TARGET | If there is not enough space around the target component, compress and display in the largest available space (scrollable).|
+| Name               | Value| Description            |
+| ------------------- | ----- | ------------------ |
+| COVER_TARGET        | 0 | If there is not enough space below the target component, cover the target component.|
+| AVOID_AROUND_TARGET | 1 | If there is not enough space around the target component, compress and display in the largest available space (scrollable).|
 
 ## MenuItemConfiguration<sup>12+</sup>
 
@@ -1150,7 +1149,7 @@ Defines the outline of the drop-down menu.
 
 | Name  | Type                  |Read-Only                                     |Optional                                     | Description                                                        |
 | ------ | ----------------------|-------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| width  | [Dimension](ts-types.md#dimension10)&nbsp;\|&nbsp;[EdgeOutlineWidths](ts-types.md#edgeoutlinewidths11)| No| Yes| Width of the outline. Percentage values are not supported.<br>Default value: **0**|
+| width  | [Dimension](ts-types.md#dimension10)&nbsp;\|&nbsp;[EdgeOutlineWidths](ts-types.md#edgeoutlinewidths11)| No| Yes| Width of the outline. Percentage values are not supported.<br>Default value: **0vp**|
 | color  | [ResourceColor](ts-types.md#resourcecolor)&nbsp;\|&nbsp;[EdgeColors](ts-types.md#edgecolors9)|No|Yes| Color of the outline.<br>Default value: **#19ffffff**|
 
 ## Events
@@ -1165,7 +1164,7 @@ Triggered when a drop-down menu option is selected.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description                         |
 | ------ | ------ | ---- | ----------------------------- |
@@ -1184,7 +1183,7 @@ Triggered when a drop-down menu option is selected. Compared with [onSelect](#on
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
@@ -1202,7 +1201,7 @@ Defines the callback invoked when a drop-down menu option is selected.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type  | Mandatory| Description          |
 | ------ | ------ | ---- | -------------- |
@@ -1242,13 +1241,21 @@ struct SelectExample {
         .menuAlign(MenuAlignType.START, { dx: 0, dy: 0 })
         .optionWidth(200)
         .optionHeight(300)
+        /**
+         * Callback triggered when a drop-down menu option is selected.
+         * index: subscript of the selected option.
+         * text: text of the selected option (optional).
+         */
         .onSelect((index: number, text?: string | undefined) => {
           console.info('Select:' + index);
+          // Update the state for the selected index.
           this.index = index;
+          // Update the text displayed in the selection box if the text value exists.
           if (text) {
             this.text = text;
           }
         })
+        // Overlay the target component when there is no sufficient space below the component.
         .avoidance(AvoidanceMode.COVER_TARGET);
     }.width('100%')
   }
@@ -1297,13 +1304,20 @@ struct SelectExample {
         .space(this.space)
         .arrowPosition(this.arrowPosition)
         .menuAlign(MenuAlignType.START, { dx: 0, dy: 0 })
+        /**
+         * Callback triggered when a drop-down menu option is selected.
+         * index: subscript of the selected option.
+         * text: text of the selected option (optional).
+         */
         .onSelect((index: number, text?: string | undefined) => {
           console.info('Select:' + index);
+          // Update the state for the selected index.
           this.index = index;
           if (text) {
             this.text = text;
           }
         })
+        // Overlay the target component when there is no sufficient space below the component.
         .avoidance(AvoidanceMode.COVER_TARGET);
     }.width('100%')
   }
@@ -1318,6 +1332,11 @@ This example implements a custom drop-down menu, each option of which consists o
 ```ts
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 
+/**
+ * Custom content modifier for drop-down menu options
+ * Implement the standard ContentModifier to replace the default item layout of the drop-down panel.
+ * Allow custom text to be appended at the end of each menu item.
+ */
 class MyMenuItemContentModifier implements ContentModifier<MenuItemConfiguration> {
   modifierText: string = "";
 
@@ -1330,19 +1349,27 @@ class MyMenuItemContentModifier implements ContentModifier<MenuItemConfiguration
   }
 }
 
+/**
+ * UI builder for custom drop-down menu items
+ * Fully override the menu item layout: text on the left side, icon, custom text, and outlined triangular shape.
+ * @param configuration Configuration object for menu items, containing value, index, icon, custom content modifier and other related data.
+ */
 @Builder
 function MenuItemBuilder(configuration: MenuItemConfiguration) {
   Row() {
     Text(configuration.value)
     Blank()
+    // Render the system vector symbol icon first.
     if (configuration.symbolIcon) {
       SymbolGlyph().attributeModifier(configuration.symbolIcon).fontSize(24)
     } else if (configuration.icon) {
       Image(configuration.icon).size({ width: 24, height: 24 })
     }
     Blank(30)
+    // Retrieve and display the suffix text passed by the custom content modifier.
     Text((configuration.contentModifier as MyMenuItemContentModifier).modifierText)
     Blank(30)
+    // Draw a custom triangular path shape with only a stroke and no fill color.
     Path()
       .width('100px')
       .height('150px')
@@ -1351,6 +1378,7 @@ function MenuItemBuilder(configuration: MenuItemConfiguration) {
       .stroke(Color.Black)
       .strokeWidth(3)
   }
+  .padding({left: 8, top: 8})
   .onClick(() => {
     configuration.triggerSelect(configuration.index, configuration.value.valueOf().toString());
   })
@@ -1376,6 +1404,7 @@ struct SelectExample {
             console.info('Select index:' + index);
             console.info('Select text:' + text);
           })
+          // Bind the custom menu item modifier to replace the default layout of the drop-down panel.
           .menuItemContentModifier(new MyMenuItemContentModifier("Content Modifier"))
 
       }.alignItems(VerticalAlign.Center).height('50%')
@@ -1414,6 +1443,12 @@ struct SelectExample {
         .menuAlign(MenuAlignType.START, { dx: 0, dy: 0 })
         .optionWidth(200)
         .optionHeight(300)
+        /**
+         * Custom configuration for dividers between drop-down options
+         * strokeWidth: width of the divider.
+         * color: color of the divider.
+         * startMargin/endMargin: left and right margins of the divider.
+         */
         .divider({
           strokeWidth: 5,
           color: Color.Blue,
@@ -1463,6 +1498,7 @@ struct SelectExample {
         .menuAlign(MenuAlignType.START, { dx: 0, dy: 0 })
         .optionWidth(200)
         .optionHeight(300)
+        // Pass null to divider to hide dividers between options.
         .divider(null)
         .onSelect((index: number, text?: string | undefined) => {
           console.info('Select:' + index);
@@ -1485,6 +1521,10 @@ This example illustrates how to configure the text and arrow styles of the **Sel
 ```ts
 import { TextModifier, SymbolGlyphModifier } from "@kit.ArkUI";
 
+/**
+ * Use TextModifier to control the text display style of the selection box.
+ * Use SymbolGlyphModifier to customize the size and color of the drop-down arrow icon on the right.
+ */
 @Entry
 @Component
 struct SelectExample {
@@ -1494,6 +1534,7 @@ struct SelectExample {
   symbolGlyphModifier: SymbolGlyphModifier = new SymbolGlyphModifier();
 
   aboutToAppear(): void {
+    // Initialize the global style of the main text.
     this.textModifier
       .maxLines(2)
       .fontSize(18)
@@ -1502,6 +1543,7 @@ struct SelectExample {
       .fontWeight(FontWeight.Medium)
       .textOverflow({overflow:TextOverflow.Clip})
 
+    // Initialize the style of the drop-down arrow icon.
     this.symbolGlyphModifier
       .fontSize(25)
       .fontColor(['#999999'])
@@ -1518,7 +1560,9 @@ struct SelectExample {
       ])
         .selected(this.index)
         .value(this.text)
+        // Bind a custom text modifier to control the text style.
         .textModifier(this.textModifier)
+        // Bind a modifier to customize the drop-down arrow.
         .arrowModifier(this.symbolGlyphModifier)
         .onSelect((index: number, text?: string) => {
           console.info('Select:' + index);
@@ -1552,6 +1596,9 @@ This example demonstrates how to use the [optionTextModifier](#optiontextmodifie
 ```ts
 import { TextModifier } from "@kit.ArkUI";
 
+/**
+ * Use two separate TextModifier instances to individually control the text styles of regular options and selected options in the drop-down panel.
+ */
 @Entry
 @Component
 struct SelectExample {
@@ -1560,6 +1607,7 @@ struct SelectExample {
   optionTextModifier: TextModifier = new TextModifier();
   selectedOptionTextModifier: TextModifier = new TextModifier();
   aboutToAppear(): void {
+    // Initialize the text style for regular drop-down options.
     this.optionTextModifier
       .maxLines(1)
       .fontSize(16)
@@ -1568,6 +1616,7 @@ struct SelectExample {
       .fontWeight(FontWeight.Normal)
       .width(200)
 
+    // Initialize the text style for selected drop-down options (highlighted).
     this.selectedOptionTextModifier
       .maxLines(1)
       .fontSize(18)
@@ -1595,7 +1644,9 @@ struct SelectExample {
             this.text = text;
           }
         })
+        // Bind the text modifier for regular option text.
         .optionTextModifier(this.optionTextModifier)
+        // Bind the text modifier for selected option text to implement highlighted styles for selected items.
         .selectedOptionTextModifier(this.selectedOptionTextModifier)
         .margin({ top: 20,left:30 })
         .borderRadius(12)
@@ -1629,6 +1680,12 @@ struct Index {
     RelativeContainer() {
       Select([{ value: "SelectItem" }, { value: "SelectItem" }, { value: "SelectItem" },])
         .value("Select")
+        /**
+         * Complete style customization for dividers between drop-down options
+         * strokeWidth: width of the divider. The unit is vp, which is used for consistent adaptation across different screens.
+         * color: light gray.
+         * mode: EMBEDDED_IN_MENU embedded mode.
+         */
         .dividerStyle({
           strokeWidth: LengthMetrics.vp(5),
           color: '#d5d5d5',
@@ -1672,6 +1729,11 @@ struct SelectExample {
         .menuAlign(MenuAlignType.START, { dx: 0, dy: 0 })
         .optionWidth(200)
         .optionHeight(300)
+        /**
+         * Outline style configuration for the drop-down menu
+         * width: outline width set to 5 vp.
+         * color: outline color set to blue.
+         */
         .menuOutline({
           width: '5vp',
           color: Color.Blue
@@ -1703,10 +1765,21 @@ The **keyboardAvoidMode** and **minKeyboardAvoidDistance** APIs are added since 
 import { inputMethod } from '@kit.IMEKit';
 import { LengthMetrics } from '@kit.ArkUI';
 
+/**
+ * Sample demonstrating the Select drop-down component with automatic input method attachment
+ * Configure the keyboard avoidance policy for the pop-up menu, triggering input method attachment with a 2-second delay upon the click of the drop-down box.
+ */
 @Entry
 @Component
 struct Index {
-  private inputController: inputMethod.InputMethodController = inputMethod.getController();
+  private inputController: inputMethod.InputMethodController | null = null;
+  onPageShow(): void {
+    try {
+      this.inputController = inputMethod.getController();
+    } catch (err) {
+      console.error("get input method controller fail: ", JSON.stringify(err));
+    }
+  }
 
   build() {
     RelativeContainer() {
@@ -1720,7 +1793,9 @@ struct Index {
           center: { anchor: '__container__', align: VerticalAlign.Center },
           middle: { anchor: '__container__', align: HorizontalAlign.Center },
         })
+        // Set the soft keyboard avoidance mode to translate and resize the popup menu to prevent occlusion by the keyboard.
         .keyboardAvoidMode(MenuKeyboardAvoidMode.TRANSLATE_AND_RESIZE)
+        // Set the minimum reserved distance of 20 vp between the popup menu and the soft keyboard.
         .minKeyboardAvoidDistance(LengthMetrics.vp(20))
         .onClick(() => {
           setTimeout(() => {
@@ -1732,13 +1807,23 @@ struct Index {
     .width('100%')
   }
 
+  /**
+   * This is an asynchronous method to attach and listen to the input method.
+   * 1. Proactively request focus for the page with Index.
+   * 2. Verify the validity of the input method controller instance.
+   * 3. Attach the input method by configuring the text input type and search enter key.
+   */
   async attachAndListener() {
     focusControl.requestFocus('Index')
+    if (!this.inputController) {
+      console.error('inputController instance is null!');
+      return;
+    }
     try {
       await this.inputController.attach(true, {
         inputAttribute: {
-          textInputType: inputMethod.TextInputType.TEXT,
-          enterKeyType: inputMethod.EnterKeyType.SEARCH
+          textInputType: inputMethod.TextInputType.TEXT, // Regular text input type.
+          enterKeyType: inputMethod.EnterKeyType.SEARCH // Search enter key.
         }
       })
     } catch (err) {
@@ -1748,9 +1833,13 @@ struct Index {
 }
 ```
 
-### Example 11: Setting System Material for the Select Component and Drop-down Menu
+![select-menu-keyboard-avoid](figures/selectKeyboardAvoid.gif)
 
-This example uses the [menuSystemMaterial](#menusystemmaterial) API to apply the system material effect to the drop-down menu, and the [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) API to apply the system material effect to the **Select** component.
+### Example 11: Setting the Immersive Light Effect for the Select Component and Drop-Down Menu
+
+This example shows how to call [menuSystemMaterial](#menusystemmaterial) to set the system material of the drop-down menu to achieve the immersive light effect, and call [SystemUiMaterial](ts-universal-attributes-image-effect.md#systemuimaterial) to set the system material of the **Select** component to achieve the immersive light effect.
+
+The illustration in this example shows the strong effect on a high-computing-power device. The immersive light effect of the component is adaptively adjusted based on the device computing power and the immersive light effect set by the user in the system, and you do not need to perform additional adaptation.
 
 Since API version 26.0.0, the **menuSystemMaterial** API is added.
 
@@ -1768,22 +1857,33 @@ struct Index {
         { value: 'SelectOption' },
         { value: 'SelectOption' }])
         .value('Click Show Options')
+        /**
+         * Configure the immersive frosted material of the selection box.
+         * ULTRA_THIN: ultra-thin transparent frosted effect with high transparency, making underlying content more visible.
+         */
         .systemMaterial(new uiMaterial.ImmersiveMaterial({
             style: uiMaterial.ImmersiveStyle.ULTRA_THIN
           }))
+        /**
+         * Configure the immersive frosted material for the drop-down panel.
+         * THICK: thick frosted effect with lower transparency and stronger occlusion.
+         */
         .menuSystemMaterial(new uiMaterial.ImmersiveMaterial({
             style: uiMaterial.ImmersiveStyle.THICK
           }))
     }
     // Replace $r('app.media.img') with the image resource file you use.
     .backgroundImage($r('app.media.img'))
+    .width('100%')
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
   }
 }
 ```
 Menu without system material
 
-![select-without-menu-new-material](figures/selectWithoutNewMaterial.PNG)
+![Menu without system material](figures/selectWithoutNewMaterial.gif)
 
 Menu with system material
 
-![select-menu-new-material](figures/selectNewMaterial.PNG)
+![Menu with system material](figures/selectNewMaterial.gif)

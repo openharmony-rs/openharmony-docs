@@ -5,6 +5,7 @@
 <!--Designer: @zdustc-->
 <!--Tester: @zhangyue283-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=08c56584034dcc3867d754577395f6221d69e449 translatedAt=2026-11-28T07:31:55.894Z pushedAt=2026-11-30T01:27:28.149Z nl=1 -->
 
 The **Component3D** component used to render ArkGraphics 3D scenes or glTF models (.gltf and .glb files) into the ArkUI. It supports both custom scene mode and automatic scene mode, and provides the capability for custom rendering pipelines.
 
@@ -43,7 +44,7 @@ Provides the 3D scene configuration options.
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
 | Name       | Type                              | Read-Only| Optional  | Description                                      |
 | --------- | -------------------------------- | ---- | ---- | ---------------------------------------- |
-| scene     | [ResourceStr](ts-types.md#resourcestr)&nbsp;\|&nbsp;[Scene](#scene12) | No   | Yes   | 3D model resource file or scene object. Default value: **undefined**.<br>When a glTF model (.gltf or .glb file) resource path is passed, the component runs in automatic scene mode. The framework automatically creates a basic camera, lighting, and provides default gesture interactions (rotate and zoom). The related parameters are managed internally by the framework and cannot be modified externally. You can only configure the display effects through the attributes of **Component3D**.<br>When a **Scene** object is passed, the component runs in custom scene mode. You can create and manage the camera, light source, and interactions through ArkGraphics 3D APIs.<br>When this parameter is not specified, the component serves only as an output container for a custom rendering pipeline (shader/customRender).<br>**NOTE**<br>In custom scene mode, the component does not have a built-in camera controller. Therefore, it does not automatically respond to drag or pinch gestures. If interactions are required, you need to integrate gestures and update the camera's position and rotation parameters.|
+| scene     | [ResourceStr](ts-types.md#resourcestr)&nbsp;\|&nbsp;[Scene](#scene) | No    | Yes    | 3D model resource file or scene object. Default value: **undefined**.<br/>When a glTF model (.gltf or .glb file) resource path is passed, the component runs in automatic scene mode. The framework automatically creates a basic camera and lighting, and provides default gesture interactions (rotate and zoom). The related parameters are managed internally by the framework and cannot be modified externally. You can only configure the display effects through the attributes of **Component3D**.<br/>When a **Scene** object is passed, the component runs in custom scene mode. You can create and manage the camera, light source, and interactions through ArkGraphics 3D APIs.<br/>When this parameter is not specified, the component serves only as an output container for a custom rendering pipeline (shader/customRender).<br/>**NOTE**<br/>In custom scene mode, the component does not have a built-in camera controller. Therefore, it does not automatically respond to drag or pinch gestures. If interactions are required, you need to integrate gestures and update the camera's position and rotation parameters. |
 | modelType | [ModelType](#modeltype) | No   | Yes   | Composition mode of the 3D scene.<br>Default value: **ModelType.SURFACE**.<br>**NOTE**<br>**ModelType.TEXTURE**: The GPU is used for composition.<br>**ModelType.SURFACE**: Dedicated hardware is used for composition.<br>In general cases, leave this parameter at its default settings.|
 
 ## ModelType
@@ -59,7 +60,7 @@ Enumerates the rendering and composition modes, which specify the rendering outp
 | TEXTURE | 0 | The GPU is used for composition of the 3D scene.|
 | SURFACE | 1 | Dedicated hardware is used for composition of the 3D scene.|
 
-## Scene<sup>12+</sup>
+## Scene
 
 type Scene = import('../api/@ohos.graphics.scene').Scene
 
@@ -87,7 +88,7 @@ Sets the 3D environment resource. Currently, only GLTF files are supported. Mode
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description        |
 | ------ | -------------------------------------- | ---- | ------------ |
@@ -103,7 +104,7 @@ Sets the custom 3D scene rendering pipeline. **uri** and **selfRenderUpdate** ca
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name          | Type                                  | Mandatory| Description                                                        |
 | ---------------- | -------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -120,7 +121,7 @@ Sets the shader file for custom rendering. The shader file cannot be dynamically
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                        |
 | ------ | -------------------------------------- | ---- | ---------------------------- |
@@ -136,7 +137,7 @@ Sets the texture resource used for custom rendering. To use multiple texture res
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                  | Mandatory| Description                      |
 | ------ | -------------------------------------- | ---- | -------------------------- |
@@ -146,13 +147,13 @@ Sets the texture resource used for custom rendering. To use multiple texture res
 
 shaderInputBuffer(buffer: Array&lt;number&gt;)
 
-Set the animation parameters used for custom rendering. 
+Set the animation parameters used for custom rendering.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name| Type          | Mandatory| Description                      |
 | ------ | -------------- | ---- | -------------------------- |
@@ -164,7 +165,7 @@ renderWidth(value: Dimension)
 
 Sets the width of the 3D rendering resolution. The width and height of the rendering resolution can be different from those of the component. When the rendering resolution width and height mismatch the component's dimensions, the component's width and height are upsampled or downsampled accordingly.
 
-If this attribute is not specified, the rendering resolution is used by default.
+If this attribute is not specified, the default rendering resolution is used.
 
 The rendering resolution cannot be dynamically changed after the component is created.
 
@@ -172,7 +173,7 @@ The rendering resolution cannot be dynamically changed after the component is cr
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                | Mandatory| Description                |
 | ------ | ------------------------------------ | ---- | -------------------- |
@@ -184,7 +185,7 @@ renderHeight(value: Dimension)
 
 Sets the height of the 3D rendering resolution. The width and height of the rendering resolution can be different from those of the component. When the rendering resolution width and height mismatch the component's dimensions, the component's width and height are upsampled or downsampled accordingly.
 
-If this attribute is not specified, the rendering resolution is used by default.
+If this attribute is not specified, the default rendering resolution is used.
 
 The rendering resolution cannot be dynamically changed after the component is created.
 
@@ -192,7 +193,7 @@ The rendering resolution cannot be dynamically changed after the component is cr
 
 **System capability**: SystemCapability.ArkUi.Graphics3D
 
-**Parameters**
+**Parameters** 
 
 | Name| Type                                | Mandatory| Description                |
 | ------ | ------------------------------------ | ---- | -------------------- |
@@ -239,7 +240,7 @@ class EngineTime {
 let engineTime = new EngineTime();
 let frameCount: number = 0;
 
-function TickFrame() {
+function tickFrame() {
   if (frameCount == 10) {
     engineTime.totalTimeUs += 1.0;
     engineTime.deltaTimeUs += 1.0;
@@ -270,7 +271,7 @@ struct Index {
       console.info('backAnimator onfinish');
     }
     this.backAnimator.onFrame = (value: number) => {
-      TickFrame();
+      tickFrame();
       this.timeDelta[0] = engineTime.deltaTimeUs;
     }
 

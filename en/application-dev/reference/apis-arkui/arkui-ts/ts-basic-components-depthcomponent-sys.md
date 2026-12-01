@@ -1,12 +1,11 @@
 # DepthComponent (System API)
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @houguobiao-->
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=d2c50a60c602f7446ec67ad08cb4d81ecd2717cf translatedAt=2026-08-14T03:43:12.002Z pushedAt=2026-08-17T02:32:26.020Z -->
+<!-- md-trans-meta sourceCommit=5f2b20d1c85e5254e45cc1425390658a63f92fb6 translatedAt=2026-11-28T07:33:46.584Z pushedAt=2026-11-30T02:07:00.108Z nl=1 -->
 
 This component uses a background and a depth map to generate content with a depth space effect.
 
@@ -359,8 +358,8 @@ Provides the event information about the successful loading of the background re
 
 | Name | Type | Read-Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| componentWidth | number | Yes | No | Width of the component, in vp. |
-| componentHeight | number | Yes | No | Height of the component, in vp. |
+| componentWidth | number | No | No | Width of the component, in vp. |
+| componentHeight | number | No | No | Height of the component, in vp. |
 
 ## DepthComponentErrorCallback
 
@@ -400,15 +399,15 @@ Provides the event information about the background resource load failure.
 
 | Name | Type | Read-Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
-| componentWidth | number | Yes | No | Width of the component, in vp. |
-| componentHeight | number | Yes | No | Height of the component, in vp. |
-| error | [BusinessError](../../apis-basic-services-kit/js-apis-base.md#businesserror)&lt;void&gt; | Yes | Yes | Error information of the load failure. |
+| componentWidth | number | No | No | Width of the component, in vp. |
+| componentHeight | number | No | No | Height of the component, in vp. |
+| error | [BusinessError](../../apis-basic-services-kit/js-apis-base.md#businesserror)&lt;void&gt; | No | Yes | Error information of the load failure. |
 
 ## Examples
 
 ### Example 1: Implementing Visually Tilted Text with Part of the Content Occluded by an Image
 
-This example demonstrates how to implement visually tilted text with part of the content occluded by an image by configuring the child component [SpatialEffectParams](ts-universal-attributes-spatial-effect-sys.md#spatialeffectparams) and using a depth map. 
+This example demonstrates how to implement visually tilted text with part of the content occluded by an image by configuring the child component [SpatialEffectParams](ts-universal-attributes-spatial-effect-sys.md#spatialeffectparams) and using a depth map.
 
 **SpatialEffectParams** is added since API version 26.0.0.
 
@@ -474,7 +473,6 @@ struct DepthComponentInstanceExample {
   }
 }
 ```
-
 ![toggle](figures/DepthComponent_position_1.png)
 
 ### Example 2: Implementing Depth Occlusion for Part of the Text
@@ -520,7 +518,6 @@ struct DepthComponentInstanceExample {
   }
 }
 ```
-
 ![toggle](figures/DepthComponent_position_2.png)
 
 ### Example 3: Implementing Cropping of Partial Rendered Content
@@ -572,5 +569,4 @@ struct DepthComponentInstanceExample {
   }
 }
 ```
-
 ![toggle](figures/DepthComponent_cameraBufferCrop_1.png)
