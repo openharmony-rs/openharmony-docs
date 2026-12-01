@@ -85,11 +85,11 @@ Model not installed.
 
 **可能原因**
 
-1. 模型尚未安装在设备上。
+模型尚未安装在设备上。
 
 **处理步骤**
 
-1. 调用[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载并安装模型后重试。
+调用[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载并安装模型后重试。
 
 ## 37002003 模型不支持
 
@@ -123,11 +123,11 @@ No new version available.
 
 **可能原因**
 
-1. 当前已安装版本与服务端最新版本一致。
+当前已安装版本与服务端最新版本一致。
 
 **处理步骤**
 
-1. 无需处理；可通过[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)接口检查更新。
+无需处理；可通过[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)接口检查更新。
 
 ## 37003001 当前模型状态不允许操作
 
@@ -141,11 +141,11 @@ Operation not allowed in current state.
 
 **可能原因**
 
-1. 模型处于不可执行该操作的状态。
+模型处于不可执行该操作的状态。
 
 **处理步骤**
 
-1. 通过[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认状态后重试。
+通过[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认状态后重试。
 
 ## 37003002 下载任务不存在
 
@@ -179,11 +179,11 @@ WLAN auto download disabled.
 
 **可能原因**
 
-1. WLAN自动下载开关处于关闭状态。
+WLAN自动下载开关处于关闭状态。
 
 **处理步骤**
 
-1. 开启WLAN自动下载开关后重试。
+开启WLAN自动下载开关后重试。
 
 ## 37003004 网络不可用
 
@@ -217,11 +217,11 @@ Insufficient disk space.
 
 **可能原因**
 
-1. 设备可用存储空间不足。
+设备可用存储空间不足。
 
 **处理步骤**
 
-1. 清理设备存储空间后重试。
+清理设备存储空间后重试。
 
 ## 37003006 WLAN不可用
 
@@ -235,11 +235,11 @@ WLAN unavailable.
 
 **可能原因**
 
-1. WLAN未连接或不可用。
+WLAN未连接或不可用。
 
 **处理步骤**
 
-1. 连接可用的WLAN后重试。
+连接可用的WLAN后重试。
 
 ## 37004001 等待下载授权
 
@@ -253,11 +253,11 @@ Waiting for download authorization.
 
 **可能原因**
 
-1. 允许蜂窝网络下载的模型未获取用户授权。
+允许蜂窝网络下载的模型未获取用户授权。
 
 **处理步骤**
 
-1. 无需操作。
+无需处理。
 
 ## 37004002 用户拒绝下载授权
 
@@ -271,11 +271,11 @@ The user has denied the download.
 
 **可能原因**
 
-1. 用户拒绝下载授权。
+用户拒绝下载授权。
 
 **处理步骤**
 
-1. 无需处理；如需下载可重新发起下载请求。
+无需处理；如需下载可重新发起下载请求。
 
 ## 37004003 用户同意下载授权
 
@@ -289,8 +289,8 @@ The user has authorized the download.
 
 **可能原因**
 
-1. 授权处理方通过[downloadWithAuthorization](js-apis-modelManager-sys.md#modelmanagerdownloadwithauthorization)回传AUTHORIZED。
+授权处理方通过[downloadWithAuthorization](js-apis-modelManager-sys.md#modelmanagerdownloadwithauthorization)回传AUTHORIZED。
 
 **处理步骤**
 
-1. 无需处理。
+无需处理。
