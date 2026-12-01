@@ -56227,5 +56227,30 @@
 				]
 			}
 		]
+	},
+	{
+		"file_path":"zh-cn/application-dev/security/AssetStoreKit/asset-native-sync.md",
+		"sample_files":[
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/AssetStoreKit/AssetStoreNdk/entry/src/main/cpp/napi_init.cpp",
+				"functions":[
+					{
+						"end_line":20,
+						"name":"include",
+						"start_line":16
+					},
+					{
+						"end_line":332,
+						"name":"add_sync_asset",
+						"start_line":310
+					},
+					{
+						"end_line":343,
+						"name":"query_sync_result",
+						"start_line":334
+					}
+				]
+			}
+		]
 	}
 ]
