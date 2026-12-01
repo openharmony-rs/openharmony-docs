@@ -62,8 +62,8 @@ applyEfficiencyResources(request: EfficiencyResourcesRequest): void
 **示例：**
 
 ```ts
-import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 let request: backgroundTaskManager.EfficiencyResourcesRequest = {
   resourceTypes: backgroundTaskManager.ResourceType.CPU, // 申请CPU资源
@@ -72,6 +72,7 @@ let request: backgroundTaskManager.EfficiencyResourcesRequest = {
   reason: 'apply', // 申请资源原因
   isPersist: true, // 永久持有资源
   isProcess: false, // 应用申请
+  cpuLevel: backgroundTaskManager.EfficiencyResourcesCpuLevel.SMALL_CPU // 运行在小核，从API version 23开始支持。
 };
 try {
   backgroundTaskManager.applyEfficiencyResources(request);
@@ -113,8 +114,8 @@ resetAllEfficiencyResources(): void
 **示例：**
 
 ```ts
-import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   backgroundTaskManager.resetAllEfficiencyResources();
