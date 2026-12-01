@@ -243,8 +243,8 @@
       <use href="#harmony-400-8fb9" x="8000" />
       <use href="#harmony-400-8ddd" x="9000" />
     </g>
-    <rect class="system" x="73" y="407" width="15" height="12" rx="2" />
-    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#536973" transform="translate(98.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <rect class="system" x="65" y="407" width="15" height="12" rx="2" />
+    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#536973" transform="translate(90.0000 419.0000) scale(0.0150000 -0.0150000)">
       <use href="#harmony-400-7cfb" x="0" />
       <use href="#harmony-400-7edf" x="1000" />
       <use href="#harmony-400-907f" x="2000" />
@@ -252,35 +252,36 @@
       <use href="#harmony-400-533a" x="4000" />
       <use href="#harmony-400-57df" x="5000" />
     </g>
-    <rect class="normal-padding" x="221" y="407" width="15" height="12" rx="2" />
-    <g aria-label="普通内边距" data-label="普通内边距" fill="#536973" transform="translate(246.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <rect class="normal-padding" x="213" y="407" width="15" height="12" rx="2" />
+    <g aria-label="普通内边距" data-label="普通内边距" fill="#536973" transform="translate(238.0000 419.0000) scale(0.0150000 -0.0150000)">
       <use href="#harmony-400-666e" x="0" />
       <use href="#harmony-400-901a" x="1000" />
       <use href="#harmony-400-5185" x="2000" />
       <use href="#harmony-400-8fb9" x="3000" />
       <use href="#harmony-400-8ddd" x="4000" />
     </g>
-    <rect class="target" x="366" y="407" width="15" height="12" rx="2" />
-    <g aria-label="目标组件" data-label="目标组件" fill="#536973" transform="translate(391.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <rect class="target" x="358" y="407" width="15" height="12" rx="2" />
+    <g aria-label="目标组件" data-label="目标组件" fill="#536973" transform="translate(383.0000 419.0000) scale(0.0150000 -0.0150000)">
       <use href="#harmony-400-76ee" x="0" />
       <use href="#harmony-400-6807" x="1000" />
       <use href="#harmony-400-7ec4" x="2000" />
       <use href="#harmony-400-4ef6" x="3000" />
     </g>
-    <rect class="added" x="498" y="407" width="15" height="12" rx="2" />
-    <g aria-label="新增范围" data-label="新增范围" fill="#536973" transform="translate(523.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <rect class="added" x="490" y="407" width="15" height="12" rx="2" />
+    <g aria-label="新增范围" data-label="新增范围" fill="#536973" transform="translate(515.0000 419.0000) scale(0.0150000 -0.0150000)">
       <use href="#harmony-400-65b0" x="0" />
       <use href="#harmony-400-589e" x="1000" />
       <use href="#harmony-400-8303" x="2000" />
       <use href="#harmony-400-56f4" x="3000" />
     </g>
-    <path class="old" d="M628 413h17" />
-    <g aria-label="延伸前顶边" data-label="延伸前顶边" fill="#536973" transform="translate(653.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <path class="old" d="M620 413h17" />
+    <g aria-label="延伸前的顶边" data-label="延伸前的顶边" fill="#536973" transform="translate(645.0000 419.0000) scale(0.0150000 -0.0150000)">
       <use href="#harmony-400-5ef6" x="0" />
       <use href="#harmony-400-4f38" x="1000" />
       <use href="#harmony-400-524d" x="2000" />
-      <use href="#harmony-400-9876" x="3000" />
-      <use href="#harmony-400-8fb9" x="4000" />
+      <use href="#harmony-400-7684" x="3000" />
+      <use href="#harmony-400-9876" x="4000" />
+      <use href="#harmony-400-8fb9" x="5000" />
     </g>
   </g>
 </svg>
