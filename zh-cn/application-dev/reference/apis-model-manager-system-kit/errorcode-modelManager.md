@@ -1,5 +1,5 @@
 # 模型管理错误码
-<!--Kit: ModelManagerSystemKit-->
+<!--Kit: Model Manager System Kit-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @sonder66-->
 <!--Designer: @sonder66-->

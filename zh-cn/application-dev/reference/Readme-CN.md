@@ -58,9 +58,6 @@
 - [Media Kit API参考](apis-media-kit/Readme-CN.md)
 - [Media Library Kit API参考](apis-media-library-kit/Readme-CN.md)
 - [MindSpore Lite Kit API参考](apis-mindspore-lite-kit/Readme-CN.md)
-<!--Del-->
-- [Model Manager System Kit API参考](apis-model-manager-system-kit/Readme-CN.md)
-<!--DelEnd-->
 - [Multimodal Awareness Kit API参考](apis-multimodalawareness-kit/Readme-CN.md)
 - [Network Kit API参考](apis-network-kit/Readme-CN.md)
 - [Neural Network Runtime Kit API参考](apis-neural-network-runtime-kit/Readme-CN.md)

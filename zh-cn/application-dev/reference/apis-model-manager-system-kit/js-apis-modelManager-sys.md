@@ -1,5 +1,5 @@
 # @ohos.data.modelManager (模型管理)(系统接口)
-<!--Kit: ModelManagerSystemKit-->
+<!--Kit: Model Manager System Kit-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @sonder66-->
 <!--Designer: @sonder66-->
@@ -58,7 +58,7 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 | status    | [ModelStatus](#modelstatus) | 否   | 否   | 模型当前状态。 |
 | progress  | number                      | 否   | 否   | 下载模型的进度，取值为整数，显示为百分比，取值范围为[0,100]。取值限定为整数。 |
 | isEnabled | boolean                     | 否   | 否   | 模型是否启用。true表示模型已启用；false表示模型未启用。 |
-| errorCode | number                      | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为[37004001](errorcode-modelManager.md#37004001-等待下载授权)，用户拒绝下载授权时为[37004002](errorcode-modelManager.md#37004002-用户拒绝下载授权)，用户同意下载授权时为[37004003](errorcode-modelManager.md#37004003-用户同意下载授权)；模型文件解压过程中设备磁盘空间不足时为[37003005](errorcode-modelManager.md#37003005-磁盘空间不足)；模型下载、拷贝或安装因其他原因失败时为[37001002](errorcode-modelManager.md#37001002-模型处理失败)。<br>取值限定为整数。默认值：undefined。 |
+| errorCode | number                      | 否   | 是   | 随状态下发的错误码，仅在事件回调中有效。<br>等待用户授权时为[37004001](errorcode-modelManager.md#37004001-等待用户下载授权)，用户拒绝下载授权时为[37004002](errorcode-modelManager.md#37004002-用户拒绝下载授权)，用户同意下载授权时为[37004003](errorcode-modelManager.md#37004003-用户同意下载授权)；模型文件解压过程中设备磁盘空间不足时为[37003005](errorcode-modelManager.md#37003005-磁盘空间不足)；模型下载、拷贝或安装因其他原因失败时为[37001002](errorcode-modelManager.md#37001002-模型处理失败)。<br>取值限定为整数。默认值：undefined。 |
 
 ## ModelStatus
 

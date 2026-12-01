@@ -1,5 +1,5 @@
 # Model Manager System Kit API参考<!--model-manager-system-kit-api-->
-<!--Kit: ModelManagerSystemKit-->
+<!--Kit: Model Manager System Kit-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @sonder66-->
 <!--Designer: @sonder66-->
