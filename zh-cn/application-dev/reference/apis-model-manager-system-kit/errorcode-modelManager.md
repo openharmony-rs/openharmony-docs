@@ -60,7 +60,7 @@ Model not found.
 
 **错误描述**
 
-指定的模型未在模型配置中登记。
+指定的模型未在模型配置中登记。该错误码由查询类接口getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)、reportModelUsage()[reportModelUsage](js-apis-modelManager-sys.md#modelmanagerreportmodelusage)、checkModelUpdate()[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)返回。
 
 **可能原因**
 
@@ -96,7 +96,7 @@ Model not supported.
 
 **错误描述**
 
-当前设备不支持指定的模型。
+当前设备不支持指定的模型。该错误码由下载类接口downloadModel()[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)、pauseDownload()[pauseDownload](js-apis-modelManager-sys.md#modelmanagerpausedownload)、resumeDownload()[resumeDownload](js-apis-modelManager-sys.md#modelmanagerresumedownload)、cancelDownload()[cancelDownload](js-apis-modelManager-sys.md#modelmanagercanceldownload)返回。
 
 **可能原因**
 

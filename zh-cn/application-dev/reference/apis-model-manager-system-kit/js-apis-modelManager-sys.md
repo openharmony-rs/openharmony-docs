@@ -11,7 +11,7 @@
 > **说明：**
 >
 > - 本模块接口为系统接口。
-> - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager时，本模块接口不可用，建议使用canIUse()预判设备是否支持。
+> - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager时，本模块接口不可用，建议使用[canIUse()](../common/js-apis-syscap.md#caniuse)预判设备是否支持。
 
 **起始版本：** 26.1.0
 
