@@ -34,7 +34,7 @@
 ## 与相关Kit的关系
 
 - [Ability Kit](../application-models/abilitykit-overview.md)：本Kit依赖Ability Kit提供的应用模型与上下文能力，仅支持Stage模型应用，场景配置请求需由具备UIAbility上下文的应用发起。
-- [Notification Kit](../notification/notification-overview.md)：场景管控生效期间通知受限，包括无铃声、震动与横幅等，该限制由系统侧统一实施，本Kit不单独提供通知相关接口。
+- [Notification Kit](../notification/notification-overview.md)：场景管控生效期间通知受限，包括无铃声、振动与横幅等，该限制由系统侧统一实施，本Kit不单独提供通知相关接口。
 
 ## 与开发指南的关系
 
