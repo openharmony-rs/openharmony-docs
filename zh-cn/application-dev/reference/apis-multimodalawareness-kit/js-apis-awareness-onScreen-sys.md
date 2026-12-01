@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供对屏上内容的感知能力，支持获取页面内容、链接、截屏等信息，识别阅读场景、短视频场景等应用场景，提供文章标题、正文等实体信息，以及点击、滚动等交互信息。
 
@@ -769,7 +769,7 @@ interact(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): 
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口仅支持Phone、Tablet以及Car设备（Car 设备下需满足 capList 为 InjectEvent），在其余设备类型中调用将返回801错误码。
+**设备行为差异**：该接口仅支持Phone、Tablet、2in1以及Car设备（2in1、Car 设备下需满足 capList 为 InjectEvent），在其余设备类型中调用将返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -851,8 +851,8 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
     "InjectEvent": {
        // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含组件类型、执行动作、参数。
       "injectEvent": '{"componentType":"","action":"back","params":{}}',
-      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID。
-      "windowId": 0,      // （可选）窗口ID：指定注入事件的目标窗口，0表示当前激活窗口。
+      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
+      "windowId": 1,      // （可选）窗口ID：指定注入事件的目标窗口，必须大于等于1。
       "displayId": -1     // （可选）显示设备ID：-1表示使用默认显示设备。
     }
   }
