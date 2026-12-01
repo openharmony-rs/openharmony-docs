@@ -88,8 +88,8 @@ enableBluetoothAsync(): Promise&lt;void&gt;
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **示例**：
@@ -176,8 +176,8 @@ disableBluetoothAsync(): Promise&lt;void&gt;
 | 201      | Permission denied.         |
 | 801      | Capability not supported.  |
 | 2900001  | Service stopped.           |
-| 2900013  | The user does not respond. |
-| 2900014  | User refuse the action.    |
+| 2900013  | The user did not respond. |
+| 2900014  | The user refused the action.    |
 | 2900099  | Operation failed.          |
 
 **示例**：
