@@ -84,6 +84,7 @@ Web组件打印HTML页面时可通过W3C标准协议接口和应用接口两种�
       <p> content content content </p>
   </div>
   </body>
+  </html>
   ```
   
   示例二（iframe嵌套页面的方式）：

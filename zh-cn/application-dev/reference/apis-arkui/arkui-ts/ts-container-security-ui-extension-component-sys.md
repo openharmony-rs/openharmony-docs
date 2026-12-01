@@ -474,14 +474,14 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
   import { UIExtensionContentSession } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   
-  let storage = LocalStorage.getShared();
   AppStorage.setOrCreate('message', 'UIExtensionAbility');
   
-  @Entry(storage)
+  @Entry
   @Component
   struct SecurityExtension {
     @StorageLink('message') storageLink: string = '';
-    private session: UIExtensionContentSession | undefined = storage.get<UIExtensionContentSession>('session');
+    storage = this.getUIContext().getSharedLocalStorage();
+    private session: UIExtensionContentSession | undefined = this.storage?.get<UIExtensionContentSession>('session');
   
     build() {
       Scroll() {
@@ -515,7 +515,7 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
               if (this.session != undefined) {
                 this.session.terminateSelf();
               }
-              storage.clear();
+              this.storage?.clear();
             })
   
           Button('terminate with result')
@@ -534,9 +534,9 @@ const syncRegisterCallback = (proxy: UIExtensionProxy) => {
                   }
                 });
               }
-              storage.clear();
+              this.storage?.clear();
             })
-
+  
           Button('setReceiveDataCallback')
             .fontSize(12)
             .width('80%')

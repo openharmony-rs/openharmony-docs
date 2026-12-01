@@ -44,6 +44,7 @@ OpenHarmony系统预置的播控中心，作为媒体会话控制方与音视频
 | sendSystemAVKeyEvent(event: KeyEvent, callback: AsyncCallback&lt;void&gt;): void | 向置顶会话发送按键命令。 |  
 | sendSystemControlCommand(command: AVControlCommand, callback: AsyncCallback&lt;void&gt;): void | 向置顶会话发送播控命令。 | 
 | getHistoricalSessionDescriptors(maxSize?: number): Promise&lt;Array&lt;Readonly&lt;AVSessionDescriptor&gt;&gt;&gt; | 获取历史会话的描述符（Promise形式）。 |
+| sendSystemCommonCommand(command: string, args: ExtraInfo): Promise&lt;string&gt; | 发送通用事件命令。 | 
 
 ### 通过AVSessionController对象调用的接口
 

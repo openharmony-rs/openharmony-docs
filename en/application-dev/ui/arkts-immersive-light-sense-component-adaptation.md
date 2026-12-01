@@ -204,3 +204,5 @@ For the effect of enabling immersive lighting for the component, see [Example 8:
 ## Other Components
 
 Other components all support the universal attribute [systemMaterial](../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#systemmaterial) to set the immersive system material, and the effect follows the effective rules of the universal attribute, for example, [layout containers](arkts-layout-development-overview.md) and [scroll containers](arkts-list-grid-development-overview.md). The effective area is the Navigation/NavDestination title bar, or the bottom TabBar whose barPosition is BarPosition.End in a horizontal Tabs. For common issues after enablement, see [Immersive Lighting FAQs](arkts-immersive-light-sense-faq.md).
+
+<!--no_check-->

@@ -43,7 +43,7 @@ static OH_Crypto_ErrCode GenerateSecret(OH_CryptoKeyAgreement *dhKeyAgreement, O
     return OH_CryptoKeyAgreement_GenerateSecret(dhKeyAgreement, privKey, pubKey, secret);
 }
 
-static OH_Crypto_ErrCode compareSecrets(const Crypto_DataBlob *secret1, const Crypto_DataBlob *secret2)
+static OH_Crypto_ErrCode CompareSecrets(const Crypto_DataBlob *secret1, const Crypto_DataBlob *secret2)
 {
     if ((secret1->len == secret2->len) &&
         (memcmp(secret1->data, secret2->data, secret1->len) == 0)) {
@@ -52,7 +52,7 @@ static OH_Crypto_ErrCode compareSecrets(const Crypto_DataBlob *secret1, const Cr
     return CRYPTO_OPERTION_ERROR;
 }
 
-OH_Crypto_ErrCode doTestDHKeyAgreement()
+OH_Crypto_ErrCode DoTestDHKeyAgreement()
 {
     OH_CryptoAsymKeyGenerator *dhGen = nullptr;
     OH_CryptoKeyPair *keyPairA = nullptr;
@@ -94,7 +94,7 @@ OH_Crypto_ErrCode doTestDHKeyAgreement()
     }
 
     // 比较两次协商的结果。
-    ret = compareSecrets(&secret1, &secret2);
+    ret = CompareSecrets(&secret1, &secret2);
     if (ret != CRYPTO_SUCCESS) {
         printf("dh result is not equal\n");
         goto goto_cleanup;

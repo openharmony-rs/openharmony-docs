@@ -222,12 +222,12 @@ OpenHarmony从5.0.0 Release版本起，支持温度模拟调测功能。下述�
     name: warm_safe level: 0
     ```
 
-6. 查看温控结点信息。
+6. 查看温控节点信息。
     ```shell
     cat /data/service/el0/thermal/config/process_ctrl
     ```
 
-    查看温控结点信息如下，表明process_ctrl热管控策略正确执行：
+    查看温控节点信息如下，表明process_ctrl热管控策略正确执行：
     ```shell
     3
     ```

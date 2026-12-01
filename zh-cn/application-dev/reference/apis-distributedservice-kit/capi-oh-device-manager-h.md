@@ -1,10 +1,10 @@
 # oh_device_manager.h
 <!--Kit: Distributed Service Kit-->
-<!--Subsystem: DistributedSched-->
+<!--Subsystem: DistributedHardware-->
 <!--Owner: @liwei_hw-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 概述
 
@@ -39,7 +39,7 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
 
 **描述**
 
-获取本地设备显示名。<br> 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。
+获取本地设备显示名。<br> 设备显示名称涉及用户的隐私数据，需要应用提供相关隐私声明，声明设备显示名的用途。<br>该接口仅支持C++调用，C工程请使用[OH_DeviceManager_GetLocalDeviceNameC](#oh_devicemanager_getlocaldevicenamec)；迁移时len参数由引用改为传地址（&len -> *len）。
 
 **需要权限：** ohos.permission.READ_LOCAL_DEVICE_NAME
 
@@ -53,7 +53,7 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
 
 | 参数项 | 描述 |
 | -- | -- |
-| char **localDeviceName | 表示本地设备显示名字符串的地址指针。使用后需要手动释放空间资源。应用具备ohos.permission.READ_LOCAL_DEVICE_NAME权限，返回设备显示名称；否则返回设备默认名称。 |
+| char **localDeviceName | 表示本地设备显示名字符串的地址指针。使用后需要使用 delete[] 释放内存（delete[] *localDeviceName;）。应用具备ohos.permission.READ_LOCAL_DEVICE_NAME权限，返回设备显示名称；否则返回设备默认名称。 |
 | unsigned int &len | 表示本地设备显示名字符串的长度。单位：字节 |
 
 **返回：**
@@ -80,8 +80,8 @@ int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned in
 
 | 参数项 | 描述 |
 | -- | -- |
-| char **localDeviceName | 表示本地设备显示名字符串的地址指针。使用后需要手动释放空间资源。应用具备ohos.permission.READ_LOCAL_DEVICE_NAME权限，返回设备显示名称；否则返回设备默认名称。 |
-| unsigned int *len | 表示本地设备显示名字符串长度的地址指针。使用后需要手动释放空间资源。单位：字节 |
+| char **localDeviceName | 表示本地设备显示名字符串的地址指针。使用后需要使用 delete[] 释放内存（delete[] *localDeviceName;）。应用具备ohos.permission.READ_LOCAL_DEVICE_NAME权限，返回设备显示名称；否则返回设备默认名称。 |
+| unsigned int *len | 表示本地设备显示名字符串长度的地址指针。单位：字节 |
 
 **返回：**
 

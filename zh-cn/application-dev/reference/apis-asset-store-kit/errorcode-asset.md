@@ -67,8 +67,8 @@ The asset already exists.
 
 请先确认写入同别名的关键资产是否符合预期，如果不符合需排查别名是否错误，如果符合则可通过以下任意一种方式处理：
 
-1. 先调用[asset.remove](js-apis-asset.md#assetremove)删除同别名的关键资产，再调用[asset.add](js-apis-asset.md#assetadd)重新写入。
-2. 调用[asset.add](js-apis-asset.md#assetadd)时，指定参数asset.Tag.CONFLICT_RESOLUTION的值为asset.ConflictResolution.OVERWRITE。
+1. 先调用[asset.remove()](js-apis-asset.md#assetremove)删除同别名的关键资产，再调用[asset.add()](js-apis-asset.md#assetadd)重新写入。
+2. 调用[asset.add()](js-apis-asset.md#assetadd)时，指定参数asset.Tag.CONFLICT_RESOLUTION的值为asset.ConflictResolution.OVERWRITE。
 
 ## 24000004 访问被拒绝
 
@@ -160,15 +160,15 @@ The database operation failed.
 
 **可能原因**
 
-1. 用户尚未调用过add接口，进行asset数据库的创建，此时数据库还没创建出来，直接查询，会有该报错。
+1. 用户尚未调用过add()接口，进行asset数据库的创建，此时数据库还没创建出来，直接查询，会有该报错。
 2. 数据库访问异常。
 3. 超过系统存储限制。
 
 **处理步骤**
 
-1. 用户先调用add接口，将asset数据库创建出来之后再进行查询。
+1. 用户先调用add()接口，将asset数据库创建出来之后再进行查询。
 2. 查看错误信息，排查数据库异常原因。
-3. 如果是asset里存储上限，需调用remove接口清理历史数据；如果系统整机存储达到上限，请根据设备界面提示处理。
+3. 如果是asset存储达到上限，需调用remove()接口清理历史数据；如果系统整机存储达到上限，请根据设备界面提示处理。
 
 ## 24000009 算法库操作失败
 
@@ -309,11 +309,11 @@ The cache exceeds the limit.
 
 **可能原因**
 
-业务调用[asset.preQuery](js-apis-asset.md#assetprequery)预查询后，没有通过[asset.postQuery](js-apis-asset.md#assetpostquery)释放资源。
+业务调用[asset.preQuery()](js-apis-asset.md#assetprequery)预查询后，没有通过[asset.postQuery()](js-apis-asset.md#assetpostquery)释放资源。
 
 **处理步骤**
 
-业务调用[asset.preQuery](js-apis-asset.md#assetprequery)预查询后，通过[asset.postQuery](js-apis-asset.md#assetpostquery)释放资源。
+业务调用[asset.preQuery()](js-apis-asset.md#assetprequery)预查询后，通过[asset.postQuery()](js-apis-asset.md#assetpostquery)释放资源。
 
 ## 24000017 该子功能不支持
 

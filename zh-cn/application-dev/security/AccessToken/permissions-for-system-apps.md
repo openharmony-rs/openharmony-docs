@@ -6648,6 +6648,50 @@
 
 **起始版本**：26.0.0
 
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+允许系统应用接入抬头显示管理服务(HUD)。
+
+获取此权限后，应用可以打开/关闭HUD、调整HUD的高度和亮度，以及获取HUD的标定参数。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+允许系统应用接入驾驶安全防分心能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+允许系统应用接入驾驶安全车控安全能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.0
+
 ## ohos.permission.ACCESSIBILITY_EXTENSION_ABILITY
 
 允许应用通过无障碍服务接口查询和操作界面上的组件。
@@ -9983,6 +10027,36 @@
 **是否支持证书授权**：true
 
 **支持设备**：Phone | PC/2in1 | Tablet | TV
+
+**起始版本**：26.1.0
+
+## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
+
+允许系统应用提升后台进程优先级。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
+
+**起始版本**：26.1.0
+
+## ohos.permission.SUPPORT_HIGH_PRIORITY_STARTUP
+
+允许系统应用以高优先级启动。
+
+当其他应用（拉起方）持有权限[ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY](#ohospermissionpromote_background_process_priority)时，可高优先级启动本应用（被拉起方）。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Phone | PC/2in1 | Tablet | TV | Wearable | Car
 
 **起始版本**：26.1.0
 

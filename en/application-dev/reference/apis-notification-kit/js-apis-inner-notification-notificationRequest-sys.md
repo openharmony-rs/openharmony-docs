@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=c840b9a8f02f445d6c590b1f99e03469a633d5eb translatedAt=2026-11-13T02:20:41.311Z pushedAt=2026-11-13T09:44:30.420Z nl=1 -->
+<!-- md-trans-meta sourceCommit=da4a6888621f91a1595a989f50e5e3c9d0234ad7 translatedAt=2026-11-26T12:01:25.787Z pushedAt=2026-11-27T09:24:32.920Z nl=1 -->
 
 Defines the data structure of a [notification request](../../notification/notification-glossary.md#notification-request), which is used to describe all information of a notification, including [notification content](../../notification/notification-glossary.md#notification-content), identifier, display style, interaction behavior, and so on.
 
@@ -26,7 +26,7 @@ Defines the data structure of a [notification request](../../notification/notifi
 | trigger<sup>23+</sup>          | [Trigger](#trigger23) |   No | Yes | Condition object. This parameter is left empty by default.<br>**System API**: This is a system API.|
 | overlayIcon<sup>11+</sup>      | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)             |   No  | Yes  | Notification overlay icon. This parameter is left empty by default. The total bytes of the icon pixels cannot exceed 192 KB.<br>**System API**: This is a system API.                                                 |
 | classification                | string                                                   |   No | Yes | Notification classification.<br>**System API**: This is a system API. Not supported currently.                              |
-| isRemoveAllowed<sup>8+</sup>   | boolean                                                  |   No | Yes | Whether the notification can be removed. If a notification is not removable, it will not be deleted when the user touches the delete button below the notification, and it also cannot be deleted by swiping left on the notification and touching the delete button. The default value is **true**.<br> - **true**: The notification can be removed.<br> - **false**: The notification cannot be removed.<br>**System API**: This is a system API.<br>**Required permissions**: ohos.permission.SET_UNREMOVABLE_NOTIFICATION|
+| isRemoveAllowed<sup>(deprecated)</sup>   | boolean                                                  |   No  | Yes  | Whether the notification can be removed (it cannot be removed by tapping the delete button below the notification, and no delete button appears when swiping left). The value defaults to **true**.<br> - **true**: yes.<br> - **false**: no.<br>Supported since API version 8, deprecated since API version 26.1.0.<br>**System API**: This API is a system API.<br>**Required permissions**: ohos.permission.SET_UNREMOVABLE_NOTIFICATION |
 | source<sup>8+</sup>            | number                                                   |   Yes | Yes | Notification source.<br>**System API**: This is a system API. Not supported currently.                               |
 | deviceId<sup>8+</sup>          | string                                                   |   Yes | Yes | Device ID of the notification source.<br>**System API**: This is a system API. Not supported currently.                      |
 | representativeBundle<sup>12+</sup> | [BundleOption](js-apis-inner-notification-notificationCommonDef.md#bundleoption) | No| Yes| Information about the proxied bundle. This parameter is left empty by default.<br>**System API**: This is a system API.|

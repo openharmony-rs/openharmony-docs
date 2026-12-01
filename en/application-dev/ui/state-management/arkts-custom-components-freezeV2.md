@@ -615,7 +615,7 @@ struct PageB {
 ```
 
 
-> ⚠️ [翻译失败]此段需用户自行翻译
+When using **Navigation**, you need to add and configure the system routing table file **src/main/resources/base/profile/router_map.json**, replace **pageSourceFile** with the path of the PageB page, and add **"routerMap": "$profile:router_map"** to **module.json5**.
 
 ```json
 {
