@@ -704,7 +704,7 @@ status: active
       BLUE01
     }
     
-    // 保留枚举名指定的枚举成员名
+    // 保留枚举名和指定的枚举成员名
     enum Color02 {
       RED02,
       // @KeepSymbol
