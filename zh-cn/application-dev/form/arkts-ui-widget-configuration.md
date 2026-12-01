@@ -162,6 +162,7 @@
 | [standby](#standby标签) | 待机屏保显示页面卡片扩展字段。<br/>**说明：**<br/>从API version 23开始，支持该字段。依赖系统实现待机屏保应用。 | 对象 | 可缺省，属性缺省值见[standby标签](#standby标签)。 |
 | isColorModeRefreshEnabled | 表示卡片是否使能深浅色模式切换触发刷新。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br/>**说明：**<br/>从API版本26.1.0开始，支持该字段。 | 布尔类型 | 可缺省，缺省值为false。 |
 | enableTint | 表示卡片是否使能赋色。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br/>**说明：**<br/>从API版本26.1.0开始，支持该字段，功能仅系统应用支持。 | 布尔类型 | 可缺省，缺省值为true。 |
+| enableReminderAgentRefresh | 表示卡片是否使能代理提醒触发刷新。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br/>**说明：**<br/>从API版本26.1.0开始，支持该字段。 | 布尔类型 | 可缺省，缺省值为false。 |
 
 ### supportDeviceTypes标签
 
