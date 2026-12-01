@@ -1025,6 +1025,40 @@ Allows a device management application to control user behavior.
  
 **Since**: 26.1.0
 
+## ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+Allows a device management application to manage notifications.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+Allows a device management application to manage virtual machine services.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
+
 ## ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE
  
 Allows an MDM application to register and unregister daemon services.
@@ -1075,6 +1109,23 @@ Allows a device management application to receive SMS broadcasts.
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
  
 **Valid since**: 26.1.0
+
+## ohos.permission.ENTERPRISE_READ_CALL_LOG
+
+Allows a device management application to read call logs.
+
+<!--RP1--><!--RP1End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+<!--Del-->
+**Certificate-based authorization**: true<!--DelEnd-->
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets
+
+**Since**: 26.1.0
 
 ## ohos.permission.GET_NETWORK_STATS
 
