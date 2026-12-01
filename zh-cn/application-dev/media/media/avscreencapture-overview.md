@@ -1,7 +1,7 @@
 ---
 kits: ["Media Kit / 媒体服务"]
 description: "录屏开发概述（C/C++），汇总AVScreenCapture的能力总览、权限申请、输入源、输出方式、典型场景、开发流程及约束限制，帮助开发者快速了解屏幕录制开发全貌。"
-keywords: [屏幕录制, 录屏权限, 录屏写文件, 录屏取码流, 窗口级录屏]
+keywords: [屏幕录制, 录屏权限, 录屏写文件, 录屏取码流, 窗口级录屏, 指定屏幕录屏]
 doctype: guide
 status: active
 ---
@@ -127,6 +127,7 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 
 针对不同场景，开发者可结合以下能力进行精细化配置：
 - **窗口级录屏**：通过屏幕捕获Picker或指定窗口ID实现，详见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md)。
+- **指定屏幕录屏**：将录屏模式设为OH_CAPTURE_SPECIFIED_SCREEN，并通过displayId指定目标屏幕，适用于多屏设备上选择录制某个屏幕的场景，详情请参见[AVScreenCapture录屏模式及弹窗模式(C/C++)](avscreencapture-c-recording-mode-and-popup.md#录制指定屏幕)。
 - **矩形区域录制**（从API版本20开始）：通过OH_AVScreenCapture_SetCaptureArea指定矩形捕获区域。
 - **虚拟扩展屏录制**（从API版本26.0.1开始）：创建虚拟扩展屏幕并对其内容进行录制。
 
