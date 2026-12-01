@@ -261,8 +261,24 @@ export default class EntryAbility extends UIAbility {
           AppStorage.setOrCreate('cutoutAvoidArea', option.area);
         }
       });
+
+      // 旋转/折叠开合时多种避让区同时变化，avoidAreaChange每次只回调一种类型会产生中间态，
+      // 通过windowSizeChange一次性重新查询挖孔避让区，确保各方向避让值同步更新
+      this.mainWindow.on('windowSizeChange', () => {
+        if (!this.mainWindow) {
+          return;
+        }
+        try {
+          AppStorage.setOrCreate('cutoutAvoidArea',
+            this.mainWindow.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
+        } catch (err) {
+          hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
+            'Failed to refresh cutout area on size change. Cause: %{public}s', JSON.stringify(err));
+        }
+      });
     } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
+        'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
     }
   }
 
@@ -288,7 +304,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 const DOMAIN = 0xF811;
 const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
 const EMPTY_AVOID_AREA: window.AvoidArea = {
-  topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
+  visible: false, topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
 };
 
 // 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
@@ -315,10 +331,7 @@ struct Index {
       }
       .backgroundColor($r('app.color.top_container_background'))
       .padding({
-        top: this.getUIContext().px2vp(this.padding.top),
-        bottom: 0,
-        left: this.getUIContext().px2vp(this.padding.left),
-        right: this.getUIContext().px2vp(this.padding.right)
+        top: this.getUIContext().px2vp(this.avoidPadding.top)
       })
 
       Row() {
@@ -329,17 +342,14 @@ struct Index {
       }
       .backgroundColor($r('app.color.bottom_container_background'))
       .padding({
-        top: 0,
-        bottom: this.getUIContext().px2vp(this.padding.bottom),
-        left: this.getUIContext().px2vp(this.padding.left),
-        right: this.getUIContext().px2vp(this.padding.right)
+        bottom: this.getUIContext().px2vp(this.avoidPadding.bottom)
       })
     }
     .width('100%')
     .height('100%')
     .padding({
-      left: this.getUIContext().px2vp(this.padding.left),
-      right: this.getUIContext().px2vp(this.padding.right)
+      left: this.getUIContext().px2vp(this.avoidPadding.left),
+      right: this.getUIContext().px2vp(this.avoidPadding.right)
     })
     .alignItems(HorizontalAlign.Center)
     .backgroundColor($r('app.color.page_background'))
@@ -603,7 +613,4 @@ struct Index {
 }
 ```
 
-| 未适配沉浸式布局与避让区 | 适配沉浸式布局与避让区 |
-| -------- | -------- |
-| ![未适配沉浸式布局与避让区](figures/avoid-area-before-adaptation.png) | ![适配沉浸式布局与避让区](figures/avoid-area-after-adaptation.png)|
 
