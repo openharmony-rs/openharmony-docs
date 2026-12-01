@@ -182,7 +182,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <vector>
 #include <string>
 
-static std::vector<uint8_t> doTestRsaEnc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
+static std::vector<uint8_t> DoTestRsaEnc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
 {
     std::vector<uint8_t> cipherText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -220,7 +220,7 @@ static std::vector<uint8_t> doTestRsaEnc(OH_CryptoKeyPair *keyPair, std::vector<
     return cipherText;
 }
 
-static std::vector<uint8_t> doTestRsaDec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
+static std::vector<uint8_t> DoTestRsaDec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
 {
     std::vector<uint8_t> decryptText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -258,7 +258,7 @@ static std::vector<uint8_t> doTestRsaDec(OH_CryptoKeyPair *keyPair, std::vector<
     return decryptText;
 }
 
-OH_Crypto_ErrCode doTestRsaEncLongMessage()
+OH_Crypto_ErrCode DoTestRsaEncLongMessage()
 {
     OH_CryptoAsymKeyGenerator *keyGen = nullptr;
     OH_Crypto_ErrCode ret = OH_CryptoAsymKeyGenerator_Create("RSA1024", &keyGen);
@@ -283,8 +283,8 @@ OH_Crypto_ErrCode doTestRsaEncLongMessage()
         "This is a long plainText! This is a long plainText! This is a long plainText! This is a long plainText!";
 
     std::vector<uint8_t> plainText(message.begin(), message.end());
-    std::vector<uint8_t> cipherText = doTestRsaEnc(keyPair, plainText);
-    std::vector<uint8_t> decryptText = doTestRsaDec(keyPair, cipherText);
+    std::vector<uint8_t> cipherText = DoTestRsaEnc(keyPair, plainText);
+    std::vector<uint8_t> decryptText = DoTestRsaDec(keyPair, cipherText);
 
     if ((plainText.size() != decryptText.size()) ||
         (!std::equal(plainText.begin(), plainText.end(), decryptText.begin()))) {
