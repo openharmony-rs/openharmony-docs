@@ -55,24 +55,24 @@ applyEfficiencyResources(request: EfficiencyResourcesRequest): void
 
 **示例：**
 
-```js
-import { backgroundTaskManager } from '@kit.BackgroundTasksKit';  
+```ts
+import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let request: backgroundTaskManager.EfficiencyResourcesRequest = {
-    resourceTypes: backgroundTaskManager.ResourceType.CPU, // 申请CPU资源
-    isApply: true, // 申请资源
-    timeOut: 0, // 资源使用时间（ms）
-    reason: 'apply', // 申请资源原因
-    isPersist: true, // 永久持有资源
-    isProcess: false, // 应用申请
-    cpuLevel: backgroundTaskManager.EfficiencyResourcesCpuLevel.SMALL_CPU // 运行在小核，从API version 23开始支持。
+  resourceTypes: backgroundTaskManager.ResourceType.CPU, // 申请CPU资源
+  isApply: true, // 申请资源
+  timeOut: 0, // 资源使用时间（ms）
+  reason: 'apply', // 申请资源原因
+  isPersist: true, // 永久持有资源
+  isProcess: false, // 应用申请
+  cpuLevel: backgroundTaskManager.EfficiencyResourcesCpuLevel.SMALL_CPU // 运行在小核，从API version 23开始支持。
 };
 try {
-    backgroundTaskManager.applyEfficiencyResources(request);
-    console.info('applyEfficiencyResources success.');
+  backgroundTaskManager.applyEfficiencyResources(request);
+  console.info('applyEfficiencyResources success.');
 } catch (error) {
-    console.error(`applyEfficiencyResources failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`applyEfficiencyResources failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -103,14 +103,14 @@ resetAllEfficiencyResources(): void
 
 **示例：**
 
-```js
-import { backgroundTaskManager } from '@kit.BackgroundTasksKit';  
+```ts
+import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-    backgroundTaskManager.resetAllEfficiencyResources();
+  backgroundTaskManager.resetAllEfficiencyResources();
 } catch (error) {
-    console.error(`resetAllEfficiencyResources failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`resetAllEfficiencyResources failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -143,18 +143,18 @@ getAllEfficiencyResources(): Promise&lt;EfficiencyResourcesInfo[]&gt;
 
 **示例：**
 
-```js
+```ts
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-    backgroundTaskManager.getAllEfficiencyResources().then((res: backgroundTaskManager.EfficiencyResourcesInfo[]) => {
-        console.info(`Operation getAllEfficiencyResources succeeded. data: ` + JSON.stringify(res));
-    }).catch((error : BusinessError) => {
-        console.error(`Operation getAllEfficiencyResources failed. code is ${error.code} message is ${error.message}`);
-    });
+  backgroundTaskManager.getAllEfficiencyResources().then((res: backgroundTaskManager.EfficiencyResourcesInfo[]) => {
+    console.info(`Operation getAllEfficiencyResources succeeded. data: ` + JSON.stringify(res));
+  }).catch((error : BusinessError) => {
+    console.error(`Operation getAllEfficiencyResources failed. code is ${error.code} message is ${error.message}`);
+  });
 } catch (error) {
-    console.error(`Operation getAllEfficiencyResources failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`Operation getAllEfficiencyResources failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -196,17 +196,17 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-    // 请开发者根据实际情况更新参数
-    let backgroundTaskStateInfo: backgroundTaskManager.BackgroundTaskStateInfo = {
-        userId: 100,
-        bundleName: 'com.example.continuoustask',
-        appIndex: 0,
-        authResult: backgroundTaskManager.UserAuthResult.DENIED
-    };
-    backgroundTaskManager.setBackgroundTaskState(backgroundTaskStateInfo);
-    console.info('Operation setBackgroundTaskState succeeded.');
+  // 请开发者根据实际情况更新参数
+  let backgroundTaskStateInfo: backgroundTaskManager.BackgroundTaskStateInfo = {
+    userId: 100,
+    bundleName: 'com.example.continuoustask',
+    appIndex: 0,
+    authResult: backgroundTaskManager.UserAuthResult.DENIED
+  };
+  backgroundTaskManager.setBackgroundTaskState(backgroundTaskStateInfo);
+  console.info('Operation setBackgroundTaskState succeeded.');
 } catch (error) {
-    console.error(`Operation setBackgroundTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`Operation setBackgroundTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -234,7 +234,7 @@ getBackgroundTaskState(stateInfo: BackgroundTaskStateInfo): UserAuthResult
 
 | 类型                                            | 说明          |
 |-----------------------------------------------|-------------|
-|  [UserAuthResult](./js-apis-resourceschedule-backgroundTaskManager.md#userauthresult22) | 授权结果，表示长时任务授权状态。 |
+| [UserAuthResult](./js-apis-resourceschedule-backgroundTaskManager.md#userauthresult22) | 授权结果，表示长时任务授权状态。 |
 
 **错误码：**
 
@@ -254,16 +254,16 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-    // 请开发者根据实际情况更新参数
-    let backgroundTaskStateInfo: backgroundTaskManager.BackgroundTaskStateInfo = {
-        userId: 100,
-        bundleName: 'com.example.continuoustask',
-        appIndex: 0
-    };
-    let auth = backgroundTaskManager.getBackgroundTaskState(backgroundTaskStateInfo);
-    console.info('Operation getBackgroundTaskState succeeded. data: ' + JSON.stringify(auth));
+  // 请开发者根据实际情况更新参数
+  let backgroundTaskStateInfo: backgroundTaskManager.BackgroundTaskStateInfo = {
+    userId: 100,
+    bundleName: 'com.example.continuoustask',
+    appIndex: 0
+  };
+  let auth = backgroundTaskManager.getBackgroundTaskState(backgroundTaskStateInfo);
+  console.info('Operation getBackgroundTaskState succeeded. data: ' + JSON.stringify(auth));
 } catch (error) {
-    console.error(`Operation getBackgroundTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`Operation getBackgroundTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -304,14 +304,14 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-    // 如果当前没有申请长时任务，则获取到一个空数组
-    backgroundTaskManager.obtainAllContinuousTasks().then((res: backgroundTaskManager.ContinuousTaskInfo[]) => {
-        console.info(`Operation obtainAllContinuousTasks succeeded. data: ` + JSON.stringify(res));
-    }).catch((error: BusinessError) => {
-        console.error(`Operation obtainAllContinuousTasks failed. code is ${error.code} message is ${error.message}`);
-    });
+  // 如果当前没有申请长时任务，则获取到一个空数组
+  backgroundTaskManager.obtainAllContinuousTasks().then((res: backgroundTaskManager.ContinuousTaskInfo[]) => {
+    console.info(`Operation obtainAllContinuousTasks succeeded. data: ` + JSON.stringify(res));
+  }).catch((error: BusinessError) => {
+    console.error(`Operation obtainAllContinuousTasks failed. code is ${error.code} message is ${error.message}`);
+  });
 } catch (error) {
-    console.error(`Operation obtainAllContinuousTasks failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`Operation obtainAllContinuousTasks failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -353,22 +353,22 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let backgroundTaskSubscriber : backgroundTaskManager.BackgroundTaskSubscriber = {
-    onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
-    }
+  onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
+  }
 }
 
 try {
-    backgroundTaskManager.subscribeContinuousTaskState(backgroundTaskSubscriber);
-    console.info('Operation subscribeContinuousTaskState succeeded');
+  backgroundTaskManager.subscribeContinuousTaskState(backgroundTaskSubscriber);
+  console.info('Operation subscribeContinuousTaskState succeeded');
 } catch (error) {
-    console.error(`Operation subscribeContinuousTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`Operation subscribeContinuousTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -410,22 +410,22 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let backgroundTaskSubscriber : backgroundTaskManager.BackgroundTaskSubscriber = {
-    onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
-    }
+  onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
+  }
 }
 
 try {
-    backgroundTaskManager.unsubscribeContinuousTaskState(backgroundTaskSubscriber);
-    console.info('Operation unsubscribeContinuousTaskState succeeded');
+  backgroundTaskManager.unsubscribeContinuousTaskState(backgroundTaskSubscriber);
+  console.info('Operation unsubscribeContinuousTaskState succeeded');
 } catch (error) {
-    console.error(`Operation unsubscribeContinuousTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  console.error(`Operation unsubscribeContinuousTaskState failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
 
@@ -573,15 +573,15 @@ onContinuousTaskStart(info: ContinuousTaskInfo): void
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 
 let backgroundTaskSubscriber : backgroundTaskManager.BackgroundTaskSubscriber = {
-    onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
-    }
+  onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
+  }
 }
 ```
 
@@ -609,15 +609,15 @@ onContinuousTaskUpdate(info: ContinuousTaskInfo): void
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 
 let backgroundTaskSubscriber : backgroundTaskManager.BackgroundTaskSubscriber = {
-    onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
-    }
+  onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+      console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
+  }
 }
 ```
 
@@ -645,14 +645,14 @@ onContinuousTaskStop(info: ContinuousTaskInfo): void
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 
 let backgroundTaskSubscriber : backgroundTaskManager.BackgroundTaskSubscriber = {
-    onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
-    },
-    onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
-        console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
-    }
+  onContinuousTaskStart: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStart succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskUpdate: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskUpdate succeeded. data: ' + JSON.stringify(info));
+  },
+  onContinuousTaskStop: (info: backgroundTaskManager.ContinuousTaskInfo): void => {
+    console.info('Operation onContinuousTaskStop succeeded. data: ' + JSON.stringify(info));
+  }
 }
 ```
