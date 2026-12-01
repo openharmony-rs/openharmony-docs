@@ -44805,7 +44805,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkTS/ArkTSCompilationToolchain/ArkGuardForSourceCodeObfuscation/CodeObfuscationIssues/entry/src/main/ets/pages/Index.ets",
 				"functions":[
 					{
-						"end_line":113,
+						"end_line":118,
 						"name":"ns_import",
 						"start_line":37
 					},
@@ -44825,17 +44825,17 @@
 						"start_line":46
 					},
 					{
-						"end_line":64,
+						"end_line":69,
 						"name":"call_want",
 						"start_line":16
 					},
 					{
-						"end_line":83,
+						"end_line":88,
 						"name":"call_myInfo",
 						"start_line":33
 					},
 					{
-						"end_line":141,
+						"end_line":146,
 						"name":"import_json",
 						"start_line":20
 					}
