@@ -265,10 +265,10 @@ typedef void (*ArkWeb_HttpBodyStreamReadCallback)(const ArkWeb_HttpBodyStream* h
 
 **参数：**
 
-| 参数项                                             | 描述 |
-|-------------------------------------------------| -- |
-| const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。 |
-| uint8_t* buffer                                 | 接收数据的buffer。 |
+| 参数项                               | 描述                        |
+|-------------------------------------| -------------------------- |
+| const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。      |
+| uint8_t* buffer                                 | 接收数据的buffer。                       |
 | int bytesRead                                   |  读取的字节数。如果bytesRead大于0，则表示buffer已填充了bytesRead字节的数据。开发者可以从buffer中读取数据，如果OH_ArkWebHttpBodyStream_IsEof为false，则开发者可以继续读取剩余的数据。 |
 
 ### ArkWeb_HttpBodyStreamAsyncReadCallback()
@@ -383,7 +383,7 @@ void OH_ArkWebRequestHeaderList_GetHeader(const ArkWeb_RequestHeaderList* reques
 | 参数项 | 描述 |
 | -- | -- |
 | const ArkWeb_RequestHeaderList* requestHeaderList | 请求头列表。 |
-| int32_t index | 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。 |
+| int32_t index | 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。超出范围时行为未定义。 |
 | char** key | 请求头的键（key）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。 |
 | char** value | 请求头的值（value）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。 |
 
@@ -1138,7 +1138,7 @@ bool OH_ArkWeb_SetSchemeHandler(const char* scheme, const char* webTag, ArkWeb_S
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scheme | 需要被拦截的scheme。 |
+| const char* scheme | 需要被拦截的scheme，需符合RFC 3986规范。 |
 | const char* webTag | Web组件的标签名称，用于标识某个唯一组件，由开发者来保证名称唯一性。建议长度不超过256字符。 |
 | [ArkWeb_SchemeHandler](capi-web-arkweb-schemehandler.md)* schemeHandler | 该scheme的拦截器ArkWeb_SchemeHandler。只有从指定web触发的请求才会通过这个schemeHandler进行通知。 |
 
