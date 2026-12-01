@@ -16,7 +16,7 @@
 
 本模块提供系统剪贴板管理能力。
 
-从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（[onRead](#virtualfileinfo)），无需生成完整文件即可完成复制；粘贴端通过[getDataWithProgress](#getdatawithprogress15)直接获取文件内容，或通过[getPrimaryUri](#getprimaryuri7)获取虚拟文件URI后使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
+从API version 26.1.0开始，本模块支持流式文件复制粘贴：复制端通过[VirtualFileInfo](#virtualfileinfo)声明文件的元数据，并注册按需读取数据的回调（**onRead**），无需生成完整文件即可完成复制；粘贴端通过[getDataWithProgress](#getdatawithprogress15)直接获取文件内容，或通过[getPrimaryUri](#getprimaryuri7)获取虚拟文件URI后使用[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)按需读取。整个过程中，文件内容由剪贴板按需从复制端获取，避免大文件一次性加载到内存。
 
 ## 导入模块
 
@@ -94,9 +94,9 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| id | string | 否 | 否 | 虚拟文件的唯一标识。复制端在[onStat](#virtualfileinfo)、[onRead](#virtualfileinfo)、[onCancel](#virtualfileinfo)回调中通过该标识定位待处理的虚拟文件。 |
+| id | string | 否 | 否 | 虚拟文件的唯一标识。复制端在**onStat**、**onRead**、**onCancel**回调中通过该标识定位待处理的虚拟文件。 |
 | type | [VirtualItemType](#virtualitemtype) | 是 | 否 | 条目类型，固定为[FILE](#virtualitemtype)。 |
-| size | long | 否 | 是 | 文件大小，单位为字节。该参数可选。若不指定，则复制端必须在[onStat](#virtualfileinfo)回调中返回文件大小。 |
+| size | long | 否 | 是 | 文件大小，单位为字节。该参数可选。若不指定，则复制端必须在**onStat**回调中返回文件大小。 |
 
 ## VirtualDirItem
 
@@ -188,7 +188,7 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) =&gt; Promise&lt;void&g
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | 否 | 否 | 虚拟文件或虚拟目录的元数据。 |
-| onStat | [VirtualFileOnStat](#virtualfileonstat) | 否 | 是 | 获取指定虚拟文件元数据的回调。该参数可选。若不指定，当itemInfo为[VirtualFileItem](#virtualfileitem)时，须在复制时通过[size](#virtualfileitem)指定文件大小。 |
+| onStat | [VirtualFileOnStat](#virtualfileonstat) | 否 | 是 | 获取指定虚拟文件元数据的回调。该参数可选。若不指定，当itemInfo为[VirtualFileItem](#virtualfileitem)时，须在复制时通过**size**指定文件大小。 |
 | onRead | [VirtualFileOnRead](#virtualfileonread) | 否 | 否 | 按需读取指定虚拟文件内容的回调。 |
 | onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | 否 | 否 | 取消指定虚拟文件操作的回调。 |
 

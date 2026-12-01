@@ -17,7 +17,7 @@ This module provides the capabilities of managing the system pasteboard to suppo
 
 This module provides APIs for system pasteboard management.
 
-Since API version 26.1.0, this module supports streaming file copy/paste: the copy side declares file metadata through [VirtualFileInfo](#virtualfileinfo) and registers an on-demand data callback ([onRead](#virtualfileinfo)), so a file can be copied without generating the complete file content in advance; the paste side obtains the file content directly through [getDataWithProgress](#getdatawithprogress15), or obtains the virtual file URI through [getPrimaryUri](#getprimaryuri7) and reads the content on demand using [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md). In this process, the file content is fetched from the copy side on demand, avoiding loading a large file into the memory at once.
+Since API version 26.1.0, this module supports streaming file copy/paste: the copy side declares file metadata through [VirtualFileInfo](#virtualfileinfo) and registers an on-demand data callback (**onRead**), so a file can be copied without generating the complete file content in advance; the paste side obtains the file content directly through [getDataWithProgress](#getdatawithprogress15), or obtains the virtual file URI through [getPrimaryUri](#getprimaryuri7) and reads the content on demand using [@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md). In this process, the file content is fetched from the copy side on demand, avoiding loading a large file into the memory at once.
 
 ## Modules to Import
 
@@ -95,9 +95,9 @@ Represents the metadata of a virtual file, inheriting from [VirtualBaseItem](#vi
 
 | Name| Type| Readonly| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
-| id | string | No| No| Unique identifier of the virtual file. The copy side uses it in the [onStat](#virtualfileinfo), [onRead](#virtualfileinfo), and [onCancel](#virtualfileinfo) callbacks to locate the virtual file to process.|
+| id | string | No| No| Unique identifier of the virtual file. The copy side uses it in the **onStat**, **onRead**, and **onCancel** callbacks to locate the virtual file to process.|
 | type | [VirtualItemType](#virtualitemtype) | Yes| No| Item type, which is fixed to [FILE](#virtualitemtype).|
-| size | long | No| Yes| File size, in bytes. This parameter is optional. If it is not specified, the copy side must return the file size in the [onStat](#virtualfileinfo) callback.|
+| size | long | No| Yes| File size, in bytes. This parameter is optional. If it is not specified, the copy side must return the file size in the **onStat** callback.|
 
 ## VirtualDirItem
 
@@ -189,7 +189,7 @@ Represents the virtual file information, used for streaming file copy. After pas
 | Name| Type| Readonly| Optional| Description|
 | -------- | -------- | -------- | -------- | -------- |
 | itemInfo | [VirtualFileItem](#virtualfileitem) \| [VirtualDirItem](#virtualdiritem) | No| No| Metadata of the virtual file or virtual directory.|
-| onStat | [VirtualFileOnStat](#virtualfileonstat) | No| Yes| Callback invoked to obtain the metadata of a specified virtual file. This parameter is optional. If it is not specified and **itemInfo** is a [VirtualFileItem](#virtualfileitem), the file size must be specified through [size](#virtualfileitem) at copy time.|
+| onStat | [VirtualFileOnStat](#virtualfileonstat) | No| Yes| Callback invoked to obtain the metadata of a specified virtual file. This parameter is optional. If it is not specified and **itemInfo** is a [VirtualFileItem](#virtualfileitem), the file size must be specified through **size** at copy time.|
 | onRead | [VirtualFileOnRead](#virtualfileonread) | No| No| Callback invoked to read the content of a specified virtual file on demand.|
 | onCancel | [VirtualFileOnCancel](#virtualfileoncancel) | No| No| Callback invoked to cancel the operations of specified virtual files.|
 
