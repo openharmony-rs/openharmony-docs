@@ -11,7 +11,7 @@
 > **说明：**
 >
 > - 本模块接口为系统接口。
-> - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager时，本模块接口不可用，建议使用canIUse预判设备是否支持。
+> - 设备未声明系统能力SystemCapability.DistributedDataManager.ModelManager时，本模块接口不可用，建议使用canIUse()预判设备是否支持。
 
 **起始版本：** 26.1.0
 
@@ -438,8 +438,8 @@ cancelDownload(modelInfo: ModelInfo): Promise&lt;void&gt;
 
 > **说明：**
 >
-> - 若存在已安装版本，调用该接口取消成功后模型状态变为**READY**。
-> - 若不存在已安装的版本，调用本接口取消成功后状态变为**UNDOWNLOADED**。
+> - 若存在已安装版本，调用该接口取消成功后模型状态变为READY。
+> - 若不存在已安装的版本，调用本接口取消成功后状态变为UNDOWNLOADED。
 > - 已取消的任务不能恢复，如需重新下载请调用[downloadModel](#modelmanagerdownloadmodel)。
 
 **起始版本：** 26.1.0
