@@ -86,6 +86,9 @@ void OnDisabled(OH_Input_EventHandler* handler)
     // ...
 }
 
+// 保存已创建的handler，供"禁用并销毁输入事件handler"使用
+static OH_Input_EventHandler* g_handler = nullptr;
+
 static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
 {
     // 观测全部四类事件，可按需组合掩码
@@ -108,6 +111,7 @@ static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
     OH_Input_EventTypeMask maskOfHandler = 0;
     ret = OH_Input_EventHandler_GetMask(handler, &maskOfHandler);
     // ...
+    g_handler = handler; // 保存handler，供"禁用并销毁输入事件handler"使用
     // ...
 }
 ```
@@ -227,7 +231,7 @@ const OH_Input_Event* OnEvent(OH_Input_EventHandler* handler, const OH_Input_Eve
 ``` C++
 static napi_value DisableAndDestroyHandler(napi_env env, napi_callback_info info)
 {
-    // g_handler为“创建并启用输入事件handler”中创建的handler对象
+    // g_handler为“创建并启用输入事件handler”中创建并保存的handler对象
     Input_Result ret = OH_Input_EventHandler_Enable(g_handler, false); // 禁用handler，事件恢复默认分发
     // ...
     OH_Input_EventHandler_Destroy(g_handler); // 销毁handler并释放资源
