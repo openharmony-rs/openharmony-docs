@@ -1479,3 +1479,23 @@ allowableDuration取值超出允许范围。
 **处理步骤**
 
 请检查allowableDuration取值，需大于0且小于等于86400000毫秒。
+
+## 9201065 DNS缓存不存在
+
+**错误信息**
+
+DNS cache does not exist.
+
+**错误描述**
+
+当清空指定网络的DNS缓存，而该网络当前没有可清除的DNS缓存时，会产生此错误码。
+
+**可能原因**
+
+1. 该网络尚未发生过域名解析，DNS缓存为空。
+2. 该网络的DNS缓存已被清除，重复调用清除接口时无缓存可清。
+
+**处理步骤**
+
+1. 该错误不影响网络正常访问，调用方可忽略。
+2. 检查传入的netId是否为当前有效网络的ID，netId可以通过获取[NetHandle](../apis-network-kit/js-apis-net-connection.md#nethandle)对象中的netId字段来获得。
