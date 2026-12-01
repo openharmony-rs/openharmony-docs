@@ -6,7 +6,6 @@
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
 
-模型管理错误码定义了调用模型管理服务接口时可能出现的异常情况，包括参数校验、下载模型等过程中可能出现的异常。开发者可通过这些错误码快速定位和排查模型管理相关的问题，提高开发调试效率。适用于系统应用开发者调用模型管理接口进行开发的场景。接口详情参见[@ohos.data.modelManager (模型管理)(系统接口)](js-apis-modelManager-sys.md)。
 
 > **说明：**
 >
@@ -20,7 +19,7 @@ Internal service error.
 
 **错误描述**
 
-模型管理服务内部错误，例如服务未初始化或已异常退出。
+模型管理服务内部错误。
 
 **可能原因**
 
@@ -32,7 +31,7 @@ Internal service error.
 
 1. 等待服务完成初始化后重试，若持续失败，重启设备后再次尝试。
 2. 稍后重试，若持续失败，重启设备后再次尝试。
-3. 收集HiLog报错日志并联系技术支持。
+3. 收集hilog报错日志并联系技术支持。
 
 ## 37001002 模型处理失败
 
@@ -42,7 +41,7 @@ Model processing failed.
 
 **错误描述**
 
-模型处理失败，例如模型解压、复制或安装过程中失败。
+模型处理失败。
 
 **可能原因**
 
@@ -65,13 +64,11 @@ Model not found.
 
 **可能原因**
 
-1. 模型名称填写错误。
-2. 模型未在当前设备或版本中提供。
+模型名称填写错误。
 
 **处理步骤**
 
-1. 确认模型名称是否正确。
-2. 确认当前设备和版本是否支持该模型。
+确认模型名称是否正确。
 
 ## 37002002 模型未安装
 
@@ -89,7 +86,7 @@ Model not installed.
 
 **处理步骤**
 
-调用[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载并安装模型后重试。
+调用downloadModel()[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载并安装模型后重试。
 
 ## 37002003 模型不支持
 
@@ -103,13 +100,11 @@ Model not supported.
 
 **可能原因**
 
-1. 模型名称填写错误。
-2. 模型未在设备的模型配置中注册，或设备能力不满足模型要求。
+模型名称填写错误。
 
 **处理步骤**
 
-1. 检查模型名称是否正确。
-2. 确认模型名称与设备支持范围后重试。
+检查模型名称是否正确。
 
 ## 37002004 无可用新版本
 
@@ -127,7 +122,7 @@ No new version available.
 
 **处理步骤**
 
-无需处理；可通过[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)接口检查更新。
+调用下载接口前，通过checkModelUpdate()[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)接口检查更新。
 
 ## 37003001 当前模型状态不允许操作
 
@@ -145,7 +140,7 @@ Operation not allowed in current state.
 
 **处理步骤**
 
-通过[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认状态后重试。
+通过getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认状态后重试。
 
 ## 37003002 下载任务不存在
 
@@ -164,8 +159,8 @@ Download task not found.
 
 **处理步骤**
 
-1. 通过[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型状态，确认存在进行中的下载任务后重试。
-2. 重新调用[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)创建下载任务。
+1. 通过getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型状态，确认存在进行中的下载任务后重试。
+2. 重新调用downloadModel()[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)创建下载任务。
 
 ## 37003003 WLAN自动下载关闭
 
@@ -241,7 +236,7 @@ WLAN未连接或不可用。
 
 连接可用的WLAN后重试。
 
-## 37004001 等待下载授权
+## 37004001 等待用户下载授权
 
 **错误信息**
 
@@ -249,7 +244,7 @@ Waiting for download authorization.
 
 **错误描述**
 
-模型允许蜂窝网络下载但尚未获得用户授权，属于信息性通知。该错误码仅在[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。
+模型允许蜂窝网络下载但尚未获得用户授权，属于信息性通知。该错误码仅在onModelStatusChange()[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。
 
 **可能原因**
 
@@ -267,7 +262,7 @@ The user has denied the download.
 
 **错误描述**
 
-用户拒绝下载授权。该错误码仅在[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。用户拒绝后，挂起的下载被取消，模型状态恢复为授权前状态。
+用户拒绝下载授权。该错误码仅在onModelStatusChange()[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。用户拒绝后，挂起的下载被取消，模型状态恢复为授权前状态。
 
 **可能原因**
 
@@ -275,7 +270,7 @@ The user has denied the download.
 
 **处理步骤**
 
-无需处理；如需下载可重新发起下载请求。
+无需处理。
 
 ## 37004003 用户同意下载授权
 
@@ -285,11 +280,11 @@ The user has authorized the download.
 
 **错误描述**
 
-用户同意下载授权，属于信息性通知，送达后服务自动触发下载。该错误码仅在[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。
+用户同意下载授权，属于信息性通知，送达后服务自动触发下载。该错误码仅在onModelStatusChange()[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。
 
 **可能原因**
 
-授权处理方通过[downloadWithAuthorization](js-apis-modelManager-sys.md#modelmanagerdownloadwithauthorization)回传AUTHORIZED。
+用户同意下载授权。
 
 **处理步骤**
 
