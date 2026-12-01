@@ -58,6 +58,7 @@ enum OH_AVErrCode
 | AV_ERR_UNSUPPORT = 9 | 未支持的接口。 |
 | AV_ERR_INPUT_DATA_ERROR = 10 |  输入数据错误。<br>**起始版本：** 12 |
 | AV_ERR_UNSUPPORTED_FORMAT = 11 |  不支持的格式。<br>**起始版本：** 18 |
+| AV_ERR_RECLAIM = 13 | 实例已被系统回收。<br>**起始版本：** 26.1.0 |
 | AV_ERR_EXTEND_START = 100 | 扩展错误码初始值。 |
 | AV_ERR_DRM_BASE = 200 |  DRM起始错误码。<br>**起始版本：** 12 |
 | AV_ERR_DRM_DECRYPT_FAILED = 201 |  DRM解密失败。<br>**起始版本：** 12 |
