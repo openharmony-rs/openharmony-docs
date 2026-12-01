@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T09:22:31.741Z pushedAt=2026-11-23T07:56:21.770Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:55:05.463Z pushedAt=2026-11-28T01:14:49.626Z nl=1 -->
 
 This topic uses RSA, ECC, and SM2 as an example to describe how to convert binary data into an asymmetric key pair (**KeyPair**). That is, convert a piece of external or internal binary data into a **KeyPair** object for subsequent operations, such as encryption and decryption.
 
@@ -38,7 +38,8 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function convertAsyKey(): Promise<void> {
     return new Promise<void>((resolve, reject) => {
       let rsaGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024');
@@ -53,7 +54,8 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
       let pkBlob: cryptoFramework.DataBlob = { data: pkVal };
       rsaGenerator.convertKey(pkBlob, null, (err, keyPair) => {
         if (err) {
-          console.error(`convertKey failed: errCode: ${err.code}, message: ${err.message}`);
+          let e: BusinessError = err as BusinessError;
+          console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
           // ...
           return;
         }
@@ -71,7 +73,8 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function convertAsyKeySync() {
     let rsaGenerator = cryptoFramework.createAsyKeyGenerator('RSA1024');
     let pkVal =
@@ -88,7 +91,8 @@ For the corresponding algorithm specifications, see [Asymmetric Key Generation a
       if (keyPair != null) {
         console.info('convertKeySync result: success.');
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get key pair failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }
@@ -114,7 +118,8 @@ See [Asymmetric Key Generation and Conversion Specifications: ECC](crypto-key-ge
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function convertEccAsyKey(): Promise<void> {
     return new Promise<void>((resolve, reject) => {
       let pubKeyArray =
@@ -131,7 +136,8 @@ See [Asymmetric Key Generation and Conversion Specifications: ECC](crypto-key-ge
       let generator = cryptoFramework.createAsyKeyGenerator('ECC256');
       generator.convertKey(pubKeyBlob, priKeyBlob, (error, keyPair) => {
         if (error) {
-          console.error(`convertKey failed: errCode: ${error.code}, message: ${error.message}`);
+          let e: BusinessError = error as BusinessError;
+          console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
           // ...
           return;
         }
@@ -149,7 +155,8 @@ See [Asymmetric Key Generation and Conversion Specifications: ECC](crypto-key-ge
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function convertEccAsyKeySync() {
     let pubKeyArray =
       new Uint8Array([48, 89, 48, 19, 6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 134, 72, 206, 61, 3, 1, 7, 3, 66, 0, 4,
@@ -167,7 +174,8 @@ See [Asymmetric Key Generation and Conversion Specifications: ECC](crypto-key-ge
       if (keyPair != null) {
         console.info('convertKeySync result: success.');
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get key pair failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }
@@ -183,9 +191,11 @@ Obtain the binary data of the ECC public or private key, encapsulate the data in
 
 1. Call [cryptoFramework.createAsyKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreateasykeygenerator) with the string parameter **'ECC256'** to create an asymmetric key generator (**AsyKeyGenerator**) object for a 256-bit ECC key pair.
 
-2. Call [PubKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the byte stream of the public key data, and call [PriKey.getEncodedDer](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencodedder12-1) passing the parameter value **'PKCS8'** to obtain the byte stream of the private key data. The binary data of the key object is obtained.
+2. Call [AsyKeyGenerator.generateKeyPair](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#generatekeypair) to generate a key pair using the ECC algorithm.
 
-3. Call [AsyKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-3) to convert the binary data into an asymmetric key pair.
+3. Call [PubKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded) to obtain the byte stream of the public key data, and call [PriKey.getEncodedDer](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencodedder12-1) passing the parameter value **'PKCS8'** to obtain the byte stream of the private key data. The binary data of the key object is obtained.
+
+4. Call [AsyKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-3) to convert the binary data into an asymmetric key pair.
 
 <!-- @[pkcs8_convert_ecc_pri_keypair](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/BinaryDataConvertAsymmetricKeyPairArkTS/entry/src/main/ets/pages/pkcs8ecc/PKCS8ECC.ets) -->
 
@@ -194,7 +204,7 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 async function main() {
- 
+
   try {
     // Create an AsyKeyGenerator instance.
     let eccGenerator = cryptoFramework.createAsyKeyGenerator('ECC256');
@@ -209,7 +219,8 @@ async function main() {
     await new Promise<void>((resolve, reject) => {
       generator.convertKey(pubBlob, skBlob, (error, _keyPair) => {
         if (error) {
-          console.error(`convertKey failed: errCode: ${error.code}, message: ${error.message}`);
+          let e: BusinessError = error as BusinessError;
+          console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
           // ...
           return;
         }
@@ -244,7 +255,8 @@ See [Asymmetric Key Generation and Conversion Specifications: SM2](crypto-key-ge
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function convertSM2AsyKey(): Promise<void> {
     return new Promise<void>((resolve, reject) => {
       let pubKeyArray =
@@ -261,7 +273,8 @@ See [Asymmetric Key Generation and Conversion Specifications: SM2](crypto-key-ge
       let generator = cryptoFramework.createAsyKeyGenerator('SM2_256');
       generator.convertKey(pubKeyBlob, priKeyBlob, (error, keyPair) => {
         if (error) {
-          console.error(`convertKey failed: errCode: ${error.code}, message: ${error.message}`);
+          let e: BusinessError = error as BusinessError;
+          console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
           // ...
           return;
         }
@@ -279,7 +292,7 @@ See [Asymmetric Key Generation and Conversion Specifications: SM2](crypto-key-ge
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+
   function convertSM2AsyKeySync() {
     let pubKeyArray =
       new Uint8Array([48, 89, 48, 19, 6, 7, 42, 134, 72, 206, 61, 2, 1, 6, 8, 42, 129, 28, 207, 85, 1, 130, 45, 3, 66, 0,

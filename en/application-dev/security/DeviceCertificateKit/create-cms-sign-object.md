@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:35:32.888Z pushedAt=2026-11-20T06:02:11.789Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:59:24.411Z pushedAt=2026-11-28T01:25:55.896Z nl=1 -->
 
 Certificate signing with CMS is supported since API version 18.
 
@@ -29,7 +29,7 @@ Currently, only CMS signature data and encapsulated data are supported.
 
 4. Call [cmsGenerator.addCert](../../reference/apis-device-certificate-kit/js-apis-cert.md#addcert18) to add a certificate.
 
-5. Call [cmsGenerator.doFinal](../../reference/apis-device-certificate-kit/js-apis-cert.md#dofinal18) to obtain the final signed data of the CMS.
+5. Call [cmsGenerator.doFinal](../../reference/apis-device-certificate-kit/js-apis-cert.md#dofinal18) to obtain the final signature data of the CMS.
 
 - Example (using asynchronous APIs):
 
@@ -131,7 +131,6 @@ async function testPkcs7SignByPromise() {
 <!-- @[create-cms-sign-object-sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateCmsSignObjectSync.ets) -->
 
 ``` TypeScript
-
 import { cert } from '@kit.DeviceCertificateKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -196,20 +195,20 @@ async function testPkcs7SignBySync() {
     };
     // When addCert is set to true, calling addSigner or addCert a second time to add the same certificate reports an error.
     let config: cert.CmsSignerConfig = {
-      mdName:'SHA256',
-      addCert:false,
-      addAttr:false,
-      addSmimeCapAttr:false
-    }
+      mdName: 'SHA256',
+      addCert: false,
+      addAttr: false,
+      addSmimeCapAttr: false
+    };
     cmsGenerator.addSigner(x509Cert, privateKeyInfo, config);
     console.info('testPkcs7SignBySync addSigner result: success.');
     cmsGenerator.addCert(x509Cert);
     console.info('testPkcs7SignBySync addCert result: success.');
     let content = new Uint8Array([1,2,3,4]);
     let optionsFinal: cert.CmsGeneratorOptions = {
-      contentDataFormat : cert.CmsContentDataFormat.BINARY,
-      outFormat : cert.CmsFormat.DER,
-      isDetached : false
+      contentDataFormat: cert.CmsContentDataFormat.BINARY,
+      outFormat: cert.CmsFormat.DER,
+      isDetached: false
     };
     let output = cmsGenerator.doFinalSync(content, optionsFinal);
     console.info('testPkcs7SignBySync doFinalSync result: success, output = %s.', output);
