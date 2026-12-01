@@ -35,7 +35,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <cstring>
 #include "file.h"
 
-static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
+static OH_Crypto_ErrCode SetParams(OH_CryptoKdfParams **params)
 {
     const char *keyData = "012345678901234567890123456789";
     Crypto_DataBlob key = {
@@ -77,7 +77,7 @@ static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestHkdf()
+OH_Crypto_ErrCode DoTestHkdf()
 {
     // 创建HKDF参数对象。
     OH_CryptoKdfParams *params = nullptr;
@@ -86,7 +86,7 @@ OH_Crypto_ErrCode doTestHkdf()
         return ret;
     }
 
-    ret = setParams(&params);
+    ret = SetParams(&params);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
     }

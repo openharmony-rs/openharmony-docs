@@ -65,7 +65,7 @@ static OH_Crypto_ErrCode ConvertKeyPairByBlob(OH_CryptoAsymKeyGenerator *x25519G
     return OH_CryptoAsymKeyGenerator_Convert(x25519Gen, CRYPTO_DER, &pubKeyBlob, &priKeyBlob, keyPair);
 }
 
-OH_Crypto_ErrCode doTestX25519KeyAgreement()
+OH_Crypto_ErrCode DoTestX25519KeyAgreement()
 {
     OH_CryptoAsymKeyGenerator *x25519Gen = nullptr;
     OH_CryptoKeyPair *keyPairA = nullptr;
