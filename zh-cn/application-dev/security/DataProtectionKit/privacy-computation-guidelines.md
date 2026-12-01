@@ -17,9 +17,9 @@
 
 一次完整的隐私计算包含三个步骤：
 
-1. 发起端调用[genPrivacyTarget](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget)生成隐私目标（目标元素的加密表示）。
-2. 响应端调用[privacySearch](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch)，根据隐私目标在数据集上执行隐私搜索，返回结果密文。
-3. 发起端调用[getSearchResult](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中及匹配项的附加值。
+1. 发起端调用[genPrivacyTarget()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgenprivacytarget)生成隐私目标（目标元素的加密表示）。
+2. 响应端调用[privacySearch()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationprivacysearch)，根据隐私目标在数据集上执行隐私搜索，返回结果密文。
+3. 发起端调用[getSearchResult()](../../reference/apis-data-protection-kit/js-apis-privacyComputation.md#privacycomputationgetsearchresult)解密结果密文，得到是否命中及匹配项的附加值。
 
 具体的协议开发步骤，参见[使用PSI协议进行隐私集合求交](privacy-computation-psi.md)和[使用PIR协议进行隐私信息检索](privacy-computation-pir.md)。
 
@@ -48,4 +48,4 @@
 在使用隐私计算能力前，请确保满足以下环境要求：
  
 - 设备：OpenHarmony API版本26.0.1及其以上的设备。
-- 系统能力：设备需支持SystemCapability.Security.Asset，可使用[canIUse](../../reference/common/js-apis-syscap.md#caniuse)判断该SysCap是否可调用。
+- 系统能力：设备需支持SystemCapability.Security.Asset，可使用[canIUse()](../../reference/common/js-apis-syscap.md#caniuse)判断该SysCap是否可调用。
