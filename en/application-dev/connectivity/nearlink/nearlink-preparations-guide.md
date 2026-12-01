@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to check device support, request the ACCESS_NEARLINK permission, and query the NearLink switch state before developing a NearLink app."
+keywords: ["development preparations", "isNearLinkSupported", "getState", "onStateChange", "NearlinkState", "NearLink switch state", "user_grant permissions"]
+doctype: guide
+status: active
+---
+
 # Getting Started
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0458a0f5fa8bb493715466c0613b81e48e740e33 translatedAt=2026-09-29T11:00:52.368Z pushedAt=2026-09-30T06:34:31.310Z -->
+<!-- md-trans-meta sourceCommit=2a27a7bd8bdf9a6e8e808a59a7362c8d6aa8dd16 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 Before developing a NearLink application, complete preparations such as device confirmation, environment setup, and permission request. You can also use the query APIs to confirm that the device supports NearLink and that the NearLink switch is turned on. Before development, you are advised to read the descriptions of service UUIDs, event subscription, SSAP property descriptors, and device addresses in [NearLink FAQs](nearlink-faq-guide.md).
 

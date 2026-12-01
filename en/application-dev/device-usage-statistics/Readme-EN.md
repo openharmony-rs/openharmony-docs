@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=bf9a4394255f5f84ccaf53cfa59996f3441e2ede translatedAt=2026-11-03T13:00:53.698Z pushedAt=2026-11-03T13:00:53.698Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c88c45dd06fce0a5c1484ed830bac3b07d58bbc0 translatedAt=2026-11-30T10:20:57.639Z nl=1 -->
 
 <!--Del-->
 

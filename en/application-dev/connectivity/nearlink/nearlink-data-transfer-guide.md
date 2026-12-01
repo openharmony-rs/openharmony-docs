@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to establish NearLink connections through port channels and send and receive data for high-volume scenarios such as large file transfers."
+keywords: ["NearLink data transfer", "port channels", "createPort", "dataTransfer.connect", "writeData", "onReadData", "send queue congestion", "logical links", "link encryption"]
+doctype: guide
+status: active
+---
+
 # Transferring Data over NearLink
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=65aba76b23f23722db01c17547304738598df9ec translatedAt=2026-11-16T01:40:43.355Z pushedAt=2026-11-16T09:28:42.384Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 Provides NearLink data transfer capabilities such as port channel establishment and data sending/receiving. A device can act as both the data sender and the data receiver at the same time.
 

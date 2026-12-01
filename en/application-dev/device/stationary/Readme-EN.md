@@ -6,7 +6,7 @@
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=f7dd5f67f82eb6d649c8b4e95145a32310e25482 translatedAt=2026-11-03T12:47:30.238Z pushedAt=2026-11-03T12:47:30.238Z -->
+<!-- md-trans-meta sourceCommit=bbc8ae86eaa8d88d1db7ccc3005e38b7a29f5380 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 - [About This Kit](multimodalawareness-kit-intro.md)
 
@@ -18,6 +18,6 @@
 
 - [Metadata Binding Development](metadataBinding-guidelines.md)
 
-- [Vehicle Awareness Development](carAwareness-guidelines.md)
+- [Vehicle Awareness Development](carAwareness-guidelines.md)<!--RP1--><!--RP1End-->
 
 - [Glossary](stationary-glossary.md)
