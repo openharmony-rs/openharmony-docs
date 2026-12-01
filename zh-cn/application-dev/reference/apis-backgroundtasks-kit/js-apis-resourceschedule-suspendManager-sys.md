@@ -9,7 +9,7 @@
 
 本模块提供查询应用状态和注册监听的API，可监听应用冻结状态的改变，并通过进程pid列表查询应用当前的冻结状态。
 
->  **说明**:
+>  **说明：**
 >
 > 本模块接口为系统接口。
 
@@ -31,13 +31,13 @@ registerSuspendStateObserver(observer: SuspendStateObserver, stateList: Array&lt
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
-**需要权限:** ohos.permission.GET_SUSPEND_STATE
+**需要权限：** ohos.permission.GET_SUSPEND_STATE
 
 **系统接口：** 此接口为系统接口。
 
-**参数**：
+**参数：**
 
 | 参数名      | 类型                   | 必填   | 说明                             |
 | -------- | -------------------- | ---- | ------------------------------ |
@@ -45,7 +45,7 @@ registerSuspendStateObserver(observer: SuspendStateObserver, stateList: Array&lt
 | stateList |Array&lt;[FreezeState](#freezestate)&gt; | 是    | 订阅状态类型的列表。 |
 | pidList |Array&lt;number&gt; | 否    | 要筛选的可选进程ID列表。如果未指定或为空，所有进程状态更改都会触发回调。 |
 
-**错误码**：
+**错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[suspendManager错误码](errorcode-suspendManager.md)。
 
@@ -56,7 +56,7 @@ registerSuspendStateObserver(observer: SuspendStateObserver, stateList: Array&lt
 | 31800005 | Parameter error. |
 | 31800006 | Failed to get suspend manager service. |
 
-**示例**：
+**示例：**
 
 ```ts
 import { suspendManager } from '@kit.BackgroundTasksKit';
@@ -77,7 +77,7 @@ try {
     let stateList: Array<suspendManager.FreezeState> = [suspendManager.FreezeState.FROZEN];
     suspendManager.registerSuspendStateObserver(observer, stateList);
     console.info(`Operation registerSuspendStateObserver succeeded.`);
-} catch (err) {
+} catch (error) {
     console.error(`registerSuspendStateObserver failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
@@ -92,19 +92,19 @@ unregisterSuspendStateObserver(observer: SuspendStateObserver): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
-**需要权限:** ohos.permission.GET_SUSPEND_STATE
+**需要权限：** ohos.permission.GET_SUSPEND_STATE
 
 **系统接口：** 此接口为系统接口。
 
-**参数**：
+**参数：**
 
 | 参数名      | 类型                   | 必填   | 说明                             |
 | -------- | -------------------- | ---- | ------------------------------ |
 | observer |[SuspendStateObserver](#suspendstateobserver)| 是    | 要取消注册的观察者。 |
 
-**错误码**：
+**错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[suspendManager错误码](errorcode-suspendManager.md)。
 
@@ -115,7 +115,7 @@ unregisterSuspendStateObserver(observer: SuspendStateObserver): void
 | 31800005 | Parameter error. |
 | 31800006 | Failed to get suspend manager service. |
 
-**示例**：
+**示例：**
 
 ```ts
 import { suspendManager } from '@kit.BackgroundTasksKit';
@@ -135,7 +135,7 @@ let observer: suspendManager.SuspendStateObserver = {
 try {
     suspendManager.unregisterSuspendStateObserver(observer);
     console.info(`Operation unregisterSuspendStateObserver succeeded.`);
-} catch (err) {
+} catch (error) {
     console.error(`unregisterSuspendStateObserver failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
@@ -150,25 +150,25 @@ getSuspendStateByPidList(pidList: Array&lt;number&gt;): Array&lt;FreezeState&gt;
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
-**需要权限:** ohos.permission.GET_SUSPEND_STATE
+**需要权限：** ohos.permission.GET_SUSPEND_STATE
 
 **系统接口：** 此接口为系统接口。
 
-**参数**：
+**参数：**
 
 | 参数名      | 类型                   | 必填   | 说明                             |
 | -------- | -------------------- | ---- | ------------------------------ |
 | pidList |Array&lt;number&gt; | 是    | 要查询的进程ID列表。必须为正整数。 |
 
-**返回值**：
+**返回值：**
 
 | 类型                    | 说明                                       |
 | --------------------- | ---------------------------------------- |
 | Array&lt;[FreezeState](#freezestate)&gt; | 冻结状态列表。若无匹配状态，返回空数组。 |
 
-**错误码**：
+**错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[suspendManager错误码](errorcode-suspendManager.md)。
 
@@ -179,7 +179,7 @@ getSuspendStateByPidList(pidList: Array&lt;number&gt;): Array&lt;FreezeState&gt;
 | 31800005 | Parameter error. |
 | 31800006 | Failed to get suspend manager service. |
 
-**示例**：
+**示例：**
 
 ```ts
 import { suspendManager } from '@kit.BackgroundTasksKit';
@@ -190,7 +190,7 @@ let pidList: Array<number> = [process.pid];
 try {
   let stateList: Array<suspendManager.FreezeState> = suspendManager.getSuspendStateByPidList(pidList);
   console.info('getSuspendStateByPidList result: ' + JSON.stringify(stateList));
-} catch (err) {
+} catch (error) {
   console.error(`getSuspendStateByPidList failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
 }
 ```
@@ -203,7 +203,7 @@ try {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
 **系统接口：** 此接口为系统接口。
 
@@ -217,7 +217,7 @@ onActive(pidList: Array&lt;number&gt;, uid: number): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
 **系统接口：** 此接口为系统接口。
 
@@ -228,7 +228,7 @@ onActive(pidList: Array&lt;number&gt;, uid: number): void
 | pidList | Array&lt;number&gt; | 是    | 转换为激活状态的uid对应的pid列表。 |
 | uid | number | 是    | 应用转为激活状态的uid。 |
 
-**示例**：
+**示例：**
 
 ```ts
 import { suspendManager } from '@kit.BackgroundTasksKit';
@@ -256,7 +256,7 @@ onDoze(pidList: Array&lt;number&gt;, uid: number): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
 **系统接口：** 此接口为系统接口。
 
@@ -267,7 +267,7 @@ onDoze(pidList: Array&lt;number&gt;, uid: number): void
 | pidList | Array&lt;number&gt; | 是    | 被doze的uid对应的pid列表。 |
 | uid | number | 是    | 被doze的应用的uid。 |
 
-**示例**：
+**示例：**
 
 ```ts
 import { suspendManager } from '@kit.BackgroundTasksKit';
@@ -295,7 +295,7 @@ onFrozen(pidList: Array&lt;number&gt;, uid: number): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
 **系统接口：** 此接口为系统接口。
 
@@ -332,7 +332,7 @@ let observer: suspendManager.SuspendStateObserver = {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统能力:** SystemCapability.Resourceschedule.BackgroundProcessManager
+**系统能力：** SystemCapability.Resourceschedule.BackgroundProcessManager
 
 **系统接口：** 此接口为系统接口。
 
