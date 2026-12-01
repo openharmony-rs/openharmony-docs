@@ -175,7 +175,7 @@
       <!--DelEnd-->
       - [焦点事件](arkui-ts/ts-universal-focus-event.md)
       - [悬浮事件](arkui-ts/ts-universal-events-hover.md)
-      - [组件快捷键事件](arkui-ts/ts-universal-events-keyboardshortcut.md)
+      - [快捷键事件](arkui-ts/ts-universal-events-keyboardshortcut.md)
       - [键盘判断事件](arkui-ts/ts-universal-events-onneedsoftkeyboard.md)
     - 交互事件分发控制<!--event-dispatch-control-->
       - [自定义事件拦截](arkui-ts/ts-universal-attributes-on-touch-intercept.md)
@@ -1008,6 +1008,8 @@
     - [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md)
     - [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md)
     - [OH_ArkUI_NativeModule_LineSpacingOptions](capi-arkui-nativemodule-oh-arkui-nativemodule-linespacingoptions.md)
+    - [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)
+    - [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)
 - 错误码<!--arkui-arkts-errcode-->
   - UI界面<!--arkui-ui-arkts-errcode-->
     - [接口调用异常错误码](errorcode-internal.md)

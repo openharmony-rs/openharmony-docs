@@ -1,4 +1,4 @@
-# 组件快捷键事件
+# 快捷键事件
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @zhou-chaobo-->
@@ -6,11 +6,11 @@
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
 
-开发者可以设置组件的自定义组合键，每个组件可以设置多个组合键，适用于需要通过键盘快速触发组件操作的场景，可提升键盘操作效率。
+ArkUI提供两种快捷键能力：组件级快捷键和应用级快捷键。组件级快捷键绑定在组件实例上，适用于通过键盘快速触发组件操作的场景；应用级快捷键在应用内全局生效，不依赖于组件挂载或焦点状态，适用于需要跨UIAbility实例共享快捷键响应的场景。
 
-即使组件未获焦或是在所在页面未展示，只要已经挂载到获焦窗口的组件树上就会响应自定义组合键。
+组件级快捷键：即使组件未获焦或是在所在页面未展示，只要已经挂载到获焦窗口的组件树上就会响应自定义组合键。开发者在设置组合键的同时可以设置自定义事件，组合键按下时，触发该自定义事件，若没有设置自定义事件，则组合键行为与click行为一致。
 
-开发者在设置组合键的同时可以设置自定义事件，组合键按下时，触发该自定义事件，若没有设置自定义事件，则组合键行为与click行为一致。
+应用级快捷键：通过[UIContext.registerApplicationShortcut](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut)注册，快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
 
 >  **说明：**
 >
@@ -45,6 +45,21 @@ keyboardShortcut(value: string | FunctionKey, keys: Array\<ModifierKey>, action?
 ## 快捷键使用注意事项
 
 快捷键是对系统按键的响应，优先于普通的按键事件`onKeyEvent`，按键事件触发的逻辑详见[按键事件数据流](../../../ui/arkts-interaction-development-guide-keyboard.md#按键事件数据流)。
+
+按键事件的触发优先级从高到低依次为：组件级快捷键 > 应用级快捷键 > onKeyEvent。高优先级的快捷键触发后，低优先级的快捷键和按键事件不再响应。
+
+组件级快捷键与应用级快捷键的差异如下：
+
+| 场景 | 组件级快捷键 | 应用级快捷键 |
+| -------- | -------- | -------- |
+| 生效范围 | 组件已挂载到获焦窗口的组件树上即响应，无论组件是否获焦或显示。 | 在应用内全局生效，不依赖于组件挂载或焦点状态。 |
+| 优先级 | 高于应用级快捷键。同一组合键同时被两者匹配时，仅组件级快捷键响应。 | 低于组件级快捷键。组件级快捷键匹配后，应用级快捷键不触发。 |
+| 注册方式 | 通过[keyboardShortcut](#keyboardshortcut)属性绑定到组件实例。 | 通过[UIContext.registerApplicationShortcut](../arkts-apis-uicontext-uicontext.md#registerapplicationshortcut)注册，返回注册标识符。 |
+| 注销方式 | 通过传入空字符串取消绑定；绑定了多个快捷键的组件不能解除绑定。 | 通过[UIContext.unregisterApplicationShortcut](../arkts-apis-uicontext-uicontext.md#unregisterapplicationshortcut)按注册标识符注销，仅移除对应绑定，其他绑定不受影响。 |
+| 多次注册 | 同一组件同一组合键重复注册，后注册的覆盖先注册的。 | 同一快捷键多次注册均保留，按键时所有未注销绑定的回调均触发。 |
+| 回调参数 | 无回调参数，触发onClick或自定义action。 | 回调参数携带触发实例的[UIContext](../arkts-apis-uicontext-uicontext.md)。 |
+
+组件级快捷键的注意事项如下：
 
 | 场景                                       | 快捷键处理逻辑                            | 例子                                       |
 | ---------------------------------------- | ---------------------------------- | ---------------------------------------- |
