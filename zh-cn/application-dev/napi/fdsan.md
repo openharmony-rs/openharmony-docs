@@ -72,7 +72,7 @@ uint64_t fdsan_create_owner_tag(enum fdsan_owner_type type, uint64_t tag);
 | `FDSAN_OWNER_TYPE_FILE` | 默认普通文件对应的type值，使用fopen或fdopen打开的文件具有该类型。 |
 | `FDSAN_OWNER_TYPE_DIRECTORY` | 默认文件夹对应的type值，使用opendir或fdopendir打开的文件具有该类型。 |
 | `FDSAN_OWNER_TYPE_UNIQUE_FD` | 默认unique_fd对应的type值，保留暂未使用。 |
-| `FDSAN_OWNER_TYPE_ZIPARCHIVE` | 默认zip压缩文件对应的type值，保留暂未使用。 |
+| `FDSAN_OWNER_TYPE_ZIP_ARCHIVE` | 默认zip压缩文件对应的type值，保留暂未使用。 |
 
 **返回值：** 返回创建的tag，可以用于fdsan_exchange_owner_tag函数的输入。
 
