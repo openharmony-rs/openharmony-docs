@@ -83,6 +83,7 @@ const OH_Input_Event* OnEvent(OH_Input_EventHandler* handler, const OH_Input_Eve
 void OnDisabled(OH_Input_EventHandler* handler)
 {
     // handler已被禁用，输入事件恢复默认分发；如需继续处理，可重新调用OH_Input_EventHandler_Enable启用
+    // ...
 }
 
 // 保存已创建的handler，供"禁用并销毁输入事件handler"使用
@@ -111,6 +112,7 @@ static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
     ret = OH_Input_EventHandler_GetMask(handler, &maskOfHandler);
     // ...
     g_handler = handler; // 保存handler，供"禁用并销毁输入事件handler"使用
+    // ...
 }
 ```
 
