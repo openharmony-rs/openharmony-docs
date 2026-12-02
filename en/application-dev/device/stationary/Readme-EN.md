@@ -12,7 +12,7 @@
 
 - [Stationary Development](stationary-guidelines.md)
 
-- [Motion Sensing Development](motion-guidelines.md)
+- [Motion Awareness Development](motion-guidelines.md)
 
 - [Device Status Awareness Development](deviceStatus-guidelines.md)
 
