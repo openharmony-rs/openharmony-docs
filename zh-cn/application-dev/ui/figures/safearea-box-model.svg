@@ -4,42 +4,42 @@
 
   <defs>
     <pattern id="padding" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-      <rect width="6" height="6" fill="#fae9ec" />
-      <path d="M0 0v6" stroke="#d3939d" stroke-width="1.8" />
+      <rect width="6" height="6" fill="#f7f7f7" />
+      <path d="M0 0v6" stroke="#d5d5d5" stroke-width="1.8" />
     </pattern>
   </defs>
 
   <g aria-hidden="true">
-    <rect x="16" y="14" width="236" height="144" rx="10" fill="none" stroke="#8299a3" stroke-width="1.2" stroke-dasharray="4 4" />
-    <rect x="28" y="26" width="212" height="120" rx="6" fill="#5f7784" />
+    <rect x="16" y="14" width="236" height="144" rx="10" fill="none" stroke="#707070" stroke-width="1.2" stroke-dasharray="4 4" />
+    <rect x="28" y="26" width="212" height="120" rx="6" fill="#707070" />
     <rect x="31" y="29" width="206" height="114" rx="3" fill="url(#padding)" />
-    <rect x="44" y="42" width="180" height="88" rx="2" fill="#81b4d2" />
-    <rect x="57" y="55" width="154" height="62" rx="2" fill="#bce5d7" />
+    <rect x="44" y="42" width="180" height="88" rx="2" fill="#8ec5f0" />
+    <rect x="57" y="55" width="154" height="62" rx="2" fill="#f0faff" stroke="#2787d9" stroke-width="1" />
 
-    <path d="M246 29H281 M238.5 56H281 M230 83H281" fill="none" stroke="#738892" stroke-width="1.2" />
-    <path d="M217.5 110H281" fill="none" stroke="#476f89" stroke-width="1.2" />
-    <circle cx="246" cy="29" r="1.8" fill="#738892" />
-    <circle cx="238.5" cy="56" r="1.6" fill="#5f7784" />
-    <circle cx="230" cy="83" r="1.8" fill="#925f68" />
-    <circle cx="217.5" cy="110" r="1.8" fill="#476f89" />
+    <path d="M246 29H281 M238.5 56H281 M230 83H281" fill="none" stroke="#707070" stroke-width="1.2" />
+    <path d="M217.5 110H281" fill="none" stroke="#2787d9" stroke-width="1.2" />
+    <circle cx="246" cy="29" r="1.8" fill="#707070" />
+    <circle cx="238.5" cy="56" r="1.6" fill="#707070" />
+    <circle cx="230" cy="83" r="1.8" fill="#707070" />
+    <circle cx="217.5" cy="110" r="1.8" fill="#2787d9" />
 
-    <g data-label="外边距" fill="#425b68" transform="translate(291 35) scale(0.016 -0.016)">
+    <g data-label="外边距" fill="#707070" transform="translate(291.00 34.00) scale(0.014 -0.014)">
       <use href="#glyph-400-5916" x="0" />
       <use href="#glyph-400-8fb9" x="1000" />
       <use href="#glyph-400-8ddd" x="2000" />
     </g>
-    <g data-label="边框" fill="#425b68" transform="translate(291 62) scale(0.016 -0.016)">
+    <g data-label="边框" fill="#707070" transform="translate(291.00 61.00) scale(0.014 -0.014)">
       <use href="#glyph-400-8fb9" x="0" />
       <use href="#glyph-400-6846" x="1000" />
     </g>
-    <g data-label="普通内边距" fill="#425b68" transform="translate(291 89) scale(0.016 -0.016)">
+    <g data-label="普通内边距" fill="#707070" transform="translate(291.00 88.00) scale(0.014 -0.014)">
       <use href="#glyph-400-666e" x="0" />
       <use href="#glyph-400-901a" x="1000" />
       <use href="#glyph-400-5185" x="2000" />
       <use href="#glyph-400-8fb9" x="3000" />
       <use href="#glyph-400-8ddd" x="4000" />
     </g>
-    <g data-label="组件级避让区域" fill="#234c65" transform="translate(291 116) scale(0.016 -0.016)">
+    <g data-label="组件级避让区域" fill="#004aaf" transform="translate(291.00 115.00) scale(0.014 -0.014)">
       <use href="#glyph-550-7ec4" x="0" />
       <use href="#glyph-550-4ef6" x="1000" />
       <use href="#glyph-550-7ea7" x="2000" />
@@ -48,7 +48,7 @@
       <use href="#glyph-550-533a" x="5000" />
       <use href="#glyph-550-57df" x="6000" />
     </g>
-    <g data-label="内容区" fill="#285c53" transform="translate(110 92) scale(0.016 -0.016)">
+    <g data-label="内容区" fill="#004aaf" transform="translate(113.00 91.00) scale(0.014 -0.014)">
       <use href="#glyph-500-5185" x="0" />
       <use href="#glyph-500-5bb9" x="1000" />
       <use href="#glyph-500-533a" x="2000" />

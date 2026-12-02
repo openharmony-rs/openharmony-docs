@@ -19,14 +19,14 @@
 <path id="harmony-400-8ba9" d="M341 41H957V-34H341ZM576 839H657V6H576ZM594 555H915V476H594ZM194 -49 145 13Q146 13 146 13.5Q146 14 147 14Q162 27 168 40Q174 53 174 75V432H47V510H252V106L311 159L370 211L402 136L344 88Q316 64 289.5 41Q263 18 239 -5L216 -27ZM111 775 171 826Q198 795 244.5 738.5Q291 682 328 635L266 582Q251 602 232.5 625Q214 648 194 673Q171 702 149.5 728Q128 754 111 775Z" />
   </defs>
   <style>
-    .tablet { fill:#253740; }
-    .screen { fill:#f7fbfc; }
-    .avoid { fill:#eed9b1; }
-    .boundary { fill:none; stroke:#7898a6; stroke-width:1.25; stroke-dasharray:3.2 3.2; }
-    .cutout { fill:#253740; }
-    .status { fill:none; stroke:#324a54; stroke-linecap:round; }
-    .guide { fill:none; stroke:#69838e; stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; }
-    .lines { fill:none; stroke:#849da5; stroke-width:2.4; stroke-linecap:round; }
+    .tablet { fill:#333333; }
+    .screen { fill:#ffffff; }
+    .avoid { fill:#d5d5d5; }
+    .boundary { fill:none; stroke:#2787d9; stroke-width:1.25; stroke-dasharray:3.2 3.2; }
+    .cutout { fill:#333333; }
+    .status { fill:none; stroke:#555555; stroke-linecap:round; }
+    .guide { fill:none; stroke:#707070; stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; }
+    .lines { fill:none; stroke:#d5d5d5; stroke-width:2.4; stroke-linecap:round; }
   </style>
   <defs>
     <clipPath id="portrait-screen">
@@ -36,7 +36,7 @@
       <rect x="6" y="6" width="228" height="168" rx="12" />
     </clipPath>
     <g id="status-clock">
-      <g aria-label="9:41" fill="#1e3540" transform="translate(17 21) scale(0.01 -0.01)">
+      <g aria-label="9:41" fill="#333333" transform="translate(17 21) scale(0.011 -0.011)">
         <use href="#harmony-650-39" x="0" />
         <use href="#harmony-650-3a" x="595" />
         <use href="#harmony-650-34" x="875" />
@@ -48,13 +48,13 @@
       <path d="M2 2.8h7m4-1v2" stroke-width="1.5" />
     </g>
     <g id="route-preview">
-      <rect width="86" height="49" rx="7" fill="#dcece5" />
-      <path d="M0 32c20-17 34 1 50-10 11-8 19-9 36-6v26a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7Z" fill="#c9e2ee" />
-      <path d="M10 15c13 13 21 12 29 6s13-8 36-9" fill="none" stroke="#367668" stroke-width="2" stroke-linecap="round" />
-      <circle cx="10" cy="15" r="2.6" fill="#367668" />
-      <circle cx="75" cy="12" r="2.6" fill="#367668" />
+      <rect width="86" height="49" rx="7" fill="#f0faff" />
+      <path d="M0 32c20-17 34 1 50-10 11-8 19-9 36-6v26a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7Z" fill="#cfe6fa" />
+      <path d="M10 15c13 13 21 12 29 6s13-8 36-9" fill="none" stroke="#2787d9" stroke-width="2" stroke-linecap="round" />
+      <circle cx="10" cy="15" r="2.6" fill="#2787d9" />
+      <circle cx="75" cy="12" r="2.6" fill="#2787d9" />
     </g>
-    <g id="safe-area-label" aria-label="安全区域" fill="#304d59" transform="scale(0.018 -0.018)">
+    <g id="safe-area-label" aria-label="安全区域" fill="#004aaf" transform="translate(8 0) scale(0.014 -0.014)">
       <use href="#harmony-400-5b89" x="0" />
       <use href="#harmony-400-5168" x="1000" />
       <use href="#harmony-400-533a" x="2000" />
@@ -63,7 +63,7 @@
   </defs>
 
   <g aria-label="竖屏布局">
-    <g aria-label="竖屏" fill="#1e3540" transform="translate(137 45) scale(0.02 -0.02)">
+    <g aria-label="竖屏" fill="#333333" transform="translate(143.00 47.00) scale(0.014 -0.014)">
       <use href="#harmony-600-7ad6" x="0" />
       <use href="#harmony-600-5c4f" x="1000" />
     </g>
@@ -87,7 +87,7 @@
   <path class="guide" d="M270 181h55m-8-6 8 6-8 6" />
 
   <g aria-label="横屏布局">
-    <g aria-label="横屏" fill="#1e3540" transform="translate(447 75) scale(0.02 -0.02)">
+    <g aria-label="横屏" fill="#333333" transform="translate(453.00 77.00) scale(0.014 -0.014)">
       <use href="#harmony-600-6a2a" x="0" />
       <use href="#harmony-600-5c4f" x="1000" />
     </g>
@@ -109,7 +109,7 @@
   </g>
 
   <path class="guide" d="M589 251h43" />
-  <g aria-label="挖孔避让区域" fill="#536b77" transform="translate(642 256) scale(0.016 -0.016)">
+  <g aria-label="挖孔避让区域" fill="#707070" transform="translate(642.00 255.50) scale(0.014 -0.014)">
     <use href="#harmony-400-6316" x="0" />
     <use href="#harmony-400-5b54" x="1000" />
     <use href="#harmony-400-907f" x="2000" />

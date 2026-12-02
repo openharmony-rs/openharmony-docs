@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" width="680" height="392" role="img" aria-labelledby="title desc" data-font-family="HarmonyOS Sans SC">
   <title id="title">竖屏手机上的系统避让区域与安全区域</title>
-  <desc id="desc">以全屏主窗口为例。状态栏和底部手势导航区域用暖色表示，页面安全区域位于两者之间。正文和操作位于安全区域内。</desc>
+  <desc id="desc">以全屏主窗口为例。状态栏和底部手势导航区域用灰色表示，页面安全区域位于两者之间。正文和操作位于安全区域内。</desc>
   <defs data-purpose="label-outlines">
     <path id="harmony-650-39" d="M293 746Q364.5 746 422.5 714.75Q480.5 683.5 514 626.75Q547.5 570 547.5 496.5Q547.5 440.5 527 390.75Q506.5 341 454 258L293.5 1H146.5L290.5 226Q309 253.5 314 260.5L326 277Q299 269.5 269.5 269.5Q202 269.5 149.5 299.25Q97 329 67.75 382.25Q38.5 435.5 38.5 503Q38.5 572.5 72.5 628.25Q106.5 684 165 715Q223.5 746 293 746ZM294 384.5Q327.5 384.5 353 399.75Q378.5 415 392.5 442.5Q406.5 470 406.5 505Q406.5 540.5 392.25 567.75Q378 595 352.5 610Q327 625 294 625Q260.5 625 235 609.5Q209.5 594 195.75 566.75Q182 539.5 182 504.5Q182 469 195.75 442Q209.5 415 235 399.75Q260.5 384.5 294 384.5Z" />
     <path id="harmony-650-3a" d="M139 -12Q107 -12 84.25 11.5Q61.5 35 61.5 68Q61.5 101 84.25 124.5Q107 148 139 148Q172 148 195 124.5Q218 101 218 68Q218 35 195 11.5Q172 -12 139 -12ZM139 371Q107 371 84.25 394.5Q61.5 418 61.5 451Q61.5 484 84.25 507.5Q107 531 139 531Q172 531 195 507.5Q218 484 218 451Q218 418 195 394.5Q172 371 139 371Z" />
@@ -47,49 +47,49 @@
     <path id="harmony-400-57df" d="M302 7 286 85 342 98Q458 126 613 166V90Q602 86 524 65.5Q446 45 374 26Q350 20 331.5 15Q313 10 302 7ZM338 685H947V611H338ZM57 52 40 132Q62 138 101 149Q140 160 188 175Q277 201 340 222V142Q327 138 302.5 130Q278 122 247 113Q191 96 133.5 77.5Q76 59 57 52ZM59 587H330V510H59ZM164 826H240V142H164ZM362 511H596V226H362ZM427 442V295H531V442ZM577 -75 519 -17Q617 63 678 138.5Q739 214 779.5 307Q820 400 853 537L921 517Q889 384 841.5 278Q794 172 729 85.5Q664 -1 577 -75ZM756 805 801 852Q803 850 858 798Q889 768 913 743L867 694Q837 726 814 748Q765 797 756 805ZM646 842 721 843Q721 821 721.5 797.5Q722 774 722 747Q723 721 723.5 690.5Q724 660 724 625Q728 439 747.5 302.5Q767 166 800 81Q811 51 822 39.5Q833 28 845 28Q856 28 863 45Q870 62 877 104Q882 133 888 192L954 172Q952 149 950 137Q948 120 945.5 101Q943 82 939 59Q926 -11 903.5 -37.5Q881 -64 845 -64Q813 -64 786.5 -39.5Q760 -15 737 38Q702 123 679.5 279Q657 435 649 641Q647 698 646.5 744.5Q646 791 646 831Z" />
   </defs>
   <style>
-    text { font-family: system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #1e3540; }
+    text { font-family: system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #333333; }
 
-    .title { font-size: 22px; font-weight: 630; }
-    .note { font-size: 16px; fill: #536b77; }
-    .guide { stroke: #6b838f; stroke-width: 1.25; fill: none; }
-    .boundary { stroke: #688794; stroke-width: 1; stroke-dasharray: 4 3; }
+    .title { font-size: 14px; font-weight: 630; }
+    .note { font-size: 12px; fill: #707070; }
+    .guide { stroke: #707070; stroke-width: 1.25; fill: none; }
+    .boundary { stroke: #707070; stroke-width: 1; stroke-dasharray: 4 3; }
   </style>
   <defs>
     <clipPath id="screen">
       <rect x="152" y="28" width="166" height="334" rx="20" />
     </clipPath>
   </defs>
-  <path d="M325 60v40M325 111v33" stroke="#677e88" stroke-width="2.7" stroke-linecap="round" />
-  <rect data-phone="portrait" x="145" y="21" width="180" height="348" rx="26" fill="#253740" />
+  <path d="M325 60v40M325 111v33" stroke="#707070" stroke-width="2.7" stroke-linecap="round" />
+  <rect data-phone="portrait" x="145" y="21" width="180" height="348" rx="26" fill="#333333" />
   <g clip-path="url(#screen)">
-    <rect x="152" y="28" width="166" height="334" fill="#f7fbfc" />
-    <path d="M152 28h166v28H152zM152 341h166v21H152z" fill="#f2ddbb" />
+    <rect x="152" y="28" width="166" height="334" fill="#ffffff" />
+    <path d="M152 28h166v28H152zM152 341h166v21H152z" fill="#d5d5d5" />
     <path class="boundary" d="M152 56h166M152 341h166" />
-    <g aria-label="9:41" data-label="9:41" fill="#1e3540" transform="translate(166.0000 46.0000) scale(0.0100000 -0.0100000)">
+    <g aria-label="9:41" data-label="9:41" fill="#333333" transform="translate(166.00 46.00) scale(0.011 -0.011)">
       <use href="#harmony-650-39" x="0" />
       <use href="#harmony-650-3a" x="595" />
       <use href="#harmony-650-34" x="875" />
       <use href="#harmony-650-31" x="1470" />
     </g>
-    <rect x="221" y="36" width="28" height="7.5" rx="3.75" fill="#26373e" />
-    <rect x="294" y="39" width="12" height="5.5" rx="1.25" fill="none" stroke="#324a54" />
-    <path d="M296 41.8h7m4-1v2" stroke="#324a54" stroke-width="1.5" stroke-linecap="round" />
-    <path d="M217 352h36" stroke="#324a54" stroke-width="3" stroke-linecap="round" />
+    <rect x="221" y="36" width="28" height="7.5" rx="3.75" fill="#333333" />
+    <rect x="294" y="39" width="12" height="5.5" rx="1.25" fill="none" stroke="#555555" />
+    <path d="M296 41.8h7m4-1v2" stroke="#555555" stroke-width="1.5" stroke-linecap="round" />
+    <path d="M217 352h36" stroke="#555555" stroke-width="3" stroke-linecap="round" />
     <g transform="translate(8 0)">
-      <g aria-label="海岸步道" data-label="海岸步道" fill="#1e3540" transform="translate(164.0000 85.0000) scale(0.0140000 -0.0140000)">
+      <g aria-label="海岸步道" data-label="海岸步道" fill="#333333" transform="translate(164.0000 85.0000) scale(0.0140000 -0.0140000)">
         <use href="#harmony-650-6d77" x="0" />
         <use href="#harmony-650-5cb8" x="1000" />
         <use href="#harmony-650-6b65" x="2000" />
         <use href="#harmony-650-9053" x="3000" />
       </g>
-      <rect x="164" y="98" width="126" height="94" rx="9" fill="#dcece5" />
-      <path d="M164 162c34-28 51 2 75-16 17-13 28-13 51-9v46a9 9 0 0 1-9 9H173a9 9 0 0 1-9-9Z" fill="#c9e2ee" />
-      <path d="M178 123c15 16 32 17 43 8s19-12 50-13" fill="none" stroke="#367668" stroke-width="2.6" stroke-linecap="round" />
-      <circle cx="178" cy="123" r="3.7" fill="#367668" />
-      <circle cx="271" cy="118" r="3.7" fill="#367668" />
-      <path d="M165 211h70m-70 12h113m-113 11h92" stroke="#849da5" stroke-width="2.7" stroke-linecap="round" />
-      <rect x="164" y="272" width="126" height="33" rx="8" fill="#285869" />
-      <g aria-label="查看路线" data-label="查看路线" fill="#fff" transform="translate(205.0000 293.0000) scale(0.0110000 -0.0110000)">
+      <rect x="164" y="98" width="126" height="94" rx="9" fill="#f0faff" />
+      <path d="M164 162c34-28 51 2 75-16 17-13 28-13 51-9v46a9 9 0 0 1-9 9H173a9 9 0 0 1-9-9Z" fill="#cfe6fa" />
+      <path d="M178 123c15 16 32 17 43 8s19-12 50-13" fill="none" stroke="#2787d9" stroke-width="2.6" stroke-linecap="round" />
+      <circle cx="178" cy="123" r="3.7" fill="#2787d9" />
+      <circle cx="271" cy="118" r="3.7" fill="#2787d9" />
+      <path d="M165 211h70m-70 12h113m-113 11h92" stroke="#d5d5d5" stroke-width="2.7" stroke-linecap="round" />
+      <rect x="164" y="272" width="126" height="33" rx="8" fill="#004aaf" />
+      <g aria-label="查看路线" data-label="查看路线" fill="#fff" transform="translate(203.00 293.50) scale(0.012 -0.012)">
         <use href="#harmony-400-67e5" x="0" />
         <use href="#harmony-400-770b" x="1000" />
         <use href="#harmony-400-8def" x="2000" />
@@ -99,7 +99,7 @@
   </g>
   <path class="guide" d="M326 42h56m-56 148h56m-56 161h56" />
   <g>
-    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#1e3540" transform="translate(398.0000 43.0000) scale(0.0220000 -0.0220000)">
+    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#333333" transform="translate(398.00 46.00) scale(0.014 -0.014)">
       <use href="#harmony-630-7cfb" x="0" />
       <use href="#harmony-630-7edf" x="1000" />
       <use href="#harmony-630-907f" x="2000" />
@@ -107,14 +107,14 @@
       <use href="#harmony-630-533a" x="4000" />
       <use href="#harmony-630-57df" x="5000" />
     </g>
-    <g aria-label="顶部状态栏" data-label="顶部状态栏" fill="#536b77" transform="translate(398.0000 65.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="顶部状态栏" data-label="顶部状态栏" fill="#707070" transform="translate(398.00 64.00) scale(0.012 -0.012)">
       <use href="#harmony-400-9876" x="0" />
       <use href="#harmony-400-90e8" x="1000" />
       <use href="#harmony-400-72b6" x="2000" />
       <use href="#harmony-400-6001" x="3000" />
       <use href="#harmony-400-680f" x="4000" />
     </g>
-    <g aria-label="页面安全区域" data-label="页面安全区域" fill="#1e3540" transform="translate(398.0000 190.0000) scale(0.0220000 -0.0220000)">
+    <g aria-label="页面安全区域" data-label="页面安全区域" fill="#004aaf" transform="translate(398.00 193.00) scale(0.014 -0.014)">
       <use href="#harmony-630-9875" x="0" />
       <use href="#harmony-630-9762" x="1000" />
       <use href="#harmony-630-5b89" x="2000" />
@@ -122,7 +122,7 @@
       <use href="#harmony-630-533a" x="4000" />
       <use href="#harmony-630-57df" x="5000" />
     </g>
-    <g aria-label="正文和按钮默认在此布局" data-label="正文和按钮默认在此布局" fill="#536b77" transform="translate(398.0000 212.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="正文和按钮默认在此布局" data-label="正文和按钮默认在此布局" fill="#707070" transform="translate(398.00 211.00) scale(0.012 -0.012)">
       <use href="#harmony-400-6b63" x="0" />
       <use href="#harmony-400-6587" x="1000" />
       <use href="#harmony-400-548c" x="2000" />
@@ -135,7 +135,7 @@
       <use href="#harmony-400-5e03" x="9000" />
       <use href="#harmony-400-5c40" x="10000" />
     </g>
-    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#1e3540" transform="translate(398.0000 350.0000) scale(0.0220000 -0.0220000)">
+    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#333333" transform="translate(398.00 353.00) scale(0.014 -0.014)">
       <use href="#harmony-630-7cfb" x="0" />
       <use href="#harmony-630-7edf" x="1000" />
       <use href="#harmony-630-907f" x="2000" />
@@ -143,7 +143,7 @@
       <use href="#harmony-630-533a" x="4000" />
       <use href="#harmony-630-57df" x="5000" />
     </g>
-    <g aria-label="底部导航区域" data-label="底部导航区域" fill="#536b77" transform="translate(398.0000 372.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="底部导航区域" data-label="底部导航区域" fill="#707070" transform="translate(398.00 371.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5e95" x="0" />
       <use href="#harmony-400-90e8" x="1000" />
       <use href="#harmony-400-5bfc" x="2000" />

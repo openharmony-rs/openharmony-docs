@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="784" height="313" viewBox="0 0 784 313" role="img" aria-labelledby="title desc" data-font-family="HarmonyOS Sans SC">
   <title id="title">绘制范围延伸</title>
-  <desc id="desc">左侧为各范围叠合的正视图，右侧为同一状态的分层图。手机、窗口、绘制范围和布局范围依次展开。绘制填色扩大到窗口边缘，布局边框仍保持原位。 水平虚线标出正视时重合的四角。被绘制层半透明填色遮住的后方线条会变浅，布局边框位于绘制填色上方。 土黄色虚线标出避让后布局边界的对应点，绿色填色表示绘制范围。</desc>
+  <desc id="desc">左侧为各范围叠合的正视图，右侧为同一状态的分层图。手机、窗口、绘制范围和布局范围依次展开。绘制填色扩大到窗口边缘，布局边框仍保持原位。 水平虚线标出正视时重合的四角。被绘制层半透明填色遮住的后方线条会变浅，布局边框位于绘制填色上方。 蓝色虚线标出避让后布局边界的对应点，浅蓝色填色表示绘制范围。</desc>
   <defs data-purpose="label-outlines">
     <path id="harmony-500-6b63" d="M44.6 58H954.4V-35.8H44.6ZM91.6 772H922.4V678H91.6ZM494 727H592.8V11H494ZM193.4 554.4H289.2V9H193.4ZM560.8 446H889.4V353.2H560.8Z" />
     <path id="harmony-500-89c6" d="M145.8 822.6 229.6 847.2Q232.6 839.2 236.1 830.5Q239.6 821.8 242.8 811.6Q269 742.2 288.4 681.4L205 658.4Q191.8 707 161.6 784.4Q157.6 794.8 153.6 804.1Q149.6 813.4 145.8 822.6ZM73.4 204.6 32.4 296Q110.4 360.6 169.2 439.9Q228 519.2 274 612H61V698.6H366.6V612Q315.8 495.6 244.1 395.3Q172.4 295 73.4 204.6ZM174 -76V409.6L261.2 439.6V-76ZM199.6 395.8 248.4 457 300.6 413.8Q387.2 341.4 410.8 320.4L355.2 248.6L327.8 275Q241.6 359.4 199.6 395.8ZM428.2 229.4V805.2H894.2V231.4H805.4V717.8H517V229.4ZM372.8 -82.6 315 -4.6Q432.8 63.4 492.4 123.6Q552 183.8 577 257.6Q602 331.4 608.8 452.4Q610.8 493.6 611.7 552Q612.6 610.4 612.6 650H701.8Q701.8 634 701.7 607.9Q701.6 581.8 700.8 550.4Q699.8 518 699.7 490.4Q699.6 462.8 698.8 445Q696.4 319.8 665.5 230.5Q634.6 141.2 564.8 67.1Q495 -7 372.8 -82.6ZM642.6 47.6V291.4H731.4V82.6Q731.4 59.8 735 48.4Q738.6 37 746.4 32.4Q754.2 27.8 770 26Q800.6 23.4 832 26Q849.2 27.8 857.4 32Q865.6 36.2 869.6 47.5Q873.6 58.8 874.6 81.4Q875.6 96.8 875.5 113.8Q875.4 130.8 876.2 147.2V175.4L962.2 155.6Q961.2 143.4 960.3 128.2Q959.4 113 958.6 96.2Q958.2 72.2 956.4 47.6Q953.6 4 943.1 -18.6Q932.6 -41.2 909.4 -50.6Q886.2 -60 841.8 -63Q792 -66 742.2 -63Q705.6 -60.8 684.1 -50Q662.6 -39.2 652.6 -16Q642.6 7.2 642.6 47.6Z" />
@@ -33,48 +33,48 @@
     <path id="harmony-400-7684" d="M240 845 324 830Q316 792 301.5 736Q287 680 275 645L191 660Q204 696 218 748.5Q232 801 240 845ZM132 326V403H390V326ZM525 463 455 509Q494 584 528 676.5Q562 769 582 852L662 836Q639 745 605 651.5Q571 558 525 463ZM838 612H571L586 689H921Q922 567 915.5 381Q909 195 899 74Q895 25 881 -1.5Q867 -28 840.5 -39Q814 -50 769 -52Q733 -54 674 -50L638 -48L624 35L640 33Q667 30 694.5 27.5Q722 25 748 26Q773 27 788 34Q803 41 811.5 60Q820 79 823 115Q832 221 836 354Q840 487 838 612ZM531 402 591 449Q624 411 669.5 351Q715 291 749 242L687 189Q655 239 609 302Q563 365 531 402ZM90 -33V680H427V-33ZM348 602H168V46H348Z" />
   </defs>
   <style>
-    text { font-family: "HarmonyOS Sans SC",system-ui,sans-serif; font-size:16px; font-weight:500; fill:#364f5c; }
-    .device { stroke:#273e4a; fill:none; stroke-width:2.25; stroke-opacity:.90; }
-    .device-cutout { fill:#273e4a; }
-    .device-detail { fill:none; stroke:#273e4a; stroke-width:2.6; stroke-opacity:.88; stroke-linecap:round; }
-    .window { stroke:#667681; fill:none; stroke-width:1.65; stroke-opacity:.76; }
-    .painting { fill:#9fd2ad; fill-opacity:.67; stroke:none; }
-    .layout { fill:none; stroke:#168f48; stroke-width:2.55; stroke-opacity:.98; }
+    text { font-family: "HarmonyOS Sans SC",system-ui,sans-serif; font-size:12px; font-weight:500; fill:#333333; }
+    .device { stroke:#333333; fill:none; stroke-width:2.25; stroke-opacity:.90; }
+    .device-cutout { fill:#333333; }
+    .device-detail { fill:none; stroke:#333333; stroke-width:2.6; stroke-opacity:.88; stroke-linecap:round; }
+    .window { stroke:#707070; fill:none; stroke-width:1.65; stroke-opacity:.76; }
+    .painting { fill:#2787d9; fill-opacity:.28; stroke:none; }
+    .layout { fill:none; stroke:#004aaf; stroke-width:2.55; stroke-opacity:.98; }
     .rail { fill:none; stroke-width:1; stroke-opacity:.65; stroke-dasharray:5 4; }
-    .window-guide { stroke:#727e86; }
+    .window-guide { stroke:#707070; }
     .rail.window-guide { stroke-dasharray:10 5; }
-    .layout-guide { stroke:#eed9b1; }
+    .layout-guide { stroke:#2787d9; }
     .rail.layout-guide { stroke-dasharray:7 4; stroke-width:1.45; stroke-opacity:.92; }
-    .pin.layout-guide { fill:#eed9b1; stroke:#727e86; }
+    .pin.layout-guide { fill:#2787d9; stroke:#707070; }
     .pin { fill:#fff; stroke-width:.95; stroke-opacity:.66; }
-    .page-label { fill:#657884; font-size:14px; font-weight:400; }
-    .target-label { fill:#245c3d; font-size:16px; font-weight:540; }
-    .callout { font-size:15px; font-weight:400; }
+    .page-label { fill:#707070; font-size:12px; font-weight:400; }
+    .target-label { fill:#004aaf; font-size:12px; font-weight:540; }
+    .callout { font-size:12px; font-weight:400; }
     .leader { fill:none; stroke-width:1.05; stroke-opacity:.90; }
-    .leader.border { stroke:#168f48; }
-    .leader.paint { stroke:#648a6d; }
-    .tip.border { fill:#168f48; }
-    .tip.paint { fill:#648a6d; }
-    .key { font-size:13px; font-weight:400; }
-    .window-text { fill:#52616d; }
-    .layout-text { fill:#216b3e; }
-    .paint-text { fill:#3d684b; }
+    .leader.border { stroke:#004aaf; }
+    .leader.paint { stroke:#2787d9; }
+    .tip.border { fill:#004aaf; }
+    .tip.paint { fill:#2787d9; }
+    .key { font-size:12px; font-weight:400; }
+    .window-text { fill:#333333; }
+    .layout-text { fill:#004aaf; }
+    .paint-text { fill:#2787d9; }
     .device,.window,.device-detail,.leader { filter:url(#contour-shadow); }
     .layout { filter:url(#front-shadow); }
     .projection-group { filter:url(#projection-shadow); }
   </style>
   <defs>
     <filter id="contour-shadow" filterUnits="userSpaceOnUse" x="-12" y="-12" width="824" height="346">
-      <feDropShadow dx="0" dy=".55" stdDeviation=".46" flood-color="#283b45" flood-opacity=".085" />
+      <feDropShadow dx="0" dy=".55" stdDeviation=".46" flood-color="#333333" flood-opacity=".085" />
     </filter>
     <filter id="front-shadow" filterUnits="userSpaceOnUse" x="-12" y="-12" width="824" height="346">
-      <feDropShadow dx="0" dy=".6" stdDeviation=".47" flood-color="#283b45" flood-opacity=".12" />
+      <feDropShadow dx="0" dy=".6" stdDeviation=".47" flood-color="#333333" flood-opacity=".12" />
     </filter>
     <filter id="projection-shadow" filterUnits="userSpaceOnUse" x="-12" y="-12" width="824" height="346">
-      <feDropShadow dx="0" dy=".38" stdDeviation=".42" flood-color="#283b45" flood-opacity=".045" />
+      <feDropShadow dx="0" dy=".38" stdDeviation=".42" flood-color="#333333" flood-opacity=".045" />
     </filter>
   </defs>
-  <g aria-label="正视图" data-label="正视图" fill="#364f5c" transform="translate(54.2600 28.0000) scale(0.0160000 -0.0160000)">
+  <g aria-label="正视图" data-label="正视图" fill="#333333" transform="translate(57.26 28.00) scale(0.014 -0.014)">
     <use href="#harmony-500-6b63" x="0" />
     <use href="#harmony-500-89c6" x="1000" />
     <use href="#harmony-500-56fe" x="2000" />
@@ -95,17 +95,17 @@
     <path class="device-detail" d="M46 284h42" />
   </g>
   <g data-view="exploded" transform="translate(244 0)">
-    <g aria-label="窗口" data-label="窗口" fill="#52616d" transform="translate(169.2600 28.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="窗口" data-label="窗口" fill="#333333" transform="translate(171.26 28.00) scale(0.014 -0.014)">
       <use href="#harmony-500-7a97" x="0" />
       <use href="#harmony-500-53e3" x="1000" />
     </g>
-    <g aria-label="应用页面" data-label="应用页面" fill="#657884" transform="translate(281.2600 18.0000) scale(0.0140000 -0.0140000)">
+    <g aria-label="应用页面" data-label="应用页面" fill="#707070" transform="translate(285.26 18.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5e94" x="0" />
       <use href="#harmony-400-7528" x="1000" />
       <use href="#harmony-400-9875" x="2000" />
       <use href="#harmony-400-9762" x="3000" />
     </g>
-    <g aria-label="目标组件" data-label="目标组件" fill="#245c3d" transform="translate(277.2600 35.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="目标组件" data-label="目标组件" fill="#004aaf" transform="translate(281.26 35.00) scale(0.014 -0.014)">
       <use href="#harmony-540-76ee" x="0" />
       <use href="#harmony-540-6807" x="1000" />
       <use href="#harmony-540-7ec4" x="2000" />
@@ -178,7 +178,7 @@
     <g data-callout="border">
       <path class="leader border" d="M396.52 132.39H429" />
       <circle class="tip border" cx="396.52" cy="132.39" r="2.4" />
-      <g aria-label="布局范围" data-label="布局范围" fill="#216b3e" transform="translate(437.0000 137.3900) scale(0.0150000 -0.0150000)">
+      <g aria-label="布局范围" data-label="布局范围" fill="#004aaf" transform="translate(437.00 137.39) scale(0.014 -0.014)">
         <use href="#harmony-400-5e03" x="0" />
         <use href="#harmony-400-5c40" x="1000" />
         <use href="#harmony-400-8303" x="2000" />
@@ -188,7 +188,7 @@
     <g data-callout="paint">
       <path class="leader paint" d="M256.32 227.62V253" />
       <circle class="tip paint" cx="256.32" cy="227.62" r="2.4" />
-      <g aria-label="绘制范围" data-label="绘制范围" fill="#3d684b" transform="translate(226.3200 272.0000) scale(0.0150000 -0.0150000)">
+      <g aria-label="绘制范围" data-label="绘制范围" fill="#2787d9" transform="translate(226.32 272.00) scale(0.014 -0.014)">
         <use href="#harmony-400-7ed8" x="0" />
         <use href="#harmony-400-5236" x="1000" />
         <use href="#harmony-400-8303" x="2000" />
@@ -197,14 +197,14 @@
     </g>
     <g>
       <path class="rail window-guide" d="M43 293h22" />
-      <g aria-label="窗口四角" data-label="窗口四角" fill="#52616d" transform="translate(73.0000 298.0000) scale(0.0130000 -0.0130000)">
+      <g aria-label="窗口四角" data-label="窗口四角" fill="#333333" transform="translate(73.00 298.00) scale(0.012 -0.012)">
         <use href="#harmony-400-7a97" x="0" />
         <use href="#harmony-400-53e3" x="1000" />
         <use href="#harmony-400-56db" x="2000" />
         <use href="#harmony-400-89d2" x="3000" />
       </g>
       <path class="rail layout-guide" d="M170 293h22" />
-      <g aria-label="自动避让后的布局四角" data-label="自动避让后的布局四角" fill="#364f5c" transform="translate(200.0000 298.0000) scale(0.0130000 -0.0130000)">
+      <g aria-label="自动避让后的布局四角" data-label="自动避让后的布局四角" fill="#333333" transform="translate(200.00 298.00) scale(0.012 -0.012)">
         <use href="#harmony-400-81ea" x="0" />
         <use href="#harmony-400-52a8" x="1000" />
         <use href="#harmony-400-907f" x="2000" />

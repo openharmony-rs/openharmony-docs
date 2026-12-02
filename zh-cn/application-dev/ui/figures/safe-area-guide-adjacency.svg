@@ -63,54 +63,54 @@
     <path id="harmony-650-31" d="M280.5 0V583L90 476.5V606.5L312 733H417V0Z" />
   </defs>
   <style>
-    text { font-family: "HarmonyOS Sans SC",system-ui,sans-serif; fill: #203b48; }
-    .system { fill: #eed9b1; }
-    .outer-sap { fill: #b5d9ec; }
-    .inner-sap { fill: #81b4d2; }
+    text { font-family: "HarmonyOS Sans SC",system-ui,sans-serif; fill: #333333; }
+    .system { fill: #d5d5d5; }
+    .outer-sap { fill: #cfe6fa; }
+    .inner-sap { fill: #8ec5f0; }
     .normal-padding { fill: url(#padding); }
-    .target { fill: #bce5d7; }
-    .added { fill: #30a88a; fill-opacity: .42; }
-    .old { fill: none; stroke: #285c53; stroke-width: 1.5; stroke-dasharray: 4 3; }
-    .arrow { fill: none; stroke: #1f6656; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .target { fill: #f0faff; }
+    .added { fill: #2787d9; fill-opacity: .42; }
+    .old { fill: none; stroke: #004aaf; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .arrow { fill: none; stroke: #004aaf; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   </style>
   <defs>
     <clipPath id="screen">
       <rect width="122" height="236" rx="14" />
     </clipPath>
     <pattern id="padding" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
-      <rect width="6" height="6" fill="#fae9ec" />
-      <path d="M0 0v6" stroke="#d3939d" stroke-width="1.8" />
+      <rect width="6" height="6" fill="#f7f7f7" />
+      <path d="M0 0v6" stroke="#c8c8c8" stroke-width="1.8" />
     </pattern>
     <g id="page-content" aria-hidden="true">
-      <rect width="38" height="35" rx="5" fill="#eef6f4" />
-      <path d="M0 26C12 20 18 29 27 24c5-3 8-4 11-4v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#b8d7e3" />
-      <path d="M6 23c8-1 10-13 16-13 4 0 5 5 10 5" fill="none" stroke="#508477" stroke-width="1.8" stroke-linecap="round" />
-      <circle cx="6" cy="23" r="1.7" fill="#508477" />
-      <circle cx="32" cy="15" r="1.7" fill="#508477" />
-      <path d="M1 44h26M1 51h34" stroke="#537c7b" stroke-width="1.7" stroke-linecap="round" />
+      <rect width="38" height="35" rx="5" fill="#ffffff" />
+      <path d="M0 26C12 20 18 29 27 24c5-3 8-4 11-4v10a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5Z" fill="#cfe6fa" />
+      <path d="M6 23c8-1 10-13 16-13 4 0 5 5 10 5" fill="none" stroke="#2787d9" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="6" cy="23" r="1.7" fill="#2787d9" />
+      <circle cx="32" cy="15" r="1.7" fill="#2787d9" />
+      <path d="M1 44h26M1 51h34" stroke="#b5c8d8" stroke-width="1.7" stroke-linecap="round" />
     </g>
     <g id="system">
       <svg width="122" height="21" viewBox="152 28 166 28">
-        <g aria-label="9:41" data-label="9:41" fill="#1e3540" transform="translate(166.0000 46.0000) scale(0.0100000 -0.0100000)">
+        <g aria-label="9:41" data-label="9:41" fill="#333333" transform="translate(166.00 46.00) scale(0.011 -0.011)">
           <use href="#harmony-650-39" x="0" />
           <use href="#harmony-650-3a" x="595" />
           <use href="#harmony-650-34" x="875" />
           <use href="#harmony-650-31" x="1470" />
         </g>
-        <rect x="221" y="36" width="28" height="7.5" rx="3.75" fill="#26373e" />
-        <rect x="294" y="39" width="12" height="5.5" rx="1.25" fill="none" stroke="#324a54" />
-        <path d="M296 41.8h7m4-1v2" stroke="#324a54" stroke-width="1.5" stroke-linecap="round" />
+        <rect x="221" y="36" width="28" height="7.5" rx="3.75" fill="#333333" />
+        <rect x="294" y="39" width="12" height="5.5" rx="1.25" fill="none" stroke="#555555" />
+        <path d="M296 41.8h7m4-1v2" stroke="#555555" stroke-width="1.5" stroke-linecap="round" />
       </svg>
-      <path d="M45 229h32" stroke="#354f59" fill="none" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M45 229h32" stroke="#555555" fill="none" stroke-width="1.4" stroke-linecap="round" />
     </g>
   </defs>
   <g text-anchor="middle">
-    <g aria-label="无隔断" data-label="无隔断" fill="#264451" transform="translate(169.0000 34.0000) scale(0.0200000 -0.0200000)">
+    <g aria-label="无隔断" data-label="无隔断" fill="#333333" transform="translate(178.00 36.00) scale(0.014 -0.014)">
       <use href="#harmony-500-65e0" x="0" />
       <use href="#harmony-500-9694" x="1000" />
       <use href="#harmony-500-65ad" x="2000" />
     </g>
-    <g aria-label="有普通内边距" data-label="有普通内边距" fill="#264451" transform="translate(536.0000 34.0000) scale(0.0200000 -0.0200000)">
+    <g aria-label="有普通内边距" data-label="有普通内边距" fill="#333333" transform="translate(554.00 36.00) scale(0.014 -0.014)">
       <use href="#harmony-500-6709" x="0" />
       <use href="#harmony-500-666e" x="1000" />
       <use href="#harmony-500-901a" x="2000" />
@@ -119,16 +119,16 @@
       <use href="#harmony-500-8ddd" x="5000" />
     </g>
   </g>
-  <path d="M52 56v-9H346v9m103 0v-9h294v9" fill="none" stroke="#b9c7cf" stroke-width="1" />
+  <path d="M52 56v-9H346v9m103 0v-9h294v9" fill="none" stroke="#d5d5d5" stroke-width="1" />
   <g data-case="continuous" data-state="before" transform="translate(52 96)">
-    <g aria-label="延伸前" data-label="延伸前" fill="#536973" transform="translate(38.5000 -15.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="延伸前" data-label="延伸前" fill="#707070" transform="translate(43.00 -14.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5ef6" x="0" />
       <use href="#harmony-400-4f38" x="1000" />
       <use href="#harmony-400-524d" x="2000" />
     </g>
-    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#243846" />
+    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#333333" />
     <g clip-path="url(#screen)">
-      <rect width="122" height="236" fill="#f6fafb" />
+      <rect width="122" height="236" fill="#ffffff" />
       <path class="system" d="M0 0H122V21H0ZM0 220H122V236H0Z" />
       <path class="outer-sap" fill-rule="evenodd" d="M0 21H122V220H0ZM14 35H108V206H14Z" />
       <path class="inner-sap" fill-rule="evenodd" d="M14 35H108V206H14ZM28 49H94V192H28Z" />
@@ -138,14 +138,14 @@
     </g>
   </g>
   <g data-case="continuous" data-state="after" transform="translate(224 96)">
-    <g aria-label="延伸后" data-label="延伸后" fill="#536973" transform="translate(38.5000 -15.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="延伸后" data-label="延伸后" fill="#707070" transform="translate(43.00 -14.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5ef6" x="0" />
       <use href="#harmony-400-4f38" x="1000" />
       <use href="#harmony-400-540e" x="2000" />
     </g>
-    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#243846" />
+    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#333333" />
     <g clip-path="url(#screen)">
-      <rect width="122" height="236" fill="#f6fafb" />
+      <rect width="122" height="236" fill="#ffffff" />
       <path class="system" d="M0 0H122V21H0ZM0 220H122V236H0Z" />
       <path class="outer-sap" fill-rule="evenodd" d="M0 21H122V220H0ZM14 35H108V206H14Z" />
       <path class="inner-sap" fill-rule="evenodd" d="M14 35H108V206H14ZM28 49H94V192H28Z" />
@@ -156,7 +156,7 @@
       <use href="#page-content" x="42" y="110" />
       <use href="#system" />
     </g>
-    <g aria-label="到达窗口顶边" data-label="到达窗口顶边" fill="#3f5763" transform="translate(13.0000 264.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="到达窗口顶边" data-label="到达窗口顶边" fill="#333333" transform="translate(19.00 264.00) scale(0.014 -0.014)">
       <use href="#harmony-450-5230" x="0" />
       <use href="#harmony-450-8fbe" x="1000" />
       <use href="#harmony-450-7a97" x="2000" />
@@ -166,14 +166,14 @@
     </g>
   </g>
   <g data-case="blocked" data-state="before" transform="translate(449 96)">
-    <g aria-label="延伸前" data-label="延伸前" fill="#536973" transform="translate(38.5000 -15.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="延伸前" data-label="延伸前" fill="#707070" transform="translate(43.00 -14.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5ef6" x="0" />
       <use href="#harmony-400-4f38" x="1000" />
       <use href="#harmony-400-524d" x="2000" />
     </g>
-    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#243846" />
+    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#333333" />
     <g clip-path="url(#screen)">
-      <rect width="122" height="236" fill="#f6fafb" />
+      <rect width="122" height="236" fill="#ffffff" />
       <path class="system" d="M0 0H122V21H0ZM0 220H122V236H0Z" />
       <path class="outer-sap" fill-rule="evenodd" d="M0 21H122V220H0ZM14 35H108V206H14Z" />
       <path class="normal-padding" fill-rule="evenodd" d="M14 35H108V206H14ZM23 44H99V197H23Z" />
@@ -184,14 +184,14 @@
     </g>
   </g>
   <g data-case="blocked" data-state="after" transform="translate(621 96)">
-    <g aria-label="延伸后" data-label="延伸后" fill="#536973" transform="translate(38.5000 -15.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="延伸后" data-label="延伸后" fill="#707070" transform="translate(43.00 -14.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5ef6" x="0" />
       <use href="#harmony-400-4f38" x="1000" />
       <use href="#harmony-400-540e" x="2000" />
     </g>
-    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#243846" />
+    <rect x="-5" y="-5" width="132" height="246" rx="19" fill="#333333" />
     <g clip-path="url(#screen)">
-      <rect width="122" height="236" fill="#f6fafb" />
+      <rect width="122" height="236" fill="#ffffff" />
       <path class="system" d="M0 0H122V21H0ZM0 220H122V236H0Z" />
       <path class="outer-sap" fill-rule="evenodd" d="M0 21H122V220H0ZM14 35H108V206H14Z" />
       <path class="normal-padding" fill-rule="evenodd" d="M14 35H108V206H14ZM23 44H99V197H23Z" />
@@ -203,7 +203,7 @@
       <use href="#page-content" x="42" y="110" />
       <use href="#system" />
     </g>
-    <g aria-label="止于父容器避让区域" data-label="止于父容器避让区域" fill="#3f5763" transform="translate(-11.0000 264.0000) scale(0.0160000 -0.0160000)">
+    <g aria-label="止于父容器避让区域" data-label="止于父容器避让区域" fill="#333333" transform="translate(-2.00 264.00) scale(0.014 -0.014)">
       <use href="#harmony-450-6b62" x="0" />
       <use href="#harmony-450-4e8e" x="1000" />
       <use href="#harmony-450-7236" x="2000" />
@@ -217,7 +217,7 @@
   </g>
   <g class="legend">
     <rect class="outer-sap" x="158" y="379" width="15" height="12" rx="2" />
-    <g aria-label="祖父容器的安全区内边距" data-label="祖父容器的安全区内边距" fill="#344e5b" transform="translate(182.0000 391.0000) scale(0.0175000 -0.0175000)">
+    <g aria-label="祖父容器的安全区内边距" data-label="祖父容器的安全区内边距" fill="#333333" transform="translate(182.00 390.00) scale(0.014 -0.014)">
       <use href="#harmony-400-7956" x="0" />
       <use href="#harmony-400-7236" x="1000" />
       <use href="#harmony-400-5bb9" x="2000" />
@@ -231,7 +231,7 @@
       <use href="#harmony-400-8ddd" x="10000" />
     </g>
     <rect class="inner-sap" x="452" y="379" width="15" height="12" rx="2" />
-    <g aria-label="父容器的安全区内边距" data-label="父容器的安全区内边距" fill="#344e5b" transform="translate(476.0000 391.0000) scale(0.0175000 -0.0175000)">
+    <g aria-label="父容器的安全区内边距" data-label="父容器的安全区内边距" fill="#333333" transform="translate(476.00 390.00) scale(0.014 -0.014)">
       <use href="#harmony-400-7236" x="0" />
       <use href="#harmony-400-5bb9" x="1000" />
       <use href="#harmony-400-5668" x="2000" />
@@ -244,7 +244,7 @@
       <use href="#harmony-400-8ddd" x="9000" />
     </g>
     <rect class="system" x="65" y="407" width="15" height="12" rx="2" />
-    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#536973" transform="translate(90.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="系统避让区域" data-label="系统避让区域" fill="#707070" transform="translate(90.00 418.00) scale(0.012 -0.012)">
       <use href="#harmony-400-7cfb" x="0" />
       <use href="#harmony-400-7edf" x="1000" />
       <use href="#harmony-400-907f" x="2000" />
@@ -253,7 +253,7 @@
       <use href="#harmony-400-57df" x="5000" />
     </g>
     <rect class="normal-padding" x="213" y="407" width="15" height="12" rx="2" />
-    <g aria-label="普通内边距" data-label="普通内边距" fill="#536973" transform="translate(238.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="普通内边距" data-label="普通内边距" fill="#707070" transform="translate(238.00 418.00) scale(0.012 -0.012)">
       <use href="#harmony-400-666e" x="0" />
       <use href="#harmony-400-901a" x="1000" />
       <use href="#harmony-400-5185" x="2000" />
@@ -261,21 +261,21 @@
       <use href="#harmony-400-8ddd" x="4000" />
     </g>
     <rect class="target" x="358" y="407" width="15" height="12" rx="2" />
-    <g aria-label="目标组件" data-label="目标组件" fill="#536973" transform="translate(383.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="目标组件" data-label="目标组件" fill="#707070" transform="translate(383.00 418.00) scale(0.012 -0.012)">
       <use href="#harmony-400-76ee" x="0" />
       <use href="#harmony-400-6807" x="1000" />
       <use href="#harmony-400-7ec4" x="2000" />
       <use href="#harmony-400-4ef6" x="3000" />
     </g>
     <rect class="added" x="490" y="407" width="15" height="12" rx="2" />
-    <g aria-label="新增范围" data-label="新增范围" fill="#536973" transform="translate(515.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="新增范围" data-label="新增范围" fill="#707070" transform="translate(515.00 418.00) scale(0.012 -0.012)">
       <use href="#harmony-400-65b0" x="0" />
       <use href="#harmony-400-589e" x="1000" />
       <use href="#harmony-400-8303" x="2000" />
       <use href="#harmony-400-56f4" x="3000" />
     </g>
     <path class="old" d="M620 413h17" />
-    <g aria-label="延伸前的顶边" data-label="延伸前的顶边" fill="#536973" transform="translate(645.0000 419.0000) scale(0.0150000 -0.0150000)">
+    <g aria-label="延伸前的顶边" data-label="延伸前的顶边" fill="#707070" transform="translate(645.00 418.00) scale(0.012 -0.012)">
       <use href="#harmony-400-5ef6" x="0" />
       <use href="#harmony-400-4f38" x="1000" />
       <use href="#harmony-400-524d" x="2000" />
