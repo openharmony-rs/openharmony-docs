@@ -63,7 +63,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 3. 在应用主UIAbility的[onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)生命周期中，通过[Callee](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#callee)注册ON_START和ON_STOP回调函数。Callee回调注册随主UIAbility生命周期存在，随其销毁自动释放，无需手动注销。
 
 <!-- @[backgroundLoader_register_callee](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
-   
+
 ``` ts
 try {
   // 注册ON_START回调，当后台加载任务启动时触发funCallBack
@@ -82,7 +82,7 @@ try {
 1. 注册后台加载任务。
 
 <!-- @[backgroundLoader_registerTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
-   
+
 ``` ts
 const taskInfo: backgroundLoader.TaskInfo = {
   abilityName: abilityName,
@@ -102,7 +102,7 @@ try {
 2. 取消注册后台加载任务。
 
 <!-- @[backgroundLoader_unregisterTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
-   
+
 ``` ts
 const taskInfo: backgroundLoader.TaskInfo = {
   abilityName: abilityName,
@@ -122,7 +122,7 @@ try {
 3. 查询后台加载任务信息。
 
 <!-- @[backgroundLoader_getTaskInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
-   
+
 ``` ts
 try {
   const taskInfoData = await backgroundLoader.getTaskInfo(taskId);
@@ -141,7 +141,7 @@ try {
 1. 完成后台加载任务。
 
 <!-- @[backgroundLoader_finishTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
-   
+
 ``` ts
 const taskInfo: backgroundLoader.TaskInfo = {
   abilityName: abilityName,
