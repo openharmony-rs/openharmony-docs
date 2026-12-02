@@ -497,7 +497,7 @@ target_link_libraries(sample PUBLIC libnative_media_acodec.so)
 
    To continue decoding, you must call **OH_AudioCodec_Start()** again.
 
-   You need to call **OH_AudioCodec_Start()** in the following cases:
+   You need to call **OH_AudioCodec_Flush()** in the following cases:
    * Previously input data is no longer needed, for example, after seeking during demultiplexing.
    * To use the same decoder configuration after **AVCODEC_BUFFER_FLAGS_EOS** of the output buffer is set, call **OH_AudioCodec_Flush()** to refresh the decoder.
    * If a recoverable error occurs during the execution (**OH_AudioCodec_IsValid()** returns **true**), you can call **OH_AudioCodec_Flush()** to refresh the decoder and then call **OH_AudioCodec_Start()** to start decoding again.
