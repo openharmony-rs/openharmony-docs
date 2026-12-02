@@ -341,6 +341,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：14
 
 ## ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY
