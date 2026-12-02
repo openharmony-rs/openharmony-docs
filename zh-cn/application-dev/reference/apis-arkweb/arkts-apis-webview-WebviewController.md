@@ -6090,6 +6090,48 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
+## getDefaultUserAgentLite
+
+static getDefaultUserAgentLite(): string
+
+获取默认User-Agent的轻量接口，查询过程中不触发ArkWeb内核初始化。Lite指轻量化实现，即无需初始化ArkWeb内核即可获取默认User-Agent。
+
+> **说明：**
+>
+> - 与[getDefaultUserAgent](#getdefaultuseragent14)不同，本接口不会触发ArkWeb内核初始化，因此可在应用启动阶段调用，将默认User-Agent上报服务器，且不产生内核初始化带来的额外内存开销。
+>
+> - 与[getUserAgent](#getuseragent)的区别：getUserAgent为实例方法，需在关联Web组件后调用，返回当前Web组件使用的用户代理，若已通过[setCustomUserAgent](#setcustomuseragent10)设置自定义用户代理，则返回自定义值；本接口为静态方法，无需关联Web组件，始终返回默认User-Agent。
+>
+> - 若ArkWeb引擎库不可用，则返回空字符串。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**返回值：**
+
+| 类型     | 说明           |
+| ------ | ------------ |
+| string | ArkWeb默认User-Agent字符串，若未通过[setCustomUserAgent](#setcustomuseragent10)设置自定义用户代理，ArkWeb内核初始化完成后与[getUserAgent](#getuseragent)返回值一致。 |
+
+**示例：**
+
+```ts
+// EntryAbility.ets
+import { webview } from '@kit.ArkWeb';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+
+export default class EntryAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info("EntryAbility onCreate");
+    let defaultUserAgent = webview.WebviewController.getDefaultUserAgentLite();
+    console.info("defaultUserAgent: " + defaultUserAgent);
+  }
+}
+```
+
 ## enableAdsBlock<sup>12+</sup>
 
 enableAdsBlock(enable: boolean): void
