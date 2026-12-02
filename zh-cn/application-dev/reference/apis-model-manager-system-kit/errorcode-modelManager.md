@@ -86,7 +86,7 @@ Model not installed.
 
 **处理步骤**
 
-调用downloadModel()[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载并安装模型后重试。
+调用[downloadModel()](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)下载并安装模型后重试。
 
 ## 37002003 模型不支持
 
@@ -122,7 +122,7 @@ No new version available.
 
 **处理步骤**
 
-调用下载接口前，通过checkModelUpdate()[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)接口检查更新。
+调用下载接口前，通过[checkModelUpdate()](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)接口检查更新。
 
 ## 37003001 当前模型状态不允许操作
 
@@ -140,7 +140,7 @@ Operation not allowed in current state.
 
 **处理步骤**
 
-通过getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认当前操作的合法状态后重试。
+通过[getInstallModelInfo()](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认当前操作的合法状态后重试。
 
 ## 37003002 下载任务不存在
 
@@ -159,8 +159,8 @@ Download task not found.
 
 **处理步骤**
 
-1. 通过getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型状态，确认存在进行中的下载任务后重试。
-2. 重新调用downloadModel()[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)创建下载任务。
+1. 通过[getInstallModelInfo()](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型状态，确认存在进行中的下载任务后重试。
+2. 重新调用[downloadModel()](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)创建下载任务。
 
 ## 37003003 WLAN自动下载关闭
 
