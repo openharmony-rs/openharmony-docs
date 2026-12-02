@@ -2812,6 +2812,10 @@ changeFlag(flag: PanelFlag): void
 
 将输入法应用的面板状态改变为其他[PanelFlag](#panelflag10)形态，仅对[SOFT_KEYBOARD](#paneltype10)生效。
 
+> **注意：**
+>
+> 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800017。
+
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
