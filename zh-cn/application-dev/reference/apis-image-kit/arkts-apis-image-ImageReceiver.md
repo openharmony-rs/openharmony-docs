@@ -143,6 +143,50 @@ async function GetReceivingSurfaceIdFunc(): Promise<void> {
 }
 ```
 
+## getReceivingSurfaceIdSync
+
+getReceivingSurfaceIdSync(): string
+
+用于获取一个Surface ID供Camera或其他组件使用。同步返回结果。
+
+**系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型   | 说明                 |
+| ------ | -------------------- |
+| string | 返回Surface ID字符串。 |
+
+**示例：**
+
+ArkTS-Dyn示例：
+```ts
+function GetReceivingSurfaceIdSync(receiver : image.ImageReceiver) {
+  let surfaceId: string = receiver.getReceivingSurfaceIdSync();
+  console.info(`Succeeded in getting the ReceivingSurfaceId: ${surfaceId}.`);
+}
+```
+
+ArkTS-Sta示例：
+```ts
+function GetReceivingSurfaceIdSyncFunc(): void {
+  let size: image.Size = { height: 8192, width: 8 };
+  let receiver = image.createImageReceiver(size, image.ImageFormat.JPEG, 8);
+  if (receiver === undefined) {
+    console.error(0x00000, 'GetReceivingSurfaceIdSyncFunc', 'createImageReceiver failed!');
+    return;
+  }
+  let surfaceId: string = receiver.getReceivingSurfaceIdSync();
+  console.info(0x00000, 'GetReceivingSurfaceIdSyncFunc', 'getReceivingSurfaceIdSync success!');
+}
+```
+
 ## readLatestImage<sup>9+</sup>
 
 readLatestImage(callback: AsyncCallback\<Image>): void
