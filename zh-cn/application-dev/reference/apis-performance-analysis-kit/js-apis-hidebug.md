@@ -742,6 +742,7 @@ let limitSize: number = 1024 * 1024;
 
 try {
   let fileName: string = hidebug.startAppTraceCapture(tags, flag, limitSize);
+  console.info(`fileName = ${fileName}`);
   // code block
   // ...
   // code block
@@ -803,9 +804,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 let tags: number[] = [hidebug.tags.ABILITY_MANAGER, hidebug.tags.ARKUI];
 let flag: hidebug.TraceFlag = hidebug.TraceFlag.MAIN_THREAD;
 let limitSize: number = 1024 * 1024;
-
 try {
   let fileName: string = hidebug.startAppTraceCapture(tags, flag, limitSize);
+  console.info(`fileName = ${fileName}`);
   // code block
   // ...
   // code block
@@ -1902,8 +1903,8 @@ ArkTS-Sta: enableGwpAsanGrayscale(options?: GwpAsanOptions, duration?: int): voi
 
 **参数**：
 
-| 参数名   | 类型                                  | 必填 | 说明   |
-|---------|-------------------------------------|--------|-----|
+| 参数名   | 类型   | 必填 | 说明   |
+|---------|---------|--------|-----|
 | options | [GwpAsanOptions](#gwpasanoptions20) | 否 | GWP-ASan配置项。未设置时，使用默认参数。|
 | duration | ArkTS-Dyn: number<br> ArkTS-Sta: int | 否 | GWP-ASan持续时间，单位为天，默认值为7。需传入大于0的正整数。 |
 
