@@ -58,7 +58,7 @@ registerTask(taskInfo: TaskInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9710001 | Memory operation failed. |
 | 9710002 | Parcel operation failed. |
 | 9710003 | Background loader service operation failed. |
@@ -119,12 +119,13 @@ unregisterTask(taskInfo: TaskInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9710001 | Memory operation failed. |
 | 9710002 | Parcel operation failed. |
 | 9710003 | Background loader service operation failed. |
 | 9710004 | Parameter error. |
 | 9710005 | Background load failed. |
+| 9710006 | Background load prohibited. |
 
 **示例：**
 
@@ -153,23 +154,22 @@ unregisterTask(taskInfo: TaskInfo): void
   function BackgroundLoaderOnStart(parcelData: rpc.MessageSequence): rpc.Parcelable {
     console.info(`background loader Task OnStart`);
 
+    // taskId和abilityName为应用注册后台加载任务时指定的值
+    let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
+    };
     try {
         // TODO: 执行应用后台加载的业务逻辑
         BackgroundLoadBusinessLogic();
+        // 通知系统后台加载任务处理完成
+        backgroundLoader.finishTask(taskInfo);
     } catch (error) {
-        // 如果是应用后台处理逻辑抛出异常且是严重错误，则应用取消注册ON_START和ON_STOP回调，再取消注册后台加载任务
-        console.error(`backgroundLoader.finishTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-        this.callee.off(backgroundLoader.ON_START);
-        this.callee.off(backgroundLoader.ON_STOP);
+        // 如果业务逻辑出现严重错误，需要先取消注册ON_START和ON_STOP回调，再取消注册后台加载任务。
+        // 注意：取消注册回调需在UIAbility上下文（this）中通过this.callee.off执行。
+        console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
         backgroundLoader.unregisterTask(taskInfo);
     }
-
-    // 通知系统后台加载任务处理完成，taskId和abilityName是注册时的值
-    let taskInfo:  backgroundLoader.TaskInfo = {
-        taskId: 1,
-        abilityName: 'EntryAbility'
-    };
-    backgroundLoader.finishTask(taskInfo);
     return new ReplyParcelable();
   }
 
@@ -241,12 +241,12 @@ getTaskInfo(taskId: number): Promise\<TaskInfo>
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9710001 | Memory operation failed. |
 | 9710002 | Parcel operation failed. |
 | 9710003 | Background loader service operation failed. |
 | 9710004 | Parameter error. |
-| 9710005 | Background load failed. |
+| 9710006 | Background load prohibited. |
 
 **示例：**
 
@@ -289,11 +289,12 @@ finishTask(taskInfo: TaskInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9710001 | Memory operation failed. |
 | 9710002 | Parcel operation failed. |
 | 9710003 | Background loader service operation failed. |
 | 9710004 | Parameter error. |
+| 9710005 | Background load failed. |
 
 **示例：**
 
@@ -317,9 +318,10 @@ finishTask(taskInfo: TaskInfo): void
     console.info(`background loader Task OnStart`);
     // TODO: 执行应用后台加载的业务逻辑
     try {
+        // taskId和abilityName为应用注册后台加载任务时指定的值，应用应使用与注册时一致的值
         let taskInfo:  backgroundLoader.TaskInfo = {
-            taskId: parcelData.readInt(),
-            abilityName: parcelData.readString()
+            taskId: 1,
+            abilityName: 'TestAppMainUIAbility'
         };
         // 应用调用finishTask通知系统后台加载任务处理完成，系统会对应用进程进行管控。应用要确保调用finishTask时，业务执行完毕，避免业务逻辑未完成而导致的功能问题或异常。
         backgroundLoader.finishTask(taskInfo);

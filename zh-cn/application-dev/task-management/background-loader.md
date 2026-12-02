@@ -81,11 +81,11 @@
 
 1. 注册后台加载任务。
 
-   <!-- @[backgroundLoader_registerTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   <!-- @[backgroundLoader_registerTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
    ``` TypeScript
    const taskInfo: backgroundLoader.TaskInfo = {
-     abilityname: abilityname,
+     abilityName: abilityName,
      taskId: taskId
    };
    try {
@@ -101,11 +101,11 @@
 
 2. 取消注册后台加载任务。
 
-   <!-- @[backgroundLoader_unregisterTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   <!-- @[backgroundLoader_unregisterTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
    ``` TypeScript
    const taskInfo: backgroundLoader.TaskInfo = {
-     abilityname: abilityname,
+     abilityName: abilityName,
      taskId: taskId
    };
    try {
@@ -121,11 +121,11 @@
 
 3. 查询后台加载任务信息。
 
-   <!-- @[backgroundLoader_getTaskInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   <!-- @[backgroundLoader_getTaskInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
    ``` TypeScript
    try {
-     const taskInfoData = backgroundLoader.getTaskInfo(taskId);
+     const taskInfoData = await backgroundLoader.getTaskInfo(taskId);
      const result = `taskId=${taskInfoData.taskId}, abilityName=${taskInfoData.abilityName}`;
      hilog.info(DOMAIN, 'testTag', 'getTaskInfo result: %{public}s', result);
      return result;
@@ -140,11 +140,11 @@
 
 1. 完成后台加载任务。
 
-   <!-- @[backgroundLoader_finishTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   <!-- @[backgroundLoader_finishTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
    ``` TypeScript
    const taskInfo: backgroundLoader.TaskInfo = {
-     abilityname: abilityname,
+     abilityName: abilityName,
      taskId: taskId
    };
    try {
