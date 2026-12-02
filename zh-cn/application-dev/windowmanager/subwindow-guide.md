@@ -30,20 +30,20 @@
    let windowStage_: window.WindowStage | undefined = undefined;
    let subWindowClass: window.Window | undefined = undefined;
    // ...
-         // 获取windowStage
+         // 获取windowStage（EntryAbility已在onWindowStageCreate()中将windowStage存入AppStorage）。
          windowStage_ = AppStorage.get('windowStage');
          // 创建应用子窗口。
          if (windowStage_ == null) {
            console.error('Failed to create the subwindow. Cause: windowStage_ is null');
          } else {
-           // 1.使用createSubWindow接口创建子窗
+           // 1.使用createSubWindow()接口创建子窗
            windowStage_.createSubWindow('SubWindow', (err, data) => {
              if (err?.code) {
                console.error(`Failed to create the subwindow. Cause code: ${err.code}, message: ${err.message}`);
              }
              subWindowClass = data;
              if (!subWindowClass) {
-               console.error('subWindowClass is null');
+               console.error('Failed to create the subwindow. Cause: subWindowClass is null');
                return;
              }
              console.info('Succeeded in creating the subwindow. Data: ' + JSON.stringify(data));
@@ -57,7 +57,7 @@
    ``` TypeScript
    let independentWindowClass: window.Window | undefined = undefined;
    // ...
-       // 获取windowStage
+       // 获取windowStage（EntryAbility已在onWindowStageCreate()中将windowStage存入AppStorage）。
        windowStage_ = AppStorage.get('windowStage');
        // 1.创建独立子窗口。
        // ...
@@ -70,12 +70,14 @@
            promise.then((data: window.Window | undefined) => {
              independentWindowClass = data;
              if (!independentWindowClass) {
-               console.error('independentSubWindowClass is null');
+               console.error('Failed to create the subwindow. Cause: independentWindowClass is null');
                return;
              }
              console.info(`Succeeded in creating the subwindow. Data: ${JSON.stringify(data)}`);
              // ...
-             });
+           }).catch((err: BusinessError) => {
+             console.error(`Failed to create the subwindow. Cause code: ${err.code}, message: ${err.message}`);
+           });
    ```
 
 2. 设置子窗口属性。
@@ -156,7 +158,7 @@
    <!-- @[destroy_independent_subWindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/pages/Index.ets) -->  
    
    ``` TypeScript
-   // 4.销毁子窗口。当不再需要子窗口时，可根据具体实现逻辑，使用destroyWindow对其进行销毁。
+   // 4.销毁子窗口。当不再需要子窗口时，可根据具体实现逻辑，使用destroyWindow()对其进行销毁。
    independentWindowClass.destroyWindow((err) => {
      if (err?.code) {
        console.error(`Failed to destroy the window. Cause code: ${err.code}, message: ${err.message}`);
