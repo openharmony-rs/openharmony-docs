@@ -16,7 +16,7 @@
  
  ``` TypeScript
  this.getUIContext().getPromptAction()
-   .openMenu(this.contentNode, { id: targetId }, {
+   .openMenu(this.contentNode, { id: 'button' }, {
      enableArrow: true
    })
    .then(() => {
@@ -47,51 +47,15 @@
  ``` TypeScript
  @Builder
  export function buildText(params: Params) {
-   Popup({
-     // 设置图标内容
-     icon: {
-       // 请将$r('app.media.app_icon')替换为实际资源文件
-       image: $r('app.media.app_icon'),
-       width: 32,
-       height: 32,
-       fillColor: Color.White,
-       borderRadius: 10
-     } as PopupIconOptions,
-     // 设置文字内容
-     title: {
-       text: `This is a Popup title 1`,
-       fontSize: 20,
-       fontColor: Color.Black,
-       fontWeight: FontWeight.Normal
-     } as PopupTextOptions,
-     // 设置消息内容
-     message: {
-       text: `This is a Popup message 1`,
-       fontSize: 15,
-       fontColor: Color.Black
-     } as PopupTextOptions,
-     // 设置按钮内容
-     buttons: [{
-       text: 'confirm',
-       action: () => {
-         hilog.info(0xFF00, 'globalOpenMenu', 'confirm button click');
-       },
-       fontSize: 15,
-       fontColor: Color.Black,
-     },
-       {
-         text: 'cancel',
-         action: () => {
-           hilog.info(0xFF00, 'globalOpenMenu', 'cancel button click');
-         },
-         fontSize: 15,
-         fontColor: Color.Black
-       },] as [PopupButtonOptions?, PopupButtonOptions?]
-   })
+   Column() {
+     Menu() {
+       MenuItem({ startIcon: $r('app.media.startIcon'), content: '菜单选项1' })
+       MenuItem({ startIcon: $r('app.media.startIcon'), content: '菜单选项2' })
+     }
+   }
+   .width('80%')
+   .padding('20lpx')
  }
- 
- let contentNode: ComponentContent<Object> =
-   new ComponentContent(uiContext, wrapBuilder(buildText), message, { nestingBuilderSupported: true });
  ```
  
  
