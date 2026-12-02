@@ -13,7 +13,7 @@
 
 ## 导入模块
 
-``` TypeScript
+``` ts
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 ```
 ## 常量
@@ -68,7 +68,7 @@ registerTask(taskInfo: TaskInfo): void
 
 **示例：**
 
-``` TypeScript
+``` ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -128,7 +128,7 @@ unregisterTask(taskInfo: TaskInfo): void
 
 **示例：**
 
-``` TypeScript
+``` ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -164,7 +164,6 @@ function BackgroundLoaderOnStart(parcelData: rpc.MessageSequence): rpc.Parcelabl
     // 通知系统后台加载任务处理完成
     backgroundLoader.finishTask(taskInfo);
   } catch (error) {
-    // 如果业务逻辑出现严重错误，需要先取消注册ON_START和ON_STOP回调，再取消注册后台加载任务。
     // 注意：取消注册回调需在UIAbility上下文（this）中通过this.callee.off执行。
     console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     backgroundLoader.unregisterTask(taskInfo);
@@ -244,15 +243,15 @@ getTaskInfo(taskId: number): Promise\<TaskInfo>
 
 **示例：**
 
-``` TypeScript
+``` ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
 let taskId: number = 1;
 backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
-    console.info(`workschedulerLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
+    console.info(`backgroundLoaderLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
   }).catch((error: BusinessError) => {
-    console.error(`workschedulerLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
+    console.error(`backgroundLoaderLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
   });
 ``` 
 
@@ -292,7 +291,7 @@ finishTask(taskInfo: TaskInfo): void
 
 **示例：**
 
-``` TypeScript
+``` ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
