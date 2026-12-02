@@ -294,10 +294,6 @@ switchInputMethod(target: InputMethodProperty, callback: AsyncCallback&lt;boolea
 - API版本9-10：ohos.permission.CONNECT_IME_ABILITY
 - API版本11+：N/A
 
-**需要权限：**
-- API版本9-10：ohos.permission.CONNECT_IME_ABILITY
-- API版本11+：N/A
-
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **参数：**
