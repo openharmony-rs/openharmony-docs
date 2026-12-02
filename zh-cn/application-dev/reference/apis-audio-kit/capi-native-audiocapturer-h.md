@@ -72,7 +72,7 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 
 **需要权限：** 
 
-- API版本26.0.1+：N/A
+- API版本26.1.0+：N/A
 - API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
@@ -129,7 +129,7 @@ OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer)
 
 **需要权限：** 
 
-- API版本26.0.1+：N/A
+- API版本26.1.0+：N/A
 - API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
@@ -159,7 +159,7 @@ OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer)
 
 **需要权限：** 
 
-- API版本26.0.1+：N/A
+- API版本26.1.0+：N/A
 - API版本10-26.0.1：ohos.permission.MICROPHONE
 
 **起始版本：** 10
