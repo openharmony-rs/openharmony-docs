@@ -224,9 +224,9 @@ policy.getAppNetAccessPolicy().then((policyInfo: policy.NetAccessPolicy) => {
 
 应用联网策略信息。
 
-**ArkTS-Dyn起始版本：** 26.1.0
+**ArkTS-Dyn起始版本：** 26.0.0
  
-**ArkTS-Sta起始版本：** 26.1.0
+**ArkTS-Sta起始版本：** 26.0.0
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
