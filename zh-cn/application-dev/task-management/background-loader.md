@@ -64,7 +64,7 @@
      // 注册ON_STOP回调，当后台加载任务停止时触发onStopCallBack
      this.callee.on(backgroundLoader.ON_STOP, onStopCallBack);
    } catch (error) {
-     console.error(`Callee.on catch error, error.code: ${error.code}, error.message: ${error.message}`);
+     Logger.error(TAG, `Callee.on catch error, error.code: ${error.code}, error.message: ${error.message}`);
    }
    ```
 
