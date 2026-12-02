@@ -71,7 +71,7 @@ try {
   // 注册ON_STOP回调，当后台加载任务停止时触发onStopCallBack
   this.callee.on(backgroundLoader.ON_STOP, onStopCallBack);
 } catch (error) {
-  console.error(`Callee.on catch error, error.code: ${error.code}, error.message: ${error.message}`);
+  Logger.error(TAG, `Callee.on catch error, error.code: ${error.code}, error.message: ${error.message}`);
 }
 ```
 
@@ -90,11 +90,11 @@ const taskInfo: backgroundLoader.TaskInfo = {
 };
 try {
   backgroundLoader.registerTask(taskInfo);
-  hilog.info(DOMAIN, 'testTag', 'registerTask successes');
+  Logger.info(TAG, 'registerTask successes');
   return 'Success';
 } catch (err) {
   const errMsg = JSON.stringify(err);
-  hilog.error(DOMAIN, 'testTag', 'registerTask failed: %{public}s', errMsg);
+  Logger.error(TAG, `registerTask failed: ${errMsg}`);
   return `Failed: ${(err as BusinessError).message ?? errMsg}`;
 }
 ```
@@ -110,11 +110,11 @@ const taskInfo: backgroundLoader.TaskInfo = {
 };
 try {
   backgroundLoader.unregisterTask(taskInfo);
-  hilog.info(DOMAIN, 'testTag', 'unregisterTask successes');
+  Logger.info(TAG, 'unregisterTask successes');
   return 'Success';
 } catch (err) {
   const errMsg = JSON.stringify(err);
-  hilog.error(DOMAIN, 'testTag', 'unregisterTask failed: %{public}s', errMsg);
+  Logger.error(TAG, `unregisterTask failed: ${errMsg}`);
   return `Failed: ${(err as BusinessError).message ?? errMsg}`;
 }
 ```
@@ -127,11 +127,11 @@ try {
 try {
   const taskInfoData = await backgroundLoader.getTaskInfo(taskId);
   const result = `taskId=${taskInfoData.taskId}, abilityName=${taskInfoData.abilityName}`;
-  hilog.info(DOMAIN, 'testTag', 'getTaskInfo result: %{public}s', result);
+  Logger.info(TAG, `getTaskInfo result: ${result}`);
   return result;
 } catch (err) {
   const errMsg = JSON.stringify(err);
-  hilog.error(DOMAIN, 'testTag', 'getTaskInfo failed: %{public}s', errMsg);
+  Logger.error(TAG, `getTaskInfo failed: ${errMsg}`);
   return `Failed: ${(err as BusinessError).message ?? errMsg}`;
 }
 ```
@@ -149,11 +149,11 @@ const taskInfo: backgroundLoader.TaskInfo = {
 };
 try {
   backgroundLoader.finishTask(taskInfo);
-  hilog.info(DOMAIN, 'testTag', 'finishTask successes');
+  Logger.info(TAG, 'finishTask successes');
   return 'Success';
 } catch (err) {
   const errMsg = JSON.stringify(err);
-  hilog.error(DOMAIN, 'testTag', 'finishTask failed: %{public}s', errMsg);
+  Logger.error(TAG, `finishTask failed: ${errMsg}`);
   return `Failed: ${(err as BusinessError).message ?? errMsg}`;
 }
 ```
