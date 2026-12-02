@@ -45,7 +45,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <vector>
 #include <string>
 
-static std::vector<uint8_t> doTestSm2Enc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
+static std::vector<uint8_t> DoTestSm2Enc(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &plainText)
 {
     std::vector<uint8_t> cipherText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -76,7 +76,7 @@ static std::vector<uint8_t> doTestSm2Enc(OH_CryptoKeyPair *keyPair, std::vector<
     return cipherText;
 }
 
-static std::vector<uint8_t> doTestSm2Dec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
+static std::vector<uint8_t> DoTestSm2Dec(OH_CryptoKeyPair *keyPair, std::vector<uint8_t> &encryptText)
 {
     std::vector<uint8_t> decryptText;
     OH_CryptoAsymCipher *cipher = nullptr;
@@ -107,7 +107,7 @@ static std::vector<uint8_t> doTestSm2Dec(OH_CryptoKeyPair *keyPair, std::vector<
     return decryptText;
 }
 
-OH_Crypto_ErrCode doTestSm2EncMessage()
+OH_Crypto_ErrCode DoTestSm2EncMessage()
 {
     OH_CryptoAsymKeyGenerator *keyGen = nullptr;
     OH_Crypto_ErrCode ret = OH_CryptoAsymKeyGenerator_Create("SM2_256", &keyGen);
@@ -123,8 +123,8 @@ OH_Crypto_ErrCode doTestSm2EncMessage()
 
     std::string message = "This is a test";
     std::vector<uint8_t> plainText(message.begin(), message.end());
-    std::vector<uint8_t> cipherText = doTestSm2Enc(keyPair, plainText);
-    std::vector<uint8_t> decryptText = doTestSm2Dec(keyPair, cipherText);
+    std::vector<uint8_t> cipherText = DoTestSm2Enc(keyPair, plainText);
+    std::vector<uint8_t> decryptText = DoTestSm2Dec(keyPair, cipherText);
 
     if ((plainText.size() != decryptText.size()) ||
         (!std::equal(plainText.begin(), plainText.end(), decryptText.begin()))) {

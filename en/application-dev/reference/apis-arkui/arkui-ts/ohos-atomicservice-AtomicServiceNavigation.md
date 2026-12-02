@@ -6,7 +6,7 @@
 <!--Designer: @autojuan-->
 <!--Tester: @tinygreyy-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9565996d2e930ae6bbfb6f527d4215a607908314 translatedAt=2026-08-28T01:35:00.028Z pushedAt=2026-08-28T06:37:39.838Z -->
+<!-- md-trans-meta sourceCommit=29e30a1f0034f2889b08036b65b8a7e1b01bb571 translatedAt=2026-11-26T12:14:40.968Z pushedAt=2026-11-27T09:24:32.933Z nl=1 -->
 
 It is used as the root container of a Page. By default, it includes a title bar and a content area. In the content area, the home page displays navigation content by default, while non-home pages display the child components of [NavDestination](ts-basic-components-navdestination.md). The home page and non-home pages are switched through routing.
 
@@ -75,7 +75,6 @@ AtomicServiceNavigation({
 | modeChangeCallback | Callback\<[NavigationMode](ts-basic-components-navigation.md#navigationmode9)\>| No| - | Callback invoked when the component is displayed for the first time or its display mode switches between single-column and dual-column. The default value is undefined.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 
 ## TitleOptions
-
 Title bar options.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -89,7 +88,6 @@ Title bar options.
 | titleIcon<sup>18+</sup> | [Resource](ts-types.md#resource) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-modifier.md) | No | Yes | Icon of the title bar. Default value: **$r('sys.media.ohos_id_color_titlebar_icon')**.<br>When **titleBarType** is set to **TitleBarType.ROUND_ICON** or **TitleBarType.SQUARED_ICON**, setting this parameter causes the title content not to be displayed.<br>**Atomic service API:** This API can be used in atomic services since API version 18. |
 
 ## GradientBackground<sup>18+</sup>
-
 Defines the options for the brand gradient color.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
@@ -122,7 +120,6 @@ Builder used to create the content of the **NavDestination** component.
 | param | Object | No| Settings of the [NavDestination](ts-basic-components-navdestination.md) page. The default value is undefined.|
 
 ## MixMode<sup>18+</sup>
-
 Defines the options for the background color blend mode.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
@@ -136,7 +133,6 @@ Defines the options for the background color blend mode.
 | TOWARDS  | 3 | One color gradually blends into the other.|
 
 ## TitleBarType<sup>18+</sup>
-
 Enumerates the title bar types. The default type is **ROUND_ICON**.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
@@ -150,7 +146,6 @@ Enumerates the title bar types. The default type is **ROUND_ICON**.
 | DRAWER | 3 | Drawer style.|
 
 ## GradientAlpha<sup>18+</sup>
-
 Defines the options for the opacity of the gradient color display area.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
@@ -165,7 +160,6 @@ Defines the options for the opacity of the gradient color display area.
 | OPACITY_100| 4 | 1.0 opacity.|
 
 ## BackgroundTheme<sup>18+</sup>
-
 Defines the options for the background color of the navigation bar.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
@@ -179,7 +173,6 @@ Defines the options for the background color of the navigation bar.
 | DEFAULT  | 3 | Light gray theme, with the color value of #F1F3F5.|
 
 ## SideBarOptions<sup>18+</sup>
-
 Defines sidebar options.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
@@ -195,12 +188,11 @@ Defines sidebar options.
 ## Examples
 
 ### Example 1: Setting the Layout and Gradient Background
-
 This example demonstrates the basic style and gradient background of **AtomicServiceNavigation**.
 
 ```ts
-import { AtomicServiceNavigation, MixMode, GradientAlpha, BackgroundTheme } from '@kit.ArkUI';
-import { AtomicServiceTabs, TabBarOptions, TabBarPosition } from '@kit.ArkUI';
+import { AtomicServiceNavigation, MixMode, GradientAlpha, BackgroundTheme, AtomicServiceTabs, TabBarOptions, TabBarPosition } from '@kit.ArkUI';
+
 @Entry
 @Component
 struct Index {
@@ -336,8 +328,7 @@ export struct PageTwo {
 This example sets the drawer mode in wide-screen scenarios (width greater than 600 vp) and inserts custom layouts into the title bar.
 
 ```ts
-import { AtomicServiceNavigation, TitleBarType } from '@kit.ArkUI';
-import { AtomicServiceTabs, TabBarOptions, TabBarPosition } from '@kit.ArkUI';
+import { AtomicServiceNavigation, TitleBarType, AtomicServiceTabs, TabBarOptions, TabBarPosition } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -468,7 +459,6 @@ export struct PageTwo {
   }
 }
 ```
-
 ![](figures/AtomicServiceNavigationDemo03.png)
 
 ### Example 3: Configuring the Sidebar
@@ -476,8 +466,7 @@ export struct PageTwo {
 This example sets the sidebar background color and content style.
 
 ```ts
-import { AtomicServiceNavigation, TitleBarType } from '@kit.ArkUI';
-import { AtomicServiceTabs, TabBarOptions, TabBarPosition } from '@kit.ArkUI';
+import { AtomicServiceNavigation, TitleBarType, AtomicServiceTabs, TabBarOptions, TabBarPosition } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -609,5 +598,4 @@ export struct PageTwo {
   }
 }
 ```
-
 ![](figures/AtomicServiceNavigationDemo04.png)

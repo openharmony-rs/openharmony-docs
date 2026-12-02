@@ -166,6 +166,7 @@
       - [按键事件](arkui-ts/ts-universal-events-key.md)
       - [表冠事件](arkui-ts/ts-universal-events-crown.md)
       - [焦点轴事件](arkui-ts/ts-universal-events-focus-axis.md)
+      - [触控板原始事件](arkui-ts/ts-universal-events-touchpad.md)
     - 交互响应事件<!--interaction-events-->
       - [点击事件](arkui-ts/ts-universal-events-click.md)
       - [拖拽事件](arkui-ts/ts-universal-events-drag-drop.md)
@@ -174,7 +175,7 @@
       <!--DelEnd-->
       - [焦点事件](arkui-ts/ts-universal-focus-event.md)
       - [悬浮事件](arkui-ts/ts-universal-events-hover.md)
-      - [组件快捷键事件](arkui-ts/ts-universal-events-keyboardshortcut.md)
+      - [快捷键事件](arkui-ts/ts-universal-events-keyboardshortcut.md)
       - [键盘判断事件](arkui-ts/ts-universal-events-onneedsoftkeyboard.md)
     - 交互事件分发控制<!--event-dispatch-control-->
       - [自定义事件拦截](arkui-ts/ts-universal-attributes-on-touch-intercept.md)
@@ -340,13 +341,22 @@
   - 导航与切换<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (系统接口)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
     - [ToolBarItem](arkui-ts/ts-basic-components-toolbaritem.md)
+    <!--Del-->
+    - [Tabs (系统接口)](arkui-ts/ts-container-tabs-sys.md)
+    <!--DelEnd-->
   - 按钮与选择<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (系统接口)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [Checkbox](arkui-ts/ts-basic-components-checkbox.md)
     - [CheckboxGroup](arkui-ts/ts-basic-components-checkboxgroup.md)
@@ -561,6 +571,12 @@
     - [ChipV2](arkui-ts/ohos-arkui-advanced-ChipV2.md)
     - [ChipGroup](arkui-ts/ohos-arkui-advanced-ChipGroup.md)
     - [ChipGroupV2](arkui-ts/ohos-arkui-advanced-ChipGroupV2.md)
+    <!--Del-->
+    - [Chip (系统接口)](arkui-ts/ohos-arkui-advanced-Chip-sys.md)
+    - [ChipV2 (系统接口)](arkui-ts/ohos-arkui-advanced-ChipV2-sys.md)
+    - [ChipGroup (系统接口)](arkui-ts/ohos-arkui-advanced-ChipGroup-sys.md)
+    - [ChipGroupV2 (系统接口)](arkui-ts/ohos-arkui-advanced-ChipGroupV2-sys.md)
+    <!--DelEnd-->
     - [ComposeListItem](arkui-ts/ohos-arkui-advanced-ComposeListItem.md)
     - [ComposeListItemV2](arkui-ts/ohos-arkui-advanced-ComposeListItemV2.md)
     - [ComposeTitleBar](arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)
@@ -583,6 +599,10 @@
     - [ProgressButtonV2](arkui-ts/ohos-arkui-advanced-ProgressButtonV2.md)
     - [SegmentButton](arkui-ts/ohos-arkui-advanced-SegmentButton.md)
     - [SegmentButtonV2](arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)
+    <!--Del-->
+    - [SegmentButton (系统接口)](arkui-ts/ohos-arkui-advanced-SegmentButton-sys.md)
+    - [SegmentButtonV2 (系统接口)](arkui-ts/ohos-arkui-advanced-SegmentButtonV2-sys.md)
+    <!--DelEnd-->
     - [SelectTitleBar](arkui-ts/ohos-arkui-advanced-SelectTitleBar.md)
     - [SelectionMenu](arkui-ts/ohos-arkui-advanced-SelectionMenu.md)
     - [SplitLayout](arkui-ts/ohos-arkui-advanced-SplitLayout.md)
@@ -592,6 +612,7 @@
     - [SwipeRefresherV2](arkui-ts/ohos-arkui-advanced-SwipeRefresherV2.md)
     - [TabTitleBar](arkui-ts/ohos-arkui-advanced-TabTitleBar.md)
     - [ToolBar](arkui-ts/ohos-arkui-advanced-ToolBar.md)
+    - [ToolBarContainer](arkui-ts/ohos-arkui-advanced-ToolBarContainer.md)
     - [ToolBarV2](arkui-ts/ohos-arkui-advanced-ToolBarV2.md)
     - [TreeView](arkui-ts/ohos-arkui-advanced-TreeView.md)
     - [TreeViewV2](arkui-ts/ohos-arkui-advanced-TreeViewV2.md)
@@ -987,6 +1008,7 @@
     - [ArkUI_PickerIndicatorBackground](capi-arkui-nativemodule-arkui-pickerindicatorbackground.md)
     - [ArkUI_PickerIndicatorDivider](capi-arkui-nativemodule-arkui-pickerindicatordivider.md)
     - [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)
+    - [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)
     - [OH_ArkUI_DecorationStyleOptions](capi-arkui-nativemodule-oh-arkui-decorationstyleoptions.md)
     - [OH_ArkUI_TextDataDetectorConfig](capi-arkui-nativemodule-oh-arkui-textdatadetectorconfig.md)
     - [OH_ArkUI_TextEditorSelectionMenuOptions](capi-arkui-nativemodule-oh-arkui-texteditorselectionmenuoptions.md)
@@ -1002,6 +1024,8 @@
     - [OH_ArkUI_LinearGradientOptions](capi-arkui-nativemodule-oh-arkui-lineargradientoptions.md)
     - [OH_ArkUI_RadialGradientOptions](capi-arkui-nativemodule-oh-arkui-radialgradientoptions.md)
     - [OH_ArkUI_NativeModule_LineSpacingOptions](capi-arkui-nativemodule-oh-arkui-nativemodule-linespacingoptions.md)
+    - [OH_ArkUI_KeyboardShortcutKey](capi-arkui-nativemodule-oh-arkui-keyboardshortcutkey.md)
+    - [OH_ArkUI_ApplicationShortcutCallbackInfo](capi-arkui-nativemodule-oh-arkui-applicationshortcutcallbackinfo.md)
 - 错误码<!--arkui-arkts-errcode-->
   - UI界面<!--arkui-ui-arkts-errcode-->
     - [接口调用异常错误码](errorcode-internal.md)

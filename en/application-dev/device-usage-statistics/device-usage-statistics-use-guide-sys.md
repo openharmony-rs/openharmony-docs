@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=a60989359172fe977b9570d828e33a8aefe08845 translatedAt=2026-11-03T13:00:53.698Z pushedAt=2026-11-03T13:00:53.698Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c88c45dd06fce0a5c1484ed830bac3b07d58bbc0 translatedAt=2026-11-30T10:20:57.639Z nl=1 -->
 
 ## When to Use
 
@@ -97,7 +97,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
     // Promise mode
     usageStatistics.queryBundleStatsInfos(0, 20000000000000).then((res: usageStatistics.BundleStatsMap) => {
         console.info('BUNDLE_ACTIVE queryBundleStatsInfos promise success.');
-        console.info('BUNDLE_ACTIVE queryBundleStatsInfos callback result ' + JSON.stringify(res));
+        console.info('BUNDLE_ACTIVE queryBundleStatsInfos promise result ' + JSON.stringify(res));
     }).catch( (err : BusinessError) => {
         console.error('BUNDLE_ACTIVE queryBundleStatsInfos promise failed. code is: ' + err.code + ',message is: ' + err.message);
     });
@@ -395,7 +395,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 
     // Promise mode
     function  onBundleGroupChanged (res: usageStatistics.AppGroupCallbackInfo) {
-        console.info('BUNDLE_ACTIVE registerAppGroupCallBack RegisterGroupCallBack callback success.');
+        console.info('BUNDLE_ACTIVE onBundleGroupChanged RegisterGroupCallBack callback success.');
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appOldGroup is : ' + res.appOldGroup);
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result appNewGroup is : ' + res.appNewGroup);
         console.info('BUNDLE_ACTIVE registerAppGroupCallBack result changeReason is : ' + res.changeReason);

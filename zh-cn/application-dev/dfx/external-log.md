@@ -35,11 +35,11 @@ external_log是应用沙箱内的故障日志文件路径，当应用通过HiApp
 
 ## 日志规格
 
-external_log目录包含/data/storage/el2/log/hiappevent、/data/storage/el2/log/watchdog、/data/storage/el2/log/resourcelimit。
+external_log目录包含/data/storage/el2/log/hiappevent、/data/storage/el2/log/resourcelimit。
 
 日志规格可参考[系统事件故障日志目录规格](./hiappevent-intro.md#系统事件故障日志目录规格)。
 
-沙箱故障日志目录阈值：
+HiAppEvent通知应用清理沙箱故障日志的目录阈值：
 
 1. /data/storage/el2/log/hiappevent/ 目录达到4MB时通知应用清理删除external_log文件。
 

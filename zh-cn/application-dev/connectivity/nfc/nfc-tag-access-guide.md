@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍NFC标签前台读写、后台读写与NDEF标签定制的实现方式，涵盖技术类型声明、权限配置、标签对象获取及数据读写流程。"
+keywords: [NFC标签, 标签读写, 前台读写, 后台读写, NDEF, IsoDep, 碰一碰, Airtouch]
+doctype: guide
+status: active
+---
 # NFC标签读写开发指南
 
 <!--Kit: Connectivity Kit-->
@@ -162,6 +169,7 @@ async function readerModeCb(error: BusinessError, tagInfo: tag.TagInfo) {
 
     // 使用IsoDep技术连接到NFC标签
     try {
+      // connect是同步接口存在耗时，实际调用时请按需处理
       isoDep.connect();
     } catch (error) {
       hilog.error(0x0000, 'testTag', 'readerModeCb isoDep.connect() error = %{public}s', JSON.stringify(error));
@@ -195,7 +203,7 @@ export default class EntryAbility extends UIAbility {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
 
     // 判断设备是否支持NFC能力
-    if (!canIUse("SystemCapability.Communication.NFC.Core")) {
+    if (!canIUse("SystemCapability.Communication.NFC.Tag")) {
       hilog.error(0x0000, 'testTag', 'NFC System Capability not supported.');
       return;
     }
@@ -357,6 +365,7 @@ export default class EntryAbility extends UIAbility {
 
     // 使用IsoDep技术连接到NFC标签
     try {
+      // connect是同步接口存在耗时，实际调用时请按需处理
       isoDep.connect();
     } catch (error) {
       hilog.error(0x0000, 'testTag', 'isoDep.connect() error = %{public}s', JSON.stringify(error));

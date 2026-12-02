@@ -47,7 +47,6 @@
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  import { buffer } from '@kit.ArkTS';
   
   async function scryptAwait() {
     try {
@@ -55,10 +54,10 @@
         algName: 'SCRYPT',
         salt: new Uint8Array(16),
         passphrase: 'password',
-        n:1024,
-        p:16,
-        r:8,
-        maxMemory:1024 * 16 * 8 * 10, //n * p * r * 10
+        n: 1024,
+        p: 16,
+        r: 8,
+        maxMemory: 1024 * 16 * 8 * 10, //n * p * r * 10
         keySize: 64
       };
       let kdf = cryptoFramework.createKdf('SCRYPT');
@@ -67,6 +66,7 @@
     } catch(error) {
       let e: BusinessError = error as BusinessError;
       console.error('key derivation failed, errCode: ' + e.code + ', errMsg: ' + e.message);
+      // ...
     }
   }
   ```
@@ -79,26 +79,27 @@
   
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  import { buffer } from '@kit.ArkTS';
   
-  function scryptPromise() {
-    let spec: cryptoFramework.ScryptSpec = {
-      algName: 'SCRYPT',
-      passphrase: '123456',
-      salt: new Uint8Array(16),
-      n:1024,
-      p:16,
-      r:8,
-      maxMemory:1024 * 16 * 8 * 10, //n * p * r * 10
-      keySize: 64
-    };
-    let kdf = cryptoFramework.createKdf('SCRYPT');
-    let kdfPromise = kdf.generateSecret(spec);
-    kdfPromise.then((secret) => {
+  async function scryptPromise() {
+    try {
+      let spec: cryptoFramework.ScryptSpec = {
+        algName: 'SCRYPT',
+        passphrase: '123456',
+        salt: new Uint8Array(16),
+        n: 1024,
+        p: 16,
+        r: 8,
+        maxMemory: 1024 * 16 * 8 * 10, //n * p * r * 10
+        keySize: 64
+      };
+      let kdf = cryptoFramework.createKdf('SCRYPT');
+      let secret = await kdf.generateSecret(spec);
       console.info('key derivation output: ' + secret.data);
-    }).catch((error: BusinessError) => {
-      console.error(`key derivation failed: errCode: ${error.code}, message: ${error.message}`);
-    });
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
+      console.error(`key derivation failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
+    }
   }
   ```
 
@@ -109,7 +110,6 @@
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  import { buffer } from '@kit.ArkTS';
   
   function kdfSync() {
     try {
@@ -117,18 +117,19 @@
         algName: 'SCRYPT',
         passphrase: '123456',
         salt: new Uint8Array(16),
-        n:1024,
-        p:16,
-        r:8,
-        maxMemory:1024 * 16 * 8 * 10, //n * p * r * 10
+        n: 1024,
+        p: 16,
+        r: 8,
+        maxMemory: 1024 * 16 * 8 * 10, //n * p * r * 10
         keySize: 64
       };
       let kdf = cryptoFramework.createKdf('SCRYPT');
       let secret = kdf.generateSecretSync(spec);
       console.info('[Sync]key derivation output: ' + secret.data);
-    } catch(error) {
+    } catch (error) {
       let e: BusinessError = error as BusinessError;
       console.error('key derivation failed, errCode: ' + e.code + ', errMsg: ' + e.message);
+      // ...
     }
   }
   ```

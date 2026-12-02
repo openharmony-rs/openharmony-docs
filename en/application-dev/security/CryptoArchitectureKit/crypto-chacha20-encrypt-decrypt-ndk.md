@@ -6,18 +6,16 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ee3aff3c192b61804c6eafd655527edff9eb980a translatedAt=2026-08-07T03:24:58.975Z pushedAt=2026-08-07T07:52:55.104Z -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:51:36.029Z pushedAt=2026-11-28T01:12:20.934Z nl=1 -->
 
 The algorithm library supports this algorithm since API version 22.
 
 For the corresponding algorithm specifications, see [Symmetric Key Encryption/Decryption Algorithm Specifications: ChaCha20](crypto-encryption-decryption.md#chacha20).
 
 ## Adding the Dynamic Library in the CMake Script
-
 ```txt
 target_link_libraries(entry PUBLIC libohcrypto.so)
 ```
-
 ## How to Develop
 
 ### Using ChaCha20 Symmetric Key Encryption/Decryption
@@ -25,7 +23,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 **Creating an Object**
 
 Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (**OH_CryptoSymKey**) with the key algorithm being ChaCha20.
-
+   
 For how to generate a ChaCha20 symmetric key, refer to the following example and also see [Symmetric Key Generation and Conversion Specifications: ChaCha20](crypto-key-generation-conversion.md#chacha20) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly-ndk.md). Note that the reference documents and examples may differ in input parameters.
 
 **Encryption**
@@ -39,7 +37,7 @@ For how to generate a ChaCha20 symmetric key, refer to the following example and
 4. Call [OH_CryptoSymCipher_Update](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_update) to update data (in plaintext).
 
 5. Call [OH_CryptoSymCipher_Final](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-cipher-h.md#oh_cryptosymcipher_final) to obtain the encrypted data.
-
+   
     > **NOTE**
     >
     > Since data has been passed in by update, pass in null in the data parameter here.
@@ -182,7 +180,7 @@ end:
 **Creating an Object**
 
 Call [OH_CryptoSymKeyGenerator_Create](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_create) and [OH_CryptoSymKeyGenerator_Generate](../../reference/apis-crypto-architecture-kit/capi-crypto-sym-key-h.md#oh_cryptosymkeygenerator_generate) to generate a symmetric key (OH_CryptoSymKey) with the key algorithm ChaCha20.
-
+   
 For how to generate a ChaCha20 symmetric key, refer to the following example and also see [Symmetric Key Generation and Conversion Specifications: ChaCha20](crypto-key-generation-conversion.md#chacha20) and [Randomly Generating a Symmetric Key](crypto-generate-sym-key-randomly-ndk.md). Note that the reference documents and examples may differ in input parameters.
 
 **Encryption**
@@ -318,7 +316,7 @@ OH_Crypto_ErrCode doTestChaCha20Poly1305()
 
     uint8_t aad[8] = {1, 2, 3, 4, 5, 6, 7, 8};
     uint8_t tag[16] = {0};
-    uint8_t iv[12] = {1, 2, 4, 12, 3, 4, 2, 3, 3, 2, 0, 4}; // The IV is generated using a secure random number.
+    uint8_t iv[12] = {1, 2, 4, 12, 3, 4, 2, 3, 3, 2, 0, 4};
     Crypto_DataBlob ivData = {.data = iv, .len = sizeof(iv)};
     Crypto_DataBlob aadData = {.data = aad, .len = sizeof(aad)};
     Crypto_DataBlob tagData = {.data = tag, .len = sizeof(tag)};
@@ -364,4 +362,3 @@ end:
 }
 ```
 
-<!--no_check-->

@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=1ded46b3f2c6157598c112b16f192beb1f37cf1d translatedAt=2026-10-08T02:17:13.795Z pushedAt=2026-10-08T09:16:44.966Z -->
+<!-- md-trans-meta sourceCommit=e332c666a85c6d05213b8e9f2c0aec0129df85ef translatedAt=2026-11-26T12:01:18.785Z pushedAt=2026-11-27T09:24:32.919Z nl=1 -->
 
 The **NotificationCommonDef** module defines the common data structures used in notification-related APIs.
 
@@ -33,7 +33,7 @@ Describes the authorized bundle information.
 | Name  | Type  | Read Only| Optional| Description  |
 | ------ | ------ | ----| -- |  ------ |
 | bundleName | string | No | No | Bundle name of the application. |
-| appIndex   | number | Yes | No | Index of an application clone, which takes effect only for application clones. The value is obtained from the **appIndex** of [ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1). |
+| appIndex   | number | No  | No | Index of an application clone, which takes effect only for application clones. The value is obtained from the **appIndex** of [ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1). Since API version 26.1.0, it becomes a writable parameter. |
 | appName    | string | Yes | Yes | Application name, which is obtained from the **label** of [ApplicationInfo](../apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1). |
 
 ## UserGrantSetting

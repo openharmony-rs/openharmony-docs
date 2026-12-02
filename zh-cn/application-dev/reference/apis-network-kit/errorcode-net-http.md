@@ -326,6 +326,8 @@ Operation timeout.
 
 5. 调用[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，导致域名解析到过期或错误的IP地址，连接无法建立。
 
+6. 低速超时：同时设置[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)后，整段传输的平均速率（上传与下载合并计算）持续低于lowSpeedLimit，且持续时间超过lowSpeedTime，请求被中断。
+
 **处理步骤**
 
 1. 检查网络连接状态，确认网络稳定。
@@ -337,6 +339,8 @@ Operation timeout.
 4. 检查是否通过[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，若设置的IP地址已过期或错误，调用[removeCustomDnsRule](js-apis-net-connection.md#connectionremovecustomdnsrule11)或[clearCustomDnsRules](js-apis-net-connection.md#connectionclearcustomdnsrules11)清除规则后重试。
 
 5. 可查看日志关键词"HttpClient CURLcode result 28"定位该错误。
+
+6. 检查[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)配置是否合理：若可接受较低的传输速率，可调低lowSpeedLimit或增大lowSpeedTime；若不需要低速检测，不设置这两个参数即可。
 
 ## 2300047 重定向次数达到最大值
 
@@ -482,6 +486,12 @@ Invalid SSL peer certificate or SSH remote key.
 
 5. 证书链不完整。
 
+6. 目标IP与服务端证书SAN中的iPAddress不匹配。
+
+7. 目标域名与服务端证书中的DNS名称不匹配。
+
+8. 启用enableCertRevocationCheck时，证书已被吊销，或因无法获取证书吊销列表（Certificate Revocation List, CRL）或在线证书状态协议（Online Certificate Status Protocol, OCSP）导致吊销状态无法确定。
+
 **处理步骤**
 
 1. 建议参考[tls客户端证书验证流程](../../network/http-request.md#tls客户端证书验证流程)自排查问题原因。
@@ -491,6 +501,15 @@ Invalid SSL peer certificate or SSH remote key.
 3. 检查服务器证书是否过期或域名是否匹配。
 
 4. 可查看日志关键词"HttpClient CURLcode result 60"定位该错误。
+
+5. 确保证书SAN中包含匹配的iPAddress。
+
+6. 检查用于校验的域名或IP地址是否正确。
+
+7. 启用enableCertRevocationCheck时，可根据以下日志关键词进一步定位：
+ 
+   - "certificate is revoked"：表示服务端证书已被吊销，请更换有效证书。
+   - "status undetermined"：表示无法确定证书的吊销状态，请检查OCSP/CRL服务器连通性，并确认OCSP响应或CRL可获取且有效。
 
 ## 2300061 无法识别或错误的HTTP编码格式
 

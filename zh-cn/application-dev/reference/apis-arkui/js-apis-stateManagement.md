@@ -2330,6 +2330,103 @@ struct Index {
 }
 ```
 
+### enableAsyncLoad
+
+enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
+
+将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build](arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
+
+调用成功后，该自定义组件进入由组件上下文管理的异步加载状态。
+
+加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
+
+具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-component-async-load.md)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名  | 类型                                                                | 必填 | 说明                                                                                              |
+| ------- | ------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------- |
+| options | [CustomComponentAsyncLoadOptions](#customcomponentasyncloadoptions) | 否   | 异步加载配置。默认值`undefined`表示加载完成前不显示占位组件，并使用默认超时阈值（1000 ms）。 |
+
+**示例：**
+
+以下示例在\@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
+
+<!--code_no_check-->
+```ts
+import { UIUtils, ComponentInit } from '@kit.ArkUI';
+
+@ComponentV2
+struct HeavyComponent {
+  @ComponentInit
+  init() {
+    // 在组件构造期内调用，进入异步加载（timeout缺省1000 ms，加载完成前不显示占位）
+    UIUtils.getCustomComponentContext(this).enableAsyncLoad();
+  }
+
+  build() {
+    Text('实际内容')
+  }
+}
+```
+
+## CustomComponentAsyncLoadOptions
+
+描述自定义组件异步加载的配置选项，作为[enableAsyncLoad](#enableasyncload)的入参。
+
+### 属性
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称        | 类型                                                                         | 只读 | 可选 | 说明 |
+| ----------- | ---------------------------------------------------------------------------- | ---- | ---- | ---- |
+| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | 否   | 是   | 异步加载期间显示的占位组件。**id**指向经[getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的模板，**size**为[SizeOptions](arkui-ts/ts-types.md#sizeoptions)类型的布局建议。若配置，该尺寸作为占位根节点的理想尺寸参与测量：数字单位为vp，带单位字符串保留其单位，Resource类型视为未设置。**size**未配置，或其中某一维未设置或非法时，占位组件按占位模板自身的设置布局。<br/>未配置**placeholder**，或其**id**为空或未注册时，异步加载完成前不显示占位组件。<br/>默认值：undefined |
+| timeout     | number                                                                       | 否   | 是   | 异步加载的超时阈值，单位ms，自异步加载生效起计算。<br/>取值可为任意数值：**NaN**按默认值处理，正/负无穷大按负值处理，正小数值向上取整到整毫秒。若组件在该阈值内未完成加载，框架会在后续帧中强制加载该组件，且单帧强制加载的组件数量不超过系统定义的上限。取值**0**表示不等待：组件在后续帧中被强制加载。取值为负数（含正/负无穷大）表示永不超时：组件持续等待直至异步加载完成。<br/>默认值：1000 |
+
+**示例：**
+
+以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
+
+<!--code_no_check-->
+```ts
+import { UIUtils, ComponentInit } from '@kit.ArkUI';
+
+@ComponentV2
+struct HeavyComponent {
+  @ComponentInit
+  init() {
+    UIUtils.getCustomComponentContext(this).enableAsyncLoad({
+      placeholder: {
+        // id指向经PlaceholderRegister注册的占位模板
+        id: 'heavyPlaceholder',
+        // 占位建议尺寸，数字单位为vp
+        size: { height: 120 }
+      },
+      // 3秒内未完成加载时，由框架在后续帧强制加载
+      timeout: 3000
+    });
+  }
+
+  build() {
+    Text('实际内容')
+  }
+}
+```
+
 ## IReusePool
 
 `IReusePool`接口提供自定义组件上的全局复用池的相关功能，包括查询回收组件的当前数量和上限信息、预渲染可复用组件到复用池中等，适用于开发者需要手动管理和优化组件复用效率的场景。通过[CustomComponentContext.getReusePool](#getreusepool)获取实例，开发者请勿自行实现或重写该接口。
@@ -2772,3 +2869,288 @@ type ReusableComponentConstructor = Function
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+## RecoverableStorage
+
+提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage: 可恢复的UI状态存储](../../ui/state-management/arkts-new-recoverablestorage.md)。
+
+>**说明：**
+>
+>可恢复场景包括：
+>
+>- 资源管控终止（如低内存）场景：恢复退后台时保存的值。
+>
+>- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）且未注册错误观察者。
+>
+>仅系统携带恢复重启参数拉起的启动会执行恢复。用户手动启动应用始终为冷启动，[connect](#connect-1)返回默认值。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+### connect
+
+static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object\>( <br>
+&nbsp;&nbsp;&nbsp;&nbsp;params:&nbsp;RecoverableConnectOptions\<T,&nbsp;S\> <br>
+):&nbsp;T
+
+声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过[defaultCreator](#recoverableconnectoptionst-s)构造默认值并返回。
+
+>**说明：**
+>
+>1. 仅支持对象类型，不支持基本类型。传入number、string、boolean等基本类型会抛出错误码。
+>
+>2. 同一实例的同一key以相同类型重复连接时，返回已有引用；类型不匹配时抛出错误码。
+>
+>3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError`上报错误。
+>
+>4. 典型用法为修改所连接对象的属性。对例如[状态管理V1](../../ui/state-management/arkts-application-state-management-overview.md)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值会导致已存引用失效，不被跟踪。
+>
+>5. 变量按component入参获取的窗口级实例ID隔离，归属于不同窗口实例的变量互不影响。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------| ---- | ---------------------- |
+| params | [RecoverableConnectOptions\<T, S\>](#recoverableconnectoptionst-s) | 是 | 连接选项，用于配置连接的组件实例（component）、变量类型（type）与默认值构造器（defaultCreator）等。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ------------------------------------------------------------ |
+| T | 连接成功时返回恢复值或默认值。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[状态管理错误码](./errorcode-stateManagement.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 140124 | Unsupported type or parameters. |
+
+**示例：**
+
+```ts
+import { RecoverableStorage } from '@kit.ArkUI';
+
+// 可恢复状态变量的类型
+class Draft {
+  text: string = '';
+  constructor(text: string = '') {
+    this.text = text;
+  }
+}
+
+@Entry
+@Component
+struct DraftPage {
+  // 连接可恢复状态变量
+  @State draft: Draft = RecoverableStorage.connect({
+    component: this,   // 传入当前组件实例
+    type: Draft,
+    defaultCreator: (): Draft => new Draft('')
+  });
+
+  build() {
+    Column() {
+      TextInput({ text: this.draft.text })
+        .onChange((v: string) => { this.draft.text = v; })
+    }
+  }
+}
+```
+
+### keys
+
+static&nbsp;keys(component:&nbsp;BaseCustomComponent):&nbsp;Array\<string\>
+
+获取当前实例（以[component](#recoverableconnectoptionst-s)的窗口级实例ID，即每个窗口实例的唯一标识）注册的所有可恢复状态变量的key。
+
+>**说明：**
+>
+>key在Array中的顺序是无序的，与key注册的顺序无关。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------| ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ------------------------------------------------------------ |
+| Array\<string\> | 当前实例注册的所有key。未注册变量时返回空数组。 |
+
+**示例：**
+
+```ts
+import { RecoverableStorage } from '@kit.ArkUI';
+
+// 可恢复状态变量的类型
+class Draft {
+  text: string = '';
+}
+
+@Entry
+@Component
+struct MyPage {
+  // 连接可恢复状态变量
+  @State draft: Draft = RecoverableStorage.connect({
+    component: this,   // 传入当前组件实例
+    type: Draft,
+    defaultCreator: (): Draft => new Draft()
+  });
+  @State keys: string[] = [];   // 保存查询结果
+
+  build() {
+    Column() {
+      // 查询当前实例已注册的全部key
+      Button('keys').onClick(() => {
+        this.keys = RecoverableStorage.keys(this);
+      })
+      Text(this.keys.join(','))
+    }
+  }
+}
+```
+
+### remove
+
+static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs\<T\>):&nbsp;void
+
+注销当前实例（以[component](#recoverableconnectoptionst-s)的窗口级实例ID标识）指定key的可恢复状态变量。注销后该变量不再保存与恢复，再次通过[connect](#connect-1)连接该key时返回默认值。
+
+>**说明：**
+>
+>注销不存在的key时会产生警告。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------| ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| keyOrType | string&nbsp;\|&nbsp;[TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是 | 待注销的key。若传入类型，则注销以该类型名为key的变量。 |
+
+**示例：**
+
+```ts
+import { RecoverableStorage } from '@kit.ArkUI';
+
+// 可恢复状态变量的类型
+class Draft {
+  text: string = '';
+}
+
+@Entry
+@Component
+struct MyPage {
+  // 连接可恢复状态变量
+  @State draft: Draft = RecoverableStorage.connect({
+    component: this,   // 传入当前组件实例
+    type: Draft,
+    defaultCreator: (): Draft => new Draft()
+  });
+
+  build() {
+    Column() {
+      // 按key注销
+      Button('remove draft').onClick(() => {
+        RecoverableStorage.remove(this, 'draft');
+      })
+      // 按类型注销
+      Button('remove Draft').onClick(() => {
+        RecoverableStorage.remove(this, Draft);
+      })
+    }
+  }
+}
+```
+
+## RecoverableConnectOptions\<T, S\>
+
+定义[RecoverableStorage.connect](#connect-1)的连接选项，用于指定连接的组件实例（component）、变量类型（type）与默认值构造器（defaultCreator），可选配置key、容器元素构造器与错误回调。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+|--------|------| ---- | ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 否 | 否 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
+| key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
+| defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 否 | 否 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
+| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 集合嵌套\@Type成员的构造器，恢复时用于重建嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
+| notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 是 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
+
+## RecoverableStorageError
+
+定义[RecoverableStorage](#recoverablestorage)通过notifyOnError回调上报的错误信息，包含错误原因（reason）、受影响的key列表（keys）与附加信息（message），用于定位保存/恢复失败的原因。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+|--------|------| ---- | ---- | ---------------------- |
+| reason | 'serialization' \| 'deserialization' | 否 | 否 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。推荐数据总量：每实例≤100KB。（150KB序列化数据上限，与系统数据共享） |
+| keys | Array\<string\> | 否 | 否 | 保存或恢复失败所影响的可恢复状态变量key列表。 |
+| message | string | 否 | 否 | 错误的附加信息。 |
+
+## NotifyOnErrorCallback
+
+type&nbsp;NotifyOnErrorCallback&nbsp;=&nbsp;(error:&nbsp;RecoverableStorageError)&nbsp;=>&nbsp;void
+
+定义用于上报[RecoverableStorage](#recoverablestorage)序列化/反序列化错误的回调类型。设置于连接选项（notifyOnError），回调在UI线程执行，回调内不应抛出异常。
+
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------| ---- | ---------------------- |
+| error | [RecoverableStorageError](#recoverablestorageerror) | 是 | 错误信息。 |

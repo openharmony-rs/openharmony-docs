@@ -7,7 +7,7 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API version 20开始，支持使用系统预置CA证书校验证书链。
+从API版本20开始，支持使用系统预置CA证书校验证书链。
 
 以校验证书链为例，完成证书链对象的创建，使用系统预置CA证书对证书链进行校验。
 
@@ -45,6 +45,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`createX509CertChain failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 
   // 证书链校验数据，需业务自行赋值。
@@ -59,6 +60,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`X509CertChain validate failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 }
 ```

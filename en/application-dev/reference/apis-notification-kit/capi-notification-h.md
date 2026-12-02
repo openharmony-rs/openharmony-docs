@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=097d84c08b6dd34c7fea7675d84d753092b8a960 translatedAt=2026-10-28T11:23:35.483Z pushedAt=2026-10-28T12:15:40.118Z nl=1 -->
+<!-- md-trans-meta sourceCommit=85780b9ffede03cc60d994bfdcc496f5cde7b63f translatedAt=2026-11-26T12:01:07.506Z pushedAt=2026-11-27T09:24:32.917Z nl=1 -->
 
 ## Overview
 
@@ -47,6 +47,6 @@ Checks whether the notification of the specified application is enabled.
 
 | Type| Description|
 | -- | -- |
-| bool | **true**  - The notification of the application is enabled.<br>         **false** - The notification of the application is not enabled, or the query operation failed (for example, the IPC request failed or the notification service is not running). |
+| bool | **true** - Notification is enabled for the specified application.<br>         **false** - Notification is not enabled for the specified application. |
 
 

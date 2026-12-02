@@ -55,7 +55,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include "file.h"
 
 // 加密函数
-static OH_Crypto_ErrCode doAesWrapEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoAesWrapEncrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *msgBlob, Crypto_DataBlob *encData)
 {
     OH_CryptoSymCipher *encCtx = nullptr;
@@ -78,7 +78,7 @@ end:
 }
 
 // 解密函数
-static OH_Crypto_ErrCode doAesWrapDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
+static OH_Crypto_ErrCode DoAesWrapDecrypt(OH_CryptoSymKey *keyCtx, OH_CryptoSymCipherParams *params,
     Crypto_DataBlob *encData, Crypto_DataBlob *decData)
 {
     OH_CryptoSymCipher *decCtx = nullptr;
@@ -100,7 +100,7 @@ end:
     return ret;
 }
 
-OH_Crypto_ErrCode doTestAesWrap()
+OH_Crypto_ErrCode DoTestAesWrap()
 {
     OH_CryptoSymKeyGenerator *genCtx = nullptr;
     OH_CryptoSymKey *keyCtx = nullptr;
@@ -134,13 +134,13 @@ OH_Crypto_ErrCode doTestAesWrap()
     }
 
     // 加密。
-    ret = doAesWrapEncrypt(keyCtx, params, &msgBlob, &encData);
+    ret = DoAesWrapEncrypt(keyCtx, params, &msgBlob, &encData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }
 
     // 解密。
-    ret = doAesWrapDecrypt(keyCtx, params, &encData, &decData);
+    ret = DoAesWrapDecrypt(keyCtx, params, &encData, &decData);
     if (ret != CRYPTO_SUCCESS) {
         goto end;
     }

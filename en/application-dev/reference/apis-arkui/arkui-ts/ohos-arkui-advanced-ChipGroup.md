@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=808f3307b7c9837036cb1a7536d6fdfd3277166b translatedAt=2026-11-03T01:23:25.713Z pushedAt=2026-11-13T01:05:59.846Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f991cc231b7eb33fd502039f50e26510c1a52183 translatedAt=2026-11-26T12:17:50.192Z pushedAt=2026-11-27T09:24:32.940Z nl=1 -->
 
 The **ChipGroup** component provides chip group capabilities, supporting single-selection or multi-selection modes, customizable styles, icons, and spacing, as well as selected state management and event callbacks. It is suitable for various scenarios such as file categorization, resource filtering, tag selection, and content grouping, helping developers quickly implement selection functionality while delivering a consistent visual and interactive experience.
 
@@ -270,7 +270,7 @@ Defines the text attributes.
 
 This example shows how to implement a chip group without a builder-defined suffix.
 
-Since API version 26.2.0, [ChipGroup](#chipgroup-1) adds the **onItemsChange** attribute.
+Since API version 26.1.0, [ChipGroup](#chipgroup-1) adds the **onItemsChange** attribute.
 
 ```typescript
 import { ChipSize, ChipGroup, ChipGroupItemOptions } from '@kit.ArkUI';
@@ -348,7 +348,7 @@ struct Index {
 
 This example shows how to implement a chip group with a builder-defined suffix.
 
-Since API version 26.2.0, [ChipGroup](#chipgroup-1) adds the **onItemsChange** attribute.
+Since API version 26.1.0, [ChipGroup](#chipgroup-1) adds the **onItemsChange** attribute.
 
 ```typescript
 import { ChipSize, ChipGroup, ChipGroupItemOptions, IconGroupSuffix } from '@kit.ArkUI';
@@ -448,7 +448,7 @@ struct Index {
 ### Example 3: Setting the Symbol Icon
 This example implements **IconGroupSuffix** and **ChipGroup** with **SymbolGlyph** resources.
 
-Since API version 26.2.0, [ChipGroup](#chipgroup-1) adds the **onItemsChange** attribute.
+Since API version 26.1.0, [ChipGroup](#chipgroup-1) adds the **onItemsChange** attribute.
 
 ```typescript
 import { ChipSize, ChipGroup, ChipGroupItemOptions, IconGroupSuffix, SymbolGlyphModifier } from '@kit.ArkUI';

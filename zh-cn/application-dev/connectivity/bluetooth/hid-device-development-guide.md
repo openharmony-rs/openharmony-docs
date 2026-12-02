@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "指导把本机注册为蓝牙键盘、鼠标等HID设备，连接HID主机并收发HID报告。"
+keywords: [蓝牙HID, HID设备注册, HID主机, HID报告描述符, sendReport, replyReport, GET_REPORT事件, SET_REPORT事件]
+doctype: guide
+status: active
+---
+
 # HID设备调用指南
 
 <!--Kit: Connectivity Kit-->
@@ -21,6 +29,10 @@ HID设备或HID主机均可主动断开连接。应用需要根据实际场景�
 
 ### 申请蓝牙权限
 需要申请权限ohos.permission.ACCESS_BLUETOOTH。如何配置和申请权限，请参考[声明权限](../../security/AccessToken/declare-permissions.md)和[向用户申请授权](../../security/AccessToken/request-user-authorization.md)。
+
+### 查询是否支持蓝牙
+
+调用[isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported)接口查询该设备是否支持蓝牙，支持后再进行后续步骤；不支持时，请勿使用相关接口。
 
 ### 导入所需API模块
 导入baseProfile、hid和common模块。

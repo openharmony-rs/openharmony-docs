@@ -63,7 +63,7 @@ static napi_value AddSyncAsset(napi_env env, napi_callback_info info)
 
 ### 接口介绍
 
-通过API文档查看查询关键资产同步结果接口OH_Asset_QuerySyncResult。
+从API版本20开始，系统提供接口[OH_Asset_QuerySyncResult()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_querysyncresult)以便开发者查询关键资产同步结果。
 
 在查询关键资产时，关键资产属性的内容参数如下表所示。
 

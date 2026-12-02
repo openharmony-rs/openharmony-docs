@@ -35,7 +35,7 @@ target_link_libraries(entry PUBLIC libohcrypto.so)
 #include <cstring>
 #include "file.h"
 
-static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
+static OH_Crypto_ErrCode SetParams(OH_CryptoKdfParams **params)
 {
     char password[] = "123456";
     const char *salt = "saltstring";
@@ -81,7 +81,7 @@ static OH_Crypto_ErrCode setParams(OH_CryptoKdfParams **params)
     return CRYPTO_SUCCESS;
 }
 
-OH_Crypto_ErrCode doTestPbkdf2()
+OH_Crypto_ErrCode DoTestPbkdf2()
 {
     // 创建PBKDF2参数对象。
     OH_CryptoKdfParams *params = nullptr;
@@ -90,7 +90,7 @@ OH_Crypto_ErrCode doTestPbkdf2()
         return ret;
     }
 
-    ret = setParams(&params);
+    ret = SetParams(&params);
     if (ret != CRYPTO_SUCCESS) {
         return ret;
     }

@@ -9,7 +9,7 @@
 
 ## 接口介绍
 
-开发者可以查阅API文档，获取关键资产删除接口的详细说明：[OH_Asset_Remove](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_remove)。
+开发者可以查阅API文档，获取关键资产删除接口的详细说明：[OH_Asset_Remove()](../../reference/apis-asset-store-kit/capi-asset-api-h.md#oh_asset_remove)。
 
 在删除关键资产时，关键资产属性的内容参数如下表所示：
 

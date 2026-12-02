@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=ac5776bc30b020ead2d103c4860fa3c23c263938 translatedAt=2026-11-02T07:47:59.187Z pushedAt=2026-11-02T11:39:40.289Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a317df5379727078a1ded7956b7d616b10ab0aa0 translatedAt=2026-11-28T00:50:02.837Z pushedAt=2026-11-28T05:59:06.770Z nl=1 -->
 
 ## Overview
 
@@ -25,7 +25,7 @@ The table below lists the types of continuous tasks, which are used in various s
 **Table 1** Continuous task types
 | Name| Description| Item| Example Scenario|
 | -------- | -------- | -------- | -------- |
-| DATA_TRANSFER | Data transfer.| dataTransfer | Non-hosting uploading and downloading operations, like those occurring in the background of a web browser for data transfer.|
+| DATA_TRANSFER | Data transfer.| dataTransfer | Unmanaged uploading and downloading operations, like those occurring in the background of a web browser for data transfer.|
 | AUDIO_PLAYBACK | Audio and video playback.<br> **Note:** Available in atomic services since API version 12.| audioPlayback | Audio and video playback in the background; audio and video casting.|
 | AUDIO_RECORDING | Recording.| audioRecording | Recording and screen capture in the background.|
 | LOCATION | Positioning and navigation.<br>**Note:** Available in atomic services since API version 26.0.0.| location | Positioning and navigation.|
@@ -34,9 +34,10 @@ The table below lists the types of continuous tasks, which are used in various s
 | <!--DelRow-->WIFI_INTERACTION | WLAN-related services (for system applications only).| wifiInteraction  | An application transitions into the background during the process of file transfer using WLAN.|
 | VOIP | Audio and video calls.<br>**Note**: It is supported since API version 13.| voip  | Chat applications (with audio and video services) transition into the background during audio and video calls.|
 | TASK_KEEPING | Computing tasks.<br>**Note**: Starting from API version 21, this capability is made available to applications on non‑PC/2‑in‑1 devices that have obtained the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). For PC/2‑in‑1 devices, applications are not required to apply for the ACL permission. In API version 20 and earlier versions, this task type is limited to PCs/2-in-1 devices only.| taskKeeping  | Antivirus software is running.|
-| MODE_AV_PLAYBACK_AND_RECORD | Multimedia services.<br>**Note**: It is supported since API version 22.<br>It is available in atomic services since API version 26.0.0.| avPlaybackAndRecord  | When an application is in the background during audio/video playback, recording, or audio/video calls, you can select either this task type or the corresponding continuous task type for these three scenarios. For example, in the audio/video playback scenario, you can choose either **AUDIOPLAYBACK** or **MODE_AVPLAYBACK_AND_RECORD**.|
+| MODE_AV_PLAYBACK_AND_RECORD | Multimedia services.<br>**Note**: It is supported since API version 22.<br>It is available in atomic services since API version 26.0.0.| avPlaybackAndRecord  | When an application is in the background during audio/video playback, recording, or audio/video calls, you can select either this task type or the corresponding continuous task type for these three scenarios. For example, in the audio/video playback scenario, you can choose either **AUDIO_PLAYBACK** or **MODE_AV_PLAYBACK_AND_RECORD**.|
 | MODE_SPECIAL_SCENARIO_PROCESSING | Special scenarios (available only for smartphones, tablets, PCs/2-in-1 devices).<br>**Note**: It is supported since API version 22.| specialScenarioProcessing  | Exporting media files in the background, using a third‑party casting component to cast in the background, and providing indoor sports scenarios when the application is running in the background|
 | MODE_NEARLINK | NearLink service.<br>**Since**: 26.0.0 | nearlink | An application transitions into the background during the process of file transfer using NearLink.|
+| MODE_USB_CONNECTION | USB service (available only for Phone, Tablet, PC/2in1, and TV devices).<br/>**Since:** 26.0.1 | usbConnection | The application moves to the background during audio playback through a USB device. |
 
 Description of **DATA_TRANSFER**:
 

@@ -5,7 +5,7 @@
 <!--Designer: @yangcan18-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ff7d128f46b76146f819c18111e12c2a46f98198 translatedAt=2026-11-03T01:25:00.627Z pushedAt=2026-11-13T01:05:59.852Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2fab2a37a9c3293a6d0e20bdc7ee9754b9859b8b translatedAt=2026-11-26T12:21:37.743Z pushedAt=2026-11-27T09:24:32.944Z nl=1 -->
 
 
 The **ComposeListItemV2** component is used to display a series of list items with the same width, suitable for presenting continuous, multi-row combinations of similar data (such as images and text).
@@ -58,13 +58,13 @@ Defines the left element, middle element, and right display content of the list 
 
 Defines the left icon, icon size, and middle element text content displayed in the list item.
 
+**Decorator:** \@ObservedV2
+
 ### Attributes
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
-
-**Decorator:** @ObservedV2
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -157,13 +157,13 @@ Enumerates icon types for the left element of list items.
 
 Defines the element types for the right element of list items.
 
+**Decorator:** \@ObservedV2
+
 ### Attributes
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
-
-**Decorator:** @ObservedV2
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -238,13 +238,13 @@ Defines the options for the **OperateItemV2** constructor.
 
 Defines the type of the right icon element of the list item.
 
+**Decorator:** \@ObservedV2
+
 ### Attributes
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
-
-**Decorator:** @ObservedV2
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -311,13 +311,13 @@ Defines options for the **OperateIconV2** constructor.
 
 Defines the type of the right button element of the list item.
 
+**Decorator:** \@ObservedV2
+
 ### Attributes
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
-
-**Decorator:** @ObservedV2
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -380,13 +380,13 @@ Defines options for the **OperateButtonV2** constructor.
 
 Defines the **Switch**, **CheckBox**, and **Radio** types for the right element of the list item. You can set the corresponding attribute based on the type.
 
+**Decorator:** \@ObservedV2
+
 ### Attributes
 
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
-
-**Decorator:** @ObservedV2
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -487,7 +487,7 @@ Defines the callback triggered when the state of the right element **Switch**, *
 ## Events
 [Universal events](ts-component-general-events.md) are not supported.
 
-## Example
+## Examples
 
 ### Example 1: Setting a Simple List Item
 
@@ -530,7 +530,7 @@ struct ComposeListItemV2Example {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![Example1-ComposeListItemV2](figures/image-composelistitemv2-demo-01.jpg)
 
 ### Example 2: Setting Custom Announcements for Different Right Elements of the List Item
 
@@ -621,7 +621,7 @@ struct ComposeListItemV2Example {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![Example2-ComposeListItemV2](figures/image-composelistitemv2-demo-02.png)
 
 ### Example 3: Setting Symbol Icons
 

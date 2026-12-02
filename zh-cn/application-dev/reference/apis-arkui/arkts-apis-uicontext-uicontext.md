@@ -18,10 +18,27 @@ UIContext实例对象，用于提供与当前UI实例关联的上下文能力，
 
 **示例：**
 
-以下示例展示了三种获取UIContext实例的方法。
+以下示例展示了三种获取UIContext实例的方法，三种方法获取到的UIContext没有差异。三种方法分布在两个文件中，因此由两个互相独立的示例脚本承载：示例脚本一须完整拷贝到UIAbility文件EntryAbility.ets中，示例脚本二须完整拷贝到页面文件index.ets中，请勿将两个脚本拷贝到同一个文件。
+
+**示例脚本一（EntryAbility.ets）：**
 
 ```ts
-// 三种方法获取到的UIContext没有差异
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { window } from '@kit.ArkUI';
+
+export default class EntryAbility extends UIAbility {
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    // 第一种：通过ohos.window中的getUIContext()方法获取UIContext实例
+    windowStage.getMainWindowSync().getUIContext();
+    // 其他运行逻辑
+  }
+}
+```
+
+**示例脚本二（index.ets）：**
+
+```ts
 // index.ets
 import { UIContext } from '@kit.ArkUI';
 
@@ -32,25 +49,13 @@ struct Index {
     Column() {
       Button('Button')
           .onClick(() => {
-            // 通过自定义组件内置方法获取
+            // 第二种：通过自定义组件内置方法getUIContext()获取UIContext实例
             this.getUIContext();
-            // 通过UIContext类的静态方法获取
+            // 第三种：通过UIContext类的静态方法（如getCallingScopeUIContext）获取UIContext实例
             let uiContext = UIContext.getCallingScopeUIContext();
             // 其他运行逻辑
           })
     }
-  }
-}
-
-// EntryAbility.ets
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
-
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    // 通过ohos.window获取
-    windowStage.getMainWindowSync().getUIContext();
-    // 其他运行逻辑
   }
 }
 ```
@@ -607,7 +612,7 @@ struct Index {
 
 getPlaceholderRegister(): PlaceholderRegister
 
-获取[PlaceholderRegister](./arkts-apis-placeholderregister.md#placeholderregister)对象，可通过该对象注册、注销和查询滚动占位模板，供[List](./arkui-ts/ts-container-list.md)的[scrollPlaceholder](./arkui-ts/ts-container-list.md#scrollplaceholder)属性使用。每个UI实例持有独立的注册表。
+获取[PlaceholderRegister](./arkts-apis-placeholderregister.md#placeholderregister)对象，可通过该对象注册、注销和查询滚动占位模板，供[List](./arkui-ts/ts-container-list.md)、[WaterFlow](./arkui-ts/ts-container-waterflow.md)、[Grid](./arkui-ts/ts-container-grid.md)的[scrollPlaceholder](./arkui-ts/ts-container-list.md#scrollplaceholder)属性使用。每个UI实例持有独立的注册表。
 
 **起始版本：** 26.1.0
 
@@ -909,7 +914,7 @@ struct AnimateToImmediatelyExample {
 
 ## animateTo
 
-animateTo(value: AnimateParam, event: () => void): void
+animateTo(value: AnimateParam, event: () =\> void): void
 
 提供animateTo接口，用于为闭包代码中的状态变化添加过渡动画效果。
 
@@ -934,7 +939,7 @@ animateTo(value: AnimateParam, event: () => void): void
 | 参数名   | 类型                                       | 必填   | 说明                                    |
 | ----- | ---------------------------------------- | ---- | ------------------------------------- |
 | value | [AnimateParam](arkui-ts/ts-explicit-animation.md#animateparam对象说明) | 是    | 设置动画效果相关参数。                           |
-| event | () => void                               | 是    | 指定显示动效的闭包函数，在闭包函数中导致的状态变化系统会自动插入过渡动画。 |
+| event | () =\> void                               | 是    | 指定显示动效的闭包函数，在闭包函数中导致的状态变化系统会自动插入过渡动画。 |
 
 **示例：**
 
@@ -1880,7 +1885,7 @@ export default class EntryAbility extends UIAbility {
 
 ## runScopedTask
 
-runScopedTask(callback: () => void): void
+runScopedTask(callback: () =\> void): void
 
 在当前UIContext对应的UI实例作用域内执行传入的回调函数，适用于[UI上下文不明确](../../ui/arkts-global-interface.md#ui上下文不明确)但需要将业务行为绑定到指定UI实例的场景。
 
@@ -1894,7 +1899,7 @@ runScopedTask(callback: () => void): void
 
 | 参数名      | 类型         | 必填   | 说明   |
 | -------- | ---------- | ---- | ---- |
-| callback | () => void | 是    | 需要在当前UIContext对应的UI实例作用域内执行的回调函数。 |
+| callback | () =\> void | 是    | 需要在当前UIContext对应的UI实例作用域内执行的回调函数。 |
 
 **示例：**
 
@@ -2009,7 +2014,7 @@ export default class EntryAbility extends UIAbility{
 
 ## getAtomicServiceBar<sup>11+</sup>
 
-getAtomicServiceBar(): Nullable\<AtomicServiceBar>
+getAtomicServiceBar(): Nullable\<AtomicServiceBar\>
 
 获取AtomicServiceBar对象，通过该对象设置原子化服务menuBar的属性。
 
@@ -2023,7 +2028,7 @@ getAtomicServiceBar(): Nullable\<AtomicServiceBar>
 
 | 类型                                              | 说明                                                         |
 | ------------------------------------------------- | ------------------------------------------------------------ |
-| Nullable<[AtomicServiceBar](arkts-apis-uicontext-atomicservicebar.md)> | 如果是原子化服务则返回AtomicServiceBar类型，否则返回undefined。 |
+| Nullable\<[AtomicServiceBar](arkts-apis-uicontext-atomicservicebar.md)\> | 如果是原子化服务则返回AtomicServiceBar类型，否则返回undefined。 |
 
 **示例：**
 
@@ -3245,7 +3250,7 @@ struct Frame {
 
 ## openBindSheet<sup>12+</sup>
 
-openBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>, sheetOptions?: SheetOptions, targetId?: number): Promise&lt;void&gt;
+openBindSheet\<T extends Object\>(bindSheetContent: ComponentContent\<T\>, sheetOptions?: SheetOptions, targetId?: number): Promise&lt;void&gt;
 
 创建并弹出以bindSheetContent作为内容的半模态页面，使用Promise异步回调。通过该接口弹出的半模态页面样式完全按照bindSheetContent中设置的样式显示。
 
@@ -3268,7 +3273,7 @@ openBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>, sheetOp
 
 | 参数名     | 类型                                       | 必填   | 说明      |
 | ------- | ---------------------------------------- | ---- | ------- |
-| bindSheetContent | [ComponentContent\<T>](js-apis-arkui-ComponentContent.md) | 是 | 半模态页面中显示的组件内容。 |
+| bindSheetContent | [ComponentContent\<T\>](js-apis-arkui-ComponentContent.md) | 是 | 半模态页面中显示的组件内容。 |
 | sheetOptions | [SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | 否    |   半模态页面样式。<br/>**说明：** <br/>1. 不支持设置SheetOptions.uiContext，该属性的值固定为当前实例的UIContext。<br/>2. 若不传递targetId，则不支持设置SheetOptions.preferType为POPUP样式，若设置了POPUP样式则使用CENTER样式替代。<br/>3. 若不传递targetId，则不支持设置SheetOptions.mode为EMBEDDED模式，默认为OVERLAY模式。<br/>4. 其余属性的默认值参考[SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions)文档。 |
 | targetId | number | 否    |   需要绑定组件的ID，若不指定则不绑定任何组件。id不存在时返回错误码120004。在传入undefined时返回错误码401。 |
 
@@ -3382,7 +3387,7 @@ struct UIContextBindSheet {
 
 ## updateBindSheet<sup>12+</sup>
 
-updateBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>, sheetOptions: SheetOptions, partialUpdate?: boolean ): Promise&lt;void&gt;
+updateBindSheet\<T extends Object\>(bindSheetContent: ComponentContent\<T\>, sheetOptions: SheetOptions, partialUpdate?: boolean ): Promise&lt;void&gt;
 
 更新bindSheetContent对应的半模态页面的样式，使用Promise异步回调。
 
@@ -3401,7 +3406,7 @@ updateBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>, sheet
 
 | 参数名     | 类型                                       | 必填   | 说明      |
 | ------- | ---------------------------------------- | ---- | ------- |
-| bindSheetContent | [ComponentContent\<T>](js-apis-arkui-ComponentContent.md) | 是 | 半模态页面中显示的组件内容。 |
+| bindSheetContent | [ComponentContent\<T\>](js-apis-arkui-ComponentContent.md) | 是 | 半模态页面中显示的组件内容。 |
 | sheetOptions | [SheetOptions](arkui-ts/ts-universal-attributes-sheet-transition.md#sheetoptions) | 是    |   半模态页面样式。<br/>**说明：** <br/>不支持更新SheetOptions.uiContext、SheetOptions.mode、回调函数。 |
 | partialUpdate | boolean | 否    |   半模态页面更新方式, 默认值为false。<br/>**说明：** <br/>1. true为增量更新，保留当前值，更新SheetOptions中的指定属性。 <br/>2. false为全量更新，除SheetOptions中的指定属性，其他属性恢复默认值。 |
 
@@ -3512,7 +3517,7 @@ struct UIContextBindSheet {
 
 ## closeBindSheet<sup>12+</sup>
 
-closeBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>): Promise&lt;void&gt;
+closeBindSheet\<T extends Object\>(bindSheetContent: ComponentContent\<T\>): Promise&lt;void&gt;
 
 关闭bindSheetContent对应的半模态页面，使用Promise异步回调。
 
@@ -3531,7 +3536,7 @@ closeBindSheet\<T extends Object>(bindSheetContent: ComponentContent\<T>): Promi
 
 | 参数名     | 类型                                       | 必填   | 说明      |
 | ------- | ---------------------------------------- | ---- | ------- |
-| bindSheetContent | [ComponentContent\<T>](js-apis-arkui-ComponentContent.md) | 是 | 半模态页面中显示的组件内容。 |
+| bindSheetContent | [ComponentContent\<T\>](js-apis-arkui-ComponentContent.md) | 是 | 半模态页面中显示的组件内容。 |
 
 **返回值：**
 
@@ -3915,7 +3920,7 @@ enableSwipeBack(enabled: Optional\<boolean\>): void
 
 | 参数名     | 类型    | 必填   | 说明      |
 | --- | --- | --- | --- |
-| enabled | Optional\<boolean> | 是 | 是否支持应用内横向滑动返回，默认值为true。<br>当值为true时，支持应用内横向滑动返回。<br>当值为false时，不支持应用内横向滑动返回。|
+| enabled | Optional\<boolean\> | 是 | 是否支持应用内横向滑动返回，默认值为true。<br>当值为true时，支持应用内横向滑动返回。<br>当值为false时，不支持应用内横向滑动返回。|
 
 **示例：**
 
@@ -4499,8 +4504,6 @@ getPageRootNode(): FrameNode | null
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-**模型约束：** 此接口可在Stage模型和FA模型下使用。
-
 **返回值：**
 
 | 类型                                       | 说明            |
@@ -4722,6 +4725,46 @@ struct Index {
       Button('Enable Event Passthrough')
         .onClick(() => {
           this.getUIContext()?.enableEventPassthrough(true, RawInputEventType.TOUCH);
+        })
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+## enableTouchPadEvent
+
+static enableTouchPadEvent(enabled: boolean): void
+
+设置应用级是否上报原始触控板事件。未通过该接口设置时，默认不上报原始触控板事件。启用后，应用可通过[onTouchPadEvent](./arkui-ts/ts-universal-events-touchpad.md#ontouchpadevent)接收触控板原始事件。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名    | 类型                | 必填 | 说明                                    |
+| --------- | ------------------- | ---- | --------------------------------------- |
+| enabled   | boolean             | 是   |是否启用应用级原始触控板事件上报。true表示启用，false表示禁用。       |
+
+**示例：**
+
+```ts
+import { UIContext } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct Index {
+  build() {
+    Column() {
+        .onClick(() => {
+          UIContext.enableTouchPadEvent(true);
         })
     }
     .width('100%')
@@ -4956,7 +4999,9 @@ export default class EntryAbility extends UIAbility {
     });
   }
 }
+```
 
+```ts
 // Index.ets
 @Entry
 @Component
@@ -5077,3 +5122,123 @@ struct Index {
   }
 }
 ```
+
+## registerApplicationShortcut
+
+static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
+
+注册应用级快捷键。快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。
+
+同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
+
+> **说明：**
+>
+> 该接口不支持在[卡片](../../form/formkit-overview.md)渲染容器<!--Del-->和[DynamicComponent](./arkui-ts/ts-container-dynamic-component-sys.md)<!--DelEnd-->中调用。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填   | 说明                                     |
+| ----- | ------------------------------------- | ---- | ---------------------------------------- |
+| value | string \| [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10) | 是 | 热键的单个字符（可以通过键盘输入的字符）或[FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10)。 |
+| keys  | Array\<[ModifierKey](./arkui-ts/ts-appendix-enums.md#modifierkey10)> | 是 | 热键组合。仅当value为[FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10)的情况下keys的值可以为空。 |
+| callback  | Callback\<[ApplicationShortcutCallbackInfo](./arkts-apis-uicontext-i.md#applicationshortcutcallbackinfo)\> | 是    | 快捷键触发时的回调函数，回调参数包含触发该快捷键的UI实例对应的[UIContext](arkts-apis-uicontext-uicontext.md)。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| number | 本次快捷键绑定的唯一注册标识符（正整数）。返回0表示注册失败。 |
+
+**示例：**
+
+```ts
+import { UIContext } from '@kit.ArkUI';
+import { ApplicationShortcutCallbackInfo } from '@ohos.arkui.UIContext';
+
+@Entry
+@Component
+struct MultiBindingExample {
+  private firstId: number = 0;
+  private secondId: number = 0;
+  @State message: string = 'ready';
+
+  aboutToAppear() {
+    // 第一次注册Ctrl+S
+    this.firstId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
+      (info: ApplicationShortcutCallbackInfo) => {
+        console.info('first Ctrl+S triggered');
+      });
+
+    // 第二次注册Ctrl+S，两次注册均保留，按键时两个回调均触发
+    this.secondId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
+      (info: ApplicationShortcutCallbackInfo) => {
+        console.info('second Ctrl+S triggered');
+      });
+  }
+
+  build() {
+    Column({ space: 10 }) {
+      Text(this.message)
+        .fontSize(20)
+      Button('注销第二次注册')
+        .onClick(() => {
+          if (this.secondId > 0) {
+            UIContext.unregisterApplicationShortcut(this.secondId);
+            this.secondId = 0;
+            this.message = 'second ApplicationShortcutCallback unregistered';
+          }
+        })
+      Button('注销第一次注册')
+        .onClick(() => {
+          if (this.firstId > 0) {
+            UIContext.unregisterApplicationShortcut(this.firstId);
+            this.firstId = 0;
+            this.message = 'first ApplicationShortcutCallback unregistered';
+          }
+        })
+    }
+    .margin(20)
+  }
+
+  aboutToDisappear() {
+    if (this.firstId > 0) {
+      UIContext.unregisterApplicationShortcut(this.firstId);
+    }
+    if (this.secondId > 0) {
+      UIContext.unregisterApplicationShortcut(this.secondId);
+    }
+  }
+}
+```
+
+## unregisterApplicationShortcut
+
+static unregisterApplicationShortcut(registrationId: number): void
+
+注销指定注册标识符对应的应用级快捷键绑定。仅移除该标识符对应的绑定，其他绑定不受影响。标识符不存在或已注销时，不执行任何操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填   | 说明                                     |
+| ----- | ------------------------------------- | ---- | ---------------------------------------- |
+| registrationId | number | 是 | 注册快捷键时返回的注册标识符。 |
+
+**示例：**
+
+完整示例请参考[registerApplicationShortcut](#registerapplicationshortcut)的示例。

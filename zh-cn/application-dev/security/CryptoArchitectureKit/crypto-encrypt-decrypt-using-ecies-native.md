@@ -243,7 +243,16 @@ OH_Crypto_ErrCode Decrypt(CryptoContext *ctx, Crypto_DataBlob *cipherText, Crypt
         OH_CryptoSymCipherParams_Destroy(params);
         return ret;
     }
-    ret = OH_CryptoSymCipher_Final(decCtx, cipherText, plainText);
+    ret = OH_CryptoSymCipher_Update(decCtx, cipherText, plainText);
+    if (ret != CRYPTO_SUCCESS) {
+        OH_CryptoSymCipher_Destroy(decCtx);
+        OH_CryptoSymCipherParams_Destroy(params);
+        return ret;
+    }
+    // 解密数据已通过update传入，此处data传入null。
+    Crypto_DataBlob finalOut = { .data = nullptr, .len = 0 };
+    ret = OH_CryptoSymCipher_Final(decCtx, nullptr, &finalOut);
+    OH_Crypto_FreeDataBlob(&finalOut);
     OH_CryptoSymCipher_Destroy(decCtx);
     OH_CryptoSymCipherParams_Destroy(params);
     return ret;
@@ -264,7 +273,7 @@ void CleanupContext(CryptoContext *ctx)
 }
 } // namespace ECIES
 
-OH_Crypto_ErrCode doNativeTest()
+OH_Crypto_ErrCode DoNativeTest()
 {
     ECIES::CryptoContext ctxA = {};
     ECIES::CryptoContext ctxB = {};

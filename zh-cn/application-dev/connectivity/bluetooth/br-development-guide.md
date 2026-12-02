@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "调用其他蓝牙功能前，介绍如何开启与关闭蓝牙并订阅蓝牙开关状态变化事件。"
+keywords: [开启蓝牙, 关闭蓝牙, 蓝牙开关状态, access模块, isBluetoothSupported]
+doctype: guide
+status: active
+---
+
 # 蓝牙设置
 
 <!--Kit: Connectivity Kit-->
@@ -14,6 +22,10 @@
 
 ### 申请蓝牙权限
 需要申请权限ohos.permission.ACCESS_BLUETOOTH。如何配置和申请权限，具体操作请参考[声明权限](../../security/AccessToken/declare-permissions.md)和[向用户申请授权](../../security/AccessToken/request-user-authorization.md)。
+
+### 查询是否支持蓝牙
+
+调用[isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported)接口查询该设备是否支持蓝牙，支持后再进行后续步骤；不支持时，请勿使用相关接口。
 
 ### 导入所需API模块
 导入access和错误码模块。

@@ -6,10 +6,10 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=cd5375bfd4eb9f0c52b88e433ebccd662d60f877 translatedAt=2026-11-03T06:28:09.068Z pushedAt=2026-11-03T12:08:25.633Z nl=1 -->
+<!-- md-trans-meta sourceCommit=468ab5f7accdccdf343564eec4f81dc91e1f23aa translatedAt=2026-11-23T08:21:16.376Z pushedAt=2026-11-27T02:49:40.783Z nl=1 -->
 
 ```c
-struct OH_Huks_PubKeyInfo {...}
+typedef struct OH_Huks_PubKeyInfo {...} OH_Huks_PubKeyInfo
 ```
 
 ## Overview

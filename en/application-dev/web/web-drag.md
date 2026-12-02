@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Introduces the web content drag-and-drop feature of ArkWeb, describes the drag data format and drag event listening, processes drag data on the ArkTS side through the message channel, and provides the method for disabling drag-and-drop."
+keywords: [Web drag-and-drop, onDrop, onDragEnter, draggable]
+doctype: guide
+status: active
+---
+
 # Interacting with Web Pages Using the Drag-and-Drop Feature of the Web Component
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @shulssins-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=a8faed491b3e7135a610d9aabe8a6c93e79d184b translatedAt=2026-11-03T03:06:23.535Z pushedAt=2026-11-03T03:21:26.701Z nl=1 -->
+<!-- md-trans-meta sourceCommit=602ca68aa8050d3d8f505fe89a3cbd1b0173d03c translatedAt=2026-11-27T08:15:19.214Z pushedAt=2026-11-28T02:59:47.008Z nl=1 -->
 
 The drag-and-drop feature of ArkWeb enables apps to drag and drop elements on web pages. You can press and hold a draggable element, drag it onto a droppable element, and then release it to complete the drop. The drag-and-drop feature of ArkWeb for web content complies with the H5 standard.
 

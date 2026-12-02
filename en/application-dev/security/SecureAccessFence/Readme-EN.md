@@ -1,4 +1,4 @@
-# SecureAccessFence (Secure Access Fence Service)
+# Secure Access Fence Service<!--secure-access-fence-->
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Security-->
@@ -6,6 +6,8 @@
 <!--Designer: @wkr321_ent-->
 <!--Tester: @nacyli-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=10227dcf87bb004afff1dfa6cc337d0de0b50b63 translatedAt=2026-11-03T05:42:32.912Z pushedAt=2026-11-03T06:53:09.417Z nl=1 -->
+<!-- md-trans-meta sourceCommit=278f15556f67d954ea0443ba05347425b2372a0f translatedAt=2026-11-28T01:01:21.777Z pushedAt=2026-11-28T01:28:34.517Z nl=1 -->
 
-- [Obtaining CLI Credentials (Ticket) Based on Secure Access Fence Service](secure-access-fence-guidelines.md)
+- [Secure Access Fence Service Overview](secure-access-fence-overview.md)
+- [Obtaining CLI Credentials (Ticket)](secure-access-fence-guidelines.md)
+- [Querying and Applying for Permissions to Control Target Applications](app-control-permission-guidelines.md)

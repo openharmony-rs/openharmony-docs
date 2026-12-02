@@ -1,3 +1,10 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "介绍应用主动重启、原子化服务重启及故障恢复被动重启三种方案，对比保留窗口与不保留窗口的重启方式，帮助开发者按场景选择合适的重启策略。"
+keywords: [应用重启, restartApp, restartSelfAtomicService, 保留窗口重启, 应用故障重启]
+doctype: guide
+status: active
+---
 # 应用重启
 
 <!--Kit: Ability Kit-->
@@ -80,6 +87,7 @@ struct Index {
 - 仅支持主线程调用该接口。
 - 待重启的应用需要处于获得焦点状态。
 - 不支持3秒内重复调用重启接口。
+- 该接口仅在Phone设备上可正常调用，在其他设备上调用会返回801错误码。
 
 示例代码：
 
