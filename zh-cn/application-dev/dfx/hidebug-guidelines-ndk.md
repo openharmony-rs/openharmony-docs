@@ -275,7 +275,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
    import testNapi from 'libentry.so';
    ```
    定义测试方法：
-   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    function testBackTraceJsFrame(i : number) : void {
@@ -285,7 +285,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -298,7 +298,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
    }
    ```
    添加按钮以触发接口调用：
-   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    Button('testGetThreadCpuUsage')
@@ -321,8 +321,8 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      .width('60%')
      .height('5%')
      // 添加点击事件
-     .onClick(testBackTrace);
-
+     .onClick(testHiDebugBackTrace);
+   
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
      .margin({
@@ -545,7 +545,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 7. 编辑“Index.ets”文件，定义测试方法：
 
-   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    function testBackTraceJsFrame(i : number) : void {
@@ -555,7 +555,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
@@ -570,7 +570,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
 
 8. 编辑“Index.ets”文件，添加按钮以触发接口调用：
 
-   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) -->
+   <!-- @[TestHidebugNdk_Buttons](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiDebugTool/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    Button('testGetThreadCpuUsage')
@@ -593,7 +593,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      .width('60%')
      .height('5%')
      // 添加点击事件
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
    
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
