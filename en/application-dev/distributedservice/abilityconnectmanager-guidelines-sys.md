@@ -4,9 +4,9 @@
 <!--Subsystem: DistributedSched-->
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
-<!--Tester: @hanjiawei-->
-<!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=405ff88200c2ec4181f73862bbec8846cb359b2c translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!--Tester: @zhaodengqi-->
+<!--Adviser: @hu-zhiqiang1-->
+<!-- md-trans-meta sourceCommit=90bccdabb917cb4284c63a3121ecf7aeefe0689b translatedAt=2026-12-02T08:35:05.163Z nl=2 -->
 
 ## Introduction
 
@@ -357,7 +357,7 @@ After the applications are successfully connected, you can call **sendImage()** 
           abilityConnectionManager.sendImage(this.sessionId, pixelMap)
         });
       } else {
-        hilog.info(0x0000, 'testTag', 'imageSourceApi is undefined');
+        hilog.error(0x0000, 'testTag', 'imageSourceApi is undefined');
       }
     })
   } catch (error) {
@@ -397,7 +397,7 @@ After the service collaboration is complete, the collaboration status must be en
 
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
   return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
@@ -420,7 +420,7 @@ After application development is complete, you can install the application on de
 
 5. Tap the **createStream** button of the application on device A. The application on device B triggers the callback of the **on()** API to receive the transport streams.
 
-6. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The callback of the **connect()** API is triggered to report a disconnection event to the applications on both devices.
+6. Tap the **Disconnect** button of the application on device A or device B. The connection between the two devices is disconnected. The **disconnect()** call triggers a callback that reports a disconnection event to the applications on both devices.
 
 ## FAQs
 

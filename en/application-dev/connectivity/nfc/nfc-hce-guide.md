@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes Host Card Emulation (HCE) development, including foreground and background card swiping, AID registration, APDU data transmission and reception, and secure element-based OFFHOST card emulation configuration."
+keywords: [HCE, card emulation, NFC card swiping, APDU, AID, foreground card swiping, background card swiping, OFFHOST, secure element]
+doctype: guide
+status: active
+---
 # HCE Development
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=d2dc3b077c61398411e7bdb1a8748ce31ad6b8c2 translatedAt=2026-11-16T01:42:41.570Z pushedAt=2026-11-16T12:48:21.611Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b5faa334ad4cc49814ebf91d0b4eaa50b63b0de8 translatedAt=2026-12-02T06:48:36.149Z nl=1 -->
 
 ## Introduction
 Near Field Communication (NFC) is a short-range, high-frequency radio technology that operates at a frequency of 13.56 MHz, with a typical communication range of within 10 centimeters. Host Card Emulation (HCE) provides card emulation that does not depend on a secure element. It allows an application to emulate a card and communicate with an NFC card reader to complete NFC card swiping. Off Host Card Emulation (OFFHOST) is supported since API version 22. It simulates a card using a separate chip (called the secure element or SE) on the device. Some SIM cards of wireless carriers contain SEs.
@@ -21,7 +28,7 @@ The user taps the device on an NFC card reader without starting any HCE applicat
 The SE emulates an NFC card and communicates with an NFC card reader to complete the NFC card transaction. The card to be emulated is configured in the SE through the application. When the device taps the NFC card reader, data is not processed by the device CPU, but is directly sent to the SE to complete the card transaction.
 
 ## Constraints
-1. For security reasons, regardless of whether the HCE application performs card swiping in the foreground or background, the device does not support HCE card swiping operations when it is in the screen-off state.<br>
+1. For security reasons, the device screen must be on and unlocked for HCE card swiping, regardless of whether the HCE application performs card swiping in the foreground or background.<br>
 2. A device must be equipped with an NFC controller chip to support HCE card swiping capabilities. There are no constraints on whether it has an NFC secure element.<br>
 3. An HCE application must declare the NFC card emulation permission. For specific details, see the sample code.<br>
 
@@ -57,6 +64,7 @@ HCE application developers can choose to implement either foreground or backgrou
 5. You are advised to use a dedicated **HceAbility** for HCE application background card swiping to reduce the time spent in [onCreate](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate).
 6. In the **OnCreate** function of **HceAbility**, minimize operations other than [hceService.on](../../reference/apis-connectivity-kit/js-apis-cardEmulation.md#on8).
 7. Call **hceService.on** synchronously in the **onCreate** function of **HceAbility**. Do not call it asynchronously, as this may affect the HCE communication timing.
+8. HCE background card swiping provides only card swiping capabilities; it does not bring the application from the background to the foreground.
 
 > **NOTE**
 >
