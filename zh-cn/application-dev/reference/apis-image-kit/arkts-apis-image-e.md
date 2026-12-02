@@ -776,7 +776,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 ## PurgeableMode
 
-表示解码创建PixelMap时请求的可丢弃内存（purgeable memory）模式的枚举。
+解码创建PixelMap时请求的可回收内存（purgeable memory）模式。
 
 **起始版本：** 26.1.0
 
@@ -786,5 +786,5 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 | 名称    | 值   | 说明 |
 | ------- | ---- | ---- |
-| NONE    | 0    | 不请求关联purgeable内存。 |
-| REBUILD | 1    | 请求关联purgeable内存。像素数据被系统回收后，可通过重新解码恢复。<br>关联失败不影响解码成功，仍返回未关联purgeable内存的PixelMap。<br>关联成功后，Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory()](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。<br>关联条件和回退行为见[DecodingOptions.purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |
+| NONE    | 0    | 不请求关联可回收内存（purgeable memory）。 |
+| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |

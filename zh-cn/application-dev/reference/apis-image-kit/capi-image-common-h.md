@@ -346,9 +346,9 @@ enum Image_ErrorCode
 | IMAGE_INIT_FAILED = 7600304 |  初始化失败。<br>**起始版本：** 22 |
 | IMAGE_CREATE_PIXELMAP_FAILED = 7600305 |  创建PixelMap失败。<br>**起始版本：** 22 |
 | IMAGE_DATA_CONVERSION_FAILED = 7600306 |  数据转换失败。<br>**起始版本：** 26.0.0 |
-| IMAGE_PURGEABLE_PIN_FAILED = 7600307 | 对PixelMap的可丢弃内存（purgeable memory）执行Pin操作失败。<br>**起始版本：** 26.1.0 |
-| IMAGE_PURGEABLE_UNPIN_FAILED = 7600308 | 对PixelMap的purgeable内存执行Unpin操作失败。<br>**起始版本：** 26.1.0 |
-| IMAGE_PURGEABLE_QUERY_FAILED = 7600309 | 查询PixelMap的purgeable内存关联状态失败。<br>**起始版本：** 26.1.0 |
+| IMAGE_PURGEABLE_PIN_FAILED = 7600307 | 对PixelMap的可回收内存（purgeable memory）执行Pin操作失败。<br>**起始版本：** 26.1.0 |
+| IMAGE_PURGEABLE_UNPIN_FAILED = 7600308 | 对PixelMap的可回收内存（purgeable memory）执行Unpin操作失败。<br>**起始版本：** 26.1.0 |
+| IMAGE_PURGEABLE_QUERY_FAILED = 7600309 | 查询PixelMap的可回收内存（purgeable memory）关联状态失败。<br>**起始版本：** 26.1.0 |
 | IMAGE_ALLOCATOR_MODE_UNSUPPORTED = 7600501 |  不支持的内存分配器类型。例如，使用共享内存创建hdr图像。<br> DMA内存支持hdr元数据。<br>**起始版本：** 20 |
 | IMAGE_UNKNOWN_ERROR = 7600901 | 未知错误。 |
 | IMAGE_BAD_SOURCE = 7700101 | 解码数据源异常。 |
