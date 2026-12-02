@@ -8016,3 +8016,121 @@ struct WebComponent {
   }
 }
 ```
+
+## adaptToHandedness
+
+ArkTS-Dyn: adaptToHandedness(mode: WebHandednessFollowMode)
+
+ArkTS-Sta: adaptToHandedness(mode: WebHandednessFollowMode)
+
+设置Web组件内网页弹框（时间选择器/文件选择器等）握持指向性适配模式。各模式的含义见[WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode)枚举定义。
+
+> **说明：**
+>
+> - `FOLLOW_ANCHOR`仅对网页内date/time/datetime-local/file类型的input元素触发的弹框生效，且仅在宽屏设备（应用窗口宽度大于600vp且高度大于480vp，或宽度大于840vp）上生效；非宽屏设备上不生效，弹框保持未设置该属性时的布局。
+> - 网页内input元素也可通过`data-arkweb-adaptToHandedness`属性单点控制该元素的弹框握持指向性行为：取值为`none`时，该元素弹框不做握持指向性适配；取值为`FOLLOW_ANCHOR`、未设置该属性或取值为非法值时，该元素均遵循Web组件的`adaptToHandedness`设置。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| mode | [WebHandednessFollowMode](./arkts-basic-components-web-e.md#webhandednessfollowmode) | 是 | 握持指向性适配模式。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| ArkTS-Dyn: WebAttribute<br>ArkTS-Sta: this | 当前Web组件的属性对象。 |
+
+**示例：**
+
+ArkTS-Dyn示例：
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct Index {
+  controller: webview.WebviewController = new webview.WebviewController();
+  build() {
+    Column() {
+      Web({ src: 'resource://rawfile/test.html', controller: this.controller })
+        .adaptToHandedness(WebHandednessFollowMode.FOLLOW_ANCHOR)
+    }
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+// xxx.ets
+'use static'
+
+import { Entry, Column, Component, Web, WebHandednessFollowMode } from '@ohos.arkui.component';
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct Index {
+  controller: webview.WebviewController = new webview.WebviewController();
+  build() {
+    Column(undefined) {
+      Web({ src: 'resource://rawfile/test.html', controller: this.controller })
+        .adaptToHandedness(WebHandednessFollowMode.FOLLOW_ANCHOR)
+    }
+  }
+}
+```
+
+加载的html文件。
+
+```html
+<!--test.html-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adaptToHandedness 简易对照测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 8px; margin: 0; }
+        h2 { font-size: 13px; margin: 8px 4px 4px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+        .item { padding: 5px; border: 1px solid #999; border-radius: 6px; box-sizing: border-box; }
+        .desc { font-size: 10px; color: #333; margin-bottom: 3px; font-weight: bold; }
+        input { width: 100%; padding: 5px; font-size: 11px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<!-- data-arkweb-adaptToHandedness="none" 可单点屏蔽弹框跟随 input 的行为 -->
+<h2>组一：input[type=time]</h2>
+<div class="grid">
+    <div class="item"><div class="desc">时间1：不设置</div>
+        <input type="time" id="time1" value="10:30" /></div>
+    <div class="item"><div class="desc">时间2：none</div>
+        <input type="time" id="time2" value="10:30" data-arkweb-adaptToHandedness="none" /></div>
+</div>
+
+<h2>组二：input[type=file]</h2>
+<div class="grid">
+    <div class="item"><div class="desc">文件1：FOLLOW_ANCHOR</div>
+        <input type="file" id="file1" data-arkweb-adaptToHandedness="FOLLOW_ANCHOR" /></div>
+    <div class="item"><div class="desc">文件2：none</div>
+        <input type="file" id="file2" data-arkweb-adaptToHandedness="none" /></div>
+</div>
+
+</body>
+</html>
+```
