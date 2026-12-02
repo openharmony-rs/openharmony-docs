@@ -285,7 +285,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      return testNapi.testBackTrace();
    }
    
-   function testBackTrace() : void {
+   function testHiDebugBackTrace() : void {
      testBackTraceJsFrame(3);
    }
    
