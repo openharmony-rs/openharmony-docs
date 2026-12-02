@@ -81,12 +81,11 @@ export function getOrCreateNode(uiContext: UIContext): BuilderNode<[Params]> | n
 <!-- @[place_holder_custom_node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkTSUserPlaceHolder/entry/src/main/ets/pages/CustomNode.ets) -->
 
 ``` TypeScript
-// Index.ets
 import { FrameNode, NodeController, Size, UIContext } from '@kit.ArkUI';
 import { getOrCreateNode } from './Common';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0xF811
+const DOMAIN = 0xF811;
 const TAG = '[Sample_ArkTSUserPlaceHolder]';
 
 class MyNodeController extends NodeController {
@@ -174,10 +173,10 @@ struct Index {
 import { FrameNode, NodeContent, NodeController, typeNode, UIContext } from '@kit.ArkUI';
 
 class NodeContentCtrl {
-  public content: NodeContent
+  public content: NodeContent;
   public textNode: Array<typeNode.Text> = [];
-  public uiContext: UIContext
-  public width: number
+  public uiContext: UIContext;
+  public width: number;
 
   constructor(uiContext: UIContext) {
     this.content = new NodeContent();
