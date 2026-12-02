@@ -100,7 +100,7 @@ queryToolSummaries(): Promise\<Array\<ToolSummary>>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.QUERY_CLI_TOOL 或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -117,7 +117,7 @@ queryToolSummaries(): Promise\<Array\<ToolSummary>>
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
 
 **示例：**
 
@@ -152,7 +152,7 @@ queryTools(): Promise\<Array\<ToolInfo\>\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.QUERY_CLI_TOOL 或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -169,7 +169,7 @@ queryTools(): Promise\<Array\<ToolInfo\>\>
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
 
 **示例：**
 
@@ -204,7 +204,7 @@ getToolInfoByName(toolName: string): Promise\<ToolInfo\>
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**需要权限**：ohos.permission.QUERY_CLI_TOOL 或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
+**需要权限**：ohos.permission.QUERY_CLI_TOOL（仅系统应用可配置）或 ohos.permission.QUERY_PUBLIC_CLI_TOOL
 
 **系统能力**：SystemCapability.Ability.AgentRuntime.Core
 
@@ -228,7 +228,7 @@ getToolInfoByName(toolName: string): Promise\<ToolInfo\>
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 35600030 | No tool with the specified name exists.                      |
-| 35600050 | System Error. 1. Failed to connect to the system service; 2. The system service failed to communicate with the dependent module. |
+| 35600050 | System Error. 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
 
 **示例：**
 
