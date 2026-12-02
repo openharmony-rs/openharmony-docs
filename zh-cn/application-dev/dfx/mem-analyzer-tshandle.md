@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`tshandle`是mem-analyzer工具的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。跨语言内存日志同时记录native侧调用栈与ArkTS堆对象信息，其中ArkTS句柄指native侧通过NAPI机制持有ArkTS对象的引用，分为两类：
+`tshandle`是mem-analyzer工具的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。跨语言内存日志同时记录native侧调用栈与ArkTS堆对象信息，其中ArkTS句柄指native侧通过NAPI（Node-API）机制持有ArkTS对象的引用，分为两类：
 
 - **GlobalHandle**：全局引用，对应通过NAPI接口（如`napi_create_reference`）创建的[napi_ref](../napi/use-napi-life-cycle.md#napi_ref)，需手动释放。
 - **LocalHandle**：局部引用，对应通过NAPI接口（如`napi_create_object`）创建的[napi_value](../napi/napi-data-types-interfaces.md#napi_value)。
@@ -109,7 +109,7 @@ mem-analyzer tshandle --sourcemap ./sourceMaps.map --namecache ./nameCache.json 
 >
 > 两个参数均支持传入单个文件或目录：传入目录时，`--sourcemap`递归查找其中的`sourceMaps.map`及`*.map`文件，`--namecache`递归查找其中文件名包含nameCache的`.json`文件。
 >
-> `sourceMaps.map`与`nameCache.json`为应用开启混淆构建时生成的映射文件，可从应用混淆构建产物（如DevEco Studio混淆构建输出）中获取。
+> `sourceMaps.map`与`nameCache.json`为应用开启混淆构建时生成的映射文件，获取方式参见[ArkGuard混淆开启指南](../arkts-utils/source-obfuscation-guide.md)。
 
 ### 离线符号化分析
 
@@ -291,13 +291,11 @@ tshandle生成的HTML报告为自包含的交互式报告，标题为“资源�
 }
 ```
 
-> **说明：**
->
-> - `isStatistics`标识htrace文件的采集模式：`0`为详情模式，`1`为统计模式，详细说明见[hiprofiler的native hook插件](hiprofiler.md#native-hook插件)的参数介绍。
->
-> - `global.app`、`global.system`、`local`三个节点的结构相同。
->
-> - 字段释义：`summary`中`totalCount`为该句柄类型的调用链数量，`totalMemory`为各调用链上句柄事件记录的内存大小合计，`totalShallowSize`与`totalRetainedSize`为被该类型句柄引用对象的浅层/保留大小合计（同一对象同时被GlobalHandle与LocalHandle引用时，两处均计入）；`content`中`totalObjects`为对象数量，`totalSize`为全部对象分摊保留大小之和（TopN截断前），`totalCount`为对象实例总数，`totalCallStackExistingSize`为各调用链（句柄记录大小与分摊保留大小之和）的合计；`topArkTsObjects`中`existingSize`对应HTML报告表格的“大小”，`existingCount`为实例数量，`percentage`为对象相对同句柄类型全部对象总大小的占比。
+分析模式JSON的字段说明如下：
+
+- `isStatistics`标识htrace文件的采集模式：`0`为详情模式，`1`为统计模式，详细说明见[hiprofiler的native hook插件](hiprofiler.md#native-hook插件)的参数介绍。
+- `global.app`、`global.system`、`local`三个节点的结构相同。
+- `summary`中`totalCount`为该句柄类型的调用链数量，`totalMemory`为各调用链上句柄事件记录的内存大小合计，`totalShallowSize`与`totalRetainedSize`为被该类型句柄引用对象的浅层/保留大小合计（同一对象同时被GlobalHandle与LocalHandle引用时，两处均计入）；`content`中`totalObjects`为对象数量，`totalSize`为全部对象分摊保留大小之和（TopN截断前），`totalCount`为对象实例总数，`totalCallStackExistingSize`为各调用链（句柄记录大小与分摊保留大小之和）的合计；`topArkTsObjects`中`existingSize`对应HTML报告表格的“大小”，`existingCount`为实例数量，`percentage`为对象相对同句柄类型全部对象总大小的占比。
 
 ### 解析模式JSON格式
 
@@ -376,11 +374,9 @@ tshandle生成的HTML报告为自包含的交互式报告，标题为“资源�
 }
 ```
 
-> **说明：**
->
-> ArkTS类关联（`arkTsClasses`）在解析阶段完成，解析模式产物中保留，`-p`仅跳过聚合排行。
->
-> 字段关联：`arkTsClasses`中`instances`的`nativeRef`，其`callStackId`为`memoryTraceInfo.callStacks`中`id`的外键，标识该句柄的来源调用链；`nativeRef`的`addrs`为该调用链地址中映射到此对象的部分，`callStacks`的`existingAddrs`为调用链现存的全部句柄地址（含未能映射到对象的部分，同一地址出现在多条调用链时仅归属首条）；`callStacks`的`existingSize`为该调用链的`nativeRefObjSize`（句柄事件记录大小合计）与分摊到该链的ArkTS对象保留大小之和。
+ArkTS类关联（`arkTsClasses`）在解析阶段完成，解析模式产物中保留，`-p`仅跳过聚合排行。
+
+字段关联：`arkTsClasses`中`instances`的`nativeRef`，其`callStackId`为`memoryTraceInfo.callStacks`中`id`的外键，标识该句柄的来源调用链；`nativeRef`的`addrs`为该调用链地址中映射到此对象的部分，`callStacks`的`existingAddrs`为调用链现存的全部句柄地址（含未能映射到对象的部分，同一地址出现在多条调用链时仅归属首条）；`callStacks`的`existingSize`为该调用链的`nativeRefObjSize`（句柄事件记录大小合计）与分摊到该链的ArkTS对象保留大小之和。
 
 ## 报错说明
 
