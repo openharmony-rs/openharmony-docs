@@ -593,7 +593,7 @@ HiDebug C/C++接口功能独立，需要获取调试信息时直接调用。具�
      .width('60%')
      .height('5%')
      // 添加点击事件
-     .onClick(testBackTrace);
+     .onClick(testHiDebugBackTrace);
    
    Button('testAsyncContext')
      .type(ButtonType.Capsule)
