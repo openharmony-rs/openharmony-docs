@@ -2,12 +2,12 @@
 
 <!--Kit: Background Tasks Kit-->
 <!--Subsystem: ResourceSchedule-->
-<!--Owner: @xufu7-->
-<!--Designer: @zhouben25-->
+<!--Owner: @loleo-->
+<!--Designer: @yangjia-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
 
-本模块支持后台加载任务的注册、取消及查询操作。在开发过程中，如果需要通过预先加载应用数据来提升应用启动速度，可调用本模块提供的接口来注册后台加载任务。系统将在空闲时段，综合当前内存占用、剩余电量及设备温度等因素进行智能调度与执行。开发指导请参考[延迟任务开发指南](../../task-management/work-scheduler.md)。
+本模块支持后台加载任务的注册、取消、查询及完成通知操作。在开发过程中，如果需要通过预先加载应用数据来提升应用启动速度，可调用本模块提供的接口来注册后台加载任务。系统将在空闲时段，综合当前内存占用、剩余电量及设备温度等因素进行智能调度与执行。开发指导请参考[后台加载任务开发指南](../../task-management/background-loader.md)。
 
 > **说明：** 
 >
@@ -16,7 +16,7 @@
 
 ## 导入模块
 
-```ts
+``` ts
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 ```
 ## 常量
@@ -38,7 +38,7 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
 registerTask(taskInfo: TaskInfo): void
 
-注册后台加载任务，成功后会将任务添加到后台加载任务队列，满足触发条件后由系统调度执行。
+注册后台加载任务，成功后会将任务添加到后台加载任务队列，满足触发条件后系统调度执行该任务。多次注册会覆盖原有任务，仅最后一次生效。建议在`UIAbility.onCreate`生命周期中通过`Callee`注册`ON_START`和`ON_STOP`之后再注册后台加载任务。应用如果持有用户可感知的敏感权限，则不允许注册。
 
 **ArkTs-Dyn起始版本：** 26.0.1
 
@@ -57,77 +57,80 @@ registerTask(taskInfo: TaskInfo): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[workScheduler错误码](errorcode-workScheduler.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[backgroundLoader错误码](errorcode-backgroundLoader.md)。
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 9700003 | System service operation failed. |
-| 9700004 | Check on taskInfo failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9710001 | Memory operation failed. |
+| 9710002 | Parcel operation failed. |
+| 9710003 | Background loader service operation failed. |
+| 9710004 | Parameter error. |
+| 9710005 | Background load failed. |
+| 9710006 | Background load prohibited. |
 
 **示例**：
 
 ArkTS-Dyn示例：
 
-```ts
-
-  import { UIAbility, AbilityConstant } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@kit.BackgroundTasksKit';
-
-  export default class TestAppMainUIAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-      console.info('Callee onCreate is called');
-      try {
-        // 01.定义后台加载任务的参数
-        let taskInfo: backgroundLoader.TaskInfo = {
-          taskId: 1,
-          abilityName: 'TestAppMainUIAbility'
-        }
-
-        // 02.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
-        backgroundLoader.registerTask(taskInfo);
-        console.info('registerTask success');
-      } catch (error) {
-        console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+``` ts
+import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+export default class TestAppMainUIAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info('Callee onCreate is called');
+    try {
+      // 01.定义后台加载任务的参数
+      let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
       }
+ 
+      // 02.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+      backgroundLoader.registerTask(taskInfo);
+      console.info('registerTask success');
+    } catch (error) {
+      console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     }
   }
+}
 ```
 
 ArkTS-Sta示例：
 
-```ts
-  'use static'
-  import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
-  import { BusinessError } from '@Kit.BasicServicesKit'
-
-  export default class TestAppMainUIAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-        console.info('Callee onCreate is called');
-        try {
-
-            // 01.定义后台加载任务的参数
-            let taskInfo: backgroundLoader.TaskInfo = {
-                taskId: 1,
-                abilityName: 'TestAppMainUIAbility'
-            }
-
-            // 02.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
-            backgroundLoader.registerTask(taskInfo);
-            console.info('registerTask success');
-        } catch (error) {
-            console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-        }
+``` ts
+'use static'
+import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+export default class TestAppMainUIAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info('Callee onCreate is called');
+    try {
+      // 01.定义后台加载任务的参数
+      let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
+      }
+ 
+      // 02.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+      backgroundLoader.registerTask(taskInfo);
+      console.info('registerTask success');
+    } catch (error) {
+      console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     }
   }
+}
 ```
 
 ## backgroundLoader.unregisterTask
 
 unregisterTask(taskInfo: TaskInfo): void
 
-取消注册后台加载任务。
+取消注册后台加载任务。当应用后台加载任务的处理逻辑有问题而需要去使能后台加载任务时，调用此接口取消注册。应用版本升级或重新安装后，系统自动取消注册后台加载任务。应用无须取消注册，但需要重新注册。应用正在执行后台加载任务时，不允许取消注册。调用`unregisterTask`前，应调用[Callee.off](../apis-ability-kit/js-apis-app-ability-uiAbility.md#off)取消注册`ON_START`和`ON_STOP`回调。
 
 **ArkTs-Dyn起始版本：** 26.0.1
 
@@ -146,66 +149,171 @@ unregisterTask(taskInfo: TaskInfo): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[workScheduler错误码](errorcode-workScheduler.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[backgroundLoader错误码](errorcode-backgroundLoader.md)。
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 9700003 | System service operation failed. |
-| 9700004 | Check on taskInfo failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9710001 | Memory operation failed. |
+| 9710002 | Parcel operation failed. |
+| 9710003 | Background loader service operation failed. |
+| 9710004 | Parameter error. |
+| 9710005 | Background load failed. |
+| 9710006 | Background load prohibited. |
 
 **示例**：
 
 ArkTS-Dyn示例：
 
-```ts
-  import { UIAbility, AbilityConstant } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@kit.BackgroundTasksKit';
-
-  export default class TestAppMainUIAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-      try {
-
-        // 01.定义后台加载任务的参数
-        let taskInfo: backgroundLoader.TaskInfo = {
-          taskId: 1,
-          abilityName: 'TestAppMainUIAbility'
-        }
-        // 02.取消注册后台加载任务，系统将删除注册记录
-        backgroundLoader.unregisterTask(taskInfo);
-        console.info('unregisterTask success');
-      } catch (error) {
-        console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+``` ts
+import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { rpc } from '@kit.IPCKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+// 根据需要定义ReplyParcelable返回类型
+class ReplyParcelable implements rpc.Parcelable {
+  marshalling(dataOut: rpc.MessageSequence): boolean {
+    return true;
+  }
+  unmarshalling(dataIn: rpc.MessageSequence): boolean {
+    return true;
+  }
+}
+ 
+function BackgroundLoadBusinessLogic() {
+  // 应用后台加载逻辑，如刷新资讯、获取消息和视频缓存
+  // 处理如果失败，则抛出异常
+}
+ 
+// 01.定义后台加载的onStart回调方法
+function BackgroundLoaderOnStart(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStart`);
+ 
+  // taskId和abilityName为应用注册后台加载任务时指定的值
+  let taskInfo: backgroundLoader.TaskInfo = {
+    taskId: 1,
+    abilityName: 'TestAppMainUIAbility'
+  };
+  try {
+    // TODO: 执行应用后台加载的业务逻辑
+    BackgroundLoadBusinessLogic();
+    // 通知系统后台加载任务处理完成
+    backgroundLoader.finishTask(taskInfo);
+  } catch (error) {
+    // 注意：取消注册回调需在UIAbility上下文（this）中通过this.callee.off执行。
+    console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+    backgroundLoader.unregisterTask(taskInfo);
+  }
+  return new ReplyParcelable();
+}
+ 
+// 02.定义后台加载的onStop回调方法
+function BackgroundLoaderOnStop(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStop.`);
+  return new ReplyParcelable();
+}
+ 
+export default class TestAppMainUIAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info('Callee onCreate is called');
+    try {
+      // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
+      this.callee.on(backgroundLoader.ON_START, BackgroundLoaderOnStart);
+      this.callee.on(backgroundLoader.ON_STOP, BackgroundLoaderOnStop);
+ 
+      let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
       }
+      // 04.注册后台加载任务，系统将任务记录持久化保存，用于后续调度
+      backgroundLoader.registerTask(taskInfo);
+      console.info('registerTask success');
+    } catch (error) {
+      console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+      // 如果是注册后台加载任务失败，则需要取消注册ON_START和ON_STOP回调
+      this.callee.off(backgroundLoader.ON_START);
+      this.callee.off(backgroundLoader.ON_STOP);
     }
   }
+}
 ```
 
 ArkTS-Sta示例：
 
-```ts
-  'use static'
-  import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
-  import { BusinessError } from '@Kit.BasicServicesKit'
-
-  export default class TestAppMainUIAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-        try {
-
-            // 01.定义后台加载任务的参数
-            let taskInfo: backgroundLoader.TaskInfo = {
-                taskId: 1,
-                abilityName: 'TestAppMainUIAbility'
-            }
-            // 02.取消注册后台加载任务，系统将删除注册记录
-            backgroundLoader.unregisterTask(taskInfo);
-            console.info('unregisterTask success');
-        } catch (error) {
-            console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-        }
+``` ts
+'use static'
+import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { rpc } from '@kit.IPCKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+// 根据需要定义ReplyParcelable返回类型
+class ReplyParcelable implements rpc.Parcelable {
+  marshalling(dataOut: rpc.MessageSequence): boolean {
+    return true;
+  }
+  unmarshalling(dataIn: rpc.MessageSequence): boolean {
+    return true;
+  }
+}
+ 
+function BackgroundLoadBusinessLogic() {
+  // 应用后台加载逻辑，如刷新资讯、获取消息和视频缓存
+  // 处理如果失败，则抛出异常
+}
+ 
+// 01.定义后台加载的onStart回调方法
+function BackgroundLoaderOnStart(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStart`);
+ 
+  // taskId和abilityName为应用注册后台加载任务时指定的值
+  let taskInfo: backgroundLoader.TaskInfo = {
+    taskId: 1,
+    abilityName: 'TestAppMainUIAbility'
+  };
+  try {
+    // TODO: 执行应用后台加载的业务逻辑
+    BackgroundLoadBusinessLogic();
+    // 通知系统后台加载任务处理完成
+    backgroundLoader.finishTask(taskInfo);
+  } catch (error) {
+    // 注意：取消注册回调需在UIAbility上下文（this）中通过this.callee.off执行。
+    console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+    backgroundLoader.unregisterTask(taskInfo);
+  }
+  return new ReplyParcelable();
+}
+ 
+// 02.定义后台加载的onStop回调方法
+function BackgroundLoaderOnStop(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStop.`);
+  return new ReplyParcelable();
+}
+ 
+export default class TestAppMainUIAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info('Callee onCreate is called');
+    try {
+      // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
+      this.callee.on(backgroundLoader.ON_START, BackgroundLoaderOnStart);
+      this.callee.on(backgroundLoader.ON_STOP, BackgroundLoaderOnStop);
+ 
+      let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
+      }
+      // 04.注册后台加载任务，系统将任务记录持久化保存，用于后续调度
+      backgroundLoader.registerTask(taskInfo);
+      console.info('registerTask success');
+    } catch (error) {
+      console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+      // 如果是注册后台加载任务失败，则需要取消注册ON_START和ON_STOP回调
+      this.callee.off(backgroundLoader.ON_START);
+      this.callee.off(backgroundLoader.ON_STOP);
     }
   }
+}
 ```
 
 ## backgroundLoader.getTaskInfo
@@ -242,45 +350,46 @@ ArkTs-Sta: getTaskInfo(taskId: int): Promise\<TaskInfo>
 
 **错误码**：
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[workScheduler错误码](errorcode-workScheduler.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[backgroundLoader错误码](errorcode-backgroundLoader.md)。
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 9700003 | System service operation failed. |
-| 9700004 | Check on taskId failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9710001 | Memory operation failed. |
+| 9710002 | Parcel operation failed. |
+| 9710003 | Background loader service operation failed. |
+| 9710004 | Parameter error. |
+| 9710006 | Background load prohibited. |
 
 **示例**：
 
 ArkTS-Dyn示例：
 
-```ts
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { backgroundLoader } from '@kit.BackgroundTasksKit';
-
-  let taskId: number = 1;
-  backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
-    console.info(`workschedulerLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
+``` ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+ 
+let taskId: number = 1;
+backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
+    console.info(`backgroundLoaderLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
   }).catch((error: BusinessError) => {
-    console.error(`workschedulerLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
-  })
+    console.error(`backgroundLoaderLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
+  });
 ``` 
 
 ArkTS-Sta示例：
 
-```ts
-  'use static'
-  import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
-  import { BusinessError } from '@Kit.BasicServicesKit'
-
-  let taskId: Int = 1;
-  backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
-    console.info(`workschedulerLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
-  }).catch((error) {
-    let e = error as BusinessError;
-    console.error(`workschedulerLog getTaskInfo failed. code is ${e.code} message is ${e.message}`);
-  })
+``` ts
+'use static'
+import { BusinessError } from '@kit.BasicServicesKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+ 
+let taskId: number = 1;
+backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
+    console.info(`backgroundLoaderLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
+  }).catch((error: BusinessError) => {
+    console.error(`backgroundLoaderLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
+  });
 ``` 
 
 ## backgroundLoader.finishTask
@@ -308,148 +417,147 @@ finishTask(taskInfo: TaskInfo): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[workScheduler错误码](errorcode-workScheduler.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[backgroundLoader错误码](errorcode-backgroundLoader.md)。
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 9700003 | System service operation failed. |
-| 9700004 | Check on taskInfo failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 9710001 | Memory operation failed. |
+| 9710002 | Parcel operation failed. |
+| 9710003 | Background loader service operation failed. |
+| 9710004 | Parameter error. |
+| 9710005 | Background load failed. |
 
 **示例**：
 
 ArkTS-Dyn示例：
 
-```ts
-  import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@kit.BackgroundTasksKit';
-  import { rpc } from '@kit.IPCKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-
-  // 根据需要定义ReplyParcelable返回类型
-  class ReplyParcelable implements rpc.Parcelable {
-    marshalling(dataOut: rpc.MessageSequence): boolean {
-      return true;
-    }
-    unmarshalling(dataIn: rpc.MessageSequence): boolean {
-      return true;
-    }
-  }
-  // 01.定义后台加载的onStart回调方法
-  function BackgroundLoaderOnStart(pData: rpc.MessageSequence): rpc.Parcelable {
-    let taskInfo:  backgroundLoader.TaskInfo = {
-      taskId: pData.readInt(),
-      abilityName: pData.readString()
-    };
-
-    console.info(`background loader Task OnStart, taskInfo ${taskInfo.taskId}`);
-    // TODO: 执行应用后台加载的业务逻辑
-
-    // 通知系统预取任务处理完成，可以提前冻结应用。
-    backgroundLoader.finishTask(taskInfo);
-    return new ReplyParcelable();
-  }
-    
-  // 02.定义后台加载的onStop回调方法
-  function BackgroundLoaderOnStop(pData: rpc.MessageSequence): rpc.Parcelable {
-    let taskId:number = pData.readInt();
-    let abilityName:string = pData.readString();
-    let stopCode:number = pData.readInt();
-    let stopMessage:string = pData.readString();
-
-    console.info(`background loader Task OnStop, taskId ${taskId}`);
-    return new ReplyParcelable();
-  }
-    
-  export default class TestAppMainUIAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-      console.info('Callee onCreate is called');
-      try {
-        // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
-        this.callee.on(backgroundLoader.ON_START, BackgroundLoaderOnStart);
-        this.callee.on(backgroundLoader.ON_STOP, BackgroundLoaderOnStop);
-
-        let taskInfo: backgroundLoader.TaskInfo = {
-          taskId: 1,
-          abilityName: 'TestAppMainUIAbility'
-        }
+``` ts
+import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { rpc } from '@kit.IPCKit';
+import { BusinessError } from '@kit.BasicServicesKit';
  
-        // 04.取消注册后台加载任务，系统将删除注册记录
-        backgroundLoader.unregisterTask(taskInfo);
-        console.info('unregisterTask success');
-      } catch (error) {
-        console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+// 根据需要定义ReplyParcelable返回类型
+class ReplyParcelable implements rpc.Parcelable {
+  marshalling(dataOut: rpc.MessageSequence): boolean {
+    return true;
+  }
+  unmarshalling(dataIn: rpc.MessageSequence): boolean {
+    return true;
+  }
+}
+// 01.定义后台加载的onStart回调方法
+function BackgroundLoaderOnStart(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStart`);
+  // TODO: 执行应用后台加载的业务逻辑
+  try {
+    // taskId和abilityName为应用注册后台加载任务时指定的值，应用应使用与注册时一致的值
+    let taskInfo:  backgroundLoader.TaskInfo = {
+      taskId: 1,
+      abilityName: 'TestAppMainUIAbility'
+    };
+    // 应用调用finishTask通知系统后台加载任务处理完成，系统会对应用进程进行管控。应用要确保调用finishTask时，业务执行完毕，避免业务逻辑未完成而导致的功能问题或异常。
+    backgroundLoader.finishTask(taskInfo);
+  } catch (error) {
+    console.error(`backgroundLoader.finishTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+  }
+  return new ReplyParcelable();
+}
+ 
+// 02.定义后台加载的onStop回调方法
+// 系统触发onStop回调后给予应用一小段时间做停止操作，然后会管控应用进程。应用须在收到onStop回调后快速响应停止相关操作，避免继续执行耗时长的任务导致应用停止操作未完成而导致功能问题或异常。
+function BackgroundLoaderOnStop(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStop.`);
+  return new ReplyParcelable();
+}
+ 
+export default class TestAppMainUIAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info('Callee onCreate is called');
+    try {
+      // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
+      this.callee.on(backgroundLoader.ON_START, BackgroundLoaderOnStart);
+      this.callee.on(backgroundLoader.ON_STOP, BackgroundLoaderOnStop);
+ 
+      let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
       }
+ 
+      // 04.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+      backgroundLoader.registerTask(taskInfo);
+      console.info('registerTask success');
+    } catch (error) {
+      console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     }
   }
- ```
+}
+```
 
 ArkTS-Sta示例：
 
-```ts
-  'use static'
-  import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
-  import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader'; 
-  import { rpc } from '@kit.IPCKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  // 根据需要定义ReplyParcelable返回类型
-  class ReplyParcelable implements rpc.Parcelable {
-    marshalling(dataOut: rpc.MessageSequence): boolean {
-        return true;
-    }
-    unmarshalling(dataIn: rpc.MessageSequence): boolean {
-        return true;
-    }
+``` ts
+'use static'
+import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { rpc } from '@kit.IPCKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+ 
+// 根据需要定义ReplyParcelable返回类型
+class ReplyParcelable implements rpc.Parcelable {
+  marshalling(dataOut: rpc.MessageSequence): boolean {
+    return true;
   }
-  // 01.定义后台加载的onStart回调方法
-  function BackgroundLoaderOnStart(pData: rpc.MessageSequence): rpc.Parcelable {
-    let taskInfo: backgroundLoader.TaskInfo = {
-        taskId: pData.readInt(),
-        abilityName: pData.readString()
+  unmarshalling(dataIn: rpc.MessageSequence): boolean {
+    return true;
+  }
+}
+// 01.定义后台加载的onStart回调方法
+function BackgroundLoaderOnStart(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStart`);
+  // TODO: 执行应用后台加载的业务逻辑
+  try {
+    // taskId和abilityName为应用注册后台加载任务时指定的值，应用应使用与注册时一致的值
+    let taskInfo:  backgroundLoader.TaskInfo = {
+      taskId: 1,
+      abilityName: 'TestAppMainUIAbility'
     };
-
-    console.info(`background loader Task OnStart, taskInfo ${taskInfo.taskId}`);
-    // TODO: 执行应用后台加载的业务逻辑
-
-    // 通知系统预取任务处理完成，可以提前冻结应用。
+    // 应用调用finishTask通知系统后台加载任务处理完成，系统会对应用进程进行管控。应用要确保调用finishTask时，业务执行完毕，避免业务逻辑未完成而导致的功能问题或异常。
     backgroundLoader.finishTask(taskInfo);
-    return new ReplyParcelable();
+  } catch (error) {
+    console.error(`backgroundLoader.finishTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
   }
-
-  // 02.定义后台加载的onStop回调方法
-  function BackgroundPrefetchOnStop(pData: rpc.MessageSequence): rpc.Parcelable {
-    let taskStopInfo: backgroundLoader.TaskStopInfo() = {
-        taskId: pData.readInt(),
-        abilityName: pData.readString(),
-        stopCode: pData.readInt(),
-        stopMessage: ''
-    };
-
-    console.info(`background loader Task OnStop, taskInfo ${taskInfo.taskId}`);
-    return new ReplyParcelable();
-  }
-
-  export default class TestAppMainUIAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-        console.info('Callee onCreate is called');
-        try {
-            // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
-            this.callee.on(backgroundLoader.ON_START, BackgroundPrefetchOnStart);
-            this.callee.on(backgroundLoader.ON_STOP, BackgroundPrefetchOnStop);
-
-            let taskInfo: backgroundLoader.TaskInfo = {
-                taskId: 1,
-                abilityName: 'TestAppMainUIAbility'
-            }
-
-            // 04.取消注册启动后台加载任务，系统将删除注册记录
-            backgroundLoader.unregisterTask(taskInfo);
-            console.info('unregisterTask success');
-        } catch (error) {
-            console.error(`backgroundLoader.unregisterTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-        }
+  return new ReplyParcelable();
+}
+ 
+// 02.定义后台加载的onStop回调方法
+// 系统触发onStop回调后给予应用一小段时间做停止操作，然后会管控应用进程。应用须在收到onStop回调后快速响应停止相关操作，避免继续执行耗时长的任务导致应用停止操作未完成而导致功能问题或异常。
+function BackgroundLoaderOnStop(parcelData: rpc.MessageSequence): rpc.Parcelable {
+  console.info(`background loader Task OnStop.`);
+  return new ReplyParcelable();
+}
+ 
+export default class TestAppMainUIAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info('Callee onCreate is called');
+    try {
+      // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
+      this.callee.on(backgroundLoader.ON_START, BackgroundLoaderOnStart);
+      this.callee.on(backgroundLoader.ON_STOP, BackgroundLoaderOnStop);
+ 
+      let taskInfo: backgroundLoader.TaskInfo = {
+        taskId: 1,
+        abilityName: 'TestAppMainUIAbility'
+      }
+ 
+      // 04.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+      backgroundLoader.registerTask(taskInfo);
+      console.info('registerTask success');
+    } catch (error) {
+      console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     }
+  }
 }
 ```
 
