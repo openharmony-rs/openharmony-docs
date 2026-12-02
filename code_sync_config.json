@@ -68778,9 +68778,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets",
 				"functions":[
 					{
-						"end_line":121,
+						"end_line":44,
 						"name":"backgroundLoader_register_callee",
-						"start_line":112
+						"start_line":35
 					},
 					{
 						"end_line":183,
