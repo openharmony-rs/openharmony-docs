@@ -1,11 +1,11 @@
 # Application Data Vectorization (ArkTS)
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
-<!--Owner: @my-2024; @cuile44; @pancodax-->
-<!--Designer: @fysun17; @AnruiWang; @xd_94-->
+<!--Owner: @my-2024-->
+<!--Designer: @cuile44; @fysun17; @AnruiWang-->
 <!--Tester: @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ef0288549734c8cebf06014f746bad256bbc3c6f translatedAt=2026-11-16T01:44:57.671Z pushedAt=2026-11-16T13:07:43.579Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4b27ee99b60018ae756ae4a85f575ae90a5dbf4a translatedAt=2026-11-30T09:20:08.209Z nl=1 -->
 
 ## When to Use
 

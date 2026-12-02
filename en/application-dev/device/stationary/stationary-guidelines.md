@@ -2,10 +2,10 @@
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
-<!--Designer: @saga2025-->
+<!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=adca29fd92ce029ca3625dd29af12de569e1b472 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=0b33afb3b0837f1e73762177d3d49fd25d98291f translatedAt=2026-11-30T10:46:51.814Z nl=1 -->
 
 
 ## When to Use

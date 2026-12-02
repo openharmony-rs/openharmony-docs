@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Introduces NearLink's low-power, high-speed short-range communication capabilities, explains the roles of central and peripheral devices and how devices can switch roles, and describes typical scenarios for connecting peripherals such as mouse devices and styluses."
+keywords: ["NearLink", "central devices", "peripheral devices", "NearLink pairing and connection"]
+doctype: guide
+status: active
+---
+
 # NearLink Overview
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=a17c33616dcd06b1fb35e411b12d45ab7136c077 translatedAt=2026-11-16T01:41:17.174Z pushedAt=2026-11-16T12:45:43.970Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2a27a7bd8bdf9a6e8e808a59a7362c8d6aa8dd16 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 NearLink provides a low-power, high-rate short-range communication service, supporting connections and data exchange between NearLink devices.
 

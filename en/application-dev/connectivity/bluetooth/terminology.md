@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Lists common Bluetooth development terms, their English names, and definitions, covering profiles such as A2DP, HFP, HID, MAP, and PBAP and concepts such as BR/EDR, BLE, GATT, RFCOMM, RSSI, and MTU."
+keywords: ["Bluetooth terminology", "Profile", "A2DP", "HFP", "HID", "GATT", "RFCOMM", "RSSI", "MTU"]
+doctype: glossary
+status: active
+---
+
 # Bluetooth Glossary
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=036256149188579b3eea41c034e36359d17d2944 translatedAt=2026-11-16T01:39:27.803Z pushedAt=2026-11-16T09:15:35.773Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 ## A
 ### A2DP
