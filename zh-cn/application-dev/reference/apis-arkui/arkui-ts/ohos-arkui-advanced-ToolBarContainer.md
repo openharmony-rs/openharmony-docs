@@ -245,10 +245,10 @@ ToolBarFloatingConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>仅在配置了minimizeConfigs的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
 | icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用当前组首个激活态子项的图标，无激活态子项时使用当前组首个非激活态子项的图标。<br/>默认值：undefined。<br/>**装饰器类型：** @Trace |
-| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：undefined，使用$r('sys.color.font_primary')。<br/>仅在配置了minimizeConfigs的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
-| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：undefined，使用$r('sys.color.icon_primary')。<br/>仅在配置了minimizeConfigs的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：undefined，使用$r('sys.color.font_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：undefined，使用$r('sys.color.icon_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。<br/>**装饰器类型：** @Trace |
 | iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，取对应工具栏上图标的尺寸。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
 | buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined，取工具栏的交叉轴长度。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
@@ -287,10 +287,10 @@ ToolBarMinimizeConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>仅在配置了minimizeConfigs的自定义内容时生效。<br/>异常值按默认值处理。 |
+| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。 |
 | icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用当前组首个激活态子项的图标，无激活态子项时使用当前组首个非激活态子项的图标。<br/>默认值：undefined。 |
-| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：undefined，使用$r('sys.color.font_primary')。<br/>仅在配置了minimizeConfigs的自定义内容时生效。<br/>异常值按默认值处理。 |
-| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：undefined，使用$r('sys.color.icon_primary')。<br/>仅在配置了minimizeConfigs的自定义内容时生效。<br/>异常值按默认值处理。 |
+| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：undefined，使用$r('sys.color.font_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。 |
+| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：undefined，使用$r('sys.color.icon_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。 |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。 |
 | iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，取对应工具栏上图标的尺寸。<br/>异常值按默认值处理。 |
 | buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined，取工具栏的交叉轴长度。<br/>异常值按默认值处理。 |
@@ -529,7 +529,7 @@ show(): void
 | hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
 | scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动显隐的滚动控制器。<br/>默认值：undefined，表示无滚动控制器。 |
 | hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏/显示的滚动偏移阈值。<br/>默认值：56vp。<br/>异常值按默认值处理。 |
-| onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 驱动显隐的滚动回调。与通用滚动组件的onWillScroll回调匹配，可直接传它们的onWillScroll属性。 |
+| onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 驱动显隐的滚动回调。与通用滚动组件的[onWillScroll](ts-container-scrollable-common.md#onwillscroll12)回调匹配，可直接传它们的onWillScroll属性。 |
 | onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 驱动显隐的滚动停止回调。 |
 | onScrollEdge | [OnScrollEdgeCallback](ts-container-scroll.md#onscrolledgecallback18) | 是 | 否 | 驱动显隐的滚动边缘回调。 |
 
@@ -578,13 +578,13 @@ import {
 struct ToolBarScrollSample {
   private scroller: Scroller = new Scroller();
 
-  // 初始化 ToolBarScrollController：SCROLL_UP 表示向上滚动隐藏、向下滚动显示。
+  // 初始化ToolBarScrollController：SCROLL_UP表示向上滚动隐藏、向下滚动显示。
   private scrollController: ToolBarScrollController =
     new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
 
   private listItems: string[] = this.buildListItems();
 
-  // 工具栏配置：将 scrollController 作为 hideController 传入。
+  // 工具栏配置：将scrollController作为hideController传入。
   private toolbarConfig: ToolBarConfigs = new ToolBarConfigs({
     toolBarList: [
       new AdvancedToolBarV2Item({
@@ -654,7 +654,7 @@ struct ToolBarScrollSample {
             .width('100%')
             .textAlign(TextAlign.Center)
             .margin({ bottom: 8 })
-          // 开发者的 Scroll 组件上监听回调，并透传给 hideController。
+          // 开发者的Scroll组件上监听回调，并透传给hideController。
           Scroll(this.scroller) {
             Column() {
               ForEach(this.listItems, (item: string) => {
