@@ -198,7 +198,7 @@
     devices.forEach(device => {
         savedMechanicIds.push(device.mechId);
     });
-    //在执行转动控制之前，需要先关闭跟踪拍摄功能。
+    // 在执行转动控制之前，需要先关闭跟踪拍摄功能。
     mechanicManager.setCameraTrackingEnabled(false);
 
     try {
