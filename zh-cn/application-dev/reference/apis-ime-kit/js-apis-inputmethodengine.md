@@ -4469,7 +4469,7 @@ changeFlag(flag: PanelFlag): void
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.           |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
 | 12800013 | window manager service error. |
-| 12800017 | invalid panel type or panel flag. |
+| 12800017 | invalid panel type or panel flag. <br>适用版本：26.1.0+</br>|
 
 **示例：**
 
