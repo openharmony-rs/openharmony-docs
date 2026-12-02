@@ -111,7 +111,6 @@ static napi_value CreateAndEnableHandler(napi_env env, napi_callback_info info)
     OH_Input_EventTypeMask maskOfHandler = 0;
     ret = OH_Input_EventHandler_GetMask(handler, &maskOfHandler);
     // ...
-    // ...
     g_handler = handler; // 保存handler，供"禁用并销毁输入事件handler"使用
 }
 ```
