@@ -374,9 +374,11 @@ tshandle生成的HTML报告为自包含的交互式报告，标题为“资源�
 }
 ```
 
-ArkTS类关联（`arkTsClasses`）在解析阶段完成，解析模式产物中保留，`-p`仅跳过聚合排行。
+ArkTS类关联（`arkTsClasses`）在解析阶段完成，解析模式产物中保留，`-p`仅跳过聚合排行。ArkTS类关联方式说明如下：
 
-字段关联：`arkTsClasses`中`instances`的`nativeRef`，其`callStackId`为`memoryTraceInfo.callStacks`中`id`的外键，标识该句柄的来源调用链；`nativeRef`的`addrs`为该调用链地址中映射到此对象的部分，`callStacks`的`existingAddrs`为调用链现存的全部句柄地址（含未能映射到对象的部分，同一地址出现在多条调用链时仅归属首条）；`callStacks`的`existingSize`为该调用链的`nativeRefObjSize`（句柄事件记录大小合计）与分摊到该链的ArkTS对象保留大小之和。
+`arkTsClasses`中`instances`的`nativeRef`数组元素中的`callStackId`为`memoryTraceInfo.callStacks`中`id`的外键，标识该句柄的来源调用链，`addrs`为该调用链地址（即`memoryTraceInfo.callStacks`的`existingAddrs`）中映射到此对象的部分。
+
+`memoryTraceInfo.callStacks`的`existingAddrs`为调用链现存的全部句柄地址（含未能映射到对象的部分，同一地址出现在多条调用链时仅归属首条），`existingSize`为该调用链的`nativeRefObjSize`（句柄事件记录大小合计）与分摊到该链的ArkTS对象保留大小之和。
 
 ## 报错说明
 
