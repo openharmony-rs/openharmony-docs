@@ -16,7 +16,7 @@
 
 分离态键盘从API版本26.1.0开始支持。在输入法应用已经创建面板的情况下，可以切换面板状态到分离态，分离态键盘面板宽度会自动调整为屏幕宽度，只能纵向移动。
 
-## 框架原理
+## 实现原理
 
 - 输入法应用可以调用[changeFlag](../reference/apis-ime-kit/js-apis-inputmethodengine.md#changeflag10)或[updatePanelRectSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#updatepanelrectsync)将面板切换至分离态。
 - 分离态下，面板宽度强制等于屏幕宽度，面板仅可纵向移动（[moveTo](../reference/apis-ime-kit/js-apis-inputmethodengine.md#moveto10)仅y生效），支持[startMoving](../reference/apis-ime-kit/js-apis-inputmethodengine.md#startmoving15)拖动。
