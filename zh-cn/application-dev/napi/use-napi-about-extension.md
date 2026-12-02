@@ -60,7 +60,7 @@ cpp部分代码
 // 模块加载
 static napi_value Add(napi_env env, napi_callback_info info)
 {
-    // 接受传入两个参数
+    // 接收传入两个参数
     size_t requireArgc = 2;
     size_t argc = 2;
     napi_value args[2] = {nullptr};
@@ -1419,6 +1419,7 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so)
 cpp部分代码
 
 ```cpp
+#include <cstring>
 #include "napi/native_api.h"
 
 static napi_value TestNapiWrapEnhance(napi_env env, napi_callback_info info)

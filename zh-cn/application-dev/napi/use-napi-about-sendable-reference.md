@@ -193,7 +193,7 @@ OpenHarmony的API提供进程内跨ArkTS线程共享的强引用能力。相较�
    // index.ets
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import testNapi from 'libentry.so';
-   import { MessageEvents, taskpool, worker} from '@kit.ArkTS'
+   import { MessageEvents, taskpool, worker } from '@kit.ArkTS';
 
    const DOMAIN = 0x0000;
 
