@@ -9980,7 +9980,7 @@ With this permission, the system application can query daemon service informatio
 
 ## ohos.permission.ACCESS_SECURE_AIGATEWAY
 
-Allowing the app to access the AI gateway.
+Allows an application to access the AI gateway.
 
 **Permission level**: system_basic
 
