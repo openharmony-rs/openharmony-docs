@@ -83,7 +83,6 @@ const OH_Input_Event* OnEvent(OH_Input_EventHandler* handler, const OH_Input_Eve
 void OnDisabled(OH_Input_EventHandler* handler)
 {
     // handler已被禁用，输入事件恢复默认分发；如需继续处理，可重新调用OH_Input_EventHandler_Enable启用
-    // ...
 }
 
 // 保存已创建的handler，供"禁用并销毁输入事件handler"使用
