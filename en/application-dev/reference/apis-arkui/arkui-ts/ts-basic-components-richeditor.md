@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @mateng_Holtens-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=c6131b95ab2a2db2867a1bd09215091fcc01824e translatedAt=2026-11-28T07:56:49.207Z pushedAt=2026-12-01T06:25:08.233Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c6131b95ab2a2db2867a1bd09215091fcc01824e translatedAt=2026-11-28T07:56:49.207Z pushedAt=2026-12-02T10:54:35.393Z nl=1 -->
 
 **RichEditor** is a component that supports interactive text editing and mixture of text and imagery.
 
@@ -954,7 +954,7 @@ Triggered when the content editing state in the component changes.
 
 | Name  | Type                                   | Mandatory  | Description       |
 | ----- | --------------------------------------- | ---- | ----------- |
-| callback | Callback\<boolean\> | Yes   | Callback invoked when the editing state changes.<br>Callback invoked when the editing state of all content in the component changes. The value **true** indicates the editing state, and **false** indicates the non-editing state.|
+| callback | Callback\<boolean\> | Yes   | Callback invoked when the editing state changes.<br>The value **true** indicates the editing state, and **false** indicates the non-editing state.|
 
 ### onSubmit<sup>12+</sup>
 
@@ -1553,7 +1553,7 @@ Obtains the editing state of this **RichEditor** component. If no component is b
 
 | Type   | Description                         |
 | ------- | ----------------------------- |
-| boolean | Callback invoked when the editing state of all content in the component changes. The value **true** indicates the editing state, and **false** indicates the non-editing state.|
+| boolean | Whether the component is in the editing state. The value **true** indicates the editing state, and **false** indicates the non-editing state.|
 
 ### stopEditing<sup>12+</sup>
 
@@ -1693,7 +1693,7 @@ controller: RichEditorController = new RichEditorController();
 
 addTextSpan(content: ResourceStr, options?: RichEditorTextSpanOptions): number
 
-Adds text span. If the caret in the component is blinking, the caret position is updated to be after the inserted text span. This API is invalid when the controller is not bound to any component or the component bound to the controller is released.
+Adds a text span. If the caret in the component is blinking, the caret position is updated to be after the inserted text span. This API is invalid when the controller is not bound to any component or the component bound to the controller is released.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -7316,3 +7316,5 @@ struct RichEditorResizablePage {
 ```
 
 ![richEditorResizable](figures/richeditor-resizable.png)
+
+<!--no_check-->

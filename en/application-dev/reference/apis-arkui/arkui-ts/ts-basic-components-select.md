@@ -5,7 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=3e90dc9a99fd804cc715bad3affccf0a33c3ae8b translatedAt=2026-11-28T08:03:47.149Z pushedAt=2026-12-01T07:07:14.209Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3e90dc9a99fd804cc715bad3affccf0a33c3ae8b translatedAt=2026-11-28T08:03:47.149Z pushedAt=2026-12-02T10:58:07.251Z nl=1 -->
 
 The **Select** component provides a drop-down menu that allows users to select among multiple options. The **Select** component allows you to set option icons, custom styles, and dividers. It is suitable for scenarios where multiple options need to be displayed in a limited space for users to select.
 
@@ -956,7 +956,7 @@ If the font of both [selectedOptionFont](#selectedoptionfont) and **selectedOpti
 
 | Name  | Type                                                        | Mandatory| Description                                                        |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| modifier  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextModifier](ts-universal-attributes-attribute-modifier.md#custom-modifier)>| Yes  | Sets the text font of the selected option in the drop-down menu.<br>You can manage and maintain the text style as needed.<br> When the **modifier** value is **undefined**, no custom text style is applied to selected options in the drop-down menu.|
+| modifier  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[TextModifier](ts-universal-attributes-attribute-modifier.md#custom-modifier)>| Yes  | Text font of the selected option in the drop-down menu.<br>You can manage and maintain the text style as needed.<br> When the **modifier** value is **undefined**, no custom text style is applied to selected options in the drop-down menu.|
 
 ### showInSubWindow<sup>20+</sup>
 

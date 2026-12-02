@@ -5,7 +5,7 @@
 <!--Designer: @zhanghaibo0-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=fe3cc767bf6ff4c138dae69af2ed9886fed11aea translatedAt=2026-11-28T07:44:14.795Z pushedAt=2026-11-30T08:31:36.823Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fe3cc767bf6ff4c138dae69af2ed9886fed11aea translatedAt=2026-11-28T07:44:14.795Z pushedAt=2026-12-02T10:43:05.894Z nl=1 -->
 
 The **Menu** component is a vertical list of items presented to the user. It supports menu items, submenus, icons, and separators, which can be used to display operation options and feature entries.
 
@@ -37,7 +37,7 @@ Creates a fixed container for a menu. This API does not have any parameters.
 >
 >   - The minimum width is 64 vp.
 >
-> - Universal attributes that are not supported by **Menu** include the following: attributes [Outline Styling](ts-universal-attributes-outline.md) and the [shadow](ts-universal-attributes-image-effect.md#shadow) attribute.
+> - Universal attributes that are not supported by **Menu** include the following: attributes under [Outline Styling](ts-universal-attributes-outline.md) and the [shadow](ts-universal-attributes-image-effect.md#shadow) attribute.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 

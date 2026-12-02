@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=aba7aeedd3f626eea79cbf02f6e9fdbf1cdefaf2 translatedAt=2026-11-28T07:40:23.888Z pushedAt=2026-11-30T07:35:53.793Z nl=1 -->
+<!-- md-trans-meta sourceCommit=aba7aeedd3f626eea79cbf02f6e9fdbf1cdefaf2 translatedAt=2026-11-28T07:40:23.888Z pushedAt=2026-12-02T10:40:19.629Z nl=1 -->
 
 As a child of the [Text](ts-basic-components-text.md) and [ContainerSpan](ts-basic-components-containerspan.md) components, the **ImageSpan** is used to display inline images in text. It supports setting the image alignment mode, scale type, loading placeholder image, and color filter, and is suitable for scenarios where images need to be embedded in text paragraphs to implement image-text layout.
 
@@ -148,7 +148,7 @@ This attribute does not take effect when the image loaded by the component is an
 
 ## Events
 
-Among all the universal events, only the [click event](ts-universal-attributes-click.md) is supported. The following events are also supported:
+Among all the universal events, only the [click event](ts-universal-attributes-click.md) is supported. The following events are also supported.
 
 ### onComplete<sup>12+</sup>
 
@@ -470,7 +470,7 @@ struct Index {
               drawing.Tool.makeColorFromResourceColor(Color.Blue), drawing.BlendMode.SRC_IN))
         }
         Text('Styled string with supportSvg2: true')
-        // Replace $r('app.media.ice') with the image resource file you us.
+        // Replace $r('app.media.ice') with the image resource file you use.
         Text() {
           ImageSpan($r('app.media.ice'))
             .width(50)
