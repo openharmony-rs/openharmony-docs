@@ -1442,7 +1442,7 @@ export struct CustomDialogNewInterface {
 
 **迁移后示例（新接口）：**
 
-<!-- @[dialog_presenter_class_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/common/DialogPresenterClassNew.ts) -->
+<!-- @[dialog_presenter_class_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/common/DialogPresenterClassNew.ts) --> 
 
 ``` TypeScript
 // DialogPresenterClassNew.ets
