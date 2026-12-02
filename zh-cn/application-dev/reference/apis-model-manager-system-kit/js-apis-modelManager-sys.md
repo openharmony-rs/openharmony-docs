@@ -43,7 +43,7 @@ import { modelManager } from '@kit.ModelManagerSystemKit';
 
 ## ModelStatusInfo
 
-模型的状态信息，继承自[ModelInfo](#ModelInfo)，可通过[getInstallModelInfo](#modelmanagergetinstallmodelinfo)查询获取，也可通过[onModelStatusChange](#modelmanageronmodelstatuschange)回调上报。
+模型的状态信息，继承自[ModelInfo](#modelinfo)，可通过[getInstallModelInfo](#modelmanagergetinstallmodelinfo)查询获取，也可通过[onModelStatusChange](#modelmanageronmodelstatuschange)回调上报。
 
 **起始版本：** 26.1.0
 
