@@ -57102,9 +57102,9 @@
 						"start_line":261
 					},
 					{
-						"end_line":301,
+						"end_line":283,
 						"name":"destroy_floating_window",
-						"start_line":292
+						"start_line":274
 					}
 				]
 			}
@@ -57137,9 +57137,9 @@
 						"start_line":163
 					},
 					{
-						"end_line":221,
+						"end_line":206,
 						"name":"destroy_independent_subWindow",
-						"start_line":212
+						"start_line":197
 					}
 				]
 			}
