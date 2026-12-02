@@ -12,7 +12,7 @@
 
 **问题现象**
 
-AVPlayer播放RTSP视频流时，在AVPlayerc处于INITIALIZED状态时，修改播放地址并重建Surface导致画面黑屏。
+AVPlayer播放RTSP视频流时，在AVPlayer处于INITIALIZED状态时，修改播放地址并重建Surface导致画面黑屏。
 
 RTSP全称是Real Time Streaming Protocol，中文名叫实时流传输协议，是一种用于控制流媒体服务器传输音视频数据的应用层网络协议。
 
@@ -34,8 +34,9 @@ RTSP全称是Real Time Streaming Protocol，中文名叫实时流传输协议，
 
 **可能原因**
 
-这是经典的竞态条件特征：断点暂停了执行流程，恰好给了Surface创建完成的时间窗口。getXComponentSurfaceId需要在Surface实际创建完成后调用才能获取到有效值。因为onLoad回调触发时机早于onSurfaceCreated，
-在onLoad回调时可能获取到空值或无效值。直接运行时，onLoad回调触发时Surface可能尚未创建完成，导致获取到空的SurfaceId；而调试模式下断点引发了延迟，Surface有足够时间完成创建。
+这是经典的竞态条件特征：断点暂停了执行流程，恰好给了Surface创建完成的时间窗口。getXComponentSurfaceId需要在Surface实际创建完成后调用才能获取到有效值。
+
+因为onLoad回调触发时机早于onSurfaceCreated，在onLoad回调时可能获取到空值或无效值。直接运行时，onLoad回调触发时Surface可能尚未创建完成，导致获取到空的SurfaceId；而调试模式下断点引发了延迟，Surface有足够时间完成创建。
 
 **解决措施**
 
