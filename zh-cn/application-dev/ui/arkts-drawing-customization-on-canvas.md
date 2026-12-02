@@ -692,7 +692,7 @@ struct CursorMoving {
   private sw: number = 360; // Canvas固定宽度
   private sh: number = 270; // Canvas固定高度
   private cursorWH: number = 50; // 光标区域宽高
-  private dashedLineW: number = 7; // 光标宽高
+  private dashedLineW: number = 7; // 虚线宽度
   private arcRadius: number = 6; // 光标中心圆半径
   private isReadyMove: boolean = false;
   private touchPosition: Position = {
