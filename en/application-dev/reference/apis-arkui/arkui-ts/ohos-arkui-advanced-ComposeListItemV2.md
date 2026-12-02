@@ -487,7 +487,7 @@ Defines the callback triggered when the state of the right element **Switch**, *
 ## Events
 [Universal events](ts-component-general-events.md) are not supported.
 
-## Example
+## Examples
 
 ### Example 1: Setting a Simple List Item
 
@@ -530,7 +530,7 @@ struct ComposeListItemV2Example {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![Example1-ComposeListItemV2](figures/image-composelistitemv2-demo-01.jpg)
 
 ### Example 2: Setting Custom Announcements for Different Right Elements of the List Item
 
@@ -621,7 +621,7 @@ struct ComposeListItemV2Example {
   }
 }
 ```
-<!--Del--> <!--DelEnd-->
+![Example2-ComposeListItemV2](figures/image-composelistitemv2-demo-02.png)
 
 ### Example 3: Setting Symbol Icons
 
