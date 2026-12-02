@@ -1,3 +1,11 @@
+---
+kits: ["ArkUI"]
+description: "Describes how to adapt to the display scaling factor (density) of extended screens, either automatically through adaptive layouts or by using Window APIs to obtain density and listen for changes."
+keywords: [extended screen, density, display scaling factor, cross-screen window movement, density policy]
+doctype: guide
+status: active
+---
+
 # Adapting to Display Density
 
 <!--Kit: ArkUI-->
@@ -6,7 +14,7 @@
 <!--Designer: @gcw_sPCsris4-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7c37ecf165264e9f7393cf8be2d04866146f8e89 translatedAt=2026-11-12T12:34:02.149Z nl=1 -->
+<!-- md-trans-meta sourceCommit=62d40bbbd0bec7f4dad8152bd07f432ade513ddb translatedAt=2026-12-02T07:56:07.055Z nl=1 -->
 
 ## When to Use
 

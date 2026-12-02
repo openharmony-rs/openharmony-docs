@@ -14,7 +14,7 @@ status: active
 <!--Designer: @wulong158-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=0d8c45b21d8a570119acc3e826554bd3c3d6e189 translatedAt=2026-11-12T12:34:02.171Z pushedAt=2026-11-03T12:47:30.238Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e1ac26d1420ce2d836d6c6ce2a81a9da0b2c8fa7 translatedAt=2026-12-02T07:56:07.055Z nl=1 -->
 
 ## When to Use
 
@@ -256,10 +256,10 @@ try {
     
       // Unregister a single callback.
       display.off('foldStatusChange', callback);
-      hilog.info(DOMAIN, 'DisplayTest', `unregister all foldStatusChange success`);
+      hilog.info(DOMAIN, 'DisplayTest', `unregister foldStatusChange success`);
       // Unregister all the callbacks.
       display.off('foldStatusChange');
-      hilog.info(DOMAIN, 'DisplayTest', `unregister foldStatusChange success`);
+      hilog.info(DOMAIN, 'DisplayTest', `unregister all foldStatusChange success`);
     } catch (exception) {
       hilog.error(DOMAIN, 'DisplayTest',
         `Failed to register/unregister callback. Code: ${exception.code}, message: ${exception.message}`);

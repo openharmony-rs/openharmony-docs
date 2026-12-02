@@ -5,7 +5,7 @@
 <!--Designer: @rainlost-->
 <!--Tester: @zsyztt; @yue-ye2; @fuwei-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=02118e4aa702d15b975a9448c87f29f2af268fdb translatedAt=2026-10-29T10:30:53.711Z pushedAt=2026-10-29T10:30:53.711Z nl=1 -->
+<!-- md-trans-meta sourceCommit=99495a2617a73cdb31aff2d5f650d3c59578a99b translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
 
 The backup and restore framework provides a solution for backing up and restoring data of applications and services on a device. You can follow the procedure below to enable an application to trigger data backup or restoration:
 
@@ -40,8 +40,7 @@ Call [backup.getLocalCapabilities()](../reference/apis-core-file-kit/js-apis-fil
 <!-- @[get_local_cap_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/AppFileBackup/entry/src/main/ets/backuprestore/BackupRestore.ets) -->
 
 ``` TypeScript
-import { fileIo } from '@kit.CoreFileKit';
-import { backup } from '@kit.CoreFileKit';
+import { fileIo, backup } from '@kit.CoreFileKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 // ...
 
@@ -107,8 +106,7 @@ You can save the file to a local directory as required.
   <!-- @[session_backup](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/AppFileBackup/entry/src/main/ets/backuprestore/BackupRestore.ets) -->
   
   ``` TypeScript
-  import { fileIo } from '@kit.CoreFileKit';
-  import { backup } from '@kit.CoreFileKit';
+  import { fileIo, backup } from '@kit.CoreFileKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   // ...
   
@@ -206,8 +204,7 @@ When all the data of the application is ready, the service starts to restore the
   <!-- @[session_restore](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/AppFileBackup/entry/src/main/ets/backuprestore/BackupRestore.ets) -->  
   
   ``` TypeScript
-  import { fileIo } from '@kit.CoreFileKit';
-  import { backup } from '@kit.CoreFileKit';
+  import { fileIo, backup } from '@kit.CoreFileKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   // ...
   

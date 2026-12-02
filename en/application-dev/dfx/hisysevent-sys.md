@@ -2,11 +2,11 @@
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
-<!--Owner: @lyj_love_code-->
+<!--Owner: @buzhenwang-->
 <!--Designer: @tangyyan-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=0346065be7e6c108ffc65fb0916de39ebff0a6d9 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=93660783cda81c6a66669c7bc215e6da819f14ee translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 hisysevent is a built-in tool that helps you subscribe to real-time system events and query historical system events.
 
