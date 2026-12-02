@@ -565,6 +565,12 @@
     - [ChipV2](arkui-ts/ohos-arkui-advanced-ChipV2.md)
     - [ChipGroup](arkui-ts/ohos-arkui-advanced-ChipGroup.md)
     - [ChipGroupV2](arkui-ts/ohos-arkui-advanced-ChipGroupV2.md)
+    <!--Del-->
+    - [Chip (系统接口)](arkui-ts/ohos-arkui-advanced-Chip-sys.md)
+    - [ChipV2 (系统接口)](arkui-ts/ohos-arkui-advanced-ChipV2-sys.md)
+    - [ChipGroup (系统接口)](arkui-ts/ohos-arkui-advanced-ChipGroup-sys.md)
+    - [ChipGroupV2 (系统接口)](arkui-ts/ohos-arkui-advanced-ChipGroupV2-sys.md)
+    <!--DelEnd-->
     - [ComposeListItem](arkui-ts/ohos-arkui-advanced-ComposeListItem.md)
     - [ComposeListItemV2](arkui-ts/ohos-arkui-advanced-ComposeListItemV2.md)
     - [ComposeTitleBar](arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)
@@ -587,6 +593,10 @@
     - [ProgressButtonV2](arkui-ts/ohos-arkui-advanced-ProgressButtonV2.md)
     - [SegmentButton](arkui-ts/ohos-arkui-advanced-SegmentButton.md)
     - [SegmentButtonV2](arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)
+    <!--Del-->
+    - [SegmentButton (系统接口)](arkui-ts/ohos-arkui-advanced-SegmentButton-sys.md)
+    - [SegmentButtonV2 (系统接口)](arkui-ts/ohos-arkui-advanced-SegmentButtonV2-sys.md)
+    <!--DelEnd-->
     - [SelectTitleBar](arkui-ts/ohos-arkui-advanced-SelectTitleBar.md)
     - [SelectionMenu](arkui-ts/ohos-arkui-advanced-SelectionMenu.md)
     - [SplitLayout](arkui-ts/ohos-arkui-advanced-SplitLayout.md)
