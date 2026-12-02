@@ -38,13 +38,13 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 虚拟文件节点类型枚举。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -57,13 +57,13 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 虚拟文件节点元数据的公共基类，[VirtualFileItem](#virtualfileitem)和[VirtualDirItem](#virtualdiritem)均继承本类型。本类型不支持直接作为[VirtualFileInfo](#virtualfileinfo)的itemInfo传入。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -77,13 +77,13 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 虚拟文件元数据，继承自[VirtualBaseItem](#virtualbaseitem)，type固定为FILE。复制时只需声明文件元数据（如文件名、大小），无需生成完整文件内容，文件内容在粘贴端读取时通过[VirtualFileInfo](#virtualfileinfo)的onRead回调按需提供。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -101,13 +101,13 @@ import { pasteboard } from '@kit.BasicServicesKit';
 
 单个[VirtualFileInfo](#virtualfileinfo)声明的虚拟文件树中，节点总数不能超过4096个（含根节点及全部目录、文件节点），目录层级深度不能超过64层（根节点深度为0）。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -124,13 +124,13 @@ type VirtualFileOnStat = (id: string) => Promise&lt;VirtualFileItem&gt;
 
 虚拟文件元数据查询回调。粘贴端通过文件接口查询虚拟文件元数据（如获取文件大小、修改时间）时触发，用于返回最新的文件元数据。若复制时未设置该回调，粘贴端查询到的元数据为复制时通过[VirtualFileItem](#virtualfileitem)声明的初始值。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -159,13 +159,13 @@ ArkTS-Sta: type VirtualFileOnRead = (id: string, offset: long, length: int) => P
 - 并发读取（含分片产生的回调）不超过5路，超出的请求将排队执行。
 - 回调返回的数据长度需等于请求的length，否则本次读取失败。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -189,13 +189,13 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) => Promise&lt;void&gt;
 
 虚拟文件读取取消回调。粘贴端中止读取虚拟文件（如关闭虚拟文件）时触发，用于通知复制端应用取消对应文件的待处理任务并清理相关资源。取消通知仅针对当前已发起的读取任务，不影响后续对这些文件的读取。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -226,13 +226,13 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) => Promise&lt;void&gt;
 - 复制端应用退出后，其提供的虚拟文件URI失效，粘贴端再次获取剪贴板数据时不再包含该虚拟文件条目。
 - 回调（onStat、onRead、onCancel）在复制端应用进程内执行，复制端应用需保持进程存活直至粘贴端完成读取。
 
-**原子化服务API：** 从API version 26.2.0开始，该接口支持在原子化服务中使用。
+**原子化服务API：** 从API version 26.1.0开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
-**ArkTS-Dyn起始版本：** 26.2.0
+**ArkTS-Dyn起始版本：** 26.1.0
 
-**ArkTS-Sta起始版本：** 26.2.0
+**ArkTS-Sta起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -393,7 +393,7 @@ type ValueType = string | image.PixelMap | Want | ArrayBuffer | VirtualFileInfo
 | image.PixelMap | 表示[image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md)的类型。 |
 | Want | 表示[Want](../apis-ability-kit/js-apis-app-ability-want.md)的类型。 |
 | ArrayBuffer | 表示ArrayBuffer的类型。 |
-| VirtualFileInfo | 表示[VirtualFileInfo](#virtualfileinfo)的类型，用于以虚拟文件形式流式复制文件内容。</br>**ArkTS-Dyn起始版本**：26.2.0</br>**ArkTS-Sta起始版本**：26.2.0 |
+| VirtualFileInfo | 表示[VirtualFileInfo](#virtualfileinfo)的类型，用于以虚拟文件形式流式复制文件内容。</br>**ArkTS-Dyn起始版本**：26.1.0</br>**ArkTS-Sta起始版本**：26.1.0 |
 
 ## pasteboard.createData<sup>9+</sup>
 
@@ -401,7 +401,7 @@ createData(mimeType: string, value: ValueType): PasteData
 
 构建一个指定类型的剪贴板内容对象。
 
-从API version 26.2.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，value支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息，实现虚拟文件流式复制。此时只需声明文件元数据和回调，无需生成完整文件内容，写入剪贴板的操作即时完成，具体约束见[VirtualFileInfo](#virtualfileinfo)。
+从API version 26.1.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，value支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息，实现虚拟文件流式复制。此时只需声明文件元数据和回调，无需生成完整文件内容，写入剪贴板的操作即时完成，具体约束见[VirtualFileInfo](#virtualfileinfo)。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -416,7 +416,7 @@ createData(mimeType: string, value: ValueType): PasteData
 | 参数名 | 类型 | 必填 | 说明                                                                                                     |
 | -------- | -------- | -------- |--------------------------------------------------------------------------------------------------------|
 | mimeType | string | 是 | 剪贴板数据对应的MIME类型，可以是[常量](#常量)中已定义的类型，包括HTML类型，Want类型，纯文本类型，URI类型，PixelMap类型；也可以是自定义的MIME类型，开发者可自定义此参数值, mimeType长度不能超过1024字节。 |
-| value | [ValueType](#valuetype9) | 是 | 自定义数据内容。从API version 26.2.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息。 |
+| value | [ValueType](#valuetype9) | 是 | 自定义数据内容。从API version 26.1.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息。 |
 
 **返回值：**
 
@@ -502,7 +502,7 @@ createRecord(mimeType: string, value: ValueType): PasteDataRecord
 
 创建一条指定类型的数据内容条目。
 
-从API version 26.2.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，value支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息，创建虚拟文件条目，具体约束见[VirtualFileInfo](#virtualfileinfo)。
+从API version 26.1.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，value支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息，创建虚拟文件条目，具体约束见[VirtualFileInfo](#virtualfileinfo)。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -517,7 +517,7 @@ createRecord(mimeType: string, value: ValueType): PasteDataRecord
 | 参数名 | 类型 | 必填 | 说明                |
 | -------- | -------- | -------- |-------------------|
 | mimeType | string | 是 | 剪贴板数据对应的MIME类型，可以是[常量](#常量)中已定义的类型，包括HTML类型，Want类型，纯文本类型，URI类型，PixelMap类型；也可以是自定义的MIME类型，开发者可自定义此参数值，mimeType长度不能超过1024字节。  |
-| value | [ValueType](#valuetype9) | 是 | 指定类型对应的数据内容。从API version 26.2.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息。          |
+| value | [ValueType](#valuetype9) | 是 | 指定类型对应的数据内容。从API version 26.1.0开始，当mimeType为[MIMETYPE_TEXT_URI](#常量)时，支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息。          |
 
 **返回值：**
 
@@ -1107,7 +1107,7 @@ struct PasteboardTest {
 | want | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是 | 否 | Want内容。对此属性的修改无效，如需刷新属性值，请使用[addEntry](#addentry14)。</br>**ArkTS-Dyn起始版本**：7</br>**ArkTS-Sta起始版本**：23|
 | mimeType | string | 是 | 否 | 默认数据类型。对此属性的修改无效。</br>**ArkTS-Dyn起始版本**：7</br>**ArkTS-Sta起始版本**：23|
 | plainText | string | 是 | 否 | 纯文本内容。对此属性的修改无效，如需刷新属性值，请使用[addEntry](#addentry14)。</br>**ArkTS-Dyn起始版本**：7</br>**ArkTS-Sta起始版本**：23|
-| uri | string | 是 | 否 | URI内容，需符合标准URI格式。对此属性的修改无效，如需刷新属性值，请使用[addEntry](#addentry14)。当该条目为通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件时，此属性为系统生成的虚拟文件URI（从API version 26.2.0开始支持），可使用标准文件接口读取该虚拟文件。</br>**ArkTS-Dyn起始版本**：7</br>**ArkTS-Sta起始版本**：23|
+| uri | string | 是 | 否 | URI内容，需符合标准URI格式。对此属性的修改无效，如需刷新属性值，请使用[addEntry](#addentry14)。当该条目为通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件时，此属性为系统生成的虚拟文件URI（从API version 26.1.0开始支持），可使用标准文件接口读取该虚拟文件。</br>**ArkTS-Dyn起始版本**：7</br>**ArkTS-Sta起始版本**：23|
 | pixelMap<sup>9+</sup> | [image.PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) | 是 | 否 | PixelMap内容。对此属性的修改无效，如需刷新属性值，请使用[addEntry](#addentry14)。</br>**ArkTS-Dyn起始版本**：9</br>**ArkTS-Sta起始版本**：23 |
 | data<sup>9+</sup> | Record<string, ArrayBuffer> | 是 | 否 | 自定义数据内容。对此属性的修改无效。</br>**ArkTS-Dyn起始版本**：9</br>**ArkTS-Sta起始版本**：23 |
 
@@ -1145,7 +1145,7 @@ addEntry(type: string, value: ValueType): void
 
 往一个PasteDataRecord中额外添加一种样式的数据。此方式添加的MIME类型都不是Record的默认类型，粘贴时只能使用[getData](#getdata14)接口读取对应数据。
 
-从API version 26.2.0开始，当type为[MIMETYPE_TEXT_URI](#常量)时，value支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息，具体约束见[VirtualFileInfo](#virtualfileinfo)。
+从API version 26.1.0开始，当type为[MIMETYPE_TEXT_URI](#常量)时，value支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息，具体约束见[VirtualFileInfo](#virtualfileinfo)。
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
@@ -1158,7 +1158,7 @@ addEntry(type: string, value: ValueType): void
 | 参数名   | 类型 | 必填 | 说明                |
 |-------| -------- | -------- |-------------------|
 | type  | string | 是 | 剪贴板数据对应的MIME类型，可以是[常量](#常量)中已定义的类型，包括HTML类型，Want类型，纯文本类型，URI类型，PixelMap类型；也可以是自定义的MIME类型，开发者可自定义此参数值，mimeType长度不能超过1024字节。  |
-| value | [ValueType](#valuetype9) | 是 | 自定义数据内容。从API version 26.2.0开始，当type为[MIMETYPE_TEXT_URI](#常量)时，支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息。          |
+| value | [ValueType](#valuetype9) | 是 | 自定义数据内容。从API version 26.1.0开始，当type为[MIMETYPE_TEXT_URI](#常量)时，支持传入[VirtualFileInfo](#virtualfileinfo)类型的虚拟文件信息。          |
 
 **错误码：**
 
@@ -2755,7 +2755,7 @@ getData(callback: AsyncCallback&lt;PasteData&gt;): void
 
 读取系统剪贴板内容，使用callback异步回调。
 
-若剪贴板数据中包含通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件（从API version 26.2.0开始支持），返回的PasteData中虚拟文件条目的uri为虚拟文件URI，可通过标准文件接口读取，具体约束见[VirtualFileInfo](#virtualfileinfo)。
+若剪贴板数据中包含通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件（从API version 26.1.0开始支持），返回的PasteData中虚拟文件条目的uri为虚拟文件URI，可通过标准文件接口读取，具体约束见[VirtualFileInfo](#virtualfileinfo)。
 
 应用使用自定义控件访问剪贴板内容需[申请访问剪贴板权限](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md)。应用[使用粘贴控件](../../security/AccessToken/pastebutton.md)访问剪贴板内容，无需申请权限。
 
@@ -2806,7 +2806,7 @@ getData(): Promise&lt;PasteData&gt;
 
 读取系统剪贴板内容，将剪贴板数据封装为PasteData对象返回，使用Promise异步回调。适用于需要异步读取剪贴板内容的场景，如UI响应优先、避免阻塞主线程
 
-若剪贴板数据中包含通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件（从API version 26.2.0开始支持），返回的PasteData中虚拟文件条目的uri为虚拟文件URI，可通过标准文件接口读取，具体约束见[VirtualFileInfo](#virtualfileinfo)。
+若剪贴板数据中包含通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件（从API version 26.1.0开始支持），返回的PasteData中虚拟文件条目的uri为虚拟文件URI，可通过标准文件接口读取，具体约束见[VirtualFileInfo](#virtualfileinfo)。
 
 应用使用自定义控件访问剪贴板内容需[申请访问剪贴板权限](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md)。应用[使用粘贴控件](../../security/AccessToken/pastebutton.md)访问剪贴板内容，无需申请权限。
 
@@ -3450,7 +3450,7 @@ getDataSync(): PasteData
 
 读取系统剪贴板内容, 此接口为同步接口。
 
-若剪贴板数据中包含通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件（从API version 26.2.0开始支持），返回的PasteData中虚拟文件条目的uri为虚拟文件URI，可通过标准文件接口读取，具体约束见[VirtualFileInfo](#virtualfileinfo)。
+若剪贴板数据中包含通过[VirtualFileInfo](#virtualfileinfo)写入的虚拟文件（从API version 26.1.0开始支持），返回的PasteData中虚拟文件条目的uri为虚拟文件URI，可通过标准文件接口读取，具体约束见[VirtualFileInfo](#virtualfileinfo)。
 
 应用使用自定义控件访问剪贴板内容需[申请访问剪贴板权限](../../basic-services/pasteboard/get-pastedata-permission-guidelines.md)。应用[使用粘贴控件](../../security/AccessToken/pastebutton.md)访问剪贴板内容，无需申请权限。
 
