@@ -94,7 +94,7 @@
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Text](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md) | 负起点按0处理，负终点按L处理；超出范围的端点收敛到有效范围；起点大于终点时交换端点；相等端点形成空选区；组件须处于可选择状态并具有有效布局，禁用、遮挡或不支持选择时命令仍返回成功，但选区不生效。 |
 | TextInput、TextArea | 负起点按0处理，负终点按L处理；超出范围的端点收敛到有效范围；起点大于终点时交换端点；相等端点形成空选区。 |
-| RichEditor | 组件无焦点或处于[预上屏](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#enablepreviewtext12)输入期间时，忽略选择请求；两个端点均为-1时选择全部；其他情况下端点分别限制到`[0, L]`，限制后起点大于或等于终点时清除选区，不交换端点。 |
+| RichEditor | 组件无焦点或处于[enablePreviewText](../reference/apis-arkui/arkui-ts/ts-basic-components-richeditor.md#enablepreviewtext12)（预上屏）输入期间时，忽略选择请求；两个端点均为-1时选择全部；其他情况下端点分别限制到`[0, L]`，限制后起点大于或等于终点时清除选区，不交换端点。 |
 
 **参数**
 
@@ -130,7 +130,7 @@
 
 - 完成回调返回成功不代表已满足后续复制条件。
 - copy命令不会自动选择全部文本，执行请先确认组件内文本选择区域符合预期后再提交copy命令。
-- 文本选择区域指文本组件中一段起点小于终点的连续文本区间，可由用户长按或拖拽等选择操作、组件选区接口或[selectText](#selecttext)命令确认，组件将其呈现为高亮并显示手柄和选择菜单，copy命令默认复制该区间内的文本；Text组件选区的生效条件见[selection属性](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#selection11)。
+- 文本选择区域指文本组件中一段起点小于终点的连续文本区间，可由用户长按或拖拽等选择操作、组件选区接口或[selectText](#selecttext)命令确认，组件将其呈现为高亮并显示手柄和选择菜单，copy命令默认复制该区间内的文本；Text组件选区的生效条件见[selection](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#selection11)属性。
 
 ### setText
 
@@ -228,32 +228,32 @@
 > **说明：**
 >
 > - 节点字段：描述节点在控件树中的身份、类型和层级关系，所有节点（组件节点与语法节点）均会输出，直接保存于treeInfo或其\$children的节点对象顶层。
-> - 组件字段：描述具体UI组件的边界、状态与属性，仅组件节点输出，按所属数据组读取，其中基础字段和基础交互/无障碍字段位于节点对象顶层，组件属性位于\$attrs对象中（按node.\$attrs.xxx读取），高阶视觉字段和高阶功能字段分别位于advanced.visual和advanced.functional对象中。
+> - 组件字段：描述具体UI组件的边界、状态与属性，仅组件节点输出，按所属数据组读取，其中基础字段和基础交互/无障碍字段位于节点对象顶层，组件属性位于\$attrs对象中（按node.\$attrs.xxx读取），高级视觉字段和高级功能字段分别位于advanced.visual和advanced.functional对象中。
 > - 保留单位：表示字段值为带单位后缀的字符串，单位后缀如px、vp、fp、%等。
 > - 格式串中的占位符：<长度>表示带单位后缀、保留两位小数的长度字符串，例如10.00vp；百分比以百分数输出，例如50.00%。<颜色>表示颜色字符串，<整数>表示整数字符串。
 > - 内容边界组件：表示内部内容由其他进程或自绘机制承载的组件（如[Web](../reference/apis-arkweb/arkts-basic-components-web.md)<!--Del-->、[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)<!--DelEnd-->、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)），采集结果包含其节点但不展开内部内容。
 
 ### 默认字段
 
-- 采集结果顶层字段
+控件树采集默认信息中，包含顶层字段、节点公共字段，以及组件的基础属性字段。
+
+- 顶层字段
 
   采集结果本身是一个JSON对象，schemaVersion和treeInfo是它的顶层字段。
 
   | 字段           | 值类型        | 说明                                                |
   | --------------- | --------------- | ------------------------------------------------------------------- |
   | schemaVersion | number        | 顶层协议版本，当前取值为1。解析前应先校验该字段取值，识别并拒绝不支持的协议版本，以隔离不同协议版本的解析逻辑。 |
-  | treeInfo      | object / null | 控件树根节点。                                    |
+  | treeInfo      | object / null | 控件树信息。                                    |
 
-树中的节点分为对应具体组件的组件节点，以及语法节点（不对应独立组件实体，如自定义组件包装节点JsView、行内文本[Span](../reference/apis-arkui/arkui-ts/ts-basic-components-span.md)、[ContainerSpan](../reference/apis-arkui/arkui-ts/ts-basic-components-containerspan.md)、[ContentSlot](../reference/apis-arkui/arkui-ts/ts-components-contentSlot.md)、渲染控制[ForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-foreach.md)、[LazyForEach](../reference/apis-arkui/arkui-ts/ts-rendering-control-lazyforeach.md)、[Repeat](../reference/apis-arkui/arkui-ts/ts-rendering-control-repeat.md)、[IfElse](rendering-control/arkts-rendering-control-ifelse.md)等）。两类节点均输出以下公共字段：
+- 节点公共字段
 
-| 字段             | 值类型 | 说明                                 |
-| --------------- | -------- | ------------------------------------ |
-| \$ID           | number | 框架分配的整数节点ID。               |
-| \$type         | string | 框架节点类型。                       |
-| type            | string | 节点类型编码：custom表示JsView节点，build-in表示内置节点。 |
-| \$children     | array  | 子节点对象数组；仅在节点有子节点且非内容边界组件时输出。 |
-
-组件节点额外输出以下字段：
+  | 字段             | 值类型 | 说明                                 |
+  | --------------- | -------- | ------------------------------------ |
+  | \$ID           | number | 框架分配的整数节点ID。               |
+  | \$type         | string | 框架节点类型。                       |
+  | type            | string | 节点类型编码：custom表示JsView节点，build-in表示内置节点。 |
+  | \$children     | array  | 子节点对象数组；仅在节点有子节点且非内容边界组件时输出。 |
 
 - 组件基础字段
 
@@ -266,7 +266,7 @@
   | opacity         | number | 节点透明度，不包含祖先透明度的累计值；仅在已设置且不等于1.0时输出。 |
   | backgroundColor | string | 节点背景颜色字符串；仅在已设置背景颜色时输出。 |
   | \$attrs          | object | 组件默认属性和采集属性。 |
-  | advanced        | object | 高阶视觉属性和高阶功能属性。高阶视觉字段和高阶功能字段采集均未开启时不输出该字段；内容边界组件的节点不输出该字段。 |
+  | advanced        | object | 高级视觉属性和高级功能属性。高级视觉字段和高级功能字段采集均未开启时不输出该字段；内容边界组件的节点不输出该字段。 |
 
 - \$attrs中的默认属性字段
 
@@ -311,15 +311,15 @@
 
 ### 无障碍信息字段
 
-下表为无障碍信息字段详解，由[OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)开关控制输出。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)为true后，可以采集无障碍信息，无障碍信息字段及对应含义如下。
 
 | 字段                  | 值类型 | 说明                 |
 | ---------------------- | -------- | ---------------------- |
 | accessibilityContent | string | 节点无障碍描述文本；仅在已设置无障碍文本时输出。 |
 
-### 高阶视觉字段
+### 高级视觉字段
 
-下表为高阶视觉字段详解，由[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)开关控制输出。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)为true后，可以采集高级视觉信息，高级视觉字段及对应含义如下。
 
 > **说明：**
 >
@@ -406,7 +406,7 @@
   | fadingEdge                            | boolean         | 是否启用渐隐边缘。true表示启用，false表示未启用。                                 |
   | fadingEdgeLength                      | string          | 渐隐边缘长度，保留单位。                                       |
   | clipContent                           | string          | 裁剪模式：DEFAULT、CONTENT_ONLY、BOUNDARY、SAFE_AREA或CUSTOM。 |
-  | contentStartOffset / contentEndOffset | string / number | 公共滚动偏移配置，表示内容主轴起始和结束处的预留偏移。**注意：Scroll组件该字段输出为带vp单位的字符串，List组件输出为px数值，解析时需按节点类型做类型兼容。** |
+  | contentStartOffset / contentEndOffset | string / number | 公共滚动偏移配置，表示内容主轴起始和结束处的预留偏移。<br/>**说明：**Scroll组件该字段输出为带vp单位的字符串，List组件输出为px数值，解析时需按节点类型做类型兼容。 |
 
 - 内置滚动条字段
 
@@ -524,7 +524,7 @@
 
 - SheetPage字段
 
-  SheetPage（[半模态页面](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md)）节点的字段放在advanced.visual["SheetPage Pattern"]对象中：
+  SheetPage为（[半模态转场](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md)）场景下创建的节点，该节点的字段放在advanced.visual["SheetPage Pattern"]对象中：
 
   | 字段                                                                                                                    | 值类型          | 说明                                |
   | ------------------------------------------------------------------------------------------------------------------------ | ----------------- | ------------------------------------- |
@@ -549,9 +549,9 @@
 
   懒加载布局总尺寸可能包含估算值。
 
-### 高阶功能字段
+### 高级功能字段
 
-下表为高阶功能字段详解，由[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties)开关控制输出。
+设置[OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties)为true后，可以采集高级功能信息，高级功能字段及对应含义如下。
 
 - 公共配置
 

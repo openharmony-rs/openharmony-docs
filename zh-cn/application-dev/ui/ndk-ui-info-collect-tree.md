@@ -9,7 +9,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，应用可以采集控件树信息，读取UI实例中的节点层级、节点ID和属性。应用可根据采集结果定位目标节点，或按需获取组件的交互信息、无障碍信息及高阶属性。
+从API版本26.1.0开始，应用可以采集控件树信息，读取UI实例中的节点层级、节点ID和属性。应用可根据采集结果定位目标节点，或按需获取组件的交互信息、无障碍信息及高级属性。
 
 > **说明：**
 >
@@ -52,8 +52,8 @@
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)     | 设置遮挡方不透明度阈值。       |
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)                         | 设置是否采集交互信息。         |
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)                     | 设置是否采集无障碍信息。       |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)         | 设置是否采集高阶视觉属性。     |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | 设置是否采集高阶功能属性。     |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)         | 设置是否采集高级视觉属性。     |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | 设置是否采集高级功能属性。     |
 
 各开关相互独立，不会自动开启其他属性组；属性开关对应的字段组明细见附录[控件树采集结果的字段解析](ndk-ui-appendix.md#控件树采集结果的字段解析)。遮挡不透明度阈值的取值范围、默认值和生效条件以[OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)接口声明为准。采集只读取控件的配置和状态，不会因此触发快捷键、执行布局或调用事件回调。
 
@@ -86,7 +86,7 @@
 
 ### 节点输出示例
 
-同一节点可以同时具有默认信息、交互信息、无障碍信息和两个高阶属性组。字段是否出现以实际返回为准，不能凭schemaVersion推断某个可选属性一定存在，解析时按实际类型和完整路径检查。视觉和功能字段分别直接写入advanced.visual和advanced.functional。详细字段、值类型和说明分别见附录中的[高阶视觉字段](ndk-ui-appendix.md#高阶视觉字段)和[高阶功能字段](ndk-ui-appendix.md#高阶功能字段)。以下为Text节点的局部格式示意，省略其余字段；数值仅用于说明类型，不是固定采集结果。
+同一节点可以同时具有默认信息、交互信息、无障碍信息和两个高级属性组。字段是否出现以实际返回为准，不能凭schemaVersion推断某个可选属性一定存在，解析时按实际类型和完整路径检查。视觉和功能字段分别直接写入advanced.visual和advanced.functional。详细字段、值类型和说明分别见附录中的[高级视觉字段](ndk-ui-appendix.md#高级视觉字段)和[高级功能字段](ndk-ui-appendix.md#高级功能字段)。以下为Text节点的局部格式示意，省略其余字段；数值仅用于说明类型，不是固定采集结果。
 
 ```json
 {
@@ -149,18 +149,47 @@
 
 ### 创建并配置请求
 
-示例的CreateRequest根据页面选项创建全量树或可见树请求，并分别设置五个开关。
+示例的CreateRequest根据页面选项创建全量树或可见树请求，设置五个采集开关，并按可见树约束配置遮挡过滤和遮挡不透明度阈值。
 
 <!-- @[ui_tree_create_request](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// 遮挡过滤及其不透明度阈值只支持可见树请求：对全量树调用会返回
+// ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED，因此两项配置都放在可见树分支内。
+bool ApplyOcclusion(napi_env env, OH_ArkUI_NativeModule_UIAgentTreeRequest* request,
+    bool visible, bool occluded, double threshold)
+{
+    if (!visible) {
+        if (occluded) {
+            napi_throw_error(env, nullptr, "Occlusion filtering requires a visible-tree request");
+            return false;
+        }
+        return true;
+    }
+    // 阈值在遮挡过滤关闭时不参与判定，但仍随请求一起下发。
+    auto code = OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes(request, occluded);
+    if (code == ARKUI_ERROR_CODE_NO_ERROR) {
+        code = OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold(request,
+            static_cast<float>(threshold));
+    }
+    if (code != ARKUI_ERROR_CODE_NO_ERROR) {
+        Throw(env, "tree occlusion option", code);
+        return false;
+    }
+    return true;
+}
+
 Request CreateRequest(napi_env env, napi_value options)
 {
     Request request(nullptr, OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy);
     bool visible = false;
+    bool occluded = false;
+    double threshold = 1.0;
     std::array<bool, TREE_OPTION_COUNT> flags {};
     const char* names[] = {"filterLayout", "interaction", "accessibility", "visual", "functional"};
-    if (!ReadBool(env, options, "visibleOnly", visible)) {
+    if (!ReadBool(env, options, "visibleOnly", visible) ||
+        !ReadBool(env, options, "filterOccluded", occluded) ||
+        !ReadThreshold(env, options, "occlusionThreshold", threshold)) {
         return request;
     }
     for (size_t index = 0; index < flags.size(); ++index) {
@@ -189,25 +218,28 @@ Request CreateRequest(napi_env env, napi_value options)
         if (code != ARKUI_ERROR_CODE_NO_ERROR) {
             Throw(env, "tree option", code);
             request.reset();
-            break;
+            return request;
         }
+    }
+    if (!ApplyOcclusion(env, request.get(), visible, occluded, threshold)) {
+        request.reset();
     }
     return request;
 }
 ```
 
-创建请求时只需设置本次采集需要的选项；纯布局节点的完整判定与层级变化见[纯布局节点判定](#纯布局节点判定)。示例仅演示五个采集开关，未包含遮挡过滤和遮挡不透明度阈值；这两个选项需按接口说明单独配置。
+创建请求时只需设置本次采集需要的选项；纯布局节点的完整判定与层级变化见[纯布局节点判定](#纯布局节点判定)。遮挡过滤及其不透明度阈值只支持可见树请求，示例将两项配置都放在可见树分支内：阈值在遮挡过滤关闭时不参与判定，但仍随请求一起下发。
 
 ### 同步采集并读取结果
 
-同一文件中的CollectTree检查Context和请求后调用同步接口，将结果复制为ArkTS字符串并销毁JSONWrapper。JsonString的读取规则见[读取JSONWrapper内容](ndk-ui-info-data-structure.md#读取jsonwrapper内容)。
+同一文件中的CollectTree检查Context和请求后调用同步接口，将结果复制为ArkTS字符串并销毁JSONWrapper。JsonString的读取规则见[读取JSONWrapper对象内容](ndk-ui-info-data-structure.md#读取jsonwrapper对象内容)。
 
 <!-- @[ui_tree_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 napi_value CollectTree(napi_env env, napi_callback_info info)
 {
-    napi_value args[2];
+    napi_value args[TREE_ARG_COUNT];
     if (!Arguments(env, info, TREE_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -240,7 +272,7 @@ CollectTreeAsync仍从目标UI线程提交，返回示例自行封装的Promise�
 ``` C++
 napi_value CollectTreeAsync(napi_env env, napi_callback_info info)
 {
-    napi_value args[2];
+    napi_value args[TREE_ARG_COUNT];
     if (!Arguments(env, info, TREE_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -289,7 +321,7 @@ void OnTree(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode cod
         if (value) {
             napi_resolve_deferred(job->owner->env, job->deferred, value);
         } else {
-            Reject(job, "JSON bridge", -1);
+            Reject(job, "JSON bridge", BRIDGE_ERROR);
         }
     }
     napi_close_handle_scope(job->owner->env, scope);
@@ -321,7 +353,7 @@ export interface TreeEnvelope {
 
 ``` TypeScript
 export function parseTree(value: string): TreeEnvelope {
-  const tree = JSON.parse(value) as TreeEnvelope;
+  const tree: TreeEnvelope = JSON.parse(value) as TreeEnvelope;
   if (tree.schemaVersion !== 1) {
     throw new Error('Unsupported tree schema');
   }
@@ -334,7 +366,7 @@ export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | un
   }
   const nodes: TreeNode[] = [tree.treeInfo];
   while (nodes.length > 0) {
-    const node = nodes.pop();
+    const node: TreeNode | undefined = nodes.pop();
     if (node === undefined) {
       continue;
     }
@@ -351,7 +383,7 @@ export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | un
 }
 ```
 
-TreePage中的collect方法传入六个选项，选择同步或异步路径，再显示解析后的目标。页面状态、导入和生命周期函数在同一文件中；active用于防止结果更新已退出的页面，不取消框架请求。
+TreePage中的collect方法传入八个选项，选择同步或异步路径，再显示解析后的目标。页面状态、导入和生命周期函数在同一文件中；active用于防止结果更新已退出的页面，不取消框架请求。
 
 <!-- @[ui_tree_page_collect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/TreePage.ets) -->
 
@@ -361,19 +393,22 @@ private async collect(asynchronous: boolean): Promise<void> {
   this.busy = true;
   const options: TreeOptions = {
     visibleOnly: this.visibleOnly, filterLayout: this.filterLayout,
+    filterOccluded: this.filterOccluded, occlusionThreshold: this.occlusionThreshold,
     interaction: this.interaction, accessibility: this.accessibility,
     visual: this.visual, functional: this.functional
   };
   try {
-    const context = this.getUIContext();
-    const value = asynchronous ? await nativeUi.collectTreeAsync(context, options) :
-      nativeUi.collectTree(context, options);
+    const context: UIContext = this.getUIContext();
+    const value: string = asynchronous ? await collectTreeAsync(context, options) : collectTree(context, options);
     if (!this.active) { return; }
-    const tree = parseTree(value);
-    const target = findNode(tree, 'treeTarget');
-    const hidden = findNode(tree, 'hiddenTarget');
+    const tree: TreeEnvelope = parseTree(value);
+    const target: TreeNode | undefined = findNode(tree, 'treeTarget');
+    const hidden: TreeNode | undefined = findNode(tree, 'hiddenTarget');
+    const occluded: TreeNode | undefined = findNode(tree, 'occludedTarget');
+    const faint: TreeNode | undefined = findNode(tree, 'occludedFaintTarget');
     this.status = `schema=${tree.schemaVersion}; target=${target !== undefined}; ` +
-      `hidden=${hidden !== undefined}; nodes=${countNodes(tree)}`;
+      `hidden=${hidden !== undefined}; occluded=${occluded !== undefined}; ` +
+      `faint=${faint !== undefined}; nodes=${countNodes(tree)}`;
     this.result = target === undefined ? value.slice(0, OUTPUT_LIMIT) :
       JSON.stringify(target, null, 2).slice(0, OUTPUT_LIMIT);
   } catch (error) {
@@ -454,7 +489,7 @@ private async collect(asynchronous: boolean): Promise<void> {
 - **advanced对象未输出**：视觉和功能开关均关闭时，组件节点不输出advanced对象；开关开启后，语法节点（不对应具体组件，如JsView节点、Span、ForEach等），以及内容边界组件（Web<!--Del-->、UIExtensionComponent<!--DelEnd-->、XComponent等）的节点仍不输出advanced；其余组件节点始终输出。
 - **属性组为空对象**：开启的属性组没有可采集字段时，组对象为`{}`，不代表采集失败。
 - **字段未输出**，常见原因包括：
-  - 开关未开启：交互信息、无障碍信息、高阶视觉、高阶功能开关分别控制各自的字段组。
+  - 开关未开启：交互信息、无障碍信息、高级视觉、高级功能开关分别控制各自的字段组。
   - 字段不属于该组件：各字段表按组件列出适用字段，如scrollAxis仅适用于Swiper。
   - 属性未设置：组件未设置对应属性时，相关字段不输出，如compid、backgroundColor。
   - 特定输出条件：如active、visible仅在对应状态为false时输出，未出现即表示相反状态；opacity仅在已设置且不等于1.0时输出。
@@ -473,4 +508,4 @@ private async collect(asynchronous: boolean): Promise<void> {
 
 ### 如何处理结果过大
 
-收到[ARKUI_ERROR_CODE_RESULT_TOO_LARGE](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，按业务需要选择可见树、关闭不需要的高阶属性、启用纯布局过滤，或在可见树请求上开启遮挡过滤。接口不提供分页，不应连续重试相同的大请求。
+收到[ARKUI_ERROR_CODE_RESULT_TOO_LARGE](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，按业务需要选择可见树、关闭不需要的高级属性、启用纯布局过滤，或在可见树请求上开启遮挡过滤。接口不提供分页，不应连续重试相同的大请求。

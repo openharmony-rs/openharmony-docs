@@ -34,9 +34,9 @@ JSONWrapper保存UTF-8编码的JSON文本，应用通过接口访问数据。JSO
 
 使用JSONWrapper承载数据时，需先按对应业务场景的格式要求构造UTF-8编码的JSON字符串，再调用[OH_ArkUI_NativeModule_UIJsonWrapperCreate](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappercreate)接口将该字符串封装为JSONWrapper对象。JSONWrapper没有独立的字段设置接口，创建后如需修改内容，应重新构造新的JSON字符串并再次调用该接口创建新的对象。
 
-输入应为语法合法、可解析为JSON对象的字符串；其内容字段由具体场景的协议定义，字段名称、必填性与取值随场景而异，详细结构见对应的业务开发指南。
+输入应为语法合法、可解析为有效JSON对象的字符串；其内容字段由具体场景的协议定义，字段名称、必填性与取值随场景而异，详细结构见对应的业务开发指南。
 
-- 命令相关：[注入控件命令](ndk-ui-command-injection.md#控件命令)、[注入交互命令](ndk-ui-event-injection.md#交互命令说明)
+- 命令相关：[注入控件命令](ndk-ui-command-injection.md#控件命令格式)、[注入交互命令](ndk-ui-event-injection.md#交互命令说明)
 - 采集结果：[采集控件树信息](ndk-ui-info-collect-tree.md)、[采集图文信息](ndk-ui-info-collect-text-image.md#页面文本采集接口)
 - 监听数据：[监听全局手势](ndk-sense-gestures-and-events.md#交互事件说明)、[监听页面变化事件](ndk-ui-content-change-event.md#事件详情json格式)
 
@@ -75,7 +75,7 @@ JSONWrapper保存UTF-8编码的JSON文本，应用通过接口访问数据。JSO
 
 以下提供一个示例介绍如何创建JSONWrapper对象，主要步骤为：
 
-1. ArkTS侧准备完整的JSON字符串，Native侧通过Node-API接口[napi_get_value_string_utf8](../napi/use-napi-about-string.md#napi_get_value_string_utf8)将ArkTS string类型数据转为UTF-8编码的C字符串，读取分两步完成：先探测长度，再按长度分配缓冲区拷贝。由于第2步的创建接口按data指针和字节数定位并复制输入内容，因此需要保存得到的字节缓冲区和字节数，并确保二者与实际内容相符。若缓冲区过小，字符串会被截断，JSON不完整导致创建失败；若字节数超出实际内容，按错误的字节数读取或复制会越界访问内存，可能造成数据损坏或进程崩溃。
+1. ArkTS侧准备完整的JSON字符串，Native侧通过Node-API接口[napi_get_value_string_utf8](../napi/use-napi-about-string.md#napi_get_value_string_utf8)将ArkTS string类型数据转为UTF-8编码的C字符串，读取时需要先探测长度，再按长度分配缓冲区拷贝。由于创建接口按data指针和字节数定位并复制输入内容，因此需要保存得到的字节缓冲区和字节数，并确保二者与实际内容相符。若缓冲区过小，字符串会被截断，JSON不完整导致创建失败；若字节数超出实际内容，按错误的字节数读取或复制会越界访问内存，可能造成数据损坏或进程崩溃。
 
 2. 调用[OH_ArkUI_NativeModule_UIJsonWrapperCreate](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappercreate)创建JSONWrapper对象并检查返回码，失败时输出参数中的对象指针为空，不得继续使用它执行采集或注入。输入内容在创建时被复制进对象，调用返回后原始输入与JSONWrapper对象互不关联。
 
@@ -84,7 +84,7 @@ JSONWrapper保存UTF-8编码的JSON文本，应用通过接口访问数据。JSO
 ```C++
 napi_value InjectCommand(napi_env env, napi_callback_info info)
 {
-    napi_value args[3];
+    napi_value args[COMMAND_ARG_COUNT];
     if (!Arguments(env, info, COMMAND_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -125,7 +125,7 @@ napi_value InjectCommand(napi_env env, napi_callback_info info)
 }
 ```
 
-## 读取JSONWrapper内容
+## 读取JSONWrapper对象内容
 
 以下示例通过[OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata)与[OH_ArkUI_NativeModule_UIJsonWrapperGetSize](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetsize)，获取JSONWrapper内容，具体返回值说明参见对应接口说明。两个接口都不创建结果对象，也不转移所有权；传入空指针时，GetData返回NULL、GetSize返回0，这类返回值表示输入无效，不能解释为业务内容为空的成功结果。
 
@@ -158,7 +158,7 @@ napi_value JsonString(napi_env env, const OH_ArkUI_NativeModule_UIJsonWrapper* j
 
 业务协议指具体场景的业务字段定义：控件命令见[注入控件命令](ndk-ui-command-injection.md)，采集结果见[采集控件树信息](ndk-ui-info-collect-tree.md)。
 
-以下以控件树采集结果为例（value为ArkTS字符串形式的采集结果，完整解析与查找示例见[采集控件树信息](ndk-ui-info-collect-tree.md#解析控件树采集结果)）：
+以下以控件树采集结果为例（value为ArkTS字符串形式的采集结果，完整解析与查找示例见[采集控件树信息](ndk-ui-info-collect-tree.md#解析结果并从页面调用)）：
 
 ```TypeScript
 const parsed = JSON.parse(value);
@@ -173,11 +173,11 @@ if (parsed.treeInfo === null) {
 // 继续按业务协议校验treeInfo字段的类型与可选性后使用。
 ```
 
-解析失败应由应用处理。[OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata)返回的指针指向对象内部数据、随对象销毁而失效，指针指向与销毁影响见[读取JSONWrapper内容](#读取jsonwrapper内容)；请勿把该指针保留到对象销毁之后，避免继续读取或写入悬空指针导致访问已释放内存、数据损坏或进程崩溃。
+解析失败应由应用处理。[OH_ArkUI_NativeModule_UIJsonWrapperGetData](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrappergetdata)返回的指针指向对象内部数据、随对象销毁而失效，指针指向与销毁影响见[读取JSONWrapper对象内容](#读取jsonwrapper对象内容)；请勿把该指针保留到对象销毁之后，避免继续读取或写入悬空指针导致访问已释放内存、数据损坏或进程崩溃。
 
 ## 销毁JSONWrapper对象
 
-JSONWrapper对象的所有权指销毁责任的归属：每个对象只有一个所有者，由所有者在不再使用时调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)销毁对象；仅持有指针不代表取得所有权。销毁对象前，应先确认调用方是该对象的所有者，判定依据是对象的来源，与指针是否只读无关，不得对未取得所有权的对象调用销毁接口。销毁后应停止使用对象及其所有别名，避免重复销毁。各来源对象及其关联数据的处理方式见下表。
+JSONWrapper对象的所有权指销毁责任的归属：每个对象只有一个所有者，由所有者在不再使用时调用[OH_ArkUI_NativeModule_UIJsonWrapperDestroy](../reference/apis-arkui/capi-ui-json-wrapper-h.md#oh_arkui_nativemodule_uijsonwrapperdestroy)销毁对象；仅持有指针不代表取得所有权。销毁对象前，应先确认调用方是该对象的所有者，判定依据是对象的来源。不得对未取得所有权的对象调用销毁接口。销毁后应停止使用对象及其所有别名，避免重复销毁。各来源对象及其关联数据的处理方式见下表。
 
 | 常见JSONWrapper对象来源                                                                                                                             | 推荐处理方式                                                                                                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
