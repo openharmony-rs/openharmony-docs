@@ -19,6 +19,9 @@
 | [onStopDiscoverPrinter(): void](../../reference/apis-basic-services-kit/js-apis-app-ability-PrintExtensionAbility.md#onstopdiscoverprinter) | 停止发现打印机 |
 | [onConnectPrinter(printerId: number): void](../../reference/apis-basic-services-kit/js-apis-app-ability-PrintExtensionAbility.md#onconnectprinter) | 连接打印机 |
 | [onDisconnectPrinter(printerId: number): void](../../reference/apis-basic-services-kit/js-apis-app-ability-PrintExtensionAbility.md#ondisconnectprinter) | 断开与打印机的连接 |
+| [onStartPrintJob<sup>24+</sup>(jobInfo: print.PrintJob): void](../../reference/apis-basic-services-kit/js-apis-app-ability-PrintExtensionAbility.md#onstartprintjob24) | 开始打印任务 |
+| [onCancelPrintJob<sup>24+</sup>(jobInfo: print.PrintJob): void](../../reference/apis-basic-services-kit/js-apis-app-ability-PrintExtensionAbility.md#oncancelprintjob24) | 取消打印任务 |
+| [onRequestPrinterCapability<sup>24+</sup>(printerId: number): print.PrinterCapability](../../reference/apis-basic-services-kit/js-apis-app-ability-PrintExtensionAbility.md#onrequestprintercapability24) | 请求打印机支持的能力特性 |
 
 ## 开发步骤
 
