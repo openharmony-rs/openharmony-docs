@@ -501,12 +501,13 @@
           - [Router切换Navigation](ui/arkts-router-to-navigation.md)
         - 组件布局<!--arkts-layout-development-->
           - [布局概述](ui/arkts-layout-development-overview.md)
-          - [线性布局 (Row/Column)](ui/arkts-layout-development-linear.md)
-          - [层叠布局 (Stack)](ui/arkts-layout-development-stack-layout.md)
-          - [弹性布局 (Flex)](ui/arkts-layout-development-flex-layout.md)
-          - [相对布局 (RelativeContainer)](ui/arkts-layout-development-relative-layout.md)
-          - [栅格布局 (GridRow/GridCol)](ui/arkts-layout-development-grid-layout.md)
-          - [选项卡 (Tabs)](ui/arkts-navigation-tabs.md)
+          - 构建布局<!--arkts-build-layout-->
+            - [线性布局 (Row/Column)](ui/arkts-layout-development-linear.md)
+            - [层叠布局 (Stack)](ui/arkts-layout-development-stack-layout.md)
+            - [弹性布局 (Flex)](ui/arkts-layout-development-flex-layout.md)
+            - [相对布局 (RelativeContainer)](ui/arkts-layout-development-relative-layout.md)
+            - [栅格布局 (GridRow/GridCol)](ui/arkts-layout-development-grid-layout.md)
+            - [选项卡 (Tabs)](ui/arkts-navigation-tabs.md)
         - 列表与网格<!--arkts-list-and-grid-->
           - [列表与网格概述](ui/arkts-list-grid-development-overview.md)
           - [创建列表 (List)](ui/arkts-layout-development-create-list.md)
