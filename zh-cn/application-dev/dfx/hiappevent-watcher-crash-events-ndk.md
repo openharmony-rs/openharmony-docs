@@ -326,9 +326,9 @@
     
     ``` TypeScript
     // 在onCreate()函数中添加C API接口调用
-    // 启动时，注册崩溃事件观察者
-    testNapi.registerWatcherClickCrash();
     // 启动时，注册按钮点击事件观察者
+    testNapi.registerWatcherClickCrash();
+    // 启动时，注册崩溃事件观察者
     testNapi.registerWatcherCrashEvent();
     ```
 
