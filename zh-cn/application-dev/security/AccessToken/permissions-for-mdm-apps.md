@@ -1078,3 +1078,20 @@ MDM应用的详细介绍，请参考[MDM Kit简介](../../mdm/mdm-kit-intro.md)�
 **起始版本**：10
 
 **变更信息**：API 10-11，是否支持证书授权为false；从API 12开始，变更为true。对于API版本10-24，权限的开放范围为系统应用；从API版本26.0.0开始，开放范围变更为普通应用；从API版本26.0.1开始，开放范围变更为MDM应用。
+
+## ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED
+
+允许MDM应用集成AppServiceExtensionAbility。
+
+<!--RP1--><!--RP1End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+<!--Del-->
+**是否支持证书授权**：true<!--DelEnd-->
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
