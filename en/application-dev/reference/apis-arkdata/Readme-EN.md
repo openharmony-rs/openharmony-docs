@@ -5,8 +5,9 @@
 <!--Designer: @widecode-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=3c987cb7f8718d1f6b7384c9ff47b4ea137221f0 translatedAt=2026-12-01T01:41:35.969Z pushedAt=2026-12-01T11:41:18.392Z nl=1 -->
 
-- ArkTS APIs<!--arkdata-arkts-->
+- ArkTS APIs<!--arkdata-arkts--> 
   - [@ohos.data.commonType (Common Data Types)](js-apis-data-commonType.md)
   - [@ohos.data.dataAbility (DataAbility Predicates)](js-apis-data-ability.md)
   - [@ohos.data.dataShare (DataShare)](js-apis-data-dataShare.md)
@@ -122,6 +123,7 @@
     - [OH_UdmfOptions](capi-udmf-oh-udmfoptions.md)
     - [OH_UdmfDataLoadParams](capi-udmf-oh-udmfdataloadparams.md)
     - [OH_UdmfDataLoadInfo](capi-udmf-oh-udmfdataloadinfo.md)
+    - [OH_UDMF_Summary](capi-udmf-oh-udmf-summary.md)
     - [OH_UdsPlainText](capi-udmf-oh-udsplaintext.md)
     - [OH_UdsHyperlink](capi-udmf-oh-udshyperlink.md)
     - [OH_UdsHtml](capi-udmf-oh-udshtml.md)
@@ -140,3 +142,4 @@
   - [User Preferences Error Codes](errorcode-preferences.md)
   - [UDMF Error Codes](errorcode-udmf.md)
   - [AIP Error Codes](errorcode-intelligence.md)
+
