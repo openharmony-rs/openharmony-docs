@@ -47,7 +47,7 @@
   > 
   > 非自由窗口状态下，除应用子窗外的其他类型窗口在创建时默认为非沉浸式布局，子窗口创建后默认为沉浸式布局。
 
-  <!--@[HideDecorationBar_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/HideDecorationBar/entry/src/main/ets/entryability/EntryAbility.ets) -->
+  <!--@[HideDecorationBar_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/HideDecorationBar/entry/src/main/ets/entryability/EntryAbility.ets)-->
   
   ``` TypeScript
   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -57,6 +57,7 @@
   const DOMAIN = 0x0000;
   
   export default class EntryAbility extends UIAbility {
+    // ...
 
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', async (err) => {
@@ -73,6 +74,7 @@
         }
       });
     }
+  // ...
   }
   ```
 
@@ -185,7 +187,7 @@ interface AvoidAreaInsets {
 
 2. 调用[setSpecificSystemBarEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setspecificsystembarenabled11)隐藏状态栏。  
 
-  <!--@[SystemBarEnabled_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/SystemBarEnabled/entry/src/main/ets/entryability/EntryAbility.ets) --> 
+  <!--@[SystemBarEnabled_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/SystemBarEnabled/entry/src/main/ets/entryability/EntryAbility.ets)-->
   
   ``` TypeScript
   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -195,6 +197,7 @@ interface AvoidAreaInsets {
   const DOMAIN = 0x0000;
   
   export default class EntryAbility extends UIAbility {
+    // ...
 
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', async (err) => {
@@ -211,6 +214,7 @@ interface AvoidAreaInsets {
         }
       });
     }
+  // ...
   }
   ```
 
@@ -238,7 +242,7 @@ interface AvoidAreaInsets {
 
 常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
-<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets) -->
+<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
 ``` TypeScript
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -248,6 +252,7 @@ import { window } from '@kit.ArkUI';
 const DOMAIN = 0xF811;
 
 export default class EntryAbility extends UIAbility {
+  // ...
 
   private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
     try {
@@ -272,8 +277,7 @@ export default class EntryAbility extends UIAbility {
       // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
       AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
     } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
-        'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
     }
   }
 }
@@ -281,7 +285,7 @@ export default class EntryAbility extends UIAbility {
 
 获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四方向padding，避让挖孔区域，示例代码如下：
 
-<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets) -->
+<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
 import { window } from '@kit.ArkUI';
@@ -307,6 +311,7 @@ const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: num
 @Entry
 @Component
 struct Index {
+  // ...
   build() {
     Column() {
       Row() {
@@ -319,6 +324,8 @@ struct Index {
       .padding({
         top: this.getUIContext().px2vp(this.avoidPadding.top)
       })
+
+      // ...
 
       Row() {
         Text($r('app.string.bottom_container'))
@@ -350,7 +357,7 @@ struct Index {
 
 常见的触发避让区边衬回调的场景与精确避让方案一致。
 
-<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets) -->
+<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
 ``` TypeScript
 import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -360,6 +367,7 @@ import { window } from '@kit.ArkUI';
 const DOMAIN = 0xF811;
 
 export default class EntryAbility extends UIAbility {
+  // ...
 
   private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
     try {
@@ -368,9 +376,7 @@ export default class EntryAbility extends UIAbility {
       await this.mainWindow.setWindowLayoutFullScreen(true);
       this.updateAvoidAreaInsets(this.mainWindow);
       this.mainWindow.onAvoidAreaInsetsChange(() => {
-        if (this.mainWindow) {
-          this.updateAvoidAreaInsets(this.mainWindow);
-        }
+        this.updateAvoidAreaInsets(this.mainWindow!);
       });
     } catch (err) {
       hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]',
@@ -390,7 +396,7 @@ export default class EntryAbility extends UIAbility {
 
 与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
-<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets) -->
+<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
 import { window } from '@kit.ArkUI';
@@ -411,8 +417,10 @@ struct Index {
   rightAvoidWidth: number = 0;
   @StorageLink('mainWindow')
   mainWindow: window.Window | undefined = undefined;
+  // ...
   build() {
     Column() {
+      // ...
     }
     .width('100%')
     .height('100%')
@@ -431,7 +439,7 @@ struct Index {
 
 旋转场景下，避让区边衬会随窗口方向变化，开发者可注册[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
 
-<!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets) -->
+<!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
 ``` TypeScript
 class RotationEntryAbility extends UIAbility {
@@ -454,8 +462,7 @@ class RotationEntryAbility extends UIAbility {
         this.updateLayout();
       });
     } catch (err) {
-      hilog.error(DOMAIN, '[Sample_RotationAdaptation]',
-        'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
+      hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
     }
   }
 
@@ -481,7 +488,7 @@ class RotationEntryAbility extends UIAbility {
 
 还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
-<!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
+<!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
 import { window } from '@kit.ArkUI';
@@ -507,7 +514,7 @@ struct Index {
 
 使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
 
-<!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets) -->
+<!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
   build() {
@@ -525,6 +532,8 @@ struct Index {
         left: this.avoidAreasVp.cutout.leftRect.width,
         right: this.avoidAreasVp.cutout.rightRect.width
       })
+
+      // ...
 
       Row() {
         Text($r('app.string.bottom_container'))
