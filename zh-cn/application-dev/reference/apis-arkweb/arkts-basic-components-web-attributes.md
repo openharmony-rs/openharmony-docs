@@ -8028,7 +8028,8 @@ ArkTS-Sta: adaptToHandedness(mode: WebHandednessFollowMode)
 > **说明：**
 >
 > - `FOLLOW_ANCHOR`仅对网页内date/time/datetime-local/file类型的input元素触发的弹框生效，且仅在宽屏设备（应用窗口宽度大于600vp且高度大于480vp，或宽度大于840vp）上生效；非宽屏设备上不生效，弹框保持未设置该属性时的布局。
-> - 网页内input元素也可通过`data-arkweb-adaptToHandedness`属性单点控制该元素的弹框握持指向性行为：取值为`none`时，该元素弹框不做握持指向性适配；取值为`FOLLOW_ANCHOR`、未设置该属性或取值为非法值时，该元素均遵循Web组件的`adaptToHandedness`设置。
+>
+> - 网页内input元素也可通过`data-arkweb-adaptToHandedness`属性单点控制该元素的弹框握持指向性行为：取值为`none`时，该元素弹框不做握持指向性适配；取值为`FOLLOW_ANCHOR`、未设置该属性或取值为非法值时，该元素均遵循Web组件的`adaptToHandedness`设置。该属性取值不区分大小写，`-`与`_`视为等价。
 
 **ArkTS-Dyn起始版本：** 26.1.0
 
