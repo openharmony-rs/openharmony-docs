@@ -55,25 +55,25 @@
 
 2. 导入模块。
 
-   ``` TypeScript
-   import { backgroundLoader } from '@kit.BackgroundTasksKit';
-   import { BusinessError } from '@kit.BasicServicesKit';
-   ```
+``` TypeScript
+import { backgroundLoader } from '@kit.BackgroundTasksKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+```
 
 3. 在应用主UIAbility的[onCreate](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)生命周期中，通过[Callee](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#callee)注册ON_START和ON_STOP回调函数。Callee回调注册随主UIAbility生命周期存在，随其销毁自动释放，无需手动注销。
 
-   <!-- @[backgroundLoader_register_callee](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
+<!-- @[backgroundLoader_register_callee](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
    
-   ``` TypeScript
-   try {
-     // 注册ON_START回调，当后台加载任务启动时触发funCallBack
-     this.callee.on(backgroundLoader.ON_START, funCallBack);
-     // 注册ON_STOP回调，当后台加载任务停止时触发onStopCallBack
-     this.callee.on(backgroundLoader.ON_STOP, onStopCallBack);
-   } catch (error) {
-     console.error(`Callee.on catch error, error.code: ${error.code}, error.message: ${error.message}`);
-   }
-   ```
+``` TypeScript
+try {
+  // 注册ON_START回调，当后台加载任务启动时触发funCallBack
+  this.callee.on(backgroundLoader.ON_START, funCallBack);
+  // 注册ON_STOP回调，当后台加载任务停止时触发onStopCallBack
+  this.callee.on(backgroundLoader.ON_STOP, onStopCallBack);
+} catch (error) {
+  console.error(`Callee.on catch error, error.code: ${error.code}, error.message: ${error.message}`);
+}
+```
 
 ### 注册后台加载任务
 
@@ -81,82 +81,82 @@
 
 1. 注册后台加载任务。
 
-   <!-- @[backgroundLoader_registerTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
+<!-- @[backgroundLoader_registerTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ``` TypeScript
-   const taskInfo: backgroundLoader.TaskInfo = {
-     abilityName: abilityName,
-     taskId: taskId
-   };
-   try {
-     backgroundLoader.registerTask(taskInfo);
-     hilog.info(DOMAIN, 'testTag', 'registerTask successes');
-     return 'Success';
-   } catch (err) {
-     const errMsg = JSON.stringify(err);
-     hilog.error(DOMAIN, 'testTag', 'registerTask failed: %{public}s', errMsg);
-     return `Failed: ${(err as BusinessError).message ?? errMsg}`;
-   }
-   ```
+``` TypeScript
+const taskInfo: backgroundLoader.TaskInfo = {
+  abilityName: abilityName,
+  taskId: taskId
+};
+try {
+  backgroundLoader.registerTask(taskInfo);
+  hilog.info(DOMAIN, 'testTag', 'registerTask successes');
+  return 'Success';
+} catch (err) {
+  const errMsg = JSON.stringify(err);
+  hilog.error(DOMAIN, 'testTag', 'registerTask failed: %{public}s', errMsg);
+  return `Failed: ${(err as BusinessError).message ?? errMsg}`;
+}
+```
 
 2. 取消注册后台加载任务。
 
-   <!-- @[backgroundLoader_unregisterTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
+<!-- @[backgroundLoader_unregisterTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ``` TypeScript
-   const taskInfo: backgroundLoader.TaskInfo = {
-     abilityName: abilityName,
-     taskId: taskId
-   };
-   try {
-     backgroundLoader.unregisterTask(taskInfo);
-     hilog.info(DOMAIN, 'testTag', 'unregisterTask successes');
-     return 'Success';
-   } catch (err) {
-     const errMsg = JSON.stringify(err);
-     hilog.error(DOMAIN, 'testTag', 'unregisterTask failed: %{public}s', errMsg);
-     return `Failed: ${(err as BusinessError).message ?? errMsg}`;
-   }
-   ```
+``` TypeScript
+const taskInfo: backgroundLoader.TaskInfo = {
+  abilityName: abilityName,
+  taskId: taskId
+};
+try {
+  backgroundLoader.unregisterTask(taskInfo);
+  hilog.info(DOMAIN, 'testTag', 'unregisterTask successes');
+  return 'Success';
+} catch (err) {
+  const errMsg = JSON.stringify(err);
+  hilog.error(DOMAIN, 'testTag', 'unregisterTask failed: %{public}s', errMsg);
+  return `Failed: ${(err as BusinessError).message ?? errMsg}`;
+}
+```
 
 3. 查询后台加载任务信息。
 
-   <!-- @[backgroundLoader_getTaskInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
+<!-- @[backgroundLoader_getTaskInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ``` TypeScript
-   try {
-     const taskInfoData = await backgroundLoader.getTaskInfo(taskId);
-     const result = `taskId=${taskInfoData.taskId}, abilityName=${taskInfoData.abilityName}`;
-     hilog.info(DOMAIN, 'testTag', 'getTaskInfo result: %{public}s', result);
-     return result;
-   } catch (err) {
-     const errMsg = JSON.stringify(err);
-     hilog.error(DOMAIN, 'testTag', 'getTaskInfo failed: %{public}s', errMsg);
-     return `Failed: ${(err as BusinessError).message ?? errMsg}`;
-   }
-   ```
+``` TypeScript
+try {
+  const taskInfoData = await backgroundLoader.getTaskInfo(taskId);
+  const result = `taskId=${taskInfoData.taskId}, abilityName=${taskInfoData.abilityName}`;
+  hilog.info(DOMAIN, 'testTag', 'getTaskInfo result: %{public}s', result);
+  return result;
+} catch (err) {
+  const errMsg = JSON.stringify(err);
+  hilog.error(DOMAIN, 'testTag', 'getTaskInfo failed: %{public}s', errMsg);
+  return `Failed: ${(err as BusinessError).message ?? errMsg}`;
+}
+```
 
 ### 完成后台加载任务
 
 1. 完成后台加载任务。
 
-   <!-- @[backgroundLoader_finishTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
+<!-- @[backgroundLoader_finishTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ``` TypeScript
-   const taskInfo: backgroundLoader.TaskInfo = {
-     abilityName: abilityName,
-     taskId: taskId
-   };
-   try {
-     backgroundLoader.finishTask(taskInfo);
-     hilog.info(DOMAIN, 'testTag', 'finishTask successes');
-     return 'Success';
-   } catch (err) {
-     const errMsg = JSON.stringify(err);
-     hilog.error(DOMAIN, 'testTag', 'finishTask failed: %{public}s', errMsg);
-     return `Failed: ${(err as BusinessError).message ?? errMsg}`;
-   }
-   ```
+``` TypeScript
+const taskInfo: backgroundLoader.TaskInfo = {
+  abilityName: abilityName,
+  taskId: taskId
+};
+try {
+  backgroundLoader.finishTask(taskInfo);
+  hilog.info(DOMAIN, 'testTag', 'finishTask successes');
+  return 'Success';
+} catch (err) {
+  const errMsg = JSON.stringify(err);
+  hilog.error(DOMAIN, 'testTag', 'finishTask failed: %{public}s', errMsg);
+  return `Failed: ${(err as BusinessError).message ?? errMsg}`;
+}
+```
 
 ### 调测验证
 
@@ -167,10 +167,10 @@
 > **说明：**
 >
 > - `-s 1901`：向ResourceSchedule系统服务发送命令（1901为该服务ID）。
-> - `-a`：携带附加参数，需用引号包裹，格式为`backgroundLoader 包名 Ability名`，示例中的`com.example.myapplication`和`EntryAbility`需替换为实际值。
+> - `-a`：携带附加参数，需用引号包裹，格式为`backgroundLoader 包名 Ability名`，示例中的`com.example.backgroundloader`和`EntryAbility`需替换为实际值。
 
 ```shell
-$ hidumper -s 1901 -a 'backgroundLoader com.example.myapplication EntryAbility'
+$ hidumper -s 1901 -a 'backgroundLoader com.example.backgroundloader EntryAbility'
 
 -------------------------------[ability]-------------------------------
 
