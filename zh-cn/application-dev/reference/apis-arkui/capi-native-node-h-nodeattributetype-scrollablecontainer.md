@@ -2044,6 +2044,82 @@ NODE_WATER_FLOW_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING = 1010014
 | -- | -- |
 | .value[0].i32 | WaterFlow组件是否支持空分支。0：不支持，1：支持。 |
 
+## NODE_WATER_FLOW_SET_HEADER
+
+```c
+NODE_WATER_FLOW_SET_HEADER = 1010015
+```
+
+设置瀑布流组件的头部显示组件。头部显示组件显示在主轴起始端，计入瀑布流内容总大小和可滚动范围。当头部显示组件大小发生变化时，内容总大小和可滚动范围会相应更新。支持属性设置、属性重置和属性获取接口。<br>
+目前仅支持纵向瀑布流，即[NODE_WATER_FLOW_LAYOUT_DIRECTION](#node_water_flow_layout_direction)设置为[ArkUI_FlexDirection](capi-layout-h.md#arkui_flexdirection)枚举的ARKUI_FLEX_DIRECTION_COLUMN（默认值）或ARKUI_FLEX_DIRECTION_COLUMN_REVERSE时生效；横向布局（ARKUI_FLEX_DIRECTION_ROW或ARKUI_FLEX_DIRECTION_ROW_REVERSE）时，头部显示组件不显示。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .object | 参数类型[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)，作为瀑布流组件的头部显示组件。默认值：nullptr。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .object | 作为瀑布流组件头部显示组件的[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)对象。 |
+
+## NODE_WATER_FLOW_SET_FOOTER
+
+```c
+NODE_WATER_FLOW_SET_FOOTER = 1010016
+```
+
+设置瀑布流组件的尾部显示组件。尾部显示组件显示在主轴末端，计入瀑布流内容总大小和可滚动范围。当尾部显示组件大小发生变化时，内容总大小和可滚动范围会相应更新。支持属性设置、属性重置和属性获取接口。<br>
+目前仅支持纵向瀑布流，即[NODE_WATER_FLOW_LAYOUT_DIRECTION](#node_water_flow_layout_direction)设置为[ArkUI_FlexDirection](capi-layout-h.md#arkui_flexdirection)枚举的ARKUI_FLEX_DIRECTION_COLUMN（默认值）或ARKUI_FLEX_DIRECTION_COLUMN_REVERSE时生效；横向布局（ARKUI_FLEX_DIRECTION_ROW或ARKUI_FLEX_DIRECTION_ROW_REVERSE）时，通过该属性设置的尾部显示组件不显示。<br>
+通过[NODE_WATER_FLOW_FOOTER](#node_water_flow_footer)设置的尾部显示组件不受上述方向限制，横向瀑布流中仍可显示；但同时设置该属性时，该属性优先级更高，NODE_WATER_FLOW_FOOTER不生效，此时横向瀑布流中尾部显示组件不显示。<br>
+该属性的优先级高于[NODE_WATER_FLOW_FOOTER](#node_water_flow_footer)：两者同时设置时，以该属性设置的尾部为准，NODE_WATER_FLOW_FOOTER不生效。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .object | 参数类型[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)，作为瀑布流组件的尾部显示组件。默认值：nullptr。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .object | 作为瀑布流组件尾部显示组件的[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)对象。 |
+
+## NODE_WATER_FLOW_STICKY
+
+```c
+NODE_WATER_FLOW_STICKY = 1010017
+```
+
+针对通过[NODE_WATER_FLOW_SET_HEADER](#node_water_flow_set_header)设置的头部显示组件、通过[NODE_WATER_FLOW_SET_FOOTER](#node_water_flow_set_footer)设置的尾部显示组件，设置头部是否吸顶、尾部是否吸底。仅在设置了头部或尾部显示组件时生效。吸附相对于WaterFlow向上查找到的第一个滚动父容器生效，该滚动父容器须为[Scroll](arkui-ts/ts-container-scroll.md)、[List](arkui-ts/ts-container-list.md)、可滚动的[Grid](arkui-ts/ts-container-grid.md)或[WaterFlow](arkui-ts/ts-container-waterflow.md)等合法的纵向滚动容器；中间的非滚动容器不影响查找，若向上查找到的第一个滚动容器为其他类型（非法），该属性不生效。通过[NODE_WATER_FLOW_FOOTER](#node_water_flow_footer)设置的尾部显示组件不受该属性影响，不参与吸底。支持属性设置、属性重置和属性获取接口。<br>
+作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
+
+**起始版本：** 26.1.0
+
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| .value[0].i32 | 头部和尾部显示组件的吸顶吸底样式，参数类型[ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle)。默认值：ARKUI_STICKY_STYLE_NONE。 |
+
+**返回：**
+
+| 类型 | 说明 |
+| -- | -- |
+| .value[0].i32 | 头部和尾部显示组件的吸顶吸底样式，参数类型[ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle)。 |
+
 ## NODE_GRID_COLUMN_TEMPLATE
 
 ```c
