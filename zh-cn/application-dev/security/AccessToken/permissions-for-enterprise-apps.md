@@ -454,6 +454,8 @@
 
 获取此权限后，应用可作为AppServiceExtension被同应用或同在"appidentifierAllowList"配置中的应用拉起或连接。
 
+从API版本26.1.0开始，此权限不再开放申请。建议MDM应用申请[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED](permissions-for-mdm-apps.md#ohospermissionsupport_app_service_extension_advanced)。已获授此权限的应用可继续在PC/2in1设备上使用。
+
 <!--RP2--><!--RP2End-->
 
 **权限级别**：system_basic
