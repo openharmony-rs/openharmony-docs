@@ -5,7 +5,7 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=cf12dc9b39a9793b49957d8731fb1f60c7cc959f translatedAt=2026-11-17T03:32:08.763Z pushedAt=2026-11-17T07:23:24.779Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c1c17d07e16bf12ea8ef5074669866b3d7f18fae translatedAt=2026-11-28T07:31:16.481Z pushedAt=2026-11-28T09:21:53.927Z nl=1 -->
 
 The **Button** component can be used to create different types of buttons.
 
@@ -226,6 +226,10 @@ labelStyle(value: LabelStyle)
 
 Sets the label style for the button.
 
+> **NOTE**
+> 
+> **labelStyle** overrides the previously set font-related attributes (such as [fontSize](#fontsize), [fontColor](#fontcolor), [fontWeight](#fontweight), [fontStyle](#fontstyle8), and [fontFamily](#fontfamily8)). Because the **font** field of [LabelStyle](#labelstyle10) has a default value, the previously set font-related attributes are overridden by this default value even if the user does not set the **font** field. Therefore, it is recommended that **labelStyle** be set before other text attributes.
+
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -358,7 +362,7 @@ Sets the maximum font scale factor for text.
 
 | Name| Type                                         | Mandatory| Description                                         |
 | ------ | --------------------------------------------- | ---- | --------------------------------------------- |
-| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. Abnormal values are ineffective by default.<br>If this parameter is not configured, the maximum scale for a circular button is 1x, while the maximum scale for capsule-type buttons, standard buttons, and rounded rectangle buttons defaults to the system-defined value.|
+| scale  | number \| [Resource](ts-types.md#resource) | Yes  | Maximum font scale factor for text.<br>Value range: [1, +∞)<br>**NOTE**<br>A value less than 1 is handled as **1**. Abnormal values are ineffective by default.<br>If this parameter is not configured, the maximum scale for a circular button is 1x, while the maximum scale for capsule-type buttons, normal buttons, and rounded rectangle buttons defaults to the system-defined value.|
 
 ## ButtonType
 
