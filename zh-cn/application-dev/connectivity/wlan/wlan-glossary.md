@@ -32,11 +32,11 @@ P2P连接中群组所使用的工作频段，取值包括自动模式（GO_BAND_
 
 ## M
 
-### MLSR; 多链路单射频
-Multi-link Single Radio。[MLO](#mlo-多链路操作)技术中的一种连接类型，设备在多个频段上共享单根射频进行数据传输。
-
 ### MLO; 多链路操作
 Multi-Link Operation。Wi-Fi 7（802.11be）引入的多频段并发技术，允许设备同时在多个频段上进行数据传输，通过聚合多个链路的带宽提升传输速率和可靠性。
+
+### MLSR; 多链路单射频
+Multi-link Single Radio。[MLO](#mlo-多链路操作)技术中的一种连接类型，设备在多个频段上共享单根射频进行数据传输。
 
 ## O
 
@@ -78,7 +78,7 @@ Wireless Local Area Network。利用无线电波在一定范围内建立网络�
 ### WEP; 有线等效加密
 Wired Equivalent Privacy。早期[WLAN](#wlan-无线局域网)加密协议，安全性存在严重漏洞，已被WPA/WPA2取代。
 
-### Wi-Fi
+### Wi-Fi; 无线局域网技术品牌
 基于[WLAN](#wlan-无线局域网)技术的无线通信品牌名称，由Wi-Fi联盟维护和认证，遵循IEEE 802.11标准系列。
 
 ### WPA; Wi-Fi保护访问
