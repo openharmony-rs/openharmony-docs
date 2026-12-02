@@ -5,16 +5,14 @@
 <!--Designer: @chennotfound-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
- 
+
 ## 常见问题
 
-### AVPlayer播放RTSP视频流时，修改播放地址并重建Surface导致画面黑屏。
+### AVPlayer播放RTSP视频流时，修改播放地址并重建Surface导致画面黑屏
 
 **问题现象**
 
-AVPlayer播放RTSP视频流时，在AVPlayer处于INITIALIZED状态时，修改播放地址并重建Surface导致画面黑屏。
-
-RTSP全称是Real Time Streaming Protocol，中文名叫实时流传输协议，是一种用于控制流媒体服务器传输音视频数据的应用层网络协议。
+AVPlayer播放RTSP（Real Time Streaming Protocol，实时流传输协议）视频流时，在AVPlayer处于INITIALIZED状态时，修改播放地址并重建Surface导致画面黑屏。
 
 **可能原因**
 
@@ -24,9 +22,11 @@ RTSP全称是Real Time Streaming Protocol，中文名叫实时流传输协议，
 
 在页面切换时主动更新surfaceId：当切换到带视频的页面时，获取当前页面XComponent的surfaceId，并设置到AVPlayer上。setSurface()必须在播放器处于initialized状态之后、prepared状态之前调用。
 
+getXComponentSurfaceId需要在Surface实际创建完成后调用才能获取到有效值。
+
 [getXComponentSurfaceId](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#getxcomponentsurfaceid9)
 
-### 在模拟器和真机中实现AVPlayer相关功能时直接运行和调试运行出现运行效果不一致的问题
+### 实现AVPlayer相关功能时直接运行和调试运行出现运行效果不一致
 
 **问题现象**
 
