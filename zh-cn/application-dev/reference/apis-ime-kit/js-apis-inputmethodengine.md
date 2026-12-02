@@ -4469,6 +4469,7 @@ changeFlag(flag: PanelFlag): void
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.           |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
 | 12800013 | window manager service error. |
+| 12800017 | invalid panel type or panel flag. |
 
 **示例：**
 
@@ -4687,7 +4688,7 @@ ArkTS-Dyn: getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPane
 
 ArkTS-Sta: getSystemPanelCurrentInsets(displayId: long): Promise&lt;SystemPanelInsets | null&gt;
 
-获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮或固定）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
