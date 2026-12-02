@@ -1881,3 +1881,17 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**：PC/2in1
 
 **起始版本**：26.1.0
+
+## ohos.permission.ACCESS_PUBLIC_FUNCTION
+
+允许应用访问公开函数（Function）。
+
+<!--RP125--><!--RP125End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**支持设备**：PC/2in1
+
+**起始版本**：26.1.0

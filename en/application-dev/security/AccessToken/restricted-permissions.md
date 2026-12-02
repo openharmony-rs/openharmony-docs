@@ -1881,3 +1881,17 @@ Allows an application to manipulate text in focused input boxes of other applica
 **Supported devices**: PCs/2-in-1 devices
 
 **Since**: 26.1.0
+
+## ohos.permission.ACCESS_PUBLIC_FUNCTION
+
+Allows an application to access public functions.
+
+<!--RP125--><!--RP125End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Since**: 26.1.0
