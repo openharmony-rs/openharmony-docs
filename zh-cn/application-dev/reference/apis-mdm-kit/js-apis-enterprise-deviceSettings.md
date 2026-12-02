@@ -1324,7 +1324,6 @@ async function getQuickToggleList(): Promise<void> {
 > - 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。
 > - 当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
 
-
 **起始版本：** 26.1.0
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
@@ -1381,6 +1380,7 @@ async function getQuickToggleList(): Promise<void> {
 | HEART_RATE_MEASUREMENT | 45 | 心率测量。当前仅支持手机设备使用。 |
 | VIRTUAL_TOUCHPAD | 46 | 虚拟触控板。当前仅支持平板设备使用。 |
 | SELECT_TO_SPEAK | 47 | 智慧播报。当前仅支持手机、平板设备使用。 |
+
 ## ControlPanelTopToggleType
 
 控制中心1×2区域可裁剪开关项枚举。
@@ -1390,7 +1390,6 @@ async function getQuickToggleList(): Promise<void> {
 > - 枚举中标注的“支持设备”仅表示设备类型支持，不代表该类型下所有型号均具备该功能。
 > - 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。
 > - 当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
-
 
 **起始版本：** 26.1.0
 
