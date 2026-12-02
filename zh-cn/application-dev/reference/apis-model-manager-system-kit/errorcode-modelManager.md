@@ -60,7 +60,7 @@ Model not found.
 
 **错误描述**
 
-指定的模型未在模型配置中登记。该错误码由查询类接口getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)、reportModelUsage()[reportModelUsage](js-apis-modelManager-sys.md#modelmanagerreportmodelusage)、checkModelUpdate()[checkModelUpdate](js-apis-modelManager-sys.md#modelmanagercheckmodelupdate)返回。
+指定的模型未在模型配置中登记。
 
 **可能原因**
 
@@ -96,7 +96,7 @@ Model not supported.
 
 **错误描述**
 
-当前设备不支持指定的模型。该错误码由下载类接口downloadModel()[downloadModel](js-apis-modelManager-sys.md#modelmanagerdownloadmodel)、pauseDownload()[pauseDownload](js-apis-modelManager-sys.md#modelmanagerpausedownload)、resumeDownload()[resumeDownload](js-apis-modelManager-sys.md#modelmanagerresumedownload)、cancelDownload()[cancelDownload](js-apis-modelManager-sys.md#modelmanagercanceldownload)返回。
+当前设备不支持指定的模型。
 
 **可能原因**
 
@@ -140,7 +140,7 @@ Operation not allowed in current state.
 
 **处理步骤**
 
-通过getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认状态后重试。
+通过getInstallModelInfo()[getInstallModelInfo](js-apis-modelManager-sys.md#modelmanagergetinstallmodelinfo)查询模型当前状态，确认当前操作的合法状态后重试。
 
 ## 37003002 下载任务不存在
 
@@ -244,7 +244,7 @@ Waiting for download authorization.
 
 **错误描述**
 
-模型允许蜂窝网络下载但尚未获得用户授权，属于信息性通知。该错误码仅在onModelStatusChange()[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。
+模型允许蜂窝网络下载但尚未获得用户授权，属于信息性通知。
 
 **可能原因**
 
@@ -262,7 +262,7 @@ The user has denied the download.
 
 **错误描述**
 
-用户拒绝下载授权。该错误码仅在onModelStatusChange()[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。用户拒绝后，挂起的下载被取消，模型状态恢复为授权前状态。
+用户拒绝下载授权，属于信息性通知。
 
 **可能原因**
 
@@ -280,7 +280,7 @@ The user has authorized the download.
 
 **错误描述**
 
-用户同意下载授权，属于信息性通知，送达后服务自动触发下载。该错误码仅在onModelStatusChange()[onModelStatusChange](js-apis-modelManager-sys.md#modelmanageronmodelstatuschange)事件回调的errorCode字段中送达。
+用户同意下载授权，属于信息性通知。
 
 **可能原因**
 
