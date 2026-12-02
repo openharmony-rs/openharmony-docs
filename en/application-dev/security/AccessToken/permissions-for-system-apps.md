@@ -9247,3 +9247,31 @@ Allows an application to subscribe to SteerWheelButton (SWB) key events.
 **Supported devices**: cars
 
 **Since**: 26.0.1
+
+## ohos.permission.vehicle.AALE_LIGHTRES_SERVICE
+
+Allows an application to bind to the Light Resource Management Service (LightResManagerService).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.AALE_AMBIENT_SERVICE
+
+Allows an application to bind to the automotive ambient light engine service (AaleService).
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
