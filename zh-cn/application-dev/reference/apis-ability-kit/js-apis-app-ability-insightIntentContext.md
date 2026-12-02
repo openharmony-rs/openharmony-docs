@@ -59,15 +59,15 @@ ArkTS-Dyn示例：
         // 通过意图实例唯一ID返回意图执行结果
         insightIntentProvider.sendExecuteResult(this.context.instanceId, result)
           .then(() => {
-            console.info('testTag setExecuteResult success');
+            console.info('testTag sendExecuteResult success');
           })
           .catch((error: BusinessError) => {
-            console.error(`Failed to setExecuteResult. Code: ${error.code}, message: ${error.message}`);
+            console.error(`Failed to sendExecuteResult. Code: ${error.code}, message: ${error.message}`);
           });
       } catch (e) {
         let code = (e as BusinessError).code;
         let msg = (e as BusinessError).message;
-        console.error(`testTag setExecuteResult fail2, error code: ${code}, error msg: ${msg}`);
+        console.error(`testTag sendExecuteResult fail2, error code: ${code}, error msg: ${msg}`);
       }
       return result;
     }
@@ -98,16 +98,16 @@ ArkTS-Sta示例：
         // 通过意图实例唯一ID返回意图执行结果
         insightIntentProvider.sendExecuteResult(this.context.instanceId, result)
           .then(() => {
-            console.info('testTag setExecuteResult success');
+            console.info('testTag sendExecuteResult success');
           })
           .catch((err: Error) => {
             let error = err as BusinessError;
-            console.error(`testTag setExecuteResult fail1, error code: ${JSON.stringify(error)}`);
+            console.error(`testTag sendExecuteResult fail1, error code: ${JSON.stringify(error)}`);
           });
       } catch (e) {
         let code = (e as BusinessError).code;
         let msg = (e as BusinessError).message;
-        console.error(`testTag setExecuteResult fail2, error code: ${JSON.stringify(code)}, error msg: ${JSON.stringify(msg)}`);
+        console.error(`testTag sendExecuteResult fail2, error code: ${JSON.stringify(code)}, error msg: ${JSON.stringify(msg)}`);
       }
       return result;
     }
