@@ -422,9 +422,9 @@ enableAutoConnect(): Promise&lt;void&gt;
 
 **起始版本：** 26.1.0
 
-**系统接口：**  此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**需要权限：** ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+**需要权限：** ohos.permission.ACCESS_NEARLINK 和 ohos.permission.MANAGE_NEARLINK
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
@@ -474,9 +474,9 @@ disableAutoConnect(): Promise&lt;void&gt;
 
 **起始版本：** 26.1.0
 
-**系统接口：**  此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
-**需要权限：** ohos.permission.ACCESS_NEARLINK and ohos.permission.MANAGE_NEARLINK
+**需要权限：** ohos.permission.ACCESS_NEARLINK 和 ohos.permission.MANAGE_NEARLINK
 
 **系统能力：** SystemCapability.Communication.NearLink.Base
 
