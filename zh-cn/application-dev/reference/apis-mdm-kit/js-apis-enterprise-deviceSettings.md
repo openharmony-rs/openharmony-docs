@@ -1029,7 +1029,7 @@ getControlPanelTopToggleListForAccount(accountId: number): Promise\<Array\<Contr
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| accountId | number | 是 | 用户ID，取值大于等于0且对应用户必须存在。可通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)获取。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -1141,7 +1141,7 @@ getControlPanelQuickToggleListForAccount(accountId: number): Promise\<Array\<Con
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| accountId | number | 是 | 用户ID，取值大于等于0且对应用户必须存在。可通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)获取。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
 
@@ -1285,15 +1285,40 @@ async function getQuickToggleList(): Promise<void> {
 | OFF | 1    | 关闭状态。 | ohos.permission.ENTERPRISE_MANAGE_SETTINGS 或 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS |
 | FORCE_ON  | 2    | 强制开启状态。 | ohos.permission.ENTERPRISE_MANAGE_SETTINGS |
 
+## ControlPanelTopToggleType
+
+控制中心1×2区域可裁剪开关项枚举。
+
+> **说明：**
+>
+> 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称| 值| 说明|
+| --- | --- | --- |
+| SUPER_DEVICE | 0 | 超级终端。 |
+| BRIGHTNESS | 1 | 屏幕亮度。当前仅支持手机、平板设备使用。 |
+| SCENARIO_MODE | 2 | 情景模式。 |
+| VOLUME | 3 | 音量。当前仅支持手机、平板设备使用。 |
+| VOLUME_BRIGHTNESS_SLIDER | 4 | 音量亮度竖向滑块。当前仅支持手机、平板设备使用。 |
+| HOTSPOT | 5 | 个人热点。当前仅支持手机、平板设备使用。 |
+| MOBILE_DATA | 6 | 移动数据。当前仅支持手机、平板设备使用。 |
+| HARMONY_SHARE | 7 | 鸿蒙分享。当前仅支持平板、PC/2in1设备使用。 |
+| WIRELESS_CAST | 8 | 无线投屏。当前仅支持平板、PC/2in1设备使用。 |
+| KEYBOARD_MOUSE_SHARING | 9 | 键鼠共享。当前仅支持PC/2in1设备使用。 |
+
 ## ControlPanelQuickToggleType
 
 控制中心1×1区域可裁剪开关项枚举。
 
 > **说明：**
 >
-> - 枚举中标注的“支持设备”仅表示设备类型支持，不代表该类型下所有型号均具备该功能。
-> - 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。
-> - 当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
+> 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
 
 **起始版本：** 26.1.0
 
@@ -1351,32 +1376,3 @@ async function getQuickToggleList(): Promise<void> {
 | HEART_RATE_MEASUREMENT | 45 | 心率测量。当前仅支持手机设备使用。 |
 | VIRTUAL_TOUCHPAD | 46 | 虚拟触控板。当前仅支持平板设备使用。 |
 | SELECT_TO_SPEAK | 47 | 智慧播报。当前仅支持手机、平板设备使用。 |
-
-## ControlPanelTopToggleType
-
-控制中心1×2区域可裁剪开关项枚举。
-
-> **说明：**
->
-> - 枚举中标注的“支持设备”仅表示设备类型支持，不代表该类型下所有型号均具备该功能。
-> - 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。
-> - 当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
-
-**起始版本：** 26.1.0
-
-**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-| 名称| 值| 说明|
-| --- | --- | --- |
-| SUPER_DEVICE | 0 | 超级终端。 |
-| BRIGHTNESS | 1 | 屏幕亮度。当前仅支持手机、平板设备使用。 |
-| SCENARIO_MODE | 2 | 情景模式。 |
-| VOLUME | 3 | 音量。当前仅支持手机、平板设备使用。 |
-| VOLUME_BRIGHTNESS_SLIDER | 4 | 音量亮度竖向滑块。当前仅支持手机、平板设备使用。 |
-| HOTSPOT | 5 | 个人热点。当前仅支持手机、平板设备使用。 |
-| MOBILE_DATA | 6 | 移动数据。当前仅支持手机、平板设备使用。 |
-| HARMONY_SHARE | 7 | 鸿蒙分享。当前仅支持平板、PC/2in1设备使用。 |
-| WIRELESS_CAST | 8 | 无线投屏。当前仅支持平板、PC/2in1设备使用。 |
-| KEYBOARD_MOUSE_SHARING | 9 | 键鼠共享。当前仅支持PC/2in1设备使用。 |
