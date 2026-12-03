@@ -327,7 +327,7 @@ out/snapshot-<目标应用>-<时间戳>/
 | `Error: cannot determine the target device: 'hdc list targets' returned an entry this tool cannot recognize...` | 连接1台设备但hdc输出含无法识别的行。 | 使用`--device`显式指定目标设备序列号。 |
 | `[Fail]Not match target founded, check connect-key please` | `--device`指定的设备序列号不匹配当前已连接设备。 | 运行`hdc list targets`查看可用设备，使用正确的序列号。 |
 | `[Fail]ExecuteCommand need connect-key? please confirm a device by help info` | 连接2台及以上设备且未通过`--device`指定目标设备。 | 通过`--device`指定目标设备序列号（报错信息中会列出当前可用设备）。 |
-| `Error: --device requires a non-empty value` | `--device`传了空值。 | 提供有效的设备序列号，或省略`--device`由工具自动选择。 |
+| `Error: --device requires a non-empty value (device serial number).` | `--device`传了空值。 | 提供有效的设备序列号，或省略`--device`由工具自动选择。 |
 | `Error: invalid category '<值>'. Valid: ...` | `-c`指定了不支持的采集类型。 | 使用参数列表中列出的有效值。 |
 | `Error: <bundle> is required for capture.` | 未提供目标应用。 | 在命令行补充目标应用名称或包名。 |
 | `Error: no app matches '<名称>'.` | 传入的应用名未匹配到已安装应用。 | 运行`mem-analyzer profiler --list-apps`查看已安装应用，使用正确的名称。 |
