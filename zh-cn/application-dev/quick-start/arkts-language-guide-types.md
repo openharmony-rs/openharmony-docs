@@ -29,12 +29,12 @@ status: active
 | `void` | 函数无返回值 |
 | `null` / `undefined` | 空值 / 未定义值 |
 | 字面量类型 | 将特定字面量值本身作为类型 |
-| `object` / `Object` | 非原始类型 / 所有非空类型的根类型 |
+| `object` / `Object` | 非基本类型 / 所有非空类型的根类型 |
 | `never` | 永不存在的值，如总是抛出异常的函数的返回类型 |
 
 ### number、boolean、string
 
-`number`表示IEEE 754双精度浮点数（64位），没有独立的整数类型，支持十进制、十六进制、二进制和八进制字面量。`boolean`表示逻辑值，由比较运算和逻辑运算产生。为避免JavaScript的类型混淆问题，ArkTS禁止在赋值、参数传递等位置发生`boolean`与其他类型的隐式转换；模板字面量插值（如`${true}`）将布尔值转为字符串输出，不属于此处所说的隐式转换。条件判断时应直接使用布尔表达式，不要将布尔值与其他类型混用。`string`表示字符串，详见[字符串](arkts-language-guide-strings.md)。
+`number`表示IEEE 754双精度浮点数（64位），没有独立的整数类型，支持十进制、十六进制、二进制和八进制字面量。`boolean`表示逻辑值，由比较运算和逻辑运算产生。为避免JavaScript的类型混淆问题，ArkTS禁止在赋值、参数传递等位置发生`boolean`与其他类型的隐式转换；模板字符串插值（如`${true}`）将布尔值转为字符串输出，不属于此处所说的隐式转换。条件判断时应直接使用布尔表达式，不要将布尔值与其他类型混用。`string`表示字符串，详见[字符串](arkts-language-guide-strings.md)。
 
 <!-- @[builtin_primitive_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -143,7 +143,7 @@ let piValue: number = pi; // 字面量类型可赋给 number
 
 ### object与Object
 
-`object`表示非原始类型，包括对象、数组、类实例等引用类型。`Object`是所有非空类型的根类型，任何非`null`、`undefined`的值都可赋给`Object`类型的变量。通过`object`或`Object`类型的变量只能访问所有类型共有的成员，访问具体成员前需先收窄或断言。此外，对象字面量不能直接初始化`Object`或`object`类型的变量，必须对应显式声明的类或接口，详见[从TypeScript到ArkTS的适配规则](typescript-to-arkts-migration-guide.md#需要显式标注对象字面量的类型)。
+`object`表示非基本类型，包括对象、数组、类实例等引用类型。`Object`是所有非空类型的根类型，任何非`null`、`undefined`的值都可赋给`Object`类型的变量。通过`object`或`Object`类型的变量只能访问所有类型共有的成员，访问具体成员前需先收窄或断言。此外，对象字面量不能直接初始化`Object`或`object`类型的变量，必须对应显式声明的类或接口，详见[从TypeScript到ArkTS的适配规则](typescript-to-arkts-migration-guide.md#需要显式标注对象字面量的类型)。
 
 <!-- @[object_object_type](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -153,7 +153,7 @@ interface Point {
   y: number;
 }
 
-// object：非原始类型
+// object：非基本类型
 let point: Point = { x: 1, y: 2 };
 let ref: object = point;
 
@@ -218,12 +218,12 @@ function nevShapeArea(shape: NevShape): number {
 
 ### 类型别名
 
-类型别名使用`type`关键字为已有类型起一个新名字，不创建新类型。常用于为联合类型、函数类型等复杂类型提供语义化的名称，也可为原始类型起更具业务含义的名字。
+类型别名使用`type`关键字为已有类型起一个新名字，不创建新类型。常用于为联合类型、函数类型等复杂类型提供语义化的名称，也可为基本类型起更具业务含义的名字。
 
 <!-- @[type_alias_basic](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
 ``` TypeScript
-// 为原始类型起别名，增强语义
+// 为基本类型起别名，增强语义
 type AccountId = number;
 let accountId: AccountId = 1001;
 
@@ -336,7 +336,7 @@ console.info(`${rect.getArea()}`); // 12
 
 ## 值类型与引用类型
 
-按内存分配与访问方式，ArkTS的类型分为两类：值类型（`number`、`boolean`、`string`、`null`、`undefined`等原始类型）直接存储值，赋值时复制值本身；引用类型（对象、数组、类实例、函数等）存储对象的引用，赋值时复制引用，多个变量指向同一个对象。
+按内存分配与访问方式，ArkTS的类型分为两类：值类型（`number`、`boolean`、`string`、`null`、`undefined`等基本类型）直接存储值，赋值时复制值本身；引用类型（对象、数组、类实例、函数等）存储对象的引用，赋值时复制引用，多个变量指向同一个对象。
 
 ### 赋值行为的差异
 
@@ -399,7 +399,7 @@ ArkTS支持少量类型层面的工具类型（Utility Types）对已有类型�
 
 ### Partial与Required
 
-`Partial<T>`将T的所有属性变为可选，适合表达部分更新的对象结构；`Required<T>`将T的所有属性变为必选。`Partial<T>`的泛型参数T必须是类或接口类型。
+`Partial<T>`将`T`的所有属性变为可选，适合表达部分更新的对象结构；`Required<T>`将`T`的所有属性变为必选。`Partial<T>`的类型参数`T`必须是类或接口类型。
 
 <!-- @[partial_required_types](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -553,7 +553,7 @@ id = displayName;    // OK：string是string | number的子类型
 
 ## 类型安全
 
-类型安全在编译期捕获类型错误，减少运行时产生难以排查的问题。编译器拒绝类型不匹配的赋值（如将`string`赋给`number`变量）与类型不匹配的调用，开发者无需等待运行时即可发现错误。
+类型安全在编译时捕获类型错误，减少运行时产生难以排查的问题。编译器拒绝类型不匹配的赋值（如将`string`赋给`number`变量）与类型不匹配的调用，开发者无需等待运行时即可发现错误。
 
 <!-- @[ts_type_mismatch](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/tsPages/Basics.ts) -->
 
@@ -569,7 +569,7 @@ typeCheckAdd(1, 2);      // 正确
 typeCheckAdd(1, '2');    // 编译错误
 ```
 
-类型安全能在编译期提前发现错误、避免运行时崩溃，同时提高代码可读性和重构安全性，并支持DevEco Studio的智能提示。
+类型安全能在编译时提前发现错误、避免运行时崩溃，同时提高代码可读性和重构安全性，并支持DevEco Studio的智能提示。
 
 ## 类型守卫
 
@@ -592,7 +592,7 @@ if (typeof tiValue === 'string') {
 
 ### typeof类型守卫
 
-`typeof`用于检查基础类型，常用于收窄`string`、`number`、`boolean`等原始类型的联合。
+`typeof`用于检查基本类型，常用于收窄`string`、`number`、`boolean`等基本类型的联合。
 
 <!-- @[typeof_type_guard](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -673,7 +673,7 @@ makeSound(myCat); // 输出两行：Pet name: Whiskers / Whiskers meows: Meow!
 
 ### as关键字语法
 
-断言常用于超类型到子类型的向下转型，或将宽泛类型的值断言为具体类型。
+断言常用于父类型到子类型的向下转型，或将宽泛类型的值断言为具体类型。
 
 <!-- @[as_type_assertion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 
@@ -685,10 +685,10 @@ interface UserInfo {
 
 let user: UserInfo = { id: 1, name: 'Alice' };
 
-// 向上转型：子类型到超类型，隐式完成
+// 向上转型：子类型到父类型，隐式完成
 let obj: Object = user;
 
-// 向下转型：超类型到子类型，使用as断言
+// 向下转型：父类型到子类型，使用as断言
 let restored: UserInfo = obj as UserInfo;
 console.info(`${restored.name}`); // 'Alice'
 
@@ -717,7 +717,7 @@ console.info(`${num.toFixed(2)}`); // 123.00
 
 ### 类型断言的使用限制
 
-类型断言受两层限制。编译期，不相关的类型之间不能断言；运行时，断言类型与实际类型不匹配时，访问目标类型特有的方法会触发运行时错误，属性访问则返回undefined。因此优先使用类型守卫收窄类型，守卫分支内无需断言；确需断言时，应先确保值的实际类型与断言类型一致。
+类型断言受两层限制。编译时，不相关的类型之间不能断言；运行时，断言类型与实际类型不匹配时，访问目标类型特有的方法会触发运行时错误，属性访问则返回`undefined`。因此优先使用类型守卫收窄类型，守卫分支内无需断言；确需断言时，应先确保值的实际类型与断言类型一致。
 
 <!-- @[assertion_runtime_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/TypeConversion.ets) -->
 

@@ -102,7 +102,7 @@ console.info(`${user.getInfo()}`);
 
 **方法与独立函数的差异**
 
-方法依附于类，可通过`this`访问实例状态和私有成员；独立函数不依附类，无法访问实例状态。方法还支持访问修饰符控制可见性。
+方法依附于类，可通过`this`访问实例状态和私有成员；独立函数不依附类，无法访问实例状态。方法还支持用访问控制修饰符限定可见性。
 
 <!-- @[standalone_function_vs_method](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Methods.ets) -->
 
@@ -1157,7 +1157,7 @@ console.info(`${sbResult}`); // 'Hello, World'
 
 ## 类的访问控制
 
-访问修饰符控制类成员的可访问性，保护内部数据：`public`、`private`、`protected`控制可见性，`readonly`控制可写性，二者可正交组合覆盖常见封装需求（如`public readonly`表示外部只读、`private readonly`表示内部只读）。
+访问控制修饰符控制类成员的可访问性，保护内部数据。`public`、`private`、`protected`控制可见性，`readonly`控制可写性，两类可自由组合，覆盖常见封装需求（如`public readonly`表示外部只读、`private readonly`表示内部只读）。
 
 ### 访问控制修饰符
 
@@ -1507,7 +1507,7 @@ console.info(`${point1.x} ${point1.y}`);  // 0 0
 console.info(`${point2.x} ${point2.y}`);  // 10 0
 console.info(`${point3.x} ${point3.y}`);  // 10 20
 
-class Color {
+class RGBColor {
   public red: number;
   public green: number;
   public blue: number;
@@ -1528,11 +1528,11 @@ class Color {
   }
 }
 
-let color1: Color = new Color('#FF0000');
-let color2: Color = new Color(255, 128, 0);
+let color1: RGBColor = new RGBColor('#FF0000');
+let color2: RGBColor = new RGBColor(255, 128, 0);
 ```
 
-**参数属性**：ArkTS不支持在构造函数参数前添加访问修饰符来自动声明属性（参数属性语法），需显式声明属性并在构造函数中赋值。
+**参数属性**：ArkTS不支持在构造函数参数前添加访问控制修饰符来自动声明属性（参数属性语法）。需显式声明属性并在构造函数中赋值。
 
 <!-- @[explicit_property_declaration](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Classes.ets) -->
 

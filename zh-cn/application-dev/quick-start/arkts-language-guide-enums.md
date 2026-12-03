@@ -206,7 +206,7 @@ console.info(`${dir}`);  // 0
 
 ## 枚举的使用场景
 
-使用枚举替代魔术字符串/数值，提升代码可读性和可维护性。
+使用枚举替代魔术字符串/数字，提升代码可读性和可维护性。
 
 <!-- @[replace_magic_strings_numbers](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Enums.ets) -->
 
@@ -243,7 +243,7 @@ function getStatusLabelEnum(status: OrderStatus): string {
   }
 }
 
-// 反例：使用魔术数值
+// 反例：使用魔术数字
 function getErrorCode(code: number): string {
   if (code === 404) {
     return 'Not Found';

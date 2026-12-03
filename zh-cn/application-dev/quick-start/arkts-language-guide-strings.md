@@ -185,7 +185,7 @@ APP_NAME = 'NewApp';  // 编译错误：不能重新赋值
 
 ## 字符串常用操作
 
-字符串常用操作包括拼接、长度、索引、子串、比较、大小写转换、查找、替换、填充和正则匹配等。本文涉及的部分方法来自ES2015及之后的各ES版本，ArkTS均支持。
+字符串常用操作包括拼接、长度、索引、子字符串、比较、大小写转换、查找、替换、填充和正则匹配等。本文涉及的部分方法来自ES2015及之后的各ES版本，ArkTS均支持。
 
 ### 字符串拼接
 
@@ -279,7 +279,7 @@ console.info(`${countCharacters('😀').toString()}`);  // 1（length为2，字�
 
 ### 字符串索引
 
-字符串可通过索引或`charAt`访问指定位置字符，`indexOf`/`lastIndexOf`定位子串位置。`charAt`和索引访问获取单个字符，`charCodeAt`获取字符编码。索引访问的静态类型为`string`，不随索引取值变化；越界索引访问在运行时返回`undefined`，使用前需判空；`charAt`越界时返回空字符串：
+字符串可通过索引或`charAt()`访问指定位置字符，`indexOf()`/`lastIndexOf()`定位子字符串位置。`charAt()`和索引访问获取单个字符，`charCodeAt()`获取字符编码。索引访问的静态类型为`string`，不随索引取值变化；越界索引访问在运行时返回`undefined`，使用前需判空；`charAt()`越界时返回空字符串：
 
 <!-- @[string_indexing](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -299,7 +299,7 @@ let outOfBounds: string = indexText[100];  // 运行时为 undefined，但静态
 let outOfBounds2: string = indexText.charAt(100);      // ''（空字符串）
 ```
 
-`indexOf`查找子字符串位置，`lastIndexOf`从后向前查找：
+`indexOf()`查找子字符串位置，`lastIndexOf()`从后向前查找：
 
 <!-- @[string_search](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -372,7 +372,7 @@ let charFromCode: string = String.fromCharCode(72);  // 'H'
 
 ### 子字符串
 
-子字符串操作提取、查找、替换文本片段。`substring`和`slice`方法提取字符串片段，`split`分割为数组。**两者的关键区别**：`substring`会自动调整参数顺序（如`substring(5, 0)`等价于`substring(0, 5)`），负数参数被视为0；`slice`不调整参数顺序，支持负索引（从末尾开始计数）。
+子字符串操作提取、查找、替换文本片段。`substring()`和`slice()`方法提取字符串片段，`split()`分割为数组。**`substring()`和`slice()`的关键区别**：`substring()`会自动调整参数顺序（如`substring(5, 0)`等价于`substring(0, 5)`），负数参数被视为0；`slice()`不调整参数顺序，支持负索引（从末尾开始计数）。
 
 <!-- @[substring_extraction](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -444,7 +444,7 @@ let equalIgnoreCase: boolean =
   str1.toLowerCase() === upper.toLowerCase();  // true
 ```
 
-`startsWith`方法检查字符串是否以指定文本开头，用于格式验证：
+`startsWith()`方法检查字符串是否以指定文本开头，用于格式验证：
 
 <!-- @[starts_with_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -464,7 +464,7 @@ function hasPrefix(text: string, prefix: string): boolean {
 }
 ```
 
-`endsWith()`判断字符串是否以指定子串结尾：
+`endsWith()`判断字符串是否以指定子字符串结尾：
 
 <!-- @[ends_with_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -539,7 +539,7 @@ console.info(`${isLowerCase('Hello')}`);  // false
 
 ### 查找方法
 
-查找方法用于定位子字符串或字符在字符串中的位置。本节为常用查找方法汇总，`indexOf`/`lastIndexOf`的详细示例参见[字符串索引](#字符串索引)小节，`startsWith`/`endsWith`的详细示例参见[字符串比较](#字符串比较)小节。
+查找方法用于定位子字符串或字符在字符串中的位置。本节为常用查找方法汇总，`indexOf()`/`lastIndexOf()`的详细示例参见[字符串索引](#字符串索引)小节，`startsWith()`/`endsWith()`的详细示例参见[字符串比较](#字符串比较)小节。
 
 <!-- @[string_search_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -552,11 +552,19 @@ let hasWorld: boolean = searchText2.includes('World'); // true
 
 ### 提取方法
 
-提取方法用于从字符串中获取指定范围的子字符串，`slice`/`substring`/`split`的用法与示例统一参见[子字符串](#子字符串)小节，此处不再重复。
+提取方法用于从字符串中获取指定范围的子字符串，或将字符串按分隔符分割为数组。`slice()`/`substring()`的用法与示例统一参见[子字符串](#子字符串)小节，此处不再重复；`split()`按分隔符将字符串分割为字符串数组，返回新数组，原字符串保持不变：
+
+<!-- @[split_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
+
+``` TypeScript
+// split：按分隔符分割为数组
+let splitParts: string[] = 'one,two,three'.split(',');
+console.info(`${splitParts.join(', ')}`); // 'one, two, three'
+```
 
 ### 修改方法
 
-修改方法用于改变字符串内容，如替换、切割、拼接等。本节为常用修改方法汇总，`replace`的详细示例参见[子字符串](#子字符串)小节，`padStart`/`padEnd`/`repeat`的详细示例参见[字符串填充与重复](#字符串填充与重复)小节。
+修改方法返回修改后的新字符串，原字符串不变：`replaceAll()`替换所有匹配的子字符串，`trim()`去除首尾空格，`trimStart()`去除开头空格，`trimEnd()`去除结尾空格；单次替换`replace()`的详细示例参见[子字符串](#子字符串)小节。
 
 <!-- @[string_common_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -577,7 +585,9 @@ let trimEnd: string = '  Hello ArkTS  '.trimEnd();  // '  Hello ArkTS'
 
 ### 其他方法
 
-字符串还提供`localeCompare`方法比较两个字符串，返回值仅保证为负数、0或正数（具体数值由实现决定）。判断时应使用`< 0`/`=== 0`/`> 0`，不要依赖具体数值。另外，除`null`与`undefined`外，各类型均可用`toString`方法转为字符串（如数值`(42).toString()`）。对`null`/`undefined`应先判空或使用`${value}`插值。`toString`在[bigint](arkts-language-guide-types.md#bigint)等章节已有使用。
+字符串还提供`localeCompare()`方法比较两个字符串，返回值仅保证为负数、0或正数（具体数值由实现决定）。判断时应使用`< 0`/`=== 0`/`> 0`，不要依赖具体数值。
+
+除`null`与`undefined`外，各类型均可用`toString()`方法转为字符串（如数值`(42).toString()`）。对`null`/`undefined`应先判空或使用`${value}`插值。`toString()`在[bigint](arkts-language-guide-types.md#bigint)等章节已有使用。
 
 <!-- @[string_utility_methods](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -589,7 +599,7 @@ let sameComparison: number = 'a'.localeCompare('a');  // 0（相等）
 
 ### 字符串填充与重复
 
-`padStart`和`padEnd`用于在字符串开头或末尾填充到指定长度，`repeat`用于重复字符串。
+`padStart()`和`padEnd()`用于在字符串开头或末尾填充到指定长度，`repeat()`用于重复字符串。
 
 <!-- @[string_pad_repeat](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -617,14 +627,14 @@ console.info(`${prS4}`);  // 'ababab'
 <!-- @[string_regex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
-// match：匹配正则（/quick/表示匹配子串'quick'）
+// match：匹配正则（/quick/表示匹配子字符串'quick'）
 let regexText: string = 'The quick brown fox';
 let matches: RegExpMatchArray | null = regexText.match(/quick/);
 
-// search：查找匹配位置（/brown/表示查找子串'brown'首次出现的位置）
+// search：查找匹配位置（/brown/表示查找子字符串'brown'首次出现的位置）
 let regexPos: number = regexText.search(/brown/);  // 10
 
-// replace：正则替换（/fox/表示将被替换的子串'fox'）
+// replace：正则替换（/fox/表示将被替换的子字符串'fox'）
 let regexReplaced: string = regexText.replace(/fox/, 'cat');  // 'The quick brown cat'
 
 // split：正则分割（/\d/表示以单个数字为分隔符）
@@ -644,7 +654,7 @@ Unicode编码表示国际化字符，支持多种编码形式。
 
 ### Unicode标量值
 
-Unicode标量值是有效的Unicode编码点范围，排除代理项代码点。
+Unicode标量值是除代理项码点（U+D800～U+DFFF）之外的任意Unicode码点，取值范围为U+0000～U+D7FF与U+E000～U+10FFFF。
 
 <!-- @[unicode_representation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -669,7 +679,7 @@ let fromEmoji: string = String.fromCodePoint(128512); // '😀'
 
 ### 不同Unicode表示形式的转换
 
-在字符串、Unicode码点数组和Unicode转义序列三种表示形式之间相互转换，使用`codePointAt`和`fromCodePoint`方法。
+在字符串、Unicode码点数组和Unicode转义序列三种表示形式之间相互转换，使用`codePointAt()`和`fromCodePoint()`方法。
 
 <!-- @[unicode_codepoint_conversion](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -701,7 +711,7 @@ console.info(`${unicodeEscaped}`);  // '\u0048\u0065\u006c\u006c\u006f'
 
 ### Unicode字符处理
 
-字符串中的字符可能由多个UTF-16编码单元组成（如emoji），使用`codePointAt`和`fromCodePoint`处理完整Unicode码点。
+字符串中的字符可能由多个UTF-16代码单元组成（如emoji），使用`codePointAt()`和`fromCodePoint()`处理完整Unicode码点。
 
 <!-- @[unicode_handling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
@@ -715,7 +725,7 @@ if (unicodeCode !== undefined) {
 let unicodeChar: string = String.fromCodePoint(128516);
 console.info(`${unicodeChar}`);  // '😄'
 
-// 按Unicode码点遍历（而非UTF-16编码单元）
+// 按Unicode码点遍历（而非UTF-16代码单元）
 let unicodeText2: string = 'a🎉b';
 for (let uc of unicodeText2) {
   console.info(`${uc}`);  // 依次输出: a, 🎉, b
