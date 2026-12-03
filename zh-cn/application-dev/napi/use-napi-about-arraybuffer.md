@@ -62,7 +62,7 @@ cpp部分代码
 // napi_is_arraybuffer
 static napi_value IsArrayBuffer(napi_env env, napi_callback_info info)
 {
-    // 接受一个入参
+    // 接收一个入参
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
@@ -191,9 +191,9 @@ try {
   let buffer = typedArray.buffer;
   let result = testNapi.getArrayBufferInfo(buffer) as testNapi.ArrayBufferInfo;
   let resBuffer = new Uint8Array(result.buffer);
-  hilog.info(0x0000, 'testTag', 'Test Node-API get_arrayBuffer_info byteLength: %{public}d buffer: %{public}s', result.byteLength, JSON.stringify(resBuffer));
+  hilog.info(0x0000, 'testTag', 'Test Node-API napi_get_arraybuffer_info byteLength: %{public}d buffer: %{public}s', result.byteLength, JSON.stringify(resBuffer));
 } catch (error) {
-  hilog.error(0x0000, 'testTag', 'Test Node-API get_arrayBuffer_info error: %{public}s', error.message);
+  hilog.error(0x0000, 'testTag', 'Test Node-API napi_get_arraybuffer_info error: %{public}s', error.message);
 }
 ```
 
@@ -227,7 +227,7 @@ static napi_value DetachedArrayBuffer(napi_env env, napi_callback_info info)
     return arrayBuffer;
 }
 
-// napi_is_detach_arraybuffer
+// napi_is_detached_arraybuffer
 static napi_value IsDetachedArrayBuffer(napi_env env, napi_callback_info info)
 {
     // 调用napi_is_detached_arraybuffer判断给定的arraybuffer是否已被分离

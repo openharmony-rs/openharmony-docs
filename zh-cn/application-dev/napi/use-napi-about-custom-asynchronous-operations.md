@@ -63,7 +63,7 @@ static constexpr int INT_ARG_3 = 3; // 入参索引
 
 static napi_value AsynchronousWork(napi_env env, napi_callback_info info)
 {
-    // 接受四个参数
+    // 接收四个参数
     size_t argc = 4;
     napi_value args[4] = {nullptr};
     // 从回调信息中获取参数
