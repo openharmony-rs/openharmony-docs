@@ -221,7 +221,7 @@ H5示例:
 
 ## 常见问题
 
-### 为什么H5设置的拖拽事件没有触发？
+### H5设置的拖拽事件未触发的原因
 请检查相关CSS资源是否正常设置，因为有些网页UA做了判断，针对特定设备的UA才会进行CSS样式设置。可以考虑在Web组件设置自定义UA解决这种问题，例如：
 
 <!-- @[SetUAPage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebDragInteraction/entry/src/main/ets/pages/SetUAPage.ets) -->  
