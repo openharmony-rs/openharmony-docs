@@ -2872,15 +2872,15 @@ type ReusableComponentConstructor = Function
 
 ## RecoverableStorage
 
-提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage: 可恢复的UI状态存储](../../ui/state-management/arkts-new-recoverablestorage.md)。
+提供在应用被资源管控终止或异常退出时自动保存与恢复所声明的状态变量的能力。通过[connect](#connect-1)声明变量后，其值在系统恢复链路的保存时机自动保存，并在下一次恢复重启时自动恢复。具体UI使用说明，详见[RecoverableStorage：自动恢复UI状态](../../ui/state-management/arkts-new-recoverablestorage.md)。
 
 >**说明：**
 >
 >可恢复场景包括：
 >
->- 资源管控终止（如低内存）场景：恢复退后台时保存的值。
+>- 资源管控终止（如低内存）场景：恢复应用退后台时保存的值。前提是应用已调用[setRestoreEnabled](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#setrestoreenabled14)(true)开启恢复能力。
 >
->- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）且未注册错误观察者。
+>- JS_ERROR与APP_FREEZE异常退出场景：异常发生时刻的值被保存，并在系统自动重启后恢复。前提是应用已在AbilityStage的onCreate中调用[enableAppRecovery](../apis-ability-kit/js-apis-app-ability-appRecovery.md#apprecoveryenableapprecovery)（默认参数即可满足）、在UIAbility的onCreate中调用[restoreWindowStage](../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#restorewindowstage)，已在module.json5的[abilities标签](../../quick-start/module-configuration-file.md#abilities标签)中为该UIAbility配置`recoverable`为true，且未注册错误观察者。
 >
 >仅系统携带恢复重启参数拉起的启动会执行恢复。用户手动启动应用始终为冷启动，[connect](#connect-1)返回默认值。
 
@@ -2898,7 +2898,7 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 &nbsp;&nbsp;&nbsp;&nbsp;params:&nbsp;RecoverableConnectOptions\<T,&nbsp;S\> <br>
 ):&nbsp;T
 
-声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过[defaultCreator](#recoverableconnectoptionst-s)构造默认值并返回。
+声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过`defaultCreator`构造默认值并返回。
 
 >**说明：**
 >
@@ -2906,11 +2906,13 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 >
 >2. 同一实例的同一key以相同类型重复连接时，返回已有引用；类型不匹配时抛出错误码。
 >
->3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError`上报错误。
+>3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过`defaultCreator`构造的默认值，并经`notifyOnError`上报错误。
 >
->4. 典型用法为修改所连接对象的属性。对例如[状态管理V1](../../ui/state-management/arkts-application-state-management-overview.md)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值会导致已存引用失效，不被跟踪。
+>4. 典型用法为修改所连接对象的属性。例如，对[状态管理V1](../../ui/state-management/arkts-state-management-overview.md#状态管理v1)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值，会导致已存引用失效，此后的修改不被跟踪。
 >
 >5. 变量按component入参获取的窗口级实例ID隔离，归属于不同窗口实例的变量互不影响。
+>
+>6. 单实例可保存的序列化数据上限为150KB，推荐数据总量不超过100KB。超出上限的数据不会被保存，并经`notifyOnError`上报错误。
 
 **起始版本：** 26.1.0
 
@@ -2976,11 +2978,11 @@ struct DraftPage {
 
 static&nbsp;keys(component:&nbsp;BaseCustomComponent):&nbsp;Array\<string\>
 
-获取当前实例（以[component](#recoverableconnectoptionst-s)的窗口级实例ID，即每个窗口实例的唯一标识）注册的所有可恢复状态变量的key。
+获取指定组件实例注册的所有可恢复状态变量的key，实例以窗口级实例ID（每个窗口实例的唯一标识）区分。
 
 >**说明：**
 >
->key在Array中的顺序是无序的，与key注册的顺序无关。
+>key在返回数组中的排列顺序与注册顺序无关。
 
 **起始版本：** 26.1.0
 
@@ -2994,7 +2996,7 @@ static&nbsp;keys(component:&nbsp;BaseCustomComponent):&nbsp;Array\<string\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------| ---- | ---------------------- |
-| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| component | `BaseCustomComponent` | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 
 **返回值：**
 
@@ -3039,7 +3041,7 @@ struct MyPage {
 
 static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbsp;string&nbsp;|&nbsp;TypeConstructorWithArgs\<T\>):&nbsp;void
 
-注销当前实例（以[component](#recoverableconnectoptionst-s)的窗口级实例ID标识）指定key的可恢复状态变量。注销后该变量不再保存与恢复，再次通过[connect](#connect-1)连接该key时返回默认值。
+注销指定组件实例中指定key的可恢复状态变量，实例以窗口级实例ID区分。注销后该变量不再保存与恢复，再次通过[connect](#connect-1)连接该key时返回默认值。
 
 >**说明：**
 >
@@ -3057,7 +3059,7 @@ static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbs
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------| ---- | ---------------------- |
-| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| component | `BaseCustomComponent` | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 | keyOrType | string&nbsp;\|&nbsp;[TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是 | 待注销的key。若传入类型，则注销以该类型名为key的变量。 |
 
 **示例：**
@@ -3109,11 +3111,11 @@ struct MyPage {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 |--------|------| ---- | ---- | ---------------------- |
-| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| component | `BaseCustomComponent` | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 | type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 否 | 否 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
 | key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
 | defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 否 | 否 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
-| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 集合嵌套\@Type成员的构造器，恢复时用于重建嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
+| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 容器元素构造器，恢复时用于重建容器中的嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
 | notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 是 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
 
 ## RecoverableStorageError
@@ -3130,7 +3132,7 @@ struct MyPage {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 |--------|------| ---- | ---- | ---------------------- |
-| reason | 'serialization' \| 'deserialization' | 否 | 否 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。推荐数据总量：每实例≤100KB。（150KB序列化数据上限，与系统数据共享） |
+| reason | 'serialization' \| 'deserialization' | 否 | 否 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。 |
 | keys | Array\<string\> | 否 | 否 | 保存或恢复失败所影响的可恢复状态变量key列表。 |
 | message | string | 否 | 否 | 错误的附加信息。 |
 
@@ -3139,7 +3141,6 @@ struct MyPage {
 type&nbsp;NotifyOnErrorCallback&nbsp;=&nbsp;(error:&nbsp;RecoverableStorageError)&nbsp;=>&nbsp;void
 
 定义用于上报[RecoverableStorage](#recoverablestorage)序列化/反序列化错误的回调类型。设置于连接选项（notifyOnError），回调在UI线程执行，回调内不应抛出异常。
-
 
 **起始版本：** 26.1.0
 
