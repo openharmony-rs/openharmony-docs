@@ -925,7 +925,7 @@ getControlPanelRestricted(): Promise\<boolean\>
 
 | 类型| 说明|
 | --- | --- |
-| Promise\<boolean\> | Promise对象。返回true表示已启用管控。；返回false表示未启用管控。|
+| Promise\<boolean\> | Promise对象。返回true表示已启用管控；返回false表示未启用管控。|
 
 **错误码：**
 
