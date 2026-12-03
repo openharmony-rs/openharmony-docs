@@ -71,6 +71,10 @@ registerTask(taskInfo: TaskInfo): void
 
 **示例**：
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ArkTS-Dyn示例：
 
 ```ts
@@ -207,6 +211,10 @@ unregisterTask(taskInfo: TaskInfo): void
 
 **示例**：
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ArkTS-Dyn示例：
 
 ```ts
@@ -341,6 +349,10 @@ ArkTs-Sta: getTaskInfo(taskId: int): Promise\<TaskInfo>
 
 **示例**：
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ArkTS-Dyn示例：
 
 ```ts
@@ -349,9 +361,9 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
 let taskId: number = 1;
 backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
-  console.info(`workschedulerLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
+  console.info(`backgroundLoaderLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
 }).catch((error: BusinessError) => {
-  console.error(`workschedulerLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
+  console.error(`backgroundLoaderLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
 });
 ``` 
 
@@ -364,9 +376,9 @@ import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
 
 let taskId: number = 1;
 backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) => {
-  console.info(`workschedulerLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
+  console.info(`backgroundLoaderLog getTaskInfo success, ${JSON.stringify(taskInfo)}`);
 }).catch((error: BusinessError) => {
-  console.error(`workschedulerLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
+  console.error(`backgroundLoaderLog getTaskInfo failed. code is ${error.code} message is ${error.message}`);
 });
 ``` 
 
@@ -408,6 +420,10 @@ finishTask(taskInfo: TaskInfo): void
 
 **示例**：
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ArkTS-Dyn示例：
 
 ```ts
@@ -422,7 +438,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
     let taskInfo: backgroundLoader.TaskInfo = {
       taskId: 1,
-      abilityName: 'EntryAbility'
+      abilityName: 'TestAppMainUIAbility'
     };
 
     try {
@@ -453,7 +469,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
     let taskInfo: backgroundLoader.TaskInfo = {
       taskId: 1,
-      abilityName: 'EntryAbility'
+      abilityName: 'TestAppMainUIAbility'
     };
 
     try {
