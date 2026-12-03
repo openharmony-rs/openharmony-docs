@@ -410,7 +410,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { rpc } from '@kit.IPCKit';
 
 // 构造服务描述符，包名、模块名和服务名需替换为实际值
-const descriptor: launchServiceManager.LaunchServiceDescriptor = {
+const serviceDescriptor: launchServiceManager.LaunchServiceDescriptor = {
   bundleName: 'com.example.launchservice',
   moduleName: 'entry',
   serviceName: 'ExampleService'
@@ -432,7 +432,7 @@ const callback: launchServiceManager.LaunchServiceConnectCallback = {
 };
 try {
   // 连接LaunchService，返回的连接ID可用于断开连接
-  const connectionId = launchServiceManager.connectService(descriptor, callback);
+  const connectionId = launchServiceManager.connectService(serviceDescriptor, callback);
   console.info(`Connection ID: ${connectionId}`);
 } catch (error) {
   const err = error as BusinessError;
