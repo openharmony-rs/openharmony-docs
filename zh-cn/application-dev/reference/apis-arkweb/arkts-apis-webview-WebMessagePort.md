@@ -150,7 +150,9 @@ struct WebComponent {
     }
   }
 }
-```## onMessageEvent
+```
+
+## onMessageEvent
 
 onMessageEvent(callback: (result: WebMessage) => void): void
 
