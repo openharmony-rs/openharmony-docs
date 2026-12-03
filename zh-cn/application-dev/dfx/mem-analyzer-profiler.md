@@ -21,7 +21,6 @@ profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmo
 - **连接设备**：通过USB连接OpenHarmony设备，并在开发者选项中开启USB调试。可在命令行运行`hdc list targets`验证设备是否连接成功，连接成功会输出设备序列号。
 - **设备API版本满足要求**：采集`snapshot`类型需设备API版本不低于24，其他采集类型需不低于26。
 - **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集native类数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
-- **工具包完整**：mem-analyzer解压后，可执行文件同级的`config/profiler/`目录需保留，其中包含各采集类型的命令模板和配置文件，缺失会导致采集失败。
 
 ## 参数列表
 
