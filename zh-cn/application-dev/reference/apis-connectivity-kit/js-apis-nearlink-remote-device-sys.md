@@ -414,11 +414,11 @@ enableAutoConnect(): Promise&lt;void&gt;
 
 使能后，当远端设备可连接时，系统自动发起连接；连接断开后，系统自动发起重连，直至调用[disableAutoConnect](#disableautoconnect)取消使能。
 
-调用本接口前，远端设备必须已与本端设备配对。与[connect](#connect)发起的一次性连接请求不同，本接口对同一远端设备只需调用一次，重复调用不产生额外效果。连接状态变化通过[remoteDevice.onConnectionStateChange](js-apis-nearlink-remote-device.md#remotedeviceonconnectionstatechange)上报。
+调用本接口前，需先通过[remoteDevice.createRemoteDevice](js-apis-nearlink-remote-device.md#remotedevicecreateremotedevice)创建[RemoteDevice](#remotedevice)实例，且远端设备必须已与本端设备配对，否则本接口无法调用成功。与[connect](#connect)发起的一次性连接请求不同，本接口对同一远端设备只需调用一次，重复调用不产生额外效果。连接状态变化通过[remoteDevice.onConnectionStateChange](js-apis-nearlink-remote-device.md#remotedeviceonconnectionstatechange)上报。
 
 > **说明：**
 >
-> 调用方应用退出或星闪关闭后，自动连接使能失效，需重新调用本接口使能。本接口返回的Promise表示使能结果，而非连接结果。
+> 星闪关闭、调用方应用退出或调用[disableAutoConnect](#disableautoconnect)后，自动连接的使能失效，需重新调用本接口使能。本接口返回的Promise表示使能结果，而非连接结果。
 
 **起始版本：** 26.1.0
 
@@ -471,6 +471,10 @@ disableAutoConnect(): Promise&lt;void&gt;
 取消远端设备自动连接的使能。使用Promise异步回调。
 
 仅取消后续的自动连接与自动重连，不会断开已建立的连接。本接口不会终止正在建立的连接；自动连接未使能时，本接口无效果。如需断开当前连接，请使用[disconnect](#disconnect)。
+
+> **说明：**
+>
+> 取消与远端设备的配对（[removePairedDevice](#removepaireddevice)）时，建议应用侧主动调用本接口取消自动连接使能。
 
 **起始版本：** 26.1.0
 
