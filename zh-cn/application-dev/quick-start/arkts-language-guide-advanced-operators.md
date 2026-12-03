@@ -18,7 +18,7 @@ status: active
 
 ## 位运算符
 
-位运算符直接操作整数的二进制位，常用于权限标志位管理、数据压缩、加密解密和性能敏感的数学计算。例如，用按位OR组合权限（`READ | WRITE`）、用按位AND检查权限（`flags & READ`）、用按位XOR切换标志（`flags ^ TOGGLE`）。位运算在底层开发和系统编程中广泛使用，日常业务逻辑中较少直接使用。
+位运算符直接操作整数的二进制位，常用于权限标志位管理、数据压缩、加密解密和性能敏感的数学计算。例如，用按位或组合权限（`READ | WRITE`）、用按位与检查权限（`flags & READ`）、用按位异或切换标志（`flags ^ TOGGLE`）。位运算在底层开发和系统编程中广泛使用，日常业务逻辑中较少直接使用。
 
 ### 按位与运算符 (&)
 
@@ -296,18 +296,18 @@ cache ??= loadFromDisk();  // "cached"（不为null，loadFromDisk不执行）
 
 类型判断运算符`typeof`和`instanceof`在运行时检查值的实际类型，常用于构成类型守卫，在条件分支中将联合类型收窄为具体类型：
 
-- `typeof value === 'string'`：判断`value`是否为`string`类型（同理可判断`number`、`boolean`等基础类型）。
+- `typeof value === 'string'`：判断`value`是否为`string`类型（同理可判断`number`、`boolean`等基本类型）。
 - `pet instanceof Dog`：判断`pet`是否为`Dog`类的实例。
 
 类型判断与类型守卫的详细用法见[类型系统](arkts-language-guide-types.md#类型守卫)。
 
 ## 展开与剩余运算符
 
-展开运算符（...）将数组元素拆解为独立元素，用于合并、复制和传参；剩余运算符（...）将多个参数收集为数组。
+同一个`...`记号按出现位置分为两种运算符：出现在数组字面量或调用实参中是展开运算符，出现在函数形参末位是剩余参数运算符。
 
 ### 数组展开运算符
 
-数组展开运算符（...）将数组元素展开为独立元素，用于复制、合并和传参。
+数组展开运算符（`...`）把数组元素就地铺开到数组字面量或实参列表中，常用于复制、合并数组和向剩余参数传参。ArkTS只支持展开数组、`Array`子类与`TypedArray`，且仅用于传给剩余参数、复制数组到数组字面量两类场景，不支持对象展开。
 
 <!-- @[spread_operator_array](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -347,7 +347,7 @@ let min: number = Math.min(...spreadArr2);  // 4
 
 ### 剩余参数运算符
 
-剩余参数运算符（...）将多个参数收集为数组，用于处理不定数量的参数。ArkTS不支持解构赋值（包括数组/对象解构），无法通过解构配合剩余元素的方式提取数组元素，需要用下标访问与`slice`方法手动提取，写法见下方示例。
+剩余参数运算符（`...`）用于处理不定数量的参数。ArkTS不支持解构赋值（包括数组/对象解构），无法通过解构配合剩余元素的方式提取数组元素。需要用下标访问与`slice()`方法手动提取，写法见下方示例。
 
 <!-- @[rest_parameters](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/AdvancedOperators.ets) -->
 
@@ -368,7 +368,7 @@ function greet(greeting: string, ...names: string[]): string {
   return `${greeting}, ${names.join(', ')}!`;
 }
 
-console.info(`${greet('Hello', 'Alice', 'Bob', 'Charlie')}`);  // 'Hello, Alice, Bob, Charlie!'
+console.info(`${greet('Hello', 'Alice', 'Bob', 'Charlie')}`);  // Hello, Alice, Bob, Charlie!
 
 // 数组解构剩余元素的限制与替代写法
 let arr: number[] = [1, 2, 3, 4, 5];
