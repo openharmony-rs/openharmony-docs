@@ -106,16 +106,6 @@
 
 系统提供两类避让相关数据用于布局避让：[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)表示按类型划分的窗口避让区域，由四个方向的[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)描述其范围；[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示窗口的避让区边衬，用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离。
 
-### 布局避让方案
-
-系统提供三种避让方案，开发者可根据实际场景选择：
-
-- **精确避让方案**：基于AvoidArea按需只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
-
-- **响应式环境变量方案**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
-
-- **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
-
 ### 避让区域AvoidArea的计算方式
 
 避让区域的数据结构如下所示：
@@ -172,6 +162,17 @@ interface AvoidAreaInsets {
 > **说明：**
 >
 > 与精确避让方案由开发者利用Rect位置字段自行计算padding不同，避让区边衬由系统聚合各类型避让区后直接返回四方向距离，开发者无需关心避让区来源与计算。
+
+### 布局避让方案
+
+系统提供三种避让方案，开发者可根据实际场景选择：
+
+- **精确避让方案**：基于AvoidArea按需只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
+
+- **响应式环境变量方案**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
+
+- **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新的避让区边衬。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
+
 
 
 ## 窗口沉浸式布局适配方式
