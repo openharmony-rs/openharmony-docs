@@ -1520,7 +1520,7 @@ getSerialNumber() : number
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本10开始废弃，建议使用[getCertSerialNumber](#getcertserialnumber10)替代。
+> 从API版本9开始支持，从API版本10开始废弃，建议使用[getCertSerialNumber()](#getcertserialnumber10)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4035,7 +4035,7 @@ createX509Crl(inStream : EncodingBlob, callback : AsyncCallback\<X509Crl>) : voi
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[cert.createX509CRL](#certcreatex509crl11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[cert.createX509CRL()](#certcreatex509crl11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4103,7 +4103,7 @@ createX509Crl(inStream : EncodingBlob) : Promise\<X509Crl>
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[cert.createX509CRL](#certcreatex509crl11-1)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[cert.createX509CRL()](#certcreatex509crl11-1)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4319,7 +4319,7 @@ isRevoked(cert : X509Cert) : boolean
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.isRevoked](#isrevoked11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.isRevoked()](#isrevoked11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4421,7 +4421,7 @@ getType() : string
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getType](#gettype11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getType()](#gettype11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4480,7 +4480,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getEncoded](#getencoded11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getEncoded()](#getencoded11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4555,7 +4555,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getEncoded](#getencoded11-1)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getEncoded()](#getencoded11-1)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4627,7 +4627,7 @@ verify(key : cryptoFramework.PubKey, callback : AsyncCallback\<void>) : void
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.verify](#verify11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.verify()](#verify11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4780,7 +4780,7 @@ verify(key : cryptoFramework.PubKey) : Promise\<void>
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.verify](#verify11-1)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.verify()](#verify11-1)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4934,7 +4934,7 @@ getVersion() : number
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getVersion](#getversion11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getVersion()](#getversion11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -4993,7 +4993,7 @@ getIssuerName() : DataBlob
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getIssuerName](#getissuername11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getIssuerName()](#getissuername11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5068,7 +5068,7 @@ getLastUpdate() : string
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getLastUpdate](#getlastupdate11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getLastUpdate()](#getlastupdate11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5143,7 +5143,7 @@ getNextUpdate() : string
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getNextUpdate](#getnextupdate11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getNextUpdate()](#getnextupdate11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5218,7 +5218,7 @@ getRevokedCert(serialNumber : number) : X509CrlEntry
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCert](#getrevokedcert11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCert()](#getrevokedcert11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5299,7 +5299,7 @@ getRevokedCertWithCert(cert : X509Cert) : X509CrlEntry
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCertWithCert](#getrevokedcertwithcert11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCertWithCert()](#getrevokedcertwithcert11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5416,7 +5416,7 @@ getRevokedCerts(callback : AsyncCallback<Array\<X509CrlEntry>>) : void
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCerts](#getrevokedcerts11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCerts()](#getrevokedcerts11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5490,7 +5490,7 @@ getRevokedCerts() : Promise<Array\<X509CrlEntry>>
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCerts](#getrevokedcerts11-1)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCerts()](#getrevokedcerts11-1)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5561,7 +5561,7 @@ getTbsInfo() : DataBlob
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getTBSInfo](#gettbsinfo11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getTBSInfo()](#gettbsinfo11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5636,7 +5636,7 @@ getSignature() : DataBlob
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignature](#getsignature11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignature()](#getsignature11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5711,7 +5711,7 @@ getSignatureAlgName() : string
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignatureAlgName](#getsignaturealgname11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignatureAlgName()](#getsignaturealgname11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5786,7 +5786,7 @@ getSignatureAlgOid() : string
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignatureAlgOid](#getsignaturealgoid11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignatureAlgOid()](#getsignaturealgoid11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -5861,7 +5861,7 @@ getSignatureAlgParams() : DataBlob
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignatureAlgParams](#getsignaturealgparams11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getSignatureAlgParams()](#getsignaturealgparams11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -8230,7 +8230,7 @@ validate(certChain : CertChainData, callback : AsyncCallback\<void>) : void
 
 表示校验X.509证书链。使用callback异步回调。
 
-由于端侧系统时间不可信，证书链校验不包含对证书有效时间的校验。如果需要检查证书的时间有效性，可使用X.509证书的[checkValidityWithDate](#checkvaliditywithdate)方法进行检查。详见[证书规格](../../security/DeviceCertificateKit/certificate-framework-overview.md#证书规格)。
+由于端侧系统时间不可信，证书链校验不包含对证书有效时间的校验。如果需要检查证书的时间有效性，可使用X.509证书的[checkValidityWithDate()](#checkvaliditywithdate)方法进行检查。详见[证书规格](../../security/DeviceCertificateKit/certificate-framework-overview.md#证书规格)。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -8359,7 +8359,7 @@ validate(certChain : CertChainData) : Promise\<void>
 
 表示校验X.509证书链。使用Promise异步回调。
 
-由于端侧系统时间不可信，证书链校验不包含对证书有效时间的校验。如果需要检查证书的时间有效性，可使用X.509证书的[checkValidityWithDate](#checkvaliditywithdate)方法进行检查。详见[证书规格](../../security/DeviceCertificateKit/certificate-framework-overview.md#证书规格)。
+由于端侧系统时间不可信，证书链校验不包含对证书有效时间的校验。如果需要检查证书的时间有效性，可使用X.509证书的[checkValidityWithDate()](#checkvaliditywithdate)方法进行检查。详见[证书规格](../../security/DeviceCertificateKit/certificate-framework-overview.md#证书规格)。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -8684,7 +8684,7 @@ getEncoded(callback : AsyncCallback\<EncodingBlob>) : void
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getEncoded](#getencoded11-2)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getEncoded()](#getencoded11-2)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -8767,7 +8767,7 @@ getEncoded() : Promise\<EncodingBlob>
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getEncoded](#getencoded11-3)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getEncoded()](#getencoded11-3)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -8848,7 +8848,7 @@ getSerialNumber() : number
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getSerialNumber](#getserialnumber11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getSerialNumber()](#getserialnumber11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -8915,7 +8915,7 @@ getCertIssuer() : DataBlob
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getCertIssuer](#getcertissuer11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getCertIssuer()](#getcertissuer11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
@@ -8992,7 +8992,7 @@ getRevocationDate() : string
 
 > **说明：**
 >
-> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getRevocationDate](#getrevocationdate11)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getRevocationDate()](#getrevocationdate11)替代。
 
 **系统能力：** SystemCapability.Security.Cert
 
