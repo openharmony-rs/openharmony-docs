@@ -344,6 +344,7 @@
     - [采集控件树信息](ndk-ui-info-collect-tree.md)
     - [采集图文信息](ndk-ui-info-collect-text-image.md)
     - [注入控件命令](ndk-ui-command-injection.md)
+    - [注入交互命令](ndk-ui-event-injection.md)
     - [监听页面变化事件](ndk-ui-content-change-event.md)
     - [监听全局手势](ndk-sense-gestures-and-events.md)
     - [UI结构化数据映射附录](ndk-ui-appendix.md)
