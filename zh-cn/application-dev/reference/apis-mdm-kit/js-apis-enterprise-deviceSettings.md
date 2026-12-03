@@ -855,7 +855,7 @@ try {
 
 setControlPanelRestricted(restricted: boolean): Promise\<void\>
 
-设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置可用名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetControlPanelTopToggleListForAccount)和[setControlPanelQuickToggleListForAccount](#devicesettingssetControlPanelQuickToggleListForAccount)配置。
+设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置可用名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)和[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)配置。
 
 本接口为设备级设置，对所有用户生效并在重启后保持，多个管理员调用时以最后一次成功设置为准。可通过[getControlPanelRestricted](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
 
