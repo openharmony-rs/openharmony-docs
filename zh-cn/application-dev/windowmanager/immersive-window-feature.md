@@ -21,7 +21,7 @@
 
 - [隐藏系统界面元素实现沉浸式效果](#隐藏系统界面元素实现沉浸式效果)：主要通过隐藏系统界面元素，使应用内容布满整个窗口显示区域。
 
-- [适配沉浸式布局实现沉浸式效果](#适配沉浸式布局实现沉浸式效果)：主要通过将窗口设置为[沉浸式布局](#沉浸式布局)，使应用内容拓展到整个窗口显示区域，并通过[布局避让](#应用布局避让)避免重要组件与系统界面元素重叠。
+- [适配沉浸式布局实现沉浸式效果](#适配沉浸式布局实现沉浸式效果)：主要通过将窗口设置为[沉浸式布局](#沉浸式布局)，使应用内容拓展到整个窗口显示区域，并通过[应用布局避让](#应用布局避让)避免重要组件与系统界面元素重叠。
 
 - 组件安全区方案：使用ArkUI组件[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)能力，将部分组件拓展到安全区域外部。该方案下，界面元素仅做绘制延伸，无法单独布局到状态栏和导航区域，针对需要单独布局UI元素到系统界面元素区域的场景，建议使用上述两种方案。
 
@@ -57,7 +57,7 @@
 
   <!--@[HideDecorationBar_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/HideDecorationBar/entry/src/main/ets/entryability/EntryAbility.ets)-->
   
-  ``` TypeScript
+  ```ts
   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   import { window } from '@kit.ArkUI';
@@ -108,17 +108,19 @@
 
 ### 布局避让方案
 
-系统提供两种避让方案，开发者可根据实际场景选择：
+系统提供三种避让方案，开发者可根据实际场景选择：
 
 - **精确避让方案**：基于AvoidArea按需只监听需要的避让区域类型，利用Rect的位置字段精确计算四方向padding，可精确感知避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
 
 - **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
 
+- **响应式环境变量方案**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
+
 ### 避让区域AvoidArea的计算方式
 
 避让区域的数据结构如下所示：
 
-```typescript
+```ts
 interface AvoidArea {
   visible: boolean;
   leftRect: Rect;
@@ -154,7 +156,7 @@ interface Rect {
 
 避让区边衬用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离，其数据结构如下所示：
 
-```typescript
+```ts
 interface AvoidAreaInsets {
   top: number;
   left: number;
@@ -163,7 +165,7 @@ interface AvoidAreaInsets {
 }
 ```
 
-- 包含四个方向的避让距离，单位为像素，取值限定为整数。
+- 包含四个方向的避让距离，单位为像素（px），取值限定为整数。
 
 - 避让区边衬的计算不包括[TYPE_KEYBOARD](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)类型的避让区。
 
@@ -191,7 +193,7 @@ interface AvoidAreaInsets {
 
   <!--@[SystemBarEnabled_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/SystemBarEnabled/entry/src/main/ets/entryability/EntryAbility.ets)-->
   
-  ``` TypeScript
+  ```ts
   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   import { window } from '@kit.ArkUI';
@@ -228,336 +230,336 @@ interface AvoidAreaInsets {
 
 2. 获取并监听窗口避让区域AvoidArea或避让区边衬AvoidAreaInsets，并在布局中进行避让。根据场景需求从以下方案中选择其一：
 
-**精确避让方案**
+   **精确避让方案**
 
-通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
+   通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
 
-> **说明：**
-> 
-> 若全局悬浮窗、模态窗口和系统窗口需获取避让区域，需调用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)接口使能，否则获取到的避让区为空。
->
-> 若应用窗口需获取三键导航避让区域，需调用[setFloatNavigationAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setfloatnavigationavoidareaenabled)接口使能，否则获取到的避让区为空。
+   > **说明：**
+   > 
+   > 若全局悬浮窗、模态窗口和系统窗口需获取避让区域，需调用[setSystemAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setsystemavoidareaenabled18)接口使能，否则获取到的避让区为空。
+   >
+   > 若应用窗口需获取三键导航避让区域，需调用[setFloatNavigationAvoidAreaEnabled()](../reference/apis-arkui/arkts-apis-window-Window.md#setfloatnavigationavoidareaenabled)接口使能，否则获取到的避让区为空。
 
-常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
+   常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
-<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets)-->
+   <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
-``` TypeScript
-import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { window } from '@kit.ArkUI';
+   ```ts
+   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
+   import { window } from '@kit.ArkUI';
 
-const DOMAIN = 0xF811;
+   const DOMAIN = 0xF811;
 
-export default class EntryAbility extends UIAbility {
-  // ...
+   export default class EntryAbility extends UIAbility {
+     // ...
 
-  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
-    try {
-      this.mainWindow = windowStage.getMainWindowSync();
-      AppStorage.setOrCreate('mainWindow', this.mainWindow);
-      await this.mainWindow.setWindowLayoutFullScreen(true);
-      this.initSafeArea(this.mainWindow);
-      // 精确避让方案：按需只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
-      this.mainWindow.on('avoidAreaChange', (option) => {
-        if (option.type === window.AvoidAreaType.TYPE_CUTOUT) {
-          AppStorage.setOrCreate('cutoutAvoidArea', option.area);
-        }
-      });
-    } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
-        'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
-    }
-  }
+     private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
+       try {
+         this.mainWindow = windowStage.getMainWindowSync();
+         AppStorage.setOrCreate('mainWindow', this.mainWindow);
+         await this.mainWindow.setWindowLayoutFullScreen(true);
+         this.initSafeArea(this.mainWindow);
+         // 精确避让方案：按需只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
+         this.mainWindow.on('avoidAreaChange', (option) => {
+           if (option.type === window.AvoidAreaType.TYPE_CUTOUT) {
+             AppStorage.setOrCreate('cutoutAvoidArea', option.area);
+           }
+         });
+       } catch (err) {
+         hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
+           'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+       }
+     }
 
-  private initSafeArea(win: window.Window): void {
-    try {
-      // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
-      AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
-    } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
-    }
-  }
-}
-```
+     private initSafeArea(win: window.Window): void {
+       try {
+         // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
+         AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
+       } catch (err) {
+         hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
+       }
+     }
+   }
+   ```
 
-获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四方向padding，避让挖孔区域，示例代码如下：
+   获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四方向padding，避让挖孔区域，示例代码如下：
 
-<!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
+   <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
 
-``` TypeScript
-import { window } from '@kit.ArkUI';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+   ```ts
+   import { window } from '@kit.ArkUI';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0xF811;
-const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
-const EMPTY_AVOID_AREA: window.AvoidArea = {
-  visible: false, topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
-};
+   const DOMAIN = 0xF811;
+   const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
+   const EMPTY_AVOID_AREA: window.AvoidArea = {
+     visible: false, topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
+   };
 
-// 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
-// 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
-const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
-  return {
-    top: area.topRect.height > 0 ? area.topRect.height + area.topRect.top : 0,
-    bottom: area.bottomRect.height > 0 ? winHeight - area.bottomRect.top : 0,
-    left: area.leftRect.width > 0 ? area.leftRect.left + area.leftRect.width : 0,
-    right: area.rightRect.width > 0 ? winWidth - area.rightRect.left : 0,
-  };
-};
+   // 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
+   // 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
+   const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
+     return {
+       top: area.topRect.height > 0 ? area.topRect.height + area.topRect.top : 0,
+       bottom: area.bottomRect.height > 0 ? winHeight - area.bottomRect.top : 0,
+       left: area.leftRect.width > 0 ? area.leftRect.left + area.leftRect.width : 0,
+       right: area.rightRect.width > 0 ? winWidth - area.rightRect.left : 0,
+     };
+   };
 
-@Entry
-@Component
-struct Index {
-  // ...
-  build() {
-    Column() {
-      Row() {
-        Text($r('app.string.top_container'))
-          .fontSize(40)
-          .textAlign(TextAlign.Center)
-          .width('100%')
-      }
-      .backgroundColor($r('app.color.top_container_background'))
-      .padding({
-        top: this.getUIContext().px2vp(this.avoidPadding.top)
-      })
+   @Entry
+   @Component
+   struct Index {
+     // ...
+     build() {
+       Column() {
+         Row() {
+           Text($r('app.string.top_container'))
+             .fontSize(40)
+             .textAlign(TextAlign.Center)
+             .width('100%')
+         }
+         .backgroundColor($r('app.color.top_container_background'))
+         .padding({
+           top: this.getUIContext().px2vp(this.avoidPadding.top)
+         })
 
-      // ...
+         // ...
 
-      Row() {
-        Text($r('app.string.bottom_container'))
-          .fontSize(40)
-          .textAlign(TextAlign.Center)
-          .width('100%')
-      }
-      .backgroundColor($r('app.color.bottom_container_background'))
-      .padding({
-        bottom: this.getUIContext().px2vp(this.avoidPadding.bottom)
-      })
-    }
-    .width('100%')
-    .height('100%')
-    .padding({
-      left: this.getUIContext().px2vp(this.avoidPadding.left),
-      right: this.getUIContext().px2vp(this.avoidPadding.right)
-    })
-    .alignItems(HorizontalAlign.Center)
-    .backgroundColor($r('app.color.page_background'))
-    .justifyContent(FlexAlign.SpaceBetween)
-  }
-}
-```
+         Row() {
+           Text($r('app.string.bottom_container'))
+             .fontSize(40)
+             .textAlign(TextAlign.Center)
+             .width('100%')
+         }
+         .backgroundColor($r('app.color.bottom_container_background'))
+         .padding({
+           bottom: this.getUIContext().px2vp(this.avoidPadding.bottom)
+         })
+       }
+       .width('100%')
+       .height('100%')
+       .padding({
+         left: this.getUIContext().px2vp(this.avoidPadding.left),
+         right: this.getUIContext().px2vp(this.avoidPadding.right)
+       })
+       .alignItems(HorizontalAlign.Center)
+       .backgroundColor($r('app.color.page_background'))
+       .justifyContent(FlexAlign.SpaceBetween)
+     }
+   }
+   ```
 
-**避让区边衬方案**
+   **避让区边衬方案**
 
-通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。
+   通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。
 
-常见的触发避让区边衬回调的场景与精确避让方案一致。
+   常见的触发避让区边衬回调的场景与精确避让方案一致。
 
-<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
+   <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
-``` TypeScript
-import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { window } from '@kit.ArkUI';
+   ```ts
+   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
+   import { window } from '@kit.ArkUI';
 
-const DOMAIN = 0xF811;
+   const DOMAIN = 0xF811;
 
-export default class EntryAbility extends UIAbility {
-  // ...
+   export default class EntryAbility extends UIAbility {
+     // ...
 
-  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
-    try {
-      this.mainWindow = windowStage.getMainWindowSync();
-      AppStorage.setOrCreate('mainWindow', this.mainWindow);
-      await this.mainWindow.setWindowLayoutFullScreen(true);
-      this.updateAvoidAreaInsets(this.mainWindow);
-      this.mainWindow.onAvoidAreaInsetsChange(() => {
-        this.updateAvoidAreaInsets(this.mainWindow!);
-      });
-    } catch (err) {
-      hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]',
-        'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
-    }
-  }
+     private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
+       try {
+         this.mainWindow = windowStage.getMainWindowSync();
+         AppStorage.setOrCreate('mainWindow', this.mainWindow);
+         await this.mainWindow.setWindowLayoutFullScreen(true);
+         this.updateAvoidAreaInsets(this.mainWindow);
+         this.mainWindow.onAvoidAreaInsetsChange(() => {
+           this.updateAvoidAreaInsets(this.mainWindow!);
+         });
+       } catch (err) {
+         hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]',
+           'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
+       }
+     }
 
-  private updateAvoidAreaInsets(win: window.Window): void {
-    const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
-    AppStorage.setOrCreate('topAvoidHeight', insets.top);
-    AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
-    AppStorage.setOrCreate('leftAvoidWidth', insets.left);
-    AppStorage.setOrCreate('rightAvoidWidth', insets.right);
-  }
-}
-```
+     private updateAvoidAreaInsets(win: window.Window): void {
+       const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
+       AppStorage.setOrCreate('topAvoidHeight', insets.top);
+       AppStorage.setOrCreate('bottomAvoidHeight', insets.bottom);
+       AppStorage.setOrCreate('leftAvoidWidth', insets.left);
+       AppStorage.setOrCreate('rightAvoidWidth', insets.right);
+     }
+   }
+   ```
 
-与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
+   与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
-<!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
+   <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
 
-``` TypeScript
-import { window } from '@kit.ArkUI';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+   ```ts
+   import { window } from '@kit.ArkUI';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0xF811;
+   const DOMAIN = 0xF811;
 
-@Entry
-@Component
-struct Index {
-  @StorageProp('topAvoidHeight')
-  topAvoidHeight: number = 0;
-  @StorageProp('bottomAvoidHeight')
-  bottomAvoidHeight: number = 0;
-  @StorageProp('leftAvoidWidth')
-  leftAvoidWidth: number = 0;
-  @StorageProp('rightAvoidWidth')
-  rightAvoidWidth: number = 0;
-  @StorageLink('mainWindow')
-  mainWindow: window.Window | undefined = undefined;
-  // ...
-  build() {
-    Column() {
-      // ...
-    }
-    .width('100%')
-    .height('100%')
-    .padding({
-      top: this.getUIContext().px2vp(this.topAvoidHeight),
-      bottom: this.getUIContext().px2vp(this.bottomAvoidHeight),
-      left: this.getUIContext().px2vp(this.leftAvoidWidth),
-      right: this.getUIContext().px2vp(this.rightAvoidWidth)
-    })
-    .alignItems(HorizontalAlign.Center)
-    .backgroundColor($r('app.color.page_background'))
-    .justifyContent(FlexAlign.SpaceBetween)
-  }
-}
-```
+   @Entry
+   @Component
+   struct Index {
+     @StorageProp('topAvoidHeight')
+     topAvoidHeight: number = 0;
+     @StorageProp('bottomAvoidHeight')
+     bottomAvoidHeight: number = 0;
+     @StorageProp('leftAvoidWidth')
+     leftAvoidWidth: number = 0;
+     @StorageProp('rightAvoidWidth')
+     rightAvoidWidth: number = 0;
+     @StorageLink('mainWindow')
+     mainWindow: window.Window | undefined = undefined;
+     // ...
+     build() {
+       Column() {
+         // ...
+       }
+       .width('100%')
+       .height('100%')
+       .padding({
+         top: this.getUIContext().px2vp(this.topAvoidHeight),
+         bottom: this.getUIContext().px2vp(this.bottomAvoidHeight),
+         left: this.getUIContext().px2vp(this.leftAvoidWidth),
+         right: this.getUIContext().px2vp(this.rightAvoidWidth)
+       })
+       .alignItems(HorizontalAlign.Center)
+       .backgroundColor($r('app.color.page_background'))
+       .justifyContent(FlexAlign.SpaceBetween)
+     }
+   }
+   ```
 
-旋转场景下，避让区边衬会随窗口方向变化，开发者可注册[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
+   旋转场景下，避让区边衬会随窗口方向变化，开发者可注册[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
 
-<!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
+   <!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
-``` TypeScript
-class RotationEntryAbility extends UIAbility {
-  private mainWindow: window.Window | undefined = undefined;
+   ```ts
+   class RotationEntryAbility extends UIAbility {
+     private mainWindow: window.Window | undefined = undefined;
 
-  onWindowStageDestroy(): void {
-    this.mainWindow?.offAvoidAreaInsetsChange();
-  }
+     onWindowStageDestroy(): void {
+       this.mainWindow?.offAvoidAreaInsetsChange();
+     }
 
-  private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
-    try {
-      this.mainWindow = windowStage.getMainWindowSync();
-      await this.mainWindow.setWindowLayoutFullScreen(true);
+     private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
+       try {
+         this.mainWindow = windowStage.getMainWindowSync();
+         await this.mainWindow.setWindowLayoutFullScreen(true);
 
-      // 初始获取避让区边衬并更新布局
-      this.updateLayout();
+         // 初始获取避让区边衬并更新布局
+         this.updateLayout();
 
-      // 监听避让区边衬变化，旋转/折叠时窗口尺寸随之更新，在回调中获取最新窗口尺寸
-      this.mainWindow.onAvoidAreaInsetsChange(() => {
-        this.updateLayout();
-      });
-    } catch (err) {
-      hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
-    }
-  }
+         // 监听避让区边衬变化，旋转/折叠时窗口尺寸随之更新，在回调中获取最新窗口尺寸
+         this.mainWindow.onAvoidAreaInsetsChange(() => {
+           this.updateLayout();
+         });
+       } catch (err) {
+         hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
+       }
+     }
 
-  // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
-  private updateLayout(): void {
-    if (!this.mainWindow) {
-      return;
-    }
-    const { width, height } = this.mainWindow.getWindowProperties().windowRect;
-    const { top, left, right, bottom } = this.mainWindow.getAvoidAreaInsets();
-    // 根据最新的尺寸和边衬计算布局，例如更新AppStorage供UI组件使用
-    AppStorage.setOrCreate('windowWidth', width);
-    AppStorage.setOrCreate('windowHeight', height);
-    AppStorage.setOrCreate('topAvoidHeight', top);
-    AppStorage.setOrCreate('bottomAvoidHeight', bottom);
-    AppStorage.setOrCreate('leftAvoidWidth', left);
-    AppStorage.setOrCreate('rightAvoidWidth', right);
-  }
-}
-```
+     // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
+     private updateLayout(): void {
+       if (!this.mainWindow) {
+         return;
+       }
+       const { width, height } = this.mainWindow.getWindowProperties().windowRect;
+       const { top, left, right, bottom } = this.mainWindow.getAvoidAreaInsets();
+       // 根据最新的尺寸和边衬计算布局，例如更新AppStorage供UI组件使用
+       AppStorage.setOrCreate('windowWidth', width);
+       AppStorage.setOrCreate('windowHeight', height);
+       AppStorage.setOrCreate('topAvoidHeight', top);
+       AppStorage.setOrCreate('bottomAvoidHeight', bottom);
+       AppStorage.setOrCreate('leftAvoidWidth', left);
+       AppStorage.setOrCreate('rightAvoidWidth', right);
+     }
+   }
+   ```
 
-**使用@Env响应式环境变量**
+   **响应式环境变量方案**
 
-还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
+   还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
-<!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
+   <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
 
-``` TypeScript
-import { window } from '@kit.ArkUI';
-import { hilog } from '@kit.PerformanceAnalysisKit';
+   ```ts
+   import { window } from '@kit.ArkUI';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0xF811;
+   const DOMAIN = 0xF811;
 
-@Entry
-@Component
-struct Index {
-  @Env(SystemProperties.WINDOW_AVOID_AREA) avoidAreasVp: window.UIEnvWindowAvoidAreaInfoVP;
-  @StorageProp('topAvoidHeight')
-  topAvoidHeight: number = 0;
-  @StorageProp('bottomAvoidHeight')
-  bottomAvoidHeight: number = 0;
-  @StorageProp('leftAvoidWidth')
-  leftAvoidWidth: number = 0;
-  @StorageProp('rightAvoidWidth')
-  rightAvoidWidth: number = 0;
-  @StorageLink('mainWindow')
-  mainWindow: window.Window | undefined = undefined;
-```
+   @Entry
+   @Component
+   struct Index {
+     @Env(SystemProperties.WINDOW_AVOID_AREA) avoidAreasVp: window.UIEnvWindowAvoidAreaInfoVP;
+     @StorageProp('topAvoidHeight')
+     topAvoidHeight: number = 0;
+     @StorageProp('bottomAvoidHeight')
+     bottomAvoidHeight: number = 0;
+     @StorageProp('leftAvoidWidth')
+     leftAvoidWidth: number = 0;
+     @StorageProp('rightAvoidWidth')
+     rightAvoidWidth: number = 0;
+     @StorageLink('mainWindow')
+     mainWindow: window.Window | undefined = undefined;
+   ```
 
-使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
+   使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
 
-<!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
+   <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
 
-``` TypeScript
-  build() {
-    Column() {
-      Row() {
-        Text($r('app.string.top_container'))
-          .fontSize(40)
-          .textAlign(TextAlign.Center)
-          .width('100%')
-      }
-      .backgroundColor($r('app.color.top_container_background'))
-      .padding({
-        top: this.avoidAreasVp.statusBar.topRect.height,
-        bottom: 0,
-        left: this.avoidAreasVp.cutout.leftRect.width,
-        right: this.avoidAreasVp.cutout.rightRect.width
-      })
+   ```ts
+     build() {
+       Column() {
+         Row() {
+           Text($r('app.string.top_container'))
+             .fontSize(40)
+             .textAlign(TextAlign.Center)
+             .width('100%')
+         }
+         .backgroundColor($r('app.color.top_container_background'))
+         .padding({
+           top: this.avoidAreasVp.statusBar.topRect.height,
+           bottom: 0,
+           left: this.avoidAreasVp.cutout.leftRect.width,
+           right: this.avoidAreasVp.cutout.rightRect.width
+         })
 
-      // ...
+         // ...
 
-      Row() {
-        Text($r('app.string.bottom_container'))
-          .fontSize(40)
-          .textAlign(TextAlign.Center)
-          .width('100%')
-      }
-      .backgroundColor($r('app.color.bottom_container_background'))
-      .padding({
-        top: 0,
-        bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
-        left: this.avoidAreasVp.cutout.leftRect.width,
-        right: this.avoidAreasVp.cutout.rightRect.width
-      })
-    }
-    .width('100%')
-    .height('100%')
-    .padding({
-      left: this.avoidAreasVp.cutout.leftRect.width,
-      right: this.avoidAreasVp.cutout.rightRect.width
-    })
-    .alignItems(HorizontalAlign.Center)
-    .backgroundColor($r('app.color.page_background'))
-    .justifyContent(FlexAlign.SpaceBetween)
-  }
-}
-```
+         Row() {
+           Text($r('app.string.bottom_container'))
+             .fontSize(40)
+             .textAlign(TextAlign.Center)
+             .width('100%')
+         }
+         .backgroundColor($r('app.color.bottom_container_background'))
+         .padding({
+           top: 0,
+           bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
+           left: this.avoidAreasVp.cutout.leftRect.width,
+           right: this.avoidAreasVp.cutout.rightRect.width
+         })
+       }
+       .width('100%')
+       .height('100%')
+       .padding({
+         left: this.avoidAreasVp.cutout.leftRect.width,
+         right: this.avoidAreasVp.cutout.rightRect.width
+       })
+       .alignItems(HorizontalAlign.Center)
+       .backgroundColor($r('app.color.page_background'))
+       .justifyContent(FlexAlign.SpaceBetween)
+     }
+   }
+   ```
 
 
