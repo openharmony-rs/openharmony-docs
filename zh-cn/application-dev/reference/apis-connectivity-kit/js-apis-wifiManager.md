@@ -716,7 +716,7 @@ WAPI认证方式的枚举。
 | -------- | -------- | -------- | -------- | -------- |
 | networkId | number | 否 | 否 | 候选网络配置的ID。 |
 | withUserAction | boolean | 否 | 是 | 连接时是否根据用户在信任确认弹框中的操作执行连接：true表示与[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口功能一致，需用户在弹框中操作（点击"连接"后正常连接，点击"取消"后接口报错2501006，超时未操作或上滑关闭弹框后接口报错2501005）；false表示弹框仅作提示，显示10秒后自动消失，用户在弹框中的操作不影响连接过程，默认false。 |
-| userActionTimeout | number | 否 | 是 | 提示用户进行信任确认弹框显示时间（单位：秒），有效值范围1-30，默认10。当withUserAction为true时，弹框显示时长达到该值后仍无用户操作，弹框自动消失，接口报错2501005；取值超出有效范围时，接口报错2501007。 |
+| userActionTimeout | number | 否 | 是 | 提示用户进行信任确认弹框显示时间（单位：秒），有效值范围1-30，默认10。当withUserAction为true时，弹框显示时长达到该值后仍无用户操作，弹框自动消失，接口报错2501005。 |
 | addNetworkToSystem | boolean | 否 | 是 | 是否添加网络到系统，true表示将候选网络添加到系统网络中，false表示保持候选网络，默认false 。|
 
 
