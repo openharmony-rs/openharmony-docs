@@ -13,6 +13,8 @@ launchServiceManager模块提供LaunchService注册、注销、进程启动、�
 
 **起始版本**：26.1.0
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 ## 导入模块
@@ -24,6 +26,10 @@ import { launchServiceManager } from '@kit.AbilityKit';
 ## LaunchServiceState
 
 定义LaunchService状态的枚举类型，用于[LaunchServiceInformation](js-apis-app-ability-launchServiceInformation.md)。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -47,6 +53,10 @@ register(descriptor: LaunchServiceDescriptor): Promise&lt;void&gt;
 >
 > - 普通应用（非MDM应用）：需申请ohos.permission.REGISTER_DAEMON_SERVICE权限。
 > - MDM应用：需申请ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE权限。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -118,6 +128,10 @@ unregister(descriptor: LaunchServiceDescriptor): Promise&lt;void&gt;
 > - 普通应用（非MDM应用）：需申请ohos.permission.REGISTER_DAEMON_SERVICE权限。
 > - MDM应用：需申请ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE权限。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **需要权限**：ohos.permission.REGISTER_DAEMON_SERVICE 或 ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE
@@ -182,6 +196,10 @@ start(descriptor: LaunchServiceDescriptor): Promise&lt;void&gt;
 >
 > 调用此接口前，必须确保LaunchService已完成注册且处于启动（ENABLED）状态。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **需要权限**：ohos.permission.USE_DAEMON_SERVICE
@@ -242,6 +260,10 @@ try {
 stop(descriptor: LaunchServiceDescriptor): Promise&lt;void&gt;
 
 停止LaunchService进程。使用Promise异步回调。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -308,6 +330,10 @@ getInformation(descriptor: LaunchServiceDescriptor): Promise&lt;LaunchServiceInf
 >
 > 如果应用程序已安装，但LaunchService未注册，返回的状态为NOT_REGISTERED，pid为0。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **需要权限**：ohos.permission.USE_DAEMON_SERVICE
@@ -366,13 +392,17 @@ try {
 
 connectService(descriptor: LaunchServiceDescriptor, callback: LaunchServiceConnectCallback): number
 
-连接LaunchService进程，用于IPC通信。连接结果通过callback中的回调下发。
+连接LaunchService进程，用于IPC通信。使用callback异步回调。
 
 > **说明：**
 >
 > 目标LaunchService必须已声明IPC服务。若该LaunchService进程尚未运行，系统会在建立连接前自动将其启动。
 >
 > 目标服务和调用者必须属于同一个开发者。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -446,6 +476,10 @@ disconnectService(connectionId: number): Promise&lt;void&gt;
 
 断开与LaunchService进程的连接。使用Promise异步回调。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **需要权限**：ohos.permission.USE_DAEMON_SERVICE
@@ -502,6 +536,10 @@ type LaunchServiceInformation = _LaunchServiceInformation
 
 描述LaunchService的信息，包含服务描述符、注册及启用状态和进程pid。作为[getInformation](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)接口的返回结果，以及getAllRegisteredInformation接口返回数组中的元素。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 | 类型 | 说明 |
@@ -514,6 +552,10 @@ type LaunchServiceDescriptor = _LaunchServiceDescriptor
 
 描述LaunchService的所属应用、模块、服务名称，以及用户和应用分身信息。作为[register](js-apis-app-ability-launchServiceManager.md#launchservicemanagerregister)、[unregister](js-apis-app-ability-launchServiceManager.md#launchservicemanagerunregister)、[start](js-apis-app-ability-launchServiceManager.md#launchservicemanagerstart)、[stop](js-apis-app-ability-launchServiceManager.md#launchservicemanagerstop)、[getInformation](js-apis-app-ability-launchServiceManager.md#launchservicemanagergetinformation)、[connectService](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口的descriptor参数，用于指定要操作、查询或连接的LaunchService。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 | 类型 | 说明 |
@@ -525,6 +567,10 @@ type LaunchServiceDescriptor = _LaunchServiceDescriptor
 type LaunchServiceConnectCallback = _LaunchServiceConnectCallback
 
 定义连接LaunchService时的回调接口。作为[connectService](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口的callback参数，用于连接成功时接收IPC通信的IRemoteObject实例、连接失败时感知错误码、断连时接收事件。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

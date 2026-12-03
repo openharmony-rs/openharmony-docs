@@ -17,6 +17,8 @@ launchServiceManager模块的系统接口提供已注册LaunchService信息查�
 
 **起始版本**：26.1.0
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **系统接口**：此接口为系统接口。
@@ -30,6 +32,10 @@ import { launchServiceManager } from '@kit.AbilityKit';
 ## LaunchServiceProcessState
 
 定义LaunchService进程状态的枚举类型，用于[LaunchServiceProcessStateData](js-apis-app-ability-launchServiceProcessStateData-sys.md)。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -45,6 +51,10 @@ import { launchServiceManager } from '@kit.AbilityKit';
 getAllRegisteredInformation(userId?: number): Promise&lt;Array&lt;LaunchServiceInformation&gt;&gt;
 
 获取所有已注册的LaunchService信息。使用Promise异步回调。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -101,6 +111,10 @@ try {
 setLaunchServicesEnabled(bundleName: string, userId: number, appIndex: number, enabled: boolean, token?: Uint8Array): Promise&lt;void&gt;
 
 设置应用LaunchService的启用状态。使用Promise异步回调。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -164,6 +178,10 @@ try {
 onLaunchServiceObserver(observer: LaunchServiceObserver): number
 
 注册一个观察者来监听LaunchService状态和进程状态的变化。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -229,6 +247,10 @@ try {
 offLaunchServiceObserver(observerId: number): Promise&lt;void&gt;
 
 注销用于监听LaunchService状态和进程状态更改的观察者。使用Promise异步回调。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -300,6 +322,10 @@ type LaunchServiceProcessStateData = _LaunchServiceProcessStateData
 
 描述LaunchService进程状态变化数据，包含服务描述符、进程pid和进程状态。作为[onLaunchServiceProcessStateChanged](js-apis-app-ability-launchServiceObserver-sys.md#onlaunchserviceprocessstatechanged)回调的processStateData参数，在服务进程启动或停止时传递。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **系统接口**：此接口为系统接口。
@@ -314,6 +340,10 @@ type LaunchServiceObserver = _LaunchServiceObserver
 
 定义LaunchService状态和进程状态变化的观察者。作为[onLaunchServiceObserver](js-apis-app-ability-launchServiceManager-sys.md#launchservicemanageronlaunchserviceobserver)接口的observer参数，用于接收服务注册、注销及进程启动、停止的通知。通过[offLaunchServiceObserver](js-apis-app-ability-launchServiceManager-sys.md#launchservicemanagerofflaunchserviceobserver)接口传入注册时返回的观察者ID，可注销监听。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **系统接口**：此接口为系统接口。
@@ -327,6 +357,10 @@ type LaunchServiceObserver = _LaunchServiceObserver
 type LaunchServiceStateData = _LaunchServiceStateData
 
 描述LaunchService注册状态变化数据，包含服务描述符和变化后的注册状态。作为[onLaunchServiceRegisteredChanged](js-apis-app-ability-launchServiceObserver-sys.md#onlaunchserviceregisteredchanged)回调的stateDataList数组中的元素，在服务注册或注销时传递。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

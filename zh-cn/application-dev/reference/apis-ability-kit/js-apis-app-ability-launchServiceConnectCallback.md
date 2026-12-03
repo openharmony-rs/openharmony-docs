@@ -11,6 +11,8 @@
 
 **起始版本**：26.1.0
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 ## 导入模块
@@ -24,6 +26,10 @@ import { launchServiceManager } from '@kit.AbilityKit';
 onConnect(descriptor: LaunchServiceDescriptor, remote: rpc.IRemoteObject): void
 
 在建立连接时调用。通过remote参数获取的IRemoteObject实例可用于与LaunchService进程进行IPC通信。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -40,6 +46,10 @@ onDisconnect(descriptor: LaunchServiceDescriptor): void
 
 当连接中断时调用。
 
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **参数**：
@@ -53,6 +63,10 @@ onDisconnect(descriptor: LaunchServiceDescriptor): void
 onFailed(code: number): void
 
 当连接失败时调用。
+
+**起始版本**：26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
