@@ -252,6 +252,7 @@ interface AvoidAreaInsets {
    const DOMAIN = 0xF811;
 
    export default class EntryAbility extends UIAbility {
+     private mainWindow?: window.Window;
      // ...
 
      private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
@@ -268,7 +269,7 @@ interface AvoidAreaInsets {
          });
        } catch (err) {
          hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
-           'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+           'Failed to initialize avoid area listener. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
 
@@ -277,7 +278,7 @@ interface AvoidAreaInsets {
          // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
          AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
        } catch (err) {
-         hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
+         hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
    }
@@ -298,7 +299,7 @@ interface AvoidAreaInsets {
    };
 
    // 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
-   // 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案仅取height/width
+   // 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案直接返回四方向距离
    const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
      return {
        top: area.topRect.height > 0 ? area.topRect.height + area.topRect.top : 0,
@@ -311,6 +312,27 @@ interface AvoidAreaInsets {
    @Entry
    @Component
    struct Index {
+     @StorageProp('cutoutAvoidArea') @Watch('updatePadding')
+     cutoutAvoidArea: window.AvoidArea = EMPTY_AVOID_AREA;
+     @StorageLink('mainWindow') @Watch('updatePadding')
+     mainWindow: window.Window | undefined = undefined;
+
+     @State private avoidPadding: window.AvoidAreaInsets = { top: 0, bottom: 0, left: 0, right: 0 };
+
+     // 从挖孔避让区按方位精确计算padding
+     private winWidth(): number {
+       return this.mainWindow?.getWindowProperties().windowRect.width ?? 0;
+     }
+     private winHeight(): number {
+       return this.mainWindow?.getWindowProperties().windowRect.height ?? 0;
+     }
+     private updatePadding(): void {
+       this.avoidPadding = extractPadding(this.cutoutAvoidArea, this.winWidth(), this.winHeight());
+     }
+
+     aboutToAppear(): void {
+       this.updatePadding();
+     }
      // ...
      build() {
        Column() {
@@ -377,13 +399,8 @@ interface AvoidAreaInsets {
      rightAvoidWidth: number = 0;
      @StorageLink('mainWindow')
      mainWindow: window.Window | undefined = undefined;
-   ```
+     // ...
 
-   使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
-
-   <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
-
-   ```ts
      build() {
        Column() {
          Row() {
@@ -445,6 +462,7 @@ interface AvoidAreaInsets {
    const DOMAIN = 0xF811;
 
    export default class EntryAbility extends UIAbility {
+     private mainWindow?: window.Window;
      // ...
 
      private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
@@ -458,7 +476,7 @@ interface AvoidAreaInsets {
          });
        } catch (err) {
          hilog.error(DOMAIN, '[Sample_ImmersiveLayoutInsets]',
-           'Failed to initialize avoid area insets listener. Cause: %{public}s', JSON.stringify(err));
+           'Failed to initialize avoid area insets listener. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
 
@@ -540,7 +558,7 @@ interface AvoidAreaInsets {
            this.updateLayout();
          });
        } catch (err) {
-         hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Cause: %{public}s', JSON.stringify(err));
+          hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
 
