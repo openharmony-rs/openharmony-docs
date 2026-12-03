@@ -1069,7 +1069,7 @@ async function getTopToggleList(): Promise<void> {
 
 setControlPanelQuickToggleListForAccount(toggleList: Array\<ControlPanelQuickToggleType\>, accountId: number): Promise\<void\>
 
-设置控制中心1×1区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的可用名单。多个管理员下发同一用户的可用名单时，以最后一次成功设置为准，不做合并。
+设置控制中心1×1区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpanelquicktogglelistforaccount)查询已配置的可用名单。多个管理员下发同一用户的可用名单时，以最后一次成功设置为准，不做合并。
 
 **起始版本：** 26.1.0
 
