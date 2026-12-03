@@ -538,9 +538,25 @@ MultithreadingDetectionOptions是一个接口类，用于配置[ArkTSVM.setMulti
 | frequency  | number  | 否       | 是       | 多线程安全检测的粒度，表示每发生多少次函数调用进行一次多线程安全检测，该值越大采样频率越低，对应用性能影响越小，但可能漏检部分多线程安全使用问题场景，范围为[100, 2147483647]，默认100。|
 | interval  | number  | 否       | 是       | 多线程安全检测的上报故障时间间隔，仅不崩溃时生效，范围为[0,1440]，单位为分钟，默认5分钟。（不建议设为5分钟以下，有严重的性能影响。）|
 
+## UrgencyLevel
+
+提示触发GC（Garbage Collection，垃圾回收）紧急程度的枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| LOW | 0 | 紧急程度低，GC触发阈值较高，但仍低于正常情况下的GC触发阈值。适用于开发者期望主动触发GC回收已死亡的对象，且应用的ArkTS内存压力仍然可控的场景。|
+| MEDIUM | 1 | 紧急程度中等，GC触发阈值介于LOW和HIGH之间。适用于应用的ArkTS内存压力较高，开发者希望在性能开销可控的前提下加快回收内存的场景。|
+| HIGH | 2 | 紧急程度高，GC触发阈值低。适用于应用的ArkTS内存压力已经非常高，开发者期望系统尽可能快地触发GC去回收内存的场景。|
+
 ## ArkTSVM<sup>23+</sup>
 
-ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询和堆内存预警等功能。
+ArkTSVM是一个类，用于给开发者提供虚拟机的诊断与维护能力，包括多线程安全检测、堆内存信息获取、内存泄漏防护、全局引用追踪、全局句柄数量查询、堆内存预警和GC触发提示等功能。
 
 ### setMultithreadingDetectionEnabled<sup>23+</sup>
 
@@ -621,6 +637,43 @@ util.ArkTSVM.getAllVMHeapMemoryInfo().then(
     })
   }
 );
+```
+
+### hintGC
+
+static hintGC(level?: UrgencyLevel): void
+
+提示当前ArkTS虚拟机主动触发GC。虚拟机会根据当前内存状态和紧急程度决定是否触发GC，因此调用本接口不保证一定会触发GC。
+
+> **说明：**
+>
+> 不建议高频调用此接口，因为GC可能带来较高的性能开销。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Utils.Lang
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| level | [UrgencyLevel](#urgencylevel) | 否 | 提示触发GC的紧急程度。不传入时默认值为LOW。|
+
+**示例：**
+
+```ts
+import { util } from '@kit.ArkTS';
+
+// 不传入参数，使用默认紧急程度LOW
+util.ArkTSVM.hintGC();
+// 指定紧急程度为LOW，适用于期望主动触发GC回收已死亡对象且内存压力可控的场景
+util.ArkTSVM.hintGC(util.UrgencyLevel.LOW);
+// 指定紧急程度为MEDIUM
+util.ArkTSVM.hintGC(util.UrgencyLevel.MEDIUM);
+// 指定紧急程度为HIGH，适用于应用内存压力极高的场景
+util.ArkTSVM.hintGC(util.UrgencyLevel.HIGH);
 ```
 
 ### enableLocalHandleDetection<sup>24+</sup>
