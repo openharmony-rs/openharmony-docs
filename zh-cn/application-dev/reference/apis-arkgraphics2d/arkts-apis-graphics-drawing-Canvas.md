@@ -1162,10 +1162,10 @@ ArkTS-Sta: drawColor(alpha: int, red: int, green: int, blue: int, blendMode?: Bl
 
 | 参数名     | 类型                    | 必填 | 说明                                               |
 | --------- | ----------------------- | ---- | ------------------------------------------------- |
-| alpha     | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的透明度通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。 |
-| red       | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的红色通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。   |
-| green     | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的绿色通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。   |
-| blue      | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的蓝色通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。   |
+| alpha     | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的透明度通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。 |
+| red       | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的红色通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。   |
+| green     | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的绿色通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。   |
+| blue      | ArkTS-Dyn: number<br/>ArkTS-Sta: int                  | 是   | ARGB格式颜色的蓝色通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。   |
 | blendMode | [BlendMode](arkts-apis-graphics-drawing-e.md#blendmode) | 否   | ArkTS-Dyn: 颜色混合模式，用于指定绘制颜色与画布已有内容的混合方式。当需要自定义颜色叠加效果时传入此参数，不传入时默认模式为SRC_OVER。<br/>ArkTS-Sta: 颜色混合模式，用于指定绘制颜色与画布已有内容的混合方式。当不传该参数，或者blendMode传入undefined时，默认模式为SRC_OVER。                   |
 
 **错误码：**

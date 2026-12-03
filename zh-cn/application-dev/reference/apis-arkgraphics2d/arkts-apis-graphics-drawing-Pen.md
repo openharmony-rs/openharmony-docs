@@ -299,10 +299,10 @@ ArkTS-Sta: setColor(alpha: int, red: int, green: int, blue: int): void
 
 | 参数名 | 类型    | 必填 | 说明                                                |
 | ------ | ------ | ---- | -------------------------------------------------- |
-| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，该参数取值范围是[0, 255]，传入的浮点数会向下取整。 |
-| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，该参数取值范围是[0, 255]，传入的浮点数会向下取整。   |
-| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，该参数取值范围是[0, 255]，传入的浮点数会向下取整。   |
-| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，该参数取值范围是[0, 255]，传入的浮点数会向下取整。   |
+| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。 |
+| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。   |
+| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。   |
+| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。   |
 
 **错误码：**
 
