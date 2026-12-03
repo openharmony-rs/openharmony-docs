@@ -24,8 +24,8 @@ typedef struct NetConn_HttpProxy {...} NetConn_HttpProxy
 
 | 名称 | 描述 |
 | -- | -- |
-| char host[NETCONN_MAX_STR_LEN] | Host name<br><!--Device-char host[NETCONN_MAX_STR_LEN]--><!--Device-char host[NETCONN_MAX_STR_LEN]-End--> |
-| char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN] | Exclusion list of proxy servers<br><!--Device-char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN]--><!--Device-char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN]-End--> |
+| char host[NETCONN_MAX_STR_LEN] | 主机名。<br><!--Device-char host[NETCONN_MAX_STR_LEN]--><!--Device-char host[NETCONN_MAX_STR_LEN]-End--> |
+| char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN] | 代理服务器的排除列表。<br><!--Device-char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN]--><!--Device-char exclusionList[NETCONN_MAX_EXCLUSION_SIZE][NETCONN_MAX_STR_LEN]-End--> |
 | int32_t exclusionListSize | 排除列表的实际大小。<br><!--Device-int32_t exclusionListSize--><!--Device-int32_t exclusionListSize-End--> |
 | uint16_t port | 端口号。<br><!--Device-uint16_t port--><!--Device-uint16_t port-End--> |
 

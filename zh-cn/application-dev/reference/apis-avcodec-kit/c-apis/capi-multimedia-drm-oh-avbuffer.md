@@ -1,4 +1,4 @@
-# OH_AVBuffer（multimedia-drm）
+# OH_AVBuffer
 
 ```c
 typedef struct OH_AVBuffer OH_AVBuffer

@@ -39,7 +39,7 @@
     - [HiAppEvent_AppEventInfo](capi-hiappevent-hiappevent-appeventinfo.md)
     - [HiAppEvent_AppEventGroup](capi-hiappevent-hiappevent-appeventgroup.md)
     - [OH_HiAppEvent_ExternalLog](capi-hiappevent-oh-hiappevent-externallog.md)
-    - [ParamListNode*](capi-hiappevent-paramlistnode8h.md)
+    - [ParamListNode](capi-hiappevent-paramlistnode.md)
     - [HiAppEvent_Watcher](capi-hiappevent-hiappevent-watcher.md)
     - [HiAppEvent_Processor](capi-hiappevent-hiappevent-processor.md)
     - [HiAppEvent_Config](capi-hiappevent-hiappevent-config.md)

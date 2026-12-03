@@ -3,6 +3,7 @@
 - 模块<!--networkkit-module-->
     - [netstack](capi-network-kit-netstack.md)
     - [NetEthernet](capi-network-kit-netethernet.md)
+    - [netmanager_ext](capi-network-kit-netmanager-ext.md)
     - [TrafficFilter](capi-network-kit-trafficfilter.md)
     - [NetConnection](capi-network-kit-netconnection.md)
 - 头文件<!--networkkit-headerfile-->

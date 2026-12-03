@@ -48,9 +48,9 @@
 | [Image_ErrorCode OH_PixelmapInitializationOptions_GetHeight(OH_Pixelmap_InitializationOptions *options, uint32_t *height)](#oh_pixelmapinitializationoptions_getheight) | 获取图片高。 |
 | [Image_ErrorCode OH_PixelmapInitializationOptions_SetHeight(OH_Pixelmap_InitializationOptions *options, uint32_t height)](#oh_pixelmapinitializationoptions_setheight) | 设置图片高。 |
 | [Image_ErrorCode OH_PixelmapInitializationOptions_GetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t *pixelFormat)](#oh_pixelmapinitializationoptions_getpixelformat) | 获取像素格式。 |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t pixelFormat)](#oh_pixelmapinitializationoptions_setpixelformat) | 设置像素格式。 |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t pixelFormat)](#oh_pixelmapinitializationoptions_setpixelformat) | 设置像素格式。未调用此接口或设为PIXEL_FORMAT_UNKNOWN时，默认使用PIXEL_FORMAT_RGBA_8888。 |
 | [Image_ErrorCode OH_PixelmapInitializationOptions_GetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t *srcpixelFormat)](#oh_pixelmapinitializationoptions_getsrcpixelformat) | 获取源像素格式（创建Pixelmap时输入数据的像素格式）。 |
-| [Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t srcpixelFormat)](#oh_pixelmapinitializationoptions_setsrcpixelformat) | 设置源像素格式（创建Pixelmap时输入数据的像素格式）。 |
+| [Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t srcpixelFormat)](#oh_pixelmapinitializationoptions_setsrcpixelformat) | 设置源像素格式（创建Pixelmap时输入数据的像素格式）。未调用此接口或设为PIXEL_FORMAT_UNKNOWN时，默认使用PIXEL_FORMAT_BGRA_8888。 |
 | [Image_ErrorCode OH_PixelmapInitializationOptions_GetRowStride(OH_Pixelmap_InitializationOptions *options, int32_t *rowStride)](#oh_pixelmapinitializationoptions_getrowstride) | 获取行跨距。 <br>跨距，图像每行像素占用的真实内存大小。单位：字节（Byte）。 跨距 = 图像宽度 × 每像素字节数 + 填充（padding），填充是每行像素的末尾为内存对齐所增加的空白区域。 |
 | [Image_ErrorCode OH_PixelmapInitializationOptions_SetRowStride(OH_Pixelmap_InitializationOptions *options, int32_t rowStride)](#oh_pixelmapinitializationoptions_setrowstride) | 设置行跨距。 <br>跨距，图像每行像素占用的真实内存大小。单位：字节（Byte）。 跨距 = 图像宽度 × 每像素字节数 + 填充（padding），填充是每行像素的末尾为内存对齐所增加的空白区域。 |
 | [Image_ErrorCode OH_PixelmapInitializationOptions_GetAlphaType(OH_Pixelmap_InitializationOptions *options, int32_t *alphaType)](#oh_pixelmapinitializationoptions_getalphatype) | 获取透明度类型。 |
@@ -72,29 +72,29 @@
 | [Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(napi_env env, OH_PixelmapNative *pixelmapNative, napi_value *pixelmapNapi)](#oh_pixelmapnative_convertpixelmapnativetonapi) | 将OH_PixelmapNative对象转换为PixelmapNapi对象。 |
 | [Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(napi_env env, napi_value pixelmapNapi, OH_PixelmapNative **pixelmapNative)](#oh_pixelmapnative_convertpixelmapnativefromnapi) | 将PixelmapNapi对象转换为OH_PixelmapNative对象。 |
 | [Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_t *destination, size_t *bufferSize)](#oh_pixelmapnative_readpixels) | 读取图像像素数据，并按照Pixelmap的像素格式存入缓冲区中。 |
-| [Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize)](#oh_pixelmapnative_writepixels) | 将缓冲区中的图像像素数据按照Pixelmap的像素格式写入Pixelmap。 |
-| [Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *pixelmap, const uint8_t *source, uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelswithpixelformat) | 将缓冲区内指定像素格式的像素数据写入整个Pixelmap。<br> > **说明**<br>> > - 本接口仅支持被以下像素格式的Pixelmap调用：PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、 PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_F16、PIXEL_FORMAT_RGBA_1010102。 > - 如需写入与当前Pixelmap像素格式相同的源数据（包括YUV格式）， 请使用[OH_PixelmapNative_WritePixels](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixels)。 > - 如需写入具有自定义行跨距或偏移量的源数据，请使用[OH_PixelmapNative_WritePixelsToAreaWithPixelFormat](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoareawithpixelformat)。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> Pixelmap宽度 × Pixelmap高度 × 每像素字节数<br> 公式中每像素字节数取决于sourcePixelFormat， 各格式的每像素占用字节数见PixelMapFormat。 |
-| [Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)](#oh_pixelmapnative_readpixelsfromarea) | 从Pixelmap的指定区域中读取像素数据并存入缓冲区。 如果Pixelmap的像素格式为YUV格式， 则会按照Pixelmap的像素格式存入缓冲区，否则会按照BGRA_8888格式存入缓冲区。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> - RGB格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数） - YUV格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
+| [Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize)](#oh_pixelmapnative_writepixels) | 将缓冲区中的图像像素数据按照Pixelmap的像素格式写入Pixelmap。<br> > **说明**<br>> > 从API版本22开始，如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量，请使用[OH_PixelmapNative_WritePixelsToArea()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoarea())。 |
+| [Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *pixelmap, const uint8_t *source, uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelswithpixelformat) | 将缓冲区内指定像素格式的像素数据写入整个Pixelmap。<br> > **说明**<br>> > - 本接口仅支持被以下像素格式的Pixelmap调用：PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、 PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_F16、PIXEL_FORMAT_RGBA_1010102。 > - 如需写入与当前Pixelmap像素格式相同的源数据（包括[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式）， 请使用[OH_PixelmapNative_WritePixels()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixels())。 > - 如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量，请使用[OH_PixelmapNative_WritePixelsToAreaWithPixelFormat()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoareawithpixelformat())。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> Pixelmap宽度 × Pixelmap高度 × 每像素字节数<br> 公式中每像素字节数取决于sourcePixelFormat， 各格式的每像素占用字节数请参见[PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)。 |
+| [Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)](#oh_pixelmapnative_readpixelsfromarea) | 从Pixelmap的指定区域中读取像素数据并存入缓冲区。 如果Pixelmap的像素格式为[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式， 则会按照Pixelmap的像素格式存入缓冲区，否则会按照BGRA_8888格式存入缓冲区。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> - [RGB](../../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数） - [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
 \| --- \| --- \| --- \|
 \| offset \| 缓冲区内第一个像素的字节偏移量。 \| area->offset \|
 \| stride \| 内存中每行像素（含行末填充字节）所占的字节数。 \| area->stride \|
 \| width \| 读取区域的宽度，单位为像素（px）。 \| area->region.size.width \|
 \| height \| 读取区域的高度，单位为像素（px）。 \| area->region.size.height \|
-\| 每像素字节数 \| 各格式的每像素占用字节数见 PixelMapFormat。 \| - \| |
-| [Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)](#oh_pixelmapnative_writepixelstoarea) | 将缓冲区中的像素数据写入Pixelmap的指定区域。 如果Pixelmap的像素格式为YUV格式， 则数据源的格式需与Pixelmap相同，否则数据源需要为BGRA_8888格式。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> - RGB格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数） - YUV格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
+\| 每像素字节数 \| 各格式的每像素占用字节数请参见 [PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)。 \| - \| |
+| [Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)](#oh_pixelmapnative_writepixelstoarea) | 将缓冲区中的像素数据写入Pixelmap的指定区域。 如果Pixelmap的像素格式为[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式， 则数据源的格式需与Pixelmap相同，否则数据源需要为BGRA_8888格式。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> - [RGB](../../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数） - [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
 \| --- \| --- \| --- \|
 \| offset \| 缓冲区内第一个像素的字节偏移量。 \| area->offset \|
 \| stride \| 内存中每行像素（含行末填充字节）所占的字节数。 \| area->stride \|
 \| width \| 写入区域的宽度，单位为像素（px）。 \| area->region.size.width \|
 \| height \| 写入区域的高度，单位为像素（px）。 \| area->region.size.height \|
-\| 每像素字节数 \| 各格式的每像素占用字节数见 PixelMapFormat。 \| - \| |
-| [Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative *pixelmap, const Image_PositionArea *area, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelstoareawithpixelformat) | 将缓冲区内指定像素格式的像素数据写入Pixelmap的指定区域。 > **说明**<br>> > - 本接口仅支持被以下像素格式的Pixelmap调用：PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、 PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_F16、PIXEL_FORMAT_RGBA_1010102。 > - 如需向YUV格式的Pixelmap中写入相同格式的像素数据， 请使用[OH_PixelmapNative_WritePixelsToArea](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoarea)。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
+\| 每像素字节数 \| 各格式的每像素占用字节数请参见 [PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)。 \| - \| |
+| [Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative *pixelmap, const Image_PositionArea *area, PIXEL_FORMAT sourcePixelFormat)](#oh_pixelmapnative_writepixelstoareawithpixelformat) | 将缓冲区内指定像素格式的像素数据写入Pixelmap的指定区域。 > **说明**<br>> > - 本接口仅支持被以下像素格式的Pixelmap调用：PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、 PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_F16、PIXEL_FORMAT_RGBA_1010102。 > - 如需向[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的Pixelmap中写入相同格式的像素数据， 请使用[OH_PixelmapNative_WritePixelsToArea()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoarea())。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
 \| --- \| --- \| --- \|
 \| offset \| 缓冲区内第一个像素的字节偏移量。 \| area->offset \|
 \| stride \| 内存中每行像素（含行末填充字节）所占的字节数。 \| area->stride \|
 \| width \| 写入区域的宽度，单位为像素（px）。 \| area->region.size.width \|
 \| height \| 写入区域的高度，单位为像素（px）。 \| area->region.size.height \|
-\| 每像素字节数 \| 取决于sourcePixelFormat，各格式的每像素占用字节数见 PixelMapFormat \| - \| |
+\| 每像素字节数 \| 取决于sourcePixelFormat，各格式的每像素占用字节数请参见 [PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) \| - \| |
 | [Image_ErrorCode OH_PixelmapNative_GetArgbPixels(OH_PixelmapNative *pixelmap, uint8_t *destination, size_t *bufferSize)](#oh_pixelmapnative_getargbpixels) | 从Pixelmap中读取ARGB格式的数据。 |
 | [Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_tosdr) | 将HDR的图像内容转换为SDR的图像内容。 |
 | [Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative *pixelmap, OH_Pixelmap_ImageInfo *imageInfo)](#oh_pixelmapnative_getimageinfo) | 获取图像像素信息。 |
@@ -109,10 +109,10 @@
 | [Image_ErrorCode OH_PixelmapNative_CreateAlphaPixelmap(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createalphapixelmap) | 从源Pixelmap创建一个仅包含Alpha通道的ALPHA_8格式的Pixelmap，生成的新Pixelmap不可编辑。 <br>如果源Pixelmap的格式是ALPHA_F16，则新生成的Pixelmap将维持ALPHA_F16格式。 |
 | [Image_ErrorCode OH_PixelmapNative_Clone(OH_PixelmapNative *srcPixelmap, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_clone) | 对源Pixelmap进行拷贝，生成一个新的Pixelmap。该接口不会拷贝原图像的EXIF信息。 |
 | [Image_ErrorCode OH_PixelmapNative_CreateCroppedAndScaledPixelMap(OH_PixelmapNative *srcPixelmap, Image_Region *region, Image_Scale *scale, OH_PixelmapNative_AntiAliasingLevel level, OH_PixelmapNative **dstPixelmap)](#oh_pixelmapnative_createcroppedandscaledpixelmap) | 基于源Pixelmap创建一个裁剪并缩放的新Pixelmap。该接口不会拷贝原图像的EXIF信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_applytranslate) | 根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非YUV格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。 |
-| [Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_translate) | 根据输入的平移距离对图片进行位置变换。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非YUV格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate)代替，以获得更完善的异常报错信息。 |
-| [Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_applyrotate) | 根据指定的角度对Pixelmap进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； YUV格式仅支持90°倍数的旋转角。 |
-| [Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_rotate) | 根据输入的角度对图片进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； YUV格式仅支持90°倍数的旋转角。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_applytranslate) | 根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。 |
+| [Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)](#oh_pixelmapnative_translate) | 根据输入的平移距离对图片进行位置变换。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate)代替，以获得更完善的异常报错信息。 |
+| [Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_applyrotate) | 根据指定的角度对Pixelmap进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。 |
+| [Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)](#oh_pixelmapnative_rotate) | 根据输入的角度对图片进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。 |
 | [Image_ErrorCode OH_PixelmapNative_ApplyFlip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_applyflip) | 根据指定的水平或垂直翻转条件对Pixelmap进行翻转。 |
 | [Image_ErrorCode OH_PixelmapNative_Flip(OH_PixelmapNative *pixelmap, bool shouldFlipHorizontally, bool shouldFlipVertically)](#oh_pixelmapnative_flip) | 根据输入的条件对图片进行翻转。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyFlip](capi-pixelmap-native-h.md#oh_pixelmapnative_applyflip)代替，以获得更完善的异常报错信息。 |
 | [Image_ErrorCode OH_PixelmapNative_ApplyCrop(OH_PixelmapNative *pixelmap, Image_Region *region)](#oh_pixelmapnative_applycrop) | 根据指定的区域信息对Pixelmap进行裁剪。 |
@@ -126,14 +126,14 @@
 | [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromSurface(const char *surfaceId, size_t length, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapfromsurface) | 通过Surface的ID创建一个Pixelmap。如果Surface携带旋转或翻转的变换信息且需要校正方向， 请使用[OH_PixelmapNative_CreatePixelmapFromSurfaceWithTransformation](capi-pixelmap-native-h.md#oh_pixelmapnative_createpixelmapfromsurfacewithtransformation)。 |
 | [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromSurfaceWithTransformation(const char *surfaceId, size_t length, bool transformEnabled, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapfromsurfacewithtransformation) | 通过Surface的ID创建一个预览流画面的Pixelmap对象。该Surface可能携带旋转或翻转的变换信息。 |
 | [Image_ErrorCode OH_PixelmapNative_CreatePixelmapFromNativeBuffer(OH_NativeBuffer *nativeBuffer, OH_PixelmapNative **pixelmap)](#oh_pixelmapnative_createpixelmapfromnativebuffer) | 通过NativeBuffer创建一个Pixelmap。 <br>如果NativeBuffer的用途未配置CPU访问权限（详情请参考[OH_NativeBuffer_Usage](../../apis-arkgraphics2d/c-apis/capi-native-buffer-h.md#oh_nativebuffer_usage)），则不支持创建。 <br>支持创建的像素格式为RGBA_8888、NV21、NV12、YCBCR_P010、YCRCB_P010。 |
-| [Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer)](#oh_pixelmapnative_getnativebuffer) | 从DMA内存的Pixelmap中，获取NativeBuffer对象。 |
+| [Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer)](#oh_pixelmapnative_getnativebuffer) | 从DMA内存的Pixelmap中，获取NativeBuffer对象。<br> > **注意**<br>> > - 获取到的OH_NativeBuffer与Pixelmap底层的SurfaceBuffer对应同一对象，其内存映射由SurfaceBuffer统一管理。 不可对该对象调用OH_NativeBuffer_Unmap()提前解除映射，否则可能导致Pixelmap中保存的像素地址失效，影响后续像素访问。 > - 本接口会增加OH_NativeBuffer的引用计数，使用完毕后需调用OH_NativeBuffer_Unreference()释放本次获取的引用。 |
 | [Image_ErrorCode OH_PixelmapNative_GetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue **value)](#oh_pixelmapnative_getmetadata) | 获取Pixelmap的HDR元数据。通过传入[OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey)关键字指定需要获取的元数据类型， 并通过[OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md)返回对应的元数据值。 |
 | [Image_ErrorCode OH_PixelmapNative_SetMetadata(OH_PixelmapNative *pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue *value)](#oh_pixelmapnative_setmetadata) | 设置Pixelmap的HDR元数据。通过传入[OH_Pixelmap_HdrMetadataKey](capi-pixelmap-native-h.md#oh_pixelmap_hdrmetadatakey)关键字指定需要设置的元数据类型， 并通过[OH_Pixelmap_HdrMetadataValue](capi-image-nativemodule-oh-pixelmap-hdrmetadatavalue.md)传入对应的元数据值。 |
 | [Image_ErrorCode OH_PixelmapNative_SetColorSpaceNative(OH_PixelmapNative *pixelmap, OH_NativeColorSpaceManager *colorSpaceNative)](#oh_pixelmapnative_setcolorspacenative) | 设置Pixelmap的NativeColorSpaceManager对象，用于管理Pixelmap的色彩空间信息。 |
 | [Image_ErrorCode OH_PixelmapNative_GetColorSpaceNative(OH_PixelmapNative *pixelmap, OH_NativeColorSpaceManager **colorSpaceNative)](#oh_pixelmapnative_getcolorspacenative) | 获取Pixelmap的NativeColorSpaceManager对象，用于查询Pixelmap当前配置的色彩空间信息。 |
 | [Image_ErrorCode OH_PixelmapNative_SetMemoryName(OH_PixelmapNative *pixelmap, char *name, size_t *size)](#oh_pixelmapnative_setmemoryname) | 设置Pixelmap的内存标识符，便于在内存调试或问题定位时识别该内存。 <br>仅支持DMA和SHARE_MEMORY内存类型的Pixelmap设置内存标识符。 |
 | [Image_ErrorCode OH_PixelmapNative_GetByteCount(OH_PixelmapNative *pixelmap, uint32_t *byteCount)](#oh_pixelmapnative_getbytecount) | 获取Pixelmap中所有像素所占用的总字节数，不包含内存对齐填充字节。 |
-| [Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixelmap, uint32_t *allocationByteCount)](#oh_pixelmapnative_getallocationbytecount) | 获取Pixelmap实际分配的用于存储像素数据的内存字节数，包含内存对齐填充字节。 与[OH_PixelmapNative_GetByteCount](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount)（不包含内存填充）不同，本接口返回的是系统为Pixelmap分配的真实内存大小。 |
+| [Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixelmap, uint32_t *allocationByteCount)](#oh_pixelmapnative_getallocationbytecount) | 获取Pixelmap实际分配的用于存储像素数据的内存字节数，包含内存对齐填充字节。 与[OH_PixelmapNative_GetByteCount()](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount())（不包含内存填充）不同，本接口返回的是系统为Pixelmap分配的真实内存大小。 |
 | [Image_ErrorCode OH_PixelmapNative_AccessPixels(OH_PixelmapNative *pixelmap, void **addr)](#oh_pixelmapnative_accesspixels) | 获取Pixelmap像素数据的内存地址，并锁定这块内存。 <br>当该内存被锁定时，任何修改或释放该Pixelmap的像素数据的操作均会失败或无效。 <br>使用完毕后，必须调用[OH_PixelmapNative_UnaccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_unaccesspixels)释放内存锁，两者需配对使用。 |
 | [Image_ErrorCode OH_PixelmapNative_UnaccessPixels(OH_PixelmapNative *pixelmap)](#oh_pixelmapnative_unaccesspixels) | 释放Pixelmap像素数据的内存锁。 <br>该函数需要与[OH_PixelmapNative_AccessPixels](capi-pixelmap-native-h.md#oh_pixelmapnative_accesspixels)匹配使用。 |
 | [Image_ErrorCode OH_PixelmapNative_GetUniqueId(OH_PixelmapNative *pixelmap, uint32_t *uniqueId)](#oh_pixelmapnative_getuniqueid) | 获取Pixelmap的唯一ID。 |
@@ -450,7 +450,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_Init
 
 **描述：**
 
-设置像素格式。
+设置像素格式。未调用此接口或设为PIXEL_FORMAT_UNKNOWN时，默认使用PIXEL_FORMAT_RGBA_8888。
 
 <!--Device-Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t pixelFormat)--><!--Device-Image_ErrorCode OH_PixelmapInitializationOptions_SetPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t pixelFormat)-End-->
 
@@ -508,7 +508,7 @@ Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_I
 
 **描述：**
 
-设置源像素格式（创建Pixelmap时输入数据的像素格式）。
+设置源像素格式（创建Pixelmap时输入数据的像素格式）。未调用此接口或设为PIXEL_FORMAT_UNKNOWN时，默认使用PIXEL_FORMAT_BGRA_8888。
 
 <!--Device-Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t srcpixelFormat)--><!--Device-Image_ErrorCode OH_PixelmapInitializationOptions_SetSrcPixelFormat(OH_Pixelmap_InitializationOptions *options, int32_t srcpixelFormat)-End-->
 
@@ -1135,7 +1135,7 @@ Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative *pixelmap, uint8_
 | -- | -- |
 | [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被操作的OH_PixelmapNative指针。 |
 | uint8_t *destination | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与Pixelmap相同，不包含内存对齐填充字节。 |
-| size_t *bufferSize | 缓冲区大小。单位：字节（Byte）。可通过[OH_PixelmapNative_GetByteCount](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount)接口获取。 RGBA格式的缓冲区大小等于width \* height \* 4， NV21与NV12格式的缓冲区大小等于width \* height + ((width+1)/2) \* ((height+1)/2) \* 2。 |
+| size_t *bufferSize | 缓冲区大小。单位：字节（Byte）。可通过[OH_PixelmapNative_GetByteCount()](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount())接口获取。 RGBA格式的缓冲区大小等于width \* height \* 4， NV21与NV12格式的缓冲区大小等于width \* height + ((width+1)/2) \* ((height+1)/2) \* 2。 |
 
 **返回值：**
 
@@ -1151,7 +1151,10 @@ Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8
 
 **描述：**
 
-将缓冲区中的图像像素数据按照Pixelmap的像素格式写入Pixelmap。
+将缓冲区中的图像像素数据按照Pixelmap的像素格式写入Pixelmap。<br>
+> **说明**
+>
+> 从API版本22开始，如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量，请使用[OH_PixelmapNative_WritePixelsToArea()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoarea())。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize)--><!--Device-Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8_t *source, size_t bufferSize)-End-->
 
@@ -1164,8 +1167,8 @@ Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative *pixelmap, uint8
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | 被操作的OH_PixelmapNative指针。 |
-| uint8_t *source | 源数据缓冲区，该缓冲区内的图像像素数据会被写入Pixelmap。缓冲区内的像素数据必须是整个Pixelmap的像素数据， 且像素格式需与Pixelmap相同，不包含内存对齐填充字节。 |
-| size_t bufferSize | 缓冲区大小。单位：字节（Byte）。可通过[OH_PixelmapNative_GetByteCount](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount)接口获取。 RGBA格式的缓冲区大小等于width \* height \* 4， NV21与NV12格式的缓冲区大小等于width \* height + ((width+1)/2) \* ((height+1)/2) \* 2。 |
+| uint8_t *source | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个Pixelmap。 <br>数据按Pixelmap自身的像素格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于整个Pixelmap的像素数据大小，超出部分不会被写入。 |
+| size_t bufferSize | 缓冲区大小。单位：字节（Byte）。可通过[OH_PixelmapNative_GetByteCount()](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount())接口获取。 RGBA格式的缓冲区大小等于width \* height \* 4， NV21与NV12格式的缓冲区大小等于width \* height + ((width+1)/2) \* ((height+1)/2) \* 2。 |
 
 **返回值：**
 
@@ -1185,8 +1188,8 @@ Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *
 > **说明**
 >
 > - 本接口仅支持被以下像素格式的Pixelmap调用：PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、 PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_F16、PIXEL_FORMAT_RGBA_1010102。
-> - 如需写入与当前Pixelmap像素格式相同的源数据（包括YUV格式）， 请使用[OH_PixelmapNative_WritePixels](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixels)。
-> - 如需写入具有自定义行跨距或偏移量的源数据，请使用[OH_PixelmapNative_WritePixelsToAreaWithPixelFormat](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoareawithpixelformat)。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> Pixelmap宽度 × Pixelmap高度 × 每像素字节数<br> 公式中每像素字节数取决于sourcePixelFormat， 各格式的每像素占用字节数见PixelMapFormat。
+> - 如需写入与当前Pixelmap像素格式相同的源数据（包括[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式）， 请使用[OH_PixelmapNative_WritePixels()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixels())。
+> - 如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量，请使用[OH_PixelmapNative_WritePixelsToAreaWithPixelFormat()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoareawithpixelformat())。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> Pixelmap宽度 × Pixelmap高度 × 每像素字节数<br> 公式中每像素字节数取决于sourcePixelFormat， 各格式的每像素占用字节数请参见[PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *pixelmap, const uint8_t *source, uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat)--><!--Device-Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *pixelmap, const uint8_t *source, uint32_t bufferSize, PIXEL_FORMAT sourcePixelFormat)-End-->
 
@@ -1199,8 +1202,8 @@ Image_ErrorCode OH_PixelmapNative_WritePixelsWithPixelFormat(OH_PixelmapNative *
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_PixelmapNative](capi-image-nativemodule-oh-pixelmapnative.md) *pixelmap | [in][out] 待修改像素数据的Pixelmap指针，不能为空指针。 |
-| const uint8_t *source | [in] 源像素数据缓冲区指针，不能为空指针，该缓冲区内的像素数据会被拷贝至Pixelmap。 缓冲区内的像素数据必须至少包含整个Pixelmap的像素数据，且不包含内存对齐填充字节。 |
-| uint32_t bufferSize | [in] 缓冲区大小。单位：字节（Byte）。所需的最小缓冲区大小请参考上方说明中的计算公式。 |
+| const uint8_t *source | [in] 源像素数据的缓冲区指针，不能为空指针，其数据会被拷贝并覆盖写入整个Pixelmap。 <br>数据按sourcePixelFormat格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
+| uint32_t bufferSize | [in] 缓冲区大小。单位：字节（Byte）。所需的最小缓冲区大小请参考上方计算公式。 |
 | [PIXEL_FORMAT](capi-pixelmap-native-h.md#pixel_format) sourcePixelFormat | [in] 源数据的像素格式。支持的值为PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、 PIXEL_FORMAT_RGB_888、PIXEL_FORMAT_RGB_565和PIXEL_FORMAT_RGBA_F16。 |
 
 **返回值：**
@@ -1217,15 +1220,15 @@ Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap
 
 **描述：**
 
-从Pixelmap的指定区域中读取像素数据并存入缓冲区。 如果Pixelmap的像素格式为YUV格式， 则会按照Pixelmap的像素格式存入缓冲区，否则会按照BGRA_8888格式存入缓冲区。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br>
-- RGB格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）
-- YUV格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
+从Pixelmap的指定区域中读取像素数据并存入缓冲区。 如果Pixelmap的像素格式为[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式， 则会按照Pixelmap的像素格式存入缓冲区，否则会按照BGRA_8888格式存入缓冲区。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br>
+- [RGB](../../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）
+- [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
 \| --- \| --- \| --- \|
 \| offset \| 缓冲区内第一个像素的字节偏移量。 \| area->offset \|
 \| stride \| 内存中每行像素（含行末填充字节）所占的字节数。 \| area->stride \|
 \| width \| 读取区域的宽度，单位为像素（px）。 \| area->region.size.width \|
 \| height \| 读取区域的高度，单位为像素（px）。 \| area->region.size.height \|
-\| 每像素字节数 \| 各格式的每像素占用字节数见 PixelMapFormat。 \| - \|
+\| 每像素字节数 \| 各格式的每像素占用字节数请参见 [PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)。 \| - \|
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)--><!--Device-Image_ErrorCode OH_PixelmapNative_ReadPixelsFromArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)-End-->
 
@@ -1254,15 +1257,15 @@ Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap,
 
 **描述：**
 
-将缓冲区中的像素数据写入Pixelmap的指定区域。 如果Pixelmap的像素格式为YUV格式， 则数据源的格式需与Pixelmap相同，否则数据源需要为BGRA_8888格式。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br>
-- RGB格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）
-- YUV格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
+将缓冲区中的像素数据写入Pixelmap的指定区域。 如果Pixelmap的像素格式为[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式， 则数据源的格式需与Pixelmap相同，否则数据源需要为BGRA_8888格式。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br>
+- [RGB](../../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式： offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）
+- [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式： offset + width × height × 每像素字节数（此类格式不使用stride）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
 \| --- \| --- \| --- \|
 \| offset \| 缓冲区内第一个像素的字节偏移量。 \| area->offset \|
 \| stride \| 内存中每行像素（含行末填充字节）所占的字节数。 \| area->stride \|
 \| width \| 写入区域的宽度，单位为像素（px）。 \| area->region.size.width \|
 \| height \| 写入区域的高度，单位为像素（px）。 \| area->region.size.height \|
-\| 每像素字节数 \| 各格式的每像素占用字节数见 PixelMapFormat。 \| - \|
+\| 每像素字节数 \| 各格式的每像素占用字节数请参见 [PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7)。 \| - \|
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)--><!--Device-Image_ErrorCode OH_PixelmapNative_WritePixelsToArea(OH_PixelmapNative *pixelmap, Image_PositionArea *area)-End-->
 
@@ -1295,13 +1298,13 @@ Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNa
 > **说明**
 >
 > - 本接口仅支持被以下像素格式的Pixelmap调用：PIXEL_FORMAT_BGRA_8888、PIXEL_FORMAT_RGBA_8888、PIXEL_FORMAT_RGB_888、 PIXEL_FORMAT_RGB_565、PIXEL_FORMAT_RGBA_F16、PIXEL_FORMAT_RGBA_1010102。
-> - 如需向YUV格式的Pixelmap中写入相同格式的像素数据， 请使用[OH_PixelmapNative_WritePixelsToArea](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoarea)。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
+> - 如需向[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的Pixelmap中写入相同格式的像素数据， 请使用[OH_PixelmapNative_WritePixelsToArea()](capi-pixelmap-native-h.md#oh_pixelmapnative_writepixelstoarea())。<br> 所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：<br> offset + (height - 1) × stride + width × 每像素字节数 （其中stride ≥ width × 每像素字节数且stride为每像素字节数的整数倍，当stride等于width × 每像素字节数（无行末填充）时， 该公式可化简为offset + width × height × 每像素字节数）<br> 公式中各符号的含义如下：<br>\| 符号 \| 含义 \| 对应字段 \|
 \| --- \| --- \| --- \|
 \| offset \| 缓冲区内第一个像素的字节偏移量。 \| area->offset \|
 \| stride \| 内存中每行像素（含行末填充字节）所占的字节数。 \| area->stride \|
 \| width \| 写入区域的宽度，单位为像素（px）。 \| area->region.size.width \|
 \| height \| 写入区域的高度，单位为像素（px）。 \| area->region.size.height \|
-\| 每像素字节数 \| 取决于sourcePixelFormat，各格式的每像素占用字节数见 PixelMapFormat \| - \|
+\| 每像素字节数 \| 取决于sourcePixelFormat，各格式的每像素占用字节数请参见 [PixelMapFormat](../../../../reference/apis-image-kit/arkts-apis-image-e.md#pixelmapformat7) \| - \|
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative *pixelmap, const Image_PositionArea *area, PIXEL_FORMAT sourcePixelFormat)--><!--Device-Image_ErrorCode OH_PixelmapNative_WritePixelsToAreaWithPixelFormat(OH_PixelmapNative *pixelmap, const Image_PositionArea *area, PIXEL_FORMAT sourcePixelFormat)-End-->
 
@@ -1751,7 +1754,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, fl
 
 **描述：**
 
-根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非YUV格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。
+根据指定的横向和纵向距离对Pixelmap进行水平或垂直方向的平移。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)--><!--Device-Image_ErrorCode OH_PixelmapNative_ApplyTranslate(OH_PixelmapNative *pixelmap, float x, float y)-End-->
 
@@ -1781,7 +1784,7 @@ Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x
 
 **描述：**
 
-根据输入的平移距离对图片进行位置变换。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非YUV格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate)代替，以获得更完善的异常报错信息。
+根据输入的平移距离对图片进行位置变换。 <br>平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。 <br>如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0）， YUV格式填充为白色（Y分量为255、UV分量为128）。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyTranslate](capi-pixelmap-native-h.md#oh_pixelmapnative_applytranslate)代替，以获得更完善的异常报错信息。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)--><!--Device-Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative *pixelmap, float x, float y)-End-->
 
@@ -1811,7 +1814,7 @@ Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float
 
 **描述：**
 
-根据指定的角度对Pixelmap进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； YUV格式仅支持90°倍数的旋转角。
+根据指定的角度对Pixelmap进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)--><!--Device-Image_ErrorCode OH_PixelmapNative_ApplyRotate(OH_PixelmapNative *pixelmap, float angle)-End-->
 
@@ -1840,7 +1843,7 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angl
 
 **描述：**
 
-根据输入的角度对图片进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； YUV格式仅支持90°倍数的旋转角。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。
+根据输入的角度对图片进行旋转。 <br>旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。 <br>从API版本26.0.0开始，建议使用[OH_PixelmapNative_ApplyRotate](capi-pixelmap-native-h.md#oh_pixelmapnative_applyrotate)代替，以获得更完善的异常报错信息。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)--><!--Device-Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative *pixelmap, float angle)-End-->
 
@@ -2257,7 +2260,11 @@ Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, O
 
 **描述：**
 
-从DMA内存的Pixelmap中，获取NativeBuffer对象。
+从DMA内存的Pixelmap中，获取NativeBuffer对象。<br>
+> **注意**
+>
+> - 获取到的OH_NativeBuffer与Pixelmap底层的SurfaceBuffer对应同一对象，其内存映射由SurfaceBuffer统一管理。 不可对该对象调用OH_NativeBuffer_Unmap()提前解除映射，否则可能导致Pixelmap中保存的像素地址失效，影响后续像素访问。
+> - 本接口会增加OH_NativeBuffer的引用计数，使用完毕后需调用OH_NativeBuffer_Unreference()释放本次获取的引用。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer)--><!--Device-Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative *pixelmap, OH_NativeBuffer **nativeBuffer)-End-->
 
@@ -2463,7 +2470,7 @@ Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixe
 
 **描述：**
 
-获取Pixelmap实际分配的用于存储像素数据的内存字节数，包含内存对齐填充字节。 与[OH_PixelmapNative_GetByteCount](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount)（不包含内存填充）不同，本接口返回的是系统为Pixelmap分配的真实内存大小。
+获取Pixelmap实际分配的用于存储像素数据的内存字节数，包含内存对齐填充字节。 与[OH_PixelmapNative_GetByteCount()](capi-pixelmap-native-h.md#oh_pixelmapnative_getbytecount())（不包含内存填充）不同，本接口返回的是系统为Pixelmap分配的真实内存大小。
 
 <!--Device-Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixelmap, uint32_t *allocationByteCount)--><!--Device-Image_ErrorCode OH_PixelmapNative_GetAllocationByteCount(OH_PixelmapNative *pixelmap, uint32_t *allocationByteCount)-End-->
 

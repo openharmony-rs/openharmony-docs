@@ -46,7 +46,7 @@ NODE_CHECKBOX_GROUP_SELECTED_COLOR
 
 **描述：**
 
-CheckBoxGroup多选框选中状态颜色，支持属性设置，属性重置和属性获取。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].u32: CheckBoxGroup多选框选中状态颜色，0xARGB格式。例如0xFF1122FF。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].u32: CheckBoxGroup多选框选中状态颜色，0xARGB格式。例如0xFF1122FF。</li> </ul>
+CheckBoxGroup多选框选中状态颜色，支持属性设置，属性重置和属性获取。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].u32: CheckBoxGroup多选框选中状态颜色，0xARGB格式。例如0xFF1122FF。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].u32: [CheckBoxGroup](arkui-ts/ts-basic-components-checkboxgroup.md)多选框选中状态颜色，0xARGB格式。例如0xFF1122FF。</li> </ul>
 
 <!--Device-NODE_CHECKBOX_GROUP_SELECTED_COLOR--><!--Device-NODE_CHECKBOX_GROUP_SELECTED_COLOR-End-->
 

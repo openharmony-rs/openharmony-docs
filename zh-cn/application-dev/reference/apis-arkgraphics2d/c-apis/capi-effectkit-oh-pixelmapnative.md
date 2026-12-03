@@ -1,4 +1,4 @@
-# OH_PixelmapNative（effectkit）
+# OH_PixelmapNative
 
 ```c
 typedef struct OH_PixelmapNative OH_PixelmapNative

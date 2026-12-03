@@ -2,7 +2,7 @@
 
 ## 概述
 
-声明可以锁定并访问pixelmap数据的方法，声明解锁的方法。推荐使用[pixelmap_native.h](capi-pixelmap-native-h.md)。
+声明可以锁定并访问pixelmap数据的方法，声明解锁的方法。推荐使用[pixelmap_native.h](./image/pixelmap_native.h)。
 
 **库：** libpixelmap_ndk.z.so
 
@@ -191,6 +191,11 @@ int32_t OH_PixelMap_CreatePixelMapWithStride(napi_env env, OhosPixelMapCreateOps
 | 类型 | 说明 |
 | -- | -- |
 | int32_t | [IRNdkErrCode](capi-image-mdk-common-h.md#irndkerrcode)：<br> IMAGE_RESULT_SUCCESS：操作成功。<br> IMAGE_RESULT_BAD_PARAMETER：参数错误。<br> IMAGE_RESULT_JNI_ENV_ABNORMAL：JNI环境异常。<br> IMAGE_RESULT_GET_DATA_ABNORMAL：图像获取数据失败。<br> IMAGE_RESULT_CHECK_FORMAT_ERROR：检查格式失败。<br> IMAGE_RESULT_DATA_ABNORMAL：图像输入数据失败。<br> IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL：共享内存数据错误。<br> IMAGE_RESULT_DATA_UNSUPPORT：属性无效或图像数据不支持。<br> IMAGE_RESULT_UNKNOWN_FORMAT：图像格式未知。 |
+
+**参考：**
+
+[OH_PixelMap_CreatePixelMapWithStride](capi-image-pixel-map-mdk-h.md#oh_pixelmap_createpixelmapwithstride)
+
 
 ### OH_PixelMap_CreateAlphaPixelMap()
 

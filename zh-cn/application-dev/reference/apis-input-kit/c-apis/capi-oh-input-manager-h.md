@@ -83,7 +83,7 @@
 | [void OH_Input_SetKeyPressed(struct Input_KeyState* keyState, int32_t keyAction)](#oh_input_setkeypressed) | - | 设置按键状态对象的按键是否按下。 |
 | [int32_t OH_Input_GetKeyPressed(const struct Input_KeyState* keyState)](#oh_input_getkeypressed) | - | 获取按键状态对象的按键是否按下。 |
 | [void OH_Input_SetKeySwitch(struct Input_KeyState* keyState, int32_t keySwitch)](#oh_input_setkeyswitch) | - | 设置按键状态对象的按键开关。 |
-| [int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent)](#oh_input_injectkeyevent) | - | 注入按键事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API version 22开始，如果注入了修饰键（KEYCODE_META_LEFT、KEYCODE_META_RIGHT、KEYCODE_CTRL_LEFT、 KEYCODE_CTRL_RIGHT、KEYCODE_ALT_LEFT、KEYCODE_ALT_RIGHT、KEYCODE_SHIFT_LEFT、KEYCODE_SHIFT_RIGHT、 KEYCODE_CAPS_LOCK、KEYCODE_SCROLL_LOCK、KEYCODE_NUM_LOCK）的按压事件（KEY_ACTION_DOWN）时，请及时注入该按键的抬起事件 （KEY_ACTION_UP），以避免该按键长时间处于按压状态。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 |
+| [int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent)](#oh_input_injectkeyevent) | - | 注入按键事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API version 22开始，如果注入了修饰键（KEYCODE_META_LEFT、KEYCODE_META_RIGHT、KEYCODE_CTRL_LEFT、 KEYCODE_CTRL_RIGHT、KEYCODE_ALT_LEFT、KEYCODE_ALT_RIGHT、KEYCODE_SHIFT_LEFT、KEYCODE_SHIFT_RIGHT、 KEYCODE_CAPS_LOCK、KEYCODE_SCROLL_LOCK、KEYCODE_NUM_LOCK）的按压事件（KEY_ACTION_DOWN）时，请及时注入该按键的抬起事件 （KEY_ACTION_UP），以避免该按键长时间处于按压状态。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。 |
 | [int32_t OH_Input_GetKeySwitch(const struct Input_KeyState* keyState)](#oh_input_getkeyswitch) | - | 获取按键状态对象的按键开关。 |
 | [struct Input_KeyEvent* OH_Input_CreateKeyEvent()](#oh_input_createkeyevent) | - | 创建按键事件对象。通过调用[OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent)销毁按键事件对象。 |
 | [void OH_Input_DestroyKeyEvent(struct Input_KeyEvent** keyEvent)](#oh_input_destroykeyevent) | - | 销毁按键事件对象。 |
@@ -101,8 +101,8 @@
 | [Input_Result OH_Input_AddKeyEventHook(Input_KeyEventCallback callback)](#oh_input_addkeyeventhook) | - | 添加一个按键事件拦截钩子函数。 <br>添加后可以通过[OH_Input_RemoveKeyEventHook](capi-oh-input-manager-h.md#oh_input_removekeyeventhook)接口移除。一个进程仅支持设置一个钩子，一个应用支持多个钩子函数，后添加的生效优先级更高。 |
 | [Input_Result OH_Input_RemoveKeyEventHook(Input_KeyEventCallback callback)](#oh_input_removekeyeventhook) | - | 移除按键事件拦截钩子函数。 <br>通常与[OH_Input_AddKeyEventHook](capi-oh-input-manager-h.md#oh_input_addkeyeventhook)接口配合使用。 |
 | [Input_Result OH_Input_DispatchToNextHandler(int32_t eventId)](#oh_input_dispatchtonexthandler) | - | 重新分发按键事件。 <br>只有被钩子拦截的按键事件才能被重新分发，重新分发的事件必须保持原有优先级顺序。 <br>调用该接口后，按键事件可在3秒内重新分发。如果超过3秒，将返回[INPUT_PARAMETER_ERROR](capi-oh-input-manager-h.md#input_result)。 <br>重新分发的事件需要保证配对关系。如果重新分发了一个或多个按键按下事件[KEY_ACTION_DOWN](capi-oh-input-manager-h.md#input_keyeventaction)，再重新分发按键抬起事件[KEY_ACTION_UP](capi-oh-input-manager-h.md#input_keyeventaction)或按键动作取消事件 [KEY_ACTION_CANCEL](capi-oh-input-manager-h.md#input_keyeventaction)可以成功。 <br>如果仅分发[KEY_ACTION_UP](capi-oh-input-manager-h.md#input_keyeventaction)或[KEY_ACTION_CANCEL](capi-oh-input-manager-h.md#input_keyeventaction)按键事件，接口可以调用成功，但不会执行实际的分发动作。 <br>如果分发的事件未被钩子拦截，函数调用会成功，但不会执行实际的分发动作。 |
-| [int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent)](#oh_input_injectmouseevent) | - | 使用以指定屏幕左上角为原点的相对坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 |
-| [int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent* mouseEvent)](#oh_input_injectmouseeventglobal) | - | 使用以主屏左上角为原点的全局坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 |
+| [int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent)](#oh_input_injectmouseevent) | - | 使用以指定屏幕左上角为原点的相对坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。 |
+| [int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent* mouseEvent)](#oh_input_injectmouseeventglobal) | - | 使用以主屏左上角为原点的全局坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。 |
 | [struct Input_MouseEvent* OH_Input_CreateMouseEvent()](#oh_input_createmouseevent) | - | 创建鼠标事件对象。通过调用[OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent)销毁鼠标事件对象。 |
 | [void OH_Input_DestroyMouseEvent(struct Input_MouseEvent** mouseEvent)](#oh_input_destroymouseevent) | - | 销毁鼠标事件对象。 |
 | [void OH_Input_SetMouseEventAction(struct Input_MouseEvent* mouseEvent, int32_t action)](#oh_input_setmouseeventaction) | - | 设置鼠标事件的动作。 |
@@ -127,8 +127,8 @@
 | [int32_t OH_Input_GetMouseEventGlobalX(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventglobalx) | - | 获取鼠标事件以主屏左上角为原点的全局坐标系的X坐标。 |
 | [void OH_Input_SetMouseEventGlobalY(struct Input_MouseEvent* mouseEvent, int32_t globalY)](#oh_input_setmouseeventglobaly) | - | 设置鼠标事件以主屏左上角为原点的全局坐标系的Y坐标。 |
 | [int32_t OH_Input_GetMouseEventGlobalY(const struct Input_MouseEvent* mouseEvent)](#oh_input_getmouseeventglobaly) | - | 获取鼠标事件以主屏左上角为原点的全局坐标系的Y坐标。 |
-| [int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent)](#oh_input_injecttouchevent) | - | 使用以指定屏幕左上角为原点的相对坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 |
-| [int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent* touchEvent)](#oh_input_injecttoucheventglobal) | - | 使用以主屏左上角为原点的全局坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 |
+| [int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent)](#oh_input_injecttouchevent) | - | 使用以指定屏幕左上角为原点的相对坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。 |
+| [int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent* touchEvent)](#oh_input_injecttoucheventglobal) | - | 使用以主屏左上角为原点的全局坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。 |
 | [struct Input_TouchEvent* OH_Input_CreateTouchEvent()](#oh_input_createtouchevent) | - | 创建触屏输入事件对象。通过调用[OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent)销毁触屏输入事件对象。 |
 | [void OH_Input_DestroyTouchEvent(struct Input_TouchEvent** touchEvent)](#oh_input_destroytouchevent) | - | 销毁触屏输入事件对象。 |
 | [void OH_Input_SetTouchEventAction(struct Input_TouchEvent* touchEvent, int32_t action)](#oh_input_settoucheventaction) | - | 设置触屏输入事件的动作。 |
@@ -159,9 +159,9 @@
 | [int64_t OH_Input_GetTouchEventDownTime(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventdowntime) | - | 获取当前触屏事件对应手指/其他触屏外设最近一次按下事件发生的时间。 |
 | [Input_Result OH_Input_SetTouchEventToolType(struct Input_TouchEvent* touchEvent, Input_TouchEventToolType toolType)](#oh_input_settoucheventtooltype) | - | 设置触屏输入事件的工具类型。如果未设置toolType，默认值是Input_TouchEventToolType.TOOL_TYPE_FINGER。 |
 | [Input_TouchEventToolType OH_Input_GetTouchEventToolType(const struct Input_TouchEvent* touchEvent)](#oh_input_gettoucheventtooltype) | - | 获取触屏输入事件的工具类型。 |
-| [Input_Result OH_Input_RequestInjection(Input_InjectAuthorizeCallback callback)](#oh_input_requestinjection) | - | 当前应用申请注入权限，包括申请注入按键事件[OH_Input_InjectKeyEvent](capi-oh-input-manager-h.md#oh_input_injectkeyevent)、注入触屏输入事件[OH_Input_InjectTouchEvent](capi-oh-input-manager-h.md#oh_input_injecttouchevent)、注入鼠标事件 [OH_Input_InjectMouseEvent](capi-oh-input-manager-h.md#oh_input_injectmouseevent)等注入操作的权限。 <br>从API版本26.0.0开始，在已授予ohos.permission.CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与ohos.permission.CONTROL_DEVICE权限无关。 |
+| [Input_Result OH_Input_RequestInjection(Input_InjectAuthorizeCallback callback)](#oh_input_requestinjection) | - | 当前应用申请注入权限，包括申请注入按键事件[OH_Input_InjectKeyEvent](capi-oh-input-manager-h.md#oh_input_injectkeyevent)、注入触屏输入事件[OH_Input_InjectTouchEvent](capi-oh-input-manager-h.md#oh_input_injecttouchevent)、注入鼠标事件 [OH_Input_InjectMouseEvent](capi-oh-input-manager-h.md#oh_input_injectmouseevent)等注入操作的权限。 <br>从API版本26.0.0开始，在已授予ohos.permission.CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与ohos.permission.CONTROL_DEVICE权限无关。 <br>从API版本26.1.0开始，在已授予ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与上述权限无关。 |
 | [void OH_Input_CancelInjection()](#oh_input_cancelinjection) | - | 取消事件注入并撤销授权。 |
-| [Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus* status)](#oh_input_queryauthorizedstatus) | - | 查询当前应用注入的权限状态。 <br>从API版本26.0.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE权限而具备注入能力。 |
+| [Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus* status)](#oh_input_queryauthorizedstatus) | - | 查询当前应用注入的权限状态。 <br>从API版本26.0.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE权限而具备注入能力。 <br>从API版本26.1.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限而具备注入能力。 |
 | [Input_AxisEvent* OH_Input_CreateAxisEvent(void)](#oh_input_createaxisevent) | - | 创建轴事件对象。通过调用[OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent)销毁轴事件对象。 |
 | [Input_Result OH_Input_DestroyAxisEvent(Input_AxisEvent** axisEvent)](#oh_input_destroyaxisevent) | - | 销毁轴事件对象。 |
 | [Input_Result OH_Input_SetAxisEventAction(Input_AxisEvent* axisEvent, InputEvent_AxisAction action)](#oh_input_setaxiseventaction) | - | 设置轴事件的动作。 |
@@ -252,18 +252,18 @@
 | [Input_Result OH_Input_CursorConfig_IsFollowSystem(Input_CursorConfig *cursorConfig, bool *followSystem)](#oh_input_cursorconfig_isfollowsystem) | - | 查询自定义鼠标光标配置是否跟随系统设置调整光标大小。 |
 | [Input_Result OH_Input_SetCustomCursor(int32_t windowId, Input_CustomCursor* customCursor, Input_CursorConfig* cursorConfig)](#oh_input_setcustomcursor) | - | 设置自定义鼠标光标样式。 <br>应用窗口布局改变、热区切换、页面跳转、光标移出再回到窗口、光标在窗口不同区域移动，以上场景可能导致光标切换回系统样式，需要开发者重新设置光标样式。此接口仅支持设置本应用进程内窗口的自定义鼠标光标样式。 |
 | [Input_Result OH_Input_BindInputDeviceToDisplay(int32_t inputDeviceId, int32_t displayId)](#oh_input_bindinputdevicetodisplay) | - | 绑定指定输入设备到指定屏幕。 |
-| [typedef const OH_Input_Event* (\*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler* handler, const OH_Input_Event* event)](#oh_input_eventhandler_oneventfunc) | OH_Input_EventHandler_OnEventFunc | 定义handler接收到input事件时调用的函数。 |
+| [typedef const OH_Input_Event* (\*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler* handler, const OH_Input_Event* event)](#oh_input_eventhandler_oneventfunc) | OH_Input_EventHandler_OnEventFunc | 定义handler接收到输入事件时调用的函数。 |
 | [typedef void (\*OH_Input_EventHandler_OnDisabledFunc)(OH_Input_EventHandler* handler)](#oh_input_eventhandler_ondisabledfunc) | OH_Input_EventHandler_OnDisabledFunc | 定义handler禁用时调用的函数。当调用此函数时， handler已经被禁用，输入事件不再被拦截。 |
 | [Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask, OH_Input_EventHandler_OnEventFunc onEventFunc, OH_Input_EventHandler_OnDisabledFunc onDisabledFunc, OH_Input_EventHandler** handler)](#oh_input_eventhandler_create) | - | 创建输入事件handler。 |
 | [void OH_Input_EventHandler_Destroy(OH_Input_EventHandler* handler)](#oh_input_eventhandler_destroy) | - | 销毁输入事件的handler并释放资源。 |
-| [Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable)](#oh_input_eventhandler_enable) | - | 启用或禁用输入事件handler。每个进程只允许有一个handler。 |
+| [Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable)](#oh_input_eventhandler_enable) | - | 启用或禁用输入事件handler。每个进程只允许启用一个handler。 |
 | [Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler* handler, bool* enabled)](#oh_input_eventhandler_isenabled) | - | 查询是否启用了handler。 |
 | [Input_Result OH_Input_EventHandler_GetMask(const OH_Input_EventHandler* handler, OH_Input_EventTypeMask* mask)](#oh_input_eventhandler_getmask) | - | 查询输入事件handler的事件类型掩码。 |
 | [Input_Result OH_Input_Event_GetType(const OH_Input_Event* event, OH_Input_EventType* type)](#oh_input_event_gettype) | - | 获取输入事件的类型。 |
-| [Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent)](#oh_input_event_askeyevent) | - | 从event事件中获取只读的[Input_KeyEvent](capi-input-input-keyevent.md)。 仅在事件类型为[OH_INPUT_EVENT_KEY](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent)释放该指针，请勿对其调用 Set* 类函数。 使用现有的Get*访问器（例如[OH_Input_GetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_getkeyeventkeycode)）读取按键事件字段。 |
-| [Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent)](#oh_input_event_asmouseevent) | - | 从event事件中获取只读的[Input_MouseEvent](capi-input-input-mouseevent.md)。 仅在事件类型为[OH_INPUT_EVENT_MOUSE](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetMouseEventAction](capi-oh-input-manager-h.md#oh_input_getmouseeventaction)）读取鼠标事件字段。 |
-| [Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent)](#oh_input_event_astouchevent) | - | 从event事件中获取只读的[Input_TouchEvent](capi-input-input-touchevent.md)。 仅当事件类型为[OH_INPUT_EVENT_TOUCH](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 它返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetTouchEventAction](capi-oh-input-manager-h.md#oh_input_gettoucheventaction)）读取触摸事件字段。 |
-| [Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent)](#oh_input_event_asaxisevent) | - | 从event事件中获取只读的[Input_AxisEvent](capi-input-input-axisevent.md)。 仅当事件类型为[OH_INPUT_EVENT_AXIS](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 它仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetAxisEventAction](capi-oh-input-manager-h.md#oh_input_getaxiseventaction)）读取轴事件字段。 |
+| [Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent)](#oh_input_event_askeyevent) | - | 从输入事件中获取只读的[Input_KeyEvent](capi-input-input-keyevent.md)。 仅在事件类型为[OH_INPUT_EVENT_KEY](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_getkeyeventkeycode)）读取按键事件字段。 |
+| [Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent)](#oh_input_event_asmouseevent) | - | 从输入事件中获取只读的[Input_MouseEvent](capi-input-input-mouseevent.md)。 仅在事件类型为[OH_INPUT_EVENT_MOUSE](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetMouseEventAction](capi-oh-input-manager-h.md#oh_input_getmouseeventaction)）读取鼠标事件字段。 |
+| [Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent)](#oh_input_event_astouchevent) | - | 从输入事件中获取只读的[Input_TouchEvent](capi-input-input-touchevent.md)。 仅在事件类型为[OH_INPUT_EVENT_TOUCH](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetTouchEventAction](capi-oh-input-manager-h.md#oh_input_gettoucheventaction)）读取触摸事件字段。 |
+| [Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent)](#oh_input_event_asaxisevent) | - | 从输入事件中获取只读的[Input_AxisEvent](capi-input-input-axisevent.md)。 仅在事件类型为[OH_INPUT_EVENT_AXIS](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetAxisEventAction](capi-oh-input-manager-h.md#oh_input_getaxiseventaction)）读取轴事件字段。 |
 
 ### 变量
 
@@ -956,13 +956,13 @@ int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent)
 
 **描述：**
 
-注入按键事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API version 22开始，如果注入了修饰键（KEYCODE_META_LEFT、KEYCODE_META_RIGHT、KEYCODE_CTRL_LEFT、 KEYCODE_CTRL_RIGHT、KEYCODE_ALT_LEFT、KEYCODE_ALT_RIGHT、KEYCODE_SHIFT_LEFT、KEYCODE_SHIFT_RIGHT、 KEYCODE_CAPS_LOCK、KEYCODE_SCROLL_LOCK、KEYCODE_NUM_LOCK）的按压事件（KEY_ACTION_DOWN）时，请及时注入该按键的抬起事件 （KEY_ACTION_UP），以避免该按键长时间处于按压状态。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+注入按键事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API version 22开始，如果注入了修饰键（KEYCODE_META_LEFT、KEYCODE_META_RIGHT、KEYCODE_CTRL_LEFT、 KEYCODE_CTRL_RIGHT、KEYCODE_ALT_LEFT、KEYCODE_ALT_RIGHT、KEYCODE_SHIFT_LEFT、KEYCODE_SHIFT_RIGHT、 KEYCODE_CAPS_LOCK、KEYCODE_SCROLL_LOCK、KEYCODE_NUM_LOCK）的按压事件（KEY_ACTION_DOWN）时，请及时注入该按键的抬起事件 （KEY_ACTION_UP），以避免该按键长时间处于按压状态。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
 
 <!--Device-int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent)--><!--Device-int32_t OH_Input_InjectKeyEvent(const struct Input_KeyEvent* keyEvent)-End-->
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
-**需要权限：** ohos.permission.CONTROL_DEVICE
+**需要权限：** ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
 
 **起始版本：** 12
 
@@ -1428,13 +1428,13 @@ int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent)
 
 **描述：**
 
-使用以指定屏幕左上角为原点的相对坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+使用以指定屏幕左上角为原点的相对坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
 
 <!--Device-int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent)--><!--Device-int32_t OH_Input_InjectMouseEvent(const struct Input_MouseEvent* mouseEvent)-End-->
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
-**需要权限：** ohos.permission.CONTROL_DEVICE
+**需要权限：** ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
 
 **起始版本：** 12
 
@@ -1458,13 +1458,13 @@ int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent* mouseEven
 
 **描述：**
 
-使用以主屏左上角为原点的全局坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+使用以主屏左上角为原点的全局坐标系的坐标注入鼠标事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
 
 <!--Device-int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent* mouseEvent)--><!--Device-int32_t OH_Input_InjectMouseEventGlobal(const struct Input_MouseEvent* mouseEvent)-End-->
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
-**需要权限：** ohos.permission.CONTROL_DEVICE
+**需要权限：** ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
 
 **起始版本：** 20
 
@@ -2093,13 +2093,13 @@ int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent)
 
 **描述：**
 
-使用以指定屏幕左上角为原点的相对坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+使用以指定屏幕左上角为原点的相对坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
 
 <!--Device-int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent)--><!--Device-int32_t OH_Input_InjectTouchEvent(const struct Input_TouchEvent* touchEvent)-End-->
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
-**需要权限：** ohos.permission.CONTROL_DEVICE
+**需要权限：** ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
 
 **起始版本：** 12
 
@@ -2123,13 +2123,13 @@ int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent* touchEven
 
 **描述：**
 
-使用以主屏左上角为原点的全局坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。
+使用以主屏左上角为原点的全局坐标系的坐标注入触屏输入事件。 <br>如果当前处于用户未授权状态，且调用方未持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限，调用该接口注入事件不生效。 <br>从API version 20开始，建议先使用[OH_Input_RequestInjection](capi-oh-input-manager-h.md#oh_input_requestinjection)请求授权。然后通过[OH_Input_QueryAuthorizedStatus](capi-oh-input-manager-h.md#oh_input_queryauthorizedstatus)查询授权状态， 当授权状态为[AUTHORIZED](capi-oh-input-manager-h.md#input_injectionstatus)时，再使用该接口。 <br>从API版本26.0.0开始，持有ohos.permission.CONTROL_DEVICE权限的调用方也可以直接使用本接口。 <br>从API版本26.1.0开始，持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的调用方可以直接使用本接口。
 
 <!--Device-int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent* touchEvent)--><!--Device-int32_t OH_Input_InjectTouchEventGlobal(const struct Input_TouchEvent* touchEvent)-End-->
 
 **系统能力：** SystemCapability.MultimodalInput.Input.Core
 
-**需要权限：** ohos.permission.CONTROL_DEVICE
+**需要权限：** ohos.permission.CONTROL_DEVICE or ohos.permission.ENTERPRISE_CONTROL_DEVICE [since 26.1.0]
 
 **起始版本：** 20
 
@@ -2923,7 +2923,7 @@ Input_Result OH_Input_RequestInjection(Input_InjectAuthorizeCallback callback)
 
 **描述：**
 
-当前应用申请注入权限，包括申请注入按键事件[OH_Input_InjectKeyEvent](capi-oh-input-manager-h.md#oh_input_injectkeyevent)、注入触屏输入事件[OH_Input_InjectTouchEvent](capi-oh-input-manager-h.md#oh_input_injecttouchevent)、注入鼠标事件 [OH_Input_InjectMouseEvent](capi-oh-input-manager-h.md#oh_input_injectmouseevent)等注入操作的权限。 <br>从API版本26.0.0开始，在已授予ohos.permission.CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与ohos.permission.CONTROL_DEVICE权限无关。
+当前应用申请注入权限，包括申请注入按键事件[OH_Input_InjectKeyEvent](capi-oh-input-manager-h.md#oh_input_injectkeyevent)、注入触屏输入事件[OH_Input_InjectTouchEvent](capi-oh-input-manager-h.md#oh_input_injecttouchevent)、注入鼠标事件 [OH_Input_InjectMouseEvent](capi-oh-input-manager-h.md#oh_input_injectmouseevent)等注入操作的权限。 <br>从API版本26.0.0开始，在已授予ohos.permission.CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与ohos.permission.CONTROL_DEVICE权限无关。 <br>从API版本26.1.0开始，在已授予ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限的情况下，无需再申请注入授权。本接口的行为与上述权限无关。
 
 <!--Device-Input_Result OH_Input_RequestInjection(Input_InjectAuthorizeCallback callback)--><!--Device-Input_Result OH_Input_RequestInjection(Input_InjectAuthorizeCallback callback)-End-->
 
@@ -2967,7 +2967,7 @@ Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus* status)
 
 **描述：**
 
-查询当前应用注入的权限状态。 <br>从API版本26.0.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE权限而具备注入能力。
+查询当前应用注入的权限状态。 <br>从API版本26.0.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE权限而具备注入能力。 <br>从API版本26.1.0开始，本接口仅返回弹窗授权状态，不表示调用方是否因持有ohos.permission.CONTROL_DEVICE或ohos.permission.ENTERPRISE_CONTROL_DEVICE权限而具备注入能力。
 
 <!--Device-Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus* status)--><!--Device-Input_Result OH_Input_QueryAuthorizedStatus(Input_InjectionStatus* status)-End-->
 
@@ -5526,7 +5526,7 @@ typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_Even
 
 **描述：**
 
-定义handler接收到input事件时调用的函数。
+定义handler接收到输入事件时调用的函数。
 
 <!--Device-typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler* handler, const OH_Input_Event* event)--><!--Device-typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_EventHandler* handler, const OH_Input_Event* event)-End-->
 
@@ -5545,7 +5545,7 @@ typedef const OH_Input_Event* (*OH_Input_EventHandler_OnEventFunc)(OH_Input_Even
 
 | 类型 | 说明 |
 | -- | -- |
-| [const OH_Input_Event*](capi-input-oh-input-event.md) | 返回该事件表示将其传递给后续处理，返回NULL表示删除该事件。 |
+| [const OH_Input_Event*](capi-input-oh-input-event.md) | 返回该事件表示将其传递给后续处理，返回NULL表示拦截该事件。 |
 
 ### OH_Input_EventHandler_OnDisabledFunc()
 
@@ -5596,13 +5596,13 @@ Input_Result OH_Input_EventHandler_Create(OH_Input_EventTypeMask mask, OH_Input_
 | OH_Input_EventTypeMask mask | [in] 指定要观测的输入事件类型的位掩码。 请参见OH_Input_EventTypeMask。 |
 | [OH_Input_EventHandler_OnEventFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_oneventfunc) onEventFunc | [in] 接收到观测事件时调用的函数。 请参见[OH_Input_EventHandler_OnEventFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_oneventfunc)。 |
 | [OH_Input_EventHandler_OnDisabledFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_ondisabledfunc) onDisabledFunc | [in] 当handler因超时而被禁用时调用的函数， 请参见[OH_Input_EventHandler_OnDisabledFunc](capi-oh-input-manager-h.md#oh_input_eventhandler_ondisabledfunc)。 |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)** handler | [out] 指向[OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象的指针。在成功的时候， handler指向新创建的handler。 |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)** handler | [out] 指向[OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象的指针。成功时， handler指向新创建的handler。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
-| [Input_Result](capi-oh-input-manager-h.md#input_result) | OH_Input_EventHandler_Create 函数返回值。<br>[INPUT_SUCCESS](capi-oh-input-manager-h.md#input_result) 创建处理程序成功。<br>[INPUT_PERMISSION_DENIED](capi-oh-input-manager-h.md#input_result) 权限校验失败。<br>[INPUT_PARAMETER_ERROR](capi-oh-input-manager-h.md#input_result) 参数检查失败。原因：mask为0、onEventFunc为NULL、onDisabledFunc为NULL、handler为NULL，或mask包含不支持的位。<br>[INPUT_DEVICE_NOT_SUPPORTED](capi-oh-input-manager-h.md#input_result) 功能不支持。<br>[INPUT_SERVICE_EXCEPTION](capi-oh-input-manager-h.md#input_result) 输入服务异常，请重试。 |
+| [Input_Result](capi-oh-input-manager-h.md#input_result) | OH_Input_EventHandler_Create 函数返回值。<br>[INPUT_SUCCESS](capi-oh-input-manager-h.md#input_result) 创建handler成功。<br>[INPUT_PERMISSION_DENIED](capi-oh-input-manager-h.md#input_result) 权限校验失败。<br>[INPUT_PARAMETER_ERROR](capi-oh-input-manager-h.md#input_result) 参数检查失败。原因：mask为0、onEventFunc为NULL、onDisabledFunc为NULL、handler为NULL，或mask包含不支持的位。<br>[INPUT_DEVICE_NOT_SUPPORTED](capi-oh-input-manager-h.md#input_result) 功能不支持。<br>[INPUT_SERVICE_EXCEPTION](capi-oh-input-manager-h.md#input_result) 输入服务异常，请重试。 |
 
 ### OH_Input_EventHandler_Destroy()
 
@@ -5624,7 +5624,7 @@ void OH_Input_EventHandler_Destroy(OH_Input_EventHandler* handler)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] 要销毁的[OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象。 传入NULL不执行任何操作。 |
+| [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] 要销毁的[OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象。 传入NULL时不执行任何操作。 |
 
 ### OH_Input_EventHandler_Enable()
 
@@ -5634,7 +5634,7 @@ Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool e
 
 **描述：**
 
-启用或禁用输入事件handler。每个进程只允许有一个handler。
+启用或禁用输入事件handler。每个进程只允许启用一个handler。
 
 <!--Device-Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable)--><!--Device-Input_Result OH_Input_EventHandler_Enable(OH_Input_EventHandler* handler, bool enable)-End-->
 
@@ -5678,7 +5678,7 @@ Input_Result OH_Input_EventHandler_IsEnabled(const OH_Input_EventHandler* handle
 | 参数项 | 描述 |
 | -- | -- |
 | [const OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)* handler | [in] [OH_Input_EventHandler](capi-input-oh-input-eventhandler.md)对象。 |
-| bool* enabled | [out] 指针类型，指向使能状态。true表示handler已启用， false表示handler已禁用。 |
+| bool* enabled | [out] 指针类型，指向启用状态。true表示handler已启用， false表示handler已禁用。 |
 
 **返回值：**
 
@@ -5752,7 +5752,7 @@ Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_
 
 **描述：**
 
-从event事件中获取只读的[Input_KeyEvent](capi-input-input-keyevent.md)。 仅在事件类型为[OH_INPUT_EVENT_KEY](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent)释放该指针，请勿对其调用 Set* 类函数。 使用现有的Get*访问器（例如[OH_Input_GetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_getkeyeventkeycode)）读取按键事件字段。
+从输入事件中获取只读的[Input_KeyEvent](capi-input-input-keyevent.md)。 仅在事件类型为[OH_INPUT_EVENT_KEY](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyKeyEvent](capi-oh-input-manager-h.md#oh_input_destroykeyevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetKeyEventKeyCode](capi-oh-input-manager-h.md#oh_input_getkeyeventkeycode)）读取按键事件字段。
 
 <!--Device-Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent)--><!--Device-Input_Result OH_Input_Event_AsKeyEvent(const OH_Input_Event* event, const Input_KeyEvent** keyEvent)-End-->
 
@@ -5781,7 +5781,7 @@ Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Inpu
 
 **描述：**
 
-从event事件中获取只读的[Input_MouseEvent](capi-input-input-mouseevent.md)。 仅在事件类型为[OH_INPUT_EVENT_MOUSE](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetMouseEventAction](capi-oh-input-manager-h.md#oh_input_getmouseeventaction)）读取鼠标事件字段。
+从输入事件中获取只读的[Input_MouseEvent](capi-input-input-mouseevent.md)。 仅在事件类型为[OH_INPUT_EVENT_MOUSE](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyMouseEvent](capi-oh-input-manager-h.md#oh_input_destroymouseevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetMouseEventAction](capi-oh-input-manager-h.md#oh_input_getmouseeventaction)）读取鼠标事件字段。
 
 <!--Device-Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent)--><!--Device-Input_Result OH_Input_Event_AsMouseEvent(const OH_Input_Event* event, const Input_MouseEvent** mouseEvent)-End-->
 
@@ -5810,7 +5810,7 @@ Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Inpu
 
 **描述：**
 
-从event事件中获取只读的[Input_TouchEvent](capi-input-input-touchevent.md)。 仅当事件类型为[OH_INPUT_EVENT_TOUCH](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 它返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetTouchEventAction](capi-oh-input-manager-h.md#oh_input_gettoucheventaction)）读取触摸事件字段。
+从输入事件中获取只读的[Input_TouchEvent](capi-input-input-touchevent.md)。 仅在事件类型为[OH_INPUT_EVENT_TOUCH](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyTouchEvent](capi-oh-input-manager-h.md#oh_input_destroytouchevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetTouchEventAction](capi-oh-input-manager-h.md#oh_input_gettoucheventaction)）读取触摸事件字段。
 
 <!--Device-Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent)--><!--Device-Input_Result OH_Input_Event_AsTouchEvent(const OH_Input_Event* event, const Input_TouchEvent** touchEvent)-End-->
 
@@ -5839,7 +5839,7 @@ Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input
 
 **描述：**
 
-从event事件中获取只读的[Input_AxisEvent](capi-input-input-axisevent.md)。 仅当事件类型为[OH_INPUT_EVENT_AXIS](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 它仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetAxisEventAction](capi-oh-input-manager-h.md#oh_input_getaxiseventaction)）读取轴事件字段。
+从输入事件中获取只读的[Input_AxisEvent](capi-input-input-axisevent.md)。 仅在事件类型为[OH_INPUT_EVENT_AXIS](capi-oh-input-manager-h.md#oh_input_eventtype)时有效。 返回的指针是一个不拥有所有权的只读指针，其生命周期依附于 event。 仅在当前调用期间（即 event有效期间）有效。 请勿使用[OH_Input_DestroyAxisEvent](capi-oh-input-manager-h.md#oh_input_destroyaxisevent)释放该指针，请勿对其调用 Set* 类函数。 请使用现有的Get*访问器（例如[OH_Input_GetAxisEventAction](capi-oh-input-manager-h.md#oh_input_getaxiseventaction)）读取轴事件字段。
 
 <!--Device-Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent)--><!--Device-Input_Result OH_Input_Event_AsAxisEvent(const OH_Input_Event* event, const Input_AxisEvent** axisEvent)-End-->
 

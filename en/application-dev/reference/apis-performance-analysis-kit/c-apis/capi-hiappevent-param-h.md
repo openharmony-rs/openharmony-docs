@@ -4,6 +4,8 @@
 
 Defines the param names of all predefined events.<br> In addition to custom events associated with specific apps, you can also use predefined events for logging.<br> Sample code: <pre> ParamList list = OH_HiAppEvent_CreateParamList(); OH_HiAppEvent_AddInt32Param(list, PARAM_USER_ID, 123); int res = OH_HiAppEvent_Write("user_domain", EVENT_USER_LOGIN, BEHAVIOR, list); OH_HiAppEvent_DestroyParamList(list); </pre>
 
+**File to Include**: <hiappevent/hiappevent_param.h>
+
 **Library**: libhiappevent_ndk.z.so
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent

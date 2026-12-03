@@ -44,6 +44,7 @@ Enumerates the attribute types that can be set by ArkUI on the native side.
 - [Text Editor](capi-arkui-nodeattributetype-text-editor.md)
 - [Navigation Related Components](capi-arkui-nodeattributetype-navigation-related-components.md)
 - [Scrollable Container Component](capi-arkui-nodeattributetype-scrollable-container-component.md)
+- [Scrollable Container Component](capi-arkui-nodeattributetype-scrollable-container-component.md)
 - [EmbeddedComponent](capi-arkui-nodeattributetype-embeddedcomponent.md)
 - [Picker](capi-arkui-nodeattributetype-picker.md)
 - [Picker](capi-arkui-nodeattributetype-picker.md)

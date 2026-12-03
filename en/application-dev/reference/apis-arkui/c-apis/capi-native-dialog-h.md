@@ -82,8 +82,8 @@ Defines a set of custom dialog box APIs of ArkUI on the native side.
 | [int32_t OH_ArkUI_CustomDialog_SetBackgroundEffect(ArkUI_CustomDialogOptions* options, const ArkUI_AttributeItem* backgroundEffect)](#oh_arkui_customdialog_setbackgroundeffect) | - | Sets the background effect parameters for a dialog box. |
 | [int32_t OH_ArkUI_NativeModule_CustomDialog_SetSystemMaterialInOptions(ArkUI_CustomDialogOptions* options, ArkUI_ImmersiveMaterialHandle material)](#oh_arkui_nativemodule_customdialog_setsystemmaterialinoptions) | - | Sets the system material of the dialog box. |
 | [int32_t OH_ArkUI_NativeModule_CustomDialog_SetSystemMaterial(ArkUI_NativeDialogHandle handle, ArkUI_ImmersiveMaterialHandle material)](#oh_arkui_nativemodule_customdialog_setsystemmaterial) | - | Sets the system material of the dialog box. |
-| [int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions* options, OH_ArkUI_NativeModule_HandednessMode mode)](#oh_arkui_nativemodule_customdialog_setadapttohandednessinoptions) | - | Sets the handedness adaptation mode of the dialog box in options.<br> The dialog box offsets towards the trigger component position (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the grip hand (the hand holding the device) (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). It falls back to the current layout when no trigger component exists or the awareness service is unavailable. |
-| [int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness(ArkUI_NativeDialogHandle handle, OH_ArkUI_NativeModule_HandednessMode mode)](#oh_arkui_nativemodule_customdialog_setadapttohandedness) | - | Sets the handedness adaptation mode of the dialog box.<br> The dialog box offsets towards the trigger component position (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the grip hand (the hand holding the device) (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). It falls back to the current layout when no trigger component exists or the awareness service is unavailable. This method must be called before the <b>show</b> method. |
+| [int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions *options, OH_ArkUI_NativeModule_HandednessMode mode)](#oh_arkui_nativemodule_customdialog_setadapttohandednessinoptions) | - | Sets the handedness adaptation mode of the dialog box.<br> The dialog box is offset to the position of the trigger component( OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the hand that holds the device(OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). When no trigger component exists or the awareness service is unavailable, it falls back to the current layout. |
+| [int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness(ArkUI_NativeDialogHandle handle, OH_ArkUI_NativeModule_HandednessMode mode)](#oh_arkui_nativemodule_customdialog_setadapttohandedness) | - | Sets the handedness adaptation mode of a dialog box.<br> The dialog box is offset to the position of the trigger component( OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the hand that holds the device(OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). When no trigger component exists or the awareness service is unavailable, it falls back to the current layout. This method must be called before the <b>show</b> method. |
 
 ## Enum type description
 
@@ -1468,14 +1468,14 @@ Sets the system material of the dialog box.
 ### OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions()
 
 ```c
-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions* options, OH_ArkUI_NativeModule_HandednessMode mode)
+int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions *options, OH_ArkUI_NativeModule_HandednessMode mode)
 ```
 
 **Description**
 
-Sets the handedness adaptation mode of the dialog box in options.<br> The dialog box offsets towards the trigger component position (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the grip hand (the hand holding the device) (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). It falls back to the current layout when no trigger component exists or the awareness service is unavailable.
+Sets the handedness adaptation mode of the dialog box.<br> The dialog box is offset to the position of the trigger component( OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the hand that holds the device(OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). When no trigger component exists or the awareness service is unavailable, it falls back to the current layout.
 
-<!--Device-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions* options, OH_ArkUI_NativeModule_HandednessMode mode)--><!--Device-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions* options, OH_ArkUI_NativeModule_HandednessMode mode)-End-->
+<!--Device-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions *options, OH_ArkUI_NativeModule_HandednessMode mode)--><!--Device-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandednessInOptions(ArkUI_CustomDialogOptions *options, OH_ArkUI_NativeModule_HandednessMode mode)-End-->
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -1485,14 +1485,14 @@ Sets the handedness adaptation mode of the dialog box in options.<br> The dialog
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_CustomDialogOptions](capi-arkui-nativemodule-arkui-customdialogoptions.md)* options | [in] Indicates the pointer to the custom dialog options. |
-| [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode) mode | [in] Indicates the handedness adaptation mode. The type is [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode). |
+| [ArkUI_CustomDialogOptions](capi-arkui-nativemodule-arkui-customdialogoptions.md) *options | [in] Pointer to the custom dialog box options. It cannot be a null pointer. |
+| [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode) mode | [in] Handedness adaptation mode. The type is [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter exception occurs.</li> </ul> |
+| int32_t | <ul> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. </li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if the parameter is invalid.</li> </ul> |
 
 ### OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness()
 
@@ -1502,7 +1502,7 @@ int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness(ArkUI_NativeDial
 
 **Description**
 
-Sets the handedness adaptation mode of the dialog box.<br> The dialog box offsets towards the trigger component position (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the grip hand (the hand holding the device) (OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). It falls back to the current layout when no trigger component exists or the awareness service is unavailable. This method must be called before the <b>show</b> method.
+Sets the handedness adaptation mode of a dialog box.<br> The dialog box is offset to the position of the trigger component( OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_ANCHOR) or the hand that holds the device(OH_ARKUI_NATIVEMODULE_HANDEDNESS_MODE_FOLLOW_GRIP_HAND). When no trigger component exists or the awareness service is unavailable, it falls back to the current layout. This method must be called before the <b>show</b> method.
 
 <!--Device-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness(ArkUI_NativeDialogHandle handle, OH_ArkUI_NativeModule_HandednessMode mode)--><!--Device-int32_t OH_ArkUI_NativeModule_CustomDialog_SetAdaptToHandedness(ArkUI_NativeDialogHandle handle, OH_ArkUI_NativeModule_HandednessMode mode)-End-->
 
@@ -1514,13 +1514,13 @@ Sets the handedness adaptation mode of the dialog box.<br> The dialog box offset
 
 | Parameter | Description |
 | -- | -- |
-| [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | [in] Indicates the pointer to the custom dialog box controller. |
-| [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode) mode | [in] Indicates the handedness adaptation mode. The type is [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode). |
+| [ArkUI_NativeDialogHandle](capi-arkui-nativemodule-arkui-nativedialog8h.md) handle | [in] Pointer to the custom dialog box controller. |
+| [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode) mode | [in] Handedness adaptation mode. The type is [OH_ArkUI_NativeModule_HandednessMode](capi-native-dialog-h.md#oh_arkui_nativemodule_handednessmode). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful.</li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if a parameter exception occurs.</li> </ul> |
+| int32_t | <ul> <li>ARKUI_ERROR_CODE_NO_ERROR if the operation is successful. </li> <li>ARKUI_ERROR_CODE_PARAM_INVALID if the parameter is invalid.</li> </ul> |
 
 

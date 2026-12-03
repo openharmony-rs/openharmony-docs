@@ -12200,7 +12200,7 @@ Retrieves the length of a ValueArray.<br> This function retrieves the length of 
 
 <!--Device-ani_status (*ValueArray_GetLength)(ani_env *env, ani_valuearray array, ani_size *result)--><!--Device-ani_status (*ValueArray_GetLength)(ani_env *env, ani_valuearray array, ani_size *result)-End-->
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Parameters**:
 

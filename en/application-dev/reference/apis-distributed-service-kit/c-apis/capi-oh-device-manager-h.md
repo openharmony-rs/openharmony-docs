@@ -20,8 +20,8 @@ Provides APIs to obtain information about trusted devices and local devices.
 
 | Name | Description |
 | -- | -- |
-| [int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int &len)](#oh_devicemanager_getlocaldevicename) | Obtains the display name of the local device. The device display name involves user privacy. You need to provide a privacy statement to declare the purpose of the device display name.(Deprecated) |
-| [int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len)](#oh_devicemanager_getlocaldevicenamec) | Obtains the display name of the local device. The device display name involves user privacy. You need to provide a privacy statement to declare the purpose of the device display name. |
+| [int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int &len)](#oh_devicemanager_getlocaldevicename) | Gets the display name of the local device. The device display name involves user privacy. A privacy statement must be provided to declare the usage of the device display name. This interface can be invoked only by C++. For C projects, use [OH_DeviceManager_GetLocalDeviceNameC](capi-oh-device-manager-h.md#oh_devicemanager_getlocaldevicenamec). During migration, the len parameter is changed from reference to address(&len -> *len).(Deprecated) |
+| [int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len)](#oh_devicemanager_getlocaldevicenamec) | Gets the display name of the local device. The device display name involves user privacy. A privacy statement must be provided to declare the usage of the device display name. |
 
 ## Function description
 
@@ -33,7 +33,7 @@ int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int
 
 **Description**
 
-Obtains the display name of the local device. The device display name involves user privacy. You need to provide a privacy statement to declare the purpose of the device display name.
+Gets the display name of the local device. The device display name involves user privacy. A privacy statement must be provided to declare the usage of the device display name. This interface can be invoked only by C++. For C projects, use [OH_DeviceManager_GetLocalDeviceNameC](capi-oh-device-manager-h.md#oh_devicemanager_getlocaldevicenamec). During migration, the len parameter is changed from reference to address(&len -> *len).
 
 <!--Device-int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int &len)--><!--Device-int32_t OH_DeviceManager_GetLocalDeviceName(char **localDeviceName, unsigned int &len)-End-->
 
@@ -51,8 +51,8 @@ Obtains the display name of the local device. The device display name involves u
 
 | Parameter | Description |
 | -- | -- |
-| char **localDeviceName | Pointer to the display name of the local device. After using this API, you need to manually release resources to free up space. If the application has the ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default device name is returned. |
-| len | Character length of the display name of the local device. |
+| char **localDeviceName | [out] indicates the address pointer of the display name string of the local device. Run delete[] to release memory(delete[] *localDeviceName;). If the application has the ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default device name is returned. |
+| len | [out] indicates the length of the display name of the local device, in bytes. |
 
 **Returns**:
 
@@ -68,7 +68,7 @@ int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned in
 
 **Description**
 
-Obtains the display name of the local device. The device display name involves user privacy. You need to provide a privacy statement to declare the purpose of the device display name.
+Gets the display name of the local device. The device display name involves user privacy. A privacy statement must be provided to declare the usage of the device display name.
 
 <!--Device-int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len)--><!--Device-int32_t OH_DeviceManager_GetLocalDeviceNameC(char **localDeviceName, unsigned int *len)-End-->
 
@@ -82,8 +82,8 @@ Obtains the display name of the local device. The device display name involves u
 
 | Parameter | Description |
 | -- | -- |
-| char **localDeviceName | Pointer to the display name of the local device. After using this API, you need to manually release resources to free up space. If the application has the ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default device name is returned. |
-| unsigned int *len | Pointer to the length of the display name of the local device. After using this API, you need to manually release resources to free up space. |
+| char **localDeviceName | [out] indicates the address pointer of the display name string of the local device. Run delete[] to release memory(delete[] *localDeviceName;). If the application has the ohos.permission.READ_LOCAL_DEVICE_NAME permission, the device display name is returned. Otherwise, the default device name is returned. |
+| unsigned int *len | [out] Pointer to the address of the display name of the local device, in bytes. |
 
 **Returns**:
 

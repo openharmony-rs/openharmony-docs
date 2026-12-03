@@ -10,7 +10,7 @@
 
 **起始版本：** 26.0.0
 
-**相关模块：** [NetEthernet](capi-network-kit-netethernet.md)
+**相关模块：** [netmanager_ext](capi-network-kit-netmanager-ext.md)
 
 ## 汇总
 
@@ -51,7 +51,7 @@ int32_t OH_Ethernet_GetMacAddress(Ethernet_MacAddrInfoList *macAddrList)
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 0 - 成功。 201 - 缺少权限。<br>2200001 - 参数错误。 2200002 - 无法连接到服务。<br>2201005 - 设备信息不存在。 |
+| int32_t | **0**: 成功。<br>**201**: 缺少权限。<br>**2200001**: 参数错误。<br>**2200002**: 无法连接到服务。<br>**2201005**: 设备信息不存在。 |
 
 ### OH_Ethernet_GetNetAddress()
 
@@ -81,6 +81,6 @@ int32_t OH_Ethernet_GetNetAddress(Ethernet_NetAddrList *netAddrList)
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | 0 - 成功。 201 - 缺少权限。<br>2200001 - 参数错误。 2200002 - 无法连接到服务。<br>2201005 - 设备信息不存在。 |
+| int32_t | **0**: 成功。<br>**201**: 缺少权限。<br>**2200001**: 参数错误。<br>**2200002**: 无法连接到服务。<br>**2201005**: 设备信息不存在。 |
 
 

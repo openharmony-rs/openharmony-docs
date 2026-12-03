@@ -1,14 +1,14 @@
-# ParamListNode*
+# ParamListNode
 
 ```c
-typedef struct ParamListNode* ParamList
+typedef struct ParamListNode *ParamList
 ```
 
 ## Overview
 
 Defines the event parameter list node.
 
-<!--Device-typedef struct ParamListNode* ParamList--><!--Device-typedef struct ParamListNode* ParamList-End-->
+<!--Device-typedef struct ParamListNode *ParamList--><!--Device-typedef struct ParamListNode *ParamList-End-->
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 

@@ -44,14 +44,14 @@ Defines the data structures for the C APIs of the network connection module.
 
 | Name | Description |
 | -- | -- |
-| NETCONN_MAX_NET_SIZE 32 | Length of the netHandles array in the member variable of NetConn_NetHandleList.<br>**Since**: 11 |
-| NETCONN_MAX_BEARER_TYPE_SIZE 32 | Length of the bearerTypes array in the NetConn_NetCapabilities member variable.<br>**Since**: 11 |
-| NETCONN_MAX_CAP_SIZE 32 | Length of the netCaps array in the NetConn_NetCapabilities member variable.<br>**Since**: 11 |
-| NETCONN_MAX_ADDR_SIZE 32 | Length of the netAddrlist and dnsList arrays in the NetConn_ConnectionProperties member variable.<br>**Since**: 11 |
-| NETCONN_MAX_ROUTE_SIZE 64 | Length of the routeList array in the NetConn_ConnectionProperties member variable.<br>**Since**: 11 |
-| NETCONN_MAX_EXCLUSION_SIZE 256 | Length of the exclusionList array in the NetConn_HttpProxy member variable.<br>**Since**: 11 |
-| NETCONN_MAX_STR_LEN 256 | Length of the host array of the NetConn_HttpProxy member variable.<br>**Since**: 11 |
-| NETCONN_MAX_RTT_NUM 4 | Length of the rtts array in the NetConn_ProbeResultlnfo member variable.<br>**Since**: 20 |
+| NETCONN_MAX_NET_SIZE 32 | Length of the **netHandles** array of the [NetConn_NetHandleList](capi-netconnection-netconn-nethandlelist.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_BEARER_TYPE_SIZE 32 | Length of the **bearerTypes** array of the [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_CAP_SIZE 32 | Length of the **netCaps** array of the [NetConn_NetCapabilities](capi-netconnection-netconn-netcapabilities.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_ADDR_SIZE 32 | Length of the **netAddrList** and **dnsList** arrays of the [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_ROUTE_SIZE 64 | Length of **routeList** array of [NetConn_ConnectionProperties](capi-netconnection-netconn-connectionproperties.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_EXCLUSION_SIZE 256 | Length of the **exclusionList** array of [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_STR_LEN 256 | Length of the **host** array of [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) member variable.<br>**Since**: 11 |
+| NETCONN_MAX_RTT_NUM 4 | Length of the **rtt** array, which is a member variable of [NetConn_ProbeResultInfo](capi-netconnection-netconn-proberesultinfo.md).<br>**Since**: 20 |
 
 ### Functions
 
@@ -59,7 +59,7 @@ Defines the data structures for the C APIs of the network connection module.
 | -- | -- | -- |
 | [typedef int (\*OH_NetConn_CustomDnsResolver)(const char *host, const char *serv, const struct addrinfo *hint, struct addrinfo **res)](#oh_netconn_customdnsresolver) | OH_NetConn_CustomDnsResolver | Defines the pointer to the custom DNS resolver. |
 | [typedef void (\*OH_NetConn_AppHttpProxyChange)(NetConn_HttpProxy *proxy)](#oh_netconn_apphttpproxychange) | OH_NetConn_AppHttpProxyChange | Defines the callback invoked when the HTTP proxy information of the application changes. |
-| [typedef void (\*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy *proxy, void *userContext)](#oh_netconn_globalhttpproxyrefreshcallback) | OH_NetConn_GlobalHttpProxyRefreshCallback | Defines the one-shot callback used to receive the global HTTP proxy re-authentication result.<br> This callback is invoked at most once for each successful call to OH_NetConn_RefreshGlobalHttpProxyWithCallback. |
+| [typedef void (\*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy *proxy, void *userContext)](#oh_netconn_globalhttpproxyrefreshcallback) | OH_NetConn_GlobalHttpProxyRefreshCallback | Triggered for the result of global HTTP proxy re-authentication. |
 | [typedef void (\*OH_NetConn_NetworkAvailable)(NetConn_NetHandle *netHandle)](#oh_netconn_networkavailable) | OH_NetConn_NetworkAvailable | Defines the callback invoked when the network is available. |
 | [typedef void (\*OH_NetConn_NetCapabilitiesChange)(NetConn_NetHandle *netHandle, NetConn_NetCapabilities *netCapabilities)](#oh_netconn_netcapabilitieschange) | OH_NetConn_NetCapabilitiesChange | Defines the callback invoked when the network capabilities change. |
 | [typedef void (\*OH_NetConn_NetConnectionPropertiesChange)(NetConn_NetHandle *netHandle, NetConn_ConnectionProperties *connConnetionProperties)](#oh_netconn_netconnectionpropertieschange) | OH_NetConn_NetConnectionPropertiesChange | Defines the callback invoked when network connection properties change. |
@@ -114,7 +114,7 @@ Enumerates the network carrier types.
 | Enum item | Description |
 | -- | -- |
 | NETCONN_BEARER_CELLULAR = 0 | Cellular network.<br><!--Device-NETCONN_BEARER_CELLULAR = 0--><!--Device-NETCONN_BEARER_CELLULAR = 0-End--> |
-| NETCONN_BEARER_WIFI = 1 | Wi-Fi.<br><!--Device-NETCONN_BEARER_WIFI = 1--><!--Device-NETCONN_BEARER_WIFI = 1-End--> |
+| NETCONN_BEARER_WIFI = 1 | Wi-Fi<br><!--Device-NETCONN_BEARER_WIFI = 1--><!--Device-NETCONN_BEARER_WIFI = 1-End--> |
 | NETCONN_BEARER_BLUETOOTH = 2 | Bluetooth.<br>**Since**: 12<br><!--Device-NETCONN_BEARER_BLUETOOTH = 2--><!--Device-NETCONN_BEARER_BLUETOOTH = 2-End--> |
 | NETCONN_BEARER_ETHERNET = 3 | Ethernet.<br><!--Device-NETCONN_BEARER_ETHERNET = 3--><!--Device-NETCONN_BEARER_ETHERNET = 3-End--> |
 | NETCONN_BEARER_VPN = 4 | VPN.<br>**Since**: 12<br><!--Device-NETCONN_BEARER_VPN = 4--><!--Device-NETCONN_BEARER_VPN = 4-End--> |
@@ -138,10 +138,10 @@ Enumerates network connection error codes.
 | Enum item | Description |
 | -- | -- |
 | NETCONN_SUCCESS = 0 | Success.<br><!--Device-NETCONN_SUCCESS = 0--><!--Device-NETCONN_SUCCESS = 0-End--> |
-| NETCONN_PERMISSION_DENIED = 201 | Missing permissions.<br><!--Device-NETCONN_PERMISSION_DENIED = 201--><!--Device-NETCONN_PERMISSION_DENIED = 201-End--> |
+| NETCONN_PERMISSION_DENIED = 201 | Permission denied.<br><!--Device-NETCONN_PERMISSION_DENIED = 201--><!--Device-NETCONN_PERMISSION_DENIED = 201-End--> |
 | NETCONN_PARAMETER_ERROR = 401 | Invalid parameter.<br><!--Device-NETCONN_PARAMETER_ERROR = 401--><!--Device-NETCONN_PARAMETER_ERROR = 401-End--> |
 | NETCONN_OPERATION_FAILED = 2100002 | Service connection failure.<br><!--Device-NETCONN_OPERATION_FAILED = 2100002--><!--Device-NETCONN_OPERATION_FAILED = 2100002-End--> |
-| NETCONN_INTERNAL_ERROR = 2100003 | Internal error.1. Memory-related error, for example, insufficient memory, memory data copy failure, or memory request failure.2. Null pointer, for example, access to a released memory pointer.<br><!--Device-NETCONN_INTERNAL_ERROR = 2100003--><!--Device-NETCONN_INTERNAL_ERROR = 2100003-End--> |
+| NETCONN_INTERNAL_ERROR = 2100003 | Internal error. 1. Memory exception, for example, insufficient memory or memory copy failure. 2. Null pointer, for example, accessing a pointer to released memory.<br><!--Device-NETCONN_INTERNAL_ERROR = 2100003--><!--Device-NETCONN_INTERNAL_ERROR = 2100003-End--> |
 
 ### NetConn_PacketsType
 
@@ -212,7 +212,7 @@ Defines the callback invoked when the HTTP proxy information of the application 
 
 | Parameter | Description |
 | -- | -- |
-| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | Proxy configuration information (probably a null pointer). |
+| [NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | Changed proxy information, which may be a null pointer. |
 
 ### OH_NetConn_GlobalHttpProxyRefreshCallback()
 
@@ -222,7 +222,7 @@ typedef void (*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const 
 
 **Description**
 
-Defines the one-shot callback used to receive the global HTTP proxy re-authentication result.<br> This callback is invoked at most once for each successful call to OH_NetConn_RefreshGlobalHttpProxyWithCallback.
+Triggered for the result of global HTTP proxy re-authentication.
 
 <!--Device-typedef void (*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy *proxy, void *userContext)--><!--Device-typedef void (*OH_NetConn_GlobalHttpProxyRefreshCallback)(int32_t result, const NetConn_HttpProxy *proxy, void *userContext)-End-->
 
@@ -234,9 +234,9 @@ Defines the one-shot callback used to receive the global HTTP proxy re-authentic
 
 | Parameter | Description |
 | -- | -- |
-| int32_t result | The re-authentication result. 0 indicates success. Other values indicate failure. |
-| [const NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | The refreshed global HTTP proxy information when result is 0. If re-authentication fails, proxy is NULL.<br> The proxy object is owned by the system and is valid only during this callback invocation. The caller must not free or modify it. If the caller needs to use the proxy information after the callback returns, the caller must make a deep copy. |
-| void *userContext | The user-defined data passed to OH_NetConn_RefreshGlobalHttpProxyWithCallback. The system does not access, copy, or release it. |
+| int32_t result | Re-authentication result. **0** indicates success, and other values indicate failure. |
+| [const NetConn_HttpProxy](capi-netconnection-netconn-httpproxy.md) *proxy | When re-authentication succeeds (**result** is **0**), indicates the refreshed global HTTP proxy information. When re-authentication fails (**result** is not **0**), **proxy** is **NULL**. This **proxy**<br>object is held by the system and is valid only within this callback function. The caller must not release or modify it. If the caller needs to continue using the proxy information after the callback returns, a deep copy must be made. |
+| void *userContext | User-defined data. The system does not access, copy, or release this data. |
 
 ### OH_NetConn_NetworkAvailable()
 

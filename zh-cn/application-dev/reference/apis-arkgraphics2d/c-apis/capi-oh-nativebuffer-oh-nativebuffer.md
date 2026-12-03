@@ -1,4 +1,4 @@
-# OH_NativeBuffer（oh-nativebuffer）
+# OH_NativeBuffer
 
 ```c
 typedef struct OH_NativeBuffer OH_NativeBuffer

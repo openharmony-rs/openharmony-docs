@@ -144,7 +144,7 @@ NODE_SCROLL_OFFSET
 
 **描述：**
 
-设置Scroll组件滑动到指定位置，支持属性设置，属性重置和属性获取。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].f32 水平滑动偏移，单位为vp。取值范围：[0, +∞)，设置为小于0的值时按0处理。值为0时滚动到起始位置，值大于0时滚动到指定偏移位置。</li> <li>.value[1].f32 垂直滑动偏移，单位为vp。取值范围：[0, +∞)，设置为小于0的值时按0处理。值为0时滚动到起始位置，值大于0时滚动到指定偏移位置。</li> <li>.value[2]?.i32 可选值，滚动时长，单位为毫秒，默认值1000。滚动时长大于0或使能默认弹簧动效时，滚动带动画效果。</li> <li>.value[3]?.i32 可选值，滚动曲线，参数类型[ArkUI_AnimationCurve](capi-native-type-h.md#arkui_animationcurve)。默认值为[ARKUI_CURVE_EASE](capi-native-type-h.md#arkui_animationcurve)。</li> <li>.value[4]?.i32 可选值，是否使能默认弹簧动效，默认值为0不使能。</li> <li>.value[5]?.i32 可选值，设置动画滚动到边界是否转换为越界回弹动画，默认值为0不转换越界回弹动画。</li> <li>.value[6]?.i32 可选值，设置滚动是否可以停留在越界位置，默认值为0不停留在越界位置。该参数从API version 20开始支持。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].f32 水平滑动偏移，单位为vp。</li> <li>.value[1].f32 垂直滑动偏移，单位为vp。</li> </ul>
+设置Scroll组件滑动到指定位置，支持属性设置，属性重置和属性获取。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].f32 水平滑动偏移，单位为vp。取值范围：[0, +∞)，设置为小于0的值时按0处理。值为0时滚动到起始位置，值大于0时滚动到指定偏移位置。</li> <li>.value[1].f32 垂直滑动偏移，单位为vp。取值范围：[0, +∞)，设置为小于0的值时按0处理。值为0时滚动到起始位置，值大于0时滚动到指定偏移位置。</li> <li>.value[2]?.i32 可选值，滚动时长，单位为毫秒，默认值1000。滚动时长大于0或使能默认弹簧动效时，滚动带动画效果。</li> <li>.value[3]?.i32 可选值，滚动曲线，参数类型[ArkUI_AnimationCurve](capi-native-type-visual-h.md#arkui_animationcurve)。默认值为[ARKUI_CURVE_EASE](capi-native-type-visual-h.md#arkui_animationcurve)。</li> <li>.value[4]?.i32 可选值，是否使能默认弹簧动效，默认值为0不使能。</li> <li>.value[5]?.i32 可选值，设置动画滚动到边界是否转换为越界回弹动画，默认值为0不转换越界回弹动画。</li> <li>.value[6]?.i32 可选值，设置滚动是否可以停留在越界位置，默认值为0不停留在越界位置。该参数从API version 20开始支持。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].f32 水平滑动偏移，单位为vp。</li> <li>.value[1].f32 垂直滑动偏移，单位为vp。</li> </ul>
 
 <!--Device-NODE_SCROLL_OFFSET--><!--Device-NODE_SCROLL_OFFSET-End-->
 
@@ -1169,13 +1169,55 @@ NODE_WATER_FLOW_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING = 1010014
 设置当前WaterFlow组件是否支持在LazyForEach或Repeat中使用if/else渲染控制语法生成不包含任何子组件的空分支节点。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。
 > **说明：**
 >
-> 当通过[NODE_WATER_FLOW_SECTION_OPTION](capi-native-node-h.md)设置了[ArkUI_WaterFlowSectionOption](capi-arkui-nativemodule-arkui-waterflowsectionoption.md)分组，
-> 或通过[NODE_WATER_FLOW_LAYOUT_MODE](capi-native-node-h.md)设置为[ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode)
-> 布局模式时，设置0或1时空分支后的FlowItem都会显示。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 WaterFlow组件是否支持空分支。0：不支持，1：支持。默认值：0。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 WaterFlow组件是否支持空分支。0：不支持，1：支持。</li> </ul> 当通过[NODE_WATER_FLOW_SECTION_OPTION](capi-native-node-h.md)设置了[ArkUI_WaterFlowSectionOption](capi-arkui-nativemodule-arkui-waterflowsectionoption.md)分组， 或通过[NODE_WATER_FLOW_LAYOUT_MODE](capi-native-node-h.md)设置为[ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode) 布局模式时，设置0或1时空分支后的FlowItem都会显示。
+> 当通过[NODE_WATER_FLOW_SECTION_OPTION](capi-native-node-h.md#arkui_nodeattributetype)设置了[ArkUI_WaterFlowSectionOption](capi-arkui-nativemodule-arkui-waterflowsectionoption.md)分组，
+> 或通过[NODE_WATER_FLOW_LAYOUT_MODE](capi-native-node-h.md#arkui_nodeattributetype)设置为[ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode)
+> 布局模式时，设置0或1时空分支后的FlowItem都会显示。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 WaterFlow组件是否支持空分支。0：不支持，1：支持。默认值：0。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 WaterFlow组件是否支持空分支。0：不支持，1：支持。</li> </ul> 当通过[NODE_WATER_FLOW_SECTION_OPTION](capi-native-node-h.md#arkui_nodeattributetype)设置了[ArkUI_WaterFlowSectionOption](capi-arkui-nativemodule-arkui-waterflowsectionoption.md)分组， 或通过[NODE_WATER_FLOW_LAYOUT_MODE](capi-native-node-h.md#arkui_nodeattributetype)设置为[ARKUI_WATER_FLOW_LAYOUT_MODE_SLIDING_WINDOW](capi-water-flow-h.md#arkui_waterflowlayoutmode) 布局模式时，设置0或1时空分支后的FlowItem都会显示。
 
 <!--Device-NODE_WATER_FLOW_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING = 1010014--><!--Device-NODE_WATER_FLOW_SUPPORT_EMPTY_BRANCH_IN_LAZY_LOADING = 1010014-End-->
 
 **起始版本：** 26.0.0
+
+### NODE_WATER_FLOW_SET_HEADER
+
+```c
+NODE_WATER_FLOW_SET_HEADER = 1010015
+```
+
+**描述：**
+
+设置瀑布流组件的头部显示组件。头部显示在主轴起始端，参与瀑布流的总大小和可滚动边界。 当头部大小发生变化时，总大小和可滚动范围会相应更新。支持属性设置、属性重置和属性获取接口。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.object 参数类型为[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)，作为瀑布流组件的头部显示组件。默认值：nullptr。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.object 作为瀑布流组件头部显示组件的[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)对象。</li> </ul>
+
+<!--Device-NODE_WATER_FLOW_SET_HEADER = 1010015--><!--Device-NODE_WATER_FLOW_SET_HEADER = 1010015-End-->
+
+**起始版本：** 26.1.0
+
+### NODE_WATER_FLOW_SET_FOOTER
+
+```c
+NODE_WATER_FLOW_SET_FOOTER = 1010016
+```
+
+**描述：**
+
+设置瀑布流组件的尾部显示组件。尾部显示在主轴末端，参与瀑布流的总大小和可滚动边界。 当尾部大小发生变化时，总大小和可滚动范围会相应更新。支持属性设置、属性重置和属性获取接口。<br> 该属性的优先级高于[NODE_WATER_FLOW_FOOTER](capi-native-node-h.md#arkui_nodeattributetype)：两者同时设置时，以该属性设置的尾部为准，[NODE_WATER_FLOW_FOOTER](capi-native-node-h.md#arkui_nodeattributetype)不生效。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.object 参数类型为[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)，作为瀑布流组件的尾部显示组件。默认值：nullptr。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.object 作为瀑布流组件尾部显示组件的[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)对象。</li> </ul>
+
+<!--Device-NODE_WATER_FLOW_SET_FOOTER = 1010016--><!--Device-NODE_WATER_FLOW_SET_FOOTER = 1010016-End-->
+
+**起始版本：** 26.1.0
+
+### NODE_WATER_FLOW_STICKY
+
+```c
+NODE_WATER_FLOW_STICKY = 1010017
+```
+
+**描述：**
+
+针对通过[NODE_WATER_FLOW_SET_HEADER](capi-native-node-h.md#arkui_nodeattributetype)设置的头部显示组件、通过[NODE_WATER_FLOW_SET_FOOTER](capi-native-node-h.md#arkui_nodeattributetype)设置的尾部显示组件，设置头部是否吸顶、尾部是否吸底。 仅在设置了头部或尾部显示组件时生效。支持属性设置、属性重置和属性获取接口。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 头部和尾部显示组件的吸顶吸底样式，参数类型为[ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle)。默认值：ARKUI_STICKY_STYLE_NONE。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 头部和尾部显示组件的吸顶吸底样式，参数类型为[ArkUI_StickyStyle](capi-list-h.md#arkui_stickystyle)。</li> </ul>
+
+<!--Device-NODE_WATER_FLOW_STICKY = 1010017--><!--Device-NODE_WATER_FLOW_STICKY = 1010017-End-->
+
+**起始版本：** 26.1.0
 
 ### NODE_GRID_COLUMN_TEMPLATE
 
@@ -1367,7 +1409,7 @@ NODE_GRID_MULTI_SELECTABLE = 1013013
 
 **描述：**
 
-Grid组件是否启用鼠标框选。支持属性设置，属性重置和属性获取接口。 启用后在Grid范围内鼠标框选会触发GridItem的[NODE_GRID_ITEM_ON_SELECT](./capi-native-node-h.md)事件。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 Grid组件是否启用鼠标框选。0：不启用，1：启用。默认值：0。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 Grid组件是否启用鼠标框选。0：不启用，1：启用。</li> </ul>
+Grid组件是否启用鼠标框选。支持属性设置，属性重置和属性获取接口。 启用后在Grid范围内鼠标框选会触发GridItem的[NODE_GRID_ITEM_ON_SELECT](./capi-native-node-h.md#arkui_nodeeventtype)事件。 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br> **属性设置方法参数[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 Grid组件是否启用鼠标框选。0：不启用，1：启用。默认值：0。</li> </ul> **属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式：** <ul> <li>.value[0].i32 Grid组件是否启用鼠标框选。0：不启用，1：启用。</li> </ul>
 
 <!--Device-NODE_GRID_MULTI_SELECTABLE = 1013013--><!--Device-NODE_GRID_MULTI_SELECTABLE = 1013013-End-->
 

@@ -24,8 +24,8 @@ typedef struct NetConn_ConnectionProperties {...} NetConn_ConnectionProperties
 
 | 名称 | 描述 |
 | -- | -- |
-| char ifaceName[NETCONN_MAX_STR_LEN] | 网络接口名称。<br><!--Device-char ifaceName[NETCONN_MAX_STR_LEN]--><!--Device-char ifaceName[NETCONN_MAX_STR_LEN]-End--> |
-| char domain[NETCONN_MAX_STR_LEN] | 网络连接的域名。<br><!--Device-char domain[NETCONN_MAX_STR_LEN]--><!--Device-char domain[NETCONN_MAX_STR_LEN]-End--> |
+| char ifaceName[NETCONN_MAX_STR_LEN] | 网络接口的名称。<br><!--Device-char ifaceName[NETCONN_MAX_STR_LEN]--><!--Device-char ifaceName[NETCONN_MAX_STR_LEN]-End--> |
+| char domain[NETCONN_MAX_STR_LEN] | 网络连接的域名信息。<br><!--Device-char domain[NETCONN_MAX_STR_LEN]--><!--Device-char domain[NETCONN_MAX_STR_LEN]-End--> |
 | char tcpBufferSizes[NETCONN_MAX_STR_LEN] | TCP缓冲区大小。<br><!--Device-char tcpBufferSizes[NETCONN_MAX_STR_LEN]--><!--Device-char tcpBufferSizes[NETCONN_MAX_STR_LEN]-End--> |
 | uint16_t mtu | MTU<br><!--Device-uint16_t mtu--><!--Device-uint16_t mtu-End--> |
 | [NetConn_NetAddr](capi-netconnection-netconn-netaddr.md) netAddrList[NETCONN_MAX_ADDR_SIZE] | 地址列表。<br><!--Device-NetConn_NetAddr netAddrList[NETCONN_MAX_ADDR_SIZE]--><!--Device-NetConn_NetAddr netAddrList[NETCONN_MAX_ADDR_SIZE]-End--> |

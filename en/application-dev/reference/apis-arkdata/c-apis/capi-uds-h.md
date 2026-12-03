@@ -104,7 +104,6 @@ Defines the APIs and structs related to the uniform data structs. If the paramet
 | [OH_UDMF_VirtualItem* OH_UDMF_CreateVirtualDirectoryItem(const char* name, int64_t modifyTime)](#oh_udmf_createvirtualdirectoryitem) | - | Create a virtual directory node. |
 | [void OH_UDMF_DestroyVirtualItem(OH_UDMF_VirtualItem* item)](#oh_udmf_destroyvirtualitem) | - | Destroy a virtual node. |
 | [int OH_UDMF_SetVirtualFileSize(OH_UDMF_VirtualItem* item, int64_t size)](#oh_udmf_setvirtualfilesize) | - | Set the file size of a virtual file node. |
-| [int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item)](#oh_udmf_clearvirtualfilesize) | - | The file size that must be set for the virtual file node is cleared during the build process.<br> After clearing, the non-negative file size must be set again via [OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize) before the node can be added to the directory or used to create Virtual file information; The stat callback cannot replace this step. |
 | [int OH_UDMF_AddVirtualItemChild(OH_UDMF_VirtualItem* directory, const OH_UDMF_VirtualItem* child)](#oh_udmf_addvirtualitemchild) | - | Adds a child node to the virtual directory.<br> This interface copies <code>child</code>, and the caller still retains the ownership of the original node. |
 | [OH_UDMF_VirtualFileInfo* OH_UDMF_CreateVirtualFileInfo(const OH_UDMF_VirtualItem* itemInfo, const OH_UDMF_VirtualFileCallbacks* callbacks, void* context, OH_UDMF_VirtualFileFinalize finalize)](#oh_udmf_createvirtualfileinfo) | - | Create virtual file information.<br> This interface copies the node tree and callback table. <code>finalize</code> must be provided when <code>context</code> is not nullptr. After the interface is successfully executed, the UDMF holds the context until the last reference is released. |
 | [void OH_UDMF_DestroyVirtualFileInfo(OH_UDMF_VirtualFileInfo* info)](#oh_udmf_destroyvirtualfileinfo) | - | Destroy virtual file information.<br> When virtual file information has been attached to a file URI or unified data record, the callback state remains in effect until all related references are released. |
@@ -2206,39 +2205,6 @@ Set the file size of a virtual file node.
 | Type | Description |
 | -- | -- |
 | int | Return the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode). <ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the setting is successful. </li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that <code>item</code> is invalid, is not a file node, or <code>size</code> is a negative number. </li> </ul> |
-
-**Reference**:
-
-[Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode)
-
-
-### OH_UDMF_ClearVirtualFileSize()
-
-```c
-int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item)
-```
-
-**Description**
-
-The file size that must be set for the virtual file node is cleared during the build process.<br> After clearing, the non-negative file size must be set again via [OH_UDMF_SetVirtualFileSize](capi-uds-h.md#oh_udmf_setvirtualfilesize) before the node can be added to the directory or used to create Virtual file information; The stat callback cannot replace this step.
-
-<!--Device-int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item)--><!--Device-int OH_UDMF_ClearVirtualFileSize(OH_UDMF_VirtualItem* item)-End-->
-
-**System capability**: SystemCapability.DistributedDataManager.UDMF.Core
-
-**Since**: 26.1.0
-
-**Parameters**:
-
-| Parameter | Description |
-| -- | -- |
-| [OH_UDMF_VirtualItem](capi-udmf-oh-udmf-virtualitem.md)* item | [in,out] Virtual file node. |
-
-**Returns**:
-
-| Type | Description |
-| -- | -- |
-| int | Return the execution status code. For details, see [Udmf_ErrCode](capi-udmf-err-code-h.md#udmf_errcode). <ul> <li>[UDMF_E_OK](capi-udmf-err-code-h.md#udmf_errcode) indicates that the deletion is successful. </li> <li>[UDMF_E_INVALID_PARAM](capi-udmf-err-code-h.md#udmf_errcode) indicates that <code>item</code> is invalid or is not a file node. </li> </ul> |
 
 **Reference**:
 
