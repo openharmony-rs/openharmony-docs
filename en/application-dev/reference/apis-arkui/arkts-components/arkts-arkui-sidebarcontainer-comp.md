@@ -45,6 +45,12 @@ Creates a sidebar container.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [SideBarContainerAttribute](arkts-arkui-sidebarcontainer-comp-attribute.md#sidebarcontainerattribute) | In addition to the [universal attributes](arkts-arkui-common-comp.md), the following attributes are supported. |
+
 ### Interfaces
 
 | Name | Description |

@@ -172,7 +172,7 @@ Sets the vertical spacing between child components. If this attribute is not set
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| space | LengthMetrics &#124; undefined | Yes | Spacing between child components in the vertical direction. <br>Value range: [0, +∞) <br>If set to a value less than 0, **0vp** is used. <br>If the method parameter is **undefined**, the value is restored to **0vp**. |
+| space | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | Yes | Spacing between child components in the vertical direction. <br>Value range: [0, +∞) <br>If set to a value less than 0, **0vp** is used. <br>If the method parameter is **undefined**, the value is restored to **0vp**. @returns { LazyColumnLayoutAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## sticky
 

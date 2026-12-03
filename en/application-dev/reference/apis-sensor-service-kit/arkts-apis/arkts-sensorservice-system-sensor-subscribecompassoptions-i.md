@@ -30,6 +30,8 @@ fail?: (data: string, code: number) => void
 
 Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 8
@@ -42,13 +44,6 @@ Callback invoked when an API call fails. The callback parameters are **data** of
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -56,6 +51,8 @@ success: (data: CompassResponse) => void
 ```
 
 Callback invoked when the compass sensor data changes. The callback parameter is a **CompassResponse** object.
+
+**Type:** (data: CompassResponse) =&gt; void
 
 **Since:** 3
 
@@ -68,9 +65,3 @@ Callback invoked when the compass sensor data changes. The callback parameter is
 <!--Device-SubscribeCompassOptions-success: (data: CompassResponse) => void--><!--Device-SubscribeCompassOptions-success: (data: CompassResponse) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [CompassResponse](arkts-sensorservice-system-sensor-compassresponse-i.md) | Yes |  |

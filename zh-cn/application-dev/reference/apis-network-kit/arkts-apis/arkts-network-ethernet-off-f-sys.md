@@ -29,6 +29,7 @@ function off(type: 'interfaceStateChange', callback?: Callback<InterfaceStateInf
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'interfaceStateChange' | 是 | 订阅的事件类型，'interfaceStateChange'。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ iface: string, active: boolean }&gt; | 否 | Callback used to return the result.<br>**适用版本：** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[InterfaceStateInfo](arkts-network-ethernet-interfacestateinfo-i-sys.md)&gt; | 否 | 回调函数。返回以太网卡状态信息。<br>**适用版本：** 11 |
 
 **错误码：**

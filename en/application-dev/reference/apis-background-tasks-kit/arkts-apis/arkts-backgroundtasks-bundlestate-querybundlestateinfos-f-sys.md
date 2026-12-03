@@ -12,9 +12,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 function queryBundleStateInfos(begin: number, end: number, callback: AsyncCallback<BundleActiveInfoResponse>): void
 ```
 
-Queries usage information about each bundle within a specified period.
-
-This method queries usage information at the BY_OPTIMIZED interval by default.
+Queries the application usage duration statistics based on the specified start time and end time. This API uses an asynchronous callback to return the result.
 
 **Since:** 7
 
@@ -32,9 +30,9 @@ This method queries usage information at the BY_OPTIMIZED interval by default.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md)&gt; | Yes | the callback of queryBundleStateInfos. the [BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md) objects containing the usage information about each bundle. |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md)&gt; | Yes | Callback used to return the application usage duration statistics. |
 
 <!--Del-->
 **Examples**
@@ -63,9 +61,7 @@ bundleState.queryBundleStateInfos(0, 20000000000000, (err: BusinessError ,
 function queryBundleStateInfos(begin: number, end: number): Promise<BundleActiveInfoResponse>
 ```
 
-Queries usage information about each bundle within a specified period.
-
-This method queries usage information at the BY_OPTIMIZED interval by default.
+Queries the application usage duration statistics based on the specified start time and end time. This API uses a promise to return the result.
 
 **Since:** 7
 
@@ -83,14 +79,14 @@ This method queries usage information at the BY_OPTIMIZED interval by default.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;[BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md)&gt; | the promise returned by queryBundleStatsInfos. the [BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md) objects containing the usage information about each bundle. |
+| Promise&lt;[BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md)&gt; | Promise used to return the result. return the application usage duration statistics. |
 
 <!--Del-->
 **Examples**

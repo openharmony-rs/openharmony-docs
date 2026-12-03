@@ -44,4 +44,4 @@ Get session descriptors for a unique audio zone across different session categor
 | --- | --- |
 | [201](../../errorcode-universal.md#201-permission-denied) | permission denied |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Not System App. |
-| 6700101 | Session service is not running. |
+| [6700101](../errorcode-avsession.md#6700101-session-service-not-running) | Session service is not running. |

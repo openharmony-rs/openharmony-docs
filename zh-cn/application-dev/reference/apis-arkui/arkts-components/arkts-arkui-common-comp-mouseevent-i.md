@@ -64,22 +64,6 @@ getHistoricalPoints?(): Array<MouseHistoricalPoint>
 | --- | --- |
 | Array&lt;[MouseHistoricalPoint](arkts-arkui-common-comp-mousehistoricalpoint-i.md)&gt; | 当前帧的所有历史点信息组成的数组。 |
 
-## stopPropagation
-
-```TypeScript
-stopPropagation: () => void
-```
-
-阻塞[事件冒泡](../../../ui/arkts-interaction-basic-principles.md#事件冒泡)。
-
-**起始版本：** 8
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-MouseEvent-stopPropagation: () => void--><!--Device-MouseEvent-stopPropagation: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## action
 
 ```TypeScript
@@ -168,9 +152,9 @@ eventHandleId?: number
 
 用于事件处理的唯一标识。
 
-取值范围：0, +∞)
+取值范围：[0, +∞)
 
-**说明：** 在使用[postInputEventWithStrategy接口分发事件时会使用该字段，事件每分发一次字段会增加100000。
+**说明：** 在使用postInputEventWithStrategy接口分发事件时会使用该字段，事件每分发一次字段会增加100000。
 
 多次使用相同的eventHandleId进行事件分发将导致事件响应异常。仅在构造事件的时候需要对此字段赋值，其余情况开发者无需处理。
 
@@ -192,7 +176,7 @@ eventHandleId?: number
 globalDisplayX?: number
 ```
 
-鼠标位置在[全局坐标系](../../../windowmanager/window-terminology.md)中的X坐标。
+鼠标位置在[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)中的X坐标。
 
 单位：vp
 
@@ -216,7 +200,7 @@ globalDisplayX?: number
 globalDisplayY?: number
 ```
 
-鼠标位置在[全局坐标系](../../../windowmanager/window-terminology.md)中的Y坐标。
+鼠标位置在[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)中的Y坐标。
 
 单位：vp
 
@@ -295,6 +279,24 @@ rawDeltaY?: number
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
 <!--Device-MouseEvent-rawDeltaY?: number--><!--Device-MouseEvent-rawDeltaY?: number-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## stopPropagation
+
+```TypeScript
+stopPropagation: () => void
+```
+
+阻塞[事件冒泡](../../../ui/arkts-interaction-basic-principles.md#事件冒泡)。
+
+**类型：** () =&gt; void
+
+**起始版本：** 8
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-MouseEvent-stopPropagation: () => void--><!--Device-MouseEvent-stopPropagation: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

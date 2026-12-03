@@ -308,7 +308,18 @@ HTTP request parameters. Parameters of the string type need to be encoded before
 followRedirectPostToGet?: boolean
 ```
 
-Whether to convert POST method to GET when following 301/302/303 redirect responses. Default value: false.
+Whether to convert POST requests to GET requests when automatically following 301, 302, or 303 redirects. This parameter is valid only for POST requests. Default value: false.
+
+- true: Convert the request to a GET request and discard the request body. When the interceptor is used, the  
+Content-Type and Content-Length request headers are also removed.  
+- false: The request method is not converted and the request body is retained.  
+- When a 307, 308, or other 3xx response is received, the original request method and request body are retained,  
+regardless of the impact of this parameter.  
+- This parameter determines whether a request is a POST request based on the method field. When customMethod is  
+used to customize a POST request, set method to POST.  
+- This parameter is valid only when automatic redirection is enabled.  
+- When maxRedirects is set to 0 (disable automatic redirection) or the number of redirection times reaches the  
+upper limit, the request method is not converted and error code 2300047 is returned when any 3xx response is received.
 
 **Type:** boolean
 
@@ -360,6 +371,42 @@ value 118s. This parameter does not take effect when **reuseConnections** is set
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-HttpRequestOptions-inactivityMs?: int--><!--Device-HttpRequestOptions-inactivityMs?: int-End-->
+
+**System capability:** SystemCapability.Communication.NetStack
+
+## lowSpeedLimit
+
+```TypeScript
+lowSpeedLimit?: number
+```
+
+Low speed limit threshold in bytes per second. If the transfer speed is lower than this value for longer than lowSpeedTime, the transfer will be aborted. The value should be an integer.
+
+**Type:** number
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-HttpRequestOptions-lowSpeedLimit?: int--><!--Device-HttpRequestOptions-lowSpeedLimit?: int-End-->
+
+**System capability:** SystemCapability.Communication.NetStack
+
+## lowSpeedTime
+
+```TypeScript
+lowSpeedTime?: number
+```
+
+Low speed duration threshold in milliseconds. If the transfer speed is lower than lowSpeedLimit for longer than this value, the transfer will be aborted. The value should be an integer.
+
+**Type:** number
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-HttpRequestOptions-lowSpeedTime?: int--><!--Device-HttpRequestOptions-lowSpeedTime?: int-End-->
 
 **System capability:** SystemCapability.Communication.NetStack
 
@@ -626,6 +673,24 @@ the length limit is exceeded or the value is an empty string, the setting does n
 **Since:** 23
 
 <!--Device-HttpRequestOptions-sniHostName?: string--><!--Device-HttpRequestOptions-sniHostName?: string-End-->
+
+**System capability:** SystemCapability.Communication.NetStack
+
+## sslServerHostnameVerification
+
+```TypeScript
+sslServerHostnameVerification?: boolean
+```
+
+The host name required for SSL server host name verification. The default value of sslServerHostnameVerify is true. When sslServerHostnameVerify is set to false, domain name verification is disabled. In this scenario, the certificate domain name verification is ignored when the IP address is used for connection. Default value: true.
+
+**Type:** boolean
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-HttpRequestOptions-sslServerHostnameVerification?: boolean--><!--Device-HttpRequestOptions-sslServerHostnameVerification?: boolean-End-->
 
 **System capability:** SystemCapability.Communication.NetStack
 

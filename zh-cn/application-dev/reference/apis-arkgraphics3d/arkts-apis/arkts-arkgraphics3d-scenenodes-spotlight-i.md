@@ -8,12 +8,6 @@ export interface SpotLight extends Light
 
 聚光灯会朝某个方向发出锥形光，强度随着圆锥角度的衰减由innerAngle和outerAngle两个参数定义。另外与点光源类似，强度也会随着距离光源位置的增加而衰减。
 
-> **注意：**
-> 
-> 用户需要保证设置的innerAngle与outerAngle值是合理的。
-> 当outerAngle设置的值大于PI/2时，内部会强制其等于PI/2。
-> 当outerAngle设置的值小于innerAngle时，内部会强制其等于innerAngle。
-
 **继承/实现关系：** SpotLight extends [Light](arkts-arkgraphics3d-scenenodes-light-i.md)
 
 **起始版本：** 12
@@ -28,7 +22,7 @@ export interface SpotLight extends Light
 innerAngle?: number
 ```
 
-从聚光灯中心到开始衰减的角度，对应圆锥的半顶角，在这个圆锥体内光强不随角度衰减。单位为弧度（rad），默认值为0。设置的值必须大于等于0，小于等于outerAngle。
+从聚光灯中心到开始衰减的角度，对应圆锥的半顶角，在这个圆锥体内光强不随角度衰减。单位为弧度（rad），默认值为0。有效取值范围为[0, outerAngle]。当设置值小于0时，生效值为0；当设置值大于outerAngle时，生效值为outerAngle。
 
 **类型：** number
 
@@ -46,7 +40,7 @@ innerAngle?: number
 outerAngle?: number
 ```
 
-从聚光灯中心到衰减结束的角度，对应圆锥的半顶角，在这个圆锥体外不再有光强度。单位为弧度（rad），默认值为PI/4。设置的值必须大于等于innerAngle，小于等于PI/2。
+从聚光灯中心到衰减结束的角度，对应圆锥的半顶角，在这个圆锥体外不再有光强度。单位为弧度（rad），默认值为PI/4。有效取值范围为[innerAngle, PI/2]。当设置值大于PI/2时，生效值为PI/2；当设置值小于innerAngle时，生效值为innerAngle。
 
 **类型：** number
 

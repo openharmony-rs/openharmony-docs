@@ -32,24 +32,6 @@ Obtains the P2P peer device list. This API uses a promise to return the result.
 | --- | --- |
 | Promise&lt;[WifiP2pDevice](arkts-connectivity-wifi-wifip2pdevice-i.md)[]&gt; | Promise used to return the peer device list. |
 
-**Examples**
-
-```TypeScript
-import wifi from '@ohos.wifi';
-
-wifi.getP2pPeerDevices((err, data:wifi.WifiP2pDevice) => {
-   if (err) {
-       console.error("get P2P peer devices error");
-       return;
-   }
-  console.info("get P2P peer devices: " + JSON.stringify(data));
-});
-
-wifi.getP2pPeerDevices().then(data => {
-  console.info("get P2P peer devices: " + JSON.stringify(data));
-});
-```
-
 
 ## getP2pPeerDevices
 
@@ -79,4 +61,18 @@ Obtains the P2P peer device list. This API uses an asynchronous callback to retu
 
 **Examples**
 
-See [getP2pPeerDevices](#getp2ppeerdevices)
+```TypeScript
+import wifi from '@ohos.wifi';
+
+wifi.getP2pPeerDevices((err, data:wifi.WifiP2pDevice) => {
+   if (err) {
+       console.error("get P2P peer devices error");
+       return;
+   }
+  console.info("get P2P peer devices: " + JSON.stringify(data));
+});
+
+wifi.getP2pPeerDevices().then(data => {
+  console.info("get P2P peer devices: " + JSON.stringify(data));
+});
+```

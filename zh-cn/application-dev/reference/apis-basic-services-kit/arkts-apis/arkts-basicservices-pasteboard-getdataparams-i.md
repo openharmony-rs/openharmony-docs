@@ -18,22 +18,6 @@ interface GetDataParams
 import { pasteboard } from '@kit.BasicServicesKit';
 ```
 
-## progressListener
-
-```TypeScript
-progressListener?: ProgressListener
-```
-
-定义进度数据变化的订阅函数，用于获取粘贴过程的进度。仅当progressIndicator设置为NONE时此参数才生效，可设置该项自行处理进度显示；当progressIndicator设置为DEFAULT时此参数无效。默认为空（不监听进度）。
-
-**起始版本：** 15
-
-**原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
-
-<!--Device-GetDataParams-progressListener?: ProgressListener--><!--Device-GetDataParams-progressListener?: ProgressListener-End-->
-
-**系统能力：** SystemCapability.MiscServices.Pasteboard
-
 ## destUri
 
 ```TypeScript
@@ -89,6 +73,26 @@ progressIndicator: ProgressIndicator
 **原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
 
 <!--Device-GetDataParams-progressIndicator: ProgressIndicator--><!--Device-GetDataParams-progressIndicator: ProgressIndicator-End-->
+
+**系统能力：** SystemCapability.MiscServices.Pasteboard
+
+## progressListener
+
+```TypeScript
+progressListener?: ProgressListener
+```
+
+定义进度数据变化的订阅函数，用于获取粘贴过程的进度。仅当progressIndicator设置为NONE时此参数才生效，可设置该项自行处理进度显示；当progressIndicator设置为DEFAULT时此参数无效。默认为空（不监听进度）。
+
+**类型：** [ProgressListener](arkts-basicservices-pasteboard-progresslistener-t.md)
+
+**默认值：** -
+
+**起始版本：** 15
+
+**原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
+
+<!--Device-GetDataParams-progressListener?: ProgressListener--><!--Device-GetDataParams-progressListener?: ProgressListener-End-->
 
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 

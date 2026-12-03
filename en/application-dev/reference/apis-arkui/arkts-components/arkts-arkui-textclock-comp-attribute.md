@@ -310,6 +310,7 @@ The following table shows how different settings of **format** work out.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string | Yes | Time format to display. <br>Since API version 20, the Resource type is supported.<br>**Since:** 8 - 19 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Time format to display. <br>Since API version 20, the Resource type is supported.<br>**Since:** 20 |
 
 ## onDateChange
@@ -366,4 +367,4 @@ Sets the text shadow effect. This API supports passing an array as the input par
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) &#124; Array&lt;[ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md)&gt; | Yes | Text shadow effect. Supports a single shadow object or an array of shadow objects to achieve multiple shadow effects. The ShadowOptions object contains attributes such as radius (blur radius), color (shadow color), offsetX (X-axis offset), and offsetY (Y-axis offset). <br>The fill field and the smart color picking mode are not supported. For details about the attributes, see [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md). |
+| value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) &#124; Array&lt;[ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md)&gt; | Yes | Text shadow effect. Supports a single shadow object or an array of shadow objects to achieve multiple shadow effects. The ShadowOptions object contains attributes such as radius (blur radius), color (shadow color), offsetX (X-axis offset), and offsetY (Y-axis offset). <br>The fill field and the smart color picking mode are not supported. For details about the attributes, see ShadowOptions. |

@@ -33,33 +33,3 @@ Input method extension information for storing custom key‑value pairs. These k
 <!--Device-InputMethodExtraConfig-customSettings: Record<string, CustomValueType>--><!--Device-InputMethodExtraConfig-customSettings: Record<string, CustomValueType>-End-->
 
 **System capability:** SystemCapability.MiscServices.InputMethodFramework
-
-**Examples**
-
-```TypeScript
-// The following code must be executed on the page of EntryAbility.
-@Entry
-@Component
-struct Index2 {
-  // 1. Construct the input method extension information.
-  private extraConfig: InputMethodExtraConfig = {
-    customSettings: {
-      'inputMode': 'chat',
-      'showEmojiPanel': true,
-      'themeColor': 'dark',
-      'autoCapitalize': false
-    }
-  };
-
-  build() {
-    Column() {
-      TextInput()
-        .onWillAttachIME((client: IMEClient): void => {
-          client.setExtraConfig(this.extraConfig);
-        })
-    }
-    .height('100%')
-    .width('100%')
-  }
-}
-```

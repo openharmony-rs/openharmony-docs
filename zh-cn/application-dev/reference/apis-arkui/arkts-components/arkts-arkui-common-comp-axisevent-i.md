@@ -4,15 +4,9 @@
 declare interface AxisEvent extends BaseEvent
 ```
 
-轴事件的对象说明，继承于[BaseEvent](arkts-arkui-common-comp-baseevent-i.md)。
-
 **继承/实现关系：** AxisEvent extends [BaseEvent](arkts-arkui-common-comp-baseevent-i.md)
 
-**起始版本：** 17
-
 <!--Device-unnamed-declare interface AxisEvent extends BaseEvent--><!--Device-unnamed-declare interface AxisEvent extends BaseEvent-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## getCurrentLocalPosition
 
@@ -84,7 +78,7 @@ getPinchAxisScaleValue(): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | 双指缩放比例。<br> **说明：** 缩放比例指的是触控板双指缩放事件触发过程中双指当前的距离与双指最初按下时的距离的比值。<br>默认值：0 <br>取值范围：[0, +∞)<br> |
+| number | 双指缩放比例。<br> **说明：** 缩放比例指的是触控板双指缩放事件触发过程中双指当前的距离与双指最初按下时的距离的比值。<br>默认值：0 <br>取值范围：[0, +∞)<br> @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @atomicservice @since 21 dynamic |
 
 ## getVerticalAxisValue
 
@@ -212,9 +206,9 @@ eventHandleId?: number
 
 用于事件处理的唯一标识。
 
-取值范围：0, +∞)
+取值范围：[0, +∞)
 
-**说明：** 在使用[postInputEventWithStrategy接口分发事件时会使用该字段，事件每分发一次字段会增加100000。
+**说明：** 在使用postInputEventWithStrategy接口分发事件时会使用该字段，事件每分发一次字段会增加100000。
 
 多次使用相同的eventHandleId进行事件分发将导致事件响应异常。仅在构造事件的时候需要对此字段赋值，其余情况开发者无需处理。
 
@@ -236,7 +230,7 @@ eventHandleId?: number
 globalDisplayX?: number
 ```
 
-鼠标光标在[全局坐标系](../../../windowmanager/window-terminology.md)中的X坐标。
+鼠标光标在[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)中的X坐标。
 
 单位：vp
 
@@ -260,7 +254,7 @@ globalDisplayX?: number
 globalDisplayY?: number
 ```
 
-鼠标光标在[全局坐标系](../../../windowmanager/window-terminology.md)中的Y坐标。
+鼠标光标在[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)中的Y坐标。
 
 单位：vp
 

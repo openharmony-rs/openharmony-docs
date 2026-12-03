@@ -12,24 +12,6 @@ declare interface ItemDragEventHandler
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## onMoveThrough
-
-```TypeScript
-onMoveThrough?: OnMoveHandler
-```
-
-当项目通过其他项目移动时，会触发此回调。
-
-**起始版本：** 20
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
-
-<!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler--><!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## onDragStart
 
 ```TypeScript
@@ -87,5 +69,25 @@ onLongPress?: Callback<number>
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
 <!--Device-ItemDragEventHandler-onLongPress?: Callback<number>--><!--Device-ItemDragEventHandler-onLongPress?: Callback<number>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onMoveThrough
+
+```TypeScript
+onMoveThrough?: OnMoveHandler
+```
+
+当项目通过其他项目移动时，会触发此回调。
+
+**类型：** [OnMoveHandler](arkts-arkui-common-comp-onmovehandler-t.md)
+
+**起始版本：** 20
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
+
+<!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler--><!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

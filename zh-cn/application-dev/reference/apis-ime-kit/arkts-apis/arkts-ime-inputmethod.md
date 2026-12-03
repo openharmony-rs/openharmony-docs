@@ -42,6 +42,10 @@ import { inputMethod } from '@kit.IMEKit';
 | [getDefaultInputMethod](arkts-ime-inputmethod-getdefaultinputmethod-f.md#getdefaultinputmethod-1) | 获取默认输入法。 |
 | [getSetting](arkts-ime-inputmethod-getsetting-f.md#getsetting-1) | 获取客户端设置实例[InputMethodSetting](arkts-ime-inputmethod-inputmethodsetting-i.md)。<br> <br>含义/功能：获取输入法设置实例，用于查询输入法列表、订阅输入法变化事件、查询面板可见性等配置管理操作。<br> <br>使用场景：当应用需要查询已安装/已激活输入法列表、订阅输入法切换事件、或显示输入法选择对话框时，必须先通过此接口获取InputMethodSetting实例。<br> <br>使用后效果：返回一个InputMethodSetting实例，后续可通过该实例调用getInputMethods、listInputMethodSubtype、on('imeChange')等接口。 |
 | [getSystemInputMethodConfigAbility](arkts-ime-inputmethod-getsysteminputmethodconfigability-f.md#getsysteminputmethodconfigability-1) | 获取系统输入法设置界面Ability信息。 |
+| [injectText](arkts-ime-inputmethod-injecttext-f.md#injecttext-1) | 将文本注入到前台应用程序的当前焦点编辑框中。该接口使用promise返回的结果。<br> <br>  > **注意** <br> <br> > 此接口仅在PC设备上支持。 |
+| [injectTextSync](arkts-ime-inputmethod-injecttextsync-f.md#injecttextsync-1) | 将文本注入到前台应用程序的当前焦点编辑框中。<br> <br>  > **注意** <br> <br> > 此接口仅在PC设备上支持。 |
+| [injectTextWithWindowId](arkts-ime-inputmethod-injecttextwithwindowid-f.md#injecttextwithwindowid-1) | 将文本注入到指定窗口所属应用程序的当前焦点编辑框中。使用promise异步回调。<br> <br>  > **注意** <br> > <br> > 此接口仅在PC设备上支持。<br> > <br> > 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已与输入法绑定，仍可成功注入。 |
+| [injectTextWithWindowIdSync](arkts-ime-inputmethod-injecttextwithwindowidsync-f.md#injecttextwithwindowidsync-1) | 将文本注入到指定窗口所属应用程序的当前焦点编辑框中。<br> <br>  > **注意** <br> > <br> > 此接口仅在PC设备上支持。<br> > <br> 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已与输入法绑定，仍可成功注入。 |
 | [offAttachmentDidFail](arkts-ime-inputmethod-offattachmentdidfail-f.md#offattachmentdidfail-1) | 取消订阅绑定失败事件。使用callback异步回调。 |
 | [onAttachmentDidFail](arkts-ime-inputmethod-onattachmentdidfail-f.md#onattachmentdidfail-1) | 订阅绑定失败事件。使用callback异步回调。 |
 | [setSimpleKeyboardEnabled](arkts-ime-inputmethod-setsimplekeyboardenabled-f.md#setsimplekeyboardenabled-1) | 编辑框应用设置简单键盘标志。 |

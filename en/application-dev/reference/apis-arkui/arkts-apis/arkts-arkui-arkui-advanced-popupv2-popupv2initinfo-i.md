@@ -172,7 +172,7 @@ onClose?: Callback<void>
 
 Callback for the **PopupV2** close button. No close button callback is set by default.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.0
 

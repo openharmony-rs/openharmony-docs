@@ -38,7 +38,7 @@ Sets the animation curve for page turning of the **Tabs**. For common curves, se
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| curve | Curve &#124; ICurve | Yes | Animation curve for page turning of the **Tabs**.<br>Default value:<br>When a **TabContent** is swiped to turn pages, the default value is **interpolatingSpring(-1, 1, 228, 30)**.<br>When a tab bar tab is tapped or the **changeIndex** API of **TabsController** is called to turn pages, the default value is **cubicBezierCurve(0.2, 0.0, 0.1, 1.0)**.<br>When a custom animation curve is set, the set animation curve is used for both swiping to turn pages and tapping a tab or calling **changeIndex** to turn pages. |
+| curve | Curve &#124; [ICurve](arkts-arkui-common-comp-icurve-i.md) | Yes | Animation curve for page turning of the **Tabs**.<br>Default value:<br>When a **TabContent** is swiped to turn pages, the default value is **interpolatingSpring(-1, 1, 228, 30)**.<br>When a tab bar tab is tapped or the **changeIndex** API of **TabsController** is called to turn pages, the default value is **cubicBezierCurve(0.2, 0.0, 0.1, 1.0)**.<br>When a custom animation curve is set, the set animation curve is used for both swiping to turn pages and tapping a tab or calling **changeIndex** to turn pages. |
 
 ## animationDuration
 
@@ -64,7 +64,7 @@ For curves not controlled by animationDuration, see the [Interpolation calculati
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Animation duration for page switching of **Tabs**.<br>Default value:<br>Since API version 10, when this attribute is not set or is set to null, the default value is 0, that is, no animation is applied to page switching of **Tabs**. When it is set to a value less than 0 or undefined, the default value is 300.<br>Since API version 11, when this attribute is not set or is set to an abnormal value, and tab bar is set to the BottomTabBarStyle style, the default value is 0. When tab bar is set to another style, the default value is 300.<br>Unit: ms<br>Value range: [0, +∞) |
+| value | number | Yes | Animation duration for page switching of **Tabs**.<br>Default value:<br>API version 10 and earlier, when this attribute is not set or is set to null, the default value is 0, that is, no animation is applied to page switching of **Tabs**. When it is set to a value less than 0 or undefined, the default value is 300.<br>Since API version 11, when this attribute is not set or is set to an abnormal value, and tab bar is set to the BottomTabBarStyle style, the default value is 0. When tab bar is set to another style, the default value is 300.<br>Unit: ms<br>Value range: [0, +∞) @returns { TabsAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**Since:** 10 |
 
 ## animationMode
 
@@ -230,7 +230,7 @@ Sets the floating style of the tab bar.
 > **NOTE:** 
 > 
 > The floating style allows the tab bar to be displayed in a floating manner at the bottom of the **Tabs**. This
-> API takes effect only when [barOverlap](#baroverlap-1) is **true**,
+> API takes effect only when [barOverlap](#baroverlap) is **true**,
 > [vertical](#vertical) is **false**, and [barPosition](#barposition) is
 > **BarPosition.End**.
 
@@ -296,6 +296,7 @@ In versions earlier than API version 14, if **barHeight** is set to a fixed valu
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number | Yes | Height value of the tab bar.<br>Default value:<br>When the style is not set or a custom style is set through **CustomBuilder** and the **vertical** attribute is **false**, the default value is 56vp.<br>When the style is not set or a custom style is set through **CustomBuilder** and the **vertical** attribute is **true**, the default value is the height of the **Tabs**.<br>When the [SubTabBarStyle](arkts-arkui-tabcontent-comp-subtabbarstyle-c.md) style is set and the **vertical** attribute is **false**, the default value is 56vp.<br>When the **SubTabBarStyle** style is set and the **vertical** attribute is **true**, the default value is the height of the **Tabs**.<br>When the [BottomTabBarStyle](arkts-arkui-tabcontent-comp-bottomtabbarstyle-c.md) style is set and the **vertical** attribute is **true**, the default value is the height of the **Tabs**.<br>When the BottomTabBarStyle style is set and the **vertical** attribute is **false**, the default value is 56vp. Starting from API version 12, the default value changes to 48vp.<br>**Since:** 7 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Height value of the tab bar.<br>Default value:<br>When the style is not set or a custom style is set through **CustomBuilder** and the **vertical** attribute is **false**, the default value is 56vp.<br>When the style is not set or a custom style is set through **CustomBuilder** and the **vertical** attribute is **true**, the default value is the height of the **Tabs**.<br>When the [SubTabBarStyle](arkts-arkui-tabcontent-comp-subtabbarstyle-c.md) style is set and the **vertical** attribute is **false**, the default value is 56vp.<br>When the **SubTabBarStyle** style is set and the **vertical** attribute is **true**, the default value is the height of the **Tabs**.<br>When the [BottomTabBarStyle](arkts-arkui-tabcontent-comp-bottomtabbarstyle-c.md) style is set and the **vertical** attribute is **true**, the default value is the height of the **Tabs**.<br>When the BottomTabBarStyle style is set and the **vertical** attribute is **false**, the default value is 56vp. Starting from API version 12, the default value changes to 48vp.<br>**Since:** 8 |
 
 ## barHeight
@@ -509,6 +510,7 @@ Sets the width of the tab bar. If the set value is less than 0 or greater than t
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number | Yes | Width of the tab bar.<br>Default value:<br>If [SubTabBarStyle](arkts-arkui-tabcontent-comp-subtabbarstyle-c.md) and [BottomTabBarStyle](arkts-arkui-tabcontent-comp-bottomtabbarstyle-c.md) are not set for the tab bar and the **vertical** attribute is **false**, the default value is the width of the **Tabs**.<br>If **SubTabBarStyle** and **BottomTabBarStyle** are not set for the tab bar and the **vertical** attribute is **true**, the default value is 56 vp.<br>If **SubTabBarStyle** is set and the **vertical** attribute is **false**, the default value is the width of the **Tabs**.<br>If **SubTabBarStyle** is set and the **vertical** attribute is **true**, the default value is 56 vp.<br>If **BottomTabBarStyle** is set and the **vertical** attribute is **true**, the default value is 96 vp. <br>If **BottomTabBarStyle** is set and the **vertical** attribute is **false**, the default value is the width of the **Tabs**.<br>**Since:** 7 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Width of the tab bar.<br>Default value:<br>If [SubTabBarStyle](arkts-arkui-tabcontent-comp-subtabbarstyle-c.md) and [BottomTabBarStyle](arkts-arkui-tabcontent-comp-bottomtabbarstyle-c.md) are not set for the tab bar and the **vertical** attribute is **false**, the default value is the width of the **Tabs**.<br>If **SubTabBarStyle** and **BottomTabBarStyle** are not set for the tab bar and the **vertical** attribute is **true**, the default value is 56 vp.<br>If **SubTabBarStyle** is set and the **vertical** attribute is **false**, the default value is the width of the **Tabs**.<br>If **SubTabBarStyle** is set and the **vertical** attribute is **true**, the default value is 56 vp.<br>If **BottomTabBarStyle** is set and the **vertical** attribute is **true**, the default value is 96 vp. <br>If **BottomTabBarStyle** is set and the **vertical** attribute is **false**, the default value is the width of the **Tabs**.<br>**Since:** 8 |
 
 ## cachedMaxCount
@@ -533,8 +535,8 @@ Sets the maximum number of cached child components and the cache mode. If this a
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| count | number | Yes | Maximum number of cached child components.<br>Value range: [0, +∞). If the value is set to a number less than 0, the child components are not subject to cache management. When the number of cached child components exceeds this value, the child components that are no longer needed are automatically released. |
-| mode | [TabsCacheMode](arkts-arkui-tabs-comp-tabscachemode-e.md) | Yes | Cache mode of the child components.<br>Default value: **TabsCacheMode.CACHE_BOTH_SIDE** |
+| count | number | Yes | Maximum number of cached child components.<br>Value range: [0, +∞). If the value is set to a number less than 0, the child components are not subject to cache management. When the number of cached child components exceeds this value, the child components that are no longer needed are automatically released. @param { TabsCacheMode } mode - Cache mode of the child components.<br>Default value: **TabsCacheMode.CACHE_BOTH_SIDE** @returns { TabsAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 19 dynamic |
+| mode | [TabsCacheMode](arkts-arkui-tabs-comp-tabscachemode-e.md) | Yes |  |
 
 ## customContentTransition
 
@@ -579,6 +581,7 @@ changed to Stack layout. If the developer does not proactively set the [zIndex](
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| delegate | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the custom **Tabs** page switching animation starts.<br>**Since:** 11 - 17 |
 | delegate | [TabsCustomContentTransitionCallback](arkts-arkui-tabs-comp-tabscustomcontenttransitioncallback-t.md) | Yes | Callback invoked when the custom **Tabs** page switching animation starts.<br>**Since:** 18 |
 
 ## divider
@@ -775,6 +778,7 @@ Triggered when the switching animation ends, including when the gesture is inter
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| handler | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the switching animation ends.<br>**Since:** 11 - 17 |
 | handler | [OnTabsAnimationEndCallback](arkts-arkui-tabs-comp-ontabsanimationendcallback-t.md) | Yes | Callback invoked when the switching animation ends.<br>**Since:** 18 |
 
 ## onAnimationStart
@@ -799,6 +803,7 @@ Triggered when the switching animation starts. When [animationDuration](#animati
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| handler | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the switching animation starts.<br>**Since:** 11 - 17 |
 | handler | [OnTabsAnimationStartCallback](arkts-arkui-tabs-comp-ontabsanimationstartcallback-t.md) | Yes | Callback triggered when the switching animation starts.<br>**Since:** 18 |
 
 ## onBarDisplayModeChange
@@ -823,7 +828,7 @@ Triggered after the TabBar display mode changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[TabBarDisplayMode](arkts-arkui-tabs-comp-tabbardisplaymode-e.md)&gt;&gt; | Yes | Display mode change callback. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TabBarDisplayMode](arkts-arkui-tabs-comp-tabbardisplaymode-e.md)&gt;&gt; | Yes | Display mode change callback. |
 
 ## onChange
 
@@ -860,7 +865,8 @@ This event is triggered when any of the following conditions is met:
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | Yes | Index of the currently displayed tab, starting from 0.<br>**Since:** 18 |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Index of the currently displayed tab, starting from 0.<br>**Since:** 7 - 17 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | Yes | Index of the currently displayed tab, starting from 0.<br>**Since:** 18 |
 
 ## onContentDidScroll
 
@@ -924,6 +930,7 @@ the keyboard after a tab bar tab gains focus.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| handler | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback for customizing the **Tabs** page switching interception capability, triggered when a new page is about to be displayed.<br>**Since:** 12 - 17 |
 | handler | [OnTabsContentWillChangeCallback](arkts-arkui-tabs-comp-ontabscontentwillchangecallback-t.md) | Yes | Callback for customizing the **Tabs** page switching interception capability, triggered when a new page is about to be displayed.<br>**Since:** 18 |
 
 ## onGestureSwipe
@@ -953,6 +960,7 @@ Triggered frame by frame during the swipe of the page, used to listen for the re
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| handler | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered frame by frame during the swipe of the page.<br>**Since:** 11 - 17 |
 | handler | [OnTabsGestureSwipeCallback](arkts-arkui-tabs-comp-ontabsgestureswipecallback-t.md) | Yes | Callback triggered frame by frame during the swipe of the page.<br>**Since:** 18 |
 
 ## onSelected
@@ -994,7 +1002,55 @@ is called, triggering the switching animation.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | Yes | Index of the currently selected element. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | Yes | Index of the currently selected element. |
+
+## onShouldBuiltInRecognizerParallelWith
+
+```TypeScript
+onShouldBuiltInRecognizerParallelWith(callback: Optional<ShouldBuiltInRecognizerParallelWithCallback>)
+```
+
+Provides a callback to set the parallel relationship between the built-in gesture of the **Tabs** component and gestures of other components in the response chain.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-TabsAttribute-onShouldBuiltInRecognizerParallelWith(callback: Optional<ShouldBuiltInRecognizerParallelWithCallback>): TabsAttribute--><!--Device-TabsAttribute-onShouldBuiltInRecognizerParallelWith(callback: Optional<ShouldBuiltInRecognizerParallelWithCallback>): TabsAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ShouldBuiltInRecognizerParallelWithCallback](arkts-arkui-common-comp-shouldbuiltinrecognizerparallelwithcallback-t.md)&gt; | Yes | A callback instance used when a component is doing touch test. |
+
+## onSidebarStatusChange
+
+```TypeScript
+onSidebarStatusChange(callback: Optional<Callback<TabsSidebarStatus>>)
+```
+
+This callback is triggered when the display status of the sidebar tabbar changes. This callback is triggered only when the sidebar stepless drag function is enabled.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-TabsAttribute-onSidebarStatusChange(callback: Optional<Callback<TabsSidebarStatus>>): TabsAttribute--><!--Device-TabsAttribute-onSidebarStatusChange(callback: Optional<Callback<TabsSidebarStatus>>): TabsAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TabsSidebarStatus](arkts-arkui-tabs-comp-tabssidebarstatus-e.md)&gt;&gt; | Yes | Sidebar status change callback. |
 
 ## onTabBarClick
 
@@ -1018,7 +1074,8 @@ Triggered when a tab is clicked.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | Yes | Index of the clicked tab. The index starts from 0.<br>**Since:** 18 |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Index of the clicked tab. The index starts from 0.<br>**Since:** 10 - 17 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | Yes | Index of the clicked tab. The index starts from 0.<br>**Since:** 18 |
 
 ## onUnselected
 
@@ -1052,7 +1109,7 @@ This event is triggered when any of the following occurs:
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | Yes | Index of the element that is about to be hidden. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | Yes | Index of the element that is about to be hidden. |
 
 ## pageFlipMode
 
@@ -1099,6 +1156,30 @@ Sets whether the page can be switched by swiping the page. When used with custom
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | value | boolean | Yes | Whether the page can be switched by swiping the page.<br>Default value: **true**, the page can be switched by swiping the page. When set to **false**, the page cannot be switched by swiping. |
+
+## showBottomBarOnSidebarCollapse
+
+```TypeScript
+showBottomBarOnSidebarCollapse(value: Optional<boolean>)
+```
+
+Sets whether to display the bottom tab bar when the sidebar tab bar is collapsed. This attribute takes effect only when the tab bar is displayed as a sidebar. When this property is not set, the bottom tab bar is not displayed when the sidebar tab bar is folded.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-TabsAttribute-showBottomBarOnSidebarCollapse(value: Optional<boolean>): TabsAttribute--><!--Device-TabsAttribute-showBottomBarOnSidebarCollapse(value: Optional<boolean>): TabsAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| value | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Indicates whether to display the bottom tab bar when the sidebar tab bar is collapsed. If this parameter is set to true, the bottom tab bar is displayed when the sidebar tab bar is collapsed and hidden when the sidebar is expanded. If this parameter is set to false, the bottom tab bar is not displayed when the sidebar tab bar is collapsed or expanded. If this parameter is set to undefined, the default value false is used. |
 
 ## showSidebarControlButton
 
@@ -1194,7 +1275,7 @@ Sets the bottom bar content of the sidebar tab bar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bottomBar | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ComponentContent&gt; | Yes | bottom bar content of the sidebar tab bar. |
+| bottomBar | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)&gt; | Yes | bottom bar content of the sidebar tab bar. |
 
 ## sidebarDisplayStyle
 
@@ -1266,7 +1347,7 @@ Sets the footer content of the sidebar tab bar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| footer | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ComponentContent&gt; | Yes | footer content of the sidebar tab bar. |
+| footer | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)&gt; | Yes | footer content of the sidebar tab bar. |
 
 ## sidebarHeader
 
@@ -1290,7 +1371,7 @@ Sets the header content of the sidebar tab bar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| header | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ComponentContent&gt; | Yes | Header content of the sidebar tab bar. |
+| header | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)&gt; | Yes | Header content of the sidebar tab bar. |
 
 ## sidebarPosition
 
@@ -1315,6 +1396,30 @@ Sets the position of the sidebar tab bar. The sidebar tab bar position is not af
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | position | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[BarPosition](arkts-arkui-tabs-comp-barposition-e.md)&gt; | Yes | Position of the sidebar tab bar.Start**. <br>Default value: **BarPosition. |
+
+## sidebarResizable
+
+```TypeScript
+sidebarResizable(value: Optional<boolean>)
+```
+
+Enables stepless dragging of the sidebar TabBar.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-TabsAttribute-sidebarResizable(value: Optional<boolean>): TabsAttribute--><!--Device-TabsAttribute-sidebarResizable(value: Optional<boolean>): TabsAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| value | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Indicates whether to enable the sidebar stepless drag function. If this parameter is set to true, stepless sidebar drag is enabled. If this parameter is set to false, the sidebar stepless drag function is disabled. If this parameter is set to undefined, the default value false is used. |
 
 ## sidebarSearchable
 

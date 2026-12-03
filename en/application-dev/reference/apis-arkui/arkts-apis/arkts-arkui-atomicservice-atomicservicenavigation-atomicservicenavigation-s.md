@@ -24,24 +24,6 @@ export declare struct AtomicServiceNavigation
 import { AtomicServiceNavigation, NavDestinationBuilder, MixMode, GradientAlpha, BackgroundTheme, TitleBarType, SideBarOptions, TitleOptions, GradientBackground } from '@kit.ArkUI';
 ```
 
-## navDestinationBuilder
-
-```TypeScript
-navDestinationBuilder?: NavDestinationBuilder
-```
-
-The builder of navDestination.
-
-**Since:** 12
-
-**Decorator:** @BuilderParam
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder--><!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## gradientBackground
 
 ```TypeScript
@@ -200,6 +182,26 @@ Sets the minimum width and the maximum width of navigation bar.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-AtomicServiceNavigation-navBarWidthRange?: [    Dimension,    Dimension  ]--><!--Device-AtomicServiceNavigation-navBarWidthRange?: [    Dimension,    Dimension  ]-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## navDestinationBuilder
+
+```TypeScript
+navDestinationBuilder?: NavDestinationBuilder
+```
+
+The builder of navDestination.
+
+**Type:** [NavDestinationBuilder](arkts-arkui-navdestinationbuilder-t.md)
+
+**Since:** 12
+
+**Decorator:** @BuilderParam
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder--><!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

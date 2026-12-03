@@ -62,11 +62,9 @@ pixelFormat?: image.PixelMapFormat
 
 Pixel format of the captured image. Only [RGBA_8888](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmapformat-e.md) and [BGRA_8888](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmapformat-e.md) are supported. If this parameter is not specified, the default value **image.PixelMapFormat.RGBA_8888** is used.
 
-[
+[@default](https://gitcode.com/default) image.PixelMapFormat.RGBA_8888
 
 **Type:** [image.PixelMapFormat](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmapformat-e.md)
-
-**Default:** ](https://gitcode.com/default) image.PixelMapFormat.RGBA_8888
 
 **Since:** 26.1.0
 

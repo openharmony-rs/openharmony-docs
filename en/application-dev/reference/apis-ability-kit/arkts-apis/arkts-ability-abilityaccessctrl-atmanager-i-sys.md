@@ -278,13 +278,6 @@ Obtains the permission dialog toggle status for a specified permission under a s
 | [12100007](../errorcode-access-token.md#12100007-system-service-not-working-properly) | Service exception. |
 | [12100009](../errorcode-access-token.md#12100009-internal-service-error) | Common inner error. A database error occurs. |
 
-<!--Del-->
-**Examples**
-
-See [getPermissionRequestToggleStatus](#getpermissionrequesttogglestatus)
-
-<!--DelEnd-->
-
 ## getPermissionsStatus
 
 ```TypeScript
@@ -1379,10 +1372,3 @@ Sets the dialog toggle status for a specified permission under a specified sub-p
 | [12100006](../errorcode-access-token.md#12100006-operation-not-allowed) | Operation not allowed. The toggle status of the specified permission has already been set by [setPermissionRequestToggleStatus](#setpermissionrequesttogglestatus). |
 | [12100007](../errorcode-access-token.md#12100007-system-service-not-working-properly) | Service exception. |
 | [12100009](../errorcode-access-token.md#12100009-internal-service-error) | Common inner error. A database error occurs. |
-
-<!--Del-->
-**Examples**
-
-See [setPermissionRequestToggleStatus](#setpermissionrequesttogglestatus)
-
-<!--DelEnd-->

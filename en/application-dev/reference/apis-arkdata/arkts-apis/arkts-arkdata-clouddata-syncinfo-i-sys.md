@@ -56,6 +56,26 @@ End time of the last device-cloud sync.
 
 **System API:** This is a system API.
 
+## message
+
+```TypeScript
+message?: string
+```
+
+Indicates the code message. Only populated when code is **E_ERROR**; otherwise an empty string. The message provides detailed error information when an error occurs. Default value: "".
+
+**Type:** string
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SyncInfo-message?: string--><!--Device-SyncInfo-message?: string-End-->
+
+**System capability:** SystemCapability.DistributedDataManager.CloudSync.Config
+
+**System API:** This is a system API.
+
 ## startTime
 
 ```TypeScript

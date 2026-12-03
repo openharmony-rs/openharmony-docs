@@ -32,6 +32,14 @@ Defines the DepthComponent constructor.
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [DepthComponentAttribute](arkts-arkui-depthcomponent-comp-attribute.md#depthcomponentattribute-system-api) | In addition to the [universal attributes](arkts-arkui-common-comp.md), the following attributes are supported: |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

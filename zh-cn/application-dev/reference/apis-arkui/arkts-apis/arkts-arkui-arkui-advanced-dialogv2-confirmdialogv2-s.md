@@ -20,26 +20,6 @@ export declare struct ConfirmDialogV2
 import { AlertDialogV2, AdvancedDialogV2Button, AdvancedDialogV2ButtonOptions, AdvancedDialogV2ButtonAction, AdvancedDialogV2OnCheckedChange, ConfirmDialogV2, LoadingDialogV2, SelectDialogV2, TipsDialogV2, CustomContentDialogV2, PopoverDialogV2, PopoverDialogV2OnVisibleChange, PopoverDialogV2Options } from '@kit.ArkUI';
 ```
 
-## onCheckedChange
-
-```TypeScript
-onCheckedChange?: AdvancedDialogV2OnCheckedChange
-```
-
-checkbox的选中状态改变事件。
-
-默认无事件。
-
-**起始版本：** 18
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-ConfirmDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange--><!--Device-ConfirmDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## checked
 
 ```TypeScript
@@ -103,6 +83,28 @@ content?: ResourceStr
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-ConfirmDialogV2-content?: ResourceStr--><!--Device-ConfirmDialogV2-content?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onCheckedChange
+
+```TypeScript
+onCheckedChange?: AdvancedDialogV2OnCheckedChange
+```
+
+checkbox的选中状态改变事件。
+
+默认无事件。
+
+**类型：** [AdvancedDialogV2OnCheckedChange](arkts-arkui-advanceddialogv2oncheckedchange-t.md)
+
+**起始版本：** 18
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-ConfirmDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange--><!--Device-ConfirmDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

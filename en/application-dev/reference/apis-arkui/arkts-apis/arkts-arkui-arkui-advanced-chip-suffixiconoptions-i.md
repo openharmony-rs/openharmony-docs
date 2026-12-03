@@ -20,26 +20,6 @@ Defines the suffix icon options.
 import { Chip, ChipOptions, ChipSize, IconCommonOptions, LabelMarginOptions, LabelOptions, PrefixIconOptions, SuffixIconOptions, ChipSymbolGlyphOptions, AccessibilitySelectedType, AccessibilityOptions, CloseOptions, ChipSuffixSymbolGlyphOptions } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: () => void
-```
-
-Callback for the suffix icon tap event, with no parameters and no return value. It is triggered when the user taps the suffix icon.
-
-When the value is **undefined**, no suffix icon event is set.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SuffixIconOptions-action?: () => void--><!--Device-SuffixIconOptions-action?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -119,5 +99,27 @@ When the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 14.
 
 <!--Device-SuffixIconOptions-accessibilityText?: ResourceStr--><!--Device-SuffixIconOptions-accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: () => void
+```
+
+Callback for the suffix icon tap event, with no parameters and no return value. It is triggered when the user taps the suffix icon.
+
+When the value is **undefined**, no suffix icon event is set.
+
+**Type:** () =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SuffixIconOptions-action?: () => void--><!--Device-SuffixIconOptions-action?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

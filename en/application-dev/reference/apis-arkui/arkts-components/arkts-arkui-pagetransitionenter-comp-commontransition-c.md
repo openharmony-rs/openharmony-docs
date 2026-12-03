@@ -76,6 +76,7 @@ Sets the scaling effect for page transitions.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Scale effect during page transition, which is the value at the start point when entering and at the end point when exiting. <br>- **x**: horizontal scale multiple (or scale ratio). <br>- **y**: vertical scale multiple (or scale ratio). <br>- **z**: depth scale multiple (or scale ratio). <br>- **centerX** and **centerY**: scale center point. The default values of **centerX** and **centerY** are **"50%"**, that is, the center point of the page is used as the scale center point by default. <br>- A center point of (0, 0) represents the upper left corner of the page.<br>**Since:** 7 - 17 |
 | value | [ScaleOptions](arkts-arkui-common-comp-scaleoptions-i.md) | Yes | Scale effect during page transition, which is the value at the start point when entering and at the end point when exiting. <br>- **x**: horizontal scale multiple (or scale ratio). <br>- **y**: vertical scale multiple (or scale ratio). <br>- **z**: depth scale multiple (or scale ratio). <br>- **centerX** and **centerY**: scale center point. The default values of **centerX** and **centerY** are **"50%"**, that is, the center point of the page is used as the scale center point by default. <br>- A center point of (0, 0) represents the upper left corner of the page.<br>**Since:** 18 |
 
 **Return value:**
@@ -132,6 +133,7 @@ Sets the translation effect for page transitions.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Translation effect during page transition, which is the value at the start point when entering and at the end point when exiting. When set simultaneously with **slide**, **slide** takes effect by default. <br>- **x**: horizontal translation distance. <br>- **y**: vertical translation distance. <br>- **z**: z-axis translation distance.<br>**Since:** 7 - 17 |
 | value | [TranslateOptions](arkts-arkui-common-comp-translateoptions-i.md) | Yes | Translation effect during page transition, which is the value at the start point when entering and at the end point when exiting. When set simultaneously with **slide**, **slide** takes effect by default. <br>- **x**: horizontal translation distance. <br>- **y**: vertical translation distance. <br>- **z**: z-axis translation distance.<br>**Since:** 18 |
 
 **Return value:**

@@ -76,6 +76,7 @@ Registers a listener for network sharing state changes of a network interface ca
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'interfaceSharingStateChange' | Yes | Event type. <br> The value **interfaceSharingStateChange** indicates a network sharing status change event of the NIC. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ type: SharingIfaceType, iface: string, state: SharingIfaceState }&gt; | Yes | Callback used to return the result. It is called when the network sharing state of a specified NIC changes.<br>**Since:** 9 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[InterfaceSharingStateInfo](arkts-network-sharing-interfacesharingstateinfo-i-sys.md)&gt; | Yes | Callback invoked when the sharing state of the specified network interface card changes.<br>**Since:** 11 |
 
 **Error codes:**

@@ -58,12 +58,6 @@ Checks whether a given month exist leap month in gregorianYear and cyclicalYear.
 | --- | --- |
 | [8900001](../errorcode-i18n.md#8900001-parameter-verification-error) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-let isExist = i18n.ChineseCalendar.checkLeapMonth(2026, 43, 2);
-```
-
 ## setChineseCalendarTime
 
 ```TypeScript
@@ -87,16 +81,3 @@ Sets the year, month, day, hour, minute, second, isLeapMonth for this ChineseCal
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | chineseCalendarTime | [ChineseCalendarTime](arkts-localization-i18n-chinesecalendartime-i.md) | Yes | Indicates the time element used to set for ChineseCalendar. |
-
-**Examples**
-
-```TypeScript
-let locale: Intl.Locale = i18n.System.getSystemLocaleInstance();
-let calendar: i18n.ChineseCalendar = i18n.getChineseCalendar(locale);
-calendar.setChineseCalendarTime({
-  gregorianYear: 2026,
-  cyclicalYear: 43,
-  month: 1,
-  date: 15
-});
-```

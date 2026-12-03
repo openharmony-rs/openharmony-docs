@@ -160,6 +160,24 @@ const ENTER_KEY_TYPE_NEXT: number
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
+## ENTER_KEY_TYPE_NONE
+
+```TypeScript
+const ENTER_KEY_TYPE_NONE: number
+```
+
+Enter键没有特定的行为。固定为1。取值限定为整数。
+
+**类型：** number
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-inputMethodEngine-const ENTER_KEY_TYPE_NONE: int--><!--Device-inputMethodEngine-const ENTER_KEY_TYPE_NONE: int-End-->
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
 ## ENTER_KEY_TYPE_PREVIOUS
 
 ```TypeScript
@@ -397,6 +415,24 @@ const PATTERN_EMAIL: number
 **起始版本：** 8
 
 <!--Device-inputMethodEngine-const PATTERN_EMAIL: int--><!--Device-inputMethodEngine-const PATTERN_EMAIL: int-End-->
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
+## PATTERN_MULTILINE
+
+```TypeScript
+const PATTERN_MULTILINE: number
+```
+
+多行编辑框。固定为1。取值限定为整数。
+
+**类型：** number
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-inputMethodEngine-const PATTERN_MULTILINE: int--><!--Device-inputMethodEngine-const PATTERN_MULTILINE: int-End-->
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 

@@ -125,6 +125,39 @@ export default class IntentExecutorImpl extends InsightIntentExecutor {
 }
 ```
 
+## onExecuteInServiceExtensionAbility
+
+```TypeScript
+onExecuteInServiceExtensionAbility(name: string, param: Record<string, Object>,
+    executionContext: InsightIntentExecutionContext):insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>
+```
+
+Called during the ServiceExtensionAbility lifecycle when the ServiceExtensionAbility that the intent execution depends on is started, and carries a per-execution context. Both synchronous calls and asynchronous calls using Promise are supported. The implementer should register a cancellation listener through the context within this execution entry (the closure captures the business context of the current execution).
+
+executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or the **cancellable** field of [EntryIntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-entryintentdecoratorinfo-i.md) / [FunctionIntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-functionintentdecoratorinfo-i.md) of a decorator intent): declaring the capability brings the intent into the cancellation chain, and its cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation originates from the caller (the [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md) passed through [ExecuteParam.cancellationSignal](arkts-ability-insightintentdriver-executeparam-i-sys.md#cancellationsignal) of [insightIntentDriver.execute](arkts-ability-insightintentdriver-execute-f-sys.md)) or from the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping this signature stable.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-InsightIntentExecutor-onExecuteInServiceExtensionAbility(name: string, param: Record<string, Object>,    executionContext: InsightIntentExecutionContext):    insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>--><!--Device-InsightIntentExecutor-onExecuteInServiceExtensionAbility(name: string, param: Record<string, Object>,    executionContext: InsightIntentExecutionContext):    insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| name | string | Yes | Intent name. |
+| param | Record&lt;string, Object&gt; | Yes | Intent parameter, which is the data passed from the system entry point to the application for this intent execution. |
+| executionContext | [InsightIntentExecutionContext](arkts-ability-app-ability-insightintentexecutor-insightintentexecutioncontext-c.md) | Yes | Per-execution context rebuilt by the system in the implementer process. It is injected only when the intent declares the cancellable capability. Register a cancellation listener through [setOnCancelListener](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#setoncancellistener) to receive cancellation notifications (caller/user/timeout/system); poll [isCancelled](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#iscancelled) in synchronous loops. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| [insightIntent.ExecuteResult](arkts-ability-insightintent-executeresult-i.md) &#124; Promise&lt;[insightIntent.ExecuteResult](arkts-ability-insightintent-executeresult-i.md)&gt; | Intent execution result or a Promise object containing the intent execution result, representing the data returned to the system entry point from this intent execution. |
+
 ## onExecuteInUIAbilityBackgroundMode
 
 ```TypeScript
@@ -219,6 +252,41 @@ export default class IntentExecutorImpl extends InsightIntentExecutor {
   }
 }
 ```
+
+## onExecuteInUIAbilityBackgroundMode
+
+```TypeScript
+onExecuteInUIAbilityBackgroundMode(name: string, param: Record<string, Object>,
+    executionContext: InsightIntentExecutionContext):insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>
+```
+
+Called during the UIAbility lifecycle when the [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) that the intent execution depends on is started in the background, and carries a per-execution context. Both synchronous calls and asynchronous calls using Promise are supported. The implementer should register a cancellation listener through the context within this execution entry (the closure captures the business context of the current execution). If the cleanup must be completed asynchronously, start a cleanup task within the listener and return the result through [insightIntentProvider.sendExecuteResult](arkts-ability-insightintentprovider-sendexecuteresult-f.md).
+
+executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or the **cancellable** field of [EntryIntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-entryintentdecoratorinfo-i.md) / [FunctionIntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-functionintentdecoratorinfo-i.md) of a decorator intent): declaring the capability brings the intent into the cancellation chain, and its cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation originates from the caller (the [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md) passed through [ExecuteParam.cancellationSignal](arkts-ability-insightintentdriver-executeparam-i-sys.md#cancellationsignal) of [insightIntentDriver.execute](arkts-ability-insightintentdriver-execute-f-sys.md)) or from the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping this signature stable.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-InsightIntentExecutor-onExecuteInUIAbilityBackgroundMode(name: string, param: Record<string, Object>,    executionContext: InsightIntentExecutionContext):    insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>--><!--Device-InsightIntentExecutor-onExecuteInUIAbilityBackgroundMode(name: string, param: Record<string, Object>,    executionContext: InsightIntentExecutionContext):    insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| name | string | Yes | Intent name. |
+| param | Record&lt;string, Object&gt; | Yes | Intent parameter, which is the data passed from the system entry point to the application for this intent execution. |
+| executionContext | [InsightIntentExecutionContext](arkts-ability-app-ability-insightintentexecutor-insightintentexecutioncontext-c.md) | Yes | Per-execution context rebuilt by the system in the implementer process. It is injected only when the intent declares the cancellable capability. Register a cancellation listener through [setOnCancelListener](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#setoncancellistener) to receive cancellation notifications (caller/user/timeout/system); poll [isCancelled](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#iscancelled) in synchronous loops. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| [insightIntent.ExecuteResult](arkts-ability-insightintent-executeresult-i.md) &#124; Promise&lt;[insightIntent.ExecuteResult](arkts-ability-insightintent-executeresult-i.md)&gt; | Intent execution result or a Promise object containing the intent execution result, representing the data returned to the system entry point from this intent execution. |
 
 ## onExecuteInUIAbilityForegroundMode
 
@@ -345,6 +413,42 @@ export default class IntentExecutorImpl extends InsightIntentExecutor {
   }
 }
 ```
+
+## onExecuteInUIAbilityForegroundMode
+
+```TypeScript
+onExecuteInUIAbilityForegroundMode(name: string, param: Record<string, Object>, pageLoader: window.WindowStage,
+    executionContext: InsightIntentExecutionContext):insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>
+```
+
+Called during the UIAbility lifecycle when the [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) that the intent execution depends on is started in the foreground, and carries a per-execution context. Both synchronous calls and asynchronous calls using Promise are supported. The implementer should register a cancellation listener through the context within this execution entry (the closure captures the business context of the current execution).
+
+executionContext is a per-execution context rebuilt by the system in the implementer process. It is injected only when the intent declares the cancellable capability (the **cancellable** field of a configuration-file intent, or the **cancellable** field of [EntryIntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-entryintentdecoratorinfo-i.md) / [FunctionIntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-functionintentdecoratorinfo-i.md) of a decorator intent): declaring the capability brings the intent into the cancellation chain, and its cancellationSignal member reflects the cancellation state of the current execution, whether the cancellation originates from the caller (the [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md) passed through [ExecuteParam.cancellationSignal](arkts-ability-insightintentdriver-executeparam-i-sys.md#cancellationsignal) of [insightIntentDriver.execute](arkts-ability-insightintentdriver-execute-f-sys.md)) or from the system (timeout and system-side cancellation still trigger the listener). Future per-execution capabilities (undo, progress reporting, long-running task control, etc.) will be added as new members of the context, keeping this signature stable.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-InsightIntentExecutor-onExecuteInUIAbilityForegroundMode(name: string, param: Record<string, Object>, pageLoader: window.WindowStage,    executionContext: InsightIntentExecutionContext):    insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>--><!--Device-InsightIntentExecutor-onExecuteInUIAbilityForegroundMode(name: string, param: Record<string, Object>, pageLoader: window.WindowStage,    executionContext: InsightIntentExecutionContext):    insightIntent.ExecuteResult | Promise<insightIntent.ExecuteResult>-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.AbilityCore
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| name | string | Yes | Intent name. |
+| param | Record&lt;string, Object&gt; | Yes | Intent parameter, which is the data passed from the system entry point to the application for this intent execution. |
+| pageLoader | [window.WindowStage](../../apis-arkui/arkts-apis/arkts-arkui-window-windowstage-i.md) | Yes | WindowStage instance, which is the same as the WindowStage instance in the [onWindowStageCreate](arkts-ability-app-ability-uiability-uiability-c.md#onwindowstagecreate) API and can be used to load the page for intent execution. |
+| executionContext | [InsightIntentExecutionContext](arkts-ability-app-ability-insightintentexecutor-insightintentexecutioncontext-c.md) | Yes | Per-execution context rebuilt by the system in the implementer process. It is injected only when the intent declares the cancellable capability. Register a cancellation listener through [setOnCancelListener](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#setoncancellistener) to receive cancellation notifications (caller/user/timeout/system); poll [isCancelled](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#iscancelled) in synchronous loops. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| [insightIntent.ExecuteResult](arkts-ability-insightintent-executeresult-i.md) &#124; Promise&lt;[insightIntent.ExecuteResult](arkts-ability-insightintent-executeresult-i.md)&gt; | Intent execution result or a Promise object containing the intent execution result, representing the data returned to the system entry point from this intent execution. |
 
 ## onExecuteInUIExtensionAbility
 

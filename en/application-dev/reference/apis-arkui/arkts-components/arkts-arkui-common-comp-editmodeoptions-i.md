@@ -12,24 +12,6 @@ Sets attributes of the **List** or **Grid** component in edit mode.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onGetPreviewBadge
-
-```TypeScript
-onGetPreviewBadge?: OnGetPreviewBadgeCallback
-```
-
-Called to return whether to display the number badge or the number displayed on the badge for the context menu preview. If not set, the number of selected items within the display range will be used. Returning false means not displaying the badge. Returning true means using the number of selected items within the display range. Returning a number to include selected items outside the display range.
-
-**Since:** 23
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 23.
-
-<!--Device-EditModeOptions-onGetPreviewBadge?: OnGetPreviewBadgeCallback--><!--Device-EditModeOptions-onGetPreviewBadge?: OnGetPreviewBadgeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## enableGatherSelectedItemsAnimation
 
 ```TypeScript
@@ -71,6 +53,26 @@ Enable two-finger swipe multi-selection. `true` indicates that two-finger swipin
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-EditModeOptions-enableTwoFingerMultiSelect?: boolean--><!--Device-EditModeOptions-enableTwoFingerMultiSelect?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onGetPreviewBadge
+
+```TypeScript
+onGetPreviewBadge?: OnGetPreviewBadgeCallback
+```
+
+Called to return whether to display the number badge or the number displayed on the badge for the context menu preview. If not set, the number of selected items within the display range will be used. Returning false means not displaying the badge. Returning true means using the number of selected items within the display range. Returning a number to include selected items outside the display range.
+
+**Type:** [OnGetPreviewBadgeCallback](arkts-arkui-common-comp-ongetpreviewbadgecallback-t.md)
+
+**Since:** 23
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 23.
+
+<!--Device-EditModeOptions-onGetPreviewBadge?: OnGetPreviewBadgeCallback--><!--Device-EditModeOptions-onGetPreviewBadge?: OnGetPreviewBadgeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

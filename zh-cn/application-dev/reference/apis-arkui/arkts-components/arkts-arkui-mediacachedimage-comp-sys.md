@@ -24,9 +24,17 @@ MediaCachedImage(src: PixelMap | ResourceStr | DrawableDescriptor | ASTCResource
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; DrawableDescriptor &#124; [ASTCResource](arkts-arkui-mediacachedimage-comp-astcresource-i-sys.md) | 是 |  |
+| src | [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [DrawableDescriptor](../arkts-apis/arkts-arkui-arkui-drawabledescriptor-drawabledescriptor-c.md) &#124; [ASTCResource](arkts-arkui-mediacachedimage-comp-astcresource-i-sys.md) | 是 |  |
 
 ## 汇总
+
+<!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [MediaCachedImageAttribute](arkts-arkui-mediacachedimage-comp-attribute.md#mediacachedimageattribute系统接口) | 从 ImageAttribute 继承的 MediaCachedImage 属性。 |
+<!--DelEnd-->
 
 <!--Del-->
 ### 接口（系统接口）

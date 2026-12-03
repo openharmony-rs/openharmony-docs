@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## getPinHistoryCheckRange
 
 ```TypeScript
-function getPinHistoryCheckRange(userId: number): number | undefined
+function getPinHistoryCheckRange(userId?: number): number | undefined
 ```
 
-Gets the number of recent historical PINs to check when the PIN is changed.
+Gets the number of recent historical PINs to check when changing PINs. If the individual configuration of the specified user exists, the individual configuration is returned. Otherwise, the global configuration is returned.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Gets the number of recent historical PINs to check when the PIN is changed.
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function getPinHistoryCheckRange(userId: int): int | undefined--><!--Device-pinAuth-function getPinHistoryCheckRange(userId: int): int | undefined-End-->
+<!--Device-pinAuth-function getPinHistoryCheckRange(userId?: int): int | undefined--><!--Device-pinAuth-function getPinHistoryCheckRange(userId?: int): int | undefined-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,13 +30,13 @@ Gets the number of recent historical PINs to check when the PIN is changed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. <br>The value should be an integer. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is queried. Otherwise, query the individual configuration of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| number &#124; undefined | The number of recent historical PINs to check. Returns undefined if the history check range has not been set for the specified user. |
+| number &#124; undefined | Number of recent history PINs to check. If neither the individual configuration nor the global configuration is set, undefined is returned. |
 
 **Error codes:**
 

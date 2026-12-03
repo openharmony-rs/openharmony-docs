@@ -14,7 +14,7 @@ function disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, 
 
 停止指定标识的BLE广播。使用Callback异步回调。
 
-停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](arkts-connectivity-ble-enableadvertising-f.md)可重新启动此方法停止的广播。[AdvertisingDisableParams](arkts-connectivity-ble-advertisingdisableparams-i.md)中advertisingId对应的广播资源已在[ble.startAdvertising](arkts-connectivity-ble-startadvertising-f.md)首次启动广播时分配。通过[ble.on('advertisingStateChange')](arkts-connectivity-ble-on-f.md)回调获取停止广播结果。
+停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](arkts-connectivity-ble-enableadvertising-f.md)可重新启动此方法停止的广播。[AdvertisingDisableParams](arkts-connectivity-ble-advertisingdisableparams-i.md)中advertisingId对应的广播资源已在[ble.startAdvertising](arkts-connectivity-ble-startadvertising-f.md)首次启动广播时分配。通过[ble.on('advertisingStateChange')](arkts-connectivity-ble-on-f.md#onadvertisingstatechange)回调获取停止广播结果。
 
 **起始版本：** 11
 
@@ -37,9 +37,9 @@ function disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, 
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission denied. |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.         2. Incorrect parameter types. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. |
+| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | [Sync] Parameter error. Possible causes: <br>1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; <br>3. Parameter verification failed. |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability; <br>2. The chip does not support the capability; <br>3. A dependent service feature is not supported. |
 | [2900001](../errorcode-bluetoothManager.md#2900001-蓝牙服务停止) | Service stopped. |
 | [2900003](../errorcode-bluetoothManager.md#2900003-蓝牙开关关闭) | Bluetooth disabled. |
 | [2900099](../errorcode-bluetoothManager.md#2900099-操作失败) | Operation failed. |
@@ -127,7 +127,7 @@ function disableAdvertising(advertisingDisableParams: AdvertisingDisableParams):
 
 停止指定标识的BLE广播。使用Promise异步回调。
 
-停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](arkts-connectivity-ble-enableadvertising-f.md)可重新启动此方法停止的广播。[AdvertisingDisableParams](arkts-connectivity-ble-advertisingdisableparams-i.md)中advertisingId对应的广播资源已在[ble.startAdvertising](arkts-connectivity-ble-startadvertising-f.md)首次启动广播时分配。通过[ble.on('advertisingStateChange')](arkts-connectivity-ble-on-f.md)回调获取停止广播结果。
+停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](arkts-connectivity-ble-enableadvertising-f.md)可重新启动此方法停止的广播。[AdvertisingDisableParams](arkts-connectivity-ble-advertisingdisableparams-i.md)中advertisingId对应的广播资源已在[ble.startAdvertising](arkts-connectivity-ble-startadvertising-f.md)首次启动广播时分配。通过[ble.on('advertisingStateChange')](arkts-connectivity-ble-on-f.md#onadvertisingstatechange)回调获取停止广播结果。
 
 **起始版本：** 11
 
@@ -155,9 +155,9 @@ function disableAdvertising(advertisingDisableParams: AdvertisingDisableParams):
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission denied. |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.         2. Incorrect parameter types. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. |
+| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | [Sync] Parameter error. Possible causes: <br>1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; <br>3. Parameter verification failed. |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability; <br>2. The chip does not support the capability; <br>3. A dependent service feature is not supported. |
 | [2900001](../errorcode-bluetoothManager.md#2900001-蓝牙服务停止) | Service stopped. |
 | [2900003](../errorcode-bluetoothManager.md#2900003-蓝牙开关关闭) | Bluetooth disabled. |
 | [2900099](../errorcode-bluetoothManager.md#2900099-操作失败) | Operation failed. |

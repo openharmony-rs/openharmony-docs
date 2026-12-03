@@ -14,173 +14,6 @@ Inherits from [TextPickerOptions](arkts-arkui-textpicker-comp-textpickeroptions-
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onAccept
-
-```TypeScript
-onAccept?: (value: TextPickerResult) => void
-```
-
-Triggered when the OK button in the dialog box is clicked.
-
-**Since:** 8
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TextPickerDialogOptions-onAccept?: (value: TextPickerResult) => void--><!--Device-TextPickerDialogOptions-onAccept?: (value: TextPickerResult) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | [TextPickerResult](arkts-arkui-textpicker-comp-textpickerresult-i.md) | Yes |  |
-
-## onCancel
-
-```TypeScript
-onCancel?: () => void
-```
-
-Triggered when the Cancel button in the dialog box is clicked.
-
-**Since:** 8
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TextPickerDialogOptions-onCancel?: () => void--><!--Device-TextPickerDialogOptions-onCancel?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onChange
-
-```TypeScript
-onChange?: (value: TextPickerResult) => void
-```
-
-Callback Triggered when the text picker in the dialog box snaps to the selected item. This callback is used to obtain the final selection result.
-
-This callback is triggered only after the scroll animation completes. To obtain real-time index changes, use **onEnterSelectedArea** instead.
-
-**Since:** 8
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TextPickerDialogOptions-onChange?: (value: TextPickerResult) => void--><!--Device-TextPickerDialogOptions-onChange?: (value: TextPickerResult) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | [TextPickerResult](arkts-arkui-textpicker-comp-textpickerresult-i.md) | Yes |  |
-
-## onDidAppear
-
-```TypeScript
-onDidAppear?: () => void
-```
-
-Event callback after the dialog box appears.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
-(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
-2. You can set the callback event for changing the dialog box display effect in **onDidAppear**. The settings take
-effect next time the dialog box appears.
-3. If you quickly tap to display and then close a dialog box, the **onWillDisappear** callback may take effect
-before the **onDidAppear** callback. In this case, the parameter settings in **onDidAppear** may not take effect in the current dialog box.
-4. If the dialog box is closed before its entrance animation is finished, this callback is not invoked.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TextPickerDialogOptions-onDidAppear?: () => void--><!--Device-TextPickerDialogOptions-onDidAppear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidDisappear
-
-```TypeScript
-onDidDisappear?: () => void
-```
-
-Event callback after the dialog box disappears.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
-(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TextPickerDialogOptions-onDidDisappear?: () => void--><!--Device-TextPickerDialogOptions-onDidDisappear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillAppear
-
-```TypeScript
-onWillAppear?: () => void
-```
-
-Event callback when the dialog box is about to appear.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
-(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
-2. You can set the callback event for changing the dialog box display effect in **onWillAppear**. The settings take
-effect next time the dialog box appears.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TextPickerDialogOptions-onWillAppear?: () => void--><!--Device-TextPickerDialogOptions-onWillAppear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillDisappear
-
-```TypeScript
-onWillDisappear?: () => void
-```
-
-Event callback when the dialog box is about to disappear.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
-(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
-2. If the user closes the dialog box immediately after it appears, **onWillDisappear** is invoked before  
-**onDidAppear**.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TextPickerDialogOptions-onWillDisappear?: () => void--><!--Device-TextPickerDialogOptions-onWillDisappear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## acceptButtonStyle
 
 ```TypeScript
@@ -635,7 +468,7 @@ Offset of the dialog box based on the **alignment** settings. Set this parameter
 
 Default value: **{ dx: 0 , dy: 0 }**
 
-**Type:** Offset
+**Type:** [Offset](../arkts-apis/arkts-arkui-componentutils-offset-i.md)
 
 **Default:** 
 - API version 11+: { dx: 0 , dy: 0 }
@@ -647,6 +480,121 @@ Default value: **{ dx: 0 , dy: 0 }**
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-TextPickerDialogOptions-offset?: Offset--><!--Device-TextPickerDialogOptions-offset?: Offset-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAccept
+
+```TypeScript
+onAccept?: (value: TextPickerResult) => void
+```
+
+Triggered when the OK button in the dialog box is clicked.
+
+**Type:** (value: TextPickerResult) =&gt; void
+
+**Since:** 8
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TextPickerDialogOptions-onAccept?: (value: TextPickerResult) => void--><!--Device-TextPickerDialogOptions-onAccept?: (value: TextPickerResult) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: () => void
+```
+
+Triggered when the Cancel button in the dialog box is clicked.
+
+**Type:** () =&gt; void
+
+**Since:** 8
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TextPickerDialogOptions-onCancel?: () => void--><!--Device-TextPickerDialogOptions-onCancel?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: TextPickerResult) => void
+```
+
+Callback Triggered when the text picker in the dialog box snaps to the selected item. This callback is used to obtain the final selection result.
+
+This callback is triggered only after the scroll animation completes. To obtain real-time index changes, use **onEnterSelectedArea** instead.
+
+**Type:** (value: TextPickerResult) =&gt; void
+
+**Since:** 8
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TextPickerDialogOptions-onChange?: (value: TextPickerResult) => void--><!--Device-TextPickerDialogOptions-onChange?: (value: TextPickerResult) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidAppear
+
+```TypeScript
+onDidAppear?: () => void
+```
+
+Event callback after the dialog box appears.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
+(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
+2. You can set the callback event for changing the dialog box display effect in **onDidAppear**. The settings take
+effect next time the dialog box appears.
+3. If you quickly tap to display and then close a dialog box, the **onWillDisappear** callback may take effect
+before the **onDidAppear** callback. In this case, the parameter settings in **onDidAppear** may not take effect in the current dialog box.
+4. If the dialog box is closed before its entrance animation is finished, this callback is not invoked.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TextPickerDialogOptions-onDidAppear?: () => void--><!--Device-TextPickerDialogOptions-onDidAppear?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidDisappear
+
+```TypeScript
+onDidDisappear?: () => void
+```
+
+Event callback after the dialog box disappears.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
+(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TextPickerDialogOptions-onDidDisappear?: () => void--><!--Device-TextPickerDialogOptions-onDidDisappear?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -662,7 +610,7 @@ Represents the callback triggered during the scrolling of the text picker when a
 
 In scenarios where the picker contains linked columns, the use of this callback is not recommended. The reason is that it identifies nodes where items enter the divider area during scrolling. However, items that change in response to the scrolling do not themselves scroll. As a result, the callback's return values will only reflect changes for the currently scrolling column, while other non-scrolling columns will remain unchanged.
 
-**Type:** Callback&lt;[TextPickerResult](arkts-arkui-textpicker-comp-textpickerresult-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TextPickerResult](arkts-arkui-textpicker-comp-textpickerresult-i.md)&gt;
 
 **Since:** 18
 
@@ -682,7 +630,7 @@ onScrollStop?: Callback<TextPickerResult>
 
 Callback triggered when the picker scrolling stops. It is used to listen for the physical scrolling stop event. The difference between the **onChange** and **onScrollStop** events is that **onChange** focuses on the selected option, while **onScrollStop** focuses on the end of the scrolling action.
 
-**Type:** Callback&lt;[TextPickerResult](arkts-arkui-textpicker-comp-textpickerresult-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TextPickerResult](arkts-arkui-textpicker-comp-textpickerresult-i.md)&gt;
 
 **Since:** 14
 
@@ -691,6 +639,60 @@ Callback triggered when the picker scrolling stops. It is used to listen for the
 **Atomic service API:** This API can be used in atomic services since API version 14.
 
 <!--Device-TextPickerDialogOptions-onScrollStop?: Callback<TextPickerResult>--><!--Device-TextPickerDialogOptions-onScrollStop?: Callback<TextPickerResult>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillAppear
+
+```TypeScript
+onWillAppear?: () => void
+```
+
+Event callback when the dialog box is about to appear.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
+(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
+2. You can set the callback event for changing the dialog box display effect in **onWillAppear**. The settings take
+effect next time the dialog box appears.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TextPickerDialogOptions-onWillAppear?: () => void--><!--Device-TextPickerDialogOptions-onWillAppear?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillDisappear
+
+```TypeScript
+onWillDisappear?: () => void
+```
+
+Event callback when the dialog box is about to disappear.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt;
+(onAccept/onCancel/onChange/onScrollStop) &gt; onWillDisappear &gt; onDidDisappear.
+2. If the user closes the dialog box immediately after it appears, **onWillDisappear** is invoked before  
+**onDidAppear**.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TextPickerDialogOptions-onWillDisappear?: () => void--><!--Device-TextPickerDialogOptions-onWillDisappear?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

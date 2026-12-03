@@ -45,6 +45,8 @@
   - [Chip](arkts-arkui-arkui-advanced-chip-chip-f.md)
   - [AccessibilityOptions](arkts-arkui-arkui-advanced-chip-accessibilityoptions-i.md)
   - [ChipOptions](arkts-arkui-arkui-advanced-chip-chipoptions-i.md)
+  <!--Del-->
+  - [ChipOptions（系统接口）](arkts-arkui-arkui-advanced-chip-chipoptions-i-sys.md)<!--DelEnd-->
   - [ChipSuffixSymbolGlyphOptions](arkts-arkui-arkui-advanced-chip-chipsuffixsymbolglyphoptions-i.md)
   - [ChipSymbolGlyphOptions](arkts-arkui-arkui-advanced-chip-chipsymbolglyphoptions-i.md)
   - [CloseOptions](arkts-arkui-arkui-advanced-chip-closeoptions-i.md)
@@ -58,6 +60,8 @@
   - [ChipSize](arkts-arkui-arkui-advanced-chip-chipsize-e.md)
 - [@ohos.arkui.advanced.ChipGroup](arkts-arkui-arkui-advanced-chipgroup.md)
   - [ChipGroup](arkts-arkui-arkui-advanced-chipgroup-chipgroup-s.md)
+  <!--Del-->
+  - [ChipGroup（系统接口）](arkts-arkui-arkui-advanced-chipgroup-chipgroup-s-sys.md)<!--DelEnd-->
   - [IconGroupSuffix](arkts-arkui-arkui-advanced-chipgroup-icongroupsuffix-s.md)
   - [ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)
   - [ChipGroupPaddingOptions](arkts-arkui-arkui-advanced-chipgroup-chipgrouppaddingoptions-i.md)
@@ -72,6 +76,8 @@
   - [ChipGroupV2Item](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2item-c.md)
   - [ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)
   - [ChipGroupV2ItemStyle](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyle-c.md)
+  <!--Del-->
+  - [ChipGroupV2ItemStyle（系统接口）](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyle-c-sys.md)<!--DelEnd-->
   - [ChipGroupV2Padding](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2padding-c.md)
   - [ChipGroupV2Space](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2space-c.md)
   - [ChipGroupV2](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2-s.md)
@@ -79,6 +85,8 @@
   - [ChipGroupV2IconItemConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2iconitemconfig-i.md)
   - [ChipGroupV2ItemConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemconfig-i.md)
   - [ChipGroupV2ItemStyleConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyleconfig-i.md)
+  <!--Del-->
+  - [ChipGroupV2ItemStyleConfig（系统接口）](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyleconfig-i-sys.md)<!--DelEnd-->
   - [ChipGroupV2PaddingConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2paddingconfig-i.md)
   - [ChipGroupV2SpaceConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2spaceconfig-i.md)
   - [ChipGroupV2SymbolItemConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2symbolitemconfig-i.md)
@@ -89,6 +97,8 @@
   - [ChipV2ImageIcon](arkts-arkui-arkui-advanced-chipv2-chipv2imageicon-c.md)
   - [ChipV2Label](arkts-arkui-arkui-advanced-chipv2-chipv2label-c.md)
   - [ChipV2Options](arkts-arkui-arkui-advanced-chipv2-chipv2options-c.md)
+  <!--Del-->
+  - [ChipV2Options（系统接口）](arkts-arkui-arkui-advanced-chipv2-chipv2options-c-sys.md)<!--DelEnd-->
   - [ChipV2PrefixImageIcon](arkts-arkui-arkui-advanced-chipv2-chipv2prefiximageicon-c.md)
   - [ChipV2PrefixSymbolIcon](arkts-arkui-arkui-advanced-chipv2-chipv2prefixsymbolicon-c.md)
   - [ChipV2SuffixImageIcon](arkts-arkui-arkui-advanced-chipv2-chipv2suffiximageicon-c.md)
@@ -107,6 +117,8 @@
   - [ChipV2SuffixSymbolIconConfig](arkts-arkui-arkui-advanced-chipv2-chipv2suffixsymboliconconfig-i.md)
   - [ChipV2SymbolIconConfig](arkts-arkui-arkui-advanced-chipv2-chipv2symboliconconfig-i.md)
   - [IChipV2OptionsConfig](arkts-arkui-arkui-advanced-chipv2-ichipv2optionsconfig-i.md)
+  <!--Del-->
+  - [IChipV2OptionsConfig（系统接口）](arkts-arkui-arkui-advanced-chipv2-ichipv2optionsconfig-i-sys.md)<!--DelEnd-->
   - [ChipV2AccessibilitySelectedType](arkts-arkui-arkui-advanced-chipv2-chipv2accessibilityselectedtype-e.md)
   - [ChipV2Size](arkts-arkui-arkui-advanced-chipv2-chipv2size-e.md)
 - [@ohos.arkui.advanced.ComposeListItem](arkts-arkui-arkui-advanced-composelistitem.md)
@@ -129,7 +141,7 @@
   - [OperateCheckV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operatecheckv2options-i.md)
   - [OperateIconV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operateiconv2options-i.md)
   - [OperateItemV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operateitemv2options-i.md)
-  - [OnActionCallback](arkts-arkui-onactioncallback-t.md)
+  - [OnActionCallback](arkts-arkui-composelistitemv2-onactioncallback-t.md)
   - [OnChangeCallback](arkts-arkui-onchangecallback-t.md)
   - [IconTypeV2](arkts-arkui-arkui-advanced-composelistitemv2-icontypev2-e.md)
 - [@ohos.arkui.advanced.ComposeTitleBar](arkts-arkui-arkui-advanced-composetitlebar.md)
@@ -139,6 +151,7 @@
   - [ComposeTitleBarV2MenuItem](arkts-arkui-arkui-advanced-composetitlebarv2-composetitlebarv2menuitem-c.md)
   - [ComposeTitleBarV2](arkts-arkui-arkui-advanced-composetitlebarv2-composetitlebarv2-s.md)
   - [ComposeTitleBarV2MenuItemParams](arkts-arkui-arkui-advanced-composetitlebarv2-composetitlebarv2menuitemparams-i.md)
+  - [OnActionCallback](arkts-arkui-composetitlebarv2-onactioncallback-t.md)
 - [@ohos.arkui.advanced.Counter（Counter组件用于精确调节数值，支持列表型、紧凑型、数值内联型和日期内联型四种样式，适用于购物数量调节、参数设置、日期选择等场）](arkts-arkui-arkui-advanced-counter.md)
   - [CommonOptions](arkts-arkui-arkui-advanced-counter-commonoptions-c.md)
   - [CounterOptions](arkts-arkui-arkui-advanced-counter-counteroptions-c.md)
@@ -214,6 +227,7 @@
   - [EditableTitleV2Options](arkts-arkui-arkui-advanced-editabletitlebarv2-editabletitlev2options-i.md)
   - [EditableTitleBarItemV2](arkts-arkui-editabletitlebaritemv2-t.md)
   - [EditableTitleBarItemV2Options](arkts-arkui-editabletitlebaritemv2options-t.md)
+  - [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
   - [EditableLeftIconTypeV2](arkts-arkui-arkui-advanced-editabletitlebarv2-editablelefticontypev2-e.md)
 - [@ohos.arkui.advanced.ExceptionPrompt](arkts-arkui-arkui-advanced-exceptionprompt.md)
   - [ExceptionPrompt](arkts-arkui-arkui-advanced-exceptionprompt-exceptionprompt-s.md)
@@ -288,10 +302,14 @@
   - [SegmentButtonItemOptions](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonitemoptions-c.md)
   - [SegmentButtonItemOptionsArray](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonitemoptionsarray-c.md)
   - [SegmentButtonOptions](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonoptions-c.md)
+  <!--Del-->
+  - [SegmentButtonOptions（系统接口）](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonoptions-c-sys.md)<!--DelEnd-->
   - [SegmentButton](arkts-arkui-arkui-advanced-segmentbutton-segmentbutton-s.md)
   - [CapsuleSegmentButtonConstructionOptions](arkts-arkui-arkui-advanced-segmentbutton-capsulesegmentbuttonconstructionoptions-i.md)
   - [CapsuleSegmentButtonOptions](arkts-arkui-arkui-advanced-segmentbutton-capsulesegmentbuttonoptions-i.md)
   - [CommonSegmentButtonOptions](arkts-arkui-arkui-advanced-segmentbutton-commonsegmentbuttonoptions-i.md)
+  <!--Del-->
+  - [CommonSegmentButtonOptions（系统接口）](arkts-arkui-arkui-advanced-segmentbutton-commonsegmentbuttonoptions-i-sys.md)<!--DelEnd-->
   - [SegmentButtonIconItem](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttoniconitem-i.md)
   - [SegmentButtonIconTextItem](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonicontextitem-i.md)
   - [SegmentButtonItemOptionsConstructorOptions](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonitemoptionsconstructoroptions-i.md)
@@ -308,13 +326,19 @@
   - [SegmentButtonV2Item](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2item-c.md)
   - [SegmentButtonV2Items](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2items-c.md)
   - [CapsuleSegmentButtonV2](arkts-arkui-arkui-advanced-segmentbuttonv2-capsulesegmentbuttonv2-s.md)
+  <!--Del-->
+  - [CapsuleSegmentButtonV2（系统接口）](arkts-arkui-arkui-advanced-segmentbuttonv2-capsulesegmentbuttonv2-s-sys.md)<!--DelEnd-->
   - [MultiCapsuleSegmentButtonV2](arkts-arkui-arkui-advanced-segmentbuttonv2-multicapsulesegmentbuttonv2-s.md)
+  <!--Del-->
+  - [MultiCapsuleSegmentButtonV2（系统接口）](arkts-arkui-arkui-advanced-segmentbuttonv2-multicapsulesegmentbuttonv2-s-sys.md)<!--DelEnd-->
   - [TabSegmentButtonV2](arkts-arkui-arkui-advanced-segmentbuttonv2-tabsegmentbuttonv2-s.md)
+  <!--Del-->
+  - [TabSegmentButtonV2（系统接口）](arkts-arkui-arkui-advanced-segmentbuttonv2-tabsegmentbuttonv2-s-sys.md)<!--DelEnd-->
   - [SegmentButtonV2ItemOptions](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2itemoptions-i.md)
   - [OnSelectedIndexChange](arkts-arkui-onselectedindexchange-t.md)
   - [OnSelectedIndexesChange](arkts-arkui-onselectedindexeschange-t.md)
   - [SegmentButtonV2InteractionMode](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2interactionmode-e.md)
-- [@ohos.arkui.advanced.SelectionMenu](arkts-arkui-arkui-advanced-selectionmenu.md)
+- [@ohos.arkui.advanced.SelectionMenu（文本选择菜单，适用于[RichEditor](../arkts-components/arkts-arkui-richeditor-comp.md#richeditor)组件通过[bindSelectionMenu](../arkts-components/arkts-arkui-richeditor-comp-attribute.md#bindselectionmenu)或）](arkts-arkui-arkui-advanced-selectionmenu.md)
   - [SelectionMenu](arkts-arkui-arkui-advanced-selectionmenu-selectionmenu-f.md)
   - [EditorEventInfo](arkts-arkui-arkui-advanced-selectionmenu-editoreventinfo-i.md)
   - [EditorMenuOptions](arkts-arkui-arkui-advanced-selectionmenu-editormenuoptions-i.md)
@@ -360,20 +384,70 @@
   - [ToolBar](arkts-arkui-arkui-advanced-toolbar-toolbar-s.md)
   - [ToolBarSymbolGlyphOptions](arkts-arkui-arkui-advanced-toolbar-toolbarsymbolglyphoptions-i.md)
   - [ItemState](arkts-arkui-arkui-advanced-toolbar-itemstate-e.md)
+- [@ohos.arkui.advanced.ToolBarContainer](arkts-arkui-arkui-advanced-toolbarcontainer.md)
+  - [ToolBarCallbacks](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcallbacks-c.md)
+  - [ToolBarConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarconfigs-c.md)
+  - [ToolBarContainerConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontainerconfigs-c.md)
+  - [ToolBarController](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontroller-c.md)
+  - [ToolBarFloatingConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarfloatingconfigs-c.md)
+  - [ToolBarHideController](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarhidecontroller-c.md)
+  - [ToolBarMinimizeConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarminimizeconfigs-c.md)
+  - [ToolBarScrollController](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarscrollcontroller-c.md)
+  - [ToolBarContainer](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontainer-s.md)
+  - [ToolBarContainerOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontaineroptions-i.md)
+  - [ToolBarDockOffsetOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbardockoffsetoptions-i.md)
+  - [ToolBarFloatingOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarfloatingoptions-i.md)
+  - [ToolBarInitialParams](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarinitialparams-i.md)
+  - [ToolBarMinimizeOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarminimizeoptions-i.md)
+  - [ToolBarParams](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarparams-i.md)
+  - [ToolBarSafeAreaOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarsafeareaoptions-i.md)
+  - [ToolBarDockCallback](arkts-arkui-toolbardockcallback-t.md)
+  - [ToolBarDragOffsetCallback](arkts-arkui-toolbardragoffsetcallback-t.md)
+  - [ToolBarDragStateCallback](arkts-arkui-toolbardragstatecallback-t.md)
+  - [ToolBarStateCallback](arkts-arkui-toolbarstatecallback-t.md)
+  - [DockArea](arkts-arkui-arkui-advanced-toolbarcontainer-dockarea-e.md)
+  - [DockCornerMode](arkts-arkui-arkui-advanced-toolbarcontainer-dockcornermode-e.md)
+  - [HandednessAdaptationMode](arkts-arkui-arkui-advanced-toolbarcontainer-handednessadaptationmode-e.md)
+  - [ToolBarHideMode](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarhidemode-e.md)
+  - [ToolBarSafeAreaMode](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarsafeareamode-e.md)
+  - [ToolBarState](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarstate-e.md)
 - [@ohos.arkui.advanced.ToolBarV2](arkts-arkui-arkui-advanced-toolbarv2.md)
+  - [AdvancedToolBarV2Item](arkts-arkui-arkui-advanced-toolbarv2-advancedtoolbarv2item-c.md)
+  - [AdvancedToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-advancedtoolbarv2modifier-c.md)
   - [ToolBarV2Item](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2item-c.md)
+  - [ToolBarV2ItemGroupStyle](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemgroupstyle-c.md)
   - [ToolBarV2ItemImage](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemimage-c.md)
   - [ToolBarV2ItemText](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemtext-c.md)
   - [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md)
+  - [ToolBarV2ResizeConfigs](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2resizeconfigs-c.md)
+  - [ToolBarV2StyleConfigs](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleconfigs-c.md)
+  <!--Del-->
+  - [ToolBarV2StyleConfigs（系统接口）](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleconfigs-c-sys.md)<!--DelEnd-->
   - [ToolBarV2SymbolGlyph](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2symbolglyph-c.md)
+  - [ToolBarV2TitleConfigs](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2titleconfigs-c.md)
+  - [ToolBarV2TitleStyle](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2titlestyle-c.md)
   - [ToolBarV2](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2-s.md)
+  - [AdvancedToolBarV2ItemParams](arkts-arkui-arkui-advanced-toolbarv2-advancedtoolbarv2itemparams-i.md)
+  - [ToolBarV2ItemGroupStyleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemgroupstyleoptions-i.md)
   - [ToolBarV2ItemImageOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemimageoptions-i.md)
   - [ToolBarV2ItemOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemoptions-i.md)
   - [ToolBarV2ItemTextOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemtextoptions-i.md)
+  - [ToolBarV2OverflowMenuStyle](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2overflowmenustyle-i.md)
+  - [ToolBarV2PaddingOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2paddingoptions-i.md)
+  - [ToolBarV2ResizeOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2resizeoptions-i.md)
+  - [ToolBarV2StyleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleoptions-i.md)
+  <!--Del-->
+  - [ToolBarV2StyleOptions（系统接口）](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleoptions-i-sys.md)<!--DelEnd-->
   - [ToolBarV2SymbolGlyphOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2symbolglyphoptions-i.md)
+  - [ToolBarV2TitleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2titleoptions-i.md)
+  - [ToolBarV2TitleStyleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2titlestyleoptions-i.md)
   - [ToolBarV2ItemAction](arkts-arkui-toolbarv2itemaction-t.md)
   - [ToolBarV2ItemIconType](arkts-arkui-toolbarv2itemicontype-t.md)
+  - [ToolBarV2ItemPlacement](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemplacement-e.md)
   - [ToolBarV2ItemState](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemstate-e.md)
+  <!--Del-->
+  - [ToolBarV2MaterialStyle（系统接口）](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2materialstyle-e-sys.md)<!--DelEnd-->
+  - [ToolBarV2ResizeMode](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2resizemode-e.md)
 - [@ohos.arkui.advanced.TreeView](arkts-arkui-arkui-advanced-treeview.md)
   - [TreeController](arkts-arkui-arkui-advanced-treeview-treecontroller-c.md)
   - [TreeListener](arkts-arkui-arkui-advanced-treeview-treelistener-c.md)
@@ -391,6 +465,10 @@
   - [NodeParamV2](arkts-arkui-arkui-advanced-treeviewv2-nodeparamv2-i.md)
   - [OnChangedCallback](arkts-arkui-onchangedcallback-t.md)
   - [OnContainerCallback](arkts-arkui-oncontainercallback-t.md)
+- [@ohos.arkui.colorPickerController](arkts-arkui-arkui-colorpickercontroller.md)
+  - [colorPickerController](arkts-arkui-colorpickercontroller-n.md)
+    - [pickForResult](arkts-arkui-colorpickercontroller-pickforresult-f.md)
+  - [PickedColorInfo](arkts-arkui-arkui-colorpickercontroller-pickedcolorinfo-i.md)
 - [@ohos.arkui.components.ArkLazyDynamicLayout](arkts-arkui-arkui-components-arklazydynamiclayout.md)
   - [LazyDynamicLayout](arkts-arkui-arkui-components-arklazydynamiclayout-lazydynamiclayout-f.md)
   - [LazyDynamicLayoutAttribute](arkts-arkui-arkui-components-arklazydynamiclayout-lazydynamiclayoutattribute-c.md)
@@ -562,11 +640,16 @@
   - [ActionType（系统接口）](arkts-arkui-performancemonitor-actiontype-e-sys.md)<!--DelEnd-->
   <!--Del-->
   - [SourceType（系统接口）](arkts-arkui-performancemonitor-sourcetype-e-sys.md)<!--DelEnd-->
+- [@ohos.arkui.placeholderRegister](arkts-arkui-arkui-placeholderregister.md)
+  - [PlaceholderRegister](arkts-arkui-arkui-placeholderregister-placeholderregister-c.md)
+  - [PlaceholderOptions](arkts-arkui-arkui-placeholderregister-placeholderoptions-i.md)
+  - [PlaceholderProvider](arkts-arkui-placeholderprovider-t.md)
 - [@ohos.arkui.Prefetcher（内容预取）](arkts-arkui-arkui-prefetcher.md)
   - [BasicPrefetcher](arkts-arkui-arkui-prefetcher-basicprefetcher-c.md)
   - [IDataSourcePrefetching](arkts-arkui-arkui-prefetcher-idatasourceprefetching-i.md)
   - [IPrefetcher](arkts-arkui-arkui-prefetcher-iprefetcher-i.md)
 - [@ohos.arkui.shape（形状）](arkts-arkui-arkui-shape.md)
+  - [AnimatableRectShape](arkts-arkui-arkui-shape-animatablerectshape-c.md)
   - [BaseShape](arkts-arkui-arkui-shape-baseshape-c.md)
   - [CircleShape](arkts-arkui-arkui-shape-circleshape-c.md)
   - [CommonShapeMethod](arkts-arkui-arkui-shape-commonshapemethod-c.md)
@@ -596,6 +679,7 @@
   - [RecoverableConnectOptions](arkts-arkui-arkui-statemanagement-recoverableconnectoptions-c.md)
   - [RecoverableStorage](arkts-arkui-arkui-statemanagement-recoverablestorage-c.md)
   - [UIUtils](arkts-arkui-arkui-statemanagement-uiutils-c.md)
+  - [CustomComponentAsyncLoadOptions](arkts-arkui-arkui-statemanagement-customcomponentasyncloadoptions-i.md)
   - [CustomComponentContext](arkts-arkui-arkui-statemanagement-customcomponentcontext-i.md)
   - [CustomComponentLifecycle](arkts-arkui-arkui-statemanagement-customcomponentlifecycle-i.md)
   - [CustomComponentLifecycleObserver](arkts-arkui-arkui-statemanagement-customcomponentlifecycleobserver-i.md)
@@ -690,6 +774,7 @@
   - [NodeIdentity](arkts-arkui-nodeidentity-t.md)
   - [NodeRenderStateChangeCallback](arkts-arkui-noderenderstatechangecallback-t.md)
   - [NodeSensitiveInputCallback](arkts-arkui-nodesensitiveinputcallback-t.md)
+  - [OnOverlayBackPressCallback](arkts-arkui-onoverlaybackpresscallback-t.md)
   - [PanListenerCallback](arkts-arkui-panlistenercallback-t.md)
   - [PointerStyle](arkts-arkui-pointerstyle-t.md)
   - [CustomKeyboardContinueFeature](arkts-arkui-arkui-uicontext-customkeyboardcontinuefeature-e.md)
@@ -1164,6 +1249,8 @@
     <!--Del-->
     - [minimizeAllWithExclusion（系统接口）](arkts-arkui-window-minimizeallwithexclusion-f-sys.md)<!--DelEnd-->
     <!--Del-->
+    - [moveById（系统接口）](arkts-arkui-window-movebyid-f-sys.md)<!--DelEnd-->
+    <!--Del-->
     - [moveMainWindowToTargetDisplay（系统接口）](arkts-arkui-window-movemainwindowtotargetdisplay-f-sys.md)<!--DelEnd-->
     <!--Del-->
     - [notifyScreenshotEvent（系统接口）](arkts-arkui-window-notifyscreenshotevent-f-sys.md)<!--DelEnd-->
@@ -1173,6 +1260,8 @@
     <!--Del-->
     - [on（系统接口）](arkts-arkui-window-on-f-sys.md)<!--DelEnd-->
     - [onApplicationFocusStateChange](arkts-arkui-window-onapplicationfocusstatechange-f.md)
+    <!--Del-->
+    - [resizeById（系统接口）](arkts-arkui-window-resizebyid-f-sys.md)<!--DelEnd-->
     <!--Del-->
     - [setGestureNavigationEnabled（系统接口）](arkts-arkui-window-setgesturenavigationenabled-f-sys.md)<!--DelEnd-->
     <!--Del-->
@@ -1193,6 +1282,7 @@
     <!--Del-->
     - [setWindowLayoutMode（系统接口）](arkts-arkui-window-setwindowlayoutmode-f-sys.md)<!--DelEnd-->
     - [AvoidArea](arkts-arkui-window-avoidarea-i.md)
+    - [AvoidAreaInsets](arkts-arkui-window-avoidareainsets-i.md)
     - [AvoidAreaOptions](arkts-arkui-window-avoidareaoptions-i.md)
     - [Configuration](arkts-arkui-window-configuration-i.md)
     <!--Del-->
@@ -1389,7 +1479,7 @@
   - [CustomDialogControllerOptions](arkts-arkui-customdialogcontrolleroptions-i.md)
   <!--Del-->
   - [CustomDialogControllerOptions（系统接口）](arkts-arkui-customdialogcontrolleroptions-i-sys.md)<!--DelEnd-->
-  - [DismissDialogAction](arkts-arkui-dismissdialogaction-i.md)
+  - [DismissDialogAction](arkts-arkui-customdialog-comp-dismissdialogaction-i.md)
   - [PromptActionCommonState](arkts-arkui-promptactioncommonstate-t.md)
 - [enums（枚举值）](arkts-arkui-enums.md)
   - [Nullable](arkts-arkui-nullable-t.md)
@@ -1499,9 +1589,12 @@
   - [TextSelectableMode](arkts-arkui-textselectablemode-e.md)
   - [TipsAnchorType](arkts-arkui-tipsanchortype-e.md)
   - [TitleHeight](arkts-arkui-titleheight-e.md)
+  - [TouchPadEventPhase](arkts-arkui-touchpadeventphase-e.md)
   - [TouchType](arkts-arkui-touchtype-e.md)
   - [TransitionType](arkts-arkui-transitiontype-e.md)
   - [VerticalAlign](arkts-arkui-verticalalign-e.md)
+  <!--Del-->
+  - [VibrancyMode（系统接口）](arkts-arkui-vibrancymode-e-sys.md)<!--DelEnd-->
   - [Visibility](arkts-arkui-visibility-e.md)
   - [Week](arkts-arkui-week-e.md)
   - [WidthBreakpoint](arkts-arkui-widthbreakpoint-e.md)
@@ -1695,17 +1788,27 @@
   - [ScrollBarMargin](arkts-arkui-scrollbarmargin-i.md)
   - [SizeOptions](arkts-arkui-sizeoptions-i.md)
   - [TouchPoint](arkts-arkui-touchpoint-i.md)
+  - [BorderRadiuses](arkts-arkui-borderradiuses-t.md)
   - [ColorMetrics](arkts-arkui-colormetrics-t.md)
   - [Degree](arkts-arkui-degree-t.md)
   - [Dimension](arkts-arkui-dimension-t.md)
+  - [EdgeColors](arkts-arkui-edgecolors-t.md)
+  - [EdgeOutlineStyles](arkts-arkui-edgeoutlinestyles-t.md)
+  - [EdgeOutlineWidths](arkts-arkui-edgeoutlinewidths-t.md)
+  - [EdgeStyles](arkts-arkui-edgestyles-t.md)
   - [EdgeWidth](arkts-arkui-edgewidth-t.md)
+  - [EdgeWidths](arkts-arkui-edgewidths-t.md)
   - [FP](arkts-arkui-fp-t.md)
   - [Length](arkts-arkui-length-t.md)
+  - [LengthConstrain](arkts-arkui-lengthconstrain-t.md)
   - [LengthMetrics](arkts-arkui-lengthmetrics-t.md)
   - [LengthMetricsUnit](arkts-arkui-lengthmetricsunit-t.md)
   - [LocalizedMargin](arkts-arkui-localizedmargin-t.md)
   - [LPX](arkts-arkui-lpx-t.md)
   - [Margin](arkts-arkui-margin-t.md)
+  - [Offset](arkts-arkui-offset-t.md)
+  - [OutlineRadiuses](arkts-arkui-outlineradiuses-t.md)
+  - [Padding](arkts-arkui-padding-t.md)
   - [Percentage](arkts-arkui-percentage-t.md)
   - [PX](arkts-arkui-px-t.md)
   - [Resource](arkts-arkui-resource-t.md)
@@ -1752,6 +1855,7 @@
   - [ActionSheetOptions](arkts-arkui-actionsheetoptions-i.md)
   <!--Del-->
   - [ActionSheetOptions（系统接口）](arkts-arkui-actionsheetoptions-i-sys.md)<!--DelEnd-->
+  - [DismissDialogAction](arkts-arkui-actionsheet-comp-dismissdialogaction-i.md)
   - [SheetInfo](arkts-arkui-sheetinfo-i.md)
   - [ImmersiveMode](arkts-arkui-immersivemode-t.md)
   - [LevelMode](arkts-arkui-levelmode-t.md)
@@ -1765,6 +1869,7 @@
   - [AlertDialogParamWithButtons](arkts-arkui-alertdialogparamwithbuttons-i.md)
   - [AlertDialogParamWithConfirm](arkts-arkui-alertdialogparamwithconfirm-i.md)
   - [AlertDialogParamWithOptions](arkts-arkui-alertdialogparamwithoptions-i.md)
+  - [DismissDialogAction](arkts-arkui-alertdialog-comp-dismissdialogaction-i.md)
   - [TextStyle](arkts-arkui-textstyle-i.md)
   - [LevelOrder](arkts-arkui-levelorder-t.md)
   - [DialogAlignment](arkts-arkui-dialogalignment-e.md)
@@ -1925,9 +2030,3 @@
     - [RenderNode](arkts-arkui-rendernode-c.md)
   - [XComponentNode](arkts-arkui-xcomponentnode.md)
     - [XComponentNode](arkts-arkui-xcomponentnode-c.md)
-- common<!--arkts-arkui-common-->
-  - [canvaspattern](arkts-arkui-canvaspattern.md)
-    - [Matrix2D](arkts-arkui-canvaspattern-matrix2d-c.md)
-    - [CanvasPattern](arkts-arkui-canvaspattern-i.md)
-  - [console](arkts-arkui-console.md)
-    - [console](arkts-arkui-console-c.md)

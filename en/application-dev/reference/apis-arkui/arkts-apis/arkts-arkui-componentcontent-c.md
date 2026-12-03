@@ -49,67 +49,6 @@ A constructor used to create a **ComponentContent** object.
 | uiContext | [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md) | Yes | UI context required for creating a node. |
 | builder | WrappedBuilder&lt;[]&gt; | Yes | **WrappedBuilder** object that encapsulates a builder function that has no parameters. |
 
-**Examples**
-
-```TypeScript
-import { ComponentContent, NodeContent, typeNode } from '@kit.ArkUI';
-
-interface ParamsInterface {
-  text: string;
-  func: Function;
-}
-
-@Builder
-function buildTextWithFunc(func: Function) {
-  Text(func())
-    .fontSize(20)
-    .fontWeight(FontWeight.Bold)
-    .margin({ bottom: 36 })
-}
-
-@Builder
-function buildText(params: ParamsInterface) {
-  Column() {
-    Text(params.text)
-      .fontSize(20)
-      .fontWeight(FontWeight.Bold)
-      .margin({ bottom: 12 })
-    buildTextWithFunc(params.func)
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'HELLO';
-  private content: NodeContent = new NodeContent();
-
-  build() {
-    Row() {
-      Column({ space: 12 }) {
-        Button('addComponentContent')
-          .onClick(() => {
-            let column = typeNode.createNode(this.getUIContext(), 'Column');
-            column.initialize();
-            column.addComponentContent(new ComponentContent<ParamsInterface>(this.getUIContext(),
-              wrapBuilder<[ParamsInterface]>(buildText), {
-                text: this.message, func: () => {
-                  return 'FUNCTION'
-                }
-              }, { nestingBuilderSupported: true }));
-            this.content.addFrameNode(column);
-          })
-        ContentSlot(this.content)
-      }
-      .id('column')
-      .width('100%')
-      .height('100%')
-    }
-    .height('100%')
-  }
-}
-```
-
 ## constructor
 
 ```TypeScript
@@ -135,67 +74,6 @@ A constructor used to create a **ComponentContent** object.
 | uiContext | [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md) | Yes | UI context required for creating a node. |
 | builder | WrappedBuilder&lt;[T]&gt; | Yes | **WrappedBuilder** object that encapsulates a builder function that has parameters. |
 | args | T | Yes | Arguments of the builder function wrapped by the **WrappedBuilder** object. The type **T** must be consistent with the parameter type specified in `WrappedBuilder&lt;[T]&gt;`. It is used to pass external data to the builder function for building UI content. |
-
-**Examples**
-
-```TypeScript
-import { ComponentContent, NodeContent, typeNode } from '@kit.ArkUI';
-
-interface ParamsInterface {
-  text: string;
-  func: Function;
-}
-
-@Builder
-function buildTextWithFunc(func: Function) {
-  Text(func())
-    .fontSize(20)
-    .fontWeight(FontWeight.Bold)
-    .margin({ bottom: 36 })
-}
-
-@Builder
-function buildText(params: ParamsInterface) {
-  Column() {
-    Text(params.text)
-      .fontSize(20)
-      .fontWeight(FontWeight.Bold)
-      .margin({ bottom: 12 })
-    buildTextWithFunc(params.func)
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'HELLO';
-  private content: NodeContent = new NodeContent();
-
-  build() {
-    Row() {
-      Column({ space: 12 }) {
-        Button('addComponentContent')
-          .onClick(() => {
-            let column = typeNode.createNode(this.getUIContext(), 'Column');
-            column.initialize();
-            column.addComponentContent(new ComponentContent<ParamsInterface>(this.getUIContext(),
-              wrapBuilder<[ParamsInterface]>(buildText), {
-                text: this.message, func: () => {
-                  return 'FUNCTION'
-                }
-              }, { nestingBuilderSupported: true }));
-            this.content.addFrameNode(column);
-          })
-        ContentSlot(this.content)
-      }
-      .id('column')
-      .width('100%')
-      .height('100%')
-    }
-    .height('100%')
-  }
-}
-```
 
 ## constructor
 

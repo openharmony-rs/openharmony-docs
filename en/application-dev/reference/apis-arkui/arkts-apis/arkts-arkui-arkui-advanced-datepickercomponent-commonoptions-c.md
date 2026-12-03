@@ -221,7 +221,7 @@ onChange?: Callback<DatePickerComponentResult>
 
 Callback triggered when a date or time is selected.
 
-**Type:** Callback&lt;[DatePickerComponentResult](arkts-arkui-arkui-advanced-datepickercomponent-datepickercomponentresult-c.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[DatePickerComponentResult](arkts-arkui-arkui-advanced-datepickercomponent-datepickercomponentresult-c.md)&gt;
 
 **Since:** 26.0.0
 
@@ -241,7 +241,7 @@ onScrollStop?: Callback<DatePickerComponentResult>
 
 Callback triggered when the picker item is selected and scrolling stops.
 
-**Type:** Callback&lt;[DatePickerComponentResult](arkts-arkui-arkui-advanced-datepickercomponent-datepickercomponentresult-c.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[DatePickerComponentResult](arkts-arkui-arkui-advanced-datepickercomponent-datepickercomponentresult-c.md)&gt;
 
 **Since:** 26.0.0
 

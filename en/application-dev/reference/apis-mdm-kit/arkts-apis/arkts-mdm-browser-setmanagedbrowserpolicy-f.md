@@ -111,7 +111,3 @@ Sets the managed browser policy for a specified browser application.
 | [9200002](../errorcode-enterpriseDeviceManager.md#9200002-permission-denied) | The administrator application does not have permission to manage the device. |
 | [9200012](../errorcode-enterpriseDeviceManager.md#9200012-parameter-verification-failed) | Parameter verification failed. |
 | [9200016](../errorcode-enterpriseDeviceManager.md#9200016-service-timeout) | Service timeout. |
-
-**Examples**
-
-See [setManagedBrowserPolicy](#setmanagedbrowserpolicy)

@@ -263,4 +263,4 @@ When the marquee stops, it restarts the loop from the beginning. This does not i
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;void&gt; &#124; undefined | Yes | Triggered when the marquee finishes scrolling or stops. <br>When set to undefined, the callback is not executed. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; &#124; undefined | Yes | Triggered when the marquee finishes scrolling or stops. <br>When set to undefined, the callback is not executed. |

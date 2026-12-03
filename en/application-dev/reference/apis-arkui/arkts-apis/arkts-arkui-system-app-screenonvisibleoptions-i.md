@@ -26,6 +26,8 @@ complete?: () => void
 
 Called when the API call is complete.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Model restriction:** This API can be used in both the stage model and FA model.
@@ -44,6 +46,8 @@ fail?: (data: string, code: number) => void
 
 Callback upon failure.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Model restriction:** This API can be used in both the stage model and FA model.
@@ -54,13 +58,6 @@ Callback upon failure.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -68,6 +65,8 @@ success?: () => void
 ```
 
 Callback upon success.
+
+**Type:** () =&gt; void
 
 **Since:** 3
 

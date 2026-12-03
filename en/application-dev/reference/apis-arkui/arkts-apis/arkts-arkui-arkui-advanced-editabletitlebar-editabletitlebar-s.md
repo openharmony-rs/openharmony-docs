@@ -26,48 +26,6 @@ An editable title bar component that provides a standard title bar implementatio
 import { EditableLeftIconType, EditableTitleBar, EditableTitleBarMenuItem, EditableTitleBarItem, EditableTitleBarOptions } from '@kit.ArkUI';
 ```
 
-## onCancel
-
-```TypeScript
-onCancel?: () => void
-```
-
-Cancel action event, which is triggered when the left button is of the Cancel type. This parameter is required to customize the return or cancel operation logic. If this parameter is not specified, clicking the button on the left does not respond.
-
-Default value: **() =&gt; void**
-
-Back action event, which is triggered when the button on the left side is of the Back type, since API version 12.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-EditableTitleBar-onCancel?: () => void--><!--Device-EditableTitleBar-onCancel?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onSave
-
-```TypeScript
-onSave?: () => void
-```
-
-Save button click event. This parameter is required to customize the save operation logic. If this parameter is not specified, clicking the button does not respond.
-
-Default value: **() =&gt; void**
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-EditableTitleBar-onSave?: () => void--><!--Device-EditableTitleBar-onSave?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## contentMargin
 
 ```TypeScript
@@ -213,6 +171,52 @@ Default value: **undefined**
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-EditableTitleBar-menuItems?: Array<EditableTitleBarMenuItem>--><!--Device-EditableTitleBar-menuItems?: Array<EditableTitleBarMenuItem>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: () => void
+```
+
+Cancel action event, which is triggered when the left button is of the Cancel type. This parameter is required to customize the return or cancel operation logic. If this parameter is not specified, clicking the button on the left does not respond.
+
+Default value: **() =&gt; void**
+
+Back action event, which is triggered when the button on the left side is of the Back type, since API version 12.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-EditableTitleBar-onCancel?: () => void--><!--Device-EditableTitleBar-onCancel?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onSave
+
+```TypeScript
+onSave?: () => void
+```
+
+Save button click event. This parameter is required to customize the save operation logic. If this parameter is not specified, clicking the button does not respond.
+
+Default value: **() =&gt; void**
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-EditableTitleBar-onSave?: () => void--><!--Device-EditableTitleBar-onSave?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

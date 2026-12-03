@@ -71,6 +71,12 @@ Provides route information so that clicking the **NavRouter** component redirect
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [NavRouterAttribute](arkts-arkui-navrouter-comp-attribute.md#navrouterattribute) | In addition to the [universal attributes](arkts-arkui-common-comp-commonmethod-c.md), the following attributes are supported. |
+
 ### Interfaces
 
 | Name | Description |

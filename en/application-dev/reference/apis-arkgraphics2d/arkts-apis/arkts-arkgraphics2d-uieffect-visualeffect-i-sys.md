@@ -337,6 +337,45 @@ Adds a glass marble effect to the component. The glass marble effect composites 
 | --- | --- |
 | [VisualEffect](arkts-arkgraphics2d-uieffect-visualeffect-i-sys.md) | Returns the VisualEffect with the glass marble effect attached. |
 
+## iridescence
+
+```TypeScript
+iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: number,
+      shadowOptions?: ShadowOptions): VisualEffect
+```
+
+Adds an iridescence effect to the component content. This effect generates spectrum stripes on the component content based on the spectrum parameters. It supports adjusting the outline width, spectrum stripe density, spectrum direction, flow progress, and shadow configuration.
+
+> **NOTE:** 
+> 
+> It is applied to the background layer of the component.
+> 
+> The input content should be a cutout image containing only a single subject with a clear contour,
+> where the subject area is fully opaque and the background area is fully transparent. Input content
+> that does not meet this standard may produce abnormal effects.
+> 
+> The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
+> pixel formats that do not meet this standard may cause abnormal output.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-VisualEffect-iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,      shadowOptions?: ShadowOptions): VisualEffect--><!--Device-VisualEffect-iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,      shadowOptions?: ShadowOptions): VisualEffect-End-->
+
+**System capability:** SystemCapability.Graphics.Drawing
+
+**System API:** This is a system API.
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| picture | [image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md) | Yes | The image used to determine the range where the effect is applied. In the image, the subject area is opaque and other areas are transparent. |
+| iridescenceParam | [IridescenceParam](arkts-arkgraphics2d-uieffect-iridescenceparam-i-sys.md) | Yes | Spectrum-related parameters, used to set the spectrum stripe density, spectrum direction, and progress. |
+| outlineWidth | number | No | Optional. Outline width, in px. The subject extends outward with a white edge of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value range: [0.0, +∞). Default value: 0.0. @param { ShadowOptions } [shadowOptions] - Optional. Shadow configuration parameters. When not specified, the default shadow configuration is used. @returns { VisualEffect } - Returns the VisualEffect with the iridescence effect attached. @syscap SystemCapability.Graphics.Drawing @systemapi @stagemodelonly @since 26.1.0 dynamic&static |
+| shadowOptions | [ShadowOptions](arkts-arkgraphics2d-uieffect-shadowoptions-i-sys.md) | No |  |
+
 ## liquidMaterial
 
 ```TypeScript

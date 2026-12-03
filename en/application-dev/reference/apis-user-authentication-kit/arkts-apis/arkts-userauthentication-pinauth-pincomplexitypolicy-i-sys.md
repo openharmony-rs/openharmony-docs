@@ -26,7 +26,7 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 complexityReg: string
 ```
 
-Regular expression for PIN complexity check.
+Regular expression for checking PIN complexity.
 
 **Type:** string
 

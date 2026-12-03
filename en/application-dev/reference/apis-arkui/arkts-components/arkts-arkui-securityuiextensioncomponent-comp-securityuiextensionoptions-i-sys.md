@@ -66,7 +66,7 @@ placeholder?: ComponentContent
 
 Placeholder displayed before the connection between **SecurityUIExtensionComponent** and the **UIExtensionAbility** is established. No placeholder is displayed if this attribute is not set.
 
-**Type:** ComponentContent
+**Type:** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **Since:** 26.0.0
 

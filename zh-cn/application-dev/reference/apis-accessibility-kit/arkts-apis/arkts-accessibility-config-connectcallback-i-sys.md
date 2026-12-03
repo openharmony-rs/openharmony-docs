@@ -28,6 +28,8 @@ onDisconnect: OnDisconnectCallback
 
 辅助扩展应用的连接断开时调用的回调函数。
 
+**类型：** [OnDisconnectCallback](arkts-accessibility-config-ondisconnectcallback-t-sys.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。

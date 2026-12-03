@@ -163,7 +163,7 @@ static loadSingleFileMovingPhoto(singleFileMovingPhotoUri: string): MovingPhoto
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [23800151](../errorcode-medialibrary.md#23800151-场景参数校验不通过) | The scenario parameter verification fails. Possible causes: <br>1. The singleFileMovingPhotoUri is empty or can not open. <br>2. The singleFileMovingPhotoUri is belonging to MediaLibrary. |
-| 23800109 | Incorrect file format. |
+| [23800109](../errorcode-medialibrary.md#23800109-文件格式不正确) | Incorrect file format. |
 
 ## quickRequestImage
 
@@ -211,7 +211,7 @@ static quickRequestImage(
 
 **示例**
 
-phAccessHelper的创建请参考photoAccessHelper.getPhotoAccessHelper的示例使用。
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
 
 ```TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -293,7 +293,7 @@ static requestImage(context: Context, asset: PhotoAsset, requestOptions: Request
 
 **示例**
 
-phAccessHelper的创建请参考photoAccessHelper.getPhotoAccessHelper的示例使用。
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
 
 ```TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -379,7 +379,7 @@ static requestImageData(context: Context, asset: PhotoAsset, requestOptions: Req
 
 **示例**
 
-phAccessHelper的创建请参考photoAccessHelper.getPhotoAccessHelper的示例使用。
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
 
 ```TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -470,7 +470,7 @@ static requestMovingPhoto(
 
 **示例**
 
-phAccessHelper的创建请参考photoAccessHelper.getPhotoAccessHelper的示例使用。
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
 
 ```TypeScript
 import { dataSharePredicates } from '@kit.ArkData';
@@ -557,11 +557,12 @@ static requestVideoFile(
 | [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | [Sync] Parameter error. Possible causes: <br>1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; <br>3. Parameter verification failed. |
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability;         2. The chip does not support the capability;         3. A dependent service feature is not supported.<br>**适用版本：** 15+ |
+| [23800151](../errorcode-medialibrary.md#23800151-场景参数校验不通过) | Scene parameters validate failed, possible causes: A request with the same parameters is currently being processed.<br>**适用版本：** 22+ |
 | 14000011 | MediaLibrary inner fail. Possible causes: <br>1.Parameter parsing failed, please check the number and types of parameters; <br>2.The dataHandler parameter must be a valid object; <br>3.User file service initialization failed, possible causes: (1)Database exception; (2)IPC timeout. Please check if the context is valid and retry; <br>4.System internal error, possible causes: (1)Database exception; (2)File system exception; (3)IPC timeout. Please retry and check logs. |
 
 **示例**
 
-phAccessHelper的创建请参考photoAccessHelper.getPhotoAccessHelper的示例使用。
+phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
 
 ```TypeScript
 import { dataSharePredicates } from '@kit.ArkData';

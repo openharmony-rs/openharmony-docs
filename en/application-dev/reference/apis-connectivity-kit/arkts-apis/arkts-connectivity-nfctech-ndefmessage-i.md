@@ -33,16 +33,3 @@ Obtains all NDEF records.
 | Type | Description |
 | --- | --- |
 | [tag.NdefRecord](arkts-connectivity-tag-ndefrecord-i.md)[] | List of NDEF records obtained. For details, see *NFCForum-TS-NDEF_1.0*. |
-
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// Obtain ndefMessage from tag.ndef.createNdefMessage or ndefTag.getNdefMessage.
-// let ndefMessage : tag.NdefMessage = tag.ndef.createNdefMessage(...);
-// let ndefMessage : tag.NdefMessage = ndefTag.getNdefMessage();
-
-let ndefRecords : tag.NdefRecord[] = ndefMessage.getNdefRecords();
-console.info("ndef ndefRecords number: " + ndefRecords.length);
-```

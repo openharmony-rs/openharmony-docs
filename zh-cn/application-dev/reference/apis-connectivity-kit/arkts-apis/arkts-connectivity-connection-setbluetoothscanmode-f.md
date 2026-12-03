@@ -29,18 +29,17 @@ function setBluetoothScanMode(mode: ScanMode, duration: number): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | mode | [ScanMode](arkts-connectivity-connection-scanmode-e.md) | 是 | 蓝牙扫描模式。当扫描模式为SCAN_MODE_GENERAL_DISCOVERABLE时，超出duration持续时间（不为0），扫描模式会重新设置为SCAN_MODE_CONNECTABLE。 |
-| duration | number | 是 | 设备可被发现的持续时间，取值范围：[0, +∞)，单位：ms。设置为0则表示持续可发现。 |
+| duration | number | 是 | 设备可被发现的持续时间，取值范围：[0, +∞)，单位：ms。设置为0则表示持续可发现。 @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API. @throws { BusinessError } 801 - Capability not supported. Possible causes: <br>1. The hardware does not support the capability; <br>2. The chip does not support the capability; <br>3. A dependent service feature is not supported. @throws { BusinessError } 2900001 - Service stopped. @throws { BusinessError } 2900003 - Bluetooth disabled. @throws { BusinessError } 2900099 - Operation failed. @syscap SystemCapability.Communication.Bluetooth.Core @stagemodelonly @since 10 dynamic @since 23 static |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission denied. |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified.         2. Incorrect parameter types. 3. Parameter verification failed. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. |
-| [2900001](../errorcode-bluetoothManager.md#2900001-蓝牙服务停止) | Service stopped. |
-| [2900003](../errorcode-bluetoothManager.md#2900003-蓝牙开关关闭) | Bluetooth disabled. |
-| [2900099](../errorcode-bluetoothManager.md#2900099-操作失败) | Operation failed. |
+| [201](../../errorcode-universal.md#201-api权限校验失败) |  |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) |  |
+| [2900001](../errorcode-bluetoothManager.md#2900001-蓝牙服务停止) |  |
+| [2900003](../errorcode-bluetoothManager.md#2900003-蓝牙开关关闭) |  |
+| [2900099](../errorcode-bluetoothManager.md#2900099-操作失败) |  |
 
 **示例**
 

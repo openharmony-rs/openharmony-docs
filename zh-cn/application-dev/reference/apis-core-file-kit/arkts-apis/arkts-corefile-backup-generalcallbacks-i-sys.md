@@ -20,51 +20,6 @@ interface GeneralCallbacks
 import { backup } from '@kit.CoreFileKit';
 ```
 
-## onBackupSizeReport
-
-```TypeScript
-onBackupSizeReport?: OnBackupSizeReport
-```
-
-备份服务返回结果或进度信息时触发的回调。返回框架扫描到的应用待备份数据量信息。
-
-**起始版本：** 18
-
-<!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport--><!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport-End-->
-
-**系统能力：** SystemCapability.FileManagement.StorageService.Backup
-
-**系统接口：** 此接口为系统接口。
-
-## onFileReadyBatch
-
-```TypeScript
-onFileReadyBatch?: OnFileReadyBatch
-```
-
-备份服务向客户端发送文件时触发的回调。File参数表示发送给客户端的文件。返回的文件归备份服务所有，客户端关闭文件句柄后由备份服务清理。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-<!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch--><!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch-End-->
-
-**系统能力：** SystemCapability.FileManagement.StorageService.Backup
-
-**系统接口：** 此接口为系统接口。
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed, application which is not a system application uses system API. |
-| 13600001 | IPC error |
-| 13900005 | I/O error |
-| 13900011 | Out of memory |
-| 13900020 | Invalid argument |
-| 13900025 | No space left on device |
-
 ## onProcess
 
 ```TypeScript
@@ -217,6 +172,24 @@ onBackupServiceDied: Callback<undefined>
 
 **系统接口：** 此接口为系统接口。
 
+## onBackupSizeReport
+
+```TypeScript
+onBackupSizeReport?: OnBackupSizeReport
+```
+
+备份服务返回结果或进度信息时触发的回调。返回框架扫描到的应用待备份数据量信息。
+
+**类型：** [OnBackupSizeReport](arkts-corefile-backup-onbackupsizereport-t-sys.md)
+
+**起始版本：** 18
+
+<!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport--><!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport-End-->
+
+**系统能力：** SystemCapability.FileManagement.StorageService.Backup
+
+**系统接口：** 此接口为系统接口。
+
 ## onBundleBegin
 
 ```TypeScript
@@ -287,7 +260,7 @@ onFileReady: AsyncCallback<File>
 
 备份服务向客户端发送文件时触发的回调。File参数表示发送给客户端的文件。返回的文件归备份服务所有，客户端关闭文件句柄后由备份服务清理。
 
-**类型：** [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[File](arkts-corefile-file-fs-file-i.md)&gt;
+**类型：** [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;File&gt;
 
 **起始版本：** 10
 
@@ -307,6 +280,37 @@ onFileReady: AsyncCallback<File>
 | 13900020 | Invalid argument |
 | 13900025 | No space left on device |
 | 13900042 | Unknown error |
+
+## onFileReadyBatch
+
+```TypeScript
+onFileReadyBatch?: OnFileReadyBatch
+```
+
+备份服务向客户端发送文件时触发的回调。File参数表示发送给客户端的文件。返回的文件归备份服务所有，客户端关闭文件句柄后由备份服务清理。
+
+**类型：** [OnFileReadyBatch](arkts-corefile-backup-onfilereadybatch-t-sys.md)
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch--><!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch-End-->
+
+**系统能力：** SystemCapability.FileManagement.StorageService.Backup
+
+**系统接口：** 此接口为系统接口。
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed, application which is not a system application uses system API. |
+| 13600001 | IPC error |
+| 13900005 | I/O error |
+| 13900011 | Out of memory |
+| 13900020 | Invalid argument |
+| 13900025 | No space left on device |
 
 ## onMigrateResult
 

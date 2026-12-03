@@ -26,17 +26,17 @@ import { ble } from '@kit.ConnectivityKit';
 | --- | --- |
 | [createBleScanner](arkts-connectivity-ble-createblescanner-f.md#createblescanner-1) | 创建一个[BleScanner](arkts-connectivity-ble-blescanner-i.md)实例对象，可用于发起或停止BLE扫描等流程。 |
 | [createGattClientDevice](arkts-connectivity-ble-creategattclientdevice-f.md#creategattclientdevice-1) | 创建[GattClientDevice](arkts-connectivity-ble-gattclientdevice-i.md)实例，表示GATT连接中的client端。 |
-| [createGattClientDevice](arkts-connectivity-ble-creategattclientdevice-f.md) | 创建[GattClientDevice](arkts-connectivity-ble-gattclientdevice-i.md)实例，表示GATT连接中的client端，可通过[GattSetting](arkts-connectivity-ble-gattsetting-i.md)设置GATT连接参数。 |
+| [createGattClientDevice](arkts-connectivity-ble-creategattclientdevice-f.md#creategattclientdevice-2) | 创建[GattClientDevice](arkts-connectivity-ble-gattclientdevice-i.md)实例，表示GATT连接中的client端，可通过[GattSetting](arkts-connectivity-ble-gattsetting-i.md)设置GATT连接参数。 |
 | [createGattServer](arkts-connectivity-ble-creategattserver-f.md#creategattserver-1) | 创建[GattServer](arkts-connectivity-ble-gattserver-i.md)实例，表示GATT连接中的server端。 |
 | [disableAdvertising](arkts-connectivity-ble-disableadvertising-f.md#disableadvertising-1) | 停止指定标识的BLE广播。使用Callback异步回调。 |
 | [disableAdvertising](arkts-connectivity-ble-disableadvertising-f.md#disableadvertising-2) | 停止指定标识的BLE广播。使用Promise异步回调。 |
 | [enableAdvertising](arkts-connectivity-ble-enableadvertising-f.md#enableadvertising-1) | 重新启动指定标识的BLE广播。使用Callback异步回调。 |
 | [enableAdvertising](arkts-connectivity-ble-enableadvertising-f.md#enableadvertising-2) | 重新启动指定标识的BLE广播。使用Promise异步回调。 |
 | [getConnectedBLEDevices](arkts-connectivity-ble-getconnectedbledevices-f.md#getconnectedbledevices-1) | 获取和本机设备已连接GATT的BLE设备集合。 |
-| [getConnectedBLEDevices](arkts-connectivity-ble-getconnectedbledevices-f.md) | 根据指定的本机设备Profile协议类型，获取和本机设备已连接GATT的BLE设备集合。 |
-| [off('advertisingStateChange')](arkts-connectivity-ble-off-f.md) | 取消订阅BLE广播状态。广播停止或启动将不再收到通知。 |
+| [getConnectedBLEDevices](arkts-connectivity-ble-getconnectedbledevices-f.md#getconnectedbledevices-2) | 根据指定的本机设备Profile协议类型，获取和本机设备已连接GATT的BLE设备集合。 |
+| [off('advertisingStateChange')](arkts-connectivity-ble-off-f.md#offadvertisingstatechange) | 取消订阅BLE广播状态。广播停止或启动将不再收到通知。 |
 | [off('BLEDeviceFind')](arkts-connectivity-ble-off-f.md#offbledevicefind) | 取消订阅BLE设备扫描结果上报事件。 |
-| [on('advertisingStateChange')](arkts-connectivity-ble-on-f.md) | 订阅BLE广播状态。使用Callback异步回调。 |
+| [on('advertisingStateChange')](arkts-connectivity-ble-on-f.md#onadvertisingstatechange) | 订阅BLE广播状态。使用Callback异步回调。 |
 | [on('BLEDeviceFind')](arkts-connectivity-ble-on-f.md#onbledevicefind) | 订阅BLE设备扫描结果上报事件。使用Callback异步回调。 |
 | [startAdvertising](arkts-connectivity-ble-startadvertising-f.md#startadvertising-1) | 开始发送BLE广播报文。 |
 | [startAdvertising](arkts-connectivity-ble-startadvertising-f.md#startadvertising-2) | 首次启动发送BLE广播报文。使用Callback异步回调。 |
@@ -63,6 +63,7 @@ import { ble } from '@kit.ConnectivityKit';
 | [BleScanner](arkts-connectivity-ble-blescanner-i.md) | BLE扫描类，提供了扫描相关的操作方法。 |
 | [CharacteristicReadRequest](arkts-connectivity-ble-characteristicreadrequest-i.md) | 描述server端订阅client端读特征值请求事件后，接收到的事件参数结构。 |
 | [CharacteristicWriteRequest](arkts-connectivity-ble-characteristicwriterequest-i.md) | 描述server端订阅client端写特征值请求事件后，接收到的事件参数结构。 |
+| [CongestionChangeState](arkts-connectivity-ble-congestionchangestate-i.md) | 描述GATT连接的GATT流控拥塞状态。 |
 | [DescriptorReadRequest](arkts-connectivity-ble-descriptorreadrequest-i.md) | 描述server端订阅client端读描述符请求事件后，接收到的事件参数结构。 |
 | [DescriptorWriteRequest](arkts-connectivity-ble-descriptorwriterequest-i.md) | 描述server端订阅client端写描述符请求事件后，接收到的事件参数结构。 |
 | [GattClientDevice](arkts-connectivity-ble-gattclientdevice-i.md) | GATT客户端类，提供了和服务端进行连接和数据传输等操作方法。 |
@@ -88,7 +89,7 @@ import { ble } from '@kit.ConnectivityKit';
 | --- | --- |
 | [GattClientDevice](arkts-connectivity-ble-gattclientdevice-i-sys.md) | GATT客户端类，提供了和服务端进行连接和数据传输等操作方法。 |
 | [GattRspContext](arkts-connectivity-ble-gattrspcontext-i-sys.md) | client端调用[writeCharacteristicValueWithContext](arkts-connectivity-ble-gattclientdevice-i-sys.md#writecharacteristicvaluewithcontext)等接口并接收到server端的回复消息后，蓝牙子系统上报给应用的信息。 |
-| [ScanEnhanceMode](arkts-connectivity-ble-scanenhancemode-i-sys.md) | The enum of gatt characteristic write type |
+| [ScanEnhanceMode](arkts-connectivity-ble-scanenhancemode-i-sys.md) | Describes the configuration of scan enhance mode. |
 | [ScanFilter](arkts-connectivity-ble-scanfilter-i-sys.md) | 扫描BLE广播的过滤条件，只有符合该条件的广播报文才会上报。 |
 | [ScanOptions](arkts-connectivity-ble-scanoptions-i-sys.md) | BLE扫描的配置参数。 |
 <!--DelEnd-->

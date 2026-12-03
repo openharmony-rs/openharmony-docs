@@ -28,7 +28,7 @@ strokeRadius?: PX | VP | LPX | Resource
 
 超出取值范围时按默认值处理。
 
-**类型：** PX &#124; VP &#124; LPX &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)
+**类型：** PX &#124; VP &#124; [LPX](../arkts-apis/arkts-arkui-graphics-lengthunit-e.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)
 
 **默认值：** strokeWidth / 2
 

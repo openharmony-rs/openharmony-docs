@@ -27,7 +27,7 @@ off(type: 'sizeUpdate', callback?: SizeUpdateCallback): void
 通过Panel实例取消监听当前面板大小变化，停止callback异步回调。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。
 
 **起始版本：** 14
 
@@ -43,12 +43,6 @@ off(type: 'sizeUpdate', callback?: SizeUpdateCallback): void
 | --- | --- | --- | --- |
 | type | 'sizeUpdate' | 是 | 取消监听当前面板的大小是否产生变化，固定值为'sizeUpdate'。 |
 | callback | [SizeUpdateCallback](arkts-ime-inputmethodengine-sizeupdatecallback-t-sys.md) | 否 | 回调函数。用于指定要取消监听的回调函数，如果不填则取消所有sizeUpdate监听。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
 
 <!--Del-->
 **示例**
@@ -74,7 +68,7 @@ on(type: 'sizeUpdate', callback: SizeUpdateCallback): void
 通过Panel实例监听当前面板大小变化，在变化发生时通过callback异步回调。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。输入法通过[adjustPanelRect](arkts-ime-inputmethodengine-panel-i.md#adjustpanelrect)等接口对面板大小进行调节时系统会根据一定规则校验计算出最终的数值（例如：超出屏幕等场景）。输入法应用可通过该回调获取最终的面板大小，完成最终的面板布局刷新。
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过[adjustPanelRect](arkts-ime-inputmethodengine-panel-i.md#adjustpanelrect)等接口对面板大小进行调节时系统会根据一定规则校验计算出最终的数值（例如：超出屏幕等场景）。输入法应用可通过该回调获取最终的面板大小，完成最终的面板布局刷新。
 
 **起始版本：** 14
 
@@ -90,12 +84,6 @@ on(type: 'sizeUpdate', callback: SizeUpdateCallback): void
 | --- | --- | --- | --- |
 | type | 'sizeUpdate' | 是 | 监听当前面板的大小是否产生变化，固定取值为'sizeUpdate'。 |
 | callback | [SizeUpdateCallback](arkts-ime-inputmethodengine-sizeupdatecallback-t-sys.md) | 是 | 面板大小变化时的回调，参数包含当前软键盘面板的宽度和高度。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
 
 <!--Del-->
 **示例**
@@ -136,19 +124,18 @@ setShadow(radius: number, color: string, offsetX: number, offsetY: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| radius | number | 是 | 窗口边缘阴影的模糊半径，单位px，取值范围[0.0, +∞)，0.0时关闭窗口边缘阴影。 |
-| color | string | 是 | 窗口边缘阴影的颜色，十六进制RGB或ARGB格式，不区分大小写，例如`#000000`或`#FF000000`。 |
-| offsetX | number | 是 | 窗口边缘阴影X轴的偏移量，单位px。正值向右偏移，负值向左偏移。 |
-| offsetY | number | 是 | 窗口边缘阴影Y轴的偏移量，单位px。正值向下偏移，负值向上偏移。 |
+| radius | number | 是 | 窗口边缘阴影的模糊半径，单位px，取值范围[0.0, +∞)，0.0时关闭窗口边缘阴影。 @param { string } color - 窗口边缘阴影的颜色，十六进制RGB或ARGB格式，不区分大小写，例如`#000000`或`#FF000000`。 @param { double } offsetX - 窗口边缘阴影X轴的偏移量，单位px。正值向右偏移，负值向左偏移。 @param { double } offsetY - 窗口边缘阴影Y轴的偏移量，单位px。正值向下偏移，负值向上偏移。 @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. @throws { BusinessError } 12800013 - window manager service error. @throws { BusinessError } 12800017 - invalid panel type or panel flag. Possible causes: Panel's flag is FLG_FIXED. @syscap SystemCapability.MiscServices.InputMethodFramework @systemapi @since 22 dynamic @since 23 static |
+| color | string | 是 |  |
+| offsetX | number | 是 |  |
+| offsetY | number | 是 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed. A non-system application calls a system API. |
-| [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
-| [12800017](../errorcode-inputmethod-framework.md#12800017-无效的面板类型或面板状态) | invalid panel type or panel flag. Possible causes: Panel's flag is FLG_FIXED. |
-| [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
+| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) |  |
+| [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) |  |
+| [12800017](../errorcode-inputmethod-framework.md#12800017-无效的面板类型或面板状态) |  |
 
 <!--Del-->
 **示例**

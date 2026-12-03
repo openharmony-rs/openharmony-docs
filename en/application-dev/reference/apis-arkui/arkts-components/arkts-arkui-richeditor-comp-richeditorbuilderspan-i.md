@@ -65,7 +65,7 @@ onAttach?: Callback<BuilderSpanInfo>
 
 Callback triggered when the BuilderSpan is attached to **RichEditor**. The callback receives a [BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md) object containing the id and offset.
 
-**Type:** Callback&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
 
 **Since:** 26.1.0
 
@@ -90,7 +90,7 @@ Callback triggered when the BuilderSpan is removed from **RichEditor**. This inc
 > In drag undo (undoStyle=KEEP_STYLE) scenarios, the onDetach callback is not triggered
 > because the BuilderSpan is being restored rather than deleted.
 
-**Type:** Callback&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
 
 **Since:** 26.1.0
 

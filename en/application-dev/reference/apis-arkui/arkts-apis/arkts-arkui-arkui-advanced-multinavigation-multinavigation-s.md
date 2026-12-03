@@ -26,6 +26,28 @@ The **MultiNavigation** component is a component that supports multi-column navi
 import { SplitPolicy, MultiNavigation, MultiNavPathStack } from '@kit.ArkUI';
 ```
 
+## multiStack
+
+```TypeScript
+multiStack: MultiNavPathStack
+```
+
+Route stack.
+
+**Type:** [MultiNavPathStack](arkts-arkui-arkui-advanced-multinavigation-multinavpathstack-c.md)
+
+**Since:** 14
+
+**Decorator:** @State
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 14.
+
+<!--Device-MultiNavigation-multiStack: MultiNavPathStack--><!--Device-MultiNavigation-multiStack: MultiNavPathStack-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## navDestination
 
 ```TypeScript
@@ -33,6 +55,8 @@ navDestination: NavDestinationBuildFunction
 ```
 
 Routing rule for loading the target page.
+
+**Type:** [NavDestinationBuildFunction](arkts-arkui-navdestinationbuildfunction-t.md)
 
 **Since:** 14
 
@@ -54,6 +78,8 @@ onHomeShowOnTop?: OnHomeShowOnTopCallback
 
 Callback invoked when the home page is at the top of the stack. If not passed in, the home page top-of-stack state change is not listened for.
 
+**Type:** [OnHomeShowOnTopCallback](arkts-arkui-onhomeshowontopcallback-t.md)
+
 **Since:** 14
 
 **Model restriction:** This API can be used only in the stage model.
@@ -72,6 +98,8 @@ onNavigationModeChange?: OnNavigationModeChangeCallback
 
 Callback invoked when the **MultiNavigation** mode changes. Pass in this callback when specific business logic (such as adjusting the page layout or updating the UI state) needs to be executed upon a navigation mode change. If not passed in, the navigation mode change event is not listened for, and no callback is triggered upon a navigation mode change.
 
+**Type:** [OnNavigationModeChangeCallback](arkts-arkui-onnavigationmodechangecallback-t.md)
+
 **Since:** 14
 
 **Model restriction:** This API can be used only in the stage model.
@@ -79,27 +107,5 @@ Callback invoked when the **MultiNavigation** mode changes. Pass in this callbac
 **Atomic service API:** This API can be used in atomic services since API version 14.
 
 <!--Device-MultiNavigation-onNavigationModeChange?: OnNavigationModeChangeCallback--><!--Device-MultiNavigation-onNavigationModeChange?: OnNavigationModeChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## multiStack
-
-```TypeScript
-multiStack: MultiNavPathStack
-```
-
-Route stack.
-
-**Type:** [MultiNavPathStack](arkts-arkui-arkui-advanced-multinavigation-multinavpathstack-c.md)
-
-**Since:** 14
-
-**Decorator:** @State
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 14.
-
-<!--Device-MultiNavigation-multiStack: MultiNavPathStack--><!--Device-MultiNavigation-multiStack: MultiNavPathStack-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

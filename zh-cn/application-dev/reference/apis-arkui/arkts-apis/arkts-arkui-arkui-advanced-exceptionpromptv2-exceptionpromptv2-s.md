@@ -28,6 +28,8 @@ onActionTextClick?: OnActionTextClickCallback
 
 点击右侧图标按钮的回调函数。缺省时不执行任何操作。
 
+**类型：** [OnActionTextClickCallback](arkts-arkui-onactiontextclickcallback-t.md)
+
 **起始版本：** 26.0.0
 
 **装饰器类型：** @Event
@@ -47,6 +49,8 @@ onTipClick?: OnTipClickCallback
 ```
 
 点击左侧提示文本的回调函数，缺省时不执行任何操作。
+
+**类型：** [OnTipClickCallback](arkts-arkui-ontipclickcallback-t.md)
 
 **起始版本：** 26.0.0
 

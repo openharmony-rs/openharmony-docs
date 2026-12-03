@@ -52,6 +52,7 @@ Creates an **ArcList** component instance with specified configuration options.
 
 | Name | Description |
 | --- | --- |
+| [ArcListAttribute](arkts-arkui-arclist-comp-attribute.md#arclistattribute) | In addition to the [universal attributes](arkts-arkui-common-comp-commonmethod-c.md), the following attributes are supported (the [scrollable component common attributes](arkts-arkui-common-comp-scrollablecommonmethod-c.md) are not supported): |
 | [ArcListItemAttribute](arkts-arkui-arclist-comp-arclistitemattribute-c.md) | In addition to the [universal attributes](arkts-arkui-common-comp-commonmethod-c.md), the following attributes are supported. |
 
 ### Interfaces

@@ -27,3 +27,11 @@ Called when the Screen is used.
 | screenId | number | Yes | indicates the identifier of a screen. |
 
 ## Summary
+
+<!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [ScreenAttribute](arkts-arkui-screen-comp-attribute.md#screenattribute-system-api) | Defines the attribute functions of Screen. |
+<!--DelEnd-->

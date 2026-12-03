@@ -30,6 +30,8 @@ action?: VoidCallback
 
 默认值：undefined
 
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **起始版本：** 14
 
 **模型约束：** 此接口仅可在Stage模型下使用。

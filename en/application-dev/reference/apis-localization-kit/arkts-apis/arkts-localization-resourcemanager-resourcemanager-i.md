@@ -509,77 +509,6 @@ Obtains the color value corresponding to the specified resource ID. This API use
 | [9001002](../errorcode-resource-manager.md#9001002-matching-resource-not-found-based-on-the-specified-resource-id) | No matching resource is found based on the resource ID. |
 | [9001006](../errorcode-resource-manager.md#9001006-resource-referenced-cyclically) | The resource is referenced cyclically. |
 
-**Examples**
-
-```TypeScript
-// Resource file path: src/main/resources/base/element/color.json
-{
-  "color": [
-    {
-      "name": "test",
-      "value": "#FFFFFF"
-    }
-  ]
-}
-```
-
-```TypeScript
-import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-export default class EntryAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-        // Replace 'app.color.test' with the actual resource.
-        this.context.resourceManager.getColor($r('app.color.test').id)
-            .then((value: number) => {
-                console.info(`getColor, result: ${value}`);
-                // Print the output result: getColor, result: 4294967295
-            })
-            .catch((error: BusinessError) => {
-                console.error(`promise getColor failed, error code: ${error.code}, message: ${error.message}.`);
-            });
-    }
-}
-```
-
-```TypeScript
-import { resourceManager } from '@kit.LocalizationKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let resource: resourceManager.Resource = {
-  bundleName: "com.example.myapplication",
-  moduleName: "entry",
-  id: $r('app.color.test').id
-};
-this.context.resourceManager.getColor(resource, (error: BusinessError, value: number) => {
-  if (error != null) {
-    console.error(`callback getColor failed, error code: ${error.code}, message: ${error.message}.`);
-  } else {
-    console.info(`getColor, result: ${value}`);
-    // Print the output result: getColor, result: 4294967295
-  }
-});
-```
-
-```TypeScript
-import { resourceManager } from '@kit.LocalizationKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let resource: resourceManager.Resource = {
-  bundleName: "com.example.myapplication",
-  moduleName: "entry",
-  id: $r('app.color.test').id
-};
-this.context.resourceManager.getColor(resource)
-  .then((value: number) => {
-    console.info(`getColor, result: ${value}`);
-    // Print the output result: getColor, result: 4294967295
-  })
-  .catch((error: BusinessError) => {
-    console.error(`promise getColor failed, error code: ${error.code}, message: ${error.message}.`);
-  });
-```
-
 ## getColor
 
 ```TypeScript
@@ -6411,56 +6340,6 @@ Obtains the string corresponding to the specified resource ID. This API uses an 
 | [9001001](../errorcode-resource-manager.md#9001001-invalid-resource-id) | Invalid resource ID. |
 | [9001002](../errorcode-resource-manager.md#9001002-matching-resource-not-found-based-on-the-specified-resource-id) | No matching resource is found based on the resource ID. |
 | [9001006](../errorcode-resource-manager.md#9001006-resource-referenced-cyclically) | The resource is referenced cyclically. |
-
-**Examples**
-
-```TypeScript
-// Resource file path: src/main/resources/base/element/string.json
-{
-  "string": [
-    {
-      "name": "test",
-      "value": "I'm a test string resource."
-    }
-  ]
-}
-```
-
-```TypeScript
-import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-export default class EntryAbility extends UIAbility {
-    onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-        // Replace 'app.string.test' with the actual resource.
-        this.context.resourceManager.getStringValue($r('app.string.test').id).then((value: string) => {
-            console.info(`getStringValue, result: ${value}`);
-            // Print the output result: getStringValue, result: I'm a test string resource.
-        }).catch((error: BusinessError) => {
-            console.error(`promise getStringValue failed, error code: ${error.code}, message: ${error.message}.`);
-        });
-    }
-}
-```
-
-```TypeScript
-import { resourceManager } from '@kit.LocalizationKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let resource: resourceManager.Resource = {
-  bundleName: "com.example.myapplication",
-  moduleName: "entry",
-  id: $r('app.string.test').id
-};
-this.context.resourceManager.getStringValue(resource, (error: BusinessError, value: string) => {
-  if (error != null) {
-    console.error(`callback getStringValue failed, error code: ${error.code}, message: ${error.message}.`);
-  } else {
-    console.info(`getStringValue, result: ${value}`);
-    // Print the output result: getStringValue, result: I'm a test string resource.
-  }
-});
-```
 
 ## getStringValue
 

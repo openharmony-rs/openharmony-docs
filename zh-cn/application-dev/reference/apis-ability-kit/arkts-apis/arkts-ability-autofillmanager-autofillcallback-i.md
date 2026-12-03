@@ -26,6 +26,8 @@ onFailure: OnFillFailureFn
 
 当自动填充请求失败时，该回调被调用。
 
+**类型：** [OnFillFailureFn](arkts-ability-autofillmanager-onfillfailurefn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -47,6 +49,8 @@ onSuccess: OnFillSuccessFn
 ```
 
 当自动填充请求成功时，该回调被调用。
+
+**类型：** [OnFillSuccessFn](arkts-ability-autofillmanager-onfillsuccessfn-t.md)
 
 **起始版本：** 26.0.0
 

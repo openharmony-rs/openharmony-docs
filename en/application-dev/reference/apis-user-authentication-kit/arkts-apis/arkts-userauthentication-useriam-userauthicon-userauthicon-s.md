@@ -26,46 +26,6 @@ This module applies to the following scenarios:
 import { UserAuthIcon } from '@kit.UserAuthenticationKit';
 ```
 
-## onAuthResult
-
-```TypeScript
-onAuthResult: (result: userAuth.UserAuthResult) => void
-```
-
-Result callback. This callback is triggered after a user completes authentication. The callback parameters include the authentication result code (**result**), authentication token (**token**), and authentication type (**authType**). Your application needs to process the authentication result in this callback. For example, if the authentication is successful, your application can obtain the token for subsequent security operations. If the authentication fails, your application can prompt the user to try again.
-
-Note:The application must request the **ohos.permission.ACCESS_BIOMETRIC** permission. Otherwise, it will only display the icon and cannot start the authentication component.
-
-**Since:** 12
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-UserAuthIcon-onAuthResult: (result: userAuth.UserAuthResult) => void--><!--Device-UserAuthIcon-onAuthResult: (result: userAuth.UserAuthResult) => void-End-->
-
-**System capability:** SystemCapability.UserIAM.UserAuth.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| result | [userAuth.UserAuthResult](arkts-userauthentication-userauth-userauthresult-i.md) | Yes | Authentication result information. |
-
-## onIconClick
-
-```TypeScript
-onIconClick?: () => void
-```
-
-Icon click callback. This callback is triggered when a user taps the authentication icon. You can use this callback to prepare for the tap or record user behavior logs. If this callback is not set, the authentication process is directly triggered after the icon is tapped.
-
-**Since:** 12
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-UserAuthIcon-onIconClick?: () => void--><!--Device-UserAuthIcon-onIconClick?: () => void-End-->
-
-**System capability:** SystemCapability.UserIAM.UserAuth.Core
-
 ## authParam
 
 ```TypeScript
@@ -121,6 +81,44 @@ Icon height, with an aspect ratio of 1:1. Percentage strings are not supported. 
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-UserAuthIcon-iconHeight?: Dimension--><!--Device-UserAuthIcon-iconHeight?: Dimension-End-->
+
+**System capability:** SystemCapability.UserIAM.UserAuth.Core
+
+## onAuthResult
+
+```TypeScript
+onAuthResult: (result: userAuth.UserAuthResult) => void
+```
+
+Result callback. This callback is triggered after a user completes authentication. The callback parameters include the authentication result code (**result**), authentication token (**token**), and authentication type (**authType**). Your application needs to process the authentication result in this callback. For example, if the authentication is successful, your application can obtain the token for subsequent security operations. If the authentication fails, your application can prompt the user to try again.
+
+Note:The application must request the **ohos.permission.ACCESS_BIOMETRIC** permission. Otherwise, it will only display the icon and cannot start the authentication component.
+
+**Type:** (result: userAuth.UserAuthResult) =&gt; void
+
+**Since:** 12
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-UserAuthIcon-onAuthResult: (result: userAuth.UserAuthResult) => void--><!--Device-UserAuthIcon-onAuthResult: (result: userAuth.UserAuthResult) => void-End-->
+
+**System capability:** SystemCapability.UserIAM.UserAuth.Core
+
+## onIconClick
+
+```TypeScript
+onIconClick?: () => void
+```
+
+Icon click callback. This callback is triggered when a user taps the authentication icon. You can use this callback to prepare for the tap or record user behavior logs. If this callback is not set, the authentication process is directly triggered after the icon is tapped.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-UserAuthIcon-onIconClick?: () => void--><!--Device-UserAuthIcon-onIconClick?: () => void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 

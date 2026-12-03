@@ -18,24 +18,6 @@ Declaration of the menu item on the right side.
 import { SelectTitleBar, SelectTitleBarMenuItem } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: () => void
-```
-
-Callback invoked when the custom button on the right is tapped. Developers can define custom operations to be executed after the button is tapped.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-SelectTitleBarMenuItem-action?: () => void--><!--Device-SelectTitleBarMenuItem-action?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -111,6 +93,26 @@ Default value: when **label** is set, the default value is the content of the **
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-SelectTitleBarMenuItem-accessibilityText?: ResourceStr--><!--Device-SelectTitleBarMenuItem-accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: () => void
+```
+
+Callback invoked when the custom button on the right is tapped. Developers can define custom operations to be executed after the button is tapped.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-SelectTitleBarMenuItem-action?: () => void--><!--Device-SelectTitleBarMenuItem-action?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

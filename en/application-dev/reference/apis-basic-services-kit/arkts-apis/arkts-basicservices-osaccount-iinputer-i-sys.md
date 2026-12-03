@@ -28,6 +28,8 @@ onGetData: (authSubType: AuthSubType, callback: IInputData, options: GetInputDat
 
 Called to notify the caller that data is obtained.
 
+**Type:** (authSubType: AuthSubType, callback: IInputData, options: GetInputDataOptions) =&gt; void
+
 **Since:** 8
 
 <!--Device-IInputer-onGetData: (authSubType: AuthSubType, callback: IInputData, options: GetInputDataOptions) => void--><!--Device-IInputer-onGetData: (authSubType: AuthSubType, callback: IInputData, options: GetInputDataOptions) => void-End-->
@@ -35,14 +37,6 @@ Called to notify the caller that data is obtained.
 **System capability:** SystemCapability.Account.OsAccount
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| authSubType | [AuthSubType](arkts-basicservices-osaccount-authsubtype-e-sys.md) | Yes |  |
-| callback | [IInputData](arkts-basicservices-osaccount-iinputdata-i-sys.md) | Yes |  |
-| options | [GetInputDataOptions](arkts-basicservices-osaccount-getinputdataoptions-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**

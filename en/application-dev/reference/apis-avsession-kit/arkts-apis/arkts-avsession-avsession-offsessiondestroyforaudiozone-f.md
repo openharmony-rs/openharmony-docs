@@ -36,4 +36,4 @@ Unregister session destroy callback for a specific audio zone.
 | Error Code ID | Error Message |
 | --- | --- |
 | [201](../../errorcode-universal.md#201-permission-denied) | permission denied. |
-| 6700101 | Session service is not running. |
+| [6700101](../errorcode-avsession.md#6700101-session-service-not-running) | Session service is not running. |

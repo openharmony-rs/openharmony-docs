@@ -12,7 +12,7 @@ import { power } from '@kit.BasicServicesKit';
 function setPowerMode(mode: DevicePowerMode, callback: AsyncCallback<void>): void
 ```
 
-Sets the power mode of a device. This API uses an asynchronous callback to return the result.
+Sets the power mode of a device. This API uses an asynchronous callback to return the result. To set both the power mode and the sub-mode, use [setPowerMode(mode, subMode)](#setpowermode-3).
 
 **Since:** 9
 
@@ -138,7 +138,7 @@ Sets the power mode and sub-mode of a device. This API uses a promise to return 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | mode | [DevicePowerMode](arkts-basicservices-power-devicepowermode-e.md) | Yes | Power mode. The value must be an enum. |
-| subMode | [DevicePowerSubMode](arkts-basicservices-power-devicepowersubmode-e.md) | No | Power sub-mode. The value must be an enum. |
+| subMode | [DevicePowerSubMode](arkts-basicservices-power-devicepowersubmode-e.md) | No | Power sub-mode. The value must be an enum. Only MODE_EXTREME_POWER_SAVE (603) supports power sub-mode, and the default value is SUB_MODE_EMERGENCY (603002). <br>Default value: SUB_MODE_EMERGENCY. |
 
 **Return value:**
 
@@ -155,28 +155,3 @@ Sets the power mode and sub-mode of a device. This API uses a promise to return 
 | [203](../../errorcode-universal.md#203-system-function-prohibited-by-enterprise-management-policies) | This function is prohibited by enterprise management policies. |
 | [4900101](../errorcode-power.md#4900101-service-connection-failure) | Failed to connect to the service. |
 | [4900301](../errorcode-power.md#4900301-power-mode-setting-failed) | Failed to set the power mode. Possible causes: <br>1. The power mode switching constraint is not met; <br>2. The power mode does not support the sub-mode, or the sub-mode does not match the power mode. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-power.setPowerMode(power.DevicePowerMode.MODE_PERFORMANCE, (err: Error) => {
-    if (typeof err === 'undefined') {
-        console.info('set power mode to MODE_PERFORMANCE');
-    } else {
-        console.error('set power mode failed, err: ' + err);
-    }
-});
-```
-
-```TypeScript
-power.setPowerMode(power.DevicePowerMode.MODE_PERFORMANCE)
-.then(() => {
-    console.info('set power mode to MODE_PERFORMANCE');
-})
-.catch((err : Error)=> {
-    console.error('set power mode failed, err: ' + err);
-});
-```
-
-<!--DelEnd-->

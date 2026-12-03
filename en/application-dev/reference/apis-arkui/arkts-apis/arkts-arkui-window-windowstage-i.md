@@ -1391,7 +1391,7 @@ Window stage close callback on.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | eventType | 'windowStageClose' | Yes | The value is fixed at 'windowStageClose', indicating the window stage close event. |
-| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt; | Yes | Callback function requires a boolean return value to determine whether to close the current main window. |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt; | Yes | Callback invoked when the window stage close event occurs. |
 
 **Error codes:**
 
@@ -1445,7 +1445,7 @@ Release the content of this window in the current project. This API uses a promi
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;void&gt; | Promise that returns no value, indicating successful completion. Throws exception if window state is abnormal. |
+| Promise&lt;void&gt; | Promise that returns no value, indicating successful completion. |
 
 **Error codes:**
 
@@ -1812,32 +1812,6 @@ Sets the image displayed in the multitasking view and on dock hover. This API us
 | [1300002](../errorcode-window.md#1300002-abnormal-window-state) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed.         2. The WindowStage is running in the background.         3. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-abnormal-window-manager-service) | This window manager service works abnormally. |
 | [1300016](../errorcode-window.md#1300016-parameter-error) | Parameter error. Possible cause:         1. Invalid parameter range. 2. Invalid parameter length. |
-
-**Examples**
-
-```TypeScript
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-export default class EntryAbility extends UIAbility {
-  // ...
-
-  onWindowStageCreate(windowStage: window.WindowStage) {
-    let imgResourceId = $r("app.media.startIcon").id;
-    try {
-      let promise = windowStage.setImageForRecent(imgResourceId, ImageFit.Fill);
-      promise.then(() => {
-        console.info(`Succeeded in setting image for recent`);
-      }).catch((err: BusinessError) => {
-        console.error(`Failed to set image for recent. Cause code: ${err.code}, message: ${err.message}`);
-      });
-    } catch (exception) {
-      console.error(`Failed to set image for recent.`);
-    }
-  }
-};
-```
 
 ## setSupportedWindowModes
 

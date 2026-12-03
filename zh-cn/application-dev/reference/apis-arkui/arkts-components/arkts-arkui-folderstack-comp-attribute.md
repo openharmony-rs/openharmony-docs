@@ -134,6 +134,7 @@ onFolderStateChange(callback: OnFoldStatusChangeCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当前设备的折叠状态改变时触发的回调。<br>**适用版本：** 11 - 17 |
 | callback | [OnFoldStatusChangeCallback](arkts-arkui-folderstack-comp-onfoldstatuschangecallback-t.md) | 是 | 当前设备的折叠状态改变时触发的回调。<br>**适用版本：** 18 |
 
 ## onHoverStatusChange
@@ -164,4 +165,5 @@ onHoverStatusChange(handler: OnHoverStatusChangeCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| handler | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当前设备的悬停状态改变时触发的回调。<br>**适用版本：** 12 - 17 |
 | handler | [OnHoverStatusChangeCallback](arkts-arkui-folderstack-comp-onhoverstatuschangecallback-t.md) | 是 | 当前设备的悬停状态改变时触发的回调。<br>**适用版本：** 18 |

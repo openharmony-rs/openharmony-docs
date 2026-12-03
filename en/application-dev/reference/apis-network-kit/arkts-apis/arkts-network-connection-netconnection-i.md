@@ -99,6 +99,7 @@ Registers a listener for **netBlockStatusChange** events. Before you call this A
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'netBlockStatusChange' | Yes | Event type. This field has a fixed value of **netBlockStatusChange**. <br>**netBlockStatusChange**: event indicating a change in the network blocking status. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ netHandle: NetHandle, blocked: boolean }&gt; | Yes | Callback used to return the result.<br>**Since:** 8 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetBlockStatusInfo](arkts-network-connection-netblockstatusinfo-i.md)&gt; | Yes | Callback used to return the result.<br>**Since:** 11 |
 
 **Examples**
@@ -193,6 +194,7 @@ Registers a listener for **netConnectionPropertiesChange** events. Before you ca
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'netConnectionPropertiesChange' | Yes | Event type. This field has a fixed value of **netConnectionPropertiesChange**. <br>**netConnectionPropertiesChange**: event indicating that network connection properties have changed. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ netHandle: NetHandle, connectionProperties: ConnectionProperties }&gt; | Yes | Callback used to return the result.<br>**Since:** 8 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetConnectionPropertyInfo](arkts-network-connection-netconnectionpropertyinfo-i.md)&gt; | Yes | Callback used to return the result.<br>**Since:** 11 |
 
 **Examples**

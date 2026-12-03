@@ -282,6 +282,8 @@ groupName?: string
 
 通知所属组。当不同通知的groupName相同时，这些通知将成组展示。
 
+建议仅社交通信、服务提醒渠道通知使用该属性。
+
 大小不超过202字节，超出部分会被截断。默认为空。
 
 **类型：** string
@@ -407,22 +409,6 @@ isStopwatch?: boolean
 
 **系统能力：** SystemCapability.Notification.Notification
 
-## isUnremovable
-
-```TypeScript
-isUnremovable?: boolean
-```
-
-预留能力，暂未支持。
-
-**类型：** boolean
-
-**起始版本：** 7
-
-<!--Device-NotificationRequest-isUnremovable?: boolean--><!--Device-NotificationRequest-isUnremovable?: boolean-End-->
-
-**系统能力：** SystemCapability.Notification.Notification
-
 ## label
 
 ```TypeScript
@@ -544,7 +530,7 @@ removalWantAgent?: WantAgent
 
 当前不支持跳转UIAbility，只支持发布公共事件（即[WantAgentInfo](../../apis-ability-kit/arkts-apis/arkts-ability-wantagentinfo-i.md)的actionType字段取值为4）。
 
-**类型：** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-t.md)
+**类型：** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-wantagent-t.md)
 
 **起始版本：** 9
 
@@ -670,11 +656,29 @@ wantAgent?: WantAgent
 
 封装了应用的行为意图，点击通知时触发该行为，默认为空。
 
-**类型：** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-t.md)
+**类型：** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-wantagent-t.md)
 
 **起始版本：** 7
 
 <!--Device-NotificationRequest-wantAgent?: WantAgent--><!--Device-NotificationRequest-wantAgent?: WantAgent-End-->
+
+**系统能力：** SystemCapability.Notification.Notification
+
+## isUnremovable
+
+```TypeScript
+isUnremovable?: boolean
+```
+
+预留能力，暂未支持。
+
+**类型：** boolean
+
+**起始版本：** 7
+
+**废弃版本：** 26.1.0
+
+<!--Device-NotificationRequest-isUnremovable?: boolean--><!--Device-NotificationRequest-isUnremovable?: boolean-End-->
 
 **系统能力：** SystemCapability.Notification.Notification
 
@@ -686,7 +690,7 @@ slotType?: notification.SlotType
 
 通知渠道类型，默认值为OTHER_TYPES。
 
-**类型：** [notification.SlotType](arkts-notification-notification-slottype-depr-e.md)
+**类型：** [notification.SlotType](arkts-notification-notification-depr-slottype-e.md)
 
 **起始版本：** 7
 

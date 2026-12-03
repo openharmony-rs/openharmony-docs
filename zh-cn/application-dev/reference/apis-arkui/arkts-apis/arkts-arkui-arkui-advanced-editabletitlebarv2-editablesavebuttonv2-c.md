@@ -44,26 +44,6 @@ EditableSaveButtonV2的构造函数。
 | --- | --- | --- | --- |
 | options | [EditableSaveButtonV2Options](arkts-arkui-arkui-advanced-editabletitlebarv2-editablesavebuttonv2options-i.md) | 否 | 保存按钮配置选项。 |
 
-## onAction
-
-```TypeScript
-public onAction?: OnActionCallback
-```
-
-点击保存按钮的回调函数。未设置时点击按钮无响应。
-
-**起始版本：** 26.0.0
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback--><!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -121,5 +101,27 @@ false：不显示保存按钮。
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-EditableSaveButtonV2-public isRequired: boolean--><!--Device-EditableSaveButtonV2-public isRequired: boolean-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+public onAction?: OnActionCallback
+```
+
+点击保存按钮的回调函数。未设置时点击按钮无响应。
+
+**类型：** [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
+
+**起始版本：** 26.0.0
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback--><!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

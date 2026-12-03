@@ -44,26 +44,6 @@ EditableLeftIconV2的构造函数。
 | --- | --- | --- | --- |
 | options | [EditableLeftIconV2Options](arkts-arkui-arkui-advanced-editabletitlebarv2-editablelefticonv2options-i.md) | 否 | 左侧图标配置选项。 |
 
-## onAction
-
-```TypeScript
-public onAction?: OnActionCallback
-```
-
-点击左侧图标的回调函数。未设置时，Back类型默认执行路由返回，Cancel类型无操作。
-
-**起始版本：** 26.0.0
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-EditableLeftIconV2-public onAction?: OnActionCallback--><!--Device-EditableLeftIconV2-public onAction?: OnActionCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -117,5 +97,27 @@ public iconType: EditableLeftIconTypeV2
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-EditableLeftIconV2-public iconType: EditableLeftIconTypeV2--><!--Device-EditableLeftIconV2-public iconType: EditableLeftIconTypeV2-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+public onAction?: OnActionCallback
+```
+
+点击左侧图标的回调函数。未设置时，Back类型默认执行路由返回，Cancel类型无操作。
+
+**类型：** [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
+
+**起始版本：** 26.0.0
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-EditableLeftIconV2-public onAction?: OnActionCallback--><!--Device-EditableLeftIconV2-public onAction?: OnActionCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

@@ -26,6 +26,8 @@ callback: (buffer: ArrayBuffer, length: number, pos?: number) => number
 
 用户实现的回调函数，用来填充数据。buffer - 缓冲区需要填充。length - 播放需要获得的流长度。pos - 播放获取流的起始位置，可选参数。当fileSize设置为-1时，该参数不会被使用。返回要填充的数据的长度，返回-1表示已到达流的末尾，返回-2表示遇到了不可恢复的错误。
 
+**类型：** (buffer: ArrayBuffer, length: number, pos?: number) =&gt; number
+
 **起始版本：** 10
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
@@ -33,14 +35,6 @@ callback: (buffer: ArrayBuffer, length: number, pos?: number) => number
 <!--Device-AVDataSrcDescriptor-callback: (buffer: ArrayBuffer, length: long, pos?: long) => int--><!--Device-AVDataSrcDescriptor-callback: (buffer: ArrayBuffer, length: long, pos?: long) => int-End-->
 
 **系统能力：** SystemCapability.Multimedia.Media.AVPlayer
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| buffer | ArrayBuffer | 是 |  |
-| length | number | 是 |  |
-| pos | number | 否 |  |
 
 ## fileSize
 

@@ -281,7 +281,7 @@ avoidVisibleViewportBottom(avoidHeight: number): void
 > 
 > - 该接口高度设置为非0时，Web组件位置和尺寸不变，可视视口向上避让avoidHeight，表现为Web网页内容抬升avoidHeight。该接口一般用于应用自定义网页底部避让区，不建议和点击web网页可编辑区拉起键盘的场景同时使用。同时使用时，键盘弹起避让模式将使用OVERLAYS_CONTENT。
 > 
-> - 该接口高度设置为0时，Web网页内容可恢复，键盘弹起避让模式将使用keyboardAvoidMode()声明的模式。
+> - 该接口高度设置为0时，Web网页内容可恢复，键盘弹起避让模式将使用[keyboardAvoidMode()](../arkts-components/arkts-arkweb-web-comp-attribute.md#keyboardavoidmode)声明的模式。
 
 **起始版本：** 20
 
@@ -1373,7 +1373,7 @@ createWebMessagePorts(isExtentionType?: boolean): Array<WebMessagePort>
 
 **示例**
 
-完整示例代码参考onMessageEventExt。
+完整示例代码参考[onMessageEventExt](./arkts-apis-webview-WebMessagePort.md#onmessageeventext)。
 
 ## createWebPrintDocumentAdapter
 
@@ -1443,7 +1443,7 @@ struct WebComponent {
 static customizeSchemes(schemes: Array<WebCustomScheme>): void
 ```
 
-对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被onInterceptRequest事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被[onInterceptRequest](../arkts-components/arkts-arkweb-web-comp-attribute.md#oninterceptrequest)事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
 
 **起始版本：** 9
 
@@ -1510,7 +1510,7 @@ struct WebComponent {
 static customizeSchemes(schemes: Array<WebCustomScheme>, lazyInitWebEngine: boolean): void
 ```
 
-对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被onInterceptRequest事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
+对Web内核赋予自定义协议URL的跨域请求与fetch请求的权限。当Web在跨域fetch自定义协议URL时，该fetch请求可被[onInterceptRequest](../arkts-components/arkts-arkweb-web-comp-attribute.md#oninterceptrequest)事件接口所拦截，从而开发者可以进一步处理该请求。建议在任何Web组件初始化之前调用该接口。
 
 **起始版本：** 21
 
@@ -1572,7 +1572,7 @@ struct WebComponent {
 deleteJavaScriptRegister(name: string): void
 ```
 
-删除通过[registerJavaScriptProxy](#registerjavascriptproxy)或者javaScriptProxy注册到window上的指定name的应用侧JavaScript对象。删除操作在页面下次（重新）加载后生效。
+删除通过[registerJavaScriptProxy](#registerjavascriptproxy)或者[javaScriptProxy](../arkts-components/arkts-arkweb-web-comp-attribute.md#javascriptproxy)注册到window上的指定name的应用侧JavaScript对象。删除操作在页面下次（重新）加载后生效。
 
 **起始版本：** 9
 
@@ -1813,7 +1813,7 @@ enableAutoReload(enable: boolean): void
 > **说明：** 
 > 
 > - 只有网络错误才会触发自动重新加载。不包括以下内容：证书错误、SSL（安全套接字层）协议错误、身份验证错误、POST请求、非HTTP(S)协议和客户端拦截的错误。
-> - 自动重新加载不会影响onOverrideErrorPage回调。
+> - 自动重新加载不会影响[onOverrideErrorPage](../arkts-components/arkts-arkweb-web-comp-attribute.md#onoverrideerrorpage)回调。
 > - 当触发自动重新加载时，onErrorReceive回调将被每次重试都会重新调用。
 
 **起始版本：** 26.1.0
@@ -2105,11 +2105,11 @@ executeAIPageCommand(command: string): Promise<string>
 
 > **说明：** 
 > 
-> - 不同命令的返回格式不同，详细说明请参见AIPageCommand和AIPageInteraction。
+> - 不同命令的返回格式不同，详细说明请参见[AIPageCommand](../../../reference/apis-arkweb/arkts-apis-webview-AIPageCommand.md)和[AIPageInteraction](../../../reference/apis-arkweb/arkts-apis-webview-AIPageInteraction.md)。
 > 
 > - 当命令无法分发或无结果返回时，Promise可能返回空字符串。
 > 
-> - 返回值非空时为JSON字符串，应用可通过`JSON.parse`解析后使用。26.0.0
+> - 返回值非空时为JSON字符串，应用可通过`JSON.parse`解析后使用。
 
 **起始版本：** 26.0.0
 
@@ -2123,7 +2123,7 @@ executeAIPageCommand(command: string): Promise<string>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| command | string | 是 | JSON格式的命令参数。不同命令的参数格式不同，查询类命令请参见AIPageCommand，交互类命令请参见AIPageInteraction。 |
+| command | string | 是 | JSON格式的命令参数。不同命令的参数格式不同，查询类命令请参见[AIPageCommand](../../../reference/apis-arkweb/arkts-apis-webview-AIPageCommand.md)，交互类命令请参见[AIPageInteraction](../../../reference/apis-arkweb/arkts-apis-webview-AIPageInteraction.md)。 |
 
 **返回值：**
 
@@ -2277,7 +2277,7 @@ getBackForwardEntries(): BackForwardList
 
 > **说明：** 
 > 
-> onLoadIntercept在加载开始的时候触发，该时刻还未生成历史节点，所以在onLoadIntercept中调用
+> [onLoadIntercept](../arkts-components/arkts-arkweb-web-comp-attribute.md#onloadintercept)在加载开始的时候触发，该时刻还未生成历史节点，所以在onLoadIntercept中调用
 > getBackForwardEntries拿到的历史栈不包括当前正在加载中的跳转。
 
 **起始版本：** 9
@@ -2340,7 +2340,7 @@ getBlanklessInfoWithKey(key: string) : BlanklessInfo
 > 
 > - 持久缓存容量：默认大小为30MB（约30页），可以通过接口[setBlanklessLoadingCacheCapacity](#setblanklessloadingcachecapacity)设置缓存容量，具体见该接口说明。超过容量时根据LRU（Least Recently Used，淘汰不常用缓存的策略）机制更新缓存。自动清理超过7天的持久缓存数据，缓存清除后第三次加载页面开始有优化效果。
 > 
-> - 如果发现快照相似度（即[BlanklessInfo](arkts-arkweb-webview-blanklessinfo-i.md)极低，请确认key值是否传递正确。
+> - 如果发现快照相似度（即[BlanklessInfo](arkts-arkweb-webview-blanklessinfo-i.md)中的similarity）极低，请确认key值是否传递正确。
 > 
 > - 调用本接口后，将启用页面加载快照检测及生成过渡帧计算，会产生一定的资源开销。
 > 
@@ -2845,6 +2845,44 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
+## getDeviceGuardPolicy
+
+```TypeScript
+getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy
+```
+
+查询指定硬件类型、指定网站的当前设备访问防护策略。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy--><!--Device-WebviewController-getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | 是 | 硬件设备类型。 |
+| origin | string | 否 | 网站。须符合 RFC 6454。<br>最大长度为512。<br>未指定时查询全局策略；非法或超长时抛出 17100011。 |
+| incognito | boolean | 否 | 是否处于无痕模式。<br>默认值：false。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| [WebDeviceGuardPolicy](arkts-arkweb-webview-webdeviceguardpolicy-e.md) | 当前防护策略。网站级可取 ASK/BLOCK/DEFAULT；全局只返回 ASK/BLOCK。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-输入参数origin错误) | Invalid origin. |
+
 ## getErrorPageEnabled
 
 ```TypeScript
@@ -3014,7 +3052,7 @@ struct WebComponent {
 getLastJavascriptProxyCallingFrameUrl(): string
 ```
 
-通过[registerJavaScriptProxy](#registerjavascriptproxy)或者javaScriptProxy注入JavaScript对象到window对象中。该接口可以获取最后一次调用注入的对象的frame的URL。
+通过[registerJavaScriptProxy](#registerjavascriptproxy)或者[javaScriptProxy](../arkts-components/arkts-arkweb-web-comp-attribute.md#javascriptproxy)注入JavaScript对象到window对象中。该接口可以获取最后一次调用注入的对象的frame的URL。
 
 **起始版本：** 12
 
@@ -4314,7 +4352,7 @@ getZoomFactor(): number
 
 > **说明：** 
 > 
-> - 本接口返回当前Web组件实际生效的页面缩放倍率。该倍率可能由本Controller通过[setZoomFactor](#setzoomfactor)设置，也可能在zoomControlAccess开启时由用户通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整，还可能受其他同Host Web组件的缩放操作影响，因此不一定等于本Controller上次设置的值。
+> - 本接口返回当前Web组件实际生效的页面缩放倍率。该倍率可能由本Controller通过[setZoomFactor](#setzoomfactor)设置，也可能在[zoomControlAccess](../arkts-components/arkts-arkweb-web-comp-attribute.md#zoomcontrolaccess)开启时由用户通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整，还可能受其他同Host Web组件的缩放操作影响，因此不一定等于本Controller上次设置的值。
 > 
 > - 浏览器实例尚未创建时，**getZoomFactor**返回默认值**1.0**，不会返回尚待应用的设置值。
 
@@ -4562,253 +4600,6 @@ injectOfflineResources(resourceMaps: Array<OfflineResourceMap>): void
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.         2. Incorrect parameter types. 3. Parameter verification failed. |
 | [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
 | [17100002](../errorcode-webview.md#17100002-url格式错误) | URL error. The webpage corresponding to the URL is invalid, or the URL length exceeds 2*1024*1024.<br>**适用版本：** 22+ |
-
-**示例**
-
-接口推荐配合动态组件使用，使用离线的Web组件用于将资源注入到内核的内存缓存中，并在适当的时机加载业务用Web组件使用这些资源。下方是代码示例：
-
-首先，在EntryAbility中将UIContext存到[localStorage](../../../ui/state-management/arkts-localstorage.md)中。
-
-```TypeScript
-// EntryAbility.ets
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
-
-const localStorage: LocalStorage = new LocalStorage('uiContext');
-
-export default class EntryAbility extends UIAbility {
-  storage: LocalStorage = localStorage;
-
-  onWindowStageCreate(windowStage: window.WindowStage) {
-    windowStage.loadContent('pages/Index', this.storage, (err, data) => {
-      if (err.code) {
-        return;
-      }
-
-      this.storage.setOrCreate<UIContext>("uiContext", windowStage.getMainWindowSync().getUIContext());
-    });
-  }
-}
-```
-
-编写动态组件所需基础代码。
-
-```TypeScript
-// DynamicComponent.ets
-import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';
-
-export interface BuilderData {
-  url: string;
-  controller: WebviewController;
-  context: UIContext;
-}
-
-let storage : LocalStorage | undefined = undefined;
-
-export class NodeControllerImpl extends NodeController {
-  private rootNode: BuilderNode<BuilderData[]> | null = null;
-  private wrappedBuilder: WrappedBuilder<BuilderData[]> | null = null;
-
-  constructor(wrappedBuilder: WrappedBuilder<BuilderData[]>, context: UIContext) {
-    storage = context.getSharedLocalStorage();
-    super();
-    this.wrappedBuilder = wrappedBuilder;
-  }
-
-  makeNode(): FrameNode | null {
-    if (this.rootNode != null) {
-      return this.rootNode.getFrameNode();
-    }
-    return null;
-  }
-
-  initWeb(url: string, controller: WebviewController) {
-    if(this.rootNode != null) {
-      return;
-    }
-
-    const uiContext: UIContext = storage!.get<UIContext>("uiContext") as UIContext;
-    if (!uiContext) {
-      return;
-    }
-    this.rootNode = new BuilderNode(uiContext);
-    this.rootNode.build(this.wrappedBuilder, { url: url, controller: controller });
-  }
-}
-
-export const createNode = (wrappedBuilder: WrappedBuilder<BuilderData[]>, data: BuilderData) => {
-  const baseNode = new NodeControllerImpl(wrappedBuilder, data.context);
-  baseNode.initWeb(data.url, data.controller);
-  return baseNode;
-}
-```
-
-编写用于注入资源的组件代码，本例中的本地资源内容通过文件读取接口读取rawfile目录下的本地文件。
-
-```TypeScript
-// InjectWebview.ets
-import { webview } from '@kit.ArkWeb';
-import { resourceConfigs } from "./Resource";
-import { BuilderData } from "./DynamicComponent";
-
-@Builder
-function WebBuilder(data: BuilderData) {
-  Web({ src: data.url, controller: data.controller })
-    .onControllerAttached(async () => {
-      try {
-        data.controller.injectOfflineResources(await getData (data.context));
-      } catch (err) {
-        console.error("error: " + err.code + " " + err.message);
-      }
-    })
-    .fileAccess(true)
-}
-
-export const injectWebview = wrapBuilder<BuilderData[]>(WebBuilder);
-
-export async function getData(context: UIContext) {
-  const resourceMapArr: Array<webview.OfflineResourceMap> = [];
-
-  // 读取配置，从rawfile目录中读取文件内容
-  for (let config of resourceConfigs) {
-    let buf: Uint8Array = new Uint8Array(0);
-    if (config.localPath) {
-      buf = await readRawFile(config.localPath, context);
-    }
-
-    resourceMapArr.push({
-      urlList: config.urlList,
-      resource: buf,
-      responseHeaders: config.responseHeaders,
-      type: config.type,
-    })
-  }
-
-  return resourceMapArr;
-}
-
-export async function readRawFile(url: string, context: UIContext) {
-  try {
-    return await context.getHostContext()!.resourceManager.getRawFileContent(url);
-  } catch (err) {
-    return new Uint8Array(0);
-  }
-}
-```
-
-编写业务用组件代码。
-
-```TypeScript
-// BusinessWebview.ets
-import { BuilderData } from "./DynamicComponent";
-
-@Builder
-function WebBuilder(data: BuilderData) {
-  // 此处组件可根据业务需要自行扩展
-  Web({ src: data.url, controller: data.controller })
-    .cacheMode(CacheMode.Default)
-}
-
-export const businessWebview = wrapBuilder<BuilderData[]>(WebBuilder);
-```
-
-编写资源配置信息。
-
-```TypeScript
-// Resource.ets
-import { webview } from '@kit.ArkWeb';
-
-export interface ResourceConfig {
-  urlList: Array<string>,
-  type: webview.OfflineResourceType,
-  responseHeaders: Array<Header>,
-  localPath: string, // 本地资源存放在rawfile目录下的路径
-}
-
-export const resourceConfigs: Array<ResourceConfig> = [
-  {
-    localPath: "example.png",
-    urlList: [
-      "https://www.example.com/",
-      "https://www.example.com/path1/example.png",
-      "https://www.example.com/path2/example.png",
-    ],
-    type: webview.OfflineResourceType.IMAGE,
-    responseHeaders: [
-      { headerKey: "Cache-Control", headerValue: "max-age=1000" },
-      { headerKey: "Content-Type", headerValue: "image/png" },
-    ]
-  },
-  {
-    localPath: "example.js",
-    urlList: [ // 仅提供一个URL，这个URL既作为资源的源，也作为资源的网络请求地址
-      "https://www.example.com/example.js",
-    ],
-    type: webview.OfflineResourceType.CLASSIC_JS,
-    responseHeaders: [
-      // 以<script crossorigin="anonymous" />方式使用，提供额外的响应头
-      { headerKey: "Cross-Origin", headerValue:"anonymous" }
-    ]
-  },
-];
-```
-
-在页面中使用。
-
-```TypeScript
-// Index.ets
-import { webview } from '@kit.ArkWeb';
-import { NodeController } from '@kit.ArkUI';
-import { createNode } from "./DynamicComponent"
-import { injectWebview } from "./InjectWebview"
-import { businessWebview } from "./BusinessWebview"
-
-@Entry
-@Component
-struct Index {
-  @State injectNode: NodeController | undefined = undefined;
-  injectController: webview.WebviewController = new webview.WebviewController();
-
-  @State businessNode: NodeController | undefined = undefined;
-  businessController: webview.WebviewController = new webview.WebviewController();
-
-  aboutToAppear(): void {
-    // 初始化用于注入本地资源的Web组件, 提供一个空的html页面作为URL即可
-    this.injectNode = createNode(injectWebview,
-        { url: "https://www.example.com/empty.html", controller: this.injectController, context: this.getUIContext()});
-  }
-
-  build() {
-    Column() {
-      // 在适当的时机加载业务用Web组件，本例以Button点击触发为例
-      Button("加载页面")
-        .onClick(() => {
-          this.businessNode = createNode(businessWebview, {
-            url: "https://www.example.com/business.html",
-            controller: this.businessController,
-            context: this.getUIContext()
-          });
-        })
-      // 用于业务的Web组件
-      NodeContainer(this.businessNode);
-    }
-  }
-}
-```
-
-加载的HTML网页示例。
-
-```TypeScript
-<!DOCTYPE html>
-<html lang="en">
-<head></head>
-<body>
-  <img src="https://www.example.com/path1/request.png" />
-  <img src="https://www.example.com/path2/request.png" />
-  <script src="https://www.example.com/example.js" crossorigin="anonymous"></script>
-</body>
-</html>
-```
 
 ## isActiveWebEngineEvergreen
 
@@ -5830,7 +5621,7 @@ struct WebComponent {
 onCreateNativeMediaPlayer(callback: CreateNativeMediaPlayerCallback): void
 ```
 
-注册回调函数，使用enableNativeMediaPlayer开启应用接管网页媒体播放功能后，当网页中有播放媒体时，触发注册的回调函数。
+注册回调函数，使用[enableNativeMediaPlayer](../arkts-components/arkts-arkweb-web-comp-attribute.md#enablenativemediaplayer)开启应用接管网页媒体播放功能后，当网页中有播放媒体时，触发注册的回调函数。
 
 如果应用接管网页媒体播放功能未开启，则注册的回调函数不会被触发。
 
@@ -6732,7 +6523,7 @@ precompileJavaScript(url: string, script: string | Uint8Array, cacheOptions: Cac
 
 接口推荐配合动态组件使用，使用离线的Web组件用于生成字节码缓存，并在适当的时机加载业务用Web组件使用这些字节码缓存。下方是代码示例：
 
-首先，在EntryAbility中将UIContext存到[localStorage](../../../ui/state-management/arkts-localstorage.md)中。
+首先，在EntryAbility中将[UIContext](../apis-arkui/arkts-apis-uicontext-uicontext.md)存到[localStorage](../../../ui/state-management/arkts-localstorage.md)中。
 
 ```TypeScript
 // EntryAbility.ets
@@ -6852,7 +6643,7 @@ async function readRawFile(path: string, context: UIContext) {
 }
 ```
 
-JavaScript资源的获取方式也可通过数据请求的方式获取，但此方法获取到的HTTP响应头非标准HTTP响应头格式，需额外将响应头转换成标准HTTP响应头格式后使用。如通过数据请求获取到的响应头是e-tag，则需要将其转换成E-Tag后使用。
+JavaScript资源的获取方式也可通过[数据请求](../../apis-network-kit/arkts-apis/arkts-network-net-http.md)的方式获取，但此方法获取到的HTTP响应头非标准HTTP响应头格式，需额外将响应头转换成标准HTTP响应头格式后使用。如通过数据请求获取到的响应头是e-tag，则需要将其转换成E-Tag后使用。
 
 编写业务用组件代码。
 
@@ -8158,6 +7949,101 @@ struct WebComponent {
 </html>
 ```
 
+## revokeDevicePermissions
+
+```TypeScript
+revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void
+```
+
+撤销指定硬件类型下所有网站、所有设备的权限。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void--><!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | 是 | 硬件设备类型。 |
+| incognito | boolean | 否 | 是否处于无痕模式。默认值：false。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
+
+## revokeDevicePermissions
+
+```TypeScript
+revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void
+```
+
+撤销指定硬件类型下指定网站的所有设备权限。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void--><!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | 是 | 硬件设备类型。 |
+| origin | string | 是 | 网站。须符合 RFC 6454，最大长度为512。<br>非法或超长时抛出 17100011。 |
+| incognito | boolean | 否 | 是否处于无痕模式。默认值：false。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-输入参数origin错误) | Invalid origin. |
+
+## revokeDevicePermissions
+
+```TypeScript
+revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void
+```
+
+撤销指定硬件类型下指定网站中指定设备的权限。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void--><!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | 是 | 硬件设备类型。 |
+| origin | string | 是 | 网站。须符合 RFC 6454，最大长度为512。<br>非法或超长时抛出 17100011。 |
+| device | [WebDeviceIdentifier](arkts-arkweb-webview-webdeviceidentifier-i.md) | 是 | 设备标识。 |
+| incognito | boolean | 否 | 是否处于无痕模式。默认值：false。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-输入参数origin错误) | Invalid origin. |
+
 ## runJavaScript
 
 ```TypeScript
@@ -8381,7 +8267,7 @@ struct WebComponent {
 runJavaScriptExt(script: string | ArrayBuffer): Promise<JsMessageExt>
 ```
 
-异步执行JavaScript脚本，并通过Promise方式返回脚本执行的结果。runJavaScriptExt需要在loadUrl完成后，比如onPageEnd中调用。
+异步执行JavaScript脚本，并通过Promise方式返回脚本执行的结果。runJavaScriptExt需要在loadUrl完成后，比如[onPageEnd](../arkts-components/arkts-arkweb-web-comp-attribute.md#onpageend)中调用。
 
 > **说明：** 
 > 
@@ -8401,6 +8287,7 @@ runJavaScriptExt(script: string | ArrayBuffer): Promise<JsMessageExt>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| script | string | 是 | JavaScript script.<br>**适用版本：** 10 - 11 |
 | script | string &#124; ArrayBuffer | 是 | JavaScript脚本。<br>**适用版本：** 12 |
 
 **返回值：**
@@ -8627,6 +8514,7 @@ runJavaScriptExt(script: string | ArrayBuffer, callback: AsyncCallback<JsMessage
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| script | string | 是 | JavaScript script.<br>**适用版本：** 10 - 11 |
 | script | string &#124; ArrayBuffer | 是 | JavaScript脚本。<br>**适用版本：** 12 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[JsMessageExt](arkts-arkweb-webview-jsmessageext-c.md)&gt; | 是 | 回调执行JavaScript脚本结果。 |
 
@@ -9121,7 +9009,7 @@ Scroll Test
 searchAllAsync(searchString: string): void
 ```
 
-异步查找网页中所有匹配关键字'searchString'的内容并高亮，结果通过onSearchResultReceive异步返回。
+异步查找网页中所有匹配关键字'searchString'的内容并高亮，结果通过[onSearchResultReceive](../arkts-components/arkts-arkweb-web-comp-attribute.md#onsearchresultreceive)异步返回。
 
 **起始版本：** 9
 
@@ -9884,7 +9772,7 @@ setCustomUserAgent(userAgent: string): void
 
 > **说明：** 
 > 
-> - 当Web组件src设置了URL时，建议在onControllerAttached回调中设置User-Agent。不要在onLoadIntercept回调中设置，否则可能会设置失败或导致不可预期的后果。
+> - 当Web组件src设置了URL时，建议在[onControllerAttached](../arkts-components/arkts-arkweb-web-comp-attribute.md#oncontrollerattached)回调中设置User-Agent。不要在onLoadIntercept回调中设置，否则可能会设置失败或导致不可预期的后果。
 > 
 > - 若未在onControllerAttached回调中设置User-Agent，再调用setCustomUserAgent方法时，可能会出现加载的页面与实际设置User-Agent不符的异常现象。
 > 
@@ -9942,6 +9830,67 @@ struct WebComponent {
   }
 }
 ```
+
+## setDeviceGuardPolicy
+
+```TypeScript
+setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void
+```
+
+设置指定硬件类型的设备访问防护策略。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void--><!--Device-WebviewController-setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | 是 | 硬件设备类型。 |
+| policy | [WebDeviceGuardPolicy](arkts-arkweb-webview-webdeviceguardpolicy-e.md) | 是 | 防护策略。指定 origin 时可取 ASK/BLOCK/DEFAULT。<br>未指定 origin（设置全局策略）时只能取 ASK/BLOCK，取 DEFAULT 时按 ASK 处理。 |
+| origin | string | 否 | 网站。须符合 RFC 6454。<br>最大长度为512。<br>未指定时设置全局策略；非法或超长时抛出 17100011。 |
+| incognito | boolean | 否 | 是否处于无痕模式。<br>默认值：false。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-输入参数origin错误) | Invalid origin. |
+
+## setDevicePermissionDelegate
+
+```TypeScript
+setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void
+```
+
+为当前Web组件设置WebDevicePermissionDelegate。重复调用会替换之前注册的 delegate。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void--><!--Device-WebviewController-setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| delegate | [WebDevicePermissionDelegate](arkts-arkweb-webview-webdevicepermissiondelegate-c.md) | 是 | 用于接收设备权限事件。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. <br>The WebviewController must be associated with a Web component. |
 
 ## setDownloadDelegate
 
@@ -10008,7 +9957,7 @@ setErrorPageEnabled(enable: boolean): void
 
 设置是否启用默认错误页。
 
-在当前接口设置为true时如果页面加载发生错误将触发onOverrideErrorPage回调，可在该回调接口中设置自定义的错误展示页面。
+在当前接口设置为true时如果页面加载发生错误将触发[onOverrideErrorPage](../arkts-components/arkts-arkweb-web-comp-attribute.md#onoverrideerrorpage)回调，可在该回调接口中设置自定义的错误展示页面。
 
 **起始版本：** 20
 
@@ -10059,7 +10008,7 @@ setErrorPageEnabled(enable: boolean, includeSubframe: boolean): void
 
 设置是否启用mainframe错误页功能，并可控制是否同时启用subframe错误页功能。
 
-当enable设置为true时，mainframe加载发生错误将展示错误页：若设置了onOverrideErrorPage回调，则展示用户自定义的错误页；若未设置，则展示ArkWeb提供的默认错误页。当enable和includeSubframe同时设置为true时，subframe加载发生错误也会展示错误页，onOverrideErrorPage回调对subframe同样生效。
+当enable设置为true时，mainframe加载发生错误将展示错误页：若设置了[onOverrideErrorPage](../arkts-components/arkts-arkweb-web-comp-attribute.md#onoverrideerrorpage)回调，则展示用户自定义的错误页；若未设置，则展示ArkWeb提供的默认错误页。当enable和includeSubframe同时设置为true时，subframe加载发生错误也会展示错误页，onOverrideErrorPage回调对subframe同样生效。
 
 > **说明：** 
 > 
@@ -10067,7 +10016,7 @@ setErrorPageEnabled(enable: boolean, includeSubframe: boolean): void
 > 
 > - 当includeSubframe设置为false时，本接口行为与[setErrorPageEnabled](#seterrorpageenabled-1)一致，即仅启用mainframe错误页功能，不启用subframe错误页功能。
 > 
-> - 可通过errorPageEvent.request.isMainFrame()判断错误来源是mainframe还是subframe，以便在onOverrideErrorPage回调中分别设置对应的自定义错误页。26.0.0
+> - 可通过[errorPageEvent.request.isMainFrame()](../arkts-components/arkts-arkweb-web-comp-webresourcerequest-c.md#ismainframe)判断错误来源是mainframe还是subframe，以便在onOverrideErrorPage回调中分别设置对应的自定义错误页。26.0.0
 
 **起始版本：** 26.0.0
 
@@ -10136,6 +10085,35 @@ struct WebComponent {
 </body>
 </html>
 ```
+
+## setGlobalWebSiteConfigCallback
+
+```TypeScript
+static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void
+```
+
+注册静态全局网站配置查询回调。主要用于无法确定特定 Web 组件的场景，如 ServiceWorker请求或独立下载等。当 ArkWeb 执行此类导航时，会同步调用该回调以获取网站配置。回调接收一个[WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md)对象，必须返回[WebSiteConfigResult](arkts-arkweb-webview-websiteconfigresult-i.md)对象。
+
+> **说明：** 
+> 
+> - 回调在 UI 线程上同步调用，不要在回调中执行耗时操作。
+> - 若回调返回空的 userAgent，则使用 ArkWeb 默认的 User-Agent。
+> - 若回调返回的 viewportWidth 为 0，则使用默认视口宽度。
+> - 仅保留一个回调。再次调用本 API 会替换之前注册的回调。传入**null**清除当前回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void--><!--Device-WebviewController-static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| callback | [OnQueryWebSiteConfigCallback](arkts-arkweb-webview-onquerywebsiteconfigcallback-t.md) | 是 | 全局网站配置查询回调。传入**null**清除当前已注册的回调。 |
 
 ## setHostIP
 
@@ -10267,7 +10245,7 @@ NavigationThrottle 提供四个导航阶段的回调：`willStartRequest`、`wil
 > **说明：** 
 > 
 > - 调用本接口会替换之前设置的 NavigationThrottle，原 throttle 不再被调用。
-> - 本接口不影响onOverrideUrlLoading。两者同时设置时，先调用onOverrideUrlLoading，再调用 NavigationThrottle 回调。
+> - 本接口不影响[onOverrideUrlLoading](../arkts-components/arkts-arkweb-web-comp-attribute.md#onoverrideurlloading)。两者同时设置时，先调用[onOverrideUrlLoading](../arkts-components/arkts-arkweb-web-comp-attribute.md#onoverrideurlloading)，再调用 NavigationThrottle 回调。
 
 **起始版本：** 26.1.0
 
@@ -10376,32 +10354,32 @@ struct WebComponent {
 setPathAllowingUniversalAccess(pathList: Array<string>): void
 ```
 
-设置一个路径列表，当file协议访问该路径列表中的资源时，允许跨域访问本地文件，也允许跨域访问其他在线资源。此外，当设置了路径列表时，file协议仅允许访问路径列表中的资源。典型使用场景：用于需要允许Web组件跨域访问本地资源文件，同时限制访问范围以保证安全的场景。（fileAccess的行为将会被此接口行为覆盖）。
+设置一个路径列表，当file协议访问该路径列表中的资源时，允许跨域访问本地文件，也允许跨域访问其他在线资源。此外，当设置了路径列表时，file协议仅允许访问路径列表中的资源。典型使用场景：用于需要允许Web组件跨域访问本地资源文件，同时限制访问范围以保证安全的场景。（[fileAccess](../arkts-components/arkts-arkweb-web-comp-attribute.md#fileaccess)的行为将会被此接口行为覆盖）。
 
 setPathAllowingUniversalAccess放开目录的跨域访问限制是一个高风险操作。基于最小权限原则，当前el1，el2放开的路径是固定的，路径列表中的路径应符合以下任一路径格式：
 
-1.应用文件目录的子目录（应用文件目录通过Ability Kit中的Context.filesDir获取），例如：
+1.应用文件目录的子目录（应用文件目录通过Ability Kit中的[Context.filesDir](../../../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
 * /data/storage/el2/base/files/example  
 * /data/storage/el2/base/haps/entry/files/example
 
-2.应用资源目录及其子目录（应用资源目录通过Ability Kit中的Context.resourceDir获取），例如：
+2.应用资源目录及其子目录（应用资源目录通过Ability Kit中的[Context.resourceDir](../../../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
 * /data/storage/el1/bundle/entry/resources/resfile  
 * /data/storage/el1/bundle/entry/resources/resfile/example
 
-3.从API version 21开始，还包括了应用缓存目录及其子目录（应用缓存目录通过Ability Kit中的Context.cacheDir获取），例如：
+3.从API version 21开始，还包括了应用缓存目录及其子目录（应用缓存目录通过Ability Kit中的[Context.cacheDir](../../../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
 * /data/storage/el2/base/cache  
 * /data/storage/el2/base/haps/entry/cache/example  
 * 设置的目录路径中，不允许包含cache/web，否则会抛出异常码401。如果设置目录路径是cache，cache/web也不允许访问。
 
-4.从API version 21开始，还包括了应用临时目录及其子目录（应用临时目录通过Ability Kit中的Context.tempDir获取），例如：
+4.从API version 21开始，还包括了应用临时目录及其子目录（应用临时目录通过Ability Kit中的[Context.tempDir](../../../reference/apis-ability-kit/js-apis-inner-application-context.md#属性)获取），例如：
 
 * /data/storage/el2/base/temp  
 * /data/storage/el2/base/haps/entry/temp/example
 
-当路径列表中有其中一个路径不满足以上条件之一，则会抛出异常码401，并且设置路径列表失败。当设置的路径列表为空，则file协议可访问范围以fileAccess的行为为准。
+当路径列表中有其中一个路径不满足以上条件之一，则会抛出异常码401，并且设置路径列表失败。当设置的路径列表为空，则file协议可访问范围以[fileAccess](../arkts-components/arkts-arkweb-web-comp-attribute.md#fileaccess)的行为为准。
 
 **起始版本：** 12
 
@@ -10696,7 +10674,7 @@ static setScrollbarMode(scrollbarMode: ScrollbarMode): void
 > 
 > - 根据滚动条模式，改变当前应用所有web滚动条模式为常驻滚动条或非常驻滚动条。
 > 
-> - 若forceDisplayScrollBar接口与当前接口同时设置，forceDisplayScrollBar接口设置不生效。
+> - 若[forceDisplayScrollBar](../arkts-components/arkts-arkweb-web-comp-attribute.md#forcedisplayscrollbar)接口与当前接口同时设置，forceDisplayScrollBar接口设置不生效。
 > 
 > - 该接口需要在WebViewController绑定Web组件之前调用。
 
@@ -11593,6 +11571,41 @@ struct WebComponent {
 }
 ```
 
+## setWebSiteConfigCallback
+
+```TypeScript
+setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void
+```
+
+注册实例级网站配置查询回调。主要用于正常网页导航场景。当 ArkWeb 执行此类导航时，会同步调用此回调以获取网站配置。回调接收一个[WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md)对象，必须返回[WebSiteConfigResult](arkts-arkweb-webview-websiteconfigresult-i.md)对象。
+
+> **说明：** 
+> 
+> - 此回调在 UI 线程同步调用，回调中不要执行耗时操作。
+> - 回调返回的 userAgent 为空时，使用 ArkWeb 默认 User-Agent。
+> - 回调返回的 viewportWidth 为 0 时，使用默认视口宽度。
+> - 仅保留一个回调，重复调用会覆盖之前注册的回调。传入**null**可清除当前回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebviewController-setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void--><!--Device-WebviewController-setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| callback | [OnQueryWebSiteConfigCallback](arkts-arkweb-webview-onquerywebsiteconfigcallback-t.md) | 是 | 网站配置查询回调。传入**null**清除当前已注册的回调。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller没有和具体的web组件关联) | Init error. The WebviewController must be associated with a Web component. |
+
 ## setZoomFactor
 
 ```TypeScript
@@ -11605,11 +11618,11 @@ setZoomFactor(zoomFactor: number): void
 > 
 > - 页面缩放倍率按网页的主机名（Host）管理。在同一浏览数据上下文中，设置成功后，已打开的同Host Web组件会同步缩放，后续打开的同Host网页也会使用已保存的倍率；不同Host互不影响。当前Web组件导航至其他Host时，使用目标Host的页面缩放倍率，而非继续沿用原Host的倍率。
 > 
-> - 如需让不同Host的网页使用相同倍率，可在网页开始加载时通过onPageBegin针对当前Web组件再次调用本接口；原Host的倍率不会自动应用到目标Host。
+> - 如需让不同Host的网页使用相同倍率，可在网页开始加载时通过[onPageBegin](../arkts-components/arkts-arkweb-web-comp-attribute.md#onpagebegin)针对当前Web组件再次调用本接口；原Host的倍率不会自动应用到目标Host。
 > 
-> - zoomControlAccess是Web组件的用户缩放开关：设置为**true**时，用户可通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整页面缩放倍率；设置为**false**时，上述用户操作无效。该开关不限制本接口的程序化设置。
+> - [zoomControlAccess](../arkts-components/arkts-arkweb-web-comp-attribute.md#zoomcontrolaccess)是Web组件的用户缩放开关：设置为**true**时，用户可通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板调整页面缩放倍率；设置为**false**时，上述用户操作无效。该开关不限制本接口的程序化设置。
 > 
-> - 需要按指定倍率调整页面布局时，建议使用本接口；[zoom](#zoom)、[zoomIn](#zoomin)、[zoomOut](#zoomout)适用于视觉缩放，textZoomRatio适用于文字缩放，三者相互独立。
+> - 需要按指定倍率调整页面布局时，建议使用本接口；[zoom](#zoom)、[zoomIn](#zoomin)、[zoomOut](#zoomout)适用于视觉缩放，[textZoomRatio](../arkts-components/arkts-arkweb-web-comp-attribute.md#textzoomratio)适用于文字缩放，三者相互独立。
 > 
 > - 本接口需在Controller关联Web组件后调用，无需等待网页加载完成。若浏览器实例尚未创建，设置的倍率会在缩放控制器可用后应用。
 
@@ -12567,7 +12580,7 @@ struct WebComponent {
 zoom(factor: number): void
 ```
 
-调整当前网页的缩放比例，zoomAccess需为true。
+调整当前网页的缩放比例，[zoomAccess](../arkts-components/arkts-arkweb-web-comp-attribute.md#zoomaccess)需为true。
 
 > **说明：** 
 > 

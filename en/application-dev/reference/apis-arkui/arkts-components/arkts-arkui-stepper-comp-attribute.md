@@ -42,7 +42,7 @@ Triggered when the step navigation switches by clicking [prevLabel](arkts-arkui-
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | (prevIndex: number, index: number) =&gt; void | Yes | Callback triggered when the page is switched.<br>prevIndex: Index of the step page before the switching. <br>Value range: [0, +∞).<br>index: Index of the step page after the switching, that is, index of the previous or next page. <br>Value range: [0, +∞). |
+| callback | (prevIndex: number, index: number) =&gt; void | Yes | Callback triggered when the page is switched.<br>prevIndex: Index of the step page before the switching. <br>Value range: [0, +∞).<br>index: Index of the step page after the switching, that is, index of the previous or next page. <br>Value range: [0, +∞). @returns { StepperAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**Since:** 10 |
 
 ## onFinish
 

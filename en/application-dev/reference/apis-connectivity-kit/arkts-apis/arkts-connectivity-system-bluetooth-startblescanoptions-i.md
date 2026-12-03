@@ -24,6 +24,8 @@ complete: () => void
 
 StartBLEScanOptions completed
 
+**Type:** () =&gt; void
+
 **Since:** 6
 
 **Model restriction:** This API can be used only in the FA model.
@@ -40,34 +42,13 @@ fail: (data: string, code: number) => void
 
 StartBLEScanOptions failed
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 6
 
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-StartBLEScanOptions-fail: (data: string, code: number) => void--><!--Device-StartBLEScanOptions-fail: (data: string, code: number) => void-End-->
-
-**System capability:** SystemCapability.Communication.Bluetooth.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: () => void
-```
-
-StartBLEScanOptions success
-
-**Since:** 6
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-StartBLEScanOptions-success: () => void--><!--Device-StartBLEScanOptions-success: () => void-End-->
 
 **System capability:** SystemCapability.Communication.Bluetooth.Lite
 
@@ -86,5 +67,23 @@ Time of delay for reporting the scan result
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-StartBLEScanOptions-interval: number--><!--Device-StartBLEScanOptions-interval: number-End-->
+
+**System capability:** SystemCapability.Communication.Bluetooth.Lite
+
+## success
+
+```TypeScript
+success: () => void
+```
+
+StartBLEScanOptions success
+
+**Type:** () =&gt; void
+
+**Since:** 6
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-StartBLEScanOptions-success: () => void--><!--Device-StartBLEScanOptions-success: () => void-End-->
 
 **System capability:** SystemCapability.Communication.Bluetooth.Lite

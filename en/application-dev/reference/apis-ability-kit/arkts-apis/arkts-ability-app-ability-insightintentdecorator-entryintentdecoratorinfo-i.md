@@ -40,6 +40,26 @@ Name of the ability bound to the intent.
 
 **System capability:** SystemCapability.Ability.AbilityRuntime.Core
 
+## cancellable
+
+```TypeScript
+cancellable?: boolean
+```
+
+Declares the cancellable capability of the intent. When set to **true**, the intent is brought into the system cancellation chain: the execution of this intent can be cancelled by the caller (through [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md)) and by the system (timeout and resource constraints), and the subclass [onExecute](arkts-ability-app-ability-insightintententryexecutor-insightintententryexecutor-c.md#onexecute) overload with an [InsightIntentExecutionContext](arkts-ability-app-ability-insightintentexecutor-insightintentexecutioncontext-c.md) parameter receives the context at each execution. When not set (default **false**), the execution of this intent cannot be cancelled and the parameterless onExecute entry is invoked directly.
+
+**Type:** boolean
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-EntryIntentDecoratorInfo-cancellable?: boolean--><!--Device-EntryIntentDecoratorInfo-cancellable?: boolean-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
 ## executeMode
 
 ```TypeScript

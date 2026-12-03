@@ -4,6 +4,8 @@
 interface DeviceEventStats
 ```
 
+Provides statistics about notifications and system events.
+
 **Since:** 9
 
 <!--Device-usageStatistics-interface DeviceEventStats--><!--Device-usageStatistics-interface DeviceEventStats-End-->
@@ -24,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 count: number
 ```
 
-The the event occurrence number.
+Number of application notifications or system event triggering times.
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The the event occurrence number.
 eventId: number
 ```
 
-The event id.
+Type of the notification or system event.
 
 **Type:** number
 
@@ -60,7 +62,7 @@ The event id.
 name: string
 ```
 
-The bundle name or system event name.
+Bundle name of the notification sending application or system event name.
 
 **Type:** string
 

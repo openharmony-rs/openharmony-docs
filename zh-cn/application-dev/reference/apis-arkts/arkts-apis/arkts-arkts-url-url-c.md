@@ -34,23 +34,6 @@ URL的无参构造函数，不建议直接调用。请使用[parseURL](#parseurl
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**示例**
-
-```TypeScript
-let baseUrl = 'https://username:password@host:8080';
-let rootPathUrl = new url.URL("/", baseUrl); // Output 'https://username:password@host:8080/';
-let absoluteUrl = new url.URL(baseUrl); // Output 'https://username:password@host:8080/';
-new url.URL('path/path1', absoluteUrl); // Output 'https://username:password@host:8080/path/path1';
-let relativePathUrl = new url.URL('/path/path1', absoluteUrl);  // Output 'https://username:password@host:8080/path/path1'; 
-new url.URL('/path/path1', relativePathUrl); // Output 'https://username:password@host:8080/path/path1';
-new url.URL('/path/path1', rootPathUrl); // Output 'https://username:password@host:8080/path/path1';
-new url.URL('/path/path1', "https://www.exampleUrl/fr-FR/toot"); // Output https://www.exampleUrl/path/path1
-new url.URL('/path/path1', ''); // Raises a TypeError exception as '' is not a valid URL
-new url.URL('/path/path1'); // Raises a TypeError exception as '/path/path1' is not a valid URL
-new url.URL('https://www.example.com', ); // Output https://www.example.com/
-new url.URL('https://www.example.com', absoluteUrl); // Output https://www.example.com/
-```
-
 ## constructor
 
 ```TypeScript

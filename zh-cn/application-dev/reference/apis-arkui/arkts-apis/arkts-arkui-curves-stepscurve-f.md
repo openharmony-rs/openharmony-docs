@@ -26,14 +26,8 @@ function stepsCurve(count: number, end: boolean): ICurve
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| count | number | 是 | 阶梯的数量，需要为正整数。<br>取值范围：[1, +∞) <br>**说明：** <br>设置小于1的值时，按值为1处理；传入非整数时，向下取整处理。 |
-| end | boolean | 是 | 在每个间隔的起点或终点发生阶跃变化。<br>-true：在终点发生阶跃变化。<br>-false：在起点发生阶跃变化。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [ICurve](arkts-arkui-curves-icurve-i.md) | 曲线的插值对象，可通过其interpolate方法获取指定归一化时间点的曲线插值。 |
+| count | number | 是 | 阶梯的数量，需要为正整数。<br>取值范围：[1, +∞) <br>**说明：** <br>设置小于1的值时，按值为1处理；传入非整数时，向下取整处理。 @param { boolean } end - 在每个间隔的起点或终点发生阶跃变化。<br>-true：在终点发生阶跃变化。<br>-false：在起点发生阶跃变化。 @returns { ICurve } 曲线的插值对象，可通过其interpolate方法获取指定归一化时间点的曲线插值。 @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**适用版本：** 10 |
+| end | boolean | 是 |  |
 
 **示例**
 

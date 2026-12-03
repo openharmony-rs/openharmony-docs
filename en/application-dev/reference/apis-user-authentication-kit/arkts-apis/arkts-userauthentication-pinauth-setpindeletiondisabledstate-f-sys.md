@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## setPinDeletionDisabledState
 
 ```TypeScript
-function setPinDeletionDisabledState(userId: number, isDisabled: boolean): void
+function setPinDeletionDisabledState(isDisabled: boolean, userId?: number): void
 ```
 
-Sets the disable state of the PIN deletion feature. After the policy is set, the user cannot delete the PIN when the feature is disabled.
+Disables the PIN deletion function. After the policy is set, the user cannot delete the PIN code when the feature is disabled.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Sets the disable state of the PIN deletion feature. After the policy is set, the
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function setPinDeletionDisabledState(userId: int, isDisabled: boolean): void--><!--Device-pinAuth-function setPinDeletionDisabledState(userId: int, isDisabled: boolean): void-End-->
+<!--Device-pinAuth-function setPinDeletionDisabledState(isDisabled: boolean, userId?: int): void--><!--Device-pinAuth-function setPinDeletionDisabledState(isDisabled: boolean, userId?: int): void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,8 +30,8 @@ Sets the disable state of the PIN deletion feature. After the policy is set, the
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. If the value is 0, the policy takes effect for all users; otherwise, the policy takes effect for the specified user. <br>The value should be an integer. |
-| isDisabled | boolean | Yes | Whether the PIN deletion feature is disabled. True means disabled. |
+| isDisabled | boolean | Yes | Indicates whether to disable the PIN deletion function. The value true indicates that the function is disabled. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is used. Otherwise, it is configured for the individual of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Error codes:**
 

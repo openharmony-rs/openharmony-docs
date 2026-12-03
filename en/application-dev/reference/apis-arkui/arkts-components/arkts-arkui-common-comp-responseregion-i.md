@@ -38,7 +38,7 @@ Height of the touch target.
 
 Default value: **LengthMetrics.percent(1)**
 
-**Type:** LengthMetrics &#124; string
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; string
 
 **Default:** LengthMetrics.percent(1)
 
@@ -86,7 +86,7 @@ Width of the touch target.
 
 Default value: **LengthMetrics.percent(1)**
 
-**Type:** LengthMetrics &#124; string
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; string
 
 **Default:** LengthMetrics.percent(1)
 
@@ -110,7 +110,7 @@ X coordinate of the touch point relative to the upper left corner of the compone
 
 Default value: **LengthMetrics.vp(0)**
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Default:** LengthMetrics.vp(0)
 
@@ -134,7 +134,7 @@ Y coordinate of the touch point relative to the upper left corner of the compone
 
 Default value: **LengthMetrics.vp(0)**
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Default:** LengthMetrics.vp(0)
 

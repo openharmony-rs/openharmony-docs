@@ -42,16 +42,6 @@ A constructor used to create a ISO8601DateTimeFormat object.
 | --- | --- | --- | --- |
 | options | [ISO8601DateTimeFormatOptions](arkts-localization-i18n-iso8601datetimeformatoptions-i.md) | No | Options for creating a date formatting object that complies with ISO 8601. |
 
-**Examples**
-
-```TypeScript
-let formatter = new i18n.ISO8601DateTimeFormat({
-  dateFormat: 'calendar',
-  timePrecision: 'minutes',
-  separatorStyle: 'extended'
-});
-```
-
 ## format
 
 ```TypeScript
@@ -81,14 +71,3 @@ Formats a date to ISO 8601 formatted string.
 | Type | Description |
 | --- | --- |
 | string | Date and time string that complies with ISO 8601. |
-
-**Examples**
-
-```TypeScript
-let formatter = new i18n.ISO8601DateTimeFormat({
-  dateFormat: 'calendar',
-  timePrecision: 'minutes',
-  separatorStyle: 'extended'
-});
-let result = formatter.format(new Date(2026, 2, 15, 12, 0, 0));
-```

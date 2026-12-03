@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## clearPinHistoryCheckRange
 
 ```TypeScript
-function clearPinHistoryCheckRange(userId: number): void
+function clearPinHistoryCheckRange(userId?: number): void
 ```
 
-清除PIN历史检查范围策略。清除策略后，用户在更改PIN时可以重用任何历史PIN。
+清除PIN码历史检查范围策略。清除策略后，用户在更改PIN码时可以重用任何历史PIN码。
 
 **起始版本：** 26.1.0
 
@@ -20,7 +20,7 @@ function clearPinHistoryCheckRange(userId: number): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-pinAuth-function clearPinHistoryCheckRange(userId: int): void--><!--Device-pinAuth-function clearPinHistoryCheckRange(userId: int): void-End-->
+<!--Device-pinAuth-function clearPinHistoryCheckRange(userId?: int): void--><!--Device-pinAuth-function clearPinHistoryCheckRange(userId?: int): void-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,7 +30,7 @@ function clearPinHistoryCheckRange(userId: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| userId | number | 是 | 用户ID。如果取值为0，则对所有用户生效，否则对指定用户生效。<br>取值限定为整数。 |
+| userId | number | 否 | 用户ID。如果该参数未传入，则清除全局配置；否则清除指定用户的个体配置。<br>取值限定为整数。 |
 
 **错误码：**
 

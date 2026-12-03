@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function queryLastUseTime(appInfo: Record<string, Array<number>>): Promise<AppStatsMap>
 ```
 
-Queries the last usage timestamp by bundleName and app index.
+Queries application usage details based on the specified bundle name and application index. The minimum granularity is day. This API uses a promise to return the result.
 
 **Since:** 15
 
@@ -28,13 +28,13 @@ Queries the last usage timestamp by bundleName and app index.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| appInfo | Record&lt;string, Array&lt;number&gt;&gt; | Yes | bundle name and app index info for each application. |
+| appInfo | Record&lt;string, Array&lt;number&gt;&gt; | Yes | The parameter is in the map structure. The key is the bundle name, and the value is the index of the queried application. Multiple indexes can be transferred through the array. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;[AppStatsMap](arkts-backgroundtasks-usagestatistics-appstatsmap-t-sys.md)&gt; | the promise returned by queryLastUseTime. the [AppStatsMap](arkts-backgroundtasks-usagestatistics-appstatsmap-t-sys.md) objects containing the usage information about each application. |
+| Promise&lt;[AppStatsMap](arkts-backgroundtasks-usagestatistics-appstatsmap-t-sys.md)&gt; | Promise used to return the detailed information about the application with the specified bundle name and index. |
 
 **Error codes:**
 

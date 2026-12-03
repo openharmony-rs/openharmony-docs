@@ -4,6 +4,8 @@
 interface HapModuleInfo
 ```
 
+Defines the information about the usage record in the FA model.
+
 **Since:** 9
 
 <!--Device-usageStatistics-interface HapModuleInfo--><!--Device-usageStatistics-interface HapModuleInfo-End-->
@@ -24,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 abilityDescriptionId?: number
 ```
 
-The description id of main ability.
+**MainAbility** description ID of the FA.
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The description id of main ability.
 abilityIconId?: number
 ```
 
-The icon id of main ability.
+**MainAbility** icon ID of the FA.
 
 **Type:** number
 
@@ -60,7 +62,7 @@ The icon id of main ability.
 abilityLableId?: number
 ```
 
-The ability id of main ability.
+**MainAbility** label ID of the FA.
 
 **Type:** number
 
@@ -78,7 +80,7 @@ The ability id of main ability.
 abilityName?: string
 ```
 
-The main ability name of module.
+**MainAbility** name of the FA.
 
 **Type:** string
 
@@ -96,7 +98,7 @@ The main ability name of module.
 appLabelId?: number
 ```
 
-The label id of application.
+Application label ID of the FA.
 
 **Type:** number
 
@@ -114,7 +116,7 @@ The label id of application.
 bundleName: string
 ```
 
-The bundle name.
+Bundle name.
 
 **Type:** string
 
@@ -132,7 +134,7 @@ The bundle name.
 descriptionId?: number
 ```
 
-The description id of application.
+Description ID of the application to which the FA belongs.
 
 **Type:** number
 
@@ -150,7 +152,7 @@ The description id of application.
 deviceId?: string
 ```
 
-The device id of module.
+Device ID.
 
 **Type:** string
 
@@ -168,7 +170,7 @@ The device id of module.
 formRecords: Array<HapFormInfo>
 ```
 
-The form usage record list of current module.
+Array of widget usage records in the FA.
 
 **Type:** Array&lt;[HapFormInfo](arkts-backgroundtasks-usagestatistics-hapforminfo-i-sys.md)&gt;
 
@@ -186,7 +188,7 @@ The form usage record list of current module.
 labelId?: number
 ```
 
-The label id of module.
+Label ID of the module to which the FA belongs.
 
 **Type:** number
 
@@ -204,7 +206,7 @@ The label id of module.
 lastModuleUsedTime: number
 ```
 
-The last time when the module was accessed, in milliseconds. <br> Unit:ms
+Last time when the FA was used, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -222,7 +224,7 @@ The last time when the module was accessed, in milliseconds. <br> Unit:ms
 launchedCount: number
 ```
 
-The launch count of module.
+Number of FA startup times.
 
 **Type:** number
 
@@ -240,7 +242,7 @@ The launch count of module.
 moduleName: string
 ```
 
-The module name.
+Name of the module to which the FA belongs.
 
 **Type:** string
 

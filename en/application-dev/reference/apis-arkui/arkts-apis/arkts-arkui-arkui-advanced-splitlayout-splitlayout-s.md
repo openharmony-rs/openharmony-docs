@@ -28,6 +28,8 @@ container: () => void
 
 Container component used to host custom component content in the lower area of the layout. No return value.
 
+**Type:** () =&gt; void
+
 **Since:** 10
 
 **Model restriction:** This API can be used only in the stage model.

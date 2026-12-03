@@ -97,22 +97,6 @@ getHolidayInfoItemArray(year?: number): Array<HolidayInfoItem>
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | [890001](../errorcode-i18n.md#890001-参数校验错误) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**示例**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-import { i18n } from '@kit.LocalizationKit';
-
-try {
-  // 需要将'/system/lib/US.ics'替换为实际ics文件路径
-  let holidayManager: i18n.HolidayManager = new i18n.HolidayManager('/system/lib/US.ics');
-  let holidayInfoItemArray: Array<i18n.HolidayInfoItem> = holidayManager.getHolidayInfoItemArray(2023);
-} catch (error) {
-  let err: BusinessError = error as BusinessError;
-  console.error(`call holidayManager.getHolidayInfoItemArray failed, error code: ${err.code}, message: ${err.message}.`);
-}
-```
-
 ## isHoliday
 
 ```TypeScript

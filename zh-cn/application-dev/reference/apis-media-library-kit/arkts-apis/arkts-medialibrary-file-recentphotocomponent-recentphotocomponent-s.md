@@ -22,54 +22,6 @@ RecentPhotoComponent({ recentPhotoOptions?: RecentPhotoOptions, onRecentPhotoChe
 import { RecentPhotoComponent, RecentPhotoCheckResultCallback, RecentPhotoInfo, RecentPhotoCheckInfoCallback, RecentPhotoClickCallback, RecentPhotoOptions, PhotoSource } from '@kit.MediaLibraryKit';
 ```
 
-## onRecentPhotoCheckInfo
-
-```TypeScript
-onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback
-```
-
-最近图片查询结果回调函数，并且返回该照片的相关信息。
-
-**起始版本：** 13
-
-**原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
-
-<!--Device-RecentPhotoComponent-onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback--><!--Device-RecentPhotoComponent-onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-## onRecentPhotoCheckResult
-
-```TypeScript
-onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback
-```
-
-最近图片查询结果回调函数。
-
-**起始版本：** 12
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-RecentPhotoComponent-onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback--><!--Device-RecentPhotoComponent-onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-## onRecentPhotoClick
-
-```TypeScript
-onRecentPhotoClick: RecentPhotoClickCallback
-```
-
-选择最近图片回调函数。
-
-**起始版本：** 12
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-RecentPhotoComponent-onRecentPhotoClick: RecentPhotoClickCallback--><!--Device-RecentPhotoComponent-onRecentPhotoClick: RecentPhotoClickCallback-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
 ## onError
 
 ```TypeScript
@@ -87,6 +39,60 @@ onError?: ErrorCallback
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 <!--Device-RecentPhotoComponent-onError?: ErrorCallback--><!--Device-RecentPhotoComponent-onError?: ErrorCallback-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onRecentPhotoCheckInfo
+
+```TypeScript
+onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback
+```
+
+最近图片查询结果回调函数，并且返回该照片的相关信息。
+
+**类型：** [RecentPhotoCheckInfoCallback](arkts-medialibrary-recentphotocheckinfocallback-t.md)
+
+**起始版本：** 13
+
+**原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
+
+<!--Device-RecentPhotoComponent-onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback--><!--Device-RecentPhotoComponent-onRecentPhotoCheckInfo?: RecentPhotoCheckInfoCallback-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onRecentPhotoCheckResult
+
+```TypeScript
+onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback
+```
+
+最近图片查询结果回调函数。
+
+**类型：** [RecentPhotoCheckResultCallback](arkts-medialibrary-recentphotocheckresultcallback-t.md)
+
+**起始版本：** 12
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-RecentPhotoComponent-onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback--><!--Device-RecentPhotoComponent-onRecentPhotoCheckResult?: RecentPhotoCheckResultCallback-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onRecentPhotoClick
+
+```TypeScript
+onRecentPhotoClick: RecentPhotoClickCallback
+```
+
+选择最近图片回调函数。
+
+**类型：** [RecentPhotoClickCallback](arkts-medialibrary-recentphotoclickcallback-t.md)
+
+**起始版本：** 12
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-RecentPhotoComponent-onRecentPhotoClick: RecentPhotoClickCallback--><!--Device-RecentPhotoComponent-onRecentPhotoClick: RecentPhotoClickCallback-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 

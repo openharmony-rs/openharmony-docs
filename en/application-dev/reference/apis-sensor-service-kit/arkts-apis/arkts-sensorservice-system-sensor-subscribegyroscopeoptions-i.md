@@ -32,6 +32,8 @@ fail?: (data: string, code: number) => void
 
 Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 6
 
 **Deprecated since:** 8
@@ -45,41 +47,6 @@ Callback invoked when an API call fails. The callback parameters are **data** of
 <!--Device-SubscribeGyroscopeOptions-fail?: (data: string, code: number) => void--><!--Device-SubscribeGyroscopeOptions-fail?: (data: string, code: number) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: (data: GyroscopeResponse) => void
-```
-
-Callback invoked when the gyroscope sensor data changes. The callback parameter is a **GyroscopeResponse** object.
-
-**Since:** 6
-
-**Deprecated since:** 8
-
-**Substitutes:** on
-
-**Required permissions:** ohos.permission.GYROSCOPE
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-SubscribeGyroscopeOptions-success: (data: GyroscopeResponse) => void--><!--Device-SubscribeGyroscopeOptions-success: (data: GyroscopeResponse) => void-End-->
-
-**System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [GyroscopeResponse](arkts-sensorservice-system-sensor-gyroscoperesponse-i.md) | Yes |  |
 
 ## interval
 
@@ -110,5 +77,29 @@ Possible values:
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-SubscribeGyroscopeOptions-interval: string--><!--Device-SubscribeGyroscopeOptions-interval: string-End-->
+
+**System capability:** SystemCapability.Sensors.Sensor.Lite
+
+## success
+
+```TypeScript
+success: (data: GyroscopeResponse) => void
+```
+
+Callback invoked when the gyroscope sensor data changes. The callback parameter is a **GyroscopeResponse** object.
+
+**Type:** (data: GyroscopeResponse) =&gt; void
+
+**Since:** 6
+
+**Deprecated since:** 8
+
+**Substitutes:** on
+
+**Required permissions:** ohos.permission.GYROSCOPE
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-SubscribeGyroscopeOptions-success: (data: GyroscopeResponse) => void--><!--Device-SubscribeGyroscopeOptions-success: (data: GyroscopeResponse) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite

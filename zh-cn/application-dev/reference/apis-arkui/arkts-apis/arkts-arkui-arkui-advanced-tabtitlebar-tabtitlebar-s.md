@@ -34,26 +34,6 @@ TabTitleBar是页签型标题栏组件，支持页签列表与关联内容的联
 import { TabTitleBar, TabTitleBarMenuItem, TabTitleBarTabItem } from '@kit.ArkUI';
 ```
 
-## swiperContent
-
-```TypeScript
-swiperContent: () => void
-```
-
-页签列表关联的页面内容构造器。
-
-**起始版本：** 10
-
-**装饰器类型：** @BuilderParam
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-TabTitleBar-swiperContent: () => void--><!--Device-TabTitleBar-swiperContent: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## menuItems
 
 ```TypeScript
@@ -71,6 +51,28 @@ menuItems?: Array<TabTitleBarMenuItem>
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-TabTitleBar-menuItems?: Array<TabTitleBarMenuItem>--><!--Device-TabTitleBar-menuItems?: Array<TabTitleBarMenuItem>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## swiperContent
+
+```TypeScript
+swiperContent: () => void
+```
+
+页签列表关联的页面内容构造器。
+
+**类型：** () =&gt; void
+
+**起始版本：** 10
+
+**装饰器类型：** @BuilderParam
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-TabTitleBar-swiperContent: () => void--><!--Device-TabTitleBar-swiperContent: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

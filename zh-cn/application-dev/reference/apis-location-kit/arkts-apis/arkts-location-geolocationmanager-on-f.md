@@ -30,6 +30,7 @@ function on(type: 'locationChange', request: LocationRequest | ContinuousLocatio
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'locationChange' | 是 | 设置事件类型。type为“locationChange”，表示位置变化。 |
+| request | [LocationRequest](arkts-location-geolocationmanager-locationrequest-i.md) | 是 | 设置位置请求参数。<br>**适用版本：** 9 - 11 |
 | request | [LocationRequest](arkts-location-geolocationmanager-locationrequest-i.md) &#124; [ContinuousLocationRequest](arkts-location-geolocationmanager-continuouslocationrequest-i.md) | 是 | 设置位置请求参数。ContinuousLocationRequest为API12新增参数。<br>**适用版本：** 12 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[Location](arkts-location-geolocationmanager-location-i.md)&gt; | 是 | 回调函数，返回位置信息。 |
 
@@ -406,7 +407,7 @@ function on(type: 'gnssFenceStatusChange', request: GeofenceRequest, want: WantA
 | --- | --- | --- | --- |
 | type | 'gnssFenceStatusChange' | 是 | 设置事件类型。type为“gnssFenceStatusChange”，表示订阅围栏事件上报。 |
 | request | [GeofenceRequest](arkts-location-geolocationmanager-geofencerequest-i.md) | 是 | 围栏的配置参数。 |
-| want | [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-t.md) | 是 | 用于接收地理围栏事件上报（进出围栏）。 |
+| want | [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-wantagent-t.md) | 是 | 用于接收地理围栏事件上报（进出围栏）。 |
 
 **错误码：**
 

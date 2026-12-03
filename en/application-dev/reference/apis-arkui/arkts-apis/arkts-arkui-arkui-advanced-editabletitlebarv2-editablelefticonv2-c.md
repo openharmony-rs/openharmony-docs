@@ -44,28 +44,6 @@ A constructor used to create an **EditableLeftIconV2** instance.
 | --- | --- | --- | --- |
 | options | [EditableLeftIconV2Options](arkts-arkui-arkui-advanced-editabletitlebarv2-editablelefticonv2options-i.md) | No | Options for the left icon configuration.<br>Default value: **undefined**. If this parameter is not passed, the default configuration is used. |
 
-## onAction
-
-```TypeScript
-public onAction?: OnActionCallback
-```
-
-Callback triggered when the left icon is tapped. If not set, the Back type performs route return by default, and the Cancel type has no operation.
-
-**Decorator:** @Trace
-
-**Since:** 26.0.0
-
-**Decorator:** @Trace
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-EditableLeftIconV2-public onAction?: OnActionCallback--><!--Device-EditableLeftIconV2-public onAction?: OnActionCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -123,5 +101,29 @@ Default value: **EditableLeftIconTypeV2.Back**.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-EditableLeftIconV2-public iconType: EditableLeftIconTypeV2--><!--Device-EditableLeftIconV2-public iconType: EditableLeftIconTypeV2-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+public onAction?: OnActionCallback
+```
+
+Callback triggered when the left icon is tapped. If not set, the Back type performs route return by default, and the Cancel type has no operation.
+
+**Decorator:** @Trace
+
+**Type:** [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
+
+**Since:** 26.0.0
+
+**Decorator:** @Trace
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-EditableLeftIconV2-public onAction?: OnActionCallback--><!--Device-EditableLeftIconV2-public onAction?: OnActionCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

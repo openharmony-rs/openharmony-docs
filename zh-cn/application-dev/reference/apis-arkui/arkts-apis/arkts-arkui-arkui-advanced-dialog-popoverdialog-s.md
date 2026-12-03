@@ -48,7 +48,7 @@ targetBuilder: Callback<void>
 
 跟手弹出框基于的目标组件构建器函数，用于定义弹出框显示的参考位置组件。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 14
 

@@ -14,24 +14,6 @@ declare interface ButtonConfiguration extends CommonConfiguration<ButtonConfigur
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## triggerClick
-
-```TypeScript
-triggerClick: ButtonTriggerClickCallback
-```
-
-点击事件回调，用于处理使用builder新构建出来组件的点击操作。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback--><!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## label
 
 ```TypeScript
@@ -79,5 +61,25 @@ true：按下；false：未按下。
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-ButtonConfiguration-pressed: boolean--><!--Device-ButtonConfiguration-pressed: boolean-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## triggerClick
+
+```TypeScript
+triggerClick: ButtonTriggerClickCallback
+```
+
+点击事件回调，用于处理使用builder新构建出来组件的点击操作。
+
+**类型：** [ButtonTriggerClickCallback](arkts-arkui-button-comp-buttontriggerclickcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback--><!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

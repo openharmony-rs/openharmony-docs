@@ -4,7 +4,7 @@
 type BundleStatsMap = Record<string, BundleStatsInfo>
 ```
 
-FA模型的使用信息属性集合。
+应用使用时长的具体信息。
 
 **类型：** Record&lt;string, [BundleStatsInfo](arkts-backgroundtasks-usagestatistics-bundlestatsinfo-i-sys.md)&gt;
 

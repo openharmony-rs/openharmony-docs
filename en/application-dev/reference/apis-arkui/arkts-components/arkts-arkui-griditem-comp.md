@@ -47,6 +47,12 @@ Creates a **GridItem** component.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [GridItemAttribute](arkts-arkui-griditem-comp-attribute.md#griditemattribute) | Rules for setting **rowStart**, **rowEnd**, **columnStart**, and **columnEnd**: The valid value range of **rowStart** and **rowEnd** is 0 to the total number of rows minus 1. The valid value range of **columnStart** and **columnEnd** is 0 to the total number of columns minus 1. If **rowStart**, **rowEnd**, **columnStart**, or **columnEnd** is set, **GridItem** components occupy the specified number of rows (**rowEnd** - **rowStart** + 1) or columns (**columnEnd** - **columnStart** + 1). **GridItem** components with properly configured **rowStart** or **rowEnd** or **columnStart** or **columnEnd** attributes can only be laid out according to the specified grid coordinates when the parent **Grid** has both **columnsTemplate** and **rowsTemplate** defined. In the **Grid** component with both **columnsTemplate** and **rowsTemplate** set, **GridItem** components that have **rowStart** or **rowEnd** or **columnStart** or **columnEnd** set are laid out in a row-by-row then column-by-column manner. In the **Grid** component with only **columnsTemplate** set, **GridItem** components that have **columnStart** or **columnEnd** set are laid out in the specified columns. If there are already grid items in those columns, the grid items will be laid out in another row. In the **Grid** component with only **rowsTemplate** set, **GridItem** components that have **rowStart** or **rowEnd** set are laid out on the specified rows. If there are already grid items in those rows, the grid items will be laid out in another column. In the **Grid** component with neither **columnsTemplate** nor **rowsTemplate** set, the row and column number attributes have no effect for **GridItem** components. The following table describes the rules for handling abnormal values for **GridItem** row and column numbers. |
+
 ### Interfaces
 
 | Name | Description |
@@ -58,123 +64,3 @@ Creates a **GridItem** component.
 | Name | Description |
 | --- | --- |
 | [GridItemStyle](arkts-arkui-griditem-comp-griditemstyle-e.md) | Enumerates the **GridItem** styles, used to define the interaction state styles of **GridItem**. |
-
-## Examples
-
-### Example 1: Setting the Grid Item Position
-
-The GridItem component sets its own position by setting reasonable rowStart, rowEnd, columnStart, and columnEnd attributes. For scenarios where you need to specify the start row and column and the occupied rows and columns of GridItem, it is recommended to use the [GridLayoutOptions](ts-container-grid.md#gridlayoutoptions10) parameter of Grid. For details, refer to [Example 1: Creating a Fixed Row and Column Grid Layout](ts-container-grid.md#example-1-creating-a-fixed-row-and-column-grid-layout) and [Example 3: Implementing a Scrollable Grid with Grid Items Spanning Rows and Columns](ts-container-grid.md#example-3-implementing-a-scrollable-grid-with-grid-items-spanning-rows-and-columns) of Grid.
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct GridItemExample {
-  @State numbers: string[] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15'];
-
-  build() {
-    Column() {
-      Grid() {
-        GridItem() {
-          Text('4')
-            .fontSize(16)
-            .backgroundColor(0xFAEEE0)
-            .width('100%')
-            .height('100%')
-            .textAlign(TextAlign.Center)
-        }.rowStart(1).rowEnd(2).columnStart(1).columnEnd(2) // Set valid row and column numbers.
-
-        ForEach(this.numbers, (item: string) => {
-          GridItem() {
-            Text(item)
-              .fontSize(16)
-              .backgroundColor(0xF9CF93)
-              .width('100%')
-              .height('100%')
-              .textAlign(TextAlign.Center)
-          }
-        }, (item: string) => item)
-
-        GridItem() {
-          Text('5')
-            .fontSize(16)
-            .backgroundColor(0xDBD0C0)
-            .width('100%')
-            .height('100%')
-            .textAlign(TextAlign.Center)
-        }.columnStart(1).columnEnd(4) // No row number is set, so positioning does not follow columnStart(1). Here, the layout starts from row 5, column index 0, and spans 4 columns.
-      }
-      .columnsTemplate('1fr 1fr 1fr 1fr 1fr')
-      .rowsTemplate('1fr 1fr 1fr 1fr 1fr')
-      .width('90%').height(300)
-    }.width('100%').margin({ top: 5 })
-  }
-}
-```
-
-### Example 2: Setting the Grid Item Style
-
-This example shows how to set the grid item style using GridItemOptions.
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct GridItemExample {
-  @State numbers: string[] = ['0', '1', '2'];
-
-  build() {
-    Column({ space: 5 }) {
-      Grid() {
-        ForEach(this.numbers, (rowItem: string) => {
-          ForEach(this.numbers, (item: string) => {
-            GridItem({ style: GridItemStyle.NONE }) {
-              Text(item)
-                .fontSize(16)
-                .width('100%')
-                .height('100%')
-                .textAlign(TextAlign.Center)
-                .focusable(true)
-            }
-            .backgroundColor(0xF9CF93)
-          }, (item: string) => item)
-        }, (rowItem: string) => rowItem)
-      }
-      .columnsTemplate('1fr 1fr 1fr')
-      .rowsTemplate('1fr 1fr')
-      .columnsGap(4)
-      .rowsGap(4)
-      .width('60%')
-      .backgroundColor(0xFAEEE0)
-      .height(150)
-      .padding(4)
-
-      Grid() {
-        ForEach(this.numbers, (rowItem: string) => {
-          ForEach(this.numbers, (item: string) => {
-            GridItem({ style: GridItemStyle.PLAIN }) {
-              Text(item)
-                .fontSize(16)
-                .width('100%')
-                .height('100%')
-                .textAlign(TextAlign.Center)
-                .focusable(true)
-            }
-            .backgroundColor(0xF9CF93)
-          }, (item: string) => item)
-        }, (rowItem: string) => rowItem)
-      }
-      .columnsTemplate('1fr 1fr 1fr')
-      .rowsTemplate('1fr 1fr')
-      .columnsGap(4)
-      .rowsGap(4)
-      .width('60%')
-      .backgroundColor(0xFAEEE0)
-      .height(150)
-      .padding(4)
-    }.width('100%').margin({ top: 5 })
-  }
-}
-```

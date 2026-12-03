@@ -34,6 +34,8 @@ action?: () => void
 
 Click event of the button.
 
+**Type:** () =&gt; void
+
 **Since:** 10
 
 **Model restriction:** This API can be used only in the stage model.

@@ -40,8 +40,10 @@ Unregisters the layout completion callback through this handle. This callback wi
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| type | string | Yes | Event type. The value is fixed at **'layout'**.<br> **layout**: completion of component layout.<br>**Since:** 10 - 11 |
 | type | 'layout' | Yes | Event type. The value is fixed at **'layout'**.<br> **layout**: completion of component layout.<br>**Since:** 12 |
-| callback | () =&gt; void | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [on('layout')](#onlayout) API to successfully unregister.<br>**Since:** 12 |
+| callback | ()=&gt;void | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [on('layout')](#onlayout) API to successfully unregister.<br>**Since:** 10 - 11 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [on('layout')](#onlayout) API to successfully unregister.<br>**Since:** 12 |
 
 ## off('draw')
 
@@ -65,8 +67,10 @@ Unregisters the drawing completion callback through this handle. This callback w
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| type | string | Yes | Event type. The value is fixed at **'draw'**.<br> draw: completion of component drawing.<br>**Since:** 10 - 11 |
 | type | 'draw' | Yes | Event type. The value is fixed at **'draw'**.<br> draw: completion of component drawing.<br>**Since:** 12 |
-| callback | () =&gt; void | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [on('draw')](#ondraw) API to successfully unregister.<br>**Since:** 12 |
+| callback | ()=&gt;void | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [on('draw')](#ondraw) API to successfully unregister.<br>**Since:** 10 - 11 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | No | Callback to unregister. If this parameter is not specified, all callbacks under this handle are unregistered. The callback must be the same object as the one registered with the [on('draw')](#ondraw) API to successfully unregister.<br>**Since:** 12 |
 
 ## off('drawChildren')
 
@@ -269,8 +273,10 @@ Registers a layout completion callback through this handle. This callback is tri
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| type | string | Yes | Event type. The value is fixed at **'layout'**.<br> **layout**: completion of component layout.<br>**Since:** 10 - 11 |
 | type | 'layout' | Yes | Event type. The value is fixed at **'layout'**.<br> **layout**: completion of component layout.<br>**Since:** 12 |
-| callback | () =&gt; void | Yes | Layout completion callback.<br>**Since:** 12 |
+| callback | ()=&gt;void | Yes | Layout completion callback.<br>**Since:** 10 - 11 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Layout completion callback.<br>**Since:** 12 |
 
 ## on('draw')
 
@@ -294,8 +300,10 @@ Registers a drawing completion callback through this handle. This callback is tr
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| type | string | Yes | Event type. The value is fixed at **'draw'**.<br> **draw**: completion of component drawing.<br>**Since:** 10 - 11 |
 | type | 'draw' | Yes | Event type. The value is fixed at **'draw'**.<br> **draw**: completion of component drawing.<br>**Since:** 12 |
-| callback | () =&gt; void | Yes | Drawing completion callback.<br>**Since:** 12 |
+| callback | ()=&gt;void | Yes | Drawing completion callback.<br>**Since:** 10 - 11 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Drawing completion callback.<br>**Since:** 12 |
 
 ## on('drawChildren')
 

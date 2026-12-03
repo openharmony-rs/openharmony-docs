@@ -248,7 +248,7 @@ getBounds(glyphs: Array<number>): Array<common2D.Rect>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| glyphs | Array&lt;number&gt; | 是 | 字形索引数组，可由[textToGlyphs](#texttoglyphs)生成。 |
+| glyphs | Array&lt;number&gt; | 是 | 字形索引数组，可由[textToGlyphs](#texttoglyphs)生成。针对搭载<!--RP1--> OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。 |
 
 **返回值：**
 
@@ -622,13 +622,13 @@ getWidths(glyphs: Array<number>): Array<number>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| glyphs | Array&lt;number&gt; | 是 | 字形索引数组，可由[textToGlyphs](#texttoglyphs)生成。 |
+| glyphs | Array&lt;number&gt; | 是 | 字形索引数组，可由[textToGlyphs](#texttoglyphs)生成。针对搭载<!--RP1--> OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| Array&lt;number&gt; | 返回字形宽度数组，浮点数。单位为物理像素px。 |
+| Array&lt;number&gt; | 返回字形宽度数组，浮点数。单位为物理像素px。获取失败时返回undefined。 |
 
 **错误码：**
 

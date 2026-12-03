@@ -42,16 +42,6 @@ Obtains the type of this MIFARE Ultralight tag.
 | --- | --- |
 | [tag.MifareUltralightType](arkts-connectivity-tag-mifareultralighttype-e.md) | Type of the MIFARE Ultralight tag obtained. |
 
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// Obtain the correct MIFARE Ultralight tag by using the tag.TagInfo API in @ohos.nfc.tag.
-let getType : tag.MifareUltralightType = mifareUltralight.getType();
-console.info("mifareUltralight getType: " + getType);
-```
-
 ## readMultiplePages
 
 ```TypeScript

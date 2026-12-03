@@ -20,26 +20,6 @@ SuffixIconOptions定义后缀图标的属性。
 import { Chip, ChipOptions, ChipSize, IconCommonOptions, LabelMarginOptions, LabelOptions, PrefixIconOptions, SuffixIconOptions, ChipSymbolGlyphOptions, AccessibilitySelectedType, AccessibilityOptions, CloseOptions, ChipSuffixSymbolGlyphOptions } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: () => void
-```
-
-后缀图标点击事件回调，无参数和返回值。当用户点击后缀图标时触发该回调。
-
-值为undefined时，不设定后缀图标事件。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SuffixIconOptions-action?: () => void--><!--Device-SuffixIconOptions-action?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -119,5 +99,27 @@ accessibilityText?: ResourceStr
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
 <!--Device-SuffixIconOptions-accessibilityText?: ResourceStr--><!--Device-SuffixIconOptions-accessibilityText?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: () => void
+```
+
+后缀图标点击事件回调，无参数和返回值。当用户点击后缀图标时触发该回调。
+
+值为undefined时，不设定后缀图标事件。
+
+**类型：** () =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SuffixIconOptions-action?: () => void--><!--Device-SuffixIconOptions-action?: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

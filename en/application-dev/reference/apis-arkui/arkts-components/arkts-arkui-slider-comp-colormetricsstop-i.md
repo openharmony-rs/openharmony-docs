@@ -20,7 +20,7 @@ color: ColorMetrics
 
 Color value of the linear gradient color stop.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 23
 

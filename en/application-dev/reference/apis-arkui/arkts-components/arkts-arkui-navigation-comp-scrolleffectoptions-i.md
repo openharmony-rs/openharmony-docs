@@ -28,7 +28,7 @@ The maximum sliding distance cannot be set using LengthMetrics.percent.
 
 Default value: **8vp**
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 26.0.0
 
@@ -52,7 +52,7 @@ The minimum sliding distance cannot be set using LengthMetrics.percent.
 
 Default value: **0vp**
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 26.0.0
 

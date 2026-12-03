@@ -56,7 +56,7 @@ Effect ID. The value is a string of a maximum of 64 characters. If the length ex
 intensity?: number
 ```
 
-Vibration intensity. This parameter is optional. The value range is [0, 100]. The default value is **100**. If vibration intensity adjustment is not supported, the default vibration intensity will be used.
+Vibration intensity. This parameter is optional. The value range is (0, 100]. The default value is **100**. If vibration intensity adjustment is not supported, the default vibration intensity will be used.
 
 **Type:** number
 

@@ -22,7 +22,7 @@ Spacing between adjacent lines on the cross axis of the **Flex** container. Afte
 
 Default value: **LengthMetrics.px(0)**
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 12
 
@@ -44,7 +44,7 @@ Spacing between adjacent child components on the main axis of the **Flex** conta
 
 Default value: **LengthMetrics.px(0)**
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 12
 

@@ -44,26 +44,6 @@ select内容以及事件构造函数。
 | --- | --- | --- | --- |
 | options | [SubHeaderV2SelectOptions](arkts-arkui-arkui-advanced-subheaderv2-subheaderv2selectoptions-i.md) | 是 | 下拉选项信息。 |
 
-## onSelect
-
-```TypeScript
-onSelect?: SubHeaderV2SelectOnSelect
-```
-
-设置SubHeaderV2SelectOptions的onSelect。
-
-**起始版本：** 18
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-SubHeaderV2Select-onSelect?: SubHeaderV2SelectOnSelect--><!--Device-SubHeaderV2Select-onSelect?: SubHeaderV2SelectOnSelect-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -115,6 +95,28 @@ id?: string
 **原子化服务API：** 从API版本24开始，该接口支持在原子化服务中使用。
 
 <!--Device-SubHeaderV2Select-id?: string--><!--Device-SubHeaderV2Select-id?: string-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onSelect
+
+```TypeScript
+onSelect?: SubHeaderV2SelectOnSelect
+```
+
+设置SubHeaderV2SelectOptions的onSelect。
+
+**类型：** [SubHeaderV2SelectOnSelect](arkts-arkui-subheaderv2selectonselect-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-SubHeaderV2Select-onSelect?: SubHeaderV2SelectOnSelect--><!--Device-SubHeaderV2Select-onSelect?: SubHeaderV2SelectOnSelect-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

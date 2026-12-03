@@ -42,7 +42,8 @@ aboutToDelete(callback: Callback<RichEditorDeleteValue, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md), boolean&gt; | 是 | [RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md)为准备删除的内容所在的文本或者图片Span信息。<br>true表示组件执行删除操作，false表示组件不执行删除操作。<br>输入法删除内容前的回调，英文预上屏点击候选词时会执行该回调。<br>**适用版本：** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | [RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md)为准备删除的内容所在的文本或者图片Span信息。<br>true表示组件执行删除操作，false表示组件不执行删除操作。<br>输入法删除内容前的回调，英文预上屏点击候选词时会执行该回调。<br>**适用版本：** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md), boolean&gt; | 是 | [RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md)为准备删除的内容所在的文本或者图片Span信息。<br>true表示组件执行删除操作，false表示组件不执行删除操作。<br>输入法删除内容前的回调，英文预上屏点击候选词时会执行该回调。<br>**适用版本：** 12 |
 
 ## aboutToIMEInput
 
@@ -70,7 +71,8 @@ aboutToIMEInput(callback: Callback<RichEditorInsertValue, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md), boolean&gt; | 是 | [RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md)为输入法将要输入内容信息。<br>true表示组件执行添加内容操作，false表示组件不执行添加内容操作。<br>输入法输入内容前的回调。<br>**适用版本：** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | [RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md)为输入法将要输入内容信息。<br>true表示组件执行添加内容操作，false表示组件不执行添加内容操作。<br>输入法输入内容前的回调。<br>**适用版本：** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md), boolean&gt; | 是 | [RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md)为输入法将要输入内容信息。<br>true表示组件执行添加内容操作，false表示组件不执行添加内容操作。<br>输入法输入内容前的回调。<br>**适用版本：** 12 |
 
 ## barState
 
@@ -255,7 +257,9 @@ customKeyboard(value: CustomBuilder | ComponentContent | undefined,
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; ComponentContent &#124; undefined | 是 | 自定义键盘。 <br>传入undefined时默认使用系统键盘。<br>**适用版本：** 23 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | 是 | 自定义键盘。 <br>传入undefined时默认使用系统键盘。<br>**适用版本：** 10 - 22 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) &#124; undefined | 是 | 自定义键盘。 <br>传入undefined时默认使用系统键盘。<br>**适用版本：** 23 |
+| options | [KeyboardOptions](arkts-arkui-richeditor-comp-keyboardoptions-i.md) | 否 | 设置自定义键盘是否支持避让功能。<br>传入undefined或省略时默认不支持避让。<br>**适用版本：** 12 - 22 |
 | options | [KeyboardOptions](arkts-arkui-richeditor-comp-keyboardoptions-i.md) &#124; undefined | 否 | 设置自定义键盘是否支持避让功能。<br>传入undefined或省略时默认不支持避让。<br>**适用版本：** 23 |
 
 ## dataDetectorConfig
@@ -538,7 +542,7 @@ fallbackLineSpacing(enabled: Optional<boolean>)
 
 该接口依赖[RichEditorTextStyle](arkts-arkui-richeditor-comp-richeditortextstyle-i.md)的lineHeight属性。当lineHeight设置值小于当前字号下文本渲染出的实际高度时，fallbackLineSpacing属性将生效。
 
-从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding)支持通过module.json5中配置metadata字段统一开启，两个能力同时生效，不支持单独开启。配置后，Text、TextArea、TextInput、RichEditor、Search等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：  
+从API版本26.1.0开始，该接口与[includeFontPadding](#includefontpadding)支持通过module.json5中配置metadata字段统一开启，两个能力同时生效，不支持单独开启。配置后，Text、TextArea、TextInput、[RichEditor](arkts-arkui-richeditor-comp.md#richeditor)、Search等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：  
 ```json
 "metadata": [
   {
@@ -596,7 +600,7 @@ includeFontPadding(include: Optional<boolean>)
 
 设置是否在首行和尾行增加间距以避免文字截断。适用于自定义字体行高较小导致文字被裁剪、紧凑排版等场景。不通过该接口设置，默认不增加间距。
 
-从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing)支持通过module.json5中配置metadata字段统一开启，两个能力同时生效，不支持单独开启。配置后，Text、TextArea、TextInput、RichEditor、Search等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：  
+从API版本26.1.0开始，该接口与[fallbackLineSpacing](#fallbacklinespacing)支持通过module.json5中配置metadata字段统一开启，两个能力同时生效，不支持单独开启。配置后，Text、TextArea、TextInput、[RichEditor](arkts-arkui-richeditor-comp.md#richeditor)、Search等文本类组件在未显式设置对应属性时默认按true处理；组件显式设置的值优先于metadata开关；未配置metadata的应用行为不变。配置如下：  
 ```json
 "metadata": [
   {
@@ -670,7 +674,7 @@ maxLength(maxLength: Optional<number>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| maxLength | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | 是 | 内容的最大输入长度。当内容（包含文本、图片、Symbol和Builder）的总长度达到此值时，将无法继续添加内容。<br>默认值：Infinity，可以无限输入。<br>**说明：** <br>取值范围：[0, +∞)。当不设置该属性或设置为undefined或负数时，取默认值Infinity；设置为0时，无法输入内容；设置小数时，取整数部分。 |
+| maxLength | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | 是 | 内容的最大输入长度。当内容（包含文本、图片、Symbol和Builder）的总长度达到此值时，将无法继续添加内容。<br>默认值：Infinity，可以无限输入。<br>**说明：** <br>取值范围：[0, +∞)。当不设置该属性或设置为undefined或负数时，取默认值Infinity；设置为0时，无法输入内容；设置小数时，取整数部分。 @returns { RichEditorAttribute } returns the instance of the RichEditorAttribute. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |
 
 ## maxLines
 
@@ -720,7 +724,7 @@ onCopy(callback: Callback<CopyEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[CopyEvent](arkts-arkui-richeditor-comp-copyevent-i.md)&gt; | 是 | 定义用户复制事件。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[CopyEvent](arkts-arkui-richeditor-comp-copyevent-i.md)&gt; | 是 | 定义用户复制事件。 |
 
 ## onCut
 
@@ -746,7 +750,7 @@ onCut(callback: Callback<CutEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[CutEvent](arkts-arkui-richeditor-comp-cutevent-i.md)&gt; | 是 | 定义用户剪切事件。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[CutEvent](arkts-arkui-richeditor-comp-cutevent-i.md)&gt; | 是 | 定义用户剪切事件。 |
 
 ## onDeleteComplete
 
@@ -772,7 +776,8 @@ onDeleteComplete(callback: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | 是 | 订阅输入法完成删除内容的回调。<br>**适用版本：** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 订阅输入法完成删除内容的回调。<br>**适用版本：** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 订阅输入法完成删除内容的回调。<br>**适用版本：** 12 |
 
 ## onDidChange
 
@@ -832,7 +837,7 @@ onDidIMEInput(callback: Callback<TextRange>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[TextRange](../arkts-apis/arkts-arkui-textrange-i.md)&gt; | 是 | TextRange为输入法本次输入内容的范围。<br>输入法完成输入时的回调。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TextRange](../arkts-apis/arkts-arkui-textrange-i.md)&gt; | 是 | TextRange为输入法本次输入内容的范围。<br>输入法完成输入时的回调。 |
 
 ## onEditingChange
 
@@ -856,7 +861,7 @@ onEditingChange(callback: Callback<boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;boolean&gt; | 是 | 编辑状态变化时触发的回调。<br>true表示编辑态，false表示非编辑态。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt; | 是 | 编辑状态变化时触发的回调。<br>true表示编辑态，false表示非编辑态。 |
 
 ## onIMEInputComplete
 
@@ -884,7 +889,8 @@ onIMEInputComplete(callback: Callback<RichEditorTextSpanResult>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)&gt; | 是 | [RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)为输入法完成输入后的文本Span信息。<br>输入法完成输入后的回调。<br>**适用版本：** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | [RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)为输入法完成输入后的文本Span信息。<br>输入法完成输入后的回调。<br>**适用版本：** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)&gt; | 是 | [RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)为输入法完成输入后的文本Span信息。<br>输入法完成输入后的回调。<br>**适用版本：** 12 |
 
 ## onPaste
 
@@ -910,6 +916,7 @@ onPaste(callback: PasteEventCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 订阅粘贴时的回调。<br>**适用版本：** 11 |
 | callback | [PasteEventCallback](arkts-arkui-richeditor-comp-pasteeventcallback-t.md) | 是 | 订阅粘贴时的回调。<br>**适用版本：** 12 |
 
 ## onReady
@@ -934,7 +941,8 @@ onReady(callback: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | 是 | 订阅富文本组件初始化完成的回调。<br>**适用版本：** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 订阅富文本组件初始化完成的回调。<br>**适用版本：** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 订阅富文本组件初始化完成的回调。<br>**适用版本：** 12 |
 
 ## onSelect
 
@@ -964,7 +972,8 @@ onSelect(callback: Callback<RichEditorSelection>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)&gt; | 是 | [RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)为选中的所有span信息。<br>选择时触发的回调。<br>**适用版本：** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | [RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)为选中的所有span信息。<br>选择时触发的回调。<br>**适用版本：** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)&gt; | 是 | [RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)为选中的所有span信息。<br>选择时触发的回调。<br>**适用版本：** 12 |
 
 ## onSelectionChange
 
@@ -988,7 +997,7 @@ onSelectionChange(callback: Callback<RichEditorRange>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md)&gt; | 是 | [RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md)为所有内容的选择区域起始和终止位置。<br>订阅文本选择区域发生变化或编辑状态下光标位置发生变化时触发的回调。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md)&gt; | 是 | [RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md)为所有内容的选择区域起始和终止位置。<br>订阅文本选择区域发生变化或编辑状态下光标位置发生变化时触发的回调。 |
 
 ## onSubmit
 
@@ -1028,7 +1037,7 @@ onWillAttachIME(callback: Callback<IMEClient> | undefined)
 
 <!--Del-->
 
-从API版本26.0.0开始，在输入框将要绑定输入法前，可以通过`UIContext`的系统接口setKeyboardAppearanceConfig设置键盘的样式。&lt;!--DelEnd- -&gt;
+从API版本26.0.0开始，在输入框将要绑定输入法前，可以通过`UIContext`的系统接口[setKeyboardAppearanceConfig](../arkts-apis/arkts-arkui-arkui-uicontext-uicontext-c-sys.md#setkeyboardappearanceconfig)设置键盘的样式。&lt;!--DelEnd- -&gt;
 
 **起始版本：** 22
 
@@ -1044,7 +1053,7 @@ onWillAttachIME(callback: Callback<IMEClient> | undefined)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; &#124; undefined | 是 | 在组件绑定输入法前触发的回调。<br>值为undefined时清除已绑定的回调事件。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; &#124; undefined | 是 | 在组件绑定输入法前触发的回调。<br>值为undefined时清除已绑定的回调事件。 |
 
 ## onWillChange
 
@@ -1074,7 +1083,7 @@ onWillChange(callback: Callback<RichEditorChangeValue, boolean>) : RichEditorAtt
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md), boolean&gt; | 是 | [RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md)为图文变化信息；boolean表示当前图文是否允许被更改，true：允许图文被更改；false：不允许图文被更改。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md), boolean&gt; | 是 | [RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md)为图文变化信息；boolean表示当前图文是否允许被更改，true：允许图文被更改；false：不允许图文被更改。 |
 
 ## orphanCharOptimization
 
@@ -1181,7 +1190,7 @@ scrollBarColor(color: Optional<ColorMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | 是 | 设置组件滚动条颜色。<br>默认值：'#66182431'，显示为灰色。<br>**说明：** 设置异常值时按默认值处理。 |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | 是 | 设置组件滚动条颜色。<br>默认值：'#66182431'，显示为灰色。<br>**说明：** 设置异常值时按默认值处理。 |
 
 ## selectedBackgroundColor
 

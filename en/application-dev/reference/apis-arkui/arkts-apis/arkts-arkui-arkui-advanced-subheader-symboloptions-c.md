@@ -130,7 +130,7 @@ Default value: **SymbolRenderingStrategy.SINGLE**.
 
 **NOTE:** 
 
-For the resources referenced in **$r('sys.symbol.ohos_*')**, only **ohos_trash_circle**, **ohos_folder_badge_plus**, and **ohos_lungs** support the **MULTIPLE_COLOR** modes.
+For the resources referenced in **$r('sys.symbol.ohos_*')**, only **ohos_trash_circle**, **ohos_folder_badge_plus**, and **ohos_lungs** support the **MULTIPLE_OPACITY** and **MULTIPLE_COLOR** modes.
 
 **Type:** [SymbolRenderingStrategy](../arkts-components/arkts-arkui-symbolglyph-comp-symbolrenderingstrategy-e.md)
 

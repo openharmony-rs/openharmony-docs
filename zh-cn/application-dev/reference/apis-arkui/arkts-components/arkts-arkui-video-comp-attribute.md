@@ -248,6 +248,7 @@ onError(event: VoidCallback | import('../api/@ohos.base').ErrorCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 视频播放失败时的回调函数。其中[ErrorCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-errorcallback-i.md)类型入参的回调函数用于接收异常信息，回调返回的错误码详细介绍请参见[Video组件错误码](../../../reference/apis-arkui/errorcode-video.md)和[Media错误码](../../../reference/apis-media-kit/errorcode-media.md)。<br>**适用版本：** 7 - 19 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) &#124; import('../api/@ohos.base').ErrorCallback | 是 | 视频播放失败时的回调函数。其中[ErrorCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-errorcallback-i.md)类型入参的回调函数用于接收异常信息，回调返回的错误码详细介绍请参见[Video组件错误码](../../../reference/apis-arkui/errorcode-video.md)和[Media错误码](../../../reference/apis-media-kit/errorcode-media.md)。<br>**适用版本：** 20 |
 
 ## onFinish
@@ -272,6 +273,7 @@ onFinish(event: VoidCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 视频播放结束的回调函数。<br>**适用版本：** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | 是 | 视频播放结束的回调函数。<br>**适用版本：** 18 |
 
 ## onFullscreenChange
@@ -296,7 +298,8 @@ onFullscreenChange(callback: Callback<FullscreenInfo>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[FullscreenInfo](arkts-arkui-video-comp-fullscreeninfo-i.md)&gt; | 是 | 在全屏播放与非全屏播放状态之间切换时的回调函数。<br>**适用版本：** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 在全屏播放与非全屏播放状态之间切换时的回调函数。<br>**适用版本：** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[FullscreenInfo](arkts-arkui-video-comp-fullscreeninfo-i.md)&gt; | 是 | 在全屏播放与非全屏播放状态之间切换时的回调函数。<br>**适用版本：** 18 |
 
 ## onPause
 
@@ -320,6 +323,7 @@ onPause(event: VoidCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 视频暂停的回调函数。<br>**适用版本：** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | 是 | 视频暂停的回调函数。<br>**适用版本：** 18 |
 
 ## onPrepared
@@ -344,7 +348,8 @@ onPrepared(callback: Callback<PreparedInfo>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PreparedInfo](arkts-arkui-video-comp-preparedinfo-i.md)&gt; | 是 | 视频准备完成时的回调函数。<br>**适用版本：** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 视频准备完成时的回调函数。<br>**适用版本：** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PreparedInfo](arkts-arkui-video-comp-preparedinfo-i.md)&gt; | 是 | 视频准备完成时的回调函数。<br>**适用版本：** 18 |
 
 ## onSeeked
 
@@ -368,7 +373,8 @@ onSeeked(callback: Callback<PlaybackInfo>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | 是 | 操作进度条完成后的回调函数。<br>**适用版本：** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 操作进度条完成后的回调函数。<br>**适用版本：** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | 是 | 操作进度条完成后的回调函数。<br>**适用版本：** 18 |
 
 ## onSeeking
 
@@ -392,7 +398,8 @@ onSeeking(callback: Callback<PlaybackInfo>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | 是 | 操作进度条过程时的回调函数。<br>**适用版本：** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 操作进度条过程时的回调函数。<br>**适用版本：** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | 是 | 操作进度条过程时的回调函数。<br>**适用版本：** 18 |
 
 ## onStart
 
@@ -416,6 +423,7 @@ onStart(event: VoidCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 视频开始播放的回调函数。<br>**适用版本：** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | 是 | 视频开始播放的回调函数。<br>**适用版本：** 18 |
 
 ## onStop
@@ -440,7 +448,7 @@ onStop(event: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;void&gt; | 是 | 视频播放停止时的回调函数。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 视频播放停止时的回调函数。 |
 
 ## onUpdate
 
@@ -464,4 +472,5 @@ onUpdate(callback: Callback<PlaybackInfo>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | 是 | 播放进度变化时的回调函数。<br>**适用版本：** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 播放进度变化时的回调函数。<br>**适用版本：** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | 是 | 播放进度变化时的回调函数。<br>**适用版本：** 18 |

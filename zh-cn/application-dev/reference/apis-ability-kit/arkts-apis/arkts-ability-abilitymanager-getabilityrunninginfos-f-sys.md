@@ -37,28 +37,3 @@ function getAbilityRunningInfos(callback: AsyncCallback<Array<AbilityRunningInfo
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed. A non-system application calls a system API. |
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;         2. Incorrect parameter types; 3. Parameter verification failed. |
 | [16000050](../errorcode-ability.md#16000050-内部错误) | Internal error. |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-import { abilityManager } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-  // 获取UIAbility运行时相关信息
-  abilityManager.getAbilityRunningInfos()
-    .then((data: abilityManager.AbilityRunningInfo[]) => {
-      console.info(`getAbilityRunningInfos success, data: ${JSON.stringify(data)}`);
-    })
-    .catch((error: BusinessError) => {
-      console.error(`getAbilityRunningInfos fail, error code: ${JSON.stringify(error.code)}, error msg: ${JSON.stringify(error.message)}`);
-    })
-} catch (e) {
-  let code = (e as BusinessError).code;
-  let msg = (e as BusinessError).message;
-  console.error(`getAbilityRunningInfos fail, error code: ${JSON.stringify(code)}, error msg: ${JSON.stringify(msg)}`);
-}
-```
-
-<!--DelEnd-->

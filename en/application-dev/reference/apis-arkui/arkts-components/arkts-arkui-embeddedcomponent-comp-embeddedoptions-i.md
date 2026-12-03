@@ -20,7 +20,7 @@ areaChangePlaceholder?: Record<string, ComponentContent>
 
 Sets the size-change placeholder, which is displayed when the size of the **EmbeddedComponent** changes and the content rendering of the **EmbeddedUIExtensionAbility** is not complete. The key is the size-change scenario type (for example, **"FOLD_TO_EXPAND"** indicates the fold-to-expand scenario), and the value is the placeholder component for the corresponding scenario. The currently supported key includes: **FOLD_TO_EXPAND**. If an unsupported key is passed in, the placeholder does not take effect. Default value: **null**, indicating that no size-change placeholder is set.
 
-**Type:** Record&lt;string, ComponentContent&gt;
+**Type:** Record&lt;string, [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)&gt;
 
 **Since:** 26.0.0
 
@@ -62,7 +62,7 @@ placeholder?: ComponentContent
 
 Placeholder to display before the **EmbeddedComponent** establishes a connection with the **EmbeddedUIExtensionAbility**.<br>Default value: **null**, indicating no placeholder is displayed.
 
-**Type:** ComponentContent
+**Type:** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **Since:** 26.0.0
 

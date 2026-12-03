@@ -4,7 +4,7 @@
 declare class WritableEnvKey
 ```
 
-Defines the set of writable system environment variable keys, which are used to obtain the corresponding system environment variables through the **\@Env** decorator. You can use the env method in [WithEnv](arkts-arkui-withenv-comp-attribute.md#withenv) to set local environment variable values to affect the rendering of descendant components. For details, see [Example 2: Setting Local Layout Direction](arkts-arkui-withenv-comp-attribute.md#withenv).
+Defines the set of writable system environment variable keys, which are used to obtain the corresponding system environment variables through the **\@Env** decorator. You can use the env method in [WithEnv](arkts-arkui-withenv-comp.md) to set local environment variable values to affect the rendering of descendant components. For details, see [Example 2: Setting Local Layout Direction](arkts-arkui-withenv-comp.md).
 
 **Since:** 26.0.0
 

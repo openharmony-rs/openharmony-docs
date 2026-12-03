@@ -4,6 +4,8 @@
 interface BundleStatsInfo
 ```
 
+Provides the usage duration information of an application.
+
 **Since:** 9
 
 <!--Device-usageStatistics-interface BundleStatsInfo--><!--Device-usageStatistics-interface BundleStatsInfo-End-->
@@ -24,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 abilityInFgTotalTime?: number
 ```
 
-The total duration, in milliseconds. <br> Unit:ms
+Total time that the application runs in the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The total duration, in milliseconds. <br> Unit:ms
 abilityPrevAccessTime?: number
 ```
 
-The last time when the application was accessed, in milliseconds. <br> Unit:ms
+Last time when the application was used, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -60,7 +62,7 @@ The last time when the application was accessed, in milliseconds. <br> Unit:ms
 abilityPrevSeenTime?: number
 ```
 
-The last time when the application was visible in the foreground, in milliseconds. <br> Unit:ms
+Last time when the application was visible in the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -78,7 +80,7 @@ The last time when the application was visible in the foreground, in millisecond
 abilitySeenTotalTime?: number
 ```
 
-The total duration, in milliseconds. <br> Unit:ms
+Total time that the application is visible in the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -96,7 +98,7 @@ The total duration, in milliseconds. <br> Unit:ms
 appIndex?: number
 ```
 
-The app index of the application.
+Application index.
 
 **Type:** number
 
@@ -114,7 +116,7 @@ The app index of the application.
 bundleName?: string
 ```
 
-The bundle name of the application.
+Bundle name of the application.
 
 **Type:** string
 
@@ -132,7 +134,7 @@ The bundle name of the application.
 fgAbilityAccessTotalTime?: number
 ```
 
-The total duration, in milliseconds. <br> Unit:ms
+Total time that the application accesses the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -150,7 +152,7 @@ The total duration, in milliseconds. <br> Unit:ms
 fgAbilityPrevAccessTime?: number
 ```
 
-The last time when the foreground application was accessed, in milliseconds. <br> Unit:ms
+Last time when the application accessed the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -168,7 +170,7 @@ The last time when the foreground application was accessed, in milliseconds. <br
 id: number
 ```
 
-The identifier of BundleStatsInfo.
+User ID.
 
 **Type:** number
 
@@ -186,7 +188,7 @@ The identifier of BundleStatsInfo.
 infosBeginTime?: number
 ```
 
-The time of the first bundle usage record in this `BundleActiveInfo` object, in milliseconds. <br> Unit:ms
+Time logged in the first application usage record in the **BundleActiveInfo** object, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -204,7 +206,7 @@ The time of the first bundle usage record in this `BundleActiveInfo` object, in 
 infosEndTime?: number
 ```
 
-The time of the last bundle usage record in this `BundleActiveInfo` object, in milliseconds. <br> Unit:ms
+Time logged in the last application usage record in the **BundleActiveInfo** object, in milliseconds. <br> Unit:ms
 
 **Type:** number
 

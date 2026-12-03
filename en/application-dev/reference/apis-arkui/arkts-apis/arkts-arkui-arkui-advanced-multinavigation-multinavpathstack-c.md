@@ -152,7 +152,7 @@ Obtains the indexes of all the navigation destination pages that match **name**.
 
 | Type | Description |
 | --- | --- |
-| Array&lt;number&gt; | Indexes of all the matching navigation destination pages. <br>Value range of the number type: [0, +∞). |
+| Array&lt;number&gt; | Indexes of all the matching navigation destination pages. <br>Value range of the number type: [0, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## getParamByIndex
 
@@ -176,13 +176,7 @@ Obtains the parameter information of the navigation destination page specified b
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| index | number | Yes | Index of the navigation destination page. <br>Value range: [0, +∞). |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| Object &#124; undefined | **Object**: Returns the parameter information of the corresponding **NavDestination** page. The specific fields are determined by the **param** passed in **pushPath** or **pushPathByName**.<br>**undefined**: Returns **undefined** when the passed **index** is invalid. |
+| index | number | Yes | Index of the navigation destination page. <br>Value range: [0, +∞). @returns { Object &#124; undefined } **Object**: Returns the parameter information of the corresponding **NavDestination** page. The specific fields are determined by the **param** passed in **pushPath** or **pushPathByName**.<br>**undefined**: Returns **undefined** when the passed **index** is invalid. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## getParamByName
 
@@ -287,8 +281,8 @@ Moves the navigation destination page specified by **index** to the top of the n
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| index | number | Yes | Position index of the **NavDestination** page.<br>Value range: [0, +∞). The operation does not take effect if the value is out of range. |
-| animated | boolean | No | Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. |
+| index | number | Yes | Position index of the **NavDestination** page.<br>Value range: [0, +∞). The operation does not take effect if the value is out of range. @param { boolean } [animated] - Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| animated | boolean | No |  |
 
 ## moveToTop
 
@@ -436,8 +430,8 @@ Pops the route stack back to the **NavDestination** page specified by **index**.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| index | number | Yes | Position index of the **NavDestination** page.<br>Value range: [0, +∞). The operation does not take effect when the value is out of range. |
-| animated | boolean | No | Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. |
+| index | number | Yes | Position index of the **NavDestination** page.<br>Value range: [0, +∞). The operation does not take effect when the value is out of range. @param { boolean } [animated] - Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| animated | boolean | No |  |
 
 ## popToIndex
 
@@ -461,9 +455,9 @@ Pops the route stack back to the **NavDestination** page specified by **index**,
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| index | number | Yes | Index of the navigation destination page. <br>Value range: [0, +∞). |
-| result | Object | Yes | Custom page processing result. The specific content is defined by the developer. It is recommended to include an explicit business identifier and processing result data. |
-| animated | boolean | No | Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. |
+| index | number | Yes | Index of the navigation destination page. <br>Value range: [0, +∞). @param { Object } result - Custom page processing result. The specific content is defined by the developer. It is recommended to include an explicit business identifier and processing result data. @param { boolean } [animated] - Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| result | Object | Yes |  |
+| animated | boolean | No |  |
 
 ## popToName
 
@@ -494,7 +488,7 @@ Pops pages until the first navigation destination page that matches **name** fro
 
 | Type | Description |
 | --- | --- |
-| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). |
+| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## popToName
 
@@ -526,7 +520,7 @@ Pops pages until the first navigation destination page that matches **name** fro
 
 | Type | Description |
 | --- | --- |
-| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). |
+| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## pushPath
 
@@ -658,13 +652,7 @@ Removes the navigation destination pages specified by **indexes** from the navig
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| indexes | Array&lt;number&gt; | Yes | Array of index values of the **NavDestination** pages to be deleted.<br>Value range of the number type: [0, +∞). The operation does not take effect if the value is out of range. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| number | Number of the navigation destination pages removed. |
+| indexes | Array&lt;number&gt; | Yes | Array of index values of the **NavDestination** pages to be deleted.<br>Value range of the number type: [0, +∞). The operation does not take effect if the value is out of range. @returns { number } Number of the navigation destination pages removed. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## removeByName
 
@@ -857,7 +845,7 @@ Obtains the stack size.
 
 | Type | Description |
 | --- | --- |
-| number | Stack size. <br>Value range: [0, +∞). |
+| number | Stack size. <br>Value range: [0, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## switchFullScreenState
 

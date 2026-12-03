@@ -20,6 +20,8 @@ didShow?: InterceptionShowCallback
 
 Callback after page redirection. The setting takes effect in the next redirection.
 
+**Type:** [InterceptionShowCallback](arkts-arkui-navigation-comp-interceptionshowcallback-t.md)
+
 **Since:** 12
 
 **Model restriction:** This API can be used only in the stage model.
@@ -37,6 +39,8 @@ interception?: InterceptionCallback
 ```
 
 Callback invoked before a page transition, allowing for stack operations, which take effect immediately for the current transition. The intercepted page will not be created.
+
+**Type:** [InterceptionCallback](arkts-arkui-navigation-comp-interceptioncallback-t.md)
 
 **Since:** 22
 
@@ -56,6 +60,8 @@ modeChange?: InterceptionModeCallback
 
 Callback invoked when the display mode of the **Navigation** component switches between single-column and split- column.
 
+**Type:** [InterceptionModeCallback](arkts-arkui-navigation-comp-interceptionmodecallback-t.md)
+
 **Since:** 12
 
 **Model restriction:** This API can be used only in the stage model.
@@ -73,6 +79,8 @@ willShow?: InterceptionShowCallback
 ```
 
 Callback invoked before a page transition, allowing for stack operations, which take effect immediately for the current transition. The intercepted page will be created.
+
+**Type:** [InterceptionShowCallback](arkts-arkui-navigation-comp-interceptionshowcallback-t.md)
 
 **Since:** 12
 

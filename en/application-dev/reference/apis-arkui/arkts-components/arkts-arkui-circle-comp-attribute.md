@@ -20,7 +20,7 @@ The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) and [unive
 fill(value: ResourceColor | ColorMetrics)
 ```
 
-Sets the color of the fill area. ColorMetrics can be used to describe the color for HDR brightening. This attribute can be dynamically set using [attributeModifier](arkts-arkui-common-comp-commonmethod-c.md#attributemodifier). If this attribute is not set, the default fill color is Color.Black. Abnormal values **undefined**, **null**, **NaN**, and **Infinity** are treated as the default value. When this attribute is set together with the universal attribute **foregroundColor**, the one set later takes effect.
+Sets the color of the fill area. ColorMetrics can be<!--Del--> used to describe the color for HDR brightening. This attribute can be<!--DelEnd--> dynamically set using [attributeModifier](arkts-arkui-common-comp-commonmethod-c.md#attributemodifier). If this attribute is not set, the default fill color is Color.Black. Abnormal values **undefined**, **null**, **NaN**, and **Infinity** are treated as the default value. When this attribute is set together with the universal attribute **foregroundColor**, the one set later takes effect.
 
 **Since:** 26.0.0
 
@@ -38,7 +38,7 @@ Sets the color of the fill area. ColorMetrics can be used to describe the color 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; ColorMetrics | Yes | Color of the area to fill. <br>Default value: Color.Black <br>Abnormal values **undefined**, **null**, **NaN**, and **Infinity** are handled as the default value. |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md) | Yes | Color of the area to fill. <br>Default value: Color.Black <br>Abnormal values **undefined**, **null**, **NaN**, and **Infinity** are handled as the default value. |
 
 ## stroke
 
@@ -64,4 +64,4 @@ Sets the stroke color. ColorMetrics can be used to describe the color for HDR br
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; ColorMetrics | Yes | Stroke color. <br>Default value: Color.Transparent <br>The abnormal values **undefined** and **null** are handled as the default value, and **NaN** and **Infinity** are handled as Color.Black. |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md) | Yes | Stroke color. <br>Default value: Color.Transparent <br>The abnormal values **undefined** and **null** are handled as the default value, and **NaN** and **Infinity** are handled as Color.Black. |

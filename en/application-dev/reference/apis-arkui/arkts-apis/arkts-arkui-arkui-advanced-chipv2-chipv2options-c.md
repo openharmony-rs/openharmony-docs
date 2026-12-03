@@ -44,30 +44,6 @@ A constructor used to create a **ChipV2Options** object.
 | --- | --- | --- | --- |
 | config | [IChipV2OptionsConfig](arkts-arkui-arkui-advanced-chipv2-ichipv2optionsconfig-i.md) | Yes | Style configuration of **ChipV2**, which is used to customize the appearance and behavior of the **ChipV2** component, including configuration options such as **label**, **prefixIcon**, **suffixIcon**, **allowClose**, **activated**, and **backgroundColor**. |
 
-## onClose
-
-```TypeScript
-public onClose?: VoidCallback
-```
-
-Callback for the default close icon tap event.
-
-When **allowClose** is **true** and no value is passed to **suffixIcon**, this callback is invoked when the close icon is tapped.
-
-Default value: The callback is not executed.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-ChipV2Options-public onClose?: VoidCallback--><!--Device-ChipV2Options-public onClose?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -567,7 +543,7 @@ Default value: The callback is not executed.
 
 If the value is **undefined**, the default value is used.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.0
 
@@ -576,6 +552,32 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-ChipV2Options-public onClicked?: Callback<void>--><!--Device-ChipV2Options-public onClicked?: Callback<void>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onClose
+
+```TypeScript
+public onClose?: VoidCallback
+```
+
+Callback for the default close icon tap event.
+
+When **allowClose** is **true** and no value is passed to **suffixIcon**, this callback is invoked when the close icon is tapped.
+
+Default value: The callback is not executed.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-ChipV2Options-public onClose?: VoidCallback--><!--Device-ChipV2Options-public onClose?: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

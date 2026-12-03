@@ -35,6 +35,12 @@ Creates a toolbar item at the beginning of the corresponding column in the title
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [ToolBarItemAttribute](arkts-arkui-toolbaritem-comp-attribute.md#toolbaritemattribute) | The [universal attributes](arkts-arkui-common-comp.md) are not supported. |
+
 ### Interfaces
 
 | Name | Description |

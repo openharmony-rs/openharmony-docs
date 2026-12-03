@@ -29,6 +29,8 @@ action: (selectedText: {plainText: string}) => void
 
 Callback invoked when the user selects a menu extension item. The callback parameter **selectedText** contains the **plainText** field, which indicates the text content selected by the user.
 
+**Type:** (selectedText: {plainText: string}) =&gt; void
+
 **Since:** 12
 
 **Deprecated since:** 20
@@ -40,12 +42,6 @@ Callback invoked when the user selects a menu extension item. The callback param
 <!--Device-ExpandedMenuItemOptions-action: (selectedText: {plainText: string}) => void--><!--Device-ExpandedMenuItemOptions-action: (selectedText: {plainText: string}) => void-End-->
 
 **System capability:** SystemCapability.Web.Webview.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| selectedText | {plainText: string} | Yes |  |
 
 ## content
 

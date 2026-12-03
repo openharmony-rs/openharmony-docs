@@ -29,6 +29,7 @@ Unsubscribes from network policy changes. This API uses an asynchronous callback
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'netUidPolicyChange' | Yes | Event type. The value **netUidPolicyChange** indicates a policy change event. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ uid: number, policy: NetUidPolicy }&gt; | No | Callback used to return the result. It is called when the network policy changes.<br>**Since:** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetUidPolicyInfo](arkts-network-policy-netuidpolicyinfo-i-sys.md)&gt; | No | Callback for the network policy change event.<br>**Since:** 11 |
 
 **Error codes:**
@@ -96,6 +97,7 @@ Unregisters the callback for rule changes. This API uses an asynchronous callbac
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'netUidRuleChange' | Yes | Event type. The value **netUidRuleChange** indicates a rule change event. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ uid: number, rule: NetUidRule }&gt; | No | Callback used to return the result. It is called when the rule changes.<br>**Since:** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetUidRuleInfo](arkts-network-policy-netuidruleinfo-i-sys.md)&gt; | No | Callback function. Callback invoked when the rule changes.<br>**Since:** 11 |
 
 **Error codes:**

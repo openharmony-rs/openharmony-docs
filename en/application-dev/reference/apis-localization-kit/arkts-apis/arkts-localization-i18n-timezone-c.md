@@ -353,21 +353,15 @@ Creates an array of **TimeZone** objects corresponding to the specified location
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| longitude | number | Yes | Longitude. The value range is [-180, 179.9). A positive value is used for east longitude and a negative value is used for west longitude. |
-| latitude | number | Yes | Latitude. The value range is [-90, 89.9). A positive value is used for north latitude and a negative value is used for south latitude. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| Array&lt;[TimeZone](arkts-localization-i18n-timezone-c.md)&gt; | **TimeZone** objects corresponding to the specified location. |
+| longitude | number | Yes | Longitude. The value range is [-180, 179.9). A positive value is used for east longitude and a negative value is used for west longitude. @param { double } latitude - Latitude. The value range is [-90, 89.9). A positive value is used for north latitude and a negative value is used for south latitude. @returns { Array<TimeZone> } **TimeZone** objects corresponding to the specified location. @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. @throws { BusinessError } 890001 - Invalid parameter. Possible causes: Parameter verification failed. @syscap SystemCapability.Global.I18n @atomicservice<br>**Since:** 12 |
+| latitude | number | Yes |  |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
-| [890001](../errorcode-i18n.md#890001-parameter-error) | Invalid parameter. Possible causes: Parameter verification failed. |
+| [401](../../errorcode-universal.md#401-parameter-check-failed) |  |
+| [890001](../errorcode-i18n.md#890001-parameter-error) |  |
 
 **Examples**
 
@@ -405,31 +399,6 @@ Obtains the time zone transition rules. For details about the time zone transiti
 | --- | --- |
 | [ZoneRules](arkts-localization-i18n-zonerules-c.md) | Time zone transition rule, including the transition time and the offset before and after the transition. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let tzId: string = 'America/Tijuana';
-let timeZone: i18n.TimeZone = i18n.getTimeZone(tzId);
-let zoneRules: i18n.ZoneRules = timeZone.getZoneRules();
-let date = new Date(2025, 4, 13);
-let zoneOffsetTransition: i18n.ZoneOffsetTransition =
-    zoneRules.nextTransition(date.getTime()); // Obtain the nextTransition object for time zone transition after May 13, 2025.
-zoneOffsetTransition.getMilliseconds(); // Timestamp of the transition point: 1762074000000
-zoneOffsetTransition.getOffsetAfter(); // Post-transition offset: -28800000
-zoneOffsetTransition.getOffsetBefore(); // Pre-transition offset: -25200000
-// Format the timestamp of the transition point.
-let dateTimeFormat: Intl.DateTimeFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: tzId,
-  dateStyle: 'long',
-  timeStyle: 'long',
-  hour12: false
-});
-let dateFormat: string =
-  dateTimeFormat.format(new Date(zoneOffsetTransition.getMilliseconds())); // November 2, 2025, 1:00:00 PST
-```
-
 ## isDaylightSavingTime
 
 ```TypeScript
@@ -459,13 +428,6 @@ Check if the given date use daylight saving time. The calculation will be based 
 | Type | Description |
 | --- | --- |
 | boolean | true if the date use daylight saving time, and false otherwise. |
-
-**Examples**
-
-```TypeScript
-let timezone: i18n.TimeZone = i18n.getTimeZone('Asia/Shanghai');
-let isDST = timezone.isDaylightSavingTime(new Date(2026, 3, 15));
-```
 
 ## setAppDefaultTimeZoneById
 

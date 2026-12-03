@@ -18,24 +18,6 @@ Defines the properties of the data records in the unified data object, including
 import { unifiedDataChannel } from '@kit.ArkData';
 ```
 
-## getDelayData
-
-```TypeScript
-getDelayData?: GetDelayData
-```
-
-Callback for obtaining the deferred data. Currently, it can be used only in the pasteboard application of the same device. The default value is **undefined**.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-UnifiedDataProperties-getDelayData?: GetDelayData--><!--Device-UnifiedDataProperties-getDelayData?: GetDelayData-End-->
-
-**System capability:** SystemCapability.DistributedDataManager.UDMF.Core
-
 ## extras
 
 ```TypeScript
@@ -53,6 +35,26 @@ Object of the dictionary type used to set other properties. The default value is
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-UnifiedDataProperties-extras?: Record<string, object>--><!--Device-UnifiedDataProperties-extras?: Record<string, object>-End-->
+
+**System capability:** SystemCapability.DistributedDataManager.UDMF.Core
+
+## getDelayData
+
+```TypeScript
+getDelayData?: GetDelayData
+```
+
+Callback for obtaining the deferred data. Currently, it can be used only in the pasteboard application of the same device. The default value is **undefined**.
+
+**Type:** [GetDelayData](arkts-arkdata-unifieddatachannel-getdelaydata-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-UnifiedDataProperties-getDelayData?: GetDelayData--><!--Device-UnifiedDataProperties-getDelayData?: GetDelayData-End-->
 
 **System capability:** SystemCapability.DistributedDataManager.UDMF.Core
 

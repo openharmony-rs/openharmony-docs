@@ -38,7 +38,7 @@ maxPullDownDistance(distance: Optional<number>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| distance | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | 是 | 最大下拉距离。<br>取值范围：[0, +∞)，值小于0时按0处理。当该值小于刷新的下拉偏移量refreshOffset时，Refresh下拉离手不会触发刷新。<br>undefined和null按没有设置此属性处理。<br>默认值：undefined<br>单位：vp |
+| distance | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | 是 | 最大下拉距离。<br>取值范围：[0, +∞)，值小于0时按0处理。当该值小于刷新的下拉偏移量refreshOffset时，Refresh下拉离手不会触发刷新。<br>undefined和null按没有设置此属性处理。<br>默认值：undefined<br>单位：vp @returns { RefreshAttribute } Refresh组件的属性。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 20 dynamic |
 
 ## maxPullDownDistance
 
@@ -64,7 +64,7 @@ maxPullDownDistance(distance: number | Resource | undefined)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| distance | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; undefined | 是 | 最大下拉距离。<br>默认值：undefined<br>单位：vp<br>取值范围：[0, +∞)，值小于0时按0处理。当该值小于刷新的下拉偏移量[refreshOffset](#refreshoffset-1)时，Refresh下拉离手不会触发刷新。<br>undefined和null按没有设置此属性处理，即没有最大下拉距离限制。 |
+| distance | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; undefined | 是 | 最大下拉距离。<br>默认值：undefined<br>单位：vp<br>取值范围：[0, +∞)，值小于0时按0处理。当该值小于刷新的下拉偏移量[refreshOffset](#refreshoffset)时，Refresh下拉离手不会触发刷新。<br>undefined和null按没有设置此属性处理，即没有最大下拉距离限制。 @returns { RefreshAttribute } The attribute of the Refresh. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## onOffsetChange
 
@@ -92,7 +92,7 @@ onOffsetChange(callback: Callback<number>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;number&gt; | 是 | 回调函数，用于监听下拉距离的变化。当下拉距离发生变化时触发，回调参数为当前的下拉距离。<br>单位：vp |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | 是 | 回调函数，用于监听下拉距离的变化。当下拉距离发生变化时触发，回调参数为当前的下拉距离。<br>单位：vp |
 
 ## onRefreshing
 
@@ -172,7 +172,7 @@ pullDownRatio(ratio: Optional<number>)
 pullToRefresh(value: boolean)
 ```
 
-设置当下拉距离超过[refreshOffset](#refreshoffset-1)时是否能触发刷新。
+设置当下拉距离超过[refreshOffset](#refreshoffset)时是否能触发刷新。
 
 **起始版本：** 12
 
@@ -188,7 +188,7 @@ pullToRefresh(value: boolean)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | boolean | 是 | 当下拉距离超过[refreshOffset](#refreshoffset-1)时是否能触发刷新。true表示能触发刷新，false表示不能触发刷新。<br>默认值：true |
+| value | boolean | 是 | 当下拉距离超过[refreshOffset](#refreshoffset)时是否能触发刷新。true表示能触发刷新，false表示不能触发刷新。<br>默认值：true |
 
 ## pullUpToCancelRefresh
 

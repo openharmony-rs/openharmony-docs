@@ -28,28 +28,6 @@ This component is implemented based on [state management V2](../../../ui/state-m
 import { SubHeaderV2IconType, SubHeaderV2Title, SubHeaderV2Select, SubHeaderV2, SubHeaderV2OperationType, SubHeaderV2OperationItem, SubHeaderV2OperationItemType } from '@kit.ArkUI';
 ```
 
-## titleBuilder
-
-```TypeScript
-titleBuilder?: SubHeaderV2TitleBuilder
-```
-
-Custom content for the title area.
-
-Default value: **() =&gt; void**
-
-**Since:** 18
-
-**Decorator:** @BuilderParam
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder--><!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## endIcon
 
 ```TypeScript
@@ -179,5 +157,29 @@ Default value: **undefined**
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-SubHeaderV2-readonly title?: SubHeaderV2Title--><!--Device-SubHeaderV2-readonly title?: SubHeaderV2Title-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## titleBuilder
+
+```TypeScript
+titleBuilder?: SubHeaderV2TitleBuilder
+```
+
+Custom content for the title area.
+
+Default value: **() =&gt; void**
+
+**Type:** [SubHeaderV2TitleBuilder](arkts-arkui-subheaderv2titlebuilder-t.md)
+
+**Since:** 18
+
+**Decorator:** @BuilderParam
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder--><!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

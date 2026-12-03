@@ -37,6 +37,12 @@ Creates a page component for the [Stepper](arkts-arkui-stepper-comp-attribute.md
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [StepperItemAttribute](arkts-arkui-stepperitem-comp-attribute.md#stepperitemattribute) | Defines StepperItem Component instance. |
+
 ### Enums
 
 | Name | Description |

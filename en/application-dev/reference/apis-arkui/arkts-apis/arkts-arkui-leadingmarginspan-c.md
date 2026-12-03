@@ -58,5 +58,5 @@ Draws a custom pattern. This API is triggered once for each line of text in a pa
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| context | DrawContext | Yes | Graphics drawing context. <br>The canvas method of **DrawContext** obtains the canvas of the component, and drawing does not exceed the component bounds. |
+| context | [DrawContext](arkts-arkui-graphics-drawcontext-c.md) | Yes | Graphics drawing context. <br>The canvas method of **DrawContext** obtains the canvas of the component, and drawing does not exceed the component bounds. |
 | drawInfo | [LeadingMarginSpanDrawInfo](arkts-arkui-leadingmarginspandrawinfo-i.md) | Yes | Custom drawing information. |

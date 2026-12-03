@@ -4,7 +4,9 @@
 declare const Once: PropertyDecorator
 ```
 
-@Once作为辅助装饰器，用于状态管理V2中，需要搭配[
+@Once作为辅助装饰器，用于状态管理V2中，需要搭配[@Param](../../../ui/state-management/arkts-new-param.md)使用，适用于仅从外部初始化一次且不接受后续同步变化的场景。若未与@Param配合使用，@Once单独使用将编译报错。
+
+开发指南参考：[@Once：初始化同步一次](../../../ui/state-management/arkts-new-once.md)。
 
 **起始版本：** 12
 

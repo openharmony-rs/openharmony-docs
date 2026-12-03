@@ -819,6 +819,7 @@ Sorts elements in an ArrayList according to the order defined by the specified c
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| comparator | [function](arkts-arkts-taskpool-task-c.md) | No | Callback invoked for sorting. The default value is the callback function for sorting elements in ascending order.<br> There has been a compatibility change since API version 23. In API version 22 and earlier versions, the type is `(firstValue: T, secondValue: T) =&gt; number`.<br>**Since:** 8 - 22 |
 | comparator | [ArrayListComparatorFn](arkts-arkts-arraylistcomparatorfn-t.md)&lt;T&gt; | No | Callback invoked for sorting. The default value is the callback function for sorting elements in ascending order.<br> There has been a compatibility change since API version 2         3. In API version 22 and earlier versions, the type is `(firstValue: T, secondValue: T) =&gt; number`.<br>**Since:** 23 |
 
 **Error codes:**

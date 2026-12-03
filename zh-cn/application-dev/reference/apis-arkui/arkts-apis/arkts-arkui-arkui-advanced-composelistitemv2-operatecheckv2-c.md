@@ -44,32 +44,6 @@ OperateCheckV2的构造函数。
 | --- | --- | --- | --- |
 | options | [OperateCheckV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operatecheckv2options-i.md) | 否 | 列表项右侧元素为Switch、CheckBox、Radio属性配置。<br>默认不设置或设置为undefined时，按各属性的默认效果创建对象。 |
 
-## onChange
-
-```TypeScript
-public onChange?: OnChangeCallback
-```
-
-列表项右侧元素Switch/CheckBox/Radio选中状态改变时触发回调。
-
-value为true时，表示从未选中变为选中。
-
-value为false时，表示从选中变为未选中。
-
-默认不设置或设置为undefined时，状态改变不触发回调。
-
-**起始版本：** 26.0.0
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-OperateCheckV2-public onChange?: OnChangeCallback--><!--Device-OperateCheckV2-public onChange?: OnChangeCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -179,5 +153,33 @@ isCheck为false时，表示为未选中。
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-OperateCheckV2-public isCheck?: boolean--><!--Device-OperateCheckV2-public isCheck?: boolean-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+public onChange?: OnChangeCallback
+```
+
+列表项右侧元素Switch/CheckBox/Radio选中状态改变时触发回调。
+
+value为true时，表示从未选中变为选中。
+
+value为false时，表示从选中变为未选中。
+
+默认不设置或设置为undefined时，状态改变不触发回调。
+
+**类型：** [OnChangeCallback](arkts-arkui-onchangecallback-t.md)
+
+**起始版本：** 26.0.0
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-OperateCheckV2-public onChange?: OnChangeCallback--><!--Device-OperateCheckV2-public onChange?: OnChangeCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

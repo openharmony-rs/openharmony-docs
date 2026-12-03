@@ -30,6 +30,8 @@ complete?: () => void
 
 接口调用结束的回调函数。无论调用成功或失败，此回调都会被执行。不填写时，接口调用结束无回调通知。
 
+**类型：** () =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 8
@@ -50,6 +52,8 @@ fail?: (data: string, code: number) => void
 
 接口调用失败的回调函数。回调参数为(data: string, code: number)，其中data为错误信息，code为错误码。不填写时，接口调用失败无回调通知。
 
+**类型：** (data: string, code: number) =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 8
@@ -62,13 +66,6 @@ fail?: (data: string, code: number) => void
 
 **系统能力：** SystemCapability.Sensors.Sensor.Lite
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | string | 是 |  |
-| code | number | 是 |  |
-
 ## success
 
 ```TypeScript
@@ -76,6 +73,8 @@ success: (data: OnBodyStateResponse) => void
 ```
 
 接口调用成功的回调函数，回调参数为OnBodyStateResponse对象。
+
+**类型：** (data: OnBodyStateResponse) =&gt; void
 
 **起始版本：** 3
 
@@ -88,9 +87,3 @@ success: (data: OnBodyStateResponse) => void
 <!--Device-GetOnBodyStateOptions-success: (data: OnBodyStateResponse) => void--><!--Device-GetOnBodyStateOptions-success: (data: OnBodyStateResponse) => void-End-->
 
 **系统能力：** SystemCapability.Sensors.Sensor.Lite
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [OnBodyStateResponse](arkts-sensorservice-system-sensor-onbodystateresponse-i.md) | 是 |  |

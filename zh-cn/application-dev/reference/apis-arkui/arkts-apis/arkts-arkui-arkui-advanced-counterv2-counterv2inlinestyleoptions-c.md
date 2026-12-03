@@ -26,30 +26,6 @@ CounterV2InlineStyleOptions定义了数值内联型CounterV2的属性和事件�
 import { CounterV2Component, CounterV2Options, CounterV2DateData, CounterV2Type } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: OnInlineCounterV2Change
-```
-
-数值改变时，触发该回调。回调参数value表示当前显示的数值。
-
-使用场景：当需要在数值变化时执行自定义操作（如更新关联数据、触发业务逻辑、记录日志等）时传入此回调。
-
-默认值：undefined，表示数值改变时不触发该回调。
-
-值为undefined时，按默认值处理。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change--><!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## max
 
 ```TypeScript
@@ -107,6 +83,32 @@ min?: number
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-CounterV2InlineStyleOptions-min?: int--><!--Device-CounterV2InlineStyleOptions-min?: int-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: OnInlineCounterV2Change
+```
+
+数值改变时，触发该回调。回调参数value表示当前显示的数值。
+
+使用场景：当需要在数值变化时执行自定义操作（如更新关联数据、触发业务逻辑、记录日志等）时传入此回调。
+
+默认值：undefined，表示数值改变时不触发该回调。
+
+值为undefined时，按默认值处理。
+
+**类型：** [OnInlineCounterV2Change](arkts-arkui-oninlinecounterv2change-t.md)
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change--><!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

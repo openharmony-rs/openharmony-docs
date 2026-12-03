@@ -60,7 +60,7 @@ getDuration(): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | 返回预设长按手势识别器触发长按最短时间阈值，单位为ms。<br>取值范围：[0, +∞) |
+| number | 返回预设长按手势识别器触发长按最短时间阈值，单位为ms。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |
 
 ## isRepeat
 

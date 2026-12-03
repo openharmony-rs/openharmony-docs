@@ -39,31 +39,3 @@ function getScanResultsSync(): Array<WifiScanInfo>
 | [201](../../errorcode-universal.md#201-api权限校验失败) | Permission denied. |
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. |
 | [2501000](../errorcode-wifi.md#2501000-sta内部异常) | Operation failed. |
-
-**示例**
-
-```TypeScript
-import { wifiManager } from '@kit.ConnectivityKit';
-
-  try {
-    let scanInfoList = wifiManager.getScanResultsSync();
-    console.info("scanInfoList:" + JSON.stringify(scanInfoList));
-    let len = scanInfoList.length;
-        console.info("wifi received scan info: " + len);
-    if(len > 0){
-      for (let i = 0; i < len; ++i) {
-        console.info("ssid: " + scanInfoList[i].ssid);
-        console.info("bssid: " + scanInfoList[i].bssid);
-        console.info("capabilities: " + scanInfoList[i].capabilities);
-        console.info("securityType: " + scanInfoList[i].securityType);
-        console.info("rssi: " + scanInfoList[i].rssi);
-        console.info("band: " + scanInfoList[i].band);
-        console.info("frequency: " + scanInfoList[i].frequency);
-        console.info("channelWidth: " + scanInfoList[i].channelWidth);
-        console.info("timestamp: " + scanInfoList[i].timestamp);
-      }
-    }  
-  }catch(error){
-    console.error("failed:" + JSON.stringify(error));
-  }
-```

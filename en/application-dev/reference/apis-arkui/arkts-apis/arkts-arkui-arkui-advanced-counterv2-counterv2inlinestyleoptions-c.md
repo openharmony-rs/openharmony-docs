@@ -26,30 +26,6 @@ This API inherits from [CounterV2CommonOptions](arkts-arkui-arkui-advanced-count
 import { CounterV2Component, CounterV2Options, CounterV2DateData, CounterV2Type } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: OnInlineCounterV2Change
-```
-
-Callback triggered when the value changes. The callback parameter **value** indicates the currently displayed value.
-
-Use scenario: Pass in this callback when you need to perform custom operations upon value changes (such as updating associated data, triggering service logic, or logging).
-
-Default value: **undefined**, indicating that the callback is not triggered when the value changes.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change--><!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## max
 
 ```TypeScript
@@ -107,6 +83,32 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-CounterV2InlineStyleOptions-min?: int--><!--Device-CounterV2InlineStyleOptions-min?: int-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: OnInlineCounterV2Change
+```
+
+Callback triggered when the value changes. The callback parameter **value** indicates the currently displayed value.
+
+Use scenario: Pass in this callback when you need to perform custom operations upon value changes (such as updating associated data, triggering service logic, or logging).
+
+Default value: **undefined**, indicating that the callback is not triggered when the value changes.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** [OnInlineCounterV2Change](arkts-arkui-oninlinecounterv2change-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change--><!--Device-CounterV2InlineStyleOptions-onChange?: OnInlineCounterV2Change-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

@@ -82,6 +82,7 @@ constructor(locale: string, options?: LocaleOptions)
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | locale | string | 是 | 表示区域ID的字符串，由语言、脚本、国家地区组成。 |
+| options | [LocaleOptions](arkts-localization-intl-localeoptions-i.md) | 否 | 创建区域对象的配置项。<br>默认值：所有属性都取默认值时的配置项。<br>**适用版本：** 6 - 11 |
 | options | [LocaleOptions](arkts-localization-intl-localeoptions-i.md) | 否 | 创建区域对象的配置项。<br>默认值：所有属性都取默认值时的配置项。<br>**适用版本：** 12 |
 
 **示例**
@@ -372,7 +373,7 @@ hourCycle: string
 
 "h11"、"h12"、"h23"、"h24"。
 
-不同取值的显示效果可参考[附录表5](arkts-localization-intl.md)。
+不同取值的显示效果可参考[附录表5](../../../reference/apis-localization-kit/js-apis-intl.md#附录)。
 
 **类型：** string
 

@@ -94,7 +94,9 @@ Creates a **TextDecoder** object. It provides the same function as the deprecate
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| encoding | string | No | Encoding format. The default format is **'utf-8'**.<br>**Since:** 9 - 10 |
 | encoding | string | No | Encoding format. The default format is **'utf-8'**.<br>**Since:** 11 |
+| options | object | No | Decoding-related options, which include **fatal** and **ignoreBOM**.<br>**Since:** 9 - 10 |
 | options | [TextDecoderOptions](arkts-arkts-util-textdecoderoptions-i.md) | No | Decoding-related options, which include **fatal** and **ignoreBOM**.<br>**Since:** 11 |
 
 **Return value:**
@@ -235,6 +237,7 @@ Decodes the input content into a string. If **input** is an empty array, **undef
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | input | Uint8Array | Yes | Uint8Array object to decode. |
+| options | object | No | Decoding-related options.<br>**Since:** 9 - 10 |
 | options | [DecodeWithStreamOptions](arkts-arkts-util-decodewithstreamoptions-i.md) | No | Decoding-related options.<br>**Since:** 11 |
 
 **Return value:**

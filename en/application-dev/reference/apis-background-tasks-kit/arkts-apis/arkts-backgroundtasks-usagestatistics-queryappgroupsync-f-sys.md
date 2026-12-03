@@ -12,9 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function queryAppGroupSync(): number
 ```
 
-Queries the app group of the calling application.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+Queries the priority group of this application. This API returns the result synchronously.
 
 **Since:** 10
 
@@ -30,7 +28,7 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | Type | Description |
 | --- | --- |
-| number | Returns the app group of the calling application. |
+| number | Priority group. A smaller value indicates a higher priority. |
 
 **Error codes:**
 
@@ -65,9 +63,7 @@ let priorityGroup: number = usageStatistics.queryAppGroupSync();
 function queryAppGroupSync(bundleName: string): number
 ```
 
-Queries the usage priority group by bundleName.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+Queries the priority group of the application specified by **bundleName**. This API returns the result synchronously.
 
 **Since:** 10
 
@@ -83,13 +79,13 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bundleName | string | Yes | name of the application. |
+| bundleName | string | Yes | Bundle name of the application. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| number | the usage priority group of the calling application. |
+| number | Priority group. A smaller value indicates a higher priority. |
 
 **Error codes:**
 

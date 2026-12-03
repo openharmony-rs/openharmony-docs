@@ -4,7 +4,7 @@
 declare class ApplicationContext extends Context
 ```
 
-ApplicationContext inherits from [Context](arkts-ability-context.md) and provides application-level management capabilities, such as application lifecycle listening, process management, and application environment setting.
+ApplicationContext inherits from [Context](arkts-ability-context-depr.md) and provides application-level management capabilities, such as application lifecycle listening, process management, and application environment setting.
 
 > **NOTE:** 
 > 
@@ -1160,7 +1160,7 @@ Unregisters the listener for process state changes within the application. It ca
 | Error Code ID | Error Message |
 | --- | --- |
 | [16000050](../errorcode-ability.md#16000050-internal-error) | Connect to system server failed. |
-| [16300004](../errorcode-ability.md#16300004-observer-does-not-exist) | If the observer does not exist |
+| [16300004](../errorcode-ability.md#16300004-observer-does-not-exist) | The observer does not exist. |
 
 ## offSystemConfigurationUpdated
 
@@ -1828,13 +1828,6 @@ Sets the font for this application. This API can be called only on the main thre
 | --- | --- | --- | --- |
 | font | string | Yes | Font, which can be registered by calling UIContext.registerFont. |
 
-**Error codes:**
-
-| Error Code ID | Error Message |
-| --- | --- |
-| [16000011](../errorcode-ability.md#16000011-context-does-not-exist) | The context does not exist. |
-| [16000050](../errorcode-ability.md#16000050-internal-error) | Internal error. |
-
 **Examples**
 
 ```TypeScript
@@ -1899,10 +1892,6 @@ Sets the font for this application. This API can be called only on the main thre
 | --- | --- | --- | --- |
 | font | string | Yes | Font, which can be registered by calling UIContext.registerFont. |
 | enableAnimation | boolean | Yes | Whether using animation during this setting, using animation if true or not using animation if false. |
-
-**Examples**
-
-See [setFont](#setfont)
 
 ## setFontSizeScale
 

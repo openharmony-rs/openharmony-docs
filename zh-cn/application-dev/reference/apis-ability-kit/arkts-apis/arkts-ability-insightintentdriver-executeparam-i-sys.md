@@ -60,6 +60,46 @@ bundleName: string
 
 **系统接口：** 此接口为系统接口。
 
+## cancellationSignal
+
+```TypeScript
+cancellationSignal?: CancellationSignal
+```
+
+与本次执行绑定的取消信号。设置本字段后，系统将其与本次执行绑定，此后调用方可通过[CancellationSignal.cancel](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md#cancel)取消在途执行。仅当意图声明了可取消能力（意图定义的**cancellable**字段）时该信号才生效：对未声明该能力的意图传入信号将在提交时以401拒绝（fail fast，不派发）。不设置本字段时，本次执行不绑定取消信号，保持既有行为：不可被调用方主动取消，但仍会被系统侧取消（超时、资源约束）。
+
+**类型：** [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-ExecuteParam-cancellationSignal?: CancellationSignal--><!--Device-ExecuteParam-cancellationSignal?: CancellationSignal-End-->
+
+**系统能力：** SystemCapability.Ability.AbilityRuntime.Core
+
+**系统接口：** 此接口为系统接口。
+
+## context
+
+```TypeScript
+context?: Context
+```
+
+应用上下文。
+
+**类型：** [Context](arkts-ability-context-c.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-ExecuteParam-context?: Context--><!--Device-ExecuteParam-context?: Context-End-->
+
+**系统能力：** SystemCapability.Ability.AbilityRuntime.Core
+
+**系统接口：** 此接口为系统接口。
+
 ## deviceId
 
 ```TypeScript

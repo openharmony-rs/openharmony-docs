@@ -2903,6 +2903,44 @@ If the ArkWeb engine library is unavailable, an empty string is returned.
 | --- | --- |
 | string | Default **User-Agent** string of ArkWeb, identical to the string returned by [getUserAgent](#getuseragent) after the web engine is initialized. |
 
+## getDeviceGuardPolicy
+
+```TypeScript
+getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy
+```
+
+This interface is used to query the current device access protection policies of a specified hardware type and a specified website.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy--><!--Device-WebviewController-getDeviceGuardPolicy(hardwareType: WebHardwareType, origin?: string, incognito?: boolean): WebDeviceGuardPolicy-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | Yes | Hardware device type. |
+| origin | string | No | Web site. RFC 6454 compliant. <br>The maximum length is 512 characters. <br>If this parameter is not specified, the global policy is queried. Throw 17100011 if the value is invalid or the value is too long. |
+| incognito | boolean | No | Whether it is in traceless mode. <br>Default value: false. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| [WebDeviceGuardPolicy](arkts-arkweb-webview-webdeviceguardpolicy-e.md) | Indicates the current protection policy. The website level can be Ask, Block, or Default. Only Ask/BLOCK is returned globally. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-invalid-origin) | Invalid origin. |
+
 ## getErrorPageEnabled
 
 ```TypeScript
@@ -4617,253 +4655,6 @@ After **webview.WebviewController.SetRenderProcessMode(webview.RenderProcessMode
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified.         2. Incorrect parameter types. 3. Parameter verification failed. |
 | [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
 | [17100002](../errorcode-webview.md#17100002-incorrect-url-format) | URL error. The webpage corresponding to the URL is invalid, or the URL length exceeds 2*1024*1024.<br>**Applicable version:** 22 and later |
-
-**Examples**
-
-When appropriate, use this API in conjunction with dynamic components. Offline Web components are used to inject resources into the engine's memory cache, and at the appropriate time, the service Web components load and utilize these resources. The following is a code example:
-
-First, store the [UIContext](../apis-arkui/arkts-apis-uicontext-uicontext.md) in [localStorage](../../../ui/state-management/arkts-localstorage.md) in EntryAbility.
-
-```TypeScript
-// EntryAbility.ets
-import { UIAbility } from '@kit.AbilityKit';
-import { window } from '@kit.ArkUI';
-
-const localStorage: LocalStorage = new LocalStorage('uiContext');
-
-export default class EntryAbility extends UIAbility {
-  storage: LocalStorage = localStorage;
-
-  onWindowStageCreate(windowStage: window.WindowStage) {
-    windowStage.loadContent('pages/Index', this.storage, (err, data) => {
-      if (err.code) {
-        return;
-      }
-
-      this.storage.setOrCreate<UIContext>("uiContext", windowStage.getMainWindowSync().getUIContext());
-    });
-  }
-}
-```
-
-Write the basic code required by the dynamic component.
-
-```TypeScript
-// DynamicComponent.ets
-import { NodeController, BuilderNode, FrameNode, UIContext } from '@kit.ArkUI';
-
-export interface BuilderData {
-  url: string;
-  controller: WebviewController;
-  context: UIContext;
-}
-
-let storage : LocalStorage | undefined = undefined;
-
-export class NodeControllerImpl extends NodeController {
-  private rootNode: BuilderNode<BuilderData[]> | null = null;
-  private wrappedBuilder: WrappedBuilder<BuilderData[]> | null = null;
-
-  constructor(wrappedBuilder: WrappedBuilder<BuilderData[]>, context: UIContext) {
-    storage = context.getSharedLocalStorage();
-    super();
-    this.wrappedBuilder = wrappedBuilder;
-  }
-
-  makeNode(): FrameNode | null {
-    if (this.rootNode != null) {
-      return this.rootNode.getFrameNode();
-    }
-    return null;
-  }
-
-  initWeb(url: string, controller: WebviewController) {
-    if(this.rootNode != null) {
-      return;
-    }
-
-    const uiContext: UIContext = storage!.get<UIContext>("uiContext") as UIContext;
-    if (!uiContext) {
-      return;
-    }
-    this.rootNode = new BuilderNode(uiContext);
-    this.rootNode.build(this.wrappedBuilder, { url: url, controller: controller });
-  }
-}
-
-export const createNode = (wrappedBuilder: WrappedBuilder<BuilderData[]>, data: BuilderData) => {
-  const baseNode = new NodeControllerImpl(wrappedBuilder, data.context);
-  baseNode.initWeb(data.url, data.controller);
-  return baseNode;
-}
-```
-
-Write the component code for injecting resources. In this example, the local resource content reads the local file in the rawfile directory through the file reading API.
-
-```TypeScript
-// InjectWebview.ets
-import { webview } from '@kit.ArkWeb';
-import { resourceConfigs } from "./Resource";
-import { BuilderData } from "./DynamicComponent";
-
-@Builder
-function WebBuilder(data: BuilderData) {
-  Web({ src: data.url, controller: data.controller })
-    .onControllerAttached(async () => {
-      try {
-        data.controller.injectOfflineResources(await getData (data.context));
-      } catch (err) {
-        console.error("error: " + err.code + " " + err.message);
-      }
-    })
-    .fileAccess(true)
-}
-
-export const injectWebview = wrapBuilder<BuilderData[]>(WebBuilder);
-
-export async function getData(context: UIContext) {
-  const resourceMapArr: Array<webview.OfflineResourceMap> = [];
-
-  // Read the configuration and read the file content from the rawfile directory.
-  for (let config of resourceConfigs) {
-    let buf: Uint8Array = new Uint8Array(0);
-    if (config.localPath) {
-      buf = await readRawFile(config.localPath, context);
-    }
-
-    resourceMapArr.push({
-      urlList: config.urlList,
-      resource: buf,
-      responseHeaders: config.responseHeaders,
-      type: config.type,
-    })
-  }
-
-  return resourceMapArr;
-}
-
-export async function readRawFile(url: string, context: UIContext) {
-  try {
-    return await context.getHostContext()!.resourceManager.getRawFileContent(url);
-  } catch (err) {
-    return new Uint8Array(0);
-  }
-}
-```
-
-Compile the code of the service component.
-
-```TypeScript
-// BusinessWebview.ets
-import { BuilderData } from "./DynamicComponent";
-
-@Builder
-function WebBuilder(data: BuilderData) {
-  // The component can be extended based on service requirements.
-  Web({ src: data.url, controller: data.controller })
-    .cacheMode(CacheMode.Default)
-}
-
-export const businessWebview = wrapBuilder<BuilderData[]>(WebBuilder);
-```
-
-Write the resource configuration information.
-
-```TypeScript
-// Resource.ets
-import { webview } from '@kit.ArkWeb';
-
-export interface ResourceConfig {
-  urlList: Array<string>,
-  type: webview.OfflineResourceType,
-  responseHeaders: Array<Header>,
-  localPath: string, // Path for storing local resources in the rawfile directory.
-}
-
-export const resourceConfigs: Array<ResourceConfig> = [
-  {
-    localPath: "example.png",
-    urlList: [
-      "https://www.example.com/",
-      "https://www.example.com/path1/example.png",
-      "https://www.example.com/path2/example.png",
-    ],
-    type: webview.OfflineResourceType.IMAGE,
-    responseHeaders: [
-      { headerKey: "Cache-Control", headerValue: "max-age=1000" },
-      { headerKey: "Content-Type", headerValue: "image/png" },
-    ]
-  },
-  {
-    localPath: "example.js",
-    urlList: [ // Only one URL is provided, which serves as both the resource source and the network request address.
-      "https://www.example.com/example.js",
-    ],
-    type: webview.OfflineResourceType.CLASSIC_JS,
-    responseHeaders: [
-      // Used in <script crossorigin="anonymous"/> mode to provide additional response headers.
-      { headerKey: "Cross-Origin", headerValue:"anonymous" }
-    ]
-  },
-];
-```
-
-Use the component on the page.
-
-```TypeScript
-// Index.ets
-import { webview } from '@kit.ArkWeb';
-import { NodeController } from '@kit.ArkUI';
-import { createNode } from "./DynamicComponent"
-import { injectWebview } from "./InjectWebview"
-import { businessWebview } from "./BusinessWebview"
-
-@Entry
-@Component
-struct Index {
-  @State injectNode: NodeController | undefined = undefined;
-  injectController: webview.WebviewController = new webview.WebviewController();
-
-  @State businessNode: NodeController | undefined = undefined;
-  businessController: webview.WebviewController = new webview.WebviewController();
-
-  aboutToAppear(): void {
-    // Initialize the Web component for injecting local resources. Provide an empty HTML page as the URL.
-    this.injectNode = createNode(injectWebview,
-        { url: "https://www.example.com/empty.html", controller: this.injectController, context: this.getUIContext()});
-  }
-
-  build() {
-    Column() {
-      // Load the Web component used by the service at a proper time. In this example, the button is clicked.
-      Button("Load Page")
-        .onClick(() => {
-          this.businessNode = createNode(businessWebview, {
-            url: "https://www.example.com/business.html",
-            controller: this.businessController,
-            context: this.getUIContext()
-          });
-        })
-      // The Web component used for the service.
-      NodeContainer(this.businessNode);
-    }
-  }
-}
-```
-
-Example of a loaded HTML web page:
-
-```TypeScript
-<!DOCTYPE html>
-<html lang="en">
-<head></head>
-<body>
-  <img src="https://www.example.com/path1/request.png" />
-  <img src="https://www.example.com/path2/request.png" />
-  <script src="https://www.example.com/example.js" crossorigin="anonymous"></script>
-</body>
-</html>
-```
 
 ## isActiveWebEngineEvergreen
 
@@ -8211,6 +8002,101 @@ HTML file to be loaded:
 </html>
 ```
 
+## revokeDevicePermissions
+
+```TypeScript
+revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void
+```
+
+Revoke permissions on all websites and devices of a specified hardware type.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void--><!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, incognito?: boolean): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | Yes | Hardware device type. |
+| incognito | boolean | No | Whether it is in traceless mode. Default value: false. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
+
+## revokeDevicePermissions
+
+```TypeScript
+revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void
+```
+
+This interface is used to revoke all device permissions on a specified website of a specified hardware type.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void--><!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, incognito?: boolean): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | Yes | Hardware device type. |
+| origin | string | Yes | Website. The value must comply with RFC 6454 and contains a maximum of 512 characters. <br>Throws 17100011 if the value is invalid or too long. |
+| incognito | boolean | No | Whether it is in traceless mode. Default value: false. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-invalid-origin) | Invalid origin. |
+
+## revokeDevicePermissions
+
+```TypeScript
+revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void
+```
+
+This interface is used to revoke the permission of a specified device on a specified website of a specified hardware type.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void--><!--Device-WebviewController-revokeDevicePermissions(hardwareType: WebHardwareType, origin: string, device: WebDeviceIdentifier, incognito?: boolean): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | Yes | Hardware device type. |
+| origin | string | Yes | Website. The value must comply with RFC 6454 and contains a maximum of 512 characters. <br>Throws 17100011 if the value is invalid or too long. |
+| device | [WebDeviceIdentifier](arkts-arkweb-webview-webdeviceidentifier-i.md) | Yes | Device ID. |
+| incognito | boolean | No | Whether it is in traceless mode. Default value: false. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-invalid-origin) | Invalid origin. |
+
 ## runJavaScript
 
 ```TypeScript
@@ -8454,6 +8340,7 @@ Executes a JavaScript script asynchronously and returns the script execution res
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| script | string | Yes | JavaScript script.<br>**Since:** 10 - 11 |
 | script | string &#124; ArrayBuffer | Yes | JavaScript script.<br>**Since:** 12 |
 
 **Return value:**
@@ -8680,6 +8567,7 @@ Executes a JavaScript script. This API uses an asynchronous callback to return t
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| script | string | Yes | JavaScript script.<br>**Since:** 10 - 11 |
 | script | string &#124; ArrayBuffer | Yes | JavaScript script.<br>**Since:** 12 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[JsMessageExt](arkts-arkweb-webview-jsmessageext-c.md)&gt; | Yes | Callback used to return the result. |
 
@@ -10023,6 +9911,67 @@ The provided suffix is appended to the data directory path to achieve data isola
 | --- | --- | --- | --- |
 | suffix | string | Yes | The data directory suffix. <br>The maximum length is 128. <br>Must not contain a path separator. <br>This value cannot be null. |
 
+## setDeviceGuardPolicy
+
+```TypeScript
+setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void
+```
+
+Set a device access protection policy for a specified hardware type.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void--><!--Device-WebviewController-setDeviceGuardPolicy(hardwareType: WebHardwareType, policy: WebDeviceGuardPolicy, origin?: string, incognito?: boolean): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| hardwareType | [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | Yes | Hardware device type. |
+| policy | [WebDeviceGuardPolicy](arkts-arkweb-webview-webdeviceguardpolicy-e.md) | Yes | Indicates the protection policy. When origin is specified, the value can be Ask, Block, or Default. <br>If the origin is not specified(the global policy is set), only Ask/BLOCK can be used. If the origin is set to Default, Ask is used. |
+| origin | string | No | Web site. RFC 6454 compliant. <br>The maximum length is 512 characters. <br>If this parameter is not specified, set the global policy. Throw 17100011 if the value is invalid or the value is too long. |
+| incognito | boolean | No | Whether it is in traceless mode. <br>Default value: false. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Possible causes: <br>1. The hardware does not support the capability. <br>2. The chip does not support the capability. <br>3. A dependent service feature is not supported. |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
+| [17100011](../errorcode-webview.md#17100011-invalid-origin) | Invalid origin. |
+
+## setDevicePermissionDelegate
+
+```TypeScript
+setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void
+```
+
+Sets the WebDevicePermissionDelegate for the current Web component. Repeated calls will replace previously registered delegates.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void--><!--Device-WebviewController-setDevicePermissionDelegate(delegate: WebDevicePermissionDelegate): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| delegate | [WebDevicePermissionDelegate](arkts-arkweb-webview-webdevicepermissiondelegate-c.md) | Yes | This interface is used to receive device permission events. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. <br>The WebviewController must be associated with a Web component. |
+
 ## setDownloadDelegate
 
 ```TypeScript
@@ -10214,6 +10163,36 @@ struct WebComponent {
 </body>
 </html>
 ```
+
+## setGlobalWebSiteConfigCallback
+
+```TypeScript
+static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void
+```
+
+Register the static global website configuration query callback. Mainly used in scenarios where specific Web components cannot be determined, such as ServiceWorker Request or independent download, etc. When ArkWeb performs such navigation, the callback is called synchronously to get the site configuration. Callback to receive a [WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md) Object. The [WebSiteConfigResult](arkts-arkweb-webview-websiteconfigresult-i.md) object must be returned.
+
+> **Description**
+> 
+> - The callback is invoked synchronously on the UI thread. Do not perform time-consuming operations in the callback.
+> - If the callback returns an empty userAgent, the default User-Agent of ArkWeb is used.
+> - If the viewportWidth returned by the callback is 0, the default viewport width is used.
+> - Only one callback is retained. Calling this API again replaces the previously registered callback. Transfer
+> **null** to clear the current callback.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void--><!--Device-WebviewController-static setGlobalWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | [OnQueryWebSiteConfigCallback](arkts-arkweb-webview-onquerywebsiteconfigcallback-t.md) | Yes | Global website configuration query callback. Pass **null** to clear the currently registered callback. |
 
 ## setHostIP
 
@@ -11683,6 +11662,42 @@ struct WebComponent {
   }
 }
 ```
+
+## setWebSiteConfigCallback
+
+```TypeScript
+setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void
+```
+
+Register the instance-level website configuration query callback. It is mainly used in normal web page navigation scenarios. When ArkWeb performs this type of navigation, This callback is called synchronously to get the site configuration. Callback receives a [WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md) object, which must be returned. [WebSiteConfigResult](arkts-arkweb-webview-websiteconfigresult-i.md) object.
+
+> **Description**
+> 
+> - This callback is invoked synchronously by the UI thread. Do not perform time-consuming operations during the callback.
+> - When the userAgent returned by the callback is empty, the default User-Agent of ArkWeb is used.
+> - The default viewport width is used when the viewportWidth returned by the callback is 0.
+> - Only one callback is retained. Repeated calls will overwrite the previously registered callback. Pass
+> **null** to clear the current callback.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebviewController-setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void--><!--Device-WebviewController-setWebSiteConfigCallback(callback: OnQueryWebSiteConfigCallback): void-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | [OnQueryWebSiteConfigCallback](arkts-arkweb-webview-onquerywebsiteconfigcallback-t.md) | Yes | Website configuration query callback. Pass **null** to clear the currently registered callback. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [17100001](../errorcode-webview.md#17100001-webviewcontroller-not-associated-with-a-web-component) | Init error. The WebviewController must be associated with a Web component. |
 
 ## setZoomFactor
 

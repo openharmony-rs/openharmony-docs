@@ -18,24 +18,6 @@ Declare type OperationOption.
 import { OperationOption, OperationType, SelectOptions, SubHeader, SymbolOptions } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: () => void
-```
-
-Tap event of the right button in the subtitle.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-OperationOption-action?: () => void--><!--Device-OperationOption-action?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -111,6 +93,26 @@ Default value: When the type is **TEXT_ARROW** or **BUTTON**, the default value 
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-OperationOption-accessibilityText?: ResourceStr--><!--Device-OperationOption-accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: () => void
+```
+
+Tap event of the right button in the subtitle.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-OperationOption-action?: () => void--><!--Device-OperationOption-action?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

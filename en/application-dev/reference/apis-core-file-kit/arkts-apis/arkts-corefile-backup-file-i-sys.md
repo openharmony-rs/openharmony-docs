@@ -6,7 +6,7 @@ interface File extends FileMeta, FileData, FileManifestData
 
 Corresponds to a file, including its metadata and data and the file's manifest data. Files are useful as IPC and backup services.
 
-**Inheritance/Implementation:** File extends [FileMeta](arkts-corefile-backup-filemeta-i-sys.md)<!--Del-->, [FileData](arkts-corefile-backup-filedata-i-sys.md)<!--DelEnd--><!--Del-->, [FileManifestData](arkts-corefile-backup-filemanifestdata-i-sys.md)<!--DelEnd-->
+**Inheritance/Implementation:** File extends [FileMeta](arkts-corefile-backup-filemeta-i-sys.md)<!--Del-->, [FileData](arkts-corefile-backup-filedata-i-sys.md)<!--DelEnd-->, and [FileManifestData](arkts-corefile-backup-filemanifestdata-i-sys.md)
 
 **Since:** 12
 

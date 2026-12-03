@@ -28,6 +28,8 @@ onActionTextClick?: OnActionTextClickCallback
 
 Callback invoked when the right-side icon button is tapped. When not set, no operation is performed.
 
+**Type:** [OnActionTextClickCallback](arkts-arkui-onactiontextclickcallback-t.md)
+
 **Since:** 26.0.0
 
 **Decorator:** @Event
@@ -47,6 +49,8 @@ onTipClick?: OnTipClickCallback
 ```
 
 Callback invoked when the left-side tip text is tapped. When not set, no operation is performed.
+
+**Type:** [OnTipClickCallback](arkts-arkui-ontipclickcallback-t.md)
 
 **Since:** 26.0.0
 

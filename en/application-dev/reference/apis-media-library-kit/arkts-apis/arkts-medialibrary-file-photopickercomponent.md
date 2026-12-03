@@ -48,7 +48,6 @@ import { PhotoPickerComponent, PickerController, PickerOptions, DataType, BaseIt
 | [PickerOptions](arkts-medialibrary-file-photopickercomponent-pickeroptions-c.md) | Describes the configuration of a Picker. It inherits from [photoAccessHelper.BaseSelectOptions](arkts-medialibrary-photoaccesshelper-baseselectoptions-c.md). |
 | [PreselectedInfo](arkts-medialibrary-file-photopickercomponent-preselectedinfo-c.md) | Describes the information about the preselected files and their corresponding **PhotoPickerComponent** index. |
 | [RecommendedLabel](arkts-medialibrary-file-photopickercomponent-recommendedlabel-c.md) | Indicates the recommendation label clicked by the user on the search page. A recommendation label is either a pure text label (only `text` is provided) or a smart entity label (`smartEntity` is provided). The two cases are mutually exclusive. |
-| [RecoveryResult](arkts-medialibrary-file-photopickercomponent-recoveryresult-c.md) | RecoveryResult |
 | [SearchInfo](arkts-medialibrary-file-photopickercomponent-searchinfo-c.md) | Indicates the search information used to invoke the picker search capability. At least one of `text` and `smartEntityIds` must be non-empty; otherwise an error is thrown. |
 | [SingleLineConfig](arkts-medialibrary-file-photopickercomponent-singlelineconfig-c.md) | Represents the single-line display mode. In single-line mode, the component does not provide functions for viewing a larger image. The component does not support callbacks related to large images, and the PickerController does not support APIs related to large images, making API calls ineffective. |
 | [SmartEntity](arkts-medialibrary-file-photopickercomponent-smartentity-c.md) | Indicates a smart entity in the recommendation label. |
@@ -73,7 +72,6 @@ import { PhotoPickerComponent, PickerController, PickerOptions, DataType, BaseIt
 | [MovingPhotoBadgeStateChangedCallback](arkts-medialibrary-movingphotobadgestatechangedcallback-t.md) | Callback to be invoked when the moving photo effect of the **PhotoPickerComponent** is enabled or disabled. |
 | [PhotoBrowserChangeStartCallback](arkts-medialibrary-photobrowserchangestartcallback-t.md) | Callback to be invoked when a grid view switches to the photo browser page or the photo browser page is switched. |
 | [PhotoBrowserZoomCallback](arkts-medialibrary-photobrowserzoomcallback-t.md) | Called when the user zooms in or out on a full image after entering the full image view through **PhotoPickerComponent**. |
-| [PickerRecoveryCallback](arkts-medialibrary-pickerrecoverycallback-t.md) | The callback of onPickerRecovery event |
 | [PickerStateChangedCallback](arkts-medialibrary-pickerstatechangedcallback-t.md) | The callback of onPickerStateChanged event. |
 | [PinchGridSwitchedCallback](arkts-medialibrary-pinchgridswitchedcallback-t.md) | Callback to be invoked when a user pinches a grid component. |
 | [RecommendedLabelClickedCallback](arkts-medialibrary-recommendedlabelclickedcallback-t.md) | The callback of onRecommendedLabelClicked event. |

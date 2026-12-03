@@ -83,6 +83,8 @@ onPrepareMenu?: OnPrepareMenuCallback
 
 与[onCreateMenu](#oncreatemenu)功能相似但触发时机不同：onCreateMenu在菜单创建时触发，适用于初始化菜单项；本接口在每次选择区域变化后、菜单显示前触发，适用于根据选择内容动态调整菜单。两者可同时使用。
 
+**类型：** [OnPrepareMenuCallback](arkts-arkui-onpreparemenucallback-t.md)
+
 **起始版本：** 20
 
 **模型约束：** 此接口仅可在Stage模型下使用。

@@ -27,6 +27,7 @@ function getRadioTech(slotId: number, callback: AsyncCallback<NetworkRadioTech>)
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | slotId | number | 是 | 卡槽ID。<br>- 0：卡槽1。<br>- 1：卡槽2。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;{psRadioTech: RadioTechnology, csRadioTech: RadioTechnology}&gt; | 是 | Callback used to return the result. The CS domain refers to the Circuit Switched domain, and the PS domain refers to the Packet Switched domain.<br>**适用版本：** 6 - 10 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[NetworkRadioTech](arkts-telephony-radio-networkradiotech-i.md)&gt; | 是 | 回调函数。返回当前接入的CS域和PS域无线接入技术。其中，CS域为电路交换域，PS为分组交换域。<br>**适用版本：** 11 |
 
 **错误码：**
@@ -39,34 +40,6 @@ function getRadioTech(slotId: number, callback: AsyncCallback<NetworkRadioTech>)
 | [8300002](../errorcode-telephony.md#8300002-服务连接失败) | Service connection failed. |
 | [8300003](../errorcode-telephony.md#8300003-系统内部错误) | System internal error. |
 | [8300999](../errorcode-telephony.md#8300999-内部错误) | Unknown error. |
-
-**示例**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 指定卡槽ID，0表示卡槽1
-let slotId: number = 0;
-// 获取当前接入的CS域和PS域无线接入技术
-radio.getRadioTech(slotId, (err: BusinessError, data: radio.NetworkRadioTech) => {
-    if (err) {
-        console.error(`getRadioTech failed, callback: err code: ${err.code}, message: ${err.message}`);
-        return;
-    }
-    console.info(`getRadioTech success, callback: data->${JSON.stringify(data)}`);
-});
-```
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let slotId: number = 0;
-radio.getRadioTech(slotId).then((data: radio.NetworkRadioTech) => {
-    console.info(`getRadioTech success, promise: data->${JSON.stringify(data)}`);
-}).catch((err: BusinessError) => {
-    console.error(`getRadioTech failed, promise: err code: ${err.code}, message: ${err.message}`);
-});
-```
 
 
 ## getRadioTech
@@ -108,7 +81,3 @@ function getRadioTech(slotId: number): Promise<NetworkRadioTech>
 | [8300002](../errorcode-telephony.md#8300002-服务连接失败) | Service connection failed. |
 | [8300003](../errorcode-telephony.md#8300003-系统内部错误) | System internal error. |
 | [8300999](../errorcode-telephony.md#8300999-内部错误) | Unknown error. |
-
-**示例**
-
-参见 getRadioTech

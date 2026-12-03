@@ -154,33 +154,6 @@ groupInfo?: GroupInfo
 
 **系统接口：** 此接口为系统接口。
 
-## isRemoveAllowed
-
-```TypeScript
-isRemoveAllowed?: boolean
-```
-
-通知是否能被移除（点击通知下方删除按钮无法删除，左滑不出现删除按钮）。默认为true。
-
-- true：是。  
-- false：否。
-
-**类型：** boolean
-
-**默认值：** true
-
-**起始版本：** 8
-
-**需要权限：** 
-- API版本11+：ohos.permission.SET_UNREMOVABLE_NOTIFICATION
-- API版本8-10：N/A
-
-<!--Device-NotificationRequest-isRemoveAllowed?: boolean--><!--Device-NotificationRequest-isRemoveAllowed?: boolean-End-->
-
-**系统能力：** SystemCapability.Notification.Notification
-
-**系统接口：** 此接口为系统接口。
-
 ## notDistributed
 
 ```TypeScript
@@ -320,6 +293,35 @@ readonly creatorInstanceKey?: number
 **替代接口：** [appInstanceKey](#appinstancekey)
 
 <!--Device-NotificationRequest-readonly creatorInstanceKey?: number--><!--Device-NotificationRequest-readonly creatorInstanceKey?: number-End-->
+
+**系统能力：** SystemCapability.Notification.Notification
+
+**系统接口：** 此接口为系统接口。
+
+## isRemoveAllowed
+
+```TypeScript
+isRemoveAllowed?: boolean
+```
+
+通知是否能被移除（点击通知下方删除按钮无法删除，左滑不出现删除按钮）。默认为true。
+
+- true：是。  
+- false：否。
+
+**类型：** boolean
+
+**默认值：** true
+
+**起始版本：** 8
+
+**废弃版本：** 26.1.0
+
+**需要权限：** 
+- API版本11+：ohos.permission.SET_UNREMOVABLE_NOTIFICATION
+- API版本8-10：N/A
+
+<!--Device-NotificationRequest-isRemoveAllowed?: boolean--><!--Device-NotificationRequest-isRemoveAllowed?: boolean-End-->
 
 **系统能力：** SystemCapability.Notification.Notification
 

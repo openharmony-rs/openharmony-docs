@@ -12,9 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function queryAppStatsInfos(begin: number, end: number): Promise<AppStatsMap>
 ```
 
-Queries usage information about each application within a specified period.
-
-This method queries usage information at the BY_OPTIMIZED interval by default.
+Queries the usage duration of an application (including cloned applications) based on the specified start time and end time, with the minimum granularity of a day. This API uses a promise to return the result.
 
 **Since:** 15
 
@@ -30,14 +28,14 @@ This method queries usage information at the BY_OPTIMIZED interval by default.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;[AppStatsMap](arkts-backgroundtasks-usagestatistics-appstatsmap-t-sys.md)&gt; | the promise returned by queryAppStatsInfos. the [AppStatsMap](arkts-backgroundtasks-usagestatistics-appstatsmap-t-sys.md) objects containing the usage information about each application. |
+| Promise&lt;[AppStatsMap](arkts-backgroundtasks-usagestatistics-appstatsmap-t-sys.md)&gt; | Promise used to return the application usage details in a specified period. |
 
 **Error codes:**
 

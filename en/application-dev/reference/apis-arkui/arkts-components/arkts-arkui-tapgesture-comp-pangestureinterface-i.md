@@ -36,13 +36,7 @@ Creates a pan gesture. Inherits from [GestureInterface<T>](arkts-arkui-tapgestur
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | { fingers?: number; direction?: PanDirection; distance?: number } &#124; [PanGestureOptions](arkts-arkui-tapgesture-comp-pangestureoptions-c.md) | No | Parameters for the pan gesture. <br> - **fingers**: minimum number of fingers to trigger a pan gesture. The value ranges from 1 to 10. <br>Default value: **1**<br>Value range: [1, 10] <br>**NOTE:** <br>If the value is less than 1 or is not set, the default value is used. <br> - **direction**: pan direction. The value supports the AND (&amp;) and OR (\&#124;) operations. <br>Default value: **PanDirection.All** <br> - **distance**: minimum pan distance to trigger the gesture, in vp.<br>Value range: [0, +∞) <br>Default value: **8** for the stylus and **5** for other input sources. <br>**NOTE:** <br>If a pan gesture and a [tab](arkts-arkui-tabs-comp.md) swipe occur at the same time, set **distance** to **1** to make the gesture more easily recognizable.<br>If the value specified is less than **0**, the default value is used.<br>When the [scale](arkts-arkui-common-comp-commonmethod-c.md#scale-1) attribute is applied to the component, the actual pan distance is adjusted based on the **scale** ratio. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [PanGestureInterface](arkts-arkui-tapgesture-comp-pangestureinterface-i.md) |  |
+| value | { fingers?: number; direction?: PanDirection; distance?: number } &#124; [PanGestureOptions](arkts-arkui-tapgesture-comp-pangestureoptions-c.md) | No | Parameters for the pan gesture. <br> - **fingers**: minimum number of fingers to trigger a pan gesture. The value ranges from 1 to 10. <br>Default value: **1**<br>Value range: [1, 10] <br>**NOTE:** <br>If the value is less than 1 or is not set, the default value is used. <br> - **direction**: pan direction. The value supports the AND (&amp;) and OR (\&#124;) operations. <br>Default value: **PanDirection.All** <br> - **distance**: minimum pan distance to trigger the gesture, in vp.<br>Value range: [0, +∞) <br>Default value: **8** for the stylus and **5** for other input sources. <br>**NOTE:** <br>If a pan gesture and a [tab](arkts-arkui-tabs-comp.md) swipe occur at the same time, set **distance** to **1** to make the gesture more easily recognizable.<br>If the value specified is less than **0**, the default value is used.<br>When the [scale](arkts-arkui-common-comp-commonmethod-c.md#scale-1) attribute is applied to the component, the actual pan distance is adjusted based on the **scale** ratio. @returns { PanGestureInterface } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**Since:** 10 |
 
 ## [[Call]]
 
@@ -124,7 +118,7 @@ Registers the callback for pan gesture cancellation. This callback is triggered 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback for pan gesture cancellation. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback for pan gesture cancellation. |
 
 **Return value:**
 

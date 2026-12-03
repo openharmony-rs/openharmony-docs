@@ -56,6 +56,8 @@ onCurrentAlbumDeleted?: CurrentAlbumDeletedCallback
 
 Callback when the current album is deleted
 
+**Type:** [CurrentAlbumDeletedCallback](arkts-medialibrary-currentalbumdeletedcallback-t.md)
+
 **Since:** 13
 
 **Atomic service API:** This API can be used in atomic services since API version 13.
@@ -72,6 +74,8 @@ onDeselect?: (uri: string) => void
 
 Callback when Deselect photos or videos
 
+**Type:** (uri: string) =&gt; void
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
@@ -79,12 +83,6 @@ Callback when Deselect photos or videos
 <!--Device-PhotoPickerComponent-onDeselect?: (uri: string) => void--><!--Device-PhotoPickerComponent-onDeselect?: (uri: string) => void-End-->
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| uri | string | Yes |  |
 
 ## onEnterPhotoBrowser
 
@@ -94,6 +92,8 @@ onEnterPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean
 
 Callback when enter photo browser, will return photoBrowserInfo
 
+**Type:** (photoBrowserInfo: PhotoBrowserInfo) =&gt; boolean
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
@@ -102,12 +102,6 @@ Callback when enter photo browser, will return photoBrowserInfo
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| photoBrowserInfo | [PhotoBrowserInfo](arkts-medialibrary-file-photopickercomponent-photobrowserinfo-c.md) | Yes |  |
-
 ## onError
 
 ```TypeScript
@@ -115,6 +109,8 @@ onError?: ErrorCallback
 ```
 
 Callback when an error occurs in the PhotoPickerComponent.
+
+**Type:** [ErrorCallback](arkts-medialibrary-errorcallback-t.md)
 
 **Since:** 23
 
@@ -134,6 +130,8 @@ onExceedMaxSelected?: ExceedMaxSelectedCallback
 
 Callback when exceed max selected
 
+**Type:** [ExceedMaxSelectedCallback](arkts-medialibrary-exceedmaxselectedcallback-t.md)
+
 **Since:** 13
 
 **Atomic service API:** This API can be used in atomic services since API version 13.
@@ -150,6 +148,8 @@ onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean
 
 Callback when exit photo browser, will return photoBrowserInfo
 
+**Type:** (photoBrowserInfo: PhotoBrowserInfo) =&gt; boolean
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
@@ -157,12 +157,6 @@ Callback when exit photo browser, will return photoBrowserInfo
 <!--Device-PhotoPickerComponent-onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean--><!--Device-PhotoPickerComponent-onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean-End-->
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| photoBrowserInfo | [PhotoBrowserInfo](arkts-medialibrary-file-photopickercomponent-photobrowserinfo-c.md) | Yes |  |
 
 ## onItemClicked
 
@@ -172,6 +166,8 @@ onItemClicked?: (itemInfo: ItemInfo, clickType: ClickType) => boolean
 
 Callback when click item. include click camera item and thumbnail item, will return itemInfo
 
+**Type:** (itemInfo: ItemInfo, clickType: ClickType) =&gt; boolean
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
@@ -180,13 +176,6 @@ Callback when click item. include click camera item and thumbnail item, will ret
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| itemInfo | [ItemInfo](arkts-medialibrary-file-photopickercomponent-iteminfo-c.md) | Yes |  |
-| clickType | [ClickType](arkts-medialibrary-file-photopickercomponent-clicktype-e.md) | Yes |  |
-
 ## onItemClickedNotify
 
 ```TypeScript
@@ -194,6 +183,8 @@ onItemClickedNotify?: ItemClickedNotifyCallback
 ```
 
 Callback when click item. Includes camera items and thumbnail items. Returns itemInfo in the callback. Must be used in conjunction with the addData method.
+
+**Type:** [ItemClickedNotifyCallback](arkts-medialibrary-itemclickednotifycallback-t.md)
 
 **Since:** 23
 
@@ -213,6 +204,8 @@ onMovingPhotoBadgeStateChanged?: MovingPhotoBadgeStateChangedCallback
 
 Callback when moving photo badge state changed
 
+**Type:** [MovingPhotoBadgeStateChangedCallback](arkts-medialibrary-movingphotobadgestatechangedcallback-t.md)
+
 **Since:** 22
 
 **Atomic service API:** This API can be used in atomic services since API version 22.
@@ -229,6 +222,8 @@ onPhotoBrowserChanged?: (browserItemInfo: BaseItemInfo) => boolean
 
 Callback when photo browser change, will return browserItemInfo
 
+**Type:** (browserItemInfo: BaseItemInfo) =&gt; boolean
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
@@ -237,12 +232,6 @@ Callback when photo browser change, will return browserItemInfo
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| browserItemInfo | [BaseItemInfo](arkts-medialibrary-file-photopickercomponent-baseiteminfo-c.md) | Yes |  |
-
 ## onPhotoBrowserChangeStart
 
 ```TypeScript
@@ -250,6 +239,8 @@ onPhotoBrowserChangeStart?: PhotoBrowserChangeStartCallback
 ```
 
 Callback when photo browser change start (upon user swipe release), will return targetPhotoInfo
+
+**Type:** [PhotoBrowserChangeStartCallback](arkts-medialibrary-photobrowserchangestartcallback-t.md)
 
 **Since:** 23
 
@@ -269,6 +260,8 @@ onPhotoBrowserZoom?: PhotoBrowserZoomCallback
 
 Callback when the zoom scale changes during large image browsing.
 
+**Type:** [PhotoBrowserZoomCallback](arkts-medialibrary-photobrowserzoomcallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -287,29 +280,13 @@ onPickerControllerReady?: () => void
 
 Callback when pickerController is ready. Set data to picker component by pickerController is supported after pickerController is ready
 
+**Type:** () =&gt; void
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-PhotoPickerComponent-onPickerControllerReady?: () => void--><!--Device-PhotoPickerComponent-onPickerControllerReady?: () => void-End-->
-
-**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-## onPickerRecovery
-
-```TypeScript
-onPickerRecovery?: PickerRecoveryCallback
-```
-
-Callback when the photo picker restores the previously grid state.
-
-**Since:** 26.1.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
-
-<!--Device-PhotoPickerComponent-onPickerRecovery?: PickerRecoveryCallback--><!--Device-PhotoPickerComponent-onPickerRecovery?: PickerRecoveryCallback-End-->
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -320,6 +297,8 @@ onPickerStateChanged?: PickerStateChangedCallback
 ```
 
 Called when the picker state changes between the default state and the search state. The initial state is PickerState.DEFAULT.
+
+**Type:** [PickerStateChangedCallback](arkts-medialibrary-pickerstatechangedcallback-t.md)
 
 **Since:** 26.1.0
 
@@ -339,6 +318,8 @@ onPinchGridSwitched?: PinchGridSwitchedCallback
 
 Callback when the grid's level is switched via pinch gesture.
 
+**Type:** [PinchGridSwitchedCallback](arkts-medialibrary-pinchgridswitchedcallback-t.md)
+
 **Since:** 23
 
 **Model restriction:** This API can be used only in the stage model.
@@ -356,6 +337,8 @@ onRecommendedLabelClicked?: RecommendedLabelClickedCallback
 ```
 
 Called when the user clicks a recommendation label on the search page. The label is either a pure text label or a smart entity label. The third-party app can use the callback payload to render its own search box.
+
+**Type:** [RecommendedLabelClickedCallback](arkts-medialibrary-recommendedlabelclickedcallback-t.md)
 
 **Since:** 26.1.0
 
@@ -375,6 +358,8 @@ onScrollStopAtEnd?: ScrollStopAtEndCallback
 
 Callback when the grid stops scrolling at the ending position.
 
+**Type:** [ScrollStopAtEndCallback](arkts-medialibrary-scrollstopatendcallback-t.md)
+
 **Since:** 23
 
 **Model restriction:** This API can be used only in the stage model.
@@ -392,6 +377,8 @@ onScrollStopAtStart?: ScrollStopAtStartCallback
 ```
 
 Callback when the grid stops scrolling at the starting position.
+
+**Type:** [ScrollStopAtStartCallback](arkts-medialibrary-scrollstopatstartcallback-t.md)
 
 **Since:** 23
 
@@ -411,6 +398,8 @@ onSelect?: (uri: string) => void
 
 Callback when select photos or videos
 
+**Type:** (uri: string) =&gt; void
+
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
@@ -419,12 +408,6 @@ Callback when select photos or videos
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| uri | string | Yes |  |
-
 ## onSelectedItemsDeleted
 
 ```TypeScript
@@ -432,6 +415,8 @@ onSelectedItemsDeleted?: ItemsDeletedCallback
 ```
 
 Callback when selected items are deleted
+
+**Type:** [ItemsDeletedCallback](arkts-medialibrary-itemsdeletedcallback-t.md)
 
 **Since:** 13
 
@@ -448,6 +433,8 @@ onUnselectableItemClicked?: UnselectableItemClickedCallback
 ```
 
 Callback when an unselectable item is clicked.
+
+**Type:** [UnselectableItemClickedCallback](arkts-medialibrary-unselectableitemclickedcallback-t.md)
 
 **Since:** 26.0.1
 
@@ -466,6 +453,8 @@ onVideoPlayStateChanged?: videoPlayStateChangedCallback
 ```
 
 Callback when the video play state changed
+
+**Type:** [videoPlayStateChangedCallback](arkts-medialibrary-videoplaystatechangedcallback-t.md)
 
 **Since:** 14
 

@@ -38,32 +38,6 @@ Obtains the coordinates of the click position relative to the upper-left corner 
 | --- | --- |
 | [Coordinate2D](../arkts-apis/arkts-arkui-coordinate2d-i.md) | Coordinates of the click position relative to the upper left corner of the current component's real-time position. |
 
-## preventDefault
-
-```TypeScript
-preventDefault: () => void
-```
-
-Blocks the default event.
-
-Note: This API is only supported by the following components: **RichEditor** and **Hyperlink**. An exception is thrown when this API is used with unsupported components. Currently, asynchronous calls and Modifier APIs are not supported.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-ClickEvent-preventDefault: () => void--><!--Device-ClickEvent-preventDefault: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Error codes:**
-
-| Error Code ID | Error Message |
-| --- | --- |
-| [100017](../errorcode-event.md#100017-component-does-not-support-default-event-prevention) | Component does not support prevent function. |
-
 ## displayX
 
 ```TypeScript
@@ -175,6 +149,34 @@ Whether the event is triggered by a left-hand or right-hand tap.
 <!--Device-ClickEvent-hand?: InteractionHand--><!--Device-ClickEvent-hand?: InteractionHand-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## preventDefault
+
+```TypeScript
+preventDefault: () => void
+```
+
+Blocks the default event.
+
+Note: This API is only supported by the following components: **RichEditor** and **Hyperlink**. An exception is thrown when this API is used with unsupported components. Currently, asynchronous calls and Modifier APIs are not supported.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-ClickEvent-preventDefault: () => void--><!--Device-ClickEvent-preventDefault: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [100017](../errorcode-event.md#100017-component-does-not-support-default-event-prevention) | Component does not support prevent function. |
 
 ## windowX
 

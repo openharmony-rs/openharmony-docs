@@ -46,7 +46,7 @@ Triggered when the launched [EmbeddedUIExtensionAbility](../../apis-ability-kit/
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Callback invoked when the first frame is drawn by the **EmbeddedUIExtensionAbility**. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Callback invoked when the first frame is drawn by the **EmbeddedUIExtensionAbility**. |
 
 ## onError
 

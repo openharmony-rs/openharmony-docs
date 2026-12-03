@@ -43,6 +43,7 @@ When a reusable custom component is re-added to the node tree from the reuse cac
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| params | object | Yes | Construction parameters of the custom component. The key is the name of the component member variable passed in from outside during reuse, and the value is the corresponding parameter value passed in from outside during reuse.<br>**Since:** 10 - 19 |
 | params | Record&lt;string, Object &#124; undefined &#124; null&gt; | Yes | Construction parameters of the custom component. The key is the name of the component member variable passed in from outside during reuse, and the value is the corresponding parameter value passed in from outside during reuse.<br>**Since:** 20 |
 
 ## onLayout

@@ -170,6 +170,7 @@ Called when a UIAbility is to be migrated across devices. You can save service d
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| wantParam | object | Yes | Data to be migrated.<br>**Since:** 9 - 10 |
 | wantParam | Record&lt;string, Object&gt; | Yes | Data to be migrated.<br>**Since:** 11 |
 
 **Return value:**
@@ -674,6 +675,7 @@ This API must be used with [appRecovery](arkts-ability-app-ability-apprecovery.m
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | reason | [AbilityConstant.StateType](arkts-ability-abilityconstant-statetype-e.md) | Yes | Reason for triggering the application to save its state. Currently, only **APP_RECOVERY** (fault recovery scenario) is supported. |
+| wantParam | object | Yes | Custom application state data, which is stored in **Want.parameters** in [onCreate](#oncreate) when the application restarts.<br>**Since:** 9 - 10 |
 | wantParam | Record&lt;string, Object&gt; | Yes | Custom application state data, which is stored in **Want.parameters** in [onCreate](#oncreate) when the application restarts.<br>**Since:** 11 |
 
 **Return value:**
@@ -765,6 +767,7 @@ Called when an atomic service is shared across devices. You can set the title, a
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| wantParam | object | Yes | Data to share.<br>**Since:** 10 |
 | wantParam | Record&lt;string, Object&gt; | Yes | Data to share.<br>**Since:** 11 |
 
 **Examples**

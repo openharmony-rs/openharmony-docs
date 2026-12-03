@@ -12,24 +12,6 @@ declare interface RichEditorImageSpanOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## onHover
-
-```TypeScript
-onHover?: OnHoverCallback
-```
-
-鼠标悬停触发回调。省略时，不执行鼠标悬停回调行为。
-
-**起始版本：** 14
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
-
-<!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback--><!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## gesture
 
 ```TypeScript
@@ -109,5 +91,25 @@ offset?: number
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-RichEditorImageSpanOptions-offset?: number--><!--Device-RichEditorImageSpanOptions-offset?: number-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onHover
+
+```TypeScript
+onHover?: OnHoverCallback
+```
+
+鼠标悬停触发回调。省略时，不执行鼠标悬停回调行为。
+
+**类型：** [OnHoverCallback](arkts-arkui-richeditor-comp-onhovercallback-t.md)
+
+**起始版本：** 14
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
+
+<!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback--><!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

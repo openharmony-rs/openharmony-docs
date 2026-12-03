@@ -173,6 +173,7 @@ Called to notify the widget provider that the widget visibility status is being 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| newStatus | object | Yes | ID and visibility status of the widget to be changed.<br>**Since:** 9 - 10 |
 | newStatus | Record&lt;string, number&gt; | Yes | ID and visibility status of the widget to be changed.<br>**Since:** 11 |
 
 **Examples**

@@ -45,4 +45,5 @@ Triggered when the paste button is clicked, returning the authorization result. 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback for the click event, used to handle the authorization result after the paste button is clicked. <br>From API version 10 to 17, the parameter type is (event: [ClickEvent](arkts-arkui-common-comp-clickevent-i.md), result: [PasteButtonOnClickResult](arkts-arkui-pastebutton-comp-pastebuttononclickresult-e.md)) =&gt; void.<br>**Since:** 10 - 17 |
 | event | [PasteButtonCallback](arkts-arkui-pastebutton-comp-pastebuttoncallback-t.md) | Yes | Callback for the click event, used to handle the authorization result after the paste button is clicked. <br>Starting from API version 18, **PasteButtonCallback** is adopted uniformly, which additionally provides error information.<br>**Since:** 18 |

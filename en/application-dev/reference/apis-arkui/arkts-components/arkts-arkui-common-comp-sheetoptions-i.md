@@ -14,44 +14,6 @@ Optional attributes of the sheet. Inherits from [BindOptions](arkts-arkui-common
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## shouldDismiss
-
-```TypeScript
-shouldDismiss?: (sheetDismiss: SheetDismiss) => void
-```
-
-Interactive dismissal callback of the sheet.
-
-**Note:** 
-
-When the user performs pull-down dismissal, side-swipe dismissal, tapping the mask to dismiss, or tapping the close button, if the callback is registered, the modal window is not dismissed immediately. To dismiss the sheet, call the shouldDismiss.dismiss() method in the callback.
-
-If this callback is not registered, when the user performs pull-down dismissal, side-swipe dismissal, tapping the mask to dismiss, or tapping the close button, the sheet is dismissed normally without any other behavior.
-
-Side-swipe dismissal also includes side sliding (left/right swipe), the three-key Back button, and the keyboard ESC key.
-
-When the onWillSpringBackWhenDismiss callback is also registered, the spring-back behavior of pull-down dismissal is controlled by onWillSpringBackWhenDismiss.
-
-shouldDismiss and [onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md) are both interactive dismissal callbacks of the sheet. Registering both is not recommended. If you need to obtain the type of the dismissal operation and decide whether to dismiss, use [onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md) instead of shouldDismiss.
-
-It is recommended to use this in the [secondary confirmation](../../../ui/arkts-sheet-page.md#secondary-confirmation-capability) scenario.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void--><!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| sheetDismiss | [SheetDismiss](arkts-arkui-common-comp-sheetdismiss-i.md) | Yes |  |
-
 ## adaptToHandedness
 
 ```TypeScript
@@ -110,7 +72,7 @@ If the borderColor attribute is used, it must be used together with the borderWi
 
 For a bottom sheet, the bottom border color does not take effect. When the systemMaterial attribute is set, the effect of this attribute may be overridden. Using it together with systemMaterial is not recommended.
 
-**Type:** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; EdgeColors &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md)
+**Type:** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md)
 
 **Since:** 12
 
@@ -138,7 +100,7 @@ If the borderStyle attribute is used, it must be used together with the borderWi
 
 For a bottom sheet, the bottom border style does not take effect.
 
-**Type:** [BorderStyle](../arkts-apis/arkts-arkui-borderstyle-e.md) &#124; EdgeStyles
+**Type:** [BorderStyle](../arkts-apis/arkts-arkui-borderstyle-e.md) &#124; [EdgeStyles](../arkts-apis/arkts-arkui-edgestyles-t.md)
 
 **Since:** 12
 
@@ -170,7 +132,7 @@ When the left and right borders of the sheet are greater than the sheet width, a
 
 For a bottom sheet, the bottom border width does not take effect. When the systemMaterial attribute is set, the effect of this attribute may be overridden. Using it together with systemMaterial is not recommended. The value range is non-negative numbers. Setting a negative value does not take effect.
 
-**Type:** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; EdgeWidths &#124; [LocalizedEdgeWidths](../arkts-apis/arkts-arkui-localizededgewidths-i.md)
+**Type:** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [EdgeWidths](../arkts-apis/arkts-arkui-edgewidths-t.md) &#124; [LocalizedEdgeWidths](../arkts-apis/arkts-arkui-localizededgewidths-i.md)
 
 **Since:** 12
 
@@ -179,6 +141,26 @@ For a bottom sheet, the bottom border width does not take effect. When the syste
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-SheetOptions-borderWidth?: Dimension | EdgeWidths | LocalizedEdgeWidths--><!--Device-SheetOptions-borderWidth?: Dimension | EdgeWidths | LocalizedEdgeWidths-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect?: ColorFilter
+```
+
+Applies a color filter effect to the component. The color filter effect applies a 4 x 5 color matrix to transform the component's pixel colors. This can be used to implement eye-care mode, color temperature adjustment, and other visual effects.
+
+**Type:** [ColorFilter](../arkts-apis/arkts-arkui-colorfilter-c.md)
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-SheetOptions-colorFilterEffect?: ColorFilter--><!--Device-SheetOptions-colorFilterEffect?: ColorFilter-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -846,7 +828,7 @@ It is not recommended to set four unequal corner radii. The visual experience is
 4. When the corner radius is greater than half of the sheet width, the corner radius takes the value of half of the sheet width.
 5. When the sheet height is too small and the corner radius is set too large, the display may be abnormal.
 
-**Type:** LengthMetrics &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; BorderRadiuses &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
 
 **Since:** 15
 
@@ -951,6 +933,40 @@ When the systemMaterial attribute is set, the effect of this attribute may be ov
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-SheetOptions-shadow?: ShadowOptions | ShadowStyle--><!--Device-SheetOptions-shadow?: ShadowOptions | ShadowStyle-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## shouldDismiss
+
+```TypeScript
+shouldDismiss?: (sheetDismiss: SheetDismiss) => void
+```
+
+Interactive dismissal callback of the sheet.
+
+**Note:** 
+
+When the user performs pull-down dismissal, side-swipe dismissal, tapping the mask to dismiss, or tapping the close button, if the callback is registered, the modal window is not dismissed immediately. To dismiss the sheet, call the shouldDismiss.dismiss() method in the callback.
+
+If this callback is not registered, when the user performs pull-down dismissal, side-swipe dismissal, tapping the mask to dismiss, or tapping the close button, the sheet is dismissed normally without any other behavior.
+
+Side-swipe dismissal also includes side sliding (left/right swipe), the three-key Back button, and the keyboard ESC key.
+
+When the onWillSpringBackWhenDismiss callback is also registered, the spring-back behavior of pull-down dismissal is controlled by onWillSpringBackWhenDismiss.
+
+shouldDismiss and [onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md) are both interactive dismissal callbacks of the sheet. Registering both is not recommended. If you need to obtain the type of the dismissal operation and decide whether to dismiss, use [onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md) instead of shouldDismiss.
+
+It is recommended to use this in the [secondary confirmation](../../../ui/arkts-sheet-page.md#secondary-confirmation-capability) scenario.
+
+**Type:** (sheetDismiss: SheetDismiss) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void--><!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

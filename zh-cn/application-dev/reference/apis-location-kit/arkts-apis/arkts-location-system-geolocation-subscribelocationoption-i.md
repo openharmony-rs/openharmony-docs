@@ -24,55 +24,6 @@ export interface SubscribeLocationOption
 import { Geolocation, GeolocationResponse, GetLocationOption, GetLocationTypeOption, GetLocationTypeResponse, SubscribeLocationOption } from '@kit.LocationKit';
 ```
 
-## fail
-
-```TypeScript
-fail?: (data: string, code: number) => void
-```
-
-接口调用失败的回调函数。
-
-**起始版本：** 3
-
-**废弃版本：** 9
-
-**模型约束：** 此接口仅可在FA模型下使用。
-
-<!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void--><!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void-End-->
-
-**系统能力：** SystemCapability.Location.Location.Lite
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | string | 是 |  |
-| code | number | 是 |  |
-
-## success
-
-```TypeScript
-success: (data: GeolocationResponse) => void
-```
-
-位置信息发生变化的回调函数。
-
-**起始版本：** 3
-
-**废弃版本：** 9
-
-**模型约束：** 此接口仅可在FA模型下使用。
-
-<!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void--><!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void-End-->
-
-**系统能力：** SystemCapability.Location.Location.Lite
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [GeolocationResponse](arkts-location-system-geolocation-geolocationresponse-i.md) | 是 |  |
-
 ## coordType
 
 ```TypeScript
@@ -90,5 +41,45 @@ coordType?: string
 **模型约束：** 此接口仅可在FA模型下使用。
 
 <!--Device-SubscribeLocationOption-coordType?: string--><!--Device-SubscribeLocationOption-coordType?: string-End-->
+
+**系统能力：** SystemCapability.Location.Location.Lite
+
+## fail
+
+```TypeScript
+fail?: (data: string, code: number) => void
+```
+
+接口调用失败的回调函数。
+
+**类型：** (data: string, code: number) =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 9
+
+**模型约束：** 此接口仅可在FA模型下使用。
+
+<!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void--><!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void-End-->
+
+**系统能力：** SystemCapability.Location.Location.Lite
+
+## success
+
+```TypeScript
+success: (data: GeolocationResponse) => void
+```
+
+位置信息发生变化的回调函数。
+
+**类型：** (data: GeolocationResponse) =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 9
+
+**模型约束：** 此接口仅可在FA模型下使用。
+
+<!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void--><!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void-End-->
 
 **系统能力：** SystemCapability.Location.Location.Lite

@@ -26,6 +26,8 @@ close: SourceCloseCallback
 
 由应用程序实现的回调函数，用于处理资源关闭请求。
 
+**类型：** [SourceCloseCallback](arkts-media-media-sourceclosecallback-t.md)
+
 **起始版本：** 18
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
@@ -42,6 +44,8 @@ open: SourceOpenCallback
 
 由应用程序实现的回调函数，用于处理资源打开请求。
 
+**类型：** [SourceOpenCallback](arkts-media-media-sourceopencallback-t.md)
+
 **起始版本：** 18
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
@@ -57,6 +61,8 @@ read: SourceReadCallback
 ```
 
 由应用程序实现的回调函数，用于处理资源读取请求。
+
+**类型：** [SourceReadCallback](arkts-media-media-sourcereadcallback-t.md)
 
 **起始版本：** 18
 

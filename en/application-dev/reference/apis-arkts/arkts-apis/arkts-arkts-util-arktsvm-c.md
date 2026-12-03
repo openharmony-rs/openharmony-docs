@@ -201,17 +201,6 @@ Sets whether to enable multithreading detection. When **enabled** is set to **tr
 | enabled | boolean | Yes | Controls whether to enable multithreading detection. **true** means enabling the detection, and **false** means disabling it. |
 | options | [MultithreadingDetectionOptions](arkts-arkts-util-multithreadingdetectionoptions-i.md) | No | Optional configuration items<br>**Since:** 26.0.0 |
 
-**Examples**
-
-```TypeScript
-import { util } from '@kit.ArkTS';
-
-// Enable multithreading detection.
-util.ArkTSVM.setMultithreadingDetectionEnabled(true);
-// Disable multithreading detection.
-util.ArkTSVM.setMultithreadingDetectionEnabled(false);
-```
-
 ## setTrackGlobalRef
 
 ```TypeScript

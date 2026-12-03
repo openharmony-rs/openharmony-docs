@@ -22,63 +22,6 @@ interface Watcher
 import { hiAppEvent } from '@kit.PerformanceAnalysisKit';
 ```
 
-## onReceive
-
-```TypeScript
-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void
-```
-
-订阅实时回调函数，与回调函数onTrigger同时存在时，只触发此回调，函数入参说明如下：
-
-domain：回调事件的领域名称；
-
-appEventGroups：回调事件集合。
-
-**起始版本：** 11
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void--><!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void-End-->
-
-**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| domain | string | 是 |  |
-| appEventGroups | Array&lt;[AppEventGroup](arkts-performanceanalysis-hiappevent-appeventgroup-i.md)&gt; | 是 |  |
-
-## onTrigger
-
-```TypeScript
-onTrigger?: (curRow: number, curSize: number, holder: AppEventPackageHolder) => void
-```
-
-订阅回调函数，需要与回调触发条件triggerCondition一同传入才会生效，函数入参说明如下：
-
-curRow：在本次回调触发时的订阅事件总数量；
-
-curSize：在本次回调触发时的订阅事件总大小，单位为byte；
-
-holder：订阅数据持有者对象，可以通过其对订阅事件进行处理。
-
-**起始版本：** 9
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void--><!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void-End-->
-
-**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| curRow | number | 是 |  |
-| curSize | number | 是 |  |
-| holder | [AppEventPackageHolder](arkts-performanceanalysis-hiappevent-appeventpackageholder-c.md) | 是 |  |
-
 ## appEventFilters
 
 ```TypeScript
@@ -112,6 +55,52 @@ name: string
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-Watcher-name: string--><!--Device-Watcher-name: string-End-->
+
+**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
+
+## onReceive
+
+```TypeScript
+onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void
+```
+
+订阅实时回调函数，与回调函数onTrigger同时存在时，只触发此回调，函数入参说明如下：
+
+domain：回调事件的领域名称；
+
+appEventGroups：回调事件集合。
+
+**类型：** (domain: string, appEventGroups: Array&lt;[AppEventGroup](arkts-performanceanalysis-hiappevent-appeventgroup-i.md)&gt;) =&gt; void
+
+**起始版本：** 11
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void--><!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void-End-->
+
+**系统能力：** SystemCapability.HiviewDFX.HiAppEvent
+
+## onTrigger
+
+```TypeScript
+onTrigger?: (curRow: number, curSize: number, holder: AppEventPackageHolder) => void
+```
+
+订阅回调函数，需要与回调触发条件triggerCondition一同传入才会生效，函数入参说明如下：
+
+curRow：在本次回调触发时的订阅事件总数量；
+
+curSize：在本次回调触发时的订阅事件总大小，单位为byte；
+
+holder：订阅数据持有者对象，可以通过其对订阅事件进行处理。
+
+**类型：** (curRow: number, curSize: number, holder: AppEventPackageHolder) =&gt; void
+
+**起始版本：** 9
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void--><!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void-End-->
 
 **系统能力：** SystemCapability.HiviewDFX.HiAppEvent
 

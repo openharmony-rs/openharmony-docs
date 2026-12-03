@@ -4,7 +4,7 @@
 interface DeviceEventStats
 ```
 
-FA模型的使用信息属性集合。
+提供通知、系统事件的统计信息。
 
 **起始版本：** 9
 
@@ -44,7 +44,7 @@ count: number
 eventId: number
 ```
 
-应用事件类型。
+通知、系统事件类型。
 
 **类型：** number
 

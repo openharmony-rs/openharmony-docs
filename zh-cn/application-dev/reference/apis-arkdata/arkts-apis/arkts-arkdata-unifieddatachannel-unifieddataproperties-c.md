@@ -18,24 +18,6 @@ class UnifiedDataProperties
 import { unifiedDataChannel } from '@kit.ArkData';
 ```
 
-## getDelayData
-
-```TypeScript
-getDelayData?: GetDelayData
-```
-
-延迟获取数据回调。当前只支持同设备剪贴板场景，当用户从剪贴板读取数据时触发该回调。非必填字段，默认值为undefined。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-UnifiedDataProperties-getDelayData?: GetDelayData--><!--Device-UnifiedDataProperties-getDelayData?: GetDelayData-End-->
-
-**系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
-
 ## extras
 
 ```TypeScript
@@ -53,6 +35,26 @@ extras?: Record<string, object>
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-UnifiedDataProperties-extras?: Record<string, object>--><!--Device-UnifiedDataProperties-extras?: Record<string, object>-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
+
+## getDelayData
+
+```TypeScript
+getDelayData?: GetDelayData
+```
+
+延迟获取数据回调。当前只支持同设备剪贴板场景，当用户从剪贴板读取数据时触发该回调。非必填字段，默认值为undefined。
+
+**类型：** [GetDelayData](arkts-arkdata-unifieddatachannel-getdelaydata-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-UnifiedDataProperties-getDelayData?: GetDelayData--><!--Device-UnifiedDataProperties-getDelayData?: GetDelayData-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
 

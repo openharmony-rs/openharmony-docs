@@ -37,7 +37,8 @@ Used in the scenario where the component user unsubscribes from the asynchronous
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'asyncReceiverRegister' | Yes | Event type. The value is **'asyncReceiverRegister'**, which indicates unsubscribing from the asynchronous registration callback of the extension Ability. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback for the asynchronous registration event. If this parameter is left empty, all asynchronous registration callbacks of the extension Ability are unsubscribed.<br> If it is not empty, the corresponding asynchronous registration callback is unsubscribed.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | No | Callback for the asynchronous registration event. If this parameter is left empty, all asynchronous registration callbacks of the extension Ability are unsubscribed.<br> If it is not empty, the corresponding asynchronous registration callback is unsubscribed.<br>**Since:** 11 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback for the asynchronous registration event. If this parameter is left empty, all asynchronous registration callbacks of the extension Ability are unsubscribed.<br> If it is not empty, the corresponding asynchronous registration callback is unsubscribed.<br>**Since:** 18 |
 
 ## off('syncReceiverRegister')
 
@@ -62,7 +63,8 @@ Used in the scenario where the component user unsubscribes from the synchronous 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'syncReceiverRegister' | Yes | Event type. The value is **'syncReceiverRegister'**, which indicates unsubscribing from the synchronous registration callback of the extension Ability. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback for the synchronous registration event. If this parameter is left empty, it indicates unsubscribing from all callbacks triggered after the synchronous registration of the extension Ability.<br> If this parameter is not empty, it indicates unsubscribing from the corresponding synchronous registration callback.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | No | Callback for the synchronous registration event. If this parameter is left empty, it indicates unsubscribing from all callbacks triggered after the synchronous registration of the extension Ability.<br> If this parameter is not empty, it indicates unsubscribing from the corresponding synchronous registration callback.<br>**Since:** 11 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback for the synchronous registration event. If this parameter is left empty, it indicates unsubscribing from all callbacks triggered after the synchronous registration of the extension Ability.<br> If this parameter is not empty, it indicates unsubscribing from the corresponding synchronous registration callback.<br>**Since:** 18 |
 
 ## on('asyncReceiverRegister')
 
@@ -95,7 +97,8 @@ Subscribes to asynchronous registration of the started UIExtensionAbility throug
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'asyncReceiverRegister' | Yes | Event type. The value is **'asyncReceiverRegister'**, indicating subscription to the asynchronous registration callback of the extended Ability. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback invoked when the extended Ability registers **setReceiveDataCallback**.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the extended Ability registers **setReceiveDataCallback**.<br>**Since:** 11 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback invoked when the extended Ability registers **setReceiveDataCallback**.<br>**Since:** 18 |
 
 ## on('syncReceiverRegister')
 
@@ -120,7 +123,8 @@ Subscribes to synchronous registration of the started UIExtensionAbility through
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'syncReceiverRegister' | Yes | Event type. The value is **'syncReceiverRegister'**, indicating subscription to the synchronous registration callback of the extension Ability. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback invoked when the extension Ability registers **setReceiveDataForResultCallback**.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the extension Ability registers **setReceiveDataForResultCallback**.<br>**Since:** 11 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback invoked when the extension Ability registers **setReceiveDataForResultCallback**.<br>**Since:** 18 |
 
 ## send
 
@@ -150,6 +154,7 @@ Used in the scenario where the component user sends data to the launched Ability
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| data | object | Yes | Data asynchronously sent to the launched **UIExtensionAbility**. In versions earlier than API version 18, the type of data is Object.<br>**Since:** 10 - 17 |
 | data | Record&lt;string, Object&gt; | Yes | Data asynchronously sent to the launched **UIExtensionAbility**. In versions earlier than API version 18, the type of data is Object.<br>**Since:** 18 |
 
 ## sendSync
@@ -174,6 +179,7 @@ Used in the scenario where the component user sends data to the launched Ability
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| data | object | Yes | Data synchronously sent to the launched **UIExtensionAbility**. Before API version 18, the type of data is Object.<br>**Since:** 11 - 17 |
 | data | Record&lt;string, Object&gt; | Yes | Data synchronously sent to the launched **UIExtensionAbility**. Before API version 18, the type of data is Object.<br>**Since:** 18 |
 
 **Return value:**

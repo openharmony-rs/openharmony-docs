@@ -261,77 +261,6 @@ copy(sourceUri: string, destUri: string, force?: boolean): Promise<Array<CopyRes
 | --- | --- |
 | Promise&lt;Array&lt;[CopyResult](arkts-corefile-fileaccess-copyresult-i-sys.md)&gt;&gt; | 返回 copyresult 数组。copyResult 为复制操作失败的返回信息；复制成功无返回信息。 |
 
-<!--Del-->
-**示例**
-
-```TypeScript
-import { BusinessError } from '@ohos.base';
-// 以内置存储目录为例
-// 示例代码中的sourceFile表示Download目录下的源文件(夹)，destFile表示Download目录下的目标文件夹，该uri对应fileInfo中的uri
-// 开发者应根据自己实际获取的uri进行开发
-let sourceFile: string = "file://docs/storage/Users/currentUser/Download/1.txt";
-let destFile: string = "file://docs/storage/Users/currentUser/Download/test";
-// fileAccessHelper 参考 fileAccess.createFileAccessHelper 示例代码获取
-let fileAccessHelper : fileAccess.FileAccessHelper|undefined;
-try {
-  if (fileAccessHelper != undefined) {
-    fileAccessHelper.copy(sourceFile, destFile, async (err: BusinessError, copyResult: Array<fileAccess.CopyResult>) => {
-      if (err) {
-        console.error("copy failed, errCode:" + err.code + ", errMessage:" + err.message);
-      }
-      if (copyResult.length === 0) {
-        console.info("copy success");
-      } else {
-        for (let i = 0; i < copyResult.length; i++) {
-          console.error("errCode" + copyResult[i].errCode);
-          console.error("errMsg" + copyResult[i].errMsg);
-          console.error("sourceUri" + copyResult[i].sourceUri);
-          console.error("destUri" + copyResult[i].destUri);
-        }
-      }
-    });
-  }
-} catch (err) {
-  let error: BusinessError = err as BusinessError;
-  console.error("copy failed, errCode:" + error.code + ", errMessage:" + error.message);
-}
-```
-
-```TypeScript
-import { BusinessError } from '@ohos.base';
-// 以内置存储目录为例
-// 示例代码中的sourceFile表示Download目录下的源文件(夹)，destFile表示Download目录下的目标文件夹，该uri对应fileInfo中的uri
-// 开发者应根据自己实际获取的uri进行开发
-let sourceFile: string = "file://docs/storage/Users/currentUser/Download/1.txt";
-let destFile: string = "file://docs/storage/Users/currentUser/Download/test";
-// fileAccessHelper 参考 fileAccess.createFileAccessHelper 示例代码获取
-let fileAccessHelper : fileAccess.FileAccessHelper|undefined;
-try {
-  if (fileAccessHelper != undefined) {
-    fileAccessHelper.copy(sourceFile, destFile, true, async (err: BusinessError, copyResult: Array<fileAccess.CopyResult>) => {
-      if (err) {
-        console.error("copy failed, errCode:" + err.code + ", errMessage:" + err.message);
-      }
-      if (copyResult.length === 0) {
-        console.info("copy success");
-      } else {
-        for (let i = 0; i < copyResult.length; i++) {
-          console.error("errCode" + copyResult[i].errCode);
-          console.error("errMsg" + copyResult[i].errMsg);
-          console.error("sourceUri" + copyResult[i].sourceUri);
-          console.error("destUri" + copyResult[i].destUri);
-        }
-      }
-    });
-  }
-} catch (err) {
-  let error: BusinessError = err as BusinessError;
-  console.error("copy failed, errCode:" + error.code + ", errMessage:" + error.message);
-}
-```
-
-<!--DelEnd-->
-
 ## copy
 
 ```TypeScript
@@ -536,33 +465,6 @@ copyFile(sourceUri: string, destUri: string, fileName: string): Promise<string>
 | 14300003 | Fail to get fileextension info |
 | 14300004 | Get wrong result |
 
-<!--Del-->
-**示例**
-
-```TypeScript
-import { BusinessError } from '@ohos.base';
-// 以内置存储目录为例
-// 示例代码中的sourceFile表示Download目录下的源文件(夹)，destFile表示Download目录下的目标文件夹，该uri对应fileInfo中的uri
-// 开发者应根据自己实际获取的uri进行开发
-let sourceFile: string = "file://docs/storage/Users/currentUser/Download/1.txt";
-let destFile: string = "file://docs/storage/Users/currentUser/Download/test";
-let fileName: string = "2.txt";
-// fileAccessHelper 参考 fileAccess.createFileAccessHelper 示例代码获取
-let fileAccessHelper : fileAccess.FileAccessHelper|undefined;
-try {
-  if (fileAccessHelper != undefined) {
-    fileAccessHelper.copyFile(sourceFile, destFile, fileName, async (err: BusinessError, copyResult: string) => {
-          console.info("copyResult uri: " + copyResult);
-    });
-  }
-} catch (err) {
-  let error: BusinessError = err as BusinessError;
-  console.error("copy failed, errCode:" + error.code + ", errMessage:" + error.message);
-}
-```
-
-<!--DelEnd-->
-
 ## copyFile
 
 ```TypeScript
@@ -628,7 +530,27 @@ copyFile(sourceUri: string, destUri: string, fileName: string, callback: AsyncCa
 <!--Del-->
 **示例**
 
-参见 [copyFile](#copyfile)
+```TypeScript
+import { BusinessError } from '@ohos.base';
+// 以内置存储目录为例
+// 示例代码中的sourceFile表示Download目录下的源文件(夹)，destFile表示Download目录下的目标文件夹，该uri对应fileInfo中的uri
+// 开发者应根据自己实际获取的uri进行开发
+let sourceFile: string = "file://docs/storage/Users/currentUser/Download/1.txt";
+let destFile: string = "file://docs/storage/Users/currentUser/Download/test";
+let fileName: string = "2.txt";
+// fileAccessHelper 参考 fileAccess.createFileAccessHelper 示例代码获取
+let fileAccessHelper : fileAccess.FileAccessHelper|undefined;
+try {
+  if (fileAccessHelper != undefined) {
+    fileAccessHelper.copyFile(sourceFile, destFile, fileName, async (err: BusinessError, copyResult: string) => {
+          console.info("copyResult uri: " + copyResult);
+    });
+  }
+} catch (err) {
+  let error: BusinessError = err as BusinessError;
+  console.error("copy failed, errCode:" + error.code + ", errMessage:" + error.message);
+}
+```
 
 <!--DelEnd-->
 
@@ -2119,77 +2041,6 @@ moveItem(sourceUri: string, destUri: string, force?: boolean): Promise<Array<Mov
 | 14300002 | Invalid uri |
 | 14300003 | Fail to get fileextension info |
 | 14300004 | Get wrong result |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-import { BusinessError } from '@ohos.base';
-// 以内置存储目录为例
-// 示例代码中的sourceFile表示Download目录下的源文件(夹)，destFile表示Download目录下的目标文件夹，该uri对应fileInfo中的uri
-// 开发者应根据自己实际获取的uri进行开发
-let sourceUri: string = "file://docs/storage/Users/currentUser/Download/1.txt";
-let destUri: string = "file://docs/storage/Users/currentUser/Download/test";
-// fileAccessHelper 参考 fileAccess.createFileAccessHelper 示例代码获取
-let fileAccessHelper : fileAccess.FileAccessHelper|undefined;
-try {
-  if (fileAccessHelper != undefined) {
-    fileAccessHelper.moveItem(sourceUri, destUri, async (err: BusinessError, moveResult: Array<fileAccess.MoveResult>) => {
-      if (err) {
-        console.error("moveItem failed, errCode:" + err.code + ", errMessage:" + err.message);
-      }
-      if (moveResult.length === 0) {
-        console.info("moveItem success");
-      } else {
-        for (let i = 0; i < moveResult.length; i++) {
-          console.error("errCode" + moveResult[i].errCode);
-          console.error("errMsg" + moveResult[i].errMsg);
-          console.error("sourceUri" + moveResult[i].sourceUri);
-          console.error("destUri" + moveResult[i].destUri);
-        }
-      }
-    });
-  }
-} catch (err) {
-  let error: BusinessError = err as BusinessError;
-  console.error("moveItem failed, errCode:" + error.code + ", errMessage:" + error.message);
-}
-```
-
-```TypeScript
-import { BusinessError } from '@ohos.base';
-// 以内置存储目录为例
-// 示例代码中的sourceFile表示Download目录下的源文件(夹)，destFile表示Download目录下的目标文件夹，该uri对应fileInfo中的uri
-// 开发者应根据自己实际获取的uri进行开发
-let sourceUri: string = "file://docs/storage/Users/currentUser/Download/1.txt";
-let destUri: string = "file://docs/storage/Users/currentUser/Download/test";
-// fileAccessHelper 参考 fileAccess.createFileAccessHelper 示例代码获取
-let fileAccessHelper : fileAccess.FileAccessHelper|undefined;
-try {
-  if (fileAccessHelper != undefined) {
-    fileAccessHelper.moveItem(sourceUri, destUri, true, async (err: BusinessError, moveResult: Array<fileAccess.MoveResult>) => {
-      if (err) {
-        console.error("moveItem failed, errCode:" + err.code + ", errMessage:" + err.message);
-      }
-      if (moveResult.length === 0) {
-        console.info("moveItem success");
-      } else {
-        for (let i = 0; i < moveResult.length; i++) {
-          console.error("errCode" + moveResult[i].errCode);
-          console.error("errMsg" + moveResult[i].errMsg);
-          console.error("sourceUri" + moveResult[i].sourceUri);
-          console.error("destUri" + moveResult[i].destUri);
-        }
-      }
-    });
-  }
-} catch (err) {
-  let error: BusinessError = err as BusinessError;
-  console.error("moveItem failed, errCode:" + error.code + ", errMessage:" + error.message);
-}
-```
-
-<!--DelEnd-->
 
 ## moveItem
 

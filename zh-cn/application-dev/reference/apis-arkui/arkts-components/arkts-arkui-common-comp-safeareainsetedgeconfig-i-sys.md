@@ -68,7 +68,7 @@ spacing?: LengthMetrics
 
 边缘内容与主体内容之间、指向容器内部的间隔。支持的单位为 vp、px、fp、lpx，取值须为非负有限值；不支持百分比或资源值。默认值：`0vp`。省略或传入非法值时回退为 `0vp`，不清除有效内容。间隔在内容测量之后计入占用，不预先扣减内容的测量空间。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 26.1.0
 

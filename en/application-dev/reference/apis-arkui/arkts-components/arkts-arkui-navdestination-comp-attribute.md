@@ -46,6 +46,7 @@ Sets the icon of the back button on the title bar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) | Yes | Icon of the back button on the title bar.<br>**Since:** 11 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | Yes | Icon of the back button on the title bar.<br>**Since:** 12 |
 
 ## backButtonIcon
@@ -331,7 +332,7 @@ Specifies whether to hide the title bar.
 hideTitleBar(hide: boolean, animated: boolean)
 ```
 
-Specifies whether to hide the title bar. Compared with [hideTitleBar](#hidetitlebar-1), this API adds the capability to control whether to animate the visibility change of the title bar.
+Specifies whether to hide the title bar. Compared with [hideTitleBar](#hidetitlebar), this API adds the capability to control whether to animate the visibility change of the title bar.
 
 **Since:** 13
 
@@ -449,7 +450,7 @@ Sets the menu items in the upper right corner of the page. If this attribute is 
 menus(items: Array<NavigationMenuItem> | CustomBuilder, options?: NavigationMenuOptions)
 ```
 
-Sets the menu items in the upper right corner of the page. If this attribute is not set, no menu item is displayed. Compared with [menus](#menus-1), this API adds menu options. When the value type is Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt;, the menu shows a maximum of three icons in portrait mode and a maximum of five icons in landscape mode, with excess icons (if any) placed under the automatically generated **More** icon.
+Sets the menu items in the upper right corner of the page. If this attribute is not set, no menu item is displayed. Compared with [menus](#menus), this API adds menu options. When the value type is Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt;, the menu shows a maximum of three icons in portrait mode and a maximum of five icons in landscape mode, with excess icons (if any) placed under the automatically generated **More** icon.
 
 > **NOTE:** 
 > 
@@ -530,7 +531,7 @@ Triggered when the **NavDestination** component becomes active (on top of the st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | Yes | Reason why the **NavDestination** component switches from active to inactive. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | Yes | Reason why the **NavDestination** component switches from active to inactive. |
 
 ## onBackPressed
 
@@ -580,7 +581,8 @@ Triggered when the navigation destination page is hidden. Starting from API vers
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | Yes | Triggered when the navigation destination page is hidden. <br>In versions earlier than API version 21, the callback is a basic callback without parameters. <br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**Since:** 21 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Triggered when the navigation destination page is hidden. <br>In versions earlier than API version 21, the callback is a basic callback without parameters. <br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**Since:** 10 - 20 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | Yes | Triggered when the navigation destination page is hidden. <br>In versions earlier than API version 21, the callback is a basic callback without parameters. <br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**Since:** 21 |
 
 ## onInactive
 
@@ -608,7 +610,7 @@ Triggered when the **NavDestination** component becomes inactive (not on top of 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | Yes | Reason why the **NavDestination** component switches from active to inactive. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | Yes | Reason why the **NavDestination** component switches from active to inactive. |
 
 ## onNewParam
 
@@ -638,7 +640,7 @@ Triggered when a **NavDestination** page that already exists in the stack is mov
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[ESObject](../../apis-default/arkts-apis/arkts-esobject-t.md)&gt;&gt; | Yes | Callback triggered by **onNewParam**, with the parameter being the data passed to the target page during navigation. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[ESObject](../../apis-default/arkts-apis/arkts-esobject-t.md)&gt;&gt; | Yes | Callback triggered by **onNewParam**, with the parameter being the data passed to the target page during navigation. |
 
 ## onReady
 
@@ -720,7 +722,7 @@ Triggered when the **NavDestination** component returns.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[ESObject](../../apis-default/arkts-apis/arkts-esobject-t.md)&gt;&gt; | Yes | Indicates callback when pop to the navDestination with result. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[ESObject](../../apis-default/arkts-apis/arkts-esobject-t.md)&gt;&gt; | Yes | Indicates callback when pop to the navDestination with result. |
 
 ## onSaveState
 
@@ -770,7 +772,8 @@ Triggered when the navigation destination page is displayed. Starting from API v
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | Yes | Triggered when the navigation destination page is displayed. <br>In versions earlier than API version 21, the callback is a basic callback without parameters. <br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**Since:** 21 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Triggered when the navigation destination page is displayed. <br>In versions earlier than API version 21, the callback is a basic callback without parameters. <br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**Since:** 10 - 20 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | Yes | Triggered when the navigation destination page is displayed. <br>In versions earlier than API version 21, the callback is a basic callback without parameters. <br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**Since:** 21 |
 
 ## onWillAppear
 
@@ -798,7 +801,7 @@ Called when the **NavDestination** component is about to be mounted. The routing
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Called when the **NavDestination** component is about to be mounted. The routing stack can be modified in the callback, and the modification takes effect in the current frame. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Called when the **NavDestination** component is about to be mounted. The routing stack can be modified in the callback, and the modification takes effect in the current frame. |
 
 ## onWillDisappear
 
@@ -826,7 +829,7 @@ Called when the the **NavDestination** component is about to be unmounted (or wh
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Called when the the **NavDestination** component is about to be unmounted (or when the transition animation, if any, is about to start). |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Called when the the **NavDestination** component is about to be unmounted (or when the transition animation, if any, is about to start). |
 
 ## onWillHide
 
@@ -854,7 +857,7 @@ Called when the **NavDestination** component is about to be hidden.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Called when the **NavDestination** component is about to be hidden. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Called when the **NavDestination** component is about to be hidden. |
 
 ## onWillShow
 
@@ -882,7 +885,7 @@ Called when the **NavDestination** component is about to display.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Called when the **NavDestination** component is about to display. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Called when the **NavDestination** component is about to display. |
 
 ## preferredOrientation
 
@@ -945,7 +948,7 @@ Sets whether the **NavDestination** component is recoverable. If set to recovera
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| recoverable | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Whether the **NavDestination** component is recoverable. By default, it is not recoverable. <br>Default value: **false**. <br>**true**: The **NavDestination** component is recoverable. <br>**false**: The **NavDestination** component is not recoverable. |
+| recoverable | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Whether the **NavDestination** component is recoverable. By default, it is recoverable. <br>Default value: **true**. <br>**true**: The **NavDestination** component is recoverable. <br>**false**: The **NavDestination** component is not recoverable. |
 
 ## systemBarStyle
 
@@ -978,7 +981,7 @@ Sets the style of the system status bar when this **NavDestination** page is dis
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;SystemBarStyle&gt; | Yes | Style of the system status bar. |
+| style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[SystemBarStyle](../arkts-apis/arkts-arkui-window-systembarstyle-i.md)&gt; | Yes | Style of the system status bar. |
 
 ## systemTransition
 
@@ -1029,6 +1032,7 @@ Sets the page title. When the title string is too long: (1) If no subtitle is se
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavDestinationCommonTitle](arkts-arkui-navdestination-comp-navdestinationcommontitle-i.md) &#124; [NavDestinationCustomTitle](arkts-arkui-navdestination-comp-navdestinationcustomtitle-i.md) | Yes | Page title.<br>**Since:** 9 - 13 |
 | value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavDestinationCommonTitle](arkts-arkui-navdestination-comp-navdestinationcommontitle-i.md) &#124; [NavDestinationCustomTitle](arkts-arkui-navdestination-comp-navdestinationcustomtitle-i.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Page title.<br>**Since:** 14 |
 | options | [NavigationTitleOptions](arkts-arkui-navigation-comp-navigationtitleoptions-i.md) | No | Title bar options.<br>**Since:** 12 |
 

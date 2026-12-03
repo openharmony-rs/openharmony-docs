@@ -22,13 +22,7 @@ Generates an **edgeWidths** object with the specified edge width for all edges.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| all | number | Yes | Edge width, in vp. <br>Value range: [0, +∞) <br>A negative value is treated as the default value. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [Edges](arkts-arkui-graphics-edges-i.md)&lt;number&gt; | **edgeWidths** object whose edge widths are all at the specified value. |
+| all | number | Yes | Edge width, in vp. <br>Value range: [0, +∞) <br>A negative value is treated as the default value. @returns { Edges<number> } **edgeWidths** object whose edge widths are all at the specified value. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 **Examples**
 

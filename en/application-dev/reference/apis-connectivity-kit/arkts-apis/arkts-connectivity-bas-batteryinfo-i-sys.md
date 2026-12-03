@@ -26,7 +26,7 @@ import { bas } from '@kit.ConnectivityKit';
 batteryLevel: number
 ```
 
-battery value of the device. `-1` means no power information.
+Battery value of the device. `-1` means no power information.
 
 **Type:** number
 
@@ -48,7 +48,7 @@ deviceId: BluetoothAddress
 
 Identify of the discovery device.
 
-**Type:** BluetoothAddress
+**Type:** [BluetoothAddress](arkts-connectivity-common-bluetoothaddress-i.md)
 
 **Since:** 26.0.0
 

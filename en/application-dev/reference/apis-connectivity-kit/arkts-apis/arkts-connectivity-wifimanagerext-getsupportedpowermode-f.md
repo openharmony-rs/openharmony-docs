@@ -36,20 +36,6 @@ Obtains the supported power modes. This API uses a promise to return the result.
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. |
 | [2701000](../errorcode-wifi.md#2701000-ap-extension-module-error) | Operation failed. |
 
-**Examples**
-
-```TypeScript
-import { wifiManagerExt } from '@kit.ConnectivityKit';
-
-wifiManagerExt.getSupportedPowerMode((err, data: wifiManagerExt.PowerMode[]) => {
-    if (err) {
-        console.error("get supported power mode info error: ", err);
-        return;
-    }
-    console.info("get supported power mode info: " + JSON.stringify(data));
-});
-```
-
 
 ## getSupportedPowerMode
 
@@ -83,4 +69,14 @@ Obtains the supported power modes. This API uses an asynchronous callback to ret
 
 **Examples**
 
-See [getSupportedPowerMode](#getsupportedpowermode)
+```TypeScript
+import { wifiManagerExt } from '@kit.ConnectivityKit';
+
+wifiManagerExt.getSupportedPowerMode((err, data: wifiManagerExt.PowerMode[]) => {
+    if (err) {
+        console.error("get supported power mode info error: ", err);
+        return;
+    }
+    console.info("get supported power mode info: " + JSON.stringify(data));
+});
+```

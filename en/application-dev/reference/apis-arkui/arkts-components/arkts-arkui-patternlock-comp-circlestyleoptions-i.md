@@ -94,7 +94,7 @@ Default value: approximately 1.833 times (that is, 11/6) of [circleRadius](arkts
 
 Value range: greater than 0.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 12
 

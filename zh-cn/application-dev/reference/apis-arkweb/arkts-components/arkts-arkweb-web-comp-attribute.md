@@ -20,6 +20,28 @@ Web组件属性用于在ArkUI声明式语法下以链式调用的方式配置Web
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
+## adaptToHandedness
+
+```TypeScript
+adaptToHandedness(mode: WebHandednessFollowMode)
+```
+
+设置Web组件内网页弹框（时间选择器/文件选择器等）握姿适配模式。启用时，宽屏设备（应用窗口宽度大于600vp）上点击网页内date/time/datetime-local/file类型的input元素，系统弹框在被点击元素附近弹出。禁用后，弹框保持当前布局（屏幕中央或底部），与未设置该属性时一致。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WebAttribute-adaptToHandedness(mode: WebHandednessFollowMode): WebAttribute--><!--Device-WebAttribute-adaptToHandedness(mode: WebHandednessFollowMode): WebAttribute-End-->
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| mode | [WebHandednessFollowMode](arkts-arkweb-web-comp-webhandednessfollowmode-e.md) | 是 | 握姿适配模式。 |
+
 ## aiSessionOptions
 
 ```TypeScript
@@ -1234,6 +1256,7 @@ javaScriptProxy(javaScriptProxy: JavaScriptProxy)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| javaScriptProxy | object | 是 | 参与注册的对象。只能声明方法，不能声明属性。<br>传入undefined或null时不将javaScriptProxy中的ArkTS对象注册到Web组件中。<br>**适用版本：** 8 - 11 |
 | javaScriptProxy | [JavaScriptProxy](arkts-arkweb-web-comp-javascriptproxy-i.md) | 是 | 参与注册的对象。只能声明方法，不能声明属性。<br>传入undefined或null时不将javaScriptProxy中的ArkTS对象注册到Web组件中。<br>**适用版本：** 12 |
 
 ## keyboardAppearance
@@ -1563,6 +1586,7 @@ nestedScroll(value: NestedScrollOptions | NestedScrollOptionsExt)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | [NestedScrollOptions](../../apis-arkui/arkts-components/arkts-arkui-common-comp-nestedscrolloptions-i.md) | 是 | 可滚动组件滚动时的嵌套滚动选项。<br> value为NestedScrollOptions（向前、向后两个方向）类型时，scrollForward、scrollBackward默认滚动选项为[NestedScrollMode.SELF_FIRST](../../apis-arkui/arkts-apis/arkts-arkui-nestedscrollmode-e.md)。<br> value为NestedScrollOptionsExt（上下左右四个方向）类型时，scrollUp、scrollDown、scrollLeft、scrollRight默认滚动选项为NestedScrollMode.SELF_FIRST。<br>**适用版本：** 11 - 13 |
 | value | [NestedScrollOptions](../../apis-arkui/arkts-components/arkts-arkui-common-comp-nestedscrolloptions-i.md) &#124; [NestedScrollOptionsExt](arkts-arkweb-web-comp-nestedscrolloptionsext-i.md) | 是 | 可滚动组件滚动时的嵌套滚动选项。<br> value为NestedScrollOptions（向前、向后两个方向）类型时，scrollForward、scrollBackward默认滚动选项为[NestedScrollMode.SELF_FIRST](../../apis-arkui/arkts-apis/arkts-arkui-nestedscrollmode-e.md)。<br> value为NestedScrollOptionsExt（上下左右四个方向）类型时，scrollUp、scrollDown、scrollLeft、scrollRight默认滚动选项为NestedScrollMode.SELF_FIRST。<br>**适用版本：** 14 |
 
 ## onActivateContent
@@ -1633,6 +1657,7 @@ onAlert(callback: Callback<OnAlertEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页触发alert()告警弹窗时触发。<br>返回值boolean。当回调返回true时，应用可调用自定义弹窗能力（包括确认和取消），并根据用户的确认或取消操作调用JsResult通知Web组件最终确认结果。当回调返回false时，弹窗的处理结果会被视为取消。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnAlertEvent](arkts-arkweb-web-comp-onalertevent-i.md), boolean&gt; | 是 | 网页触发alert()告警弹窗时触发。<br>返回值boolean。当回调返回true时，应用可调用自定义弹窗能力（包括确认和取消），并根据用户的确认或取消操作调用JsResult通知Web组件最终确认结果。当回调返回false时，弹窗的处理结果会被视为取消。<br>**适用版本：** 12 |
 
 ## onAudioStateChanged
@@ -1681,6 +1706,7 @@ onBeforeUnload(callback: Callback<OnBeforeUnloadEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 即将完成页面刷新或关闭当前页面时触发。<br>返回值boolean。当回调返回true时，应用可以调用自定义弹窗能力（包括确认和取消），并且需要根据用户的确认或取消操作调用JsResult通知Web组件最终是否离开当前页面。当回调返回false时，函数中绘制的自定义弹窗无效。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnBeforeUnloadEvent](arkts-arkweb-web-comp-onbeforeunloadevent-i.md), boolean&gt; | 是 | 即将完成页面刷新或关闭当前页面时触发。<br>返回值boolean。当回调返回true时，应用可以调用自定义弹窗能力（包括确认和取消），并且需要根据用户的确认或取消操作调用JsResult通知Web组件最终是否离开当前页面。当回调返回false时，函数中绘制的自定义弹窗无效。<br>**适用版本：** 12 |
 
 ## onCameraCaptureStateChange
@@ -1741,6 +1767,7 @@ onClientAuthenticationRequest(callback: Callback<OnClientAuthenticationEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当需要用户提供的SSL客户端证书时触发的回调。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnClientAuthenticationEvent](arkts-arkweb-web-comp-onclientauthenticationevent-i.md)&gt; | 是 | 当需要用户提供的SSL客户端证书时触发的回调。<br>**适用版本：** 12 |
 
 ## onConfirm
@@ -1763,6 +1790,7 @@ onConfirm(callback: Callback<OnConfirmEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页调用confirm()告警时触发。<br>返回值boolean。当回调返回true时，应用可以调用自定义弹窗能力（包括确认和取消），并且需要根据用户的确认或取消操作调用JsResult通知Web组件最终确认结果。当回调返回false时，弹窗的处理结果会被视为取消。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnConfirmEvent](arkts-arkweb-web-comp-onconfirmevent-i.md), boolean&gt; | 是 | 网页调用confirm()告警时触发。<br>返回值boolean。当回调返回true时，应用可以调用自定义弹窗能力（包括确认和取消），并且需要根据用户的确认或取消操作调用JsResult通知Web组件最终确认结果。当回调返回false时，弹窗的处理结果会被视为取消。<br>**适用版本：** 12 |
 
 ## onConsole
@@ -1785,6 +1813,7 @@ onConsole(callback: Callback<OnConsoleEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页收到JavaScript控制台消息时触发。<br>返回值boolean。当返回true时，该条消息将不会再打印至hilog日志，返回false时仍会打印至hilog日志。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnConsoleEvent](arkts-arkweb-web-comp-onconsoleevent-i.md), boolean&gt; | 是 | 网页收到JavaScript控制台消息时触发。<br>返回值boolean。当返回true时，该条消息将不会再打印至hilog日志，返回false时仍会打印至hilog日志。<br>**适用版本：** 12 |
 
 ## onContextMenuHide
@@ -1829,6 +1858,7 @@ onContextMenuShow(callback: Callback<OnContextMenuShowEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 调用以允许自定义显示上下文菜单时触发的回调。[9 - 11 版本起支持] |
 | callback | Callback&lt;[OnContextMenuShowEvent](arkts-arkweb-web-comp-oncontextmenushowevent-i.md), boolean&gt; | 是 | 调用时触发的回调，以允许自定义显示上下文菜单。<br>返回值boolean。返回true表示触发自定义菜单，返回false表示触发的自定义菜单无效，将使用系统默认菜单。<br>**适用版本：** 12 |
 
 ## onContextMenuUpdate
@@ -1901,6 +1931,7 @@ onDataResubmitted(callback: Callback<OnDataResubmittedEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页表单可以重新提交时触发。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnDataResubmittedEvent](arkts-arkweb-web-comp-ondataresubmittedevent-i.md)&gt; | 是 | 网页表单可以重新提交时触发。<br>**适用版本：** 12 |
 
 ## onDetectedBlankScreen
@@ -1947,6 +1978,7 @@ onDownloadStart(callback: Callback<OnDownloadStartEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 开始下载时触发此回调。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnDownloadStartEvent](arkts-arkweb-web-comp-ondownloadstartevent-i.md)&gt; | 是 | 开始下载时触发此回调。<br>**适用版本：** 12 |
 
 ## onErrorReceive
@@ -1969,6 +2001,7 @@ onErrorReceive(callback: Callback<OnErrorReceiveEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页收到 Web 资源加载错误时触发。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnErrorReceiveEvent](arkts-arkweb-web-comp-onerrorreceiveevent-i.md)&gt; | 是 | 网页收到 Web 资源加载错误时触发。<br>**适用版本：** 12 |
 
 ## onFaviconReceived
@@ -1991,6 +2024,7 @@ onFaviconReceived(callback: Callback<OnFaviconReceivedEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当前页面接收到新的favicon时触发。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnFaviconReceivedEvent](arkts-arkweb-web-comp-onfaviconreceivedevent-i.md)&gt; | 是 | 当前页面接收到新的favicon时触发。<br>**适用版本：** 12 |
 
 ## onFirstContentfulPaint
@@ -2013,6 +2047,7 @@ onFirstContentfulPaint(callback: Callback<OnFirstContentfulPaintEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback invoked when the first content paint occurs on the web page.<br>**适用版本：** 10 - 11 |
 | callback | Callback&lt;[OnFirstContentfulPaintEvent](arkts-arkweb-web-comp-onfirstcontentfulpaintevent-i.md)&gt; | 是 | 回调函数，返回导航开始时间戳、首次内容绘制耗时等性能指标。<br>**适用版本：** 12 |
 
 ## onFirstMeaningfulPaint
@@ -2153,6 +2188,7 @@ onGeolocationShow(callback: Callback<OnGeolocationShowEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 回调函数，请求显示地理位置权限时触发，返回地理位置信息请求对象。geolocation information request object.<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnGeolocationShowEvent](arkts-arkweb-web-comp-ongeolocationshowevent-i.md)&gt; | 是 | 回调函数，请求显示地理位置权限时触发，返回地理位置信息请求对象。<br>**适用版本：** 12 |
 
 ## onHttpAuthRequest
@@ -2175,6 +2211,7 @@ onHttpAuthRequest(callback: Callback<OnHttpAuthRequestEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当浏览器需要用户的凭据时触发。<br>返回值boolean。返回true表示HTTP认证成功，返回false表示HTTP认证失败。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnHttpAuthRequestEvent](arkts-arkweb-web-comp-onhttpauthrequestevent-i.md), boolean&gt; | 是 | 当浏览器需要用户的凭据时触发。<br>返回值boolean。返回true表示HTTP认证成功，返回false表示HTTP认证失败。<br>**适用版本：** 12 |
 
 ## onHttpErrorReceive
@@ -2197,6 +2234,7 @@ onHttpErrorReceive(callback: Callback<OnHttpErrorReceiveEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页收到加载资源返回HTTP错误码时触发。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnHttpErrorReceiveEvent](arkts-arkweb-web-comp-onhttperrorreceiveevent-i.md)&gt; | 是 | 网页收到加载资源返回HTTP错误码时触发。<br>**适用版本：** 12 |
 
 ## onInputmethodAttached
@@ -2311,6 +2349,7 @@ onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceRespon
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当Web组件加载url之前触发此回调。<br>返回值[WebResourceResponse](arkts-arkweb-web-comp.md)。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnInterceptRequestEvent](arkts-arkweb-web-comp-oninterceptrequestevent-i.md), [WebResourceResponse](arkts-arkweb-web-comp-webresourceresponse-c.md)&gt; | 是 | 当Web组件加载url之前触发此回调。<br>返回值[WebResourceResponse](arkts-arkweb-web-comp.md)。返回响应数据则按照响应数据加载，无响应数据则返回null表示按照原来的方式加载。<br>**适用版本：** 12 |
 
 ## onLargestContentfulPaint
@@ -2409,6 +2448,7 @@ onLoadIntercept(callback: Callback<OnLoadInterceptEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered when a navigation (including iframe navigation) occurs, allowing the application to approve or cancel it. <br>The return value is of the Boolean type. The value **true** means to cancel the navigation, and **false** means the opposite. <br>If **undefined** or **null** is returned, the value is **false**.<br>**适用版本：** 10 - 11 |
 | callback | Callback&lt;[OnLoadInterceptEvent](arkts-arkweb-web-comp-onloadinterceptevent-i.md), boolean&gt; | 是 | 导航触发时的回调包括iframe导航，在回调中可以选择允许或者取消此次导航。<br>返回值为boolean类型。返回true表示取消此次导航，false表示允许此次导航。<br>返回undefined或null时为false。<br>**适用版本：** 12 |
 
 ## onLoadStarted
@@ -2712,6 +2752,7 @@ onOverScroll(callback: Callback<OnOverScrollEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback invoked when the web page is overscrolled.<br>**适用版本：** 10 - 11 |
 | callback | Callback&lt;[OnOverScrollEvent](arkts-arkweb-web-comp-onoverscrollevent-i.md)&gt; | 是 | 网页过度滚动时触发。<br>**适用版本：** 12 |
 
 ## onPageBegin
@@ -2734,6 +2775,7 @@ onPageBegin(callback: Callback<OnPageBeginEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页加载结束时触发。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnPageBeginEvent](arkts-arkweb-web-comp-onpagebeginevent-i.md)&gt; | 是 | 网页加载开始时触发。<br>**适用版本：** 12 |
 
 ## onPageEnd
@@ -2756,6 +2798,7 @@ onPageEnd(callback: Callback<OnPageEndEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页加载结束时触发。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnPageEndEvent](arkts-arkweb-web-comp-onpageendevent-i.md)&gt; | 是 | 网页加载结束时触发。<br>**适用版本：** 12 |
 
 ## onPageVisible
@@ -2862,6 +2905,7 @@ onProgressChange(callback: Callback<OnProgressChangeEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 页面加载进度变化时触发的回调。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnProgressChangeEvent](arkts-arkweb-web-comp-onprogresschangeevent-i.md)&gt; | 是 | 页面加载进度变化时触发的回调。<br>**适用版本：** 12 |
 
 ## onPrompt
@@ -2884,6 +2928,7 @@ onPrompt(callback: Callback<OnPromptEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 网页调用prompt()告警时触发。<br>返回值boolean。当回调返回true时，应用可以调用自定义弹窗能力（包括确认、取消和输入），并且需要根据用户的确认或取消操作调用JsResult通知Web组件最终处理结果。当回调返回false时，弹窗的处理结果会被视为取消。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnPromptEvent](arkts-arkweb-web-comp-onpromptevent-i.md), boolean&gt; | 是 | 网页调用prompt()告警时触发。<br>返回值boolean。当回调返回true时，应用可以调用自定义弹窗能力（包括确认、取消和输入），并且需要根据用户的确认或取消操作调用JsResult通知Web组件最终处理结果。当回调返回false时，弹窗的处理结果会被视为取消。<br>**适用版本：** 12 |
 
 ## onRefreshAccessedHistory
@@ -2906,6 +2951,7 @@ onRefreshAccessedHistory(callback: Callback<OnRefreshAccessedHistoryEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 在导航完成时触发。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnRefreshAccessedHistoryEvent](arkts-arkweb-web-comp-onrefreshaccessedhistoryevent-i.md)&gt; | 是 | 在导航完成时触发。<br>**适用版本：** 12 |
 
 ## onRenderExited
@@ -3052,6 +3098,7 @@ onResourceLoad(callback: Callback<OnResourceLoadEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 加载url时触发。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnResourceLoadEvent](arkts-arkweb-web-comp-onresourceloadevent-i.md)&gt; | 是 | 加载url时触发。<br>**适用版本：** 12 |
 
 ## onSafeBrowsingCheckFinish
@@ -3128,6 +3175,7 @@ onScaleChange(callback: Callback<OnScaleChangeEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当页面显示比例发生变化时，触发该回调。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnScaleChangeEvent](arkts-arkweb-web-comp-onscalechangeevent-i.md)&gt; | 是 | 当页面显示比例发生变化时，触发该回调。<br>**适用版本：** 12 |
 
 ## onScreenCaptureRequest
@@ -3180,6 +3228,7 @@ onScroll(callback: Callback<OnScrollEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered when the page is scrolled to a specified position.<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnScrollEvent](arkts-arkweb-web-comp-onscrollevent-i.md)&gt; | 是 | 当页面滚动到指定位置时触发。<br>**适用版本：** 12 |
 
 ## onSearchResultReceive
@@ -3202,6 +3251,7 @@ onSearchResultReceive(callback: Callback<OnSearchResultReceiveEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 通知调用方网页页内查找的结果。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnSearchResultReceiveEvent](arkts-arkweb-web-comp-onsearchresultreceiveevent-i.md)&gt; | 是 | 通知调用方网页页内查找的结果。<br>**适用版本：** 12 |
 
 ## onShowFileSelector
@@ -3224,6 +3274,7 @@ onShowFileSelector(callback: Callback<OnShowFileSelectorEvent, boolean>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 通知Web组件文件选择的结果。<br>返回值boolean。当返回值为true时，应用可以自定义“选择文件”的响应行为。当返回值为false时，函数中绘制的自定义弹窗无效，Web组件将使用系统默认的“选择文件”处理界面。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnShowFileSelectorEvent](arkts-arkweb-web-comp-onshowfileselectorevent-i.md), boolean&gt; | 是 | 通知Web组件文件选择的结果。<br>返回值boolean。当返回值为true时，应用可以自定义“选择文件”的响应行为。当返回值为false时，函数中绘制的自定义弹窗无效，Web组件将使用系统默认的“选择文件”处理界面。<br>**适用版本：** 12 |
 
 ## onSslErrorEvent
@@ -3286,6 +3337,7 @@ onSslErrorEventReceive(callback: Callback<OnSslErrorEventReceiveEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 当网页收到SSL错误时触发。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnSslErrorEventReceiveEvent](arkts-arkweb-web-comp-onsslerroreventreceiveevent-i.md)&gt; | 是 | 当网页收到SSL错误时触发。<br>**适用版本：** 12 |
 
 ## onTextSelectionChange
@@ -3336,6 +3388,7 @@ onTitleReceive(callback: Callback<OnTitleReceiveEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 页面文档标题发生变更时触发。<br>**适用版本：** 8 - 11 |
 | callback | Callback&lt;[OnTitleReceiveEvent](arkts-arkweb-web-comp-ontitlereceiveevent-i.md)&gt; | 是 | 页面文档标题发生变更时触发。<br>**适用版本：** 12 |
 
 ## onTouchIconUrlReceived
@@ -3358,6 +3411,7 @@ onTouchIconUrlReceived(callback: Callback<OnTouchIconUrlReceivedEvent>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 接收到的apple-touch-icon URL地址时触发。<br>**适用版本：** 9 - 11 |
 | callback | Callback&lt;[OnTouchIconUrlReceivedEvent](arkts-arkweb-web-comp-ontouchiconurlreceivedevent-i.md)&gt; | 是 | 接收到的apple-touch-icon URL地址时触发。<br>**适用版本：** 12 |
 
 ## onVerifyPin

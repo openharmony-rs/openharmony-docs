@@ -8,7 +8,7 @@ interface X509Crl
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL()](arkts-devicecertificate-cert-x509crl-i.md)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL()](arkts-devicecertificate-cert-x509crl-i.md)替代。
 
 **起始版本：** 9
 
@@ -36,7 +36,7 @@ getEncoded(callback: AsyncCallback<EncodingBlob>): void
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getEncoded()](arkts-devicecertificate-cert-x509crl-i.md#getencoded-1)替代。
 
 **起始版本：** 9
@@ -164,7 +164,7 @@ getEncoded(): Promise<EncodingBlob>
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getEncoded()](arkts-devicecertificate-cert-x509crl-i.md#getencoded)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getEncoded()](arkts-devicecertificate-cert-x509crl-i.md#getencoded)替代。
 
 **起始版本：** 9
 
@@ -285,7 +285,7 @@ getIssuerName(): DataBlob
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getIssuerName()](arkts-devicecertificate-cert-x509crl-i.md#getissuername)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getIssuerName()](arkts-devicecertificate-cert-x509crl-i.md#getissuername)替代。
 
 **起始版本：** 9
 
@@ -413,7 +413,7 @@ getLastUpdate(): string
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getLastUpdate()](arkts-devicecertificate-cert-x509crl-i.md#getlastupdate)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getLastUpdate()](arkts-devicecertificate-cert-x509crl-i.md#getlastupdate)替代。
 
 **起始版本：** 9
 
@@ -541,7 +541,7 @@ getNextUpdate(): string
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getNextUpdate()](arkts-devicecertificate-cert-x509crl-i.md#getnextupdate)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getNextUpdate()](arkts-devicecertificate-cert-x509crl-i.md#getnextupdate)替代。
 
 **起始版本：** 9
 
@@ -669,7 +669,7 @@ getRevokedCert(serialNumber: number): X509CrlEntry
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getRevokedCert()](arkts-devicecertificate-cert-x509crl-i.md#getrevokedcert)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCert()](arkts-devicecertificate-cert-x509crl-i.md#getrevokedcert)替代。
 
 **起始版本：** 9
 
@@ -758,7 +758,7 @@ getRevokedCerts(callback: AsyncCallback<Array<X509CrlEntry>>): void
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getRevokedCerts()](arkts-devicecertificate-cert-x509crl-i.md#getrevokedcerts-1)替代。
 
 **起始版本：** 9
@@ -841,7 +841,7 @@ getRevokedCerts(): Promise<Array<X509CrlEntry>>
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getRevokedCerts()](arkts-devicecertificate-cert-x509crl-i.md#getrevokedcerts)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getRevokedCerts()](arkts-devicecertificate-cert-x509crl-i.md#getrevokedcerts)替代。
 
 **起始版本：** 9
 
@@ -920,7 +920,7 @@ getRevokedCertWithCert(cert: X509Cert): X509CrlEntry
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getRevokedCertWithCert()](arkts-devicecertificate-cert-x509crl-i.md#getrevokedcertwithcert)替代。
 
 **起始版本：** 9
@@ -1046,7 +1046,7 @@ getSignature(): DataBlob
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getSignature()](arkts-devicecertificate-cert-x509crl-i.md#getsignature)替代。
 
 **起始版本：** 9
@@ -1175,7 +1175,7 @@ getSignatureAlgName(): string
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getSignatureAlgName()](arkts-devicecertificate-cert-x509crl-i.md#getsignaturealgname)替代。
 
 **起始版本：** 9
@@ -1304,7 +1304,7 @@ getSignatureAlgOid(): string
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getSignatureAlgOid()](arkts-devicecertificate-cert-x509crl-i.md#getsignaturealgoid)替代。
 
 **起始版本：** 9
@@ -1433,7 +1433,7 @@ getSignatureAlgParams(): DataBlob
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.getSignatureAlgParams()](arkts-devicecertificate-cert-x509crl-i.md#getsignaturealgparams)替代。
 
 **起始版本：** 9
@@ -1563,7 +1563,7 @@ getTbsInfo(): DataBlob
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getTBSInfo()](arkts-devicecertificate-cert-x509crl-i.md#gettbsinfo)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getTBSInfo()](arkts-devicecertificate-cert-x509crl-i.md#gettbsinfo)替代。
 
 **起始版本：** 9
 
@@ -1646,7 +1646,7 @@ getType(): string
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getType()](arkts-devicecertificate-cert-x509crl-i.md#gettype)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getType()](arkts-devicecertificate-cert-x509crl-i.md#gettype)替代。
 
 **起始版本：** 9
 
@@ -1754,7 +1754,7 @@ getVersion(): number
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.getVersion()](arkts-devicecertificate-cert-x509crl-i.md#getversion)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.getVersion()](arkts-devicecertificate-cert-x509crl-i.md#getversion)替代。
 
 **起始版本：** 9
 
@@ -1862,7 +1862,7 @@ isRevoked(cert: X509Cert): boolean
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRL.isRevoked()](arkts-devicecertificate-cert-x509crl-i.md#isrevoked)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRL.isRevoked()](arkts-devicecertificate-cert-x509crl-i.md#isrevoked)替代。
 
 **起始版本：** 9
 
@@ -2040,7 +2040,7 @@ verify(key: cryptoFramework.PubKey, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRL.verify()](arkts-devicecertificate-cert-x509crl-i.md#verify-1)替代。
 
 **起始版本：** 9
@@ -2325,8 +2325,8 @@ verify(key: cryptoFramework.PubKey): Promise<void>
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
-> [X509CRL.verify()](arkts-devicecertificate-cert-x509crl-i.md)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
+> [X509CRL.verify()](arkts-devicecertificate-cert-x509crl-i.md#verify-2)替代。
 
 **起始版本：** 9
 

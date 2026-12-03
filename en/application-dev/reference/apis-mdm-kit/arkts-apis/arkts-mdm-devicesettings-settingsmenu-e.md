@@ -172,6 +172,38 @@ Bluetooth/NearLink & Bluetooth.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## BLUETOOTH_NEARLINK
+
+```TypeScript
+BLUETOOTH_NEARLINK = 47
+```
+
+Star twinkle and bluetooth. - star twinkle.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-BLUETOOTH_NEARLINK = 47--><!--Device-SettingsMenu-BLUETOOTH_NEARLINK = 47-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## BLUETOOTH_SWITCH
+
+```TypeScript
+BLUETOOTH_SWITCH = 48
+```
+
+Starflash and bluetooth. - bluetooth.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-BLUETOOTH_SWITCH = 48--><!--Device-SettingsMenu-BLUETOOTH_SWITCH = 48-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## DATA_CLONE
 
 ```TypeScript
@@ -236,6 +268,22 @@ Display & brightness.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## FONT_MANAGE
+
+```TypeScript
+FONT_MANAGE = 43
+```
+
+Font management.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-FONT_MANAGE = 43--><!--Device-SettingsMenu-FONT_MANAGE = 43-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## HOME_SCREEN_STYLE
 
 ```TypeScript
@@ -268,6 +316,22 @@ System - Input method.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## KEYBOARD
+
+```TypeScript
+KEYBOARD = 58
+```
+
+Keyboard.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-KEYBOARD = 58--><!--Device-SettingsMenu-KEYBOARD = 58-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## LANGUAGE_REGION
 
 ```TypeScript
@@ -297,6 +361,22 @@ Mobile network - Management data usage.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-SettingsMenu-MANAGE_DATA_USAGE = 38--><!--Device-SettingsMenu-MANAGE_DATA_USAGE = 38-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## MEETIME_COMMUNICATIONS
+
+```TypeScript
+MEETIME_COMMUNICATIONS = 57
+```
+
+Connect communication.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-MEETIME_COMMUNICATIONS = 57--><!--Device-SettingsMenu-MEETIME_COMMUNICATIONS = 57-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -345,6 +425,22 @@ More connectivity options.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-SettingsMenu-MORE_CONNECTIVITY_OPTIONS = 8--><!--Device-SettingsMenu-MORE_CONNECTIVITY_OPTIONS = 8-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## MOUSE
+
+```TypeScript
+MOUSE = 59
+```
+
+The mouse.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-MOUSE = 59--><!--Device-SettingsMenu-MOUSE = 59-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -540,6 +636,22 @@ Storage.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## STYLUS
+
+```TypeScript
+STYLUS = 61
+```
+
+Stylus.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-STYLUS = 61--><!--Device-SettingsMenu-STYLUS = 61-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## SUPER_DEVICE
 
 ```TypeScript
@@ -588,6 +700,86 @@ System.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## SYSTEM_CERTIFICATION_LOGOS
+
+```TypeScript
+SYSTEM_CERTIFICATION_LOGOS = 55
+```
+
+System - Certification Mark.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_CERTIFICATION_LOGOS = 55--><!--Device-SettingsMenu-SYSTEM_CERTIFICATION_LOGOS = 55-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_DEVELOPER_OPTIONS
+
+```TypeScript
+SYSTEM_DEVELOPER_OPTIONS = 54
+```
+
+System-Developer Options.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_DEVELOPER_OPTIONS = 54--><!--Device-SettingsMenu-SYSTEM_DEVELOPER_OPTIONS = 54-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_ENTERPRISE_DEVICES_APPS
+
+```TypeScript
+SYSTEM_ENTERPRISE_DEVICES_APPS = 50
+```
+
+Systems - Enterprise and Application Management.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_ENTERPRISE_DEVICES_APPS = 50--><!--Device-SettingsMenu-SYSTEM_ENTERPRISE_DEVICES_APPS = 50-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_LOCAL_AI_MANAGER
+
+```TypeScript
+SYSTEM_LOCAL_AI_MANAGER = 49
+```
+
+System - Local AI Model Management.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_LOCAL_AI_MANAGER = 49--><!--Device-SettingsMenu-SYSTEM_LOCAL_AI_MANAGER = 49-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_MANAGE_ENTERPRISE_SPACES
+
+```TypeScript
+SYSTEM_MANAGE_ENTERPRISE_SPACES = 51
+```
+
+System-Enterprise Space Management.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_MANAGE_ENTERPRISE_SPACES = 51--><!--Device-SettingsMenu-SYSTEM_MANAGE_ENTERPRISE_SPACES = 51-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## SYSTEM_NAVIGATION
 
 ```TypeScript
@@ -601,6 +793,38 @@ System - system navigation.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-SettingsMenu-SYSTEM_NAVIGATION = 23--><!--Device-SettingsMenu-SYSTEM_NAVIGATION = 23-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_SHORTCUTS_GESTURES
+
+```TypeScript
+SYSTEM_SHORTCUTS_GESTURES = 53
+```
+
+System - Quick launch with gestures.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_SHORTCUTS_GESTURES = 53--><!--Device-SettingsMenu-SYSTEM_SHORTCUTS_GESTURES = 53-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_SMART_TEXT_SELECTION
+
+```TypeScript
+SYSTEM_SMART_TEXT_SELECTION = 52
+```
+
+System-intelligent wording.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-SYSTEM_SMART_TEXT_SELECTION = 52--><!--Device-SettingsMenu-SYSTEM_SMART_TEXT_SELECTION = 52-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -620,6 +844,70 @@ Display & brightness - Text & display size.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## TOUCHPAD
+
+```TypeScript
+TOUCHPAD = 60
+```
+
+Touchpad.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-TOUCHPAD = 60--><!--Device-SettingsMenu-TOUCHPAD = 60-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## USER
+
+```TypeScript
+USER = 44
+```
+
+User.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-USER = 44--><!--Device-SettingsMenu-USER = 44-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## USER_ADD_DOMAIN_USER_BUTTON_KEY
+
+```TypeScript
+USER_ADD_DOMAIN_USER_BUTTON_KEY = 68
+```
+
+Users - Add an enterprise server.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-USER_ADD_DOMAIN_USER_BUTTON_KEY = 68--><!--Device-SettingsMenu-USER_ADD_DOMAIN_USER_BUTTON_KEY = 68-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## USER_ADD_USER_BUTTON_KEY
+
+```TypeScript
+USER_ADD_USER_BUTTON_KEY = 67
+```
+
+User - Adds a computer user.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-USER_ADD_USER_BUTTON_KEY = 67--><!--Device-SettingsMenu-USER_ADD_USER_BUTTON_KEY = 67-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## USER_EXPERIENCE
 
 ```TypeScript
@@ -636,6 +924,22 @@ System - User Experience Improvement Program.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## USER_SETTINGS
+
+```TypeScript
+USER_SETTINGS = 66
+```
+
+User-user.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-USER_SETTINGS = 66--><!--Device-SettingsMenu-USER_SETTINGS = 66-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## VPN_SETTINGS
 
 ```TypeScript
@@ -649,6 +953,22 @@ Mobile network - VPN.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-SettingsMenu-VPN_SETTINGS = 39--><!--Device-SettingsMenu-VPN_SETTINGS = 39-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WALLET_PAY
+
+```TypeScript
+WALLET_PAY = 56
+```
+
+Wallet and pay.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WALLET_PAY = 56--><!--Device-SettingsMenu-WALLET_PAY = 56-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -697,5 +1017,101 @@ WLAN proxy.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-SettingsMenu-WIFI_PROXY_SETTINGS = 2--><!--Device-SettingsMenu-WIFI_PROXY_SETTINGS = 2-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WIFI_SWITCH
+
+```TypeScript
+WIFI_SWITCH = 45
+```
+
+WLAN-WLAN。
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WIFI_SWITCH = 45--><!--Device-SettingsMenu-WIFI_SWITCH = 45-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WLAN_ETHERNET
+
+```TypeScript
+WLAN_ETHERNET = 63
+```
+
+Network - Ethernet.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WLAN_ETHERNET = 63--><!--Device-SettingsMenu-WLAN_ETHERNET = 63-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WLAN_NETWORK_WLAN
+
+```TypeScript
+WLAN_NETWORK_WLAN = 62
+```
+
+Network-WLAN.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WLAN_NETWORK_WLAN = 62--><!--Device-SettingsMenu-WLAN_NETWORK_WLAN = 62-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WLAN_PROXY_SETTING
+
+```TypeScript
+WLAN_PROXY_SETTING = 64
+```
+
+Network-proxy.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WLAN_PROXY_SETTING = 64--><!--Device-SettingsMenu-WLAN_PROXY_SETTING = 64-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WLAN_SECURITY_CHECK
+
+```TypeScript
+WLAN_SECURITY_CHECK = 46
+```
+
+WLAN-WLAN-security detection.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WLAN_SECURITY_CHECK = 46--><!--Device-SettingsMenu-WLAN_SECURITY_CHECK = 46-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## WLAN_VPN
+
+```TypeScript
+WLAN_VPN = 65
+```
+
+Network-VPN.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-SettingsMenu-WLAN_VPN = 65--><!--Device-SettingsMenu-WLAN_VPN = 65-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager

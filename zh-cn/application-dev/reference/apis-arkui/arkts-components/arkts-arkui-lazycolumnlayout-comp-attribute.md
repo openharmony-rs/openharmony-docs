@@ -138,7 +138,7 @@ space(space: LengthMetrics | undefined)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| space | LengthMetrics &#124; undefined | 是 | 行之间的间距。<br>默认值为0。<br>范围：[0, +∞)。 |
+| space | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | 是 | 行之间的间距。<br>默认值为0。<br>范围：[0, +∞)。 @returns { LazyColumnLayoutAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## sticky
 

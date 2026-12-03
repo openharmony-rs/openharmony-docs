@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function setAppGroup(bundleName: string, newGroup: GroupType, callback: AsyncCallback<void>): void
 ```
 
-Set app group by bundleName.
+Sets a new group for the app specified by **bundleName**. This API uses an asynchronous callback to return the result. It can be called only by the current app.
 
 **Since:** 9
 
@@ -28,9 +28,9 @@ Set app group by bundleName.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bundleName | string | Yes | name of the application. |
-| newGroup | [GroupType](arkts-backgroundtasks-usagestatistics-grouptype-e-sys.md) | Yes | the group of the application whose name is bundleName. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**. Otherwise, **err** is an error object. |
+| bundleName | string | Yes | Bundle name of the application. |
+| newGroup | [GroupType](arkts-backgroundtasks-usagestatistics-grouptype-e-sys.md) | Yes | Type of the new group. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
 **Error codes:**
 
@@ -75,7 +75,7 @@ usageStatistics.setAppGroup(bundleName, newGroup, (err: BusinessError) => {
 function setAppGroup(bundleName: string, newGroup: GroupType): Promise<void>
 ```
 
-Set app group by bundleName.
+Sets a new group for the application specified by **bundleName**. This API uses a promise to return the result. It can be called only by the current application.
 
 **Since:** 9
 
@@ -91,14 +91,14 @@ Set app group by bundleName.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bundleName | string | Yes | name of the application. |
-| newGroup | [GroupType](arkts-backgroundtasks-usagestatistics-grouptype-e-sys.md) | Yes | the group of the application whose name is bundleName. |
+| bundleName | string | Yes | Bundle name of the application. |
+| newGroup | [GroupType](arkts-backgroundtasks-usagestatistics-grouptype-e-sys.md) | Yes | Type of the new group. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;void&gt; | the promise returned by setAppGroup. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes:**
 

@@ -26,22 +26,6 @@ export declare struct AtomicServiceWeb
 import { AtomicServiceWeb, OnMessageEvent, OnErrorReceiveEvent, OnHttpErrorReceiveEvent, OnPageBeginEvent, OnPageEndEvent, AtomicServiceWebController, OnLoadInterceptEvent, OnProgressChangeEvent, OnLoadInterceptCallback, WebHeader } from '@kit.ArkUI';
 ```
 
-## onLoadIntercept
-
-```TypeScript
-onLoadIntercept?: OnLoadInterceptCallback
-```
-
-Triggered when the resources loading is intercepted.
-
-**Since:** 12
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AtomicServiceWeb-onLoadIntercept?: OnLoadInterceptCallback--><!--Device-AtomicServiceWeb-onLoadIntercept?: OnLoadInterceptCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## controller
 
 ```TypeScript
@@ -211,6 +195,24 @@ Triggered when the web page receives a web resource loading HTTP error.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-AtomicServiceWeb-onHttpErrorReceive?: Callback<OnHttpErrorReceiveEvent>--><!--Device-AtomicServiceWeb-onHttpErrorReceive?: Callback<OnHttpErrorReceiveEvent>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onLoadIntercept
+
+```TypeScript
+onLoadIntercept?: OnLoadInterceptCallback
+```
+
+Triggered when the resources loading is intercepted.
+
+**Type:** [OnLoadInterceptCallback](arkts-arkui-onloadinterceptcallback-t.md)
+
+**Since:** 12
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AtomicServiceWeb-onLoadIntercept?: OnLoadInterceptCallback--><!--Device-AtomicServiceWeb-onLoadIntercept?: OnLoadInterceptCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

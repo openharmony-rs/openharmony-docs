@@ -7,9 +7,17 @@
   - [ColorPicker](arkts-arkgraphics2d-effectkit-colorpicker-i.md)
   <!--Del-->
   - [ColorPicker（系统接口）](arkts-arkgraphics2d-effectkit-colorpicker-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [EmbossParam（系统接口）](arkts-arkgraphics2d-effectkit-embossparam-i-sys.md)<!--DelEnd-->
   - [Filter](arkts-arkgraphics2d-effectkit-filter-i.md)
   <!--Del-->
   - [Filter（系统接口）](arkts-arkgraphics2d-effectkit-filter-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [HalftoneParam（系统接口）](arkts-arkgraphics2d-effectkit-halftoneparam-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [IridescenceParam（系统接口）](arkts-arkgraphics2d-effectkit-iridescenceparam-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [ShadowOptions（系统接口）](arkts-arkgraphics2d-effectkit-shadowoptions-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [EllipticalMaskCenter（系统接口）](arkts-arkgraphics2d-effectkit-ellipticalmaskcenter-t-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -177,6 +185,8 @@
     <!--Del-->
     - [createHdrDarkenBlender（系统接口）](arkts-arkgraphics2d-uieffect-createhdrdarkenblender-f-sys.md)<!--DelEnd-->
     <!--Del-->
+    - [BlenderBase（系统接口）](arkts-arkgraphics2d-uieffect-blenderbase-c-sys.md)<!--DelEnd-->
+    <!--Del-->
     - [Mask（系统接口）](arkts-arkgraphics2d-uieffect-mask-c-sys.md)<!--DelEnd-->
     <!--Del-->
     - [BlurBubblesRiseEffectParam（系统接口）](arkts-arkgraphics2d-uieffect-blurbubblesriseeffectparam-i-sys.md)<!--DelEnd-->
@@ -190,6 +200,8 @@
     - [ColorfulBrightnessBlender（系统接口）](arkts-arkgraphics2d-uieffect-colorfulbrightnessblender-i-sys.md)<!--DelEnd-->
     <!--Del-->
     - [ColorfulBrightnessBlenderOptions（系统接口）](arkts-arkgraphics2d-uieffect-colorfulbrightnessblenderoptions-i-sys.md)<!--DelEnd-->
+    <!--Del-->
+    - [EmbossParam（系统接口）](arkts-arkgraphics2d-uieffect-embossparam-i-sys.md)<!--DelEnd-->
     - [Filter](arkts-arkgraphics2d-uieffect-filter-i.md)
     <!--Del-->
     - [Filter（系统接口）](arkts-arkgraphics2d-uieffect-filter-i-sys.md)<!--DelEnd-->
@@ -206,7 +218,11 @@
     <!--Del-->
     - [HeatDistortionEffectParam（系统接口）](arkts-arkgraphics2d-uieffect-heatdistortioneffectparam-i-sys.md)<!--DelEnd-->
     <!--Del-->
+    - [IridescenceParam（系统接口）](arkts-arkgraphics2d-uieffect-iridescenceparam-i-sys.md)<!--DelEnd-->
+    <!--Del-->
     - [LiquidMaterialEffectParam（系统接口）](arkts-arkgraphics2d-uieffect-liquidmaterialeffectparam-i-sys.md)<!--DelEnd-->
+    <!--Del-->
+    - [ShadowOptions（系统接口）](arkts-arkgraphics2d-uieffect-shadowoptions-i-sys.md)<!--DelEnd-->
     <!--Del-->
     - [SweepRefractionMaskOptions（系统接口）](arkts-arkgraphics2d-uieffect-sweeprefractionmaskoptions-i-sys.md)<!--DelEnd-->
     <!--Del-->

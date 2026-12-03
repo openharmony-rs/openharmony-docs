@@ -20,6 +20,28 @@ Web component attributes are used to configure the web page loading behavior, se
 
 **System capability:** SystemCapability.Web.Webview.Core
 
+## adaptToHandedness
+
+```TypeScript
+adaptToHandedness(mode: WebHandednessFollowMode)
+```
+
+Set the grip adaptation mode of the web page pop-up box (time selector/file selector) in the web component. When this function is enabled, click the date/time/datetime-local/file type on the web page on a wide-screen device(the width of the application window is greater than 600 vp). Input element. The system pop-up dialog box is displayed near the clicked element. After this function is disabled, the current layout(center or bottom of the screen) of the dialog box is retained, which is the same as that when this attribute is not set.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-WebAttribute-adaptToHandedness(mode: WebHandednessFollowMode): WebAttribute--><!--Device-WebAttribute-adaptToHandedness(mode: WebHandednessFollowMode): WebAttribute-End-->
+
+**System capability:** SystemCapability.Web.Webview.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| mode | [WebHandednessFollowMode](arkts-arkweb-web-comp-webhandednessfollowmode-e.md) | Yes | Grip adaptation mode. |
+
 ## aiSessionOptions
 
 ```TypeScript
@@ -1242,6 +1264,7 @@ Registers the ArkTS object in **javaScriptProxy** with the **Web** component. Th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| javaScriptProxy | object | Yes | Object to be registered. Methods can be declared, but attributes cannot. <br>When **undefined** or **null** is passed in, the ArkTS object in javaScriptProxy is not registered with the **Web** component.<br>**Since:** 8 - 11 |
 | javaScriptProxy | [JavaScriptProxy](arkts-arkweb-web-comp-javascriptproxy-i.md) | Yes | Object to be registered. Methods can be declared, but attributes cannot. <br>When **undefined** or **null** is passed in, the ArkTS object in javaScriptProxy is not registered with the **Web** component.<br>**Since:** 12 |
 
 ## keyboardAppearance
@@ -1572,6 +1595,7 @@ Sets nested scrolling options.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [NestedScrollOptions](../../apis-arkui/arkts-components/arkts-arkui-common-comp-nestedscrolloptions-i.md) | Yes | Nested scrolling options. <br> When the value is of the **NestedScrollOptions** type (forward and backward), the default nested scrolling mode of the **scrollForward** and **scrollBackward** options is [NestedScrollMode.SELF_FIRST](../../apis-arkui/arkts-apis/arkts-arkui-nestedscrollmode-e.md). <br> When the value is of the **NestedScrollOptionsExt** type (up, down, left, and right), the default nested scrolling mode of the **scrollUp**, **scrollDown**, **scrollLeft**, and **scrollRight** options is **NestedScrollMode.SELF_FIRST**.<br>**Since:** 11 - 13 |
 | value | [NestedScrollOptions](../../apis-arkui/arkts-components/arkts-arkui-common-comp-nestedscrolloptions-i.md) &#124; [NestedScrollOptionsExt](arkts-arkweb-web-comp-nestedscrolloptionsext-i.md) | Yes | Nested scrolling options. <br> When the value is of the **NestedScrollOptions** type (forward and backward), the default nested scrolling mode of the **scrollForward** and **scrollBackward** options is [NestedScrollMode.SELF_FIRST](../../apis-arkui/arkts-apis/arkts-arkui-nestedscrollmode-e.md). <br> When the value is of the **NestedScrollOptionsExt** type (up, down, left, and right), the default nested scrolling mode of the **scrollUp**, **scrollDown**, **scrollLeft**, and **scrollRight** options is **NestedScrollMode.SELF_FIRST**.<br>**Since:** 14 |
 
 ## onActivateContent
@@ -1643,6 +1667,7 @@ Triggered when **alert()** is invoked to display an alert dialog box on the web 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used when **alert()** is invoked to display an alert dialog box on the web page. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm and cancel operations) and invoke the **JsResult** API to notify the **Web** component the confirmation result. If the callback returns **false**, the processing result of the dialog box is regarded as cancel.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnAlertEvent](arkts-arkweb-web-comp-onalertevent-i.md), boolean&gt; | Yes | Callback used when **alert()** is invoked to display an alert dialog box on the web page. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm and cancel operations) and invoke the **JsResult** API to notify the **Web** component the confirmation result. If the callback returns **false**, the processing result of the dialog box is regarded as cancel.<br>**Since:** 12 |
 
 ## onAudioStateChanged
@@ -1691,6 +1716,7 @@ Called when the page refresh is about to complete or the current page is closed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the page refresh is about to complete or the current page is closed. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm and cancel operations) and invoke the **JsResult** API to notify the **Web** component whether to exit the current page based on the user's operation. The value **false** means that the custom dialog box drawn in the function is ineffective.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnBeforeUnloadEvent](arkts-arkweb-web-comp-onbeforeunloadevent-i.md), boolean&gt; | Yes | Callback triggered when the page refresh is about to complete or the current page is closed. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm and cancel operations) and invoke the **JsResult** API to notify the **Web** component whether to exit the current page based on the user's operation. The value **false** means that the custom dialog box drawn in the function is ineffective.<br>**Since:** 12 |
 
 ## onCameraCaptureStateChange
@@ -1751,6 +1777,7 @@ Triggered when an SSL client certificate request is received.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when an SSL client certificate is required.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnClientAuthenticationEvent](arkts-arkweb-web-comp-onclientauthenticationevent-i.md)&gt; | Yes | Callback invoked when an SSL client certificate is required.<br>**Since:** 12 |
 
 ## onConfirm
@@ -1773,6 +1800,7 @@ Triggered when **confirm()** is invoked by the web page. Call the [handleCancel]
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when **confirm()** is invoked by the web page. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm and cancel operations) and invoke the **JsResult** API to notify the **Web** component the confirmation result. If the callback returns **false**, the processing result of the dialog box is regarded as cancel.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnConfirmEvent](arkts-arkweb-web-comp-onconfirmevent-i.md), boolean&gt; | Yes | Callback triggered when **confirm()** is invoked by the web page. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm and cancel operations) and invoke the **JsResult** API to notify the **Web** component the confirmation result. If the callback returns **false**, the processing result of the dialog box is regarded as cancel.<br>**Since:** 12 |
 
 ## onConsole
@@ -1795,6 +1823,7 @@ Triggered to notify the host application of a JavaScript console message.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used when the web page receives a JavaScript console message. <br>Return value: boolean <br> The value **true** means that the message will not be printed to HiLog logs, and **false** means the opposite.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnConsoleEvent](arkts-arkweb-web-comp-onconsoleevent-i.md), boolean&gt; | Yes | Callback used when the web page receives a JavaScript console message. <br>Return value: boolean <br> The value **true** means that the message will not be printed to HiLog logs, and **false** means the opposite.<br>**Since:** 12 |
 
 ## onContextMenuHide
@@ -1839,6 +1868,7 @@ Triggered when a context menu is displayed after the user clicks the right mouse
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked during a call to allow for the display of a custom context menu. <br>Return value: boolean <br> The value **true** means that a custom menu is triggered, and **false** means that the custom menu is ineffective.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnContextMenuShowEvent](arkts-arkweb-web-comp-oncontextmenushowevent-i.md), boolean&gt; | Yes | Callback invoked during a call to allow for the display of a custom context menu. <br>Return value: boolean <br> The value **true** means that a custom menu is triggered, and **false** means that the custom menu is ineffective.<br>**Since:** 12 |
 
 ## onContextMenuUpdate
@@ -1911,6 +1941,7 @@ Triggered when the web form data can be resubmitted.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the web form data can be resubmitted.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnDataResubmittedEvent](arkts-arkweb-web-comp-ondataresubmittedevent-i.md)&gt; | Yes | Callback invoked when the web form data can be resubmitted.<br>**Since:** 12 |
 
 ## onDetectedBlankScreen
@@ -1957,6 +1988,7 @@ Triggered to instruct the main application to start downloading a file.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used when a download starts.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnDownloadStartEvent](arkts-arkweb-web-comp-ondownloadstartevent-i.md)&gt; | Yes | Callback used when a download starts.<br>**Since:** 12 |
 
 ## onErrorReceive
@@ -1979,6 +2011,7 @@ Triggered when an error occurs during web page loading. The error may occur on t
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used when an error occurs during web page loading.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnErrorReceiveEvent](arkts-arkweb-web-comp-onerrorreceiveevent-i.md)&gt; | Yes | Callback used when an error occurs during web page loading.<br>**Since:** 12 |
 
 ## onFaviconReceived
@@ -2001,6 +2034,7 @@ Triggered when this web page receives a new favicon.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the current web page receives a new favicon.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnFaviconReceivedEvent](arkts-arkweb-web-comp-onfaviconreceivedevent-i.md)&gt; | Yes | Callback invoked when the current web page receives a new favicon.<br>**Since:** 12 |
 
 ## onFirstContentfulPaint
@@ -2023,6 +2057,7 @@ Triggered when the first content paint occurs on the web page.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the first content paint occurs on the web page.<br>**Since:** 10 - 11 |
 | callback | Callback&lt;[OnFirstContentfulPaintEvent](arkts-arkweb-web-comp-onfirstcontentfulpaintevent-i.md)&gt; | Yes | Callback invoked when the first content paint occurs on the web page.<br>**Since:** 12 |
 
 ## onFirstMeaningfulPaint
@@ -2163,6 +2198,7 @@ Called to notify the user that the geolocation information obtaining request is 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the geolocation permission is requested, returning the geolocation information request object.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnGeolocationShowEvent](arkts-arkweb-web-comp-ongeolocationshowevent-i.md)&gt; | Yes | Callback triggered when the geolocation permission is requested, returning the geolocation information request object.<br>**Since:** 12 |
 
 ## onHttpAuthRequest
@@ -2185,6 +2221,7 @@ Triggered when an HTTP authentication request is received.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the browser requires user credentials. <br>Return value: boolean <br> The value **true** means that the HTTP authentication is successful, and **false** means the opposite.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnHttpAuthRequestEvent](arkts-arkweb-web-comp-onhttpauthrequestevent-i.md), boolean&gt; | Yes | Callback invoked when the browser requires user credentials. <br>Return value: boolean <br> The value **true** means that the HTTP authentication is successful, and **false** means the opposite.<br>**Since:** 12 |
 
 ## onHttpErrorReceive
@@ -2207,6 +2244,7 @@ Called when an HTTP error (the response code is greater than or equal to 400) oc
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when an HTTP error occurs during web page resource loading.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnHttpErrorReceiveEvent](arkts-arkweb-web-comp-onhttperrorreceiveevent-i.md)&gt; | Yes | Callback triggered when an HTTP error occurs during web page resource loading.<br>**Since:** 12 |
 
 ## onInputmethodAttached
@@ -2317,6 +2355,7 @@ Triggered when the **Web** component is about to access a URL. This API is used 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the **Web** component is about to load a URL. <br>The return value is [WebResourceResponse](arkts-arkweb-web-comp.md). If response data is returned, the data is loaded based on the response data. If no response data is returned, null is returned, indicating that the data is loaded in the original mode.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnInterceptRequestEvent](arkts-arkweb-web-comp-oninterceptrequestevent-i.md), [WebResourceResponse](arkts-arkweb-web-comp-webresourceresponse-c.md)&gt; | Yes | Callback invoked when the **Web** component is about to load a URL. <br>The return value is [WebResourceResponse](arkts-arkweb-web-comp.md). If response data is returned, the data is loaded based on the response data. If no response data is returned, null is returned, indicating that the data is loaded in the original mode.<br>**Since:** 12 |
 
 ## onLargestContentfulPaint
@@ -2411,6 +2450,7 @@ Triggered when the **Web** component is about to access a URL. This API is used 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when a navigation (including iframe navigation) occurs, allowing the application to approve or cancel it. <br>The return value is of the Boolean type. The value **true** means to cancel the navigation, and **false** means the opposite. <br>If **undefined** or **null** is returned, the value is **false**.<br>**Since:** 10 - 11 |
 | callback | Callback&lt;[OnLoadInterceptEvent](arkts-arkweb-web-comp-onloadinterceptevent-i.md), boolean&gt; | Yes | Callback triggered when a navigation (including iframe navigation) occurs, allowing the application to approve or cancel it. <br>The return value is of the Boolean type. The value **true** means to cancel the navigation, and **false** means the opposite. <br>If **undefined** or **null** is returned, the value is **false**.<br>**Since:** 12 |
 
 ## onLoadStarted
@@ -2715,6 +2755,7 @@ Triggered when the web page is overscrolled. It is used to notify the applicatio
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the web page is overscrolled.<br>**Since:** 10 - 11 |
 | callback | Callback&lt;[OnOverScrollEvent](arkts-arkweb-web-comp-onoverscrollevent-i.md)&gt; | Yes | Callback invoked when the web page is overscrolled.<br>**Since:** 12 |
 
 ## onPageBegin
@@ -2737,6 +2778,7 @@ Triggered when the web page starts to be loaded. This callback is called only fo
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when a web page loading starts.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnPageBeginEvent](arkts-arkweb-web-comp-onpagebeginevent-i.md)&gt; | Yes | Callback triggered when a web page loading starts.<br>**Since:** 12 |
 
 ## onPageEnd
@@ -2759,6 +2801,7 @@ Triggered when the web page loading is finished. This callback is called only fo
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the web page loading is complete.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnPageEndEvent](arkts-arkweb-web-comp-onpageendevent-i.md)&gt; | Yes | Callback triggered when the web page loading is complete.<br>**Since:** 12 |
 
 ## onPageVisible
@@ -2865,6 +2908,7 @@ Triggered when the web page loading progress changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the page loading progress changes.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnProgressChangeEvent](arkts-arkweb-web-comp-onprogresschangeevent-i.md)&gt; | Yes | Callback triggered when the page loading progress changes.<br>**Since:** 12 |
 
 ## onPrompt
@@ -2887,6 +2931,7 @@ Triggered when **prompt()** is invoked by the web page. Call the [handleCancel](
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used when **prompt()** is invoked by the web page. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm, cancel, and input operations) and invoke the **JsResult** API to notify the **Web** component the processing result. If the callback returns **false**, the processing result of the dialog box is regarded as cancel.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnPromptEvent](arkts-arkweb-web-comp-onpromptevent-i.md), boolean&gt; | Yes | Callback used when **prompt()** is invoked by the web page. <br>Return value: boolean <br> If the callback returns **true**, the application can use the custom dialog box (allows the confirm, cancel, and input operations) and invoke the **JsResult** API to notify the **Web** component the processing result. If the callback returns **false**, the processing result of the dialog box is regarded as cancel.<br>**Since:** 12 |
 
 ## onRefreshAccessedHistory
@@ -2909,6 +2954,7 @@ Triggered for the application to update its access history when the navigation i
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the navigation is complete.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnRefreshAccessedHistoryEvent](arkts-arkweb-web-comp-onrefreshaccessedhistoryevent-i.md)&gt; | Yes | Callback triggered when the navigation is complete.<br>**Since:** 12 |
 
 ## onRenderExited
@@ -3055,6 +3101,7 @@ Triggered to notify the **Web** component of the URL of the resource file to loa
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when a URL is loaded.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnResourceLoadEvent](arkts-arkweb-web-comp-onresourceloadevent-i.md)&gt; | Yes | Callback triggered when a URL is loaded.<br>**Since:** 12 |
 
 ## onSafeBrowsingCheckFinish
@@ -3119,6 +3166,7 @@ Called when the page display scale changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the page display scale changes.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnScaleChangeEvent](arkts-arkweb-web-comp-onscalechangeevent-i.md)&gt; | Yes | Callback triggered when the page display scale changes.<br>**Since:** 12 |
 
 ## onScreenCaptureRequest
@@ -3173,6 +3221,7 @@ Triggered to notify the global scrolling position of the web page.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the page is scrolled to a specified position.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnScrollEvent](arkts-arkweb-web-comp-onscrollevent-i.md)&gt; | Yes | Callback triggered when the page is scrolled to a specified position.<br>**Since:** 12 |
 
 ## onSearchResultReceive
@@ -3195,6 +3244,7 @@ Triggered to notify the caller of the search result on the web page.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked to notify the caller of the search result on the web page.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnSearchResultReceiveEvent](arkts-arkweb-web-comp-onsearchresultreceiveevent-i.md)&gt; | Yes | Callback invoked to notify the caller of the search result on the web page.<br>**Since:** 12 |
 
 ## onShowFileSelector
@@ -3217,6 +3267,7 @@ Triggered to process an HTML form whose input type is **file**. If this function
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered to notify the **Web** component of the file selection result. <br>Return value: boolean <br> The value **true** means that you can invoke the system-provided dialog box. The value **false** means that the custom dialog box drawn in the function is ineffective.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnShowFileSelectorEvent](arkts-arkweb-web-comp-onshowfileselectorevent-i.md), boolean&gt; | Yes | Callback triggered to notify the **Web** component of the file selection result. <br>Return value: boolean <br> The value **true** means that you can invoke the system-provided dialog box. The value **false** means that the custom dialog box drawn in the function is ineffective.<br>**Since:** 12 |
 
 ## onSslErrorEvent
@@ -3279,6 +3330,7 @@ To support errors for loading subframe resources, use the [OnSslErrorEvent](#ons
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the web page receives an SSL error.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnSslErrorEventReceiveEvent](arkts-arkweb-web-comp-onsslerroreventreceiveevent-i.md)&gt; | Yes | Callback invoked when the web page receives an SSL error.<br>**Since:** 12 |
 
 ## onTextSelectionChange
@@ -3329,6 +3381,7 @@ Called when the **\<title>** element of the page document changes. If no title i
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the document title on the page is changed.<br>**Since:** 8 - 11 |
 | callback | Callback&lt;[OnTitleReceiveEvent](arkts-arkweb-web-comp-ontitlereceiveevent-i.md)&gt; | Yes | Callback triggered when the document title on the page is changed.<br>**Since:** 12 |
 
 ## onTouchIconUrlReceived
@@ -3351,6 +3404,7 @@ Triggered when an apple-touch-icon URL is received.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when an apple-touch-icon URL is received.<br>**Since:** 9 - 11 |
 | callback | Callback&lt;[OnTouchIconUrlReceivedEvent](arkts-arkweb-web-comp-ontouchiconurlreceivedevent-i.md)&gt; | Yes | Callback invoked when an apple-touch-icon URL is received.<br>**Since:** 12 |
 
 ## onVerifyPin

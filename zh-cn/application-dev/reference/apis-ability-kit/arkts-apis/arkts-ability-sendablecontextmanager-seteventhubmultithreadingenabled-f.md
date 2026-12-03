@@ -12,7 +12,7 @@ import { sendableContextManager } from '@kit.AbilityKit';
 function setEventHubMultithreadingEnabled(context: common.Context, enabled: boolean): void
 ```
 
-设置[Context](arkts-ability-context.md)中的[EventHub](arkts-ability-eventhub-c.md)是否启用跨线程通信能力。
+设置[Context](arkts-ability-context-depr.md)中的[EventHub](arkts-ability-eventhub-c.md)是否启用跨线程通信能力。
 
 > **说明：** 
 > 
@@ -32,7 +32,7 @@ function setEventHubMultithreadingEnabled(context: common.Context, enabled: bool
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| context | [common.Context](arkts-ability-common-context-t.md) | 是 | Context对象。其中，Eventhub支持传递的序列化数据类型参见[序列化支持的类型](../../apis-arkts/arkts-apis/arkts-arkts-taskpool.md)，数据大小不超过16MB。 |
+| context | [common.Context](arkts-ability-common-context-t.md) | 是 | Context对象。其中，Eventhub支持传递的序列化数据类型参见[序列化支持的类型](../../../reference/apis-arkts/js-apis-taskpool.md#序列化支持类型)，数据大小不超过16MB。 |
 | enabled | boolean | 是 | 表示是否启用Context的EventHub跨线程通信能力。true表示启用，false表示禁用。 |
 
 **示例**

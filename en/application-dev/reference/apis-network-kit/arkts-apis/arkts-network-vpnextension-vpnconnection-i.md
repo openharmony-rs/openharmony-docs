@@ -411,3 +411,40 @@ export default class MyVpnExtAbility  extends VpnExtensionAbility {
   }
 }
 ```
+
+## protectSync
+
+```TypeScript
+protectSync(socketFd: number): void
+```
+
+Protect the socket from VPN connections, and data sent through the socket will be sent and received directly over the physical network, so its traffic will not be forwarded through the VPN. The value is returned in synchronous mode.
+
+> **Note: * *
+> 
+> - This interface is invoked synchronously and completes service verification in the current thread. You are not advised to invoke a large number of socketFds in serial mode in the UI main thread loop.In batch scenarios, the asynchronous [protect](#protect) interface or batch processing can be used.
+> - This interface takes effect only for the input socketFD and needs to be invoked after the socket connection is established. A new connection derived from the socket needs to invoke this interface again.
+> - When the interface throws the 2203004 error code, it indicates that the fwmark(firewall mark) fails to be set, and the traffic of the socket is still forwarded according to the VPN rule.Ensure that the socket is valid and try again, or use the asynchronous protect interface instead.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-VpnConnection-protectSync(socketFd: int): void--><!--Device-VpnConnection-protectSync(socketFd: int): void-End-->
+
+**System capability:** SystemCapability.Communication.NetManager.Vpn
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| socketFd | number | Yes | Specifies the socketfd to be protected. The file descriptor is obtained through [getSocketFd](arkts-network-socket-tcpsocket-i.md#getsocketfd), <br>The value must be an integer. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [2200001](../errorcode-net-ethernet.md#2200001-invalid-parameter-value) | Invalid parameter value. |
+| [2200002](../errorcode-net-ethernet.md#2200002-service-connection-failure) | Operation failed. Cannot connect to service. |
+| [2200003](../errorcode-net-ethernet.md#2200003-system-internal-error) | System internal error. |
+| [2203004](../errorcode-net-vpn.md#2203004-invalid-descriptor) | Invalid socket file descriptor. |

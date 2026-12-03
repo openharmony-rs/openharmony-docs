@@ -24,6 +24,8 @@ complete: () => void
 
 StopBLEScanOptions completed
 
+**Type:** () =&gt; void
+
 **Since:** 6
 
 **Model restriction:** This API can be used only in the FA model.
@@ -40,6 +42,8 @@ fail: (data: string, code: number) => void
 
 StopBLEScanOptions failed
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 6
 
 **Model restriction:** This API can be used only in the FA model.
@@ -48,13 +52,6 @@ StopBLEScanOptions failed
 
 **System capability:** SystemCapability.Communication.Bluetooth.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -62,6 +59,8 @@ success: () => void
 ```
 
 StopBLEScanOptions success
+
+**Type:** () =&gt; void
 
 **Since:** 6
 

@@ -20,6 +20,8 @@ onFinish?: ()=>void
 
 Triggered after the collapse animation is complete.
 
+**Type:** ()=&gt;void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.

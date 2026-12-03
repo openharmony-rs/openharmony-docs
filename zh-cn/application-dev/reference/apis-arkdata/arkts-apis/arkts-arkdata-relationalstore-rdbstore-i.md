@@ -40,7 +40,7 @@ attach不能并发调用，否则可能出现未响应情况并报错14800015，
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-attach(fullPath: string, attachName: string, waitTime?: int) : Promise&lt;int&gt;--><!--Device-RdbStore-attach(fullPath: string, attachName: string, waitTime?: int) : Promise&lt;int&gt;-End-->
+<!--Device-RdbStore-attach(fullPath: string, attachName: string, waitTime?: int) : Promise<int>--><!--Device-RdbStore-attach(fullPath: string, attachName: string, waitTime?: int) : Promise<int>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -118,7 +118,7 @@ attach不能并发调用，否则可能出现未响应情况并报错14800015，
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-attach(context: Context, config: StoreConfig, attachName: string, waitTime?: int) : Promise&lt;int&gt;--><!--Device-RdbStore-attach(context: Context, config: StoreConfig, attachName: string, waitTime?: int) : Promise&lt;int&gt;-End-->
+<!--Device-RdbStore-attach(context: Context, config: StoreConfig, attachName: string, waitTime?: int) : Promise<int>--><!--Device-RdbStore-attach(context: Context, config: StoreConfig, attachName: string, waitTime?: int) : Promise<int>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -126,7 +126,7 @@ attach不能并发调用，否则可能出现未响应情况并报错14800015，
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| context | Context | 是 | 应用的上下文。<br>FA模型的应用Context定义见[Context](../../apis-ability-kit/arkts-apis/arkts-ability-context-depr-i.md)。<br>Stage模型的应用Context定义见[Context](../../apis-ability-kit/arkts-apis/arkts-ability-context-c.md)。 |
+| context | Context | 是 | 应用的上下文。<br>FA模型的应用Context定义见[Context](../../apis-ability-kit/arkts-apis/arkts-ability-context-depr-context-i.md)。<br>Stage模型的应用Context定义见[Context](../../apis-ability-kit/arkts-apis/arkts-ability-context-c.md)。 |
 | config | [StoreConfig](arkts-arkdata-relationalstore-storeconfig-i.md) | 是 | 与此RDB存储相关的数据库配置。 |
 | attachName | string | 是 | 表示附加后的数据库的别名，不能为空字符串。 |
 | waitTime | number | 否 | 表示附加数据库文件的等待时长，单位：s。默认值2s，最小值1s，最大值300s。 |
@@ -166,10 +166,6 @@ attach不能并发调用，否则可能出现未响应情况并报错14800015，
 | [14800033](../errorcode-data-rdb.md#14800033-sqlite数据类型不匹配) | SQLite: Data type mismatch. |
 | [14800034](../errorcode-data-rdb.md#14800034-sqlite库使用不正确) | SQLite: Library used incorrectly. |
 
-**示例**
-
-参见 [attach](#attach)
-
 ## backup
 
 ```TypeScript
@@ -182,7 +178,7 @@ backup(destName: string, callback: AsyncCallback<void>): void
 
 **起始版本：** 9
 
-<!--Device-RdbStore-backup(destName: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-backup(destName: string, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-backup(destName: string, callback: AsyncCallback<void>): void--><!--Device-RdbStore-backup(destName: string, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -244,7 +240,7 @@ backup(destName: string): Promise<void>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-backup(destName: string): Promise&lt;void&gt;--><!--Device-RdbStore-backup(destName: string): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-backup(destName: string): Promise<void>--><!--Device-RdbStore-backup(destName: string): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -325,7 +321,7 @@ batchInsert(table: string, values: Array<ValuesBucket>, callback: AsyncCallback<
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;, callback: AsyncCallback&lt;long&gt;): void--><!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;, callback: AsyncCallback&lt;long&gt;): void-End-->
+<!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>, callback: AsyncCallback<long>): void--><!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>, callback: AsyncCallback<long>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -433,7 +429,7 @@ batchInsert(table: string, values: Array<ValuesBucket>): Promise<number>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;): Promise&lt;long&gt;--><!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>): Promise<long>--><!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -567,7 +563,7 @@ batchInsertSync(table: string, values: Array<ValuesBucket>): number
 
 **起始版本：** 12
 
-<!--Device-RdbStore-batchInsertSync(table: string, values: Array&lt;ValuesBucket&gt;): long--><!--Device-RdbStore-batchInsertSync(table: string, values: Array&lt;ValuesBucket&gt;): long-End-->
+<!--Device-RdbStore-batchInsertSync(table: string, values: Array<ValuesBucket>): long--><!--Device-RdbStore-batchInsertSync(table: string, values: Array<ValuesBucket>): long-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -687,7 +683,7 @@ batchInsertWithConflictResolution(
 
 **起始版本：** 18
 
-<!--Device-RdbStore-batchInsertWithConflictResolution(        table: string,        values: Array&lt;ValuesBucket&gt;,         conflict: ConflictResolution    ): Promise&lt;long&gt;--><!--Device-RdbStore-batchInsertWithConflictResolution(        table: string,        values: Array&lt;ValuesBucket&gt;,         conflict: ConflictResolution    ): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-batchInsertWithConflictResolution(        table: string,        values: Array<ValuesBucket>,         conflict: ConflictResolution    ): Promise<long>--><!--Device-RdbStore-batchInsertWithConflictResolution(        table: string,        values: Array<ValuesBucket>,         conflict: ConflictResolution    ): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -807,7 +803,7 @@ batchInsertWithConflictResolutionSync(
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-batchInsertWithConflictResolutionSync(        table: string,        values: Array&lt;ValuesBucket&gt;,        conflict: ConflictResolution    ): long--><!--Device-RdbStore-batchInsertWithConflictResolutionSync(        table: string,        values: Array&lt;ValuesBucket&gt;,        conflict: ConflictResolution    ): long-End-->
+<!--Device-RdbStore-batchInsertWithConflictResolutionSync(        table: string,        values: Array<ValuesBucket>,        conflict: ConflictResolution    ): long--><!--Device-RdbStore-batchInsertWithConflictResolutionSync(        table: string,        values: Array<ValuesBucket>,        conflict: ConflictResolution    ): long-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -925,7 +921,7 @@ conflict参数不建议使用ON_CONFLICT_FAIL策略，可能无法返回正确�
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-batchInsertWithReturning(table: string, values: Array&lt;ValuesBucket&gt;, config: ReturningConfig,      conflict?: ConflictResolution): Promise&lt;Result&gt;--><!--Device-RdbStore-batchInsertWithReturning(table: string, values: Array&lt;ValuesBucket&gt;, config: ReturningConfig,      conflict?: ConflictResolution): Promise&lt;Result&gt;-End-->
+<!--Device-RdbStore-batchInsertWithReturning(table: string, values: Array<ValuesBucket>, config: ReturningConfig,      conflict?: ConflictResolution): Promise<Result>--><!--Device-RdbStore-batchInsertWithReturning(table: string, values: Array<ValuesBucket>, config: ReturningConfig,      conflict?: ConflictResolution): Promise<Result>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1013,7 +1009,7 @@ conflict参数不建议使用ON_CONFLICT_FAIL策略，可能无法返回正确�
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-batchInsertWithReturningSync(table: string, values: Array&lt;ValuesBucket&gt;, config: ReturningConfig,      conflict?: ConflictResolution): Result--><!--Device-RdbStore-batchInsertWithReturningSync(table: string, values: Array&lt;ValuesBucket&gt;, config: ReturningConfig,      conflict?: ConflictResolution): Result-End-->
+<!--Device-RdbStore-batchInsertWithReturningSync(table: string, values: Array<ValuesBucket>, config: ReturningConfig,      conflict?: ConflictResolution): Result--><!--Device-RdbStore-batchInsertWithReturningSync(table: string, values: Array<ValuesBucket>, config: ReturningConfig,      conflict?: ConflictResolution): Result-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1088,7 +1084,7 @@ beginTrans(): Promise<number>
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-beginTrans(): Promise&lt;long&gt;--><!--Device-RdbStore-beginTrans(): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-beginTrans(): Promise<long>--><!--Device-RdbStore-beginTrans(): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1224,7 +1220,7 @@ cleanDirtyData(table: string, cursor: number, callback: AsyncCallback<void>): vo
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-cleanDirtyData(table: string, cursor: long, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-cleanDirtyData(table: string, cursor: long, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-cleanDirtyData(table: string, cursor: long, callback: AsyncCallback<void>): void--><!--Device-RdbStore-cleanDirtyData(table: string, cursor: long, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1285,7 +1281,7 @@ cleanDirtyData(table: string, callback: AsyncCallback<void>): void
 
 **起始版本：** 11
 
-<!--Device-RdbStore-cleanDirtyData(table: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-cleanDirtyData(table: string, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-cleanDirtyData(table: string, callback: AsyncCallback<void>): void--><!--Device-RdbStore-cleanDirtyData(table: string, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1345,7 +1341,7 @@ cleanDirtyData(table: string, cursor?: number): Promise<void>
 
 **起始版本：** 11
 
-<!--Device-RdbStore-cleanDirtyData(table: string, cursor?: long): Promise&lt;void&gt;--><!--Device-RdbStore-cleanDirtyData(table: string, cursor?: long): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-cleanDirtyData(table: string, cursor?: long): Promise<void>--><!--Device-RdbStore-cleanDirtyData(table: string, cursor?: long): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1411,7 +1407,7 @@ close(): Promise<void>
 
 **起始版本：** 12
 
-<!--Device-RdbStore-close(): Promise&lt;void&gt;--><!--Device-RdbStore-close(): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-close(): Promise<void>--><!--Device-RdbStore-close(): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1452,7 +1448,7 @@ cloudSync(mode: SyncMode, progress: Callback<ProgressDetails>, callback: AsyncCa
 
 **起始版本：** 10
 
-<!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback&lt;ProgressDetails&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback&lt;ProgressDetails&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback<ProgressDetails>, callback: AsyncCallback<void>): void--><!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback<ProgressDetails>, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1498,7 +1494,7 @@ cloudSync(mode: SyncMode, progress: Callback<ProgressDetails>): Promise<void>
 
 **起始版本：** 10
 
-<!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback&lt;ProgressDetails&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback&lt;ProgressDetails&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback<ProgressDetails>): Promise<void>--><!--Device-RdbStore-cloudSync(mode: SyncMode, progress: Callback<ProgressDetails>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1554,7 +1550,7 @@ cloudSync(
 
 **起始版本：** 10
 
-<!--Device-RdbStore-cloudSync(      mode: SyncMode,      tables: string[],      progress: Callback&lt;ProgressDetails&gt;,      callback: AsyncCallback&lt;void&gt;    ): void--><!--Device-RdbStore-cloudSync(      mode: SyncMode,      tables: string[],      progress: Callback&lt;ProgressDetails&gt;,      callback: AsyncCallback&lt;void&gt;    ): void-End-->
+<!--Device-RdbStore-cloudSync(      mode: SyncMode,      tables: string[],      progress: Callback<ProgressDetails>,      callback: AsyncCallback<void>    ): void--><!--Device-RdbStore-cloudSync(      mode: SyncMode,      tables: string[],      progress: Callback<ProgressDetails>,      callback: AsyncCallback<void>    ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1603,7 +1599,7 @@ cloudSync(mode: SyncMode, tables: string[], progress: Callback<ProgressDetails>)
 
 **起始版本：** 10
 
-<!--Device-RdbStore-cloudSync(mode: SyncMode, tables: string[], progress: Callback&lt;ProgressDetails&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-cloudSync(mode: SyncMode, tables: string[], progress: Callback&lt;ProgressDetails&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-cloudSync(mode: SyncMode, tables: string[], progress: Callback<ProgressDetails>): Promise<void>--><!--Device-RdbStore-cloudSync(mode: SyncMode, tables: string[], progress: Callback<ProgressDetails>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1694,7 +1690,7 @@ cloudSyncEx(config: CloudSyncConfig, progress: Callback<ProgressDetails>): Promi
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-cloudSyncEx(config: CloudSyncConfig, progress: Callback&lt;ProgressDetails&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-cloudSyncEx(config: CloudSyncConfig, progress: Callback&lt;ProgressDetails&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-cloudSyncEx(config: CloudSyncConfig, progress: Callback<ProgressDetails>): Promise<void>--><!--Device-RdbStore-cloudSyncEx(config: CloudSyncConfig, progress: Callback<ProgressDetails>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -1818,7 +1814,7 @@ commit(txId : number): Promise<void>
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-commit(txId : long): Promise&lt;void&gt;--><!--Device-RdbStore-commit(txId : long): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-commit(txId : long): Promise<void>--><!--Device-RdbStore-commit(txId : long): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1898,7 +1894,7 @@ createTransaction(options?: TransactionOptions): Promise<Transaction>
 
 **起始版本：** 14
 
-<!--Device-RdbStore-createTransaction(options?: TransactionOptions): Promise&lt;Transaction&gt;--><!--Device-RdbStore-createTransaction(options?: TransactionOptions): Promise&lt;Transaction&gt;-End-->
+<!--Device-RdbStore-createTransaction(options?: TransactionOptions): Promise<Transaction>--><!--Device-RdbStore-createTransaction(options?: TransactionOptions): Promise<Transaction>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1961,7 +1957,7 @@ delete(predicates: RdbPredicates, callback: AsyncCallback<number>): void
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback&lt;long&gt;): void--><!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback&lt;long&gt;): void-End-->
+<!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback<long>): void--><!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback<long>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2023,7 +2019,7 @@ delete(predicates: RdbPredicates): Promise<number>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-delete(predicates: RdbPredicates): Promise&lt;long&gt;--><!--Device-RdbStore-delete(predicates: RdbPredicates): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-delete(predicates: RdbPredicates): Promise<long>--><!--Device-RdbStore-delete(predicates: RdbPredicates): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2158,7 +2154,7 @@ deleteWithReturning(predicates: RdbPredicates, config: ReturningConfig): Promise
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-deleteWithReturning(predicates: RdbPredicates, config: ReturningConfig): Promise&lt;Result&gt;--><!--Device-RdbStore-deleteWithReturning(predicates: RdbPredicates, config: ReturningConfig): Promise&lt;Result&gt;-End-->
+<!--Device-RdbStore-deleteWithReturning(predicates: RdbPredicates, config: ReturningConfig): Promise<Result>--><!--Device-RdbStore-deleteWithReturning(predicates: RdbPredicates, config: ReturningConfig): Promise<Result>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2302,7 +2298,7 @@ detach(attachName: string, waitTime?: number) : Promise<number>
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-detach(attachName: string, waitTime?: int) : Promise&lt;int&gt;--><!--Device-RdbStore-detach(attachName: string, waitTime?: int) : Promise&lt;int&gt;-End-->
+<!--Device-RdbStore-detach(attachName: string, waitTime?: int) : Promise<int>--><!--Device-RdbStore-detach(attachName: string, waitTime?: int) : Promise<int>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2415,7 +2411,7 @@ execute(sql: string, args?: Array<ValueType>): Promise<ValueType>
 
 **起始版本：** 12
 
-<!--Device-RdbStore-execute(sql: string, args?: Array&lt;ValueType&gt;): Promise&lt;ValueType&gt;--><!--Device-RdbStore-execute(sql: string, args?: Array&lt;ValueType&gt;): Promise&lt;ValueType&gt;-End-->
+<!--Device-RdbStore-execute(sql: string, args?: Array<ValueType>): Promise<ValueType>--><!--Device-RdbStore-execute(sql: string, args?: Array<ValueType>): Promise<ValueType>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2531,7 +2527,7 @@ execute(sql: string, txId: number, args?: Array<ValueType>): Promise<ValueType>
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-execute(sql: string, txId: long, args?: Array&lt;ValueType&gt;): Promise&lt;ValueType&gt;--><!--Device-RdbStore-execute(sql: string, txId: long, args?: Array&lt;ValueType&gt;): Promise&lt;ValueType&gt;-End-->
+<!--Device-RdbStore-execute(sql: string, txId: long, args?: Array<ValueType>): Promise<ValueType>--><!--Device-RdbStore-execute(sql: string, txId: long, args?: Array<ValueType>): Promise<ValueType>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2613,7 +2609,7 @@ executeSql(sql: string, callback: AsyncCallback<void>): void
 
 **起始版本：** 10
 
-<!--Device-RdbStore-executeSql(sql: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-executeSql(sql: string, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-executeSql(sql: string, callback: AsyncCallback<void>): void--><!--Device-RdbStore-executeSql(sql: string, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2679,7 +2675,7 @@ executeSql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<void
 
 **起始版本：** 9
 
-<!--Device-RdbStore-executeSql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-executeSql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-executeSql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<void>): void--><!--Device-RdbStore-executeSql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2746,7 +2742,7 @@ executeSql(sql: string, bindArgs?: Array<ValueType>): Promise<void>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array<ValueType>): Promise<void>--><!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array<ValueType>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2822,7 +2818,7 @@ executeSync(sql: string, args?: Array<ValueType>): ValueType
 
 **起始版本：** 12
 
-<!--Device-RdbStore-executeSync(sql: string, args?: Array&lt;ValueType&gt;): ValueType--><!--Device-RdbStore-executeSync(sql: string, args?: Array&lt;ValueType&gt;): ValueType-End-->
+<!--Device-RdbStore-executeSync(sql: string, args?: Array<ValueType>): ValueType--><!--Device-RdbStore-executeSync(sql: string, args?: Array<ValueType>): ValueType-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2911,7 +2907,7 @@ getModifyTime(table: string, columnName: string, primaryKeys: PRIKeyType[]): Pro
 
 **起始版本：** 10
 
-<!--Device-RdbStore-getModifyTime(table: string, columnName: string, primaryKeys: PRIKeyType[]): Promise&lt;ModifyTime&gt;--><!--Device-RdbStore-getModifyTime(table: string, columnName: string, primaryKeys: PRIKeyType[]): Promise&lt;ModifyTime&gt;-End-->
+<!--Device-RdbStore-getModifyTime(table: string, columnName: string, primaryKeys: PRIKeyType[]): Promise<ModifyTime>--><!--Device-RdbStore-getModifyTime(table: string, columnName: string, primaryKeys: PRIKeyType[]): Promise<ModifyTime>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -2986,7 +2982,7 @@ getModifyTime(
 
 **起始版本：** 10
 
-<!--Device-RdbStore-getModifyTime(      table: string,      columnName: string,      primaryKeys: PRIKeyType[],      callback: AsyncCallback&lt;ModifyTime&gt;    ): void--><!--Device-RdbStore-getModifyTime(      table: string,      columnName: string,      primaryKeys: PRIKeyType[],      callback: AsyncCallback&lt;ModifyTime&gt;    ): void-End-->
+<!--Device-RdbStore-getModifyTime(      table: string,      columnName: string,      primaryKeys: PRIKeyType[],      callback: AsyncCallback<ModifyTime>    ): void--><!--Device-RdbStore-getModifyTime(      table: string,      columnName: string,      primaryKeys: PRIKeyType[],      callback: AsyncCallback<ModifyTime>    ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3059,7 +3055,7 @@ insert(table: string, values: ValuesBucket, callback: AsyncCallback<number>): vo
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback&lt;long&gt;): void--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback&lt;long&gt;): void-End-->
+<!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback<long>): void--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback<long>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3155,7 +3151,7 @@ insert(table: string, values: ValuesBucket, conflict: ConflictResolution, callba
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution, callback: AsyncCallback&lt;long&gt;): void--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution, callback: AsyncCallback&lt;long&gt;): void-End-->
+<!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution, callback: AsyncCallback<long>): void--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution, callback: AsyncCallback<long>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3251,7 +3247,7 @@ insert(table: string, values: ValuesBucket): Promise<number>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise&lt;long&gt;--><!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise<long>--><!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3350,7 +3346,7 @@ insert(table: string, values: ValuesBucket, conflict: ConflictResolution): Promi
 
 **起始版本：** 10
 
-<!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution): Promise&lt;long&gt;--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution): Promise<long>--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, conflict: ConflictResolution): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3631,7 +3627,7 @@ lockRow(predicates: RdbPredicates): Promise<void>
 
 **起始版本：** 12
 
-<!--Device-RdbStore-lockRow(predicates: RdbPredicates): Promise&lt;void&gt;--><!--Device-RdbStore-lockRow(predicates: RdbPredicates): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-lockRow(predicates: RdbPredicates): Promise<void>--><!--Device-RdbStore-lockRow(predicates: RdbPredicates): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3704,7 +3700,7 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 
 **起始版本：** 9
 
-<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback&lt;string&gt;): void--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback&lt;string&gt;): void-End-->
+<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback<string>): void--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback<string>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3775,7 +3771,7 @@ obtainDistributedTableName(device: string, table: string): Promise<string>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise&lt;string&gt;--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise&lt;string&gt;-End-->
+<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise<string>--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise<string>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3843,7 +3839,7 @@ off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>)
 
 **起始版本：** 9
 
-<!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void--><!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void-End-->
+<!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void--><!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3853,7 +3849,7 @@ off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>)
 | --- | --- | --- | --- |
 | event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
 | type | [SubscribeType](arkts-arkdata-relationalstore-subscribetype-e.md) | 是 | 订阅类型。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指已注册的数据更改观察者。Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指已注册的数据更改观察者。Array<string>为数据库中的数据发生改变的对端设备ID。 |
 
 **错误码：**
 
@@ -3861,6 +3857,142 @@ off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>)
 | --- | --- |
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
+| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
+
+**示例**
+
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let storeObserver = (devices: Array<string>) => {
+  if (devices !== undefined) {
+    for (let i = 0; i < devices.length; i++) {
+      console.info(`device= ${devices[i]} data changed`);
+    }
+  }
+};
+
+try {
+  if (store != undefined) {
+    // 此处不能使用Lambda表达式
+    (store as relationalStore.RdbStore).on('dataChange', relationalStore.SubscribeType.SUBSCRIBE_TYPE_REMOTE, storeObserver);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).off('dataChange', relationalStore.SubscribeType.SUBSCRIBE_TYPE_REMOTE, storeObserver);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Unregister observer failed, code is ${code},message is ${message}`);
+}
+```
+
+## off
+
+```TypeScript
+off(
+      event: 'dataChange',
+      type: SubscribeType,
+      observer?: Callback<Array<string>> | Callback<Array<ChangeInfo>>
+    ): void
+```
+
+取消数据变更的事件监听。
+
+**起始版本：** 10
+
+<!--Device-RdbStore-off(      event: 'dataChange',      type: SubscribeType,      observer?: Callback<Array<string>> | Callback<Array<ChangeInfo>>    ): void--><!--Device-RdbStore-off(      event: 'dataChange',      type: SubscribeType,      observer?: Callback<Array<string>> | Callback<Array<ChangeInfo>>    ): void-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
+| type | [SubscribeType](arkts-arkdata-relationalstore-subscribetype-e.md) | 是 | 订阅类型。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; &#124; [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;[ChangeInfo](arkts-arkdata-relationalstore-changeinfo-i.md)&gt;&gt; | 否 | 回调函数。<br>当type为SUBSCRIBE_TYPE_REMOTE，observer类型需为Callback<Array<string>&gt;，其中Array<string>为数据库中的数据发生改变的对端设备ID。<br> 当type为SUBSCRIBE_TYPE_CLOUD，observer类型需为Callback<Array<string>&gt;，其中Array<string>为数据库中的数据发生改变的云端账号。<br> 当type为SUBSCRIBE_TYPE_CLOUD_DETAILS，observer类型需为Callback<Array<ChangeInfo>&gt;，其中Array<ChangeInfo>为数据库端云同步过程的详情。<br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback<Array<ChangeInfo>&gt;，其中Array<ChangeInfo>为本地数据库中的数据更改的详情。<br>当observer没有传入时，表示取消当前type类型下所有数据变更的事件监听。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
+| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
+
+**示例**
+
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let storeObserver = (devices: Array<string>) => {
+  if (devices !== undefined) {
+    for (let i = 0; i < devices.length; i++) {
+      console.info(`device= ${devices[i]} data changed`);
+    }
+  }
+};
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).on('dataChange', relationalStore.SubscribeType.SUBSCRIBE_TYPE_REMOTE, storeObserver);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).off('dataChange', relationalStore.SubscribeType.SUBSCRIBE_TYPE_REMOTE, storeObserver);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Unregister observer failed, code is ${code},message is ${message}`);
+}
+```
+
+## off
+
+```TypeScript
+off(event: string, interProcess: boolean, observer?: Callback<void>): void
+```
+
+取消数据库的进程内或者进程间事件监听。
+
+**起始版本：** 10
+
+<!--Device-RdbStore-off(event: string, interProcess: boolean, observer?: Callback<void>): void--><!--Device-RdbStore-off(event: string, interProcess: boolean, observer?: Callback<void>): void-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| event | string | 是 | 取消订阅事件名称。事件名称与on接口调用时订阅事件的名称一致。 |
+| interProcess | boolean | 是 | 指定是进程间还是本进程取消订阅。<br> true：进程间。<br> false：本进程。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;void&gt; | 否 | 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。<br>**适用版本：** 10 - 11 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;void&gt; | 否 | 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。<br>**适用版本：** 12 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
+| [14800050](../errorcode-data-rdb.md#14800050-获取订阅服务失败) | Failed to obtain the subscription service. |
+| [14800000](../errorcode-data-rdb.md#14800000-内部错误) | Inner error. |
 | [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
 
 **示例**
@@ -3896,80 +4028,6 @@ try {
 ## off
 
 ```TypeScript
-off(
-      event: 'dataChange',
-      type: SubscribeType,
-      observer?: Callback<Array<string>> | Callback<Array<ChangeInfo>>
-    ): void
-```
-
-取消数据变更的事件监听。
-
-**起始版本：** 10
-
-<!--Device-RdbStore-off(      event: 'dataChange',      type: SubscribeType,      observer?: Callback&lt;Array&lt;string&gt;&gt; | Callback&lt;Array&lt;ChangeInfo&gt;&gt;    ): void--><!--Device-RdbStore-off(      event: 'dataChange',      type: SubscribeType,      observer?: Callback&lt;Array&lt;string&gt;&gt; | Callback&lt;Array&lt;ChangeInfo&gt;&gt;    ): void-End-->
-
-**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
-| type | [SubscribeType](arkts-arkdata-relationalstore-subscribetype-e.md) | 是 | 订阅类型。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; &#124; [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;[ChangeInfo](arkts-arkdata-relationalstore-changeinfo-i.md)&gt;&gt; | 否 | 回调函数。<br>当type为SUBSCRIBE_TYPE_REMOTE，observer类型需为Callback<Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。<br> 当type为SUBSCRIBE_TYPE_CLOUD，observer类型需为Callback<Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的云端账号。<br> 当type为SUBSCRIBE_TYPE_CLOUD_DETAILS，observer类型需为Callback<Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为数据库端云同步过程的详情。<br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback<Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为本地数据库中的数据更改的详情。<br>当observer没有传入时，表示取消当前type类型下所有数据变更的事件监听。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
-| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
-
-**示例**
-
-参见 [off](#off)
-
-## off
-
-```TypeScript
-off(event: string, interProcess: boolean, observer?: Callback<void>): void
-```
-
-取消数据库的进程内或者进程间事件监听。
-
-**起始版本：** 10
-
-<!--Device-RdbStore-off(event: string, interProcess: boolean, observer?: Callback&lt;void&gt;): void--><!--Device-RdbStore-off(event: string, interProcess: boolean, observer?: Callback&lt;void&gt;): void-End-->
-
-**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | string | 是 | 取消订阅事件名称。事件名称与on接口调用时订阅事件的名称一致。 |
-| interProcess | boolean | 是 | 指定是进程间还是本进程取消订阅。<br> true：进程间。<br> false：本进程。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;void&gt; | 否 | 该参数存在，则取消指定Callback监听回调，否则取消该event事件的所有监听回调。<br>**适用版本：** 12 |
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
-| [14800050](../errorcode-data-rdb.md#14800050-获取订阅服务失败) | Failed to obtain the subscription service. |
-| [14800000](../errorcode-data-rdb.md#14800000-内部错误) | Inner error. |
-| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
-
-**示例**
-
-参见 [off](#off)
-
-## off
-
-```TypeScript
 off(event: 'autoSyncProgress', progress?: Callback<ProgressDetails>): void
 ```
 
@@ -3977,7 +4035,7 @@ off(event: 'autoSyncProgress', progress?: Callback<ProgressDetails>): void
 
 **起始版本：** 11
 
-<!--Device-RdbStore-off(event: 'autoSyncProgress', progress?: Callback&lt;ProgressDetails&gt;): void--><!--Device-RdbStore-off(event: 'autoSyncProgress', progress?: Callback&lt;ProgressDetails&gt;): void-End-->
+<!--Device-RdbStore-off(event: 'autoSyncProgress', progress?: Callback<ProgressDetails>): void--><!--Device-RdbStore-off(event: 'autoSyncProgress', progress?: Callback<ProgressDetails>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -3998,7 +4056,33 @@ off(event: 'autoSyncProgress', progress?: Callback<ProgressDetails>): void
 
 **示例**
 
-参见 [off](#off)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let progressDetail = (progressDetail: relationalStore.ProgressDetails) => {
+  console.info(`progress: ${progressDetail}`);
+};
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).on('autoSyncProgress', progressDetail);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).off('autoSyncProgress', progressDetail);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Unregister failed, code is ${code},message is ${message}`);
+}
+```
 
 ## off
 
@@ -4010,7 +4094,7 @@ off(event: 'statistics', observer?: Callback<SqlExecutionInfo> ): void
 
 **起始版本：** 12
 
-<!--Device-RdbStore-off(event: 'statistics', observer?: Callback&lt;SqlExecutionInfo&gt; ): void--><!--Device-RdbStore-off(event: 'statistics', observer?: Callback&lt;SqlExecutionInfo&gt; ): void-End-->
+<!--Device-RdbStore-off(event: 'statistics', observer?: Callback<SqlExecutionInfo> ): void--><!--Device-RdbStore-off(event: 'statistics', observer?: Callback<SqlExecutionInfo> ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4032,7 +4116,19 @@ off(event: 'statistics', observer?: Callback<SqlExecutionInfo> ): void
 
 **示例**
 
-参见 [off](#off)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).off('statistics');
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Unregister observer failed, code is ${code},message is ${message}`);
+}
+```
 
 ## off
 
@@ -4044,7 +4140,7 @@ off(event: 'perfStat', observer?: Callback<SqlExecutionInfo>): void
 
 **起始版本：** 20
 
-<!--Device-RdbStore-off(event: 'perfStat', observer?: Callback&lt;SqlExecutionInfo&gt;): void--><!--Device-RdbStore-off(event: 'perfStat', observer?: Callback&lt;SqlExecutionInfo&gt;): void-End-->
+<!--Device-RdbStore-off(event: 'perfStat', observer?: Callback<SqlExecutionInfo>): void--><!--Device-RdbStore-off(event: 'perfStat', observer?: Callback<SqlExecutionInfo>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4064,7 +4160,19 @@ off(event: 'perfStat', observer?: Callback<SqlExecutionInfo>): void
 
 **示例**
 
-参见 [off](#off)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).off('perfStat');
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Unregister observer failed, code is ${code},message is ${message}`);
+}
+```
 
 ## off
 
@@ -4076,7 +4184,7 @@ off(event: 'sqliteErrorOccurred', observer?: Callback<ExceptionMessage>): void
 
 **起始版本：** 20
 
-<!--Device-RdbStore-off(event: 'sqliteErrorOccurred', observer?: Callback&lt;ExceptionMessage&gt;): void--><!--Device-RdbStore-off(event: 'sqliteErrorOccurred', observer?: Callback&lt;ExceptionMessage&gt;): void-End-->
+<!--Device-RdbStore-off(event: 'sqliteErrorOccurred', observer?: Callback<ExceptionMessage>): void--><!--Device-RdbStore-off(event: 'sqliteErrorOccurred', observer?: Callback<ExceptionMessage>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4096,7 +4204,19 @@ off(event: 'sqliteErrorOccurred', observer?: Callback<ExceptionMessage>): void
 
 **示例**
 
-参见 [off](#off)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).off('sqliteErrorOccurred');
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Unregister observer failed, code is ${code},message is ${message}`);
+}
+```
 
 ## on
 
@@ -4108,7 +4228,7 @@ on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>):
 
 **起始版本：** 9
 
-<!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void--><!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void-End-->
+<!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void--><!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4118,7 +4238,7 @@ on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>):
 | --- | --- | --- | --- |
 | event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
 | type | [SubscribeType](arkts-arkdata-relationalstore-subscribetype-e.md) | 是 | 订阅类型。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指分布式数据库中数据更改事件的观察者。Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指分布式数据库中数据更改事件的观察者。Array<string>为数据库中的数据发生改变的对端设备ID。 |
 
 **错误码：**
 
@@ -4126,6 +4246,92 @@ on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>):
 | --- | --- |
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
+| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
+
+**示例**
+
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let storeObserver = (devices: Array<string>) => {
+  if (devices !== undefined) {
+    for (let i = 0; i < devices.length; i++) {
+      console.info(`device= ${devices[i]} data changed`);
+    }
+  }
+};
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).on('dataChange', relationalStore.SubscribeType.SUBSCRIBE_TYPE_REMOTE, storeObserver);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+```
+
+## on
+
+```TypeScript
+on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>> | Callback<Array<ChangeInfo>>): void
+```
+
+注册数据库的数据变更的事件监听。当分布式数据库或本地数据库中的数据发生更改时，将调用回调。
+
+**起始版本：** 10
+
+<!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>> | Callback<Array<ChangeInfo>>): void--><!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>> | Callback<Array<ChangeInfo>>): void-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
+| type | [SubscribeType](arkts-arkdata-relationalstore-subscribetype-e.md) | 是 | 订阅类型。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; &#124; [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;[ChangeInfo](arkts-arkdata-relationalstore-changeinfo-i.md)&gt;&gt; | 是 | 回调函数。<br>当type为SUBSCRIBE_TYPE_REMOTE，observer类型需为Callback<Array<string>&gt;，其中Array<string>为数据库中的数据发生改变的对端设备ID。<br>当type为SUBSCRIBE_TYPE_CLOUD，observer类型需为Callback<Array<string>&gt;，其中Array<string>为数据库中的数据发生改变的云端账号。<br>当type为SUBSCRIBE_TYPE_CLOUD_DETAILS，observer类型需为Callback<Array<ChangeInfo>&gt;，其中Array<ChangeInfo>为数据库端云同步过程的详情。<br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback<Array<ChangeInfo>&gt;，其中Array<ChangeInfo>为本地数据库中的数据更改的详情。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
+| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
+
+## on
+
+```TypeScript
+on(event: string, interProcess: boolean, observer: Callback<void>): void
+```
+
+注册数据库的进程内或者进程间事件监听。当调用[emit](#emit)接口时，将调用回调。
+
+**起始版本：** 10
+
+<!--Device-RdbStore-on(event: string, interProcess: boolean, observer: Callback<void>): void--><!--Device-RdbStore-on(event: string, interProcess: boolean, observer: Callback<void>): void-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| event | string | 是 | 订阅事件名称，与emit接口触发事件时的名称一致。 |
+| interProcess | boolean | 是 | 指定是进程间还是本进程订阅。<br> true：进程间。<br> false：本进程。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;void&gt; | 是 | 回调函数。当进程间或本进程数据变更时触发回调。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
+| [14800050](../errorcode-data-rdb.md#14800050-获取订阅服务失败) | Failed to obtain the subscription service. |
+| [14800000](../errorcode-data-rdb.md#14800000-内部错误) | Inner error. |
 | [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
 
 **示例**
@@ -4151,76 +4357,6 @@ try {
 ## on
 
 ```TypeScript
-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>> | Callback<Array<ChangeInfo>>): void
-```
-
-注册数据库的数据变更的事件监听。当分布式数据库或本地数据库中的数据发生更改时，将调用回调。
-
-**起始版本：** 10
-
-<!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt; | Callback&lt;Array&lt;ChangeInfo&gt;&gt;): void--><!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt; | Callback&lt;Array&lt;ChangeInfo&gt;&gt;): void-End-->
-
-**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
-| type | [SubscribeType](arkts-arkdata-relationalstore-subscribetype-e.md) | 是 | 订阅类型。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; &#124; [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;[ChangeInfo](arkts-arkdata-relationalstore-changeinfo-i.md)&gt;&gt; | 是 | 回调函数。<br>当type为SUBSCRIBE_TYPE_REMOTE，observer类型需为Callback<Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。<br>当type为SUBSCRIBE_TYPE_CLOUD，observer类型需为Callback<Array&lt;string&gt;&gt;，其中Array&lt;string&gt;为数据库中的数据发生改变的云端账号。<br>当type为SUBSCRIBE_TYPE_CLOUD_DETAILS，observer类型需为Callback<Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为数据库端云同步过程的详情。<br>当type为SUBSCRIBE_TYPE_LOCAL_DETAILS，observer类型需为Callback<Array&lt;ChangeInfo&gt;&gt;，其中Array&lt;ChangeInfo&gt;为本地数据库中的数据更改的详情。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
-| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
-
-**示例**
-
-参见 [on](#on)
-
-## on
-
-```TypeScript
-on(event: string, interProcess: boolean, observer: Callback<void>): void
-```
-
-注册数据库的进程内或者进程间事件监听。当调用[emit](#emit)接口时，将调用回调。
-
-**起始版本：** 10
-
-<!--Device-RdbStore-on(event: string, interProcess: boolean, observer: Callback&lt;void&gt;): void--><!--Device-RdbStore-on(event: string, interProcess: boolean, observer: Callback&lt;void&gt;): void-End-->
-
-**系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | string | 是 | 订阅事件名称，与emit接口触发事件时的名称一致。 |
-| interProcess | boolean | 是 | 指定是进程间还是本进程订阅。<br> true：进程间。<br> false：本进程。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;void&gt; | 是 | 回调函数。当进程间或本进程数据变更时触发回调。 |
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; 3. Parameter verification failed. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Possible causes:         1. The hardware does not support the capability; 2. The chip does not support the capability;         3. A dependent service feature is not supported. |
-| [14800050](../errorcode-data-rdb.md#14800050-获取订阅服务失败) | Failed to obtain the subscription service. |
-| [14800000](../errorcode-data-rdb.md#14800000-内部错误) | Inner error. |
-| [14800014](../errorcode-data-rdb.md#14800014-目标实例已关闭) | The target instance is already closed.<br>**适用版本：** 12+ |
-
-**示例**
-
-参见 [on](#on)
-
-## on
-
-```TypeScript
 on(event: 'autoSyncProgress', progress: Callback<ProgressDetails>): void
 ```
 
@@ -4228,7 +4364,7 @@ on(event: 'autoSyncProgress', progress: Callback<ProgressDetails>): void
 
 **起始版本：** 11
 
-<!--Device-RdbStore-on(event: 'autoSyncProgress', progress: Callback&lt;ProgressDetails&gt;): void--><!--Device-RdbStore-on(event: 'autoSyncProgress', progress: Callback&lt;ProgressDetails&gt;): void-End-->
+<!--Device-RdbStore-on(event: 'autoSyncProgress', progress: Callback<ProgressDetails>): void--><!--Device-RdbStore-on(event: 'autoSyncProgress', progress: Callback<ProgressDetails>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4249,7 +4385,23 @@ on(event: 'autoSyncProgress', progress: Callback<ProgressDetails>): void
 
 **示例**
 
-参见 [on](#on)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let progressDetail = (progressDetail: relationalStore.ProgressDetails) => {
+  console.info(`progress: ${progressDetail}`);
+};
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).on('autoSyncProgress', progressDetail);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+```
 
 ## on
 
@@ -4261,7 +4413,7 @@ on(event: 'statistics', observer: Callback<SqlExecutionInfo> ): void
 
 **起始版本：** 12
 
-<!--Device-RdbStore-on(event: 'statistics', observer: Callback&lt;SqlExecutionInfo&gt; ): void--><!--Device-RdbStore-on(event: 'statistics', observer: Callback&lt;SqlExecutionInfo&gt; ): void-End-->
+<!--Device-RdbStore-on(event: 'statistics', observer: Callback<SqlExecutionInfo> ): void--><!--Device-RdbStore-on(event: 'statistics', observer: Callback<SqlExecutionInfo> ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4283,7 +4435,48 @@ on(event: 'statistics', observer: Callback<SqlExecutionInfo> ): void
 
 **示例**
 
-参见 [on](#on)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let sqlExecutionInfo = (sqlExecutionInfo: relationalStore.SqlExecutionInfo) => {
+  if (sqlExecutionInfo.sql.length > 0) {
+    console.info(`sql: ${sqlExecutionInfo.sql[0]}`);
+    console.info(`totalTime: ${sqlExecutionInfo.totalTime}`);
+    console.info(`waitTime: ${sqlExecutionInfo.waitTime}`);
+    console.info(`prepareTime: ${sqlExecutionInfo.prepareTime}`);
+    console.info(`executeTime: ${sqlExecutionInfo.executeTime}`);
+  }
+};
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).on('statistics', sqlExecutionInfo);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+
+try {
+  let value1 = "Lisa";
+  let value2 = 18;
+  let value3 = 100.5;
+  let value4 = new Uint8Array([1, 2, 3, 4, 5]);
+
+  const valueBucket: relationalStore.ValuesBucket = {
+    'NAME': value1,
+    'AGE': value2,
+    'SALARY': value3,
+    'CODES': value4
+  };
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).insert('test', valueBucket);
+  }
+} catch (err) {
+  console.error(`insert fail, code:${err.code}, message: ${err.message}`);
+}
+```
 
 ## on
 
@@ -4295,7 +4488,7 @@ on(event: 'perfStat', observer: Callback<SqlExecutionInfo>): void
 
 **起始版本：** 20
 
-<!--Device-RdbStore-on(event: 'perfStat', observer: Callback&lt;SqlExecutionInfo&gt;): void--><!--Device-RdbStore-on(event: 'perfStat', observer: Callback&lt;SqlExecutionInfo&gt;): void-End-->
+<!--Device-RdbStore-on(event: 'perfStat', observer: Callback<SqlExecutionInfo>): void--><!--Device-RdbStore-on(event: 'perfStat', observer: Callback<SqlExecutionInfo>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4315,7 +4508,49 @@ on(event: 'perfStat', observer: Callback<SqlExecutionInfo>): void
 
 **示例**
 
-参见 [on](#on)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let sqlExecutionInfo = (sqlExecutionInfo: relationalStore.SqlExecutionInfo) => {
+  if (sqlExecutionInfo.sql.length > 0) {
+    console.info(`sql: ${sqlExecutionInfo.sql[0]}`);
+    console.info(`totalTime: ${sqlExecutionInfo.totalTime}`);
+    console.info(`waitTime: ${sqlExecutionInfo.waitTime}`);
+    console.info(`prepareTime: ${sqlExecutionInfo.prepareTime}`);
+    console.info(`executeTime: ${sqlExecutionInfo.executeTime}`);
+  }
+};
+
+try {
+  if (store != undefined) {
+    (store as relationalStore.RdbStore).on('perfStat', sqlExecutionInfo);
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+
+try {
+  let value1 = "Lisa";
+  let value2 = 18;
+  let value3 = 100.5;
+  let value4 = new Uint8Array([1, 2, 3, 4, 5]);
+
+  const valueBucket: relationalStore.ValuesBucket = {
+    'NAME': value1,
+    'AGE': value2,
+    'SALARY': value3,
+    'CODES': value4
+  };
+  if (store != undefined) {
+    const rowId = await store.insert('EMPLOYEE', valueBucket);
+    console.info(`Insert success, rowId is: ${rowId}`);
+  }
+} catch (err) {
+  console.error(`insert fail, code:${err.code}, message: ${err.message}`);
+}
+```
 
 ## on
 
@@ -4327,7 +4562,7 @@ on(event: 'sqliteErrorOccurred', observer: Callback<ExceptionMessage>): void
 
 **起始版本：** 20
 
-<!--Device-RdbStore-on(event: 'sqliteErrorOccurred', observer: Callback&lt;ExceptionMessage&gt;): void--><!--Device-RdbStore-on(event: 'sqliteErrorOccurred', observer: Callback&lt;ExceptionMessage&gt;): void-End-->
+<!--Device-RdbStore-on(event: 'sqliteErrorOccurred', observer: Callback<ExceptionMessage>): void--><!--Device-RdbStore-on(event: 'sqliteErrorOccurred', observer: Callback<ExceptionMessage>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4347,7 +4582,41 @@ on(event: 'sqliteErrorOccurred', observer: Callback<ExceptionMessage>): void
 
 **示例**
 
-参见 [on](#on)
+```TypeScript
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  if (store != undefined) {
+    store.on('sqliteErrorOccurred', exceptionMessage => {
+      let sqliteCode = exceptionMessage.code;
+      let sqliteMessage = exceptionMessage.message;
+      let errSQL = exceptionMessage.sql;
+      console.error(`error log is ${sqliteCode}, errMessage is ${sqliteMessage}, errSQL is ${errSQL}`);
+    })
+  }
+} catch (err) {
+  let code = (err as BusinessError).code;
+  let message = (err as BusinessError).message;
+  console.error(`Register observer failed, code is ${code},message is ${message}`);
+}
+const CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXISTS test (" + "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+  "name TEXT NOT NULL, " + "age INTEGER, " + "salary REAL)";
+try {
+  let value = new Uint8Array([1, 2, 3, 4, 5]);
+  const valueBucket: relationalStore.ValuesBucket = {
+    'name': "Lisa",
+    'age': 18,
+    'salary': 100.5,
+    'codes': value,
+  };
+  if (store != undefined) {
+    await (store as relationalStore.RdbStore).executeSql(CREATE_TABLE_TEST);
+    await (store as relationalStore.RdbStore).insert('test', valueBucket);
+  }
+} catch (err) {
+  console.error(`Insert fail, code:${err.code}, message: ${err.message}`);
+}
+```
 
 ## query
 
@@ -4359,7 +4628,7 @@ query(predicates: RdbPredicates, callback: AsyncCallback<ResultSet>): void
 
 **起始版本：** 10
 
-<!--Device-RdbStore-query(predicates: RdbPredicates, callback: AsyncCallback&lt;ResultSet&gt;): void--><!--Device-RdbStore-query(predicates: RdbPredicates, callback: AsyncCallback&lt;ResultSet&gt;): void-End-->
+<!--Device-RdbStore-query(predicates: RdbPredicates, callback: AsyncCallback<ResultSet>): void--><!--Device-RdbStore-query(predicates: RdbPredicates, callback: AsyncCallback<ResultSet>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4420,7 +4689,7 @@ query(predicates: RdbPredicates, columns: Array<string>, callback: AsyncCallback
 
 **起始版本：** 9
 
-<!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array&lt;string&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void--><!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array&lt;string&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void-End-->
+<!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array<string>, callback: AsyncCallback<ResultSet>): void--><!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array<string>, callback: AsyncCallback<ResultSet>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4482,7 +4751,7 @@ query(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>--><!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4553,7 +4822,7 @@ queryByStep(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-queryByStep(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-queryByStep(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-queryByStep(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>--><!--Device-RdbStore-queryByStep(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4617,7 +4886,7 @@ queryByStep(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultS
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-queryByStep(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-queryByStep(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-queryByStep(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>--><!--Device-RdbStore-queryByStep(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4681,7 +4950,7 @@ queryLockedRow(predicates: RdbPredicates, columns?: Array<string>): Promise<Resu
 
 **起始版本：** 12
 
-<!--Device-RdbStore-queryLockedRow(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-queryLockedRow(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-queryLockedRow(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>--><!--Device-RdbStore-queryLockedRow(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4767,7 +5036,7 @@ querySql(sql: string, callback: AsyncCallback<ResultSet>): void
 
 **起始版本：** 10
 
-<!--Device-RdbStore-querySql(sql: string, callback: AsyncCallback&lt;ResultSet&gt;): void--><!--Device-RdbStore-querySql(sql: string, callback: AsyncCallback&lt;ResultSet&gt;): void-End-->
+<!--Device-RdbStore-querySql(sql: string, callback: AsyncCallback<ResultSet>): void--><!--Device-RdbStore-querySql(sql: string, callback: AsyncCallback<ResultSet>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4848,7 +5117,7 @@ querySql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<Result
 
 **起始版本：** 9
 
-<!--Device-RdbStore-querySql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void--><!--Device-RdbStore-querySql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void-End-->
+<!--Device-RdbStore-querySql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<ResultSet>): void--><!--Device-RdbStore-querySql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<ResultSet>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4912,7 +5181,7 @@ querySql(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-querySql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-querySql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-querySql(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>--><!--Device-RdbStore-querySql(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -4988,7 +5257,7 @@ querySqlSync(sql: string, bindArgs?: Array<ValueType>): ResultSet
 
 **起始版本：** 12
 
-<!--Device-RdbStore-querySqlSync(sql: string, bindArgs?: Array&lt;ValueType&gt;): ResultSet--><!--Device-RdbStore-querySqlSync(sql: string, bindArgs?: Array&lt;ValueType&gt;): ResultSet-End-->
+<!--Device-RdbStore-querySqlSync(sql: string, bindArgs?: Array<ValueType>): ResultSet--><!--Device-RdbStore-querySqlSync(sql: string, bindArgs?: Array<ValueType>): ResultSet-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5047,13 +5316,13 @@ if (store != undefined) {
 querySqlWithoutRowCount(sql: string, bindArgs?: Array<ValueType>): Promise<LiteResultSet>
 ```
 
-根据指定条件查询数据库中的数据，查询时不计算行数。使用Promise异步回调。性能优于querySql接口。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。
+根据指定条件查询数据库中的数据，查询时不计算行数。使用Promise异步回调。性能优于[querySql](#querysql-3)接口。SQL语句中的各种表达式和操作符之间的关系操作符号不超过1000个。
 
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-querySqlWithoutRowCount(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;LiteResultSet&gt;--><!--Device-RdbStore-querySqlWithoutRowCount(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;LiteResultSet&gt;-End-->
+<!--Device-RdbStore-querySqlWithoutRowCount(sql: string, bindArgs?: Array<ValueType>): Promise<LiteResultSet>--><!--Device-RdbStore-querySqlWithoutRowCount(sql: string, bindArgs?: Array<ValueType>): Promise<LiteResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5119,7 +5388,7 @@ querySqlWithoutRowCountSync(sql: string, bindArgs?: Array<ValueType>): LiteResul
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-querySqlWithoutRowCountSync(sql: string, bindArgs?: Array&lt;ValueType&gt;): LiteResultSet--><!--Device-RdbStore-querySqlWithoutRowCountSync(sql: string, bindArgs?: Array&lt;ValueType&gt;): LiteResultSet-End-->
+<!--Device-RdbStore-querySqlWithoutRowCountSync(sql: string, bindArgs?: Array<ValueType>): LiteResultSet--><!--Device-RdbStore-querySqlWithoutRowCountSync(sql: string, bindArgs?: Array<ValueType>): LiteResultSet-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5181,7 +5450,7 @@ querySync(predicates: RdbPredicates, columns?: Array<string>): ResultSet
 
 **起始版本：** 12
 
-<!--Device-RdbStore-querySync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): ResultSet--><!--Device-RdbStore-querySync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): ResultSet-End-->
+<!--Device-RdbStore-querySync(predicates: RdbPredicates, columns?: Array<string>): ResultSet--><!--Device-RdbStore-querySync(predicates: RdbPredicates, columns?: Array<string>): ResultSet-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5242,13 +5511,13 @@ if (store != undefined) {
 queryWithoutRowCount(predicates: RdbPredicates, columns?: Array<string>): Promise<LiteResultSet>
 ```
 
-根据指定条件查询数据库中的数据，查询时不计算行数，性能优于query接口。使用Promise异步回调。
+根据指定条件查询数据库中的数据，查询时不计算行数，性能优于[query](#query-3)接口。使用Promise异步回调。
 
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-queryWithoutRowCount(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;LiteResultSet&gt;--><!--Device-RdbStore-queryWithoutRowCount(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;LiteResultSet&gt;-End-->
+<!--Device-RdbStore-queryWithoutRowCount(predicates: RdbPredicates, columns?: Array<string>): Promise<LiteResultSet>--><!--Device-RdbStore-queryWithoutRowCount(predicates: RdbPredicates, columns?: Array<string>): Promise<LiteResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5315,7 +5584,7 @@ queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array<string>): Li
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): LiteResultSet--><!--Device-RdbStore-queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array&lt;string&gt;): LiteResultSet-End-->
+<!--Device-RdbStore-queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array<string>): LiteResultSet--><!--Device-RdbStore-queryWithoutRowCountSync(predicates: RdbPredicates, columns?: Array<string>): LiteResultSet-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5388,7 +5657,7 @@ rekey(cryptoParam?: CryptoParam): Promise<void>
 
 **起始版本：** 20
 
-<!--Device-RdbStore-rekey(cryptoParam?: CryptoParam): Promise&lt;void&gt;--><!--Device-RdbStore-rekey(cryptoParam?: CryptoParam): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-rekey(cryptoParam?: CryptoParam): Promise<void>--><!--Device-RdbStore-rekey(cryptoParam?: CryptoParam): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5587,7 +5856,7 @@ rekeyEx(cryptoParam: CryptoParam): Promise<void>
 
 **起始版本：** 22
 
-<!--Device-RdbStore-rekeyEx(cryptoParam: CryptoParam): Promise&lt;void&gt;--><!--Device-RdbStore-rekeyEx(cryptoParam: CryptoParam): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-rekeyEx(cryptoParam: CryptoParam): Promise<void>--><!--Device-RdbStore-rekeyEx(cryptoParam: CryptoParam): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5641,7 +5910,7 @@ remoteQuery(
 
 **起始版本：** 9
 
-<!--Device-RdbStore-remoteQuery(      device: string,      table: string,      predicates: RdbPredicates,      columns: Array&lt;string&gt;,      callback: AsyncCallback&lt;ResultSet&gt;    ): void--><!--Device-RdbStore-remoteQuery(      device: string,      table: string,      predicates: RdbPredicates,      columns: Array&lt;string&gt;,      callback: AsyncCallback&lt;ResultSet&gt;    ): void-End-->
+<!--Device-RdbStore-remoteQuery(      device: string,      table: string,      predicates: RdbPredicates,      columns: Array<string>,      callback: AsyncCallback<ResultSet>    ): void--><!--Device-RdbStore-remoteQuery(      device: string,      table: string,      predicates: RdbPredicates,      columns: Array<string>,      callback: AsyncCallback<ResultSet>    ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5731,7 +6000,7 @@ remoteQuery(device: string, table: string, predicates: RdbPredicates, columns: A
 
 **起始版本：** 9
 
-<!--Device-RdbStore-remoteQuery(device: string, table: string, predicates: RdbPredicates, columns: Array&lt;string&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-remoteQuery(device: string, table: string, predicates: RdbPredicates, columns: Array&lt;string&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-remoteQuery(device: string, table: string, predicates: RdbPredicates, columns: Array<string>): Promise<ResultSet>--><!--Device-RdbStore-remoteQuery(device: string, table: string, predicates: RdbPredicates, columns: Array<string>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5820,7 +6089,7 @@ restore(srcName: string, callback: AsyncCallback<void>): void
 
 **起始版本：** 9
 
-<!--Device-RdbStore-restore(srcName: string, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-restore(srcName: string, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-restore(srcName: string, callback: AsyncCallback<void>): void--><!--Device-RdbStore-restore(srcName: string, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -5881,7 +6150,7 @@ restore(srcName: string): Promise<void>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-restore(srcName: string): Promise&lt;void&gt;--><!--Device-RdbStore-restore(srcName: string): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-restore(srcName: string): Promise<void>--><!--Device-RdbStore-restore(srcName: string): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6022,7 +6291,7 @@ rollback(txId : number): Promise<void>
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-rollback(txId : long): Promise&lt;void&gt;--><!--Device-RdbStore-rollback(txId : long): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-rollback(txId : long): Promise<void>--><!--Device-RdbStore-rollback(txId : long): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6096,7 +6365,7 @@ setDistributedTables(tables: Array<string>, callback: AsyncCallback<void>): void
 
 **起始版本：** 9
 
-<!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-setDistributedTables(tables: Array<string>, callback: AsyncCallback<void>): void--><!--Device-RdbStore-setDistributedTables(tables: Array<string>, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6140,7 +6409,7 @@ setDistributedTables(tables: Array<string>): Promise<void>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-setDistributedTables(tables: Array<string>): Promise<void>--><!--Device-RdbStore-setDistributedTables(tables: Array<string>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6189,7 +6458,7 @@ setDistributedTables(tables: Array<string>, type: DistributedType, callback: Asy
 
 **起始版本：** 10
 
-<!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, type: DistributedType, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, type: DistributedType, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-setDistributedTables(tables: Array<string>, type: DistributedType, callback: AsyncCallback<void>): void--><!--Device-RdbStore-setDistributedTables(tables: Array<string>, type: DistributedType, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6240,7 +6509,7 @@ setDistributedTables(
 
 **起始版本：** 10
 
-<!--Device-RdbStore-setDistributedTables(      tables: Array&lt;string&gt;,      type: DistributedType,      config: DistributedConfig,      callback: AsyncCallback&lt;void&gt;    ): void--><!--Device-RdbStore-setDistributedTables(      tables: Array&lt;string&gt;,      type: DistributedType,      config: DistributedConfig,      callback: AsyncCallback&lt;void&gt;    ): void-End-->
+<!--Device-RdbStore-setDistributedTables(      tables: Array<string>,      type: DistributedType,      config: DistributedConfig,      callback: AsyncCallback<void>    ): void--><!--Device-RdbStore-setDistributedTables(      tables: Array<string>,      type: DistributedType,      config: DistributedConfig,      callback: AsyncCallback<void>    ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6289,7 +6558,7 @@ setDistributedTables(tables: Array<string>, type?: DistributedType, config?: Dis
 
 **起始版本：** 10
 
-<!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, type?: DistributedType, config?: DistributedConfig): Promise&lt;void&gt;--><!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, type?: DistributedType, config?: DistributedConfig): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-setDistributedTables(tables: Array<string>, type?: DistributedType, config?: DistributedConfig): Promise<void>--><!--Device-RdbStore-setDistributedTables(tables: Array<string>, type?: DistributedType, config?: DistributedConfig): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6299,7 +6568,7 @@ setDistributedTables(tables: Array<string>, type?: DistributedType, config?: Dis
 | --- | --- | --- | --- |
 | tables | Array&lt;string&gt; | 是 | 要设置的分布式数据库的表名。 |
 | type | [DistributedType](arkts-arkdata-relationalstore-distributedtype-e.md) | 否 | 表的分布式类型。默认值是relationalStore.DistributedType.DISTRIBUTED_DEVICE。 |
-| config | [DistributedConfig](arkts-arkdata-relationalstore-distributedconfig-i.md) | 否 | 表的分布式配置信息。不传入时默认autoSync为false，需要调用cloudSync接口触发端云同步。 |
+| config | [DistributedConfig](arkts-arkdata-relationalstore-distributedconfig-i.md) | 否 | 表的分布式配置信息。不传入时默认autoSync为false，需要调用[cloudSync](#cloudsync-4)接口触发端云同步。 |
 
 **返回值：**
 
@@ -6345,7 +6614,7 @@ setLocale(locale: string) : Promise<void>
 
 **起始版本：** 20
 
-<!--Device-RdbStore-setLocale(locale: string) : Promise&lt;void&gt;--><!--Device-RdbStore-setLocale(locale: string) : Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-setLocale(locale: string) : Promise<void>--><!--Device-RdbStore-setLocale(locale: string) : Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6403,7 +6672,7 @@ stopCloudSync(): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-stopCloudSync(): Promise&lt;void&gt;--><!--Device-RdbStore-stopCloudSync(): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-stopCloudSync(): Promise<void>--><!--Device-RdbStore-stopCloudSync(): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.CloudSync.Client
 
@@ -6448,7 +6717,7 @@ sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback<Array<[s
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback&lt;Array&lt;[string, int]&gt;&gt;): void--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback&lt;Array&lt;[string, int]&gt;&gt;): void-End-->
+<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback<Array<[string, int]>>): void--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback<Array<[string, int]>>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6518,7 +6787,7 @@ sync(mode: SyncMode, predicates: RdbPredicates): Promise<Array<[string, number]>
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;[string, int]&gt;&gt;--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;[string, int]&gt;&gt;-End-->
+<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise<Array<[string, int]>>--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise<Array<[string, int]>>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6593,7 +6862,7 @@ syncEx(mode: SyncMode, predicates: RdbPredicates): Promise<Array<SyncResult>>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-syncEx(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;SyncResult&gt;&gt;--><!--Device-RdbStore-syncEx(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;SyncResult&gt;&gt;-End-->
+<!--Device-RdbStore-syncEx(mode: SyncMode, predicates: RdbPredicates): Promise<Array<SyncResult>>--><!--Device-RdbStore-syncEx(mode: SyncMode, predicates: RdbPredicates): Promise<Array<SyncResult>>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6674,7 +6943,7 @@ unlockRow(predicates: RdbPredicates): Promise<void>
 
 **起始版本：** 12
 
-<!--Device-RdbStore-unlockRow(predicates: RdbPredicates): Promise&lt;void&gt;--><!--Device-RdbStore-unlockRow(predicates: RdbPredicates): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-unlockRow(predicates: RdbPredicates): Promise<void>--><!--Device-RdbStore-unlockRow(predicates: RdbPredicates): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6751,7 +7020,7 @@ update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback<
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback&lt;long&gt;): void--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback&lt;long&gt;): void-End-->
+<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback<long>): void--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback<long>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6854,7 +7123,7 @@ update(
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
 
-<!--Device-RdbStore-update(      values: ValuesBucket,      predicates: RdbPredicates,      conflict: ConflictResolution,      callback: AsyncCallback&lt;long&gt;    ): void--><!--Device-RdbStore-update(      values: ValuesBucket,      predicates: RdbPredicates,      conflict: ConflictResolution,      callback: AsyncCallback&lt;long&gt;    ): void-End-->
+<!--Device-RdbStore-update(      values: ValuesBucket,      predicates: RdbPredicates,      conflict: ConflictResolution,      callback: AsyncCallback<long>    ): void--><!--Device-RdbStore-update(      values: ValuesBucket,      predicates: RdbPredicates,      conflict: ConflictResolution,      callback: AsyncCallback<long>    ): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -6951,7 +7220,7 @@ update(values: ValuesBucket, predicates: RdbPredicates): Promise<number>
 
 **起始版本：** 9
 
-<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise&lt;long&gt;--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise<long>--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -7052,7 +7321,7 @@ update(values: ValuesBucket, predicates: RdbPredicates, conflict: ConflictResolu
 
 **起始版本：** 10
 
-<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, conflict: ConflictResolution): Promise&lt;long&gt;--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, conflict: ConflictResolution): Promise&lt;long&gt;-End-->
+<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, conflict: ConflictResolution): Promise<long>--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, conflict: ConflictResolution): Promise<long>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -7254,7 +7523,7 @@ conflict参数不建议使用ON_CONFLICT_FAIL策略，可能无法返回正确�
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-RdbStore-updateWithReturning(values: ValuesBucket, predicates: RdbPredicates, config: ReturningConfig,      conflict?: ConflictResolution): Promise&lt;Result&gt;--><!--Device-RdbStore-updateWithReturning(values: ValuesBucket, predicates: RdbPredicates, config: ReturningConfig,      conflict?: ConflictResolution): Promise&lt;Result&gt;-End-->
+<!--Device-RdbStore-updateWithReturning(values: ValuesBucket, predicates: RdbPredicates, config: ReturningConfig,      conflict?: ConflictResolution): Promise<Result>--><!--Device-RdbStore-updateWithReturning(values: ValuesBucket, predicates: RdbPredicates, config: ReturningConfig,      conflict?: ConflictResolution): Promise<Result>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 

@@ -12,30 +12,6 @@ declare class WrappedBuilder<Args extends Object[]>
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## builder
-
-```TypeScript
-builder: (...args: Args) => void
-```
-
-Global function decorated by `@Builder`, used to generate the corresponding custom build content.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-WrappedBuilder-builder: (...args: Args) => void--><!--Device-WrappedBuilder-builder: (...args: Args) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| args | Args | Yes |  |
-
 ## constructor
 
 ```TypeScript
@@ -72,3 +48,23 @@ function myBuilder(value: string, size: number) {
 // Use WrappedBuilder to wrap myBuilder.
 let builderVar: WrappedBuilder<[string, number]> = new WrappedBuilder<[string, number]>(myBuilder);
 ```
+
+## builder
+
+```TypeScript
+builder: (...args: Args) => void
+```
+
+Global function decorated by `@Builder`, used to generate the corresponding custom build content.
+
+**Type:** (...args: Args) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-WrappedBuilder-builder: (...args: Args) => void--><!--Device-WrappedBuilder-builder: (...args: Args) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full

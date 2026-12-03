@@ -22,30 +22,6 @@ This API inherits from [CounterV2CommonOptions](arkts-arkui-arkui-advanced-count
 import { CounterV2Component, CounterV2Options, CounterV2DateData, CounterV2Type } from '@kit.ArkUI';
 ```
 
-## onDateChange
-
-```TypeScript
-onDateChange?: OnDateCounterV2ChangeCallback
-```
-
-Callback invoked when the date changes. The parameter **date** indicates the currently displayed date value.
-
-Use scenario: Pass in this callback when you need to perform custom operations (such as updating associated data, triggering business logic, and logging) when the date changes.
-
-Default value: **undefined**, indicating that this callback is not triggered.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-CounterV2DateStyleOptions-onDateChange?: OnDateCounterV2ChangeCallback--><!--Device-CounterV2DateStyleOptions-onDateChange?: OnDateCounterV2ChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## day
 
 ```TypeScript
@@ -105,6 +81,32 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-CounterV2DateStyleOptions-month?: int--><!--Device-CounterV2DateStyleOptions-month?: int-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDateChange
+
+```TypeScript
+onDateChange?: OnDateCounterV2ChangeCallback
+```
+
+Callback invoked when the date changes. The parameter **date** indicates the currently displayed date value.
+
+Use scenario: Pass in this callback when you need to perform custom operations (such as updating associated data, triggering business logic, and logging) when the date changes.
+
+Default value: **undefined**, indicating that this callback is not triggered.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** [OnDateCounterV2ChangeCallback](arkts-arkui-ondatecounterv2changecallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-CounterV2DateStyleOptions-onDateChange?: OnDateCounterV2ChangeCallback--><!--Device-CounterV2DateStyleOptions-onDateChange?: OnDateCounterV2ChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

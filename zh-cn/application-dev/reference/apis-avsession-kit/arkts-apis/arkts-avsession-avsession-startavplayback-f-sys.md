@@ -99,10 +99,3 @@ function startAVPlayback(bundleName: string, assetId: string, info: CommandInfo)
 | [201](../../errorcode-universal.md#201-api权限校验失败) | permission denied. |
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Not System App. Interface caller is not a system app. |
 | [6600101](../errorcode-avsession.md#6600101-会话服务端异常) | Session service exception. |
-
-<!--Del-->
-**示例**
-
-参见 [startAVPlayback](#startavplayback)
-
-<!--DelEnd-->

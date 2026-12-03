@@ -92,6 +92,8 @@ onStop?: OnStopFn
 
 当测试完成时，系统会在测试环境退出前触发该回调。
 
+**类型：** [OnStopFn](arkts-test-onstopfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -101,27 +103,3 @@ onStop?: OnStopFn
 <!--Device-TestRunner-onStop?: OnStopFn--><!--Device-TestRunner-onStop?: OnStopFn-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
-
-**示例**
-
-```TypeScript
-import { TestRunner } from '@kit.TestKit';
-
-// 实现自定义测试运行器
-export default class UserTestRunner implements TestRunner {
-  // 准备单元测试环境
-  onPrepare() {
-    console.info('Trigger onPrepare');
-  }
-
-  // 运行测试用例
-  onRun() {
-    console.info('Trigger onRun');
-  }
-
-  // 测试完成时的回调处理
-  onStop() {
-    console.info('Trigger onStop');
-  }
-}
-```

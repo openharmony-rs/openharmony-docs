@@ -22,44 +22,6 @@ The album picker component embedded in the UI of an application allows the appli
 import { AlbumPickerComponent, AlbumPickerOptions, AlbumInfo, EmptyAreaClickCallback, AlbumPickerController } from '@kit.MediaLibraryKit';
 ```
 
-## onAlbumClick
-
-```TypeScript
-onAlbumClick?: (albumInfo: AlbumInfo) => boolean
-```
-
-Callback when select an album, will return album uri
-
-**Since:** 12
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean--><!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean-End-->
-
-**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| albumInfo | [AlbumInfo](arkts-medialibrary-file-albumpickercomponent-albuminfo-c.md) | Yes |  |
-
-## onEmptyAreaClick
-
-```TypeScript
-onEmptyAreaClick?: EmptyAreaClickCallback
-```
-
-Callback when click the empty area of the album component
-
-**Since:** 13
-
-**Atomic service API:** This API can be used in atomic services since API version 13.
-
-<!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback--><!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback-End-->
-
-**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
 ## albumPickerController
 
 ```TypeScript
@@ -93,5 +55,41 @@ AlbumPickerOptions
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-AlbumPickerComponent-albumPickerOptions?: AlbumPickerOptions--><!--Device-AlbumPickerComponent-albumPickerOptions?: AlbumPickerOptions-End-->
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onAlbumClick
+
+```TypeScript
+onAlbumClick?: (albumInfo: AlbumInfo) => boolean
+```
+
+Callback when select an album, will return album uri
+
+**Type:** (albumInfo: AlbumInfo) =&gt; boolean
+
+**Since:** 12
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean--><!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean-End-->
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onEmptyAreaClick
+
+```TypeScript
+onEmptyAreaClick?: EmptyAreaClickCallback
+```
+
+Callback when click the empty area of the album component
+
+**Type:** [EmptyAreaClickCallback](arkts-medialibrary-emptyareaclickcallback-t.md)
+
+**Since:** 13
+
+**Atomic service API:** This API can be used in atomic services since API version 13.
+
+<!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback--><!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback-End-->
 
 **System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core

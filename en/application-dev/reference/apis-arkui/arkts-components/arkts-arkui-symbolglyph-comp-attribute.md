@@ -28,7 +28,7 @@ Sets the effect strategy of the **SymbolGlyph** component. If this API is not us
 > 
 > - For animation attributes, only the **effectStrategy** attribute or a single **symbolEffect** attribute is supported. Mixing multiple animation attributes is not supported.
 > 
-> - This API supports only the three preset animation types: NONE, SCALE, and HIERARCHICAL. After being set, the animation plays automatically. To use richer animation types (such as appear, disappear, bounce, replacement, and pulse animations) or to control the playback state and trigger timing of the animation, use the [symbolEffect](#symboleffect-1) API. The two cannot be used at the same time. For details, see the description of the [symbolEffect](#symboleffect-1) API.
+> - This API supports only the three preset animation types: NONE, SCALE, and HIERARCHICAL. After being set, the animation plays automatically. To use richer animation types (such as appear, disappear, bounce, replacement, and pulse animations) or to control the playback state and trigger timing of the animation, use the [symbolEffect](#symboleffect) API. The two cannot be used at the same time. For details, see the description of the [symbolEffect](#symboleffect) API.
 
 **Since:** 11
 
@@ -84,7 +84,7 @@ Sets the font color of the **SymbolGlyph** component.
 fontColor(value: Array<ResourceColor | ColorMetrics> | undefined)
 ```
 
-Sets the font color of the **SymbolGlyph** component. Compared with the [fontColor](#fontcolor-1) API, this API supports passing in a parameter of the ColorMetrics type.
+Sets the font color of the **SymbolGlyph** component. Compared with the [fontColor](#fontcolor) API, this API supports passing in a parameter of the ColorMetrics type.
 
 > **NOTE:** 
 > 
@@ -106,7 +106,7 @@ Sets the font color of the **SymbolGlyph** component. Compared with the [fontCol
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | Array&lt;[ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; ColorMetrics&gt; &#124; undefined | Yes | Color of the **SymbolGlyph** component. An array of the `ResourceColor` or `ColorMetrics` type is supported. <br> When **value** is **undefined**, the default color of the icon is used, and the default color follows the theme. |
+| value | Array&lt;[ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; &#124; undefined | Yes | Color of the **SymbolGlyph** component. An array of the `ResourceColor` or `ColorMetrics` type is supported. <br> When **value** is **undefined**, the default color of the icon is used, and the default color follows the theme. |
 
 ## fontSize
 
@@ -138,7 +138,7 @@ The display size of the icon is controlled by **fontSize**. After **width** or *
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Font size of the SymbolGlyph component. <br>Value range: [0, +∞) <br>Unit: [fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#basic-pixel-units) <br>Percentage strings are not supported. |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Font size of the SymbolGlyph component. <br>Value range: [0, +∞) <br>Unit: [fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#basic-pixel-units) <br>Percentage strings are not supported. @returns { SymbolGlyphAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 20 |
 
 ## fontWeight
 
@@ -221,7 +221,7 @@ Sets the maximum font scale factor of the SymbolGlyph component. Applicable to s
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| scale | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Maximum font scale factor of the SymbolGlyph component. <br>Value range: [1, +∞) <br>**Note:** <br>If the set value is less than 1, it is processed as 1. If not set, the maximum scale factor is not limited. |
+| scale | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Maximum font scale factor of the SymbolGlyph component. <br>Value range: [1, +∞) <br>**Note:** <br>If the set value is less than 1, it is processed as 1. If not set, the maximum scale factor is not limited. @returns { SymbolGlyphAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 20 |
 
 ## minFontScale
 
@@ -285,7 +285,7 @@ shaderStyle(shader: Array<ShaderStyle | undefined> | ShaderStyle)
 
 Applies a gradient or solid color shader effect to the **SymbolGlyph** component.
 
-Can be displayed as a radial gradient [RadialGradientStyle](../arkts-apis/arkts-arkui-radialgradientstyle-c.md), a linear gradient [LinearGradientStyle](../arkts-apis/arkts-arkui-lineargradientstyle-c.md), or a solid color [ColorShaderStyle](../arkts-apis/arkts-arkui-colorshaderstyle-c.md). The priority of shaderStyle is higher than that of [fontColor](#fontcolor-1) and AI recognition. For solid colors, [fontColor](#fontcolor-1) is recommended.
+Can be displayed as a radial gradient [RadialGradientStyle](../arkts-apis/arkts-arkui-radialgradientstyle-c.md), a linear gradient [LinearGradientStyle](../arkts-apis/arkts-arkui-lineargradientstyle-c.md), or a solid color [ColorShaderStyle](../arkts-apis/arkts-arkui-colorshaderstyle-c.md). The priority of shaderStyle is higher than that of [fontColor](#fontcolor) and AI recognition. For solid colors, [fontColor](#fontcolor) is recommended.
 
 **Since:** 20
 
@@ -301,7 +301,7 @@ Can be displayed as a radial gradient [RadialGradientStyle](../arkts-apis/arkts-
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| shader | Array&lt;[ShaderStyle](../arkts-apis/arkts-arkui-shaderstyle-c.md) &#124; undefined&gt; &#124; [ShaderStyle](../arkts-apis/arkts-arkui-shaderstyle-c.md) | Yes | Radial gradient, linear gradient, or solid color. <br>When a ShaderStyle is passed in, it covers all layers. When an array is passed in, if a data item is ShaderStyle, it is applied to that layer; if an array item is undefined, that layer uses the default color of SymbolGlyph, and layers that are not set also use the default color. Based on the passed-in parameter, the radial gradient [RadialGradientStyle](../arkts-apis/arkts-arkui-radialgradientstyle-c.md), linear gradient [LinearGradientStyle](../arkts-apis/arkts-arkui-lineargradientstyle-c.md), or solid color [ColorShaderStyle](../arkts-apis/arkts-arkui-colorshaderstyle-c.md) is processed accordingly, and finally set on the SymbolGlyph component to display a gradient color effect. <br>**NOTE:** <br>Use a percentage for the center point. If a non-percentage value (for example, 10PX) is used, the effect is equivalent to setting 1000%. <br>It is recommended to use a percentage for the radius. <br>The percentage is based on the icon size. The recommended value range is [0, 1). |
+| shader | Array&lt;[ShaderStyle](../arkts-apis/arkts-arkui-shaderstyle-c.md) &#124; undefined&gt; &#124; [ShaderStyle](../arkts-apis/arkts-arkui-shaderstyle-c.md) | Yes | Radial gradient, linear gradient, or solid color. <br>When a ShaderStyle is passed in, it covers all layers. When an array is passed in, if a data item is ShaderStyle, it is applied to that layer; if an array item is undefined, that layer uses the default color of SymbolGlyph, and layers that are not set also use the default color. Based on the passed-in parameter, the radial gradient [RadialGradientStyle](../arkts-apis/arkts-arkui-radialgradientstyle-c.md), linear gradient [LinearGradientStyle](../arkts-apis/arkts-arkui-lineargradientstyle-c.md), or solid color [ColorShaderStyle](../arkts-apis/arkts-arkui-colorshaderstyle-c.md) is processed accordingly, and finally set on the SymbolGlyph component to display a gradient color effect. <br>**NOTE:** <br>Use a percentage for the center point. If a non-percentage value (for example, 10PX) is used, the effect is equivalent to setting 1000%. <br>It is recommended to use a percentage for the radius. <br>The percentage is based on the icon size. The recommended value range is [0, 1). @returns { SymbolGlyphAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 23 |
 
 ## symbolEffect
 

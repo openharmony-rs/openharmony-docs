@@ -316,7 +316,7 @@ Value range: (-∞, +∞)
 
 When set together with [shaderStyle](arkts-arkui-richeditor-comp-richeditorparagraphstyle-i.md), shaderStyle does not take effect.
 
-**Type:** LengthMetrics &#124; number
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; number
 
 **Since:** 23
 

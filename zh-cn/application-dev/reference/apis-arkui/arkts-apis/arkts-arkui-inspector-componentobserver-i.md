@@ -40,8 +40,10 @@ off(type: 'layout', callback?: () => void): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| type | string | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 10 - 11 |
 | type | 'layout' | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 12 |
-| callback | () =&gt; void | 否 | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和on('layout')方法中的callback为相同对象时才能取消回调成功。 |
+| callback | ()=&gt;void | 否 | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和on('layout')方法中的callback为相同对象时才能取消回调成功。 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 否 | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和on('layout')方法中的callback为相同对象时才能取消回调成功。 |
 
 ## off('draw')
 
@@ -65,8 +67,10 @@ off(type: 'draw', callback?: () => void): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| type | string | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 10 - 11 |
 | type | 'draw' | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 12 |
-| callback | () =&gt; void | 否 | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和on('layout')方法中的callback为相同对象时才能取消回调成功。 |
+| callback | ()=&gt;void | 否 | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和on('layout')方法中的callback为相同对象时才能取消回调成功。 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 否 | 需要取消注册的回调，如果参数缺省则取消注册该句柄下所有的回调。callback需要和on('layout')方法中的callback为相同对象时才能取消回调成功。 |
 
 ## off('drawChildren')
 
@@ -269,8 +273,10 @@ on(type: 'layout', callback: () => void): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| type | string | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 10 - 11 |
 | type | 'layout' | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 12 |
-| callback | () =&gt; void | 是 | 监听layout的回调。<br>**适用版本：** 12 |
+| callback | ()=&gt;void | 是 | 监听layout的回调。<br>**适用版本：** 10 - 11 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 监听layout的回调。<br>**适用版本：** 12 |
 
 ## on('draw')
 
@@ -294,8 +300,10 @@ on(type: 'draw', callback: () => void): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| type | string | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 10 - 11 |
 | type | 'draw' | 是 | 必须填写字符串'layout'。<br>layout：组件布局完成。<br>**适用版本：** 12 |
-| callback | () =&gt; void | 是 | 监听layout的回调。<br>**适用版本：** 12 |
+| callback | ()=&gt;void | 是 | 监听layout的回调。<br>**适用版本：** 10 - 11 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 监听layout的回调。<br>**适用版本：** 12 |
 
 ## on('drawChildren')
 

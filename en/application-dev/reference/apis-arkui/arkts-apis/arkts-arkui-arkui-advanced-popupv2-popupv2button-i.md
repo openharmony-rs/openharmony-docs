@@ -26,7 +26,7 @@ action?: Callback<void>
 
 Callback for the button click event. No operation is performed by default.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.0
 

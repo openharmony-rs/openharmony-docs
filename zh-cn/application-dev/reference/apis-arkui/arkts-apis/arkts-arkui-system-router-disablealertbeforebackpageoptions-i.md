@@ -30,6 +30,8 @@ cancel?: (errMsg: string) => void
 
 关闭询问对话框失败时触发，errMsg表示返回信息。
 
+**类型：** (errMsg: string) =&gt; void
+
 **起始版本：** 6
 
 **废弃版本：** 8
@@ -40,12 +42,6 @@ cancel?: (errMsg: string) => void
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| errMsg | string | 是 |  |
-
 ## complete
 
 ```TypeScript
@@ -53,6 +49,8 @@ complete?: () => void
 ```
 
 当对话框关闭时触发该回调。
+
+**类型：** () =&gt; void
 
 **起始版本：** 6
 
@@ -72,6 +70,8 @@ success?: (errMsg: string) => void
 
 关闭询问对话框成功时触发，errMsg表示返回信息。
 
+**类型：** (errMsg: string) =&gt; void
+
 **起始版本：** 6
 
 **废弃版本：** 8
@@ -81,9 +81,3 @@ success?: (errMsg: string) => void
 <!--Device-DisableAlertBeforeBackPageOptions-success?: (errMsg: string) => void--><!--Device-DisableAlertBeforeBackPageOptions-success?: (errMsg: string) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| errMsg | string | 是 |  |

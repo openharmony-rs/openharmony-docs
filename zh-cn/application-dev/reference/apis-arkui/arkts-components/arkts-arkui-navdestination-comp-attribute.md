@@ -44,6 +44,7 @@ backButtonIcon(value: ResourceStr | PixelMap | SymbolGlyphModifier)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) | 是 | Icon of the back button on the title bar.<br>**适用版本：** 11 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | 是 | 标题栏返回键图标。<br>**适用版本：** 11 |
 
 ## backButtonIcon
@@ -83,7 +84,7 @@ backButtonIcon(icon: ResourceStr | PixelMap | SymbolGlyphModifier, accessibility
 bindToNestedScrollable(scrollInfos: Array<NestedScrollInfo>)
 ```
 
-绑定NavDestination组件和嵌套的可滚动容器组件（支持[List](arkts-arkui-list-comp.md)、Scroll、[Grid](arkts-arkui-grid-comp.md)、[WaterFlow](arkts-arkui-waterflow-comp.md)），当滑动父组件或子组件时，会触发所有与其绑定的NavDestination组件的标题栏和工具栏的显示和隐藏动效，上滑隐藏，下滑显示。一个NavDestination可与多个嵌套的可滚动容器组件绑定，嵌套的可滚动容器组件也可与多个NavDestination绑定。使用示例参见[示例1](arkts-arkui-navdestination-comp.md#示例1标题栏工具栏与可滚动类组件联动)。
+绑定NavDestination组件和嵌套的可滚动容器组件（支持[List](arkts-arkui-list-comp.md)、Scroll、[Grid](arkts-arkui-grid-comp.md)、[WaterFlow](arkts-arkui-waterflow-comp.md)），当滑动父组件或子组件时，会触发所有与其绑定的NavDestination组件的标题栏和工具栏的显示和隐藏动效，上滑隐藏，下滑显示。一个NavDestination可与多个嵌套的可滚动容器组件绑定，嵌套的可滚动容器组件也可与多个NavDestination绑定。使用示例参见[示例1](../../../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#示例1标题栏工具栏与可滚动类组件联动)。
 
 > **说明：** 
 
@@ -115,7 +116,7 @@ bindToNestedScrollable(scrollInfos: Array<NestedScrollInfo>)
 bindToScrollable(scrollers: Array<Scroller>)
 ```
 
-绑定NavDestination组件和可滚动容器组件（支持[List](arkts-arkui-list-comp.md)、Scroll、[Grid](arkts-arkui-grid-comp.md)、[WaterFlow](arkts-arkui-waterflow-comp.md)），当滑动可滚动容器组件时，会触发所有与其绑定的NavDestination组件的标题栏和工具栏的显示和隐藏动效，上滑隐藏，下滑显示。一个NavDestination可与多个可滚动容器组件绑定，一个可滚动容器组件也可与多个NavDestination绑定。使用示例参见[示例1](arkts-arkui-navdestination-comp.md#示例1标题栏工具栏与可滚动类组件联动)。
+绑定NavDestination组件和可滚动容器组件（支持[List](arkts-arkui-list-comp.md)、Scroll、[Grid](arkts-arkui-grid-comp.md)、[WaterFlow](arkts-arkui-waterflow-comp.md)），当滑动可滚动容器组件时，会触发所有与其绑定的NavDestination组件的标题栏和工具栏的显示和隐藏动效，上滑隐藏，下滑显示。一个NavDestination可与多个可滚动容器组件绑定，一个可滚动容器组件也可与多个NavDestination绑定。使用示例参见[示例1](../../../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#示例1标题栏工具栏与可滚动类组件联动)。
 
 > **说明：** 
 
@@ -320,7 +321,7 @@ hideTitleBar(value: boolean)
 hideTitleBar(hide: boolean, animated: boolean)
 ```
 
-设置是否隐藏标题栏。与[hideTitleBar](#hidetitlebar-1)相比，新增标题栏显隐时是否使用动画。
+设置是否隐藏标题栏。与[hideTitleBar](#hidetitlebar)相比，新增标题栏显隐时是否使用动画。
 
 **起始版本：** 13
 
@@ -433,7 +434,7 @@ menus(value: Array<NavigationMenuItem> | CustomBuilder)
 menus(items: Array<NavigationMenuItem> | CustomBuilder, options?: NavigationMenuOptions)
 ```
 
-设置页面右上角菜单。不设置时不显示菜单项。与[menus](#menus-1)相比，新增菜单选项。使用Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt; 写法时，竖屏最多支持显示3个图标，横屏最多支持显示5个图标，多余的图标会被放入自动生成的更多图标。
+设置页面右上角菜单。不设置时不显示菜单项。与[menus](#menus)相比，新增菜单选项。使用Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt; 写法时，竖屏最多支持显示3个图标，横屏最多支持显示5个图标，多余的图标会被放入自动生成的更多图标。
 
 > **说明：** 
 
@@ -492,7 +493,7 @@ mode(value: NavDestinationMode)
 onActive(callback: Optional<Callback<NavDestinationActiveReason>>)
 ```
 
-NavDestination处于激活态（处于栈顶可操作，且上层无特殊组件遮挡）时，触发该回调。使用示例参见[示例5](arkts-arkui-navdestination-comp.md#示例5navdestination的onactive与oninactive生命周期)。
+NavDestination处于激活态（处于栈顶可操作，且上层无特殊组件遮挡）时，触发该回调。使用示例参见[示例5](../../../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#示例5navdestination的onactive与oninactive生命周期)。
 
 > **说明：** 
 
@@ -512,7 +513,7 @@ NavDestination处于激活态（处于栈顶可操作，且上层无特殊组件
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | 是 | Indicates callback when destination is active. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | 是 | Indicates callback when destination is active. |
 
 ## onBackPressed
 
@@ -560,7 +561,8 @@ onHidden(callback: Callback<VisibilityChangeReason>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | 是 | 当该NavDestination页面隐藏时触发此回调。<br>在API version 21之前，当NavDestination页面隐藏时触发回调。<br>从API version 21开始，该回调会提供入参VisibilityChangeReason以说明onHidden触发的原因。<br>**适用版本：** 21 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Triggered when the navigation destination page is hidden.<br>In versions earlier than API version 21, the callback is a basic callback without parameters.<br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**适用版本：** 10 - 20 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | 是 | 当该NavDestination页面隐藏时触发此回调。<br>在API version 21之前，当NavDestination页面隐藏时触发回调。<br>从API version 21开始，该回调会提供入参VisibilityChangeReason以说明onHidden触发的原因。<br>**适用版本：** 21 |
 
 ## onInactive
 
@@ -568,7 +570,7 @@ onHidden(callback: Callback<VisibilityChangeReason>)
 onInactive(callback: Optional<Callback<NavDestinationActiveReason>>)
 ```
 
-NavDestination处于非激活态（处于非栈顶不可操作，或处于栈顶时上层有特殊组件遮挡）时，触发该回调。使用示例参见[示例5](arkts-arkui-navdestination-comp.md#示例5navdestination的onactive与oninactive生命周期)。
+NavDestination处于非激活态（处于非栈顶不可操作，或处于栈顶时上层有特殊组件遮挡）时，触发该回调。使用示例参见[示例5](../../../reference/apis-arkui/arkui-ts/ts-basic-components-navdestination.md#示例5navdestination的onactive与oninactive生命周期)。
 
 > **说明：** 
 
@@ -588,7 +590,7 @@ NavDestination处于非激活态（处于非栈顶不可操作，或处于栈顶
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | 是 | Indicates callback when destination is inactive. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;[NavDestinationActiveReason](arkts-arkui-navdestination-comp-navdestinationactivereason-e.md)&gt;&gt; | 是 | Indicates callback when destination is inactive. |
 
 ## onNewParam
 
@@ -618,7 +620,7 @@ onNewParam(callback: Optional<Callback<ESObject>>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;ESObject&gt;&gt; | 是 | Indicates callback when destination be pushed with singleton mode. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;ESObject&gt;&gt; | 是 | Indicates callback when destination be pushed with singleton mode. |
 
 ## onReady
 
@@ -700,7 +702,7 @@ NavDestination返回时触发该回调。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;ESObject&gt;&gt; | 是 | Indicates callback when pop to the navDestination with result. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;ESObject&gt;&gt; | 是 | Indicates callback when pop to the navDestination with result. |
 
 ## onSaveState
 
@@ -750,7 +752,8 @@ onShown(callback: Callback<VisibilityChangeReason>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | 是 | 当该NavDestination页面显示时触发此回调。<br>在API version 21之前，当NavDestination页面显示时触发回调。<br>从API version 21开始，回调会提供入参VisibilityChangeReason以说明onShown触发的原因。<br>**适用版本：** 21 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Triggered when the navigation destination page is displayed.<br>In versions earlier than API version 21, the callback is a basic callback without parameters.<br>Since API version 21, the callback includes a **VisibilityChangeReason** parameter describing the trigger cause.<br>**适用版本：** 10 - 20 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[VisibilityChangeReason](arkts-arkui-navdestination-comp-visibilitychangereason-e.md)&gt; | 是 | 当该NavDestination页面显示时触发此回调。<br>在API version 21之前，当NavDestination页面显示时触发回调。<br>从API version 21开始，回调会提供入参VisibilityChangeReason以说明onShown触发的原因。<br>**适用版本：** 21 |
 
 ## onWillAppear
 
@@ -778,7 +781,7 @@ onWillAppear(callback: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | 是 | 当该NavDestination挂载之前触发此回调。在该回调中允许修改路由栈，当前帧生效。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 当该NavDestination挂载之前触发此回调。在该回调中允许修改路由栈，当前帧生效。 |
 
 ## onWillDisappear
 
@@ -806,7 +809,7 @@ onWillDisappear(callback: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | 是 | 当该NavDestination卸载之前触发的生命周期(有转场动画时，在转场动画开始之前触发)。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 当该NavDestination卸载之前触发的生命周期(有转场动画时，在转场动画开始之前触发)。 |
 
 ## onWillHide
 
@@ -834,7 +837,7 @@ onWillHide(callback: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | 是 | 当该NavDestination隐藏之前触发此回调。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 当该NavDestination隐藏之前触发此回调。 |
 
 ## onWillShow
 
@@ -862,7 +865,7 @@ onWillShow(callback: Callback<void>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | 是 | 当该NavDestination显示之前触发此回调。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 当该NavDestination显示之前触发此回调。 |
 
 ## preferredOrientation
 
@@ -956,7 +959,7 @@ systemBarStyle(style: Optional<SystemBarStyle>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;SystemBarStyle&gt; | 是 | 系统状态栏样式。设置后进入该NavDestination时，系统状态栏会切换到对应样式。 |
+| style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[SystemBarStyle](../arkts-apis/arkts-arkui-window-systembarstyle-i.md)&gt; | 是 | 系统状态栏样式。设置后进入该NavDestination时，系统状态栏会切换到对应样式。 |
 
 ## systemTransition
 
@@ -1007,6 +1010,7 @@ title(value: string | CustomBuilder | NavDestinationCommonTitle | NavDestination
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavDestinationCommonTitle](arkts-arkui-navdestination-comp-navdestinationcommontitle-i.md) &#124; [NavDestinationCustomTitle](arkts-arkui-navdestination-comp-navdestinationcustomtitle-i.md) | 是 | Page title.<br>**适用版本：** 9 - 13 |
 | value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavDestinationCommonTitle](arkts-arkui-navdestination-comp-navdestinationcommontitle-i.md) &#124; [NavDestinationCustomTitle](arkts-arkui-navdestination-comp-navdestinationcustomtitle-i.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 页面标题。<br>**适用版本：** 9 - 13 |
 | options | [NavigationTitleOptions](arkts-arkui-navigation-comp-navigationtitleoptions-i.md) | 否 | 标题栏选项。<br>默认值：不设置时使用标题栏默认配置。**模型约束：** 此接口仅可在Stage模型下使用。<br>**适用版本：** 12 |
 

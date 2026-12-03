@@ -20,24 +20,6 @@ interface TimerOptions
 import { systemTimer } from '@kit.BasicServicesKit';
 ```
 
-## callback
-
-```TypeScript
-callback?: () => void
-```
-
-用户需要执行的回调函数。
-
-默认值为空。
-
-**起始版本：** 7
-
-<!--Device-TimerOptions-callback?: () => void--><!--Device-TimerOptions-callback?: () => void-End-->
-
-**系统能力：** SystemCapability.MiscServices.Time
-
-**系统接口：** 此接口为系统接口。
-
 ## autoRestore
 
 ```TypeScript
@@ -57,6 +39,26 @@ true为重启后恢复，false为重启后不恢复。
 **起始版本：** 15
 
 <!--Device-TimerOptions-autoRestore?: boolean--><!--Device-TimerOptions-autoRestore?: boolean-End-->
+
+**系统能力：** SystemCapability.MiscServices.Time
+
+**系统接口：** 此接口为系统接口。
+
+## callback
+
+```TypeScript
+callback?: () => void
+```
+
+用户需要执行的回调函数。
+
+默认值为空。
+
+**类型：** () =&gt; void
+
+**起始版本：** 7
+
+<!--Device-TimerOptions-callback?: () => void--><!--Device-TimerOptions-callback?: () => void-End-->
 
 **系统能力：** SystemCapability.MiscServices.Time
 

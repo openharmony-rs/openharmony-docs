@@ -31,3 +31,9 @@ Creates a waterfall flow child component. This component can be used only as a c
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 ## Summary
+
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [FlowItemAttribute](arkts-arkui-flowitem-comp-attribute.md#flowitemattribute) | Defines the water flow item attribute. |

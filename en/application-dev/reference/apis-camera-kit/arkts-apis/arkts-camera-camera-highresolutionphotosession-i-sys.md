@@ -10,7 +10,7 @@ HighResolutionPhotoSession extends Session, AutoExposure, Focus Implements a hig
 > 
 > In high-resolution photo capture scenarios, the physical camera lens must be used instead of the logical lens.
 
-**Inheritance/Implementation:** HighResolutionPhotoSession extends [Session](arkts-camera-camera-session-i.md), [AutoExposure](arkts-camera-camera-autoexposure-i.md), [Focus](arkts-camera-camera-focus-i.md)
+**Inheritance/Implementation:** HighResolutionPhotoSession extends [Session](arkts-camera-camera-session-i.md), [AutoExposure](arkts-camera-camera-autoexposure-i.md), and [Focus](arkts-camera-camera-focus-i.md)
 
 **Since:** 12
 

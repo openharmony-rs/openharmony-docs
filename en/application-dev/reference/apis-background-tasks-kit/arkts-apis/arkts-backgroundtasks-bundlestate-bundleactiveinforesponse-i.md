@@ -4,6 +4,8 @@
 interface BundleActiveInfoResponse
 ```
 
+Provides the usage duration information of an application.
+
 **Since:** 7
 
 **Deprecated since:** 9
@@ -24,7 +26,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 [key: string]: BundleStateInfo
 ```
 
-the struct of BundleActiveInfoResponse.
+Usage duration information by application.
 
 **Type:** [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md)
 

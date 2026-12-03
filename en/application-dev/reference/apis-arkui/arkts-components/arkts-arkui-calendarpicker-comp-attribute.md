@@ -39,7 +39,7 @@ Sets how the picker is aligned with the entry component.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | alignType | [CalendarAlign](arkts-arkui-calendarpicker-comp-calendaralign-e.md) | Yes | Alignment type. <br>Default value: **CalendarAlign.END**. |
-| offset | Offset | No | Offset of the picker relative to the entry component after alignment based on the specified alignment type. <br>Default value: **{dx: 0, dy: 0}** <br>Unit: vp. |
+| offset | [Offset](../arkts-apis/arkts-arkui-componentutils-offset-i.md) | No | Offset of the picker relative to the entry component after alignment based on the specified alignment type. <br>Default value: **{dx: 0, dy: 0}** <br>Unit: vp. |
 
 ## edgeAlign
 
@@ -47,7 +47,7 @@ Sets how the picker is aligned with the entry component.
 edgeAlign(alignType: Optional<CalendarAlign>, offset?: Offset)
 ```
 
-Sets how the picker is aligned with the entry component. Compared with [edgeAlign](#edgealign-1), this API supports the **undefined** type for the **alignType** parameter.
+Sets how the picker is aligned with the entry component. Compared with [edgeAlign](#edgealign), this API supports the **undefined** type for the **alignType** parameter.
 
 **Since:** 18
 
@@ -64,7 +64,7 @@ Sets how the picker is aligned with the entry component. Compared with [edgeAlig
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | alignType | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[CalendarAlign](arkts-arkui-calendarpicker-comp-calendaralign-e.md)&gt; | Yes | Alignment type. <br>Default value: **CalendarAlign.END**. <br>If the value of **alignType** is **undefined**, the default value is used. |
-| offset | Offset | No | Offset of the picker relative to the entry component after alignment based on the specified alignment type. <br>Default value: **{dx: 0, dy: 0}** <br>Unit: vp. |
+| offset | [Offset](../arkts-apis/arkts-arkui-componentutils-offset-i.md) | No | Offset of the picker relative to the entry component after alignment based on the specified alignment type. <br>Default value: **{dx: 0, dy: 0}** <br>Unit: vp. |
 
 ## firstDayOfWeek
 
@@ -136,7 +136,8 @@ Triggered when a date is selected. This event cannot be triggered by two-way bou
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;Date&gt; | Yes | Called when a date is selected. The callback parameter is the selected date of the **Date** type. You can obtain the selected date in the callback function and perform corresponding processing.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Called when a date is selected. The callback parameter is the selected date of the **Date** type. You can obtain the selected date in the callback function and perform corresponding processing.<br>**Since:** 10 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt; | Yes | Called when a date is selected. The callback parameter is the selected date of the **Date** type. You can obtain the selected date in the callback function and perform corresponding processing.<br>**Since:** 18 |
 
 ## onChange
 
@@ -144,7 +145,7 @@ Triggered when a date is selected. This event cannot be triggered by two-way bou
 onChange(callback: Optional<Callback<Date>>)
 ```
 
-Triggered when a date is selected. This event cannot be triggered by two-way bound state variables. Compared with [onChange](#onchange-1), this API supports the **undefined** type for the **callback** parameter.
+Triggered when a date is selected. This event cannot be triggered by two-way bound state variables. Compared with [onChange](#onchange), this API supports the **undefined** type for the **callback** parameter.
 
 > **NOTE:** 
 > 
@@ -164,7 +165,7 @@ Triggered when a date is selected. This event cannot be triggered by two-way bou
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;Date&gt;&gt; | Yes | Called when a date is selected. The callback parameter is the selected date. <br>If **callback** is set to **undefined**, the callback function is not used. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;&gt; | Yes | Called when a date is selected. The callback parameter is the selected date. <br>If **callback** is set to **undefined**, the callback function is not used. |
 
 ## textStyle
 
@@ -196,7 +197,7 @@ Sets the font color, font size, and font weight in the entry area.
 textStyle(style: Optional<PickerTextStyle>)
 ```
 
-Sets the font color, font size, and font weight in the entry area. Compared with [textStyle](#textstyle-1), this API supports the **undefined** type for the **style** parameter.
+Sets the font color, font size, and font weight in the entry area. Compared with [textStyle](#textstyle), this API supports the **undefined** type for the **style** parameter.
 
 **Since:** 18
 

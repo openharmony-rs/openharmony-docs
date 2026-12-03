@@ -26,17 +26,13 @@ action: (index: number) => void
 
 Callback function invoked when the mode option changes. <br> <br>Usage scenario: Set this callback when corresponding logic (such as updating the keyboard layout or saving user preferences) needs to be executed when the user switches the keyboard mode. <br> <br>Use effect: When the user taps a mode option in the input method list dialog, the system invokes this callback and passes the index value of the selected mode in the **patterns** array. <br> <br>Note: The callback parameter index is the index value of the selected mode in the **patterns** array, consistent with the value range of **defaultSelected**. In the callback, **defaultSelected** can be updated based on the index value to keep the selected state consistent with the user's choice the next time the dialog opens.
 
+**Type:** (index: number) =&gt; void
+
 **Since:** 11
 
 <!--Device-PatternOptions-action: (index: int) => void--><!--Device-PatternOptions-action: (index: int) => void-End-->
 
 **System capability:** SystemCapability.MiscServices.InputMethodFramework
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| index | number | Yes |  |
 
 ## defaultSelected
 

@@ -14,6 +14,28 @@ Grid布局选项。其中，irregularIndexes和onGetIrregularSizeByIndex可对�
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## irregularIndexes
+
+```TypeScript
+irregularIndexes?: number[]
+```
+
+指定索引的GridItem在Grid中的大小是不规则的。当不设置onGetIrregularSizeByIndex时，irregularIndexes中GridItem的默认大小为垂直滚动Grid的一整行或水平滚动Grid的一整列。
+
+**类型：** number[]
+
+**默认值：** number[] no irregular grid item
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-GridLayoutOptions-irregularIndexes?: number[]--><!--Device-GridLayoutOptions-irregularIndexes?: number[]-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## onGetIrregularSizeByIndex
 
 ```TypeScript
@@ -21,6 +43,8 @@ onGetIrregularSizeByIndex?: (index: number) => [number, number]
 ```
 
 配合irregularIndexes使用，设置不规则GridItem占用的行数和列数。开发者可为irregularIndexes中指明的index对应的GridItem设置占用的行数和列数。在API version 12之前，垂直滚动Grid不支持GridItem占多行，水平滚动Grid不支持GridItem占多列。
+
+**类型：** (index: number) =&gt; [number, number]
 
 **起始版本：** 10
 
@@ -31,12 +55,6 @@ onGetIrregularSizeByIndex?: (index: number) => [number, number]
 <!--Device-GridLayoutOptions-onGetIrregularSizeByIndex?: (index: number) => [number, number]--><!--Device-GridLayoutOptions-onGetIrregularSizeByIndex?: (index: number) => [number, number]-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| index | number | 是 |  |
 
 ## onGetRectByIndex
 
@@ -60,6 +78,8 @@ rowSpan和columnSpan取大于等于1的自然数，若取小数则向下取整�
 
 第二种情况：如果起始位置没有被占据，但其他位置被占据了，无法显示全部的GridItem大小，则只会布局一部分。
 
+**类型：** (index: number) =&gt; [number, number, number, number]
+
 **起始版本：** 11
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -67,34 +87,6 @@ rowSpan和columnSpan取大于等于1的自然数，若取小数则向下取整�
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-GridLayoutOptions-onGetRectByIndex?: (index: number) => [number, number, number, number]--><!--Device-GridLayoutOptions-onGetRectByIndex?: (index: number) => [number, number, number, number]-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| index | number | 是 |  |
-
-## irregularIndexes
-
-```TypeScript
-irregularIndexes?: number[]
-```
-
-指定索引的GridItem在Grid中的大小是不规则的。当不设置onGetIrregularSizeByIndex时，irregularIndexes中GridItem的默认大小为垂直滚动Grid的一整行或水平滚动Grid的一整列。
-
-**类型：** number[]
-
-**默认值：** number[] no irregular grid item
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-GridLayoutOptions-irregularIndexes?: number[]--><!--Device-GridLayoutOptions-irregularIndexes?: number[]-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

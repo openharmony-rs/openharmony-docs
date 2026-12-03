@@ -8,7 +8,7 @@ AbilityDelegator模块可以通过[AbilityMonitor](arkts-ability-abilitymonitor-
 
 > **说明：** 
 > 
-> 本模块接口仅可在[单元测试框架](https://developer.huawei.com/consumer/cn/doc/doccenter-testing/unittest-guidelines)中使用。
+> 本模块接口仅可在<!--RP1-->[单元测试框架](../../../application-test/unittest-guidelines.md)<!--RP1End-->中使用。
 
 **起始版本：** 9
 
@@ -900,7 +900,7 @@ getAppContext(): Context
 
 | 类型 | 说明 |
 | --- | --- |
-| [Context](arkts-ability-context-c.md) | 应用[Context](arkts-ability-context.md)。 |
+| [Context](arkts-ability-context-c.md) | 应用[Context](arkts-ability-context-depr.md)。 |
 
 **示例**
 

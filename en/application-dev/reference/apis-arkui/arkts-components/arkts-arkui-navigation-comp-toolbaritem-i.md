@@ -20,6 +20,8 @@ action?: () => void
 
 Callback invoked when the menu item is selected.
 
+**Type:** () =&gt; void
+
 **Since:** 10
 
 **Model restriction:** This API can be used only in the stage model.
@@ -60,7 +62,7 @@ Symbol icon for a single option on the menu bar when it is in active state. It h
 
 **NOTE:** 
 
-The [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) object's [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize) attribute cannot be used to change the icon size, [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy) attribute cannot be used to change the animation effect, and [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect-1) attribute cannot be used to change the animation effect type.
+The [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) object's [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize) attribute cannot be used to change the icon size, [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy) attribute cannot be used to change the animation effect, and [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect) attribute cannot be used to change the animation effect type.
 
 **Type:** [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)
 
@@ -132,7 +134,7 @@ Symbol icon for a single option on the toolbar. It has higher priority than **ic
 
 **NOTE:** 
 
-The [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) object's [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize) attribute cannot be used to change the icon size, [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy) attribute cannot be used to change the animation effect, and [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect-1) attribute cannot be used to change the animation effect type.
+The [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) object's [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize) attribute cannot be used to change the icon size, [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy) attribute cannot be used to change the animation effect, and [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect) attribute cannot be used to change the animation effect type.
 
 **Type:** [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)
 

@@ -44,28 +44,6 @@ A constructor used to create an **EditableSaveButtonV2** instance.
 | --- | --- | --- | --- |
 | options | [EditableSaveButtonV2Options](arkts-arkui-arkui-advanced-editabletitlebarv2-editablesavebuttonv2options-i.md) | No | Save button configuration options.<br>Default value: **undefined**, which means the default configuration is used when this parameter is not passed. |
 
-## onAction
-
-```TypeScript
-public onAction?: OnActionCallback
-```
-
-Callback triggered when the save button is tapped. If not set, tapping the button does not respond.
-
-**Decorator:** @Trace
-
-**Since:** 26.0.0
-
-**Decorator:** @Trace
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback--><!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -129,5 +107,29 @@ Default value: **true**.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-EditableSaveButtonV2-public isRequired: boolean--><!--Device-EditableSaveButtonV2-public isRequired: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+public onAction?: OnActionCallback
+```
+
+Callback triggered when the save button is tapped. If not set, tapping the button does not respond.
+
+**Decorator:** @Trace
+
+**Type:** [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
+
+**Since:** 26.0.0
+
+**Decorator:** @Trace
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback--><!--Device-EditableSaveButtonV2-public onAction?: OnActionCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

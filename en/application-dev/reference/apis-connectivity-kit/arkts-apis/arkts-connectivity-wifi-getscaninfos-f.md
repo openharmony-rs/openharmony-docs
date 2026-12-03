@@ -32,28 +32,6 @@ Obtains the scan result. This API uses a promise to return the result.
 | --- | --- |
 | Promise&lt;Array&lt;[WifiScanInfo](arkts-connectivity-wifi-wifiscaninfo-i.md)&gt;&gt; | Promise used to return the detected hotspots. |
 
-**Examples**
-
-```TypeScript
-import wifi from '@ohos.wifi';
-
-wifi.getScanInfos().then(result => {
-    let len = result.length;
-    console.info("wifi received scan info: " + len);
-    for (let i = 0; i < len; ++i) {
-        console.info("ssid: " + result[i].ssid);
-        console.info("bssid: " + result[i].bssid);
-        console.info("capabilities: " + result[i].capabilities);
-        console.info("securityType: " + result[i].securityType);
-        console.info("rssi: " + result[i].rssi);
-        console.info("band: " + result[i].band);
-        console.info("frequency: " + result[i].frequency);
-        console.info("channelWidth: " + result[i].channelWidth);
-        console.info("timestamp: " + result[i].timestamp);
-    }
-});
-```
-
 
 ## getScanInfos
 
@@ -83,4 +61,22 @@ Obtains the scan result. This API uses an asynchronous callback to return the re
 
 **Examples**
 
-See [getScanInfos](#getscaninfos)
+```TypeScript
+import wifi from '@ohos.wifi';
+
+wifi.getScanInfos().then(result => {
+    let len = result.length;
+    console.info("wifi received scan info: " + len);
+    for (let i = 0; i < len; ++i) {
+        console.info("ssid: " + result[i].ssid);
+        console.info("bssid: " + result[i].bssid);
+        console.info("capabilities: " + result[i].capabilities);
+        console.info("securityType: " + result[i].securityType);
+        console.info("rssi: " + result[i].rssi);
+        console.info("band: " + result[i].band);
+        console.info("frequency: " + result[i].frequency);
+        console.info("channelWidth: " + result[i].channelWidth);
+        console.info("timestamp: " + result[i].timestamp);
+    }
+});
+```

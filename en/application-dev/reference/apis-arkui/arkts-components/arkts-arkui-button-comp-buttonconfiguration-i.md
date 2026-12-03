@@ -14,24 +14,6 @@ You need a custom class to implement the **ContentModifier** API. Inherits from 
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## triggerClick
-
-```TypeScript
-triggerClick: ButtonTriggerClickCallback
-```
-
-Click event of the new component constructed using the builder.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback--><!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## label
 
 ```TypeScript
@@ -79,5 +61,25 @@ This setting applies to the original button size, not to any new component const
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-ButtonConfiguration-pressed: boolean--><!--Device-ButtonConfiguration-pressed: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## triggerClick
+
+```TypeScript
+triggerClick: ButtonTriggerClickCallback
+```
+
+Click event of the new component constructed using the builder.
+
+**Type:** [ButtonTriggerClickCallback](arkts-arkui-button-comp-buttontriggerclickcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback--><!--Device-ButtonConfiguration-triggerClick: ButtonTriggerClickCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

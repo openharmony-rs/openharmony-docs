@@ -6,7 +6,7 @@ interface PortraitPhotoConflictFunctions extends ZoomQuery, PortraitQuery, Apert
 
 Portrait Photo Conflict Functions object.
 
-**Inheritance/Implementation:** PortraitPhotoConflictFunctions extends [ZoomQuery](arkts-camera-camera-zoomquery-i.md)<!--Del-->, [PortraitQuery](arkts-camera-camera-portraitquery-i-sys.md)<!--DelEnd-->, [ApertureQuery](arkts-camera-camera-aperturequery-i.md)
+**Inheritance/Implementation:** PortraitPhotoConflictFunctions extends [ZoomQuery](arkts-camera-camera-zoomquery-i.md)<!--Del-->, [PortraitQuery](arkts-camera-camera-portraitquery-i-sys.md)<!--DelEnd-->, and [ApertureQuery](arkts-camera-camera-aperturequery-i.md)
 
 **Since:** 13
 

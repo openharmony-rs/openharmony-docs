@@ -24,6 +24,8 @@ Before API version 26.0.0, when reuseId is not a callback method that explicitly
 
 Since API version 26.0.0, a reuseId that does not explicitly return a string literal is supported as the actual reuse ID. For example, the actual reuse ID of `Child().reuse({ reuseId: () =&gt; getReuseId() })` is the return value of `getReuseId()`.
 
+**Type:** [ReuseIdCallback](arkts-arkui-common-comp-reuseidcallback-t.md)
+
 **Since:** 18
 
 **Model restriction:** This API can be used only in the stage model.

@@ -31,6 +31,14 @@ PluginComponent(options: PluginComponentOptions)
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [PluginComponentAttribute](arkts-arkui-plugincomponent-comp-attribute.md#plugincomponentattribute系统接口) | 定义插件组件的属性方法。 |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |

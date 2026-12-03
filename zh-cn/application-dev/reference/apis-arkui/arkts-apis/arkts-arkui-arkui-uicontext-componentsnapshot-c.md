@@ -42,7 +42,7 @@ createFromBuilder(builder: CustomBuilder, callback: AsyncCallback<image.PixelMap
 > 
 > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
 > 
-> - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的Image组件、Web组件。
+> - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的Image组件、[Web](../../apis-arkweb/arkts-components/arkts-arkweb-web-comp.md)组件。
 
 **起始版本：** 12
 
@@ -60,19 +60,19 @@ createFromBuilder(builder: CustomBuilder, callback: AsyncCallback<image.PixelMap
 | --- | --- | --- | --- |
 | builder | [CustomBuilder](../arkts-components/arkts-arkui-common-comp-custombuilder-t.md) | 是 | 自定义组件构建函数。<br>**说明：** 不支持全局builder。<br>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)&gt; | 是 | 回调函数。当截图返回结果成功，err为undefined，data为获取到的image. [PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)；否则为错误对象。支持在回调中获取离屏组件绘制区域坐标和大小。 |
-| delay | number | 否 | 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br>当使用PixelMap资源或对Image组件设置[syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload)为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 默认值：300 <br> 单位：毫秒 <br> 取值范围：[0, +∞)，小于0时按默认值处理。 |
-| checkImageStatus | boolean | 否 | 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异常。<br>默认值：false |
-| options | [componentSnapshot.SnapshotOptions](arkts-arkui-componentsnapshot-snapshotoptions-i.md) | 否 | 截图相关的自定义参数。 |
+| delay | number | 否 | 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br>当使用PixelMap资源或对Image组件设置[syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload)为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 默认值：300 <br> 单位：毫秒 <br> 取值范围：[0, +∞)，小于0时按默认值处理。 @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异常。<br>默认值：false @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。 @throws { BusinessError } 401 - Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. @throws { BusinessError } 100001 - The builder is not a valid build function. @throws { BusinessError } 160001 - An image component in builder is not ready for taking a snapshot. The check for the ready state is required when the checkImageStatus option is enabled. @throws { BusinessError } 160003 - Unsupported color space or dynamic range mode in snapshot options.<br>**适用版本：** 23 |
+| checkImageStatus | boolean | 否 |  |
+| options | [componentSnapshot.SnapshotOptions](arkts-arkui-componentsnapshot-snapshotoptions-i.md) | 否 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
-| [100001](../errorcode-internal.md#100001-接口调用异常错误码) | The builder is not a valid build function. |
-| [160001](../errorcode-snapshot.md#160001-图像加载错误) | An image component in builder is not ready for taking a snapshot. The check for the ready state is required when the checkImageStatus option is enabled. |
-| [160003](../errorcode-snapshot.md#160003-截图选项中设置的色彩空间或动态范围模式不受支持) | Unsupported color space or dynamic range mode in snapshot options.<br>**适用版本：** 23+ |
-| [160004](../errorcode-snapshot.md#160004-离屏节点截图不支持将色彩空间或动态范围模式对应的isauto参数设置为true) | isAuto(true) is not supported for offscreen node snapshots.<br>**适用版本：** 23+ |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) |  |
+| [100001](../errorcode-internal.md#100001-接口调用异常错误码) |  |
+| [160001](../errorcode-snapshot.md#160001-图像加载错误) |  |
+| [160003](../errorcode-snapshot.md#160003-截图选项中设置的色彩空间或动态范围模式不受支持) |  |
+| [160004](../errorcode-snapshot.md#160004-离屏节点截图不支持将色彩空间或动态范围模式对应的isauto参数设置为true) |  |
 
 **示例**
 
@@ -143,7 +143,7 @@ createFromBuilder(builder: CustomBuilder, delay?: number,
 > 
 > - 由于需要等待组件构建、渲染成功，离屏截图的回调有500ms以内的延迟，不适宜使用在对性能敏感的场景。
 > 
-> - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的Image组件、Web组件。
+> - 部分执行耗时任务的组件可能无法及时在截图前加载完成，因此会截取不到加载成功后的图像。例如：加载网络图片的Image组件、[Web](../../apis-arkweb/arkts-components/arkts-arkweb-web-comp.md)组件。
 
 **起始版本：** 12
 
@@ -160,25 +160,19 @@ createFromBuilder(builder: CustomBuilder, delay?: number,
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | builder | [CustomBuilder](../arkts-components/arkts-arkui-common-comp-custombuilder-t.md) | 是 | 自定义组件构建函数。<br>**说明：** 不支持全局builder。<br>builder的根组件宽高为0时，截图操作会失败并抛出100001错误码。 |
-| delay | number | 否 | 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload)为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 默认值：300 <br> 单位：毫秒<br> 取值范围：[0, +∞)，小于0时按默认值处理。 |
-| checkImageStatus | boolean | 否 | 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异常。<br>默认值：false |
-| options | [componentSnapshot.SnapshotOptions](arkts-arkui-componentsnapshot-snapshotoptions-i.md) | 否 | 截图相关的自定义参数。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| Promise&lt;[image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)&gt; | Promise used to return the snapshot object. |
+| delay | number | 否 | 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload)为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 默认值：300 <br> 单位：毫秒<br> 取值范围：[0, +∞)，小于0时按默认值处理。 @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异常。<br>默认值：false @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。 @returns { Promise<image.PixelMap> } Promise used to return the snapshot object. @throws { BusinessError } 401 - Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. @throws { BusinessError } 100001 - The builder is not a valid build function. @throws { BusinessError } 160001 - An image component in builder is not ready for taking a snapshot. The check for the ready state is required when the checkImageStatus option is enabled. @throws { BusinessError } 160003 - Unsupported color space or dynamic range mode in snapshot options.<br>**适用版本：** 23 |
+| checkImageStatus | boolean | 否 |  |
+| options | [componentSnapshot.SnapshotOptions](arkts-arkui-componentsnapshot-snapshotoptions-i.md) | 否 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
-| [100001](../errorcode-internal.md#100001-接口调用异常错误码) | The builder is not a valid build function. |
-| [160001](../errorcode-snapshot.md#160001-图像加载错误) | An image component in builder is not ready for taking a snapshot. The check for the ready state is required when the checkImageStatus option is enabled. |
-| [160003](../errorcode-snapshot.md#160003-截图选项中设置的色彩空间或动态范围模式不受支持) | Unsupported color space or dynamic range mode in snapshot options.<br>**适用版本：** 23+ |
-| [160004](../errorcode-snapshot.md#160004-离屏节点截图不支持将色彩空间或动态范围模式对应的isauto参数设置为true) | isAuto(true) is not supported for offscreen node snapshots.<br>**适用版本：** 23+ |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) |  |
+| [100001](../errorcode-internal.md#100001-接口调用异常错误码) |  |
+| [160001](../errorcode-snapshot.md#160001-图像加载错误) |  |
+| [160003](../errorcode-snapshot.md#160003-截图选项中设置的色彩空间或动态范围模式不受支持) |  |
+| [160004](../errorcode-snapshot.md#160004-离屏节点截图不支持将色彩空间或动态范围模式对应的isauto参数设置为true) |  |
 
 **示例**
 
@@ -260,25 +254,19 @@ createFromComponent<T extends Object>(content: ComponentContent<T>, delay?: numb
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | content | [ComponentContent](arkts-arkui-componentcontent-c.md)&lt;T&gt; | 是 | 当前UIContext显示的组件内容。 |
-| delay | number | 否 | 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload)为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 取值范围：[0,+∞) ，小于0时按默认值处理。<br>默认值：300 <br> 单位：毫秒 |
-| checkImageStatus | boolean | 否 | 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异常。<br>默认值：false |
-| options | [componentSnapshot.SnapshotOptions](arkts-arkui-componentsnapshot-snapshotoptions-i.md) | 否 | 截图相关的自定义参数。可以指定截图时图形侧绘制pixelmap的缩放比例与是否强制等待系统执行截图指令前所有绘制指令都执行完成之后再截图。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| Promise&lt;[image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)&gt; | Promise used to return the snapshot object. |
+| delay | number | 否 | 指定触发截图指令的延迟时间。当布局中使用了图片组件时，需要指定延迟时间，以便系统解码图片资源。资源越大，解码需要的时间越长，建议尽量使用不需要解码的PixelMap资源。<br> 当使用PixelMap资源或对Image组件设置[syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload)为true时，可以配置delay为0，强制不等待触发截图。该延迟时间并非指接口从调用到返回的时间，由于系统需要对传入的builder进行临时离屏构建，因此返回的时间通常要比该延迟时间长。<br>**说明：** 截图接口传入的builder中，不应使用状态变量控制子组件的构建，如果必须要使用，在调用截图接口时，也不应再有变化，以避免出现截图不符合预期的情况。<br> 取值范围：[0,+∞) ，小于0时按默认值处理。<br>默认值：300 <br> 单位：毫秒 @param { boolean } [checkImageStatus] - 指定是否允许在截图之前，校验图片解码状态。如果为true，则会在截图之前检查所有Image组件是否已经解码完成，如果没有完成检查，则会放弃截图并返回异常。<br>默认值：false @param { componentSnapshot.SnapshotOptions } [options] - 截图相关的自定义参数。可以指定截图时图形侧绘制pixelmap的缩放比例与是否强制等待系统执行截图指令前所有绘制指令都执行完成之后再截图。 @returns { Promise<image.PixelMap> } Promise used to return the snapshot object. @throws { BusinessError } 401 - Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. @throws { BusinessError } 100001 - The builder is not a valid build function. @throws { BusinessError } 160001 - An image component in builder is not ready for taking a snapshot. The check for the ready state is required when the checkImageStatus option is enabled. @throws { BusinessError } 160003 - Unsupported color space or dynamic range mode in snapshot options.<br>**适用版本：** 23 |
+| checkImageStatus | boolean | 否 |  |
+| options | [componentSnapshot.SnapshotOptions](arkts-arkui-componentsnapshot-snapshotoptions-i.md) | 否 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
-| [100001](../errorcode-internal.md#100001-接口调用异常错误码) | The builder is not a valid build function. |
-| [160001](../errorcode-snapshot.md#160001-图像加载错误) | An image component in builder is not ready for taking a snapshot. The check for the ready state is required when the checkImageStatus option is enabled. |
-| [160003](../errorcode-snapshot.md#160003-截图选项中设置的色彩空间或动态范围模式不受支持) | Unsupported color space or dynamic range mode in snapshot options.<br>**适用版本：** 23+ |
-| [160004](../errorcode-snapshot.md#160004-离屏节点截图不支持将色彩空间或动态范围模式对应的isauto参数设置为true) | isAuto(true) is not supported for offscreen node snapshots.<br>**适用版本：** 23+ |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) |  |
+| [100001](../errorcode-internal.md#100001-接口调用异常错误码) |  |
+| [160001](../errorcode-snapshot.md#160001-图像加载错误) |  |
+| [160003](../errorcode-snapshot.md#160003-截图选项中设置的色彩空间或动态范围模式不受支持) |  |
+| [160004](../errorcode-snapshot.md#160004-离屏节点截图不支持将色彩空间或动态范围模式对应的isauto参数设置为true) |  |
 
 **示例**
 

@@ -24,7 +24,7 @@ import { advertising } from '@kit.AdsKit';
 onAdLoadFailure(errorCode: number, errorMsg: string): void
 ```
 
-Called when an ad request fails.
+Called when a request for loading multiple ads fails.
 
 **Since:** 11
 

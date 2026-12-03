@@ -542,16 +542,6 @@ getType(): tag.MifareClassicType
 | --- | --- |
 | [tag.MifareClassicType](arkts-connectivity-tag-mifareclassictype-e.md) | MifareClassic标签的类型。 |
 
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 mifareClassic
-let getType : tag.MifareClassicType = mifareClassic.getType();
-console.info("mifareClassic getType: " + getType);
-```
-
 ## incrementBlock
 
 ```TypeScript

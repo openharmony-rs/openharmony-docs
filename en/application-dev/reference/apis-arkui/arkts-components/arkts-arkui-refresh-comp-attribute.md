@@ -38,7 +38,7 @@ Sets the maximum pull-down distance.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| distance | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Maximum pull-down distance.<br>Value range: [0, +∞). A value less than 0 is treated as 0. When this value is less than the pull-down offset **refreshOffset** for refresh, releasing the pull-down gesture on **Refresh** does not trigger refresh.<br>**undefined** and **null** are treated as if this attribute is not set.<br>Default value: **undefined**<br>Unit: vp |
+| distance | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Maximum pull-down distance.<br>Value range: [0, +∞). A value less than 0 is treated as 0. When this value is less than the pull-down offset **refreshOffset** for refresh, releasing the pull-down gesture on **Refresh** does not trigger refresh.<br>**undefined** and **null** are treated as if this attribute is not set.<br>Default value: **undefined**<br>Unit: vp @returns { RefreshAttribute } The attribute of the Refresh. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 20 dynamic |
 
 ## maxPullDownDistance
 
@@ -64,7 +64,7 @@ If this API is not set, the maximum pull-down distance is **undefined**.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| distance | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; undefined | Yes | Maximum pull-down distance. <br>Default value: **undefined**. <br>Unit: vp <br>Value range: [0, +∞). If the value is less than 0, **0** is used. If this value is less than the [refreshOffset](#refreshoffset-1), the refresh action will not be triggered when the pull-down gesture is released. <br>If this parameter is set to **undefined** or **null**, it is considered that this attribute is not set, meaning there is no limit on the maximum pull-down distance. |
+| distance | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; undefined | Yes | Maximum pull-down distance. <br>Default value: **undefined**. <br>Unit: vp <br>Value range: [0, +∞). If the value is less than 0, **0** is used. If this value is less than the [refreshOffset](#refreshoffset), the refresh action will not be triggered when the pull-down gesture is released. <br>If this parameter is set to **undefined** or **null**, it is considered that this attribute is not set, meaning there is no limit on the maximum pull-down distance. @returns { RefreshAttribute } The attribute of the Refresh. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## onOffsetChange
 
@@ -92,7 +92,7 @@ Called when the pull-down distance changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;number&gt; | Yes | Callback used to listen for the pull-down distance changes. It is triggered when the pull-down distance changes and returns the current pull-down distance. <br>Unit: vp |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | Yes | Callback used to listen for the pull-down distance changes. It is triggered when the pull-down distance changes and returns the current pull-down distance. <br>Unit: vp |
 
 ## onRefreshing
 
@@ -172,7 +172,7 @@ Sets the pull-down ratio.
 pullToRefresh(value: boolean)
 ```
 
-Sets whether to initiate a refresh when the pull-down distance exceeds the value of [refreshOffset](#refreshoffset-1).
+Sets whether to initiate a refresh when the pull-down distance exceeds the value of [refreshOffset](#refreshoffset).
 
 **Since:** 12
 
@@ -188,7 +188,7 @@ Sets whether to initiate a refresh when the pull-down distance exceeds the value
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | boolean | Yes | Whether to initiate a refresh when the pull-down distance exceeds the value of [refreshOffset](#refreshoffset-1). The value **true** means to initiate a refresh, and **false** means the opposite. <br>Default value: **true** |
+| value | boolean | Yes | Whether to initiate a refresh when the pull-down distance exceeds the value of [refreshOffset](#refreshoffset). The value **true** means to initiate a refresh, and **false** means the opposite. <br>Default value: **true** |
 
 ## pullUpToCancelRefresh
 

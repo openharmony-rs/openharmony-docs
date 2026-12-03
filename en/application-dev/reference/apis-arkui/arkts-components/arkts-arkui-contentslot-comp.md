@@ -30,6 +30,12 @@ Creates a **ContentSlot** placeholder component for rendering components created
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [ContentSlotAttribute](arkts-arkui-contentslot-comp-attribute.md#contentslotattribute) | Define ContentSlot attribute, to prevent improper recursive usage of ContentSlot. |
+
 ### Types
 
 | Name | Description |

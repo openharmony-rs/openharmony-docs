@@ -286,7 +286,7 @@ slotType?: notification.SlotType
 
 指明提醒的通道渠道类型。
 
-**类型：** [notification.SlotType](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager.md)
+**类型：** [notification.SlotType](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager-slottype-e.md)
 
 **起始版本：** 9
 
@@ -334,7 +334,7 @@ snoozeSlotType?: notification.SlotType
 
 指明延时提醒的通道渠道类型（不适用于倒计时提醒类型）。
 
-**类型：** [notification.SlotType](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager.md)
+**类型：** [notification.SlotType](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager-slottype-e.md)
 
 **起始版本：** 11
 

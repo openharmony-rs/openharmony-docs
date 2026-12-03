@@ -60,7 +60,7 @@ Obtains the minimum duration required for the long press gesture to be recognize
 
 | Type | Description |
 | --- | --- |
-| number | Minimum duration, in ms. <br>Value range: [0, +∞) |
+| number | Minimum duration, in ms. <br>Value range: [0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |
 
 ## isRepeat
 

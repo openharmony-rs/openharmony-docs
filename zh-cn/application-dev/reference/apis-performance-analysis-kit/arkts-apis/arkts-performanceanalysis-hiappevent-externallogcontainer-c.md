@@ -42,18 +42,6 @@ getAllLogFiles(): Set<string>
 | --- | --- |
 | Set&lt;string&gt; | 所有外部日志文件路径的集合 |
 
-**示例**
-
-```TypeScript
-// 定义ExternalLogManager实现
-let myLogManager: hiAppEvent.ExternalLogManager = {
-  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
-    // 获取所有external_log日志文件路径
-    let allFiles: Set<string> = container.getAllLogFiles();
-  }
-};
-```
-
 ## getAllLogs
 
 ```TypeScript

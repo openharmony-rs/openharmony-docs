@@ -26,6 +26,8 @@ close: SourceCloseCallback
 
 Callback function is implemented by application, which is used to handle resource close request.
 
+**Type:** [SourceCloseCallback](arkts-media-media-sourceclosecallback-t.md)
+
 **Since:** 18
 
 **Atomic service API:** This API can be used in atomic services since API version 18.
@@ -42,6 +44,8 @@ open: SourceOpenCallback
 
 Callback function is implemented by application, which is used to handle resource opening requests.
 
+**Type:** [SourceOpenCallback](arkts-media-media-sourceopencallback-t.md)
+
 **Since:** 18
 
 **Atomic service API:** This API can be used in atomic services since API version 18.
@@ -57,6 +61,8 @@ read: SourceReadCallback
 ```
 
 Callback function is implemented by application, which is used to handle resource read requests.
+
+**Type:** [SourceReadCallback](arkts-media-media-sourcereadcallback-t.md)
 
 **Since:** 18
 

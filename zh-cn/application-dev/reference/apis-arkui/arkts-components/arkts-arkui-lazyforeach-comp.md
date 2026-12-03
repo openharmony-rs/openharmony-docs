@@ -18,6 +18,8 @@ LazyForEach(
 
 LazyForEach从提供的数据源中按需迭代数据，并在每次迭代过程中创建相应的组件。当在滚动容器中使用了LazyForEach，框架会根据滚动容器可视区域按需创建组件，当组件滑出可视区域外时，框架会进行组件销毁回收以降低内存占用。
 
+<!--RP1--><!--RP1End-->
+
 **起始版本：** 7
 
 **模型约束：** 此接口可在Stage模型和FA模型下使用。
@@ -78,6 +80,7 @@ LazyForEach从提供的数据源中按需迭代数据，并在每次迭代过程
 
 | 名称 | 说明 |
 | --- | --- |
+| [LazyForEachAttribute](arkts-arkui-lazyforeach-comp-attribute.md) | 支持[拖拽排序](arkts-arkui-common-comp.md)属性。 |
 | [LazyForEachController](arkts-arkui-lazyforeach-comp-lazyforeachcontroller-c.md) | LazyForEach组件的控制器。通过[LazyForEachOptions](arkts-arkui-lazyforeach-comp-lazyforeachoptions-i.md)中的controller字段将控制器绑定到LazyForEach组件上，需要清理缓存时调用[clearCache](arkts-arkui-lazyforeach-comp-lazyforeachcontroller-c.md#clearcache)清理LazyForEach组件预加载的子组件。 |
 
 ### 接口
@@ -111,149 +114,3 @@ LazyForEach从提供的数据源中按需迭代数据，并在每次迭代过程
 | [LazyForEachCustomComponentFreezeMode](arkts-arkui-lazyforeach-comp-lazyforeachcustomcomponentfreezemode-e.md) | 选择是否使能自定义组件冻结。 |
 | [LazyForEachMemOptStrategy](arkts-arkui-lazyforeach-comp-lazyforeachmemoptstrategy-e.md) | LazyForEach内存优化策略枚举。 |
 | [LazyForEachReleaseStrategy](arkts-arkui-lazyforeach-comp-lazyforeachreleasestrategy-e.md) | 选择LazyForEach的资源释放策略。 |
-
-## 示例
-
-### 示例1（使用自动内存优化策略）
-
-以下示例中，通过[LazyForEachOptions](arkts-arkui-lazyforeach-comp-lazyforeachoptions-i.md)的memoryOptimizationStrategy属性使用了自动内存优化策略。应用退后台时，清理缓存。应用恢复前台时，恢复缓存。
-
-从API版本26.0.0开始，新增LazyForEachOptions接口。
-
-BasicDataSource代码见LazyForEach开发者指南末尾BasicDataSource示例代码：[string类型数组的BasicDataSource代码](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md#string类型数组的basicdatasource代码)。
-
-```TypeScript
-import { BasicDataSource } from './BasicDataSource';
-
-class DataSource extends BasicDataSource {
-  public dataArray: string[] = [];
-  public totalCount(): number {
-    return this.dataArray.length;
-  }
-  public getData(index: number): string {
-    return this.dataArray[index];
-  }
-  public pushData(data: string): void {
-    this.dataArray.push(data);
-    this.notifyDataAdd(this.dataArray.length - 1);
-  }
-}
-
-@Component
-struct ChildComponent {
-  aboutToAppear() {
-    console.info('ChildComponent aboutToAppear');
-  }
-  aboutToDisappear() {
-    console.info('ChildComponent aboutToDisappear');
-  }
-  build() {
-    Text('ChildComponent')
-  }
-}
-
-@Entry
-@Component
-struct MemoryOptimizeDemo {
-  private data: DataSource = new DataSource();
-  aboutToAppear() {
-    for (let i = 0; i < 100; i++) {
-      this.data.pushData(`item ${i}`);
-    }
-  }
-  build() {
-    Column() {
-      List() {
-        LazyForEach(this.data,
-          (item: string, index: number) => {
-            ListItem() {
-              ChildComponent()
-            }
-          },
-          (item: string, index: number) => item,
-          { memoryOptimizationStrategy: LazyForEachMemOptStrategy.ENABLE_AUTO_CACHE_OPTIMIZATION } // 使用自动内存优化策略
-        )
-      }
-      .cachedCount(5)
-    }
-  }
-}
-```
-
-### 示例2（主动清理预加载的子组件）
-
-以下示例中，通过[LazyForEachOptions](arkts-arkui-lazyforeach-comp-lazyforeachoptions-i.md)的controller属性绑定了[LazyForEachController](arkts-arkui-lazyforeach-comp-lazyforeachcontroller-c.md)，点击Clear按钮时主动清理LazyForEach预加载的子组件。
-
-从API版本26.1.0开始，LazyForEachOptions新增controller属性。
-
-BasicDataSource代码见LazyForEach开发者指南末尾BasicDataSource示例代码：[string类型数组的BasicDataSource代码](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md#string类型数组的basicdatasource代码)。
-
-```TypeScript
-import { BasicDataSource } from './BasicDataSource';
-
-class DataSource extends BasicDataSource {
-  public dataArray: string[] = [];
-  public totalCount(): number {
-    return this.dataArray.length;
-  }
-  public getData(index: number): string {
-    return this.dataArray[index];
-  }
-  public pushData(data: string): void {
-    this.dataArray.push(data);
-    this.notifyDataAdd(this.dataArray.length - 1);
-  }
-}
-
-@Component
-struct ChildComponent {
-  aboutToAppear() {
-    console.info('ChildComponent aboutToAppear');
-  }
-  aboutToDisappear() {
-    console.info('ChildComponent aboutToDisappear');
-  }
-  build() {
-    Text('ChildComponent')
-  }
-}
-
-@Entry
-@Component
-struct ClearCacheDemo {
-  private data: DataSource = new DataSource();
-  // 创建LazyForEachController对象
-  private controller: LazyForEachController = new LazyForEachController();
-
-  aboutToAppear(): void {
-    for (let i = 0; i < 100; i++) {
-      this.data.pushData(`item ${i}`);
-    }
-  }
-
-  build() {
-    Column() {
-      List() {
-        // 通过LazyForEachOptions的controller字段绑定控制器
-        LazyForEach(this.data,
-          (item: string, index: number) => {
-            ListItem() {
-              ChildComponent()
-            }
-          },
-          (item: string, index: number) => item,
-          { controller: this.controller }
-        )
-      }
-      .cachedCount(5)
-      .height('80%')
-
-      Button('Clear')
-        .onClick(() => {
-          // 主动清理LazyForEach预加载的子组件
-          this.controller.clearCache();
-        })
-    }
-  }
-}
-```

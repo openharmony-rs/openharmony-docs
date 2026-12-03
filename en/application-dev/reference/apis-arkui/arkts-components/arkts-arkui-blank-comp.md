@@ -35,67 +35,12 @@ axis. If it does not have a cross axis size specified, it will fill up the paren
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| min | number &#124; string | No | Minimum size of the **Blank** component in the container along the main axis. <br>Default value: **0** <br>If the type is number, the default unit is vp. The value range is [0, +∞). If the type is string, the [pixel unit](arkts-arkui-common-comp-commonmethod-c.md) can be explicitly specified, for example, '**10px'**. If the unit is not specified, the default unit vp is used, in which case **'10'** is equivalent to **10vp**. <br>Invalid values are treated as the default value. <br>**NOTE:** <br>This parameter cannot be set in percentage. If the value is negative, the default value is used. If the minimum size is larger than the available space of the container, it is used as the component size, and the component extends beyond the container. |
+| min | number &#124; string | No | Minimum size of the **Blank** component in the container along the main axis. <br>Default value: **0** <br>If the type is number, the default unit is vp. The value range is [0, +∞). If the type is string, the [pixel unit](arkts-arkui-common-comp-commonmethod-c.md) can be explicitly specified, for example, '**10px'**. If the unit is not specified, the default unit vp is used, in which case **'10'** is equivalent to **10vp**. <br>Invalid values are treated as the default value. <br>**NOTE:** <br>This parameter cannot be set in percentage. If the value is negative, the default value is used. If the minimum size is larger than the available space of the container, it is used as the component size, and the component extends beyond the container. @returns { BlankAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform |
 
 ## Summary
 
-## Examples
+### Classes
 
-### Example 1: Filling Remaining Space
-
-This example shows how the Blank component fills the remaining space in landscape and portrait modes.
-
-Portrait mode
-
-
-
-Landscape mode
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct BlankExample {
-  build() {
-    Column() {
-      Row() {
-        Text('Bluetooth').fontSize(18)
-        Blank()
-        Toggle({ type: ToggleType.Switch }).margin({ top: 14, bottom: 14, left: 6, right: 6 })
-      }.width('100%').backgroundColor(0xFFFFFF).borderRadius(15).padding({ left: 12 })
-    }.backgroundColor(0xEFEFEF).padding(20)
-  }
-}
-```
-
-### Example 2: Filling a Fixed Width
-
-This example shows the effect of using the min parameter of the Blank component when its parent component does not have a width set.
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct BlankExample {
-  build() {
-    Column({ space: 20 }) {
-      // If the width of the parent container is not set, the Blank component becomes invalid. In this case, you can set min to specify the minimum width.
-      Row() {
-        Text('Bluetooth').fontSize(18)
-        Blank().color(Color.Yellow)
-        Toggle({ type: ToggleType.Switch }).margin({ top: 14, bottom: 14, left: 6, right: 6 })
-      }.backgroundColor(0xFFFFFF).borderRadius(15).padding({ left: 12 })
-
-      Row() {
-        Text('Bluetooth').fontSize(18)
-        // Set the minimum width to 160.
-        Blank('160').color(Color.Yellow)
-        Toggle({ type: ToggleType.Switch }).margin({ top: 14, bottom: 14, left: 6, right: 6 })
-      }.backgroundColor(0xFFFFFF).borderRadius(15).padding({ left: 12 })
-
-    }.backgroundColor(0xEFEFEF).padding(20).width('100%')
-  }
-}
-```
+| Name | Description |
+| --- | --- |
+| [BlankAttribute](arkts-arkui-blank-comp-attribute.md#blankattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) are supported. |

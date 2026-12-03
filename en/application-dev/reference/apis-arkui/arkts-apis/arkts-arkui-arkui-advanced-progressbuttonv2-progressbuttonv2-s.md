@@ -20,24 +20,6 @@ Creates a **ProgressButtonV2** component.
 import { ProgressButtonV2, ProgressButtonV2Color, ProgressButtonV2ColorOptions } from '@kit.ArkUI';
 ```
 
-## onClicked
-
-```TypeScript
-readonly onClicked: ClickCallback
-```
-
-Sets the ProgressButtonV2 onClicked.
-
-**Since:** 18
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-ProgressButtonV2-readonly onClicked: ClickCallback--><!--Device-ProgressButtonV2-readonly onClicked: ClickCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## colorOptions
 
 ```TypeScript
@@ -97,6 +79,26 @@ Sets the ProgressButtonV2 isEnabled state.
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-ProgressButtonV2-readonly isEnabled: boolean--><!--Device-ProgressButtonV2-readonly isEnabled: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onClicked
+
+```TypeScript
+readonly onClicked: ClickCallback
+```
+
+Sets the ProgressButtonV2 onClicked.
+
+**Type:** [ClickCallback](arkts-arkui-clickcallback-t.md)
+
+**Since:** 18
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-ProgressButtonV2-readonly onClicked: ClickCallback--><!--Device-ProgressButtonV2-readonly onClicked: ClickCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

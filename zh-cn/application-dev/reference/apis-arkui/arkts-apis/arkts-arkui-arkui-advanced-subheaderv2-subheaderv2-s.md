@@ -32,28 +32,6 @@ export declare struct SubHeaderV2
 import { SubHeaderV2IconType, SubHeaderV2Title, SubHeaderV2Select, SubHeaderV2, SubHeaderV2OperationType, SubHeaderV2OperationItem, SubHeaderV2OperationItemType } from '@kit.ArkUI';
 ```
 
-## titleBuilder
-
-```TypeScript
-titleBuilder?: SubHeaderV2TitleBuilder
-```
-
-自定义标题区内容。当设置此参数时，title参数将不生效。
-
-默认值：() =&gt; void
-
-**起始版本：** 18
-
-**装饰器类型：** @BuilderParam
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder--><!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## endIcon
 
 ```TypeScript
@@ -185,5 +163,29 @@ readonly title?: SubHeaderV2Title
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-SubHeaderV2-readonly title?: SubHeaderV2Title--><!--Device-SubHeaderV2-readonly title?: SubHeaderV2Title-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## titleBuilder
+
+```TypeScript
+titleBuilder?: SubHeaderV2TitleBuilder
+```
+
+自定义标题区内容。当设置此参数时，title参数将不生效。
+
+默认值：() =&gt; void
+
+**类型：** [SubHeaderV2TitleBuilder](arkts-arkui-subheaderv2titlebuilder-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @BuilderParam
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder--><!--Device-SubHeaderV2-titleBuilder?: SubHeaderV2TitleBuilder-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

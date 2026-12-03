@@ -49,19 +49,6 @@ public onCancelPrintJob(jobInfo: print.PrintJob): void
 | 错误码ID | 错误信息 |
 | --- | --- |
 
-**示例**
-
-```TypeScript
-import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
-
-export default class CustomPrintExtension extends PrintExtensionAbility {
-    onCancelPrintJob(jobInfo: print.PrintJob): void {
-        console.info('onCancelPrintJob, jobId is: ' + jobInfo.jobId);
-        // ...
-    }
-}
-```
-
 ## onConnectPrinter
 
 ```TypeScript
@@ -229,25 +216,6 @@ public onRequestPrinterCapability(printerId: number): print.PrinterCapability
 | 错误码ID | 错误信息 |
 | --- | --- |
 
-**示例**
-
-```TypeScript
-import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
-
-export default class CustomPrintExtension extends PrintExtensionAbility {
-    onRequestPrinterCapability(printerId: number): print.PrinterCapability {
-        console.info('onRequestPrinterCapability enter');
-        // ...
-        const printerCapability: print.PrinterCapability = {
-            colorMode: 1,
-            duplexMode: 1,
-            pageSize: []
-        };
-        return printerCapability;
-    }
-}
-```
-
 ## onStartDiscoverPrinter
 
 ```TypeScript
@@ -303,19 +271,6 @@ public onStartPrintJob(jobInfo: print.PrintJob): void
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-
-**示例**
-
-```TypeScript
-import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
-
-export default class CustomPrintExtension extends PrintExtensionAbility {
-    onStartPrintJob(jobInfo: print.PrintJob): void {
-        console.info('onStartPrintJob, jobId is: ' + jobInfo.jobId);
-        // ...
-    }
-}
-```
 
 ## onStopDiscoverPrinter
 

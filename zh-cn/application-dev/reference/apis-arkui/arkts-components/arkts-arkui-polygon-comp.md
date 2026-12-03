@@ -5,7 +5,7 @@
 > **说明：** 
 > 
 > 该组件从API version 20开始支持使用AttributeUpdater类的
-> updateConstructorParams接口更新构造参数。
+> [updateConstructorParams](../../../reference/apis-arkui/js-apis-arkui-AttributeUpdater.md#属性)接口更新构造参数。
 
 ## 子组件
 
@@ -40,7 +40,7 @@ Polygon(options?: PolygonOptions)
 ## Polygon
 
 ```TypeScript
-Polygon(options?: PolygonOptions)
+new Polygon(options?: PolygonOptions)
 ```
 
 用于绘制多边形的构造函数。
@@ -65,119 +65,14 @@ Polygon(options?: PolygonOptions)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [PolygonAttribute](arkts-arkui-polygon-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)以及[图形绘制通用属性](../../../reference/apis-arkui/arkui-ts/ts-drawing-components-common.md)。 |
+
 ### 接口
 
 | 名称 | 说明 |
 | --- | --- |
 | [PolygonOptions](arkts-arkui-polygon-comp-polygonoptions-i.md) | 用于描述Polygon组件绘制属性。 |
-
-## 示例
-
-### 示例1（组件属性绘制）
-
-通过points、fill、fillOpacity、stroke、strokeWidth属性分别绘制多边形的顶点坐标、填充颜色、填充透明度、边框颜色和边框宽度。
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct PolygonExample {
-  build() {
-    Column({ space: 10 }) {
-      // 在 100 * 100 的矩形框中绘制一个三角形，起点(0, 0)，经过(50, 100)，终点(100, 0)
-      Polygon({ width: 100, height: 100 })
-        .points([[0, 0], [50, 100], [100, 0]])
-        .fill(Color.Green)
-      // 在 100 * 100 的矩形框中绘制一个四边形，起点(0, 0)，经过(0, 100)和(100, 100)，终点(100, 0)
-      Polygon()
-        .width(100)
-        .height(100)
-        .points([[0, 0], [0, 100], [100, 100], [100, 0]])
-        .fillOpacity(0)
-        .strokeWidth(5)
-        .stroke(Color.Blue)
-      // 在 100 * 100 的矩形框中绘制一个五边形，起点(50, 0)，依次经过(0, 50)、(20, 100)和(80, 100)，终点(100, 50)
-      Polygon()
-        .width(100)
-        .height(100)
-        .points([[50, 0], [0, 50], [20, 100], [80, 100], [100, 50]])
-        .fill(Color.Red)
-        .fillOpacity(0.6)
-    }.width('100%').margin({ top: 10 })
-  }
-}
-```
-
-### 示例2（宽和高使用不同参数类型绘制多边形）
-
-width、height属性分别使用不同的长度类型绘制图形。
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct PolygonTypeExample {
-  build() {
-    Column({ space: 10 }) {
-      // 在 100 * 100 的矩形框中绘制一个三角形，起点(0, 0)，经过(50, 100)，终点(100, 0)
-      Polygon({ width: '100', height: '100' }) // 使用string类型
-        .points([[0, 0], [50, 100], [100, 0]])
-      // 在 100 * 100 的矩形框中绘制一个四边形，起点(0, 0)，经过(0, 100)和(100, 100)，终点(100, 0)
-      Polygon({ width: 100, height: 100 })// 使用number类型
-        .points([[0, 0], [0, 100], [100, 100], [100, 0]])
-        .fillOpacity(0)
-        .strokeWidth(5)
-        .stroke(Color.Blue)
-      // 在 100 * 100 的矩形框中绘制一个五边形，起点(50, 0)，依次经过(0, 50)、(20, 100)和(80, 100)，终点(100, 50)
-      Polygon({ width: $r('app.string.PolygonWidth'), height: $r('app.string.PolygonHeight') }) // 使用Resource类型，需用户自定义
-        .points([[50, 0], [0, 50], [20, 100], [80, 100], [100, 50]])
-        .fillOpacity(0.6)
-    }.width('100%').margin({ top: 10 })
-  }
-}
-```
-
-### 示例3（使用attributeModifier动态设置Polygon组件的属性）
-
-以下示例展示了如何使用attributeModifier动态设置Polygon组件的points、fill、fillOpacity、stroke、strokeDashArray、strokeDashOffset、strokeLineCap、strokeLineJoin、strokeMiterLimit、strokeOpacity、strokeWidth和antiAlias属性。
-
-```TypeScript
-// xxx.ets
-class MyPolygonModifier implements AttributeModifier<PolygonAttribute> {
-  applyNormalAttribute(instance: PolygonAttribute): void {
-    // 三角形，起点(0, 0)，经过(50, 100)，终点(100, 0)，填充颜色#707070，填充透明度0.5，边框颜色#2787D9，边框间隙[20]，向左偏移15，线条两端样式为半圆，拐角样式使用尖角连接路径段，斜接长度与边框宽度比值的极限值为5，边框透明度0.5，边框宽度10，抗锯齿开启
-    instance.points([[0, 0], [50, 100], [100, 0]])
-    instance.fill("#707070")
-    instance.fillOpacity(0.5)
-    instance.stroke("#2787D9")
-    instance.strokeDashArray([20])
-    instance.strokeDashOffset("15")
-    instance.strokeLineCap(LineCapStyle.Round)
-    instance.strokeLineJoin(LineJoinStyle.Miter)
-    instance.strokeMiterLimit(5)
-    instance.strokeOpacity(0.5)
-    instance.strokeWidth(10)
-    instance.antiAlias(true)
-  }
-}
-
-@Entry
-@Component
-struct PolygonModifierDemo {
-  @State modifier: MyPolygonModifier = new MyPolygonModifier()
-
-  build() {
-    Column() {
-      Polygon()
-        .width(100)
-        .height(100)
-        .attributeModifier(this.modifier)
-        .offset({ x: 20, y: 20 })
-    }
-  }
-}
-```

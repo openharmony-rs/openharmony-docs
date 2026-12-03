@@ -28,6 +28,8 @@ onEvent: (info: SysEventInfo) => void
 
 订阅事件的回调方法(info: [SysEventInfo](arkts-performanceanalysis-hisysevent-syseventinfo-i-sys.md)) =&gt; void。当订阅的事件发生时此回调方法会被触发，回调函数接收订阅到的[SysEventInfo](arkts-performanceanalysis-hisysevent-syseventinfo-i-sys.md)，用于处理订阅到的事件数据。
 
+**类型：** (info: SysEventInfo) =&gt; void
+
 **起始版本：** 9
 
 <!--Device-Watcher-onEvent: (info: SysEventInfo) => void--><!--Device-Watcher-onEvent: (info: SysEventInfo) => void-End-->
@@ -36,12 +38,6 @@ onEvent: (info: SysEventInfo) => void
 
 **系统接口：** 此接口为系统接口。
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| info | [SysEventInfo](arkts-performanceanalysis-hisysevent-syseventinfo-i-sys.md) | 是 |  |
-
 ## onServiceDied
 
 ```TypeScript
@@ -49,6 +45,8 @@ onServiceDied: () => void
 ```
 
 系统事件服务关闭的回调方法() =&gt; void。当系统事件服务异常关闭或停止时触发，用于处理服务异常情况（如记录日志、重新订阅事件等）。
+
+**类型：** () =&gt; void
 
 **起始版本：** 9
 

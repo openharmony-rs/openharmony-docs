@@ -24,7 +24,7 @@ It is executed on completion of a single click.
 
 For a double-click scenario, the first click triggers this callback.
 
-**Type:** Callback&lt;[ClickEvent](arkts-arkui-common-comp-clickevent-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[ClickEvent](arkts-arkui-common-comp-clickevent-i.md)&gt;
 
 **Since:** 11
 
@@ -46,7 +46,7 @@ Triggered when a long press event occurs.
 
 It is executed on completion of a long press.
 
-**Type:** Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt;
 
 **Since:** 11
 

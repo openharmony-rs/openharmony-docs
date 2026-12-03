@@ -294,7 +294,7 @@ roundRect(x: number, y: number, w: number, h: number, radii?: number | Array<num
 
 **卡片能力：** 从API版本20开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-CanvasPath-roundRect(x: number, y: number, w: number, h: number, radii?: number | Array&lt;number&gt;): void--><!--Device-CanvasPath-roundRect(x: number, y: number, w: number, h: number, radii?: number | Array&lt;number&gt;): void-End-->
+<!--Device-CanvasPath-roundRect(x: number, y: number, w: number, h: number, radii?: number | Array<number>): void--><!--Device-CanvasPath-roundRect(x: number, y: number, w: number, h: number, radii?: number | Array<number>): void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -302,14 +302,14 @@ roundRect(x: number, y: number, w: number, h: number, radii?: number | Array<num
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| x | number | 是 | 矩形左上角x坐标值。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[0, 画布宽度)。<br>默认单位：vp |
-| y | number | 是 | 矩形左上角y坐标值。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[0, 画布高度)。<br>默认单位：vp |
-| w | number | 是 | 矩形的宽度。负值表示从右向左绘制矩形。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[-x, 画布宽度 - x]。<br>默认单位：vp |
-| h | number | 是 | 矩形的高度。负值表示向上绘制。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[-y, 画布高度 - y]。<br>默认单位：vp |
-| radii | number &#124; Array&lt;number&gt; | 否 | 矩形圆角的圆弧半径值或半径值列表。<br>参数类型为number时，表示矩形四个角的圆弧半径。<br>参数类型为Array&lt;number&gt;时，数组包含1到4个数字，含义如下：<br>[矩形四个角的圆弧半径] <br>[矩形左上角和右下角的圆弧半径，矩形右上角和左下角的圆弧半径]<br>[矩形左上角的圆弧半径，矩形右上角和左下角的圆弧半径，矩形右下角的圆弧半径]<br>[矩形左上角的圆弧半径，矩形右上角的圆弧半径，矩形右下角的圆弧半径，矩形左下角的圆弧半径]<br>如果**radii**中包含负数或数组元素个数不在[1,4]范围内，则上报错误码103701。<br>默认值：**0**。设置**null**或**undefined**时按默认值处理。<br>如果圆弧半径超过矩形的宽度和高度，将按比例缩小以匹配对应尺寸。<br>默认单位：vp |
+| x | number | 是 | 矩形左上角x坐标值。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[0, 画布宽度)。<br>默认单位：vp @param { number } y - 矩形左上角y坐标值。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[0, 画布高度)。<br>默认单位：vp @param { number } w - 矩形的宽度。负值表示从右向左绘制矩形。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[-x, 画布宽度 - x]。<br>默认单位：vp @param { number } h - 矩形的高度。负值表示向上绘制。<br>设置**null**时，按照**0**处理；设置**undefined**时，按无效值处理，不进行绘制。<br>绘制完整矩形时，取值范围为[-y, 画布高度 - y]。<br>默认单位：vp @param { number &#124; Array<number> } [radii] - 矩形圆角的圆弧半径值或半径值列表。<br>参数类型为number时，表示矩形四个角的圆弧半径。<br>参数类型为Array<number>时，数组包含1到4个数字，含义如下：<br>[矩形四个角的圆弧半径] <br>[矩形左上角和右下角的圆弧半径，矩形右上角和左下角的圆弧半径]<br>[矩形左上角的圆弧半径，矩形右上角和左下角的圆弧半径，矩形右下角的圆弧半径]<br>[矩形左上角的圆弧半径，矩形右上角的圆弧半径，矩形右下角的圆弧半径，矩形左下角的圆弧半径]<br>如果**radii**中包含负数或数组元素个数不在[1,4]范围内，则上报错误码103701。<br>默认值：**0**。设置**null**或**undefined**时按默认值处理。<br>如果圆弧半径超过矩形的宽度和高度，将按比例缩小以匹配对应尺寸。<br>默认单位：vp @throws { BusinessError } 103701 - Parameter error. Possible causes: <br> 1. The param radii is a list that has zero or more than four elements. <br> 2. The param radii contains negative value. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 20 dynamic |
+| y | number | 是 |  |
+| w | number | 是 |  |
+| h | number | 是 |  |
+| radii | number &#124; Array&lt;number&gt; | 否 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [103701](../errorcode-canvas.md#103701-参数错误) | Parameter error. Possible causes: <br> 1. The param radii is a list that has zero or more than four elements. <br> 2. The param radii contains negative value. |
+| [103701](../errorcode-canvas.md#103701-参数错误) |  |

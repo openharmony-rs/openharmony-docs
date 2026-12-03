@@ -52,33 +52,6 @@ No permission is required for obtaining the caller information.
 | [17700026](../errorcode-bundle.md#17700026-bundle-disabled) | The specified bundle is disabled. |
 | [17700029](../errorcode-bundle.md#17700029-disabled-ability) | The specified ability is disabled. |
 
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { bundleManager } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-// Replace with the corresponding bundle name, module name, and ability component name.
-let bundleName: string = "com.example.myapplication";
-let moduleName: string = "entry";
-let abilityName: string = "EntryAbility";
-
-try {
-  bundleManager.getAbilityIcon(bundleName, moduleName, abilityName).then((data) => {
-    hilog.info(0x0000,'testTag', 'getAbilityIcon successful. Data: %{public}s',JSON.stringify(data));
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000,'testTag', 'getAbilityIcon failed. Cause: %{public}s',error.message);
-  })
-} catch (err) {
-  let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'getAbilityIcon failed. Cause: %{public}s', message);
-}
-```
-
-<!--DelEnd-->
-
 
 ## getAbilityIcon
 

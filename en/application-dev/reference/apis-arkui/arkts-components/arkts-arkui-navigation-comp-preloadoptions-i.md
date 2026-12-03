@@ -20,7 +20,7 @@ onDestroy?: Callback<void>
 
 Callback invoked when the preloaded page is destroyed by the system.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.1
 

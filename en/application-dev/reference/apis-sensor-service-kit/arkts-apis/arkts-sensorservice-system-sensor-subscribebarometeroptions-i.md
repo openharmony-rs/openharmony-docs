@@ -30,6 +30,8 @@ fail?: (data: string, code: number) => void
 
 Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 8
@@ -42,13 +44,6 @@ Callback invoked when an API call fails. The callback parameters are **data** of
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -56,6 +51,8 @@ success: (data: BarometerResponse) => void
 ```
 
 Callback invoked when the barometric pressure sensor data changes. The callback parameter is a **BarometerResponse** object.
+
+**Type:** (data: BarometerResponse) =&gt; void
 
 **Since:** 3
 
@@ -68,9 +65,3 @@ Callback invoked when the barometric pressure sensor data changes. The callback 
 <!--Device-SubscribeBarometerOptions-success: (data: BarometerResponse) => void--><!--Device-SubscribeBarometerOptions-success: (data: BarometerResponse) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [BarometerResponse](arkts-sensorservice-system-sensor-barometerresponse-i.md) | Yes |  |

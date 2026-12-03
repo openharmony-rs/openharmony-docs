@@ -22,7 +22,7 @@ Animation curve.
 
 Default value: **Curve.Linear**
 
-**Type:** Curve &#124; ICurve
+**Type:** Curve &#124; [ICurve](arkts-arkui-common-comp-icurve-i.md)
 
 **Default:** Curve.Linear
 

@@ -7,7 +7,7 @@
 | Name | Description |
 | --- | --- |
 | [ParameterItem](arkts-ability-shortcutinfo-parameteritem-i.md) | Describes the custom data in the shortcut configuration. You can define your own key-value pairs, and obtain the values using the keys. |
-| [ShortcutInfo](arkts-ability-shortcutinfo-i.md) | The module describes the shortcut information defined in the [module.json5](../../../quick-start/module-configuration-file.md#shortcuts) file of an application. The information can be obtained by running [getAllShortcutInfoForSelf](arkts-ability-shortcutmanager-getallshortcutinfoforself-f.md)<!--Del--> or getShortcutInfo<!--DelEnd-->. |
+| [ShortcutInfo](arkts-ability-shortcutinfo-i.md) | The module describes the shortcut information defined in the [module.json5](../../../quick-start/module-configuration-file.md#shortcuts) file of an application. The information can be obtained by running [getAllShortcutInfoForSelf](arkts-ability-shortcutmanager-getallshortcutinfoforself-f.md)<!--Del--> or [getShortcutInfo](arkts-ability-launcherbundlemanager-getshortcutinfo-f-sys.md)<!--DelEnd-->. |
 | [ShortcutWant](arkts-ability-shortcutinfo-shortcutwant-i.md) | Describes a collection of target [Wants](../../../quick-start/module-configuration-file.md#wants) information defined within a shortcut. |
 
 <!--Del-->

@@ -46,7 +46,7 @@ transition: Callback<SwiperContentTransitionProxy>
 
 自定义切换动画具体内容。
 
-**类型：** Callback&lt;[SwiperContentTransitionProxy](arkts-arkui-arcswiper-comp-swipercontenttransitionproxy-i.md)&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[SwiperContentTransitionProxy](arkts-arkui-arcswiper-comp-swipercontenttransitionproxy-i.md)&gt;
 
 **起始版本：** 18
 

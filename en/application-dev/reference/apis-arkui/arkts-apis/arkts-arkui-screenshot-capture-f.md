@@ -32,6 +32,7 @@ This API allows you to take screenshots of different screens by setting various 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| options | [CaptureOption](arkts-arkui-screenshot-captureoption-i.md) | No | Capture options. If this parameter is left blank, the display with ID 0 is captured by default.<br>**Since:** 14 - 21 |
 | options | [CaptureOption](arkts-arkui-screenshot-captureoption-i.md) | No | Capture options. If this parameter is left blank, the display with ID 0 is captured by default.<br>**Since:** 22 |
 
 **Return value:**

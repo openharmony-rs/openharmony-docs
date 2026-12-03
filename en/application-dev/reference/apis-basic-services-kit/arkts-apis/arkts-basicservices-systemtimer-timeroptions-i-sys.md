@@ -20,24 +20,6 @@ Defines the initialization options for the system timer.
 import { systemTimer } from '@kit.BasicServicesKit';
 ```
 
-## callback
-
-```TypeScript
-callback?: () => void
-```
-
-Callback to be executed by the user.
-
-The default value is empty.
-
-**Since:** 7
-
-<!--Device-TimerOptions-callback?: () => void--><!--Device-TimerOptions-callback?: () => void-End-->
-
-**System capability:** SystemCapability.MiscServices.Time
-
-**System API:** This is a system API.
-
 ## autoRestore
 
 ```TypeScript
@@ -57,6 +39,26 @@ The default value is **false**.
 **Since:** 15
 
 <!--Device-TimerOptions-autoRestore?: boolean--><!--Device-TimerOptions-autoRestore?: boolean-End-->
+
+**System capability:** SystemCapability.MiscServices.Time
+
+**System API:** This is a system API.
+
+## callback
+
+```TypeScript
+callback?: () => void
+```
+
+Callback to be executed by the user.
+
+The default value is empty.
+
+**Type:** () =&gt; void
+
+**Since:** 7
+
+<!--Device-TimerOptions-callback?: () => void--><!--Device-TimerOptions-callback?: () => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Time
 

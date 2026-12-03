@@ -20,6 +20,8 @@ action?: () => void
 
 当前选项被选中的事件回调。
 
+**类型：** () =&gt; void
+
 **起始版本：** 8
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
@@ -76,7 +78,7 @@ symbolIcon?: SymbolGlyphModifier
 
 **说明：** 
 
-不支持通过[SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)对象的[fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize)属性修改图标大小、[effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy)属性修改动效、[symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect-1)属性修改动效类型。
+不支持通过[SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)对象的[fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize)属性修改图标大小、[effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy)属性修改动效、[symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect)属性修改动效类型。
 
 **类型：** [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)
 

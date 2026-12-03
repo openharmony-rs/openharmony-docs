@@ -88,6 +88,28 @@ async function GetReceivingSurfaceId(receiver : image.ImageReceiver) {
 }
 ```
 
+## getReceivingSurfaceIdSync
+
+```TypeScript
+getReceivingSurfaceIdSync(): string
+```
+
+This API is used to obtain a surface ID for the camera or other components. Synchronize the returned result.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-ImageReceiver-getReceivingSurfaceIdSync(): string--><!--Device-ImageReceiver-getReceivingSurfaceIdSync(): string-End-->
+
+**System capability:** SystemCapability.Multimedia.Image.ImageReceiver
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| string | Returns the surface ID string. |
+
 ## off('imageArrival')
 
 ```TypeScript

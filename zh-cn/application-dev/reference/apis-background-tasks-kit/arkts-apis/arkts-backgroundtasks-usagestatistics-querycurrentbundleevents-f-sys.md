@@ -28,7 +28,7 @@ function queryCurrentBundleEvents(begin: number, end: number, callback: AsyncCal
 | --- | --- | --- | --- |
 | begin | number | 是 | 起始时间，单位：ms。 |
 | end | number | 是 | 结束时间，单位：ms。 |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | 是 | 回调方法。当查询成功，err为undefined，data为指定起始和结束时间段内，当前应用的事件集合；否则为错误对象。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | 是 | 回调函数，返回指定起始和结束时间段内，当前应用的事件集合。 |
 
 **错误码：**
 
@@ -73,7 +73,7 @@ usageStatistics.queryCurrentBundleEvents(0, 20000000000000, (err: BusinessError,
 function queryCurrentBundleEvents(begin: number, end: number): Promise<Array<BundleEvents>>
 ```
 
-通过指定起始和结束时间段内，查询当前应用的事件集合，使用Promise异步回调。
+通过指定起始和结束时间，查询当前应用的事件集合，使用Promise异步回调。
 
 **起始版本：** 9
 

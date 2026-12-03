@@ -4,7 +4,7 @@
 declare class ApplicationContext extends Context
 ```
 
-ApplicationContext作为应用上下文，继承自[Context](arkts-ability-context.md)，提供了应用生命周期监听、进程管理、应用环境设置等应用级别的管控能力。
+ApplicationContext作为应用上下文，继承自[Context](arkts-ability-context-depr.md)，提供了应用生命周期监听、进程管理、应用环境设置等应用级别的管控能力。
 
 > **说明：** 
 > 
@@ -37,7 +37,7 @@ clearUpApplicationData(): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-clearUpApplicationData(): Promise&lt;void&gt;--><!--Device-ApplicationContext-clearUpApplicationData(): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-clearUpApplicationData(): Promise<void>--><!--Device-ApplicationContext-clearUpApplicationData(): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -88,7 +88,7 @@ clearUpApplicationData(callback: AsyncCallback<void>): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-clearUpApplicationData(callback: AsyncCallback&lt;void&gt;): void--><!--Device-ApplicationContext-clearUpApplicationData(callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-ApplicationContext-clearUpApplicationData(callback: AsyncCallback<void>): void--><!--Device-ApplicationContext-clearUpApplicationData(callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -96,7 +96,7 @@ clearUpApplicationData(callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | AsyncCallback&lt;void&gt; | 是 | Callback used to return the result. If the application data is cleared up, `error` is `undefined`; otherwise, `error` is an error object. |
+| callback | AsyncCallback&lt;void&gt; | 是 | Callback used to return the result. If the application data is cleared up, <code>error</code> is <code>undefined</code>; otherwise, <code>error</code> is an error object. |
 
 **错误码：**
 
@@ -137,7 +137,7 @@ disableDelayedProcessExit(): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-disableDelayedProcessExit(): Promise&lt;void&gt;--><!--Device-ApplicationContext-disableDelayedProcessExit(): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-disableDelayedProcessExit(): Promise<void>--><!--Device-ApplicationContext-disableDelayedProcessExit(): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -189,7 +189,7 @@ enableDelayedProcessExit(): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-enableDelayedProcessExit(): Promise&lt;void&gt;--><!--Device-ApplicationContext-enableDelayedProcessExit(): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-enableDelayedProcessExit(): Promise<void>--><!--Device-ApplicationContext-enableDelayedProcessExit(): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -241,7 +241,7 @@ getAllRunningInstanceKeys(): Promise<Array<string>>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-getAllRunningInstanceKeys(): Promise&lt;Array&lt;string&gt;&gt;--><!--Device-ApplicationContext-getAllRunningInstanceKeys(): Promise&lt;Array&lt;string&gt;&gt;-End-->
+<!--Device-ApplicationContext-getAllRunningInstanceKeys(): Promise<Array<string>>--><!--Device-ApplicationContext-getAllRunningInstanceKeys(): Promise<Array<string>>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -297,7 +297,7 @@ getAllWindowStages(): Promise<Array<window.WindowStage>>
 
 **原子化服务API：** 从API版本23开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-getAllWindowStages(): Promise&lt;Array&lt;window.WindowStage&gt;&gt;--><!--Device-ApplicationContext-getAllWindowStages(): Promise&lt;Array&lt;window.WindowStage&gt;&gt;-End-->
+<!--Device-ApplicationContext-getAllWindowStages(): Promise<Array<window.WindowStage>>--><!--Device-ApplicationContext-getAllWindowStages(): Promise<Array<window.WindowStage>>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -452,7 +452,7 @@ getRunningProcessInformation(): Promise<Array<ProcessInformation>>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-getRunningProcessInformation(): Promise&lt;Array&lt;ProcessInformation&gt;&gt;--><!--Device-ApplicationContext-getRunningProcessInformation(): Promise&lt;Array&lt;ProcessInformation&gt;&gt;-End-->
+<!--Device-ApplicationContext-getRunningProcessInformation(): Promise<Array<ProcessInformation>>--><!--Device-ApplicationContext-getRunningProcessInformation(): Promise<Array<ProcessInformation>>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -504,7 +504,7 @@ getRunningProcessInformation(callback: AsyncCallback<Array<ProcessInformation>>)
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-getRunningProcessInformation(callback: AsyncCallback&lt;Array&lt;ProcessInformation&gt;&gt;): void--><!--Device-ApplicationContext-getRunningProcessInformation(callback: AsyncCallback&lt;Array&lt;ProcessInformation&gt;&gt;): void-End-->
+<!--Device-ApplicationContext-getRunningProcessInformation(callback: AsyncCallback<Array<ProcessInformation>>): void--><!--Device-ApplicationContext-getRunningProcessInformation(callback: AsyncCallback<Array<ProcessInformation>>): void-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -609,13 +609,13 @@ export default class EntryAbility extends UIAbility {
 getUIAbilityChildProcessInfos(): Promise<Array<ChildProcessInformation>>
 ```
 
-获取当前应用的UIAbility子进程信息。使用Promise异步回调。返回通过[startSelfUIAbilityInChildProcess](arkts-ability-uiabilitycontext-c.md#startselfuiabilityinchildprocess)接口启动的进程，以及通过[startAbility](arkts-ability-uiabilitycontext-c.md)接口启动且[StartOptions](arkts-ability-app-ability-startoptions-startoptions-c.md)参数中[processMode](arkts-ability-contextconstant-processmode-e.md)设置为NEW_PROCESS_ATTACH_TO_PARENT模式启动的子进程。无子进程时返回空数组。
+获取当前应用的UIAbility子进程信息。使用Promise异步回调。返回通过[startSelfUIAbilityInChildProcess](arkts-ability-uiabilitycontext-c.md#startselfuiabilityinchildprocess)接口启动的进程，以及通过[startAbility](arkts-ability-uiabilitycontext-c.md#startability-3)接口启动且[StartOptions](arkts-ability-app-ability-startoptions-startoptions-c.md)参数中[processMode](arkts-ability-contextconstant-processmode-e.md)设置为NEW_PROCESS_ATTACH_TO_PARENT模式启动的子进程。无子进程时返回空数组。
 
 **起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-getUIAbilityChildProcessInfos(): Promise&lt;Array&lt;ChildProcessInformation&gt;&gt;--><!--Device-ApplicationContext-getUIAbilityChildProcessInfos(): Promise&lt;Array&lt;ChildProcessInformation&gt;&gt;-End-->
+<!--Device-ApplicationContext-getUIAbilityChildProcessInfos(): Promise<Array<ChildProcessInformation>>--><!--Device-ApplicationContext-getUIAbilityChildProcessInfos(): Promise<Array<ChildProcessInformation>>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -673,7 +673,7 @@ killAllProcesses(): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-killAllProcesses(): Promise&lt;void&gt;--><!--Device-ApplicationContext-killAllProcesses(): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-killAllProcesses(): Promise<void>--><!--Device-ApplicationContext-killAllProcesses(): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -723,7 +723,7 @@ killAllProcesses(clearPageStack: boolean): Promise<void>
 
 **原子化服务API：** 从API版本14开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-killAllProcesses(clearPageStack: boolean): Promise&lt;void&gt;--><!--Device-ApplicationContext-killAllProcesses(clearPageStack: boolean): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-killAllProcesses(clearPageStack: boolean): Promise<void>--><!--Device-ApplicationContext-killAllProcesses(clearPageStack: boolean): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -781,7 +781,7 @@ killAllProcesses(callback: AsyncCallback<void>): void
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-killAllProcesses(callback: AsyncCallback&lt;void&gt;): void--><!--Device-ApplicationContext-killAllProcesses(callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-ApplicationContext-killAllProcesses(callback: AsyncCallback<void>): void--><!--Device-ApplicationContext-killAllProcesses(callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -831,7 +831,7 @@ off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback<void>)
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback&lt;void&gt;): void--><!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback<void>): void--><!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -892,7 +892,7 @@ off(type: 'abilityLifecycle', callbackId: number): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number): Promise&lt;void&gt;--><!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number): Promise<void>--><!--Device-ApplicationContext-off(type: 'abilityLifecycle', callbackId: number): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -952,7 +952,7 @@ off(type: 'environment', callbackId: number, callback: AsyncCallback<void>): voi
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-off(type: 'environment', callbackId: number, callback: AsyncCallback&lt;void&gt;): void--><!--Device-ApplicationContext-off(type: 'environment', callbackId: number, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-ApplicationContext-off(type: 'environment', callbackId: number, callback: AsyncCallback<void>): void--><!--Device-ApplicationContext-off(type: 'environment', callbackId: number, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -1012,7 +1012,7 @@ off(type: 'environment', callbackId: number): Promise<void>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-ApplicationContext-off(type: 'environment', callbackId: number): Promise&lt;void&gt;--><!--Device-ApplicationContext-off(type: 'environment', callbackId: number): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-off(type: 'environment', callbackId: number): Promise<void>--><!--Device-ApplicationContext-off(type: 'environment', callbackId: number): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 
@@ -1147,7 +1147,7 @@ offAppProcessStateChange(observer?: AppProcessStateObserver): void
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [16000050](../errorcode-ability.md#16000050-内部错误) | Connect to system server failed. |
-| [16300004](../errorcode-ability.md#16300004-指定的observer不存在) | If the observer does not exist |
+| [16300004](../errorcode-ability.md#16300004-指定的observer不存在) | The observer does not exist. |
 
 ## offSystemConfigurationUpdated
 
@@ -1534,7 +1534,7 @@ onAppProcessStateChange(observer: AppProcessStateObserver): void
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [16000050](../errorcode-ability.md#16000050-内部错误) | Connect to system server failed. |
-| [16000165](../errorcode-ability.md) | The number of registered observers for the current application has reached the upper limit. |
+| [16000165](../errorcode-ability.md#16000165-应用注册的观察者数量已达到上限) | The number of registered observers for the current application has reached the upper limit. |
 
 ## onSystemConfigurationUpdated
 
@@ -1808,13 +1808,6 @@ setFont(font: string): void
 | --- | --- | --- | --- |
 | font | string | 是 | 设置字体类型，字体可以通过UIContext.registerFont方法进行注册使用。 |
 
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [16000011](../errorcode-ability.md#16000011-上下文对象不存在) | The context does not exist. |
-| [16000050](../errorcode-ability.md#16000050-内部错误) | Internal error. |
-
 **示例**
 
 ```TypeScript
@@ -1878,10 +1871,6 @@ setFont(font: string, enableAnimation: boolean): void
 | --- | --- | --- | --- |
 | font | string | 是 | 设置字体类型，字体可以通过UIContext.registerFont方法进行注册使用。 |
 | enableAnimation | boolean | 是 | 设置字体类型时是否使用动画，true表示使用动画，false表示不使用动画。 |
-
-**示例**
-
-参见 [setFont](#setfont)
 
 ## setFontSizeScale
 
@@ -2063,7 +2052,7 @@ startSelfUIAbility(want: Want): Promise<void>
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ApplicationContext-startSelfUIAbility(want: Want): Promise&lt;void&gt;--><!--Device-ApplicationContext-startSelfUIAbility(want: Want): Promise&lt;void&gt;-End-->
+<!--Device-ApplicationContext-startSelfUIAbility(want: Want): Promise<void>--><!--Device-ApplicationContext-startSelfUIAbility(want: Want): Promise<void>-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 

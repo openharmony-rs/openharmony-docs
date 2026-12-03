@@ -83,16 +83,6 @@ Obtains the NDEF message from this NDEF tag.
 | --- | --- |
 | [NdefMessage](arkts-connectivity-nfctech-ndefmessage-i.md) | NDEF message created. For details, see *NFCForum-TS-NDEF_1.0*. |
 
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-let ndefMessage : tag.NdefMessage = ndefTag.getNdefMessage();
-console.info("ndef ndefMessage: " + ndefMessage);
-```
-
 ## getNdefTagType
 
 ```TypeScript
@@ -114,16 +104,6 @@ Obtains the NDEF tag type.
 | Type | Description |
 | --- | --- |
 | [tag.NfcForumType](arkts-connectivity-tag-nfcforumtype-e.md) | NDEF tag type obtained. It can be NFC FORUM TYPE 1, 2, 3, or 4. |
-
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-let ndefTagType : tag.NfcForumType = ndefTag.getNdefTagType();
-console.info("ndef ndefTagType: " + ndefTagType);
-```
 
 ## getNdefTagTypeString('tag.NfcForumType')
 
@@ -158,22 +138,6 @@ Converts an NFC Forum Type tag to a string defined in the NFC Forum.
 | Error Code ID | Error Message |
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | The parameter check failed. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
-
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-
-try {
-    let ndefTypeString : string = ndefTag.getNdefTagTypeString(tag.NfcForumType.NFC_FORUM_TYPE_1);
-    console.info("ndef ndefTypeString: " + ndefTypeString);
-} catch (businessError) {
-    console.error(`ndef getNdefTagTypeString catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-}
-```
 
 ## isNdefWritable
 
@@ -240,62 +204,6 @@ Reads the NDEF message from the NDEF tag. This API uses a promise to return the 
 | [3100201](../errorcode-nfc.md#3100201-tag-readwrite-error) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc-chip-io-exception) | The tag I/O operation failed.<br>**Applicable version:** 12 and later |
 
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-function nfcTechDemo(){
-    // Connect the tag if it has not been connected.
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.readNdef().then((ndefmessage : tag.NdefMessage) => {
-            console.info("ndef readNdef Promise ndefmessage: " + ndefmessage);
-        }).catch((err : BusinessError)=> {
-            console.error(`ndef readNdef Promise err Code: ${err.code}, message: ${err.message}`);
-        });
-    } catch (businessError) {
-        console.error(`ndef readNdef Promise catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-function nfcTechDemo() {
-    // Connect the tag if it has not been connected.
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.readNdef((err : BusinessError, ndefmessage : tag.NdefMessage)=> {
-            if (err) {
-                console.error(`ndef readNdef AsyncCallback err Code: ${err.code}, message: ${err.message}`);
-            } else {
-                console.info("ndef readNdef AsyncCallback ndefmessage: " + ndefmessage);
-            }
-        });
-    } catch (businessError) {
-        console.error(`ndef readNdef AsyncCallback catch Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
 ## readNdef
 
 ```TypeScript
@@ -328,10 +236,6 @@ Reads the NDEF message from the NDEF tag. This API uses an asynchronous callback
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | The parameter check failed. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
 | [3100201](../errorcode-nfc.md#3100201-tag-readwrite-error) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc-chip-io-exception) | The Tag I/O operation failed.<br>**Applicable version:** 12 and later |
-
-**Examples**
-
-See [readNdef](#readndef)
 
 ## setReadOnly
 
@@ -498,72 +402,6 @@ Writes a **Message** object to the NDEF tag. This API uses a promise to return t
 | [3100201](../errorcode-nfc.md#3100201-tag-readwrite-error) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc-chip-io-exception) | The tag I/O operation failed.<br>**Applicable version:** 12 and later |
 
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-// ndefMessage created from the raw data. For example:
-let ndefMessage : tag.NdefMessage =
-    tag.ndef.createNdefMessage([0xD1, 0x01, 0x03, 0x54, 0x4E, 0x46, 0x43]); // The NDEF data must be resolvable.
-// Or create ndefMessage from tag.ndef.createNdefMessage (ndefRecords:NdefRecord[]).
-
-function nfcTechDemo() {
-    // Connect the tag if it has not been connected.
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.writeNdef(ndefMessage).then(() => {
-            console.info("ndef writeNdef Promise success.");
-        }).catch((err : BusinessError)=> {
-            console.error(`ndef writeNdef err Code: ${err.code}, message: ${err.message}`);
-        });
-    } catch (businessError) {
-        console.error(`ndef writeNdef Promise catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain the correct ndefTag tag by using the tag.TagInfo API in @ohos.nfc.tag.
-// ndefMessage created from the raw data. For example:
-let ndefMessage : tag.NdefMessage = 
-    tag.ndef.createNdefMessage([0xD1, 0x01, 0x03, 0x54, 0x4E, 0x46, 0x43]); // The NDEF data must be resolvable.
-// Or create ndefMessage from tag.ndef.createNdefMessage (ndefRecords:NdefRecord[]).
-
-function nfcTechDemo() {
-    // Connect the tag if it has not been connected.
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.writeNdef(ndefMessage, (err : BusinessError)=> {
-            if (err) {
-                console.error("ndef writeNdef AsyncCallback Code: ${err.code}, message: ${err.message}");
-            } else {
-                console.info("ndef writeNdef AsyncCallback success.");
-            }
-        }); 
-    } catch (businessError) {
-        console.error(`ndef writeNdef AsyncCallback catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
 ## writeNdef
 
 ```TypeScript
@@ -597,7 +435,3 @@ Writes a **Message** object to the NDEF tag. This API uses an asynchronous callb
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | The parameter check failed. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
 | [3100201](../errorcode-nfc.md#3100201-tag-readwrite-error) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc-chip-io-exception) | The Tag I/O operation failed.<br>**Applicable version:** 12 and later |
-
-**Examples**
-
-See [writeNdef](#writendef)

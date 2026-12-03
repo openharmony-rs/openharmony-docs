@@ -26,28 +26,6 @@ export declare class AdvancedDialogV2Button
 import { AlertDialogV2, AdvancedDialogV2Button, AdvancedDialogV2ButtonOptions, AdvancedDialogV2ButtonAction, AdvancedDialogV2OnCheckedChange, ConfirmDialogV2, LoadingDialogV2, SelectDialogV2, TipsDialogV2, CustomContentDialogV2, PopoverDialogV2, PopoverDialogV2OnVisibleChange, PopoverDialogV2Options } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: AdvancedDialogV2ButtonAction
-```
-
-按钮的点击事件。
-
-默认无事件。
-
-**起始版本：** 18
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-AdvancedDialogV2Button-action?: AdvancedDialogV2ButtonAction--><!--Device-AdvancedDialogV2Button-action?: AdvancedDialogV2ButtonAction-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## constructor
 
 ```TypeScript
@@ -72,6 +50,30 @@ AdvancedDialogV2Button的构造函数。
 | --- | --- | --- | --- |
 | options | [AdvancedDialogV2ButtonOptions](arkts-arkui-arkui-advanced-dialogv2-advanceddialogv2buttonoptions-i.md) | 是 | 按钮配置信息。 |
 
+## action
+
+```TypeScript
+action?: AdvancedDialogV2ButtonAction
+```
+
+按钮的点击事件。
+
+默认无事件。
+
+**类型：** [AdvancedDialogV2ButtonAction](arkts-arkui-advanceddialogv2buttonaction-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-AdvancedDialogV2Button-action?: AdvancedDialogV2ButtonAction--><!--Device-AdvancedDialogV2Button-action?: AdvancedDialogV2ButtonAction-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## background
 
 ```TypeScript
@@ -82,7 +84,7 @@ background?: ColorMetrics
 
 默认值跟随buttonStyle。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 18
 
@@ -214,7 +216,7 @@ fontColor?: ColorMetrics
 
 默认值跟随buttonStyle。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 18
 

@@ -18,24 +18,6 @@ export interface SubHeaderV2OperationItemOptions
 import { SubHeaderV2IconType, SubHeaderV2Title, SubHeaderV2Select, SubHeaderV2, SubHeaderV2OperationType, SubHeaderV2OperationItem, SubHeaderV2OperationItemType } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: SubHeaderV2OperationItemAction
-```
-
-选项操作事件回调，点击操作项时触发，用于执行自定义操作。默认值：() =&gt; void。
-
-**起始版本：** 18
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-SubHeaderV2OperationItemOptions-action?: SubHeaderV2OperationItemAction--><!--Device-SubHeaderV2OperationItemOptions-action?: SubHeaderV2OperationItemAction-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -111,6 +93,26 @@ accessibilityText?: ResourceStr
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-SubHeaderV2OperationItemOptions-accessibilityText?: ResourceStr--><!--Device-SubHeaderV2OperationItemOptions-accessibilityText?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: SubHeaderV2OperationItemAction
+```
+
+选项操作事件回调，点击操作项时触发，用于执行自定义操作。默认值：() =&gt; void。
+
+**类型：** [SubHeaderV2OperationItemAction](arkts-arkui-subheaderv2operationitemaction-t.md)
+
+**起始版本：** 18
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-SubHeaderV2OperationItemOptions-action?: SubHeaderV2OperationItemAction--><!--Device-SubHeaderV2OperationItemOptions-action?: SubHeaderV2OperationItemAction-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

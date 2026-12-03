@@ -4,7 +4,7 @@
 export declare class ToolBarV2Modifier
 ```
 
-声明ToolBar中使用的ToolBarV2Modifier。
+声明ToolBar中使用的ToolBarV2Modifier。提供设置工具栏高度(height)、背景色(backgroundColor)、左右内边距（padding，仅在子项数量小于5个时生效）、是否显示按压态（stateEffect）的方法。
 
 **起始版本：** 18
 
@@ -15,7 +15,7 @@ export declare class ToolBarV2Modifier
 ## 导入模块
 
 ```TypeScript
-import { ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions, ToolBarV2ItemIconType, ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions, ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item, AdvancedToolBarV2ItemOptions, AdvancedToolBarV2Modifier, BarBackgroundVisibility, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions, ToolBarV2ItemPlacement, ToolBarV2OverflowMenuStyle, ToolBarV2PaddingOptions, ToolBarV2StyleConfigs, ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle } from '@kit.ArkUI';
+import { ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions, ToolBarV2ItemIconType, ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions, AdvancedToolBarV2ItemParams, ToolBarV2ResizeConfigsOptions, ToolBarV2ResizeConfigs, ToolBarV2ResizeMode, ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item, AdvancedToolBarV2ItemOptions, AdvancedToolBarV2Modifier, BarBackgroundVisibility, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions, ToolBarV2ItemPlacement, ToolBarV2OverflowMenuStyle, ToolBarV2PaddingOptions, ToolBarV2StyleConfigs, ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle } from '@kit.ArkUI';
 ```
 
 ## backgroundColor
@@ -24,7 +24,7 @@ import { ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, 
 backgroundColor(backgroundColor: ColorMetrics): ToolBarV2Modifier
 ```
 
-设置工具栏的背景色。
+设置工具栏的背景色。调用该方法可自定义绘制。
 
 **起始版本：** 18
 
@@ -40,13 +40,13 @@ backgroundColor(backgroundColor: ColorMetrics): ToolBarV2Modifier
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| backgroundColor | [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md) | 是 | toolBarV2's backgroundColor. |
+| backgroundColor | [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md) | 是 | ToolBarV2的背景色。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | returns the instance of the ToolBarV2Modifier. |
+| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | 设置背景色后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。 |
 
 ## height
 
@@ -54,7 +54,7 @@ backgroundColor(backgroundColor: ColorMetrics): ToolBarV2Modifier
 height(height: LengthMetrics): ToolBarV2Modifier
 ```
 
-设置工具栏的高度。
+设置工具栏的高度。调用该方法可自定义绘制，此高度不包含分割线高度。
 
 **起始版本：** 18
 
@@ -70,13 +70,13 @@ height(height: LengthMetrics): ToolBarV2Modifier
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| height | [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md) | 是 | toolBarV2's height. |
+| height | [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md) | 是 | ToolBarV2的高度。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | returns the instance of the ToolBarV2Modifier. |
+| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | 设置高度后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。 |
 
 ## padding
 
@@ -84,7 +84,7 @@ height(height: LengthMetrics): ToolBarV2Modifier
 padding(padding: LengthMetrics): ToolBarV2Modifier
 ```
 
-设置工具栏的左右内边距。
+设置工具栏的左右内边距。调用该方法可自定义绘制。
 
 **起始版本：** 18
 
@@ -100,13 +100,13 @@ padding(padding: LengthMetrics): ToolBarV2Modifier
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| padding | [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md) | 是 | left and right padding. |
+| padding | [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md) | 是 | 左右内边距。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | returns the instance of the ToolBarV2Modifier. |
+| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | 设置内边距后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。 |
 
 ## stateEffect
 
@@ -130,10 +130,10 @@ stateEffect(stateEffect: boolean): ToolBarV2Modifier
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| stateEffect | boolean | 是 | press status effect. |
+| stateEffect | boolean | 是 | 按压态效果。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | returns the instance of the ToolBarV2Modifier. |
+| [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md) | 设置按压态效果后的ToolBarV2Modifier对象，可用于链式调用其他方法进一步自定义工具栏样式。 |

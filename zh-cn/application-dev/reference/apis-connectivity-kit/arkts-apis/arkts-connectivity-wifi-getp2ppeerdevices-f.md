@@ -36,24 +36,6 @@ function getP2pPeerDevices(): Promise<WifiP2pDevice[]>
 | --- | --- |
 | Promise&lt;[WifiP2pDevice](arkts-connectivity-wifi-wifip2pdevice-i.md)[]&gt; | Promise对象。表示对端设备列表信息。 |
 
-**示例**
-
-```TypeScript
-import wifi from '@ohos.wifi';
-
-wifi.getP2pPeerDevices((err, data:wifi.WifiP2pDevice) => {
-   if (err) {
-       console.error("get P2P peer devices error");
-       return;
-   }
-  console.info("get P2P peer devices: " + JSON.stringify(data));
-});
-
-wifi.getP2pPeerDevices().then(data => {
-  console.info("get P2P peer devices: " + JSON.stringify(data));
-});
-```
-
 
 ## getP2pPeerDevices
 
@@ -87,4 +69,18 @@ function getP2pPeerDevices(callback: AsyncCallback<WifiP2pDevice[]>): void
 
 **示例**
 
-参见 getP2pPeerDevices
+```TypeScript
+import wifi from '@ohos.wifi';
+
+wifi.getP2pPeerDevices((err, data:wifi.WifiP2pDevice) => {
+   if (err) {
+       console.error("get P2P peer devices error");
+       return;
+   }
+  console.info("get P2P peer devices: " + JSON.stringify(data));
+});
+
+wifi.getP2pPeerDevices().then(data => {
+  console.info("get P2P peer devices: " + JSON.stringify(data));
+});
+```

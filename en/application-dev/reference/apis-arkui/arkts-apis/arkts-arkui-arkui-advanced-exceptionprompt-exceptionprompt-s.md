@@ -46,6 +46,8 @@ onActionTextClick?: () => void
 
 Callback invoked when the icon on the right is clicked. No operation is performed if this parameter is not specified.
 
+**Type:** () =&gt; void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.
@@ -63,6 +65,8 @@ onTipClick?: () => void
 ```
 
 Callback invoked when the tip text on the left is clicked. No operation is performed if this parameter is not specified.
+
+**Type:** () =&gt; void
 
 **Since:** 11
 

@@ -29,6 +29,8 @@ onGetConfigurationStrategy?: OnGetConfigurationStrategyFn
 
 Called back to return the configuration strategy of the UIExtensionAbility. It is called after [onCreate](arkts-ability-app-ability-uiextensionability-uiextensionability-c.md#oncreate) and before [onSessionCreate](arkts-ability-app-ability-uiextensionability-uiextensionability-c.md#onsessioncreate).
 
+**Type:** [OnGetConfigurationStrategyFn](arkts-ability-ongetconfigurationstrategyfn-t-sys.md)
+
 **Since:** 26.1.0
 
 **Model restriction:** This API can be used only in the stage model.

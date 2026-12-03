@@ -112,7 +112,7 @@ action: Callback<void>
 
 Response event of the custom suffix icon.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.0
 

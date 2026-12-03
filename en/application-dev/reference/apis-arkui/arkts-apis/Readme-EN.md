@@ -45,6 +45,8 @@
   - [Chip](arkts-arkui-arkui-advanced-chip-chip-f.md)
   - [AccessibilityOptions](arkts-arkui-arkui-advanced-chip-accessibilityoptions-i.md)
   - [ChipOptions](arkts-arkui-arkui-advanced-chip-chipoptions-i.md)
+  <!--Del-->
+  - [ChipOptions(system api)](arkts-arkui-arkui-advanced-chip-chipoptions-i-sys.md)<!--DelEnd-->
   - [ChipSuffixSymbolGlyphOptions](arkts-arkui-arkui-advanced-chip-chipsuffixsymbolglyphoptions-i.md)
   - [ChipSymbolGlyphOptions](arkts-arkui-arkui-advanced-chip-chipsymbolglyphoptions-i.md)
   - [CloseOptions](arkts-arkui-arkui-advanced-chip-closeoptions-i.md)
@@ -58,6 +60,8 @@
   - [ChipSize](arkts-arkui-arkui-advanced-chip-chipsize-e.md)
 - [@ohos.arkui.advanced.ChipGroup](arkts-arkui-arkui-advanced-chipgroup.md)
   - [ChipGroup](arkts-arkui-arkui-advanced-chipgroup-chipgroup-s.md)
+  <!--Del-->
+  - [ChipGroup(system api)](arkts-arkui-arkui-advanced-chipgroup-chipgroup-s-sys.md)<!--DelEnd-->
   - [IconGroupSuffix](arkts-arkui-arkui-advanced-chipgroup-icongroupsuffix-s.md)
   - [ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)
   - [ChipGroupPaddingOptions](arkts-arkui-arkui-advanced-chipgroup-chipgrouppaddingoptions-i.md)
@@ -72,6 +76,8 @@
   - [ChipGroupV2Item](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2item-c.md)
   - [ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)
   - [ChipGroupV2ItemStyle](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyle-c.md)
+  <!--Del-->
+  - [ChipGroupV2ItemStyle(system api)](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyle-c-sys.md)<!--DelEnd-->
   - [ChipGroupV2Padding](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2padding-c.md)
   - [ChipGroupV2Space](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2space-c.md)
   - [ChipGroupV2](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2-s.md)
@@ -79,6 +85,8 @@
   - [ChipGroupV2IconItemConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2iconitemconfig-i.md)
   - [ChipGroupV2ItemConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemconfig-i.md)
   - [ChipGroupV2ItemStyleConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyleconfig-i.md)
+  <!--Del-->
+  - [ChipGroupV2ItemStyleConfig(system api)](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2itemstyleconfig-i-sys.md)<!--DelEnd-->
   - [ChipGroupV2PaddingConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2paddingconfig-i.md)
   - [ChipGroupV2SpaceConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2spaceconfig-i.md)
   - [ChipGroupV2SymbolItemConfig](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2symbolitemconfig-i.md)
@@ -89,6 +97,8 @@
   - [ChipV2ImageIcon](arkts-arkui-arkui-advanced-chipv2-chipv2imageicon-c.md)
   - [ChipV2Label](arkts-arkui-arkui-advanced-chipv2-chipv2label-c.md)
   - [ChipV2Options](arkts-arkui-arkui-advanced-chipv2-chipv2options-c.md)
+  <!--Del-->
+  - [ChipV2Options(system api)](arkts-arkui-arkui-advanced-chipv2-chipv2options-c-sys.md)<!--DelEnd-->
   - [ChipV2PrefixImageIcon](arkts-arkui-arkui-advanced-chipv2-chipv2prefiximageicon-c.md)
   - [ChipV2PrefixSymbolIcon](arkts-arkui-arkui-advanced-chipv2-chipv2prefixsymbolicon-c.md)
   - [ChipV2SuffixImageIcon](arkts-arkui-arkui-advanced-chipv2-chipv2suffiximageicon-c.md)
@@ -107,6 +117,8 @@
   - [ChipV2SuffixSymbolIconConfig](arkts-arkui-arkui-advanced-chipv2-chipv2suffixsymboliconconfig-i.md)
   - [ChipV2SymbolIconConfig](arkts-arkui-arkui-advanced-chipv2-chipv2symboliconconfig-i.md)
   - [IChipV2OptionsConfig](arkts-arkui-arkui-advanced-chipv2-ichipv2optionsconfig-i.md)
+  <!--Del-->
+  - [IChipV2OptionsConfig(system api)](arkts-arkui-arkui-advanced-chipv2-ichipv2optionsconfig-i-sys.md)<!--DelEnd-->
   - [ChipV2AccessibilitySelectedType](arkts-arkui-arkui-advanced-chipv2-chipv2accessibilityselectedtype-e.md)
   - [ChipV2Size](arkts-arkui-arkui-advanced-chipv2-chipv2size-e.md)
 - [@ohos.arkui.advanced.ComposeListItem](arkts-arkui-arkui-advanced-composelistitem.md)
@@ -129,7 +141,7 @@
   - [OperateCheckV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operatecheckv2options-i.md)
   - [OperateIconV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operateiconv2options-i.md)
   - [OperateItemV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operateitemv2options-i.md)
-  - [OnActionCallback](arkts-arkui-onactioncallback-t.md)
+  - [OnActionCallback](arkts-arkui-composelistitemv2-onactioncallback-t.md)
   - [OnChangeCallback](arkts-arkui-onchangecallback-t.md)
   - [IconTypeV2](arkts-arkui-arkui-advanced-composelistitemv2-icontypev2-e.md)
 - [@ohos.arkui.advanced.ComposeTitleBar](arkts-arkui-arkui-advanced-composetitlebar.md)
@@ -139,7 +151,7 @@
   - [ComposeTitleBarV2MenuItem](arkts-arkui-arkui-advanced-composetitlebarv2-composetitlebarv2menuitem-c.md)
   - [ComposeTitleBarV2](arkts-arkui-arkui-advanced-composetitlebarv2-composetitlebarv2-s.md)
   - [ComposeTitleBarV2MenuItemParams](arkts-arkui-arkui-advanced-composetitlebarv2-composetitlebarv2menuitemparams-i.md)
-  - [OnActionCallback](arkts-arkui-onactioncallback-t.md)
+  - [OnActionCallback](arkts-arkui-composetitlebarv2-onactioncallback-t.md)
 - [@ohos.arkui.advanced.Counter(The **Counter** component is used for precise numerical value adjustment. It supports four styles: list,)](arkts-arkui-arkui-advanced-counter.md)
   - [CommonOptions](arkts-arkui-arkui-advanced-counter-commonoptions-c.md)
   - [CounterOptions](arkts-arkui-arkui-advanced-counter-counteroptions-c.md)
@@ -222,7 +234,7 @@
   - [EditableTitleV2Options](arkts-arkui-arkui-advanced-editabletitlebarv2-editabletitlev2options-i.md)
   - [EditableTitleBarItemV2](arkts-arkui-editabletitlebaritemv2-t.md)
   - [EditableTitleBarItemV2Options](arkts-arkui-editabletitlebaritemv2options-t.md)
-  - [OnActionCallback](arkts-arkui-onactioncallback-t.md)
+  - [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
   - [EditableLeftIconTypeV2](arkts-arkui-arkui-advanced-editabletitlebarv2-editablelefticontypev2-e.md)
 - [@ohos.arkui.advanced.ExceptionPrompt](arkts-arkui-arkui-advanced-exceptionprompt.md)
   - [ExceptionPrompt](arkts-arkui-arkui-advanced-exceptionprompt-exceptionprompt-s.md)
@@ -297,10 +309,14 @@
   - [SegmentButtonItemOptions](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonitemoptions-c.md)
   - [SegmentButtonItemOptionsArray](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonitemoptionsarray-c.md)
   - [SegmentButtonOptions](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonoptions-c.md)
+  <!--Del-->
+  - [SegmentButtonOptions(system api)](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonoptions-c-sys.md)<!--DelEnd-->
   - [SegmentButton](arkts-arkui-arkui-advanced-segmentbutton-segmentbutton-s.md)
   - [CapsuleSegmentButtonConstructionOptions](arkts-arkui-arkui-advanced-segmentbutton-capsulesegmentbuttonconstructionoptions-i.md)
   - [CapsuleSegmentButtonOptions](arkts-arkui-arkui-advanced-segmentbutton-capsulesegmentbuttonoptions-i.md)
   - [CommonSegmentButtonOptions](arkts-arkui-arkui-advanced-segmentbutton-commonsegmentbuttonoptions-i.md)
+  <!--Del-->
+  - [CommonSegmentButtonOptions(system api)](arkts-arkui-arkui-advanced-segmentbutton-commonsegmentbuttonoptions-i-sys.md)<!--DelEnd-->
   - [SegmentButtonIconItem](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttoniconitem-i.md)
   - [SegmentButtonIconTextItem](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonicontextitem-i.md)
   - [SegmentButtonItemOptionsConstructorOptions](arkts-arkui-arkui-advanced-segmentbutton-segmentbuttonitemoptionsconstructoroptions-i.md)
@@ -317,8 +333,14 @@
   - [SegmentButtonV2Item](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2item-c.md)
   - [SegmentButtonV2Items](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2items-c.md)
   - [CapsuleSegmentButtonV2](arkts-arkui-arkui-advanced-segmentbuttonv2-capsulesegmentbuttonv2-s.md)
+  <!--Del-->
+  - [CapsuleSegmentButtonV2(system api)](arkts-arkui-arkui-advanced-segmentbuttonv2-capsulesegmentbuttonv2-s-sys.md)<!--DelEnd-->
   - [MultiCapsuleSegmentButtonV2](arkts-arkui-arkui-advanced-segmentbuttonv2-multicapsulesegmentbuttonv2-s.md)
+  <!--Del-->
+  - [MultiCapsuleSegmentButtonV2(system api)](arkts-arkui-arkui-advanced-segmentbuttonv2-multicapsulesegmentbuttonv2-s-sys.md)<!--DelEnd-->
   - [TabSegmentButtonV2](arkts-arkui-arkui-advanced-segmentbuttonv2-tabsegmentbuttonv2-s.md)
+  <!--Del-->
+  - [TabSegmentButtonV2(system api)](arkts-arkui-arkui-advanced-segmentbuttonv2-tabsegmentbuttonv2-s-sys.md)<!--DelEnd-->
   - [SegmentButtonV2ItemOptions](arkts-arkui-arkui-advanced-segmentbuttonv2-segmentbuttonv2itemoptions-i.md)
   - [OnSelectedIndexChange](arkts-arkui-onselectedindexchange-t.md)
   - [OnSelectedIndexesChange](arkts-arkui-onselectedindexeschange-t.md)
@@ -375,7 +397,9 @@
   - [ToolBarContainerConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontainerconfigs-c.md)
   - [ToolBarController](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontroller-c.md)
   - [ToolBarFloatingConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarfloatingconfigs-c.md)
+  - [ToolBarHideController](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarhidecontroller-c.md)
   - [ToolBarMinimizeConfigs](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarminimizeconfigs-c.md)
+  - [ToolBarScrollController](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarscrollcontroller-c.md)
   - [ToolBarContainer](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontainer-s.md)
   - [ToolBarContainerOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarcontaineroptions-i.md)
   - [ToolBarDockOffsetOptions](arkts-arkui-arkui-advanced-toolbarcontainer-toolbardockoffsetoptions-i.md)
@@ -391,6 +415,7 @@
   - [DockArea](arkts-arkui-arkui-advanced-toolbarcontainer-dockarea-e.md)
   - [DockCornerMode](arkts-arkui-arkui-advanced-toolbarcontainer-dockcornermode-e.md)
   - [HandednessAdaptationMode](arkts-arkui-arkui-advanced-toolbarcontainer-handednessadaptationmode-e.md)
+  - [ToolBarHideMode](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarhidemode-e.md)
   - [ToolBarSafeAreaMode](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarsafeareamode-e.md)
   - [ToolBarState](arkts-arkui-arkui-advanced-toolbarcontainer-toolbarstate-e.md)
 - [@ohos.arkui.advanced.ToolBarV2](arkts-arkui-arkui-advanced-toolbarv2.md)
@@ -401,6 +426,7 @@
   - [ToolBarV2ItemImage](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemimage-c.md)
   - [ToolBarV2ItemText](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemtext-c.md)
   - [ToolBarV2Modifier](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2modifier-c.md)
+  - [ToolBarV2ResizeConfigs](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2resizeconfigs-c.md)
   - [ToolBarV2StyleConfigs](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleconfigs-c.md)
   <!--Del-->
   - [ToolBarV2StyleConfigs(system api)](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleconfigs-c-sys.md)<!--DelEnd-->
@@ -415,6 +441,7 @@
   - [ToolBarV2ItemTextOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemtextoptions-i.md)
   - [ToolBarV2OverflowMenuStyle](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2overflowmenustyle-i.md)
   - [ToolBarV2PaddingOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2paddingoptions-i.md)
+  - [ToolBarV2ResizeOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2resizeoptions-i.md)
   - [ToolBarV2StyleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleoptions-i.md)
   <!--Del-->
   - [ToolBarV2StyleOptions(system api)](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleoptions-i-sys.md)<!--DelEnd-->
@@ -427,6 +454,7 @@
   - [ToolBarV2ItemState](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2itemstate-e.md)
   <!--Del-->
   - [ToolBarV2MaterialStyle(system api)](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2materialstyle-e-sys.md)<!--DelEnd-->
+  - [ToolBarV2ResizeMode](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2resizemode-e.md)
 - [@ohos.arkui.advanced.TreeView](arkts-arkui-arkui-advanced-treeview.md)
   - [TreeController](arkts-arkui-arkui-advanced-treeview-treecontroller-c.md)
   - [TreeListener](arkts-arkui-arkui-advanced-treeview-treelistener-c.md)
@@ -444,6 +472,10 @@
   - [NodeParamV2](arkts-arkui-arkui-advanced-treeviewv2-nodeparamv2-i.md)
   - [OnChangedCallback](arkts-arkui-onchangedcallback-t.md)
   - [OnContainerCallback](arkts-arkui-oncontainercallback-t.md)
+- [@ohos.arkui.colorPickerController](arkts-arkui-arkui-colorpickercontroller.md)
+  - [colorPickerController](arkts-arkui-colorpickercontroller-n.md)
+    - [pickForResult](arkts-arkui-colorpickercontroller-pickforresult-f.md)
+  - [PickedColorInfo](arkts-arkui-arkui-colorpickercontroller-pickedcolorinfo-i.md)
 - [@ohos.arkui.components.ArkLazyDynamicLayout](arkts-arkui-arkui-components-arklazydynamiclayout.md)
   - [LazyDynamicLayout](arkts-arkui-arkui-components-arklazydynamiclayout-lazydynamiclayout-f.md)
   - [LazyDynamicLayoutAttribute](arkts-arkui-arkui-components-arklazydynamiclayout-lazydynamiclayoutattribute-c.md)
@@ -626,6 +658,7 @@
   - [IDataSourcePrefetching](arkts-arkui-arkui-prefetcher-idatasourceprefetching-i.md)
   - [IPrefetcher](arkts-arkui-arkui-prefetcher-iprefetcher-i.md)
 - [@ohos.arkui.shape(Shape)](arkts-arkui-arkui-shape.md)
+  - [AnimatableRectShape](arkts-arkui-arkui-shape-animatablerectshape-c.md)
   - [BaseShape](arkts-arkui-arkui-shape-baseshape-c.md)
   - [CircleShape](arkts-arkui-arkui-shape-circleshape-c.md)
   - [CommonShapeMethod](arkts-arkui-arkui-shape-commonshapemethod-c.md)
@@ -655,6 +688,7 @@
   - [RecoverableConnectOptions](arkts-arkui-arkui-statemanagement-recoverableconnectoptions-c.md)
   - [RecoverableStorage](arkts-arkui-arkui-statemanagement-recoverablestorage-c.md)
   - [UIUtils](arkts-arkui-arkui-statemanagement-uiutils-c.md)
+  - [CustomComponentAsyncLoadOptions](arkts-arkui-arkui-statemanagement-customcomponentasyncloadoptions-i.md)
   - [CustomComponentContext](arkts-arkui-arkui-statemanagement-customcomponentcontext-i.md)
   - [CustomComponentLifecycle](arkts-arkui-arkui-statemanagement-customcomponentlifecycle-i.md)
   - [CustomComponentLifecycleObserver](arkts-arkui-arkui-statemanagement-customcomponentlifecycleobserver-i.md)
@@ -1224,6 +1258,8 @@
     <!--Del-->
     - [minimizeAllWithExclusion(system api)](arkts-arkui-window-minimizeallwithexclusion-f-sys.md)<!--DelEnd-->
     <!--Del-->
+    - [moveById(system api)](arkts-arkui-window-movebyid-f-sys.md)<!--DelEnd-->
+    <!--Del-->
     - [moveMainWindowToTargetDisplay(system api)](arkts-arkui-window-movemainwindowtotargetdisplay-f-sys.md)<!--DelEnd-->
     <!--Del-->
     - [notifyScreenshotEvent(system api)](arkts-arkui-window-notifyscreenshotevent-f-sys.md)<!--DelEnd-->
@@ -1233,6 +1269,8 @@
     <!--Del-->
     - [on(system api)](arkts-arkui-window-on-f-sys.md)<!--DelEnd-->
     - [onApplicationFocusStateChange](arkts-arkui-window-onapplicationfocusstatechange-f.md)
+    <!--Del-->
+    - [resizeById(system api)](arkts-arkui-window-resizebyid-f-sys.md)<!--DelEnd-->
     <!--Del-->
     - [setGestureNavigationEnabled(system api)](arkts-arkui-window-setgesturenavigationenabled-f-sys.md)<!--DelEnd-->
     <!--Del-->
@@ -1451,7 +1489,7 @@
   - [CustomDialogControllerOptions](arkts-arkui-customdialogcontrolleroptions-i.md)
   <!--Del-->
   - [CustomDialogControllerOptions(system api)](arkts-arkui-customdialogcontrolleroptions-i-sys.md)<!--DelEnd-->
-  - [DismissDialogAction](arkts-arkui-dismissdialogaction-i.md)
+  - [DismissDialogAction](arkts-arkui-customdialog-comp-dismissdialogaction-i.md)
   - [PromptActionCommonState](arkts-arkui-promptactioncommonstate-t.md)
 - [enums(Enums)](arkts-arkui-enums.md)
   - [Nullable](arkts-arkui-nullable-t.md)
@@ -1561,9 +1599,12 @@
   - [TextSelectableMode](arkts-arkui-textselectablemode-e.md)
   - [TipsAnchorType](arkts-arkui-tipsanchortype-e.md)
   - [TitleHeight](arkts-arkui-titleheight-e.md)
+  - [TouchPadEventPhase](arkts-arkui-touchpadeventphase-e.md)
   - [TouchType](arkts-arkui-touchtype-e.md)
   - [TransitionType](arkts-arkui-transitiontype-e.md)
   - [VerticalAlign](arkts-arkui-verticalalign-e.md)
+  <!--Del-->
+  - [VibrancyMode(system api)](arkts-arkui-vibrancymode-e-sys.md)<!--DelEnd-->
   - [Visibility](arkts-arkui-visibility-e.md)
   - [Week](arkts-arkui-week-e.md)
   - [WidthBreakpoint](arkts-arkui-widthbreakpoint-e.md)
@@ -1758,17 +1799,27 @@
   - [ScrollBarMargin](arkts-arkui-scrollbarmargin-i.md)
   - [SizeOptions](arkts-arkui-sizeoptions-i.md)
   - [TouchPoint](arkts-arkui-touchpoint-i.md)
+  - [BorderRadiuses](arkts-arkui-borderradiuses-t.md)
   - [ColorMetrics](arkts-arkui-colormetrics-t.md)
   - [Degree](arkts-arkui-degree-t.md)
   - [Dimension](arkts-arkui-dimension-t.md)
+  - [EdgeColors](arkts-arkui-edgecolors-t.md)
+  - [EdgeOutlineStyles](arkts-arkui-edgeoutlinestyles-t.md)
+  - [EdgeOutlineWidths](arkts-arkui-edgeoutlinewidths-t.md)
+  - [EdgeStyles](arkts-arkui-edgestyles-t.md)
   - [EdgeWidth](arkts-arkui-edgewidth-t.md)
+  - [EdgeWidths](arkts-arkui-edgewidths-t.md)
   - [FP](arkts-arkui-fp-t.md)
   - [Length](arkts-arkui-length-t.md)
+  - [LengthConstrain](arkts-arkui-lengthconstrain-t.md)
   - [LengthMetrics](arkts-arkui-lengthmetrics-t.md)
   - [LengthMetricsUnit](arkts-arkui-lengthmetricsunit-t.md)
   - [LocalizedMargin](arkts-arkui-localizedmargin-t.md)
   - [LPX](arkts-arkui-lpx-t.md)
   - [Margin](arkts-arkui-margin-t.md)
+  - [Offset](arkts-arkui-offset-t.md)
+  - [OutlineRadiuses](arkts-arkui-outlineradiuses-t.md)
+  - [Padding](arkts-arkui-padding-t.md)
   - [Percentage](arkts-arkui-percentage-t.md)
   - [PX](arkts-arkui-px-t.md)
   - [Resource](arkts-arkui-resource-t.md)
@@ -1815,7 +1866,7 @@
   - [ActionSheetOptions](arkts-arkui-actionsheetoptions-i.md)
   <!--Del-->
   - [ActionSheetOptions(system api)](arkts-arkui-actionsheetoptions-i-sys.md)<!--DelEnd-->
-  - [DismissDialogAction](arkts-arkui-dismissdialogaction-i.md)
+  - [DismissDialogAction](arkts-arkui-actionsheet-comp-dismissdialogaction-i.md)
   - [SheetInfo](arkts-arkui-sheetinfo-i.md)
   - [ImmersiveMode](arkts-arkui-immersivemode-t.md)
   - [LevelMode](arkts-arkui-levelmode-t.md)
@@ -1829,7 +1880,7 @@
   - [AlertDialogParamWithButtons](arkts-arkui-alertdialogparamwithbuttons-i.md)
   - [AlertDialogParamWithConfirm](arkts-arkui-alertdialogparamwithconfirm-i.md)
   - [AlertDialogParamWithOptions](arkts-arkui-alertdialogparamwithoptions-i.md)
-  - [DismissDialogAction](arkts-arkui-dismissdialogaction-i.md)
+  - [DismissDialogAction](arkts-arkui-alertdialog-comp-dismissdialogaction-i.md)
   - [TextStyle](arkts-arkui-textstyle-i.md)
   - [LevelOrder](arkts-arkui-levelorder-t.md)
   - [DialogAlignment](arkts-arkui-dialogalignment-e.md)
@@ -1992,128 +2043,3 @@
     - [RenderNode](arkts-arkui-rendernode-c.md)
   - [XComponentNode](arkts-arkui-xcomponentnode.md)
     - [XComponentNode](arkts-arkui-xcomponentnode-c.md)
-- common<!--arkts-arkui-common-->
-  - [canvaspattern](arkts-arkui-canvaspattern.md)
-    - [Matrix2D](arkts-arkui-canvaspattern-matrix2d-c.md)
-    - [CanvasPattern](arkts-arkui-canvaspattern-i.md)
-  - [console](arkts-arkui-console.md)
-    - [console](arkts-arkui-console-c.md)
-  - [console](arkts-arkui-console.md)
-    - [console](arkts-arkui-console-c.md)
-  - [dom](arkts-arkui-dom.md)
-    - [dom](arkts-arkui-dom-c.md)
-  - index
-  - index
-  - [viewmodel](arkts-arkui-viewmodel.md)
-    <!--Del-->
-    - [extendViewModel(system api)](arkts-arkui-viewmodel-extendviewmodel-f-sys.md)<!--DelEnd-->
-    - [Configuration](arkts-arkui-viewmodel-configuration-c.md)
-    - [Locate](arkts-arkui-viewmodel-locate-c.md)
-    - [AnimateOptions](arkts-arkui-viewmodel-animateoptions-i.md)
-    - [AnimateStyle](arkts-arkui-viewmodel-animatestyle-i.md)
-    - [AnimationElement](arkts-arkui-viewmodel-animationelement-i.md)
-    - [AnimationResult](arkts-arkui-viewmodel-animationresult-i.md)
-    - [Application](arkts-arkui-viewmodel-application-i.md)
-    - [ButtonElement](arkts-arkui-viewmodel-buttonelement-i.md)
-    - [CameraElement](arkts-arkui-viewmodel-cameraelement-i.md)
-    - [CameraTakePhotoOptions](arkts-arkui-viewmodel-cameratakephotooptions-i.md)
-    - [CanvasElement](arkts-arkui-viewmodel-canvaselement-i.md)
-    - [CanvasGradient](arkts-arkui-viewmodel-canvasgradient-i.md)
-    - [CanvasRenderingContext2D](arkts-arkui-viewmodel-canvasrenderingcontext2d-i.md)
-    - [ChartElement](arkts-arkui-viewmodel-chartelement-i.md)
-    - [ContextAttrOptions](arkts-arkui-viewmodel-contextattroptions-i.md)
-    - [CurrentOffsetResultValue](arkts-arkui-viewmodel-currentoffsetresultvalue-i.md)
-    - [DialogElement](arkts-arkui-viewmodel-dialogelement-i.md)
-    - [DivElement](arkts-arkui-viewmodel-divelement-i.md)
-    - [Element](arkts-arkui-viewmodel-element-i.md)
-    <!--Del-->
-    - [Element(system api)](arkts-arkui-viewmodel-element-i-sys.md)<!--DelEnd-->
-    - [ElementReferences](arkts-arkui-viewmodel-elementreferences-i.md)
-    - [FocusParamObj](arkts-arkui-viewmodel-focusparamobj-i.md)
-    - [ImageAnimatorElement](arkts-arkui-viewmodel-imageanimatorelement-i.md)
-    - [InputElement](arkts-arkui-viewmodel-inputelement-i.md)
-    - [ListElement](arkts-arkui-viewmodel-listelement-i.md)
-    - [ListScrollToOptions](arkts-arkui-viewmodel-listscrolltooptions-i.md)
-    - [MarqueeElement](arkts-arkui-viewmodel-marqueeelement-i.md)
-    - [MenuElement](arkts-arkui-viewmodel-menuelement-i.md)
-    - [observer](arkts-arkui-viewmodel-observer-i.md)
-    - [OffscreenCanvasRenderingContext2D](arkts-arkui-viewmodel-offscreencanvasrenderingcontext2d-i.md)
-    - [Options](arkts-arkui-viewmodel-options-i.md)
-    - [Path2D](arkts-arkui-viewmodel-path2d-i.md)
-    - [PickerElement](arkts-arkui-viewmodel-pickerelement-i.md)
-    - [RectObj](arkts-arkui-viewmodel-rectobj-i.md)
-    - [ScrollOffset](arkts-arkui-viewmodel-scrolloffset-i.md)
-    - [ScrollOptions](arkts-arkui-viewmodel-scrolloptions-i.md)
-    - [ScrollParam](arkts-arkui-viewmodel-scrollparam-i.md)
-    - [SwiperElement](arkts-arkui-viewmodel-swiperelement-i.md)
-    - [TextAreaElement](arkts-arkui-viewmodel-textareaelement-i.md)
-    - [TextMetrics](arkts-arkui-viewmodel-textmetrics-i.md)
-    - [TransformObject](arkts-arkui-viewmodel-transformobject-i.md)
-    - [VideoElement](arkts-arkui-viewmodel-videoelement-i.md)
-    - [ViewModel](arkts-arkui-viewmodel-i.md)
-    - [WebElement](arkts-arkui-viewmodel-webelement-i.md)
-    <!--Del-->
-    - [CombinedOptions(system api)](arkts-arkui-combinedoptions-t-sys.md)<!--DelEnd-->
-    <!--Del-->
-    - [DefaultData(system api)](arkts-arkui-defaultdata-t-sys.md)<!--DelEnd-->
-  - [viewmodel](arkts-arkui-viewmodel.md)
-    <!--Del-->
-    - [extendViewModel(system api)](arkts-arkui-viewmodel-extendviewmodel-f-sys.md)<!--DelEnd-->
-    - [ElementReferences](arkts-arkui-viewmodel-elementreferences-i.md)
-    - [FocusParamObj](arkts-arkui-viewmodel-focusparamobj-i.md)
-    - [ImageAnimatorElement](arkts-arkui-viewmodel-imageanimatorelement-i.md)
-    - [ListElement](arkts-arkui-viewmodel-listelement-i.md)
-    - [ListScrollToOptions](arkts-arkui-viewmodel-listscrolltooptions-i.md)
-    - [Options](arkts-arkui-viewmodel-options-i.md)
-    - [PickerElement](arkts-arkui-viewmodel-pickerelement-i.md)
-    - [SwiperElement](arkts-arkui-viewmodel-swiperelement-i.md)
-    - [ViewModel](arkts-arkui-viewmodel-i.md)
-    <!--Del-->
-    - [CombinedOptions(system api)](arkts-arkui-combinedoptions-t-sys.md)<!--DelEnd-->
-    <!--Del-->
-    - [DefaultData(system api)](arkts-arkui-defaultdata-t-sys.md)<!--DelEnd-->
-  - [featureability](arkts-arkui-featureability.md)
-    - [FeatureAbility](arkts-arkui-featureability-c.md)
-    - [CallAbilityParam](arkts-arkui-featureability-callabilityparam-i.md)
-    - [FinishWithResultParams](arkts-arkui-featureability-finishwithresultparams-i.md)
-    - [RequestParams](arkts-arkui-featureability-requestparams-i.md)
-    - [Result](arkts-arkui-featureability-result-i.md)
-    - [SendMessageOptions](arkts-arkui-featureability-sendmessageoptions-i.md)
-    - [SubscribeAbilityEventParam](arkts-arkui-featureability-subscribeabilityeventparam-i.md)
-    - [SubscribeMessageOptions](arkts-arkui-featureability-subscribemessageoptions-i.md)
-    - [SubscribeMessageResponse](arkts-arkui-featureability-subscribemessageresponse-i.md)
-  - [featureability](arkts-arkui-featureability.md)
-    <!--Del-->
-    - [FeatureAbility(system api)](arkts-arkui-featureability-c-sys.md)<!--DelEnd-->
-    - [SendMessageOptions](arkts-arkui-featureability-sendmessageoptions-i.md)
-    - [SubscribeMessageOptions](arkts-arkui-featureability-subscribemessageoptions-i.md)
-    - [SubscribeMessageResponse](arkts-arkui-featureability-subscribemessageresponse-i.md)
-  - [global](arkts-arkui-global.md)
-    - [cancelAnimationFrame](arkts-arkui-global-cancelanimationframe-f.md)
-    - [canIUse](arkts-arkui-global-caniuse-f.md)
-    - [clearInterval](arkts-arkui-global-clearinterval-f.md)
-    - [clearMonitorForCrownEvents](arkts-arkui-global-clearmonitorforcrownevents-f.md)
-    - [clearTimeout](arkts-arkui-global-cleartimeout-f.md)
-    - [getApp](arkts-arkui-global-getapp-f.md)
-    - [requestAnimationFrame](arkts-arkui-global-requestanimationframe-f.md)
-    - [setInterval](arkts-arkui-global-setinterval-f.md)
-    - [setMonitorForCrownEvents](arkts-arkui-global-setmonitorforcrownevents-f.md)
-    - [setTimeout](arkts-arkui-global-settimeout-f.md)
-    - [createLocalParticleAbility](arkts-arkui-global-createlocalparticleability-f.md)
-    - [Image](arkts-arkui-global-image-c.md)
-    - [ImageBitmap](arkts-arkui-global-imagebitmap-c.md)
-    - [ImageData](arkts-arkui-global-imagedata-c.md)
-    - [OffscreenCanvas](arkts-arkui-global-offscreencanvas-c.md)
-    <!--Del-->
-    - [Constants(system api)](arkts-arkui-global-con-sys.md)<!--DelEnd-->
-  - [global](arkts-arkui-global.md)
-    - [canIUse](arkts-arkui-global-caniuse-f.md)
-    - [clearInterval](arkts-arkui-global-clearinterval-f.md)
-    - [clearMonitorForCrownEvents](arkts-arkui-global-clearmonitorforcrownevents-f.md)
-    - [clearTimeout](arkts-arkui-global-cleartimeout-f.md)
-    - [getApp](arkts-arkui-global-getapp-f.md)
-    - [setInterval](arkts-arkui-global-setinterval-f.md)
-    - [setMonitorForCrownEvents](arkts-arkui-global-setmonitorforcrownevents-f.md)
-    - [setTimeout](arkts-arkui-global-settimeout-f.md)
-    - [createLocalParticleAbility](arkts-arkui-global-createlocalparticleability-f.md)
-    - [Constants](arkts-arkui-global-con.md)

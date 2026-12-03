@@ -9,7 +9,7 @@
 | InputClient | 输入客户端对象，提供对编辑框的文本操作能力，包括插入文本、删除文本（前删/后删）、获取光标前后文本、移动光标、选中文本、发送功能键和扩展编辑动作、设置预览文本、发送私有数据、自定义消息通信等。通过订阅`inputStart`事件在回调中获取实例。 |  
 | KeyboardController | 键盘控制器对象，提供隐藏键盘、退出当前输入类型等能力。通过订阅`inputStart`事件在回调中获取实例。 |  
 | Panel | 输入法面板对象，提供面板页面内容加载、大小调整、位置移动、显示/隐藏、面板状态切换、隐私模式设置、沉浸模式与效果设置、面板矩形区域预设置、热区更新等能力。通过`createPanel()`获取实例。 |  
-| MessageHandler | 自定义通信对象，用于接收编辑框应用发送的自定义通信数据，并提供终止通知回调。通过`InputClient.recvMessage()`注册。 |<br> <br>输入法应用的典型使用流程涉及多个API的组合调用，核心流程为：获取InputMethodAbility实例 -> 订阅inputStart事件 -> 在回调中获取KeyboardController和InputClient -> 创建Panel -> 加载面板页面内容 -> 通过InputClient操作编辑框文本 -> 通过KeyboardController控制键盘显隐。<br> <br>```javascript <br>以下为阐述调用逻辑的伪代码<br> <br>// 1. 获取输入法能力对象<br>let inputMethodAbility = inputMethodEngine.getInputMethodAbility(); <br> <br>// 2. 获取键盘代理对象，监听物理键盘和编辑框变化事件<br>let keyboardDelegate = inputMethodEngine.getKeyboardDelegate(); <br>keyboardDelegate.on('keyDown', (event) =&gt; {<br> return true; <br>}); <br>keyboardDelegate.on('cursorContextChange', (x, y, height) =&gt; {<br> // do something <br>}); <br>keyboardDelegate.on('selectionChange', (oldBegin, oldEnd, newBegin, newEnd) =&gt; {<br> // do something <br>}); <br> <br>// 3. 订阅输入法绑定事件，获取KeyboardController和InputClient <br>inputMethodAbility.on('inputStart', (kbController, inputClient) =&gt; {<br> <br> // 4. 创建输入法面板<br> let panelInfo = { type: inputMethodEngine.PanelType.SOFT_KEYBOARD, flag: inputMethodEngine.PanelFlag.FLG_FIXED }; <br> let panel = inputMethodAbility.createPanel(context, panelInfo); <br> <br> // 5. 加载面板页面内容<br> panel.setUiContent('pages/Index'); <br> <br> // 6. 显示面板<br> panel.show(); <br> <br> // 7. 通过InputClient操作编辑框<br> inputClient.insertText('Hello'); <br> inputClient.deleteForward(1); <br> inputClient.moveCursor(inputMethodEngine.CURSOR_RIGHT); <br> <br> // 8. 通过KeyboardController隐藏键盘<br> kbController.hide(); <br>}); <br> <br>// 9. 订阅输入法解绑事件<br>inputMethodAbility.on('inputStop', () =&gt; {<br> // 销毁面板<br> inputMethodAbility.destroyPanel(panel); <br>}); <br>``` <br> <br> ## 导入模块<br> <br>```ts <br>import { inputMethodEngine } from '@kit.IMEKit'; <br>``` <br> <br> ## 常量<br> <br>功能键常量值、编辑框常量值及光标常量值，用于输入法应用识别编辑框类型、回车键功能、光标移动方向等属性。输入法应用可根据这些常量值调整键盘布局和输入行为，例如：根据编辑框类型（PATTERN_TEXT/PATTERN_NUMBER等）切换不同的键盘布局，根据回车键功能（ENTER_KEY_TYPE_SEARCH/ENTER_KEY_TYPE_SEND等）调整回车键的显示文本和图标。<br> <br>以下常量按功能分为三类：<br> <br>- 功能键常量（ENTER_KEY_TYPE系列）：定义编辑框回车键的功能类型，输入法应用可根据功能键类型在软键盘上显示对应的按键标签（如"搜索""发送"等）。<br>- 编辑框常量（PATTERN/OPTION/FLAG/DISPLAY_MODE系列）：定义编辑框的输入类型、输入属性、状态标识和显示模式，输入法应用据此调整键盘布局和输入策略。<br>- 光标常量（CURSOR系列）：定义光标移动方向，用于[moveCursor](arkts-ime-inputmethodengine-inputclient-i.md#movecursor)和[moveCursorSync](arkts-ime-inputmethodengine-inputclient-i.md#movecursorsync)接口指定光标移动方向。
+| MessageHandler | 自定义通信对象，用于接收编辑框应用发送的自定义通信数据，并提供终止通知回调。通过`InputClient.recvMessage()`注册。 |<br> <br>输入法应用的典型使用流程涉及多个API的组合调用，核心流程为：获取InputMethodAbility实例 -> 订阅inputStart事件 -> 在回调中获取KeyboardController和InputClient -> 创建Panel -> 加载面板页面内容 -> 通过InputClient操作编辑框文本 -> 通过KeyboardController控制键盘显隐。<br> <br>```javascript <br>以下为阐述调用逻辑的伪代码<br> <br>// 1. 获取输入法能力对象<br>let inputMethodAbility = inputMethodEngine.getInputMethodAbility(); <br> <br>// 2. 获取键盘代理对象，监听物理键盘和编辑框变化事件<br>let keyboardDelegate = inputMethodEngine.getKeyboardDelegate(); <br>keyboardDelegate.on('keyDown', (event) =&gt; {<br> return true; <br>}); <br>keyboardDelegate.on('cursorContextChange', (x, y, height) =&gt; {<br> // do something <br>}); <br>keyboardDelegate.on('selectionChange', (oldBegin, oldEnd, newBegin, newEnd) =&gt; {<br> // do something <br>}); <br> <br>// 3. 订阅输入法绑定事件，获取KeyboardController和InputClient <br>inputMethodAbility.on('inputStart', (kbController, inputClient) =&gt; {<br> <br> // 4. 创建输入法面板<br> let panelInfo = { type: inputMethodEngine.PanelType.SOFT_KEYBOARD, flag: inputMethodEngine.PanelFlag.FLG_FIXED }; <br> let panel = inputMethodAbility.createPanel(context, panelInfo); <br> <br> // 5. 加载面板页面内容<br> panel.setUiContent('pages/Index'); <br> <br> // 6. 显示面板<br> panel.show(); <br> <br> // 7. 通过InputClient操作编辑框<br> inputClient.insertText('Hello'); <br> inputClient.deleteForward(1); <br> inputClient.moveCursor(inputMethodEngine.CURSOR_RIGHT); <br> <br> // 8. 通过KeyboardController隐藏键盘<br> kbController.hide(); <br>}); <br> <br>// 9. 订阅输入法解绑事件<br>inputMethodAbility.on('inputStop', () =&gt; {<br> // 销毁面板<br> inputMethodAbility.destroyPanel(panel); <br>}); <br>``` <br> <br> ## 导入模块<br> <br>```ts <br>import { inputMethodEngine } from '@kit.IMEKit'; <br>``` <br> <br> ## 常量<br> <br>功能键常量值、编辑框常量值及光标常量值，用于输入法应用识别编辑框类型、回车键功能、光标移动方向等属性。输入法应用可根据这些常量值调整键盘布局和输入行为，例如：根据编辑框类型（PATTERN_TEXT/PATTERN_NUMBER等）切换不同的键盘布局，根据回车键功能（ENTER_KEY_TYPE_SEARCH/ENTER_KEY_TYPE_SEND等）调整回车键的显示文本和图标。<br> <br>以下常量按功能分为三类：<br> <br>- 功能键常量（ENTER_KEY_TYPE系列）：定义编辑框回车键的功能类型，输入法应用可根据功能键类型在软键盘上显示对应的按键标签（如"搜索""发送"等）。<br>- 编辑框常量（PATTERN/OPTION/FLAG/DISPLAY_MODE系列）：定义编辑框的输入类型、输入属性、状态标识和显示模式，输入法应用据此调整键盘布局和输入策略。<br>- 光标常量（CURSOR系列）：定义光标移动方向，用于moveCursor和[moveCursorSync](arkts-ime-inputmethodengine-inputclient-i.md#movecursorsync)接口指定光标移动方向。
 
 **起始版本：** 8
 
@@ -31,6 +31,10 @@ import { inputMethodEngine } from '@kit.IMEKit';
 | --- | --- |
 | [getInputMethodAbility](arkts-ime-inputmethodengine-getinputmethodability-f.md#getinputmethodability-1) | 获取输入法能力对象实例[InputMethodAbility](arkts-ime-inputmethodengine-inputmethodability-i.md)，仅支持输入法应用调用。<br> <br>输入法应用获取该实例后，可订阅软键盘显示/隐藏请求事件、创建/销毁输入法面板等。 |
 | [getKeyboardDelegate](arkts-ime-inputmethodengine-getkeyboarddelegate-f.md#getkeyboarddelegate-1) | 获取客户端编辑事件监听代理实例[KeyboardDelegate](arkts-ime-inputmethodengine-keyboarddelegate-i.md)（键盘代理对象）。<br> <br>输入法应用获取该实例后，可订阅物理键盘按键事件、选中文本变化事件等。 |
+| [getProxyInputMethodAbility](arkts-ime-inputmethodengine-getproxyinputmethodability-f.md#getproxyinputmethodability-1) | 获取一个[ProxyInputMethodAbility](arkts-ime-inputmethodengine-proxyinputmethodability-i.md)实例。调用者不能是输入法扩展；<br> <br>作为代理输入法的调用者可以使用获得的实例订阅输入开始事件等。 |
+| [getProxyKeyboardDelegate](arkts-ime-inputmethodengine-getproxykeyboarddelegate-f.md#getproxykeyboarddelegate-1) | 获取一个[ProxyKeyboardDelegate](arkts-ime-inputmethodengine-proxykeyboarddelegate-i.md)实例。调用者不能是输入法扩展；<br> <br>作为代理输入法的调用者可以使用实例订阅一个物理键盘事件，文本选择改变事件，以及更多。 |
+| [registerInAppProxyIme](arkts-ime-inputmethodengine-registerinappproxyime-f.md#registerinappproxyime-1) | 注册代理输入法。当同进程内的编辑框获焦、触发输入法绑定，且匹配**RegisterOptions**中指定的选项时，该代理输入法激活。 |
+| [unregisterInAppProxyIme](arkts-ime-inputmethodengine-unregisterinappproxyime-f.md#unregisterinappproxyime-1) | 取消由 [registerInAppProxyIme](arkts-ime-inputmethodengine-registerinappproxyime-f.md) 注册的代理输入法。此 API 具有幂等性：即使未注册任何代理，它也会返回成功。 |
 | [createKeyboardDelegate](arkts-ime-inputmethodengine-createkeyboarddelegate-f.md#createkeyboarddelegate-1) | 获取客户端编辑事件监听代理实例[KeyboardDelegate](arkts-ime-inputmethodengine-keyboarddelegate-i.md)。输入法应用获取该实例后，可订阅物理键盘按键事件、选中文本变化事件等。<br> <br> |
 | [getInputMethodEngine](arkts-ime-inputmethodengine-getinputmethodengine-f.md#getinputmethodengine-1) | 获取输入法应用客户端实例[InputMethodEngine](arkts-ime-inputmethodengine-inputmethodengine-i.md)（输入法引擎）。<br> <br>输入法应用获取该实例后，可订阅软键盘显示/隐藏请求事件等。<br> <br> |
 
@@ -55,7 +59,12 @@ import { inputMethodEngine } from '@kit.IMEKit';
 | [PanelInfo](arkts-ime-inputmethodengine-panelinfo-i.md) | 输入法面板属性。 |
 | [PanelRect](arkts-ime-inputmethodengine-panelrect-i.md) | 输入法面板位置大小信息。 |
 | [PreviewTextStyle](arkts-ime-inputmethodengine-previewtextstyle-i.md) | 预上屏文本的样式。 |
+| [ProxyInputMethodAbility](arkts-ime-inputmethodengine-proxyinputmethodability-i.md) | 在以下API示例中，您必须首先使用[getProxyInputMethodAbility](arkts-ime-inputmethodengine-getproxyinputmethodability-f.md)来获取一个**ProxyInputMethodAbility**实例，然后使用获取到的实例调用接口。 |
+| [ProxyKeyboardController](arkts-ime-inputmethodengine-proxykeyboardcontroller-i.md) | 您必须首先使用[onInputStart](arkts-ime-inputmethodengine-proxyinputmethodability-i.md#oninputstart)获取一个**ProxyKeyboardController**实例，然后使用该实例调用以下接口。 |
+| [ProxyKeyboardDelegate](arkts-ime-inputmethodengine-proxykeyboarddelegate-i.md) | 在以下API示例中，您必须首先使用[getProxyKeyboardDelegate](arkts-ime-inputmethodengine-getproxykeyboarddelegate-f.md)获取一个**ProxyKeyboardDelegate**实例，然后使用获取到的实例调用接口。 |
+| [ProxyTextInputClient](arkts-ime-inputmethodengine-proxytextinputclient-i.md) | 在以下API示例中，您必须首先使用[onInputStart](arkts-ime-inputmethodengine-proxyinputmethodability-i.md#oninputstart)获取**ProxyTextInputClient**实例，然后使用获取的实例调用API。 |
 | [Range](arkts-ime-inputmethodengine-range-i.md) | 选中的文本范围。 |
+| [RegisterOptions](arkts-ime-inputmethodengine-registeroptions-i.md) | 定义代理输入法注册选项。 |
 | [RichTextSpan](arkts-ime-inputmethodengine-richtextspan-i.md) | 定义富文本中的跨度。 |
 | [SystemPanelInsets](arkts-ime-inputmethodengine-systempanelinsets-i.md) | 输入法软键盘相对系统面板的偏移区域。 |
 | [WindowInfo](arkts-ime-inputmethodengine-windowinfo-i.md) | 窗口信息。 |
@@ -77,6 +86,10 @@ import { inputMethodEngine } from '@kit.IMEKit';
 | 名称 | 说明 |
 | --- | --- |
 | [CommandDataType](arkts-ime-inputmethodengine-commanddatatype-t.md) | 表示私有数据类型，接口参数具体类型根据其功能而定。 |
+| [CursorContextChangeCallback](arkts-ime-inputmethodengine-cursorcontextchangecallback-t.md) | 光标上下文变化（cursorContextChange）事件的回调函数类型，用于定义该事件触发时执行的回调函数格式。 |
+| [InputKeyEventCallback](arkts-ime-inputmethodengine-inputkeyeventcallback-t.md) | 按键事件（keyEvent）的回调函数类型，用于定义keyEvent事件触发时执行的回调函数格式。 |
+| [ProxyInputStartCallback](arkts-ime-inputmethodengine-proxyinputstartcallback-t.md) | 为代理输入法提供“inputStart”的回调。 |
+| [SelectionChangeCallback](arkts-ime-inputmethodengine-selectionchangecallback-t.md) | 文本选择范围变化（selectionChange）事件的回调函数类型，用于定义该事件触发时执行的回调函数格式。 |
 | [SizeChangeCallback](arkts-ime-inputmethodengine-sizechangecallback-t.md) | 当输入法面板大小变化时触发的回调。 |
 
 <!--Del-->
@@ -125,6 +138,7 @@ import { inputMethodEngine } from '@kit.IMEKit';
 | [ENTER_KEY_TYPE_GO](arkts-ime-inputmethodengine-con.md#enter_key_type_go) | “前往”功能键。 |
 | [ENTER_KEY_TYPE_NEWLINE](arkts-ime-inputmethodengine-con.md#enter_key_type_newline) | “换行”功能键。 |
 | [ENTER_KEY_TYPE_NEXT](arkts-ime-inputmethodengine-con.md#enter_key_type_next) | “下一个”功能键。 |
+| [ENTER_KEY_TYPE_NONE](arkts-ime-inputmethodengine-con.md#enter_key_type_none) | Enter键没有特定的行为。固定为1。取值限定为整数。 |
 | [ENTER_KEY_TYPE_PREVIOUS](arkts-ime-inputmethodengine-con.md#enter_key_type_previous) | “前一个”功能键。 |
 | [ENTER_KEY_TYPE_SEARCH](arkts-ime-inputmethodengine-con.md#enter_key_type_search) | “搜索”功能键。 |
 | [ENTER_KEY_TYPE_SEND](arkts-ime-inputmethodengine-con.md#enter_key_type_send) | “发送”功能键。 |
@@ -140,6 +154,7 @@ import { inputMethodEngine } from '@kit.IMEKit';
 | [OPTION_NONE](arkts-ime-inputmethodengine-con.md#option_none) | 不指定编辑框输入属性。 |
 | [PATTERN_DATETIME](arkts-ime-inputmethodengine-con.md#pattern_datetime) | 日期编辑框。 |
 | [PATTERN_EMAIL](arkts-ime-inputmethodengine-con.md#pattern_email) | 邮件编辑框。 |
+| [PATTERN_MULTILINE](arkts-ime-inputmethodengine-con.md#pattern_multiline) | 多行编辑框。固定为1。取值限定为整数。 |
 | [PATTERN_NEW_PASSWORD](arkts-ime-inputmethodengine-con.md#pattern_new_password) | 新密码编辑框。 |
 | [PATTERN_NULL](arkts-ime-inputmethodengine-con.md#pattern_null) | 无特殊性编辑框。 |
 | [PATTERN_NUMBER](arkts-ime-inputmethodengine-con.md#pattern_number) | 数字编辑框。 |

@@ -24,7 +24,7 @@ import { advertising } from '@kit.AdsKit';
 onAdLoadFailure(errorCode: number, errorMsg: string): void
 ```
 
-广告请求失败回调。
+多广告位广告请求失败回调。
 
 **起始版本：** 11
 

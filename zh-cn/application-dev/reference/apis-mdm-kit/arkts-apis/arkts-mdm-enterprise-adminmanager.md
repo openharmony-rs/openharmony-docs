@@ -24,7 +24,7 @@ import { adminManager } from '@kit.MDMKit';
 
 | 名称 | 说明 |
 | --- | --- |
-| [disableAdmin](arkts-mdm-adminmanager-disableadmin-f.md) | 解除激活指定用户的设备管理应用。使用Promise异步回调。调用成功后，指定的设备管理应用将被解除激活，不再具备设备管理能力。 |
+| [disableAdmin](arkts-mdm-adminmanager-disableadmin-f.md#disableadmin-3) | 解除激活指定用户的设备管理应用。使用Promise异步回调。调用成功后，指定的设备管理应用将被解除激活，不再具备设备管理能力。 |
 | [disableDeviceAdmin](arkts-mdm-adminmanager-disabledeviceadmin-f.md#disabledeviceadmin-1) | [SDA](../../../mdm/mdm-kit-term.md#super-device-admin-sda超级设备管理员)应用通过该接口可以解除激活其他[DA](../../../mdm/mdm-kit-term.md#device-admin-da普通设备管理员)应用，使用Promise异步回调。调用成功后，指定的DA应用将被解除激活，不再具备设备管理能力。该接口仅支持超级设备管理应用调用。 |
 | [enableDeviceAdmin](arkts-mdm-adminmanager-enabledeviceadmin-f.md#enabledeviceadmin-1) | [SDA](../../../mdm/mdm-kit-term.md#super-device-admin-sda超级设备管理员)应用通过该接口可以激活其他[DA](../../../mdm/mdm-kit-term.md#device-admin-da普通设备管理员)应用，使用Promise异步回调。调用成功后，指定的DA应用将被激活并具备设备管理能力。该接口仅支持超级设备管理应用调用。 |
 | [enableSelfDeviceAdmin](arkts-mdm-adminmanager-enableselfdeviceadmin-f.md#enableselfdeviceadmin-1) | 在企业设备中，MDM应用没有预置激活的场景下，MDM应用可以通过该接口实现自激活。该接口仅支持激活MDM应用自身，不支持激活其他MDM应用；支持的激活类型包括超级设备管理应用和普通设备管理应用。 |
@@ -36,8 +36,11 @@ import { adminManager } from '@kit.MDMKit';
 | [setDelegatedPolicies](arkts-mdm-adminmanager-setdelegatedpolicies-f.md#setdelegatedpolicies-1) | 委托其他应用来设置设备的管控策略。被委托的其他应用需申请委托策略对应接口所需权限。 |
 | [startAdminProvision](arkts-mdm-adminmanager-startadminprovision-f.md#startadminprovision-1) | 设备管理应用拉起BYOD管理员激活页面进行激活。 |
 | [subscribeManagedEventSync](arkts-mdm-adminmanager-subscribemanagedeventsync-f.md#subscribemanagedeventsync-1) | 订阅系统管理事件。调用成功后，当已订阅的系统管理事件发生时，设备管理应用将收到相应的通知。 |
+| [subscribeNotificationEvent](arkts-mdm-adminmanager-subscribenotificationevent-f.md#subscribenotificationevent-1) | 订阅监听通知到达事件 |
 | [subscribeSmsEvent](arkts-mdm-adminmanager-subscribesmsevent-f.md#subscribesmsevent-1) | 订阅监听短信事件 |
+| [uninstallSelf](arkts-mdm-adminmanager-uninstallself-f.md#uninstallself-1) | 解除激活当前设备管理应用并卸载自身。卸载前会清除该应用下发的全部设备管理策略，应用分身随主应用一并卸载。 |
 | [unsubscribeManagedEventSync](arkts-mdm-adminmanager-unsubscribemanagedeventsync-f.md#unsubscribemanagedeventsync-1) | 取消订阅系统管理事件。调用成功后，将不再收到已取消订阅的系统管理事件通知。 |
+| [unsubscribeNotificationEvent](arkts-mdm-adminmanager-unsubscribenotificationevent-f.md#unsubscribenotificationevent-1) | 取消订阅监听通知到达事件 |
 | [unsubscribeSmsEvent](arkts-mdm-adminmanager-unsubscribesmsevent-f.md#unsubscribesmsevent-1) | 取消订阅监听短信事件 |
 
 <!--Del-->

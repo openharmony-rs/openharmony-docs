@@ -28,7 +28,7 @@ curve?: Curve | ICurve
 
 默认值：Curve.EaseInOut
 
-**类型：** Curve &#124; ICurve
+**类型：** Curve &#124; [ICurve](arkts-arkui-curves-icurve-i.md)
 
 **起始版本：** 11
 

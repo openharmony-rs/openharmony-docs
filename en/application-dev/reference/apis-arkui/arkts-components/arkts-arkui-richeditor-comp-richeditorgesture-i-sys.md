@@ -20,7 +20,7 @@ onDoubleClick?: Callback<GestureEvent>
 
 Callback for the double-click event, triggered when the user completes a double-click operation. The callback parameter is a [GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md) object that contains gesture event information.
 
-**Type:** Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt;
 
 **Since:** 14
 

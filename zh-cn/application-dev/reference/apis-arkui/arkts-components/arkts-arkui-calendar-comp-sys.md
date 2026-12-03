@@ -43,6 +43,7 @@ Calendar(value: {
 
 | 名称 | 说明 |
 | --- | --- |
+| [CalendarAttribute](arkts-arkui-calendar-comp-attribute.md#calendarattribute系统接口) | 定义Calendar组件的属性。 |
 | [CalendarController](arkts-arkui-calendar-comp-calendarcontroller-c-sys.md) | 日历控制器。 |
 <!--DelEnd-->
 

@@ -68,42 +68,6 @@ APP_LAUNCH = 'appLaunch'
 
 **系统接口：** 此接口为系统接口。
 
-## APP_USAGE_DAILY
-
-```TypeScript
-APP_USAGE_DAILY = 'appUsageDaily'
-```
-
-当日使用应用。
-
-**起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-<!--Device-EventType-APP_USAGE_DAILY = 'appUsageDaily'--><!--Device-EventType-APP_USAGE_DAILY = 'appUsageDaily'-End-->
-
-**系统能力：** SystemCapability.MultimodalAwareness.DeviceStatus
-
-**系统接口：** 此接口为系统接口。
-
-## APP_USAGE_SINGLE
-
-```TypeScript
-APP_USAGE_SINGLE = 'appUsageSingle'
-```
-
-单次使用应用。
-
-**起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-<!--Device-EventType-APP_USAGE_SINGLE = 'appUsageSingle'--><!--Device-EventType-APP_USAGE_SINGLE = 'appUsageSingle'-End-->
-
-**系统能力：** SystemCapability.MultimodalAwareness.DeviceStatus
-
-**系统接口：** 此接口为系统接口。
-
 ## BATTERY_ABOVE
 
 ```TypeScript

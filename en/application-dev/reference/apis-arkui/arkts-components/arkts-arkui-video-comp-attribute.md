@@ -271,6 +271,7 @@ Triggered when video playback fails. Dynamic property modification using [attrib
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when video playback fails. The callback of the [ErrorCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-errorcallback-i.md) type is used to receive exception information. For details about the error codes returned by the callback, see [Video Component Error Codes](../../../reference/apis-arkui/errorcode-video.md) and [Media Error Codes](../../../reference/apis-media-kit/errorcode-media.md).<br>**Since:** 7 - 19 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) &#124; import('../api/@ohos.base').ErrorCallback | Yes | Callback invoked when video playback fails. The callback of the [ErrorCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-errorcallback-i.md) type is used to receive exception information. For details about the error codes returned by the callback, see [Video Component Error Codes](../../../reference/apis-arkui/errorcode-video.md) and [Media Error Codes](../../../reference/apis-media-kit/errorcode-media.md).<br>**Since:** 20 |
 
 ## onFinish
@@ -295,6 +296,7 @@ Triggered when video playback is finished. Dynamic property modification using [
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when video playback is finished.<br>**Since:** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | Yes | Callback invoked when video playback is finished.<br>**Since:** 18 |
 
 ## onFullscreenChange
@@ -319,7 +321,8 @@ Triggered when video playback is switched between full-screen mode and non-full-
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[FullscreenInfo](arkts-arkui-video-comp-fullscreeninfo-i.md)&gt; | Yes | Callback invoked when switching between full-screen playback and non -full-screen playback states.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when switching between full-screen playback and non-full-screen playback states.<br>**Since:** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[FullscreenInfo](arkts-arkui-video-comp-fullscreeninfo-i.md)&gt; | Yes | Callback invoked when switching between full-screen playback and non -full-screen playback states.<br>**Since:** 18 |
 
 ## onPause
 
@@ -343,6 +346,7 @@ Triggered when video playback is paused. Dynamic property modification using [at
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when video playback is paused.<br>**Since:** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | Yes | Callback invoked when video playback is paused.<br>**Since:** 18 |
 
 ## onPrepared
@@ -367,7 +371,8 @@ Triggered when video preparation is complete. Dynamic property modification usin
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PreparedInfo](arkts-arkui-video-comp-preparedinfo-i.md)&gt; | Yes | Callback invoked when video preparation is complete.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when video preparation is complete.<br>**Since:** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PreparedInfo](arkts-arkui-video-comp-preparedinfo-i.md)&gt; | Yes | Callback invoked when video preparation is complete.<br>**Since:** 18 |
 
 ## onSeeked
 
@@ -391,7 +396,8 @@ Triggered to report the time information while seeking is completed. Dynamic pro
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | Yes | Callback invoked when the operation progress bar is completed.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the operation progress bar is completed.<br>**Since:** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | Yes | Callback invoked when the operation progress bar is completed.<br>**Since:** 18 |
 
 ## onSeeking
 
@@ -415,7 +421,8 @@ Triggered to report the time information while seeking is in progress (the progr
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | Yes | Callback invoked when the progress bar is operated.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the progress bar is operated.<br>**Since:** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | Yes | Callback invoked when the progress bar is operated.<br>**Since:** 18 |
 
 ## onStart
 
@@ -439,6 +446,7 @@ Triggered when playback starts. This attribute supports dynamic setting through 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when video playback starts.<br>**Since:** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | Yes | Callback triggered when video playback starts.<br>**Since:** 18 |
 
 ## onStop
@@ -463,7 +471,7 @@ Triggered when the video playback is stopped (after **stop()** is called). Dynam
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;void&gt; | Yes | Callback invoked when video playback stops. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Callback invoked when video playback stops. |
 
 ## onUpdate
 
@@ -487,4 +495,5 @@ Triggered when playback progress changes. Dynamic property modification using [a
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | Yes | Callback invoked when the playback progress changes.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the playback progress changes.<br>**Since:** 7 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[PlaybackInfo](arkts-arkui-video-comp-playbackinfo-i.md)&gt; | Yes | Callback invoked when the playback progress changes.<br>**Since:** 18 |

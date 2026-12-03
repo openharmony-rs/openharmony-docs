@@ -121,6 +121,6 @@ setTextSelection(selectionStart: number | undefined, selectionEnd: number | unde
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| selectionStart | number &#124; undefined | 是 | 文本选择区域起始位置。<br>取值范围：[0, +∞），值为负数或undefined时按0处理。 |
-| selectionEnd | number &#124; undefined | 是 | 文本选择区域结束位置。<br>取值范围：[0, +∞），值为负数或undefined时按0处理。 |
-| options | [SelectionOptions](arkts-arkui-common-comp-selectionoptions-i.md) | 否 | 选中文字时的配置。<br>默认值：SelectionOptions中MenuPolicy.DEFAULT |
+| selectionStart | number &#124; undefined | 是 | 文本选择区域起始位置。<br>取值范围：[0, +∞），值为负数或undefined时按0处理。 @param { number &#124; undefined } selectionEnd - 文本选择区域结束位置。<br>取值范围：[0, +∞），值为负数或undefined时按0处理。 @param { SelectionOptions } [options] - 选中文字时的配置。<br>默认值：SelectionOptions中MenuPolicy.DEFAULT @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 23 dynamic |
+| selectionEnd | number &#124; undefined | 是 |  |
+| options | [SelectionOptions](arkts-arkui-common-comp-selectionoptions-i.md) | 否 |  |

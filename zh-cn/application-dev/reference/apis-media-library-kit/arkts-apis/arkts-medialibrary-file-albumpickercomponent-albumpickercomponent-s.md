@@ -22,44 +22,6 @@ AlbumPickerComponent({albumPickerOptions?: AlbumPickerOptions, onAlbumClick?: (a
 import { AlbumPickerComponent, AlbumPickerOptions, AlbumInfo, EmptyAreaClickCallback, AlbumPickerController } from '@kit.MediaLibraryKit';
 ```
 
-## onAlbumClick
-
-```TypeScript
-onAlbumClick?: (albumInfo: AlbumInfo) => boolean
-```
-
-用户选择某个相册时产生的回调事件，将相册uri给到应用。不对返回值做特殊处理。
-
-**起始版本：** 12
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean--><!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| albumInfo | [AlbumInfo](arkts-medialibrary-file-albumpickercomponent-albuminfo-c.md) | 是 |  |
-
-## onEmptyAreaClick
-
-```TypeScript
-onEmptyAreaClick?: EmptyAreaClickCallback
-```
-
-点击相册组件空白区域时产生的回调事件，并将该次点击通知给应用。
-
-**起始版本：** 13
-
-**原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
-
-<!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback--><!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
 ## albumPickerController
 
 ```TypeScript
@@ -93,5 +55,41 @@ AlbumPicker的配置信息。
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-AlbumPickerComponent-albumPickerOptions?: AlbumPickerOptions--><!--Device-AlbumPickerComponent-albumPickerOptions?: AlbumPickerOptions-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onAlbumClick
+
+```TypeScript
+onAlbumClick?: (albumInfo: AlbumInfo) => boolean
+```
+
+用户选择某个相册时产生的回调事件，将相册uri给到应用。不对返回值做特殊处理。
+
+**类型：** (albumInfo: AlbumInfo) =&gt; boolean
+
+**起始版本：** 12
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean--><!--Device-AlbumPickerComponent-onAlbumClick?: (albumInfo: AlbumInfo) => boolean-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+## onEmptyAreaClick
+
+```TypeScript
+onEmptyAreaClick?: EmptyAreaClickCallback
+```
+
+点击相册组件空白区域时产生的回调事件，并将该次点击通知给应用。
+
+**类型：** [EmptyAreaClickCallback](arkts-medialibrary-emptyareaclickcallback-t.md)
+
+**起始版本：** 13
+
+**原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
+
+<!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback--><!--Device-AlbumPickerComponent-onEmptyAreaClick?: EmptyAreaClickCallback-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core

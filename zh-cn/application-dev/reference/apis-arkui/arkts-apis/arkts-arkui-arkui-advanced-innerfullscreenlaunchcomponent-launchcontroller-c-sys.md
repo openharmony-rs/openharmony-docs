@@ -28,6 +28,8 @@ public launchAtomicService: LaunchAtomicServiceCallback
 
 拉起原子化服务。
 
+**类型：** [LaunchAtomicServiceCallback](arkts-arkui-launchatomicservicecallback-t-sys.md)
+
 **起始版本：** 12
 
 <!--Device-LaunchController-public launchAtomicService: LaunchAtomicServiceCallback--><!--Device-LaunchController-public launchAtomicService: LaunchAtomicServiceCallback-End-->

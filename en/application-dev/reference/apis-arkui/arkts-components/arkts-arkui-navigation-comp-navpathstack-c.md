@@ -1120,4 +1120,4 @@ Obtains the stack size.
 
 | Type | Description |
 | --- | --- |
-| number | Stack size. <br>Value range: [0, +∞) |
+| number | Stack size. <br>Value range: [0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**Since:** 11 |

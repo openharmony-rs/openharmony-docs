@@ -36,20 +36,6 @@ function getSupportedPowerMode(): Promise<Array<PowerMode>>
 | [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. |
 | [2701000](../errorcode-wifi.md#2701000-ap扩展模块异常) | Operation failed. |
 
-**示例**
-
-```TypeScript
-import { wifiManagerExt } from '@kit.ConnectivityKit';
-
-wifiManagerExt.getSupportedPowerMode((err, data: wifiManagerExt.PowerMode[]) => {
-    if (err) {
-        console.error("get supported power mode info error: ", err);
-        return;
-    }
-    console.info("get supported power mode info: " + JSON.stringify(data));
-});
-```
-
 
 ## getSupportedPowerMode
 
@@ -83,4 +69,14 @@ function getSupportedPowerMode(callback: AsyncCallback<Array<PowerMode>>): void
 
 **示例**
 
-参见 getSupportedPowerMode
+```TypeScript
+import { wifiManagerExt } from '@kit.ConnectivityKit';
+
+wifiManagerExt.getSupportedPowerMode((err, data: wifiManagerExt.PowerMode[]) => {
+    if (err) {
+        console.error("get supported power mode info error: ", err);
+        return;
+    }
+    console.info("get supported power mode info: " + JSON.stringify(data));
+});
+```

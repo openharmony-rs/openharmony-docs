@@ -16,7 +16,7 @@ function queryCurrentBundleActiveStates(
   ): void
 ```
 
-Queries state data of the current bundle within a specified period.
+Queries events of this application based on the specified start time and end time. This API uses an asynchronous callback to return the result.
 
 **Since:** 7
 
@@ -30,9 +30,9 @@ Queries state data of the current bundle within a specified period.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Yes | the state data of the current bundle. |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Yes | Callback used to return the events. |
 
 **Examples**
 
@@ -60,7 +60,7 @@ bundleState.queryCurrentBundleActiveStates(0, 20000000000000, (err: BusinessErro
 function queryCurrentBundleActiveStates(begin: number, end: number): Promise<Array<BundleActiveState>>
 ```
 
-Queries state data of the current bundle within a specified period.
+Queries events of this application based on the specified start time and end time. This API uses a promise to return the result.
 
 **Since:** 7
 
@@ -74,14 +74,14 @@ Queries state data of the current bundle within a specified period.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | the state data of the current bundle. |
+| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Promise used to return the events. |
 
 **Examples**
 

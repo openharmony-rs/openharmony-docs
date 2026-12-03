@@ -187,10 +187,3 @@ This API uses a promise to return the result.
 | [6800103](../errorcode-audio.md#6800103-unsupported-state) | Operation not permit at running and release state. |
 | [6800104](../errorcode-audio.md#6800104-unsupported-parameter-value) | Current renderer is not supported to set target. |
 | [6800301](../errorcode-audio.md#6800301-system-error) | Audio server process died. |
-
-<!--Del-->
-**Examples**
-
-See [setTarget](#settarget)
-
-<!--DelEnd-->

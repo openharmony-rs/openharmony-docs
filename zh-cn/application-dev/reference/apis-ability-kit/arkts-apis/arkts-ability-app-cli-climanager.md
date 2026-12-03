@@ -36,6 +36,7 @@ import { cliManager, CliHook, ExecToolParam, ExecCmdParam, ExecResultWrap } from
 
 | 名称 | 说明 |
 | --- | --- |
+| [cancelSession](arkts-ability-climanager-cancelsession-f-sys.md#cancelsession-1) | 向运行中的CLI工具会话进程发送协作式取消信号。 |
 | [execTool](arkts-ability-climanager-exectool-f-sys.md#exectool-1) | 执行CLI命令 |
 | [registerCliHook](arkts-ability-climanager-registerclihook-f-sys.md#registerclihook-1) | 注册CLI Hook，用于拦截工具和命令的执行。同一时间只能注册一个CLI Hook；若已存在已注册的Hook，再次注册将失败。本接口仅在开发者模式下可用。如需更新已注册的Hook，请先调用unregisterCliHook取消注册，再重新注册。Hook对象必须实现CliHook中至少一个可选方法。 |
 | [unregisterCliHook](arkts-ability-climanager-unregisterclihook-f-sys.md#unregisterclihook-1) | 取消注册之前注册的CLI Hook。Hook对象必须与传递给registerCliHook的对象相同。若未注册Hook，调用将失败并抛出错误。 |
@@ -63,3 +64,11 @@ import { cliManager, CliHook, ExecToolParam, ExecCmdParam, ExecResultWrap } from
 | 名称 | 说明 |
 | --- | --- |
 | [SessionStatus](arkts-ability-climanager-sessionstatus-e.md) | 执行CLI工具时，系统会为调用方和CLI工具建立一个会话，此字段描述会话状态。 |
+
+<!--Del-->
+### 枚举（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [CancellationSignal](arkts-ability-climanager-cancellationsignal-e-sys.md) | 可发送给CLI工具进程的取消信号枚举。取值与Linux信号值对齐。 |
+<!--DelEnd-->

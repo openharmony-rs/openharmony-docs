@@ -194,15 +194,6 @@ static EnvProps(
 | --- | --- | --- | --- |
 | props | {       key: string;       defaultValue: any;     }[] | 是 | 系统环境变量和默认值的键值对的数组。 |
 
-**示例**
-
-```TypeScript
-Environment.EnvProps([{ key: 'accessibilityEnabled', defaultValue: 'default' }, {
-  key: 'languageCode',
-  defaultValue: 'en'
-}, { key: 'prop', defaultValue: 'hhhh' }]);
-```
-
 ## Keys
 
 ```TypeScript

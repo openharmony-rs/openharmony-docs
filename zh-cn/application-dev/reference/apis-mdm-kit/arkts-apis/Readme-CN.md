@@ -59,8 +59,11 @@
   - [setEnterpriseInfo（系统接口）](arkts-mdm-adminmanager-setenterpriseinfo-f-sys.md)<!--DelEnd-->
   - [startAdminProvision](arkts-mdm-adminmanager-startadminprovision-f.md)
   - [subscribeManagedEventSync](arkts-mdm-adminmanager-subscribemanagedeventsync-f.md)
+  - [subscribeNotificationEvent](arkts-mdm-adminmanager-subscribenotificationevent-f.md)
   - [subscribeSmsEvent](arkts-mdm-adminmanager-subscribesmsevent-f.md)
+  - [uninstallSelf](arkts-mdm-adminmanager-uninstallself-f.md)
   - [unsubscribeManagedEventSync](arkts-mdm-adminmanager-unsubscribemanagedeventsync-f.md)
+  - [unsubscribeNotificationEvent](arkts-mdm-adminmanager-unsubscribenotificationevent-f.md)
   - [unsubscribeSmsEvent](arkts-mdm-adminmanager-unsubscribesmsevent-f.md)
   <!--Del-->
   - [subscribeManagedEvent（系统接口）](arkts-mdm-adminmanager-subscribemanagedevent-f-sys.md)<!--DelEnd-->
@@ -81,6 +84,7 @@
   - [addAutoStartApps](arkts-mdm-applicationmanager-addautostartapps-f.md)
   - [addDisallowedRunningBundlesSync](arkts-mdm-applicationmanager-adddisallowedrunningbundlessync-f.md)
   - [addDockApp](arkts-mdm-applicationmanager-adddockapp-f.md)
+  - [addEnabledNotificationBundles](arkts-mdm-applicationmanager-addenablednotificationbundles-f.md)
   - [addFreezeExemptedApps](arkts-mdm-applicationmanager-addfreezeexemptedapps-f.md)
   - [addHideLauncherIcon](arkts-mdm-applicationmanager-addhidelaunchericon-f.md)
   - [addKeepAliveApps](arkts-mdm-applicationmanager-addkeepaliveapps-f.md)
@@ -97,6 +101,7 @@
   - [getAutoStartApps](arkts-mdm-applicationmanager-getautostartapps-f.md)
   - [getDisallowedRunningBundlesSync](arkts-mdm-applicationmanager-getdisallowedrunningbundlessync-f.md)
   - [getDockApps](arkts-mdm-applicationmanager-getdockapps-f.md)
+  - [getEnabledNotificationBundles](arkts-mdm-applicationmanager-getenablednotificationbundles-f.md)
   - [getFreezeExemptedApps](arkts-mdm-applicationmanager-getfreezeexemptedapps-f.md)
   - [getHideLauncherIcon](arkts-mdm-applicationmanager-gethidelaunchericon-f.md)
   - [getKeepAliveApps](arkts-mdm-applicationmanager-getkeepaliveapps-f.md)
@@ -117,9 +122,11 @@
   - [removeAutoStartApps](arkts-mdm-applicationmanager-removeautostartapps-f.md)
   - [removeDisallowedRunningBundlesSync](arkts-mdm-applicationmanager-removedisallowedrunningbundlessync-f.md)
   - [removeDockApp](arkts-mdm-applicationmanager-removedockapp-f.md)
+  - [removeEnabledNotificationBundles](arkts-mdm-applicationmanager-removeenablednotificationbundles-f.md)
   - [removeFreezeExemptedApps](arkts-mdm-applicationmanager-removefreezeexemptedapps-f.md)
   - [removeHideLauncherIcon](arkts-mdm-applicationmanager-removehidelaunchericon-f.md)
   - [removeKeepAliveApps](arkts-mdm-applicationmanager-removekeepaliveapps-f.md)
+  - [removeNotification](arkts-mdm-applicationmanager-removenotification-f.md)
   - [removeOptimizationBatteryExclusionApps](arkts-mdm-applicationmanager-removeoptimizationbatteryexclusionapps-f.md)
   - [removeUserNonStopApps](arkts-mdm-applicationmanager-removeusernonstopapps-f.md)
   - [requestExemptionResource](arkts-mdm-applicationmanager-requestexemptionresource-f.md)
@@ -184,6 +191,7 @@
   - [getInstallationAllowedAppDistributionTypes](arkts-mdm-bundlemanager-getinstallationallowedappdistributiontypes-f.md)
   - [getInstalledBundleList](arkts-mdm-bundlemanager-getinstalledbundlelist-f.md)
   - [getInstalledBundleStorageStats](arkts-mdm-bundlemanager-getinstalledbundlestoragestats-f.md)
+  - [installExistedApp](arkts-mdm-bundlemanager-installexistedapp-f.md)
   - [installForResult](arkts-mdm-bundlemanager-installforresult-f.md)
   - [installMarketApps](arkts-mdm-bundlemanager-installmarketapps-f.md)
   - [removeAllowedInstallBundlesSync](arkts-mdm-bundlemanager-removeallowedinstallbundlessync-f.md)
@@ -229,6 +237,7 @@
   - [ApplicationInstance](arkts-mdm-common-applicationinstance-i.md)
   - [ExternalStorageDeviceInfo](arkts-mdm-common-externalstoragedeviceinfo-i.md)
   - [InstallationResult](arkts-mdm-common-installationresult-i.md)
+  - [NotificationInfo](arkts-mdm-common-notificationinfo-i.md)
   - [PolicyChangedEvent](arkts-mdm-common-policychangedevent-i.md)
   - [SmsReceiveInfo](arkts-mdm-common-smsreceiveinfo-i.md)
   - [USBConfigurationInfo](arkts-mdm-common-usbconfigurationinfo-i.md)
@@ -241,6 +250,7 @@
   - [ManagedPolicy](arkts-mdm-common-managedpolicy-e.md)
   - [QueryPolicy](arkts-mdm-common-querypolicy-e.md)
   - [Result](arkts-mdm-common-result-e.md)
+  - [SlotType](arkts-mdm-common-slottype-e.md)
   - [StartupScene](arkts-mdm-common-startupscene-e.md)
 <!--Del-->
 - [@ohos.enterprise.dateTimeManager（系统时间管理）](arkts-mdm-enterprise-datetimemanager.md)<!--DelEnd-->
@@ -275,10 +285,18 @@
   - [PatchInfo](arkts-mdm-deviceinfo-patchinfo-i.md)
 - [@ohos.enterprise.deviceSettings（设备设置管理）](arkts-mdm-enterprise-devicesettings.md)
   - [addHiddenSettingsMenu](arkts-mdm-devicesettings-addhiddensettingsmenu-f.md)
+  - [getControlPanelQuickToggleListForAccount](arkts-mdm-devicesettings-getcontrolpanelquicktogglelistforaccount-f.md)
+  - [getControlPanelRestricted](arkts-mdm-devicesettings-getcontrolpanelrestricted-f.md)
+  - [getControlPanelTopToggleListForAccount](arkts-mdm-devicesettings-getcontrolpaneltoptogglelistforaccount-f.md)
+  - [getEnterpriseDisplayInfo](arkts-mdm-devicesettings-getenterprisedisplayinfo-f.md)
   - [getHiddenSettingsMenu](arkts-mdm-devicesettings-gethiddensettingsmenu-f.md)
   - [getValue](arkts-mdm-devicesettings-getvalue-f.md)
   - [getValueForAccount](arkts-mdm-devicesettings-getvalueforaccount-f.md)
   - [removeHiddenSettingsMenu](arkts-mdm-devicesettings-removehiddensettingsmenu-f.md)
+  - [setControlPanelQuickToggleListForAccount](arkts-mdm-devicesettings-setcontrolpanelquicktogglelistforaccount-f.md)
+  - [setControlPanelRestricted](arkts-mdm-devicesettings-setcontrolpanelrestricted-f.md)
+  - [setControlPanelTopToggleListForAccount](arkts-mdm-devicesettings-setcontrolpaneltoptogglelistforaccount-f.md)
+  - [setEnterpriseDisplayInfo](arkts-mdm-devicesettings-setenterprisedisplayinfo-f.md)
   - [setHomeWallpaper](arkts-mdm-devicesettings-sethomewallpaper-f.md)
   - [setSwitchStatus](arkts-mdm-devicesettings-setswitchstatus-f.md)
   - [setUnlockWallpaper](arkts-mdm-devicesettings-setunlockwallpaper-f.md)
@@ -296,10 +314,13 @@
   - [setScreenOffTime（系统接口）](arkts-mdm-devicesettings-setscreenofftime-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [uninstallUserCertificate（系统接口）](arkts-mdm-devicesettings-uninstallusercertificate-f-sys.md)<!--DelEnd-->
+  - [DisPlayInfo](arkts-mdm-devicesettings-displayinfo-i.md)
   <!--Del-->
   - [PowerPolicy（系统接口）](arkts-mdm-devicesettings-powerpolicy-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [CertBlob（系统接口）](arkts-mdm-devicesettings-certblob-i-sys.md)<!--DelEnd-->
+  - [ControlPanelQuickToggleType](arkts-mdm-devicesettings-controlpanelquicktoggletype-e.md)
+  - [ControlPanelTopToggleType](arkts-mdm-devicesettings-controlpaneltoptoggletype-e.md)
   <!--Del-->
   - [PowerPolicyAction（系统接口）](arkts-mdm-devicesettings-powerpolicyaction-e-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -368,7 +389,6 @@
   - [PathSharedData](arkts-mdm-networkmanager-pathshareddata-i.md)
   <!--Del-->
   - [RemoveFilterRule（系统接口）](arkts-mdm-networkmanager-removefilterrule-i-sys.md)<!--DelEnd-->
-  - [UserPathInfo](arkts-mdm-networkmanager-userpathinfo-i.md)
   - [Action](arkts-mdm-networkmanager-action-e.md)
   <!--Del-->
   - [AddMethod（系统接口）](arkts-mdm-networkmanager-addmethod-e-sys.md)<!--DelEnd-->
@@ -416,9 +436,11 @@
   - [closeSession](arkts-mdm-securitymanager-closesession-f.md)
   - [getAllowedPermissionBundles](arkts-mdm-securitymanager-getallowedpermissionbundles-f.md)
   - [getAppClipboardPolicy](arkts-mdm-securitymanager-getappclipboardpolicy-f.md)
+  - [getCredentialId](arkts-mdm-securitymanager-getcredentialid-f.md)
   - [getDeviceSecurityLevelPolicy](arkts-mdm-securitymanager-getdevicesecuritylevelpolicy-f.md)
   - [getDisallowedPermissions](arkts-mdm-securitymanager-getdisallowedpermissions-f.md)
   - [getEnterpriseResetPolicy](arkts-mdm-securitymanager-getenterpriseresetpolicy-f.md)
+  - [getEnterpriseReSignatureCertificates](arkts-mdm-securitymanager-getenterpriseresignaturecertificates-f.md)
   - [getExternalSourceExtensionsPolicy](arkts-mdm-securitymanager-getexternalsourceextensionspolicy-f.md)
   - [getPasswordLastChangedTime](arkts-mdm-securitymanager-getpasswordlastchangedtime-f.md)
   - [getPasswordPolicy](arkts-mdm-securitymanager-getpasswordpolicy-f.md)
@@ -462,6 +484,7 @@
   - [DeviceEncryptionStatus（系统接口）](arkts-mdm-securitymanager-deviceencryptionstatus-i-sys.md)<!--DelEnd-->
   - [PasswordPolicy](arkts-mdm-securitymanager-passwordpolicy-i.md)
   - [RemoveCredentialInfo](arkts-mdm-securitymanager-removecredentialinfo-i.md)
+  - [ReSignatureCertificateInfo](arkts-mdm-securitymanager-resignaturecertificateinfo-i.md)
   - [UserExtCredentialInfo](arkts-mdm-securitymanager-userextcredentialinfo-i.md)
   - [WatermarkProperties](arkts-mdm-securitymanager-watermarkproperties-i.md)
   - [ClipboardPolicy](arkts-mdm-securitymanager-clipboardpolicy-e.md)
@@ -491,6 +514,7 @@
   - [getUpdateAuthData](arkts-mdm-systemmanager-getupdateauthdata-f.md)
   - [getUpdateResult](arkts-mdm-systemmanager-getupdateresult-f.md)
   - [getVolumeDegree](arkts-mdm-systemmanager-getvolumedegree-f.md)
+  - [installFont](arkts-mdm-systemmanager-installfont-f.md)
   - [isActivationLockDisabled](arkts-mdm-systemmanager-isactivationlockdisabled-f.md)
   - [isOtaUpdateNonceEnable](arkts-mdm-systemmanager-isotaupdatenonceenable-f.md)
   - [notifyUpdatePackages](arkts-mdm-systemmanager-notifyupdatepackages-f.md)
@@ -510,6 +534,7 @@
   - [startCollectLog](arkts-mdm-systemmanager-startcollectlog-f.md)
   - [startExactTimer](arkts-mdm-systemmanager-startexacttimer-f.md)
   - [stopExactTimer](arkts-mdm-systemmanager-stopexacttimer-f.md)
+  - [uninstallFont](arkts-mdm-systemmanager-uninstallfont-f.md)
   - [ExactTimerConfig](arkts-mdm-systemmanager-exacttimerconfig-c.md)
   - [ErrorInfo](arkts-mdm-systemmanager-errorinfo-i.md)
   - [KeyEvent](arkts-mdm-systemmanager-keyevent-i.md)
@@ -552,10 +577,12 @@
   - [TelephonyQueryConfig](arkts-mdm-telephonymanager-telephonyqueryconfig-i.md)
 - [@ohos.enterprise.usbManager（USB管理）](arkts-mdm-enterprise-usbmanager.md)
   - [addAllowedOpticalDiscDriveBurnUsbDevices](arkts-mdm-usbmanager-addallowedopticaldiscdriveburnusbdevices-f.md)
+  - [addAllowedOpticalDiscDriveBurnUsbDevicesForAccount](arkts-mdm-usbmanager-addallowedopticaldiscdriveburnusbdevicesforaccount-f.md)
   - [addAllowedUsbDevices](arkts-mdm-usbmanager-addallowedusbdevices-f.md)
   - [addDisallowedPermissiveUsbDevices](arkts-mdm-usbmanager-adddisallowedpermissiveusbdevices-f.md)
   - [addDisallowedUsbDevices](arkts-mdm-usbmanager-adddisallowedusbdevices-f.md)
   - [getAllowedOpticalDiscDriveBurnUsbDevices](arkts-mdm-usbmanager-getallowedopticaldiscdriveburnusbdevices-f.md)
+  - [getAllowedOpticalDiscDriveBurnUsbDevicesForAccount](arkts-mdm-usbmanager-getallowedopticaldiscdriveburnusbdevicesforaccount-f.md)
   - [getAllowedUsbDevices](arkts-mdm-usbmanager-getallowedusbdevices-f.md)
   - [getDisallowedPermissiveUsbDevices](arkts-mdm-usbmanager-getdisallowedpermissiveusbdevices-f.md)
   - [getDisallowedUsbDevices](arkts-mdm-usbmanager-getdisallowedusbdevices-f.md)
@@ -566,6 +593,7 @@
   - [isExternalStorageInterceptEnable](arkts-mdm-usbmanager-isexternalstorageinterceptenable-f.md)
   - [isUsbInterceptEnable](arkts-mdm-usbmanager-isusbinterceptenable-f.md)
   - [removeAllowedOpticalDiscDriveBurnUsbDevices](arkts-mdm-usbmanager-removeallowedopticaldiscdriveburnusbdevices-f.md)
+  - [removeAllowedOpticalDiscDriveBurnUsbDevicesForAccount](arkts-mdm-usbmanager-removeallowedopticaldiscdriveburnusbdevicesforaccount-f.md)
   - [removeAllowedUsbDevices](arkts-mdm-usbmanager-removeallowedusbdevices-f.md)
   - [removeDisallowedPermissiveUsbDevices](arkts-mdm-usbmanager-removedisallowedpermissiveusbdevices-f.md)
   - [removeDisallowedUsbDevices](arkts-mdm-usbmanager-removedisallowedusbdevices-f.md)
@@ -588,11 +616,14 @@
   - [MountPolicy](arkts-mdm-usbmanager-mountpolicy-e.md)
   - [UsbPolicy](arkts-mdm-usbmanager-usbpolicy-e.md)
 - [@ohos.enterprise.wifiManager（Wi-Fi管理）](arkts-mdm-enterprise-wifimanager.md)
+  - [addAllowedHotspotClientList](arkts-mdm-wifimanager-addallowedhotspotclientlist-f.md)
   - [addAllowedWifiList](arkts-mdm-wifimanager-addallowedwifilist-f.md)
   - [addDisallowedWifiList](arkts-mdm-wifimanager-adddisallowedwifilist-f.md)
+  - [getAllowedHotspotClientList](arkts-mdm-wifimanager-getallowedhotspotclientlist-f.md)
   - [getAllowedWifiList](arkts-mdm-wifimanager-getallowedwifilist-f.md)
   - [getDisallowedWifiList](arkts-mdm-wifimanager-getdisallowedwifilist-f.md)
   - [isWifiActiveSync](arkts-mdm-wifimanager-iswifiactivesync-f.md)
+  - [removeAllowedHotspotClientList](arkts-mdm-wifimanager-removeallowedhotspotclientlist-f.md)
   - [removeAllowedWifiList](arkts-mdm-wifimanager-removeallowedwifilist-f.md)
   - [removeDisallowedWifiList](arkts-mdm-wifimanager-removedisallowedwifilist-f.md)
   - [setWifiProfileSync](arkts-mdm-wifimanager-setwifiprofilesync-f.md)

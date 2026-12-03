@@ -26,6 +26,8 @@ attributeValueCallbackFunction?: (name: string, value: string) => boolean
 
 解析属性和属性值，默认值undefined，表示不解析。返回true表示继续解析，返回false表示停止解析。
 
+**类型：** (name: string, value: string) =&gt; boolean
+
 **起始版本：** 8
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
@@ -33,13 +35,6 @@ attributeValueCallbackFunction?: (name: string, value: string) => boolean
 <!--Device-ParseOptions-attributeValueCallbackFunction?: (name: string, value: string) => boolean--><!--Device-ParseOptions-attributeValueCallbackFunction?: (name: string, value: string) => boolean-End-->
 
 **系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | string | 是 |  |
-| value | string | 是 |  |
 
 ## attributeWithTagCallbackFunction
 
@@ -49,6 +44,8 @@ attributeWithTagCallbackFunction?: AttributeWithTagCb
 
 解析tagName标签，默认值undefined，表示不解析。
 
+**类型：** [AttributeWithTagCb](arkts-arkts-xml-attributewithtagcb-t.md)
+
 **起始版本：** 20
 
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
@@ -56,52 +53,6 @@ attributeWithTagCallbackFunction?: AttributeWithTagCb
 <!--Device-ParseOptions-attributeWithTagCallbackFunction?: AttributeWithTagCb--><!--Device-ParseOptions-attributeWithTagCallbackFunction?: AttributeWithTagCb-End-->
 
 **系统能力：** SystemCapability.Utils.Lang
-
-## tagValueCallbackFunction
-
-```TypeScript
-tagValueCallbackFunction?: (name: string, value: string) => boolean
-```
-
-解析开始标签、标签值和结束标签，默认值undefined，表示不解析。返回true表示继续解析，返回false表示停止解析。
-
-**起始版本：** 8
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean--><!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| name | string | 是 |  |
-| value | string | 是 |  |
-
-## tokenValueCallbackFunction
-
-```TypeScript
-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean
-```
-
-解析元素事件类型([EventType](arkts-arkts-xml-eventtype-e.md))和[ParseInfo](arkts-arkts-xml-parseinfo-i.md)属性，默认值undefined，表示不解析。
-
-**起始版本：** 8
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean--><!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| eventType | [EventType](arkts-arkts-xml-eventtype-e.md) | 是 |  |
-| value | [ParseInfo](arkts-arkts-xml-parseinfo-i.md) | 是 |  |
 
 ## ignoreNameSpace
 
@@ -136,5 +87,41 @@ supportDoctype?: boolean
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-ParseOptions-supportDoctype?: boolean--><!--Device-ParseOptions-supportDoctype?: boolean-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## tagValueCallbackFunction
+
+```TypeScript
+tagValueCallbackFunction?: (name: string, value: string) => boolean
+```
+
+解析开始标签、标签值和结束标签，默认值undefined，表示不解析。返回true表示继续解析，返回false表示停止解析。
+
+**类型：** (name: string, value: string) =&gt; boolean
+
+**起始版本：** 8
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean--><!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## tokenValueCallbackFunction
+
+```TypeScript
+tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean
+```
+
+解析元素事件类型([EventType](arkts-arkts-xml-eventtype-e.md))和[ParseInfo](arkts-arkts-xml-parseinfo-i.md)属性，默认值undefined，表示不解析。
+
+**类型：** (eventType: EventType, value: ParseInfo) =&gt; boolean
+
+**起始版本：** 8
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean--><!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean-End-->
 
 **系统能力：** SystemCapability.Utils.Lang

@@ -12,28 +12,6 @@ Configures the parameters of a popup. You can use the [getPromptAction()](../../
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onStateChange
-
-```TypeScript
-onStateChange?: PopupStateChangeCallback
-```
-
-Represents the callback invoked when the popup state changes.
-
-**NOTE:** 
-
-[updatePopup](../../../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#updatepopup18) cannot be used for update.
-
-**Since:** 18
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-PopupCommonOptions-onStateChange?: PopupStateChangeCallback--><!--Device-PopupCommonOptions-onStateChange?: PopupStateChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## arrowHeight
 
 ```TypeScript
@@ -459,7 +437,7 @@ levelMode?: LevelMode
 
 Defines the display level of the popup.
 
-**Type:** LevelMode
+**Type:** [LevelMode](../arkts-apis/arkts-arkui-promptaction-levelmode-e.md)
 
 **Since:** 26.0.0
 
@@ -518,6 +496,30 @@ Unit: vp
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-PopupCommonOptions-offset?: Position--><!--Device-PopupCommonOptions-offset?: Position-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onStateChange
+
+```TypeScript
+onStateChange?: PopupStateChangeCallback
+```
+
+Represents the callback invoked when the popup state changes.
+
+**NOTE:** 
+
+[updatePopup](../../../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#updatepopup18) cannot be used for update.
+
+**Type:** [PopupStateChangeCallback](arkts-arkui-common-comp-popupstatechangecallback-t.md)
+
+**Since:** 18
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-PopupCommonOptions-onStateChange?: PopupStateChangeCallback--><!--Device-PopupCommonOptions-onStateChange?: PopupStateChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

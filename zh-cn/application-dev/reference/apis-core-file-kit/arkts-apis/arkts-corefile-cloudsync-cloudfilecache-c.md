@@ -96,10 +96,6 @@ cleanFileCache(): Promise<void>
 | --- | --- |
 | 13900010 | Try again. |
 
-**示例**
-
-参见 [cleanFileCache](#cleanfilecache)
-
 ## constructor
 
 ```TypeScript

@@ -28,6 +28,8 @@ action?: AdvancedDialogV2ButtonAction
 
 默认无事件。
 
+**类型：** [AdvancedDialogV2ButtonAction](arkts-arkui-advanceddialogv2buttonaction-t.md)
+
 **起始版本：** 18
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -48,7 +50,7 @@ background?: ColorMetrics
 
 默认值跟随buttonStyle。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 18
 
@@ -170,7 +172,7 @@ fontColor?: ColorMetrics
 
 默认值跟随buttonStyle。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 18
 

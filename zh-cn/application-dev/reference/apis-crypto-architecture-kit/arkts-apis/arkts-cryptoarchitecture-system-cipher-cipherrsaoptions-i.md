@@ -22,73 +22,6 @@ export interface CipherRsaOptions
 import { Cipher, CipherAesOptions, CipherResponse, CipherRsaOptions } from '@kit.CryptoArchitectureKit';
 ```
 
-## complete
-
-```TypeScript
-complete: () => void
-```
-
-接口调用结束的回调函数。
-
-**起始版本：** 3
-
-**废弃版本：** 11
-
-**替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherRsaOptions-complete: () => void--><!--Device-CipherRsaOptions-complete: () => void-End-->
-
-**系统能力：** SystemCapability.Security.Cipher
-
-## fail
-
-```TypeScript
-fail: (data: string, code: number) => void
-```
-
-接口调用失败的回调函数。
-
-**起始版本：** 3
-
-**废弃版本：** 11
-
-**替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherRsaOptions-fail: (data: string, code: number) => void--><!--Device-CipherRsaOptions-fail: (data: string, code: number) => void-End-->
-
-**系统能力：** SystemCapability.Security.Cipher
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | string | 是 |  |
-| code | number | 是 |  |
-
-## success
-
-```TypeScript
-success: (data: CipherResponse) => void
-```
-
-接口调用成功的回调函数。
-
-**起始版本：** 3
-
-**废弃版本：** 11
-
-**替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherRsaOptions-success: (data: CipherResponse) => void--><!--Device-CipherRsaOptions-success: (data: CipherResponse) => void-End-->
-
-**系统能力：** SystemCapability.Security.Cipher
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [CipherResponse](arkts-cryptoarchitecture-system-cipher-cipherresponse-i.md) | 是 |  |
-
 ## action
 
 ```TypeScript
@@ -112,6 +45,46 @@ action: string
 
 **系统能力：** SystemCapability.Security.Cipher
 
+## complete
+
+```TypeScript
+complete: () => void
+```
+
+接口调用结束的回调函数。
+
+**类型：** () =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 11
+
+**替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherRsaOptions-complete: () => void--><!--Device-CipherRsaOptions-complete: () => void-End-->
+
+**系统能力：** SystemCapability.Security.Cipher
+
+## fail
+
+```TypeScript
+fail: (data: string, code: number) => void
+```
+
+接口调用失败的回调函数。
+
+**类型：** (data: string, code: number) =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 11
+
+**替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherRsaOptions-fail: (data: string, code: number) => void--><!--Device-CipherRsaOptions-fail: (data: string, code: number) => void-End-->
+
+**系统能力：** SystemCapability.Security.Cipher
+
 ## key
 
 ```TypeScript
@@ -129,6 +102,26 @@ key: string
 **替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
 
 <!--Device-CipherRsaOptions-key: string--><!--Device-CipherRsaOptions-key: string-End-->
+
+**系统能力：** SystemCapability.Security.Cipher
+
+## success
+
+```TypeScript
+success: (data: CipherResponse) => void
+```
+
+接口调用成功的回调函数。
+
+**类型：** (data: CipherResponse) =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 11
+
+**替代接口：** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherRsaOptions-success: (data: CipherResponse) => void--><!--Device-CipherRsaOptions-success: (data: CipherResponse) => void-End-->
 
 **系统能力：** SystemCapability.Security.Cipher
 

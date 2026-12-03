@@ -285,7 +285,7 @@ Unit: **vp**
 
 Percentage is not supported. When a percentage is set, the default value is used.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Default:** 0vp
 

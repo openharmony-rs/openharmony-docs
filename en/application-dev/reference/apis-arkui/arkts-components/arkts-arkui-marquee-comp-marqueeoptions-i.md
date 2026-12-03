@@ -106,7 +106,7 @@ Spacing between two rounds of marquee scrolling. When the unit attribute of the 
 
 Default Value: width of the Marquee component.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 23
 

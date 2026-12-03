@@ -44,6 +44,12 @@ Creates a **NodeContainer** component.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [NodeContainerAttribute](arkts-arkui-nodecontainer-comp-attribute.md#nodecontainerattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) are supported, but the [attribute modifier](arkts-arkui-common-comp-attributemodifier-i.md) is not supported. |
+
 ## Examples
 
 This example demonstrates how to mount a BuilderNode through NodeController.

@@ -348,7 +348,7 @@ prefix(content: ComponentContent, options?: SliderPrefixOptions)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| content | ComponentContent | 是 | 滑块前缀的可视化内容，显示在滑块起始位置。 |
+| content | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) | 是 | 滑块前缀的可视化内容，显示在滑块起始位置。 |
 | options | [SliderPrefixOptions](arkts-arkui-slider-comp-sliderprefixoptions-i.md) | 否 | 滑块前缀的配置选项，用于设置与无障碍功能相关的属性。 <br>默认值：null |
 
 ## selectedBorderRadius
@@ -407,7 +407,7 @@ selectedColor(value: ResourceColor)
 selectedColor(selectedColor: ResourceColor | LinearGradient)
 ```
 
-设置滑轨的已滑动部分颜色。与[selectedColor](#selectedcolor-1)相比，新增了LinearGradient类型的支持。
+设置滑轨的已滑动部分颜色。与[selectedColor](#selectedcolor)相比，新增了LinearGradient类型的支持。
 
 **起始版本：** 18
 
@@ -609,7 +609,7 @@ stepSize(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 刻度大小（直径）。 <br>默认值：'4vp'<br>取值范围：[0, [trackThickness](#trackthickness)) |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 刻度大小（直径）。 <br>默认值：'4vp'<br>取值范围：[0, [trackThickness](#trackthickness)) @returns { SliderAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**适用版本：** 11 |
 
 ## suffix
 
@@ -633,7 +633,7 @@ suffix(content: ComponentContent, options?: SliderSuffixOptions)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| content | ComponentContent | 是 | 滑块后缀的可视化内容，显示在滑块结束位置。 |
+| content | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) | 是 | 滑块后缀的可视化内容，显示在滑块结束位置。 |
 | options | [SliderSuffixOptions](arkts-arkui-slider-comp-slidersuffixoptions-i.md) | 否 | 滑块后缀的配置选项，用于设置与无障碍功能相关的属性。 <br>默认值：null |
 
 ## trackBorderRadius
@@ -686,6 +686,7 @@ trackColor(value: ResourceColor | LinearGradient)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | 是 | 滑轨的背景颜色。<br>默认值：`$r('sys.color.ohos_id_color_component_normal')`<br>**说明：** <br/ >1. 设置渐变色时，如果颜色断点颜色值为非法值或渐变色断点为空，渐变色将不起效果。<br>2. 该接口中的LinearGradient类型不支持在原子化服务中使用。<br>**适用版本：** 7 - 11 |
 | value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; LinearGradient | 是 | 滑轨的背景颜色。<br>默认值：`$r('sys.color.ohos_id_color_component_normal')` <br>**说明：** <br>1. 设置渐变色时，如果颜色断点颜色值为非法值或渐变色断点为空，渐变色将不起效果。<br>2. 该接口中的LinearGradient类型不支持在原子化服务中使用。<br>**适用版本：** 12 |
 
 ## trackColorMetrics

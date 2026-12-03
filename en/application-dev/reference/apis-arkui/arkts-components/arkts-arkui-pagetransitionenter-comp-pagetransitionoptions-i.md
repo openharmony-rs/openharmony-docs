@@ -26,7 +26,7 @@ When the type is string, it is the animation interpolation curve. For details ab
 
 Default value: **Curve.Linear**
 
-**Type:** Curve &#124; string &#124; ICurve
+**Type:** Curve &#124; string &#124; [ICurve](arkts-arkui-common-comp-icurve-i.md)
 
 **Default:** Curve.Linear
 

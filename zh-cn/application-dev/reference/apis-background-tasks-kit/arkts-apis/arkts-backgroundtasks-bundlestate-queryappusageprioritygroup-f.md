@@ -12,9 +12,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 function queryAppUsagePriorityGroup(callback: AsyncCallback<number>): void
 ```
 
-Queries the usage priority group of the calling application.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+查询当前应用的优先级分组。使用callback异步回调。
 
 **起始版本：** 7
 
@@ -28,7 +26,7 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | 是 | the callback of queryAppUsagePriorityGroup. Returns the app group of the calling application. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | 是 | Callback回调方法。返回查询的应用分组。 |
 
 **示例**
 
@@ -52,9 +50,7 @@ bundleState.queryAppUsagePriorityGroup((err: BusinessError, res: number) => {
 function queryAppUsagePriorityGroup(): Promise<number>
 ```
 
-Queries the usage priority group of the calling application.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+查询当前应用的优先级分组。使用Promise异步回调。
 
 **起始版本：** 7
 
@@ -68,7 +64,7 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;number&gt; | the promise returned by queryAppUsagePriorityGroup. Returns the app group of the calling application. |
+| Promise&lt;number&gt; | Promise回调方法。返回查询的应用分组结果。 |
 
 **示例**
 

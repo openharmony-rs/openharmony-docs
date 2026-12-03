@@ -191,7 +191,7 @@ pushDestinationByName(moduleName: string, name: string, param: Object,
 | moduleName | string | 是 | 目标[NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)所在分包的moduleName。 |
 | name | string | 是 | [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)页面名称。 |
 | param | Object | 是 | [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)页面的参数对象，用于向目标页面传递数据。 |
-| onPop | Callback&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | 是 | Callback回调，用于页面出栈时处理返回结果。 |
+| onPop | [Callback](arkts-arkui-window-callback-i.md)&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | 是 | Callback回调，用于页面出栈时处理返回结果。 |
 | animated | boolean | 否 | 是否支持转场动画。<br>默认值：true。<br>true：支持转场动画。<br>false：不支持转场动画。 |
 
 **返回值：**
@@ -345,7 +345,7 @@ pushPathByName(moduleName: string, name: string, param: Object,
 | moduleName | string | 是 | 目标[NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)所在分包的moduleName。 |
 | name | string | 是 | [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)页面名称。 |
 | param | Object | 是 | [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)页面详细参数。 |
-| onPop | Callback&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | 是 | Callback回调，用于页面出栈时处理返回结果。 |
+| onPop | [Callback](arkts-arkui-window-callback-i.md)&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | 是 | Callback回调，用于页面出栈时处理返回结果。 |
 | animated | boolean | 否 | 是否支持转场动画。<br>默认值：true。<br>true：支持转场动画。<br>false：不支持转场动画。 |
 
 **返回值：**

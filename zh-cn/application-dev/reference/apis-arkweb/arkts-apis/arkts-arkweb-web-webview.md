@@ -1,6 +1,20 @@
 # @ohos.web.webview(WebView控制)
 
-本模块提供管理Web模块的能力。
+WebView模块是HarmonyOS ArkWeb框架提供的Web控制能力模块，用于在应用侧对Web组件的行为进行编程式控制。该模块不涉及网页的显示渲染（显示能力由Web组件提供），而是聚焦于Web组件运行过程中的控制逻辑，包括页面加载与导航、JavaScript脚本执行与双向消息通信、Cookie管理、数据库管理、Web组件存储操作、下载任务管理、网络请求拦截与自定义响应、代理配置、地理位置权限管理、广告过滤、前进后退缓存、媒体播放托管、PDF生成等能力。
+
+开发者在使用Web组件展示网页内容时，如需在应用侧对网页行为进行干预、监听或扩展（例如：向网页发送消息、拦截特定Scheme请求并返回本地资源、管理下载流程、配置代理、控制缓存策略等），应通过本模块提供的Controller和各类Manager/Delegate来实现。
+
+网页显示的能力请参考[组件描述](../arkts-components/arkts-arkweb-web-comp.md)。
+
+<!--RP1--><!--RP1End-->
+
+> **说明：** 
+> 
+> - 本模块首批接口从API version 9开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
+> 
+> - 示例效果请以真机运行为准。
+> 
+> - 本模块中的静态方法必须在用户界面（UI）线程上调用，否则可能导致异常。
 
 ## 需要权限
 
@@ -36,9 +50,9 @@ import { webview } from '@kit.ArkWeb';
 | [GeolocationPermissions](arkts-arkweb-webview-geolocationpermissions-c.md) | GeolocationPermissions是Web组件的地理位置权限管理对象，提供对Web组件中已保存的地理位置权限状态的查询、授权、删除等管理能力。通过GeolocationPermissions，应用可以在网页发起地理位置请求之前预先授权特定源的访问权限，也可以主动查询或清除已保存的权限记录，而无需依赖网页请求时的弹窗授权流程。 |
 | [JsMessageExt](arkts-arkweb-webview-jsmessageext-c.md) | JsMessageExt是ArkWeb框架中用于封装[runJavaScriptExt](arkts-arkweb-webview-webviewcontroller-c.md#runjavascriptext)接口执行JavaScript脚本后返回结果的数据类。与常规的runJavaScript接口不同，runJavaScriptExt支持更丰富的返回值类型，JsMessageExt则为这些多样化的返回结果提供了类型安全的访问方式。开发者通过JsMessageExt的getType方法先获取数据类型，再调用对应的get方法获取具体值。 |
 | [MediaSourceInfo](arkts-arkweb-webview-mediasourceinfo-c.md) | MediaSourceInfo 是表示媒体源信息的数据类。在 Web 媒体播放场景中，MediaSourceInfo 类封装了媒体源的基本信息，帮助应用了解媒体源的类型、地址和格式，应用根据这些信息创建自定义播放器并开始播放。 |
-| [NativeMediaPlayerSurfaceInfo](arkts-arkweb-webview-nativemediaplayersurfaceinfo-c.md) | NativeMediaPlayerSurfaceInfo 使用enableNativeMediaPlayer来进行同层渲染的surface 信息配置。该类允许应用接管网页媒体播放功能，通过配置 surface 的 id 和位置信息，实现网页媒体内容与应用界面的同层渲染融合，提升媒体播放体验。 |
+| [NativeMediaPlayerSurfaceInfo](arkts-arkweb-webview-nativemediaplayersurfaceinfo-c.md) | NativeMediaPlayerSurfaceInfo 使用[enableNativeMediaPlayer](../arkts-components/arkts-arkweb-web-comp-attribute.md#enablenativemediaplayer)来进行同层渲染的surface 信息配置。该类允许应用接管网页媒体播放功能，通过配置 surface 的 id 和位置信息，实现网页媒体内容与应用界面的同层渲染融合，提升媒体播放体验。 |
 | [PdfData](arkts-arkweb-webview-pdfdata-c.md) | PdfData是Web组件用于封装网页生成的PDF数据流的类。当应用需要将Web组件加载的网页内容以PDF格式保存时，通过[WebviewController](arkts-arkweb-webview-webviewcontroller-c.md)的[createPdf](arkts-arkweb-webview-webviewcontroller-c.md#createpdf-1)方法将网页内容转换为PDF数据流，该方法在回调或Promise中以PdfData对象返回。应用再通过PdfData的pdfArrayBuffer方法获取Uint8Array格式的数据流，结合文件IO接口将数据写入本地PDF文件。 |
-| [PrefetchOptions](arkts-arkweb-webview-prefetchoptions-c.md) | PrefetchOptions是ArkWeb框架中用于自定义网页预取行为的配置类，通过[prefetchPage](arkts-arkweb-webview-webviewcontroller-c.md)的预取相关接口设置，自定义内容包括是否忽略响应头中的Cache-Control: no-store和设置两次预取间的最小时间间隔。 |
+| [PrefetchOptions](arkts-arkweb-webview-prefetchoptions-c.md) | PrefetchOptions是ArkWeb框架中用于自定义网页预取行为的配置类，通过[prefetchPage](arkts-arkweb-webview-webviewcontroller-c.md#prefetchpage-2)的预取相关接口设置，自定义内容包括是否忽略响应头中的Cache-Control: no-store和设置两次预取间的最小时间间隔。 |
 | [ProxyConfig](arkts-arkweb-webview-proxyconfig-c.md) | ProxyConfig是ArkWeb框架中用于配置网络代理规则的类，配合[ProxyController](arkts-arkweb-webview-proxycontroller-c.md)实现对应用中所有Web组件网络请求的代理控制。通过ProxyConfig，开发者可以灵活定义多种代理规则：指定特定URL使用特定代理服务器、指定某些URL直连服务器、定义绕过代理的规则等。 |
 | [ProxyController](arkts-arkweb-webview-proxycontroller-c.md) | ProxyController是ArkWeb框架中用于管理应用中所有Web组件代理配置的静态类。通过ProxyController，开发者可以统一为应用中的所有Web请求设置或移除代理配置，适用于需要将Web流量路由到特定代理服务器的场景（如企业网络环境、内容过滤、流量监控等）。 |
 | [ProxyRule](arkts-arkweb-webview-proxyrule-c.md) | ProxyRule是ArkWeb框架中代理规则只读信息的类，通过[getProxyRules](arkts-arkweb-webview-proxyconfig-c.md#getproxyrules)方法获取。当开发者通过ProxyConfig配置了代理规则后，可通过getProxyRules获取已配置的规则列表，每条规则对应一个ProxyRule对象，用于查询规则的详细信息。 |
@@ -46,6 +60,7 @@ import { webview } from '@kit.ArkWeb';
 | [UserAgentMetadata](arkts-arkweb-webview-useragentmetadata-c.md) | UserAgentMetadata是ArkWeb框架中用于配置User-Agent Client Hints（UA客户端提示）完整元数据的类。User-Agent Client Hints是一种现代化的HTTP请求标头机制，通过一组Sec-CH-UA系列标头向服务器报告客户端信息，替代传统User-Agent字符串实现更安全、更细粒度的浏览器身份标识。通过UserAgentMetadata，应用可以自定义Web组件向服务器报告的所有客户端信息字段。 |
 | [WebCookieManager](arkts-arkweb-webview-webcookiemanager-c.md) | WebCookieManager是Web组件的cookie管理器，提供对Web组件中cookie的全局管理能力。开发者通过该类可以实现cookie的获取、设置、保存、清除以及权限控制等操作。该类的所有方法均为静态方法，应用中的所有Web组件共享一个WebCookieManager实例。cookie的格式遵循[RFC6265](https://www.rfc-editor.org/info/rfc6265/)标准。 |
 | [WebDataBase](arkts-arkweb-webview-webdatabase-c.md) | Web组件数据库管理对象。 |
+| [WebDevicePermissionDelegate](arkts-arkweb-webview-webdevicepermissiondelegate-c.md) | Web设备权限委托类，用于处理 ArkWeb 与应用之间的设备权限交互。委托方法在 UI 线程同步执行，应用须及时应答，请勿执行耗时操作。 |
 | [WebDownloadDelegate](arkts-arkweb-webview-webdownloaddelegate-c.md) | WebDownloadDelegate是ArkWeb框架中用于监听和处理Web组件下载任务事件的委托类。当Web组件中的网页触发文件下载时（如用户点击下载链接或通过startDownload方法），下载任务的状态变化会通过该类的回调接口通知给应用。开发者通过setDownloadDelegate将WebDownloadDelegate实例注册到Web组件，从而接管下载流程的完整生命周期管理。 |
 | [WebDownloadItem](arkts-arkweb-webview-webdownloaditem-c.md) | WebDownloadItem是ArkWeb框架中用于表示和管理单个下载任务的类。通过[WebDownloadDelegate](arkts-arkweb-webview-webdownloaddelegate-c.md)的回调参数，应用可以获取到WebDownloadItem实例，进而对下载任务进行查询和控制，包括启动下载到指定路径、查询下载进度和状态、暂停/恢复/取消任务、序列化失败任务以便后续恢复等。 |
 | [WebDownloadManager](arkts-arkweb-webview-webdownloadmanager-c.md) | WebDownloadManager是ArkWeb框架下Web组件下载任务的静态管理类，负责管理所有通过Web组件触发的文件下载流程。开发者可以通过该类设置下载委托以接收下载进度回调，以及恢复失败的下载任务。该类的所有方法均为静态方法，在整个应用范围内全局生效。 |
@@ -84,9 +99,21 @@ import { webview } from '@kit.ArkWeb';
 | [SnapshotInfo](arkts-arkweb-webview-snapshotinfo-i.md) | 获取全量绘制结果入参。 |
 | [SnapshotResult](arkts-arkweb-webview-snapshotresult-i.md) | 全量绘制回调结果。 |
 | [WebCustomScheme](arkts-arkweb-webview-webcustomscheme-i.md) | 自定义协议配置。 |
+| [WebDeviceGuardConfig](arkts-arkweb-webview-webdeviceguardconfig-i.md) | 单个硬件类型的防护策略配置。 |
+| [WebDeviceIdentifier](arkts-arkweb-webview-webdeviceidentifier-i.md) | 表示一个具体的硬件设备，其类型为 WebHardwareType 之一。应用伪造的标识无法匹配真实设备，相关操作将被忽略。 |
+| [WebDeviceListUpdateEvent](arkts-arkweb-webview-webdevicelistupdateevent-i.md) | 在设备授权显示期间设备列表更新的事件数据。 |
+| [WebDevicePermissionConfig](arkts-arkweb-webview-webdevicepermissionconfig-i.md) | 单个硬件类型的完整设备权限配置。 |
+| [WebDevicePermissionItem](arkts-arkweb-webview-webdevicepermissionitem-i.md) | 单条设备授权记录，表示一个网站与一个设备的授权关系。由应用在 reply() 中构造；设备字段应从ArkWeb提供的标识中复制，不应伪造。网站与设备为多对多关系：同一设备可授权给多个网站，同一网站也可访问多个设备。 |
+| [WebDevicePermissionQuery](arkts-arkweb-webview-webdevicepermissionquery-i.md) | 用于获取完整设备权限配置的查询对象。 |
+| [WebDevicePermissionRequest](arkts-arkweb-webview-webdevicepermissionrequest-i.md) | 表示来自ArkWeb的设备授权。应用可以调用此对象上的方法来提交用户选择结果。 |
+| [WebDevicePermissionRequestInfo](arkts-arkweb-webview-webdevicepermissionrequestinfo-i.md) | 设备授权的基本信息。 |
+| [WebDevicePermissionRevokeEvent](arkts-arkweb-webview-webdevicepermissionrevokeevent-i.md) | 撤销设备权限时的事件数据。 |
+| [WebDeviceSiteGuardPolicy](arkts-arkweb-webview-webdevicesiteguardpolicy-i.md) | 网站级防护策略。 |
 | [WebHeader](arkts-arkweb-webview-webheader-i.md) | Web组件返回的请求/响应头对象。 |
 | [WebHttpCookie](arkts-arkweb-webview-webhttpcookie-i.md) | cookie的相关字段。 |
 | [WebMessagePort](arkts-arkweb-webview-webmessageport-i.md) | WebMessagePort是Web组件中用于应用侧（ArkTS）与HTML5侧（JavaScript）之间双向通信的消息端口接口。通过createWebMessagePorts创建一对关联的端口，将一个端口发送到HTML5侧，另一个保留在应用侧，实现跨运行时消息传递。WebMessagePort支持两种消息协议：基础协议使用WebMessage作为消息载体（postMessageEvent/onMessageEvent），扩展协议使用WebMessageExt支持更丰富的数据类型（postMessageEventExt/onMessageEventExt）。 |
+| [WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md) | 传递给[setWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setwebsiteconfigcallback)或[setGlobalWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setglobalwebsiteconfigcallback)回调的参数。 |
+| [WebSiteConfigResult](arkts-arkweb-webview-websiteconfigresult-i.md) | [setWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setwebsiteconfigcallback)回调返回的结果。 |
 | [WebStorageOrigin](arkts-arkweb-webview-webstorageorigin-i.md) | 提供Web SQL数据库的使用信息。 |
 
 ### 类型
@@ -95,6 +122,7 @@ import { webview } from '@kit.ArkWeb';
 | --- | --- |
 | [CreateNativeMediaPlayerCallback](arkts-arkweb-webview-createnativemediaplayercallback-t.md) | [onCreateNativeMediaPlayer](arkts-arkweb-webview-webviewcontroller-c.md#oncreatenativemediaplayer)方法的参数。一个回调函数，在网页需要播放媒体时被调用，用于创建一个播放器接管网页中的媒体播放。通过接管机制，应用可以使用自定义播放器实现特殊功能或优化性能。 |
 | [OnProxyConfigChangeCallback](arkts-arkweb-webview-onproxyconfigchangecallback-t.md) | 回调函数，在代理配置发生改变时被调用，回调成功表示代理设置成功。 |
+| [OnQueryWebSiteConfigCallback](arkts-arkweb-webview-onquerywebsiteconfigcallback-t.md) | 由[setWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setwebsiteconfigcallback)或[setGlobalWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setglobalwebsiteconfigcallback)触发、用于获取网站配置的回调。实例级回调触发时，[WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md)的所有可选字段均会填充；静态全局回调触发时，仅填充`url`和`source`。 |
 | [WebMessage](arkts-arkweb-webview-webmessage-t.md) | 用于描述[WebMessagePort](arkts-arkweb-webview-webmessageport-i.md)所支持的数据类型。 |
 
 ### 枚举
@@ -111,6 +139,7 @@ import { webview } from '@kit.ArkWeb';
 | [NavigationThrottleAction](arkts-arkweb-webview-navigationthrottleaction-e.md) | NavigationThrottle 回调可执行的动作枚举。 |
 | [NetworkState](arkts-arkweb-webview-networkstate-e.md) | 播放器的网络状态。 |
 | [OfflineResourceType](arkts-arkweb-webview-offlineresourcetype-e.md) | [OfflineResourceMap](arkts-arkweb-webview-offlineresourcemap-i.md)对象对应的本地离线资源的接口类型。 |
+| [PageTransition](arkts-arkweb-webview-pagetransition-e.md) | 页面跳转类型枚举。`PageTransition`值由两部分组成： |
 | [PlaybackStatus](arkts-arkweb-webview-playbackstatus-e.md) | [handleStatusChanged](arkts-arkweb-webview-nativemediaplayerhandler-i.md#handlestatuschanged) 接口参数， 用于表示播放器的播放状态。 |
 | [Preload](arkts-arkweb-webview-preload-e.md) | 播放器预加载媒体数据。 |
 | [PressureLevel](arkts-arkweb-webview-pressurelevel-e.md) | 内存压力等级。在应用主动清理Web组件占用的缓存时，Web内核会根据内存压力等级，进行缓存释放。 |
@@ -127,10 +156,14 @@ import { webview } from '@kit.ArkWeb';
 | [UserAgentFormFactor](arkts-arkweb-webview-useragentformfactor-e.md) | 用户设备形态。 |
 | [WebBlanklessErrorCode](arkts-arkweb-webview-webblanklesserrorcode-e.md) | 无白屏加载的异常错误码。 |
 | [WebDestroyMode](arkts-arkweb-webview-webdestroymode-e.md) | Web组件的销毁模式，当Web组件销毁时，销毁模式会影响Web内核的资源释放时机，例如JavaScript运行上下文、渲染上下文等等。 |
+| [WebDeviceGuardPolicy](arkts-arkweb-webview-webdeviceguardpolicy-e.md) | 设备访问防护策略。 |
+| [WebDeviceListUpdateAction](arkts-arkweb-webview-webdevicelistupdateaction-e.md) | 设备授权的设备列表更新操作。 |
 | [WebDownloadErrorCode](arkts-arkweb-webview-webdownloaderrorcode-e.md) | 下载任务的错误码。 |
 | [WebDownloadState](arkts-arkweb-webview-webdownloadstate-e.md) | 下载任务的状态。 |
+| [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | 设备权限管理支持的硬件设备类型。具体设备由 WebDeviceIdentifier 表示。 |
 | [WebHitTestType](arkts-arkweb-webview-webhittesttype-e.md) | 指示光标命中的节点类型。 |
 | [WebHttpCookieSameSitePolicy](arkts-arkweb-webview-webhttpcookiesamesitepolicy-e.md) | 控制cookie在跨站请求中的发送行为。 |
 | [WebMessageType](arkts-arkweb-webview-webmessagetype-e.md) | [WebMessagePort](arkts-arkweb-webview-webmessageport-i.md)接口所支持的数据类型。 |
 | [WebResourceType](arkts-arkweb-webview-webresourcetype-e.md) | 资源请求的资源类型。 |
+| [WebSiteSource](arkts-arkweb-webview-websitesource-e.md) | 网站配置查询触发来源枚举。 |
 | [WebSoftKeyboardBehaviorMode](arkts-arkweb-webview-websoftkeyboardbehaviormode-e.md) | Web软键盘自动控制模式。 |

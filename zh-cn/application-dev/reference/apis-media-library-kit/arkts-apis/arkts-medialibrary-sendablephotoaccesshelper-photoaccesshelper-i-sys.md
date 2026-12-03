@@ -208,65 +208,6 @@ getHiddenAlbums(mode: photoAccessHelper.HiddenPhotosDisplayMode, options?: photo
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | [Sync] Parameter error. Possible causes: <br>1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; <br>3. Parameter verification failed. |
 | 14000011 | MediaLibrary inner fail. |
 
-<!--Del-->
-**示例**
-
-phAccessHelper的创建请参考[@ohos.file.sendablePhotoAccessHelper (基于Sendable对象的相册管理模块)](arkts-medialibrary-file-sendablephotoaccesshelper.md)的示例使用。
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 获取系统预置的隐藏相册。
-async function getSysHiddenAlbum(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelper) {
-  console.info('getSysHiddenAlbumDemo');
-  phAccessHelper.getHiddenAlbums(photoAccessHelper.HiddenPhotosDisplayMode.ASSETS_MODE)
-    .then( async (fetchResult) => {
-      if (fetchResult === undefined) {
-        console.error('getSysHiddenAlbumPromise fetchResult is undefined');
-        return;
-      }
-      let hiddenAlbum: sendablePhotoAccessHelper.Album = await fetchResult.getFirstObject();
-      console.info('getAlbumsPromise successfully, albumUri: ' + hiddenAlbum.albumUri);
-      fetchResult.close();
-    }).catch((err: BusinessError) => {
-      console.error(`getSysHiddenAlbumPromise failed with err: ${err.code}, ${err.message}`);
-    });
-}
-
-// 获取隐藏相册-相册视图，即系统中包含隐藏文件的相册（不包含系统预置的隐藏相册本身和回收站相册）。
-async function getHiddenAlbumsView(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelper) {
-  console.info('getHiddenAlbumsViewDemo');
-  phAccessHelper.getHiddenAlbums(photoAccessHelper.HiddenPhotosDisplayMode.ALBUMS_MODE).then( async (fetchResult) => {
-    if (fetchResult === undefined) {
-      console.error('getHiddenAlbumsViewPromise fetchResult is undefined');
-      return;
-    }
-    let albums: Array<sendablePhotoAccessHelper.Album> = await fetchResult.getAllObjects();
-    console.info('getHiddenAlbumsViewPromise successfully, albums size: ' + albums.length);
-
-    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-    let fetchOption: photoAccessHelper.FetchOptions = {
-      fetchColumns: [],
-      predicates: predicates
-    };
-    for (let i = 0; i < albums.length; i++) {
-      // 获取相册中的隐藏文件。
-      albums[i].getAssets(fetchOption).then((assetFetchResult) => {
-        console.info('album get hidden assets successfully, getCount: ' + assetFetchResult.getCount());
-      }).catch((err: BusinessError) => {
-        console.error(`album get hidden assets failed with error: ${err.code}, ${err.message}`);
-      });
-    }
-    fetchResult.close();
-  }).catch((err: BusinessError) => {
-    console.error(`getHiddenAlbumsViewPromise failed with err: ${err.code}, ${err.message}`);
-  });
-}
-```
-
-<!--DelEnd-->
-
 ## getPhotoAssets
 
 ```TypeScript

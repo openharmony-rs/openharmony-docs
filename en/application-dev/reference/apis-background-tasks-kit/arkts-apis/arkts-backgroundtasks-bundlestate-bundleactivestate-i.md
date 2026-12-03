@@ -4,6 +4,8 @@
 interface BundleActiveState
 ```
 
+Provides information about an application event.
+
 **Since:** 7
 
 **Deprecated since:** 9
@@ -24,7 +26,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 appUsagePriorityGroup?: number
 ```
 
-The usage priority group of the application.
+Group of the application by usage priority.
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The usage priority group of the application.
 bundleName?: string
 ```
 
-The bundle name.
+Bundle name of the application.
 
 **Type:** string
 
@@ -60,7 +62,7 @@ The bundle name.
 indexOfLink?: string
 ```
 
-The shortcut ID.
+Shortcut ID.
 
 **Type:** string
 
@@ -78,7 +80,7 @@ The shortcut ID.
 nameOfClass?: string
 ```
 
-The class name.
+Class name.
 
 **Type:** string
 
@@ -96,7 +98,7 @@ The class name.
 stateOccurredTime?: number
 ```
 
-The time when this state occurred, in milliseconds. <br> Unit:ms
+Timestamp when the application event occurs, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -114,7 +116,7 @@ The time when this state occurred, in milliseconds. <br> Unit:ms
 stateType?: number
 ```
 
-The state type.
+Application event type.
 
 **Type:** number
 

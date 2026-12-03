@@ -28,6 +28,8 @@ public launchAtomicService: LaunchAtomicServiceCallback
 
 Function to launch atomicservice.
 
+**Type:** [LaunchAtomicServiceCallback](arkts-arkui-launchatomicservicecallback-t-sys.md)
+
 **Since:** 12
 
 <!--Device-LaunchController-public launchAtomicService: LaunchAtomicServiceCallback--><!--Device-LaunchController-public launchAtomicService: LaunchAtomicServiceCallback-End-->

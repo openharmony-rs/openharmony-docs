@@ -30,6 +30,8 @@ action?: VoidCallback
 
 默认值：undefined，不设定后缀图标事件。不传入或传入undefined时，点击后缀图标无自定义响应。
 
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。

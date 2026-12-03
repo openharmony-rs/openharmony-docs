@@ -28,6 +28,8 @@ onGetRemoteAuthWidgetParam: WidgetParamCallback
 
 Callback triggered to obtain remote authentication page parameters. When a remote device initiates an authentication request, the system calls this callback to obtain the configuration parameters on the authentication page.
 
+**Type:** [WidgetParamCallback](arkts-userauthentication-userauth-widgetparamcallback-t-sys.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -45,6 +47,8 @@ onRemoteAuthResult: ResultCallback
 ```
 
 Callback triggered to return the remote authentication result. After remote authentication is complete, the system calls this callback to return the authentication result to the initiator.
+
+**Type:** [ResultCallback](arkts-userauthentication-userauth-resultcallback-t-sys.md)
 
 **Since:** 26.0.0
 

@@ -54,28 +54,6 @@ function maxWidthMatch(e: MediaQueryEvent): void {
 mMediaQueryList.addListener(maxWidthMatch);
 ```
 
-## onchange
-
-```TypeScript
-onchange?: (matches: boolean) => void
-```
-
-匹配结果发生变化时的执行函数。matches表示是否匹配媒体查询条件，true满足查询条件，false不满足查询条件。该参数为只读。
-
-**起始版本：** 3
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-MediaQueryList-onchange?: (matches: boolean) => void--><!--Device-MediaQueryList-onchange?: (matches: boolean) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| matches | boolean | 是 |  |
-
 ## removeListener
 
 ```TypeScript
@@ -145,5 +123,23 @@ media?: string
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-MediaQueryList-media?: string--><!--Device-MediaQueryList-media?: string-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onchange
+
+```TypeScript
+onchange?: (matches: boolean) => void
+```
+
+匹配结果发生变化时的执行函数。matches表示是否匹配媒体查询条件，true满足查询条件，false不满足查询条件。该参数为只读。
+
+**类型：** (matches: boolean) =&gt; void
+
+**起始版本：** 3
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-MediaQueryList-onchange?: (matches: boolean) => void--><!--Device-MediaQueryList-onchange?: (matches: boolean) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

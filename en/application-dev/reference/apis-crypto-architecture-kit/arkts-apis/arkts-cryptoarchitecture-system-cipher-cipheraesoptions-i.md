@@ -22,73 +22,6 @@ Defines the input parameters of **cipher.aes()**.
 import { Cipher, CipherAesOptions, CipherResponse, CipherRsaOptions } from '@kit.CryptoArchitectureKit';
 ```
 
-## complete
-
-```TypeScript
-complete: () => void
-```
-
-Called when the execution is complete.
-
-**Since:** 3
-
-**Deprecated since:** 11
-
-**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherAesOptions-complete: () => void--><!--Device-CipherAesOptions-complete: () => void-End-->
-
-**System capability:** SystemCapability.Security.Cipher
-
-## fail
-
-```TypeScript
-fail: (data: string, code: number) => void
-```
-
-Called when data fails to be encrypted or decrypted.
-
-**Since:** 3
-
-**Deprecated since:** 11
-
-**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherAesOptions-fail: (data: string, code: number) => void--><!--Device-CipherAesOptions-fail: (data: string, code: number) => void-End-->
-
-**System capability:** SystemCapability.Security.Cipher
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: (data: CipherResponse) => void
-```
-
-Called when data is encrypted or decrypted successfully.
-
-**Since:** 3
-
-**Deprecated since:** 11
-
-**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherAesOptions-success: (data: CipherResponse) => void--><!--Device-CipherAesOptions-success: (data: CipherResponse) => void-End-->
-
-**System capability:** SystemCapability.Security.Cipher
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [CipherResponse](arkts-cryptoarchitecture-system-cipher-cipherresponse-i.md) | Yes |  |
-
 ## action
 
 ```TypeScript
@@ -109,6 +42,46 @@ Cipher operation type. The options are as follows:
 **Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
 
 <!--Device-CipherAesOptions-action: string--><!--Device-CipherAesOptions-action: string-End-->
+
+**System capability:** SystemCapability.Security.Cipher
+
+## complete
+
+```TypeScript
+complete: () => void
+```
+
+Called when the execution is complete.
+
+**Type:** () =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 11
+
+**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherAesOptions-complete: () => void--><!--Device-CipherAesOptions-complete: () => void-End-->
+
+**System capability:** SystemCapability.Security.Cipher
+
+## fail
+
+```TypeScript
+fail: (data: string, code: number) => void
+```
+
+Called when data fails to be encrypted or decrypted.
+
+**Type:** (data: string, code: number) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 11
+
+**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherAesOptions-fail: (data: string, code: number) => void--><!--Device-CipherAesOptions-fail: (data: string, code: number) => void-End-->
 
 **System capability:** SystemCapability.Security.Cipher
 
@@ -189,6 +162,26 @@ Key used for encryption or decryption. It is a Base64 encoded string.
 **Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
 
 <!--Device-CipherAesOptions-key: string--><!--Device-CipherAesOptions-key: string-End-->
+
+**System capability:** SystemCapability.Security.Cipher
+
+## success
+
+```TypeScript
+success: (data: CipherResponse) => void
+```
+
+Called when data is encrypted or decrypted successfully.
+
+**Type:** (data: CipherResponse) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 11
+
+**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherAesOptions-success: (data: CipherResponse) => void--><!--Device-CipherAesOptions-success: (data: CipherResponse) => void-End-->
 
 **System capability:** SystemCapability.Security.Cipher
 

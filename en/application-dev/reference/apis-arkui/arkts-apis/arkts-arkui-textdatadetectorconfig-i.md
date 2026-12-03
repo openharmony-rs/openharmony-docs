@@ -102,7 +102,7 @@ Callback invoked when text recognition succeeds.
 
 Default value: **undefined**, which means the callback is not triggered.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;string&gt;
 
 **Since:** 11
 

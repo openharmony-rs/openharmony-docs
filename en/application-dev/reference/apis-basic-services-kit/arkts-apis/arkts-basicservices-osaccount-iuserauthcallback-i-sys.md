@@ -28,6 +28,8 @@ onAcquireInfo?: (module: number, acquire: number, extraInfo: Uint8Array) => void
 
 Called to acquire identity authentication information.
 
+**Type:** (module: number, acquire: number, extraInfo: Uint8Array) =&gt; void
+
 **Since:** 8
 
 <!--Device-IUserAuthCallback-onAcquireInfo?: (module: int, acquire: int, extraInfo: Uint8Array) => void--><!--Device-IUserAuthCallback-onAcquireInfo?: (module: int, acquire: int, extraInfo: Uint8Array) => void-End-->
@@ -35,14 +37,6 @@ Called to acquire identity authentication information.
 **System capability:** SystemCapability.Account.OsAccount
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| module | number | Yes |  |
-| acquire | number | Yes |  |
-| extraInfo | Uint8Array | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -71,6 +65,8 @@ onResult: (result: number, extraInfo: AuthResult) => void
 
 Called to return the result code and authentication result.
 
+**Type:** (result: number, extraInfo: AuthResult) =&gt; void
+
 **Since:** 8
 
 <!--Device-IUserAuthCallback-onResult: (result: int, extraInfo: AuthResult) => void--><!--Device-IUserAuthCallback-onResult: (result: int, extraInfo: AuthResult) => void-End-->
@@ -78,13 +74,6 @@ Called to return the result code and authentication result.
 **System capability:** SystemCapability.Account.OsAccount
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| result | number | Yes |  |
-| extraInfo | [AuthResult](arkts-basicservices-appaccount-authresult-i.md) | Yes |  |
 
 <!--Del-->
 **Examples**

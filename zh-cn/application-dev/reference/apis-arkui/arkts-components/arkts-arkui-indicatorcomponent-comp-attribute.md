@@ -122,7 +122,7 @@ onChange(event: Callback<number>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | 是 |  |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | 是 |  |
 
 ## style
 

@@ -46,6 +46,7 @@
   - [SelectionContainerTextJoinStyle](arkts-arkui-selectioncontainer-comp-selectioncontainertextjoinstyle-e.md)
 - [WithEnv(Define the WithEnv component that allows setting environment properties for child components.)](arkts-arkui-withenv-comp.md)
   - [WithEnv properties/events](arkts-arkui-withenv-comp-attribute.md)
+  - [WithEnvInterface](arkts-arkui-withenv-comp-withenvinterface-t.md)
 <!--Del-->
 - [AbilityComponent](arkts-arkui-abilitycomponent-comp-sys.md)<!--DelEnd-->
   - [AbilityComponent properties/events](arkts-arkui-abilitycomponent-comp-attribute.md)
@@ -250,6 +251,7 @@
   - [TextContentControllerBase](arkts-arkui-common-comp-textcontentcontrollerbase-c.md)
   <!--Del-->
   - [TextContentControllerBase(system api)](arkts-arkui-common-comp-textcontentcontrollerbase-c-sys.md)<!--DelEnd-->
+  - [TouchPadEvent](arkts-arkui-common-comp-touchpadevent-c.md)
   - [TouchResult](arkts-arkui-common-comp-touchresult-c.md)
   - [TouchTestInfo](arkts-arkui-common-comp-touchtestinfo-c.md)
   - [TransitionEffect](arkts-arkui-common-comp-transitioneffect-c.md)
@@ -425,6 +427,7 @@
   - [TipsOptions](arkts-arkui-common-comp-tipsoptions-i.md)
   - [TouchEvent](arkts-arkui-common-comp-touchevent-i.md)
   - [TouchObject](arkts-arkui-common-comp-touchobject-i.md)
+  - [TouchPadEventContact](arkts-arkui-common-comp-touchpadeventcontact-i.md)
   - [TranslateOptions](arkts-arkui-common-comp-translateoptions-i.md)
   - [UICommonEvent](arkts-arkui-common-comp-uicommonevent-i.md)
   - [UIGestureEvent](arkts-arkui-common-comp-uigestureevent-i.md)
@@ -440,6 +443,7 @@
   - [AccessibilityCallback](arkts-arkui-common-comp-accessibilitycallback-t.md)
   - [AccessibilityFocusCallback](arkts-arkui-common-comp-accessibilityfocuscallback-t.md)
   - [AccessibilityTransparentCallback](arkts-arkui-common-comp-accessibilitytransparentcallback-t.md)
+  - [AnimatableRectShape](arkts-arkui-common-comp-animatablerectshape-t.md)
   - [AnimationRange](arkts-arkui-common-comp-animationrange-t.md)
   - [AreaChangeCallback](arkts-arkui-common-comp-areachangecallback-t.md)
   <!--Del-->
@@ -850,6 +854,8 @@
   <!--Del-->
   - [ErrorCallback(system api)](arkts-arkui-isolatedcomponent-comp-errorcallback-t-sys.md)<!--DelEnd-->
   <!--Del-->
+  - [IsolatedComponentInterface(system api)](arkts-arkui-isolatedcomponent-comp-isolatedcomponentinterface-t-sys.md)<!--DelEnd-->
+  <!--Del-->
   - [RestrictedWorker(system api)](arkts-arkui-isolatedcomponent-comp-restrictedworker-t-sys.md)<!--DelEnd-->
   <!--Del-->
   - [Want(system api)](arkts-arkui-isolatedcomponent-comp-want-t-sys.md)<!--DelEnd-->
@@ -967,15 +973,21 @@
   - [MoreButtonOptions](arkts-arkui-navigation-comp-morebuttonoptions-i.md)
   - [NavContentInfo](arkts-arkui-navigation-comp-navcontentinfo-i.md)
   - [NavigationAnimatedTransition](arkts-arkui-navigation-comp-navigationanimatedtransition-i.md)
+  <!--Del-->
+  - [NavigationBackButtonOptions(system api)](arkts-arkui-navigation-comp-navigationbackbuttonoptions-i-sys.md)<!--DelEnd-->
   - [NavigationCommonTitle](arkts-arkui-navigation-comp-navigationcommontitle-i.md)
   - [NavigationConfiguration](arkts-arkui-navigation-comp-navigationconfiguration-i.md)
   - [NavigationCustomTitle](arkts-arkui-navigation-comp-navigationcustomtitle-i.md)
   - [NavigationDividerStyle](arkts-arkui-navigation-comp-navigationdividerstyle-i.md)
   - [NavigationInterception](arkts-arkui-navigation-comp-navigationinterception-i.md)
   - [NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)
+  <!--Del-->
+  - [NavigationMenuItem(system api)](arkts-arkui-navigation-comp-navigationmenuitem-i-sys.md)<!--DelEnd-->
   - [NavigationMenuOptions](arkts-arkui-navigation-comp-navigationmenuoptions-i.md)
   - [NavigationOptions](arkts-arkui-navigation-comp-navigationoptions-i.md)
   - [NavigationTitleOptions](arkts-arkui-navigation-comp-navigationtitleoptions-i.md)
+  <!--Del-->
+  - [NavigationTitleOptions(system api)](arkts-arkui-navigation-comp-navigationtitleoptions-i-sys.md)<!--DelEnd-->
   - [NavigationToolbarOptions](arkts-arkui-navigation-comp-navigationtoolbaroptions-i.md)
   - [NavigationTransitionProxy](arkts-arkui-navigation-comp-navigationtransitionproxy-i.md)
   - [PopInfo](arkts-arkui-navigation-comp-popinfo-i.md)
@@ -1141,6 +1153,7 @@
   - [TemplateOptions](arkts-arkui-repeat-comp-templateoptions-i.md)
   - [VirtualScrollOptions](arkts-arkui-repeat-comp-virtualscrolloptions-i.md)
   - [RepeatArray](arkts-arkui-repeat-comp-repeatarray-t.md)
+  - [RepeatInterface](arkts-arkui-repeat-comp-repeatinterface-t.md)
   - [RepeatItemBuilder](arkts-arkui-repeat-comp-repeatitembuilder-t.md)
   - [TemplateTypedFunc](arkts-arkui-repeat-comp-templatetypedfunc-t.md)
   - [RepeatMemOptStrategy](arkts-arkui-repeat-comp-repeatmemoptstrategy-e.md)
@@ -1395,6 +1408,8 @@
   - [BarGridColumnOptions](arkts-arkui-tabs-comp-bargridcolumnoptions-i.md)
   - [DividerStyle](arkts-arkui-tabs-comp-dividerstyle-i.md)
   - [FloatingTabBarStyle](arkts-arkui-tabs-comp-floatingtabbarstyle-i.md)
+  <!--Del-->
+  - [FloatingTabBarStyle(system api)](arkts-arkui-tabs-comp-floatingtabbarstyle-i-sys.md)<!--DelEnd-->
   - [FloatingTabBarWidth](arkts-arkui-tabs-comp-floatingtabbarwidth-i.md)
   - [ScrollableBarModeOptions](arkts-arkui-tabs-comp-scrollablebarmodeoptions-i.md)
   - [TabContentAnimatedTransition](arkts-arkui-tabs-comp-tabcontentanimatedtransition-i.md)
@@ -1425,6 +1440,7 @@
   - [TabsCacheMode](arkts-arkui-tabs-comp-tabscachemode-e.md)
   - [TabsNestedScrollMode](arkts-arkui-tabs-comp-tabsnestedscrollmode-e.md)
   - [TabsSidebarDisplayStyle](arkts-arkui-tabs-comp-tabssidebardisplaystyle-e.md)
+  - [TabsSidebarStatus](arkts-arkui-tabs-comp-tabssidebarstatus-e.md)
 - [Text](arkts-arkui-text-comp.md)
   - [Text properties/events](arkts-arkui-text-comp-attribute.md)
   - [TextController](arkts-arkui-text-comp-textcontroller-c.md)
@@ -1563,6 +1579,7 @@
   - [WithTheme properties/events](arkts-arkui-withtheme-comp-attribute.md)
   - [WithThemeOptions](arkts-arkui-withtheme-comp-withthemeoptions-i.md)
   - [CustomTheme](arkts-arkui-withtheme-comp-customtheme-t.md)
+  - [WithThemeInterface](arkts-arkui-withtheme-comp-withthemeinterface-t.md)
 - [XComponent](arkts-arkui-xcomponent-comp.md)
   - [XComponent properties/events](arkts-arkui-xcomponent-comp-attribute.md)
   - [XComponentController](arkts-arkui-xcomponent-comp-xcomponentcontroller-c.md)

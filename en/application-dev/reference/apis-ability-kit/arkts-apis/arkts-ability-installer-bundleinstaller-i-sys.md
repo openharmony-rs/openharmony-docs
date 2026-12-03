@@ -553,6 +553,7 @@ Installs a specified app. This API uses a promise to return the result. Since AP
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | hapFilePaths | Array&lt;string&gt; | Yes | Path for storing the application package. The path should be the data directory where the HAP or APP is stored in the current app. When the path passed in is a directory, the directory can contain only the HAPs of the same app or one APP. The signatures of the HAPs of the same app must be consistent. |
+| installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | No | Parameters required for the installation. For details about their default values, see [InstallParam](arkts-ability-installer-installparam-i-sys.md).<br>**Since:** 9 - 11 |
 | installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | No | Parameters required for the installation. For details about their default values, see [InstallParam](arkts-ability-installer-installparam-i-sys.md).<br>**Since:** 12 |
 
 **Return value:**
@@ -829,6 +830,7 @@ Rolls back an application to the initial installation state. This API uses an as
 | [17700004](../errorcode-bundle.md#17700004-user-id-does-not-exist) | The specified user ID is not found. |
 | [17700073](../errorcode-bundle.md#17700073-installation-failure-caused-by-an-application-with-the-same-bundle-name-but-different-signature-information) | Failed to install the HAP because an application with the same <br>bundle name but different signature information exists on the device.<br>**Applicable version:** 13 and later |
 | [17700058](../errorcode-bundle.md#17700058-specified-application-cannot-be-installed-on-this-device-or-by-this-user) | Failed to install the HAP because this application is prohibited <br>from being installed on this device or by specified users.<br>**Applicable version:** 14 and later |
+| 17700063 | Failed to recover the app <br>because a recovery disposal rule exists.<br>**Applicable version:** 26.1.0 and later |
 
 <!--Del-->
 **Examples**
@@ -899,6 +901,7 @@ Rolls back an application to the initial installation state. This API uses an as
 | [17700001](../errorcode-bundle.md#17700001-bundle-name-does-not-exist) | The specified bundle name is not found. |
 | [17700073](../errorcode-bundle.md#17700073-installation-failure-caused-by-an-application-with-the-same-bundle-name-but-different-signature-information) | Failed to install the HAP because an application with the same <br>bundle name but different signature information exists on the device.<br>**Applicable version:** 13 and later |
 | [17700058](../errorcode-bundle.md#17700058-specified-application-cannot-be-installed-on-this-device-or-by-this-user) | Failed to install the HAP because this application is prohibited <br>from being installed on this device or by specified users.<br>**Applicable version:** 14 and later |
+| 17700063 | Failed to recover the app <br>because a recovery disposal rule exists.<br>**Applicable version:** 26.1.0 and later |
 
 <!--Del-->
 **Examples**
@@ -971,6 +974,7 @@ Rolls back an application to the initial installation state. This API uses a pro
 | [17700004](../errorcode-bundle.md#17700004-user-id-does-not-exist) | The specified user ID is not found. |
 | [17700073](../errorcode-bundle.md#17700073-installation-failure-caused-by-an-application-with-the-same-bundle-name-but-different-signature-information) | Failed to install the HAP because an application with the same <br>bundle name but different signature information exists on the device.<br>**Applicable version:** 13 and later |
 | [17700058](../errorcode-bundle.md#17700058-specified-application-cannot-be-installed-on-this-device-or-by-this-user) | Failed to install the HAP because this application is prohibited <br>from being installed on this device or by specified users.<br>**Applicable version:** 14 and later |
+| 17700063 | Failed to recover the app <br>because a recovery disposal rule exists.<br>**Applicable version:** 26.1.0 and later |
 
 <!--Del-->
 **Examples**
@@ -1240,6 +1244,7 @@ Uninstalls an application. This API uses a promise to return the result.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | bundleName | string | Yes | Name of the target bundle. |
+| installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | No | Specifies other parameters required for uninstallation. Default value: refer to the default values of [InstallParam](arkts-ability-installer-installparam-i-sys.md).<br>**Since:** 9 - 14 |
 | installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | No | Specifies other parameters required for uninstallation. Default value: refer to the default values of [InstallParam](arkts-ability-installer-installparam-i-sys.md).<br>**Since:** 15 |
 
 **Return value:**

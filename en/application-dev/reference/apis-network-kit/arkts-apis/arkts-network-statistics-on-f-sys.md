@@ -29,6 +29,7 @@ Subscribes to traffic change events. This API uses an asynchronous callback to r
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'netStatsChange' | Yes | Event type. This field has a fixed value of **netStatsChange**. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ iface: string, uid?: number }&gt; | Yes | Callback invoked when the traffic changes.<br>**Since:** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetStatsChangeInfo](arkts-network-statistics-netstatschangeinfo-i-sys.md)&gt; | Yes | Callback invoked when the traffic changes.<br>**Since:** 11 |
 
 **Error codes:**

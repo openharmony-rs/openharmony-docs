@@ -12,7 +12,7 @@ import { abilityToolAccessCtrl } from '@kit.AbilityKit';
 export function queryControlAppStatus(appInfo: AppInfo[]): Promise<ControlAppStatusResult[]>
 ```
 
-查询指定应用的控制权限状态。该函数检查输入列表中的每个应用程序是否被允许或拒绝被外部工具控制。结果列表与输入顺序相对应。
+查询指定应用的控制权限状态。使用Promise异步回调。检查输入列表中的每个应用是否被允许或拒绝被外部工具控制。结果列表与输入列表顺序一一对应。使用Promise异步回调。
 
 **起始版本：** 26.1.0
 
@@ -28,19 +28,19 @@ export function queryControlAppStatus(appInfo: AppInfo[]): Promise<ControlAppSta
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| appInfo | [AppInfo](arkts-ability-abilitytoolaccessctrl-appinfo-i.md)[] | 是 | 应用信息列表。 |
+| appInfo | [AppInfo](arkts-ability-abilitytoolaccessctrl-appinfo-i.md)[] | 是 | 应用信息列表，指定需要查询控制权限状态的应用。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;[ControlAppStatusResult](arkts-ability-abilitytoolaccessctrl-controlappstatusresult-i.md)[]&gt; | Promise对象，返回${ControlAppStatusResult[]}。 |
+| Promise&lt;[ControlAppStatusResult](arkts-ability-abilitytoolaccessctrl-controlappstatusresult-i.md)[]&gt; | Promise对象，返回控制权限状态结果列表，与输入列表顺序一一对应。 |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
-| 24010000 | Invalid parameter. appInfo is empty, bundleName is invalid, etc. |
-| 24010001 | Service is abnormal. possible cause: IPC failed. |
-| 24010002 | Common internal error. possible cause: dependent service unavailable, resource access failure, etc. |
+| [24010000](../errorcode-abilityToolAccessCtrl-sys.md#24010000-入参错误) | Invalid parameter. appInfo is empty, bundleName is invalid, etc. |
+| [24010001](../errorcode-abilityToolAccessCtrl-sys.md#24010001-系统服务工作异常) | Service is abnormal. possible cause: IPC failed. |
+| [24010002](../errorcode-abilityToolAccessCtrl-sys.md#24010002-服务内部错误) | Common internal error. possible cause: dependent service unavailable, resource access failure, etc. |

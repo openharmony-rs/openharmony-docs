@@ -14,84 +14,6 @@ When used as a **start** swipe-out item, it is displayed on the left of the **Li
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onAction
-
-```TypeScript
-onAction?: () => void
-```
-
-Callback invoked when the list item is released while in the delete area.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-SwipeActionItem-onAction?: () => void--><!--Device-SwipeActionItem-onAction?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onEnterActionArea
-
-```TypeScript
-onEnterActionArea?: () => void
-```
-
-Callback invoked each time the list item enters the delete area.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-SwipeActionItem-onEnterActionArea?: () => void--><!--Device-SwipeActionItem-onEnterActionArea?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onExitActionArea
-
-```TypeScript
-onExitActionArea?: () => void
-```
-
-Callback invoked each time the list item exits the delete area.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-SwipeActionItem-onExitActionArea?: () => void--><!--Device-SwipeActionItem-onExitActionArea?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onStateChange
-
-```TypeScript
-onStateChange?: (state: SwipeActionState) => void
-```
-
-Callback invoked when the swipe state of the list item changes.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SwipeActionItem-onStateChange?: (state: SwipeActionState) => void--><!--Device-SwipeActionItem-onStateChange?: (state: SwipeActionState) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| state | [SwipeActionState](arkts-arkui-listitem-comp-swipeactionstate-e.md) | Yes |  |
-
 ## actionAreaDistance
 
 ```TypeScript
@@ -142,7 +64,7 @@ builderComponent?: ComponentContent
 
 Swipe action item displayed when the list item is swiped left or right (in vertical list layout) or up or down (in horizontal list layout).
 
-**Type:** ComponentContent
+**Type:** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **Since:** 18
 
@@ -151,5 +73,85 @@ Swipe action item displayed when the list item is swiped left or right (in verti
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-SwipeActionItem-builderComponent?: ComponentContent--><!--Device-SwipeActionItem-builderComponent?: ComponentContent-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+onAction?: () => void
+```
+
+Callback invoked when the list item is released while in the delete area.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-SwipeActionItem-onAction?: () => void--><!--Device-SwipeActionItem-onAction?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onEnterActionArea
+
+```TypeScript
+onEnterActionArea?: () => void
+```
+
+Callback invoked each time the list item enters the delete area.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-SwipeActionItem-onEnterActionArea?: () => void--><!--Device-SwipeActionItem-onEnterActionArea?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onExitActionArea
+
+```TypeScript
+onExitActionArea?: () => void
+```
+
+Callback invoked each time the list item exits the delete area.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-SwipeActionItem-onExitActionArea?: () => void--><!--Device-SwipeActionItem-onExitActionArea?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onStateChange
+
+```TypeScript
+onStateChange?: (state: SwipeActionState) => void
+```
+
+Callback invoked when the swipe state of the list item changes.
+
+**Type:** (state: SwipeActionState) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SwipeActionItem-onStateChange?: (state: SwipeActionState) => void--><!--Device-SwipeActionItem-onStateChange?: (state: SwipeActionState) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

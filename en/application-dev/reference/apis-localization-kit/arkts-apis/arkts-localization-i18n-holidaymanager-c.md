@@ -97,22 +97,6 @@ Obtains the holiday information list of the specified year.
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | [890001](../errorcode-i18n.md#890001-parameter-error) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-import { i18n } from '@kit.LocalizationKit';
-
-try {
-  // Replace /system/lib/US.ics with the actual ICS file path.
-  let holidayManager: i18n.HolidayManager = new i18n.HolidayManager('/system/lib/US.ics');
-  let holidayInfoItemArray: Array<i18n.HolidayInfoItem> = holidayManager.getHolidayInfoItemArray(2023);
-} catch (error) {
-  let err: BusinessError = error as BusinessError;
-  console.error(`call holidayManager.getHolidayInfoItemArray failed, error code: ${err.code}, message: ${err.message}.`);
-}
-```
-
 ## isHoliday
 
 ```TypeScript

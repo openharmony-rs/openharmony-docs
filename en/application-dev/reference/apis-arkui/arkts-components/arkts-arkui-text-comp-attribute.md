@@ -38,6 +38,7 @@ A positive value moves the content upwards, while a negative value moves it down
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; string | Yes | Offset of the text baseline. If the value is set to a percentage, the value is displayed as 0. <br>Unit: fp. <br>The Resource type is supported since API version 20.<br>**Since:** 7 - 19 |
 | value | number &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Offset of the text baseline. If the value is set to a percentage, the value is displayed as 0. <br>Unit: fp. <br>The Resource type is supported since API version 20.<br>**Since:** 20 |
 
 ## bindSelectionMenu
@@ -86,7 +87,7 @@ When [copyOption](#copyoption) is set to **CopyOptions.None**, the setting of th
 | spanType | [TextSpanType](arkts-arkui-text-comp-textspantype-e.md) | Yes | Span type of the menu. |
 | content | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Content of the menu. |
 | responseType | [TextResponseType](arkts-arkui-text-comp-textresponsetype-e.md) | Yes | Response type of the menu. |
-| options | SelectionMenuOptions | No | Options of the selection menu, which are used to customize the menu behavior. The options include callback configuration items such as menu appearance, disappearance, display, and hiding. <br>Default value: If this parameter is not set, the default selection menu configuration is used. |
+| options | [SelectionMenuOptions](arkts-arkui-richeditor-comp-selectionmenuoptions-i.md) | No | Options of the selection menu, which are used to customize the menu behavior. The options include callback configuration items such as menu appearance, disappearance, display, and hiding. <br>Default value: If this parameter is not set, the default selection menu configuration is used. |
 
 ## caretColor
 
@@ -275,6 +276,7 @@ Style and color of the text decorative line. If this API is not used, the defaul
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Style of the text decorative line. <br>**NOTE:** <br>The **style** parameter cannot be used in widgets.<br>**Since:** 7 - 11 |
 | value | [DecorationStyleInterface](../arkts-apis/arkts-arkui-decorationstyleinterface-i.md) | Yes | Style of the text decorative line. <br>**NOTE:** <br>The **style** parameter cannot be used in widgets.<br>**Since:** 12 |
 
 ## draggable
@@ -781,6 +783,7 @@ It is only effective for the **Text** component, not for its child components.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string | Yes | Font weight of the text. <br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. If the input value exceeds the value range or does not meet the interval requirements, the default value is used. <br>The Resource type is supported since API version 20.<br>**Since:** 7 - 19 |
 | value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Font weight of the text. <br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. If the input value exceeds the value range or does not meet the interval requirements, the default value is used. <br>The Resource type is supported since API version 20.<br>**Since:** 20 |
 
 ## fontWeight
@@ -809,6 +812,7 @@ It is only effective for the **Text** component, not for its child components.<!
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| weight | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string | Yes | Font weight. <br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. <br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used. <br>The Resource type is supported since API version 20.<br>**Since:** 12 - 19 |
 | weight | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Font weight. <br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. The default value is **400**. For the string type, only strings of the number type are supported, for example, **"400"**, **"bold"**, **"bolder"**, **"lighter"**, **"regular"**, and **"medium"**, which correspond to the enumerated values in **FontWeight**. If the value is too large, truncation may occur in different fonts. <br>If the input value exceeds the value range, the default value is used. If the input value does not meet the interval requirements, and **enableVariableFontWeight** of **fontWeightConfigs** is set to **true**, the input value is used. If **enableVariableFontWeight** is set to **false**, the default value is used. <br>The Resource type is supported since API version 20.<br>**Since:** 20 |
 | options | [FontSettingOptions](../arkts-apis/arkts-arkui-fontsettingoptions-i.md) | No | Font configuration options, which are used to enable the variable font weight adjustment feature. This parameter is required (set **enableVariableFontWeight** to **true**) when the font weight attribute of a variable font needs to be fine-tuned. If this parameter is not passed, the default font configuration is used (variable font weight adjustment is disabled, and only font weights that are multiples of 100 are supported). <br>If **enableVariableFontWeight** is set to **false**, variable font weight adjustment is disabled: If the value of **weight** is a multiple of 100, the font weight is the value of **weight**. If the value of **weight** is not a multiple of 100, the font weight is 400. If **enableVariableFontWeight** is set to **true**, variable font weight adjustment is enabled: The font weight is the value of **weight** when **weight** is set to any integer. |
 
@@ -952,6 +956,7 @@ This setting applies to every character, including those at line endings.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; string | Yes | Letter spacing. <br>Unit: [fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#basic-pixel-units) <br>The Resource type is supported since API version 20.<br>**Since:** 7 - 19 |
 | value | number &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Letter spacing. <br>Unit: [fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#basic-pixel-units) <br>The Resource type is supported since API version 20.<br>**Since:** 20 |
 
 ## lineBreakStrategy
@@ -1025,10 +1030,10 @@ The line height equals the input parameter **value** multiplied by **fontHeight*
 > **NOTE:** 
 > 
 > When **lineHeightMultiple** is set to a valid value and [lineHeight](#lineheight) or
-> [lineSpacing](#linespacing-1) is set at the same time, only
+> [lineSpacing](#linespacing) is set at the same time, only
 > **lineHeightMultiple** takes effect. If the value of **lineHeightMultiple** is less than 0, it does not take
 > effect. In this case, use [lineHeight](#lineheight) and
-> [lineSpacing](#linespacing-1) to set the line height and line spacing.
+> [lineSpacing](#linespacing) to set the line height and line spacing.
 
 **Since:** 22
 
@@ -1046,7 +1051,7 @@ The line height equals the input parameter **value** multiplied by **fontHeight*
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; undefined | Yes | Line height multiple. <br>Value range: [0, +∞) <br>**NOTE:** <br>- Values less than 0 does not take effect. <br>- Value **0** functions the same as **1**, leaving line height unchanged. <br>- Decimal values are supported. <br>- If the value is **undefined**, the default line height is used. |
+| value | number &#124; undefined | Yes | Line height multiple. <br>Value range: [0, +∞) <br>**NOTE:** <br>- Values less than 0 does not take effect. <br>- Value **0** functions the same as **1**, leaving line height unchanged. <br>- Decimal values are supported. <br>- If the value is **undefined**, the default line height is used. @returns { TextAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 22 dynamic |
 
 ## lineSpacing
 
@@ -1072,7 +1077,7 @@ If this parameter and [lineHeightMultiple](#lineheightmultiple) are set at the s
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Line spacing. <br>The value range is [0, +∞). If the value is less than 0, the default value **0** is used. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Line spacing. <br>The value range is [0, +∞). If the value is less than 0, the default value **0** is used. @returns { TextAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 ## lineSpacing
 
@@ -1098,7 +1103,7 @@ If this parameter and [lineHeightMultiple](#lineheightmultiple) are set at the s
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Line spacing. Values less than or equal to 0 are treated as the default value **0**. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Line spacing. Values less than or equal to 0 are treated as the default value **0**. |
 | options | [LineSpacingOptions](../arkts-apis/arkts-arkui-linespacingoptions-i.md) | No | Line spacing configuration options. <br>Default value: **{ onlyBetweenLines: false }** |
 
 ## marqueeOptions
@@ -1149,7 +1154,7 @@ Sets the maximum font scale factor for text.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| scale | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Maximum font scale factor for text. <br>Value range: [1, +∞) <br>**NOTE:** <br>Values less than 1 are treated as **1**. Other invalid values are ineffective by default. |
+| scale | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Maximum font scale factor for text. <br>Value range: [1, +∞) <br>**NOTE:** <br>Values less than 1 are treated as **1**. Other invalid values are ineffective by default. @returns { TextAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 20 |
 
 ## maxFontSize
 
@@ -1211,7 +1216,7 @@ If **maxLineHeight** is less than **minLineHeight**, **maxLineHeight** takes eff
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics &#124; undefined | Yes | Maximum line height of text. Percentage values are not supported. <br>Values less than or equal to 0 are treated as **0**. When the value is set to **0**, the maximum line height is unrestricted. <br>If the value is **undefined**, this parameter does not take effect. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | Yes | Maximum line height of text. Percentage values are not supported. <br>Values less than or equal to 0 are treated as **0**. When the value is set to **0**, the maximum line height is unrestricted. <br>If the value is **undefined**, this parameter does not take effect. |
 
 ## maxLines
 
@@ -1321,7 +1326,7 @@ Sets the minimum line height of text. If the value is less than or equal to 0, t
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics &#124; undefined | Yes | Minimum line height of text. Percentage values are not supported. <br>Values less than or equal to 0 are treated as **0**. <br>If the value is **undefined**, this parameter does not take effect. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | Yes | Minimum line height of text. Percentage values are not supported. <br>Values less than or equal to 0 are treated as **0**. <br>If the value is **undefined**, this parameter does not take effect. |
 
 ## minLines
 
@@ -1401,7 +1406,7 @@ Called when the marquee animation reaches the specified state.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[MarqueeState](arkts-arkui-text-comp-marqueestate-e.md)&gt; | Yes | The callback parameter specifies the state that triggers the callback. The state is defined by the **MarqueeState** enumeration, for example, starting scrolling, completing a scrolling, completing scrolling, or stopping scrolling. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[MarqueeState](arkts-arkui-text-comp-marqueestate-e.md)&gt; | Yes | The callback parameter specifies the state that triggers the callback. The state is defined by the **MarqueeState** enumeration, for example, starting scrolling, completing a scrolling, completing scrolling, or stopping scrolling. |
 
 ## onTextSelectionChange
 
@@ -1459,7 +1464,7 @@ Called before the copy operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string, boolean&gt; | Yes | The string type indicates the text to be copied. <br>The boolean type indicates whether the text can be copied. The value **true** means yes and **false** means no. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string, boolean&gt; | Yes | The string type indicates the text to be copied. <br>The boolean type indicates whether the text can be copied. The value **true** means yes and **false** means no. |
 
 ## optimizeTrailingSpace
 
@@ -1750,7 +1755,7 @@ Sets the text stroke width.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | Yes | Text stroke width. When the unit of **LengthMetrics** is **px**:<br>Values &lt; 0: solid text.<br>Values &gt; 0: outlined text. <br>Default value: **0** (no stroke). |
+| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | Yes | Text stroke width. When the unit of **LengthMetrics** is **px**:<br>Values &lt; 0: solid text.<br>Values &gt; 0: outlined text. <br>Default value: **0** (no stroke). |
 
 ## tailIndents
 
@@ -1774,7 +1779,7 @@ Sets the indent of the text tail. If this API is not called, the default indent 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics &#124; Array&lt;LengthMetrics&gt;&gt; | Yes | Tail indentation of each line of text. If a single **LengthMetrics** value is provided, all lines share the same tail indentation. If an array is provided, the *i*th element specifies the tail indentation for the *i*th line. If the number of text lines exceeds the array length, the last element in the array is used for the remaining lines. The value cannot be in percentage. <br>The value must be greater than or equal to 0. If the value is a negative number, the default value is used. |
+| value | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; Array&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt;&gt; | Yes | Tail indentation of each line of text. If a single **LengthMetrics** value is provided, all lines share the same tail indentation. If an array is provided, the *i*th element specifies the tail indentation for the *i*th line. If the number of text lines exceeds the array length, the last element in the array is used for the remaining lines. The value cannot be in percentage. <br>The value must be greater than or equal to 0. If the value is a negative number, the default value is used. |
 
 ## textAlign
 
@@ -2017,6 +2022,7 @@ Since API version 11, this API supports input parameters in an array to implemen
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) | Yes | Text shadow effect, which is used to configure the visual effect of the text shadow. **ShadowOptions** contains configuration items such as **radius** (shadow radius), **color** (shadow color), **offsetX** (horizontal offset), and **offsetY** (vertical offset). Intelligent color extraction is not supported for the **type**, **fill**, and **color** fields. Since API version 11, input parameters can be passed in an array to implement multiple text shadows.<br>**Since:** 10 |
 | value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) &#124; Array&lt;[ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md)&gt; | Yes | Text shadow effect, which is used to configure the visual effect of the text shadow. **ShadowOptions** contains configuration items such as **radius** (shadow radius), **color** (shadow color), **offsetX** (horizontal offset), and **offsetY** (vertical offset). Intelligent color extraction is not supported for the **type**, **fill**, and **color** fields. Since API version 11, input parameters can be passed in an array to implement multiple text shadows.<br>**Since:** 11 |
 
 ## textVerticalAlign

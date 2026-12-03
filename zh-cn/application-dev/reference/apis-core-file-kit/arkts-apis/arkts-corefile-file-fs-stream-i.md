@@ -4,7 +4,7 @@
 declare interface Stream
 ```
 
-文件流，提供流式读写文件数据的能力，使用完毕后需调用close关闭。在调用Stream的方法前，需要先通过[fileIo.createStream](arkts-corefile-file-fs.md)方法或者[fileIo.fdopenStream](arkts-corefile-file-fs.md)（同步或异步）来构建一个Stream实例。
+文件流，提供流式读写文件数据的能力，使用完毕后需调用close关闭。在调用Stream的方法前，需要先通过[fileIo.createStream](../../../reference/apis-core-file-kit/js-apis-file-fs.md#fileiocreatestream)方法或者[fileIo.fdopenStream](../../../reference/apis-core-file-kit/js-apis-file-fs.md#fileiofdopenstream)（同步或异步）来构建一个Stream实例。
 
 **起始版本：** 9
 
@@ -325,6 +325,7 @@ read(
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer | 是 | 用于读取文件的缓冲区。 |
+| options | object | 否 | 读取配置。<br>**适用版本：** 9 - 10 |
 | options | [ReadOptions](arkts-corefile-file-fs-readoptions-i.md) | 否 | 支持如下选项：<br>- length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。<br>- offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br>**适用版本：** 11 |
 
 **返回值：**
@@ -453,6 +454,7 @@ read(
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer | 是 | 用于读取文件的缓冲区。 |
+| options | object | 是 | 读取配置。<br>**适用版本：** 9 - 10 |
 | options | [ReadOptions](arkts-corefile-file-fs-readoptions-i.md) | 是 | 支持如下选项：<br>- length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。<br>- offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br>**适用版本：** 11 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | 是 | 回调函数，返回读取的结果，单位为Byte。 |
 
@@ -519,6 +521,7 @@ readSync(
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer | 是 | 用于读取文件的缓冲区。 |
+| options | object | 否 | 读取配置。<br>**适用版本：** 9 - 10 |
 | options | [ReadOptions](arkts-corefile-file-fs-readoptions-i.md) | 否 | 支持如下选项：<br>- length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。<br>- offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br><br>**适用版本：** 11 |
 
 **返回值：**
@@ -582,6 +585,7 @@ write(
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer &#124; string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| options | object | 否 | 写入配置。<br>**适用版本：** 9 - 10 |
 | options | [WriteOptions](arkts-corefile-file-fs-writeoptions-i.md) | 否 | 支持如下选项：<br>- length，number类型，表示期望写入数据的长度，单位为Byte。默认缓冲区长度。<br>- offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br>- encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认'utf-8'。仅支持'utf-8'。<br>**适用版本：** 11 |
 
 **返回值：**
@@ -712,6 +716,7 @@ write(
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer &#124; string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| options | object | 是 | 写入配置。<br>**适用版本：** 9 - 10 |
 | options | [WriteOptions](arkts-corefile-file-fs-writeoptions-i.md) | 是 | 支持如下选项：<br>- length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br>         - offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br>         - encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认'utf-8'。仅支持'utf-8'。<br>**适用版本：** 11 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | 是 | 回调函数，返回实际写入的数据长度，单位为Byte。 |
 
@@ -781,6 +786,7 @@ writeSync(
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer &#124; string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| options | object | 否 | 写入配置。<br>**适用版本：** 9 - 10 |
 | options | [WriteOptions](arkts-corefile-file-fs-writeoptions-i.md) | 否 | 支持如下选项：<br>- length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br>           - offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br>           - encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认'utf-8'。仅支持'utf-8'。<br>**适用版本：** 11 |
 
 **返回值：**

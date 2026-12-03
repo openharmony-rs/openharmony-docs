@@ -38,6 +38,8 @@ onRequestRedirected: (request: Want) => void
 > 
 > 从API version 8开始支持，从API version 9开始废弃。建议使用[onRequestRedirected](arkts-basicservices-appaccount-authcallback-i.md#onrequestredirected)替代。
 
+**类型：** (request: Want) =&gt; void
+
 **起始版本：** 8
 
 **废弃版本：** 9
@@ -47,12 +49,6 @@ onRequestRedirected: (request: Want) => void
 <!--Device-AuthenticatorCallback-onRequestRedirected: (request: Want) => void--><!--Device-AuthenticatorCallback-onRequestRedirected: (request: Want) => void-End-->
 
 **系统能力：** SystemCapability.Account.AppAccount
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| request | [Want](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-want-want-c.md) | 是 |  |
 
 **示例**
 
@@ -92,6 +88,8 @@ onResult: (code: number, result: { [key: string]: any }) => void
 > 
 > 从API version 8开始支持，从API version 9开始废弃。建议使用[onResult](arkts-basicservices-appaccount-authcallback-i.md#onresult)替代。
 
+**类型：** (code: number, result: { [key: string]: any }) =&gt; void
+
 **起始版本：** 8
 
 **废弃版本：** 9
@@ -101,13 +99,6 @@ onResult: (code: number, result: { [key: string]: any }) => void
 <!--Device-AuthenticatorCallback-onResult: (code: number, result: { [key: string]: any }) => void--><!--Device-AuthenticatorCallback-onResult: (code: number, result: { [key: string]: any }) => void-End-->
 
 **系统能力：** SystemCapability.Account.AppAccount
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| code | number | 是 |  |
-| result | { [key: string]: any } | 是 |  |
 
 **示例**
 

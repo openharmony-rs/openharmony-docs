@@ -542,16 +542,6 @@ Obtains the type of this MIFARE Classic tag.
 | --- | --- |
 | [tag.MifareClassicType](arkts-connectivity-tag-mifareclassictype-e.md) | Type of the MIFARE Classic tag obtained. |
 
-**Examples**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// Obtain the correct MIFARE Classic tag by using the tag.TagInfo API in @ohos.nfc.tag.
-let getType : tag.MifareClassicType = mifareClassic.getType();
-console.info("mifareClassic getType: " + getType);
-```
-
 ## incrementBlock
 
 ```TypeScript

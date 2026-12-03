@@ -26,6 +26,8 @@ complete?: () => void
 
 Called when the execution is completed.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 6
@@ -44,6 +46,8 @@ fail?: (data: string, code: number) => void
 
 Called when the stored content fails to be deleted.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 6
@@ -51,31 +55,6 @@ Called when the stored content fails to be deleted.
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-DeleteStorageOptions-fail?: (data: string, code: number) => void--><!--Device-DeleteStorageOptions-fail?: (data: string, code: number) => void-End-->
-
-**System capability:** SystemCapability.DistributedDataManager.Preferences.Core.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success?: () => void
-```
-
-Called when the stored content is deleted successfully.
-
-**Since:** 3
-
-**Deprecated since:** 6
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-DeleteStorageOptions-success?: () => void--><!--Device-DeleteStorageOptions-success?: () => void-End-->
 
 **System capability:** SystemCapability.DistributedDataManager.Preferences.Core.Lite
 
@@ -96,5 +75,25 @@ Content index. the value contains a maximum of 32 characters and cannot contain 
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-DeleteStorageOptions-key: string--><!--Device-DeleteStorageOptions-key: string-End-->
+
+**System capability:** SystemCapability.DistributedDataManager.Preferences.Core.Lite
+
+## success
+
+```TypeScript
+success?: () => void
+```
+
+Called when the stored content is deleted successfully.
+
+**Type:** () =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 6
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-DeleteStorageOptions-success?: () => void--><!--Device-DeleteStorageOptions-success?: () => void-End-->
 
 **System capability:** SystemCapability.DistributedDataManager.Preferences.Core.Lite

@@ -43,7 +43,7 @@ closeCustomDialog<T extends Object>(dialogContent: ComponentContent<T>): Promise
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-closeCustomDialog&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;): Promise&lt;void&gt;--><!--Device-PromptAction-closeCustomDialog&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-closeCustomDialog<T extends Object>(dialogContent: ComponentContent<T>): Promise<void>--><!--Device-PromptAction-closeCustomDialog<T extends Object>(dialogContent: ComponentContent<T>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -235,7 +235,7 @@ closeMenu<T extends Object>(content: ComponentContent<T>): Promise<void>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-closeMenu&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;): Promise&lt;void&gt;--><!--Device-PromptAction-closeMenu&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-closeMenu<T extends Object>(content: ComponentContent<T>): Promise<void>--><!--Device-PromptAction-closeMenu<T extends Object>(content: ComponentContent<T>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -329,7 +329,7 @@ closePopup<T extends Object>(content: ComponentContent<T>): Promise<void>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-closePopup&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;): Promise&lt;void&gt;--><!--Device-PromptAction-closePopup&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-closePopup<T extends Object>(content: ComponentContent<T>): Promise<void>--><!--Device-PromptAction-closePopup<T extends Object>(content: ComponentContent<T>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -581,7 +581,7 @@ openCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options?:
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-openCustomDialog&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;, options?: promptAction.BaseDialogOptions): Promise&lt;void&gt;--><!--Device-PromptAction-openCustomDialog&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;, options?: promptAction.BaseDialogOptions): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-openCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options?: promptAction.BaseDialogOptions): Promise<void>--><!--Device-PromptAction-openCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options?: promptAction.BaseDialogOptions): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -608,7 +608,7 @@ openCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options?:
 
 **示例**
 
-该示例通过监听[@ohos.app.ability.Configuration (环境变量)](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-configuration-configuration-i.md)（系统语言、深浅色等）的变化，调用ComponentContent&lt;T&gt; 的[update](arkts-arkui-arkui-uicontext-dialogpresenter-c.md#update)和updateConfiguration实现自定义弹窗的数据更新及节点的全量刷新。
+该示例通过监听[@ohos.app.ability.Configuration (环境变量)](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-configuration-configuration-i.md)（系统语言、深浅色等）的变化，调用ComponentContent<T> 的[update](arkts-arkui-arkui-uicontext-dialogpresenter-c.md#update)和updateConfiguration实现自定义弹窗的数据更新及节点的全量刷新。
 
 ```TypeScript
 import { ComponentContent } from '@kit.ArkUI';
@@ -719,7 +719,7 @@ openCustomDialog(options: promptAction.CustomDialogOptions): Promise<number>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-openCustomDialog(options: promptAction.CustomDialogOptions): Promise&lt;number&gt;--><!--Device-PromptAction-openCustomDialog(options: promptAction.CustomDialogOptions): Promise&lt;number&gt;-End-->
+<!--Device-PromptAction-openCustomDialog(options: promptAction.CustomDialogOptions): Promise<number>--><!--Device-PromptAction-openCustomDialog(options: promptAction.CustomDialogOptions): Promise<number>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -834,7 +834,7 @@ openCustomDialogWithController<T extends Object>(dialogContent: ComponentContent
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-openCustomDialogWithController&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;, controller: promptAction.DialogController,    options?: promptAction.BaseDialogOptions): Promise&lt;void&gt;--><!--Device-PromptAction-openCustomDialogWithController&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;, controller: promptAction.DialogController,    options?: promptAction.BaseDialogOptions): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-openCustomDialogWithController<T extends Object>(dialogContent: ComponentContent<T>, controller: promptAction.DialogController,    options?: promptAction.BaseDialogOptions): Promise<void>--><!--Device-PromptAction-openCustomDialogWithController<T extends Object>(dialogContent: ComponentContent<T>, controller: promptAction.DialogController,    options?: promptAction.BaseDialogOptions): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -950,7 +950,7 @@ openMenu<T extends Object>(content: ComponentContent<T>, target: TargetInfo, opt
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-openMenu&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, target: TargetInfo, options?: MenuOptions): Promise&lt;void&gt;--><!--Device-PromptAction-openMenu&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, target: TargetInfo, options?: MenuOptions): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-openMenu<T extends Object>(content: ComponentContent<T>, target: TargetInfo, options?: MenuOptions): Promise<void>--><!--Device-PromptAction-openMenu<T extends Object>(content: ComponentContent<T>, target: TargetInfo, options?: MenuOptions): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1053,7 +1053,7 @@ openPopup<T extends Object>(content: ComponentContent<T>, target: TargetInfo, op
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-openPopup&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, target: TargetInfo, options?: PopupCommonOptions): Promise&lt;void&gt;--><!--Device-PromptAction-openPopup&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, target: TargetInfo, options?: PopupCommonOptions): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-openPopup<T extends Object>(content: ComponentContent<T>, target: TargetInfo, options?: PopupCommonOptions): Promise<void>--><!--Device-PromptAction-openPopup<T extends Object>(content: ComponentContent<T>, target: TargetInfo, options?: PopupCommonOptions): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1181,7 +1181,7 @@ openToast(options: promptAction.ShowToastOptions): Promise<number>
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-openToast(options: promptAction.ShowToastOptions): Promise&lt;number&gt;--><!--Device-PromptAction-openToast(options: promptAction.ShowToastOptions): Promise&lt;number&gt;-End-->
+<!--Device-PromptAction-openToast(options: promptAction.ShowToastOptions): Promise<number>--><!--Device-PromptAction-openToast(options: promptAction.ShowToastOptions): Promise<number>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1268,7 +1268,7 @@ presentCustomDialog(builder: CustomBuilder | CustomBuilderWithId, controller?: p
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-presentCustomDialog(builder: CustomBuilder | CustomBuilderWithId, controller?: promptAction.DialogController,    options?: promptAction.DialogOptions): Promise&lt;number&gt;--><!--Device-PromptAction-presentCustomDialog(builder: CustomBuilder | CustomBuilderWithId, controller?: promptAction.DialogController,    options?: promptAction.DialogOptions): Promise&lt;number&gt;-End-->
+<!--Device-PromptAction-presentCustomDialog(builder: CustomBuilder | CustomBuilderWithId, controller?: promptAction.DialogController,    options?: promptAction.DialogOptions): Promise<number>--><!--Device-PromptAction-presentCustomDialog(builder: CustomBuilder | CustomBuilderWithId, controller?: promptAction.DialogController,    options?: promptAction.DialogOptions): Promise<number>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1385,7 +1385,7 @@ showActionMenu(options: promptAction.ActionMenuOptions, callback: AsyncCallback<
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions, callback: AsyncCallback&lt;promptAction.ActionMenuSuccessResponse&gt;): void--><!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions, callback: AsyncCallback&lt;promptAction.ActionMenuSuccessResponse&gt;): void-End-->
+<!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions, callback: AsyncCallback<promptAction.ActionMenuSuccessResponse>): void--><!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions, callback: AsyncCallback<promptAction.ActionMenuSuccessResponse>): void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1403,132 +1403,6 @@ showActionMenu(options: promptAction.ActionMenuOptions, callback: AsyncCallback<
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
 | [100001](../errorcode-internal.md#100001-接口调用异常错误码) | Internal error. |
 
-**示例**
-
-```TypeScript
-import { PromptAction, promptAction } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  promptAction: PromptAction = this.getUIContext().getPromptAction();
-
-  build() {
-    Column() {
-      Button('showActionMenu')
-        .onClick(() => {
-          try {
-            this.promptAction.showActionMenu({
-              title: 'Title Info',
-              buttons: [
-                {
-                  text: 'item1',
-                  color: '#666666'
-                },
-                {
-                  text: 'item2',
-                  color: '#000000'
-                }
-              ]
-            }, (err: BusinessError, data: promptAction.ActionMenuSuccessResponse) => {
-              if (err) {
-                console.error('showActionMenu err: ' + err);
-                return;
-              }
-              console.info('showActionMenu success callback, click button: ' + data.index);
-            });
-          } catch (error) {
-            let message = (error as BusinessError).message;
-            let code = (error as BusinessError).code;
-            console.error(`showActionMenu args error code is ${code}, message is ${message}`);
-          };
-        })
-    }.height('100%').width('100%').justifyContent(FlexAlign.Center)
-  }
-}
-```
-
-该示例通过调用showActionMenu接口，展示了弹出操作菜单以及通过Promise获取响应结果的功能。
-
-```TypeScript
-import { PromptAction } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  promptAction: PromptAction = this.getUIContext().getPromptAction();
-
-  build() {
-    Column() {
-      Button('showActionMenu')
-        .onClick(() => {
-          this.promptAction.showActionMenu({
-            title: 'showActionMenu Title Info',
-            buttons: [
-              {
-                text: 'item1',
-                color: '#666666'
-              },
-              {
-                text: 'item2',
-                color: '#000000'
-              },
-            ]
-          })
-            .then(data => {
-              console.info('showActionMenu success, click button: ' + data.index);
-            })
-            .catch((err: BusinessError) => {
-              console.error(`showActionMenu error code is ${err.code}, message is ${err.message}`);
-            })
-        })
-    }.height('100%').width('100%').justifyContent(FlexAlign.Center)
-  }
-}
-```
-
-该示例通过调用showActionMenu接口，展示了弹出操作菜单以及返回菜单响应结果的功能。
-
-```TypeScript
-import { PromptAction } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  promptAction: PromptAction = this.getUIContext().getPromptAction();
-
-  build() {
-    Column() {
-      Button('showActionMenu')
-        .onClick(() => {
-          try {
-            this.promptAction.showActionMenu({
-              title: 'Title Info',
-              buttons: [
-                {
-                  text: 'item1',
-                  color: '#666666'
-                },
-                {
-                  text: 'item2',
-                  color: '#000000'
-                }
-              ]
-            }, { index: 0 });
-          } catch (error) {
-            let message = (error as BusinessError).message;
-            let code = (error as BusinessError).code;
-            console.error(`showActionMenu args error code is ${code}, message is ${message}`);
-          }
-        })
-    }.height('100%').width('100%').justifyContent(FlexAlign.Center)
-  }
-}
-```
-
 ## showActionMenu
 
 ```TypeScript
@@ -1543,7 +1417,7 @@ showActionMenu(options: promptAction.ActionMenuOptions): Promise<promptAction.Ac
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions): Promise&lt;promptAction.ActionMenuSuccessResponse&gt;--><!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions): Promise&lt;promptAction.ActionMenuSuccessResponse&gt;-End-->
+<!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions): Promise<promptAction.ActionMenuSuccessResponse>--><!--Device-PromptAction-showActionMenu(options: promptAction.ActionMenuOptions): Promise<promptAction.ActionMenuSuccessResponse>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1642,10 +1516,6 @@ showActionMenu(options: promptAction.ActionMenuOptions, callback: promptAction.A
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
 | [100001](../errorcode-internal.md#100001-接口调用异常错误码) | Internal error. |
 
-**示例**
-
-参见 [showActionMenu](#showactionmenu)
-
 ## showDialog
 
 ```TypeScript
@@ -1660,7 +1530,7 @@ showDialog(options: promptAction.ShowDialogOptions, callback: AsyncCallback<prom
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions, callback: AsyncCallback&lt;promptAction.ShowDialogSuccessResponse&gt;): void--><!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions, callback: AsyncCallback&lt;promptAction.ShowDialogSuccessResponse&gt;): void-End-->
+<!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions, callback: AsyncCallback<promptAction.ShowDialogSuccessResponse>): void--><!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions, callback: AsyncCallback<promptAction.ShowDialogSuccessResponse>): void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1741,7 +1611,7 @@ showDialog(options: promptAction.ShowDialogOptions): Promise<promptAction.ShowDi
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions): Promise&lt;promptAction.ShowDialogSuccessResponse&gt;--><!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions): Promise&lt;promptAction.ShowDialogSuccessResponse&gt;-End-->
+<!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions): Promise<promptAction.ShowDialogSuccessResponse>--><!--Device-PromptAction-showDialog(options: promptAction.ShowDialogOptions): Promise<promptAction.ShowDialogSuccessResponse>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1900,7 +1770,7 @@ updateCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-updateCustomDialog&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;, options: promptAction.BaseDialogOptions): Promise&lt;void&gt;--><!--Device-PromptAction-updateCustomDialog&lt;T extends Object&gt;(dialogContent: ComponentContent&lt;T&gt;, options: promptAction.BaseDialogOptions): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-updateCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options: promptAction.BaseDialogOptions): Promise<void>--><!--Device-PromptAction-updateCustomDialog<T extends Object>(dialogContent: ComponentContent<T>, options: promptAction.BaseDialogOptions): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2011,7 +1881,7 @@ updateMenu<T extends Object>(content: ComponentContent<T>, options: MenuOptions,
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-updateMenu&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, options: MenuOptions, partialUpdate?: boolean): Promise&lt;void&gt;--><!--Device-PromptAction-updateMenu&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, options: MenuOptions, partialUpdate?: boolean): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-updateMenu<T extends Object>(content: ComponentContent<T>, options: MenuOptions, partialUpdate?: boolean): Promise<void>--><!--Device-PromptAction-updateMenu<T extends Object>(content: ComponentContent<T>, options: MenuOptions, partialUpdate?: boolean): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -2113,7 +1983,7 @@ updatePopup<T extends Object>(content: ComponentContent<T>, options: PopupCommon
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PromptAction-updatePopup&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, options: PopupCommonOptions, partialUpdate?: boolean): Promise&lt;void&gt;--><!--Device-PromptAction-updatePopup&lt;T extends Object&gt;(content: ComponentContent&lt;T&gt;, options: PopupCommonOptions, partialUpdate?: boolean): Promise&lt;void&gt;-End-->
+<!--Device-PromptAction-updatePopup<T extends Object>(content: ComponentContent<T>, options: PopupCommonOptions, partialUpdate?: boolean): Promise<void>--><!--Device-PromptAction-updatePopup<T extends Object>(content: ComponentContent<T>, options: PopupCommonOptions, partialUpdate?: boolean): Promise<void>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

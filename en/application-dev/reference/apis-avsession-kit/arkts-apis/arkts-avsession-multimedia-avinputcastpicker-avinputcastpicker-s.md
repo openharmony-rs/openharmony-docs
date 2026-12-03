@@ -20,22 +20,6 @@ Picker used to show available input devices. @struct { AVInputCastPicker }
 import { AVInputCastPicker } from '@kit.AVSessionKit';
 ```
 
-## onStateChange
-
-```TypeScript
-onStateChange?: OnPickerStateCallback
-```
-
-Called when the component state changes.
-
-**Since:** 20
-
-**Atomic service API:** This API can be used in atomic services since API version 20.
-
-<!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback--><!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback-End-->
-
-**System capability:** SystemCapability.Multimedia.AVSession.AVInputCast
-
 ## customPicker
 
 ```TypeScript
@@ -53,5 +37,23 @@ Custom picker.
 **Atomic service API:** This API can be used in atomic services since API version 20.
 
 <!--Device-AVInputCastPicker-customPicker?: CustomBuilder--><!--Device-AVInputCastPicker-customPicker?: CustomBuilder-End-->
+
+**System capability:** SystemCapability.Multimedia.AVSession.AVInputCast
+
+## onStateChange
+
+```TypeScript
+onStateChange?: OnPickerStateCallback
+```
+
+Called when the component state changes.
+
+**Type:** [OnPickerStateCallback](arkts-avsession-onpickerstatecallback-t.md)
+
+**Since:** 20
+
+**Atomic service API:** This API can be used in atomic services since API version 20.
+
+<!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback--><!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback-End-->
 
 **System capability:** SystemCapability.Multimedia.AVSession.AVInputCast

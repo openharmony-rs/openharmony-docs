@@ -38,13 +38,7 @@ columnsGap(value: LengthMetrics): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | LengthMetrics | 是 | 列与列的间距。<br>取值范围：[0, +∞)。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T |  |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | 是 | 列与列的间距。<br>取值范围：[0, +∞)。 @returns { T } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 19 dynamic |
 
 ## footer
 
@@ -172,13 +166,7 @@ rowsGap(value: LengthMetrics): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | LengthMetrics | 是 | <br>行与行的间距。<br>取值范围：[0, +∞)。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T |  |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | 是 | <br>行与行的间距。<br>取值范围：[0, +∞)。 @returns { T } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 19 dynamic |
 
 ## sticky
 

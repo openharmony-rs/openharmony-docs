@@ -22,13 +22,7 @@ Generates a **borderRadiuses** object with the specified radius for all border c
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| all | number | Yes | Radius of the border corners. <br>Unit: vp <br>Value range: [0, +∞) <br>A negative value is treated as the default value. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [BorderRadiuses](arkts-arkui-borderradiuses-t.md) | **borderRadiuses** object whose border corners all have the specified radius. |
+| all | number | Yes | Radius of the border corners. <br>Unit: vp <br>Value range: [0, +∞) <br>A negative value is treated as the default value. @returns { BorderRadiuses } **borderRadiuses** object whose border corners all have the specified radius. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 **Examples**
 

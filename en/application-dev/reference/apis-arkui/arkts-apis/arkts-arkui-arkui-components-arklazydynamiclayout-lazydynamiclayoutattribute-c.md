@@ -42,7 +42,7 @@ Sets the **onVisibleIndexesChange** callback. This callback is triggered when th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;number[]&gt; &#124; undefined | Yes | Callback used to return the list of child component indexes in the visible area. When the input parameter is **undefined**, the listener is canceled. |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;number[]&gt; &#124; undefined | Yes | Callback used to return the list of child component indexes in the visible area. When the input parameter is **undefined**, the listener is canceled. |
 
 **Return value:**
 

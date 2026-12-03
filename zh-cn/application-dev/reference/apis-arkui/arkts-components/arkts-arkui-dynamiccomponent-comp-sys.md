@@ -35,6 +35,14 @@ DynamicComponent(options: DynamicOptions)
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [DynamicComponentAttribute](arkts-arkui-dynamiccomponent-comp-attribute.md#dynamiccomponentattribute系统接口) | 支持[通用属性](arkts-arkui-common-comp.md)。 |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |

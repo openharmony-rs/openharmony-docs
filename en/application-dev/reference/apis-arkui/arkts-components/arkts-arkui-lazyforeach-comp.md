@@ -16,6 +16,8 @@ LazyForEach(
 
 **LazyForEach** iterates over provided data sources and creates corresponding components during each iteration. When **LazyForEach** is used in a scrolling container, the framework creates components as required within the visible area of the scrolling container. When a component is out of the visible area, the framework destroys and reclaims the component to reduce memory usage.
 
+<!--RP1--><!--RP1End-->
+
 **Since:** 7
 
 **Model restriction:** This API can be used in both the stage model and FA model.
@@ -72,6 +74,7 @@ Enter the value to obtain the LazyForEach.
 
 | Name | Description |
 | --- | --- |
+| [LazyForEachAttribute](arkts-arkui-lazyforeach-comp-attribute.md#lazyforeachattribute) | The [drag-and-drop sorting](arkts-arkui-common-comp.md) attribute is supported. |
 | [LazyForEachController](arkts-arkui-lazyforeach-comp-lazyforeachcontroller-c.md) | Defines a controller of the **LazyForEach** component. You can bind the controller to the **LazyForEach** component through the **controller** field in [LazyForEachOptions](arkts-arkui-lazyforeach-comp-lazyforeachoptions-i.md) and call [clearCache](arkts-arkui-lazyforeach-comp-lazyforeachcontroller-c.md#clearcache) to clear the child components prebuilt by the **LazyForEach** component as needed. |
 
 ### Interfaces
@@ -105,71 +108,3 @@ Enter the value to obtain the LazyForEach.
 | [LazyForEachCustomComponentFreezeMode](arkts-arkui-lazyforeach-comp-lazyforeachcustomcomponentfreezemode-e.md) | Selects whether to enable custom component freezing. |
 | [LazyForEachMemOptStrategy](arkts-arkui-lazyforeach-comp-lazyforeachmemoptstrategy-e.md) | Enumerates the memory optimization strategies of **LazyForEach**. |
 | [LazyForEachReleaseStrategy](arkts-arkui-lazyforeach-comp-lazyforeachreleasestrategy-e.md) | Selects the resource release strategy of **LazyForEach**. |
-
-## Examples
-
-### Example 1: Using the Automatic Memory Optimization Strategy
-
-In the following example, the automatic memory optimization strategy is used through the memoryOptimizationStrategy attribute of [LazyForEachOptions](arkts-arkui-lazyforeach-comp-lazyforeachoptions-i.md). When the application moves to the background, the cache is cleared. When the application returns to the foreground, the cache is restored.
-
-Since API version 26.0.0, the LazyForEachOptions API is added.
-
-For the BasicDataSource code, see the BasicDataSource sample code at the end of the LazyForEach developer guide: [BasicDataSource implementation for the string array](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md#basicdatasource-implementation-for-the-string-array).
-
-```TypeScript
-import { BasicDataSource } from './BasicDataSource';
-
-class DataSource extends BasicDataSource {
-  public dataArray: string[] = [];
-  public totalCount(): number {
-    return this.dataArray.length;
-  }
-  public getData(index: number): string {
-    return this.dataArray[index];
-  }
-  public pushData(data: string): void {
-    this.dataArray.push(data);
-    this.notifyDataAdd(this.dataArray.length - 1);
-  }
-}
-
-@Component
-struct ChildComponent {
-  aboutToAppear() {
-    console.info('ChildComponent aboutToAppear');
-  }
-  aboutToDisappear() {
-    console.info('ChildComponent aboutToDisappear');
-  }
-  build() {
-    Text('ChildComponent')
-  }
-}
-
-@Entry
-@Component
-struct MemoryOptimizeDemo {
-  private data: DataSource = new DataSource();
-  aboutToAppear() {
-    for (let i = 0; i < 100; i++) {
-      this.data.pushData(`item ${i}`);
-    }
-  }
-  build() {
-    Column() {
-      List() {
-        LazyForEach(this.data,
-          (item: string, index: number) => {
-            ListItem() {
-              ChildComponent()
-            }
-          },
-          (item: string, index: number) => item,
-          { memoryOptimizationStrategy: LazyForEachMemOptStrategy.ENABLE_AUTO_CACHE_OPTIMIZATION } // Use the automatic memory optimization strategy.
-        )
-      }
-      .cachedCount(5)
-    }
-  }
-}
-```

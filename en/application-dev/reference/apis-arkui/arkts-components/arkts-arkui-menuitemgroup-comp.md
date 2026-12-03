@@ -41,6 +41,12 @@ Creates the MenuItemGroup component.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [MenuItemGroupAttribute](arkts-arkui-menuitemgroup-comp-attribute.md#menuitemgroupattribute) | Class for MenuItemGroupAttribute. |
+
 ### Interfaces
 
 | Name | Description |

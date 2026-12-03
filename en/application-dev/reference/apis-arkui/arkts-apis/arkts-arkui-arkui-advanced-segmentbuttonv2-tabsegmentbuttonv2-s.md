@@ -28,28 +28,6 @@ Creates a tab segmented button.
 import { SegmentButtonV2ItemOptions, OnSelectedIndexChange, OnSelectedIndexesChange, SegmentButtonV2Item, SegmentButtonV2Items, TabSegmentButtonV2, CapsuleSegmentButtonV2, SegmentButtonV2InteractionMode, MultiCapsuleSegmentButtonV2 } from '@kit.ArkUI';
 ```
 
-## $selectedIndex
-
-```TypeScript
-$selectedIndex?: OnSelectedIndexChange
-```
-
-Callback invoked when the selected item of the segmented button changes.
-
-Default value: **undefined**, meaning the callback is not triggered when not set.
-
-**Since:** 18
-
-**Decorator:** @Event
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-TabSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange--><!--Device-TabSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## build
 
 ```TypeScript
@@ -65,6 +43,30 @@ Sets the build function of the segmented button.
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-TabSegmentButtonV2-build(): void--><!--Device-TabSegmentButtonV2-build(): void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## $selectedIndex
+
+```TypeScript
+$selectedIndex?: OnSelectedIndexChange
+```
+
+Callback invoked when the selected item of the segmented button changes.
+
+Default value: **undefined**, meaning the callback is not triggered when not set.
+
+**Type:** [OnSelectedIndexChange](arkts-arkui-onselectedindexchange-t.md)
+
+**Since:** 18
+
+**Decorator:** @Event
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-TabSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange--><!--Device-TabSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -992,7 +994,7 @@ Callback invoked when a segmented button item is clicked. The callback parameter
 
 Default value: **undefined**, meaning the callback is not triggered when not set.
 
-**Type:** Callback&lt;number&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **Since:** 18
 

@@ -14,24 +14,6 @@ You need a custom class to implement the **ContentModifier** API. It inherits fr
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## triggerChange
-
-```TypeScript
-triggerChange: SliderTriggerChangeCallback
-```
-
-Triggers slider changes.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback--><!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## max
 
 ```TypeScript
@@ -89,6 +71,26 @@ Step of the slider, which indicates the value increment of each slider movement.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-SliderConfiguration-step: number--><!--Device-SliderConfiguration-step: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## triggerChange
+
+```TypeScript
+triggerChange: SliderTriggerChangeCallback
+```
+
+Triggers slider changes.
+
+**Type:** [SliderTriggerChangeCallback](arkts-arkui-slider-comp-slidertriggerchangecallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback--><!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

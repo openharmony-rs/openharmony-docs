@@ -26,6 +26,8 @@ onFailure: OnFillFailureFn
 
 Called when auto fill request is failed to be handled.
 
+**Type:** [OnFillFailureFn](arkts-ability-autofillmanager-onfillfailurefn-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -47,6 +49,8 @@ onSuccess: OnFillSuccessFn
 ```
 
 Called when auto fill request is successfully handled.
+
+**Type:** [OnFillSuccessFn](arkts-ability-autofillmanager-onfillsuccessfn-t.md)
 
 **Since:** 26.0.0
 

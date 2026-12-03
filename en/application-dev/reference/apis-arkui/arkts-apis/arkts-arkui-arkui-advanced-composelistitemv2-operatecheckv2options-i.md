@@ -18,26 +18,6 @@ Defines options for the **OperateCheckV2** constructor.
 import { ComposeListItemV2, ContentItemV2, ContentItemV2Options, IconTypeV2, OperateButtonV2, OperateButtonV2Options, OperateCheckV2, OperateCheckV2Options, OperateIconV2, OperateIconV2Options, OperateItemV2, OperateItemV2Options } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: OnChangeCallback
-```
-
-Callback triggered when the selected state of the right element **Switch**, **CheckBox**, or **Radio** of the list item changes.
-
-By default or when set to **undefined**, the callback is not triggered when the state changes.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-OperateCheckV2Options-onChange?: OnChangeCallback--><!--Device-OperateCheckV2Options-onChange?: OnChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -117,5 +97,27 @@ Selected state of the right element **Switch**, **CheckBox**, or **Radio** of th
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-OperateCheckV2Options-isCheck?: boolean--><!--Device-OperateCheckV2Options-isCheck?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: OnChangeCallback
+```
+
+Callback triggered when the selected state of the right element **Switch**, **CheckBox**, or **Radio** of the list item changes.
+
+By default or when set to **undefined**, the callback is not triggered when the state changes.
+
+**Type:** [OnChangeCallback](arkts-arkui-onchangecallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-OperateCheckV2Options-onChange?: OnChangeCallback--><!--Device-OperateCheckV2Options-onChange?: OnChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

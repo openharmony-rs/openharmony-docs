@@ -287,8 +287,8 @@ selectionStart和selectionEnd均为-1时表示全选，均为0时可以清空选
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | selectionStart | number | 是 | 选中开始位置。 |
-| selectionEnd | number | 是 | 选中结束位置，选中范围为[selectionStart, selectionEnd)，结束位置对应的内容不包含在内。 |
-| options | [SelectionOptions](arkts-arkui-common-comp-selectionoptions-i.md) | 否 | 选择项配置，用于控制选中操作时的菜单弹出策略。<br>当需要自定义菜单弹出行为（如强制显示或隐藏菜单）时传入此参数；<br>省略时默认使用MenuPolicy.DEFAULT，遵循系统默认菜单弹出策略。<br>各MenuPolicy取值的适用场景请参考SelectionOptions对象说明。<br>**适用版本：** 12 |
+| selectionEnd | number | 是 | 选中结束位置，选中范围为[selectionStart, selectionEnd)，结束位置对应的内容不包含在内。 @param { SelectionOptions } [options] - 选择项配置，用于控制选中操作时的菜单弹出策略。<br>当需要自定义菜单弹出行为（如强制显示或隐藏菜单）时传入此参数；<br>省略时默认使用MenuPolicy.DEFAULT，遵循系统默认菜单弹出策略。<br>各MenuPolicy取值的适用场景请参考SelectionOptions对象说明。<br>**适用版本：** 12 |
+| options | [SelectionOptions](arkts-arkui-common-comp-selectionoptions-i.md) | 否 |  |
 
 ## setStyledPlaceholder
 

@@ -32,6 +32,8 @@ fail?: (data: string, code: number) => void
 
 Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 8
@@ -45,41 +47,6 @@ Callback invoked when an API call fails. The callback parameters are **data** of
 <!--Device-subscribeAccelerometerOptions-fail?: (data: string, code: number) => void--><!--Device-subscribeAccelerometerOptions-fail?: (data: string, code: number) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: (data: AccelerometerResponse) => void
-```
-
-Callback function invoked when the acceleration sensor data changes. The callback parameter is an **AccelerometerResponse** object.
-
-**Since:** 3
-
-**Deprecated since:** 8
-
-**Substitutes:** on
-
-**Required permissions:** ohos.permission.ACCELEROMETER
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-subscribeAccelerometerOptions-success: (data: AccelerometerResponse) => void--><!--Device-subscribeAccelerometerOptions-success: (data: AccelerometerResponse) => void-End-->
-
-**System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [AccelerometerResponse](arkts-sensorservice-system-sensor-accelerometerresponse-i.md) | Yes |  |
 
 ## interval
 
@@ -110,5 +77,29 @@ Possible values:
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-subscribeAccelerometerOptions-interval: string--><!--Device-subscribeAccelerometerOptions-interval: string-End-->
+
+**System capability:** SystemCapability.Sensors.Sensor.Lite
+
+## success
+
+```TypeScript
+success: (data: AccelerometerResponse) => void
+```
+
+Callback function invoked when the acceleration sensor data changes. The callback parameter is an **AccelerometerResponse** object.
+
+**Type:** (data: AccelerometerResponse) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 8
+
+**Substitutes:** on
+
+**Required permissions:** ohos.permission.ACCELEROMETER
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-subscribeAccelerometerOptions-success: (data: AccelerometerResponse) => void--><!--Device-subscribeAccelerometerOptions-success: (data: AccelerometerResponse) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite

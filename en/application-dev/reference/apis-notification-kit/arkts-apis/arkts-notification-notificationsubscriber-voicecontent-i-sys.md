@@ -20,7 +20,7 @@ Returns the notification voice broadcast content.
 readonly textContent?: string
 ```
 
-Text content of the voice broadcast. In the Chinese mainland, it is intelligent broadcast content. Since API version 26.1.0, voice broadcast of notifications is supported outside the Chinese mainland. The fixed broadcast content contains only the application name and the notification body.
+Text content of the voice broadcast. In the Chinese mainland, it is intelligent broadcast content. Since API version 26.1.0, voice broadcast of notifications is supported outside the Chinese mainland. The fixed broadcast content contains the application name, notification title, and notification body.
 
 **Type:** string
 

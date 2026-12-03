@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## setPinHistoryCheckRange
 
 ```TypeScript
-function setPinHistoryCheckRange(userId: number, historyRange: number): void
+function setPinHistoryCheckRange(historyRange: number, userId?: number): void
 ```
 
-设置更改PIN时要检查的最近历史PIN数。设置策略后，用户不能重用任何指定数量的更改PIN时的最新历史PIN。
+设置更改PIN码时要检查的最近历史PIN码数。设置策略后，用户更改PIN码时不能重用指定数量的最近历史PIN码。
 
 **起始版本：** 26.1.0
 
@@ -20,7 +20,7 @@ function setPinHistoryCheckRange(userId: number, historyRange: number): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-pinAuth-function setPinHistoryCheckRange(userId: int, historyRange: int): void--><!--Device-pinAuth-function setPinHistoryCheckRange(userId: int, historyRange: int): void-End-->
+<!--Device-pinAuth-function setPinHistoryCheckRange(historyRange: int, userId?: int): void--><!--Device-pinAuth-function setPinHistoryCheckRange(historyRange: int, userId?: int): void-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,8 +30,8 @@ function setPinHistoryCheckRange(userId: number, historyRange: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| userId | number | 是 | 用户ID。如果取值为0，则对所有用户生效，否则对指定用户生效。<br>取值限定为整数。 |
-| historyRange | number | 是 | 要检查的最近历史PIN的数量。取值范围为1~5。<br>取值限定为整数。 |
+| historyRange | number | 是 | 要检查的最近历史PIN码的数量。取值范围为1~5。<br>取值限定为整数。 |
+| userId | number | 否 | 用户ID。如果该参数未传入，则为全局配置；否则为指定用户的个体配置。个体配置优先于全局配置；不存在个体配置时，使用全局配置。<br>取值限定为整数。 |
 
 **错误码：**
 

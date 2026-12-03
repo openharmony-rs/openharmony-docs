@@ -112,7 +112,7 @@ action: Callback<void>
 
 为undefined时，不触发该回调。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 12
 

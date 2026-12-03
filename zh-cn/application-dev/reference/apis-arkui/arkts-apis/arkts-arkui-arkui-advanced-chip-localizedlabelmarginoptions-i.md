@@ -38,7 +38,7 @@ size为ChipSize.NORMAL时，end默认值：
 
 值为undefined时，按默认值处理。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 12
 
@@ -70,7 +70,7 @@ size为ChipSize.NORMAL时，start默认值：
 
 值为undefined时，按默认值处理。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 12
 

@@ -8,6 +8,7 @@ Defines Repeat Component, and Add More Array Type.
 
 | Name | Description |
 | --- | --- |
+| [RepeatAttribute](arkts-arkui-repeat-comp-attribute.md#repeatattribute) | In addition to the [drag-and-drop sorting](arkts-arkui-common-comp-commonmethod-c.md) attribute, the following attributes are supported. |
 | [RepeatController](arkts-arkui-repeat-comp-repeatcontroller-c.md) | Defines a controller of the **Repeat** component. You can bind the controller to the **Repeat** component through the **controller** field in [RepeatOptions](arkts-arkui-repeat-comp-repeatoptions-i.md) and call [clearCache](arkts-arkui-repeat-comp-repeatcontroller-c.md#clearcache) to clear the nodes in the reuse pool of the **Repeat** component as needed. |
 
 ### Interfaces
@@ -24,6 +25,7 @@ Defines Repeat Component, and Add More Array Type.
 | Name | Description |
 | --- | --- |
 | [RepeatArray](arkts-arkui-repeat-comp-repeatarray-t.md) | Defines a union type for **Repeat** data source parameters. |
+| [RepeatInterface](arkts-arkui-repeat-comp-repeatinterface-t.md) | Indicates the type of Repeat. |
 | [RepeatItemBuilder](arkts-arkui-repeat-comp-repeatitembuilder-t.md) | Defines builder function to render one template type. |
 | [TemplateTypedFunc](arkts-arkui-repeat-comp-templatetypedfunc-t.md) | Function that returns typed string to render one template. |
 
@@ -32,55 +34,3 @@ Defines Repeat Component, and Add More Array Type.
 | Name | Description |
 | --- | --- |
 | [RepeatMemOptStrategy](arkts-arkui-repeat-comp-repeatmemoptstrategy-e.md) | Enumerates the memory optimization strategies of **Repeat**. |
-
-## Examples
-
-### Example 1: Using the Automatic Memory Optimization Strategy
-
-In the following example, the automatic memory optimization strategy is used through the memoryOptimizationStrategy attribute of [VirtualScrollOptions](arkts-arkui-repeat-comp-virtualscrolloptions-i.md). Click the Scroll button to make the list jump, and the old nodes enter the cache pool. When the application goes to the background, the cache is cleared. When the application returns to the foreground, the cache is restored.
-
-Since API version 26.0.0, VirtualScrollOptions adds the memoryOptimizationStrategy attribute.
-
-```TypeScript
-@ComponentV2
-struct ChildComponent {
-  aboutToAppear() {
-    console.info('ChildComponent aboutToAppear');
-  }
-  aboutToDisappear() {
-    console.info('ChildComponent aboutToDisappear');
-  }
-  build() {
-    Text('ChildComponent')
-  }
-}
-
-@Entry
-@ComponentV2
-struct MemoryOptimizeDemo {
-  @Local data: Array<number> = [];
-  private scroller: Scroller = new Scroller();
-  aboutToAppear() {
-    for (let i = 0; i < 100; i++) {
-      this.data.push(i);
-    }
-  }
-  build() {
-    Column() {
-      Button('Scroll').onClick(() => { // Click the button to trigger list scrolling, and the old components enter the cache pool.
-        this.scroller.scrollToIndex(30);
-      })
-      List({ scroller: this.scroller }) {
-        Repeat<number>(this.data)
-          .each((repeatItem: RepeatItem<number>) => {
-            ListItem() {
-              ChildComponent()
-            }
-          })
-          .virtualScroll({ memoryOptimizationStrategy: RepeatMemOptStrategy.ENABLE_AUTO_CACHE_OPTIMIZATION }) // Use the automatic memory optimization strategy.
-      }
-      .cachedCount(5)
-    }
-  }
-}
-```

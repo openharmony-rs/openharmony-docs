@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## setPinDeletionDisabledState
 
 ```TypeScript
-function setPinDeletionDisabledState(userId: number, isDisabled: boolean): void
+function setPinDeletionDisabledState(isDisabled: boolean, userId?: number): void
 ```
 
-设置PIN删除功能的禁用状态。策略设置完成后，用户功能禁用时，无法删除PIN。
+设置PIN码删除功能的禁用状态。设置策略后，功能禁用时用户无法删除PIN码。
 
 **起始版本：** 26.1.0
 
@@ -20,7 +20,7 @@ function setPinDeletionDisabledState(userId: number, isDisabled: boolean): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-pinAuth-function setPinDeletionDisabledState(userId: int, isDisabled: boolean): void--><!--Device-pinAuth-function setPinDeletionDisabledState(userId: int, isDisabled: boolean): void-End-->
+<!--Device-pinAuth-function setPinDeletionDisabledState(isDisabled: boolean, userId?: int): void--><!--Device-pinAuth-function setPinDeletionDisabledState(isDisabled: boolean, userId?: int): void-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,8 +30,8 @@ function setPinDeletionDisabledState(userId: number, isDisabled: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| userId | number | 是 | 用户ID。如果取值为0，则对所有用户生效，否则对指定用户生效。<br>取值限定为整数。 |
-| isDisabled | boolean | 是 | 是否禁用PIN删除功能。True表示禁用。 |
+| isDisabled | boolean | 是 | 是否禁用PIN码删除功能。true表示禁用。 |
+| userId | number | 否 | 用户ID。如果该参数未传入，则为全局配置；否则为指定用户的个体配置。个体配置优先于全局配置；不存在个体配置时，使用全局配置。<br>取值限定为整数。 |
 
 **错误码：**
 

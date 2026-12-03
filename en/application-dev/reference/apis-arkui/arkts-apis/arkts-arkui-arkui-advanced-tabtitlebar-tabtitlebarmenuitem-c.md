@@ -18,24 +18,6 @@ Declaration of the menu item on the right side.
 import { TabTitleBar, TabTitleBarMenuItem, TabTitleBarTabItem } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: () => void
-```
-
-Action closure triggered when the menu item is tapped. If not set, tapping the menu item has no response.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TabTitleBarMenuItem-action?: () => void--><!--Device-TabTitleBarMenuItem-action?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -111,6 +93,26 @@ Default value: If the **label** attribute is set, the default value is the conte
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-TabTitleBarMenuItem-accessibilityText?: ResourceStr--><!--Device-TabTitleBarMenuItem-accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: () => void
+```
+
+Action closure triggered when the menu item is tapped. If not set, tapping the menu item has no response.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TabTitleBarMenuItem-action?: () => void--><!--Device-TabTitleBarMenuItem-action?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

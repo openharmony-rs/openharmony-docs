@@ -83,16 +83,6 @@ getNdefMessage(): NdefMessage
 | --- | --- |
 | [NdefMessage](arkts-connectivity-nfctech-ndefmessage-i.md) | NDEF标签的Message，详见NDEF技术规范《NFCForum-TS-NDEF_1.0》。 |
 
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-let ndefMessage : tag.NdefMessage = ndefTag.getNdefMessage();
-console.info("ndef ndefMessage: " + ndefMessage);
-```
-
 ## getNdefTagType
 
 ```TypeScript
@@ -114,16 +104,6 @@ getNdefTagType(): tag.NfcForumType
 | 类型 | 说明 |
 | --- | --- |
 | [tag.NfcForumType](arkts-connectivity-tag-nfcforumtype-e.md) | NDEF标签类型，包括NFC FORUM TYPE 1/2/3/4等。 |
-
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-let ndefTagType : tag.NfcForumType = ndefTag.getNdefTagType();
-console.info("ndef ndefTagType: " + ndefTagType);
-```
 
 ## getNdefTagTypeString('tag.NfcForumType')
 
@@ -158,22 +138,6 @@ getNdefTagTypeString(type: tag.NfcForumType): string
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | The parameter check failed. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
-
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-
-try {
-    let ndefTypeString : string = ndefTag.getNdefTagTypeString(tag.NfcForumType.NFC_FORUM_TYPE_1);
-    console.info("ndef ndefTypeString: " + ndefTypeString);
-} catch (businessError) {
-    console.error(`ndef getNdefTagTypeString catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-}
-```
 
 ## isNdefWritable
 
@@ -240,62 +204,6 @@ readNdef(): Promise<NdefMessage>
 | [3100201](../errorcode-nfc.md#3100201-nfc服务读写tag错误) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc芯片io异常) | The tag I/O operation failed.<br>**适用版本：** 12+ |
 
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-function nfcTechDemo(){
-    // 如果没有连接Tag，请先连接
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.readNdef().then((ndefmessage : tag.NdefMessage) => {
-            console.info("ndef readNdef Promise ndefmessage: " + ndefmessage);
-        }).catch((err : BusinessError)=> {
-            console.error(`ndef readNdef Promise err Code: ${err.code}, message: ${err.message}`);
-        });
-    } catch (businessError) {
-        console.error(`ndef readNdef Promise catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-function nfcTechDemo() {
-    // 如果没有连接Tag，请先连接
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.readNdef((err : BusinessError, ndefmessage : tag.NdefMessage)=> {
-            if (err) {
-                console.error(`ndef readNdef AsyncCallback err Code: ${err.code}, message: ${err.message}`);
-            } else {
-                console.info("ndef readNdef AsyncCallback ndefmessage: " + ndefmessage);
-            }
-        });
-    } catch (businessError) {
-        console.error(`ndef readNdef AsyncCallback catch Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
 ## readNdef
 
 ```TypeScript
@@ -328,10 +236,6 @@ readNdef(callback: AsyncCallback<NdefMessage>): void
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | The parameter check failed. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
 | [3100201](../errorcode-nfc.md#3100201-nfc服务读写tag错误) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc芯片io异常) | The Tag I/O operation failed.<br>**适用版本：** 12+ |
-
-**示例**
-
-参见 [readNdef](#readndef)
 
 ## setReadOnly
 
@@ -498,72 +402,6 @@ writeNdef(msg: NdefMessage): Promise<void>
 | [3100201](../errorcode-nfc.md#3100201-nfc服务读写tag错误) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc芯片io异常) | The tag I/O operation failed.<br>**适用版本：** 12+ |
 
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-// 从原始数据创建的ndefMessage，例如：
-let ndefMessage : tag.NdefMessage =
-    tag.ndef.createNdefMessage([0xD1, 0x01, 0x03, 0x54, 0x4E, 0x46, 0x43]);  // 必须是可以被解析的NDEF记录。
-// 或从 tag.ndef.createNdefMessage(ndefRecords:NdefRecord[]) 创建 ndefMessage
-
-function nfcTechDemo() {
-    // 如果没有连接Tag，请先连接
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.writeNdef(ndefMessage).then(() => {
-            console.info("ndef writeNdef Promise success.");
-        }).catch((err : BusinessError)=> {
-            console.error(`ndef writeNdef err Code: ${err.code}, message: ${err.message}`);
-        });
-    } catch (businessError) {
-        console.error(`ndef writeNdef Promise catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 ndefTag
-// 从原始数据创建的ndefMessage，例如：
-let ndefMessage : tag.NdefMessage = 
-    tag.ndef.createNdefMessage([0xD1, 0x01, 0x03, 0x54, 0x4E, 0x46, 0x43]);  // 必须是可以被解析的NDEF记录。
-// 或从 tag.ndef.createNdefMessage(ndefRecords:NdefRecord[]) 创建 ndefMessage
-
-function nfcTechDemo() {
-    // 如果没有连接Tag，请先连接
-    if (!ndefTag.isTagConnected()) {
-        if (!ndefTag.connectTag()) {
-            console.error("ndefTag connectTag failed.");
-            return;
-        }
-    }
-
-    try {
-        ndefTag.writeNdef(ndefMessage, (err : BusinessError)=> {
-            if (err) {
-                console.error("ndef writeNdef AsyncCallback Code: ${err.code}, message: ${err.message}");
-            } else {
-                console.info("ndef writeNdef AsyncCallback success.");
-            }
-        }); 
-    } catch (businessError) {
-        console.error(`ndef writeNdef AsyncCallback catch businessError Code: ${(businessError as BusinessError).code}, message: ${(businessError as BusinessError).message}`);
-    }
-}
-```
-
 ## writeNdef
 
 ```TypeScript
@@ -597,7 +435,3 @@ writeNdef(msg: NdefMessage, callback: AsyncCallback<void>): void
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | The parameter check failed. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameters types. <br> 3. Parameter verification failed. |
 | [3100201](../errorcode-nfc.md#3100201-nfc服务读写tag错误) | The tag running state is abnormal in the service. |
 | [3100204](../errorcode-nfc.md#3100204-nfc芯片io异常) | The Tag I/O operation failed.<br>**适用版本：** 12+ |
-
-**示例**
-
-参见 [writeNdef](#writendef)

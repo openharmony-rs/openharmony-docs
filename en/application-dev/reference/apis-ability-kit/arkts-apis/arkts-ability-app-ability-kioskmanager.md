@@ -25,6 +25,7 @@ import { kioskManager } from '@kit.AbilityKit';
 | Name | Description |
 | --- | --- |
 | [enterKioskMode](arkts-ability-kioskmanager-enterkioskmode-f.md#enterkioskmode-1) | Enters kiosk mode. This API uses a promise to return the result. This API can be properly called only on phones, PC/2-in-1 devices, and tablets. On other devices, it returns the error code 801. |
+| [enterKioskModeWithExitPolicy](arkts-ability-kioskmanager-enterkioskmodewithexitpolicy-f.md#enterkioskmodewithexitpolicy-1) | Enters kiosk mode with a specified exit policy. This API uses a promise to return the result. When exitPolicy is DEFAULT, the behavior of entering kiosk mode is identical to enterKioskMode. When exitPolicy is CALLER_ONLY, kiosk mode exits only when the calling process exits. |
 | [exitKioskMode](arkts-ability-kioskmanager-exitkioskmode-f.md#exitkioskmode-1) | Exits kiosk mode. This API uses a promise to return the result. This API takes effect only for applications that have entered kiosk mode. This API can be properly called only on phones, PC/2-in-1 devices, and tablets. On other devices, it returns the error code 801. |
 
 <!--Del-->
@@ -40,3 +41,9 @@ import { kioskManager } from '@kit.AbilityKit';
 | Name | Description |
 | --- | --- |
 | [KioskStatus](arkts-ability-kioskmanager-kioskstatus-t.md) | Defines the kiosk status information, including whether the system is in kiosk mode and the information about the application in kiosk mode. |
+
+### Enums
+
+| Name | Description |
+| --- | --- |
+| [KioskExitPolicy](arkts-ability-kioskmanager-kioskexitpolicy-e.md) | Defines the exit policy for kiosk mode. |

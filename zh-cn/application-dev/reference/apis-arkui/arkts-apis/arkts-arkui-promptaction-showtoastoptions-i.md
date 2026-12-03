@@ -190,7 +190,7 @@ offset?: Offset
 
 在对齐方式上的偏移。<br>默认值：{ dx: 0, dy: 0 }，默认没有偏移。<br>**说明：** <br>仅支持设置px类型的数值。如需设置其他类型的数值，应将其他类型转换为px类型后传入。例如，若需设置vp，应将其转换为px后传入。
 
-**类型：** Offset
+**类型：** [Offset](arkts-arkui-componentutils-offset-i.md)
 
 **起始版本：** 12
 

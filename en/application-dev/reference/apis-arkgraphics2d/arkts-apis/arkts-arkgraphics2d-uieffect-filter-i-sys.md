@@ -340,21 +340,15 @@ Provides a Mask-based and directional light lighting effect for the component co
 | --- | --- | --- | --- |
 | direction | [common2D.Point3d](arkts-arkgraphics2d-common2d-point3d-i.md) | Yes | The direction of the incident light, represented by three-dimensional coordinates indicating the direction of the light rays. |
 | color | Color | Yes | The light color. |
-| intensity | number | Yes | The light intensity. The value range is [0, +∞). A larger value indicates a brighter light source. |
-| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | No | The displacement map, used to describe the three-dimensional details of the two-dimensional image surface. A Mask instance can be created through Mask creation methods (such as createRippleMask, createRadialGradientMask, etc.). Pass this parameter when you need to enhance local details and lighting reflection effects (such as relief, bump textures). Implemented through normal maps or height maps; if a height map is input, it needs to be used with the factor parameter. If not set, the default is empty, resulting in a global flat lighting effect without details. |
-| factor | number | No | The sampling scale coefficient. Pass this parameter when using a height map as the mask and needing to control the height scaling. If not set, the mask is sampled directly as a normal map; if a value is set, the mask is sampled as a height map, and the actual height value is the product of the mask sampling value and the factor. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-uieffect-filter-i.md) | Returns the Filter with the lighting effect controlled by the displacement map attached. |
+| intensity | number | Yes | The light intensity. The value range is [0, +∞). A larger value indicates a brighter light source. @param { Mask } [mask] - The displacement map, used to describe the three-dimensional details of the two-dimensional image surface. A Mask instance can be created through Mask creation methods (such as createRippleMask, createRadialGradientMask, etc.). Pass this parameter when you need to enhance local details and lighting reflection effects (such as relief, bump textures). Implemented through normal maps or height maps; if a height map is input, it needs to be used with the factor parameter. If not set, the default is empty, resulting in a global flat lighting effect without details. @param { double } [factor] - The sampling scale coefficient. Pass this parameter when using a height map as the mask and needing to control the height scaling. If not set, the mask is sampled directly as a normal map; if a value is set, the mask is sampled as a height map, and the actual height value is the product of the mask sampling value and the factor. @returns { Filter } - Returns the Filter with the lighting effect controlled by the displacement map attached. @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. @syscap SystemCapability.Graphics.Drawing @systemapi @since 20 dynamic @since 23 static |
+| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | No |  |
+| factor | number | No |  |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
+| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) |  |
 
 <!--Del-->
 **Examples**
@@ -524,21 +518,15 @@ Detects edges of the component content and adds an edge highlight effect. This e
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | alpha | number | Yes | Specifies the stroke highlight transparency. A larger value makes the stroke more obvious. The value range is [0, 1]. Setting it to 0 results in no stroke; values less than 0 are treated as 0; values greater than 1 are treated as 1. |
-| color | Color | No | Specifies the stroke highlight color. The RGB components range from [0, +∞). Pass this parameter when you need to customize the stroke highlight color (such as emphasizing a specific color effect). If not set, the original color of the component content is used by default. When the color parameter is set, the alpha in Color does not take effect; only RGB is used. |
-| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | No | Specifies the stroke highlight intensity mask. A Mask instance can be created through Mask creation methods (such as createRippleMask, createRadialGradientMask, etc.). Pass this parameter when you need to control the area of the stroke highlight effect (such as local highlight instead of global highlight). If not set, the entire component content has the stroke highlight effect by default. |
-| bloom | boolean | No | Specifies whether the stroke has a bloom effect. Set to true when you need to enhance the visual effect; set to false when you need a simple stroke effect. The default value is true (with bloom effect). For images smaller than 16x16, there is only a stroke effect by default, no bloom effect, and this parameter has no effect. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-uieffect-filter-i.md) | Returns the Filter with the edge highlight effect attached. |
+| color | Color | No | Specifies the stroke highlight color. The RGB components range from [0, +∞). Pass this parameter when you need to customize the stroke highlight color (such as emphasizing a specific color effect). If not set, the original color of the component content is used by default. When the color parameter is set, the alpha in Color does not take effect; only RGB is used. @param { Mask } [mask] - Specifies the stroke highlight intensity mask. A Mask instance can be created through Mask creation methods (such as createRippleMask, createRadialGradientMask, etc.). Pass this parameter when you need to control the area of the stroke highlight effect (such as local highlight instead of global highlight). If not set, the entire component content has the stroke highlight effect by default. @param { boolean } [bloom] - Specifies whether the stroke has a bloom effect. Set to true when you need to enhance the visual effect; set to false when you need a simple stroke effect. The default value is true (with bloom effect). For images smaller than 16x16, there is only a stroke effect by default, no bloom effect, and this parameter has no effect. @returns { Filter } - Returns the Filter with the edge highlight effect attached. @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. @syscap SystemCapability.Graphics.Drawing @systemapi @since 20 dynamic @since 23 static |
+| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | No |  |
+| bloom | boolean | No |  |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
+| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) |  |
 
 <!--Del-->
 **Examples**
@@ -567,6 +555,43 @@ struct EdgeLightExample {
 ```
 
 <!--DelEnd-->
+
+## emboss
+
+```TypeScript
+emboss(picture: image.PixelMap, outlineWidth: number, embossParam: EmbossParam): Filter
+```
+
+Adds an emboss effect to the component content. This effect extracts the edges of non-transparent areas in the content to generate a transparent outline that presents the emboss reflection, and simulates multiple light effects including refraction, edge lighting, darkening, spot light, and directional light. It supports adjusting the outline width and the multiple light effect parameters.
+
+> **NOTE:** 
+> 
+> It is recommended to use this filter as a material filter or background filter.
+> 
+> The input content should be a cutout image containing only a single subject with a clear contour,
+> where the subject area is fully opaque and the background area is fully transparent. Input content
+> that does not meet this standard may produce abnormal effects.
+> 
+> The pixel format of the input PixelMap should be RGBA_8888, BGRA_8888, RGBA_F16, or RGBA_1010102;
+> pixel formats that do not meet this standard may cause abnormal output.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-Filter-emboss(picture: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter--><!--Device-Filter-emboss(picture: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter-End-->
+
+**System capability:** SystemCapability.Graphics.Drawing
+
+**System API:** This is a system API.
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| picture | [image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md) | Yes | The image used to determine the range where the effect is applied. In the image, the subject area is opaque and other areas are transparent. |
+| outlineWidth | number | Yes | Outline width, in px. The subject extends outward with a transparent outline of the width specified by outlineWidth, which is automatically truncated beyond the image range. Value range: [0.0, +∞). @param { EmbossParam } embossParam - Parameters of the multiple light effects of the emboss effect, including refraction, edge lighting, darkening, spot light, and directional light. @returns { Filter } - Returns the Filter with the emboss effect attached. @syscap SystemCapability.Graphics.Drawing @systemapi @stagemodelonly @since 26.1.0 dynamic&static |
+| embossParam | [EmbossParam](arkts-arkgraphics2d-uieffect-embossparam-i-sys.md) | Yes |  |
 
 ## flyInFlyOutEffect
 
@@ -640,15 +665,9 @@ Applies a soft halo bloom effect to the image, creating a gentle glow around bri
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| tintColor | Color | Yes | Specifies the color tint applied to the halo bloom. The value is unrestricted, with a recommended range of [0, 1). The alpha channel has no effect. Values below 0 or greater than or equal to 1 have no meaningful effect. When all red, green, and blue are set to 0, no tint is applied and the halo bloom retains its original color. |
-| bloomFactor | number | Yes | Controls the brightness of the halo bloom. The value is unrestricted, with a recommended range of [0, 10]. When set to 0, the halo bloom produces no visible effect. |
-| glowExposure | number | Yes | Controls how far the halo bloom spreads. The value is unrestricted, with a recommended range of [0, 10]. When set to 0, the halo bloom produces no visible effect. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-uieffect-filter-i.md) | Returns the Filter with the halo bloom effect attached. |
+| tintColor | Color | Yes | Specifies the color tint applied to the halo bloom. The value is unrestricted, with a recommended range of [0, 1). The alpha channel has no effect. Values below 0 or greater than or equal to 1 have no meaningful effect. When all red, green, and blue are set to 0, no tint is applied and the halo bloom retains its original color. @param { double } bloomFactor - Controls the brightness of the halo bloom. The value is unrestricted, with a recommended range of [0, 10]. When set to 0, the halo bloom produces no visible effect. @param { double } glowExposure - Controls how far the halo bloom spreads. The value is unrestricted, with a recommended range of [0, 10]. When set to 0, the halo bloom produces no visible effect. @returns { Filter } - Returns the Filter with the halo bloom effect attached. @syscap SystemCapability.Graphics.Drawing @systemapi @stagemodelonly @since 26.0.1 dynamic&static |
+| bloomFactor | number | Yes |  |
+| glowExposure | number | Yes |  |
 
 ## heatDistortion
 
@@ -788,59 +807,6 @@ Adds a dispersion effect controlled by a displacement map to the component conte
 | Error Code ID | Error Message |
 | --- | --- |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-import {image} from '@kit.ImageKit';
-import {common2D, uiEffect} from '@kit.ArkGraphics2D';
-import {common} from '@kit.AbilityKit';
-
-@Entry
-@Component
-struct MaskDispersion {
-  @State pixelMap: PixelMap | null = null;
-  @State src: common2D.Rect = { left: 0, top: 0, right: 1.0, bottom: 1.0 };
-  @State dst: common2D.Rect = { left: 0, top: 0, right: 1.0, bottom: 1.0 };
-  @State fillColor: uiEffect.Color = { red: 0, green: 0, blue: 0, alpha: 0 };
-
-  onPageShow(): void {
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    context.resourceManager.getMediaByName('mask_alpha').then(val => {
-      let buffer = val.buffer.slice(0, val.buffer.byteLength);
-      let imageSource = image.createImageSource(buffer);
-      imageSource.createPixelMap().then(pixelMap => {
-        this.pixelMap = pixelMap;
-      })
-    })
-  }
-  
-  build() {
-    if (this.pixelMap) {
-      Stack() {
-        Image($rawfile('test.png'))
-        Row()  
-          .width('100%')
-          .height('100%')
-          // Add a dispersion effect controlled by a displacement map to the component content.
-          .backgroundFilter(uiEffect.createFilter().maskDispersion(
-            uiEffect.Mask.createPixelMapMask(this.pixelMap!, this.src, this.dst, this.fillColor),
-            1.0,
-            [0.5, -0.5],
-            [0.0, 0.0],
-            [-0.5, 0.5]))
-      }
-    } else {
-      Stack() {
-        Image($rawfile('test.png'))
-      }
-    }
-  }
-}
-```
-
-<!--DelEnd-->
 
 ## maskTransition
 
@@ -1003,32 +969,6 @@ Adds a radius linear gradient blur effect to the component content.
 | Error Code ID | Error Message |
 | --- | --- |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { uiEffect } from '@kit.ArkGraphics2D';
-
-@Entry
-@Component
-struct RadiusGradientBlurExample {
-  @State blurRadiusExample: number = 64;
-  @State linearGradientBlurOptionsExample: LinearGradientBlurOptions =
-    {fractionStops: [[0.0, 0.0], [1.0, 1.0]], direction: GradientDirection.Bottom};
-
-  build() {
-    Column() {
-      Image($rawfile('test.png'))
-        // Add a radius-based linear gradient blur effect to the component content.
-        .compositingFilter(uiEffect.createFilter().radiusGradientBlur(this.blurRadiusExample,
-          this.linearGradientBlurOptionsExample))
-    }
-  }
-}
-```
-
-<!--DelEnd-->
 
 ## spinBlur
 

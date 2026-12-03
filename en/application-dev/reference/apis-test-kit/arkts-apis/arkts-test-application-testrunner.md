@@ -6,7 +6,7 @@ The **TestRunner** module provides a test framework. You can use the APIs of thi
 
 > **NOTE**
  >
- > The APIs of this module can be used only in [JsUnit](../../../application-test/unittest-guidelines.md).
+ > The APIs of this module can be used only in <!--RP1-->[JsUnit](../../../application-test/unittest-guidelines.md)<!--RP1End-->.
 
 
 

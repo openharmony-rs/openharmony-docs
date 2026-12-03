@@ -413,7 +413,7 @@ Applies the default safe area immersive strategy on the current page. This API a
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| types | [ImmersiveStrategy](arkts-arkui-immersivestrategy-e.md)[] | Yes | Immersive strategies to apply. An empty array clears all applied immersive strategies. |
+| types | [ImmersiveStrategy](arkts-arkui-immersivestrategy-e.md)[] | Yes | Immersive policy to apply. An empty array clears all applied immersive policies. <br>Abnormal values such as **undefined**, **null**, **NaN**, and **Infinity** are treated as an empty array. |
 
 ## bindTabsToNestedScrollable
 
@@ -1181,6 +1181,30 @@ struct Index {
 }
 ```
 
+## enableTouchPadEvent
+
+```TypeScript
+static enableTouchPadEvent(enabled: boolean): void
+```
+
+Sets whether raw touchpad events are reported for the application.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-UIContext-static enableTouchPadEvent(enabled: boolean): void--><!--Device-UIContext-static enableTouchPadEvent(enabled: boolean): void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| enabled | boolean | Yes | Whether to enable application-level raw touchpad event reporting. The value **true** enables reporting, and **false** disables reporting. <br>Default value: **false**. |
+
 ## fp2px
 
 ```TypeScript
@@ -1514,7 +1538,7 @@ get object ComponentUtils.
 
 **Examples**
 
-For the complete example, see [Example 1: Obtaining the ComponentUtils Object](arkts-arkui-arkui-componentutils.md#example-1-obtaining-the-componentutils-object).
+For the complete example, see Example 1: Obtaining the ComponentUtils Object.
 
 ## getContextMenuController
 
@@ -2029,7 +2053,7 @@ Obtains the unique ID of a UI instance object. In multi-instance scenarios, you 
 
 | Type | Description |
 | --- | --- |
-| number | Unique ID of the backend instance. The value range is [-1, +∞). |
+| number | Unique ID of the backend instance. The value range is [-1, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 22 dynamic |
 
 **Examples**
 
@@ -2361,7 +2385,7 @@ Get navigation information of the frameNode with uniqueId.
 
 | Type | Description |
 | --- | --- |
-| [observer.NavigationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md) &#124; undefined | The navigation information of the frameNode with the target uniqueId, or undefined if the frameNode is not existed or does not have navigation information. |
+| [observer.NavigationInfo](arkts-arkui-uiobserver-navigationinfo-i.md) &#124; undefined | The navigation information of the frameNode with the target uniqueId, or undefined if the frameNode is not existed or does not have navigation information. |
 
 **Examples**
 
@@ -5132,10 +5156,6 @@ textPickerDialog display.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | style | [TextPickerDialogOptions](../arkts-components/arkts-arkui-textpicker-comp-textpickerdialogoptions-i.md) &#124; [TextPickerDialogOptionsExt](../arkts-components/arkts-arkui-textpicker-comp-textpickerdialogoptionsext-i.md) | Yes | Dialog style. |
-
-**Examples**
-
-See [showTextPickerDialog](#showtextpickerdialog)
 
 ## showTimePickerDialog
 

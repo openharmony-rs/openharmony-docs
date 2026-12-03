@@ -28,6 +28,8 @@ Right-click child component container bound to the node. The child component is 
 
 Default value: **() =&gt; void**, which means no right-click child component container is bound.
 
+**Type:** [OnContainerCallback](arkts-arkui-oncontainercallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.

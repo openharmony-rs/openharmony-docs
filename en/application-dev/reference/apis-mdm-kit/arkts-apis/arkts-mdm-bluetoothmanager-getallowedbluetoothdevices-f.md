@@ -45,27 +45,6 @@ Obtains allowed Bluetooth devices.
 | [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;         2. Incorrect parameter types; 3. Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { bluetoothManager } from '@kit.MDMKit';
-import { Want } from '@kit.AbilityKit';
-
-// Create an EnterpriseAdminExtensionAbility component.
-let wantTemp: Want = {
-  // Replace it as required.
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
-try {
-  // Obtain the Bluetooth device trustlist.
-  let result: Array<string> = bluetoothManager.getAllowedBluetoothDevices(wantTemp);
-  console.info(`Succeeded in getting allowed bluetooth devices. Result: ${JSON.stringify(result)}`);
-} catch(err) {
-  console.error(`Failed to get allowed bluetooth devices. Code: ${err.code}, message: ${err.message}`);
-}
-```
-
 
 ## getAllowedBluetoothDevices
 
@@ -108,4 +87,21 @@ Obtains allowed Bluetooth devices.
 
 **Examples**
 
-See [getAllowedBluetoothDevices](#getallowedbluetoothdevices)
+```TypeScript
+import { bluetoothManager } from '@kit.MDMKit';
+import { Want } from '@kit.AbilityKit';
+
+// Create an EnterpriseAdminExtensionAbility component.
+let wantTemp: Want = {
+  // Replace it as required.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  // Obtain the Bluetooth device trustlist.
+  let result: Array<string> = bluetoothManager.getAllowedBluetoothDevices(wantTemp);
+  console.info(`Succeeded in getting allowed bluetooth devices. Result: ${JSON.stringify(result)}`);
+} catch(err) {
+  console.error(`Failed to get allowed bluetooth devices. Code: ${err.code}, message: ${err.message}`);
+}
+```

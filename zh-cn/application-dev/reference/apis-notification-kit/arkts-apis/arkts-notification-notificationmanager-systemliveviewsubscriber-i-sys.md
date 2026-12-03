@@ -28,6 +28,8 @@ onResponse?: (notificationId: number, buttonOptions: ButtonOptions) => void
 
 点击按钮的回调。
 
+**类型：** (notificationId: number, buttonOptions: ButtonOptions) =&gt; void
+
 **起始版本：** 11
 
 <!--Device-SystemLiveViewSubscriber-onResponse?: (notificationId: int, buttonOptions: ButtonOptions) => void--><!--Device-SystemLiveViewSubscriber-onResponse?: (notificationId: int, buttonOptions: ButtonOptions) => void-End-->
@@ -35,10 +37,3 @@ onResponse?: (notificationId: number, buttonOptions: ButtonOptions) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| notificationId | number | 是 |  |
-| buttonOptions | [ButtonOptions](arkts-notification-notificationmanager-buttonoptions-i-sys.md) | 是 |  |

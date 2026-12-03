@@ -44,13 +44,7 @@ Adds the blur effect to the effect chain and returns the instance of the chain. 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| radius | number | Yes | Blur radius, in px. Value range: [0, +∞). A larger blur radius produces a more pronounced blur effect. Negative values produce no effect. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-effectkit-filter-i.md) | Returns the Filter instance with the added effects, for further adding effects or obtaining the processed image. |
+| radius | number | Yes | Blur radius, in px. Value range: [0, +∞). A larger blur radius produces a more pronounced blur effect. Negative values produce no effect. @returns { Filter } Returns the Filter instance with the added effects, for further adding effects or obtaining the processed image. @syscap SystemCapability.Multimedia.Image.Core @crossplatform<br>**Since:** 14 |
 
 **Examples**
 
@@ -140,14 +134,8 @@ Adds the blur effect to the effect chain and returns the instance of the chain. 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| radius | number | Yes | Blur radius, in px. Value range: [0, +∞). A larger blur radius produces a more pronounced blur effect. No effect is applied when a negative value is passed in. |
-| tileMode | [TileMode](arkts-arkgraphics2d-effectkit-tilemode-e.md) | Yes | Shader tile mode, which affects the blur effect at the image edges. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-effectkit-filter-i.md) | Returns a Filter instance with the added effects, for continuing to add effects or obtaining the processed image. |
+| radius | number | Yes | Blur radius, in px. Value range: [0, +∞). A larger blur radius produces a more pronounced blur effect. No effect is applied when a negative value is passed in. @param { TileMode } tileMode - Shader tile mode, which affects the blur effect at the image edges. @returns { Filter } Returns a Filter instance with the added effects, for continuing to add effects or obtaining the processed image. @syscap SystemCapability.Multimedia.Image.Core @since 14 dynamic @since 23 static |
+| tileMode | [TileMode](arkts-arkgraphics2d-effectkit-tilemode-e.md) | Yes |  |
 
 **Examples**
 

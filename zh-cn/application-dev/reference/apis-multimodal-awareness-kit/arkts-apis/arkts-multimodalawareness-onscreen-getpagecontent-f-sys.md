@@ -48,27 +48,3 @@ function getPageContent(options?: ContentOptions): Promise<PageContent>
 | [34000003](../errorcode-onScreen.md#34000003-窗口id无效) | The window ID is invalid. Possible causes: 1. window id is not passed <br> when screen is split. 2. passed window id is not on screen or floating. |
 | [34000004](../errorcode-onScreen.md#34000004-页面未准备就绪) | The page is not ready. |
 | [34000006](../errorcode-onScreen.md#34000006-请求超时) | The request timed out. |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-import { onScreen } from '@kit.MultimodalAwarenessKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let options: onScreen.ContentOptions = {
-   contentUnderstand: true,
-   pageLink: true
-};
-try {
-   onScreen.getPageContent(options).then((pageContent: onScreen.PageContent) => {
-      console.info("get page content succeed, bundleName = " + pageContent.bundleName);
-   }).catch((err: BusinessError) => {
-      console.error(`get page content failed, Code: ${err.code}, message: ${err.message}`);
-   });
-} catch (err) {
-   console.error(`get page content failed, Code: ${err.code}, message: ${err.message}`);
-}
-```
-
-<!--DelEnd-->

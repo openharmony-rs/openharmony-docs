@@ -6,7 +6,7 @@ declare class GridAttribute extends ScrollableCommonMethod<GridAttribute>
 
 除支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)和[滚动组件通用属性](arkts-arkui-common-comp-scrollablecommonmethod-c.md)外，还支持以下属性：
 
-除支持[通用事件](arkts-arkui-common-comp-commonmethod-c.md)和滚动组件通用事件外，还支持以下事件：
+除支持[通用事件](arkts-arkui-common-comp-commonmethod-c.md)和[滚动组件通用事件](../../../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#事件)外，还支持以下事件：
 
 **继承/实现关系：** GridAttribute extends ScrollableCommonMethod&lt;GridAttribute&gt;
 
@@ -22,7 +22,7 @@ declare class GridAttribute extends ScrollableCommonMethod<GridAttribute>
 alignItems(alignment: Optional<GridItemAlignment>)
 ```
 
-设置Grid中GridItem的对齐方式， 使用方法可以参考示例9。
+设置Grid中GridItem的对齐方式， 使用方法可以参考[示例9](../../../reference/apis-arkui/arkui-ts/ts-container-grid.md#示例9以当前行最高的griditem的高度为其他griditem的高度)。
 
 **起始版本：** 12
 
@@ -66,7 +66,7 @@ cachedCount(value: number)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 预加载的GridItem的数量。<br>默认值：垂直滚动时为一个屏幕内可显示的行数，水平滚动时为一个屏幕内可显示的列数，最大值为16。<br>取值范围：[0, +∞)，设置为小于0的值时，按1处理。<br>通过状态变量单独更新value值时，Grid组件不会触发布局更新，缓存节点数量仅会在下次布局时更新。 |
+| value | number | 是 | 预加载的GridItem的数量。<br>默认值：垂直滚动时为一个屏幕内可显示的行数，水平滚动时为一个屏幕内可显示的列数，最大值为16。<br>取值范围：[0, +∞)，设置为小于0的值时，按1处理。<br>通过状态变量单独更新value值时，Grid组件不会触发布局更新，缓存节点数量仅会在下次布局时更新。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**适用版本：** 10 |
 
 ## cachedCount
 
@@ -92,8 +92,8 @@ cachedCount(count: number, show: boolean)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| count | number | 是 | 预加载的GridItem的数量。<br>默认值：垂直滚动时为一个屏幕内可显示的行数，水平滚动时为一个屏幕内可显示的列数，最大值为16。<br>取值范围：[0, +∞)，设置为小于0的值时，按1处理。<br>通过状态变量单独更新count值时，Grid组件不会触发布局更新，缓存节点数量仅会在下次布局时更新。 |
-| show | boolean | 是 | 被预加载的GridItem是否需要显示。设置为true时显示预加载的GridItem，设置为false时不显示预加载的GridItem。 <br> 默认值：false |
+| count | number | 是 | 预加载的GridItem的数量。<br>默认值：垂直滚动时为一个屏幕内可显示的行数，水平滚动时为一个屏幕内可显示的列数，最大值为16。<br>取值范围：[0, +∞)，设置为小于0的值时，按1处理。<br>通过状态变量单独更新count值时，Grid组件不会触发布局更新，缓存节点数量仅会在下次布局时更新。 @param { boolean } show - 被预加载的GridItem是否需要显示。设置为true时显示预加载的GridItem，设置为false时不显示预加载的GridItem。 <br> 默认值：false @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| show | boolean | 是 |  |
 
 ## cellLength
 
@@ -148,7 +148,7 @@ columnsGap(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 列与列的间距。<br>默认值：0 <br>取值范围：[0, +∞)，设置为小于0的值时，按默认值0显示。 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 列与列的间距。<br>默认值：0 <br>取值范围：[0, +∞)，设置为小于0的值时，按默认值0显示。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**适用版本：** 10 |
 
 ## columnsTemplate
 
@@ -172,7 +172,7 @@ auto-fit模式和auto-stretch模式只支持track-size为一个有效列宽值�
 
 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
 
-使用效果可以参考示例8。
+使用效果可以参考[示例8](../../../reference/apis-arkui/arkui-ts/ts-container-grid.md#示例8设置自适应列数)。
 
 设置为'0fr'时，该列的列宽为0，不显示GridItem。设置为其他非法值时，GridItem显示为固定1列。
 
@@ -200,7 +200,7 @@ columnsTemplate(value: string | ItemFillPolicy)
 
 设置当前网格组件布局列的数量，不设置时默认1列。
 
-当value设置为string类型时，使用方法参考[columnsTemplate(value: string)](#columnstemplate-1)。
+当value设置为string类型时，使用方法参考[columnsTemplate(value: string)](#columnstemplate)。
 
 当value设置为ItemFillPolicy类型时，将根据Grid组件宽度对应[断点类型](../../../ui/arkts-layout-development-grid-layout.md#栅格容器断点)确定列数。
 
@@ -454,7 +454,7 @@ maxCount(value: number)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 可显示的最大行数或列数。<br>默认值：Infinity<br>取值范围：[1, +∞)，设置为小于1的值时，按默认值Infinity处理。 |
+| value | number | 是 | 可显示的最大行数或列数。<br>默认值：Infinity<br>取值范围：[1, +∞)，设置为小于1的值时，按默认值Infinity处理。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**适用版本：** 10 |
 
 ## minCount
 
@@ -487,7 +487,7 @@ minCount(value: number)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 可显示的最小行数或列数。<br>默认值：1<br>取值范围：[1, +∞)，设置为小于1的值时，按默认值1处理。 |
+| value | number | 是 | 可显示的最小行数或列数。<br>默认值：1<br>取值范围：[1, +∞)，设置为小于1的值时，按默认值1处理。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**适用版本：** 10 |
 
 ## multiSelectable
 
@@ -559,7 +559,7 @@ onEditModeChange(callback: Callback<boolean> | undefined)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | Callback&lt;boolean&gt; &#124; undefined | 是 | 编辑模式状态变化时触发的回调。回调参数类型为boolean，true表示进入编辑模式，false表示退出编辑模式。<br>传入undefined时取消回调。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt; &#124; undefined | 是 | 编辑模式状态变化时触发的回调。回调参数类型为boolean，true表示进入编辑模式，false表示退出编辑模式。<br>传入undefined时取消回调。 |
 
 ## onItemDragEnter
 
@@ -645,9 +645,9 @@ onItemDragStart(event: OnItemDragStartCallback)
 
 由于拖拽检测也需要长按，且事件处理机制优先触发子组件事件，GridItem上绑定[LongPressGesture](arkts-arkui-tapgesture-comp-longpressgestureinterface-i.md)时无法触发拖拽。如有长按和拖拽同时使用的需求可以使用通用拖拽事件。
 
-拖拽浮起的GridItem可在应用窗口内移动，若需限制移动范围，可通过自定义手势实现，具体参考示例16（实现GridItem自定义拖拽）。
+拖拽浮起的GridItem可在应用窗口内移动，若需限制移动范围，可通过自定义手势实现，具体参考[示例16（实现GridItem自定义拖拽）](../../../reference/apis-arkui/arkui-ts/ts-container-grid.md#示例16实现griditem自定义拖拽)。
 
-不支持拖动到Grid边缘时自动滚动，可使用通用拖拽实现，具体参考示例17（通过拖拽事件实现GridItem拖拽）。从API版本26.0.0开始，可以使用[ForEach](../../../ui/rendering-control/arkts-rendering-control-foreach.md)、[LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md)、[Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md)的[onMove](arkts-arkui-common-comp-dynamicnode-c.md#onmove)接口实现该效果，参考示例22（使用OnMove进行拖拽）。它同时支持跨行跨列的GridItem的拖拽，但需注意Grid必须是可滚动的。
+不支持拖动到Grid边缘时自动滚动，可使用通用拖拽实现，具体参考[示例17（通过拖拽事件实现GridItem拖拽）](../../../reference/apis-arkui/arkui-ts/ts-container-grid.md#示例17通过拖拽事件实现griditem拖拽)。从API版本26.0.0开始，可以使用[ForEach](../../../ui/rendering-control/arkts-rendering-control-foreach.md)、[LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md)、[Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md)的[onMove](arkts-arkui-common-comp-dynamicnode-c.md#onmove)接口实现该效果，参考[示例22（使用OnMove进行拖拽）](../../../reference/apis-arkui/arkui-ts/ts-container-grid.md#示例22使用onmove进行拖拽)。它同时支持跨行跨列的GridItem的拖拽，但需注意Grid必须是可滚动的。
 
 **起始版本：** 8
 
@@ -663,6 +663,7 @@ onItemDragStart(event: OnItemDragStartCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered when the dragging of a grid element starts.<br>In API version 22 and earlier versions, the parameter type is **(event: ItemDragInfo, itemIndex: number) =&gt; (() =&gt; any) &#124; void**. For details about the **event** and **itemIndex** parameters, see [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md).<br>**适用版本：** 8 - 22 |
 | event | [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md) | 是 | GridItem拖拽开始时触发的回调。<br>API version 22及之前版本，该参数类型为(event: ItemDragInfo, itemIndex: number) =&gt; (() =&gt; any) &#124; void，其中event和itemIndex参数含义参考[OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md)。<br>**适用版本：** 23 |
 
 ## onItemDrop
@@ -805,6 +806,7 @@ onScrollFrameBegin(event: OnScrollFrameBeginCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered when each frame scrolling starts.<br>**适用版本：** 10 - 19 |
 | event | [OnScrollFrameBeginCallback](arkts-arkui-scroll-comp-onscrollframebegincallback-t.md) | 是 | 每帧滚动开始回调函数。<br>**适用版本：** 20 |
 
 ## onScrollIndex
@@ -901,7 +903,7 @@ rowsGap(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 行与行的间距。<br>默认值：0 <br>取值范围：[0, +∞)，设置为小于0的值时，按默认值0显示。 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 行与行的间距。<br>默认值：0 <br>取值范围：[0, +∞)，设置为小于0的值时，按默认值0显示。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**适用版本：** 10 |
 
 ## rowsTemplate
 
@@ -997,7 +999,7 @@ scrollBarColor(value: Color | number | string)
 scrollBarColor(color: Color | number | string | Resource)
 ```
 
-设置滚动条的颜色。与[scrollBarColor](#scrollbarcolor-1)相比， 参数名改为color，并开始支持Resource类型。
+设置滚动条的颜色。与[scrollBarColor](#scrollbarcolor)相比， 参数名改为color，并开始支持Resource类型。
 
 **起始版本：** 22
 
@@ -1037,7 +1039,7 @@ scrollBarWidth(value: number | string)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string | 是 | 滚动条的宽度。<br>默认值：4<br>单位：vp<br>取值范围：[0, +∞)，设置为小于0的值时，按默认值处理。设置为0时，不显示滚动条。 |
+| value | number &#124; string | 是 | 滚动条的宽度。<br>默认值：4<br>单位：vp<br>取值范围：[0, +∞)，设置为小于0的值时，按默认值处理。设置为0时，不显示滚动条。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**适用版本：** 10 |
 
 ## scrollBarWidth
 
@@ -1063,7 +1065,38 @@ scrollBarWidth(value: number | string | Resource)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 滚动条的宽度。<br>单位：vp<br>取值范围：[0, +∞)。设置为小于0的值时，按4vp处理。设置为0时，不显示滚动条。 |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 滚动条的宽度。<br>单位：vp<br>取值范围：[0, +∞)。设置为小于0的值时，按4vp处理。设置为0时，不显示滚动条。 @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
+
+## scrollPlaceholder
+
+```TypeScript
+scrollPlaceholder(provider?: PlaceholderProvider)
+```
+
+设置Grid组件的滚动占位提供者。当框架预测在剩余帧预算内创建下一个网格项会导致超帧时，先为该项显示占位组件，真实网格项在UI线程分帧创建，以减少快速滚动时的丢帧。
+
+占位提供者在UI线程滚动过程中同步调用，须为纯计算，入参为即将创建的网格项索引。返回的占位信息中，id为通过getPlaceholderRegister().register注册的占位模板ID，size为占位的建议尺寸。
+
+<br>**说明：** </br>
+1. 未设置此属性时，关闭滚动占位，Grid保持既有行为，并且不会影响syncLoad的行为。
+2. 占位模板须为全局、无参、只读静态渲染的@Builder({ isPlaceholder: true })函数。
+3. 真实网格项创建完成后，在GridItem的正常布局约束下重新布局并替换占位，同时保持滚动锚点。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-GridAttribute-scrollPlaceholder(provider?: PlaceholderProvider): GridAttribute--><!--Device-GridAttribute-scrollPlaceholder(provider?: PlaceholderProvider): GridAttribute-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| provider | [PlaceholderProvider](arkts-arkui-grid-comp-placeholderprovider-t.md) | 否 | 网格项的占位提供者。返回undefined表示该网格项不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。 |
 
 ## scrollSnapStrategy
 
@@ -1071,9 +1104,9 @@ scrollBarWidth(value: number | string | Resource)
 scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider)
 ```
 
-设置Grid的两阶段滚动吸附策略。
+设置Grid的限位滚动策略，使Grid在滚动结束时对齐item或停在自定义的吸附位置。
 
-START、CENTER、END分别将item对齐到滚动轴方向视口的起始、中间和末尾位置。自定义提供方通过calculateApproachOffset计算趋近距离，通过calculateSnapOffset计算最终目标。设置为NONE或undefined时清除策略，恢复默认滚动行为。不支持的布局不启用吸附。吸附目标受合法滚动范围限制。
+START、CENTER、END分别将item对齐到滚动轴方向视口的起始、中间和末尾位置。自定义提供方通过calculateApproachOffset确定惯性阶段的滚动距离，通过calculateSnapOffset确定最终吸附位置。不设置策略或传入ScrollSnapAlign.NONE、undefined时，Grid按惯性自然滑行至停止，不做吸附对齐。包含跨列GridItem的布局不支持限位滚动。最终吸附位置始终在可滚动范围内。启用限位滚动后，拖拽或鼠标框选操作结束时也会触发限位滚动。
 
 **起始版本：** 26.1.0
 
@@ -1101,7 +1134,7 @@ supportAnimation(value: boolean)
 
 仅在大小规则的Grid中支持拖拽动画，跨行或跨列场景不支持。
 
-supportAnimation动画效果参考示例5（Grid拖拽场景），其他动画效果需要应用自定义拖拽实现。
+supportAnimation动画效果参考[示例5（Grid拖拽场景）](../../../reference/apis-arkui/arkui-ts/ts-container-grid.md#示例5grid拖拽场景)，其他动画效果需要应用自定义拖拽实现。
 
 **起始版本：** 8
 

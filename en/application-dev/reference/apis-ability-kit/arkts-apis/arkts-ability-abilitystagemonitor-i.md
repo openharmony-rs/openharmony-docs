@@ -47,23 +47,3 @@ Source path of the AbilityStage object.
 <!--Device-AbilityStageMonitor-srcEntrance: string--><!--Device-AbilityStageMonitor-srcEntrance: string-End-->
 
 **System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Examples**
-
-```TypeScript
-import { abilityDelegatorRegistry } from '@kit.TestKit';
-
-let monitor: abilityDelegatorRegistry.AbilityStageMonitor = {
-  moduleName: 'feature_as1',
-  srcEntrance: './ets/Application/MyAbilityStage.ts',
-};
-
-let abilityDelegator = abilityDelegatorRegistry.getAbilityDelegator();
-abilityDelegator.waitAbilityStageMonitor(monitor, (error, data) => {
-  if (error) {
-    console.error(`waitAbilityStageMonitor fail. Code: ${error.code}, message: ${error.message}`);
-  } else {
-    console.info(`waitAbilityStageMonitor success, data: ${JSON.stringify(data)}`);
-  }
-});
-```

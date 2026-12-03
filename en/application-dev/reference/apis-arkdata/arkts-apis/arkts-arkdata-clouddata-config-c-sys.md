@@ -327,6 +327,7 @@ Clears the cloud data locally. This API uses an asynchronous callback to return 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | accountId | string | Yes | ID of the logged-in cloud account. |
+| appActions | Record&lt;string, [ClearAction](arkts-arkdata-clouddata-clearaction-e-sys.md)&gt; | Yes | Application information of the data to be cleared and the clearing rule of each application. The key is the application bundle name, and the value is the clearing rule.<br>**Since:** 10 |
 | appActions | Record&lt;string, [ClearAction](arkts-arkdata-clouddata-clearaction-e-sys.md)&gt; | Yes | Application information of the data to be cleared and the clearing rule of each application. The key is the application bundle name, and the value is the clearing rule.<br>**Since:** 11 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
@@ -390,6 +391,7 @@ Clears the cloud data locally. This API uses a promise to return the result.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | accountId | string | Yes | ID of the logged-in cloud account. |
+| appActions | object | Yes | Application information of the data to be cleared and the clearing rule of each application. The key is the application bundle name, and the value is the clearing rule.<br>**Since:** 10 |
 | appActions | Record&lt;string, [ClearAction](arkts-arkdata-clouddata-clearaction-e-sys.md)&gt; | Yes | Information about the application whose data is to be cleared and the operation to perform.<br>**Since:** 11 |
 
 **Return value:**
@@ -812,6 +814,7 @@ Enables device-cloud synergy. This API uses an asynchronous callback to return t
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | accountId | string | Yes | ID of the logged-in cloud account. |
+| switches | object | Yes | Device-cloud synergy switch information of each application. The key is the bundle name of the application, and the value is the switch status of the application. The value **true** means to enable the device-cloud switch of the application, and **false** means to disable it.<br>**Since:** 10 |
 | switches | Record&lt;string, boolean&gt; | Yes | Device-cloud synergy switch information of each application. The key is the bundle name of the application, and the value is the switch status of the application. The value **true** means to enable the device-cloud switch of the application, and **false** means to disable it.<br>**Since:** 11 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
@@ -871,6 +874,7 @@ Enables device-cloud synergy. This API uses a promise to return the result.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | accountId | string | Yes | ID of the logged-in cloud account. |
+| switches | object | Yes | Device-cloud synergy settings for applications. The value **true** means to enable device-cloud synergy; the value **false** means the opposite.<br>**Since:** 10 |
 | switches | Record&lt;string, boolean&gt; | Yes | Device-cloud synergy settings for applications. The value **true** means to enable device-cloud synergy; the value **false** means the opposite.<br>**Since:** 11 |
 
 **Return value:**

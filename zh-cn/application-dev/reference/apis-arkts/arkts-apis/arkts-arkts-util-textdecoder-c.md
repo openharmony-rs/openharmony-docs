@@ -94,7 +94,9 @@ static create(encoding?: string, options?: TextDecoderOptions): TextDecoder
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| encoding | string | 否 | 编码格式。默认格式为 **'utf-8'**。<br>**适用版本：** 9 - 10 |
 | encoding | string | 否 | 编码格式。默认格式为 **'utf-8'**。<br>**适用版本：** 11 |
+| options | object | 否 | 解码相关的选项，包含 **fatal** 和 **ignoreBOM**。<br>**适用版本：** 9 - 10 |
 | options | [TextDecoderOptions](arkts-arkts-util-textdecoderoptions-i.md) | 否 | 解码相关的选项，包含 **fatal** 和 **ignoreBOM**。<br>**适用版本：** 11 |
 
 **返回值：**
@@ -259,6 +261,7 @@ decodeWithStream(input: Uint8Array, options?: DecodeWithStreamOptions): string
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | input | Uint8Array | 是 | 符合格式需要解码的数组。 |
+| options | object | 否 | 解码相关的选项。<br>**适用版本：** 9 - 10 |
 | options | [DecodeWithStreamOptions](arkts-arkts-util-decodewithstreamoptions-i.md) | 否 | 解码相关的选项。<br>**适用版本：** 11 |
 
 **返回值：**

@@ -32,6 +32,7 @@ function capture(options?: CaptureOption): Promise<image.PixelMap>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| options | [CaptureOption](arkts-arkui-screenshot-captureoption-i.md) | 否 | 截取图像的相关信息。此参数不填时，默认截取displayId为0的屏幕截图。<br>**适用版本：** 14 - 21 |
 | options | [CaptureOption](arkts-arkui-screenshot-captureoption-i.md) | 否 | 截取图像的相关信息。此参数不填时，默认截取displayId为0的屏幕截图。<br>**适用版本：** 22 |
 
 **返回值：**

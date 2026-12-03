@@ -33,3 +33,9 @@ FlowItem()
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## 汇总
+
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [FlowItemAttribute](arkts-arkui-flowitem-comp-attribute.md) | 定义瀑布流子组件的属性 |

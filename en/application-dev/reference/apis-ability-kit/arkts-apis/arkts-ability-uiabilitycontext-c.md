@@ -68,7 +68,7 @@ Returns the startup result to the caller of [startAbilityForResult](#startabilit
 connectAppServiceExtensionAbility(want: Want, callback: ConnectOptions): number
 ```
 
-Connects this UIAbility to an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md). It enables communication with the AppServiceExtensionAbility via a proxy, allowing access to the capabilities exposed by the AppServiceExtensionAbility. It can be called only on the main thread. This API can be properly called only on PCs/2-in-1 devices. If it is called on other device types, error code 801 is returned.
+Connects this UIAbility to an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md). It enables communication with the AppServiceExtensionAbility via a proxy, allowing access to the capabilities exposed by the AppServiceExtensionAbility. It can be called only on the main thread. This API is supported on PC/2-in-1 devices. Since API version 26.1.0, it is also supported on phones and tablets, subject to product configuration. On unsupported devices, error code 801 is returned.
 
 > **NOTE:** 
 > 
@@ -378,7 +378,7 @@ struct UIServiceExtensionAbility {
 disconnectAppServiceExtensionAbility(connection: number): Promise<void>
 ```
 
-Disconnects from an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md). It can be called only on the main thread. This API uses a promise to return the result. Once the connection is terminated, you are advised to set the remote object returned when the connection is established to null, so as to prevent communication using the remote object that may become invalid. This API can be properly called only on PCs/2-in-1 devices. If it is called on other device types, error code 801 is returned. **System capability**: SystemCapability.Ability.AbilityRuntime.Core
+Disconnects from an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md). It can be called only on the main thread. This API uses a promise to return the result. Once the connection is terminated, you are advised to set the remote object returned when the connection is established to null, so as to prevent communication using the remote object that may become invalid. This API is supported on PC/2-in-1 devices. Since API version 26.1.0, it is also supported on phones and tablets, subject to product configuration. On unsupported devices, error code 801 is returned. **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Since:** 20
 
@@ -1685,10 +1685,6 @@ Sets the icon and label for this UIAbility. The icon and label can be displayed 
 | [16000011](../errorcode-ability.md#16000011-context-does-not-exist) | The context does not exist. |
 | [16000050](../errorcode-ability.md#16000050-internal-error) | Window operations encountered failures. |
 
-**Examples**
-
-See [setAbilityInstanceInfo](#setabilityinstanceinfo)
-
 ## setColorMode
 
 ```TypeScript
@@ -2280,6 +2276,42 @@ export default class EntryAbility extends UIAbility {
   }
 }
 ```
+
+## showAbility
+
+```TypeScript
+showAbility(params: ShowParams): Promise<void>
+```
+
+Shows this UIAbility. This API uses a promise to return the result. It can be called only on the main thread. Before calling this API, ensure that the application has been added to the status bar. This API can be properly called only on PC/2-in-1 devices and tablets. On other devices, it returns the error code 801. **System capability**: SystemCapability.Ability.AbilityRuntime.Core
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-UIAbilityContext-showAbility(params: ShowParams): Promise<void>--><!--Device-UIAbilityContext-showAbility(params: ShowParams): Promise<void>-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| params | [ShowParams](../../apis-default/arkts-apis/arkts-app-ability-showparams-showparams-c.md) | Yes | Parameters used for showing the UIAbility. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
+| [16000050](../errorcode-ability.md#16000050-internal-error) | Internal error. Possible causes: 1. Connect to system service failed; 2.System service failed to communicate with dependency module. |
+| [16000067](../errorcode-ability.md#16000067-ability-startup-parameter-verification-failure) | The StartOptions check failed. |
 
 ## startAbility
 
@@ -3262,7 +3294,7 @@ export default class EntryAbility extends UIAbility {
 startAppServiceExtensionAbility(want: Want): Promise<void>
 ```
 
-Starts an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md) instance. This API uses a promise to return the result. This API can be properly called only on PCs/2-in-1 devices. If it is called on other device types, error code 801 is returned.
+Starts an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md) instance. This API uses a promise to return the result. This API is supported on PC/2-in-1 devices. Since API version 26.1.0, it is also supported on phones and tablets, subject to product configuration. On unsupported devices, error code 801 is returned.
 
 > **NOTE:** 
 > 
@@ -3665,7 +3697,7 @@ struct Index {
 stopAppServiceExtensionAbility(want: Want): Promise<void>
 ```
 
-Stops an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md) instance. This API uses a promise to return the result. This API can be properly called only on PCs/2-in-1 devices. If it is called on other device types, error code 801 is returned.
+Stops an [AppServiceExtensionAbility](../../../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md) instance. This API uses a promise to return the result. This API is supported on PC/2-in-1 devices. Since API version 26.1.0, it is also supported on phones and tablets, subject to product configuration. On unsupported devices, error code 801 is returned.
 
 > **NOTE:** 
 > 
@@ -4100,7 +4132,7 @@ Returns the startup result to the caller of [startAbilityForResult](#startabilit
 
 **Deprecated since:** 26.1.0
 
-**Substitutes:** [backToCallerAppWithResult](#backtocallerappwithresult)(abilityResult: AbilityResult, requestCode: string)
+**Substitutes:** [backToCallerAppWithResult](#backtocallerappwithresult)
 
 **Model restriction:** This API can be used only in the stage model.
 

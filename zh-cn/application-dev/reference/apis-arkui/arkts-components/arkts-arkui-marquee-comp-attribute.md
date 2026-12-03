@@ -261,4 +261,4 @@ onStop(event: Callback<void> | undefined)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;void&gt; &#124; undefined | 是 | 跑马灯滚动结束或停止时触发回调。<br>设置为undefined时不会执行回调。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; &#124; undefined | 是 | 跑马灯滚动结束或停止时触发回调。<br>设置为undefined时不会执行回调。 |

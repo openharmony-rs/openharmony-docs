@@ -4,7 +4,7 @@
 interface BundleStatsInfo
 ```
 
-FA模型的使用信息属性集合。
+应用使用时长的具体信息。
 
 **起始版本：** 9
 
@@ -26,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 abilityInFgTotalTime?: number
 ```
 
-应用在前台可见的总时间，单位：ms。
+应用在前台使用的总时间，单位：ms。
 
 **类型：** number
 
@@ -134,7 +134,7 @@ bundleName?: string
 fgAbilityAccessTotalTime?: number
 ```
 
-应用在前台可见的总时间，单位：ms。
+应用访问前台的总时间，单位：ms。
 
 **类型：** number
 

@@ -700,50 +700,6 @@ insert(uri: string, valuesBucket: rdb.ValuesBucket, callback: AsyncCallback<numb
 | valuesBucket | [rdb.ValuesBucket](../../apis-arkdata/arkts-apis/arkts-arkdata-rdb-valuesbucket-t.md) | 是 | 表示要插入的数据记录。如果此参数为空，将插入一个空行。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | 是 | 回调函数，返回插入数据记录的索引。 |
 
-**示例**
-
-```TypeScript
-import ability from '@ohos.ability.ability';
-import featureAbility from '@ohos.ability.featureAbility';
-import rdb from '@ohos.data.rdb';
-
-let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
-    'dataability:///com.example.DataAbility'
-);
-const valueBucket: rdb.ValuesBucket = {
-    'name': 'rose',
-    'age': 22,
-    'salary': 200.5,
-    'blobType': 'u8',
-};
-DAHelper.insert('dataability:///com.example.DataAbility', valueBucket, (error, data) => {
-    if (error && error.code !== 0) {
-        console.error(`insert fail, error: ${JSON.stringify(error)}`);
-    } else {
-        console.info(`insert success, data: ${JSON.stringify(data)}`);
-    }
-});
-```
-
-```TypeScript
-import ability from '@ohos.ability.ability';
-import featureAbility from '@ohos.ability.featureAbility';
-import rdb from '@ohos.data.rdb';
-
-let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
-    'dataability:///com.example.DataAbility'
-);
-const valueBucket: rdb.ValuesBucket = {
-    'name': 'rose1',
-    'age': 221,
-    'salary': 20.5,
-    'blobType': 'u8',
-};
-DAHelper.insert('dataability:///com.example.DataAbility', valueBucket).then((data) => {
-    console.info(`insert data: ${JSON.stringify(data)}`);
-});
-```
-
 ## insert
 
 ```TypeScript
@@ -772,10 +728,6 @@ insert(uri: string, valuesBucket: rdb.ValuesBucket): Promise<number>
 | 类型 | 说明 |
 | --- | --- |
 | Promise&lt;number&gt; | Promise对象，返回插入数据记录的索引。 |
-
-**示例**
-
-参见 [insert](#insert)
 
 ## normalizeUri
 
@@ -1148,7 +1100,7 @@ query(
 | uri | string | 是 | 表示要查询数据的uri。 |
 | columns | Array&lt;string&gt; | 是 | 表示要查询的列。如果此参数为空，则查询所有列。 |
 | predicates | [dataAbility.DataAbilityPredicates](../../apis-arkdata/arkts-apis/arkts-arkdata-dataability-dataabilitypredicates-c.md) | 是 | 表示筛选条件。当此参数为null时，自定义查询数据库中数据的处理逻辑。 |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
 
 **示例**
 
@@ -1192,7 +1144,7 @@ query(uri: string, callback: AsyncCallback<ResultSet>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | uri | string | 是 | 表示要查询数据的uri。 |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
 
 **示例**
 
@@ -1234,7 +1186,7 @@ query(uri: string, columns: Array<string>, callback: AsyncCallback<ResultSet>): 
 | --- | --- | --- | --- |
 | uri | string | 是 | 表示要查询数据的uri。 |
 | columns | Array&lt;string&gt; | 是 | 表示要查询的列。如果此参数为空，则查询所有列。 |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
 
 **示例**
 
@@ -1277,7 +1229,7 @@ query(uri: string, predicates: dataAbility.DataAbilityPredicates, callback: Asyn
 | --- | --- | --- | --- |
 | uri | string | 是 | 表示要查询数据的uri。 |
 | predicates | [dataAbility.DataAbilityPredicates](../../apis-arkdata/arkts-apis/arkts-arkdata-dataability-dataabilitypredicates-c.md) | 是 | 表示筛选条件。当此参数为null时，自定义查询数据库中数据的处理逻辑。 |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | 是 | 回调函数，返回查询结果。 |
 
 **示例**
 
@@ -1327,7 +1279,7 @@ query(uri: string, columns?: Array<string>, predicates?: dataAbility.DataAbility
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | Promise对象，返回查询结果。 |
+| Promise&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | Promise对象，返回查询结果。 |
 
 **示例**
 

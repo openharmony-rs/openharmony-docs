@@ -14,24 +14,6 @@ declare interface SliderConfiguration extends CommonConfiguration<SliderConfigur
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## triggerChange
-
-```TypeScript
-triggerChange: SliderTriggerChangeCallback
-```
-
-触发Slider变化。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback--><!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## max
 
 ```TypeScript
@@ -89,6 +71,26 @@ Slider滑动步长，表示滑动条每次滑动的数值增量。
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-SliderConfiguration-step: number--><!--Device-SliderConfiguration-step: number-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## triggerChange
+
+```TypeScript
+triggerChange: SliderTriggerChangeCallback
+```
+
+触发Slider变化。
+
+**类型：** [SliderTriggerChangeCallback](arkts-arkui-slider-comp-slidertriggerchangecallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback--><!--Device-SliderConfiguration-triggerChange: SliderTriggerChangeCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

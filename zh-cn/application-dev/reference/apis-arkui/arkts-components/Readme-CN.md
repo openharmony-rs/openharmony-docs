@@ -46,6 +46,7 @@
   - [SelectionContainerTextJoinStyle](arkts-arkui-selectioncontainer-comp-selectioncontainertextjoinstyle-e.md)
 - [WithEnv（定义WithEnv组件，允许为子组件设置环境属性。）](arkts-arkui-withenv-comp.md)
   - [WithEnv属性/事件](arkts-arkui-withenv-comp-attribute.md)
+  - [WithEnvInterface](arkts-arkui-withenv-comp-withenvinterface-t.md)
 <!--Del-->
 - [AbilityComponent](arkts-arkui-abilitycomponent-comp-sys.md)<!--DelEnd-->
   - [AbilityComponent属性/事件](arkts-arkui-abilitycomponent-comp-attribute.md)
@@ -171,7 +172,6 @@
 - [Common](arkts-arkui-common-comp.md)
   - [Common属性/事件](arkts-arkui-common-comp-attribute.md)
   - [@AnimatableExtend](arkts-arkui-common-comp-animatableextend-d.md)
-  - [@Builder](arkts-arkui-common-comp-builder-d.md)
   - [@BuilderParam](arkts-arkui-common-comp-builderparam-d.md)
   - [@Component](arkts-arkui-common-comp-component-d.md)
   - [@ComponentV2](arkts-arkui-common-comp-componentv2-d.md)
@@ -252,6 +252,7 @@
   - [TextContentControllerBase](arkts-arkui-common-comp-textcontentcontrollerbase-c.md)
   <!--Del-->
   - [TextContentControllerBase（系统接口）](arkts-arkui-common-comp-textcontentcontrollerbase-c-sys.md)<!--DelEnd-->
+  - [TouchPadEvent](arkts-arkui-common-comp-touchpadevent-c.md)
   - [TouchResult](arkts-arkui-common-comp-touchresult-c.md)
   - [TouchTestInfo](arkts-arkui-common-comp-touchtestinfo-c.md)
   - [TransitionEffect](arkts-arkui-common-comp-transitioneffect-c.md)
@@ -279,6 +280,7 @@
   - [BlurSnapshotOptions（系统接口）](arkts-arkui-common-comp-blursnapshotoptions-i-sys.md)<!--DelEnd-->
   - [BlurStyleOptions](arkts-arkui-common-comp-blurstyleoptions-i.md)
   - [BorderImageOption](arkts-arkui-common-comp-borderimageoption-i.md)
+  - [BuilderDecoratorConfig](arkts-arkui-common-comp-builderdecoratorconfig-i.md)
   - [Callback](arkts-arkui-common-comp-callback-i.md)
   - [CaretOffset](arkts-arkui-common-comp-caretoffset-i.md)
   - [ClickEffect](arkts-arkui-common-comp-clickeffect-i.md)
@@ -426,10 +428,12 @@
   - [TipsOptions](arkts-arkui-common-comp-tipsoptions-i.md)
   - [TouchEvent](arkts-arkui-common-comp-touchevent-i.md)
   - [TouchObject](arkts-arkui-common-comp-touchobject-i.md)
+  - [TouchPadEventContact](arkts-arkui-common-comp-touchpadeventcontact-i.md)
   - [TranslateOptions](arkts-arkui-common-comp-translateoptions-i.md)
   - [UICommonEvent](arkts-arkui-common-comp-uicommonevent-i.md)
   - [UIGestureEvent](arkts-arkui-common-comp-uigestureevent-i.md)
   - [UIScrollableCommonEvent](arkts-arkui-common-comp-uiscrollablecommonevent-i.md)
+  - [VersionCondition](arkts-arkui-common-comp-versioncondition-i.md)
   - [VerticalAlignParam](arkts-arkui-common-comp-verticalalignparam-i.md)
   - [VisibleAreaEventOptions](arkts-arkui-common-comp-visibleareaeventoptions-i.md)
   - [LayoutBorderInfo](arkts-arkui-common-comp-layoutborderinfo-i.md)
@@ -440,12 +444,14 @@
   - [AccessibilityCallback](arkts-arkui-common-comp-accessibilitycallback-t.md)
   - [AccessibilityFocusCallback](arkts-arkui-common-comp-accessibilityfocuscallback-t.md)
   - [AccessibilityTransparentCallback](arkts-arkui-common-comp-accessibilitytransparentcallback-t.md)
+  - [AnimatableRectShape](arkts-arkui-common-comp-animatablerectshape-t.md)
   - [AnimationRange](arkts-arkui-common-comp-animationrange-t.md)
   - [AreaChangeCallback](arkts-arkui-common-comp-areachangecallback-t.md)
   <!--Del-->
   - [Blender（系统接口）](arkts-arkui-common-comp-blender-t-sys.md)<!--DelEnd-->
   - [BorderRadiusType](arkts-arkui-common-comp-borderradiustype-t.md)
   - [BuilderCallback](arkts-arkui-common-comp-buildercallback-t.md)
+  - [BuilderMethodDecorator](arkts-arkui-common-comp-buildermethoddecorator-t.md)
   - [CircleShape](arkts-arkui-common-comp-circleshape-t.md)
   - [ComponentContent](arkts-arkui-common-comp-componentcontent-t.md)
   - [Context](arkts-arkui-common-comp-context-t.md)
@@ -457,10 +463,12 @@
   - [DrawContext](arkts-arkui-common-comp-drawcontext-t.md)
   - [EllipseShape](arkts-arkui-common-comp-ellipseshape-t.md)
   - [EnvDecorator](arkts-arkui-common-comp-envdecorator-t.md)
+  - [ExtendVersionDecorator](arkts-arkui-common-comp-extendversiondecorator-t.md)
   - [Filter](arkts-arkui-common-comp-filter-t.md)
   - [FractionStop](arkts-arkui-common-comp-fractionstop-t.md)
   - [GestureCollectInterceptCallback](arkts-arkui-common-comp-gesturecollectinterceptcallback-t.md)
   - [GestureRecognizerJudgeBeginCallback](arkts-arkui-common-comp-gesturerecognizerjudgebegincallback-t.md)
+  - [HandednessFollowMode](arkts-arkui-common-comp-handednessfollowmode-t.md)
   - [HoverCallback](arkts-arkui-common-comp-hovercallback-t.md)
   - [ImageModifier](arkts-arkui-common-comp-imagemodifier-t.md)
   - [InputEventListener](arkts-arkui-common-comp-inputeventlistener-t.md)
@@ -493,6 +501,7 @@
   - [ShouldRecognizerParallelWithCallback](arkts-arkui-common-comp-shouldrecognizerparallelwithcallback-t.md)
   - [SizeChangeCallback](arkts-arkui-common-comp-sizechangecallback-t.md)
   - [SpringLoadingContext](arkts-arkui-common-comp-springloadingcontext-t.md)
+  - [StylesVersionDecorator](arkts-arkui-common-comp-stylesversiondecorator-t.md)
   - [Summary](arkts-arkui-common-comp-summary-t.md)
   - [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)
   - [SystemUiMaterial](arkts-arkui-common-comp-systemuimaterial-t.md)
@@ -782,6 +791,7 @@
   <!--Del-->
   - [OnGetStartIndexByOffsetCallback（系统接口）](arkts-arkui-grid-comp-ongetstartindexbyoffsetcallback-t-sys.md)<!--DelEnd-->
   - [OnGridScrollIndexCallback](arkts-arkui-grid-comp-ongridscrollindexcallback-t.md)
+  - [PlaceholderProvider](arkts-arkui-grid-comp-placeholderprovider-t.md)
   - [GridDirection](arkts-arkui-grid-comp-griddirection-e.md)
   - [GridItemAlignment](arkts-arkui-grid-comp-griditemalignment-e.md)
 - [GridCol](arkts-arkui-gridcol-comp.md)
@@ -845,6 +855,8 @@
   <!--Del-->
   - [ErrorCallback（系统接口）](arkts-arkui-isolatedcomponent-comp-errorcallback-t-sys.md)<!--DelEnd-->
   <!--Del-->
+  - [IsolatedComponentInterface（系统接口）](arkts-arkui-isolatedcomponent-comp-isolatedcomponentinterface-t-sys.md)<!--DelEnd-->
+  <!--Del-->
   - [RestrictedWorker（系统接口）](arkts-arkui-isolatedcomponent-comp-restrictedworker-t-sys.md)<!--DelEnd-->
   <!--Del-->
   - [Want（系统接口）](arkts-arkui-isolatedcomponent-comp-want-t-sys.md)<!--DelEnd-->
@@ -887,6 +899,7 @@
   - [VisibleListContentInfo](arkts-arkui-list-comp-visiblelistcontentinfo-i.md)
   - [OnListScrollIndexCallback](arkts-arkui-list-comp-onlistscrollindexcallback-t.md)
   - [OnScrollVisibleContentChangeCallback](arkts-arkui-list-comp-onscrollvisiblecontentchangecallback-t.md)
+  - [PlaceholderProvider](arkts-arkui-list-comp-placeholderprovider-t.md)
   <!--Del-->
   - [ChainEdgeEffect（系统接口）](arkts-arkui-list-comp-chainedgeeffect-e-sys.md)<!--DelEnd-->
   - [ListItemAlign](arkts-arkui-list-comp-listitemalign-e.md)
@@ -961,15 +974,21 @@
   - [MoreButtonOptions](arkts-arkui-navigation-comp-morebuttonoptions-i.md)
   - [NavContentInfo](arkts-arkui-navigation-comp-navcontentinfo-i.md)
   - [NavigationAnimatedTransition](arkts-arkui-navigation-comp-navigationanimatedtransition-i.md)
+  <!--Del-->
+  - [NavigationBackButtonOptions（系统接口）](arkts-arkui-navigation-comp-navigationbackbuttonoptions-i-sys.md)<!--DelEnd-->
   - [NavigationCommonTitle](arkts-arkui-navigation-comp-navigationcommontitle-i.md)
   - [NavigationConfiguration](arkts-arkui-navigation-comp-navigationconfiguration-i.md)
   - [NavigationCustomTitle](arkts-arkui-navigation-comp-navigationcustomtitle-i.md)
   - [NavigationDividerStyle](arkts-arkui-navigation-comp-navigationdividerstyle-i.md)
   - [NavigationInterception](arkts-arkui-navigation-comp-navigationinterception-i.md)
   - [NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)
+  <!--Del-->
+  - [NavigationMenuItem（系统接口）](arkts-arkui-navigation-comp-navigationmenuitem-i-sys.md)<!--DelEnd-->
   - [NavigationMenuOptions](arkts-arkui-navigation-comp-navigationmenuoptions-i.md)
   - [NavigationOptions](arkts-arkui-navigation-comp-navigationoptions-i.md)
   - [NavigationTitleOptions](arkts-arkui-navigation-comp-navigationtitleoptions-i.md)
+  <!--Del-->
+  - [NavigationTitleOptions（系统接口）](arkts-arkui-navigation-comp-navigationtitleoptions-i-sys.md)<!--DelEnd-->
   - [NavigationToolbarOptions](arkts-arkui-navigation-comp-navigationtoolbaroptions-i.md)
   - [NavigationTransitionProxy](arkts-arkui-navigation-comp-navigationtransitionproxy-i.md)
   - [PopInfo](arkts-arkui-navigation-comp-popinfo-i.md)
@@ -1135,6 +1154,7 @@
   - [TemplateOptions](arkts-arkui-repeat-comp-templateoptions-i.md)
   - [VirtualScrollOptions](arkts-arkui-repeat-comp-virtualscrolloptions-i.md)
   - [RepeatArray](arkts-arkui-repeat-comp-repeatarray-t.md)
+  - [RepeatInterface](arkts-arkui-repeat-comp-repeatinterface-t.md)
   - [RepeatItemBuilder](arkts-arkui-repeat-comp-repeatitembuilder-t.md)
   - [TemplateTypedFunc](arkts-arkui-repeat-comp-templatetypedfunc-t.md)
   - [RepeatMemOptStrategy](arkts-arkui-repeat-comp-repeatmemoptstrategy-e.md)
@@ -1377,6 +1397,8 @@
   - [BarGridColumnOptions](arkts-arkui-tabs-comp-bargridcolumnoptions-i.md)
   - [DividerStyle](arkts-arkui-tabs-comp-dividerstyle-i.md)
   - [FloatingTabBarStyle](arkts-arkui-tabs-comp-floatingtabbarstyle-i.md)
+  <!--Del-->
+  - [FloatingTabBarStyle（系统接口）](arkts-arkui-tabs-comp-floatingtabbarstyle-i-sys.md)<!--DelEnd-->
   - [FloatingTabBarWidth](arkts-arkui-tabs-comp-floatingtabbarwidth-i.md)
   - [ScrollableBarModeOptions](arkts-arkui-tabs-comp-scrollablebarmodeoptions-i.md)
   - [TabContentAnimatedTransition](arkts-arkui-tabs-comp-tabcontentanimatedtransition-i.md)
@@ -1531,11 +1553,13 @@
   - [WaterFlowOptions](arkts-arkui-waterflow-comp-waterflowoptions-i.md)
   - [GetItemMainSizeByIndex](arkts-arkui-waterflow-comp-getitemmainsizebyindex-t.md)
   - [OnWaterFlowScrollIndexCallback](arkts-arkui-waterflow-comp-onwaterflowscrollindexcallback-t.md)
+  - [PlaceholderProvider](arkts-arkui-waterflow-comp-placeholderprovider-t.md)
   - [WaterFlowLayoutMode](arkts-arkui-waterflow-comp-waterflowlayoutmode-e.md)
 - [WithTheme（Defines WithTheme component.）](arkts-arkui-withtheme-comp.md)
   - [WithTheme属性/事件](arkts-arkui-withtheme-comp-attribute.md)
   - [WithThemeOptions](arkts-arkui-withtheme-comp-withthemeoptions-i.md)
   - [CustomTheme](arkts-arkui-withtheme-comp-customtheme-t.md)
+  - [WithThemeInterface](arkts-arkui-withtheme-comp-withthemeinterface-t.md)
 - [XComponent](arkts-arkui-xcomponent-comp.md)
   - [XComponent属性/事件](arkts-arkui-xcomponent-comp-attribute.md)
   - [XComponentController](arkts-arkui-xcomponent-comp-xcomponentcontroller-c.md)

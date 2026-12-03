@@ -20,24 +20,6 @@ export declare struct ProgressButtonV2
 import { ProgressButtonV2, ProgressButtonV2Color, ProgressButtonV2ColorOptions } from '@kit.ArkUI';
 ```
 
-## onClicked
-
-```TypeScript
-readonly onClicked: ClickCallback
-```
-
-下载按钮的点击回调。
-
-**起始版本：** 18
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-ProgressButtonV2-readonly onClicked: ClickCallback--><!--Device-ProgressButtonV2-readonly onClicked: ClickCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## colorOptions
 
 ```TypeScript
@@ -97,6 +79,26 @@ readonly isEnabled: boolean
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-ProgressButtonV2-readonly isEnabled: boolean--><!--Device-ProgressButtonV2-readonly isEnabled: boolean-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onClicked
+
+```TypeScript
+readonly onClicked: ClickCallback
+```
+
+下载按钮的点击回调。
+
+**类型：** [ClickCallback](arkts-arkui-clickcallback-t.md)
+
+**起始版本：** 18
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-ProgressButtonV2-readonly onClicked: ClickCallback--><!--Device-ProgressButtonV2-readonly onClicked: ClickCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

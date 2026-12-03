@@ -20,26 +20,6 @@ Creates a multi-selection capsule segmented button.
 import { SegmentButtonV2ItemOptions, OnSelectedIndexChange, OnSelectedIndexesChange, SegmentButtonV2Item, SegmentButtonV2Items, TabSegmentButtonV2, CapsuleSegmentButtonV2, SegmentButtonV2InteractionMode, MultiCapsuleSegmentButtonV2 } from '@kit.ArkUI';
 ```
 
-## $selectedIndexes
-
-```TypeScript
-$selectedIndexes: OnSelectedIndexesChange
-```
-
-Callback triggered when the selected item of the segmented button changes.
-
-**Since:** 18
-
-**Decorator:** @Event
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-MultiCapsuleSegmentButtonV2-$selectedIndexes: OnSelectedIndexesChange--><!--Device-MultiCapsuleSegmentButtonV2-$selectedIndexes: OnSelectedIndexesChange-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## build
 
 ```TypeScript
@@ -55,6 +35,28 @@ Sets the build function of the segmented button.
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-MultiCapsuleSegmentButtonV2-build(): void--><!--Device-MultiCapsuleSegmentButtonV2-build(): void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## $selectedIndexes
+
+```TypeScript
+$selectedIndexes: OnSelectedIndexesChange
+```
+
+Callback triggered when the selected item of the segmented button changes.
+
+**Type:** [OnSelectedIndexesChange](arkts-arkui-onselectedindexeschange-t.md)
+
+**Since:** 18
+
+**Decorator:** @Event
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-MultiCapsuleSegmentButtonV2-$selectedIndexes: OnSelectedIndexesChange--><!--Device-MultiCapsuleSegmentButtonV2-$selectedIndexes: OnSelectedIndexesChange-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -786,7 +788,7 @@ Callback triggered when a segmented button item is clicked. The callback paramet
 
 Default value: **undefined**. When not set, the callback is not triggered.
 
-**Type:** Callback&lt;number&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **Since:** 18
 

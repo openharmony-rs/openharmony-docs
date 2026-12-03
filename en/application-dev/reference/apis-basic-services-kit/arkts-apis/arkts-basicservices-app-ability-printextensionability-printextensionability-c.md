@@ -49,19 +49,6 @@ Defines an API called when the started print job is canceled. You need to implem
 | Error Code ID | Error Message |
 | --- | --- |
 
-**Examples**
-
-```TypeScript
-import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
-
-export default class CustomPrintExtension extends PrintExtensionAbility {
-    onCancelPrintJob(jobInfo: print.PrintJob): void {
-        console.info('onCancelPrintJob, jobId is: ' + jobInfo.jobId);
-        // ...
-    }
-}
-```
-
 ## onConnectPrinter
 
 ```TypeScript
@@ -229,25 +216,6 @@ Defines an API called when the capabilities supported by the printer (such as co
 | Error Code ID | Error Message |
 | --- | --- |
 
-**Examples**
-
-```TypeScript
-import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
-
-export default class CustomPrintExtension extends PrintExtensionAbility {
-    onRequestPrinterCapability(printerId: number): print.PrinterCapability {
-        console.info('onRequestPrinterCapability enter');
-        // ...
-        const printerCapability: print.PrinterCapability = {
-            colorMode: 1,
-            duplexMode: 1,
-            pageSize: []
-        };
-        return printerCapability;
-    }
-}
-```
-
 ## onStartDiscoverPrinter
 
 ```TypeScript
@@ -303,19 +271,6 @@ Defines an API called when the print job starts. You need to process the print o
 
 | Error Code ID | Error Message |
 | --- | --- |
-
-**Examples**
-
-```TypeScript
-import { print, PrintExtensionAbility } from '@kit.BasicServicesKit';
-
-export default class CustomPrintExtension extends PrintExtensionAbility {
-    onStartPrintJob(jobInfo: print.PrintJob): void {
-        console.info('onStartPrintJob, jobId is: ' + jobInfo.jobId);
-        // ...
-    }
-}
-```
 
 ## onStopDiscoverPrinter
 

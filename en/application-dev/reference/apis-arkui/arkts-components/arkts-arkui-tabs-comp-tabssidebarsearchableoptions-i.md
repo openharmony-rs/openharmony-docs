@@ -12,48 +12,6 @@ Defines the options for the searchable sidebar tab bar.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## searchCallback
-
-```TypeScript
-searchCallback?: (text: string) => void
-```
-
-Callback triggered when the search text changes.
-
-**Since:** 26.0.1
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
-
-<!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void--><!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| text | string | Yes | The current search text. |
-
-## searchFilter
-
-```TypeScript
-searchFilter?: TabsSidebarSearchFilterCallback
-```
-
-Filter function to determine whether a tab should be displayed based on the search text.
-
-**Since:** 26.0.1
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
-
-<!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback--><!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## placeholder
 
 ```TypeScript
@@ -71,6 +29,46 @@ Placeholder text displayed when the search input is empty.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.1.
 
 <!--Device-TabsSidebarSearchableOptions-placeholder?: ResourceStr--><!--Device-TabsSidebarSearchableOptions-placeholder?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## searchCallback
+
+```TypeScript
+searchCallback?: (text: string) => void
+```
+
+Callback triggered when the search text changes.
+
+**Type:** (text: string) =&gt; void
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+<!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void--><!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## searchFilter
+
+```TypeScript
+searchFilter?: TabsSidebarSearchFilterCallback
+```
+
+Filter function to determine whether a tab should be displayed based on the search text.
+
+**Type:** [TabsSidebarSearchFilterCallback](arkts-arkui-tabs-comp-tabssidebarsearchfiltercallback-t.md)
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+<!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback--><!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

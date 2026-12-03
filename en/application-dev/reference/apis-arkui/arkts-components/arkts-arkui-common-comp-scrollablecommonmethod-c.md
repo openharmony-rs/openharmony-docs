@@ -134,13 +134,7 @@ If the combined value of contentStartOffset and contentEndOffset exceeds the scr
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Offset of the end of the content area.<br>Default value: **0**<br>Unit: vp <br>Value range: [0, +∞)<br>If an invalid value such as a negative number or a non-numeric Resource is set, the default value is used. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current scrollable component. |
+| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Offset of the end of the content area.<br>Default value: **0**<br>Unit: vp <br>Value range: [0, +∞)<br>If an invalid value such as a negative number or a non-numeric Resource is set, the default value is used. @returns { T } Current scrollable component. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 22 dynamic |
 
 ## contentStartOffset
 
@@ -273,7 +267,7 @@ Sets whether to support scroll gestures.
 enableScrollWithKeyboard(enabled: boolean | undefined): T
 ```
 
-Sets whether to enable scrolling with keyboard arrow keys. When enabled, the component will scroll in response to arrow key presses when focused but not in active focus state.
+Sets whether the scrolling component supports scrolling by arrow keys. After this function is enabled, the scrolling component responds to the arrow keys on the keyboard when the focus is obtained and the focus is not activated. If this parameter is not set, scrolling by arrow keys is not supported by default.
 
 **Since:** 26.1.0
 
@@ -289,7 +283,7 @@ Sets whether to enable scrolling with keyboard arrow keys. When enabled, the com
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| enabled | boolean &#124; undefined | Yes | Whether to enable scrolling with keyboard arrow keys. <br>Default value: true. |
+| enabled | boolean &#124; undefined | Yes | Indicates whether to support scrolling by arrow keys on the keyboard. <br>true: scrolling is supported. <br>false: scrolling is not supported. <br>undefined: scrolling is not supported. |
 
 **Return value:**
 
@@ -333,41 +327,17 @@ Set whether to support scrolling by dragging with the left mouse button pressed.
 fadingEdge(enabled: Optional<boolean>, options?: FadingEdgeOptions): T
 ```
 
-Sets whether to enable the edge fading effect and the length of the fading edge.
+Sets whether to enable the edge fade effect and the edge fade length.
 
 > **NOTE:** 
 > 
-> **fadingEdge** is implemented by setting the [overlay](arkts-arkui-common-comp-commonmethod-c.md#overlay) attribute and the
-> [blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1) attribute (with the parameter
-> values **BlendMode.SRC_OVER** and **BlendApplyType.OFFSCREEN**). When **fadingEdge** takes effect, it overrides
-> the **.overlay()** and **.blendMode()** attributes of the original component, and causes the APIs that require
-> screen capture of the current component and its child components to fail to capture the correct image. The APIs
-> that require screen capture include [blur](arkts-arkui-common-comp-commonmethod-c.md#blur-1),
-> [linearGradientBlur](arkts-arkui-common-comp-commonmethod-c.md#lineargradientblur-1),
-> [brightness](arkts-arkui-common-comp-commonmethod-c.md#brightness-1), [visualEffect](arkts-arkui-common-comp-commonmethod-c.md#visualeffect),
-> [grayscale](arkts-arkui-common-comp-commonmethod-c.md#grayscale-1), [saturate](arkts-arkui-common-comp-commonmethod-c.md#saturate-1),
-> [contrast](arkts-arkui-common-comp-commonmethod-c.md#contrast-1),
-> [invert](arkts-arkui-common-comp-commonmethod-c.md#invert-1),
-> [sepia](arkts-arkui-common-comp-commonmethod-c.md#sepia-1),
-> [hueRotate](arkts-arkui-common-comp-commonmethod-c.md#huerotate-1),
-> [colorBlend](arkts-arkui-common-comp-commonmethod-c.md#colorblend-1),
-> [lightUpEffect](arkts-arkui-common-comp-commonmethod-c.md#lightupeffect-1),
-> [pixelStretchEffect](arkts-arkui-common-comp-commonmethod-c.md#pixelstretcheffect-1),
-> [blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1), and
-> [backgroundBrightness](arkts-arkui-common-comp-commonmethod-c.md#backgroundbrightness-1).
+> - fadingEdge is implemented by setting the [overlay](arkts-arkui-common-comp-commonmethod-c.md#overlay) and [blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1) attributes (the parameter values are BlendMode.SRC_OVER and BlendApplyType.OFFSCREEN). When fadingEdge takes effect, the .overlay() and .blendMode() attributes of the original component are overwritten. As a result, the interfaces of the current component and its subcomponents that require screenshots cannot be captured correctly. The following interfaces require screen capture: [blur](arkts-arkui-common-comp-commonmethod-c.md#blur-1),[linearGradientBlur](arkts-arkui-common-comp-commonmethod-c.md#lineargradientblur-1),[brightness](arkts-arkui-common-comp-commonmethod-c.md#brightness-1), [visualEffect](arkts-arkui-common-comp-commonmethod-c.md#visualeffect),[grayscale](arkts-arkui-common-comp-commonmethod-c.md#grayscale-1), [saturate](arkts-arkui-common-comp-commonmethod-c.md#saturate-1),[contrast](arkts-arkui-common-comp-commonmethod-c.md#contrast-1), and [invert](arkts-arkui-common-comp-commonmethod-c.md#invert-1),[sepia](arkts-arkui-common-comp-commonmethod-c.md#sepia-1),[hueRotate](arkts-arkui-common-comp-commonmethod-c.md#huerotate-1),[colorBlend](arkts-arkui-common-comp-commonmethod-c.md#colorblend-1),[lightUpEffect](arkts-arkui-common-comp-commonmethod-c.md#lightupeffect-1),[pixelStretchEffect](arkts-arkui-common-comp-commonmethod-c.md#pixelstretcheffect-1),[blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1),[backgroundBrightness](arkts-arkui-common-comp-commonmethod-c.md#backgroundbrightness-1).
 > 
-> When **fadingEdge** takes effect, it is recommended not to set the [background](arkts-arkui-common-comp-commonmethod-c.md#background)
-> related attributes on the component on which the **fadingEdge** attribute is set, because doing so affects the
-> fading display effect.
+> - When fadingEdge takes effect, you are advised not to set the [background](arkts-arkui-common-comp-commonmethod-c.md#background)attributes on the component where the fadingEdge attribute is set. Otherwise, the faded display effect will be affected.
 > 
-> When **fadingEdge** takes effect, it is recommended not to set the
-> [systemMaterial](arkts-arkui-common-comp-commonmethod-c.md#systemmaterial) related attributes on the component on which the
-> **fadingEdge** attribute is set or on its child components, because doing so affects the display effect of the
-> system material and causes the material effect to be inconsistent with the expected effect.
+> - When fadingEdge takes effect, you are advised not to set [systemMaterial](arkts-arkui-common-comp-commonmethod-c.md#systemmaterial)attributes on the component whose fadingEdge attribute is set and its subcomponents. Otherwise, the display effect of system materials will be affected, and the material effect will be inconsistent with the expected effect.
 > 
-> When **fadingEdge** takes effect, the component on which the **fadingEdge** attribute is set is clipped to the
-> boundary. Setting the [clip](arkts-arkui-common-comp-commonmethod-c.md#clip-1) attribute to **false** on this component
-> does not take effect.
+> - When fadingEdge is in effect, the component that sets the fadingEdge attribute will crop to the boundary, so setting the [clip](arkts-arkui-common-comp-commonmethod-c.md#clip-1) property to false or setting the show parameter of the cachedCount property to true is not recommended.
 
 **Since:** 14
 
@@ -988,7 +958,7 @@ If this API is not called, the height of the scrollbar track adapts to the heigh
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| height | LengthMetrics &#124; undefined | Yes | Height of the scrollbar track.<br>The value must be greater than or equal to 0. If it is set to **undefined** or a value less than 0, the height adapts to the scrollable component, and on a wearable it is restored to the default value 37 vp. If it is set to 0, the scrollbar is not displayed. |
+| height | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | Yes | Height of the scrollbar track.<br>The value must be greater than or equal to 0. If it is set to **undefined** or a value less than 0, the height adapts to the scrollable component, and on a wearable it is restored to the default value 37 vp. If it is set to 0, the scrollbar is not displayed. |
 
 **Return value:**
 
@@ -1048,13 +1018,7 @@ Sets the width of the scrollbar. Percentage values are not supported. After the 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; string | Yes | Width of the scrollbar.<br>Default value: **4**<br>Unit: vp <br>Value range: [0, +∞). If the value is less than 0, the default value is used, and on a children's smartwatch, the default value 5 vp is restored. If the value is 0, the scrollbar is not displayed. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current scrollable component. |
+| value | number &#124; string | Yes | Width of the scrollbar.<br>Default value: **4**<br>Unit: vp <br>Value range: [0, +∞). If the value is less than 0, the default value is used, and on a children's smartwatch, the default value 5 vp is restored. If the value is 0, the scrollbar is not displayed. @returns { T } Current scrollable component. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 11 dynamic |
 
 ## scrollBarWidth
 
@@ -1080,13 +1044,7 @@ If this API is not used, the scrollbar width is 4 vp.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Scrollbar width. <br>Unit: vp <br>The value range is [0, +∞). If this parameter is set to a value less than 0, **4vp** is used, and **5vp** is used for children's smartwatches. The value **0** means not to show the scrollbar. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current scrollable component. |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Scrollbar width. <br>Unit: vp <br>The value range is [0, +∞). If this parameter is set to a value less than 0, **4vp** is used, and **5vp** is used for children's smartwatches. The value **0** means not to show the scrollbar. @returns { T } Current scrollable component. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## onScroll
 

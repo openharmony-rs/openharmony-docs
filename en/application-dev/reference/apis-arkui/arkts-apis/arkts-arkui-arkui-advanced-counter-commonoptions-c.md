@@ -18,70 +18,6 @@ Defines the common attributes and events of the **Counter** component.
 import { CounterComponent, CounterOptions, CounterType, DateData } from '@kit.ArkUI';
 ```
 
-## onHoverDecrease
-
-```TypeScript
-onHoverDecrease?: (isHover: boolean) => void
-```
-
-Callback triggered when the mouse enters or leaves the decrease button of the Counter.
-
-Use case: pass in this callback when you need to perform custom operations (such as changing the button style or displaying a tooltip) when the mouse hovers over the decrease button.
-
-**isHover**: whether the mouse hovers over the decrease button. The value is **true** when the mouse enters and **false** when it leaves.
-
-Default value: no callback is triggered when the mouse enters or leaves the decrease button of the Counter.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CommonOptions-onHoverDecrease?: (isHover: boolean) => void--><!--Device-CommonOptions-onHoverDecrease?: (isHover: boolean) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| isHover | boolean | Yes |  |
-
-## onHoverIncrease
-
-```TypeScript
-onHoverIncrease?: (isHover: boolean) => void
-```
-
-Callback triggered when the mouse enters or leaves the increase button of the Counter.
-
-Use case: pass in this callback when you need to perform custom operations (such as changing the button style or displaying a tooltip) when the mouse hovers over the increase button.
-
-**isHover**: whether the mouse hovers over the increase button. The value is **true** when the mouse enters and **false** when it leaves.
-
-Default value: no callback is triggered when the mouse enters or leaves the increase button of the Counter.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CommonOptions-onHoverIncrease?: (isHover: boolean) => void--><!--Device-CommonOptions-onHoverIncrease?: (isHover: boolean) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| isHover | boolean | Yes |  |
-
 ## focusable
 
 ```TypeScript
@@ -109,6 +45,62 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-CommonOptions-focusable?: boolean--><!--Device-CommonOptions-focusable?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onHoverDecrease
+
+```TypeScript
+onHoverDecrease?: (isHover: boolean) => void
+```
+
+Callback triggered when the mouse enters or leaves the decrease button of the Counter.
+
+Use case: pass in this callback when you need to perform custom operations (such as changing the button style or displaying a tooltip) when the mouse hovers over the decrease button.
+
+**isHover**: whether the mouse hovers over the decrease button. The value is **true** when the mouse enters and **false** when it leaves.
+
+Default value: no callback is triggered when the mouse enters or leaves the decrease button of the Counter.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** (isHover: boolean) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CommonOptions-onHoverDecrease?: (isHover: boolean) => void--><!--Device-CommonOptions-onHoverDecrease?: (isHover: boolean) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onHoverIncrease
+
+```TypeScript
+onHoverIncrease?: (isHover: boolean) => void
+```
+
+Callback triggered when the mouse enters or leaves the increase button of the Counter.
+
+Use case: pass in this callback when you need to perform custom operations (such as changing the button style or displaying a tooltip) when the mouse hovers over the increase button.
+
+**isHover**: whether the mouse hovers over the increase button. The value is **true** when the mouse enters and **false** when it leaves.
+
+Default value: no callback is triggered when the mouse enters or leaves the increase button of the Counter.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** (isHover: boolean) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CommonOptions-onHoverIncrease?: (isHover: boolean) => void--><!--Device-CommonOptions-onHoverIncrease?: (isHover: boolean) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

@@ -20,7 +20,7 @@ counterTextColor?: ColorMetrics
 
 设置组件中字符计数器的文本颜色。当用户输入字符数大于最大字符数乘百分比值时，计数器会显示当前输入的字符数，并且计数器的文本颜色为counterTextColor指定的颜色。如果不设置counterTextColor，则计数器的文本颜色为默认颜色，默认颜色为灰色。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 22
 
@@ -40,7 +40,7 @@ counterTextOverflowColor?: ColorMetrics
 
 设置组件中字符计数器在溢出时的文本颜色。当用户输入的字符数超过计数器最大长度时，计数器的文本颜色和边框的颜色会切换为counterTextOverflowColor指定的颜色，以提醒用户输入已超出限制。如果不设置counterTe xtOverflowColor，则计数器和边框在溢出时的文本颜色为默认颜色，默认颜色为红色。**说明：** 当设置了[InputCounterOptions](arkts-arkui-common-comp-inputcounteroptions-i.md)的highlightBorder属性时，边框颜色才会被同步更改。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 22
 

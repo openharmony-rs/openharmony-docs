@@ -404,6 +404,44 @@ struct GlassMarbleEffectExample {
 
 <!--DelEnd-->
 
+## iridescence
+
+```TypeScript
+iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: number,
+      shadowOptions?: ShadowOptions): VisualEffect
+```
+
+为组件内容添加镭射效果。该效果根据光谱参数在组件内容上生成光谱条纹，支持调整描边宽度、光谱条纹密度、光谱方向、流动进度以及阴影配置。
+
+> **说明：** 
+> 
+> 作用于组件的背景层。
+> 
+> 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
+> 不符合该标准的输入内容可能产生异常效果。
+> 
+> 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+> 不符合该标准的像素格式会导致输出异常。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-VisualEffect-iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,      shadowOptions?: ShadowOptions): VisualEffect--><!--Device-VisualEffect-iridescence(picture: image.PixelMap, iridescenceParam: IridescenceParam, outlineWidth?: double,      shadowOptions?: ShadowOptions): VisualEffect-End-->
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| picture | [image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md) | 是 | 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。 |
+| iridescenceParam | [IridescenceParam](arkts-arkgraphics2d-uieffect-iridescenceparam-i-sys.md) | 是 | 光谱相关的参数，用于设置光谱条纹密度、光谱方向和进度。 |
+| outlineWidth | number | 否 | 可选参数，描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的白色边缘，超过作用图像范围自动截断。取值范围为[0.0, +∞)，默认值为0.0。 @param { ShadowOptions } [shadowOptions] - 可选参数，阴影配置参数，不传时使用默认阴影配置。 @returns { VisualEffect } - 返回挂载了镭射效果的VisualEffect。 @syscap SystemCapability.Graphics.Drawing @systemapi @stagemodelonly @since 26.1.0 dynamic&static |
+| shadowOptions | [ShadowOptions](arkts-arkgraphics2d-uieffect-shadowoptions-i-sys.md) | 否 |  |
+
 ## liquidMaterial
 
 ```TypeScript

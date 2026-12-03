@@ -346,7 +346,7 @@ Sets the prefix of the slider.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| content | ComponentContent | Yes | Visual content of the slider prefix, which will be displayed at the start of the slider. |
+| content | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) | Yes | Visual content of the slider prefix, which will be displayed at the start of the slider. |
 | options | [SliderPrefixOptions](arkts-arkui-slider-comp-sliderprefixoptions-i.md) | No | Configuration options of the slider prefix, used to set accessibility- related attributes. <br>Default value: **null** |
 
 ## selectedBorderRadius
@@ -405,7 +405,7 @@ Sets the color of the portion of the track between the minimum value and the thu
 selectedColor(selectedColor: ResourceColor | LinearGradient)
 ```
 
-Sets the color of the portion of the track between the minimum value and the thumb, representing the selected portion. Compared to [selectedColor](#selectedcolor-1), this API supports the **LinearGradient** type.
+Sets the color of the portion of the track between the minimum value and the thumb, representing the selected portion. Compared to [selectedColor](#selectedcolor), this API supports the **LinearGradient** type.
 
 **Since:** 18
 
@@ -607,7 +607,7 @@ Sets the step size (diameter). If the value is 0, the step size is not displayed
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Step size (diameter). <br>Default value: **'4vp'**<br>Value range: [0, [trackThickness](#trackthickness)), in vp |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Step size (diameter). <br>Default value: **'4vp'**<br>Value range: [0, [trackThickness](#trackthickness)), in vp @returns { SliderAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**Since:** 11 |
 
 ## suffix
 
@@ -631,7 +631,7 @@ Sets the suffix of the slider.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| content | ComponentContent | Yes | Visual content of the slider suffix, which will be displayed at the end position of the slider. |
+| content | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) | Yes | Visual content of the slider suffix, which will be displayed at the end position of the slider. |
 | options | [SliderSuffixOptions](arkts-arkui-slider-comp-slidersuffixoptions-i.md) | No | Configuration options of the slider suffix, used to set accessibility- related attributes. <br>Default value: **null** |
 
 ## trackBorderRadius
@@ -684,6 +684,7 @@ Since API version 12, the **LinearGradient** type can be used to set the gradien
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | Yes | Background color of the track.<br>Default value: `$r('sys.color.ohos_id_color_component_normal')`<br>**Note:** <br>1. When a gradient color is set, if the color value of a color stop is invalid or the gradient color stop is empty, the gradient color does not take effect.<br>2. The **LinearGradient** type in this API is not supported in atomic services.<br>**Since:** 7 - 11 |
 | value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; LinearGradient | Yes | Background color of the track.<br>Default value: `$r('sys.color.ohos_id_color_component_normal')`<br>**Note:** <br>1. When a gradient color is set, if the color value of a color stop is invalid or the gradient color stop is empty, the gradient color does not take effect.<br>2. The **LinearGradient** type in this API is not supported in atomic services.<br>**Since:** 12 |
 
 ## trackColorMetrics

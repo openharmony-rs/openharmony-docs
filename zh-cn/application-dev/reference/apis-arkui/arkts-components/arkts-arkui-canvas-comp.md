@@ -32,7 +32,7 @@ Canvas(context?: CanvasRenderingContext2D | DrawingRenderingContext)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| context | [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md) &#124; [DrawingRenderingContext](arkts-arkui-canvas-comp-drawingrenderingcontext-c.md) | 否 | CanvasRenderingContext2D: 不支持多个Canvas共用一个CanvasRenderingContext2D对象，具体描述见CanvasRenderingContext2D对象。DrawingRenderingContext: 不支持多个Canvas共用一个DrawingRenderingContext对象，具体描述见DrawingRenderingContext对象。<br>异常值null和undefined按未设置context处理。 |
+| context | [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md) &#124; [DrawingRenderingContext](arkts-arkui-canvas-comp-drawingrenderingcontext-c.md) | 否 | CanvasRenderingContext2D: 不支持多个Canvas共用一个CanvasRenderingContext2D对象，具体描述见[CanvasRenderingContext2D](#canvas)对象。DrawingRenderingContext: 不支持多个Canvas共用一个DrawingRenderingContext对象，具体描述见[DrawingRenderingContext](#canvas)对象。<br>异常值null和undefined按未设置context处理。 |
 
 ## Canvas
 
@@ -58,7 +58,7 @@ Canvas(context: CanvasRenderingContext2D | DrawingRenderingContext, imageAIOptio
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| context | [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md) &#124; [DrawingRenderingContext](arkts-arkui-canvas-comp-drawingrenderingcontext-c.md) | 是 | CanvasRenderingContext2D: 不支持多个Canvas共用一个CanvasRenderingContext2D对象，具体描述见CanvasRenderingContext2D对象。DrawingRenderingContext: 不支持多个Canvas共用一个DrawingRenderingContext对象，具体描述见DrawingRenderingContext对象。<br>异常值null和undefined按未设置context处理。 |
+| context | [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md) &#124; [DrawingRenderingContext](arkts-arkui-canvas-comp-drawingrenderingcontext-c.md) | 是 | CanvasRenderingContext2D: 不支持多个Canvas共用一个CanvasRenderingContext2D对象，具体描述见[CanvasRenderingContext2D](#canvas)对象。DrawingRenderingContext: 不支持多个Canvas共用一个DrawingRenderingContext对象，具体描述见[DrawingRenderingContext](#canvas)对象。<br>异常值null和undefined按未设置context处理。 |
 | imageAIOptions | [ImageAIOptions](../arkts-apis/arkts-arkui-imageaioptions-i.md) | 是 | 给组件设置一个AI分析选项，通过此项可配置分析类型或绑定一个分析控制器。<br>异常值null和undefined按[ImageAIOptions](../arkts-apis/arkts-arkui-imageaioptions-i.md)的默认值处理，默认取值为{ type: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT], aiController: new ImageAnalyzerController() }，即开启主体识别和文字识别功能。 |
 
 ## Canvas
@@ -71,7 +71,7 @@ Canvas(params: CanvasParams)
 
 > **说明：** 
 > 
-> - 使用本接口创建的Canvas组件将在[onReady<sup>23+</sup>](arkts-arkui-canvas-comp-attribute.md#onready-1)回调的入参中返回一个DrawingRenderingContext<sup>12+</sup>对象，可用于在该Canvas组件上进行绘制。
+> - 使用本接口创建的Canvas组件将在[onReady<sup>23+</sup>](arkts-arkui-canvas-comp-attribute.md#onready-1)回调的入参中返回一个[DrawingRenderingContext<sup>12+</sup>](#canvas)对象，可用于在该Canvas组件上进行绘制。
 > 
 > - 使用本接口创建的Canvas组件在组件不可见时将不响应绘制指令。
 > 
@@ -99,6 +99,7 @@ Canvas(params: CanvasParams)
 
 | 名称 | 说明 |
 | --- | --- |
+| [CanvasAttribute](arkts-arkui-canvas-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)。 |
 | [CanvasGradient](arkts-arkui-canvas-comp-canvasgradient-c.md) | OffscreenCanvas支持以下属性： |
 | [CanvasPath](arkts-arkui-canvas-comp-canvaspath-c.md) | 路径对象，提供基本的路径绘制方法。路径相关API的详细说明请参见CanvasRenderingContext2D中的描述。 |
 | [CanvasRenderer](arkts-arkui-canvas-comp-canvasrenderer-c.md) | CanvasRenderingContext2D对象与Canvas组件绑定后，可在Canvas组件上绘制，绘制对象可以是形状、文本、图片等。 |
@@ -137,19 +138,17 @@ Canvas(params: CanvasParams)
 
 ## 示例
 
-### 示例1（使用CanvasRenderingContext2D中的方法）
-
-该示例实现了如何在Canvas组件使用CanvasRenderingContext2D中的方法进行绘制。
-
-
+使用drawImage绘制图像，通过getImageData接口获取ImageData对象，再使用putImageData接口将图像数据绘制到Canvas上。
 
 ```TypeScript
 // xxx.ets
 @Entry
 @Component
-struct CanvasExample {
+struct Translate {
   private settings: RenderingContextSettings = new RenderingContextSettings(true);
   private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  // "common/images/1234.png"需要替换为开发者所需的图像资源文件
+  private img: ImageBitmap = new ImageBitmap("common/images/1234.png");
 
   build() {
     Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
@@ -158,7 +157,9 @@ struct CanvasExample {
         .height('100%')
         .backgroundColor('#ffff00')
         .onReady(() => {
-          this.context.fillRect(0, 30, 100, 100)
+          this.context.drawImage(this.img, 0, 0, 130, 130)
+          let imageData = this.context.getImageData(50, 50, 130, 130)
+          this.context.putImageData(imageData, 150, 150)
         })
     }
     .width('100%')
@@ -167,166 +168,58 @@ struct CanvasExample {
 }
 ```
 
-### 示例2（使用DrawingRenderingContext中的方法）
-
-该示例实现了如何在Canvas组件使用DrawingRenderingContext中的方法进行绘制。
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct CanvasExample {
-  private context: DrawingRenderingContext = new DrawingRenderingContext();
-
-  build() {
-    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-      Canvas(this.context)
-        .width('100%')
-        .height('100%')
-        .backgroundColor('rgb(213,213,213)')
-        .onReady(() => {
-          this.context.canvas.drawCircle(200, 200, 100)
-          this.context.invalidate()
-        })
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-### 示例3（使用attributeModifier动态设置Canvas组件的属性及方法）
-
-该示例展示了如何使用attributeModifier动态设置Canvas组件的enableAnalyzer属性和onReady方法。
+通过createPattern创建CanvasPattern对象，在onReady回调和按钮点击时分别设置matrix参数，并调用setTransform方法进行矩阵变换。
 
 > 说明：
 > 
-> 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需启用相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348)相关介绍。
-
-
+> 此示例的资源不在src > main > resource目录下，从DevEco Studio 6.0.0 Beta2版本开始，新建工程或模块时，默认创建的模块不会对非resources目录下的资源进行打包，需使能相关开关：模块的build-profile.json5中buildOption > resOptions > copyCodeResource > enable设置为true，详见resOptions中[copyCodeResource](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348)相关介绍。
 
 ```TypeScript
 // xxx.ets
-import { BusinessError } from '@kit.BasicServicesKit';
-
-class MyCanvasModifier implements AttributeModifier<CanvasAttribute> {
-  context: CanvasRenderingContext2D = new CanvasRenderingContext2D()
-
-  applyNormalAttribute(instance: CanvasAttribute): void {
-    // 从（0，0）绘制一张宽高为200vp的图片
-    instance.onReady(() => {
-      // "common/img.png"需要替换为开发者所需的图像资源文件
-      let image = new ImageBitmap("common/img.png")
-      this.context.drawImage(image, 0, 0, 200, 200)
-    })
-    // 设置开启组件AI分析功能，点击start按钮调用startImageAnalyzer方法启动AI分析
-    instance.enableAnalyzer(true)
-  }
-}
-
 @Entry
 @Component
-struct attributeDemo {
-  @State modifier: MyCanvasModifier = new MyCanvasModifier()
-  private settings: RenderingContextSettings = new RenderingContextSettings(true)
-  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings)
-  private config: ImageAnalyzerConfig = {
-    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT]
-  }
-  private aiController: ImageAnalyzerController = new ImageAnalyzerController()
-  private options: ImageAIOptions = {
-    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT],
-    aiController: this.aiController
-  }
+struct CanvasPatternPage {
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  private matrix: Matrix2D = new Matrix2D();
+  // "common/pattern.jpg"需要替换为开发者所需的图像资源文件
+  private img: ImageBitmap = new ImageBitmap('common/pattern.jpg');
+  private pattern: CanvasPattern | null = null;
 
   build() {
-    Row() {
       Column() {
-        Button('start')
-          .width(100)
-          .height(50)
-          .margin(5)
+        Button('Click to set transform')
           .onClick(() => {
-            this.context.startImageAnalyzer(this.config)
-              .then(() => {
-                console.info("analysis complete")
-              })
-              .catch((error: BusinessError) => {
-                console.error(`Error code: ${error.code}, message: ${error.message}`)
-              })
+            this.matrix.scaleY = 1
+            this.matrix.scaleX = 1
+            this.matrix.translateX = 50
+            this.matrix.translateY = 200
+            if (this.pattern) {
+              this.pattern.setTransform(this.matrix)
+            }
+            this.context.fillRect(0, 0, 480, 720)
           })
-        Button('stop')
-          .width(100)
-          .height(50)
-          .margin(5)
-          .onClick(() => {
-            this.context.stopImageAnalyzer()
-          })
-        Button('getTypes')
-          .width(100)
-          .height(50)
-          .margin(5)
-          .onClick(() => {
-            this.aiController.getImageAnalyzerSupportTypes()
-          })
-        Canvas(this.context, this.options)
-          .borderWidth(1)
-          .height(200)
-          .width(200)
-          .attributeModifier(this.modifier)
-          .onAppear(() => {
-            this.modifier.context = this.context
+          .width('45%')
+          .margin('5px')
+        Canvas(this.context)
+          .width('100%')
+          .height('80%')
+          .backgroundColor('#FFFFFF')
+          .onReady(() => {
+            this.pattern = this.context.createPattern(this.img, 'no-repeat')
+            this.matrix.scaleY = 0.5
+            this.matrix.scaleX = 0.5
+            this.matrix.translateX = 50
+            this.matrix.translateY = 50
+            if (this.pattern) {
+              this.context.fillStyle = this.pattern
+              this.pattern.setTransform(this.matrix)
+            }
+            this.context.fillRect(0, 0, 480, 720)
           })
       }
-    }
-  }
-}
-```
-
-### 示例4（创建不缓存指令Canvas并进行绘制）
-
-该示例介绍了如何使用[CanvasParams](arkts-arkui-canvas-comp-canvasparams-i.md)创建不缓存指令的Canvas组件并进行绘制。
-
-从API version 23开始，新增CanvasParams接口。
-
-```TypeScript
-// xxx.ets
-import { LengthMetricsUnit } from '@kit.ArkUI';
-import { drawing } from '@kit.ArkGraphics2D';
-
-@Entry
-@Component
-struct CanvasExample {
-  build() {
-    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-      Canvas({ unit: LengthMetricsUnit.DEFAULT })
-        .onReady((drawingContext?: DrawingRenderingContext) => {
-          if (!drawingContext) {
-            return
-          }
-          // 使用DrawingRenderingContext进行绘制。
-          let brush = new drawing.Brush()
-          brush.setColor({
-            alpha: 255,
-            red: 39,
-            green: 135,
-            blue: 217
-          })
-          drawingContext.canvas.attachBrush(brush)
-          drawingContext.canvas.drawCircle(200, 200, 100)
-          drawingContext.invalidate()
-
-          // 使用CanvasRenderingContext2D进行绘制。
-          let context2D: CanvasRenderingContext2D =
-            CanvasRenderingContext2D.getContext2DFromDrawingContext(drawingContext, { antialias: true })
-          context2D.fillStyle = 'rgb(39,135,217)'
-          context2D.fillRect(110, 30, 100, 100)
-        })
-    }
-    .width('100%')
-    .height('100%')
+      .width('100%')
+      .height('100%')
   }
 }
 ```

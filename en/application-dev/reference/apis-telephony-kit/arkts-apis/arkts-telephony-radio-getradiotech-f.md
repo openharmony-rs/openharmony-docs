@@ -29,6 +29,7 @@ Obtains the RAT used in the CS and PS domains for the SIM card in the specified 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | slotId | number | Yes | Card slot ID. <br>- **0**: card slot 1. <br>- **1**: card slot 2 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;{psRadioTech: RadioTechnology, csRadioTech: RadioTechnology}&gt; | Yes | Callback used to return the result. The CS domain refers to the Circuit Switched domain, and the PS domain refers to the Packet Switched domain.<br>**Since:** 6 - 10 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[NetworkRadioTech](arkts-telephony-radio-networkradiotech-i.md)&gt; | Yes | Callback used to return the result. The CS domain refers to the Circuit Switched domain, and the PS domain refers to the Packet Switched domain.<br>**Since:** 11 |
 
 **Error codes:**
@@ -41,32 +42,6 @@ Obtains the RAT used in the CS and PS domains for the SIM card in the specified 
 | [8300002](../errorcode-telephony.md#8300002-service-connection-error) | Service connection failed. |
 | [8300003](../errorcode-telephony.md#8300003-system-internal-error) | System internal error. |
 | [8300999](../errorcode-telephony.md#8300999-internal-error) | Unknown error. |
-
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let slotId: number = 0;
-radio.getRadioTech(slotId, (err: BusinessError, data: radio.NetworkRadioTech) => {
-    if (err) {
-        console.error(`getRadioTech failed, callback: err->${JSON.stringify(err)}`);
-        return;
-    }
-    console.info(`getRadioTech success, callback: data->${JSON.stringify(data)}`);
-});
-```
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let slotId: number = 0;
-radio.getRadioTech(slotId).then((data: radio.NetworkRadioTech) => {
-    console.info(`getRadioTech success, promise: data->${JSON.stringify(data)}`);
-}).catch((err: BusinessError) => {
-    console.error(`getRadioTech failed, promise: err->${JSON.stringify(err)}`);
-});
-```
 
 
 ## getRadioTech
@@ -110,7 +85,3 @@ Obtains the RAT used in the CS and PS domains for the SIM card in the specified 
 | [8300002](../errorcode-telephony.md#8300002-service-connection-error) | Service connection failed. |
 | [8300003](../errorcode-telephony.md#8300003-system-internal-error) | System internal error. |
 | [8300999](../errorcode-telephony.md#8300999-internal-error) | Unknown error. |
-
-**Examples**
-
-See [getRadioTech](#getradiotech)

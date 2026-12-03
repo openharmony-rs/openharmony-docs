@@ -26,7 +26,7 @@ error?: Callback<string>
 
 Callback used to return the filtered-out content when regular expression matching fails. Default value: **undefined**.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;string&gt;
 
 **Since:** 18
 

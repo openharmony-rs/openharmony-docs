@@ -27,6 +27,14 @@ Called when the remote window interface is used.
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [RemoteWindowAttribute](arkts-arkui-remotewindow-comp-attribute.md#remotewindowattribute-system-api) | Inheritance CommonMethod Set Styles |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

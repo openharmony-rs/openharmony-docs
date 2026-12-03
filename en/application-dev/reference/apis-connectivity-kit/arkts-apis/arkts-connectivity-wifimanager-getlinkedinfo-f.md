@@ -39,18 +39,6 @@ Obtain connection information about the Wi-Fi connection. If does't have the per
 | [2501000](../errorcode-wifi.md#2501000-sta-internal-error) | Operation failed. |
 | [2501001](../errorcode-wifi.md#2501001-sta-disabled) | Wi-Fi STA disabled. |
 
-**Examples**
-
-```TypeScript
-import { wifiManager } from '@kit.ConnectivityKit';
-
-wifiManager.getLinkedInfo().then((data: wifiManager.WifiLinkedInfo) => {
-    console.info("get wifi linked info: " + JSON.stringify(data));
-}).catch((error: Error) => {
-    console.error("get linked info error: ", error);
-});
-```
-
 
 ## getLinkedInfo
 
@@ -86,4 +74,12 @@ Obtain connection information about the Wi-Fi connection.
 
 **Examples**
 
-See [getLinkedInfo](#getlinkedinfo)
+```TypeScript
+import { wifiManager } from '@kit.ConnectivityKit';
+
+wifiManager.getLinkedInfo().then((data: wifiManager.WifiLinkedInfo) => {
+    console.info("get wifi linked info: " + JSON.stringify(data));
+}).catch((error: Error) => {
+    console.error("get linked info error: ", error);
+});
+```

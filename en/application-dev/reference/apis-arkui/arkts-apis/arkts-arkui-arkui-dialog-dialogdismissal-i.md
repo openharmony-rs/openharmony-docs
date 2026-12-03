@@ -26,6 +26,8 @@ dismiss: VoidCallback
 
 Callback for dismissing the dialog box. This API is called only when the dialog box needs to be exited.
 
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **Since:** 26.0.1
 
 **Model restriction:** This API can be used only in the stage model.

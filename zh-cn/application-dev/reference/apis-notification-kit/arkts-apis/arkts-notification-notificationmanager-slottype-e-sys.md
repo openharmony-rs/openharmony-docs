@@ -24,6 +24,8 @@ EMERGENCY_INFORMATION = 10
 
 **起始版本：** 12
 
+**废弃版本：** 26.1.0
+
 <!--Device-SlotType-EMERGENCY_INFORMATION = 10--><!--Device-SlotType-EMERGENCY_INFORMATION = 10-End-->
 
 **系统能力：** SystemCapability.Notification.Notification

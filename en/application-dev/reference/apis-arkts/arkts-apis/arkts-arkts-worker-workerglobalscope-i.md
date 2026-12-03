@@ -24,30 +24,6 @@ Specifies the worker thread running environment, which is isolated from the host
 import { worker, DedicatedWorkerGlobalScope, ErrorEvent, Event, EventListener, EventTarget, MessageEvent, MessageEvents, PostMessageOptions, ThreadWorkerGlobalScope, WorkerEventListener, WorkerEventTarget, WorkerOptions, ThreadWorkerPriority, Priority } from '@kit.ArkTS';
 ```
 
-## onerror
-
-```TypeScript
-onerror?: (ev: ErrorEvent) => void
-```
-
-The onerror attribute of parentPort specifies the event handler to be called when an exception occurs during worker execution. The event handler is executed in the worker thread.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onerror](arkts-arkts-worker-globalscope-i.md#onerror)
-
-<!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void--><!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ev | [ErrorEvent](arkts-arkts-worker-errorevent-i.md) | Yes |  |
-
 ## name
 
 ```TypeScript
@@ -65,6 +41,26 @@ Worker name specified when there is a new worker.
 **Substitutes:** [name](arkts-arkts-worker-globalscope-i.md#name)
 
 <!--Device-WorkerGlobalScope-readonly name: string--><!--Device-WorkerGlobalScope-readonly name: string-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## onerror
+
+```TypeScript
+onerror?: (ev: ErrorEvent) => void
+```
+
+The onerror attribute of parentPort specifies the event handler to be called when an exception occurs during worker execution. The event handler is executed in the worker thread.
+
+**Type:** (ev: ErrorEvent) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onerror](arkts-arkts-worker-globalscope-i.md#onerror)
+
+<!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void--><!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void-End-->
 
 **System capability:** SystemCapability.Utils.Lang
 

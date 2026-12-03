@@ -45,26 +45,6 @@ Obtains the key event handling policy.
 | [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Failed to call the API due to limited device capabilities. |
 
-**Examples**
-
-```TypeScript
-import { Want } from '@kit.AbilityKit';
-import { systemManager } from '@kit.MDMKit';
-
-let wantTemp: Want = {
-  // Replace with actual values.
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
-let result: Array<systemManager.KeyEventPolicy> = [];
-try {
-  result = systemManager.getKeyEventPolicies(wantTemp);
-  console.info('Succeeded in getting key event policies.');
-} catch (err) {
-  console.error(`Failed to get key event policies. Code is ${err.code}, message is ${err.message}`);
-}
-```
-
 
 ## getKeyEventPolicies
 
@@ -107,4 +87,20 @@ Obtains the key event handling policy. This API is applicable to scenarios where
 
 **Examples**
 
-See [getKeyEventPolicies](#getkeyeventpolicies)
+```TypeScript
+import { Want } from '@kit.AbilityKit';
+import { systemManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // Replace with actual values.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+let result: Array<systemManager.KeyEventPolicy> = [];
+try {
+  result = systemManager.getKeyEventPolicies(wantTemp);
+  console.info('Succeeded in getting key event policies.');
+} catch (err) {
+  console.error(`Failed to get key event policies. Code is ${err.code}, message is ${err.message}`);
+}
+```

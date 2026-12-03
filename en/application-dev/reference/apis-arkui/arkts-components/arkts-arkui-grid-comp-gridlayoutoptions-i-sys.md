@@ -22,6 +22,8 @@ onGetStartIndexByIndex?: OnGetStartIndexByIndexCallback
 
 Calculates the start row within the page when the **Grid** scrolls to a specified target index, used to support operations such as [scrollToIndex](Scroller#scrollToIndex). If not set, this callback is not enabled. It must be set simultaneously with **onGetStartIndexByOffset** to take effect.
 
+**Type:** [OnGetStartIndexByIndexCallback](arkts-arkui-grid-comp-ongetstartindexbyindexcallback-t-sys.md)
+
 **Since:** 23
 
 **Model restriction:** This API can be used only in the stage model.
@@ -39,6 +41,8 @@ onGetStartIndexByOffset?: OnGetStartIndexByOffsetCallback
 ```
 
 Calculates the start row position of the current grid page based on the total scroll offset, used for fast scrolling or reverse scrolling scenarios. If not set, this callback is not enabled. It must be set simultaneously with **onGetStartIndexByIndex** to take effect.
+
+**Type:** [OnGetStartIndexByOffsetCallback](arkts-arkui-grid-comp-ongetstartindexbyoffsetcallback-t-sys.md)
 
 **Since:** 23
 

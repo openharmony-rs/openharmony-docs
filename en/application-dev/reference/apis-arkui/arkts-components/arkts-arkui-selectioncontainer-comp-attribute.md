@@ -210,7 +210,7 @@ Triggered when the copy button on the selection menu is tapped after the selecti
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;string&gt;&gt; | Yes | Callback for the copy event. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt;&gt; | Yes | Callback for the copy event. |
 
 ## onTextSelectionChange
 
@@ -242,7 +242,7 @@ Triggered when the selected text in **SelectionContainer** changes. This API ret
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;Array&lt;string&gt;&gt;&gt; | Yes | Callback invoked when the selected text changes. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;Array&lt;string&gt;&gt;&gt; | Yes | Callback invoked when the selected text changes. |
 
 ## onWillCopy
 
@@ -272,7 +272,7 @@ Triggered before a copy operation is performed. This API returns the result asyn
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;Callback&lt;string, boolean&gt;&gt; | Yes | Callback invoked before copying. Returning **true** indicates that copying is allowed, and returning **false** indicates that copying is not allowed. |
+| callback | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Callback](arkts-arkui-common-comp-callback-i.md)&lt;string, boolean&gt;&gt; | Yes | Callback invoked before copying. Returning **true** indicates that copying is allowed, and returning **false** indicates that copying is not allowed. |
 
 ## selectedBackgroundColor
 

@@ -264,24 +264,6 @@ Creates a **Query** object to match the specified field whose value is equal to 
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-  let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-  if (query != null) {
-    query.equalTo('field', 'value');
-    console.info(`query is ${query.getSqlLike()}`);
-  }
-  query = null;
-} catch (err) {
-  let error = err as BusinessError;
-  console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
-
 ## getSqlLike
 
 ```TypeScript
@@ -364,24 +346,6 @@ Creates a **Query** object to match the specified field whose value is greater t
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-    let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-    if (query != null) {
-      query.greaterThan('field', 'value');
-      console.info(`query is ${query.getSqlLike()}`);
-    }
-    query = null;
-} catch (err) {
-    let error = err as BusinessError;
-    console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
-
 ## greaterThanOrEqualTo
 
 ```TypeScript
@@ -425,24 +389,6 @@ Creates a **Query** object to match the specified field whose value is greater t
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-    let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-    if (query != null) {
-      query.greaterThanOrEqualTo('field', 'value');
-      console.info(`query is ${query.getSqlLike()}`);
-    }
-    query = null;
-} catch (err) {
-    let error = err as BusinessError;
-    console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
-
 ## inNumber
 
 ```TypeScript
@@ -485,24 +431,6 @@ Creates a **Query** object to match the specified field whose value is within th
 | Error Code ID | Error Message |
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
-
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-    let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-    if (query != null) {
-      query.inNumber('field', [0, 1]);
-      console.info(`query is ${query.getSqlLike()}`);
-    }
-    query = null;
-} catch (err) {
-    let error = err as BusinessError;
-    console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
 
 ## inString
 
@@ -728,24 +656,6 @@ Creates a **Query** object to match the specified field whose value is less than
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-    let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-    if (query != null) {
-      query.lessThan('field', 'value');
-      console.info(`query is ${query.getSqlLike()}`);
-    }
-    query = null;
-} catch (err) {
-    let error = err as BusinessError;
-    console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
-
 ## lessThanOrEqualTo
 
 ```TypeScript
@@ -788,24 +698,6 @@ Creates a **Query** object to match the specified field whose value is less than
 | Error Code ID | Error Message |
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
-
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-    let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-    if (query != null) {
-      query.lessThanOrEqualTo('field', 'value');
-      console.info(`query is ${query.getSqlLike()}`);
-    }
-    query = null;
-} catch (err) {
-    let error = err as BusinessError;
-    console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
 
 ## like
 
@@ -967,24 +859,6 @@ Creates a **Query** object to match the specified field whose value is not equal
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-  let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-  if (query != null) {
-    query.notEqualTo('field', 'value');
-    console.info(`query is ${query.getSqlLike()}`);
-  }
-  query = null;
-} catch (err) {
-  let error = err as BusinessError;
-  console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
-
 ## notInNumber
 
 ```TypeScript
@@ -1027,24 +901,6 @@ Creates a **Query** object to match the specified field whose value is not withi
 | Error Code ID | Error Message |
 | --- | --- |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error.Possible causes:1.Mandatory parameters are left unspecified; <br>2.Incorrect parameters types; <br>3.Parameter verification failed. |
-
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-    let query: distributedKVStore.Query | null = new distributedKVStore.Query();
-    if (query != null) {
-      query.notInNumber('field', [0, 1]);
-      console.info(`query is ${query.getSqlLike()}`);
-    }
-    query = null;
-} catch (err) {
-    let error = err as BusinessError;
-    console.error(`An unexpected error occurred. Code: ${error.code}, message: ${error.message}`);
-}
-```
 
 ## notInString
 

@@ -26,36 +26,6 @@ InlineStyleOptions定义了数值内联型Counter的属性和事件。
 import { CounterComponent, CounterOptions, CounterType, DateData } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: (value: number) => void
-```
-
-数值改变时，返回当前值。使用场景：当需要在数值变化时执行自定义操作（如更新关联UI、记录日志、保存状态等）时传入此回调。
-
-value：当前显示的数值。
-
-默认值：不触发数值改变时的回调。
-
-值为undefined时，按默认值处理。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-InlineStyleOptions-onChange?: (value: number) => void--><!--Device-InlineStyleOptions-onChange?: (value: number) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| value | number | 是 |  |
-
 ## max
 
 ```TypeScript
@@ -113,6 +83,32 @@ min?: number
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-InlineStyleOptions-min?: number--><!--Device-InlineStyleOptions-min?: number-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: number) => void
+```
+
+数值改变时，返回当前值。使用场景：当需要在数值变化时执行自定义操作（如更新关联UI、记录日志、保存状态等）时传入此回调。
+
+value：当前显示的数值。
+
+默认值：不触发数值改变时的回调。
+
+值为undefined时，按默认值处理。
+
+**类型：** (value: number) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-InlineStyleOptions-onChange?: (value: number) => void--><!--Device-InlineStyleOptions-onChange?: (value: number) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

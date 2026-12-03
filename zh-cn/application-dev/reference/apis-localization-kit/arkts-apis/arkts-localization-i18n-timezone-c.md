@@ -353,21 +353,15 @@ static getTimezonesByLocation(longitude: number, latitude: number): Array<TimeZo
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| longitude | number | 是 | 经度，范围[-180, 179.9)，东经取正值，西经取负值。 |
-| latitude | number | 是 | 纬度，范围[-90, 89.9)，北纬取正值，南纬取负值。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| Array&lt;[TimeZone](arkts-localization-i18n-timezone-c.md)&gt; | 时区对象数组，数组中对象对应的时区为该地理位置推荐的时区。 |
+| longitude | number | 是 | 经度，范围[-180, 179.9)，东经取正值，西经取负值。 @param { double } latitude - 纬度，范围[-90, 89.9)，北纬取正值，南纬取负值。 @returns { Array<TimeZone> } 时区对象数组，数组中对象对应的时区为该地理位置推荐的时区。 @throws { BusinessError } 401 - Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. @throws { BusinessError } 890001 - Invalid parameter. Possible causes: Parameter verification failed. @syscap SystemCapability.Global.I18n @atomicservice<br>**适用版本：** 12 |
+| latitude | number | 是 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
-| [890001](../errorcode-i18n.md#890001-参数校验错误) | Invalid parameter. Possible causes: Parameter verification failed. |
+| [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) |  |
+| [890001](../errorcode-i18n.md#890001-参数校验错误) |  |
 
 **示例**
 
@@ -405,31 +399,6 @@ public getZoneRules(): ZoneRules
 | --- | --- |
 | [ZoneRules](arkts-localization-i18n-zonerules-c.md) | 时区跳变规则，包含跳变的时间点、跳变前后的偏移量信息。 |
 
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let tzId: string = 'America/Tijuana';
-let timeZone: i18n.TimeZone = i18n.getTimeZone(tzId);
-let zoneRules: i18n.ZoneRules = timeZone.getZoneRules();
-let date = new Date(2025, 4, 13);
-let zoneOffsetTransition: i18n.ZoneOffsetTransition =
-    zoneRules.nextTransition(date.getTime()); // 获取2025年5月13日以后的下一个时区跳变对象
-zoneOffsetTransition.getMilliseconds(); // 跳变点的时间戳: 1762074000000
-zoneOffsetTransition.getOffsetAfter(); // 跳变后的偏移量: -28800000
-zoneOffsetTransition.getOffsetBefore(); // 跳变前的偏移量: -25200000
-// 将跳变点时间格式化
-let dateTimeFormat: Intl.DateTimeFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: tzId,
-  dateStyle: 'long',
-  timeStyle: 'long',
-  hour12: false
-});
-let dateFormat: string =
-  dateTimeFormat.format(new Date(zoneOffsetTransition.getMilliseconds())); // November 2, 2025, 1:00:00 PST
-```
-
 ## isDaylightSavingTime
 
 ```TypeScript
@@ -459,13 +428,6 @@ public isDaylightSavingTime(date: Date): boolean
 | 类型 | 说明 |
 | --- | --- |
 | boolean | 是否处于夏令时。true表示处于夏令时，false表示不处于夏令时。 |
-
-**示例**
-
-```TypeScript
-let timezone: i18n.TimeZone = i18n.getTimeZone('Asia/Shanghai');
-let isDST = timezone.isDaylightSavingTime(new Date(2026, 3, 15));
-```
 
 ## setAppDefaultTimeZoneById
 

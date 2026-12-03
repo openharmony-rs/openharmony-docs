@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function unregisterAppGroupCallBack(callback: AsyncCallback<void>): void
 ```
 
-Unregister appGroup change callback from service.
+Unregisters the callback for app group changes. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -28,7 +28,7 @@ Unregister appGroup change callback from service.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. If the cancellation of registration is successful, **err** is **undefined**. Otherwise, **err** is an error object. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
 **Error codes:**
 
@@ -69,7 +69,7 @@ usageStatistics.unregisterAppGroupCallBack((err: BusinessError) => {
 function unregisterAppGroupCallBack(): Promise<void>
 ```
 
-Unregister appGroup change callback from service.
+Unregisters the callback for application group changes. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -85,7 +85,7 @@ Unregister appGroup change callback from service.
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;void&gt; | the promise returned by unregisterAppGroupCallBack. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes:**
 

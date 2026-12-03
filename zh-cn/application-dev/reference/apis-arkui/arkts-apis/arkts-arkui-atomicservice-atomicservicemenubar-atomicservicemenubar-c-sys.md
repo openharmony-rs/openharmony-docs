@@ -48,7 +48,7 @@ AtomicServiceMenuBar的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| uiContext | UIContext | 是 | 当前原子化服务的UI上下文信息。 |
+| uiContext | [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md) | 是 | 当前原子化服务的UI上下文信息。 |
 
 ## setVisible
 

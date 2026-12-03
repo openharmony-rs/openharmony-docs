@@ -62,11 +62,9 @@ pixelFormat?: image.PixelMapFormat
 
 捕获图像的像素格式。仅[RGBA_8888](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmapformat-e.md)和[BGRA_8888](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmapformat-e.md)是支持的。如果不指定该参数，则使用默认值image.PixelMapFormat.RGBA_8888。
 
-[
+[@default](https://gitcode.com/default) image.PixelMapFormat.RGBA_8888
 
 **类型：** [image.PixelMapFormat](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmapformat-e.md)
-
-**默认值：** ](https://gitcode.com/default) image.PixelMapFormat.RGBA_8888
 
 **起始版本：** 26.1.0
 

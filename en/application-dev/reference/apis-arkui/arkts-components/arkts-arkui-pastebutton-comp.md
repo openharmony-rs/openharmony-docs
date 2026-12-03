@@ -58,6 +58,12 @@ Creates a paste button with the specified icon, text and button type. After crea
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [PasteButtonAttribute](arkts-arkui-pastebutton-comp-attribute.md#pastebuttonattribute) | Universal attributes are not supported. This component can only inherit the [universal attributes of security components](../arkts-apis/arkts-arkui-securitycomponentmethod-c.md). |
+
 ### Interfaces
 
 | Name | Description |

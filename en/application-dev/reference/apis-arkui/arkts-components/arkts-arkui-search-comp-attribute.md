@@ -60,6 +60,7 @@ Sets the style of the clear button on the right. For details, see [Example 2: Se
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Style of the clear button on the right. When style is CancelButtonStyle.CONSTANT, the clear style is displayed by default.<br>**Since:** 10 - 11 |
 | value | [CancelButtonOptions](arkts-arkui-search-comp-cancelbuttonoptions-i.md) &#124; [CancelButtonSymbolOptions](arkts-arkui-search-comp-cancelbuttonsymboloptions-i.md) | Yes | Style of the clear button on the right. When style is CancelButtonStyle.CONSTANT, the clear style is displayed by default.<br>**Since:** 12 |
 
 ## caretStyle
@@ -187,7 +188,8 @@ Since API version 23, the custom keyboard can enable continuation through [setCu
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; ComponentContent &#124; undefined | Yes | Custom keyboard. When the value is set to undefined, the custom keyboard is disabled.<br>**Since:** 22 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Custom keyboard. When the value is set to undefined, the custom keyboard is disabled.<br>**Since:** 10 - 21 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) &#124; undefined | Yes | Custom keyboard. When the value is set to undefined, the custom keyboard is disabled.<br>**Since:** 22 |
 | options | [KeyboardOptions](arkts-arkui-richeditor-comp-keyboardoptions-i.md) | No | Whether the custom keyboard supports the avoidance feature. The default configuration is used when this parameter is not passed.<br>**Since:** 12 |
 
 ## decoration
@@ -242,7 +244,7 @@ Sets the divider color of the input box.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Sets the divider color. <br>By default, the system theme color is used: 0x33000000 in light mode, which indicates black (20% opacity), and 0x33FFFFFF in dark mode, which indicates white (20% opacity). |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Sets the divider color. <br>By default, the system theme color is used: 0x33000000 in light mode, which indicates black (20% opacity), and 0x33FFFFFF in dark mode, which indicates white (20% opacity). |
 
 ## editMenuOptions
 
@@ -594,7 +596,7 @@ If inputFilter is set and the input character is not an empty character, the tex
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Regular expression of the input filter. Input that matches the expression is allowed to be displayed, and input that does not match is filtered out. |
-| error | Callback&lt;string&gt; | No | Returns the filtered content when the regular expression matching fails. This callback is not triggered if it is not passed in. |
+| error | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt; | No | Returns the filtered content when the regular expression matching fails. This callback is not triggered if it is not passed in. |
 
 ## keyboardAppearance
 
@@ -701,7 +703,7 @@ Sets the maximum font scale of the text.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| scale | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Maximum font scale of the text. The value of the undefined type is supported. <br>Value range: [1, +∞) <br>**Note:** <br>If the value is less than 1, it is processed as 1. If the value is set to undefined, the original value is retained, and abnormal values do not take effect by default. <br>After the maxFontScale attribute is set, the content of the search component is scaled up to 2 times at most. <br>Before using this attribute, configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) file and the [app.json5](../../../quick-start/app-configuration-file.md) file in the project. For details, see [Example 19: Setting the Minimum and Maximum Font Scale Factors](../../../reference/apis-arkui/arkui-ts/ts-basic-components-search.md#example-19-setting-the-minimum-and-maximum-font-scale-factors). |
+| scale | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Maximum font scale of the text. The value of the undefined type is supported. <br>Value range: [1, +∞) <br>**Note:** <br>If the value is less than 1, it is processed as 1. If the value is set to undefined, the original value is retained, and abnormal values do not take effect by default. <br>After the maxFontScale attribute is set, the content of the search component is scaled up to 2 times at most. <br>Before using this attribute, configure the [configuration.json](../../../quick-start/app-configuration-file.md#tags-in-the-configuration-file) file and the [app.json5](../../../quick-start/app-configuration-file.md) file in the project. For details, see [Example 19: Setting the Minimum and Maximum Font Scale Factors](../../../reference/apis-arkui/arkui-ts/ts-basic-components-search.md#example-19-setting-the-minimum-and-maximum-font-scale-factors). @returns { SearchAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 20 |
 
 ## maxFontSize
 
@@ -755,7 +757,7 @@ Sets the maximum number of characters that can be entered in the text. By defaul
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Maximum number of characters that can be entered in the text. Value range: [0, +∞). If the value is less than 0, the default value is used, and no limit is set. |
+| value | number | Yes | Maximum number of characters that can be entered in the text. Value range: [0, +∞). If the value is less than 0, the default value is used, and no limit is set. @returns { SearchAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 20 |
 
 ## minFontScale
 
@@ -843,6 +845,7 @@ In this callback, if a cursor operation is performed, the developer needs to adj
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the current input text content changes.<br>**Since:** 8 - 11 |
 | callback | [EditableTextOnChangeCallback](../arkts-apis/arkts-arkui-editabletextonchangecallback-t.md) | Yes | Callback invoked when the current input text content changes.<br>**Since:** 12 |
 
 ## onContentScroll
@@ -867,7 +870,8 @@ Triggered when the text content scrolls.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | OnContentScrollCallback | Yes | Callback for text content scrolling. The callback parameters include totalOffsetX (horizontal scroll offset) and totalOffsetY (vertical scroll offset).<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback for text content scrolling. The callback parameters include totalOffsetX (horizontal scroll offset) and totalOffsetY (vertical scroll offset).<br>**Since:** 10 - 17 |
+| callback | [OnContentScrollCallback](arkts-arkui-textinput-comp-oncontentscrollcallback-t.md) | Yes | Callback for text content scrolling. The callback parameters include totalOffsetX (horizontal scroll offset) and totalOffsetY (vertical scroll offset).<br>**Since:** 18 |
 
 ## onCopy
 
@@ -899,7 +903,8 @@ Triggered when a copy operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string&gt; | Yes | Callback used to return the copied text content.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used to return the copied text content.<br>**Since:** 8 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt; | Yes | Callback used to return the copied text content.<br>**Since:** 18 |
 
 ## onCut
 
@@ -931,7 +936,8 @@ Triggered when a cut operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string&gt; | Yes | Callback used to return the cut text content.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used to return the cut text content.<br>**Since:** 8 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt; | Yes | Callback used to return the cut text content.<br>**Since:** 18 |
 
 ## onDidDelete
 
@@ -967,7 +973,7 @@ Triggered when the deletion is complete.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md)&gt; | Yes | Callback invoked when the deletion is complete. <br>Supported only in the scenario where the system input method is used for input. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md)&gt; | Yes | Callback invoked when the deletion is complete. <br>Supported only in the scenario where the system input method is used for input. |
 
 ## onDidInsert
 
@@ -1001,7 +1007,7 @@ Triggered when input is completed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md)&gt; | Yes | Callback invoked when input is completed. <br>Only supported in the scenario where the system input method is used for input. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md)&gt; | Yes | Callback invoked when input is completed. <br>Only supported in the scenario where the system input method is used for input. |
 
 ## onEditChange
 
@@ -1025,7 +1031,7 @@ Triggered when the input state changes. The component is in editing state when t
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;boolean&gt; | Yes | Callback invoked when the editing state changes. The return value **true** indicates that text is being entered, and **false** indicates that the component has no focus and text cannot be entered. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt; | Yes | Callback invoked when the editing state changes. The return value **true** indicates that text is being entered, and **false** indicates that the component has no focus and text cannot be entered. |
 
 ## onPaste
 
@@ -1047,7 +1053,8 @@ Called when a paste operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | OnPasteCallback | Yes | Executed when a paste operation is performed.Callback used to return the pasted text content.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Executed when a paste operation is performed. { string } value - The text content to be pasted. { PasteEvent } event - The user-defined paste event.<br>**Since:** 8 - 17 |
+| callback | [OnPasteCallback](arkts-arkui-textinput-comp-onpastecallback-t.md) | Yes | Executed when a paste operation is performed.Callback used to return the pasted text content.<br>**Since:** 18 |
 
 ## onSubmit
 
@@ -1069,7 +1076,8 @@ Triggered when the search icon or search button is clicked, or when the search b
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string&gt; | Yes | Callback for search submission, whose return value is the text entered in the current search box.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback for search submission, whose return value is the text entered in the current search box.<br>**Since:** 8 - 17 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt; | Yes | Callback for search submission, whose return value is the text entered in the current search box.<br>**Since:** 18 |
 
 ## onSubmit
 
@@ -1117,7 +1125,8 @@ Triggered when the text selection position or the cursor position in editing sta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | OnTextSelectionChangeCallback | Yes | Callback for the text selection change or cursor position change.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback for the text selection change or cursor position change.<br>**Since:** 10 - 17 |
+| callback | [OnTextSelectionChangeCallback](arkts-arkui-textinput-comp-ontextselectionchangecallback-t.md) | Yes | Callback for the text selection change or cursor position change.<br>**Since:** 18 |
 
 ## onWillAttachIME
 
@@ -1153,7 +1162,7 @@ IMEClient is valid only during the execution of onWillAttachIME and cannot be ca
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; | Yes | Callback invoked before the search box is about to bind the input method. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; | Yes | Callback invoked before the search box is about to bind the input method. |
 
 ## onWillChange
 
@@ -1189,7 +1198,7 @@ Triggered when the text content is about to change.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[EditableTextChangeValue](../arkts-apis/arkts-arkui-editabletextchangevalue-i.md), boolean&gt; | Yes | Callback invoked when the text content is about to change. <br>Returning true indicates a normal modification. Returning false indicates that this trigger is intercepted. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[EditableTextChangeValue](../arkts-apis/arkts-arkui-editabletextchangevalue-i.md), boolean&gt; | Yes | Callback invoked when the text content is about to change. <br>Returning true indicates a normal modification. Returning false indicates that this trigger is intercepted. |
 
 ## onWillCopy
 
@@ -1223,7 +1232,7 @@ Triggered before a copy operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string, boolean&gt; | Yes | Callback invoked before the copy operation. When the callback returns a string, it indicates the text content to be copied. When the callback returns a boolean, it indicates whether the currently selected text is allowed to be copied. The value true means that the text is allowed to be copied, and false means that the text is not allowed to be copied. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string, boolean&gt; | Yes | Callback invoked before the copy operation. When the callback returns a string, it indicates the text content to be copied. When the callback returns a boolean, it indicates whether the currently selected text is allowed to be copied. The value true means that the text is allowed to be copied, and false means that the text is not allowed to be copied. |
 
 ## onWillCut
 
@@ -1257,7 +1266,7 @@ Triggered before a cut operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string, boolean&gt; | Yes | Callback invoked before the cut operation. When the callback parameter type is string, it indicates the text content to be cut. When the callback return value is boolean, it indicates whether the currently selected text is allowed to be cut. true: the text is allowed to be cut; false: the text is not allowed to be cut. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string, boolean&gt; | Yes | Callback invoked before the cut operation. When the callback parameter type is string, it indicates the text content to be cut. When the callback return value is boolean, it indicates whether the currently selected text is allowed to be cut. true: the text is allowed to be cut; false: the text is not allowed to be cut. |
 
 ## onWillDelete
 
@@ -1293,7 +1302,7 @@ Triggered when the content is about to be deleted.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md), boolean&gt; | Yes | Callback invoked when the content is about to be deleted. <br>Returning true indicates normal deletion, and returning false indicates no deletion. <br>This callback is not triggered during the preview delete operation. <br>Only supported for input through the system input method. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md), boolean&gt; | Yes | Callback invoked when the content is about to be deleted. <br>Returning true indicates normal deletion, and returning false indicates no deletion. <br>This callback is not triggered during the preview delete operation. <br>Only supported for input through the system input method. |
 
 ## onWillInsert
 
@@ -1327,7 +1336,7 @@ Triggered when input is about to be inserted.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md), boolean&gt; | Yes | Callback invoked when input is about to be inserted. <br>Returning true indicates normal insertion, and returning false indicates no insertion. <br>This callback is not triggered during preview and candidate word operations. <br>It is supported only when the input is from the system input method. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md), boolean&gt; | Yes | Callback invoked when input is about to be inserted. <br>Returning true indicates normal insertion, and returning false indicates no insertion. <br>This callback is not triggered during preview and candidate word operations. <br>It is supported only when the input is from the system input method. |
 
 ## placeholderColor
 
@@ -1403,7 +1412,9 @@ On Wearable devices, the default font size is 18fp.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string | Yes | Text content of the search button at the end of the search box. <br>Since API version 20, the Resource type is supported.<br>**Since:** 8 - 19 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Text content of the search button at the end of the search box. <br>Since API version 20, the Resource type is supported.<br>**Since:** 20 |
+| option | SearchButtonOption | No | Configures the style of the search button at the end of the search box. <br>Default value: <br>{<br>fontSize: '16fp', <br>fontColor: '#ff3f97e9'<br>}<br>**Since:** 8 - 9 |
 | option | [SearchButtonOptions](arkts-arkui-search-comp-searchbuttonoptions-i.md) | No | Configures the style of the search button at the end of the search box. <br>Default value: <br>{<br>fontSize: '16fp', <br>fontColor: '#ff3f97e9'<br>}<br>**Since:** 10 |
 
 ## searchIcon
@@ -1430,6 +1441,7 @@ On Wearable devices, the default icon size is 16 vp.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [IconOptions](arkts-arkui-search-comp-iconoptions-i.md) | Yes | Style of the search icon on the left. If this attribute is set together with the icon parameter, this attribute takes effect preferentially.<!--RP1--> <br>Default value in light mode: <br>{<br>size: '16vp', <br>color: '#99182431', <br>src: ' '<br>} <br>Default value in dark mode: <br>{<br>size: '16vp', <br>color: '#99ffffff', <br>src: ' '<br>} <!--RP1End--><br>**Since:** 10 - 11 |
 | value | [IconOptions](arkts-arkui-search-comp-iconoptions-i.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | Yes | Style of the search icon on the left. If this attribute is set together with the icon parameter, this attribute takes effect preferentially.<!--RP1--> <br>Default value in light mode: <br>{<br>size: '16vp', <br>color: '#99182431', <br>src: ' '<br>} <br>Default value in dark mode: <br>{<br>size: '16vp', <br>color: '#99ffffff', <br>src: ' '<br>} <!--RP1End--><br>**Since:** 12 |
 
 ## selectedBackgroundColor
@@ -1633,7 +1645,7 @@ Sets the width of the text stroke. If this API is not called, the default value 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | Yes | Width of the text stroke. When the unit attribute of the LengthMetrics object is LengthUnit.PERCENT, the current setting does not take effect and the default value is used. <br>If the value is less than 0, solid characters are displayed; if the value is greater than 0, hollow characters are displayed. <br>**Note:** <br>When both strokeWidth and [shaderStyle](#shaderstyle) are set, shaderStyle does not take effect. <br>[strokeJoinStyle](#strokejoinstyle) takes effect only when strokeWidth is used to set the text stroke. |
+| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | Yes | Width of the text stroke. <br>If the value is less than 0, solid characters are displayed; if the value is greater than 0, hollow characters are displayed. <br>**Note:** <br>When both strokeWidth and [shaderStyle](#shaderstyle) are set, shaderStyle does not take effect. <br>[strokeJoinStyle](#strokejoinstyle) takes effect only when strokeWidth is used to set the text stroke. |
 
 ## textAlign
 

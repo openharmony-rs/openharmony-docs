@@ -40,20 +40,14 @@ Generates a text line object based on the specified layout range.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| startIndex | number | Yes | Start position for layout calculation. The value is an integer in the range [0, total number of text characters). |
-| count | number | Yes | Number of characters from the specified start position. The value is an integer in the range [0, total number of text characters). The sum of **startIndex** and **count** cannot be greater than the total number of text characters. If **count** is **0**, the layout range is [startIndex, position of the last character in the text]. You can use [getLineBreak](#getlinebreak) to obtain the number of characters that can fit in the layout. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [TextLine](arkts-arkgraphics2d-text-textline-c.md) | **TextLine** object generated based on the characters in the text range. |
+| startIndex | number | Yes | Start position for layout calculation. The value is an integer in the range [0, total number of text characters). @param { int } count - Number of characters from the specified start position. The value is an integer in the range [0, total number of text characters). The sum of **startIndex** and **count** cannot be greater than the total number of text characters. If **count** is **0**, the layout range is [startIndex, position of the last character in the text]. You can use [getLineBreak](#getlinebreak) to obtain the number of characters that can fit in the layout. @returns { TextLine } **TextLine** object generated based on the characters in the text range. @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;         2. Incorrect parameter types; 3. Parameter verification failed. |
+| count | number | Yes |  |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;         2. Incorrect parameter types; 3. Parameter verification failed. |
+| [401](../../errorcode-universal.md#401-parameter-check-failed) |  |
 
 **Examples**
 
@@ -84,20 +78,14 @@ Obtains the number of characters that can fit in the layout from the specified p
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| startIndex | number | Yes | Start position (inclusive) for calculation. The value is an integer in the range [0, total number of text characters). If the parameter is out of range, an exception is thrown. |
-| width | number | Yes | Layout width. The value is a floating point number greater than 0, in px. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| number | Number of characters. |
+| startIndex | number | Yes | Start position (inclusive) for calculation. The value is an integer in the range [0, total number of text characters). If the parameter is out of range, an exception is thrown. @param { double } width - Layout width. The value is a floating point number greater than 0, in px. @returns { int } Number of characters. @throws { BusinessError } 401 - Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;         2. Incorrect parameter types; 3. Parameter verification failed. |
+| width | number | Yes |  |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified;         2. Incorrect parameter types; 3. Parameter verification failed. |
+| [401](../../errorcode-universal.md#401-parameter-check-failed) |  |
 
 **Examples**
 

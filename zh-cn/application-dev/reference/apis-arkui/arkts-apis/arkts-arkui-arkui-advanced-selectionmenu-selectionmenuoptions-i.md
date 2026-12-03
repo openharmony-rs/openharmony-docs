@@ -18,126 +18,6 @@ SelectionMenuOptions定义SelectionMenu的可选菜单类型项及其配置参�
 import { EditorEventInfo, EditorMenuOptions, ExpandedMenuOptions, SelectionMenu, SelectionMenuOptions } from '@kit.ArkUI';
 ```
 
-## onCopy
-
-```TypeScript
-onCopy?: (event?: EditorEventInfo) => void
-```
-
-替代内置系统菜单复制项的事件回调。
-
-生效前提是一定要有controller参数，有系统默认菜单才能替换内置复制功能。
-
-**说明：** 
-
-event为返回信息。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SelectionMenuOptions-onCopy?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onCopy?: (event?: EditorEventInfo) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | [EditorEventInfo](arkts-arkui-arkui-advanced-selectionmenu-editoreventinfo-i.md) | 否 |  |
-
-## onCut
-
-```TypeScript
-onCut?: (event?: EditorEventInfo) => void
-```
-
-替代内置系统菜单剪切项的事件回调。
-
-生效前提是一定要有controller参数，有系统默认菜单才能替换内置剪切功能。
-
-**说明：** 
-
-event为返回信息。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SelectionMenuOptions-onCut?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onCut?: (event?: EditorEventInfo) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | [EditorEventInfo](arkts-arkui-arkui-advanced-selectionmenu-editoreventinfo-i.md) | 否 |  |
-
-## onPaste
-
-```TypeScript
-onPaste?: (event?: EditorEventInfo) => void
-```
-
-替代内置系统菜单粘贴项的事件回调。
-
-生效前提是一定要有controller参数，有系统默认菜单才能替换内置粘贴功能。
-
-**说明：** 
-
-event为返回信息。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SelectionMenuOptions-onPaste?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onPaste?: (event?: EditorEventInfo) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | [EditorEventInfo](arkts-arkui-arkui-advanced-selectionmenu-editoreventinfo-i.md) | 否 |  |
-
-## onSelectAll
-
-```TypeScript
-onSelectAll?: (event?: EditorEventInfo) => void
-```
-
-替代内置系统菜单全选项的事件回调。
-
-生效前提是一定要有controller参数，有系统默认菜单才能替换内置全选功能。
-
-**说明：** 
-
-event为返回信息。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SelectionMenuOptions-onSelectAll?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onSelectAll?: (event?: EditorEventInfo) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | [EditorEventInfo](arkts-arkui-arkui-advanced-selectionmenu-editoreventinfo-i.md) | 否 |  |
-
 ## backgroundSystemMaterial
 
 ```TypeScript
@@ -241,5 +121,109 @@ controller为空时不显示更多按钮，expandedMenuOptions参数不为空则
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-SelectionMenuOptions-expandedMenuOptions?: Array<ExpandedMenuOptions>--><!--Device-SelectionMenuOptions-expandedMenuOptions?: Array<ExpandedMenuOptions>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onCopy
+
+```TypeScript
+onCopy?: (event?: EditorEventInfo) => void
+```
+
+替代内置系统菜单复制项的事件回调。
+
+生效前提是一定要有controller参数，有系统默认菜单才能替换内置复制功能。
+
+**说明：** 
+
+event为返回信息。
+
+**类型：** (event?: EditorEventInfo) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SelectionMenuOptions-onCopy?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onCopy?: (event?: EditorEventInfo) => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onCut
+
+```TypeScript
+onCut?: (event?: EditorEventInfo) => void
+```
+
+替代内置系统菜单剪切项的事件回调。
+
+生效前提是一定要有controller参数，有系统默认菜单才能替换内置剪切功能。
+
+**说明：** 
+
+event为返回信息。
+
+**类型：** (event?: EditorEventInfo) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SelectionMenuOptions-onCut?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onCut?: (event?: EditorEventInfo) => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onPaste
+
+```TypeScript
+onPaste?: (event?: EditorEventInfo) => void
+```
+
+替代内置系统菜单粘贴项的事件回调。
+
+生效前提是一定要有controller参数，有系统默认菜单才能替换内置粘贴功能。
+
+**说明：** 
+
+event为返回信息。
+
+**类型：** (event?: EditorEventInfo) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SelectionMenuOptions-onPaste?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onPaste?: (event?: EditorEventInfo) => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onSelectAll
+
+```TypeScript
+onSelectAll?: (event?: EditorEventInfo) => void
+```
+
+替代内置系统菜单全选项的事件回调。
+
+生效前提是一定要有controller参数，有系统默认菜单才能替换内置全选功能。
+
+**说明：** 
+
+event为返回信息。
+
+**类型：** (event?: EditorEventInfo) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SelectionMenuOptions-onSelectAll?: (event?: EditorEventInfo) => void--><!--Device-SelectionMenuOptions-onSelectAll?: (event?: EditorEventInfo) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

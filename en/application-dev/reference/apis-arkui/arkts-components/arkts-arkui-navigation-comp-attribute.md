@@ -28,7 +28,7 @@ Sets the icon of the back button in the title bar.
 > [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize) attribute cannot be used to change the icon size,
 > [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy) attribute cannot be used to change the animation
 > effect, and
-> [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect-1) attribute
+> [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect) attribute
 > cannot be used to change the animation effect type.
 
 **Since:** 9
@@ -43,6 +43,7 @@ Sets the icon of the back button in the title bar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Icon of the back button in the title bar.<br>**Since:** 9 - 11 |
 | value | string &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | Yes | Icon of the back button in the title bar.<br>**Since:** 12 |
 
 ## backButtonIcon
@@ -206,7 +207,7 @@ Sets whether to enable the animation for switching between single- and split-col
 enableToolBarAdaptation(enable: Optional<boolean>)
 ```
 
-Sets whether to enable toolbar adaptation ([toolbarConfiguration](#toolbarconfiguration)) for the **Navigation** and **NavDestination** components. If this feature is disabled, the bottom toolbar ([toolbarConfiguration](#toolbarconfiguration)) will no longer be moved into the menu in the upper right corner of the page. This API does not apply to custom menus; using it requires defining the [menu](#menus-1) via the [NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md) API.
+Sets whether to enable toolbar adaptation ([toolbarConfiguration](#toolbarconfiguration)) for the **Navigation** and **NavDestination** components. If this feature is disabled, the bottom toolbar ([toolbarConfiguration](#toolbarconfiguration)) will no longer be moved into the menu in the upper right corner of the page. This API does not apply to custom menus; using it requires defining the [menu](#menus) via the [NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md) API.
 
 **Since:** 19
 
@@ -326,7 +327,7 @@ Specifies whether to hide the title bar.
 hideTitleBar(hide: boolean, animated: boolean)
 ```
 
-Specifies whether to hide the title bar. Compared with [hideTitleBar](#hidetitlebar-1), this API adds the capability to control whether to animate the visibility change of the title bar.
+Specifies whether to hide the title bar. Compared with [hideTitleBar](#hidetitlebar), this API adds the capability to control whether to animate the visibility change of the title bar.
 
 **Since:** 13
 
@@ -373,7 +374,7 @@ Specifies whether to hide the toolbar.
 hideToolBar(hide: boolean, animated: boolean)
 ```
 
-Specifies whether to hide the toolbar. Compared with [hideToolBar](#hidetoolbar-1), this API adds the capability to control whether to animate the visibility change of the toolbar.
+Specifies whether to hide the toolbar. Compared with [hideToolBar](#hidetoolbar), this API adds the capability to control whether to animate the visibility change of the toolbar.
 
 **Since:** 13
 
@@ -456,7 +457,7 @@ Sets the menu items in the upper right corner of the page. If this attribute is 
 menus(items: Array<NavigationMenuItem> | CustomBuilder, options?: NavigationMenuOptions)
 ```
 
-Sets the menu items in the upper right corner of the page. If this attribute is not set, no menu item is displayed. Compared with [menus](#menus-1), this API adds menu options. When the value type is Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt;, the menu shows a maximum of three icons in portrait mode and a maximum of five icons in landscape mode, with excess icons (if any) placed under the automatically generated **More** icon.
+Sets the menu items in the upper right corner of the page. If this attribute is not set, no menu item is displayed. Compared with [menus](#menus), this API adds menu options. When the value type is Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt;, the menu shows a maximum of three icons in portrait mode and a maximum of five icons in landscape mode, with excess icons (if any) placed under the automatically generated **More** icon.
 
 > **NOTE:** 
 > 
@@ -653,7 +654,8 @@ Callback invoked when the navigation page visibility status changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | (isVisible: boolean) =&gt; void | Yes | Whether the navigation bar is visible. The value **true** means that the navigation bar is visible, and **false** means the opposite.<br>**Since:** 10 |
+| callback | (isVisible: boolean) =&gt; void | Yes | Whether the navigation bar is visible. The value **true** means that the navigation bar is visible, and **false** means the opposite.<br>**Since:** 9 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Whether the navigation bar is visible. The value **true** means that the navigation bar is visible, and **false** means the opposite.<br>**Since:** 10 |
 
 ## onNavigationModeChange
 
@@ -699,7 +701,8 @@ Triggered when [titleMode](#titlemode) is set to **NavigationTitleMode.Free** an
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | (titleMode: NavigationTitleMode) =&gt; void | Yes | Title mode.<br>**Since:** 10 |
+| callback | (titleMode: NavigationTitleMode) =&gt; void | Yes | Title mode.<br>**Since:** 8 - 9 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Title mode.<br>**Since:** 10 |
 
 ## recoverable
 
@@ -735,6 +738,29 @@ Sets whether the **Navigation** component is recoverable. If set to recoverable,
 | --- | --- | --- | --- |
 | recoverable | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Whether the **Navigation** component is recoverable. By default, it is not recoverable. <br>**true**: yes <br>**false**: no <br>If the input parameter is invalid, the value **false** is used. |
 
+## recoverable
+
+```TypeScript
+recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean)
+```
+
+Indicates whether the navigation can be restored. If this parameter is set to Recoverable, the navigation is automatically created and restored to the routing stack when the application process exits abnormally and then restarts in cold mode.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-NavigationAttribute-recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean): NavigationAttribute--><!--Device-NavigationAttribute-recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean): NavigationAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| recoverable | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Indicates whether the navigation can be restored. By default, the navigation cannot be restored. <br>true: The route stack can be restored. false: The route stack cannot be restored. undefined: The route stack cannot be restored. |
+| navDestinationRecoverable | boolean | No | Default value for the [recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable) attribute of NavDestination. Default does not specify the default value for the [recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable) property of NavDestination. <br>true: The default value of the [recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable) attribute of NavDestination is true. <br>false: The default value of the [recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable) attribute of NavDestination is false. <br>undefined: The default value of the [recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable) attribute of NavDestination is not specified. |
+
 ## splitPlaceholder
 
 ```TypeScript
@@ -757,7 +783,7 @@ Sets a default placeholder page for the right column in the **Navigation** compo
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| placeholder | ComponentContent | Yes | Default placeholder page for the right column in the **Navigation** component's split-column mode. |
+| placeholder | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) | Yes | Default placeholder page for the right column in the **Navigation** component's split-column mode. |
 
 ## systemBarStyle
 
@@ -829,6 +855,8 @@ Sets the page title.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Page title. When the NavigationCustomTitle type is used to set the height, [titleMode](#titlemode) does not take effect. <br>When the title string is too long: <br>- If no subtitle is set, the string is scaled down, wrapped in two lines, and then clipped. <br> - If a subtitle is set, the subtitle is scaled down and then clipped.<br>**Since:** 8 |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavigationCommonTitle](arkts-arkui-navigation-comp-navigationcommontitle-i.md) &#124; [NavigationCustomTitle](arkts-arkui-navigation-comp-navigationcustomtitle-i.md) | Yes | Page title. When the NavigationCustomTitle type is used to set the height, [titleMode](#titlemode) does not take effect. <br>When the title string is too long: <br>- If no subtitle is set, the string is scaled down, wrapped in two lines, and then clipped. <br> - If a subtitle is set, the subtitle is scaled down and then clipped.<br>**Since:** 9 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavigationCommonTitle](arkts-arkui-navigation-comp-navigationcommontitle-i.md) &#124; [NavigationCustomTitle](arkts-arkui-navigation-comp-navigationcustomtitle-i.md) | Yes | Page title. When the NavigationCustomTitle type is used to set the height, [titleMode](#titlemode) does not take effect. <br>When the title string is too long: <br>- If no subtitle is set, the string is scaled down, wrapped in two lines, and then clipped. <br> - If a subtitle is set, the subtitle is scaled down and then clipped.<br>**Since:** 10 |
 | options | [NavigationTitleOptions](arkts-arkui-navigation-comp-navigationtitleoptions-i.md) | No | Defines the title bar options. Title bar options include the background color, background blur style, blur options, background properties, layout style, scroll blur effect, padding at the start and end of the title bar, main title attribute modifier, subtitle attribute modifier, and whether to respond when the device is in semi-folded mode. <br><br>**Since:** 11 |
 

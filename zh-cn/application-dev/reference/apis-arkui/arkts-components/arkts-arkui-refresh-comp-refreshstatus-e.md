@@ -15,7 +15,7 @@ RefreshStatus刷新状态枚举。
 ## Done
 
 ```TypeScript
-Done
+Done = 4
 ```
 
 刷新结束，返回初始状态（顶部）。
@@ -26,14 +26,14 @@ Done
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-RefreshStatus-Done--><!--Device-RefreshStatus-Done-End-->
+<!--Device-RefreshStatus-Done = 4--><!--Device-RefreshStatus-Done = 4-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## Drag
 
 ```TypeScript
-Drag
+Drag = 1
 ```
 
 下拉中，下拉距离小于刷新距离。
@@ -46,14 +46,14 @@ Drag
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-RefreshStatus-Drag--><!--Device-RefreshStatus-Drag-End-->
+<!--Device-RefreshStatus-Drag = 1--><!--Device-RefreshStatus-Drag = 1-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## Inactive
 
 ```TypeScript
-Inactive
+Inactive = 0
 ```
 
 默认未下拉状态。
@@ -64,14 +64,14 @@ Inactive
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-RefreshStatus-Inactive--><!--Device-RefreshStatus-Inactive-End-->
+<!--Device-RefreshStatus-Inactive = 0--><!--Device-RefreshStatus-Inactive = 0-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## OverDrag
 
 ```TypeScript
-OverDrag
+OverDrag = 2
 ```
 
 下拉中，下拉距离超过刷新距离。
@@ -84,14 +84,14 @@ OverDrag
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-RefreshStatus-OverDrag--><!--Device-RefreshStatus-OverDrag-End-->
+<!--Device-RefreshStatus-OverDrag = 2--><!--Device-RefreshStatus-OverDrag = 2-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 ## Refresh
 
 ```TypeScript
-Refresh
+Refresh = 3
 ```
 
 下拉结束，回弹至刷新距离，进入刷新中状态。
@@ -102,6 +102,6 @@ Refresh
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-RefreshStatus-Refresh--><!--Device-RefreshStatus-Refresh-End-->
+<!--Device-RefreshStatus-Refresh = 3--><!--Device-RefreshStatus-Refresh = 3-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

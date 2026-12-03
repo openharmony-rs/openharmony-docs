@@ -36,4 +36,4 @@ getDistance(): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | 预设捏合手势识别器最小识别距离阈值，单位为vp。<br>取值范围：[0, +∞) |
+| number | 预设捏合手势识别器最小识别距离阈值，单位为vp。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |

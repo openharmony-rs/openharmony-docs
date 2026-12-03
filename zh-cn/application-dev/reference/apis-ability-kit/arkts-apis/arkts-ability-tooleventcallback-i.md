@@ -20,6 +20,8 @@ onEvent: OnEventFn
 
 CLI工具会话事件回调函数。
 
+**类型：** [OnEventFn](arkts-ability-oneventfn-t.md)
+
 **起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。

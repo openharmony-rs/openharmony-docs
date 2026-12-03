@@ -12,26 +12,6 @@ Custom accessibility action API.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onAction
-
-```TypeScript
-onAction: VoidCallback
-```
-
-Callback for handling the custom action.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-**Widget capability:** This API can be used in ArkTS widgets since API version 26.0.0.
-
-<!--Device-AccessibilityCustomAction-onAction: VoidCallback--><!--Device-AccessibilityCustomAction-onAction: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## name
 
 ```TypeScript
@@ -53,5 +33,27 @@ Name of the custom action, used to identify and bind the action callback.
 **Widget capability:** This API can be used in ArkTS widgets since API version 26.0.0.
 
 <!--Device-AccessibilityCustomAction-name: ResourceStr--><!--Device-AccessibilityCustomAction-name: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+onAction: VoidCallback
+```
+
+Callback for handling the custom action.
+
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+**Widget capability:** This API can be used in ArkTS widgets since API version 26.0.0.
+
+<!--Device-AccessibilityCustomAction-onAction: VoidCallback--><!--Device-AccessibilityCustomAction-onAction: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

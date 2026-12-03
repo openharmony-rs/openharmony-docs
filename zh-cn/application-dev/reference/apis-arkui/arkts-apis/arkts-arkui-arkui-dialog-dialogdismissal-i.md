@@ -26,6 +26,8 @@ dismiss: VoidCallback
 
 关闭对话框的回调。只有当需要退出对话框时，才会调用此接口。
 
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。

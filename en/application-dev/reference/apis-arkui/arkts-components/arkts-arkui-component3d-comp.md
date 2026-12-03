@@ -26,6 +26,12 @@ SceneOptions used by constructor
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [Component3DAttribute](arkts-arkui-component3d-comp-attribute.md#component3dattribute) |  |
+
 ### Interfaces
 
 | Name | Description |

@@ -12,24 +12,6 @@ Sets the offset and style of an image span.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onHover
-
-```TypeScript
-onHover?: OnHoverCallback
-```
-
-Callback triggered when the mouse hovers over the component. If this parameter is omitted, the mouse hover callback behavior is not executed.
-
-**Since:** 14
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 14.
-
-<!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback--><!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## gesture
 
 ```TypeScript
@@ -109,5 +91,25 @@ If the value specified is less than 0, the span is placed at the beginning of al
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-RichEditorImageSpanOptions-offset?: number--><!--Device-RichEditorImageSpanOptions-offset?: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onHover
+
+```TypeScript
+onHover?: OnHoverCallback
+```
+
+Callback triggered when the mouse hovers over the component. If this parameter is omitted, the mouse hover callback behavior is not executed.
+
+**Type:** [OnHoverCallback](arkts-arkui-richeditor-comp-onhovercallback-t.md)
+
+**Since:** 14
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 14.
+
+<!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback--><!--Device-RichEditorImageSpanOptions-onHover?: OnHoverCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

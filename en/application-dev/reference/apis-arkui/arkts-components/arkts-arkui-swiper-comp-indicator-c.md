@@ -68,7 +68,7 @@ Sets the position of the navigation indicator relative to the bottom edge of the
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bottom | LengthMetrics &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Sets the position of the bottom of the navigation dot relative to Swiper.<br>When top and bottom are not set, adaptive size layout is performed. Based on the size of the indicator itself and the size of Swiper, the indicator is placed at the bottom in the cross-axis direction, with the same effect as setting bottom to 0.<br>When set to 0: the layout is calculated based on position 0.<br>Priority: lower than the top attribute.<br>Value range: [0, Swiper height - navigation dot area height]. If the value exceeds this range, the nearest boundary value is used.<br>For the unit, see the description of the [Length](../arkts-apis/arkts-arkui-length-t.md) type. |
+| bottom | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Sets the position of the bottom of the navigation dot relative to Swiper.<br>When top and bottom are not set, adaptive size layout is performed. Based on the size of the indicator itself and the size of Swiper, the indicator is placed at the bottom in the cross-axis direction, with the same effect as setting bottom to 0.<br>When set to 0: the layout is calculated based on position 0.<br>Priority: lower than the top attribute.<br>Value range: [0, Swiper height - navigation dot area height]. If the value exceeds this range, the nearest boundary value is used.<br>For the unit, see the description of the [Length](../arkts-apis/arkts-arkui-length-t.md) type. |
 | ignoreSize | boolean | Yes | Sets whether to ignore the size of the navigation dot itself. The default value is **false**.<br>When set to **true**, the size of the navigation dot is ignored, so that the navigation dot can be placed closer to the bottom of Swiper. When set to **false**, the size of the navigation dot is not ignored, and the navigation dot is laid out at its default size. For usage, see [Example 9](../../../reference/apis-arkui/arkui-ts/ts-container-swiper.md#example-9-using-the-space-and-bottom-apis-on-the-navigation-indicator). <br> Note: When the navigation dot is of the [DigitIndicator](arkts-arkui-swiper-comp-digitindicator-c.md) type, the scenarios where it does not take effect are as follows:<br> • When [vertical](arkts-arkui-swiper-comp-attribute.md#vertical) is set to **false** and **bottom**   > 0.<br> • When [vertical](arkts-arkui-swiper-comp-attribute.md#vertical) is set to **true**:<br>         1. When **bottom**   > 0.<br> 2. When bottom is set to undefined. <br> 3. When **isSidebarMiddle** is set to **false**. |
 
 **Return value:**
@@ -153,7 +153,7 @@ Sets the distance between the navigation point indicator and the left edge (in r
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Right-to-left scripts: Distance between the navigation indicator and the left edge of the **Swiper** component. <br>Left-to-right scripts: Distance between the navigation indicator and the right edge of the **Swiper** component. <br>Default value: **0** <br>Unit: vp <br>Value range: [0, Swiper width - Navigation indicator area width]. Values outside this range are adjusted to the nearest boundary. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Right-to-left scripts: Distance between the navigation indicator and the left edge of the **Swiper** component. <br>Left-to-right scripts: Distance between the navigation indicator and the right edge of the **Swiper** component. <br>Default value: **0** <br>Unit: vp <br>Value range: [0, Swiper width - Navigation indicator area width]. Values outside this range are adjusted to the nearest boundary. |
 
 **Return value:**
 
@@ -249,7 +249,7 @@ Sets the distance between the navigation indicator and the right edge (in [RTL](
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Right-to-left scripts: Distance between the navigation indicator and the right edge of the **Swiper** component. <br>Left-to-right scripts: Distance between the navigation indicator and the left edge of the **Swiper** component. <br>Default value: **0** <br>Unit: vp <br>Value range: [0, Swiper width - Navigation indicator area width]. Values outside this range are adjusted to the nearest boundary. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Right-to-left scripts: Distance between the navigation indicator and the right edge of the **Swiper** component. <br>Left-to-right scripts: Distance between the navigation indicator and the left edge of the **Swiper** component. <br>Default value: **0** <br>Unit: vp <br>Value range: [0, Swiper width - Navigation indicator area width]. Values outside this range are adjusted to the nearest boundary. |
 
 **Return value:**
 

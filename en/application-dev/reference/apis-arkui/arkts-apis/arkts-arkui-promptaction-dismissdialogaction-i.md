@@ -26,7 +26,7 @@ dismiss: Callback<void>
 
 Callback for dismissing the dialog box. This API is called only when the dialog box needs to be exited.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 

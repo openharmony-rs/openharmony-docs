@@ -16,7 +16,7 @@ function queryCurrentBundleActiveStates(
   ): void
 ```
 
-Queries state data of the current bundle within a specified period.
+通过指定起始和结束时间查询当前应用的事件集合，使用Callback异步回调。
 
 **起始版本：** 7
 
@@ -30,9 +30,9 @@ Queries state data of the current bundle within a specified period.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| begin | number | 是 | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | 是 | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | 是 | the state data of the current bundle. |
+| begin | number | 是 | 起始时间，单位：ms。 |
+| end | number | 是 | 结束时间，单位：ms。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | 是 | callback回调方法。返回当前应用在指定起始和结束时间内的事件集合。 |
 
 **示例**
 
@@ -60,7 +60,7 @@ bundleState.queryCurrentBundleActiveStates(0, 20000000000000, (err: BusinessErro
 function queryCurrentBundleActiveStates(begin: number, end: number): Promise<Array<BundleActiveState>>
 ```
 
-Queries state data of the current bundle within a specified period.
+通过指定起始和结束时间查询当前应用的事件集合，使用Promise异步回调。
 
 **起始版本：** 7
 
@@ -74,14 +74,14 @@ Queries state data of the current bundle within a specified period.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| begin | number | 是 | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | 是 | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | 是 | 起始时间，单位：ms。 |
+| end | number | 是 | 结束时间，单位：ms。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | the state data of the current bundle. |
+| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Promise回调方法。返回指定起始和结束时间查询当前应用的事件集合。 |
 
 **示例**
 

@@ -30,6 +30,12 @@ ContentSlot(content: Content)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [ContentSlotAttribute](arkts-arkui-contentslot-comp-attribute.md) | 定义ContentSlot属性，以防止不当的递归使用ContentSlot。 |
+
 ### 类型
 
 | 名称 | 说明 |

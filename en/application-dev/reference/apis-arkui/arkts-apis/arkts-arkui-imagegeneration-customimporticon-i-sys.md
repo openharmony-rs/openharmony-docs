@@ -28,6 +28,8 @@ callback: CustomImportCallback
 
 Async callback function for import operation.
 
+**Type:** [CustomImportCallback](arkts-arkui-imagegeneration-customimportcallback-t-sys.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.

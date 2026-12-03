@@ -37,6 +37,12 @@ StepperItem()
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [StepperItemAttribute](arkts-arkui-stepperitem-comp-attribute.md) |  |
+
 ### 枚举
 
 | 名称 | 说明 |

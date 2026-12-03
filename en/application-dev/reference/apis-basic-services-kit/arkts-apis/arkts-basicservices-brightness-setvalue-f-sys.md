@@ -127,24 +127,3 @@ Sets the screen brightness. This API is used for continuous brightness adjustmen
 | --- | --- |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
 | [4700101](../errorcode-brightness.md#4700101-service-connection-failure) | Failed to connect to the service. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-try {
-    brightness.setValue(128);
-} catch(err) {
-    console.error('set brightness failed, err: ' + err);
-}
-```
-
-```TypeScript
-try {
-    brightness.setValue(128, true);
-} catch(err) {
-    console.error('set brightness failed, err: ' + err);
-}
-```
-
-<!--DelEnd-->

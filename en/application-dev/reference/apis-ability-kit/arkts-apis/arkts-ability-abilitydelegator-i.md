@@ -8,7 +8,7 @@ The **AbilityDelegator** module can listen for and manage the lifecycle changes 
 
 > **NOTE:** 
 > 
-> The APIs of this module can be used only in [JsUnit](https://developer.huawei.com/consumer/cn/doc/doccenter-testing/unittest-guidelines).
+> The APIs of this module can be used only in <!--RP1-->[JsUnit](../../../application-test/unittest-guidelines.md)<!--RP1End-->.
 
 **Since:** 9
 
@@ -900,7 +900,7 @@ Obtains the application context.
 
 | Type | Description |
 | --- | --- |
-| [Context](arkts-ability-context-c.md) | [Context](arkts-ability-context.md). |
+| [Context](arkts-ability-context-c.md) | [Context](arkts-ability-context-depr.md). |
 
 **Examples**
 

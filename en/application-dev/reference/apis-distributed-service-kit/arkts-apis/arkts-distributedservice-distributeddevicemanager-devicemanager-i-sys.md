@@ -319,7 +319,7 @@ Obtains the local device's display name with the specified length. This API uses
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;string&gt; | Maximum number of bytes in the local device's display name. |
+| Promise&lt;string&gt; | Display name of the local device. The length cannot exceed the number of bytes specified by maxNameLength. |
 
 **Error codes:**
 

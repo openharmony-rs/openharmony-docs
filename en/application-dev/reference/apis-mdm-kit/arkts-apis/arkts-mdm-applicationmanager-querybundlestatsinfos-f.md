@@ -29,24 +29,18 @@ Queries the accumulated foreground runtime statistics of applications under a sp
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | admin | [Want](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-want-want-c.md) | Yes | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application. |
-| startTime | number | Yes | Query start time, in milliseconds (timestamp). <br>Value range: [0, +∞). |
-| endTime | number | Yes | Query end time, in milliseconds (timestamp). <br>Value range: [0, +∞). |
-| accountId | number | Yes | Account ID. The value is an integer greater than or equal to 0. <br> You can call [getOsAccountLocalId](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-osaccount-accountmanager-i.md#getosaccountlocalid) of @ ohos.account.osAccount to obtain the ID. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| Array&lt;[BundleStatsInfo](arkts-mdm-applicationmanager-bundlestatsinfo-i.md)&gt; | Array of application bundle statistics. |
+| startTime | number | Yes | Query start time, in milliseconds (timestamp). <br>Value range: [0, +∞). @param { number } endTime - Query end time, in milliseconds (timestamp). <br>Value range: [0, +∞). @param { number } accountId - Account ID. The value is an integer greater than or equal to 0. <br> You can call [getOsAccountLocalId](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-osaccount-accountmanager-i.md#getosaccountlocalid) of @ ohos.account.osAccount to obtain the ID. @returns { Array<BundleStatsInfo> } Array of application bundle statistics. @throws { BusinessError } 9200001 - The application is not an administrator application of the device. @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device. @throws { BusinessError } 9200012 - Parameter verification failed. @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API. @syscap SystemCapability.Customization.EnterpriseDeviceManager @stagemodelonly @since 26.0.0 |
+| endTime | number | Yes |  |
+| accountId | number | Yes |  |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [9200001](../errorcode-enterpriseDeviceManager.md#9200001-deviceadmin-not-enabled) | The application is not an administrator application of the device. |
-| [9200002](../errorcode-enterpriseDeviceManager.md#9200002-permission-denied) | The administrator application does not have permission to manage the device. |
-| [9200012](../errorcode-enterpriseDeviceManager.md#9200012-parameter-verification-failed) | Parameter verification failed. |
-| [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
+| [9200001](../errorcode-enterpriseDeviceManager.md#9200001-deviceadmin-not-enabled) |  |
+| [9200002](../errorcode-enterpriseDeviceManager.md#9200002-permission-denied) |  |
+| [9200012](../errorcode-enterpriseDeviceManager.md#9200012-parameter-verification-failed) |  |
+| [201](../../errorcode-universal.md#201-permission-denied) |  |
 
 **Examples**
 

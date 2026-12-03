@@ -30,6 +30,7 @@ Set the options.
 
 | Name | Description |
 | --- | --- |
+| [MovingPhotoViewAttribute](arkts-medialibrary-movingphotoview-comp-attribute.md#movingphotoviewattribute) | Defines the moving photo view attribute functions. |
 | [MovingPhotoViewController](arkts-medialibrary-movingphotoview-comp-movingphotoviewcontroller-c.md) | Defines the MovingPhotoView controller. |
 
 ### Interfaces

@@ -99,6 +99,7 @@ Creates a **Canvas** component that does not cache commands using **CanvasParams
 
 | Name | Description |
 | --- | --- |
+| [CanvasAttribute](arkts-arkui-canvas-comp-attribute.md#canvasattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) are supported. |
 | [CanvasGradient](arkts-arkui-canvas-comp-canvasgradient-c.md) | A gradient object that allows multiple color breakpoints to be set through the **addColorStop** method, achieving smooth color transitions. It is suitable for canvas filling and stroking scenarios. |
 | [CanvasPath](arkts-arkui-canvas-comp-canvaspath-c.md) | Path object, which provides basic methods for drawing paths. For details about the path-related APIs, see the description in **CanvasRenderingContext2D**. |
 | [CanvasRenderer](arkts-arkui-canvas-comp-canvasrenderer-c.md) | After the **CanvasRenderingContext2D** object is bound to the **Canvas** component, you can draw shapes, texts, and images on the **Canvas** component. |
@@ -116,7 +117,7 @@ Creates a **Canvas** component that does not cache commands using **CanvasParams
 | Name | Description |
 | --- | --- |
 | [CanvasParams](arkts-arkui-canvas-comp-canvasparams-i.md) | Defines the parameters of the **Canvas** component. |
-| [CanvasPattern](arkts-arkui-canvas-comp-canvaspattern-i.md) | **CanvasPattern** represents an object, created by the [createPattern](../arkts-apis/arkts-arkui-viewmodel-canvasrenderingcontext2d-i.md#createpattern) API, describing an image filling pattern based on the image and repetition mode. It is suitable for scenarios where pattern filling or background textures are needed on a canvas, simplifying pattern filling implementation and improving drawing efficiency. |
+| [CanvasPattern](arkts-arkui-canvas-comp-canvaspattern-i.md) | **CanvasPattern** represents an object, created by the [createPattern](arkts-arkui-canvas-comp-canvasrenderer-c.md#createpattern) API, describing an image filling pattern based on the image and repetition mode. It is suitable for scenarios where pattern filling or background textures are needed on a canvas, simplifying pattern filling implementation and improving drawing efficiency. |
 | [RenderingContextOptions](arkts-arkui-canvas-comp-renderingcontextoptions-i.md) | Defines the specific configuration parameters for the rendering context. |
 | [Size](arkts-arkui-canvas-comp-size-i.md) | Provides size information of the **DrawingRenderingContext** object. |
 | [TextMetrics](arkts-arkui-canvas-comp-textmetrics-i.md) | Size information of the text. |
@@ -137,19 +138,17 @@ Creates a **Canvas** component that does not cache commands using **CanvasParams
 
 ## Examples
 
-### Example 1: Using APIs in CanvasRenderingContext2D
-
-This example describes how to use the APIs in [CanvasRenderingContext2D](./ts-canvasrenderingcontext2d.md) for drawing on a canvas.
-
-
+Draw an image using drawImage, obtain an ImageData object through the getImageData API, and then draw the image data onto the canvas using the putImageData API.
 
 ```TypeScript
 // xxx.ets
 @Entry
 @Component
-struct CanvasExample {
+struct Translate {
   private settings: RenderingContextSettings = new RenderingContextSettings(true);
   private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  // Replace "common/images/1234.png" with the image resource file you use.
+  private img: ImageBitmap = new ImageBitmap("common/images/1234.png");
 
   build() {
     Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
@@ -158,7 +157,9 @@ struct CanvasExample {
         .height('100%')
         .backgroundColor('#ffff00')
         .onReady(() => {
-          this.context.fillRect(0, 30, 100, 100)
+          this.context.drawImage(this.img, 0, 0, 130, 130)
+          let imageData = this.context.getImageData(50, 50, 130, 130)
+          this.context.putImageData(imageData, 150, 150)
         })
     }
     .width('100%')
@@ -167,166 +168,58 @@ struct CanvasExample {
 }
 ```
 
-### Example 2: Using APIs in DrawingRenderingContext
-
-This example demonstrates how to use the APIs in [DrawingRenderingContext](./ts-drawingrenderingcontext.md) for drawing on a canvas.
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct CanvasExample {
-  private context: DrawingRenderingContext = new DrawingRenderingContext();
-
-  build() {
-    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-      Canvas(this.context)
-        .width('100%')
-        .height('100%')
-        .backgroundColor('rgb(213,213,213)')
-        .onReady(() => {
-          this.context.canvas.drawCircle(200, 200, 100)
-          this.context.invalidate()
-        })
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-### Example 3: Dynamically Setting Attributes and Methods of the Canvas Component Using attributeModifier
-
-This example demonstrates how to use [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier) to dynamically set the [enableAnalyzer](#enableanalyzer12) attribute and [onReady](#onready) method of the Canvas component.
+Create a CanvasPattern object via createPattern, set the matrix parameter in the onReady callback and on button click respectively, and call the setTransform method to apply the matrix transformation.
 
 > NOTE
 > 
-> The resources in this example are not located in the src > main > resource directory. Starting from DevEco Studio 6.0.0 Beta2, when creating a project or module, the default module does not package resources outside the resources directory. You need to enable the related switch: set buildOption > resOptions > copyCodeResource > enable to true in the module's build-profile.json5. For details, see [copyCodeResource](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348) in resOptions.
-
-
+> The resources used in this example are not located in the src > main > resource directory. Starting from DevEco Studio 6.0.0 Beta2, the resources that are located outside the resources directory are not packaged by default when a project or module is created. To package these resources, go to buildOption > resOptions > copyCodeResource in the module's build-profile.json5 file, and set enable to true. For details, see the description of [copyCodeResource](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/ide-hvigor-build-profile#section754823013348) in resOptions.
 
 ```TypeScript
 // xxx.ets
-import { BusinessError } from '@kit.BasicServicesKit';
-
-class MyCanvasModifier implements AttributeModifier<CanvasAttribute> {
-  context: CanvasRenderingContext2D = new CanvasRenderingContext2D()
-
-  applyNormalAttribute(instance: CanvasAttribute): void {
-    // Draw an image with the width and height of 200 vp from (0, 0).
-    instance.onReady(() => {
-      // Replace "common/img.png" with the image resource file you use.
-      let image = new ImageBitmap("common/img.png")
-      this.context.drawImage(image, 0, 0, 200, 200)
-    })
-    // Enable the component AI analysis function, and click the start button to call the startImageAnalyzer method to start AI analysis.
-    instance.enableAnalyzer(true)
-  }
-}
-
 @Entry
 @Component
-struct attributeDemo {
-  @State modifier: MyCanvasModifier = new MyCanvasModifier()
-  private settings: RenderingContextSettings = new RenderingContextSettings(true)
-  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings)
-  private config: ImageAnalyzerConfig = {
-    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT]
-  }
-  private aiController: ImageAnalyzerController = new ImageAnalyzerController()
-  private options: ImageAIOptions = {
-    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT],
-    aiController: this.aiController
-  }
+struct CanvasPatternPage {
+  private settings: RenderingContextSettings = new RenderingContextSettings(true);
+  private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
+  private matrix: Matrix2D = new Matrix2D();
+  // Replace "common/pattern.jpg" with the image resource file you use.
+  private img: ImageBitmap = new ImageBitmap('common/pattern.jpg');
+  private pattern: CanvasPattern | null = null;
 
   build() {
-    Row() {
       Column() {
-        Button('start')
-          .width(100)
-          .height(50)
-          .margin(5)
+        Button('Click to set transform')
           .onClick(() => {
-            this.context.startImageAnalyzer(this.config)
-              .then(() => {
-                console.info("analysis complete")
-              })
-              .catch((error: BusinessError) => {
-                console.error(`Error code: ${error.code}, message: ${error.message}`)
-              })
+            this.matrix.scaleY = 1
+            this.matrix.scaleX = 1
+            this.matrix.translateX = 50
+            this.matrix.translateY = 200
+            if (this.pattern) {
+              this.pattern.setTransform(this.matrix)
+            }
+            this.context.fillRect(0, 0, 480, 720)
           })
-        Button('stop')
-          .width(100)
-          .height(50)
-          .margin(5)
-          .onClick(() => {
-            this.context.stopImageAnalyzer()
-          })
-        Button('getTypes')
-          .width(100)
-          .height(50)
-          .margin(5)
-          .onClick(() => {
-            this.aiController.getImageAnalyzerSupportTypes()
-          })
-        Canvas(this.context, this.options)
-          .borderWidth(1)
-          .height(200)
-          .width(200)
-          .attributeModifier(this.modifier)
-          .onAppear(() => {
-            this.modifier.context = this.context
+          .width('45%')
+          .margin('5px')
+        Canvas(this.context)
+          .width('100%')
+          .height('80%')
+          .backgroundColor('#FFFFFF')
+          .onReady(() => {
+            this.pattern = this.context.createPattern(this.img, 'no-repeat')
+            this.matrix.scaleY = 0.5
+            this.matrix.scaleX = 0.5
+            this.matrix.translateX = 50
+            this.matrix.translateY = 50
+            if (this.pattern) {
+              this.context.fillStyle = this.pattern
+              this.pattern.setTransform(this.matrix)
+            }
+            this.context.fillRect(0, 0, 480, 720)
           })
       }
-    }
-  }
-}
-```
-
-### Example 4: Creating a Canvas Component That Does Not Cache Commands for Drawing
-
-This example demonstrates how to use [CanvasParams](arkts-arkui-canvas-comp-canvasparams-i.md) to create a Canvas component that does not cache commands for drawing.
-
-The CanvasParams API is supported since API version 23.
-
-```TypeScript
-// xxx.ets
-import { LengthMetricsUnit } from '@kit.ArkUI';
-import { drawing } from '@kit.ArkGraphics2D';
-
-@Entry
-@Component
-struct CanvasExample {
-  build() {
-    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
-      Canvas({ unit: LengthMetricsUnit.DEFAULT })
-        .onReady((drawingContext?: DrawingRenderingContext) => {
-          if (!drawingContext) {
-            return
-          }
-          // Use DrawingRenderingContext for drawing.
-          let brush = new drawing.Brush()
-          brush.setColor({
-            alpha: 255,
-            red: 39,
-            green: 135,
-            blue: 217
-          })
-          drawingContext.canvas.attachBrush(brush)
-          drawingContext.canvas.drawCircle(200, 200, 100)
-          drawingContext.invalidate()
-
-          // Use CanvasRenderingContext2D for drawing.
-          let context2D: CanvasRenderingContext2D =
-            CanvasRenderingContext2D.getContext2DFromDrawingContext(drawingContext, { antialias: true })
-          context2D.fillStyle = 'rgb(39,135,217)'
-          context2D.fillRect(110, 30, 100, 100)
-        })
-    }
-    .width('100%')
-    .height('100%')
+      .width('100%')
+      .height('100%')
   }
 }
 ```

@@ -71,4 +71,5 @@ When a list item has [polymorphic styles](arkts-arkui-common-comp-commonmethod-c
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | {strokeWidth: Length; color?: ResourceColor; startMargin?: Length; endMargin?: Length;} &#124; null | Yes | Style of the divider for the list items. <br> Default value: **null**<br>**Since:** 9 - 17 |
 | value | [ListDividerOptions](arkts-arkui-list-comp-listdivideroptions-i.md) &#124; null | Yes | Style of the divider for the list items. <br> Default value: **null**<br>**Since:** 18 |

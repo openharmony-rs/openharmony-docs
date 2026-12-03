@@ -668,37 +668,6 @@ Obtains the local digital certificate after a **TLSSocket** connection is establ
 | [2303504](../errorcode-net-socket.md#2303504-x509-failed-to-look-up-the-x509-certificate) | An error occurred when verifying the X.509 certificate. |
 | [2300002](../errorcode-net-socket.md#2300002-system-internal-error) | System internal error. |
 
-**Examples**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getCertificate callback error = " + err);
-  } else {
-    console.info("getCertificate callback = " + data);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getCertificate: " + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
-
 ## getCertificate
 
 ```TypeScript
@@ -726,37 +695,6 @@ Obtains the local digital certificate after a **TLSSocket** connection is establ
 | [2303501](../errorcode-net-socket.md#2303501-null-ssl) | SSL is null. |
 | [2303504](../errorcode-net-socket.md#2303504-x509-failed-to-look-up-the-x509-certificate) | An error occurred when verifying the X.509 certificate. |
 | [2300002](../errorcode-net-socket.md#2300002-system-internal-error) | System internal error. |
-
-**Examples**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getCertificate callback error = " + err);
-  } else {
-    console.info("getCertificate callback = " + data);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getCertificate: " + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
 
 ## getCipherSuite
 
@@ -1089,40 +1027,6 @@ Obtains the digital certificate of the server after a **TLSSocket** connection i
 | [2303501](../errorcode-net-socket.md#2303501-null-ssl) | SSL is null. |
 | [2300002](../errorcode-net-socket.md#2300002-system-internal-error) | System internal error. |
 
-**Examples**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getRemoteCertificate callback error = " + err);
-  } else {
-    const decoder = util.TextDecoder.create();
-    const str = decoder.decodeToString(data.data);
-    console.info("getRemoteCertificate callback = " + str);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getRemoteCertificate:" + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
-
 ## getRemoteCertificate
 
 ```TypeScript
@@ -1149,40 +1053,6 @@ Obtains the digital certificate of the server after a **TLSSocket** connection i
 | --- | --- |
 | [2303501](../errorcode-net-socket.md#2303501-null-ssl) | SSL is null. |
 | [2300002](../errorcode-net-socket.md#2300002-system-internal-error) | System internal error. |
-
-**Examples**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getRemoteCertificate callback error = " + err);
-  } else {
-    const decoder = util.TextDecoder.create();
-    const str = decoder.decodeToString(data.data);
-    console.info("getRemoteCertificate callback = " + str);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getRemoteCertificate:" + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
 
 ## getSignatureAlgorithms
 
@@ -1441,6 +1311,7 @@ Unsubscribes from **message** events of the **TLSSocket** object. This API uses 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'message' | Yes | Event type. <br> **message**: message receiving event. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ message: ArrayBuffer, remoteInfo: SocketRemoteInfo }&gt; | No | Callback used to return the result.<br>**Since:** 9 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[SocketMessageInfo](arkts-network-socket-socketmessageinfo-i.md)&gt; | No | Callback used to return the result. You can pass the callback of the **on** function if you want to cancel listening for a certain type of events. If you do not pass the callback, you will cancel listening for all events.<br>**Since:** 11 |
 
 **Error codes:**
@@ -1586,6 +1457,7 @@ Subscribes to **message** events of the **TLSSocket** object. This API uses an a
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'message' | Yes | Event type. <br> **message**: message receiving event. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ message: ArrayBuffer, remoteInfo: SocketRemoteInfo }&gt; | Yes | Callback used to return the result.<br>**Since:** 9 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[SocketMessageInfo](arkts-network-socket-socketmessageinfo-i.md)&gt; | Yes | Callback used to return the result.<br>**Since:** 11 |
 
 **Error codes:**
@@ -1754,6 +1626,7 @@ Sends a message to the server after a **TLSSocket** connection is established. T
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| data | string | Yes | Data content of the message to send.<br>**Since:** 9 - 11 |
 | data | string &#124; ArrayBuffer | Yes | Data content of the message to send.<br>**Since:** 12 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. If the operation fails, an error message is returned. |
 
@@ -1802,6 +1675,7 @@ Sends a message to the server after a **TLSSocket** connection is established. T
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| data | string | Yes | Data content of the message to send.<br>**Since:** 9 - 11 |
 | data | string &#124; ArrayBuffer | Yes | Data content of the message to send.<br>**Since:** 12 |
 
 **Return value:**

@@ -75,69 +75,6 @@ Custom components are allowed.
 | builder | [WrappedBuilder](../arkts-components/arkts-arkui-common-comp-wrappedbuilder-c.md)&lt;Args&gt; | Yes | Stateless UI method [@Builder](../../../ui/state-management/arkts-builder.md) required for creating a component tree. |
 | arg | Object | No | Argument of the builder. Only one input parameter is supported, and the type of the input parameter must be consistent with the type defined by **@Builder**. <br>Default value: **undefined**. |
 
-**Examples**
-
-```TypeScript
-import { BuilderNode, NodeContent } from '@kit.ArkUI';
-
-// Define the API for passing parameters.
-interface ParamsInterface {
-  text: string;
-  func: Function;
-}
-
-@Builder
-function buildTextWithFunc(func: Function) {
-  Text(func())
-    .fontSize(50)
-    .fontWeight(FontWeight.Bold)
-    .margin({ bottom: 36 })
-}
-
-@Builder
-function buildText(params: ParamsInterface) {
-  Column() {
-    Text(params.text)
-      .fontSize(50)
-      .fontWeight(FontWeight.Bold)
-      .margin({ bottom: 36 })
-    buildTextWithFunc(params.func)
-  }
-}
-
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'HELLO';
-  private content: NodeContent = new NodeContent();
-
-  build() {
-    Row() {
-      Column() {
-        Button('addBuilderNode')
-          .onClick(() => {
-            let buildNode = new BuilderNode<[ParamsInterface]>(this.getUIContext());
-            // Create a node tree.
-            buildNode.build(wrapBuilder<[ParamsInterface]>(buildText), {
-              text: this.message, func: () => {
-                return 'FUNCTION';
-              }
-            }, { nestingBuilderSupported: true });
-            this.content.addFrameNode(buildNode.getFrameNode());
-            buildNode.dispose();
-          })
-        ContentSlot(this.content)
-      }
-      .id('column')
-      .width('100%')
-      .height('100%')
-    }
-    .height('100%')
-  }
-}
-```
-
 ## build
 
 ```TypeScript

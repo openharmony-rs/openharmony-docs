@@ -24,63 +24,6 @@ Defines parameters for a **Watcher** object. This API is used to configure and m
 import { hiAppEvent } from '@kit.PerformanceAnalysisKit';
 ```
 
-## onReceive
-
-```TypeScript
-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void
-```
-
-Real-time subscription callback. Only this callback function is triggered if it is passed together with **onTrigger**. The input arguments are described as follows:
-
-domain: domain name.
-
-appEventGroups: event group.
-
-**Since:** 11
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void--><!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void-End-->
-
-**System capability:** SystemCapability.HiviewDFX.HiAppEvent
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| domain | string | Yes |  |
-| appEventGroups | Array&lt;[AppEventGroup](arkts-performanceanalysis-hiappevent-appeventgroup-i.md)&gt; | Yes |  |
-
-## onTrigger
-
-```TypeScript
-onTrigger?: (curRow: number, curSize: number, holder: AppEventPackageHolder) => void
-```
-
-Subscription callback. This parameter takes effect only when it is passed together with **triggerCondition**. The input arguments are described as follows:
-
-**curRow**: total number of subscription events when the callback is triggered.
-
-**curSize**: total size of subscribed events when the callback is triggered, in bytes.
-
-**holder**: subscription data holder, which can be used to process subscribed events.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void--><!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void-End-->
-
-**System capability:** SystemCapability.HiviewDFX.HiAppEvent
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| curRow | number | Yes |  |
-| curSize | number | Yes |  |
-| holder | [AppEventPackageHolder](arkts-performanceanalysis-hiappevent-appeventpackageholder-c.md) | Yes |  |
-
 ## appEventFilters
 
 ```TypeScript
@@ -114,6 +57,52 @@ Unique name of a watcher. The value contains a maximum of 32 characters, includi
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-Watcher-name: string--><!--Device-Watcher-name: string-End-->
+
+**System capability:** SystemCapability.HiviewDFX.HiAppEvent
+
+## onReceive
+
+```TypeScript
+onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void
+```
+
+Real-time subscription callback. Only this callback function is triggered if it is passed together with **onTrigger**. The input arguments are described as follows:
+
+domain: domain name.
+
+appEventGroups: event group.
+
+**Type:** (domain: string, appEventGroups: Array&lt;[AppEventGroup](arkts-performanceanalysis-hiappevent-appeventgroup-i.md)&gt;) =&gt; void
+
+**Since:** 11
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void--><!--Device-Watcher-onReceive?: (domain: string, appEventGroups: Array<AppEventGroup>) => void-End-->
+
+**System capability:** SystemCapability.HiviewDFX.HiAppEvent
+
+## onTrigger
+
+```TypeScript
+onTrigger?: (curRow: number, curSize: number, holder: AppEventPackageHolder) => void
+```
+
+Subscription callback. This parameter takes effect only when it is passed together with **triggerCondition**. The input arguments are described as follows:
+
+**curRow**: total number of subscription events when the callback is triggered.
+
+**curSize**: total size of subscribed events when the callback is triggered, in bytes.
+
+**holder**: subscription data holder, which can be used to process subscribed events.
+
+**Type:** (curRow: number, curSize: number, holder: AppEventPackageHolder) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void--><!--Device-Watcher-onTrigger?: (curRow: int, curSize: int, holder: AppEventPackageHolder) => void-End-->
 
 **System capability:** SystemCapability.HiviewDFX.HiAppEvent
 

@@ -26,7 +26,7 @@ onAppear?: Callback<string>
 
 Triggered when the selection menu appears. The callback parameter is the selected text concatenated in the visual order of the Text components, and the concatenation method is determined by the textJoinStyle configuration. The default value is empty, and this callback is not triggered.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt;
 
 **Since:** 26.0.0
 
@@ -46,7 +46,7 @@ onDisappear?: Callback<void>
 
 Triggered when the selection menu disappears. The default value is empty, and this callback is not triggered.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.0
 
@@ -66,7 +66,7 @@ onMenuHide?: Callback<string>
 
 Triggered when the selection menu is hidden. The callback parameter is the selected text concatenated in the visual order of the Text components, and the concatenation method is determined by the textJoinStyle configuration. The default value is empty, and this callback is not triggered.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt;
 
 **Since:** 26.0.0
 
@@ -86,7 +86,7 @@ onMenuShow?: Callback<string>
 
 Triggered when the selection menu is shown. The callback parameter is the selected text concatenated in the visual order of the Text components, and the concatenation method is determined by the textJoinStyle configuration. The default value is empty, and this callback is not triggered.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string&gt;
 
 **Since:** 26.0.0
 

@@ -12,49 +12,6 @@ declare interface PopupOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## onStateChange
-
-```TypeScript
-onStateChange?: (event: {
-    /**
-     * is Visible.
-     *
-     * @type { boolean }
-     * @syscap SystemCapability.ArkUI.ArkUI.Full
-     * @stagemodelonly
-     * @crossplatform
-     * @since 10
-     */
-    /**
-     * is Visible.
-     *
-     * @type { boolean }
-     * @syscap SystemCapability.ArkUI.ArkUI.Full
-     * @stagemodelonly
-     * @crossplatform
-     * @atomicservice
-     * @since 11
-     */
-    isVisible: boolean
-  }) => void
-```
-
-气泡状态变化事件回调，参数isVisible为气泡的显示状态。返回true时，表示气泡从关闭到打开，返回false时，表示气泡从打开到关闭。
-
-**起始版本：** 7
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-PopupOptions-onStateChange?: (event: {    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @since 10     */    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @atomicservice     * @since 11     */    isVisible: boolean  }) => void--><!--Device-PopupOptions-onStateChange?: (event: {    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @since 10     */    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @atomicservice     * @since 11     */    isVisible: boolean  }) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | {     /**      * is Visible.      *      * @type { boolean }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @stagemodelonly      * @crossplatform      * @since 10      */     /**      * is Visible.      *      * @type { boolean }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @stagemodelonly      * @crossplatform      * @atomicservice      * @since 11      */     isVisible: boolean   } | 是 |  |
-
 ## arrowHeight
 
 ```TypeScript
@@ -488,7 +445,7 @@ levelMode?: LevelMode
 
 默认值：LevelMode.OVERLAY
 
-**类型：** LevelMode
+**类型：** [LevelMode](../arkts-apis/arkts-arkui-promptaction-levelmode-e.md)
 
 **起始版本：** 26.0.0
 
@@ -592,6 +549,45 @@ offset?: Position
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-PopupOptions-offset?: Position--><!--Device-PopupOptions-offset?: Position-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onStateChange
+
+```TypeScript
+onStateChange?: (event: {
+    /**
+     * is Visible.
+     *
+     * @type { boolean }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @since 10
+     */
+    /**
+     * is Visible.
+     *
+     * @type { boolean }
+     * @syscap SystemCapability.ArkUI.ArkUI.Full
+     * @stagemodelonly
+     * @crossplatform
+     * @atomicservice
+     * @since 11
+     */
+    isVisible: boolean
+  }) => void
+```
+
+气泡状态变化事件回调，参数isVisible为气泡的显示状态。返回true时，表示气泡从关闭到打开，返回false时，表示气泡从打开到关闭。
+
+**类型：** (event: {     /**      * is Visible.      *      * @type { boolean }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @stagemodelonly      * @crossplatform      * @since 10      */     /**      * is Visible.      *      * @type { boolean }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @stagemodelonly      * @crossplatform      * @atomicservice      * @since 11      */     isVisible: boolean   }) =&gt; void
+
+**起始版本：** 7
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-PopupOptions-onStateChange?: (event: {    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @since 10     */    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @atomicservice     * @since 11     */    isVisible: boolean  }) => void--><!--Device-PopupOptions-onStateChange?: (event: {    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @since 10     */    /**     * is Visible.     *     * @type { boolean }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @stagemodelonly     * @crossplatform     * @atomicservice     * @since 11     */    isVisible: boolean  }) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -728,14 +724,14 @@ popupColor?: Color | string | Resource | number
 ```TypeScript
 primaryButton?: {
     /**
-     * Button text value
+     * 气泡里主按钮的文本。
      *
      * @type { string }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @since 7
      */
     /**
-     * Button text value
+     * 气泡里主按钮的文本。
      *
      * @type { string }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -743,7 +739,7 @@ primaryButton?: {
      * @since 10
      */
     /**
-     * Button text value
+     * 气泡里主按钮的文本。
      *
      * @type { string }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -787,13 +783,13 @@ value：气泡里主按钮的文本。
 
 action：点击主按钮的回调函数。
 
-**类型：** {     /**      * Button text value      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * Button text value      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * Button text value      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     value: string;      /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     action: () =&gt; void;   }
+**类型：** {     /**      * 气泡里主按钮的文本。      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * 气泡里主按钮的文本。      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * 气泡里主按钮的文本。      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     value: string;      /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     action: () =&gt; void;   }
 
 **起始版本：** 7
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-PopupOptions-primaryButton?: {    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }--><!--Device-PopupOptions-primaryButton?: {    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }-End-->
+<!--Device-PopupOptions-primaryButton?: {    /**     * 气泡里主按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * 气泡里主按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * 气泡里主按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }--><!--Device-PopupOptions-primaryButton?: {    /**     * 气泡里主按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * 气泡里主按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * 气泡里主按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -828,14 +824,14 @@ radius?: Dimension
 ```TypeScript
 secondaryButton?: {
     /**
-     * Button text value
+     * 气泡里辅助按钮的文本。
      *
      * @type { string }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
      * @since 7
      */
     /**
-     * Button text value
+     * 气泡里辅助按钮的文本。
      *
      * @type { string }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -843,7 +839,7 @@ secondaryButton?: {
      * @since 10
      */
     /**
-     * Button text value
+     * 气泡里辅助按钮的文本。
      *
      * @type { string }
      * @syscap SystemCapability.ArkUI.ArkUI.Full
@@ -887,13 +883,13 @@ value：气泡里辅助按钮的文本。
 
 action：点击辅助按钮的回调函数。
 
-**类型：** {     /**      * Button text value      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * Button text value      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * Button text value      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     value: string;      /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     action: () =&gt; void;   }
+**类型：** {     /**      * 气泡里辅助按钮的文本。      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * 气泡里辅助按钮的文本。      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * 气泡里辅助按钮的文本。      *      * @type { string }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     value: string;      /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @since 7      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @since 10      */     /**      * action      *      * @type { function }      * @syscap SystemCapability.ArkUI.ArkUI.Full      * @crossplatform      * @atomicservice      * @since 11      */     action: () =&gt; void;   }
 
 **起始版本：** 7
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-PopupOptions-secondaryButton?: {    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }--><!--Device-PopupOptions-secondaryButton?: {    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * Button text value     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }-End-->
+<!--Device-PopupOptions-secondaryButton?: {    /**     * 气泡里辅助按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * 气泡里辅助按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * 气泡里辅助按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }--><!--Device-PopupOptions-secondaryButton?: {    /**     * 气泡里辅助按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * 气泡里辅助按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * 气泡里辅助按钮的文本。     *     * @type { string }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    value: string;    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @since 7     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @since 10     */    /**     * action     *     * @type { function }     * @syscap SystemCapability.ArkUI.ArkUI.Full     * @crossplatform     * @atomicservice     * @since 11     */    action: () => void;  }-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

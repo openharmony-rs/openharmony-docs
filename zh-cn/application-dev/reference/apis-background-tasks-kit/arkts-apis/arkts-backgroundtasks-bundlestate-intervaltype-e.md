@@ -4,7 +4,7 @@
 export enum IntervalType
 ```
 
-Declares interval type.
+提供应用使用时长的查询类型。
 
 **起始版本：** 7
 
@@ -20,7 +20,7 @@ Declares interval type.
 BY_ANNUALLY = 4
 ```
 
-Indicates the annually interval.
+表示系统按照年去查询指定时间段间隔的应用使用时长信息。
 
 **起始版本：** 7
 
@@ -36,7 +36,7 @@ Indicates the annually interval.
 BY_DAILY = 1
 ```
 
-Indicates the daily interval.
+表示系统按照天去查询指定时间段间隔的应用使用时长信息。
 
 **起始版本：** 7
 
@@ -52,7 +52,7 @@ Indicates the daily interval.
 BY_MONTHLY = 3
 ```
 
-Indicates the monthly interval.
+表示系统按照月去查询指定时间段间隔的应用使用时长信息。
 
 **起始版本：** 7
 
@@ -68,7 +68,7 @@ Indicates the monthly interval.
 BY_OPTIMIZED = 0
 ```
 
-Indicates the interval type that will determine the optimal interval based on the start and end time.
+表示系统自行判断最合适的查询类型（天、周、月、年）去查询指定时间段间隔的应用使用时长信息。
 
 **起始版本：** 7
 
@@ -84,7 +84,7 @@ Indicates the interval type that will determine the optimal interval based on th
 BY_WEEKLY = 2
 ```
 
-Indicates the weekly interval.
+表示系统按照周去查询指定时间段间隔的应用使用时长信息。
 
 **起始版本：** 7
 

@@ -68,42 +68,6 @@ App launch.
 
 **System API:** This is a system API.
 
-## APP_USAGE_DAILY
-
-```TypeScript
-APP_USAGE_DAILY = 'appUsageDaily'
-```
-
-Daily app usage.
-
-**Since:** 26.1.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-<!--Device-EventType-APP_USAGE_DAILY = 'appUsageDaily'--><!--Device-EventType-APP_USAGE_DAILY = 'appUsageDaily'-End-->
-
-**System capability:** SystemCapability.MultimodalAwareness.DeviceStatus
-
-**System API:** This is a system API.
-
-## APP_USAGE_SINGLE
-
-```TypeScript
-APP_USAGE_SINGLE = 'appUsageSingle'
-```
-
-Single app usage.
-
-**Since:** 26.1.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-<!--Device-EventType-APP_USAGE_SINGLE = 'appUsageSingle'--><!--Device-EventType-APP_USAGE_SINGLE = 'appUsageSingle'-End-->
-
-**System capability:** SystemCapability.MultimodalAwareness.DeviceStatus
-
-**System API:** This is a system API.
-
 ## BATTERY_ABOVE
 
 ```TypeScript

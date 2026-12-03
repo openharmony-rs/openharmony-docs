@@ -12,48 +12,6 @@ declare interface TabsSidebarSearchableOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## searchCallback
-
-```TypeScript
-searchCallback?: (text: string) => void
-```
-
-当搜索文本发生变化时触发的回调。
-
-**起始版本：** 26.0.1
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
-
-<!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void--><!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| text | string | 是 | The current search text. |
-
-## searchFilter
-
-```TypeScript
-searchFilter?: TabsSidebarSearchFilterCallback
-```
-
-过滤器函数，用于根据搜索文本确定是否应显示选项卡。
-
-**起始版本：** 26.0.1
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
-
-<!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback--><!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## placeholder
 
 ```TypeScript
@@ -71,6 +29,46 @@ placeholder?: ResourceStr
 **原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
 
 <!--Device-TabsSidebarSearchableOptions-placeholder?: ResourceStr--><!--Device-TabsSidebarSearchableOptions-placeholder?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## searchCallback
+
+```TypeScript
+searchCallback?: (text: string) => void
+```
+
+当搜索文本发生变化时触发的回调。
+
+**类型：** (text: string) =&gt; void
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+<!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void--><!--Device-TabsSidebarSearchableOptions-searchCallback?: (text: string) => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## searchFilter
+
+```TypeScript
+searchFilter?: TabsSidebarSearchFilterCallback
+```
+
+过滤器函数，用于根据搜索文本确定是否应显示选项卡。
+
+**类型：** [TabsSidebarSearchFilterCallback](arkts-arkui-tabs-comp-tabssidebarsearchfiltercallback-t.md)
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+<!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback--><!--Device-TabsSidebarSearchableOptions-searchFilter?: TabsSidebarSearchFilterCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

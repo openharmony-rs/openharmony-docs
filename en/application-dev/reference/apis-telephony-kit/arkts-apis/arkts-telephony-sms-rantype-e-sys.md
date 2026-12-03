@@ -20,7 +20,7 @@ RAN type.
 TYPE_CDMA = 2
 ```
 
-CMDA
+CDMA
 
 **Since:** 7
 

@@ -30,6 +30,12 @@ Create Counter component.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [CounterAttribute](arkts-arkui-counter-comp-attribute.md#counterattribute) | In addition to the [universal attributes](arkts-arkui-common-comp-commonmethod-c.md), the following attributes are supported. |
+
 ## Examples
 
 This example shows the basic usage of the Counter component. Tap the + and - buttons to change the counter value.

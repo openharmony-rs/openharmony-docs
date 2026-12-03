@@ -26,28 +26,6 @@ declare struct AVCastPicker
 import { AVCastPicker } from '@kit.AVSessionKit';
 ```
 
-## onStateChange
-
-```TypeScript
-onStateChange?: (state: AVCastPickerState) => void
-```
-
-投播状态更改回调。
-
-**起始版本：** 11
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void--><!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void-End-->
-
-**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| state | [AVCastPickerState](arkts-avsession-multimedia-avcastpickerparam-avcastpickerstate-e.md) | 是 |  |
-
 ## activeColor
 
 ```TypeScript
@@ -154,6 +132,24 @@ normalColor?: Color | number | string
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-AVCastPicker-normalColor?: Color | number | string--><!--Device-AVCastPicker-normalColor?: Color | number | string-End-->
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+## onStateChange
+
+```TypeScript
+onStateChange?: (state: AVCastPickerState) => void
+```
+
+投播状态更改回调。
+
+**类型：** (state: AVCastPickerState) =&gt; void
+
+**起始版本：** 11
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void--><!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void-End-->
 
 **系统能力：** SystemCapability.Multimedia.AVSession.AVCast
 

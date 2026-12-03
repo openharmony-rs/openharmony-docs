@@ -15,8 +15,43 @@ The **CustomComponentContext** class provides access to component-level services
 ## Modules to Import
 
 ```TypeScript
-import { AppStorageV2, PersistenceV2, Type, UIUtils, ConnectOptions, Binding, MutableBinding, CustomComponentLifecycle, CustomComponentLifecycleObserver, CustomComponentLifecycleState, ComponentInit, ComponentAppear, ComponentBuilt, ComponentReuse, ComponentActive, ComponentInactive, ComponentRecycle, ComponentDisappear, CollectionType, ConnectOptionsCollections, CustomComponentContext, IReusePool, IDefaultReusePool, IReusableInfo, StorageDefaultCreator, TypeConstructorWithArgs, PersistenceErrorCallback, TypeConstructor, TypeDecorator, MonitorCallback, MonitorOptions, GetterCallback, SetterCallback, ObservedResult, DecoratorInfo, ElementInfo, RecoverableStorage, RecoverableConnectOptions, RecoverableStorageError, NotifyOnErrorCallback } from '@kit.ArkUI';
+import { AppStorageV2, PersistenceV2, Type, UIUtils, ConnectOptions, Binding, MutableBinding, CustomComponentLifecycle, CustomComponentLifecycleObserver, CustomComponentLifecycleState, ComponentInit, ComponentAppear, ComponentBuilt, ComponentReuse, ComponentActive, ComponentInactive, ComponentRecycle, ComponentDisappear, CollectionType, ConnectOptionsCollections, CustomComponentContext, CustomComponentAsyncLoadOptions, IReusePool, IDefaultReusePool, IReusableInfo, StorageDefaultCreator, TypeConstructorWithArgs, PersistenceErrorCallback, TypeConstructor, TypeDecorator, MonitorCallback, MonitorOptions, GetterCallback, SetterCallback, ObservedResult, DecoratorInfo, ElementInfo, RecoverableStorage, RecoverableConnectOptions, RecoverableStorageError, NotifyOnErrorCallback } from '@kit.ArkUI';
 ```
+
+## enableAsyncLoad
+
+```TypeScript
+enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
+```
+
+Sets the current custom component to asynchronous loading. The framework loads the actual content of the component in an asynchronous task instead of blocking the main thread during page transition.
+
+Use this method in frame-rate-sensitive scenarios (such as page transitions) where synchronous loading of custom components causes frame drops. After the call succeeds, the component enters the asynchronous loading state managed by the component context. While loading is not complete, the registered placeholder (if configured and found) is displayed, or the component is not displayed. After loading is complete, the placeholder is automatically replaced with the actual content, and the rendering update is triggered automatically.
+
+Different from [IReusePool.preRender()](arkts-arkui-arkui-statemanagement-ireusepool-i.md#prerender), which pre-creates reusable component instances, this method postpones the loading timing of the component instance. It is a configuration method that returns **void**.
+
+> **NOTE:** 
+> 
+> 1. This method takes effect only for the current custom component instance. Components that do not call this method keep the existing synchronous loading behavior.
+> 2. The placeholder template must be registered first through [getPlaceholderRegister()](arkts-arkui-arkui-uicontext-uicontext-c.md#getplaceholderregister), and the builder must be a global, parameterless **\@Builder({ isPlaceholder: true })** function.
+> 3. For the semantics of **timeout** values (positive number, **0**, and negative number), see [CustomComponentAsyncLoadOptions.timeout](arkts-arkui-arkui-statemanagement-customcomponentasyncloadoptions-i.md#timeout).
+> 4. Failure of asynchronous loading is not handled in this version; the timeout force-load mechanism serves as the fallback.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-CustomComponentContext-enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void--><!--Device-CustomComponentContext-enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| options | [CustomComponentAsyncLoadOptions](arkts-arkui-arkui-statemanagement-customcomponentasyncloadoptions-i.md) | No | Configuration of asynchronous loading. The default value **undefined** indicates that no placeholder is displayed before loading completes and the default timeout (**1000** ms) is used. |
 
 ## getDefaultReusePool
 

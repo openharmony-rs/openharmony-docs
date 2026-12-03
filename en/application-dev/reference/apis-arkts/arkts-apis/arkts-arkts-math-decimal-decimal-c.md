@@ -2103,6 +2103,7 @@ Returns a new Decimal with a random value equal to or greater than 0 and less th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| significantDigits | [Value](arkts-arkts-value-t.md) | Yes | {number} Significant digits. Integer, 0 to MAX_DIGITS inclusive.<br>**Since:** 12 - 17 |
 | significantDigits | number | Yes | Significant digits. Integer, 0 to MAX_DIGITS inclusive.<br>**Since:** 18 |
 
 **Return value:**

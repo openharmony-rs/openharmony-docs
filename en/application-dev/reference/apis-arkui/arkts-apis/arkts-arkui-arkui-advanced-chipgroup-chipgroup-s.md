@@ -119,7 +119,7 @@ If **undefined**, the default value is used.
 items: ChipGroupItemOptions[]
 ```
 
-Specific properties of each chip. For details, see [ChipGroupItemOptions[]][ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md).
+Specific properties of each chip. For details, see [ChipGroupItemOptions[]](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md).
 
 If **undefined**, ChipGroup is empty by default.
 
@@ -203,7 +203,7 @@ Callback invoked when the chip state changes, used to listen for changes in the 
 
 If **undefined**, this callback is not triggered.
 
-**Type:** Callback&lt;Array&lt;number&gt;&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;Array&lt;number&gt;&gt;
 
 **Since:** 12
 
@@ -223,7 +223,7 @@ onItemsChange?: Callback<ChipGroupItemOptions[]>
 
 Register the callback of ChipItems.
 
-**Type:** Callback&lt;[ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)[]&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)[]&gt;
 
 **Since:** 26.1.0
 
@@ -305,7 +305,7 @@ When not passed by default, there is no suffix.
 
 If **undefined**, there is no suffix.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 

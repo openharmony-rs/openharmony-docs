@@ -54,28 +54,6 @@ function maxWidthMatch(e: MediaQueryEvent): void {
 mMediaQueryList.addListener(maxWidthMatch);
 ```
 
-## onchange
-
-```TypeScript
-onchange?: (matches: boolean) => void
-```
-
-Callback invoked when the match result changes. **matches** indicates whether the media query condition is met. The value **true** means that the query condition is met, and **false** means the opposite.
-
-**Since:** 3
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-MediaQueryList-onchange?: (matches: boolean) => void--><!--Device-MediaQueryList-onchange?: (matches: boolean) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| matches | boolean | Yes |  |
-
 ## removeListener
 
 ```TypeScript
@@ -145,5 +123,23 @@ Serialized media query condition.
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-MediaQueryList-media?: string--><!--Device-MediaQueryList-media?: string-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onchange
+
+```TypeScript
+onchange?: (matches: boolean) => void
+```
+
+Callback invoked when the match result changes. **matches** indicates whether the media query condition is met. The value **true** means that the query condition is met, and **false** means the opposite.
+
+**Type:** (matches: boolean) =&gt; void
+
+**Since:** 3
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-MediaQueryList-onchange?: (matches: boolean) => void--><!--Device-MediaQueryList-onchange?: (matches: boolean) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

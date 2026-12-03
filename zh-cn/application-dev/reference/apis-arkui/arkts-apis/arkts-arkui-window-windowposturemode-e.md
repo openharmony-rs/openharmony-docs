@@ -31,3 +31,19 @@ DESKTOP_MODE = 0
 <!--Device-WindowPostureMode-DESKTOP_MODE = 0--><!--Device-WindowPostureMode-DESKTOP_MODE = 0-End-->
 
 **系统能力：** SystemCapability.Window.SessionManager
+
+## TENT_MODE
+
+```TypeScript
+TENT_MODE = 1
+```
+
+帐篷模式。当折叠屏设备折叠成倒V（"Λ"）形态放置，且窗口铺满屏幕并处于前台显示时，窗口处于帐篷模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-WindowPostureMode-TENT_MODE = 1--><!--Device-WindowPostureMode-TENT_MODE = 1-End-->
+
+**系统能力：** SystemCapability.Window.SessionManager

@@ -36,4 +36,4 @@ getAngle(): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | 预设旋转手势识别器触发旋转手势最小改变度数阈值，单位为deg。<br>取值范围：[0, +∞)<br>**说明：** <br>当输入的改变度数的值小于等于0或大于360时，会被转化为默认值，默认值为1。 |
+| number | 预设旋转手势识别器触发旋转手势最小改变度数阈值，单位为deg。<br>取值范围：[0, +∞)<br>**说明：** <br>当输入的改变度数的值小于等于0或大于360时，会被转化为默认值，默认值为1。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |

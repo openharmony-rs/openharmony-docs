@@ -68,7 +68,7 @@ spacing?: LengthMetrics
 
 Gap between the inset content and the component content, measured inward from the attachment edge. Supported units are vp, px, fp, and lpx. The value must be finite and non-negative. Percentage values and resource values are not supported. Default value: `0vp`. An omitted or invalid value falls back to `0vp` without clearing valid content. The gap is added after measuring the content and is not deducted from its measurement space.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 26.1.0
 

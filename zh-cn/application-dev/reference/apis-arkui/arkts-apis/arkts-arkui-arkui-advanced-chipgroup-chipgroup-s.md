@@ -117,7 +117,7 @@ chipGroupSpace?: ChipGroupSpaceOptions
 items: ChipGroupItemOptions[]
 ```
 
-每个Chip的特定属性，参考[ChipGroupItemOptions[]][ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)类型。
+每个Chip的特定属性，参考[ChipGroupItemOptions[]](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)类型。
 
 若为undefined时，ChipGroup默认为空。
 
@@ -201,7 +201,7 @@ Chip状态改变时的回调方法，用于监听Chip选中状态的变更。该
 
 若为undefined，不触发该回调。
 
-**类型：** Callback&lt;Array&lt;number&gt;&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;Array&lt;number&gt;&gt;
 
 **起始版本：** 12
 
@@ -221,7 +221,7 @@ onItemsChange?: Callback<ChipGroupItemOptions[]>
 
 注册ChipItems的回调。
 
-**类型：** Callback&lt;[ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)[]&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;[ChipGroupItemOptions](arkts-arkui-arkui-advanced-chipgroup-chipgroupitemoptions-i.md)[]&gt;
 
 **起始版本：** 26.1.0
 
@@ -303,7 +303,7 @@ suffix?: Callback<void>
 
 值为undefined时，没有suffix。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 12
 

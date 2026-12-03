@@ -93,10 +93,3 @@ Enables a device to enter the sleep state.
 | [4900701](../errorcode-power.md#4900701-failed-to-suspend-the-device) | Failed to suspend the device. Possible causes:         1. Not allowed to turn off the screen during the exam. |
 | [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. This API cannot work in car devices. |
-
-<!--Del-->
-**Examples**
-
-See [suspend](#suspend)
-
-<!--DelEnd-->

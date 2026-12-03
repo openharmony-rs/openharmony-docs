@@ -206,6 +206,7 @@ Sets the offset of the start point for drawing the stroke. This attribute can be
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; string | Yes | Offset of the start point for drawing the stroke.<br>Default value: **0**<br> Default unit: vp<br>Invalid values **undefined** and **null** are treated as the default value. If set to **NaN** or **Infinity**, **strokeDashArray** has no effect.<br>**Since:** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Offset of the start point for drawing the stroke.<br>Default value: **0**<br>Default unit: vp<br>Invalid values **undefined** and **null** are treated as the default value. If set to **NaN** or **Infinity**, **strokeDashArray** has no effect.<br>**Since:** 20 |
 
 ## strokeLineCap
@@ -286,6 +287,7 @@ The value must be greater than or equal to 1.0. If the value is in the [0, 1) ra
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; string | Yes | Limit on the ratio of the miter length to the value of **strokeWidth** used to draw a miter join.<br>Default value: **4**<br>The **undefined**, **null**, and **NaN** values are invalid and treated as the default value. If set to **Infinity**, **stroke** has no effect.<br>**Since:** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Limit on the ratio of the miter length to the value of **strokeWidth** used to draw a miter join.<br>Default value: **4**<br>The **undefined**, **null**, and **NaN** values are invalid and treated as the default value. If set to **Infinity**, **stroke** has no effect.<br>**Since:** 20 |
 
 ## strokeOpacity
@@ -338,6 +340,7 @@ Sets the stroke width. This attribute can be dynamically set using [attributeMod
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; string | Yes | Stroke width. The value must be greater than or equal to 0.<br>Default value: **1**<br>Default unit: vp<br>Invalid values **undefined**, **null**, and **NaN** are treated as the default value, and invalid value **Infinity** is treated as **0**.<br>**Since:** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Stroke width. The value must be greater than or equal to 0.<br>Default value: **1**<br> Default unit: vp<br>Invalid values **undefined**, **null**, and **NaN** are treated as the default value, and invalid value **Infinity** is treated as **0**.<br>**Since:** 20 |
 
 ## viewPort
@@ -366,4 +369,5 @@ The viewport defines the coordinate system and display area of the drawing conte
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Viewport drawing attribute.<br>Default value: **{x: 0, y: 0, width: 0, height: 0}** <br>The abnormal values **undefined** and **null** are processed as the default value.<br>**Since:** 7 - 17 |
 | value | [ViewportRect](arkts-arkui-shape-comp-viewportrect-i.md) | Yes | Viewport drawing attribute.<br>Default value: **{x: 0, y: 0, width: 0, height: 0}** <br>The abnormal values **undefined** and **null** are processed as the default value.<br>**Since:** 18 |

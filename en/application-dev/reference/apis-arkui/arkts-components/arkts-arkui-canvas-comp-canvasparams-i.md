@@ -40,7 +40,7 @@ unit?: LengthMetricsUnit
 
 Unit mode used for **Canvas** drawing. Different unit modes affect the coordinate and size calculation methods during drawing. For details, see LengthMetricsUnit.<br> This attribute can only be set when creating the **Canvas** and cannot be modified afterwards.<br> Default value: **LengthMetricsUnit.DEFAULT**
 
-**Type:** LengthMetricsUnit
+**Type:** [LengthMetricsUnit](../arkts-apis/arkts-arkui-graphics-lengthmetricsunit-e.md)
 
 **Since:** 23
 

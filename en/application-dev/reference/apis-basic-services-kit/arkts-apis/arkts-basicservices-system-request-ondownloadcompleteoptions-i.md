@@ -28,6 +28,8 @@ complete?: () => void
 
 Called when API call is complete.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 9
@@ -46,6 +48,8 @@ fail?: (data: any, code: number) => void
 
 Called when API call has failed. Header information and HTTP status code returned when the upload task fails.
 
+**Type:** (data: any, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 9
@@ -56,13 +60,6 @@ Called when API call has failed. Header information and HTTP status code returne
 
 **System capability:** SystemCapability.MiscServices.Download
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | any | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -70,6 +67,8 @@ success?: (data: OnDownloadCompleteResponse) => void
 ```
 
 Called when API call is successful.
+
+**Type:** (data: OnDownloadCompleteResponse) =&gt; void
 
 **Since:** 3
 
@@ -80,12 +79,6 @@ Called when API call is successful.
 <!--Device-OnDownloadCompleteOptions-success?: (data: OnDownloadCompleteResponse) => void--><!--Device-OnDownloadCompleteOptions-success?: (data: OnDownloadCompleteResponse) => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Download
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [OnDownloadCompleteResponse](arkts-basicservices-system-request-ondownloadcompleteresponse-i.md) | Yes |  |
 
 ## token
 

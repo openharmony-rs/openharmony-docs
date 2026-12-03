@@ -363,7 +363,7 @@ The effect of **borderRadius** is influenced by **ButtonType**. When **ButtonTyp
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| radius | [Dimension](arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](arkts-arkui-borderradiuses-t.md) | Yes | Border radius of the security component. <br>Default value: **0vp**. <br>When the unit is not explicitly specified, the unit is vp.<br>The Dimension type does not support setting percentage strings. The border radius is constrained by the component size, with a minimum value of **0** and a maximum value of half the smaller dimension of width and height. When an invalid value is set, this attribute does not take effect. |
+| radius | [Dimension](arkts-arkui-dimension-t.md) &#124; BorderRadiuses | Yes | Border radius of the security component. <br>Default value: **0vp**. <br>When the unit is not explicitly specified, the unit is vp.<br>The Dimension type does not support setting percentage strings. The border radius is constrained by the component size, with a minimum value of **0** and a maximum value of half the smaller dimension of width and height. When an invalid value is set, this attribute does not take effect. |
 
 **Return value:**
 
@@ -726,6 +726,7 @@ Sets the font weight of the text on the security component.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; [FontWeight](arkts-arkui-fontweight-e.md) &#124; string | Yes | Font weight of the text on the security component. <br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. <br>For the string type, only numeric strings, for example, **'400'**, and the enumerated values of **FontWeight** are supported, including **'bold'**, **'bolder'**, **'lighter'**, **'regular'**, and **'medium'**. <br>The Resource type is supported since API version 20. The Resource type supports only **'integer'** and **'string'** formats. Values follow the number type specifications for the **'integer'** type and the string type specifications for the **'string'** type, both described earlier. <br>If **fontWeight** is not set for the component, the font weight is set to **FontWeight.Medium** by default. If **value** is **undefined** or **null**, a number outside the [100, 900] range, or a string that does not match the string format of **FontWeight** enums, the font weight is set to **FontWeight.Normal**.<br>**Since:** 10 - 19 |
 | value | number &#124; [FontWeight](arkts-arkui-fontweight-e.md) &#124; string &#124; [Resource](arkts-arkui-resource-t.md) | Yes | Font weight of the text on the security component. <br>For the number type, the value ranges from 100 to 900, at an interval of 100. A larger value indicates a heavier font weight. <br>For the string type, only numeric strings, for example, **'400'**, and the enumerated values of **FontWeight** are supported, including **'bold'**, **'bolder'**, **'lighter'**, **'regular'**, and **'medium'**. <br>The Resource type is supported since API version 20. The Resource type supports only **'integer'** and **'string'** formats. Values follow the number type specifications for the **'integer'** type and the string type specifications for the **'string'** type, both described earlier. <br>If **fontWeight** is not set for the component, the font weight is set to **FontWeight.Medium** by default. If **value** is **undefined** or **null**, a number outside the [100, 900] range, or a string that does not match the string format of **FontWeight** enums, the font weight is set to **FontWeight.Normal**.<br>**Since:** 20 |
 
 **Return value:**
@@ -938,7 +939,7 @@ Sets the anchor of the security component for moving the component with its top-
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | Position | Yes | Anchor of the security component for moving the component with its top-left corner as the reference point. Generally, this attribute is used in conjunction with **position()** and **offset()** for more precise positioning. <br>No default value. <br>This attribute does not take effect when it is set to an invalid value. |
+| value | [Position](arkts-arkui-position-i.md) | Yes | Anchor of the security component for moving the component with its top-left corner as the reference point. Generally, this attribute is used in conjunction with **position()** and **offset()** for more precise positioning. <br>No default value. <br>This attribute does not take effect when it is set to an invalid value. |
 
 **Return value:**
 
@@ -1037,13 +1038,7 @@ Sets the maximum number of lines for text. By default, text wraps automatically.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| line | number &#124; [Resource](arkts-arkui-resource-t.md) | Yes | Maximum number of lines for the text. <br>The number type accepts values in [1, +∞). The Resource type is supported since API version 20. The parameter of the Resource type supports only integers in the range [1, +∞). <br>**NOTE:** <br>A value less than 1 is handled as the default value **1000000**.<br>**Since:** 20 |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Attribute of the security component. |
+| line | number &#124; [Resource](arkts-arkui-resource-t.md) | Yes | Maximum number of lines for the text. <br>The number type accepts values in [1, +∞). The Resource type is supported since API version 20. The parameter of the Resource type supports only integers in the range [1, +∞). <br>**NOTE:** <br>A value less than 1 is handled as the default value **1000000**.<br>**Since:** 18 - 19 |
 
 ## minFontScale
 
@@ -1137,7 +1132,8 @@ Sets the coordinate offset of the security component relative to its own layout 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | Position &#124; [Edges](arkts-arkui-edges-i.md) &#124; [LocalizedEdges](arkts-arkui-localizededges-i.md) | Yes | Coordinate offset of the security component relative to its own layout position. This attribute does not affect the layout in the parent container. The offset is used only during drawing. <br>When the unit is not explicitly specified, the unit is vp. <br>No default value. <br>This attribute does not take effect when it is set to an invalid value.<br>**Since:** 12 |
+| value | [Position](arkts-arkui-position-i.md) | Yes | Coordinate offset of the security component relative to its own layout position. This attribute does not affect the layout in the parent container. The offset is used only during drawing. <br>When the unit is not explicitly specified, the unit is vp. <br>No default value. <br>This attribute does not take effect when it is set to an invalid value.<br>**Since:** 10 - 11 |
+| value | [Position](arkts-arkui-position-i.md) &#124; [Edges](arkts-arkui-edges-i.md) &#124; [LocalizedEdges](arkts-arkui-localizededges-i.md) | Yes | Coordinate offset of the security component relative to its own layout position. This attribute does not affect the layout in the parent container. The offset is used only during drawing. <br>When the unit is not explicitly specified, the unit is vp. <br>No default value. <br>This attribute does not take effect when it is set to an invalid value.<br>**Since:** 12 |
 
 **Return value:**
 
@@ -1167,7 +1163,7 @@ Sets the padding of the security component.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | Padding &#124; [Dimension](arkts-arkui-dimension-t.md) | Yes | Padding of the security component. <br>Default value: 8 vp for the top and bottom and 16 vp for the left and right. <br>When the unit is not explicitly specified, the unit is vp. <br>Note: Percentage strings are not supported. If a percentage string is set, the corresponding padding is **0**. |
+| value | [Padding](arkts-arkui-padding-t.md) &#124; [Dimension](arkts-arkui-dimension-t.md) | Yes | Padding of the security component. <br>Default value: 8 vp for the top and bottom and 16 vp for the left and right. <br>When the unit is not explicitly specified, the unit is vp. <br>Note: Percentage strings are not supported. If a percentage string is set, the corresponding padding is **0**. |
 
 **Return value:**
 
@@ -1197,7 +1193,7 @@ Sets the absolute position, which is the offset of the top-left corner of the se
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | Position | Yes | Offset position of the security component's top-left corner relative to the parent container's top-left corner. Applicable to scenarios where the security component is placed in a fixed area of the page through absolute positioning. <br>When the unit is not explicitly specified, the unit is vp. <br>It is recommended that you pass numeric coordinates for both **x** and **y**.<br>If the parameter is **undefined** or **null**, or **x** and **y** are non-numeric types, this attribute does not take effect, and invalid coordinates are treated as **0**. |
+| value | [Position](arkts-arkui-position-i.md) | Yes | Offset position of the security component's top-left corner relative to the parent container's top-left corner. Applicable to scenarios where the security component is placed in a fixed area of the page through absolute positioning. <br>When the unit is not explicitly specified, the unit is vp. <br>It is recommended that you pass numeric coordinates for both **x** and **y**.<br>If the parameter is **undefined** or **null**, or **x** and **y** are non-numeric types, this attribute does not take effect, and invalid coordinates are treated as **0**. |
 
 **Return value:**
 

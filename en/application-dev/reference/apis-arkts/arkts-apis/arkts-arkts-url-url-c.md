@@ -34,23 +34,6 @@ A no-argument constructor used to create a URL. It returns a URL object after pa
 
 **System capability:** SystemCapability.Utils.Lang
 
-**Examples**
-
-```TypeScript
-let mm = 'https://username:password@host:8080';
-let a = new url.URL("/", mm); // Output 'https://username:password@host:8080/';
-let b = new url.URL(mm); // Output 'https://username:password@host:8080/';
-new url.URL('path/path1', b); // Output 'https://username:password@host:8080/path/path1';
-let c = new url.URL('/path/path1', b);  // Output 'https://username:password@host:8080/path/path1'; 
-new url.URL('/path/path1', c); // Output 'https://username:password@host:8080/path/path1';
-new url.URL('/path/path1', a); // Output 'https://username:password@host:8080/path/path1';
-new url.URL('/path/path1', "https://www.exampleUrl/fr-FR/toot"); // Output https://www.exampleUrl/path/path1
-new url.URL('/path/path1', ''); // Raises a TypeError exception as '' is not a valid URL
-new url.URL('/path/path1'); // Raises a TypeError exception as '/path/path1' is not a valid URL
-new url.URL('https://www.example.com', ); // Output https://www.example.com/
-new url.URL('https://www.example.com', b); // Output https://www.example.com/
-```
-
 ## constructor
 
 ```TypeScript
@@ -75,23 +58,6 @@ URL constructor, which is used to instantiate a URL object. url: Absolute or rel
 | --- | --- | --- | --- |
 | url | string | Yes | url url |
 | base | string &#124; URL | No | base base |
-
-**Examples**
-
-```TypeScript
-let mm = 'https://username:password@host:8080';
-let a = new url.URL("/", mm); // Output 'https://username:password@host:8080/';
-let b = new url.URL(mm); // Output 'https://username:password@host:8080/';
-new url.URL('path/path1', b); // Output 'https://username:password@host:8080/path/path1';
-let c = new url.URL('/path/path1', b);  // Output 'https://username:password@host:8080/path/path1'; 
-new url.URL('/path/path1', c); // Output 'https://username:password@host:8080/path/path1';
-new url.URL('/path/path1', a); // Output 'https://username:password@host:8080/path/path1';
-new url.URL('/path/path1', "https://www.exampleUrl/fr-FR/toot"); // Output https://www.exampleUrl/path/path1
-new url.URL('/path/path1', ''); // Raises a TypeError exception as '' is not a valid URL
-new url.URL('/path/path1'); // Raises a TypeError exception as '/path/path1' is not a valid URL
-new url.URL('https://www.example.com', ); // Output https://www.example.com/
-new url.URL('https://www.example.com', b); // Output https://www.example.com/
-```
 
 ## parseURL
 

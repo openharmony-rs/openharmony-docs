@@ -8,7 +8,7 @@ interface X509CrlEntry
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRLEntry()](arkts-devicecertificate-cert-x509crlentry-i.md)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry()](arkts-devicecertificate-cert-x509crlentry-i.md)替代。
 
 **起始版本：** 9
 
@@ -36,7 +36,7 @@ getCertIssuer(): DataBlob
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRLEntry.getCertIssuer()](arkts-devicecertificate-cert-x509crlentry-i.md#getcertissuer)替代。
 
 **起始版本：** 9
@@ -169,7 +169,7 @@ getEncoded(callback: AsyncCallback<EncodingBlob>): void
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRLEntry.getEncoded()](arkts-devicecertificate-cert-x509crlentry-i.md#getencoded-1)替代。
 
 **起始版本：** 9
@@ -313,7 +313,7 @@ getEncoded(): Promise<EncodingBlob>
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用[X509CRLEntry.getEncoded()](arkts-devicecertificate-cert-x509crlentry-i.md#getencoded)替代。
+> 从API版本9开始支持，从API版本11开始废弃，建议使用[X509CRLEntry.getEncoded()](arkts-devicecertificate-cert-x509crlentry-i.md#getencoded)替代。
 
 **起始版本：** 9
 
@@ -452,7 +452,7 @@ getRevocationDate(): string
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRLEntry.getRevocationDate()](arkts-devicecertificate-cert-x509crlentry-i.md#getrevocationdate)替代。
 
 **起始版本：** 9
@@ -585,7 +585,7 @@ getSerialNumber(): number
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 11开始废弃，建议使用
+> 从API版本9开始支持，从API版本11开始废弃，建议使用
 > [X509CRLEntry.getSerialNumber()](arkts-devicecertificate-cert-x509crlentry-i.md#getserialnumber)替代。
 
 **起始版本：** 9

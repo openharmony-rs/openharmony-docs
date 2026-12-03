@@ -78,6 +78,24 @@ IO错误。
 
 **系统接口：** 此接口为系统接口。
 
+## ERROR_IO_ERROR
+
+```TypeScript
+ERROR_IO_ERROR = 20700008
+```
+
+I/O错误。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-SystemSoundError-ERROR_IO_ERROR = 20700008--><!--Device-SystemSoundError-ERROR_IO_ERROR = 20700008-End-->
+
+**系统能力：** SystemCapability.Multimedia.SystemSound.Core
+
+**系统接口：** 此接口为系统接口。
+
 ## ERROR_OK
 
 ```TypeScript

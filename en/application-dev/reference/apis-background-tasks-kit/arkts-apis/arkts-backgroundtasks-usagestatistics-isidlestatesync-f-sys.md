@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function isIdleStateSync(bundleName: string): boolean
 ```
 
-Checks whether the application with a specified bundle name is in the idle state.
+Checks whether an application is commonly used (with the value of **GroupType** being less than or equal to 30). This API returns the result synchronously.
 
 **Since:** 10
 
@@ -28,13 +28,13 @@ Checks whether the application with a specified bundle name is in the idle state
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bundleName | string | Yes | Indicates the bundle name of the application to query. |
+| bundleName | string | Yes | Bundle name of the application. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| boolean | boolean value is true mean the application is idle in a particular period; false mean otherwise. The time range of the particular period is defined by the system, which may be hours or days. |
+| boolean | If the application is commonly used, **true** is returned. If the application is not commonly used or **bundleName** is invalid, **false** is returned. |
 
 **Error codes:**
 

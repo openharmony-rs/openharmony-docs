@@ -4,7 +4,7 @@
 declare interface EntryIntentDecoratorInfo extends IntentDecoratorInfo
 ```
 
-EntryIntentDecoratorInfo继承自[IntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-intentdecoratorinfo-i.md)，用于描述@InsightIntentEntry装饰器支持的参数。
+EntryIntentDecoratorInfo继承自[IntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-intentdecoratorinfo-i.md)，用于描述[@InsightIntentEntry](arkts-ability-app-ability-insightintentdecorator-insightintententry-d.md#insightintententry)装饰器支持的参数。
 
 **继承/实现关系：** EntryIntentDecoratorInfo extends [IntentDecoratorInfo](arkts-ability-app-ability-insightintentdecorator-intentdecoratorinfo-i.md)
 
@@ -37,6 +37,26 @@ abilityName: string
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
 <!--Device-EntryIntentDecoratorInfo-abilityName: string--><!--Device-EntryIntentDecoratorInfo-abilityName: string-End-->
+
+**系统能力：** SystemCapability.Ability.AbilityRuntime.Core
+
+## cancellable
+
+```TypeScript
+cancellable?: boolean
+```
+
+声明意图的可取消能力。设置为**true**时，意图纳入系统取消链路：该意图的执行可被调用方（通过[CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md)）和系统（超时、资源约束）取消，且子类带[InsightIntentExecutionContext](arkts-ability-app-ability-insightintentexecutor-insightintentexecutioncontext-c.md)参数的[onExecute](arkts-ability-app-ability-insightintententryexecutor-insightintententryexecutor-c.md#onexecute)重载在每次执行时收到上下文。不设置（默认**false**）时，该意图的执行不可被取消，直接调用无参onExecute入口。
+
+**类型：** boolean
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-EntryIntentDecoratorInfo-cancellable?: boolean--><!--Device-EntryIntentDecoratorInfo-cancellable?: boolean-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
 

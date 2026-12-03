@@ -12,24 +12,6 @@ Defines callbacks for drag events on a data source, allowing you to respond to d
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onMoveThrough
-
-```TypeScript
-onMoveThrough?: OnMoveHandler
-```
-
-Callback triggered when passing through other components during page-following sliding. When not set, this callback is not triggered. The parameter **from** is the Start Index of the drag, and the parameter **to** is the Target Index currently passed through. The value range of both is [0, Data Source Length - 1].
-
-**Since:** 20
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 20.
-
-<!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler--><!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## onDragStart
 
 ```TypeScript
@@ -87,5 +69,25 @@ Callback triggered when long pressed. When not set, this callback is not trigger
 **Atomic service API:** This API can be used in atomic services since API version 20.
 
 <!--Device-ItemDragEventHandler-onLongPress?: Callback<number>--><!--Device-ItemDragEventHandler-onLongPress?: Callback<number>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onMoveThrough
+
+```TypeScript
+onMoveThrough?: OnMoveHandler
+```
+
+Callback triggered when passing through other components during page-following sliding. When not set, this callback is not triggered. The parameter **from** is the Start Index of the drag, and the parameter **to** is the Target Index currently passed through. The value range of both is [0, Data Source Length - 1].
+
+**Type:** [OnMoveHandler](arkts-arkui-common-comp-onmovehandler-t.md)
+
+**Since:** 20
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 20.
+
+<!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler--><!--Device-ItemDragEventHandler-onMoveThrough?: OnMoveHandler-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

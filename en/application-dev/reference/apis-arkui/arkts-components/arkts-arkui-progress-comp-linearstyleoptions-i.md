@@ -8,7 +8,7 @@ Linear style options.
 
 Inherits from [ScanEffectOptions](arkts-arkui-progress-comp-scaneffectoptions-i.md) and [CommonProgressStyleOptions](arkts-arkui-progress-comp-commonprogressstyleoptions-i.md).
 
-**Inheritance/Implementation:** LinearStyleOptions extends [ScanEffectOptions](arkts-arkui-progress-comp-scaneffectoptions-i.md), [CommonProgressStyleOptions](arkts-arkui-progress-comp-commonprogressstyleoptions-i.md)
+**Inheritance/Implementation:** LinearStyleOptions extends [ScanEffectOptions](arkts-arkui-progress-comp-scaneffectoptions-i.md) and [CommonProgressStyleOptions](arkts-arkui-progress-comp-commonprogressstyleoptions-i.md)
 
 **Since:** 10
 
@@ -28,7 +28,7 @@ Value range: [0, strokeWidth / 2]. Default value: **strokeWidth / 2**.
 
 If the value exceeds the value range, the default value is used.
 
-**Type:** PX &#124; VP &#124; LPX &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)
+**Type:** PX &#124; VP &#124; [LPX](../arkts-apis/arkts-arkui-graphics-lengthunit-e.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)
 
 **Default:** strokeWidth / 2
 

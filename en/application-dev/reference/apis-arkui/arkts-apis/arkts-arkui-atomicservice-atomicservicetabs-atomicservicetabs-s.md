@@ -24,22 +24,6 @@ export declare struct AtomicServiceTabs
 import { AtomicServiceTabs, TabBarOptions, TabBarPosition, TabContentBuilder, OnContentWillChangeCallback } from '@kit.ArkUI';
 ```
 
-## onContentWillChange
-
-```TypeScript
-onContentWillChange?: OnContentWillChangeCallback
-```
-
-onContentWillChange callback of tabs when tabbar is clicked.
-
-**Since:** 12
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback--><!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## barBackgroundColor
 
 ```TypeScript
@@ -146,13 +130,31 @@ onChange?: Callback<number>
 
 onChange callback of tabs when tabs changed.
 
-**Type:** Callback&lt;number&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **Since:** 12
 
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-AtomicServiceTabs-onChange?: Callback<number>--><!--Device-AtomicServiceTabs-onChange?: Callback<number>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onContentWillChange
+
+```TypeScript
+onContentWillChange?: OnContentWillChangeCallback
+```
+
+onContentWillChange callback of tabs when tabbar is clicked.
+
+**Type:** [OnContentWillChangeCallback](arkts-arkui-oncontentwillchangecallback-t.md)
+
+**Since:** 12
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback--><!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -164,7 +166,7 @@ onTabBarClick?: Callback<number>
 
 onTabBarClick callback of tabs when tabbar is clicked.
 
-**Type:** Callback&lt;number&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **Since:** 12
 

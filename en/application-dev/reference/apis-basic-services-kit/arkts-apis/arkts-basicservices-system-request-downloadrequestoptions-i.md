@@ -34,6 +34,8 @@ complete?: () => void
 
 Called when API call is complete.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 9
@@ -43,55 +45,6 @@ Called when API call is complete.
 <!--Device-DownloadRequestOptions-complete?: () => void--><!--Device-DownloadRequestOptions-complete?: () => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Download
-
-## fail
-
-```TypeScript
-fail?: (data: any, code: number) => void
-```
-
-Called when downloading fails.
-
-**Since:** 3
-
-**Deprecated since:** 9
-
-**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
-
-<!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void--><!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void-End-->
-
-**System capability:** SystemCapability.MiscServices.Download
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | any | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success?: (data: DownloadResponse) => void
-```
-
-Called when the files are successfully downloaded.
-
-**Since:** 3
-
-**Deprecated since:** 9
-
-**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
-
-<!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void--><!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void-End-->
-
-**System capability:** SystemCapability.MiscServices.Download
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [DownloadResponse](arkts-basicservices-system-request-downloadresponse-i.md) | Yes |  |
 
 ## description
 
@@ -110,6 +63,26 @@ Download description. The default value is the file name.
 **Substitutes:** [description](arkts-basicservices-agent-config-i.md#description)
 
 <!--Device-DownloadRequestOptions-description?: string--><!--Device-DownloadRequestOptions-description?: string-End-->
+
+**System capability:** SystemCapability.MiscServices.Download
+
+## fail
+
+```TypeScript
+fail?: (data: any, code: number) => void
+```
+
+Called when downloading fails.
+
+**Type:** (data: any, code: number) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 9
+
+**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
+
+<!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void--><!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Download
 
@@ -150,6 +123,26 @@ Request header.
 **Substitutes:** [headers](arkts-basicservices-agent-config-i.md#headers)
 
 <!--Device-DownloadRequestOptions-header?: string--><!--Device-DownloadRequestOptions-header?: string-End-->
+
+**System capability:** SystemCapability.MiscServices.Download
+
+## success
+
+```TypeScript
+success?: (data: DownloadResponse) => void
+```
+
+Called when the files are successfully downloaded.
+
+**Type:** (data: DownloadResponse) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 9
+
+**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
+
+<!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void--><!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Download
 

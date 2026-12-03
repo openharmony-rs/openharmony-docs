@@ -20,51 +20,6 @@ General callbacks for both backup and restore procedure. The backup service will
 import { backup } from '@kit.CoreFileKit';
 ```
 
-## onBackupSizeReport
-
-```TypeScript
-onBackupSizeReport?: OnBackupSizeReport
-```
-
-Callback called when the backup_sa service return result information. The first return string parameter indicates the result of the scanned bundle datasize.
-
-**Since:** 18
-
-<!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport--><!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport-End-->
-
-**System capability:** SystemCapability.FileManagement.StorageService.Backup
-
-**System API:** This is a system API.
-
-## onFileReadyBatch
-
-```TypeScript
-onFileReadyBatch?: OnFileReadyBatch
-```
-
-Callback called when the backup service tries to send files to the client. The File argument indicates a file to send to the client. The returned file is owned by the backup service and will be cleaned by the service once the file is closed.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-<!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch--><!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch-End-->
-
-**System capability:** SystemCapability.FileManagement.StorageService.Backup
-
-**System API:** This is a system API.
-
-**Error codes:**
-
-| Error Code ID | Error Message |
-| --- | --- |
-| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed, application which is not a system application uses system API. |
-| 13600001 | IPC error |
-| 13900005 | I/O error |
-| 13900011 | Out of memory |
-| 13900020 | Invalid argument |
-| 13900025 | No space left on device |
-
 ## onProcess
 
 ```TypeScript
@@ -245,6 +200,24 @@ onBackupServiceDied: () => {
 
 <!--DelEnd-->
 
+## onBackupSizeReport
+
+```TypeScript
+onBackupSizeReport?: OnBackupSizeReport
+```
+
+Callback called when the backup_sa service return result information. The first return string parameter indicates the result of the scanned bundle datasize.
+
+**Type:** [OnBackupSizeReport](arkts-corefile-backup-onbackupsizereport-t-sys.md)
+
+**Since:** 18
+
+<!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport--><!--Device-GeneralCallbacks-onBackupSizeReport?: OnBackupSizeReport-End-->
+
+**System capability:** SystemCapability.FileManagement.StorageService.Backup
+
+**System API:** This is a system API.
+
 ## onBundleBegin
 
 ```TypeScript
@@ -349,7 +322,7 @@ onFileReady: AsyncCallback<File>
 
 Callback called when the backup service tries to send files to the client. The File argument indicates a file to send to the client. The returned file is owned by the backup service and will be cleaned by the service once the file is closed.
 
-**Type:** [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[File](arkts-corefile-file-fs-file-i.md)&gt;
+**Type:** [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;File&gt;
 
 **Since:** 10
 
@@ -388,6 +361,37 @@ onFileReady: (err: BusinessError, file: backup.File) => {
 ```
 
 <!--DelEnd-->
+
+## onFileReadyBatch
+
+```TypeScript
+onFileReadyBatch?: OnFileReadyBatch
+```
+
+Callback called when the backup service tries to send files to the client. The File argument indicates a file to send to the client. The returned file is owned by the backup service and will be cleaned by the service once the file is closed.
+
+**Type:** [OnFileReadyBatch](arkts-corefile-backup-onfilereadybatch-t-sys.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch--><!--Device-GeneralCallbacks-onFileReadyBatch?: OnFileReadyBatch-End-->
+
+**System capability:** SystemCapability.FileManagement.StorageService.Backup
+
+**System API:** This is a system API.
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed, application which is not a system application uses system API. |
+| 13600001 | IPC error |
+| 13900005 | I/O error |
+| 13900011 | Out of memory |
+| 13900020 | Invalid argument |
+| 13900025 | No space left on device |
 
 ## onMigrateResult
 

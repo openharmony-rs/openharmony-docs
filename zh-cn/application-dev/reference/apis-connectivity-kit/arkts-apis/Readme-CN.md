@@ -40,6 +40,8 @@
   - [on](arkts-connectivity-access-on-f.md)
   <!--Del-->
   - [restrictBluetooth（系统接口）](arkts-connectivity-access-restrictbluetooth-f-sys.md)<!--DelEnd-->
+  - [startSnoopCapture](arkts-connectivity-access-startsnoopcapture-f.md)
+  - [stopSnoopCapture](arkts-connectivity-access-stopsnoopcapture-f.md)
   <!--Del-->
   - [NotifyDialogResultParams（系统接口）](arkts-connectivity-access-notifydialogresultparams-i-sys.md)<!--DelEnd-->
   - [BluetoothState](arkts-connectivity-access-bluetoothstate-e.md)
@@ -94,6 +96,7 @@
   - [BleScanner](arkts-connectivity-ble-blescanner-i.md)
   - [CharacteristicReadRequest](arkts-connectivity-ble-characteristicreadrequest-i.md)
   - [CharacteristicWriteRequest](arkts-connectivity-ble-characteristicwriterequest-i.md)
+  - [CongestionChangeState](arkts-connectivity-ble-congestionchangestate-i.md)
   - [DescriptorReadRequest](arkts-connectivity-ble-descriptorreadrequest-i.md)
   - [DescriptorWriteRequest](arkts-connectivity-ble-descriptorwriterequest-i.md)
   - [GattClientDevice](arkts-connectivity-ble-gattclientdevice-i.md)
@@ -144,11 +147,7 @@
   - [BluetoothRawAddressType](arkts-connectivity-common-bluetoothrawaddresstype-e.md)
 - [@ohos.bluetooth.connection（蓝牙connection模块）](arkts-connectivity-bluetooth-connection.md)
   - [cancelPairedDevice](arkts-connectivity-connection-cancelpaireddevice-f.md)
-  <!--Del-->
-  - [cancelPairedDevice（系统接口）](arkts-connectivity-connection-cancelpaireddevice-f-sys.md)<!--DelEnd-->
   - [cancelPairingDevice](arkts-connectivity-connection-cancelpairingdevice-f.md)
-  <!--Del-->
-  - [cancelPairingDevice（系统接口）](arkts-connectivity-connection-cancelpairingdevice-f-sys.md)<!--DelEnd-->
   - [connectAllowedProfiles](arkts-connectivity-connection-connectallowedprofiles-f.md)
   <!--Del-->
   - [controlDeviceAction（系统接口）](arkts-connectivity-connection-controldeviceaction-f-sys.md)<!--DelEnd-->
@@ -570,13 +569,13 @@
 - [@ohos.nfc.tag（标准NFC-Tag）](arkts-connectivity-nfc-tag.md)
   - [tag](arkts-connectivity-tag-n.md)
     - [ndef](arkts-connectivity-tag-ndef-n.md)
-      - [createNdefMessage](arkts-connectivity-ndef-createndefmessage-f.md)
-      - [makeApplicationRecord](arkts-connectivity-ndef-makeapplicationrecord-f.md)
-      - [makeExternalRecord](arkts-connectivity-ndef-makeexternalrecord-f.md)
-      - [makeMimeRecord](arkts-connectivity-ndef-makemimerecord-f.md)
-      - [makeTextRecord](arkts-connectivity-ndef-maketextrecord-f.md)
-      - [makeUriRecord](arkts-connectivity-ndef-makeurirecord-f.md)
-      - [messageToBytes](arkts-connectivity-ndef-messagetobytes-f.md)
+      - [createNdefMessage](arkts-connectivity-tag-ndef-createndefmessage-f.md)
+      - [makeApplicationRecord](arkts-connectivity-tag-ndef-makeapplicationrecord-f.md)
+      - [makeExternalRecord](arkts-connectivity-tag-ndef-makeexternalrecord-f.md)
+      - [makeMimeRecord](arkts-connectivity-tag-ndef-makemimerecord-f.md)
+      - [makeTextRecord](arkts-connectivity-tag-ndef-maketextrecord-f.md)
+      - [makeUriRecord](arkts-connectivity-tag-ndef-makeurirecord-f.md)
+      - [messageToBytes](arkts-connectivity-tag-ndef-messagetobytes-f.md)
     - [getBarcodeTag](arkts-connectivity-tag-getbarcodetag-f.md)
     - [getIsoDep](arkts-connectivity-tag-getisodep-f.md)
     - [getMifareClassic](arkts-connectivity-tag-getmifareclassic-f.md)
@@ -940,6 +939,13 @@
 - [@ohos.bluetooth（蓝牙）](arkts-connectivity-bluetooth.md)
   - [bluetooth](arkts-connectivity-bluetooth-n.md)
     - [BLE](arkts-connectivity-bluetooth-ble-n.md)
+      - [createGattClientDevice](arkts-connectivity-bluetooth-ble-creategattclientdevice-f.md)
+      - [createGattServer](arkts-connectivity-bluetooth-ble-creategattserver-f.md)
+      - [getConnectedBLEDevices](arkts-connectivity-bluetooth-ble-getconnectedbledevices-f.md)
+      - [off](arkts-connectivity-bluetooth-ble-off-f.md)
+      - [on](arkts-connectivity-bluetooth-ble-on-f.md)
+      - [startBLEScan](arkts-connectivity-bluetooth-ble-startblescan-f.md)
+      - [stopBLEScan](arkts-connectivity-bluetooth-ble-stopblescan-f.md)
     <!--Del-->
     - [cancelPairedDevice（系统接口）](arkts-connectivity-bluetooth-cancelpaireddevice-f-sys.md)<!--DelEnd-->
     - [disableBluetooth](arkts-connectivity-bluetooth-disablebluetooth-f.md)
@@ -1008,6 +1014,13 @@
 - [@ohos.bluetoothManager（蓝牙）](arkts-connectivity-bluetoothmanager.md)
   - [bluetoothManager](arkts-connectivity-bluetoothmanager-n.md)
     - [BLE](arkts-connectivity-bluetoothmanager-ble-n.md)
+      - [createGattClientDevice](arkts-connectivity-bluetoothmanager-ble-creategattclientdevice-f.md)
+      - [createGattServer](arkts-connectivity-bluetoothmanager-ble-creategattserver-f.md)
+      - [getConnectedBLEDevices](arkts-connectivity-bluetoothmanager-ble-getconnectedbledevices-f.md)
+      - [off](arkts-connectivity-bluetoothmanager-ble-off-f.md)
+      - [on](arkts-connectivity-bluetoothmanager-ble-on-f.md)
+      - [startBLEScan](arkts-connectivity-bluetoothmanager-ble-startblescan-f.md)
+      - [stopBLEScan](arkts-connectivity-bluetoothmanager-ble-stopblescan-f.md)
     <!--Del-->
     - [cancelPairedDevice（系统接口）](arkts-connectivity-bluetoothmanager-cancelpaireddevice-f-sys.md)<!--DelEnd-->
     - [disableBluetooth](arkts-connectivity-bluetoothmanager-disablebluetooth-f.md)

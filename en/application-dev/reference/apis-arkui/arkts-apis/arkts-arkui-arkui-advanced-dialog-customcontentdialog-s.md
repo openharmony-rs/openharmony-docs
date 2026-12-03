@@ -29,26 +29,6 @@ Displays a dialog box that contains custom content and operation area.
 import { AlertDialog, ButtonOptions, ConfirmDialog, LoadingDialog, SelectDialog, TipsDialog, CustomContentDialog, PopoverDialog, PopoverOptions } from '@kit.ArkUI';
 ```
 
-## contentBuilder
-
-```TypeScript
-contentBuilder: () => void
-```
-
-Component builder function used to construct the content area of the dialog box.
-
-**Since:** 12
-
-**Decorator:** @BuilderParam
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CustomContentDialog-contentBuilder: () => void--><!--Device-CustomContentDialog-contentBuilder: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## buttons
 
 ```TypeScript
@@ -77,7 +57,7 @@ contentAreaPadding?: Padding
 
 Padding of the content area of the dialog box. This attribute does not take effect when **localizedContentAreaPadding** is set.
 
-**Type:** Padding
+**Type:** [Padding](arkts-arkui-padding-t.md)
 
 **Since:** 12
 
@@ -86,6 +66,28 @@ Padding of the content area of the dialog box. This attribute does not take effe
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-CustomContentDialog-contentAreaPadding?: Padding--><!--Device-CustomContentDialog-contentAreaPadding?: Padding-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## contentBuilder
+
+```TypeScript
+contentBuilder: () => void
+```
+
+Component builder function used to construct the content area of the dialog box.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Decorator:** @BuilderParam
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CustomContentDialog-contentBuilder: () => void--><!--Device-CustomContentDialog-contentBuilder: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

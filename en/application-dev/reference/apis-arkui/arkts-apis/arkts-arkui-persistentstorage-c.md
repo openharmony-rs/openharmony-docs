@@ -276,9 +276,3 @@ Persists multiple properties. This API is similar to [PersistProp](#persistprop)
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | properties | {       key: string;       defaultValue: any;     }[] | Yes | Array of properties to persist, where **key** indicates the property name and **defaultValue** indicates the default value. The rules are the same as those of **PersistProp**. |
-
-**Examples**
-
-```TypeScript
-PersistentStorage.PersistProps([{ key: 'highScore', defaultValue: '0' }, { key: 'weightScore', defaultValue: '1' }]);
-```

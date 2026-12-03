@@ -489,39 +489,6 @@ static deleteLocalAssetsPermanentlyWithUri(context: Context, assetUris: Array<st
 | 13900020 | Invalid argument |
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 
-<!--Del-->
-**示例**
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, context: Context) {
-    console.info('deleteLocalAssetsPermanentlyWithUriDemo');
-    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-    let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-    };
-    try {
-        let  photoUris: Array<string> = [];
-        let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await phAccessHelper.getAssets(fetchOptions);
-        let assets: Array<photoAccessHelper.PhotoAsset> = await fetchResult.getAllObjects();
-        for (const asset of assets) {
-            if (!asset?.uri) {
-                continue; 
-            }
-            let uri:string = asset.uri.trim();
-            photoUris.push(uri);
-        }
-        await photoAccessHelper.MediaAssetChangeRequest.deleteLocalAssetsPermanentlyWithUri(context, photoUris);
-    } catch (err) {
-    console.error(`deleteLocalAssetsPermanentlyWithUriDemo failed with error: ${err.code}, ${err.message}`);
-}
-}
-```
-
-<!--DelEnd-->
-
 ## deleteLocalAssetsWithUri
 
 ```TypeScript
@@ -1490,7 +1457,7 @@ setTitleByFile(name: string): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| name | string | 是 | 资产修改名称。<br>取值范围:1-255 <br>不应包含扩展名。文件名字符串长度为1~255。不允许出现的非法英文字符，包括：. \ / : * ? " ' ` &lt; &gt; &#124; { } [ ]不允许仅命名.或者..文管目录下不允许重名 |
+| name | string | 是 | 资产修改名称。<br>取值范围:1-255 <br>不应包含扩展名。文件名字符串长度为1~255。不允许出现的非法英文字符，包括：\ / : * ? " ' ` &lt; &gt; &#124; { } [ ]允许包含英文句点（.），但不允许以英文句点（.）作为首字符。文管目录下不允许重名 |
 
 **错误码：**
 

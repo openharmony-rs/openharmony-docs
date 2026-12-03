@@ -90,7 +90,7 @@ onItemClicked?: Callback<number>
 
 Callback invoked when a segment button option is clicked. It receives the index of the clicked option as a parameter. If this parameter is not passed in, no callback is triggered upon clicking.
 
-**Type:** Callback&lt;number&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **Since:** 13
 

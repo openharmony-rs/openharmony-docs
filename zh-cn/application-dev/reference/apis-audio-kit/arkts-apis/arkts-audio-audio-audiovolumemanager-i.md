@@ -52,6 +52,28 @@ audioVolumeManager.getAppVolumePercentage().then((value: number) => {
 });
 ```
 
+## getAppVolumePercentageSetByUser
+
+```TypeScript
+getAppVolumePercentageSetByUser(): number
+```
+
+获取系统为当前应用设置的音量百分比，取值范围为0到100。[getAppVolumePercentage](#getappvolumepercentage)返回的是应用自身设置的音量，而本方法返回的是系统音量条为应用设置的音量。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-AudioVolumeManager-getAppVolumePercentageSetByUser(): int--><!--Device-AudioVolumeManager-getAppVolumePercentageSetByUser(): int-End-->
+
+**系统能力：** SystemCapability.Multimedia.Audio.Volume
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| number | 系统为应用设置的音量百分比，取值范围为0到100。 |
+
 ## getMaxVolumeByStream
 
 ```TypeScript
@@ -533,7 +555,7 @@ off(type: 'volumeChange', callback?: Callback<VolumeEvent>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'volumeChange' | 是 | 事件回调类型，支持的事件为'volumeChange'。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[VolumeEvent](arkts-audio-audio-volumeevent-i.md)&gt; | 否 | 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[on('volumeChange')](../../apis-media-kit/arkts-apis/arkts-media-media-audioplayer-i.md)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[VolumeEvent](arkts-audio-audio-volumeevent-i.md)&gt; | 否 | 回调函数。传入回调函数时，仅取消该回调对应的监听事件，需与[on('volumeChange')](../../apis-media-kit/arkts-apis/arkts-media-media-audioplayer-i.md#onplay-pause-stop-reset-dataload-finish-volumechange)绑定同一回调函数；不传参数时，取消此事件类型下所有已订阅的监听事件。 |
 
 **错误码：**
 

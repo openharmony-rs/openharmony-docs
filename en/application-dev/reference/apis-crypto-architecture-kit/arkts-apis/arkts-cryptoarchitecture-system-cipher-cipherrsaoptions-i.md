@@ -22,73 +22,6 @@ Defines the input parameters of **cipher.rsa()**.
 import { Cipher, CipherAesOptions, CipherResponse, CipherRsaOptions } from '@kit.CryptoArchitectureKit';
 ```
 
-## complete
-
-```TypeScript
-complete: () => void
-```
-
-Called when the execution is complete.
-
-**Since:** 3
-
-**Deprecated since:** 11
-
-**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherRsaOptions-complete: () => void--><!--Device-CipherRsaOptions-complete: () => void-End-->
-
-**System capability:** SystemCapability.Security.Cipher
-
-## fail
-
-```TypeScript
-fail: (data: string, code: number) => void
-```
-
-Called when data fails to be encrypted or decrypted.
-
-**Since:** 3
-
-**Deprecated since:** 11
-
-**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherRsaOptions-fail: (data: string, code: number) => void--><!--Device-CipherRsaOptions-fail: (data: string, code: number) => void-End-->
-
-**System capability:** SystemCapability.Security.Cipher
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: (data: CipherResponse) => void
-```
-
-Called when data is encrypted or decrypted successfully.
-
-**Since:** 3
-
-**Deprecated since:** 11
-
-**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
-
-<!--Device-CipherRsaOptions-success: (data: CipherResponse) => void--><!--Device-CipherRsaOptions-success: (data: CipherResponse) => void-End-->
-
-**System capability:** SystemCapability.Security.Cipher
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [CipherResponse](arkts-cryptoarchitecture-system-cipher-cipherresponse-i.md) | Yes |  |
-
 ## action
 
 ```TypeScript
@@ -112,6 +45,46 @@ Cipher operation type. The options are as follows:
 
 **System capability:** SystemCapability.Security.Cipher
 
+## complete
+
+```TypeScript
+complete: () => void
+```
+
+Called when the execution is complete.
+
+**Type:** () =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 11
+
+**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherRsaOptions-complete: () => void--><!--Device-CipherRsaOptions-complete: () => void-End-->
+
+**System capability:** SystemCapability.Security.Cipher
+
+## fail
+
+```TypeScript
+fail: (data: string, code: number) => void
+```
+
+Called when data fails to be encrypted or decrypted.
+
+**Type:** (data: string, code: number) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 11
+
+**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherRsaOptions-fail: (data: string, code: number) => void--><!--Device-CipherRsaOptions-fail: (data: string, code: number) => void-End-->
+
+**System capability:** SystemCapability.Security.Cipher
+
 ## key
 
 ```TypeScript
@@ -129,6 +102,26 @@ RSA key used for encryption or decryption. It is a public key in encryption and 
 **Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
 
 <!--Device-CipherRsaOptions-key: string--><!--Device-CipherRsaOptions-key: string-End-->
+
+**System capability:** SystemCapability.Security.Cipher
+
+## success
+
+```TypeScript
+success: (data: CipherResponse) => void
+```
+
+Called when data is encrypted or decrypted successfully.
+
+**Type:** (data: CipherResponse) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 11
+
+**Substitutes:** [Cipher](arkts-cryptoarchitecture-cryptoframework-cipher-i.md)
+
+<!--Device-CipherRsaOptions-success: (data: CipherResponse) => void--><!--Device-CipherRsaOptions-success: (data: CipherResponse) => void-End-->
 
 **System capability:** SystemCapability.Security.Cipher
 

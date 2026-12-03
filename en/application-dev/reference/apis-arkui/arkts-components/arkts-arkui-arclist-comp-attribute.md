@@ -40,7 +40,7 @@ Sets the number of arc list items to be preloaded (cached). In a lazy loading sc
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| count | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Number of **ArcListItem** items to preload. <br>Default value: set based on the number of nodes displayed on the screen, with a maximum of 16. <br>Value range: [0, +∞) <br>If this parameter is set to a negative number, **1** is used. |
+| count | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Number of **ArcListItem** items to preload. <br>Default value: set based on the number of nodes displayed on the screen, with a maximum of 16. <br>Value range: [0, +∞) <br>If this parameter is set to a negative number, **1** is used. @returns { ArcListAttribute } @syscap SystemCapability.ArkUI.ArkUI.Circle @crossplatform @atomicservice @since 18 dynamic |
 
 ## chainAnimation
 
@@ -400,7 +400,7 @@ Sets the color of the scrollbar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Scrollbar color. <br>Default value: **ColorMetrics.numeric(0xA9FFFFFF)** <br>The abnormal values **undefined** and **null** are treated as invalid values, and this setting does not take effect. |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Scrollbar color. <br>Default value: **ColorMetrics.numeric(0xA9FFFFFF)** <br>The abnormal values **undefined** and **null** are treated as invalid values, and this setting does not take effect. |
 
 ## scrollBarWidth
 
@@ -422,7 +422,7 @@ Sets the width of the **ArcList** scrollbar in the pressed state. If not set, th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | Yes | Width of the **ArcList** scrollbar in the pressed state. <br>Default value: **LengthMetrics.vp(24)** <br>Width in the unpressed state: **LengthMetrics.vp(4)** <br>If this parameter is set to an abnormal value such as a negative value or **undefined**, the width of the scrollbar in the normal state is used. <br>Unit: vp |
+| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | Yes | Width of the **ArcList** scrollbar in the pressed state. <br>Default value: **LengthMetrics.vp(24)** <br>Width in the unpressed state: **LengthMetrics.vp(4)** <br>If this parameter is set to an abnormal value such as a negative value or **undefined**, the width of the scrollbar in the normal state is used. <br>Unit: vp |
 
 ## space
 
@@ -444,4 +444,4 @@ Sets the spacing between list child items.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| space | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | Yes | Spacing between child components in the list. <br>Default value: **LengthMetrics.vp(0)** <br>When the [visibility](arkts-arkui-common-comp-commonmethod-c.md#visibility) attribute of an **ArcList** child component is set to **None**, the child component is not displayed, but the **space** above and below it still takes effect. |
+| space | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | Yes | Spacing between child components in the list. <br>Default value: **LengthMetrics.vp(0)** <br>When the [visibility](arkts-arkui-common-comp-commonmethod-c.md#visibility) attribute of an **ArcList** child component is set to **None**, the child component is not displayed, but the **space** above and below it still takes effect. |

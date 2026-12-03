@@ -78,12 +78,12 @@ struct AddColorStop {
 addColorStop(offset: number, color: string | ColorMetrics): void
 ```
 
-Sets the gradient breakpoint value, including the offset and color. Colors in RGB or ARGB format are supported. P3 wide color gamut color values can be set by passing in the ColorMetrics type. Since API version 26.0.0, BT2020 wide color gamut and HDR brightening are also supported.
+Sets the gradient breakpoint value, including the offset and color. Colors in RGB or ARGB format are supported. P3 wide color gamut color values can be set by passing in the ColorMetrics type. <!--Del-->Since API version 26.0.0, BT2020 wide color gamut and HDR brightening are also supported.<!--DelEnd-->
 
 > **NOTE:** 
 > 
-> Only the [fillStyle](../arkts-apis/arkts-arkui-viewmodel-canvasrenderingcontext2d-i.md#fillstyle) and
-> [strokeStyle](../arkts-apis/arkts-arkui-viewmodel-canvasrenderingcontext2d-i.md#strokestyle) attributes of the
+> Only the fillStyle and
+> [strokeStyle](arkts-arkui-canvas-comp-canvasrenderer-c.md#strokestyle) attributes of the
 > [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md) object support setting a
 > wide color gamut **CanvasGradient** object. When using HDR colors, you must set the
 > color gamut mode of the window where the **Canvas** component is located to the wide
@@ -108,7 +108,7 @@ Sets the gradient breakpoint value, including the offset and color. Colors in RG
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | offset | number | Yes | Proportion of the distance from the gradient breakpoint to the start point to the total length. The value range is [0, 1].<br> Setting **offset** &lt; 0 or **offset**   > 1 produces no gradient effect.<br> Abnormal values **undefined** and **null** are treated as invalid, and the gradient breakpoint is not added. NaN causes the **CanvasGradient** object to be abnormal and unable to generate gradient effects properly. Infinity causes the entire **CanvasGradient** to not take effect. |
-| color | string &#124; ColorMetrics | Yes | Color of the gradient. The string type supports the following formats: **'rgb(255, 255, 255)'**, **'rgba(255, 255, 255, 1.0)'**, **'#RGB'**, **'#ARGB'**, **'#RRGGBB'**, and **'#AARRGGBB'**.<br> You can use the [colorWithSpace](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md#colorwithspace) method to construct a color with a specified color space attribute. The **ColorMetrics** type can construct a color with the specified color space attribute ColorSpace set to **sRGB** or **DISPLAY_P3**. Since API version 26.0.0, constructing a color in the BT2020 color space is supported, along with HDR brightening. All gradient breakpoints in the same **CanvasGradient** object must use the same color space attribute. If different color spaces are set, an exception is thrown with error code 103701, the breakpoint is not added, and the **CanvasGradient** object retains its previous state.<br> No gradient effect is produced when the color is not set in the required format. **null** and **undefined** are treated as invalid, and the breakpoint is not added. |
+| color | string &#124; [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md) | Yes | Color of the gradient. The string type supports the following formats: **'rgb(255, 255, 255)'**, **'rgba(255, 255, 255, 1.0)'**, **'#RGB'**, **'#ARGB'**, **'#RRGGBB'**, and **'#AARRGGBB'**.<br> You can use the [colorWithSpace](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md#colorwithspace) method to construct a color with a specified color space attribute. The **ColorMetrics** type can construct a color with the specified color space attribute ColorSpace set to **sRGB** or **DISPLAY_P3**. Since API version 26.0.0, constructing a color in the BT2020 color space is supported, along with HDR brightening. All gradient breakpoints in the same **CanvasGradient** object must use the same color space attribute. If different color spaces are set, an exception is thrown with error code 103701, the breakpoint is not added, and the **CanvasGradient** object retains its previous state.<br> No gradient effect is produced when the color is not set in the required format. **null** and **undefined** are treated as invalid, and the breakpoint is not added. |
 
 **Error codes:**
 

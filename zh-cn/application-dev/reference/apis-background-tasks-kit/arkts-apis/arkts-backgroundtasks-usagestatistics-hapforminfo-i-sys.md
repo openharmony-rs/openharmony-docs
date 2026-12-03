@@ -4,7 +4,7 @@
 interface HapFormInfo
 ```
 
-FA模型的使用信息属性集合。
+FA卡片的使用信息属性集合。
 
 **起始版本：** 9
 

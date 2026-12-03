@@ -28,6 +28,8 @@ complete?: () => void
 
 Called when an API call is complete.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 7
@@ -46,6 +48,8 @@ fail?: (data: string, code: number) => void
 
 Called when an API call has failed. **data** indicates the error information, and **code** indicates the error code.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 7
@@ -56,13 +60,6 @@ Called when an API call has failed. **data** indicates the error information, an
 
 **System capability:** SystemCapability.PowerManager.DisplayPowerManager.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -70,6 +67,8 @@ success?: (data: BrightnessResponse) => void
 ```
 
 Called when an API call is successful. **data** is a return value of the [BrightnessResponse](arkts-basicservices-system-brightness-brightnessresponse-i.md) type.
+
+**Type:** (data: BrightnessResponse) =&gt; void
 
 **Since:** 3
 
@@ -80,9 +79,3 @@ Called when an API call is successful. **data** is a return value of the [Bright
 <!--Device-GetBrightnessOptions-success?: (data: BrightnessResponse) => void--><!--Device-GetBrightnessOptions-success?: (data: BrightnessResponse) => void-End-->
 
 **System capability:** SystemCapability.PowerManager.DisplayPowerManager.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [BrightnessResponse](arkts-basicservices-system-brightness-brightnessresponse-i.md) | Yes |  |

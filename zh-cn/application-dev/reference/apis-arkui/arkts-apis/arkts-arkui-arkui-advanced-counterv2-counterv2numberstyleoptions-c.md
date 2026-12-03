@@ -22,6 +22,32 @@ CounterV2NumberStyleOptions定义了列表型和紧凑型CounterV2的属性和�
 import { CounterV2Component, CounterV2Options, CounterV2DateData, CounterV2Type } from '@kit.ArkUI';
 ```
 
+## label
+
+```TypeScript
+label?: ResourceStr
+```
+
+设置CounterV2的说明文本。
+
+默认值：''
+
+说明：当需要在CounterV2旁边显示说明文字（如“价格”、“数量”等）时传入此参数。
+
+值为undefined时，按默认值处理。
+
+**类型：** [ResourceStr](arkts-arkui-resourcestr-t.md)
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-CounterV2NumberStyleOptions-label?: ResourceStr--><!--Device-CounterV2NumberStyleOptions-label?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## onBlurDecrease
 
 ```TypeScript
@@ -35,6 +61,8 @@ onBlurDecrease?: VoidCallback
 默认值：undefined，表示不触发该回调。
 
 值为undefined时，按默认值处理。
+
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
 
 **起始版本：** 26.0.0
 
@@ -60,6 +88,8 @@ onBlurIncrease?: VoidCallback
 
 值为undefined时，按默认值处理。
 
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -83,6 +113,8 @@ onFocusDecrease?: VoidCallback
 默认值：undefined，表示不触发该回调。
 
 值为undefined时，按默认值处理。
+
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
 
 **起始版本：** 26.0.0
 
@@ -108,6 +140,8 @@ onFocusIncrease?: VoidCallback
 
 值为undefined时，按默认值处理。
 
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -115,31 +149,5 @@ onFocusIncrease?: VoidCallback
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-CounterV2NumberStyleOptions-onFocusIncrease?: VoidCallback--><!--Device-CounterV2NumberStyleOptions-onFocusIncrease?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## label
-
-```TypeScript
-label?: ResourceStr
-```
-
-设置CounterV2的说明文本。
-
-默认值：''
-
-说明：当需要在CounterV2旁边显示说明文字（如“价格”、“数量”等）时传入此参数。
-
-值为undefined时，按默认值处理。
-
-**类型：** [ResourceStr](arkts-arkui-resourcestr-t.md)
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-CounterV2NumberStyleOptions-label?: ResourceStr--><!--Device-CounterV2NumberStyleOptions-label?: ResourceStr-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

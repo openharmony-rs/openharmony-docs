@@ -40,6 +40,12 @@ NodeContainer(controller: import('../api/@ohos.arkui.node').NodeController)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [NodeContainerAttribute](arkts-arkui-nodecontainer-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)，但不支持[动态属性设置](arkts-arkui-common-comp-commonmethod-c.md)。 |
+
 ## 示例
 
 通过NodeController挂载BuilderNode节点。

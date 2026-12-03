@@ -124,29 +124,6 @@ Sets the enabled status of a slot type for the specified application. This API u
 | [1600012](../errorcode-notification.md#1600012-insufficient-memory-space) | No memory space. |
 | [17700001](../../apis-ability-kit/errorcode-bundle.md#17700001-bundle-name-does-not-exist) | The specified bundle name was not found. |
 
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// setNotificationEnableSlot
-let setNotificationEnableSlotCallback = (err: BusinessError): void => {
-    if (err) {
-        console.error(`setNotificationEnableSlot failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-        console.info('setNotificationEnableSlot success');
-    }
-};
-notificationManager.setNotificationEnableSlot(
-    { bundle: 'ohos.samples.notification', },
-    notificationManager.SlotType.SOCIAL_COMMUNICATION,
-    true,
-    setNotificationEnableSlotCallback);
-```
-
-<!--DelEnd-->
-
 
 ## setNotificationEnableSlot
 

@@ -188,7 +188,7 @@ offset?: Offset
 
 Offset in the specified alignment mode.<br> Default value: **{ dx: 0, dy: 0 }**, indicating no offset<br> **NOTE:** <br> Only values in units of px are supported. Values in other units must be converted to units of px before being passed in. For example, to set a value in vp, convert it to px first and then pass the converted value.
 
-**Type:** Offset
+**Type:** [Offset](arkts-arkui-componentutils-offset-i.md)
 
 **Since:** 12
 

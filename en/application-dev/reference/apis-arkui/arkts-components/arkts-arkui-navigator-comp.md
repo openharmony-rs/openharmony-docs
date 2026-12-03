@@ -54,6 +54,12 @@ Called when using the navigator.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [NavigatorAttribute](arkts-arkui-navigator-comp-attribute.md#navigatorattribute) | Declare navigator properties. |
+
 ### Enums
 
 | Name | Description |

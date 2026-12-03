@@ -21,7 +21,7 @@ function getProfileByAbilitySync(moduleName: string, abilityName: string, metada
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-bundleManager-function getProfileByAbilitySync(moduleName: string, abilityName: string, metadataName?: string): Array&lt;string&gt;--><!--Device-bundleManager-function getProfileByAbilitySync(moduleName: string, abilityName: string, metadataName?: string): Array&lt;string&gt;-End-->
+<!--Device-bundleManager-function getProfileByAbilitySync(moduleName: string, abilityName: string, metadataName?: string): Array<string>--><!--Device-bundleManager-function getProfileByAbilitySync(moduleName: string, abilityName: string, metadataName?: string): Array<string>-End-->
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -37,7 +37,7 @@ function getProfileByAbilitySync(moduleName: string, abilityName: string, metada
 
 | 类型 | 说明 |
 | --- | --- |
-| Array&lt;string&gt; | 数组对象，返回Array&lt;string&gt;。 |
+| Array&lt;string&gt; | 数组对象，返回Array<string>。 |
 
 **错误码：**
 
