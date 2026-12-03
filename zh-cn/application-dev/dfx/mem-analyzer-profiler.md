@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照（snapshot）、native堆分配（nativeheap、nativeleaks）、ArkTS句柄分配（globalhandle、localhandle、allhandle）、文件描述符（fd）、DMA（dma）、线程（thread）、匿名共享内存（ashmem）共10种采集类型的内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
+profiler子命令（别名`prof`）是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照（snapshot）、native堆分配（nativeheap、nativeleaks）、ArkTS句柄分配（globalhandle、localhandle、allhandle）、文件描述符（fd）、DMA（dma）、线程（thread）、匿名共享内存（ashmem）共10种采集类型的内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
 
 > **说明：**
 >
@@ -20,7 +20,7 @@ profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmo
 - **安装hdc工具**：profiler通过hdc与设备通信，需安装OpenHarmony SDK工具链并将hdc所在目录加入系统PATH环境变量。可在命令行运行`hdc version`验证是否安装成功。
 - **连接设备**：通过USB连接OpenHarmony设备，并在开发者选项中开启USB调试。可在命令行运行`hdc list targets`验证设备是否连接成功，连接成功会输出设备序列号。
 - **设备API版本满足要求**：采集`snapshot`类型需设备API版本不低于24，其他采集类型需不低于26。
-- **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集native类数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
+- **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集其余类型（`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`）数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
 
 ## 参数列表
 
@@ -102,7 +102,7 @@ profiler子命令的完整运行流程如下：
 采集结束后，工具将设备侧产生的数据文件拉取到PC：
 
 - **htrace文件**：`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型产生`.htrace`文件，直接拉取。
-- **ZIP包**：`globalhandle`、`allhandle`、`localhandle`类型产生`mem_analyzer_hiprofiler_data_*.zip`包，工具会轮询设备目录直到检测到新产生的ZIP文件后拉取。
+- **ZIP包**：`globalhandle`、`allhandle`、`localhandle`类型产生`mem_analyzer_hiprofiler_data_*.zip`包，工具会轮询设备目录确认新产生的ZIP文件写入完成后拉取（3秒内未检测到时，直接拉取采集命令指定的输出文件）。
 - **ArkTS堆快照**：`snapshot`类型产生`.rawheap`文件，工具会轮询设备结果目录直到文件大小稳定后拉取。
 - **泄漏快照**：`nativeleaks`类型额外拉取`memleak-native-orphansnapshot-*.txt`文件，用于后续泄漏过滤。
 - **进程快照**：采集期间，工具会在采集开始和结束时各导出一份目标进程的smaps（或fd列表）快照到会话目录，用于对照分析；`snapshot`类型不导出进程快照。
@@ -242,7 +242,7 @@ mem-analyzer profiler -c nativeheap -S ./so_symbols -o com.example.app
 - **峰值快照**：当ArkTS堆内存连续10个采样点（每5秒采样一次，即约50秒）都比已记录峰值高出50MB以上时，导出一份峰值快照，并刷新峰值基线。会话只保留最新一份峰值快照，峰值只会升高不会降低（即使进程重启也不重置）。
 - **结束快照**：会话结束时导出一份。
 
-三份快照平铺在会话目录中，通过文件名末尾的`-start`、`-peak`、`-end`区分。配合`-o`时不会对每份快照单独生成报告，而是以开始快照为基线、结束快照为目标生成一份[ArkTS堆快照对比分析报告](mem-analyzer-jsleak.md#html报告-1)。
+各份快照平铺在会话目录中，通过文件名末尾的`-start`、`-peak`、`-end`区分（`-peak`快照仅在满足上述峰值条件时存在）。配合`-o`时不会对每份快照单独生成报告，而是以开始快照为基线、结束快照为目标生成一份[ArkTS堆快照对比分析报告](mem-analyzer-jsleak.md#html报告-1)。
 
 ## 输出说明
 
@@ -274,7 +274,7 @@ out/<采集类型>-<目标应用>-<时间戳>/
 ```bash
 out/snapshot-session-<目标应用>-<时间戳>/
 ├── hidumper-jsheap-...-start.rawheap
-├── hidumper-jsheap-...-peak.rawheap
+├── hidumper-jsheap-...-peak.rawheap   # 仅满足峰值条件时存在
 ├── hidumper-jsheap-...-end.rawheap
 └── hidumper-jsheap-...-start-vs-hidumper-jsheap-...-end.html   # 仅当指定-o时生成的对比分析报告
 ```
