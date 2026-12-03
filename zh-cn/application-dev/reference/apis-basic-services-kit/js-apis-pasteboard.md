@@ -217,10 +217,11 @@ type VirtualFileOnCancel = (idList: Array&lt;string&gt;) => Promise&lt;void&gt;
 
 复制端应用通过[createData](#pasteboardcreatedata9)、[createRecord](#pasteboardcreaterecord9)或[addEntry](#addentry14)以URI类型（mimeType为[MIMETYPE_TEXT_URI](#常量)）将VirtualFileInfo写入剪贴板。写入时只需声明文件元数据并注册回调，无需生成完整文件内容，写入剪贴板的操作即时完成，适用于复制大文件时无需等待文件下载或生成完成的场景。
 
-粘贴端应用通过[getData](#getdata9)、[getDataSync](#getdatasync11)获取剪贴板数据后，虚拟文件条目的uri属性为系统生成的虚拟文件URI，粘贴端可直接使用标准文件接口（如[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的open、read、stat等）读取虚拟文件，读取时触发复制端的onRead回调按需返回数据，粘贴端无需针对虚拟文件做任何代码适配。
+粘贴端应用通过[getData](#getdata9)、[getDataSync](#getdatasync11)获取剪贴板数据后，可通过返回的PasteData的[getPrimaryUri](#getprimaryuri7)或条目的[getData](#getdata14)（type为[MIMETYPE_TEXT_URI](#常量)）获取虚拟文件条目uri属性中的虚拟文件URI，再使用标准文件接口（如[@ohos.file.fs](../apis-core-file-kit/js-apis-file-fs.md)的open、read、stat等）读取虚拟文件，读取时触发复制端的onRead回调按需返回数据，粘贴端无需针对虚拟文件做任何代码适配。
 
 使用约束：
 - 写入剪贴板时，mimeType必须为[MIMETYPE_TEXT_URI](#常量)。
+- 虚拟文件URI由系统在setData等复制接口写入剪贴板时生成。通过[createData](#pasteboardcreatedata9)等方式刚创建的PasteData对象中尚未生成虚拟文件URI，须通过[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中，才能获取到有效的虚拟文件URI。
 - 仅通过[getData](#getdata9)、[getDataSync](#getdatasync11)获取到虚拟文件URI的应用，才有权通过文件接口访问该虚拟文件。
 - 虚拟文件仅在本设备有效，不参与跨设备剪贴板数据同步；剪贴板数据被覆盖、清除或老化后，虚拟文件URI失效。
 - 复制端应用退出后，其提供的虚拟文件URI失效，粘贴端再次获取剪贴板数据时不再包含该虚拟文件条目。
@@ -1231,6 +1232,8 @@ getData(type: string): Promise&lt;ValueType&gt;
 
 从PasteDataRecord中获取指定MIME类型的自定义数据。
 
+从API version 26.1.0开始，当条目为通过[VirtualFileInfo](#virtualfileinfo)写入剪贴板的虚拟文件时，传入[MIMETYPE_TEXT_URI](#常量)可获取该条目的虚拟文件URI。虚拟文件URI由系统在setData等复制接口写入剪贴板时生成，因此须从[getData](#getdata9)、[getDataSync](#getdatasync11)等粘贴接口读取出的PasteData中获取条目后调用本接口，才能得到有效的虚拟文件URI；通过createData等方式刚创建的PasteData中的条目尚未生成虚拟文件URI。
+
 **系统能力：** SystemCapability.MiscServices.Pasteboard
 
 **ArkTS-Dyn起始版本：** 14
@@ -1247,7 +1250,7 @@ getData(type: string): Promise&lt;ValueType&gt;
 
 | 类型                                      | 说明                                                                                                                   |
 |-----------------------------------------|----------------------------------------------------------------------------------------------------------------------|
-| Promise&lt;[ValueType](#valuetype9)&gt; | Promise对象，返回PasteDataRecord中指定MIME类型的自定义数据。<br/>PasteDataRecord中包含多个MIME类型数据时，非PasteDataRecord的默认MIME类型的数据只能通过本接口获取。 |
+| Promise&lt;[ValueType](#valuetype9)&gt; | Promise对象，返回PasteDataRecord中指定MIME类型的自定义数据。<br/>PasteDataRecord中包含多个MIME类型数据时，非PasteDataRecord的默认MIME类型的数据只能通过本接口获取。<br/>当type为[MIMETYPE_TEXT_URI](#常量)且条目为虚拟文件时，返回虚拟文件URI字符串。 |
 
 **错误码：**
 
