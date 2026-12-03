@@ -100,7 +100,7 @@ setColor(color: common2D.Color) : void
 
 | 参数名 | 类型                                                 | 必填 | 说明             |
 | ------ | ---------------------------------------------------- | ---- | ---------------- |
-| color  | [common2D.Color](js-apis-graphics-common2D.md#color) | 是   | ARGB格式的颜色，每个颜色通道的取值范围为[0, 255]的整数，传入的浮点数会截断小数部分取整，取整后的值超出取值范围[0, 255]为非法值，接口会抛出401异常。 |
+| color  | [common2D.Color](js-apis-graphics-common2D.md#color) | 是   | ARGB格式的颜色，每个颜色通道的取值范围为[0, 255]的整数，传入的浮点数会向下取整。 |
 
 **错误码：**
 
@@ -138,10 +138,10 @@ ArkTS-Sta: setColor(alpha: int, red: int, green: int, blue: int): void
 
 | 参数名 | 类型    | 必填 | 说明                                               |
 | ------ | ------ | ---- | -------------------------------------------------- |
-| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，取值范围为[0, 255]的整数，传入的浮点数会截断小数部分取整，取整后的值超出取值范围[0, 255]为非法值，接口会抛出401异常。 |
-| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，取值范围为[0, 255]的整数，传入的浮点数会截断小数部分取整，取整后的值超出取值范围[0, 255]为非法值，接口会抛出401异常。   |
-| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，取值范围为[0, 255]的整数，传入的浮点数会截断小数部分取整，取整后的值超出取值范围[0, 255]为非法值，接口会抛出401异常。   |
-| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，取值范围为[0, 255]的整数，传入的浮点数会截断小数部分取整，取整后的值超出取值范围[0, 255]为非法值，接口会抛出401异常。   |
+| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。 |
+| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。   |
+| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。   |
+| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，取值范围为[0, 255]的整数，传入的浮点数会向下取整。   |
 
 **错误码：**
 
@@ -411,7 +411,7 @@ ArkTS-Sta: setAlpha(alpha: int): void
 
 | 参数名 | 类型   | 必填 | 说明                                     |
 | ------ | ------ | ---- | ---------------------------------------- |
-| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | 用于表示透明度的取值范围为[0, 255]的整数，传入的浮点数会截断小数部分取整，取整后的值超出取值范围[0, 255]为非法值，接口会抛出401异常。 |
+| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | 用于表示透明度的取值范围为[0, 255]的整数，传入的浮点数会向下取整。 |
 
 **错误码：**
 
