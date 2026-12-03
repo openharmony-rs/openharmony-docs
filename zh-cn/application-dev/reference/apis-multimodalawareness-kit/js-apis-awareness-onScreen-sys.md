@@ -511,7 +511,7 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用，在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -547,6 +547,22 @@ try {
   onScreen.unsubscribe(onscreenAwarenessCap, (info: onScreen.OnscreenAwarenessInfo[]) => {
     console.info(`unsubscribe resultCode: ${info[0].resultCode}`);
   });
+} catch (err) {
+  console.error(`unsubscribe failed, Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+**MagicPointer（关闭灵动光标悬停感知）示例**：
+
+需设置groupId为'MagicPointer'。解订阅成功后，会停止触发回调。
+```ts
+import { onScreen } from '@kit.MultimodalAwarenessKit';
+let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
+  groupId: 'MagicPointer'
+}
+
+try {
+  onScreen.unsubscribe(onscreenAwarenessCap);
 } catch (err) {
   console.error(`unsubscribe failed, Code: ${err.code}, message: ${err.message}`);
 }
@@ -915,7 +931,7 @@ apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions)
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用，在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
