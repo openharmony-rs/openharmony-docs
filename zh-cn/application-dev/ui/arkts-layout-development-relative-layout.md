@@ -139,7 +139,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
     right: { anchor: '__container__', align: HorizontalAlign.End }
   } as AlignRuleOption
   let marginLeft: Margin = { left: 20 }
-  let borderWidth: BorderOptions = { width: 2, color: '#6699FF' }
+  let bwc: BorderOptions = { width: 2, color: '#6699FF' }
   
   @Entry
   @Component
@@ -167,7 +167,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
         .id('row2')
       }.width(300).height(300)
       .margin(marginLeft)
-      .border(borderWidth)
+      .border(bwc)
     }
   }
   ```
@@ -252,7 +252,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
     left: { anchor: 'row1', align: HorizontalAlign.Start }
   } as AlignRuleOption
   let marginLeft001: Margin = { left: 20 }
-  let borderWidth001: BorderOptions = { width: 2, color: '#6699FF' } as BorderOptions
+  let bwc001: BorderOptions = { width: 2, color: '#6699FF' } as BorderOptions
   
   @Entry
   @Component
@@ -280,7 +280,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
         .id('row2')
       }.width(300).height(300)
       .margin(marginLeft001)
-      .border(borderWidth001)
+      .border(bwc001)
     }
   }
   ```
@@ -1527,7 +1527,7 @@ struct RelativeGuideLineExample {
 
 屏障（barrier）是容器的一种动态参考边界，它基于一组指定组件的实际位置，计算出它们在特定方向上的公共最远边界。当需要让某个组件参照多个组件的集体边界时使用，例如实现“位于这些组件右侧”或“不与其他任何组件重叠”等效果。
 
-屏障可以有上下左右四个方向。垂直方向（TOP，BOTTOM）的屏障仅能作为组件的水平方向锚点，用作垂直方向锚点时值为0；水平方向（LEFT，RIGHT）的屏障仅能作为组件的垂直方向锚点，用作水平方向锚点时值为0。
+屏障可以有上下左右四个方向。水平屏障线（TOP，BOTTOM）仅能作为组件的垂直方向锚点（top或bottom），用作水平方向锚点时位置视为0；垂直屏障线（LEFT，RIGHT）仅能作为组件的水平方向锚点（left或right），用作垂直方向锚点时位置视为0。
 
 与静态的guideline不同，barrier会随参照组件位置变化而自动更新，只需定义实际需要的方向即可。
 
