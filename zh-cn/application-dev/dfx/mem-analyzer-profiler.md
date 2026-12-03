@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照、native堆分配、ArkTS句柄分配、文件描述符、DMA、线程、匿名共享内存等10种内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
+profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照、native堆分配、ArkTS句柄分配、文件描述符、DMA、线程、匿名共享内存共10种内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
 
 > **说明：**
 >
@@ -31,20 +31,20 @@ profiler子命令的使用方式如下：
 mem-analyzer profiler [参数] <目标应用>
 ```
 
-`<目标应用>`指定待采集的应用包名（如`com.example.app`）或应用名（如`内存泄漏演示`），支持模糊匹配。采集`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型时，也可传入系统进程名（如`render_service`）。`--list-apps`模式下可省略。
+`<目标应用>`指定待采集的应用包名（如`com.example.app`）或应用名（如`内存泄漏演示`）：包名须精确匹配（不区分大小写），应用名支持模糊匹配。采集`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型时，也可传入系统进程名（如`render_service`）。`--list-apps`模式下可省略。
 
 profiler子命令支持的参数及其功能如下：
 
 | 参数名 | 功能描述 |
 |---|---|
 | `-c, --category <CATEGORY>` | 采集类型：<br>nativeheap（默认）：采集native堆内存分配（malloc/free）调用栈。<br>nativeleaks：采集native堆内存分配调用栈，并额外导出不可达内存泄漏快照，用于泄漏过滤。<br>snapshot：采集ArkTS虚拟机堆内存快照。<br>globalhandle：采集ArkTS全局句柄（Global Handle）分配。<br>localhandle：采集ArkTS局部句柄（Local Handle）分配，需应用冷启动。<br>allhandle：同时采集ArkTS局部句柄和全局句柄分配，需应用冷启动。<br>fd：采集文件描述符分配。<br>dma：采集DMA/ION内存分配。<br>thread：采集线程创建和销毁调用栈。<br>ashmem：采集匿名共享内存分配。<br>**说明：**<br>部分采集类型支持缩写：nativeheap（nh、native）、nativeleaks（nl）、snapshot（snap、sn）、globalhandle（global、gh）、localhandle（local、lh）、allhandle（handle、ah）。<br>采集snapshot需设备API版本不低于24，采集其他类型需不低于26。 |
-| `-t <SECONDS>` | 采集时长，单位秒，默认120。`snapshot`类型不指定该参数时为单次导出；指定后进入持续采集模式。其他类型为指定[hiprofiler](hiprofiler.md)采集时长 |
+| `-t <SECONDS>` | 采集时长，单位秒，默认120。`snapshot`类型不指定该参数时为单次导出；指定后进入持续采集模式。其他类型为指定[hiprofiler](hiprofiler.md)采集时长。 |
 | `--device <ID>` | 目标设备序列号，取值为`hdc list targets`的输出。仅连接1台设备时可省略；连接2台及以上设备时必填。 |
 | `-d, --out-dir <DIR>` | 输出目录，默认当前目录下的`out`目录。 |
 | `-o, --auto-open` | 采集完成后自动生成HTML分析报告，并在默认浏览器中打开。 |
 | `-S, --so-dir <DIR>` | native `.so`符号表目录，用于离线符号化。对`snapshot`类型无效，对其他类型在`-o`生成报告时透传给trace或tshandle。 |
-| `--sourcemap <PATH>` | sourceMap文件或目录（含`sourceMaps.map`），用于还原混淆的源码路径。仅`snapshot`类型在`-o`生成报告时生效。 |
-| `--namecache <PATH>` | nameCache文件或目录（含`nameCache.json`），用于还原混淆的函数或属性名。仅`snapshot`类型在`-o`生成报告时生效。 |
+| `--sourcemap <PATH>` | sourceMap文件或目录（含`sourceMaps.map`），用于还原混淆的源码路径。`-o`生成报告时对`snapshot`及句柄类（`globalhandle`、`allhandle`、`localhandle`）类型生效；`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型请勿指定，trace子命令不支持该参数，指定后会导致报告生成失败。 |
+| `--namecache <PATH>` | nameCache文件或目录（含`nameCache.json`），用于还原混淆的函数或属性名。`-o`生成报告时对`snapshot`及句柄类（`globalhandle`、`allhandle`、`localhandle`）类型生效；`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型请勿指定，trace子命令不支持该参数，指定后会导致报告生成失败。 |
 | `--list-apps` | 列出设备上已安装的应用后退出，不执行采集。 |
 | `-h, --help` | 显示帮助信息。 |
 
@@ -56,9 +56,13 @@ profiler子命令的完整运行流程如下：
 
 确认hdc工具可用且至少有一台设备连接。若hdc未安装或无设备连接，采集终止并给出修复建议。
 
+> **说明：**
+>
+> 指定`--list-apps`时，应用列表查询发生在环境检查之前，此时若hdc不可用或无设备连接，会报应用查询相关错误（见[报错说明](#报错说明)），而非环境检查错误。
+
 **2. 选择目标设备**
 
-根据`--device`参数和设备连接情况确定目标设备：
+工具启动后先根据`--device`参数和设备连接情况确定目标设备：
 
 - 仅连接1台设备时，工具自动锁定该设备，无需手动指定。
 - 连接2台及以上设备时，必须通过`--device`指定目标设备序列号，否则采集终止并列出当前可用设备供选择。
@@ -90,7 +94,7 @@ profiler子命令的完整运行流程如下：
 
 **应用运行状态处理**：
 
-- `nativeheap`、`nativeleaks`、`globalhandle`、`fd`、`dma`、`thread`、`ashmem`类型：若目标应用未运行，工具会通过`aa start`自动拉起。
+- `nativeheap`、`nativeleaks`、`globalhandle`、`fd`、`dma`、`thread`、`ashmem`类型：若目标为已安装应用且未运行，工具会通过`aa start`自动拉起；目标为系统进程时不会被自动拉起，需确保其在采集开始前已运行。
 - `localhandle`、`allhandle`类型：需要应用冷启动才能追踪到局部句柄分配，工具会在采集会话就绪后自动强制停止并重新启动目标应用。
 - `snapshot`类型：需要目标应用已提前运行，否则无法采集。
 
@@ -102,19 +106,19 @@ profiler子命令的完整运行流程如下：
 - **ZIP包**：`globalhandle`、`allhandle`、`localhandle`类型产生`mem_analyzer_hiprofiler_data_*.zip`包，工具会轮询设备目录直到检测到新产生的ZIP文件后拉取。
 - **ArkTS堆快照**：`snapshot`类型产生`.rawheap`文件，工具会轮询设备结果目录直到文件大小稳定后拉取。
 - **泄漏快照**：`nativeleaks`类型额外拉取`memleak-native-orphansnapshot-*.txt`文件，用于后续泄漏过滤。
-- **进程快照**：采集期间，工具会在采集开始和结束时各导出一份目标进程的smaps（或fd列表）快照到会话目录，用于对照分析。
+- **进程快照**：采集期间，工具会在采集开始和结束时各导出一份目标进程的smaps（或fd列表）快照到会话目录，用于对照分析；`snapshot`类型不导出进程快照。
 
-**6. 生成分析报告（可选）**
+**6. 生成分析报告**
 
 指定`-o`时，采集完成后工具会根据采集类型自动调用对应的分析子命令生成HTML报告并在默认浏览器打开：
 
 | 采集类型 | 派发的分析子命令 |
 |---|---|
-| `nativeheap`、`fd`、`dma`、`thread`、`ashmem` | trace（对应资源类别） |
-| `nativeleaks` | trace（带泄漏过滤，使用`-l`传入不可达内存泄漏文件） |
-| `globalhandle`、`allhandle`、`localhandle` | tshandle |
-| `snapshot`（单次导出） | jsleak |
-| `snapshot`（持续采集`-t`） | jsleak对比模式，以开始快照为基线、结束快照为目标生成对比报告 |
+| `nativeheap`、`fd`、`dma`、`thread`、`ashmem` | trace（对应资源类别）。 |
+| `nativeleaks` | trace（带泄漏过滤，使用`-l`传入不可达内存泄漏文件）。 |
+| `globalhandle`、`allhandle`、`localhandle` | tshandle。 |
+| `snapshot`（单次导出） | jsleak。 |
+| `snapshot`（持续采集`-t`） | jsleak对比模式，以开始快照为基线、结束快照为目标生成对比报告。 |
 
 ## 使用示例
 
@@ -135,7 +139,7 @@ mem-analyzer profiler --list-apps
 当应用发生native内存泄漏时，可使用profiler子命令采集native堆内存（默认采集类型），指定`-o`在采集完成后自动生成HTML分析报告。示例命令如下：
 
 ```bash
-mem-analyzer profiler -t 60 com.example.app -o
+mem-analyzer profiler -t 60 -o com.example.app
 ```
 
 采集完成后在当前目录下的`out/nativeheap-com.example.app-<时间戳>/`会话目录中生成htrace采集文件及HTML分析报告，报告展示Top函数及其上游调用者、下游被调用者的调用链，内容参见[trace输出说明](mem-analyzer-trace.md#输出说明)。
@@ -163,7 +167,7 @@ mem-analyzer profiler --device 33Z0224A22021343 -c nativeheap -t 60 com.example.
 当需要分析ArkTS对象泄漏时，可将`-c`指定为`snapshot`，导出ArkTS虚拟机堆内存快照，需目标应用已运行。示例命令如下：
 
 ```bash
-mem-analyzer profiler -c snap com.example.app
+mem-analyzer profiler -c snapshot com.example.app
 ```
 
 采集完成后在当前目录下的`out/snapshot-com.example.app-<时间戳>/`目录中生成`.rawheap`堆快照文件；指定`-o`时会调用jsleak子命令生成HTML分析报告。
@@ -177,7 +181,7 @@ mem-analyzer profiler -c snap com.example.app
 当需要分析一段时间内ArkTS堆内存的增长时，可为`snapshot`指定`-t`进入持续采集模式，会话开始和结束各导出一份快照，配合`-o`生成对比分析报告。示例命令如下：
 
 ```bash
-mem-analyzer profiler -c snap -t 300 -o com.example.app
+mem-analyzer profiler -c snapshot -t 300 -o com.example.app
 ```
 
 采集完成后在`out/snapshot-session-com.example.app-<时间戳>/`目录中生成多份快照文件，通过文件名末尾的`-start`、`-peak`、`-end`区分；`-o`以开始快照为基线、结束快照为目标生成对比分析HTML报告。快照导出时机与对比报告的详细说明见[持续采集ArkTS堆快照](#持续采集arkts堆快照)。
@@ -187,7 +191,7 @@ mem-analyzer profiler -c snap -t 300 -o com.example.app
 当怀疑存在native内存泄漏时，可将`-c`指定为`nativeleaks`，在采集native堆分配调用栈的同时额外导出不可达内存泄漏快照，用于泄漏过滤。示例命令如下：
 
 ```bash
-mem-analyzer profiler -o -c nl com.example.app
+mem-analyzer profiler -c nativeleaks -o com.example.app
 ```
 
 采集完成后生成htrace采集文件及`memleak-native-orphansnapshot-*.txt`泄漏快照文件；指定`-o`时自动调用trace子命令，以`-l`传入泄漏快照生成带泄漏过滤的分析报告，仅统计与可疑泄漏地址关联的调用链。
@@ -197,7 +201,7 @@ mem-analyzer profiler -o -c nl com.example.app
 当需要排查ArkTS句柄（Global Handle/Local Handle）泄漏时，可将`-c`指定为`allhandle`同时采集局部和全局句柄分配，也可单独指定`globalhandle`或`localhandle`。追踪局部句柄需应用冷启动，工具会在采集会话就绪后自动强制停止并重新启动目标应用。示例命令如下：
 
 ```bash
-mem-analyzer profiler -o -c ah com.example.app
+mem-analyzer profiler -c allhandle -o com.example.app
 ```
 
 采集完成后生成`mem_analyzer_hiprofiler_data_*.zip`采集包；指定`-o`时调用tshandle子命令生成跨语言内存分析HTML报告，报告内容参见[tshandle输出说明](mem-analyzer-tshandle.md#输出说明)。
@@ -250,7 +254,7 @@ mem-analyzer profiler -c nativeheap -S ./so_symbols -o com.example.app
 ```bash
 out/<采集类型>-<目标应用>-<时间戳>/
 ├── <采集文件>                    # .htrace / .zip / .rawheap，取决于采集类型
-├── smaps_<时间戳>.txt            # 进程smaps快照（内存类型）
+├── smaps_<时间戳>.txt            # 进程smaps快照（除snapshot、fd外的采集类型）
 ├── fds_<时间戳>.txt              # 进程fd列表快照（fd类型）
 ├── memleak-native-orphansnapshot-<pid>.txt  # 不可达内存泄漏快照（仅nativeleaks类型）
 └── <采集文件名>.html             # 仅当指定-o时生成的分析报告
@@ -272,8 +276,11 @@ out/<采集类型>-<目标应用>-<时间戳>/
 out/snapshot-session-<目标应用>-<时间戳>/
 ├── hidumper-jsheap-...-start.rawheap
 ├── hidumper-jsheap-...-peak.rawheap
-└── hidumper-jsheap-...-end.rawheap
+├── hidumper-jsheap-...-end.rawheap
+└── hidumper-jsheap-...-start-vs-hidumper-jsheap-...-end.html   # 仅当指定-o时生成的对比分析报告
 ```
+
+对比报告文件名为`<开始快照文件名>-vs-<结束快照文件名>.html`，即开始与结束快照的文件名去掉`.rawheap`扩展名后以`-vs-`拼接。
 
 不指定`-t`时为单次导出，目录名不含`session`，只有一份不带角色后缀的快照：
 
@@ -288,7 +295,7 @@ out/snapshot-<目标应用>-<时间戳>/
 
 | 采集类型 | 采集产物文件 |
 |---|---|
-| `snapshot` | `hidumper-jsheap-*`堆快照文件 |
+| `snapshot` | `hidumper-jsheap-*.rawheap`堆快照文件 |
 | `nativeheap` | `mem_analyzer_hiprofiler_data_*.htrace` |
 | `nativeleaks` | `mem_analyzer_hiprofiler_data_*.htrace` + `memleak-native-orphansnapshot-*.txt` |
 | `globalhandle`、`allhandle`、`localhandle` | `mem_analyzer_hiprofiler_data_*.zip` |
@@ -313,28 +320,31 @@ out/snapshot-<目标应用>-<时间戳>/
 >
 > - 若采集内容为空（例如采集期间目标进程未产生对应的内存分配事件），不会生成HTML报告。
 > - `-o`生成的分析报告直接放在采集会话目录内，与分析的采集文件同级。
-> - `-S/--so-dir`、`--sourcemap`、`--namecache`参数会根据采集类型自动透传给对应的分析子命令：`--so-dir`透传给trace和tshandle（native符号化），`--sourcemap`和`--namecache`透传给jsleak（ArkTS反混淆）。
+> - `-S/--so-dir`、`--sourcemap`、`--namecache`参数会根据采集类型自动透传给对应的分析子命令：`--so-dir`透传给trace和tshandle（native符号化），`--sourcemap`和`--namecache`透传给jsleak和tshandle（ArkTS反混淆）。trace子命令不支持`--sourcemap`和`--namecache`，`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型指定这两个参数会导致报告生成失败。
 
 ## 报错说明
 
 | 错误信息 | 原因 | 解决方法 |
 |---|---|---|
-| `Environment check failed: hdc command-line tool not found.` | hdc未安装或未加入PATH | 安装OpenHarmony SDK工具链，将hdc目录加入PATH |
-| `Environment check failed: no connected device detected.` | 无设备连接 | 通过USB连接设备，开启USB调试，运行`hdc list targets`验证 |
-| `Error: cannot determine the target device: 'hdc list targets' returned an entry this tool cannot recognize...` | 连接1台设备但hdc输出含无法识别的行 | 使用`--device`显式指定目标设备序列号 |
-| `[Fail]Not match target founded, check connect-key please` | `--device`指定的设备序列号不匹配当前已连接设备 | 运行`hdc list targets`查看可用设备，使用正确的序列号 |
-| `Error: --device requires a non-empty value` | `--device`传了空值 | 提供有效的设备序列号，或省略`--device`由工具自动选择 |
-| `Error: invalid category '<值>'. Valid: ...` | `-c`指定了不支持的采集类型 | 使用参数列表中列出的有效值 |
-| `Error: <bundle> is required for capture.` | 未提供目标应用 | 在命令行补充目标应用名称或包名 |
-| `Error: no app matches '<名称>'.` | 传入的应用名未匹配到已安装应用 | 运行`mem-analyzer profiler --list-apps`查看已安装应用，使用正确的名称 |
-| `Error: '<名称>' matches N apps:` | 传入的应用名模糊匹配到多个应用 | 提供更精确的应用名或包名 |
-| `API version check failed: device API version is <实际值>, but this capture type requires >= <要求值>.` | 设备API版本不满足采集类型要求 | 升级设备系统版本，或使用API版本要求更低的采集类型 |
-| `target process '<名称>' is not running; please start the app first` | snapshot采集时目标应用未运行 | 先启动目标应用再执行采集 |
-| `permission check failed: the target app cannot be tuned on this device (release-signed app on a non-root phone)` | 在非root设备上采集release签名应用 | 使用debug签名的应用，或在root设备上采集 |
-| `Failed to load config: failed to open config file: <路径>` | 配置文件缺失或无法打开 | 确认mem-analyzer可执行文件同级`config/profiler/`目录完整 |
+| `Environment check failed: hdc command-line tool not found.` | hdc未安装或未加入PATH。 | 安装OpenHarmony SDK工具链，将hdc目录加入PATH。 |
+| `Environment check failed: no connected device detected.` | 无设备连接。 | 通过USB连接设备，开启USB调试，运行`hdc list targets`验证。 |
+| `No apps found or unable to query device.` | `--list-apps`模式下hdc不可用、无设备连接或无法查询设备应用列表（该查询发生在环境检查之前）。 | 确认hdc已安装并加入PATH、设备已连接且开启USB调试，重新执行`--list-apps`。 |
+| `Error: cannot determine the target device: 'hdc list targets' returned an entry this tool cannot recognize...` | 连接1台设备但hdc输出含无法识别的行。 | 使用`--device`显式指定目标设备序列号。 |
+| `[Fail]Not match target founded, check connect-key please` | `--device`指定的设备序列号不匹配当前已连接设备。 | 运行`hdc list targets`查看可用设备，使用正确的序列号。 |
+| `[Fail]ExecuteCommand need connect-key? please confirm a device by help info` | 连接2台及以上设备且未通过`--device`指定目标设备。 | 通过`--device`指定目标设备序列号（报错信息中会列出当前可用设备）。 |
+| `Error: --device requires a non-empty value` | `--device`传了空值。 | 提供有效的设备序列号，或省略`--device`由工具自动选择。 |
+| `Error: invalid category '<值>'. Valid: ...` | `-c`指定了不支持的采集类型。 | 使用参数列表中列出的有效值。 |
+| `Error: <bundle> is required for capture.` | 未提供目标应用。 | 在命令行补充目标应用名称或包名。 |
+| `Error: no app matches '<名称>'.` | 传入的应用名未匹配到已安装应用。 | 运行`mem-analyzer profiler --list-apps`查看已安装应用，使用正确的名称。 |
+| `Error: '<名称>' matches N apps:` | 传入的应用名模糊匹配到多个应用。 | 提供更精确的应用名或包名。 |
+| `API version check failed: device API version is <实际值>, but this capture type requires >= <要求值>.` | 设备API版本不满足采集类型要求。 | 升级设备系统版本，或使用API版本要求更低的采集类型。 |
+| `target process '<名称>' is not running; please start the app first` | snapshot采集时目标应用未运行。 | 先启动目标应用再执行采集。 |
+| `permission check failed: the target app cannot be tuned on this device (release-signed app on a non-root phone)` | 在非root设备上采集release签名应用。 | 使用debug签名的应用，或在root设备上采集。 |
+| `Failed to load config: failed to open config file: <路径>` | 配置文件缺失或无法打开。 | 确认mem-analyzer可执行文件同级`config/profiler/`目录完整。 |
 | `Error: cannot create the output directory: <路径>` | 输出目录创建失败 | 检查输出目录路径是否有写权限 |
-| `hdc execution failed: <错误>` | hdc命令执行失败 | 错误详情说明参考[hdc命令执行异常](hdc.md#hdc命令执行异常)，确认设备连接正常、目标应用有效 |
-| `Result file export failed:` | 采集结果文件从设备拉取失败 | 确认设备连接稳定，重新执行采集 |
-| `Report: no captured file available to analyze.` | 采集未产生可分析的文件 | 确认采集时长足够、目标进程有内存活动，重新采集 |
-| `Comparison report: could not locate start/end snapshots` | snapshot持续采集未找到开始或结束快照 | 确认采集正常完成，检查会话目录中的快照文件 |
-| `Warning: nativeleaks orphan-snapshot file was not captured; running trace WITHOUT -l leak filtering` | nativeleaks的泄漏快照未获取 | 仅生成普通nativeheap报告；如需泄漏过滤，重新采集 |
+| `hdc execution failed: <错误>` | hdc命令执行失败。 | 错误详情说明参考[hdc命令执行异常](hdc.md#hdc命令执行异常)，确认设备连接正常、目标应用有效。 |
+| `Result file export failed:` | 采集结果文件从设备拉取失败。 | 确认设备连接稳定，重新执行采集。 |
+| `Report: no captured file available to analyze.` | 采集未产生可分析的文件。 | 确认采集时长足够、目标进程有内存活动，重新采集。 |
+| `Comparison report: could not locate start/end snapshots` | snapshot持续采集未找到开始或结束快照。 | 确认采集正常完成，检查会话目录中的快照文件。 |
+| `No new nativeleaks orphan-snapshot file detected within 10s` | nativeleaks采集结束后10秒内未检测到设备侧的泄漏快照文件。 | 非致命告警，`-o`生成报告时将不带`-l`泄漏过滤（见下一行）；如需泄漏过滤，重新采集。 |
+| `Warning: nativeleaks orphan-snapshot file was not captured; running trace WITHOUT -l leak filtering` | nativeleaks的泄漏快照未获取。 | 仅生成普通nativeheap报告；如需泄漏过滤，重新采集。 |
