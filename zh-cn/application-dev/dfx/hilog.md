@@ -106,6 +106,7 @@ HiLog日志系统，提供给系统框架、服务、以及应用，用于打印
 | -m | --stream | &lt;algorithm&gt; | 落盘方式控制。 | 
 | - | - | none | 无压缩方式落盘。 | 
 | - | - | zlib | zlib压缩算法落盘，落盘文件为.gz。 | 
+| - | - | zstd | zstd压缩算法落盘，落盘文件为.zst。 | 
 | -j | --jobid | &lt;jobid&gt; | 设置落盘任务的ID。 | 
 | -p | --privacy | &lt;on/off&gt; | 支持系统调试时日志隐私开关控制。 | 
 | - | - | on | 打开隐私开关，显示&lt;private&gt;。 | 
