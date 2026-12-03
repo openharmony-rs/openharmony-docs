@@ -122,7 +122,7 @@ policy.getNetAccessPolicy().then((policyInfo: policy.NetAccessPolicy) => {
 
 onAppNetAccessPolicyChange(callback: Callback\<[NetAccessPolicy](#netaccesspolicy)>): void
 
-注册应用自身联网访问策略发生改变时的回调，应用仅能感知自身联网权限的变化。当本应用的联网策略发生变化时（包括但不限于用户通过**设置** > **移动网络** > **流量管理** > **应用联网**修改联网权限、系统配置刷新、策略删除或重置等场景），触发回调通知，返回应用最新的联网策略。每次注册将替换此前注册的回调，同一事件仅最后一次注册的回调生效。注册本事件不会立即回调当前联网策略，如需获取当前联网策略，请调用[getNetAccessPolicy()](#policygetnetaccesspolicy)。
+注册应用自身联网访问策略发生改变时的回调，应用仅能感知自身联网权限的变化。当本应用的联网策略发生变化时（用户通过**设置** > **移动网络** > **流量管理** > **应用联网**修改联网权限），触发回调通知，返回应用最新的联网策略。每次注册将替换此前注册的回调，同一事件仅最后一次注册的回调生效。注册本事件不会立即回调当前联网策略，如需获取当前联网策略，请调用[getNetAccessPolicy()](#policygetnetaccesspolicy)。
 
 **起始版本：** 26.1.0
 
