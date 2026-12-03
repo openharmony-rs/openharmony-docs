@@ -473,6 +473,20 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](restricted-permissions.md
 
 **Valid since**: 26.0.1
 
+## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
+
+Allows an application to access APIs for fault management in the vehicle system.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
 ## ohos.permission.vehicle.CONTROL_HVAC
 
 Allows an application to set the status of the mating part (air conditioner).
