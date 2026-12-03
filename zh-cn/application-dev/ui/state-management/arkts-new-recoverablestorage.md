@@ -134,7 +134,7 @@ class Draft {
 struct MyPage {
   // 连接可恢复状态变量
   @State draft: Draft = RecoverableStorage.connect({
-    component: this,   // 传入当前组件实例
+    component: this, // 传入当前组件实例
     type: Draft,
     key: 'draft',
     defaultCreator: (): Draft => new Draft()
@@ -169,7 +169,7 @@ class Cart {
 struct CartPage {
   // 连接@Observed装饰的对象
   @State cart: Cart = RecoverableStorage.connect({
-    component: this,   // 传入当前组件实例
+    component: this, // 传入当前组件实例
     type: Cart,
     key: 'cart',
     defaultCreator: (): Cart => new Cart()
@@ -213,7 +213,7 @@ class Envelope {
 struct MyPage {
   // 连接可恢复状态变量
   @Local env: Envelope = RecoverableStorage.connect({
-    component: this,   // 传入当前组件实例
+    component: this, // 传入当前组件实例
     type: Envelope,
     key: 'envelope',
     defaultCreator: (): Envelope => new Envelope()
@@ -253,7 +253,7 @@ class CartItem {
 struct CartPage {
   // 连接容器类可恢复变量，defaultSubCreator使元素恢复为CartItem实例
   @State cart: CartItem[] = RecoverableStorage.connect({
-    component: this,   // 传入当前组件实例
+    component: this, // 传入当前组件实例
     type: Array<CartItem>,
     key: 'cartItems',
     defaultCreator: (): CartItem[] => [new CartItem('item 1')],
@@ -294,7 +294,7 @@ class BigDraft {
 struct BigPage {
   // 连接可恢复状态变量并注册错误回调
   @State big: BigDraft = RecoverableStorage.connect({
-    component: this,   // 传入当前组件实例
+    component: this, // 传入当前组件实例
     type: BigDraft,
     key: 'bigDraft',
     defaultCreator: (): BigDraft => new BigDraft(),
