@@ -5,7 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0723db106ec31b5c9a6ffea9cffe847239c5f41c translatedAt=2026-11-12T03:37:47.717Z pushedAt=2026-11-13T01:22:56.082Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3654f4a79d004e1e17dc3f1434ce0a66893a5bd9 translatedAt=2026-11-28T06:14:30.178Z pushedAt=2026-11-30T11:30:39.411Z nl=1 -->
 
 More often than not, you may need to display images in your application, for example, icons in buttons, online images, and local images. In such cases, the **Image** component is used, which supports multiple image formats (including PNG, JPG, and JPEG), excluding APNG and SVGA. For details about the supported formats and usage, see [Image](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md).
 
@@ -29,7 +29,7 @@ Images can be categorized into three types: archived files, pixel maps, and draw
 
 ### Archived Data Sources
 
-Archived data sources can be classified into local resources, network resources, **Resource** objects, media library assets, and Base64 resources.
+Archived data sources can be classified into local resources, network resources, **Resource** objects, media library resources, and Base64 resources.
 
 - Local resources
 
@@ -795,6 +795,55 @@ Generally, the image loading process is performed asynchronously to avoid blocki
   ```
 
 <!--RP2--><!--RP2End-->
+### Enabling Image AI Analysis
+
+This example uses the [enableAnalyzer](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#enableanalyzer11) API to enable image AI analysis.
+<!--RP4-->
+```ts
+import { image } from '@kit.ImageKit';
+
+@Entry
+@Component
+struct ImageExample4 {
+  @State imagePixelMap: image.PixelMap | undefined = undefined;
+  private aiController: ImageAnalyzerController = new ImageAnalyzerController();
+  private options: ImageAIOptions = {
+    types: [ImageAnalyzerType.SUBJECT, ImageAnalyzerType.TEXT],
+    aiController: this.aiController
+  };
+
+  async aboutToAppear() {
+    // $r('app.media.app_icon') needs to be replaced with the developer's required image resource file.
+    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.app_icon'));
+  }
+
+  build() {
+    Column() {
+      Image(this.imagePixelMap, this.options)
+        .enableAnalyzer(true)
+        .width(200)
+        .height(200)
+        .margin({bottom:10})
+      Button('getTypes', { type: ButtonType.Circle, stateEffect: false })
+        .width(100)
+        .height(100)
+        .onClick(() => {
+          this.aiController.getImageAnalyzerSupportTypes();
+        })
+    }
+  }
+  private async getPixmapFromMedia(resource: Resource) {
+    let unit8Array = await this.getUIContext().getHostContext()?.resourceManager?.getMediaContent(resource.id);
+    let imageSource = image.createImageSource(unit8Array?.buffer.slice(0, unit8Array.buffer.byteLength));
+    let pixelMap: image.PixelMap = await imageSource.createPixelMap({
+      desiredPixelFormat: image.PixelMapFormat.RGBA_8888
+    });
+    await imageSource.release();
+    return pixelMap;
+  }
+}
+```
+<!--RP4End-->
 
 ## Event Calling
 

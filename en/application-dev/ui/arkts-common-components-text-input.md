@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0343ad56d42e26eda6bc28a12b6d16a9b839072e translatedAt=2026-11-12T03:37:03.254Z pushedAt=2026-11-13T01:10:23.382Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b2ac4467b9ed465dc61f2b81e0331f8787b64209 translatedAt=2026-11-28T06:14:08.934Z pushedAt=2026-11-30T11:22:28.997Z nl=1 -->
 
 
 TextInput and TextArea are input box components used to respond to user input, such as input in comment sections, chat boxes, and forms. They can also be combined with other components to build functional pages, for example, login and registration pages. For details, see the API documentation for [TextInput](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md) and [TextArea](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md). Search is a special input box component called a search box, which includes a search icon in its default style. For details, see the API documentation for [Search](../reference/apis-arkui/arkui-ts/ts-basic-components-search.md).
@@ -189,6 +189,7 @@ TextInput({
 ### Setting the Auto-Fill Type of the Input Box
 
 The input box allows you to set the auto-fill type through the [contentType](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#contenttype12) attribute. For supported types, see [ContentType](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#contenttype12).
+
 <!-- @[auto_fill](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/AutoFill.ets) -->
 
 ``` TypeScript
@@ -200,6 +201,31 @@ TextInput({ placeholder: $r('app.string.Auto_Fill_PlaceHolder') })
   .contentType(ContentType.EMAIL_ADDRESS)
 ```
 
+The TextArea component can use the [contentType](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md#contenttype12) and [enableAutoFill](../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md#enableautofill12) attributes to set the autofill type, as shown in the following example:
+
+<!-- @[auto_fill_textarea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/AutoFill.ets) -->
+
+``` TypeScript
+// Email address autofill type.
+// Replace $r('app.string.Auto_Fill_Email_PlaceHolder') with the actual resource file. In this example, the value of the resource file is "input your email...".
+TextArea({ placeholder: $r('app.string.Auto_Fill_Email_PlaceHolder') })
+  .width('95%')
+  .height(40)
+  .margin(20)
+  .contentType(ContentType.EMAIL_ADDRESS)
+  .enableAutoFill(true)
+  .maxLength(20)
+// Street address autofill type.
+// Replace $r('app.string.Auto_Fill_Street_PlaceHolder') with the actual resource file. In this example, the value of the resource file is "input your street address...".
+TextArea({ placeholder: $r('app.string.Auto_Fill_Street_PlaceHolder') })
+  .width('95%')
+  .height(40)
+  .margin(20)
+  .contentType(ContentType.FULL_STREET_ADDRESS)
+  .enableAutoFill(true)
+  .maxLength(20)
+```
+<!--RP3--><!--RP3End-->
 
 ## Binding Text Input Box Events
 
@@ -312,25 +338,25 @@ The content carried by TextInput and TextArea components is plain text, without 
 
 When text in the input box is selected, a menu containing cut, copy, translate, and share options appears.
 
-TextInput:
+- TextInput
 
-<!-- @[select_textinput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectMenu.ets) -->
+  <!-- @[select_textinput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectMenu.ets) -->
 
-``` TypeScript
-// Replace $r('app.string.show_selected_menu') with the actual resource file. In this example, the value of the resource file is "This is a piece of text used to demonstrate the selection menu."
-TextInput({ text: $r('app.string.show_selected_menu') })
-```
+  ``` TypeScript
+  // Replace $r('app.string.show_selected_menu') with the actual resource file. In this example, the value of the resource file is "This is a piece of text used to display the selected menu".
+  TextInput({ text: $r('app.string.show_selected_menu') })
+  ```
 
-![TextInput_select_menu](figures/TexInput_select_menu.jpg)
+  ![TextArea_select_menu](figures/TextArea_select_menu.jpg)
 
-TextArea:
+- TextArea
 
-<!-- @[select_textarea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectMenu.ets) -->
+  <!-- @[select_textarea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectMenu.ets) -->
 
-``` TypeScript
-// Replace $r('app.string.show_selected_menu') with the actual resource file. In this example, the resource file has the value "This is a piece of text used to demonstrate the selected menu."
-TextArea({ text: $r('app.string.show_selected_menu') })
-```
+  ``` TypeScript
+  // Replace $r('app.string.show_selected_menu') with the actual resource file. In this example, the value of this resource file is "This is a piece of text used to display the selected menu".
+  TextArea({ text: $r('app.string.show_selected_menu') })
+  ```
 
 ![TextArea_select_menu](figures/TextArea_select_menu.jpg)
 
@@ -533,11 +559,54 @@ TextInput({ text: $r('app.string.Service_MenuItems_Text') })
   .margin({ top: 100 })
   .copyOption(CopyOptions.InApp)
 ```
-
-
-
-
 <!--Del--> <!--DelEnd-->
+
+### Setting the AI Menu for Text Selection
+
+Starting from API version 22, the TextInput, TextArea, and Search components support configuring the text selection AI menu through the [enableSelectedDataDetector](../reference/apis-arkui/arkui-ts/ts-basic-components-textinput.md#enableselecteddatadetector22) attribute. When enabled, AI entity recognition options are displayed in the text selection menu when text is selected. For example, when a URL is selected, the **Open Link** option is displayed in the menu.
+
+- TextInput
+
+  <!-- @[selectedDataDetector_textinput](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectedDataDetector.ets) -->
+
+  ``` TypeScript
+  // Replace $r('app.string.SelectedDataDetector_Text_One') with the actual resource file. In this example, the value of the resource file is "example URL: www.example.com".
+  TextInput({ text: $r('app.string.SelectedDataDetector_Text_One') })
+    .copyOption(CopyOptions.LocalDevice)
+    .enableSelectedDataDetector(true)
+    .border({ width: 1, color: Color.Black })
+    .height(100)
+    .margin(10)
+  ```
+
+- TextArea
+
+  <!-- @[selectedDataDetector_textarea](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectedDataDetector.ets) -->
+
+  ``` TypeScript
+  // Replace $r('app.string.SelectedDataDetector_Text_One') with the actual resource file. In this example, the value of the resource file is "example URL: www.example.com".
+  TextArea({ text: $r('app.string.SelectedDataDetector_Text_One') })
+    .copyOption(CopyOptions.LocalDevice)
+    .enableSelectedDataDetector(true)
+    .border({ width: 1, color: Color.Black })
+    .height(100)
+    .margin(10)
+  ```
+
+- Search
+
+  <!-- @[selectedDataDetector_search](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/textInput/SelectedDataDetector.ets) -->
+
+  ``` TypeScript
+  // Replace $r('app.string.SelectedDataDetector_Text_One') with the actual resource file. In this example, the value of the resource file is "example URL: www.example.com".
+  Search({ value: $r('app.string.SelectedDataDetector_Text_One') })
+    .copyOption(CopyOptions.LocalDevice)
+    .enableSelectedDataDetector(true)
+    .border({ width: 1, color: Color.Black })
+    .height(100)
+    .margin(10)
+  ```
+<!--RP2--><!--RP2End-->
 
 ## Setting Input Box Avoidance
 

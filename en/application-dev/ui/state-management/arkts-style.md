@@ -5,7 +5,7 @@
 <!--Designer: @VictorS67-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @BIYynNe-->
-<!-- md-trans-meta sourceCommit=c43f545993abb1b7c978ab69ae099e2e7ecdd06c translatedAt=2026-11-03T06:38:46.670Z pushedAt=2026-11-03T08:06:49.443Z nl=1 -->
+<!-- md-trans-meta sourceCommit=285e9af247851fa6a0d7b24c04033e75685c8b2b translatedAt=2026-11-28T07:12:02.673Z pushedAt=2026-11-30T10:56:05.732Z nl=1 -->
 
 If the style of each component must be set separately, a large amount of repetitive style setup code is generated during development. Although you can copy and paste the code, ArkUI provides the [\@Styles](../../reference/apis-arkui/arkui-ts/ts-custom-component-decorator-styles.md#styles) decorator to extract common styles for reuse, keeping the code concise and easy to maintain.
 
@@ -13,15 +13,17 @@ If the style of each component must be set separately, a large amount of repetit
 
 \@Styles also supports declaring the effective system version range of a style through the version condition parameter (VersionCondition), enabling style isolation by system version. For details, see [Version Condition Parameter (VersionCondition)](#version-condition-parameter-versioncondition).
 
-> **Description**
+> **NOTE**
 >
-> This is supported since API version 9.
+> Supported since API version 9.
 >
-> Since API version 9, this decorator is supported in ArkTS cards.
+> Since API version 9, this decorator can be used in ArkTS widgets.
 >
-> Since API version 11, this decorator is supported in atomic services.
+> Since API version 11, this decorator can be used in atomic services.
 >
-> Since API version 26.1.0, the \@Styles decorator supports passing an optional version condition parameter (VersionCondition) in the call form `@Styles({...})` to declare the effective system version range of a style.
+> Since API version 26.1.0, the \@Styles decorator supports passing in an optional version condition parameter (VersionCondition) in the call form `@Styles({...})` to declare the system version range in which the style takes effect.
+>
+> Since API version 26.1.0, the \@Styles decorator supports same-type nesting, that is, other methods decorated by \@Styles can be called in the method decorated by \@Styles, and the [Version Condition Parameter (VersionCondition)](#version-condition-parameter-versioncondition) is supported during nesting.
 
 ## How to Use
 
@@ -30,6 +32,8 @@ If the style of each component must be set separately, a large amount of repetit
 - \@Styles can be defined within a component or globally. When it is defined globally, the **function** keyword must precede the method name. When it is defined within a component, the **function** keyword is not required. For details, see [Using Component-Local and Global \@Styles](#using-component-local-and-global-styles).
 
 - The priority of \@Styles defined within a component is higher than that of global \@Styles. The framework preferentially searches for \@Styles within the current component. If it is not found, the framework searches globally.
+
+- Since API version 26.1.0, \@Styles supports same-type nesting, that is, other methods decorated by \@Styles can be called in the method decorated by \@Styles. The [Version Condition Parameter (VersionCondition)](#version-condition-parameter-versioncondition) is supported during nesting. For a \@Styles method that carries a version condition, its style takes effect only within the declared system version range. For details, see [\@Styles Usage of Same-Type Nesting](#styles-usage-of-same-type-nesting).
 
 > **NOTE**
 >
@@ -269,7 +273,7 @@ After being called in a component, the style takes effect normally when the devi
 const lowVersionStyleText: string = 'Lower version performance';
 const hightVersionStylesText: string = 'Higher version performance';
 
-// Low-version adaptation style: takes effect only when the system version is greater than or equal to API version 12 and less than API version 18.
+// Lower version adaptation style: takes effect only when the system version is greater than or equal to 12 and less than 26.0.0.
 // '5.0.0' is equivalent to 12 and '12', all representing system version 5.0.0.
 @Styles({ minApiVersion: '5.0.0', maxApiVersion: '26.0.0' })
 function lowVersionStyle() {
@@ -278,7 +282,7 @@ function lowVersionStyle() {
   .height(60)
 }
 
-// High-version style: takes effect only when the system version is greater than or equal to API Version 26.0.0.
+// Higher version adaptation style: takes effect only when the system version is greater than or equal to 26.0.0.
 @Styles({ minApiVersion: '26.0.0' })
 function highVersionStyle() {
   .backgroundColor('#64bb5c')
@@ -310,4 +314,58 @@ struct VersionConditionUseDemo {
 
 ![](figures/arkts-styles-versionCondition-high.png)
 
-<!--no_check-->
+### \@Styles Usage of Same-Type Nesting
+
+Starting from API version 26.1.0, \@Styles supports same-type nesting, that is, in the \@Styles decorated method, other \@Styles decorated methods can be called to combine and reuse styles layer by layer. The \@Styles method called in a nested manner supports carrying a [version condition parameter](#version-condition-parameter-versioncondition), and its style takes effect only within the declared system version range; when outside the range, that part of the style produces no effect. In the following example, the nested style calls the public style, the lower version style, and the higher version style at the same time, and the corresponding style is automatically presented when the device system version is within the corresponding range:
+<!-- @[Styles_Nested](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ComponentExtension/entry/src/main/ets/pages/StylesDecorator/StylesNested.ets) -->
+
+``` TypeScript
+// Public style: does not carry a version condition and takes effect on all system versions.
+@Styles
+function commonStyle() {
+  .width('90%')
+  .height(60)
+}
+
+// Lower version style: takes effect only when the system version is greater than or equal to 12 and less than 26.0.0.
+@Styles({ minApiVersion: 12, maxApiVersion: '26.0.0' })
+function lowVersionNestedStyle() {
+  .backgroundColor('#f7ce00')
+}
+
+// Higher version style: takes effect only when the system version is greater than or equal to 26.0.0.
+@Styles({ minApiVersion: '26.0.0' })
+function highVersionNestedStyle() {
+  .backgroundColor('#64bb5c')
+}
+
+// Nested style: nests calls to the public style, lower version style, and higher version style, and automatically presents the corresponding style when the device system version is within the corresponding range.
+@Styles
+function nestedStyle() {
+  .commonStyle()
+  .lowVersionNestedStyle()
+  .highVersionNestedStyle()
+}
+
+@Entry
+@Component
+struct NestedStylesUseDemo {
+  build() {
+    Column({ space: 30 }) {
+      Text('FancyA')
+        .nestedStyle()
+    }
+    .width('90%')
+    .margin(20)
+    .borderWidth(1)
+  }
+}
+```
+
+**On devices with a system version earlier than API version 26.0.0, the behavior is as follows:**
+
+![](figures/arkts-styles-nested-low.png)
+
+**On devices with a system version equal to or later than API version 26.0.0, the behavior is as follows:**
+
+![](figures/arkts-styles-nested-high.png)

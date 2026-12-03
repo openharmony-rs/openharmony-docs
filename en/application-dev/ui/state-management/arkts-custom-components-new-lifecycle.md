@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=616154547bd460b9fc2ce4c0e0aaaea2da3ac21a translatedAt=2026-09-21T10:50:21.042Z pushedAt=2026-09-23T07:40:05.653Z -->
+<!-- md-trans-meta sourceCommit=483168b94fb3168415e100d3f4b27be616e09f1d translatedAt=2026-11-28T07:01:23.895Z pushedAt=2026-11-30T08:42:35.601Z nl=1 -->
 
 ## Overview
 
@@ -350,7 +350,7 @@ struct TabsComponent {
 }
 ```
 
-The subpage information is configured in the configuration file **route_map.json** as follows:
+The subpage information is configured in the system configuration file `router_map.json` as follows:
 ```json5
 {
   "routerMap": [
@@ -373,7 +373,7 @@ Configure the **routerMap** route mapping in the **module.json5** configuration 
 {
   "module": {
     // ···
-    "routerMap": "$profile:route_map",
+    "routerMap": "$profile:router_map",
     // ···
   }
 }
