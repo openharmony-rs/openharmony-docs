@@ -855,7 +855,7 @@ try {
 
 setControlPanelRestricted(restricted: boolean): Promise\<void\>
 
-设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置白名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetControlPanelTopToggleListForAccount)和[setControlPanelQuickToggleListForAccount](#devicesettingssetControlPanelQuickToggleListForAccount)配置。
+设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置可用名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetControlPanelTopToggleListForAccount)和[setControlPanelQuickToggleListForAccount](#devicesettingssetControlPanelQuickToggleListForAccount)配置。
 
 本接口为设备级设置，对所有用户生效并在重启后保持，多个管理员调用时以最后一次成功设置为准。可通过[getControlPanelRestricted](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
 
@@ -957,7 +957,7 @@ async function getControlPanelRestricted(): Promise<void> {
 
 setControlPanelTopToggleListForAccount(toggleList: Array\<ControlPanelTopToggleType\>, accountId: number): Promise\<void\>
 
-设置控制中心1×2区域开关项可用名单，对指定用户生效。需先调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式，可用名单设置后才会立即生效，无需重启。管控模式未启用时可用名单仍会保存，但不会裁剪图标。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的白名单。多个管理员下发同一用户的可用名单时，以最后一次成功设置为准，不做合并。
+设置控制中心1×2区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的可用名单。多个管理员下发同一用户的可用名单时，以最后一次成功设置为准，不做合并。
 
 **起始版本：** 26.1.0
 
@@ -971,7 +971,7 @@ setControlPanelTopToggleListForAccount(toggleList: Array\<ControlPanelTopToggleT
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| toggleList | Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\> | 是 | 1×2区域开关项白名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
+| toggleList | Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\> | 是 | 1×2区域开关项可用名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
@@ -1015,7 +1015,7 @@ async function setTopToggleList(): Promise<void> {
 
 getControlPanelTopToggleListForAccount(accountId: number): Promise\<Array\<ControlPanelTopToggleType\>\>
 
-查询指定用户控制中心1×2区域开关项可用名单。返回值为已保存的白名单，不受管控模式是否启用影响。白名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)设置。
+查询指定用户控制中心1×2区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)设置。
 
 **起始版本：** 26.1.0
 
@@ -1035,7 +1035,7 @@ getControlPanelTopToggleListForAccount(accountId: number): Promise\<Array\<Contr
 
 | 类型| 说明|
 | --- | --- |
-| Promise\<Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\>\> | Promise对象，返回1×2区域开关项白名单。空数组表示未配置白名单或该区域所有可裁剪图标均隐藏。|
+| Promise\<Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\>\> | Promise对象，返回1×2区域开关项可用名单。空数组表示未配置可用名单或该区域所有可裁剪图标均隐藏。|
 
 **错误码：**
 
@@ -1069,7 +1069,7 @@ async function getTopToggleList(): Promise<void> {
 
 setControlPanelQuickToggleListForAccount(toggleList: Array\<ControlPanelQuickToggleType\>, accountId: number): Promise\<void\>
 
-设置控制中心1×1区域开关项可用名单，对指定用户生效。需先调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式，可用名单设置后才会立即生效，无需重启。管控模式未启用时可用名单仍会保存，但不会裁剪图标。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的白名单。多个管理员下发同一用户的可用名单时，以最后一次成功设置为准，不做合并。
+设置控制中心1×1区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的可用名单。多个管理员下发同一用户的可用名单时，以最后一次成功设置为准，不做合并。
 
 **起始版本：** 26.1.0
 
@@ -1083,7 +1083,7 @@ setControlPanelQuickToggleListForAccount(toggleList: Array\<ControlPanelQuickTog
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| toggleList | Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\> | 是 | 1×1区域开关项白名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
+| toggleList | Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\> | 是 | 1×1区域开关项可用名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
 | accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
 
 **返回值：**
@@ -1127,7 +1127,7 @@ async function setQuickToggleList(): Promise<void> {
 
 getControlPanelQuickToggleListForAccount(accountId: number): Promise\<Array\<ControlPanelQuickToggleType\>\>
 
-查询指定用户控制中心1×1区域开关项可用名单。返回值为已保存的白名单，不受管控模式是否启用影响。白名单通过[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)设置。
+查询指定用户控制中心1×1区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)设置。
 
 **起始版本：** 26.1.0
 
@@ -1147,7 +1147,7 @@ getControlPanelQuickToggleListForAccount(accountId: number): Promise\<Array\<Con
 
 | 类型| 说明|
 | --- | --- |
-| Promise\<Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\>\> | Promise对象，返回1×1区域开关项白名单。空数组表示未配置白名单或该区域所有可裁剪图标均隐藏。|
+| Promise\<Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\>\> | Promise对象，返回1×1区域开关项可用名单。空数组表示未配置可用名单或该区域所有可裁剪图标均隐藏。|
 
 **错误码：**
 
