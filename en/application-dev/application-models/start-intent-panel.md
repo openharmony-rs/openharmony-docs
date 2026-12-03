@@ -25,7 +25,6 @@ You can call the **startAbilityByType** API with a specific service type, such a
 
 - If no matching application exists among the applications installed on the current device, the system automatically displays a dialog box to notify the user that no related application is available (the following figure uses a navigation application match failure as an example). No adaptation is required from the developer.
 
-    ![](./figures/process-start-navigation-panel-no-apps.png)
 
 This method provides the caller with unified, secure, and trusted target applications while reducing the integration cost for the caller.
 
