@@ -77,7 +77,7 @@
 
 ### 注册后台加载任务
 
-若未声明ohos.permission.KEEP_BACKGROUND_RUNNING权限，调用将抛出201错误；系统服务异常时抛出9710003错误；taskInfo参数不合法时抛出9710004错误。错误码详情请参见[backgroundLoader错误码](../reference/apis-backgroundtasks-kit/errorcode-backgroundLoader.md)。
+若未声明ohos.permission.KEEP_BACKGROUND_RUNNING权限，调用将抛出权限错误。错误码详情请参见[backgroundLoader错误码](../reference/apis-backgroundtasks-kit/errorcode-backgroundLoader.md)。
 
 1. 注册后台加载任务。
 
