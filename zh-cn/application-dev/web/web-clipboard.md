@@ -228,7 +228,7 @@ module.json5权限配置：
 ```
 
 
-![clipboard_api](./figures/web-clipboard_api.gif)
+![clipboard_api](./figures/web-clipboard-api.gif)
 
 ## 通过W3C剪贴板事件接口与系统剪贴板交互
 
@@ -336,7 +336,7 @@ struct WebComponent {
 </html>
 ```
 
-![clipboard_event](./figures/web-clipboard_event.gif)
+![clipboard_event](./figures/web-clipboard-event.gif)
 
 ## 设置剪贴板复制范围选项
 
