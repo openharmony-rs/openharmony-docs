@@ -232,7 +232,7 @@ struct MyPage {
 
 ### 保存容器类数据
 
-容器类（Array/Map/Set）须同时传入`defaultSubCreator`，作为容器元素构造器，使元素恢复为类实例。
+容器类（Array/Map/Set）须同时传入`defaultSubCreator`，作为容器元素构造器，使元素恢复为类实例。示例中点击add item可向容器中添加元素。
 
 <!-- @[recoverable_storage_container](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageContainer.ets) -->
 
@@ -256,12 +256,17 @@ struct CartPage {
     component: this,   // 传入当前组件实例
     type: Array<CartItem>,
     key: 'cartItems',
-    defaultCreator: (): CartItem[] => [],
+    defaultCreator: (): CartItem[] => [new CartItem('item 1')],
     defaultSubCreator: (): CartItem => new CartItem()
   });
 
   build() {
     Column() {
+      // 添加一个容器元素
+      Button('add item')
+        .onClick(() => {
+          this.cart.push(new CartItem(`item ${this.cart.length + 1}`));
+        })
       ForEach(this.cart, (item: CartItem) => {
         Text(item.name)
       }, (item: CartItem) => item.name)
