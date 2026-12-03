@@ -102,7 +102,7 @@
 7. 添加围栏。
 
    <!-- @[geofence_add_fence](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/LocationKit/entry/src/main/ets/location/pages/GeofencePage.ets) -->
-
+   
    ``` TypeScript
    // 把创建的通知对象存入Array中，存入顺序与transitionStatusList一致
    let notificationRequestList: notificationManager.NotificationRequest[] =
@@ -116,15 +116,15 @@
      // 地理围栏事件对应的通知对象，该参数为可选
      notifications: notificationRequestList,
      // 用于监听围栏事件的callback
-     geofenceTransitionCallback: (err : BusinessError, transition : geoLocationManager.GeofenceTransition) => {
+     geofenceTransitionCallback: (err: BusinessError, transition: geoLocationManager.GeofenceTransition) => {
        if (err) {
          console.error('geofenceTransitionCallback: err=' + JSON.stringify(err));
        }
        if (transition) {
          console.info('GeofenceTransition: ' + JSON.stringify(transition));
        }
+       // ...
      }
-     // ...
    }
    try {
      // 添加围栏
@@ -132,15 +132,15 @@
        geoLocationManager.addGnssGeofence(gnssGeofenceRequest).then((id) => {
          // 围栏添加成功后返回围栏ID
          console.info('addGnssGeofence success, fence id: ' + id);
-         // ... 
+         // ...
          fenceId = id;
        }).catch((err: BusinessError) => {
          console.error('addGnssGeofence failed, promise errCode:' + (err as BusinessError).code +
            ',errMessage:' + (err as BusinessError).message);
-         // ... 
+         // ...
        });
      }
-   } catch(error) {
+   } catch (error) {
      console.error('addGnssGeofence failed, err:' + JSON.stringify(error));
      // ...
    }
