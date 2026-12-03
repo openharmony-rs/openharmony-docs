@@ -855,13 +855,13 @@ try {
 
 setControlPanelRestricted(restricted: boolean): Promise\<void\>
 
-设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示白名单中的开关项，未配置白名单时，该区域所有可裁剪图标均隐藏。关闭后，白名单不生效。设置后立即生效，无需重启。
+设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示白名单中的开关项，未配置白名单时，控制中心所有可裁剪图标均隐藏。关闭后，白名单不生效。设置后立即生效，无需重启。
 
 本接口为设备级设置，对所有用户生效并在重启后保持，多个管理员调用时以最后一次成功设置为准。
 
 > **说明：**
 >
-> - 可通过[getControlPanelRestricted](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
+> 可通过[getControlPanelRestricted](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
 
 **起始版本：** 26.1.0
 
@@ -875,7 +875,7 @@ setControlPanelRestricted(restricted: boolean): Promise\<void\>
 
 | 参数名| 类型| 必填| 说明|
 | --- | --- | --- | --- |
-| restricted | boolean | 是 | 是否启用控制中心图标裁剪管控模式。**true**表示启用；**false**表示关闭。|
+| restricted | boolean | 是 | 是否启用控制中心图标裁剪管控模式。true表示启用；false表示关闭。|
 
 **返回值：**
 
@@ -918,7 +918,7 @@ getControlPanelRestricted(): Promise\<boolean\>
 > **说明：**
 >
 > - 可通过[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)设置管控模式。
-> - 任意管理员查询均返回同一设备级状态。
+> - 当前设备的任意管理员查询均返回当前设备级的管控状态。
 
 **起始版本：** 26.1.0
 
@@ -932,7 +932,7 @@ getControlPanelRestricted(): Promise\<boolean\>
 
 | 类型| 说明|
 | --- | --- |
-| Promise\<boolean\> | Promise对象，返回管控模式状态。**true**表示已启用；**false**表示未启用。|
+| Promise\<boolean\> | Promise对象，返回管控模式状态。true表示已启用；false表示未启用。|
 
 **错误码：**
 
