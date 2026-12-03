@@ -341,6 +341,8 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **授权方式**：系统授权（system_grant）
 
+**支持设备**：PC/2in1 | Tablet
+
 **起始版本**：14
 
 ## ohos.permission.kernel.ALLOW_WRITABLE_CODE_MEMORY
@@ -547,6 +549,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 
 **变更信息**：API 8-15该权限仅向系统应用开放；从API 16开始，在PC/2in1设备上面向普通应用开放，在其余设备上仍仅面向系统应用开放。
 
+<!--Del-->
 ## ohos.permission.kernel.ALLOW_USE_JITFORT_INTERFACE
 
 允许应用调用JITFort接口更新MAP_FORT内存的内容。
@@ -558,6 +561,7 @@ HarmonyAppProvision配置文件示例如下所示，修改"bundle-info" &gt; "ap
 **授权方式**：系统授权（system_grant）
 
 **起始版本**：16
+<!--DelEnd-->
 
 ## ohos.permission.GET_ETHERNET_LOCAL_MAC
 
