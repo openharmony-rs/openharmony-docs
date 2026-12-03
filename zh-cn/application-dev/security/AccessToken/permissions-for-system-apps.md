@@ -485,6 +485,20 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.FAULT_MANAGER_PLATFORM
+
+允许应用访问车机故障管理的接口。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
 ## ohos.permission.vehicle.CONTROL_HVAC
 
 允许应用设置空调对手件状态。
