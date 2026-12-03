@@ -243,18 +243,18 @@ interface AvoidAreaInsets {
    常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
    <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets)-->
-
+   
    ``` TypeScript
    import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { window } from '@kit.ArkUI';
-
+   
    const DOMAIN = 0xF811;
-
+   
    export default class EntryAbility extends UIAbility {
      private mainWindow?: window.Window;
      // ...
-
+   
      private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
        try {
          this.mainWindow = windowStage.getMainWindowSync();
@@ -272,7 +272,7 @@ interface AvoidAreaInsets {
            'Failed to initialize avoid area listener. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
-
+   
      private initSafeArea(win: window.Window): void {
        try {
          // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
