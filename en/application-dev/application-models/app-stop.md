@@ -1,4 +1,4 @@
-# App Exit
+# Application Exit
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=ffae249cba8372405792dfebd7735d396e9522cb translatedAt=2026-12-01T03:27:43.645Z pushedAt=2026-12-02T08:06:56.701Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ffae249cba8372405792dfebd7735d396e9522cb translatedAt=2026-12-01T03:27:43.645Z pushedAt=2026-12-03T08:42:53.687Z nl=1 -->
 
 ## Overview
 

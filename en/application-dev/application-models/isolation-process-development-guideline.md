@@ -1,11 +1,11 @@
-# Independent Process Development Guide
+# Isolation Process Development Guide
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @SKY2001-->
 <!--Designer: @jsjzju-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=ef9f5640dbf3159f6fd5e189934f43e2ec5198be translatedAt=2026-12-01T03:43:29.835Z pushedAt=2026-12-02T10:49:48.495Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ef9f5640dbf3159f6fd5e189934f43e2ec5198be translatedAt=2026-12-01T03:43:29.835Z pushedAt=2026-12-03T08:48:22.455Z nl=1 -->
 
 ## Overview
 

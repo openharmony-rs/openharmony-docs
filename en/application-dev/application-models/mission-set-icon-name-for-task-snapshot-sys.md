@@ -1,4 +1,4 @@
-# Setting the Icon and Name of a Mission Snapshot (for System Applications Only)
+# Setting the Icon and Name of a Task Snapshot (for System Applications Only)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:45:55.617Z pushedAt=2026-12-03T02:30:08.922Z nl=1 -->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:45:55.617Z pushedAt=2026-12-03T08:54:49.903Z nl=1 -->
 
 Setting a unique icon and name for each mission snapshot of an application helps you better manage the missions and functions of the application.
 

@@ -1,4 +1,4 @@
-# Using startAbilityByType to Start an Image Editing Application
+# Launching Image Editing Applications (startAbilityByType)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
@@ -6,7 +6,7 @@
 <!--Designer: @xukeke-->
 <!--Tester: @hid12719688-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=bce4044e54defd81c57412aaf835ada5fc34b28e translatedAt=2026-12-01T03:50:10.266Z pushedAt=2026-12-03T02:41:49.850Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bce4044e54defd81c57412aaf835ada5fc34b28e translatedAt=2026-12-01T03:50:10.266Z pushedAt=2026-12-03T09:05:09.236Z nl=1 -->
 
 ## When to Use
 If an application does not have the image editing capability but needs to edit an image, it can call **startAbilityByType** to start the vertical domain panel that displays available image editing applications, which can be used to edit the image. An image editing application can use the PhotoEditorExtensionAbility to implement an image editing page and register the page with the image editing panel. In this way, its image editing capability is opened to other applications.

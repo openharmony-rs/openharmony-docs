@@ -1,11 +1,11 @@
-# Application- or Component-Level Configuration (Stage Model)
+# Application- or Component-Level Configuration
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=0ea90699c22c82153d76e42b42b6354680202a52 translatedAt=2026-12-01T03:28:23.545Z pushedAt=2026-12-02T08:13:52.030Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0ea90699c22c82153d76e42b42b6354680202a52 translatedAt=2026-12-01T03:28:23.545Z pushedAt=2026-12-03T08:44:26.406Z nl=1 -->
 
 During application development, you must configure tags to identify an application, such as the bundle name and application icon. This topic describes some critical tags.
 

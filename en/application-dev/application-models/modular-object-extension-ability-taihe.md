@@ -1,4 +1,4 @@
-# Implementing IPC Communication for ModularObjectExtensionAbility with Taihe (C/C++)
+# Using Taihe to Implement IPC Communication for ModularObjectExtensionAbility (C/C++)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @yzkp-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=512101d1fad14c8d3375b4a5da81970bd6b91dda translatedAt=2026-12-01T03:46:16.657Z pushedAt=2026-12-03T02:32:59.947Z nl=1 -->
+<!-- md-trans-meta sourceCommit=512101d1fad14c8d3375b4a5da81970bd6b91dda translatedAt=2026-12-01T03:46:16.657Z pushedAt=2026-12-03T08:57:39.161Z nl=1 -->
 
 Starting from API version 26.0.0, [Taihe](ability-terminology.md#taihe) can automatically generate the Proxy/Stub code and type library files required by ModularObjectExtensionAbility (for the related C API definitions, see [modular_object_extension_ability.h](../reference/apis-ability-kit/capi-modular-object-extension-ability-h.md)), shielding the underlying details of IPC communication (such as parameter serialization/deserialization and message code dispatching). This allows developers to focus on interface design and business logic, greatly simplifying the development process of ModularObjectExtensionAbility.
 

@@ -1,11 +1,11 @@
-# (Optional) Using canOpenLink to Check Application Accessibility
+# (Optional) Using canOpenLink to Check Whether an Application Is Accessible
 <!--Kit: Ability Kit-->
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=e614db0ed9ef9e65ff9f340640f4a0fd5317e78d translatedAt=2026-12-01T03:32:32.409Z pushedAt=2026-12-02T06:50:29.182Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e614db0ed9ef9e65ff9f340640f4a0fd5317e78d translatedAt=2026-12-01T03:32:32.409Z pushedAt=2026-12-03T08:47:02.257Z nl=1 -->
 
 ## When to Use
 Before starting application B, application A can call **canOpenLink** to check whether application B is accessible.

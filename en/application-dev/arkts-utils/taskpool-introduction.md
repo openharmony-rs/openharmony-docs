@@ -1,11 +1,11 @@
-# TaskPool
+# TaskPool Introduction
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
 <!--Owner: @wang_zhaoyong-->
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=a477ce6e7c17481f9139c1f0f5963bce793af92a translatedAt=2026-12-01T04:48:53.444Z pushedAt=2026-12-03T06:45:57.279Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a477ce6e7c17481f9139c1f0f5963bce793af92a translatedAt=2026-12-01T04:48:53.444Z pushedAt=2026-12-03T11:11:32.770Z nl=1 -->
 
 TaskPool is designed to provide a multithreaded runtime environment for applications. It helps reduce overall resource consumption and improve system performance. You do not need to manage the thread lifecycle. For details about the APIs and their usage, see [TaskPool](../reference/apis-arkts/js-apis-taskpool.md).
 

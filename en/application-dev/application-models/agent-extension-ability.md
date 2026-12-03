@@ -1,4 +1,4 @@
-# Using the AgentExtensionAbility Component to Implement Agent Services
+# Implement Agent Services Using the AgentExtensionAbility Component
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=0b389d4ab056e712315f81a9963dca752f9df481 translatedAt=2026-12-01T03:24:30.555Z pushedAt=2026-12-02T07:59:55.195Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0b389d4ab056e712315f81a9963dca752f9df481 translatedAt=2026-12-01T03:24:30.555Z pushedAt=2026-12-03T08:37:09.372Z nl=1 -->
 
 ## Overview
 

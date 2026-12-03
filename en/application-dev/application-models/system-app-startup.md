@@ -1,4 +1,4 @@
-# Starting a System Application
+# Launch System Applications
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,7 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=1b1a2102b49263bc89afda200e4331f74bae7b31 translatedAt=2026-12-01T03:59:56.800Z pushedAt=2026-12-03T03:03:34.338Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1b1a2102b49263bc89afda200e4331f74bae7b31 translatedAt=2026-12-01T03:59:56.800Z pushedAt=2026-12-03T09:32:18.382Z nl=1 -->
 
 This topic describes how to start a system application. It also lists the supported redirection capabilities of system applications.
 

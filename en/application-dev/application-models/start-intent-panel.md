@@ -1,4 +1,4 @@
-# Overview of Starting an Application of the Specified Type
+# Overview of Launching the Specified Type of Applications
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
@@ -6,7 +6,7 @@
 <!--Designer: @xukeke-->
 <!--Tester: @lusq-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=163c0089d720b70381fe8f1246a00002090340f4 translatedAt=2026-12-01T03:55:17.719Z pushedAt=2026-12-03T03:01:09.048Z nl=1 -->
+<!-- md-trans-meta sourceCommit=163c0089d720b70381fe8f1246a00002090340f4 translatedAt=2026-12-01T03:55:17.719Z pushedAt=2026-12-03T09:30:50.140Z nl=1 -->
 
 This topic describes how to implement application redirection by specifying an application type instead of a specific application. The following methods are available:
 

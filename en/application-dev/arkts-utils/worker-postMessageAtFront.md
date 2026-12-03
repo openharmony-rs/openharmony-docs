@@ -1,11 +1,11 @@
-# Queue-Jumping Message Communication from Worker to Host Thread
+# Worker Message Queue-Jumping Communication to the Host Thread
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
 <!--Owner: @wang_zhaoyong-->
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=5f2bc820d02c0fb06b1bd1ea2345bc0bf048c408 translatedAt=2026-12-01T04:37:07.630Z pushedAt=2026-12-03T06:49:20.968Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5f2bc820d02c0fb06b1bd1ea2345bc0bf048c408 translatedAt=2026-12-01T04:37:07.630Z pushedAt=2026-12-03T11:15:00.173Z nl=1 -->
 
 ## Scenario Description
 

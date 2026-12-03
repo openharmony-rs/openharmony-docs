@@ -1,11 +1,11 @@
-# Sendable Object Refactoring Practice
+# Sendable Object Transformation Practice
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
 <!--Owner: @wang_zhaoyong-->
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=0644ce800a7ee023cf85610d0947f8a97b4f64b5 translatedAt=2026-12-01T04:24:48.653Z pushedAt=2026-12-03T06:40:14.003Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0644ce800a7ee023cf85610d0947f8a97b4f64b5 translatedAt=2026-12-01T04:24:48.653Z pushedAt=2026-12-03T11:07:33.910Z nl=1 -->
 
 ## Introduction
 

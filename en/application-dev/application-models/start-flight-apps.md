@@ -1,4 +1,4 @@
-# Using startAbilityByType to Start a Flight Application
+# Launching Flight Applications (startAbilityByType)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: AGC-->
@@ -6,7 +6,7 @@
 <!--Designer: @xukeke-->
 <!--Tester: @lusq-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=1ae1a09cda464a3c79f1a0bdf914de646c88037d translatedAt=2026-12-01T03:54:54.549Z pushedAt=2026-12-03T02:59:14.339Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1ae1a09cda464a3c79f1a0bdf914de646c88037d translatedAt=2026-12-01T03:54:54.549Z pushedAt=2026-12-03T09:29:38.527Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of flight applications.
 

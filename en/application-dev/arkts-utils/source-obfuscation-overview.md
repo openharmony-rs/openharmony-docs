@@ -1,11 +1,11 @@
-# Overview of ArkGuard for Source Code Obfuscation
+# Overview of the ArkGuard Source Code Obfuscation Tool
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @oatuwwutao-->
 <!--Designer: @oatuwwutao-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=76413f655ee0ef537da838554c380a0edb4adb50 translatedAt=2026-12-01T04:26:53.218Z pushedAt=2026-12-02T07:41:08.261Z nl=1 -->
+<!-- md-trans-meta sourceCommit=76413f655ee0ef537da838554c380a0edb4adb50 translatedAt=2026-12-01T04:26:53.218Z pushedAt=2026-12-03T11:09:48.597Z nl=1 -->
 
 ArkGuard is a source code obfuscation tool that converts variable, function, class, and file names into short, meaningless identifiers. This makes it harder to deduce code purposes through inspection. Additionally, the shortened names in obfuscated code help reduce package size.
 
