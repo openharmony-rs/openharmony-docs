@@ -9334,3 +9334,45 @@
 **支持设备**：Car
 
 **起始版本**：26.0.1
+
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+ 	 
+允许系统应用接入抬头显示管理服务。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+允许系统应用接入驾驶安全防分心能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+允许系统应用接入驾驶安全车控安全能力。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：Car
+
+**起始版本**：26.0.1

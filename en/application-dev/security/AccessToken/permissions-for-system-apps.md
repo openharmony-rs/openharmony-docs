@@ -9275,3 +9275,45 @@ Allows an application to bind to the automotive ambient light engine service (Aa
 **Supported devices**: cars
 
 **Since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+ 
+Allows a system application to access the head-up display management service.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+Allows a system application to access the driving safety anti-distraction capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+Allows a system application to access the driving safety and vehicle control security capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1

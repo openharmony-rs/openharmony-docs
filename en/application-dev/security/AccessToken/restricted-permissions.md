@@ -1748,3 +1748,15 @@ With this permission, the application can assist users in detecting whether hidd
 **Supported devices**: phones
 
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+ 	 
+Allows an application to access the multi-screen display capability.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
