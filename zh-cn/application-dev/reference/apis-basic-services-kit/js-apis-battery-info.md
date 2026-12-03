@@ -101,6 +101,7 @@ import { batteryInfo } from '@kit.BasicServicesKit';
 | ENABLE  | 1    | 表示电池充电状态为正在充电。  |
 | DISABLE | 2    | 表示电池充电状态为充电禁用。  |
 | FULL    | 3    | 表示电池充电状态为已充满状态。 |
+
 ## BatteryHealthState
 
 表示电池健康状态的枚举。
