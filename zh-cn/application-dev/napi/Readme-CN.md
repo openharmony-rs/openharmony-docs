@@ -6,6 +6,7 @@
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
 - [NDK开发导读](ndk-development-overview.md)
+- [NDK开发配套示例代码](napi-samples.md)
 - [创建NDK工程](create-with-ndk.md)
 - 构建NDK工程<!--build-with-ndk-->
   - [NDK工程构建概述](build-with-ndk-overview.md)
