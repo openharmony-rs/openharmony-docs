@@ -112,9 +112,9 @@
 
 - **精确避让方案**：基于AvoidArea按需只监听需要的避让区域类型，利用Rect的位置字段精确计算四方向padding，可精确感知避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
 
-- **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
+- **响应式环境变量方案**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
 
-- **响应式环境变量方案**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
+- **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取默认距离，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新距离。适用于只关心避让距离的通用布局场景。
 
 ### 避让区域AvoidArea的计算方式
 
@@ -351,6 +351,84 @@ interface AvoidAreaInsets {
    }
    ```
 
+   **响应式环境变量方案**
+
+   还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
+
+   <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
+
+   ```ts
+   import { window } from '@kit.ArkUI';
+   import { hilog } from '@kit.PerformanceAnalysisKit';
+
+   const DOMAIN = 0xF811;
+
+   @Entry
+   @Component
+   struct Index {
+     @Env(SystemProperties.WINDOW_AVOID_AREA) avoidAreasVp: window.UIEnvWindowAvoidAreaInfoVP;
+     @StorageProp('topAvoidHeight')
+     topAvoidHeight: number = 0;
+     @StorageProp('bottomAvoidHeight')
+     bottomAvoidHeight: number = 0;
+     @StorageProp('leftAvoidWidth')
+     leftAvoidWidth: number = 0;
+     @StorageProp('rightAvoidWidth')
+     rightAvoidWidth: number = 0;
+     @StorageLink('mainWindow')
+     mainWindow: window.Window | undefined = undefined;
+   ```
+
+   使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
+
+   <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
+
+   ```ts
+     build() {
+       Column() {
+         Row() {
+           Text($r('app.string.top_container'))
+             .fontSize(40)
+             .textAlign(TextAlign.Center)
+             .width('100%')
+         }
+         .backgroundColor($r('app.color.top_container_background'))
+         .padding({
+           top: this.avoidAreasVp.statusBar.topRect.height,
+           bottom: 0,
+           left: this.avoidAreasVp.cutout.leftRect.width,
+           right: this.avoidAreasVp.cutout.rightRect.width
+         })
+
+         // ...
+
+         Row() {
+           Text($r('app.string.bottom_container'))
+             .fontSize(40)
+             .textAlign(TextAlign.Center)
+             .width('100%')
+         }
+         .backgroundColor($r('app.color.bottom_container_background'))
+         .padding({
+           top: 0,
+           bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
+           left: this.avoidAreasVp.cutout.leftRect.width,
+           right: this.avoidAreasVp.cutout.rightRect.width
+         })
+       }
+       .width('100%')
+       .height('100%')
+       .padding({
+         left: this.avoidAreasVp.cutout.leftRect.width,
+         right: this.avoidAreasVp.cutout.rightRect.width
+       })
+       .alignItems(HorizontalAlign.Center)
+       .backgroundColor($r('app.color.page_background'))
+       .justifyContent(FlexAlign.SpaceBetween)
+     }
+   }
+   ```
+
    **避让区边衬方案**
 
    通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。
@@ -480,84 +558,6 @@ interface AvoidAreaInsets {
        AppStorage.setOrCreate('bottomAvoidHeight', bottom);
        AppStorage.setOrCreate('leftAvoidWidth', left);
        AppStorage.setOrCreate('rightAvoidWidth', right);
-     }
-   }
-   ```
-
-   **响应式环境变量方案**
-
-   还可以使用响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)（@Env(SystemProperties.WINDOW_AVOID_AREA)或@Env(SystemProperties.WINDOW_AVOID_AREA_PX)）获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
-
-   <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
-
-   ```ts
-   import { window } from '@kit.ArkUI';
-   import { hilog } from '@kit.PerformanceAnalysisKit';
-
-   const DOMAIN = 0xF811;
-
-   @Entry
-   @Component
-   struct Index {
-     @Env(SystemProperties.WINDOW_AVOID_AREA) avoidAreasVp: window.UIEnvWindowAvoidAreaInfoVP;
-     @StorageProp('topAvoidHeight')
-     topAvoidHeight: number = 0;
-     @StorageProp('bottomAvoidHeight')
-     bottomAvoidHeight: number = 0;
-     @StorageProp('leftAvoidWidth')
-     leftAvoidWidth: number = 0;
-     @StorageProp('rightAvoidWidth')
-     rightAvoidWidth: number = 0;
-     @StorageLink('mainWindow')
-     mainWindow: window.Window | undefined = undefined;
-   ```
-
-   使用@Env获取避让区域后，在布局中直接引用`@Env`变量进行padding避让，无需手动px2vp转换，示例代码如下：
-
-   <!--@[ImmersiveLayoutEnv3_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
-
-   ```ts
-     build() {
-       Column() {
-         Row() {
-           Text($r('app.string.top_container'))
-             .fontSize(40)
-             .textAlign(TextAlign.Center)
-             .width('100%')
-         }
-         .backgroundColor($r('app.color.top_container_background'))
-         .padding({
-           top: this.avoidAreasVp.statusBar.topRect.height,
-           bottom: 0,
-           left: this.avoidAreasVp.cutout.leftRect.width,
-           right: this.avoidAreasVp.cutout.rightRect.width
-         })
-
-         // ...
-
-         Row() {
-           Text($r('app.string.bottom_container'))
-             .fontSize(40)
-             .textAlign(TextAlign.Center)
-             .width('100%')
-         }
-         .backgroundColor($r('app.color.bottom_container_background'))
-         .padding({
-           top: 0,
-           bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
-           left: this.avoidAreasVp.cutout.leftRect.width,
-           right: this.avoidAreasVp.cutout.rightRect.width
-         })
-       }
-       .width('100%')
-       .height('100%')
-       .padding({
-         left: this.avoidAreasVp.cutout.leftRect.width,
-         right: this.avoidAreasVp.cutout.rightRect.width
-       })
-       .alignItems(HorizontalAlign.Center)
-       .backgroundColor($r('app.color.page_background'))
-       .justifyContent(FlexAlign.SpaceBetween)
      }
    }
    ```
