@@ -699,6 +699,9 @@ export default class TestAppMainUIAbility extends UIAbility {
       console.info('registerTask success');
     } catch (error) {
       console.error(`backgroundLoader.registerTask catch error, code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+      // 如果是注册后台加载任务失败，则需要取消注册ON_START和ON_STOP回调
+      this.callee.off(backgroundLoader.ON_START);
+      this.callee.off(backgroundLoader.ON_STOP);
     }
   }
 }
