@@ -85,18 +85,18 @@ Parameter error.
 
 **可能原因**
 
-1. ability name为空字符串。
-2. 应用无ability name指定的ability。
-3. task id为非法值。
-4. task id指定的任务未注册。
+1. AbilityName为空字符串。
+2. 应用无AbilityName指定的ability。
+3. TaskId为非法值。
+4. TaskId指定的任务未注册。
 5. 取消注册的后台加载任务不存在。
 
 **处理步骤**
 
-1. 检查ability name真实存在且使能。
-2. 检查ability是否是主UIAbility，ability name拼写是否正确；检查应用是否已安装。
-3. 检查task id取值是否在合法范围内。
-4. 检查task id指定的任务是否注册。
+1. 检查AbilityName真实存在且使能。
+2. 检查ability是否是主UIAbility，AbilityName拼写是否正确；检查应用是否已安装。
+3. 检查TaskId取值是否在合法范围内。
+4. 检查TaskId指定的任务是否注册。
 5. 检查取消注册的后台加载任务是否存在。
 
 ## 9710005 后台加载失败
