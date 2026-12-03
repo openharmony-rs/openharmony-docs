@@ -3424,8 +3424,8 @@ backToCallerAbilityWithResult(abilityResult: AbilityResult, requestCode: string)
 | 16000009 | An ability cannot be started or stopped in Wukong mode. |
 | 16000011  | The context does not exist. |
 | 16000050 | Internal error. |
-| 16000074 | The caller does not exist. |
-| 16000075 | BackToCaller is not supported. |
+| 16000074 | The caller application does not exist. |
+| 16000075 | Current application does not support back to caller application. |
 
 **示例：**
 
@@ -5622,8 +5622,8 @@ backToCallerAppWithResult(abilityResult: AbilityResult, requestCode: string): Pr
 | 16000009 | An ability cannot be started or stopped in Wukong mode. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. Possible causes: 1.Connect to system service failed; 2.System service failed to communicate with dependency module. |
-| 16000074 | The caller does not exist. |
-| 16000075 | BackToCaller is not supported. |
+| 16000074 | The caller application does not exist. |
+| 16000075 | Current application does not support back to caller application. |
 
 **示例：**
 
