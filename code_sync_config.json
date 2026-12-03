@@ -76146,9 +76146,9 @@
 						"start_line":96
 					},
 					{
-						"end_line":155,
+						"end_line":158,
 						"name":"geocode_forward_geocode",
-						"start_line":131
+						"start_line":132
 					}
 				]
 			}
@@ -76181,7 +76181,7 @@
 						"start_line":92
 					},
 					{
-						"end_line":177,
+						"end_line":178,
 						"name":"geofence_add_fence",
 						"start_line":120
 					},
@@ -76221,7 +76221,7 @@
 						"start_line":36
 					},
 					{
-						"end_line":192,
+						"end_line":193,
 						"name":"location_capi_locating",
 						"start_line":112
 					},
@@ -76271,14 +76271,14 @@
 						"start_line":103
 					},
 					{
-						"end_line":157,
+						"end_line":160,
 						"name":"location_on_location_change",
 						"start_line":134
 					},
 					{
-						"end_line":172,
+						"end_line":176,
 						"name":"location_off_location_change",
-						"start_line":165
+						"start_line":169
 					}
 				]
 			}
