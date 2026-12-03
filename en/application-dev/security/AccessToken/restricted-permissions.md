@@ -1750,8 +1750,12 @@ With this permission, the application can assist users in detecting whether hidd
 **Valid since**: 26.0.1
 
 ## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
- 	 
-Allows an application to access the multi-screen display capability.
+
+Allows an application to use the multi-screen seamless show capability.
+
+With this permission, on the premise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+
+<!--RP132--><!--RP132End-->
 
 **Permission level**: system_basic
 
