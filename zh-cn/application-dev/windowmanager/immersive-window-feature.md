@@ -202,8 +202,8 @@ interface AvoidAreaInsets {
   const DOMAIN = 0x0000;
   
   export default class EntryAbility extends UIAbility {
-    // ...
-
+      // ...
+  
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', async (err) => {
         if (err.code) {
@@ -219,7 +219,7 @@ interface AvoidAreaInsets {
         }
       });
     }
-  // ...
+    // ...
   }
   ```
 
@@ -244,18 +244,18 @@ interface AvoidAreaInsets {
    常见的触发避让区域回调的场景如下：应用窗口在全屏模式、悬浮模式、分屏模式之间的切换；应用窗口旋转；多折叠设备在屏幕折叠态和展开态之间的切换；应用窗口在多设备之间的流转。
 
    <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets)-->
-
+   
    ``` TypeScript
    import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { window } from '@kit.ArkUI';
-
+   
    const DOMAIN = 0xF811;
-
+   
    export default class EntryAbility extends UIAbility {
      private mainWindow?: window.Window;
      // ...
-
+   
      private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
        try {
          this.mainWindow = windowStage.getMainWindowSync();
@@ -273,7 +273,7 @@ interface AvoidAreaInsets {
            'Failed to initialize avoid area listener. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
-
+   
      private initSafeArea(win: window.Window): void {
        try {
          // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
@@ -288,17 +288,17 @@ interface AvoidAreaInsets {
    获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四个方向的padding，避让挖孔区域，示例代码如下：
 
    <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
-
+   
    ``` TypeScript
    import { window } from '@kit.ArkUI';
    import { hilog } from '@kit.PerformanceAnalysisKit';
-
+   
    const DOMAIN = 0xF811;
    const EMPTY_RECT: window.Rect = { left: 0, top: 0, width: 0, height: 0 };
    const EMPTY_AVOID_AREA: window.AvoidArea = {
      visible: false, topRect: EMPTY_RECT, bottomRect: EMPTY_RECT, leftRect: EMPTY_RECT, rightRect: EMPTY_RECT
    };
-
+   
    // 精确避让方案：从完整AvoidArea提取四方向padding，利用Rect的位置字段精确计算
    // 窗口边缘到避让区内边缘的距离，区别于避让区边衬方案直接返回四方向距离
    const extractPadding = (area: window.AvoidArea, winWidth: number, winHeight: number): window.AvoidAreaInsets => {
@@ -309,7 +309,7 @@ interface AvoidAreaInsets {
        right: area.rightRect.width > 0 ? winWidth - area.rightRect.left : 0,
      };
    };
-
+   
    @Entry
    @Component
    struct Index {
@@ -317,9 +317,9 @@ interface AvoidAreaInsets {
      cutoutAvoidArea: window.AvoidArea = EMPTY_AVOID_AREA;
      @StorageLink('mainWindow') @Watch('updatePadding')
      mainWindow: window.Window | undefined = undefined;
-
+   
      @State private avoidPadding: window.AvoidAreaInsets = { top: 0, bottom: 0, left: 0, right: 0 };
-
+   
      // 从挖孔避让区按方位精确计算padding
      private winWidth(): number {
        return this.mainWindow?.getWindowProperties().windowRect.width ?? 0;
@@ -330,7 +330,7 @@ interface AvoidAreaInsets {
      private updatePadding(): void {
        this.avoidPadding = extractPadding(this.cutoutAvoidArea, this.winWidth(), this.winHeight());
      }
-
+   
      aboutToAppear(): void {
        this.updatePadding();
      }
@@ -347,9 +347,9 @@ interface AvoidAreaInsets {
          .padding({
            top: this.getUIContext().px2vp(this.avoidPadding.top)
          })
-
+   
          // ...
-
+   
          Row() {
            Text($r('app.string.bottom_container'))
              .fontSize(40)
@@ -453,18 +453,18 @@ interface AvoidAreaInsets {
    通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。常见的触发避让区边衬回调的场景与精确避让方案一致。
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
-
+   
    ``` TypeScript
    import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { window } from '@kit.ArkUI';
-
+   
    const DOMAIN = 0xF811;
-
+   
    export default class EntryAbility extends UIAbility {
      private mainWindow?: window.Window;
      // ...
-
+   
      private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
        try {
          this.mainWindow = windowStage.getMainWindowSync();
@@ -479,7 +479,7 @@ interface AvoidAreaInsets {
            'Failed to initialize avoid area insets listener. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
-
+   
      private updateAvoidAreaInsets(win: window.Window): void {
        const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
        AppStorage.setOrCreate('topAvoidHeight', insets.top);
@@ -493,13 +493,13 @@ interface AvoidAreaInsets {
    与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
-
+   
    ``` TypeScript
    import { window } from '@kit.ArkUI';
    import { hilog } from '@kit.PerformanceAnalysisKit';
-
+   
    const DOMAIN = 0xF811;
-
+   
    @Entry
    @Component
    struct Index {
@@ -536,23 +536,23 @@ interface AvoidAreaInsets {
    旋转场景下，避让区边衬会随窗口方向变化，开发者可注册[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
 
    <!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
-
+   
    ``` TypeScript
    class RotationEntryAbility extends UIAbility {
      private mainWindow: window.Window | undefined = undefined;
-
+   
      onWindowStageDestroy(): void {
        this.mainWindow?.offAvoidAreaInsetsChange();
      }
-
+   
      private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
        try {
          this.mainWindow = windowStage.getMainWindowSync();
          await this.mainWindow.setWindowLayoutFullScreen(true);
-
+   
          // 初始获取避让区边衬并更新布局
          this.updateLayout();
-
+   
          // 监听避让区边衬变化，旋转/折叠时窗口尺寸随之更新，在回调中获取最新窗口尺寸
          this.mainWindow.onAvoidAreaInsetsChange(() => {
            this.updateLayout();
@@ -561,7 +561,7 @@ interface AvoidAreaInsets {
          hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
-
+   
      // 统一的布局更新方法，使用最新的窗口尺寸和避让区边衬
      private updateLayout(): void {
        if (!this.mainWindow) {
