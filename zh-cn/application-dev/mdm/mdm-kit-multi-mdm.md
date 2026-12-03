@@ -59,7 +59,7 @@ MDM A：设置NTP服务器为ntp.a.com。<br/>
 MDM B：设置NTP服务器为ntp.b.com。<br/>
 最终结果：NTP服务器为ntp.b.com（最新的配置生效）。
 - 示例2：<br/>
-MDM A：配置Wi-Fi1，使设备连接到Wi-Fi1网络<br/>
+MDM A：配置Wi-Fi1，使设备连接到Wi-Fi1网络。<br/>
 MDM B：配置Wi-Fi2，使设备连接到Wi-Fi2网络。<br/>
 最终结果：Wi-Fi1与Wi-Fi2数据都会保留，但设备当前连接的是Wi-Fi2网络。
 
