@@ -6,7 +6,7 @@ doctype: guide
 status: active
 ---
 
-# 使用Node-API接口创建基本数据类型
+# 使用Node-API接口创建基本数据类型 
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
 <!--Owner: @shilei123; @liudachuan3-->
