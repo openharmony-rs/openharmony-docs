@@ -1,8 +1,8 @@
 # ArkUI_NodeAttributeType（表单类组件相关属性）
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @houguobiao; @liyi0309-->
-<!--Designer: @houguobiao; @liyi0309-->
+<!--Owner: @sun-xinyan; @liyi0309-->
+<!--Designer: @yylong; @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
