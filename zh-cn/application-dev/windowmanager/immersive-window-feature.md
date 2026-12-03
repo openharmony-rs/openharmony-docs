@@ -201,8 +201,8 @@ interface AvoidAreaInsets {
   const DOMAIN = 0x0000;
   
   export default class EntryAbility extends UIAbility {
-    // ...
-
+      // ...
+  
     onWindowStageCreate(windowStage: window.WindowStage): void {
       windowStage.loadContent('pages/Index', async (err) => {
         if (err.code) {
@@ -218,7 +218,7 @@ interface AvoidAreaInsets {
         }
       });
     }
-  // ...
+    // ...
   }
   ```
 
