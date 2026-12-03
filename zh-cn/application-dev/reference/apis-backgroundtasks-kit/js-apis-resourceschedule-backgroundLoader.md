@@ -376,7 +376,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 | EXECUTE_ERROR  | 4    | 表示任务执行异常。  |
 
 
-## 完整示例代码
+<a name="完整示例代码">完整示例代码</a>
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
