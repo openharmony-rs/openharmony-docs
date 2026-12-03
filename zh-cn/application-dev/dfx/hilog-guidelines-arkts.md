@@ -110,6 +110,7 @@ HiLog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
 
    示例代码如下：
    <!-- @[HiLog_ArkTS](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/Hilog/entry/src/main/ets/pages/Index.ets) -->
+   
    ``` TypeScript
    import { hilog } from '@kit.PerformanceAnalysisKit';
    // ...
@@ -167,7 +168,7 @@ HiLog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
              .height('5%')
              // 按钮绑定onClick事件，点击时打印日志，注意release hap包默认无法打印debug级别日志
              .onClick(() => {
-               // 设置日志输出类型SHARE_SANDBOX_WITH_CONSOLE，同时输出公有沙箱和控制台
+               // 设置日志输出类型，可选择不同的日志输出方式，此处设为SHARE_SANDBOX_WITH_CONSOLE表示同时输出公有沙箱和控制台
                hilog.setOutputType(hilog.OutputType.SHARE_SANDBOX_WITH_CONSOLE);
                let lastType = hilog.getOutputType();
                hilog.info(0xFF00, 'testTag', 'current log type:%{public}d', lastType);
