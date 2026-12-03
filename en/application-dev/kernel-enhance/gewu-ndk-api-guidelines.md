@@ -6,7 +6,7 @@
 <!--Designer: @tanyihua-->
 <!--Tester: @panny060-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=abf2a2ad23feadfebd96c7ab0d1acff0a6ea58dd translatedAt=2026-11-03T12:47:30.238Z pushedAt=2026-11-03T12:47:30.238Z -->
+<!-- md-trans-meta sourceCommit=0f275f82043041fa101efd4aef4891b3e8a4fc3c translatedAt=2026-12-02T08:05:55.852Z nl=2 -->
 
 ## When to Use
 
@@ -212,7 +212,7 @@ The example is as follows:
 
 <!-- @[GewuServiceCodeExample](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/KernelEnhanceKit/GewuService/entry/src/main/cpp/napi_init.cpp) -->
 
-```CPP
+``` C++
 #include <string>
 #include <future>
 #include <chrono>
@@ -244,7 +244,7 @@ public:
         DEMO_LOGI("stopReasonStr=%s", stopReasonStr.c_str());
     }
 
-    /* Only set value if not done to avoid set_value twice causing crash */
+    /* Set the value only if not complete, to avoid a crash from repeated set_value calls. */
     void Complete(const std::string &finishReason)
     {
         if (done) {
@@ -332,7 +332,7 @@ static int SubmitDemoRequest(OH_QoS_GewuSession session, ChatContext &context, O
     return 0;
 }
 
-/* Customized method to call abort request */
+/* Abort the request after a custom stop. */
 static int AbortDemoRequest(OH_QoS_GewuSession session, OH_QoS_GewuRequest request, ChatContext &context)
 {
     if (!context.earlyAbort) {

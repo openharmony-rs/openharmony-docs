@@ -4,7 +4,7 @@
 <!--Owner: @qxqxqxqxqx-->
 <!--Designer: @peter__1024-->
 <!--Tester: @Aullar-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供与机械体设备交互的能力，包括设备连接管理、控制和监控功能。
 

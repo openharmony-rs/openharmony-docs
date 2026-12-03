@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to initiate NearLink advertising and scanning, including configuration constraints for custom UUIDs, frame types, and scan filters."
+keywords: ["NearLink advertising", "NearLink scanning", "startAdvertising", "startScan", "scan filters", "FRAME_TYPE frame type", "TLV advertising data parsing", "onDeviceFound"]
+doctype: guide
+status: active
+---
+
 # Discovering NearLink Devices
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8f2b98826059af486cf63a9d4c41fbaa00f93886 translatedAt=2026-11-16T01:40:59.138Z pushedAt=2026-11-16T12:39:13.980Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2a27a7bd8bdf9a6e8e808a59a7362c8d6aa8dd16 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 NearLink device discovery consists of two phases: advertising and scanning. A peripheral device announces itself by sending NearLink advertisements, and a central device discovers advertising peripheral devices by initiating a NearLink scan. Advertising and scanning can be used independently or together to enable discovery and connection between devices.
 

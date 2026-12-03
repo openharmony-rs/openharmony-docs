@@ -851,6 +851,340 @@ try {
 }
 ```
 
+## deviceSettings.setControlPanelRestricted
+
+setControlPanelRestricted(restricted: boolean): Promise\<void\>
+
+设置是否启用控制中心图标裁剪管控模式。启用后，控制中心仅显示可用名单中的开关项，未配置可用名单时，控制中心所有可裁剪图标均隐藏。关闭后，可用名单不生效。设置后立即生效，无需重启。可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)和[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)配置。可通过[getControlPanelRestricted](#devicesettingsgetcontrolpanelrestricted)查询当前管控状态，或下拉控制中心查看图标裁剪效果。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[从严管控](../../mdm/mdm-kit-multi-mdm.md#规则1从严管控)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名| 类型| 必填| 说明|
+| --- | --- | --- | --- |
+| restricted | boolean | 是 | 是否启用控制中心图标裁剪管控模式。true表示启用；false表示关闭。|
+
+**返回值：**
+
+| 类型| 说明|
+| --- | --- |
+| Promise\<void\> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID| 错误信息|
+| --- | --- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 9200001 | The application is not an administrator application of the device.|
+| 9200002 | The administrator application does not have permission to manage the device.|
+| 9200016 | Service timeout.|
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+async function setControlPanelRestricted(): Promise<void> {
+  try {
+    await deviceSettings.setControlPanelRestricted(true);
+    console.info('Succeeded in enabling the control panel restricted mode.');
+  } catch (err) {
+    console.error(`Failed to set the control panel restricted mode. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## deviceSettings.getControlPanelRestricted
+
+getControlPanelRestricted(): Promise\<boolean\>
+
+查询是否启用控制中心图标裁剪管控模式。未设置过该策略时返回false。可通过[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)设置管控模式。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型| 说明|
+| --- | --- |
+| Promise\<boolean\> | Promise对象。返回true表示已启用管控；返回false表示未启用管控。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID| 错误信息|
+| --- | --- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 9200001 | The application is not an administrator application of the device.|
+| 9200002 | The administrator application does not have permission to manage the device.|
+| 9200016 | Service timeout.|
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+async function getControlPanelRestricted(): Promise<void> {
+  try {
+    const restricted: boolean = await deviceSettings.getControlPanelRestricted();
+    console.info(`Succeeded in getting the control panel restricted mode. Restricted: ${restricted}`);
+  } catch (err) {
+    console.error(`Failed to get the control panel restricted mode. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## deviceSettings.setControlPanelTopToggleListForAccount
+
+setControlPanelTopToggleListForAccount(toggleList: Array\<ControlPanelTopToggleType\>, accountId: number): Promise\<void\>
+
+设置控制中心1×2区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelTopToggleListForAccount](#devicesettingsgetcontrolpaneltoptogglelistforaccount)查询已配置的可用名单。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名| 类型| 必填| 说明|
+| --- | --- | --- | --- |
+| toggleList | Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\> | 是 | 1×2区域开关项可用名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**返回值：**
+
+| 类型| 说明|
+| --- | --- |
+| Promise\<void\> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID| 错误信息|
+| --- | --- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 9200001 | The application is not an administrator application of the device.|
+| 9200002 | The administrator application does not have permission to manage the device.|
+| 9200006 | The specified account ID is invalid.|
+| 9200012 | Parameter verification failed.|
+| 9200016 | Service timeout.|
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+async function setTopToggleList(): Promise<void> {
+  try {
+    await deviceSettings.setControlPanelTopToggleListForAccount([
+      deviceSettings.ControlPanelTopToggleType.BRIGHTNESS,
+      deviceSettings.ControlPanelTopToggleType.VOLUME
+    ], 100);
+    console.info('Succeeded in setting the control panel top toggle list.');
+  } catch (err) {
+    console.error(`Failed to set the control panel top toggle list. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## deviceSettings.getControlPanelTopToggleListForAccount
+
+getControlPanelTopToggleListForAccount(accountId: number): Promise\<Array\<ControlPanelTopToggleType\>\>
+
+查询指定用户控制中心1×2区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelTopToggleListForAccount](#devicesettingssetcontrolpaneltoptogglelistforaccount)设置。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名| 类型| 必填| 说明|
+| --- | --- | --- | --- |
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**返回值：**
+
+| 类型| 说明|
+| --- | --- |
+| Promise\<Array\<[ControlPanelTopToggleType](#controlpaneltoptoggletype)\>\> | Promise对象，返回1×2区域开关项可用名单。空数组表示未配置可用名单或该区域所有可裁剪图标均隐藏。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID| 错误信息|
+| --- | --- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 9200001 | The application is not an administrator application of the device.|
+| 9200002 | The administrator application does not have permission to manage the device.|
+| 9200006 | The specified account ID is invalid.|
+| 9200016 | Service timeout.|
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+async function getTopToggleList(): Promise<void> {
+  try {
+    const topList: Array<deviceSettings.ControlPanelTopToggleType> =
+      await deviceSettings.getControlPanelTopToggleListForAccount(100);
+    console.info(`Succeeded in getting the control panel top toggle list. Size: ${topList.length}`);
+  } catch (err) {
+    console.error(`Failed to get the control panel top toggle list. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## deviceSettings.setControlPanelQuickToggleListForAccount
+
+setControlPanelQuickToggleListForAccount(toggleList: Array\<ControlPanelQuickToggleType\>, accountId: number): Promise\<void\>
+
+设置控制中心1×1区域开关项可用名单，对指定用户生效。管控模式启用时，可用名单设置后会立即生效。管控模式未启用时可用名单仍会保存，但不会生效。可以调用[setControlPanelRestricted](#devicesettingssetcontrolpanelrestricted)启用管控模式。可通过[getControlPanelQuickToggleListForAccount](#devicesettingsgetcontrolpanelquicktogglelistforaccount)查询已配置的可用名单。
+
+> **说明：**
+>
+> 在多个MDM应用场景下，遵循[配置](../../mdm/mdm-kit-multi-mdm.md#规则3配置)规则。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名| 类型| 必填| 说明|
+| --- | --- | --- | --- |
+| toggleList | Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\> | 是 | 1×1区域开关项可用名单。新列表会覆盖原有列表，空数组表示该区域所有可裁剪图标均隐藏。|
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**返回值：**
+
+| 类型| 说明|
+| --- | --- |
+| Promise\<void\> | Promise对象，无返回结果。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID| 错误信息|
+| --- | --- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 9200001 | The application is not an administrator application of the device.|
+| 9200002 | The administrator application does not have permission to manage the device.|
+| 9200006 | The specified account ID is invalid.|
+| 9200012 | Parameter verification failed.|
+| 9200016 | Service timeout.|
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+async function setQuickToggleList(): Promise<void> {
+  try {
+    await deviceSettings.setControlPanelQuickToggleListForAccount([
+      deviceSettings.ControlPanelQuickToggleType.FLASHLIGHT,
+      deviceSettings.ControlPanelQuickToggleType.RING_MODE
+    ], 100);
+    console.info('Succeeded in setting the control panel quick toggle list.');
+  } catch (err) {
+    console.error(`Failed to set the control panel quick toggle list. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## deviceSettings.getControlPanelQuickToggleListForAccount
+
+getControlPanelQuickToggleListForAccount(accountId: number): Promise\<Array\<ControlPanelQuickToggleType\>\>
+
+查询指定用户控制中心1×1区域开关项可用名单。返回值为已保存的可用名单，可用名单通过[setControlPanelQuickToggleListForAccount](#devicesettingssetcontrolpanelquicktogglelistforaccount)设置。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_SETTINGS
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名| 类型| 必填| 说明|
+| --- | --- | --- | --- |
+| accountId | number | 是 | 用户ID，取值范围：大于等于0。<br/>accountId可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9-1)等接口来获取。|
+
+**返回值：**
+
+| 类型| 说明|
+| --- | --- |
+| Promise\<Array\<[ControlPanelQuickToggleType](#controlpanelquicktoggletype)\>\> | Promise对象，返回1×1区域开关项可用名单。空数组表示未配置可用名单或该区域所有可裁剪图标均隐藏。|
+
+**错误码：**
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID| 错误信息|
+| --- | --- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 9200001 | The application is not an administrator application of the device.|
+| 9200002 | The administrator application does not have permission to manage the device.|
+| 9200006 | The specified account ID is invalid.|
+| 9200016 | Service timeout.|
+
+**示例：**
+
+```ts
+import { deviceSettings } from '@kit.MDMKit';
+
+async function getQuickToggleList(): Promise<void> {
+  try {
+    const quickList: Array<deviceSettings.ControlPanelQuickToggleType> =
+      await deviceSettings.getControlPanelQuickToggleListForAccount(100);
+    console.info(`Succeeded in getting the control panel quick toggle list. Size: ${quickList.length}`);
+  } catch (err) {
+    console.error(`Failed to get the control panel quick toggle list. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
 ## SettingsItem<sup>24+</sup>
 
 设置的策略类型。
@@ -958,3 +1292,95 @@ try {
 | ON  | 0    | 开启状态。 | ohos.permission.ENTERPRISE_MANAGE_SETTINGS 或 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS |
 | OFF | 1    | 关闭状态。 | ohos.permission.ENTERPRISE_MANAGE_SETTINGS 或 ohos.permission.PERSONAL_MANAGE_RESTRICTIONS |
 | FORCE_ON  | 2    | 强制开启状态。 | ohos.permission.ENTERPRISE_MANAGE_SETTINGS |
+
+## ControlPanelTopToggleType
+
+控制中心1×2区域可裁剪开关项枚举。
+
+> **说明：**
+>
+> 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称| 值| 说明|
+| --- | --- | --- |
+| SUPER_DEVICE | 0 | 超级终端。 |
+| BRIGHTNESS | 1 | 屏幕亮度。当前仅支持手机、平板设备使用。 |
+| SCENARIO_MODE | 2 | 情景模式。 |
+| VOLUME | 3 | 音量。当前仅支持手机、平板设备使用。 |
+| VOLUME_BRIGHTNESS_SLIDER | 4 | 音量亮度竖向滑块。当前仅支持手机、平板设备使用。 |
+| HOTSPOT | 5 | 个人热点。当前仅支持手机、平板设备使用。 |
+| MOBILE_DATA | 6 | 移动数据。当前仅支持手机、平板设备使用。 |
+| HARMONY_SHARE | 7 | 鸿蒙分享。当前仅支持平板、PC/2in1设备使用。 |
+| WIRELESS_CAST | 8 | 无线投屏。当前仅支持平板、PC/2in1设备使用。 |
+| KEYBOARD_MOUSE_SHARING | 9 | 键鼠共享。当前仅支持PC/2in1设备使用。 |
+
+## ControlPanelQuickToggleType
+
+控制中心1×1区域可裁剪开关项枚举。
+
+> **说明：**
+>
+> 若设备不具备对应能力，设置后不生效，控制中心不会显示该开关。当前设备实际支持的开关列表可在控制中心编辑菜单中查看。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称| 值| 说明|
+| --- | --- | --- |
+| FLASHLIGHT | 0 | 手电筒。当前仅支持手机、平板设备使用。 |
+| RING_MODE | 1 | 响铃模式。当前仅支持手机设备使用。 |
+| ROTATION_LOCK | 2 | 旋转锁定。 |
+| SCAN | 3 | 扫一扫。当前仅支持手机、平板设备使用。 |
+| HARMONY_SHARE | 4 | 鸿蒙分享。当前仅支持手机、平板设备使用。 |
+| AIRPLANE_MODE | 5 | 飞行模式。 |
+| MOBILE_DATA | 6 | 移动数据。当前仅支持手机、平板设备使用。 |
+| PERSONAL_HOTSPOT | 7 | 个人热点。 |
+| SCREENSHOT | 8 | 截屏。 |
+| SCREEN_RECORDING | 9 | 屏幕录制。 |
+| WIRELESS_CAST | 10 | 无线投屏。 |
+| LOCATION | 11 | 位置信息。 |
+| MUSIC_RECOGNITION | 12 | 音乐识别。当前仅支持手机、平板设备使用。 |
+| NFC | 13 | 近场通信（NFC）。当前仅支持手机、平板设备使用。 |
+| EYE_COMFORT_MODE | 14 | 护眼模式。 |
+| DARK_MODE | 15 | 深色模式。 |
+| SUPER_PRIVACY | 16 | 超级隐私。 |
+| SUPER_HUB | 17 | 中转站。当前仅支持手机、平板设备使用。 |
+| POWER_SAVING_MODE | 18 | 省电模式。 |
+| PERFORMANCE_MODE | 19 | 性能模式。 |
+| YOUTH_MODE | 20 | 未成年模式。当前仅支持手机、平板设备使用。 |
+| EBOOK_MODE | 21 | 电子书模式。当前仅支持手机、平板设备使用。 |
+| SOUND_RECORDER | 22 | 录音机。 |
+| CALCULATOR | 23 | 计算器。 |
+| CLOCK | 24 | 计时器。 |
+| REMOTE_CONTROL | 25 | 智能遥控。当前仅支持手机、平板设备使用。 |
+| CAMERA | 26 | 相机。 |
+| WIRELESS_REVERSE_CHARGING | 27 | 无线反向充电。当前仅支持手机、平板设备使用。 |
+| QUICK_REMIND | 28 | 智慧播报。当前仅支持手机、平板设备使用。 |
+| CELIA_TRANSLATE | 29 | 小艺翻译。 |
+| QUICK_NOTE | 30 | 速记。 |
+| MULTI_WINDOW | 31 | 自由多窗。当前仅支持手机、平板设备使用。 |
+| EXTREME_COOLING | 32 | 极速散热。当前仅支持手机、平板设备使用。 |
+| CELIA_CAPTIONS | 33 | 小艺字幕。当前仅支持手机、平板设备使用。 |
+| SINGLE_HAND_MODE | 34 | 单手模式。当前仅支持手机、平板设备使用。 |
+| CELIA_MEETING | 35 | 小艺慧记。 |
+| EDUCATION_SPACE | 36 | 教育空间。当前仅支持平板设备使用。 |
+| COMPUTER_MODE | 37 | 电脑/平板模式。当前仅支持平板、PC/2in1设备使用。 |
+| ANTI_PEEPING | 38 | 屏幕防窥。当前仅支持手机、PC/2in1设备使用。 |
+| MICROPHONE | 39 | 麦克风。|
+| KEYBOARD_MOUSE_SHARING | 40 | 键鼠共享。当前仅支持PC/2in1设备使用。 |
+| DISPLAY_MODE | 41 | 显示器模式。当前仅支持PC/2in1设备使用。 |
+| PARTIAL_SCREENSHOT | 42 | 区域截屏。当前仅支持PC/2in1设备使用。 |
+| CLIPBOARD_HISTORY | 43 | 历史剪贴板。当前仅支持平板、PC/2in1设备使用。 |
+| ECG_MEASUREMENT | 44 | 心电测量。当前无设备支持。 |
+| HEART_RATE_MEASUREMENT | 45 | 心率测量。当前仅支持手机设备使用。 |
+| VIRTUAL_TOUCHPAD | 46 | 虚拟触控板。当前仅支持平板设备使用。 |
+| SELECT_TO_SPEAK | 47 | 智慧播报。当前仅支持手机、平板设备使用。 |

@@ -6,7 +6,7 @@
 <!--Designer: @widecode-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2c591998eed5470f922791050fc78c8f5b16882a translatedAt=2026-08-20T06:23:23.619Z pushedAt=2026-08-20T12:48:14.810Z -->
+<!-- md-trans-meta sourceCommit=688cd57c291d2a4636b8f25e2a5d184bd4537d3e translatedAt=2026-11-30T09:20:08.209Z nl=2 -->
 
 - [About This Kit](data-mgmt-overview.md)
 
@@ -99,6 +99,11 @@
 
 - [Application Data Vectorization (ArkTS)](aip-data-intelligence-embedding.md)
 
+<!--Del-->
+- Data Donation (for System Applications Only)<!--data-donation-->
+  - [Data Donation Overview](data-donation-overview.md)
+  - [Address Data Donation (ArkTS)](address-donation-sys.md)
+<!--DelEnd-->
 <!--RP2-->
 <!--RP2End-->
 

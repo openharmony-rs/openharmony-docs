@@ -176,6 +176,39 @@ EnterpriseAdminExtensionContext是[EnterpriseAdminExtensionAbility](js-apis-Ente
 | count           | number | 否   | 否   | 短信条数。单条短信容量固定为140字节，可容纳的字符数因编码方式而异：UCS-2编码下为70个字符（如中文），GSM-7编码下为160个字符（如英文）；内容超出单条容量时拆分为多个分段，每个分段计为一条。        |
 | content         | string | 否   | 否   | 短信内容。单条短信长度无限制。    |
 
+## SlotType
+
+通知类型的枚举。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称      | 值   | 说明                                                         |
+| --------- | ---- | ------------------------------------------------------------ |
+| NORMAL    | 0    | 普通通知。实况窗通知以外的通知均为该类型。 |
+| LIVE_VIEW | 1    | 实况窗通知。                                                 |
+
+## NotificationInfo
+
+通知信息。当通知到达时，该信息通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调上报给设备管理应用，作为回调入参使用。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称             | 类型                                  | 只读 | 可选 | 说明                                                         |
+| ---------------- | ------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
+| hashCode         | string                                | 否   | 否   | 通知的唯一标识符。可作为[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)的入参，用于删除该通知。 |
+| bundleName       | string                                | 否   | 否   | 通知归属应用的包名。                                         |
+| appIndex         | number                                | 否   | 否   | 应用分身索引。取值应大于等于0。                            |
+| appName          | string                                | 否   | 否   | 应用名称。                                                   |
+| slotType         | [SlotType](#slottype)                 | 否   | 否   | 通知类型。                                                   |
+
 ## QueryPolicy
 
 获取策略。

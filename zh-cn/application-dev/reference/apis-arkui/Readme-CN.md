@@ -341,7 +341,13 @@
   - 导航与切换<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (系统接口)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
+    <!--Del-->
+    - [NavDestination (系统接口)](arkui-ts/ts-basic-components-navdestination-sys.md)
+    <!--DelEnd-->
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
@@ -351,6 +357,9 @@
     <!--DelEnd-->
   - 按钮与选择<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (系统接口)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [Checkbox](arkui-ts/ts-basic-components-checkbox.md)
     - [CheckboxGroup](arkui-ts/ts-basic-components-checkboxgroup.md)
@@ -388,8 +397,10 @@
     - [文本组件公共接口](arkui-ts/ts-text-common.md)
     <!--Del-->
     - [文本组件公共接口 (系统接口)](arkui-ts/ts-text-common-sys.md)
+    - [Text (系统接口)](arkui-ts/ts-basic-components-text-sys.md)
     - [TextInput (系统接口)](arkui-ts/ts-basic-components-textinput-sys.md)
     - [TextArea (系统接口)](arkui-ts/ts-basic-components-textarea-sys.md)
+    - [SymbolGlyph (系统接口)](arkui-ts/ts-basic-components-symbolGlyph-sys.md)
     - [属性字符串 (系统接口)](arkui-ts/ts-universal-styled-string-sys.md)
     - [RichEditor (系统接口)](arkui-ts/ts-basic-components-richeditor-sys.md)
     <!--DelEnd-->
@@ -565,6 +576,12 @@
     - [ChipV2](arkui-ts/ohos-arkui-advanced-ChipV2.md)
     - [ChipGroup](arkui-ts/ohos-arkui-advanced-ChipGroup.md)
     - [ChipGroupV2](arkui-ts/ohos-arkui-advanced-ChipGroupV2.md)
+    <!--Del-->
+    - [Chip (系统接口)](arkui-ts/ohos-arkui-advanced-Chip-sys.md)
+    - [ChipV2 (系统接口)](arkui-ts/ohos-arkui-advanced-ChipV2-sys.md)
+    - [ChipGroup (系统接口)](arkui-ts/ohos-arkui-advanced-ChipGroup-sys.md)
+    - [ChipGroupV2 (系统接口)](arkui-ts/ohos-arkui-advanced-ChipGroupV2-sys.md)
+    <!--DelEnd-->
     - [ComposeListItem](arkui-ts/ohos-arkui-advanced-ComposeListItem.md)
     - [ComposeListItemV2](arkui-ts/ohos-arkui-advanced-ComposeListItemV2.md)
     - [ComposeTitleBar](arkui-ts/ohos-arkui-advanced-ComposeTitleBar.md)
@@ -587,6 +604,10 @@
     - [ProgressButtonV2](arkui-ts/ohos-arkui-advanced-ProgressButtonV2.md)
     - [SegmentButton](arkui-ts/ohos-arkui-advanced-SegmentButton.md)
     - [SegmentButtonV2](arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)
+    <!--Del-->
+    - [SegmentButton (系统接口)](arkui-ts/ohos-arkui-advanced-SegmentButton-sys.md)
+    - [SegmentButtonV2 (系统接口)](arkui-ts/ohos-arkui-advanced-SegmentButtonV2-sys.md)
+    <!--DelEnd-->
     - [SelectTitleBar](arkui-ts/ohos-arkui-advanced-SelectTitleBar.md)
     - [SelectionMenu](arkui-ts/ohos-arkui-advanced-SelectionMenu.md)
     - [SplitLayout](arkui-ts/ohos-arkui-advanced-SplitLayout.md)

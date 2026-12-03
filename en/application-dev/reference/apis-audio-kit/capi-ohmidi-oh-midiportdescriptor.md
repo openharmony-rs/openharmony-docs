@@ -5,7 +5,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0578931480203da834b543b8c823f3ce7e94473d translatedAt=2026-11-03T04:32:28.098Z pushedAt=2026-11-04T03:11:47.059Z nl=1 -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:49:59.189Z pushedAt=2026-12-03T08:18:14.199Z nl=1 -->
 
 ```c
 typedef struct {...} OH_MIDIPortDescriptor

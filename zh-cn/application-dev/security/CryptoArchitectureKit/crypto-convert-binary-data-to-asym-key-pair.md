@@ -291,6 +291,7 @@ async function main() {
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
 
   function convertSM2AsyKeySync() {
     let pubKeyArray =
@@ -310,7 +311,8 @@ async function main() {
       if (keyPair != null) {
         console.info('convertKeySync result: success.');
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get key pair failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }

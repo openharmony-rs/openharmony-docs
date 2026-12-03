@@ -6,7 +6,7 @@
 <!--Designer: @hanruofei-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0573f6bd78c51274d3400682b5f2d818c0b74c63 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=be8a207905539b9ec0ec895bc0d1e7d426c41b26 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 uinput can simulate operations on devices such as the mouse, keyboard, and touchpad for pressure tests like stability tests.
 
@@ -34,6 +34,7 @@ uinput <option> <command> <arg> ...
 | -P       | --touchpad | Injects a touchpad event.|
 | -?       | --help     | Displays the help information.     |
 | enable_key_status | enable_key_status | [Controls the injected modifier key status](#controlling-the-injected-modifier-key-status).|
+| motion_down/motion_move/motion_up/motion_reset | motion_down/motion_move/motion_up/motion_reset | [Atomic touch event injection](#atomic-touch-event-injection). |
 
 > **NOTE**
 >
@@ -74,7 +75,7 @@ commands for keyboard:
 
 ## Specifying the Target Display
 
-Specifies the target display for event injection. This optional argument must precede device type options such as **-M** and **-K**. When specified, mouse, touch, and touchpad events are injected into the screen associated with the target display, while keyboard events are injected into the screen group. If omitted, event injection retains its default behavior.
+Specifies the target display for event injection. This optional argument must precede device type options such as **-M** and **-K**. It cannot be used to specify the target display for atomic touch event injection. When specified, mouse, touch, and touchpad events are injected into the screen associated with the target display, while keyboard events are injected into the screen group. If omitted, event injection retains its default behavior.
 
 **Command**
 ```bash
@@ -544,6 +545,10 @@ uinput --touch --down <dx> <dy>
 # <dx> and <dy> are coordinates in the relative coordinate system with the upper-left corner of the screen as the origin.
 ```
 
+> **NOTE**
+>
+> This command always uses pointerId=0 and does not support specifying a finger ID or multi-finger scenarios. Use [motion_down](#atomic-touch-down-event) to specify **fingerId** for independent multi-finger control.
+
 ### Touch Up Event
 Simulates lifting the finger at (dx, dy). You are advised to use this event together with the touch down event to close the event.
 
@@ -554,6 +559,10 @@ uinput --touch --up <dx> <dy>
 
 # <dx> and <dy> are coordinates in the relative coordinate system with the upper-left corner of the screen as the origin.
 ```
+
+> **NOTE**
+>
+> This command always uses pointerId=0 and does not support specifying a finger ID or multi-finger scenarios. Use [motion_up](#atomic-touch-up-event) to specify **fingerId** for independent multi-finger control.
 
 **Example**
 ```bash
@@ -677,6 +686,87 @@ uinput --touch --knuckle --double <dx1> <dy1> <dx2> <dy2> [interval time]
 ```bash
 # Simulate a two-knuckle double-tap at (100, 100) and (100, 130) at an interval of 200 ms.
 uinput -T -k -d 100 100 100 130
+```
+
+## Atomic Touch Event Injection
+
+Each command simulates a single touch event (down, move, or up), making it suitable for automated tests that need screenshots, assertions, or other analysis after each injection. Unlike [touch events](#touch-events), which share pointerId=0 and have their states managed implicitly by the server, atomic touch event injection supports an explicit **fingerId** in the range [0, 9]. Finger states persist across commands through a local state file. This supports independent control of up to 10 fingers and multiple displays (**screenId**).
+
+> **NOTE**
+>
+> - Inject events in the order down, move, and up. A finger cannot be pressed again while already down. Violating this order produces an error such as **finger 1 is already pressed** or **finger 1 is not pressed, cannot lift**.
+> - In an injected event, the finger's **pointerId** equals **fingerId**.
+> - The exit code is 0 on success and 1 on failure. Invalid arguments produce errors such as **invalid fingerId, range is 0-9** or **Coordinate value must be greater or equal than 0**.
+> - Avoid concurrent use with physical touch operations. After testing or if a state is abnormal, [reset the atomic touch state](#resetting-the-atomic-touch-state) to clear unfinished gestures.
+
+### Atomic Touch Down Event
+Simulate a finger pressing at (dx, dy). Only a down event is injected. Pair it with an atomic touch up event to complete the event sequence.
+
+**Command**
+```bash
+uinput motion_down <dx> <dy> [-f fingerId] [-s screenId]
+
+# <dx> and <dy> are coordinates in the relative coordinate system with the upper-left corner of the screen as the origin.
+# [-f fingerId] Finger ID. Optional. The default is 0. The value must be an integer in the range [0, 9].
+# [-s screenId] Target display ID. Optional. The default is 0. Only non-negative integers are supported.
+```
+
+**Example**
+```bash
+# Simulate finger 1 pressing at (100, 100) on display 0.
+uinput motion_down 100 100 -f 1 -s 0
+```
+
+### Atomic Touch Move Event
+Simulate a pressed finger moving to (dx, dy). Only a move event is injected, automatically carrying the states of all pressed fingers on the same display. Use this command after an atomic touch down event.
+
+**Command**
+```bash
+uinput motion_move <dx> <dy> [-f fingerId] [-s screenId]
+
+# <dx> and <dy> are coordinates in the relative coordinate system with the upper-left corner of the screen as the origin.
+# [-f fingerId] Finger ID. Optional. The default is 0. The value must be an integer in the range [0, 9].
+# [-s screenId] Target display ID. Optional. The default is 0. Only non-negative integers are supported.
+```
+
+**Example**
+```bash
+# Simulate finger 1 moving to (200, 100).
+uinput motion_move 200 100 -f 1
+```
+
+### Atomic Touch Up Event
+Simulate a pressed finger lifting at (dx, dy). Only an up event is injected. Pair it with an atomic touch down event to complete the event sequence.
+
+**Command**
+```bash
+uinput motion_up <dx> <dy> [-f fingerId] [-s screenId]
+
+# <dx> and <dy> are coordinates in the relative coordinate system with the upper-left corner of the screen as the origin.
+# [-f fingerId] Finger ID. Optional. The default is 0. The value must be an integer in the range [0, 9].
+# [-s screenId] Target display ID. Optional. The default is 0. Only non-negative integers are supported.
+```
+
+**Example**
+```bash
+# Simulate finger 1 lifting at (200, 100).
+uinput motion_up 200 100 -f 1
+```
+
+### Resetting the Atomic Touch State
+Lift all pressed fingers in sequence and clear their states.
+
+**Command**
+```bash
+uinput motion_reset
+```
+
+**Example**
+```bash
+# Press with fingers 0 and 1, then lift all fingers and clear their states with one command.
+uinput motion_down 100 100 -f 0
+uinput motion_down 200 200 -f 1
+uinput motion_reset
 ```
 
 ## Touchpad Events

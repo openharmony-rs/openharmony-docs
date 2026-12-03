@@ -5,6 +5,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=95558613106cfbd5a34fa866bf28998feb530d71 translatedAt=2026-11-30T12:59:00.278Z pushedAt=2026-12-03T08:59:38.205Z nl=1 -->
 
 After a casting connection is set up, you can call [avSession.getAVCastController](arkts-apis-avsession-AVSession.md#getavcastcontroller10) to obtain the cast controller. Through the controller, you can query the session ID, send commands and events to a session, and obtain session metadata and playback state information.
 
@@ -606,6 +607,75 @@ avCastController.start(playItem).then(() => {
 });
 ```
 
+## update
+
+update(item: AVQueueItem): Promise\<void>
+
+Updates the media information of the current playback item. This API is used to update the title, media image, and other media information of the cast end player or media center. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.AVSession.AVCast
+
+> **NOTE**
+>
+> When this API is called, the update of each field in [AVMediaDescription](arkts-apis-avsession-i.md#avmediadescription10) takes effect as follows:
+>
+> - Fields that can be updated: **title**, **mediaImage**, **albumCoverUri**, **albumTitle**, **artist**, **lyricContent**, **lyricUri**, and **launchClientData** (custom data).
+> 
+> - Fields that cannot be updated: **mediaUri**, **fdSrc** (local file handle), **dataSrc** (data source description), **pcmSrc** (PCM data source), **startPosition** (start playback position), **description** (text of the playlist media description), **extras** (extra fields of the playlist media), **mediaType** (playlist media type), **mediaSize** (size of the playlist media), **drmScheme** (DRM scheme supported by the playlist media, represented by a uuid), **duration** (playback duration of the playlist media), **creditsPosition** (credits playback position of the playlist media), **appName** (name of the application that provides the playlist), **displayTags** (golden label type of the media resource; for the values, see [DisplayTag](arkts-apis-avsession-e.md#displaytag11)), and **subtitle** (subtitle of the playlist media). To refresh the preceding fields, use the [prepare](#prepare10) and [start](#start10) APIs.
+> 
+> - **assetId** (playlist media ID) is the unique ID of the media information and is customized by the application. The **assetId** passed in when this API is called must be consistent with the **assetId** passed in when the [prepare](#prepare10) and [start](#start10) APIs are called.
+>
+> For the complete field description, see [AVMediaDescription](arkts-apis-avsession-i.md#avmediadescription10).
+
+**Parameters**
+
+| Name | Type                                  | Mandatory | Description                           |
+| ------- | ------------------------------------- | ---- | ------------------------------ |
+| item | [AVQueueItem](arkts-apis-avsession-i.md#avqueueitem10) | Yes   | Media item. |
+
+**Return value**
+
+| Type           | Description                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [AVSession Management Error Codes](errorcode-avsession.md).
+
+| ID | Error Message |
+| -------- | ---------------------------------------- |
+| 6600101  | Session service exception. |
+| 6600109  | The remote connection is not established. |
+
+**Example**:
+
+```ts
+// Set the media item information to be updated.
+let updateItem: avSession.AVQueueItem = {
+  itemId: 0,
+  description: {
+    assetId: '12345',
+    title: 'ExampleTitle',
+    artist: 'mysong',
+    mediaType: 'AUDIO',
+    albumTitle: 'song1_title',
+    albumCoverUri: "http://resource1_album_address",
+    lyricUri: "http://resource1_lyric_address",
+  }
+};
+// Update the media information of the current playback item.
+avCastController.update(updateItem).then(() => {
+  console.info('Succeeded in updating.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to update: ${err.message}`);
+});
+```
+
 ## getCurrentItem<sup>10+</sup>
 
 getCurrentItem(callback: AsyncCallback\<AVQueueItem>): void
@@ -972,7 +1042,7 @@ avCastController.on('mediaItemChange', (item: avSession.AVQueueItem) => {
 
 off(type: 'mediaItemChange'): void
 
-Unsubscribes from media asset change events. If a callback is specified, the corresponding listener is unregistered. If no callback is specified, all listeners for the specified event are unregistered.
+Unsubscribes from media asset change events.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1039,7 +1109,7 @@ avCastController.on('playNext', () => {
 
 off(type: 'playNext'): void
 
-Unsubscribes from playNext command events. If a callback is specified, the corresponding listener is unregistered. If no callback is specified, all listeners for the specified event are unregistered.
+Unsubscribes from playNext command events.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1106,7 +1176,7 @@ avCastController.on('playPrevious', () => {
 
 off(type: 'playPrevious'): void
 
-Unsubscribes from playPrevious command events. If a callback is specified, the corresponding listener is unregistered. If no callback is specified, all listeners for the specified event are unregistered.
+Unsubscribes from playPrevious command events.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1301,7 +1371,7 @@ avCastController.on('seekDone', (pos: number) => {
 
 off(type: 'seekDone'): void
 
-Unsubscribes from the seek done events. If a callback is specified, the corresponding listener is unregistered. If no callback is specified, all listeners for the specified event are unregistered.
+Unsubscribes from seek done events.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -1432,7 +1502,7 @@ avCastController.on('videoSizeChange', (width: number, height: number) => {
 
 off(type: 'videoSizeChange'): void
 
-Unsubscribes from video size change events. If a callback is specified, the corresponding listener is unregistered. If no callback is specified, all listeners for the specified event are unregistered.
+Unsubscribes from video size change events.
 
 **System capability**: SystemCapability.Multimedia.AVSession.AVCast
 
@@ -1505,7 +1575,7 @@ avCastController.on('error', (error: BusinessError) => {
 
 off(type: 'error'): void
 
-Unsubscribes from remote player errors. If a callback is specified, the corresponding listener is unregistered. If no callback is specified, all listeners for the specified event are unregistered.
+Unsubscribes to player errors.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 

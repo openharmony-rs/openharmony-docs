@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes GATT client connection, service discovery, and characteristic reads and writes, as well as adding GATT server services and sending notifications."
+keywords: ["GATT protocol", "GATT client", "GATT server", "service discovery", "characteristic reads and writes", "descriptor reads and writes", "characteristic change notifications", "notifyCharacteristicChanged", "Client Characteristic Configuration (CCC) descriptor UUID"]
+doctype: guide
+status: active
+---
+
 # GATT-based Connection and Data Transmission
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=cc0fc565309f1feee1e8ea853938538a7ace0021 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=2a27a7bd8bdf9a6e8e808a59a7362c8d6aa8dd16 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Introduction
 This document guides you through implementing Bluetooth Low Energy (BLE) connection and data transmission between devices in accordance with the Generic Attribute Profile (GATT). When two devices communicate via GATT, they can be distinguished as client and server based on their respective functions. This guide describes the implementation methods for both the client and server.
@@ -24,6 +32,10 @@ For details about BLE scanning by the client and BLE advertising by the server, 
 
 ### Applying for Required Permissions
 Apply for the **ohos.permission.ACCESS_BLUETOOTH** permission. For details about how to configure and apply for permissions, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md) and [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
+
+### Checking Whether Bluetooth Is Supported
+
+Call [isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported) to check whether the device supports Bluetooth. Proceed with the following steps only if Bluetooth is supported; otherwise, do not use the related APIs.
 
 ### Importing Required Modules
 Import the **ble**, **constant**, and **BusinessError** modules.

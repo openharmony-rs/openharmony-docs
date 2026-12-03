@@ -5,7 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @hanjiawei; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=719afb6014e5fc7832501f2b23253a69d7269de9 translatedAt=2026-11-16T01:47:14.935Z pushedAt=2026-11-16T13:26:33.826Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0961c9565eda278285fca37f99362ffca0f9a8e2 translatedAt=2026-11-30T09:20:08.209Z nl=1 -->
 
 ## When to Use
 
@@ -25,6 +25,7 @@ The working principles of configuration sharing between applications are as foll
 ## Constraints
 
 Before API version 26.0.0, an application can publish up to 32 configuration items. Starting from API version 26.0.0, the limit is increased to 64 configuration items per application. This limit applies to the combined total of static and dynamic configuration items.
+<!--Del-->This capability is not recommended for system applications. If a system application needs to use it, it should use only dynamic configuration, not static configuration.<!--DelEnd-->
 
 ## Available APIs
 The following APIs are provided for inter-application configuration sharing. For detailed descriptions of these APIs, see [DataProxyHandle](../reference/apis-arkdata/js-apis-data-dataShare.md#dataproxyhandle20).
@@ -87,7 +88,7 @@ The following table describes the parameters in the **crossAppSharedConfig** fie
         {
             "uri": "datashareproxy://com.example.example/key2",
             "value": "SHARED_CONFIG_DEMO2",
-            "allowList": ["6917573298752100864", "6917573298752100864"]
+            "allowList": ["6917573298752100864"]
         },
         {
             "uri": "datashareproxy://com.example.example/key3",

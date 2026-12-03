@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "概述 NFC 短距无线通信技术及其开关控制、标签读写、卡模拟三大模块，说明各模块的能力边界与权限要求，为NFC应用开发提供入门指引。"
+keywords: [NFC, 近场通信, NFC开关, 标签读写, 卡模拟, 开发概述]
+doctype: guide
+status: active
+---
 # NFC服务开发概述
 
 <!--Kit: Connectivity Kit-->

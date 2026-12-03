@@ -2,11 +2,11 @@
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
-<!--Owner: @ljy_love_code-->
+<!--Owner: @buzhenwang-->
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=289c8c10483fd7ff62041ea0fb074264a65ea506 translatedAt=2026-08-21T03:20:51.421Z pushedAt=2026-08-21T09:47:44.492Z -->
+<!-- md-trans-meta sourceCommit=e16f4eaf389677626dd5bbb82eb396609f34260a translatedAt=2026-12-02T02:19:33.675Z nl=2 -->
 
 ## Overview
 
@@ -18,7 +18,8 @@ When creating a task on the cloud platform, you can choose one of the implemente
 
 > **NOTE**
 >
-> Multi-instance apps are not currently supported. If [hiRetrieval.init()](../reference/apis-performance-analysis-kit/js-apis-hiretrieval.md#hiretrievalinit) is called in a multi-instance app, an error code is thrown.
+> - App gray-scale data collection supports multi-instance apps since API version 26.1.0.
+> - Before API version 26.1.0, app gray-scale data collection does not support multi-instance apps. Calling [hiRetrieval.init()](../reference/apis-performance-analysis-kit/js-apis-hiretrieval.md#hiretrievalinit) in a multi-instance app throws an error code.
 
 ## Working Principles
 
@@ -36,7 +37,9 @@ Fault log collection mainly relies on the fault collection APIs provided by the 
 
 1. Import the required modules. The following example uses **EntryAbility.ets**.
 
-   ```ts
+   <!-- @[hiretrieval_import_sample_code](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiRetrieval/entry/src/main/ets/entryability/EntryAbility.ets) -->
+
+   ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
    import { hiRetrieval } from '@kit.PerformanceAnalysisKit';
    ```

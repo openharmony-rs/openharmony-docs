@@ -1429,6 +1429,26 @@ Device disconnected during cross-device intent execution.
 **处理步骤**
 
 检查设备状态是否正常，并重新连接。
+
+## 16000139 意图执行被取消
+
+**错误信息**
+
+The intent execution was cancelled.
+
+**错误描述**
+
+意图执行被取消。
+
+**可能原因**
+
+1. 调用方通过[CancellationSignal.cancel](js-apis-app-ability-insightIntentDriver-sys.md#cancel)主动取消了执行中的意图。
+2. 系统因超时或资源约束等原因触发了取消。
+
+**处理步骤**
+
+1. 若为调用方主动取消，实现方应通过取消监听器或轮询[isCancelled](js-apis-app-ability-insightIntentDriver-sys.md#iscancelled)感知取消，完成资源清理后返回。
+2. 若为系统取消，检查执行是否存在超时或资源占用过高的问题。
 <!--DelEnd-->
 
 ## 16000150 发送请求失败
@@ -2891,6 +2911,60 @@ No hook is registered; nothing to unregister.
 
 确认是否已注册Hook，仅在已注册Hook后调用取消注册接口。
 
+## 35600037 工具不支持取消
+
+**错误信息**
+
+The tool does not support cancellation.
+
+**错误描述**
+
+取消会话失败，目标工具未配置取消能力，当前进程未被终止。
+
+**可能原因**
+
+调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)取消会话时，目标工具（或其子命令）未在配置中声明cancelable。
+
+**处理步骤**
+
+检查工具（或子命令）配置，确认其已声明cancelable；若工具不支持协作式取消，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600038 向工具进程发送信号失败
+
+**错误信息**
+
+Failed to send the signal to the tool process.
+
+**错误描述**
+
+取消会话失败，向工具进程发送取消信号失败，当前进程未被终止。
+
+**可能原因**
+
+系统内部向目标工具进程发送取消信号时失败。
+
+**处理步骤**
+
+请稍后重试；若持续失败，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600039 调用方非会话所有者
+
+**错误信息**
+
+The caller is not the session owner.
+
+**错误描述**
+
+取消会话失败，调用方非会话所有者，当前进程未被终止。
+
+**可能原因**
+
+只有创建该会话的进程可以取消会话，当前调用方不是会话的创建进程。
+
+**处理步骤**
+
+确认sessionId对应的会话是否由当前进程创建，需由会话创建进程调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)。
+
 ## 35600050 偶发性报错
 
 **错误信息**
@@ -2965,6 +3039,24 @@ The function execution timed out.
 **处理步骤**
 
 检查函数执行过程和执行环境，稍后重试。
+
+## 35600063 Function执行被取消
+
+**错误信息**
+
+The function invocation was cancelled through InvokeOptions.cancellationSignal.
+
+**错误描述**
+
+函数调用被取消。
+
+**可能原因**
+
+调用方通过[InvokeOptions.cancellationSignal](js-apis-app-function-functionManager-sys.md#invokeoptions)传入取消信号，并调用[CancellationSignal.cancel](js-apis-app-ability-insightIntentDriver-sys.md#cancel)取消了正在执行的函数调用。
+
+**处理步骤**
+
+检查函数调用流程，确认是否为调用方主动取消；若为主动取消，实现方应通过取消监听器或轮询感知取消，完成资源清理后返回。
 <!--DelEnd-->
 
 ## 16000161 当前进程延迟退出未处于等待状态，无法调用此API

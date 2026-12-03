@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=f6d1b61bd54480bb22a15f8ededc4fab8b32f2ee translatedAt=2026-10-29T10:30:53.844Z pushedAt=2026-10-29T10:30:53.844Z nl=1 -->
+<!-- md-trans-meta sourceCommit=43b33a08f3ef9ff76bf9e40abd1b0727b6c6f270 translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
 
 ## Obtaining and Accessing a User Directory (ArkTS)
 
@@ -25,11 +25,6 @@ The directory environment APIs ([ohos.file.environment](../reference/apis-core-f
 
 1. Obtain a public directory path.
 
-   ```ts
-   import { BusinessError } from '@kit.BasicServicesKit';
-   import { Environment } from '@kit.CoreFileKit';
-   
-   ```
    <!--@[get_user_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/EnvironmentSample/entry/src/main/ets/pages/Index.ets)-->    
    
    ``` TypeScript
@@ -50,15 +45,6 @@ The directory environment APIs ([ohos.file.environment](../reference/apis-core-f
 
 2. Access files in the **Download** directory.
 
-   ```ts
-   import { BusinessError } from '@kit.BasicServicesKit';
-   import { Environment, fileIo } from '@kit.CoreFileKit';
-   import { common } from '@kit.AbilityKit';
-   
-   // Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-   let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-   
-   ```
    <!--@[read_user_download_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/EnvironmentSample/entry/src/main/ets/pages/Index.ets)-->      
    
    ``` TypeScript
@@ -91,11 +77,6 @@ The directory environment APIs ([ohos.file.environment](../reference/apis-core-f
 
 3. Save a file to the **Download** directory.
 
-   ```ts
-   import { BusinessError } from '@kit.BasicServicesKit';
-   import { Environment, fileIo } from '@kit.CoreFileKit';
-   
-   ```
    <!--@[write_user_download_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/EnvironmentSample/entry/src/main/ets/pages/Index.ets)-->      
    
    ``` TypeScript
@@ -143,23 +124,11 @@ For details about the APIs, see [oh_environment.h](../reference/apis-core-file-k
 Add the following libraries to **CMakeLists.txt**.
 
 ```txt
-target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
-```
-
-**Adding Header Files**
-
-```c++
-#include <filemanagement/environment/oh_environment.h>
-#include <filemanagement/fileio/oh_fileio.h>
-#include <hilog/log.h>
+target_link_libraries(entry PUBLIC libohenvironment.so libhilog_ndk.z.so)
 ```
 
 1. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory. The memory allocated by **malloc()** must be released using **free()** after use. The sample code is as follows:
 
-   ```c++
-   #include <cstdlib>
-   
-   ```
    <!--@[get_user_download_dir_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->      
    
    ``` C++
@@ -179,11 +148,6 @@ target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
 
 2. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory and view the files in the **Download** directory. The sample code is as follows:
 
-   ```c++
-   #include <cstdlib>
-   #include <dirent.h>
-   
-   ```
    <!--@[scan_user_download_dir_path_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->    
    
    ``` C++
@@ -221,10 +185,6 @@ target_link_libraries(sample PUBLIC libohenvironment.so libhilog_ndk.z.so)
 
 3. Call **OH_Environment_GetUserDownloadDir** to obtain the sandbox path of the user **Download** directory and save **temp.txt** to the **Download** directory. The sample code is as follows:
 
-   ```c++
-   #include <fstream>
-   
-   ```
    <!--@[write_user_download_dir_path_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/NDKEnvironmentSample/entry/src/main/cpp/napi_init.cpp)-->    
    
    ``` C++

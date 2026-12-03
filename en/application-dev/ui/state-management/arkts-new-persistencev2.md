@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=7066021843cdb3023e66e8a77bd7e2319b2c001d translatedAt=2026-11-12T03:31:00.882Z pushedAt=2026-11-12T09:07:17.706Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a38a73b5f1763cefaf367bae01bf31f6619032ae translatedAt=2026-11-28T07:06:56.287Z pushedAt=2026-11-30T09:26:47.034Z nl=1 -->
 
 To enhance the state management framework's capability of persistently storing UIs, you can use **PersistenceV2** to persist data.
 
@@ -60,7 +60,7 @@ For details about the preceding APIs, see [PersistenceV2-API Reference](../../re
 
    - Since API version 23, the **globalConnect** API is provided and supports [collections.Set](../../reference/apis-arkts/arkts-apis-arkts-collections-Set.md), [collections.Map](../../reference/apis-arkts/arkts-apis-arkts-collections-Map.md), and [collections.Array](../../reference/apis-arkts/arkts-apis-arkts-collections-Array.md). **collections.Set**, **collections.Map**, and **collections.Array** cannot be observed. When **defaultCreator** is used in the **globalConnect** API, [UIUtils.makeObserved](../../reference/apis-arkui/js-apis-stateManagement.md#makeobserved) needs to be used to automatically save the data when the value changes. Otherwise, you need to manually call [PersistenceV2.save(key)](../../reference/apis-arkui/js-apis-stateManagement.md#save) to save the changed data.
 
-   The following is the sample code for the newly added **globalConnect** API that supports **collections.Array**.
+   The following is the sample code for the newly added **globalConnect** API that supports **collections.Array**:
     
     <!-- @[top_level_collections_array](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/PersistenceV2/entry/src/main/ets/pages/TopLevelCollectionsArray.ets) -->
      
@@ -452,7 +452,7 @@ For details about the preceding APIs, see [PersistenceV2-API Reference](../../re
     class SampleComputed {
       @Trace public value: number = 1;
 
-      // @Computed is a read-only property and must be used with ignoreReadOnlyProperties.
+      // @Computed is a read-only attribute and must be used with ignoreReadOnlyProperties.
       @Computed
       get doubled(): number {
         return this.value * 2;
@@ -876,7 +876,7 @@ struct Page2 {
   }
 }
 ```
-When using **Navigation**, create a **route_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **Page2**. Then, add **"routerMap": "$profile: route_map"** to the **module.json5** file.
+When using **Navigation**, create a **router_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **Page2**. Then, add **"routerMap": "$profile: router_map"** to the **module.json5** file.
 ```json
 {
   "routerMap": [
@@ -1573,3 +1573,5 @@ The following table describes the scenarios where **notifyOnError** is triggered
 | Map | `new Map<string, number>([['a',1],['b',2]])` | `\"Ma0003[[\\\"a\\\",\\\"1\\\"],[\\\"b\\\",\\\"2\\\"]]\"` | number, boolean, string, Array, Set, Date, Object | `[["a",1],["b",2]]` |
 | Date | `new Date()` | `\"Da00032026-03-26T00:00:00.000Z\"` | N/A| N/A|
 | Object | `new Class A { public info: number = 100; }` | `\"0b0003{\\\"info\\\":100}\"` | number, boolean, string |  `{"info":100}` |
+
+<!--no_check-->

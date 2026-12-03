@@ -5,12 +5,12 @@
 <!--Designer: @widecode-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=719afb6014e5fc7832501f2b23253a69d7269de9 translatedAt=2026-11-16T01:45:25.787Z pushedAt=2026-11-16T13:08:00.445Z nl=1 -->
+<!-- md-trans-meta sourceCommit=688cd57c291d2a4636b8f25e2a5d184bd4537d3e translatedAt=2026-11-30T09:20:08.209Z nl=1 -->
 
 
 ## Function
 
-ArkData provides data storage, data management, and data synchronization capabilities. For example, you can store the Contacts application data in a database for secure management and shared access, and synchronize the contacts information with a smart watch.
+ArkData provides data storage, data management, and data synchronization<!--Del-->, as well as data donation<!--DelEnd--> capabilities. For example, you can store the Contacts application data in a database for secure management and shared access, and synchronize the contacts information with a smart watch.
 - Unified data definition: provides unified data definitions, including the data types and structs, for different applications and devices.
 
 - Data storage: provides capabilities for persisting user preference data, key-value (KV) store data, and relational database (RDB) store data.
@@ -19,6 +19,9 @@ ArkData provides data storage, data management, and data synchronization capabil
 
 - Data sync: provides data sync across devices. For example, distributed data objects support sharing of memory objects across devices, and distributed databases support database access across devices.
 
+<!--Del-->
+- Data donation: allows applications to subscribe to the data they need from the system. The system collects data and returns processing results when the required conditions are met.
+<!--DelEnd-->
 The database files created by an application are saved to the application sandbox directory. When the application is uninstalled, the database files are automatically deleted.
 
 

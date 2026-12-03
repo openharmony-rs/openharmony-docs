@@ -2,10 +2,10 @@
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @gcw_gyH0B0hP-->
-<!--Designer: @ccfriend-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3afa4fd3e808878967edf771b363da0aa57bd0a3 translatedAt=2026-09-01T12:37:49.126Z pushedAt=2026-09-07T03:29:47.974Z -->
+<!-- md-trans-meta sourceCommit=2a0c3264597affd60bd543486b955e84b5dd28ad translatedAt=2026-11-30T12:56:22.422Z pushedAt=2026-12-03T08:30:32.905Z nl=1 -->
 
 > **NOTE**
 >
@@ -397,6 +397,49 @@ Defines the video information for search and playback.
 | --------- | ------------------------------------------- | ---- | ---- | ---------------- |
 | musicInfo | [SearchPlayMusicInfo](#searchplaymusicinfo) | No  | Yes  | Audio information for search and playback.|
 | videoInfo | [SearchPlayVideoInfo](#searchplayvideoinfo) | No  | Yes  | Video information for search and playback.|
+| karaokeInfo | [SearchPlayKaraokeInfo](#searchplaykaraokeinfo) | No   | Yes   | Karaoke information of search and play. If this parameter is left empty, only the karaoke application is started.<br>**Since:** 26.0.1 |
+ 
+## SearchPlayKaraokeInfo
+ 
+Defines the karaoke information for search and playback.
+ 
+**Since:** 26.0.1
+ 
+**Model restriction**: This API can be used only in the stage model.
+ 
+**System capability:** SystemCapability.Multimedia.AVSession.AVMusicTemplate
+ 
+| Name          | Type                                              | Read-Only | Optional | Description             |
+| ------------- | ------------------------------------------------- | --------- | -------- | ----------------------- |
+| songName      | string                                            | No        | Yes      | Song name search slot.  |
+| artist        | string                                            | No        | Yes      | Singer search slot.     |
+| albumName     | string                                            | No        | Yes      | Album name search slot. |
+| billBoard     | string                                            | No        | Yes      | Chart search slot.      |
+| scene         | string                                            | No        | Yes      | Scene search slot.      |
+| genre         | string                                            | No        | Yes      | Genre search slot.      |
+| instrument    | string                                            | No        | Yes      | Instrument search slot. |
+| language      | string                                            | No        | Yes      | Language search slot.   |
+| decade        | string                                            | No        | Yes      | Decade search slot.     |
+| mood          | string                                            | No        | Yes      | Mood search slot.       |
+| gender        | string                                            | No        | Yes      | Gender search slot.     |
+| queryKeyWords | string                                            | No        | Yes      | Keyword search slot.    |
+| extra         | string                                            | No        | Yes      | Extra information about karaoke. |
+| items         | [SearchPlayKaraokeItem](#searchplaykaraokeitem)[] | No        | Yes      | Karaoke track list.     |
+ 
+## SearchPlayKaraokeItem
+ 
+Defines the karaoke item for search and play.
+ 
+**Since:** 26.0.1
+ 
+**Model restriction**: This API can be used only in the stage model.
+ 
+**System capability:** SystemCapability.Multimedia.AVSession.AVMusicTemplate
+ 
+| Name       | Type   | Read-Only | Optional | Description               |
+| ---------- | ------ | --------- | -------- | ------------------------- |
+| entityId   | string | No        | No       | Unique ID of the karaoke media resource. |
+| entityName | string | No        | Yes      | Name of the karaoke media resource.     |
 
 ## SearchPlayMusicInfo
 

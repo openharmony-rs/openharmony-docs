@@ -282,6 +282,7 @@ OH_EffectFilter *OH_ImageEffect_ReplaceFilter(OH_ImageEffect *imageEffect, uint3
 | 参数项 | 描述 |
 | -- | -- |
 | [OH_ImageEffect](capi-imageeffect-oh-imageeffect.md) *imageEffect | 效果器指针。 |
+| uint32_t index | OH_EffectFilter创建和替换的位置。 |
 | const char *filterName | 滤镜名。 |
 
 **返回：**

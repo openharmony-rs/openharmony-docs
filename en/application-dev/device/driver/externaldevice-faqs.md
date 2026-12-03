@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=7e4f2b0a56e1fa6d406785377b2fcba86cb71522 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=cc78fc3d9ebc54c4e491c1a1bbb3b9d61474b9c1 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## Failed to Find the Header File During Compilation or Running
 
@@ -48,7 +48,7 @@ The message "code:9568347 error: install parse native so failed" is displayed du
 
 ### Solution
 
-According to the solution provided in [What should I do if "code:9568347 error: install parse native so failed" is displayed during HAP installation or error message "TypeError: Cannot read property xxx of undefined" is displayed during HAP running?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs-V5/faqs-app-debugging-14-V5) in application debugging, manually set **abiFilters** in **buildOption/externalNativeOptions** in the **build-profile.json5** file.
+The ABI type supported by the device does not match the ABI type configured in the C++ project. For a solution, see [What should I do if "code:9568347 error: install parse native so failed" is displayed during HAP installation or error message "TypeError: Cannot read property xxx of undefined" is displayed during HAP running?](https://developer.huawei.com/consumer/en/doc/harmonyos-faqs-V5/faqs-app-debugging-14-V5). Run `param get const.product.cpu.abilist` through `hdc shell` to query the ABI types supported by the device, and configure the supported ABI types in **abiFilters** in the module-level **build-profile.json5** file.
 
 ## HAP Installation Fails with Error 9568289 After the ohos.permission.ACCESS_DDK_DRIVERS Permission Is Granted
 

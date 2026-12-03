@@ -62,6 +62,7 @@ Kernel Enhance Kit<br>
 Game Controller Kit<br>
 Content Embed Kit<br>
 Automatic Scene Configuration Kit<br>
+Model Manager System Kit<br>
 
 ## Subsystem
 Location<br>

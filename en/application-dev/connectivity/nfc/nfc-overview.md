@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit"]
+description: "Introduces NFC short-range wireless communication and its three modules: NFC switch control, tag read/write, and card emulation. Describes each module's capabilities and permission requirements to help you get started with NFC application development."
+keywords: [NFC, Near Field Communication, NFC switch, tag read/write, card emulation, development overview]
+doctype: guide
+status: active
+---
 # NFC Development
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=37e87e28b1f57566fffb557016c871f107cbe03a translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=b5faa334ad4cc49814ebf91d0b4eaa50b63b0de8 translatedAt=2026-12-02T06:48:36.149Z nl=2 -->
 
 ## Overview
 NFC, short for Near Field Communication, is a short-range high-frequency radio technology operating at 13.56 MHz, with a communication distance typically within 10 centimeters. NFC services provide functions such as NFC switch control, NFC tag read/write, and NFC card emulation.

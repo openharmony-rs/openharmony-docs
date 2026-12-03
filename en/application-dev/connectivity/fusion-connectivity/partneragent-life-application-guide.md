@@ -1,12 +1,20 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to implement PartnerAgentExtensionAbility and register partner devices so that the extension is started when Bluetooth discovery detects a partner device."
+keywords: ["partner device interconnection", "PartnerAgentExtensionAbility", "bindDevice", "unbindDevice", "onDeviceDiscovered", "wakeable application processes", "getBoundDevices"]
+doctype: guide
+status: active
+---
+
 # Interconnection Between Partner Devices and OpenHarmony Devices
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @guoxiadi-->
+<!--Owner: @enjoy_sunshine-->
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ea78c82024f7639bbbf160dc2e6fc09ba1843b7e translatedAt=2026-11-16T01:39:44.441Z pushedAt=2026-11-16T09:15:54.920Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 ## Overview
 Partner devices need to interconnect with OpenHarmony devices. Typical scenarios include:<br>
