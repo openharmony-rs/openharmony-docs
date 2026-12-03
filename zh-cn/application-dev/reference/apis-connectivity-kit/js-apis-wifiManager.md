@@ -715,8 +715,8 @@ WAPI认证方式的枚举。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | networkId | number | 否 | 否 | 候选网络配置的ID。 |
-| withUserAction | boolean | 否 | 是 | 连接时是否提示用户进行信任确认，true表示与[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口功能一致（弹框提示用户确认，用户点击"连接"后发起连接，点击"取消"后接口报错2501006，超时未操作或上滑关闭弹框后接口报错2501005），false表示不提示用户进行信任确认，默认false。 |
-| userActionTimeout | number | 否 | 是 | 提示用户进行信任确认弹框显示时间（单位：秒），有效值范围1-30，默认10。仅在withUserAction为true时生效；弹框显示时长达到该值后仍无用户操作，弹框自动消失，接口报错2501005；取值超出有效范围时，接口报错2501007。 |
+| withUserAction | boolean | 否 | 是 | 连接时是否根据用户在信任确认弹框中的操作执行连接：true表示与[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口功能一致，需用户在弹框中操作（点击"连接"后正常连接，点击"取消"后接口报错2501006，超时未操作或上滑关闭弹框后接口报错2501005）；false表示弹框仅作提示，显示10秒后自动消失，用户在弹框中的操作不影响连接过程，默认false。 |
+| userActionTimeout | number | 否 | 是 | 提示用户进行信任确认弹框显示时间（单位：秒），有效值范围1-30，默认10。当withUserAction为true时，弹框显示时长达到该值后仍无用户操作，弹框自动消失，接口报错2501005；取值超出有效范围时，接口报错2501007。 |
 | addNetworkToSystem | boolean | 否 | 是 | 是否添加网络到系统，true表示将候选网络添加到系统网络中，false表示保持候选网络，默认false 。|
 
 
@@ -1050,7 +1050,7 @@ connectToCandidateConfig(networkId: number): void
 
 应用使用该接口连接到自己添加的候选网络。
 
-- 调用此接口后直接发起连接，不会弹框提示用户进行信任确认；若需要在连接前获得用户确认，请使用[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口，或调用[connectToCandidateConfig](#wifimanagerconnecttocandidateconfig-1)（settings入参）并设置[ConnectSettings](#connectsettings)中withUserAction为true。
+- 调用此接口后，系统会弹框提示用户进行信任确认，弹框显示10秒后自动消失；用户在弹框中的操作（无论点击"连接"还是"取消"）均不影响连接过程，接口也不会返回用户响应结果。若需要根据用户在弹框中的操作决定是否连接，请使用[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口，或调用[connectToCandidateConfig](#wifimanagerconnecttocandidateconfig-1)（settings入参）并设置[ConnectSettings](#connectsettings)中withUserAction为true。
 - 仅允许连接本应用添加的候选网络配置，一次仅能连接一个候选网络配置。
 - 应用需处于前台运行。
 
@@ -1099,9 +1099,9 @@ connectToCandidateConfig(settings: ConnectSettings): Promise&lt;void&gt;
 
 应用使用该接口连接到自己添加的候选网络，并通过[ConnectSettings](#connectsettings)自定义连接行为。使用Promise异步回调。
 
-- 当[ConnectSettings](#connectsettings)中withUserAction为false（默认值）时，直接发起连接，不弹框提示用户进行信任确认。
-- 当[ConnectSettings](#connectsettings)中withUserAction为true时，系统弹框提示用户进行信任确认，弹框显示时长由userActionTimeout指定（单位：秒，有效值范围1-30，默认10秒），弹框行为与[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口一致：
-  - 用户点击"连接"：系统发起连接；
+- 当[ConnectSettings](#connectsettings)中withUserAction为false（默认值）时，系统弹框提示用户进行信任确认，弹框显示10秒后自动消失；用户在弹框中的操作（无论点击"连接"还是"取消"）均不影响连接过程，接口不会返回用户响应结果。
+- 当[ConnectSettings](#connectsettings)中withUserAction为true时，系统弹框提示用户进行信任确认，弹框显示时长由userActionTimeout指定（单位：秒，有效值范围1-30，默认10秒），需用户在弹框中进行操作：
+  - 用户点击"连接"：系统正常发起连接；
   - 用户点击"取消"：接口报错2501006（用户拒绝连接请求）；
   - 弹框显示时长达到userActionTimeout仍无操作、或用户上滑关闭弹框：弹框自动消失，接口报错2501005（用户未响应连接请求）。
 - 应用需处于前台运行。
@@ -1122,7 +1122,7 @@ connectToCandidateConfig(settings: ConnectSettings): Promise&lt;void&gt;
 
   | 参数名 | 类型 | 必填 | 说明 |
   | -------- | -------- | -------- | -------- |
-  | settings | [ConnectSettings](#connectsettings) | 是 | 连接Wi-Fi设置信息，其中withUserAction控制是否弹框提示用户进行信任确认，userActionTimeout控制弹框显示时长。 |
+  | settings | [ConnectSettings](#connectsettings) | 是 | 连接Wi-Fi设置信息，其中withUserAction控制是否根据用户在信任确认弹框中的操作执行连接，userActionTimeout控制弹框显示时长。 |
 
  **返回值：**
 
@@ -1177,7 +1177,7 @@ connectToCandidateConfigWithUserAction(networkId: number): Promise&lt;void&gt;
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
 > **说明：**
-> 调用[wifiManager.connectToCandidateConfig](#wifimanagerconnecttocandidateconfig)连接候选网络时，不会弹框提示用户进行信任确认，也不会返回用户响应结果。
+> 调用[wifiManager.connectToCandidateConfig](#wifimanagerconnecttocandidateconfig)连接候选网络时，系统也会弹框提示用户进行信任确认，但用户在弹框中的操作不影响连接过程，接口不会返回用户响应结果。
 
 **需要权限：** ohos.permission.SET_WIFI_INFO
 
