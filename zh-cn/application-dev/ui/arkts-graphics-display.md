@@ -798,7 +798,10 @@ SVG图源通过`<image>`标签的`xlink:href`属性指定本地位图路径，�
 
 该示例使用[enableAnalyzer](../reference/apis-arkui/arkui-ts/ts-basic-components-image.md#enableanalyzer11)接口开启图像AI分析。
 <!--RP4-->
-```ts
+
+<!-- @[enable_analyzer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ImageComponent/entry/src/main/ets/pages/EnableAnalyzer.ets) -->
+
+``` TypeScript
 import { image } from '@kit.ImageKit';
 
 @Entry
@@ -813,7 +816,7 @@ struct ImageExample4 {
 
   async aboutToAppear() {
     // $r('app.media.app_icon')需要替换为开发者所需的图像资源文件。
-    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.app_icon'));
+    this.imagePixelMap = await this.getPixmapFromMedia($r('app.media.startIcon'));
   }
 
   build() {
