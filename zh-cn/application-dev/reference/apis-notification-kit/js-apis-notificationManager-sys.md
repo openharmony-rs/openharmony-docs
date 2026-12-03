@@ -1516,15 +1516,17 @@ setSlotFlagsByBundle(bundle: BundleOption, slotFlags: number, notificationType: 
 
 设定指定应用中通知类型的提醒方式开关。使用Promise异步回调。
 
-**起始版本：**26.1.0
+**起始版本：** 26.1.0
 
-**系统能力：**SystemCapability.Notification.Notification
+**系统能力：** SystemCapability.Notification.Notification
 
-**设备行为差异：**该接口在Phone、Tablet可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异：** 该接口在Phone、Tablet可正常调用，在其他设备类型中返回801错误码。
 
-**需要权限：**ohos.permission.NOTIFICATION_CONTROLLER
+**需要权限：** ohos.permission.NOTIFICATION_CONTROLLER
 
-**系统接口：**此接口为系统接口。
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数：**
 
@@ -1549,7 +1551,7 @@ setSlotFlagsByBundle(bundle: BundleOption, slotFlags: number, notificationType: 
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Not system application to call the interface. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
-| 1600001  | Internal error.                          |
+| 1600001  | Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error. 3.Database operation failed. |
 | 1600002  | Marshalling or unmarshalling error.      |
 | 1600003  | Failed to connect to the service.        |
 | 17700001 | The specified bundle name was not found. |
@@ -1558,14 +1560,16 @@ setSlotFlagsByBundle(bundle: BundleOption, slotFlags: number, notificationType: 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName', uid: 0 };
+let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName' }; // 需替换为开发者需要设定的目标应用信息
 let slotFlags: number = 1;
 let notificationType: notificationManager.NotificationType =
     notificationManager.NotificationType.PRIORITY_NOTIFICATION;
 try {
     notificationManager.setSlotFlagsByBundle(bundleOption, slotFlags, notificationType).then(() => {
         console.info(`setSlotFlagsByBundle success`);
-    })
+    }).catch((err: BusinessError) => {
+        console.error(`setSlotFlagsByBundle failed, code is ${err.code}, message is ${err.message}`);
+    });
 } catch (e) {
     let error: BusinessError = e as BusinessError
     console.error(`setSlotFlagsByBundle failed, code is ${error.code}, message is ${error.message}`);
@@ -1578,15 +1582,17 @@ getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): 
 
 获取指定应用中通知类型的提醒方式开关。使用Promise异步回调。
 
-**起始版本：**26.1.0
+**起始版本：** 26.1.0
 
-**系统能力：**SystemCapability.Notification.Notification
+**系统能力：** SystemCapability.Notification.Notification
 
-**设备行为差异：**该接口在Phone、Tablet可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异：** 该接口在Phone、Tablet可正常调用，在其他设备类型中返回801错误码。
 
-**需要权限：**ohos.permission.NOTIFICATION_CONTROLLER
+**需要权限：** ohos.permission.NOTIFICATION_CONTROLLER
 
-**系统接口：**此接口为系统接口。
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数：**
 
@@ -1599,7 +1605,7 @@ getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): 
 
 | 类型                                                        | 说明                                                         |
 | ----------------------------------------------------------- | ------------------------------------------------------------ |
-| Promise\<number\>| Promise对象，返回通知提醒方式开关。 |
+| Promise\<number\> | Promise对象，返回通知提醒方式开关。<br>- bit0：铃声提示。0表示关闭，1表示开启。 <br>- bit1：锁屏。0表示关闭，1表示开启。 <br>- bit2：横幅。0表示关闭，1表示开启。 <br>- bit3：亮屏。0表示关闭，1表示开启。 <br>- bit4：振动。0表示关闭，1表示开启。 <br>- bit5：状态栏通知图标。0表示关闭，1表示开启。 |
 
 **错误码：**
 
@@ -1610,7 +1616,7 @@ getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): 
 | 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Not system application to call the interface. |
 | 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
-| 1600001  | Internal error.                          |
+| 1600001  | Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error. 3.Database operation failed. |
 | 1600002  | Marshalling or unmarshalling error.      |
 | 1600003  | Failed to connect to the service.        |
 | 17700001 | The specified bundle name was not found. |
@@ -1619,13 +1625,15 @@ getSlotFlagsByBundle(bundle: BundleOption, notificationType: NotificationType): 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName', uid: 0 };
+let bundleOption: notificationManager.BundleOption = { bundle: 'bundleName' }; // 需替换为开发者需要查询的目标应用信息
 let notificationType: notificationManager.NotificationType =
     notificationManager.NotificationType.PRIORITY_NOTIFICATION;
 try {
     notificationManager.getSlotFlagsByBundle(bundleOption, notificationType).then((data: number) => {
         console.info(`getSlotFlagsByBundle success data: ${data}`);
-    })
+    }).catch((err: BusinessError) => {
+        console.error(`getSlotFlagsByBundle failed, code is ${err.code}, message is ${err.message}`);
+    });
 } catch (e) {
     let error: BusinessError = e as BusinessError
     console.error(`getSlotFlagsByBundle failed, code is ${error.code}, message is ${error.message}`);
@@ -7589,13 +7597,13 @@ type MonitorEvent = _MonitorEvent
 
 描述通知类型。
 
-**起始版本**：26.1.0
+**起始版本：** 26.1.0
 
 **系统能力：** SystemCapability.Notification.Notification
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**系统接口**：此接口为系统接口。
+**系统接口：** 此接口为系统接口。
 
 | 名称                 | 值  | 说明                              |
 | ------------------- | --- | --------------------------------- |
