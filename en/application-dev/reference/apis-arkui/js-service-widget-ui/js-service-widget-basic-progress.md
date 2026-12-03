@@ -5,6 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=d522686e9af45ce3e6a73e24892114a450ee98ce translatedAt=2026-11-30T12:30:28.329Z pushedAt=2026-12-02T10:24:19.001Z nl=1 -->
 
 The **\<progress>** component is used to provide a progress bar that displays the progress of content loading or operation processing.
 
@@ -29,18 +30,18 @@ In addition to the [universal attributes](js-service-widget-common-attributes.md
 Different types of progress bars support different attributes.
 
 - When the type is **horizontal**, **ring**, or **scale-ring**, the following attributes are supported.
-    | Name| Type| Default Value| Mandatory| Description|
+  | Name| Type| Default Value| Mandatory| Description|
   | -------- | -------- | -------- | -------- | -------- |
   | percent | number | 0 | No| Current progress. The value ranges from 0 to 100.|
-  | secondarypercent(Rich) | number | 0 | No| Secondary progress. The value ranges from 0 to 100.|
+  | secondarypercent | number | 0 | No | Secondary progress. The value ranges from 0 to 100. |
 
 - When the type is **ring** or **scale-ring**, the following attribute is supported.
-    | Name| Type| Default Value| Mandatory| Description|
+  | Name| Type| Default Value| Mandatory| Description|
   | -------- | -------- | -------- | -------- | -------- |
   | clockwise | boolean | true | No| Whether the ring progress bar uses clockwise.|
 
 - When the type is **arc** or **eclipse**, the following attribute is supported.
-    | Name| Type| Default Value| Mandatory| Description|
+  | Name| Type| Default Value| Mandatory| Description|
   | -------- | -------- | -------- | -------- | -------- |
   | percent | number | 0 | No| Current progress. The value ranges from 0 to 100.|
 
@@ -84,9 +85,9 @@ type=arc
 | stroke-width | &lt;length&gt; | - | No| Width of the arc progress bar.<br>A larger width value means that the progress bar is closer to the center of the circle. The width is always within the radius range.|
 | start-angle | &lt;deg&gt; | 240 | No| Start angle of the arc progress bar, which starts from the direction of zero o'clock. The value ranges from 0 to 360 degrees (clockwise).|
 | total-angle | &lt;deg&gt; | 240 | No| Total length of the arc progress bar. The value ranges from –360 to 360. A negative number indicates anticlockwise.|
-| center-x | &lt;length&gt; | - | No| Center of the arc progress bar (with the upper left corner of this widget as the coordinate origin). This style must be used together with **center-y** and **radius**.|
-| center-y | &lt;length&gt; | - | No| Center of the arc progress bar (with the upper left corner of this widget as the coordinate origin). This style must be used together with **center-x** and **radius**.|
-| radius | &lt;length&gt; | - | No| Radius of the arc progress bar. This style must be used together with **center-x** and **center-y**.|
+| center-x | &lt;length&gt; | - | No | Center of the arc progress bar (with the upper left corner of this widget as the coordinate origin). This style needs to be configured together with center-y and radius to take effect. |
+| center-y | &lt;length&gt; | - | No | Center of the arc progress bar (with the upper left corner of this widget as the coordinate origin). This style needs to be configured together with center-x and radius to take effect. |
+| radius | &lt;length&gt; | - | No | Radius of the arc progress bar. This style needs to be configured together with center-x and center-y to take effect. |
 
 
 ## Events
@@ -124,3 +125,4 @@ The [universal events](js-service-widget-common-events.md) are supported.
 **4 x 4 widget**
 
 ![progress](figures/progress.png)
+
