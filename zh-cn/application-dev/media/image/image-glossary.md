@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "提供Image Kit开发中涉及的术语释义，涵盖动图、辅助图、DMA内存、HDR、GainMap、Exif、XMP、滤镜链等图片处理核心概念的定义。"
+keywords: [术语, 动图, 辅助图, DMA内存, HDR, GainMap, Exif, XMP, 滤镜链, 下采样解码]
+doctype: glossary
+status: active
+---
+
 # Image Kit术语
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍C/C++下图片区域解码与下采样解码功能，通过cropRegion指定局部解码、desiredSize控制输出尺寸，降低Native层大图处理的内存占用和解码耗时。"
+keywords: [区域解码, 下采样解码, cropRegion, desiredSize, 大图预览, 局部解码, SetCropRegion, 内存优化]
+doctype: guide
+status: active
+---
+
 # 图片区域解码与下采样(C/C++)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
