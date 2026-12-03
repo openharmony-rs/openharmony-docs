@@ -178,7 +178,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 unregisterTask(taskInfo: TaskInfo): void
 
-取消注册后台加载任务。当应用后台加载任务的处理逻辑有问题而需要去使能后台加载任务时，调用此接口取消注册。应用版本升级或重新安装后，系统自动取消注册后台加载任务。应用无须取消注册，但需要重新注册。应用正在执行后台加载任务时，不允许取消注册。调用`unregisterTask`前，应调用[Callee.off](../apis-ability-kit/js-apis-app-ability-uiAbility.md#off)取消注册`ON_START`和`ON_STOP`回调。
+取消注册后台加载任务。当不再需要后台加载任务（例如任务处理逻辑异常）时，可调用此接口停用该功能。应用版本升级或重新安装后，系统会自动清除已注册的后台加载任务，此时应用无须手动取消注册，但需重新注册。后台加载任务正在执行期间不允许取消注册；且在调用unregisterTask前，请先调用[Callee.off](../apis-ability-kit/js-apis-app-ability-uiAbility.md#off)取消注册ON_START和ON_STOP回调。
 
 **ArkTs-Dyn起始版本：** 26.1.0
 
