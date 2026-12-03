@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2682872f0f2f8e756a94a4840ecbd41e2087deeb translatedAt=2026-11-03T03:46:50.338Z pushedAt=2026-11-04T03:11:46.943Z nl=1 -->
+<!-- md-trans-meta sourceCommit=76dba591da3b1ca00caa48d453ba22adfc0e601c translatedAt=2026-11-30T12:37:31.470Z pushedAt=2026-12-02T11:22:53.172Z nl=1 -->
 
 ## Overview
 
@@ -66,7 +66,7 @@ Usage requirements: In this callback, you need to register the callbacks for sta
 | Name | Description |
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory whose input stream is being opened. |
-| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle of the newly created input stream. Use this handle to register the callbacks related to the input stream. |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle to the newly created input stream. Use this handle to register the callbacks related to the input stream. |
 | [OH_AudioStreamInfo](capi-ohaudio-oh-audiostreaminfo.md) *streamInfo | Pointer to the audio stream information of the input stream being opened. This parameter describes the requested stream format,<br>and the accessory can use this information to configure the audio data transmission channel. |
 
 **Return**
@@ -74,6 +74,10 @@ Usage requirements: In this callback, you need to register the callbacks for sta
 | Type | Description |
 | -- | -- |
 | bool | true if the stream is opened successfully.<br>false if the stream fails to be opened. |
+
+**See also**
+
+[OH_AudioAccessoryInputStreamManager_RegisterStartCallback()](capi-native-audio-accessory-input-stream-manager-h.md#oh_audioaccessoryinputstreammanager_registerstartcallback)
 
 ### OH_AudioAccessoryInputStream_StartCallback()
 
@@ -94,7 +98,7 @@ Trigger timing: triggered after the input stream is successfully started and rea
 | Name | Description |
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory to which this input stream belongs. |
-| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle of the started input stream. |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle to the started input stream. |
 
 **Return**
 
@@ -121,7 +125,7 @@ Trigger timing: triggered after the input stream stops. After this callback retu
 | Name | Description |
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory to which this input stream belongs. |
-| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle of the stopped input stream. |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle to the stopped input stream. |
 
 **Return**
 
@@ -148,7 +152,7 @@ Trigger timing: triggered when the input stream is releasing resources. This is 
 | Name | Description |
 | -- | -- |
 | [OH_AudioAccessory](capi-ohaudio-oh-audioaccessory.md) *accessory | Audio accessory to which this input stream belongs. |
-| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle of the input stream (recording/capture stream) to be released. |
+| [OH_AudioAccessoryInputStream](capi-ohaudio-oh-audioaccessoryinputstream.md) *stream | Handle to the input stream (recording/capture stream) to be released. |
 
 **Return**
 

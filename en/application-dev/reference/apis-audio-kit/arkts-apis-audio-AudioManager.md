@@ -5,8 +5,9 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=f7cc06300e943b154b90a701b1b2bcb878a71f2b translatedAt=2026-11-30T12:34:22.048Z pushedAt=2026-12-02T11:09:04.268Z nl=1 -->
 
-This interface implements audio volume and device management.
+**AudioManager** is the core management module of the audio system. This module provides audio system management capabilities, including audio scene mode retrieval, volume control, audio stream management, device routing, session management, spatial audio management, and recording management. You can obtain the instances of each sub-manager through **AudioManager** to complete specific audio management tasks.
 
 Before calling any API in AudioManager, you must use [getAudioManager](arkts-apis-audio-f.md#audiogetaudiomanager) to obtain an AudioManager instance.
 
@@ -135,10 +136,10 @@ Unsubscribes from the audio scene change event. This API uses an asynchronous ca
 
 **Parameters**
 
-| Name  | Type                      | Mandatory| Description                                       |
+| Parameter | Type | Mandatory | Description |
 | :------- | :------------------------- | :--- | :------------------------------------------ |
-| type     | string                     | Yes  | Event type. The event **'audioSceneChange'** is triggered when the audio scene is changed.|
-| callback | Callback\<[AudioScene](arkts-apis-audio-e.md#audioscene8)> | No| Callback used to return the current audio scene.|
+| type | string | Yes | Event type. The supported event type is **'audioSceneChange'**. |
+| callback | Callback\<[AudioScene](arkts-apis-audio-e.md#audioscene8)> | No | Callback used to return the result. When a callback is passed in, only the event corresponding to this callback is unsubscribed from. The same callback bound with [on('audioSceneChange')](#onaudioscenechange20) must be used. When no parameter is passed in, all events of this type are unsubscribed from. |
 
 **Example**
 
@@ -417,9 +418,9 @@ This API is used to extend the audio configuration based on the hardware capabil
 
 ```ts
 audioManager.setAudioParameter('key_example', 'value_example').then(() => {
-  console.info('Promise returned to indicate a successful setting of the audio parameter.');
+console.info('Promise returned to indicate a successful setting of the audio parameter.');
 });
-```
+  ```
 
 ## getAudioParameter<sup>(deprecated)</sup>
 
@@ -486,9 +487,9 @@ This API is used to extend the audio configuration based on the hardware capabil
 
 ```ts
 audioManager.getAudioParameter('key_example').then((value: string) => {
-  console.info(`Promise returned to indicate that the value of the audio parameter is obtained ${value}.`);
+console.info(`Promise returned to indicate that the value of the audio parameter is obtained ${value}.`);
 });
-```
+  ```
 
 ## setVolume<sup>(deprecated)</sup>
 
@@ -559,9 +560,9 @@ This permission is required only for muting or unmuting the ringer when **volume
 
 ```ts
 audioManager.setVolume(audio.AudioVolumeType.MEDIA, 10).then(() => {
-  console.info('Promise returned to indicate a successful volume setting.');
+console.info('Promise returned to indicate a successful volume setting.');
 });
-```
+  ```
 
 ## getVolume<sup>(deprecated)</sup>
 
@@ -622,9 +623,9 @@ Obtains the volume level of a stream. This API uses a promise to return the resu
 
 ```ts
 audioManager.getVolume(audio.AudioVolumeType.MEDIA).then((value: number) => {
-  console.info(`Promise returned to indicate that the volume is obtained ${value} .`);
+console.info(`Promise returned to indicate that the volume is obtained ${value} .`);
 });
-```
+  ```
 
 ## getMinVolume<sup>(deprecated)</sup>
 
@@ -685,9 +686,9 @@ Obtains the minimum volume level of a stream. This API uses a promise to return 
 
 ```ts
 audioManager.getMinVolume(audio.AudioVolumeType.MEDIA).then((value: number) => {
-  console.info(`Promise returned to indicate that the minimum volume is obtained. ${value}`);
+console.info(`Promise returned to indicate that the minimum volume is obtained. ${value}`);
 });
-```
+  ```
 
 ## getMaxVolume<sup>(deprecated)</sup>
 
@@ -748,9 +749,9 @@ Obtains the maximum volume level of a stream. This API uses a promise to return 
 
 ```ts
 audioManager.getMaxVolume(audio.AudioVolumeType.MEDIA).then((data: number) => {
-  console.info('Promise returned to indicate that the maximum volume is obtained.');
+console.info('Promise returned to indicate that the maximum volume is obtained.');
 });
-```
+  ```
 
 ## mute<sup>(deprecated)</sup>
 
@@ -818,9 +819,9 @@ When the minimum volume of a stream cannot be set to 0, muting the stream is not
 
 ```ts
 audioManager.mute(audio.AudioVolumeType.MEDIA, true).then(() => {
-  console.info('Promise returned to indicate that the stream is muted.');
+console.info('Promise returned to indicate that the stream is muted.');
 });
-```
+  ```
 
 ## isMute<sup>(deprecated)</sup>
 
@@ -881,9 +882,9 @@ Checks whether a stream is muted. This API uses a promise to return the result.
 
 ```ts
 audioManager.isMute(audio.AudioVolumeType.MEDIA).then((value: boolean) => {
-  console.info(`Promise returned to indicate that the mute status of the stream is obtained ${value}.`);
+console.info(`Promise returned to indicate that the mute status of the stream is obtained ${value}.`);
 });
-```
+  ```
 
 ## isActive<sup>(deprecated)</sup>
 
@@ -944,9 +945,9 @@ Checks whether a stream is active. This API uses a promise to return the result.
 
 ```ts
 audioManager.isActive(audio.AudioVolumeType.MEDIA).then((value: boolean) => {
-  console.info(`Promise returned to indicate that the active status of the stream is obtained ${value}.`);
+console.info(`Promise returned to indicate that the active status of the stream is obtained ${value}.`);
 });
-```
+  ```
 
 ## setRingerMode<sup>(deprecated)</sup>
 
@@ -1018,9 +1019,9 @@ This permission is required only for muting or unmuting the ringer.
 
 ```ts
 audioManager.setRingerMode(audio.AudioRingMode.RINGER_MODE_NORMAL).then(() => {
-  console.info('Promise returned to indicate a successful setting of the ringer mode.');
+console.info('Promise returned to indicate a successful setting of the ringer mode.');
 });
-```
+  ```
 
 ## getRingerMode<sup>(deprecated)</sup>
 
@@ -1074,9 +1075,9 @@ Obtains the ringer mode. This API uses a promise to return the result.
 
 ```ts
 audioManager.getRingerMode().then((value: audio.AudioRingMode) => {
-  console.info(`Promise returned to indicate that the ringer mode is obtained ${value}.`);
+console.info(`Promise returned to indicate that the ringer mode is obtained ${value}.`);
 });
-```
+  ```
 
 ## getDevices<sup>(deprecated)</sup>
 
@@ -1136,9 +1137,9 @@ Obtains the audio devices with a specific flag. This API uses a promise to retur
 
 ```ts
 audioManager.getDevices(audio.DeviceFlag.OUTPUT_DEVICES_FLAG).then((data: audio.AudioDeviceDescriptors) => {
-  console.info('Promise returned to indicate that the device list is obtained.');
+console.info('Promise returned to indicate that the device list is obtained.');
 });
-```
+  ```
 
 ## setDeviceActive<sup>(deprecated)</sup>
 
@@ -1202,9 +1203,9 @@ Sets a device to the active state. This API uses a promise to return the result.
 
 ```ts
 audioManager.setDeviceActive(audio.ActiveDeviceType.SPEAKER, true).then(() => {
-  console.info('Promise returned to indicate that the device is set to the active status.');
+console.info('Promise returned to indicate that the device is set to the active status.');
 });
-```
+  ```
 
 ## isDeviceActive<sup>(deprecated)</sup>
 
@@ -1265,9 +1266,9 @@ Checks whether a device is active. This API uses a promise to return the result.
 
 ```ts
 audioManager.isDeviceActive(audio.ActiveDeviceType.SPEAKER).then((value: boolean) => {
-  console.info(`Promise returned to indicate that the active status of the device is obtained ${value}.`);
+console.info(`Promise returned to indicate that the active status of the device is obtained ${value}.`);
 });
-```
+  ```
 
 ## setMicrophoneMute<sup>(deprecated)</sup>
 
@@ -1334,9 +1335,9 @@ Mutes or unmutes the microphone. This API uses a promise to return the result.
 
 ```ts
 audioManager.setMicrophoneMute(true).then(() => {
-  console.info('Promise returned to indicate that the microphone is muted.');
+console.info('Promise returned to indicate that the microphone is muted.');
 });
-```
+  ```
 
 ## isMicrophoneMute<sup>(deprecated)</sup>
 
@@ -1394,9 +1395,9 @@ Checks whether the microphone is muted. This API uses a promise to return the re
 
 ```ts
 audioManager.isMicrophoneMute().then((value: boolean) => {
-  console.info(`Promise returned to indicate that the mute status of the microphone is obtained ${value}.`);
+console.info(`Promise returned to indicate that the mute status of the microphone is obtained ${value}.`);
 });
-```
+  ```
 
 ## on('deviceChange')<sup>(deprecated)</sup>
 
@@ -1421,8 +1422,8 @@ Subscribes to the event indicating that the connection status of an audio device
 ```ts
 audioManager.on('deviceChange', (deviceChanged: audio.DeviceChangeAction) => {
   console.info(`device change type : ${deviceChanged.type} `);
-  console.info(`device descriptor size : ${deviceChanged.deviceDescriptors.length} `);
-  console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceRole} `);
+console.info(`device descriptor size : ${deviceChanged.deviceDescriptors.length} `);
+console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceRole} `);
   console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceType} `);
 });
 ```
@@ -1440,10 +1441,10 @@ Unsubscribes from the audio device change event. This API uses an asynchronous c
 
 **Parameters**
 
-| Name  | Type                                               | Mandatory| Description                                      |
+| Parameter | Type | Mandatory | Description |
 | -------- | --------------------------------------------------- | ---- | ------------------------------------------ |
-| type     | string | Yes  | Event type. The event **'deviceChange'** is triggered when the connection status of an audio device is changed.|
-| callback | Callback<[DeviceChangeAction](arkts-apis-audio-i.md#devicechangeaction)> | No  | Callback used to return the device change details.|
+| type | string | Yes | Event type. The supported event type is **'deviceChange'**. |
+| callback | Callback<[DeviceChangeAction](arkts-apis-audio-i.md#devicechangeaction)> | No | Callback used to return the result. When a callback is passed in, only the event corresponding to this callback is unsubscribed from. The same callback bound with [on('deviceChange')](#ondevicechangedeprecated) must be used. When no parameter is passed in, all events of this type are unsubscribed from. |
 
 **Example**
 
@@ -1454,9 +1455,9 @@ audioManager.off('deviceChange');
 // For the same event, if the callback parameter passed to the off API is the same as that passed to the on API, the off API cancels the subscription registered with the specified callback parameter.
 let deviceChangeCallback = (deviceChanged: audio.DeviceChangeAction) => {
   console.info(`device change type : ${deviceChanged.type} `);
-  console.info(`device descriptor size : ${deviceChanged.deviceDescriptors.length} `);
-  console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceRole} `);
-  console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceType} `);
+console.info(`device descriptor size : ${deviceChanged.deviceDescriptors.length} `);
+console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceRole} `);
+console.info(`device change descriptor : ${deviceChanged.deviceDescriptors[0].deviceType} `);
 };
 
 audioManager.on('deviceChange', deviceChangeCallback);
@@ -1473,7 +1474,8 @@ Subscribes to the audio interruption event, which is triggered when the audio fo
 Same as [on('audioInterrupt')](arkts-apis-audio-AudioRenderer.md#onaudiointerrupt9), this API is used to listen for focus changes. However, this API is used in scenarios without audio streams (no AudioRenderer instance is created), such as frequency modulation (FM) and voice wakeup.
 
 > **NOTE**
-> This API is supported since API version 7 and deprecated since API version 11. You are advised to use [on('audioInterrupt')](arkts-apis-audio-AudioCapturer.md#onaudiointerrupt10) instead.
+>
+> This API is supported since API version 7 and deprecated since API version 11. You are advised to use [on('audioInterrupt')](arkts-apis-audio-AudioRenderer.md#onaudiointerrupt9) instead.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
@@ -1498,8 +1500,8 @@ let interAudioInterrupt: audio.AudioInterrupt = {
 
 audioManager.on('interrupt', interAudioInterrupt, (interruptAction: audio.InterruptAction) => {
   if (interruptAction.actionType === 0) {
-    console.info('An event to gain the audio focus starts.');
-    console.info(`Focus hint: ${interruptAction.hint} `);
+console.info('An event to gain the audio focus starts.');
+console.info(`Focus hint: ${interruptAction.hint} `);
   }
   if (interruptAction.actionType === 1) {
     console.info('An audio interruption event starts.');
@@ -1515,17 +1517,18 @@ off(type: 'interrupt', interrupt: AudioInterrupt, callback?: Callback\<Interrupt
 Unsubscribes from the audio interruption event. This API uses an asynchronous callback to return the result.
 
 > **NOTE**
-> This API is supported since API version 7 and deprecated since API version 11. You are advised to use [off('audioInterrupt')](arkts-apis-audio-AudioCapturer.md#offaudiointerrupt10) instead.
+>
+> This API is supported since API version 7 and deprecated since API version 11. You are advised to use [off('audioInterrupt')](arkts-apis-audio-AudioRenderer.md#offaudiointerrupt18) instead.
 
 **System capability**: SystemCapability.Multimedia.Audio.Renderer
 
 **Parameters**
 
-| Name   | Type                                                     | Mandatory| Description                                                        |
+| Parameter | Type | Mandatory | Description |
 | --------- |---------------------------------------------------------| ---- | ------------------------------------------------------------ |
-| type      | string                                                  | Yes  | Event type. The event **'interrupt'** is triggered when the audio focus is changed.|
-| interrupt | [AudioInterrupt](arkts-apis-audio-i.md#audiointerruptdeprecated)                       | Yes  | Audio interruption event type.                                    |
-| callback  | Callback<[InterruptAction](arkts-apis-audio-i.md#interruptactiondeprecated)> | No  | Callback used to return the event information.|
+| type | string | Yes | Event type. The supported event is **'interrupt'**. |
+| interrupt | [AudioInterrupt](arkts-apis-audio-i.md#audiointerruptdeprecated) | Yes | Audio interruption event type parameter. |
+| callback | Callback<[InterruptAction](arkts-apis-audio-i.md#interruptactiondeprecated)> | No | Callback used to return the result. When a callback is passed in, only the event corresponding to this callback is unsubscribed from. The same callback function bound with [on('interrupt')](#oninterruptdeprecated) must be used. When no parameter is passed in, all events of this type are unsubscribed from. |
 
 **Example**
 
@@ -1544,12 +1547,12 @@ audioManager.off('interrupt', interAudioInterrupt);
 // For the same event, if the callback parameter passed to the off API is the same as that passed to the on API, the off API cancels the subscription registered with the specified callback parameter.
 let interruptCallback = (interruptAction: audio.InterruptAction) => {
   if (interruptAction.actionType === 0) {
-    console.info('An event to gain the audio focus starts.');
-    console.info(`Focus hint: ${interruptAction.hint} `);
-  }
-  if (interruptAction.actionType === 1) {
-    console.info('An audio interruption event starts.');
-    console.info(`Audio interruption hint: ${interruptAction.hint} `);
+console.info('An event to gain the audio focus starts.');
+console.info(`Focus hint: ${interruptAction.hint} `);
+}
+if (interruptAction.actionType === 1) {
+console.info('An audio interruption event starts.');
+console.info(`Audio interruption hint: ${interruptAction.hint} `);
   }
 };
 

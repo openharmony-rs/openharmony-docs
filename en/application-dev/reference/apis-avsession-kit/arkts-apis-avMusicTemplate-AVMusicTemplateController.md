@@ -2,10 +2,10 @@
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @gcw_gyH0B0hP-->
-<!--Designer: @ccfriend-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3afa4fd3e808878967edf771b363da0aa57bd0a3 translatedAt=2026-09-01T12:38:06.680Z pushedAt=2026-09-07T03:24:29.679Z -->
+<!-- md-trans-meta sourceCommit=55df9c11d6d7c450cc6d9d1ac7b0b998394459f6 translatedAt=2026-11-30T12:52:09.527Z pushedAt=2026-12-03T08:28:32.527Z nl=1 -->
 
 Defines the audio template controller, which can be used to obtain the unique ID of the audio template controller and exchange data with the media application accessing the audio template.
 

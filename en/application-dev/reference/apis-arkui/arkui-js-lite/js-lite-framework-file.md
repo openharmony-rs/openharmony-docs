@@ -1,16 +1,17 @@
 # File Organization
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:28:30.060Z pushedAt=2026-12-02T10:11:46.287Z nl=1 -->
 
 ## Directory Structure
 
 The following figure shows the typical directory structure of the JavaScript module (**entry/src/main/js/module**) for an application with feature abilities (FA) using JavaScript APIs.
 
-  **Figure 1** Directory structure 
+  **Figure 1** Directory structure
 
 ![tableOfContents](figures/tableOfContents.png)
 

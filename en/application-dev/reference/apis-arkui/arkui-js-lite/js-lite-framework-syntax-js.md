@@ -1,10 +1,11 @@
 # JavaScript
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:29:30.256Z pushedAt=2026-12-02T10:17:51.638Z nl=1 -->
 
 You can use a .js file in the ECMAScript compliant JavaScript language to define the service logic of an HML page. With dynamic typing, JavaScript can make your application more expressive with a flexible design. The following describes the JavaScript compilation and running.
 
@@ -35,7 +36,7 @@ The ECMAScript 6.0 syntax is supported. Lite wearables only support the followin
 
 - Module declaration
 
-  Import functionality modules.
+  Use the import declaration to import the function module:
 
 
   ``` ts
@@ -44,7 +45,7 @@ The ECMAScript 6.0 syntax is supported. Lite wearables only support the followin
 
 - Code reference
 
-  Import JavaScript code.
+  Use the import declaration to import the JavaScript module:
 
 
   ``` ts

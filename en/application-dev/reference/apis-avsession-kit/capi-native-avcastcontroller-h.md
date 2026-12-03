@@ -1,11 +1,11 @@
 # native_avcastcontroller.h
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6562fbd401d378f77bd26dc6da64bda65c04a650 translatedAt=2026-09-01T12:58:38.135Z pushedAt=2026-09-07T08:24:03.203Z -->
+<!-- md-trans-meta sourceCommit=04dcb19c0c5fb89e09ef91a50577bc1a8a703428 translatedAt=2026-11-30T13:02:54.584Z pushedAt=2026-12-03T09:02:48.913Z nl=1 -->
 
 ## Overview
 
@@ -79,6 +79,14 @@ Triggered when the playback state changes.
 
 **Since:** 23
 
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| [OH_AVSession_AVPlaybackState](capi-ohavsession-oh-avsession-avplaybackstate.md)* playbackState | Playback state to set. |
+| void* userData | User data passed. |
+
 ### OH_AVCastControllerCallback_MediaItemChange()
 
 ```c
@@ -90,6 +98,14 @@ typedef AVSessionCallback_Result(*OH_AVCastControllerCallback_MediaItemChange)(O
 Triggered when the media item changes.
 
 **Since:** 23
+
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| [OH_AVSession_AVQueueItem](capi-ohavsession-oh-avsession-avqueueitem.md)* avQueueItem | AVQueueItem to set. |
+| void* userData | User data passed. |
 
 ### OH_AVCastControllerCallback_PlayNext()
 
@@ -103,6 +119,13 @@ Triggered when the next track is played.
 
 **Since:** 23
 
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| void* userData | User data passed. |
+
 ### OH_AVCastControllerCallback_PlayPrevious()
 
 ```c
@@ -114,6 +137,13 @@ typedef AVSessionCallback_Result(*OH_AVCastControllerCallback_PlayPrevious)(OH_A
 Triggered when the previous track is played.
 
 **Since:** 23
+
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| void* userData | User data passed. |
 
 ### OH_AVCastControllerCallback_SeekDone()
 
@@ -127,6 +157,14 @@ Triggered when the seek is complete.
 
 **Since:** 23
 
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| int32_t position | Position after the seek. |
+| void* userData | User data passed. |
+
 ### OH_AVCastControllerCallback_EndOfStream()
 
 ```c
@@ -139,6 +177,13 @@ Triggered when the playback stream ends.
 
 **Since:** 23
 
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| void* userData | User data passed. |
+
 ### OH_AVCastControllerCallback_Error()
 
 ```c
@@ -150,6 +195,14 @@ typedef AVSessionCallback_Result(*OH_AVCastControllerCallback_Error)(OH_AVCastCo
 Triggered when a playback error occurs.
 
 **Since:** 23
+
+**Parameters:**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVCastController](capi-ohavsession-oh-avcastcontroller.md)* avcastcontroller | Pointer to the **OH_AVCastController** instance. |
+| void* userData | User data passed. |
+| [AVSession_ErrCode](capi-native-avsession-errors-h.md#avsession_errcode) error | Error code of the casting playback. |
 
 ### OH_AVCastController_Destroy()
 

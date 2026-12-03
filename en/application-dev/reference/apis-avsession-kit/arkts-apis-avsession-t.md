@@ -1,11 +1,11 @@
 # Types
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=46feed4577bffdfe046a46315f0b167380ccfaa2 translatedAt=2026-09-01T12:50:17.368Z pushedAt=2026-09-07T07:57:52.747Z -->
+<!-- md-trans-meta sourceCommit=bd3f58fd1e1a9994a4053449bd39f8628ae49c05 translatedAt=2026-11-30T13:01:25.464Z pushedAt=2026-12-03T09:02:22.181Z nl=1 -->
 
 > **NOTE**
 >
@@ -68,13 +68,13 @@ Defines the commands that can be sent by a cast controller.
 
 type ExtraInfo = {[key: string]: Object;} 
 
-Defines the custom media packet set by the provider.
+Defines a custom media packet object set by the media provider. Starting from API version 26.0.1, in the cockpit cold start scenario, it can be used to pass cold start extension information.
 
 **System capability:** SystemCapability.Multimedia.AVSession.Core
 
 | Type                               | Description                         |
 | ----------------------------------- | ----------------------------- |
-|{[key: string]: Object;} |**key** specifies the remote distributed event type. Currently, the following event types are supported:<br>**AUDIO_GET_VOLUME**: obtains the volume of the remote device.<br>**AUDIO_GET_AVAILABLE_DEVICES**: obtains all available remote devices.<br>**AUDIO_GET_PREFERRED_OUTPUT_DEVICE_FOR_RENDERER_INFO**: obtains the actual remote audio device.<br>The provider returns the corresponding media packet object based on the event type. |
+|{[key: string]: Object;} | **key** is the remote distributed event type. The currently supported event types are as follows:<br>**AUDIO_GET_VOLUME**: Gets the volume of the remote device.<br>**AUDIO_GET_AVAILABLE_DEVICES**: Gets all available devices on the remote device.<br>**AUDIO_GET_PREFERRED_OUTPUT_DEVICE_FOR_RENDERER_INFO**: Gets the actual sound output device on the remote device.<br>The media provider returns the corresponding media data packet object based on different remote distributed event types.<br>Since API version 26.0.1, in the cockpit cold start scenario, **ExtraInfo** supports the following fields:<br>**controlCommand**: Control command, including: **play**: Play. **playNext**: Next. **playPrevious**: Previous.<br>**isPlayList**: Whether to use the **PlayMusicList** intent to implement playback. **1**: yes, other values: no. |
 
 ## KeyRequestCallback<sup>12+</sup>
 

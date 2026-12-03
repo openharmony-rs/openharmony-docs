@@ -1,11 +1,11 @@
 # AVSession Management Error Codes
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=41645ccd887f1faa76ea677e1eacb1a04eaf66bb translatedAt=2026-09-01T13:12:12.451Z pushedAt=2026-09-07T11:26:57.690Z -->
+<!-- md-trans-meta sourceCommit=2f1f6e67b4ad0a51eacc2060b385226a28602cd0 translatedAt=2026-11-30T13:06:24.954Z pushedAt=2026-12-03T09:06:24.347Z nl=1 -->
 
 > **NOTE**
 >
@@ -1217,3 +1217,21 @@ An error occurs when the DRM processes the key response.
 **Solution**
 
 Update the DRM component and initiate the session again.
+
+## 6700101 Session Service Not Running
+ 
+**Error Message**
+ 
+Session service is not running.
+ 
+**Description**
+ 
+The session service is not running, or a communication failure occurs in the session service.
+ 
+**Possible Causes**
+ 
+The service is terminated during a session restart, or the session service communication is abnormal.
+ 
+**Solution**
+ 
+Retry at intervals. If the failure persists for more than 3s, stop the session service operation.

@@ -1,10 +1,11 @@
 # "js" Tag
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:29:02.203Z pushedAt=2026-12-02T10:12:04.521Z nl=1 -->
 
 The "js" tag contains the instance name and page route information.
 
@@ -25,7 +26,7 @@ The "js" tag contains the instance name and page route information.
 Defines the route information of each page. Each page consists of the page path and page name. The page file name is the page name. For example:
 
 
-```json
+```json5
 {
   // ...
   "pages": [
@@ -48,7 +49,7 @@ Defines the route information of each page. Each page consists of the page path 
 ## Example
 
 
-```json
+```json5
 {
   "app": {
     "bundleName": "com.example.player",
