@@ -136,6 +136,7 @@ struct MyPage {
   @State draft: Draft = RecoverableStorage.connect({
     component: this,   // 传入当前组件实例
     type: Draft,
+    key: 'draft',
     defaultCreator: (): Draft => new Draft()
   });
 
@@ -170,6 +171,7 @@ struct CartPage {
   @State cart: Cart = RecoverableStorage.connect({
     component: this,   // 传入当前组件实例
     type: Cart,
+    key: 'cart',
     defaultCreator: (): Cart => new Cart()
   });
 
@@ -213,6 +215,7 @@ struct MyPage {
   @Local env: Envelope = RecoverableStorage.connect({
     component: this,   // 传入当前组件实例
     type: Envelope,
+    key: 'envelope',
     defaultCreator: (): Envelope => new Envelope()
   });
 
@@ -252,6 +255,7 @@ struct CartPage {
   @State cart: CartItem[] = RecoverableStorage.connect({
     component: this,   // 传入当前组件实例
     type: Array<CartItem>,
+    key: 'cartItems',
     defaultCreator: (): CartItem[] => [],
     defaultSubCreator: (): CartItem => new CartItem()
   });
