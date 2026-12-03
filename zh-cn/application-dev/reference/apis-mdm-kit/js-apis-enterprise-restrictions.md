@@ -1577,6 +1577,7 @@ try {
 | INSTALL_DEVICE_CERTIFICATE | 15    | 设备级证书安装能力。<br>**起始版本：** 26.1.0 |
 | SCREEN_SHOT | 17    | 截屏能力，禁用后无法进行截屏操作。<br>**起始版本：** 26.1.0 |
 | SCREEN_RECORD | 18    | 录屏能力，禁用后无法进行录屏操作。<br>**起始版本：** 26.1.0 |
+| CAMERA | 19    | 相机能力。禁用后无法使用相机能力。<br>**起始版本：** 26.1.0 |
 
 ## SettingsForDevice
 
