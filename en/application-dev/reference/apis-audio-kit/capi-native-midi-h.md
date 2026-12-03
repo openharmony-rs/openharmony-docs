@@ -5,7 +5,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0578931480203da834b543b8c823f3ce7e94473d translatedAt=2026-11-03T04:16:37.989Z pushedAt=2026-11-04T03:11:46.982Z nl=1 -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:46:20.581Z pushedAt=2026-12-03T07:58:59.389Z nl=1 -->
 
 ## Overview
 
@@ -255,7 +255,7 @@ Closes a MIDI device.
 
 | Type| Description|
 | -- | -- |
-| [OH_MIDIStatusCode](capi-native-midi-base-h.md#oh_midistatuscode) | OH_MIDI_STATUS_OK: operation succeeded.<br>         OH_MIDI_STATUS_INVALID_CLIENT: invalid client handle.<br>         OH_MIDI_STATUS_INVALID_DEVICE_HANDLE: invalid device handle.<br>         OH_MIDI_STATUS_GENERIC_IPC_FAILURE: IPC communication failed. |
+| [OH_MIDIStatusCode](capi-native-midi-base-h.md#oh_midistatuscode) | **OH_MIDI_STATUS_OK**: The operation is successful.<br>         **OH_MIDI_STATUS_INVALID_CLIENT**:  The client handle is invalid.<br>         **OH_MIDI_STATUS_INVALID_DEVICE_HANDLE**: The device handle is invalid.|
 
 ### OH_MIDIClient_GetPortCount()
 
@@ -496,7 +496,7 @@ Sends SysEx (System Exclusive) messages longer than the standard MIDI message le
 
 | Type| Description|
 | -- | -- |
-| [OH_MIDIStatusCode](capi-native-midi-base-h.md#oh_midistatuscode) | OH_MIDI_STATUS_OK: all data has been successfully processed and written.<br>         OH_MIDI_STATUS_INVALID_DEVICE_HANDLE: the device handle is invalid.<br>         OH_MIDI_STATUS_INVALID_PORT: the port index is invalid or the port is not opened.<br>         OH_MIDI_STATUS_TIMEOUT: the operation timed out and the write could not be completed within the timeout period specified by the system. You can call [OH_MIDIDevice_FlushOutputPort](capi-native-midi-h.md#oh_mididevice_flushoutputport) to reset the output port and retry.<br>         OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT: the parameter data is nullptr, or byteSize is 0.<br>         OH_MIDI_STATUS_GENERIC_IPC_FAILURE: failed to connect to system service. |
+| [OH_MIDIStatusCode](capi-native-midi-base-h.md#oh_midistatuscode) | **OH_MIDI_STATUS_OK**: All data has been successfully processed and written.<br>         **OH_MIDI_STATUS_INVALID_DEVICE_HANDLE**: The device handle is invalid.<br>         **OH_MIDI_STATUS_INVALID_PORT**: The port index is invalid or the port is not open.<br>         **OH_MIDI_STATUS_TIMEOUT**: The operation timed out and the write operation could not be completed within the system-defined timeout period. You can call [OH_MIDIDevice_FlushOutputPort](capi-native-midi-h.md#oh_mididevice_flushoutputport) to reset the output port and retry.<br>         **OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT**: The **data** parameter is **nullptr**, or **byteSize** is **0**.|
 
 ### OH_MIDIDevice_FlushOutputPort()
 
