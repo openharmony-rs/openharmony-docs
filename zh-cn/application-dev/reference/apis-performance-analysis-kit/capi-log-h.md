@@ -142,7 +142,7 @@ int OH_LOG_Print(LogType type, LogLevel level, unsigned int domain, const char *
 | [LogType](capi-log-h.md#logtype) type | 日志类型，三方应用日志类型为LOG_APP。 |
 | [LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 | unsigned int domain | 日志业务领域，16进制整数，范围0x0~0xFFFF，超出范围则日志无法打印。 |
-| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。tag最多为31字节，超出后会截断，不建议使用中文字符，可能出现乱码或者对齐问题。 |
+| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
 | const char *fmt | 格式化字符串，基于类printf格式的增强，支持隐私参数标识，即在格式字符串每个参数中'%'符号后类型前增加{public}、{private}标识。 |
 | ... | 与格式字符串里参数类型对应的参数列表，参数数目、参数类型必须与格式字符串中的标识一一对应。 |
 
@@ -171,7 +171,7 @@ int OH_LOG_PrintMsg(LogType type, LogLevel level, unsigned int domain, const cha
 | [LogType](capi-log-h.md#logtype) type | 日志类型，三方应用日志类型为LOG_APP。 |
 | [LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 | unsigned int domain | 日志业务领域，16进制整数，范围为0x0~0xFFFF，超出范围则日志无法打印。 |
-| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。tag最多为31字节，超出后会截断，不建议使用中文字符，可能出现乱码或者对齐问题。 |
+| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
 | const char *message | 常量日志字符串。 |
 
 **返回：**
@@ -199,7 +199,7 @@ int OH_LOG_PrintMsgByLen(LogType type, LogLevel level, unsigned int domain, cons
 | [LogType](capi-log-h.md#logtype) type | 日志类型，三方应用日志类型为LOG_APP。 |
 | [LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 | unsigned int domain | 日志业务领域，16进制整数，范围为0x0~0xFFFF，超出范围则日志无法打印。 |
-| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。tag最多为31字节，超出后会截断，不建议使用中文字符，可能出现乱码或者对齐问题。 |
+| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
 | size_t tagLen | tag长度。 |
 | const char *message | 常量日志字符串。 |
 | size_t messageLen | 常量字符串长度，小于3500。 |
@@ -229,7 +229,7 @@ int OH_LOG_VPrint(LogType type, LogLevel level, unsigned int domain, const char 
 | [LogType](capi-log-h.md#logtype) type | 日志类型，三方应用日志类型为LOG_APP。 |
 | [LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 | unsigned int domain | 日志业务领域，16进制整数，范围为0x0~0xFFFF，超出范围则日志无法打印。 |
-| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。tag最多为31字节，超出后会截断，不建议使用中文字符，可能出现乱码或者对齐问题。 |
+| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
 | const char *fmt | 格式化字符串，基于类printf格式的增强，支持隐私参数标识，即在格式字符串每个参数中符号后类型前增加{public}、{private}标识。 |
 | va_list ap | va_list类型，与格式字符串里参数类型对应的参数列表，参数数目、参数类型必须与格式字符串中的标识一一对应。 |
 
@@ -256,7 +256,7 @@ bool OH_LOG_IsLoggable(unsigned int domain, const char *tag, LogLevel level)
 | 参数项 | 描述 |
 | -- | -- |
 | unsigned int domain | 日志业务领域，16进制整数，范围0x0~0xFFFF，超出范围则日志无法打印。 |
-| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。tag最多为31字节，超出后会截断，不建议使用中文字符，可能出现乱码或者对齐问题。 |
+| const char *tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
 | [LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 
 **返回：**
@@ -409,7 +409,7 @@ typedef void (*LogCallback)(const LogType type, const LogLevel level, const unsi
 | [const LogType](capi-log-h.md#logtype) type | 日志类型，三方应用日志类型为[LOG_APP](capi-log-h.md#logtype)。 |
 | [ const LogLevel](capi-log-h.md#loglevel) level | 日志级别，日志级别包括LOG_DEBUG、LOG_INFO、LOG_WARN、LOG_ERROR、LOG_FATAL。 |
 |  const unsigned int domain | 日志业务领域，16进制整数，范围为0x0~0xFFFF，超出范围则日志无法打印。 |
-|  const char \*tag | 日志TAG，字符串，标识调用所在的类或者业务。tag最多为31字节，超出后会截断，不建议使用中文字符，可能出现乱码或者对齐问题。 |
+|  const char \*tag | 日志TAG，字符串，标识调用所在的类或者业务。建议tag长度最多不超过31字节，不建议使用中文字符，可能出现乱码或者对齐问题。 |
 | const char \*msg | 日志内容，格式化之后的日志字符串。 |
 
 ### OH_LOG_SetCallback()
