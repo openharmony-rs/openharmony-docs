@@ -57,7 +57,7 @@
 
   <!--@[HideDecorationBar_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/HideDecorationBar/entry/src/main/ets/entryability/EntryAbility.ets)-->
   
-  ```ts
+  ``` TypeScript
   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   import { window } from '@kit.ArkUI';
@@ -120,7 +120,7 @@
 
 避让区域的数据结构如下所示：
 
-```ts
+``` TypeScript
 interface AvoidArea {
   visible: boolean;
   leftRect: Rect;
@@ -156,7 +156,7 @@ interface Rect {
 
 避让区边衬用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离，其数据结构如下所示：
 
-```ts
+``` TypeScript
 interface AvoidAreaInsets {
   top: number;
   left: number;
@@ -193,7 +193,7 @@ interface AvoidAreaInsets {
 
   <!--@[SystemBarEnabled_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/SystemBarEnabled/entry/src/main/ets/entryability/EntryAbility.ets)-->
   
-  ```ts
+  ``` TypeScript
   import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   import { window } from '@kit.ArkUI';
@@ -244,7 +244,7 @@ interface AvoidAreaInsets {
 
    <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
-   ```ts
+   ``` TypeScript
    import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { window } from '@kit.ArkUI';
@@ -288,7 +288,7 @@ interface AvoidAreaInsets {
 
    <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
 
-   ```ts
+   ``` TypeScript
    import { window } from '@kit.ArkUI';
    import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -379,7 +379,7 @@ interface AvoidAreaInsets {
 
    <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
 
-   ```ts
+   ``` TypeScript
    import { window } from '@kit.ArkUI';
    import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -399,6 +399,7 @@ interface AvoidAreaInsets {
      rightAvoidWidth: number = 0;
      @StorageLink('mainWindow')
      mainWindow: window.Window | undefined = undefined;
+
      // ...
 
      build() {
@@ -452,7 +453,7 @@ interface AvoidAreaInsets {
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
-   ```ts
+   ``` TypeScript
    import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
    import { hilog } from '@kit.PerformanceAnalysisKit';
    import { window } from '@kit.ArkUI';
@@ -492,7 +493,7 @@ interface AvoidAreaInsets {
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
 
-   ```ts
+   ``` TypeScript
    import { window } from '@kit.ArkUI';
    import { hilog } from '@kit.PerformanceAnalysisKit';
 
@@ -535,7 +536,7 @@ interface AvoidAreaInsets {
 
    <!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
 
-   ```ts
+   ``` TypeScript
    class RotationEntryAbility extends UIAbility {
      private mainWindow: window.Window | undefined = undefined;
 
