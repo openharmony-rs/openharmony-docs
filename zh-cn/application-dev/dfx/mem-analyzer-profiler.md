@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照、native堆分配、ArkTS句柄分配、文件描述符、DMA、线程、匿名共享内存共10种内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
+profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmony设备，实时抓取目标进程的内存维测数据。支持采集ArkTS堆快照（snapshot）、native堆分配（nativeheap、nativeleaks）、ArkTS句柄分配（globalhandle、localhandle、allhandle）、文件描述符（fd）、DMA（dma）、线程（thread）、匿名共享内存（ashmem）共10种采集类型的内存数据，并可在采集完成后自动调用对应的分析子命令生成HTML报告。
 
 > **说明：**
 >
@@ -20,7 +20,7 @@ profiler子命令是mem-analyzer工具的采集入口，通过hdc连接OpenHarmo
 - **安装hdc工具**：profiler通过hdc与设备通信，需安装OpenHarmony SDK工具链并将hdc所在目录加入系统PATH环境变量。可在命令行运行`hdc version`验证是否安装成功。
 - **连接设备**：通过USB连接OpenHarmony设备，并在开发者选项中开启USB调试。可在命令行运行`hdc list targets`验证设备是否连接成功，连接成功会输出设备序列号。
 - **设备API版本满足要求**：采集`snapshot`类型需设备API版本不低于24，其他采集类型需不低于26。
-- **目标应用已安装**：采集目标必须是设备上已安装的应用。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
+- **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集native类数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
 - **工具包完整**：mem-analyzer解压后，可执行文件同级的`config/profiler/`目录需保留，其中包含各采集类型的命令模板和配置文件，缺失会导致采集失败。
 
 ## 参数列表
@@ -39,7 +39,7 @@ profiler子命令支持的参数及其功能如下：
 |---|---|
 | `-c, --category <CATEGORY>` | 采集类型：<br>nativeheap（默认）：采集native堆内存分配（malloc/free）调用栈。<br>nativeleaks：采集native堆内存分配调用栈，并额外导出不可达内存泄漏快照，用于泄漏过滤。<br>snapshot：采集ArkTS虚拟机堆内存快照。<br>globalhandle：采集ArkTS全局句柄（Global Handle）分配。<br>localhandle：采集ArkTS局部句柄（Local Handle）分配，需应用冷启动。<br>allhandle：同时采集ArkTS局部句柄和全局句柄分配，需应用冷启动。<br>fd：采集文件描述符分配。<br>dma：采集DMA/ION内存分配。<br>thread：采集线程创建和销毁调用栈。<br>ashmem：采集匿名共享内存分配。<br>**说明：**<br>部分采集类型支持缩写：nativeheap（nh、native）、nativeleaks（nl）、snapshot（snap、sn）、globalhandle（global、gh）、localhandle（local、lh）、allhandle（handle、ah）。<br>采集snapshot需设备API版本不低于24，采集其他类型需不低于26。 |
 | `-t <SECONDS>` | 采集时长，单位秒，默认120。`snapshot`类型不指定该参数时为单次导出；指定后进入持续采集模式。其他类型为指定[hiprofiler](hiprofiler.md)采集时长。 |
-| `--device <ID>` | 目标设备序列号，取值为`hdc list targets`的输出。仅连接1台设备时可省略；连接2台及以上设备时必填。 |
+| `--device <ID>` | 目标设备序列号，取值为`hdc list targets`的输出。仅连接1台设备时可省略；连接2台及以上设备时必填；`hdc list targets`输出无法唯一确定目标设备时也需指定，详见[运行流程](#运行流程)。 |
 | `-d, --out-dir <DIR>` | 输出目录，默认当前目录下的`out`目录。 |
 | `-o, --auto-open` | 采集完成后自动生成HTML分析报告，并在默认浏览器中打开。 |
 | `-S, --so-dir <DIR>` | native `.so`符号表目录，用于离线符号化。对`snapshot`类型无效，对其他类型在`-o`生成报告时透传给trace或tshandle。 |
@@ -62,7 +62,7 @@ profiler子命令的完整运行流程如下：
 
 **2. 选择目标设备**
 
-工具启动后先根据`--device`参数和设备连接情况确定目标设备：
+根据`--device`参数和设备连接情况确定目标设备：
 
 - 仅连接1台设备时，工具自动锁定该设备，无需手动指定。
 - 连接2台及以上设备时，必须通过`--device`指定目标设备序列号，否则采集终止并列出当前可用设备供选择。
@@ -204,7 +204,7 @@ mem-analyzer profiler -c nativeleaks -o com.example.app
 mem-analyzer profiler -c allhandle -o com.example.app
 ```
 
-采集完成后生成`mem_analyzer_hiprofiler_data_*.zip`采集包；指定`-o`时调用tshandle子命令生成跨语言内存分析HTML报告，报告内容参见[tshandle输出说明](mem-analyzer-tshandle.md#输出说明)。
+采集完成后生成`mem_analyzer_hiprofiler_data_*.zip`采集包；指定`-o`时调用tshandle子命令生成跨语言内存分析HTML报告，报告内容参见[跨语言内存日志分析报告](mem-analyzer-tshandle.md#分析模式html格式)。
 
 ### 采集文件描述符、线程或匿名共享内存
 
@@ -225,7 +225,7 @@ mem-analyzer profiler -c ashmem com.example.app
 
 ### 离线符号化采集
 
-通过`-S`参数指定native `.so`符号表目录，`-o`生成分析报告时该参数透传给trace子命令，报告中来自该目录下`.so`文件的调用栈帧会被解析为正确的函数名。示例命令如下：
+通过`-S`参数指定native `.so`符号表目录，`-o`生成分析报告时该参数透传给trace或tshandle子命令（句柄类采集类型派发tshandle时同样透传），报告中来自该目录下`.so`文件的调用栈帧会被解析为正确的函数名。示例命令如下：
 
 ```bash
 mem-analyzer profiler -c nativeheap -S ./so_symbols -o com.example.app
@@ -240,7 +240,7 @@ mem-analyzer profiler -c nativeheap -S ./so_symbols -o com.example.app
 `-c snapshot`指定`-t`时进入持续采集模式。整个会话期间会导出多份快照：
 
 - **开始快照**：会话开始时立即导出一份，整个会话期间不会被覆盖或删除。
-- **峰值快照**：当ArkTS堆内存连续10个采样点（每5秒采样一次，即约50秒）都高于已记录峰值50MB以上时，导出一份峰值快照，并刷新峰值基线。会话只保留最新一份峰值快照，峰值只会升高不会降低（即使进程重启也不重置）。
+- **峰值快照**：当ArkTS堆内存连续10个采样点（每5秒采样一次，即约50秒）都比已记录峰值高出50MB以上时，导出一份峰值快照，并刷新峰值基线。会话只保留最新一份峰值快照，峰值只会升高不会降低（即使进程重启也不重置）。
 - **结束快照**：会话结束时导出一份。
 
 三份快照平铺在会话目录中，通过文件名末尾的`-start`、`-peak`、`-end`区分。配合`-o`时不会对每份快照单独生成报告，而是以开始快照为基线、结束快照为目标生成一份[ArkTS堆快照对比分析报告](mem-analyzer-jsleak.md#html报告-1)。
@@ -296,7 +296,7 @@ out/snapshot-<目标应用>-<时间戳>/
 | 采集类型 | 采集产物文件 |
 |---|---|
 | `nativeheap`、`fd`、`dma`、`thread`、`ashmem` | `mem_analyzer_hiprofiler_data_*.htrace`，即[hiprofiler](hiprofiler.md)采集的htrace内存日志文件。 |
-| `nativeleaks` | `mem_analyzer_hiprofiler_data_*.htrace`和`memleak-native-orphansnapshot-<pid>.txt`, 即[hiprofiler](hiprofiler.md#开启nativeleaks特性)采集的htrace内存日志文件和不可达内存快照文件。 |
+| `nativeleaks` | `mem_analyzer_hiprofiler_data_*.htrace`和`memleak-native-orphansnapshot-<pid>.txt`，即[hiprofiler](hiprofiler.md#开启nativeleaks特性)采集的htrace内存日志文件和不可达内存快照文件。 |
 | `globalhandle`、`allhandle`、`localhandle` | `mem_analyzer_hiprofiler_data_*.zip`，即[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)采集的跨语言内存日志压缩包（三合一维测日志，ZIP格式）。 |
 | `snapshot` | `hidumper-jsheap-*.rawheap`，即[hidumper](hidumper.md)采集的堆内存快照。 |
 
@@ -313,9 +313,10 @@ out/snapshot-<目标应用>-<时间戳>/
 
 > **说明：**
 >
-> - 若采集内容为空（例如采集期间目标进程未产生对应的内存分配事件），不会生成HTML报告。
+> - 若采集内容为空（例如采集期间目标进程未产生对应的内存分配事件），会生成不含有效分析数据的空报告，具体行为见对应分析子命令的说明（如[trace报错说明](mem-analyzer-trace.md#报错说明)）；仅当会话内没有可分析的采集文件或报告生成失败时，才不会生成HTML报告。
 > - `-o`生成的分析报告直接放在采集会话目录内，与分析的采集文件同级。
 > - `-S/--so-dir`、`--sourcemap`、`--namecache`参数会根据采集类型自动透传给对应的分析子命令：`--so-dir`透传给trace和tshandle（native符号化），`--sourcemap`和`--namecache`透传给jsleak和tshandle（ArkTS反混淆）。trace子命令不支持`--sourcemap`和`--namecache`，`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型指定这两个参数会导致报告生成失败。
+> - `-o`仅按上表派发默认的HTML分析报告，不支持指定解析模式、JSON输出格式、Top N、分析范围等分析参数；如需使用，请对会话目录中的采集文件单独执行对应分析子命令。
 
 ## 报错说明
 
@@ -336,7 +337,7 @@ out/snapshot-<目标应用>-<时间戳>/
 | `target process '<名称>' is not running; please start the app first` | snapshot采集时目标应用未运行。 | 先启动目标应用再执行采集。 |
 | `permission check failed: the target app cannot be tuned on this device (release-signed app on a non-root phone)` | 在非root设备上采集release签名应用。 | 使用debug签名的应用，或在root设备上采集。 |
 | `Failed to load config: failed to open config file: <路径>` | 配置文件缺失或无法打开。 | 确认mem-analyzer可执行文件同级`config/profiler/`目录完整。 |
-| `Error: cannot create the output directory: <路径>` | 输出目录创建失败 | 检查输出目录路径是否有写权限 |
+| `Error: cannot create the output directory: <路径>` | 输出目录创建失败。 | 检查输出目录路径是否有写权限。 |
 | `hdc execution failed: <错误>` | hdc命令执行失败。 | 错误详情说明参考[hdc命令执行异常](hdc.md#hdc命令执行异常)，确认设备连接正常、目标应用有效。 |
 | `Result file export failed:` | 采集结果文件从设备拉取失败。 | 确认设备连接稳定，重新执行采集。 |
 | `Report: no captured file available to analyze.` | 采集未产生可分析的文件。 | 确认采集时长足够、目标进程有内存活动，重新采集。 |
