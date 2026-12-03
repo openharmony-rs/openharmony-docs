@@ -16,9 +16,11 @@ Navigation组件是路由导航的根视图容器，一般作为Page页面的根
 
 ## 属性
 
+除支持[通用属性](ts-component-general-attributes.md)外，还支持以下属性：
+
 ### backButtonIcon
 
-backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessibilityText?: ResourceStr, options?: NavigationBackButtonOptions)
+backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessibilityText?: ResourceStr, options?: Optional\<NavigationBackButtonOptions\>)
 
 设置标题栏中返回键图标、无障碍播报内容和返回按钮选项。
 
@@ -42,7 +44,7 @@ backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessi
 | ------ | ------------------------------------------------------------ | ---- | -------------------- |
 | icon  | string&nbsp;\|&nbsp;[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)&nbsp;\|&nbsp;[Resource](ts-types.md#resource)&nbsp;\|&nbsp;[SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier)  | 是   | 标题栏中返回键图标。 |
 | accessibilityText | [ResourceStr](ts-types.md#resourcestr) | 否 | 返回键无障碍播报内容。</br>默认值：系统语言是中文时为"返回"，系统语言是英文时为"back"。 |
-| options | [NavigationBackButtonOptions](#navigationbackbuttonoptions) | 否 | 返回按钮选项。options中的[materialColor](ts-basic-components-navigation-sys.md#navigationbackbuttonoptions)仅当标题栏整体系统材质（[NavigationTitleOptions](ts-basic-components-navigation.md#navigationtitleoptions11)的systemMaterial属性）已设置时生效。 |
+| options | Optional<[NavigationBackButtonOptions](ts-basic-components-navigation-sys.md#navigationbackbuttonoptions)> | 否 | 返回按钮选项。options中的[materialColor](ts-basic-components-navigation-sys.md#navigationbackbuttonoptions)仅当标题栏整体系统材质（[NavigationTitleOptions](ts-basic-components-navigation.md#navigationtitleoptions11)的systemMaterial属性）已设置时生效。 |
 
 ## NavigationBackButtonOptions
 
@@ -52,25 +54,27 @@ backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessi
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**系统接口：** 此接口为系统接口。
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---- | ---- | ---- |
-| materialColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 返回按钮的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。设置后，覆盖整体系统材质的materialColor。<br/>**起始版本：** 26.1.0<br/>**系统接口：** 此接口为系统接口。 |
+| materialColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 返回按钮的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。设置后，覆盖整体系统材质的materialColor。<br/>默认值：undefined，未设置时返回按钮使用标题栏整体系统材质的materialColor。 |
 
 ## NavigationMenuItem
 
-导航菜单项，包括菜单图标和菜单信息。本节仅包含系统接口属性，公开属性参见[NavigationMenuItem](ts-basic-components-navigation.md#navigationmenuitem)。
-
-**模型约束：** 此接口仅可在Stage模型下使用。
+导航菜单项，包括菜单图标和菜单信息。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 20%; 20%; 8%; 8%; 44%-->
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---- | ---- | ---- |
-| materialColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 菜单项的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。设置后，覆盖整体系统材质的materialColor。<br/>**起始版本：** 26.1.0<br/>**系统接口：** 此接口为系统接口。 |
+| materialColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 菜单项的独立系统材质颜色。仅当标题栏整体系统材质已设置时生效。设置后，覆盖整体系统材质的materialColor。<br/>默认值：undefined，未设置时菜单项使用标题栏整体系统材质的materialColor。<br/>**起始版本：** 26.1.0<br/>**系统接口：** 此接口为系统接口。<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## NavigationTitleOptions
 
