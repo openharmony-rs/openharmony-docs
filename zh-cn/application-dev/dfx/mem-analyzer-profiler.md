@@ -314,7 +314,7 @@ out/snapshot-<目标应用>-<时间戳>/
 >
 > - 若采集内容为空（例如采集期间目标进程未产生对应的内存分配事件），会生成不含有效分析数据的空报告，具体行为见对应分析子命令的说明（如[trace报错说明](mem-analyzer-trace.md#报错说明)）；仅当会话内没有可分析的采集文件或报告生成失败时，才不会生成HTML报告。
 > - `-o`生成的分析报告直接放在采集会话目录内，与分析的采集文件同级。
-> - `-S/--so-dir`、`--sourcemap`、`--namecache`参数会根据采集类型自动透传给对应的分析子命令：`--so-dir`透传给trace和tshandle（native符号化），`--sourcemap`和`--namecache`透传给jsleak和tshandle（ArkTS反混淆）。trace子命令不支持`--sourcemap`和`--namecache`，`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型指定这两个参数会导致报告生成失败。
+> - `-S/--so-dir`、`--sourcemap`、`--namecache`参数会根据采集类型自动透传给对应的分析子命令：`--so-dir`透传给trace和tshandle（native符号化）；`--sourcemap`和`--namecache`对`snapshot`及句柄类透传给jsleak和tshandle（ArkTS反混淆），对`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型则会透传给trace，而trace子命令不支持这两个参数，会导致报告生成失败。
 > - `-o`仅按上表派发默认的HTML分析报告，不支持指定解析模式、JSON输出格式、Top N、分析范围等分析参数；如需使用，请对会话目录中的采集文件单独执行对应分析子命令。
 
 ## 报错说明
@@ -339,6 +339,8 @@ out/snapshot-<目标应用>-<时间戳>/
 | `Error: cannot create the output directory: <路径>` | 输出目录创建失败。 | 检查输出目录路径是否有写权限。 |
 | `hdc execution failed: <错误>` | hdc命令执行失败。 | 错误详情说明参考[hdc命令执行异常](hdc.md#hdc命令执行异常)，确认设备连接正常、目标应用有效。 |
 | `Result file export failed:` | 采集结果文件从设备拉取失败。 | 确认设备连接稳定，重新执行采集。 |
+| `Snapshot file export failed: <路径> (exit code <N>)` | snapshot类型的结果文件从设备拉取失败。 | 确认设备连接稳定，重新执行采集。 |
+| `Nativeleaks file export failed: <路径> (exit code <N>)` | nativeleaks的泄漏快照文件从设备拉取失败。 | 确认设备连接稳定，重新执行采集；本次`-o`生成报告时将不带`-l`泄漏过滤（见下一行）。 |
 | `Report: no captured file available to analyze.` | 采集未产生可分析的文件。 | 确认采集时长足够、目标进程有内存活动，重新采集。 |
 | `Comparison report: could not locate start/end snapshots` | snapshot持续采集未找到开始或结束快照。 | 确认采集正常完成，检查会话目录中的快照文件。 |
 | `No new nativeleaks orphan-snapshot file detected within 10s` | nativeleaks采集结束后10秒内未检测到设备侧的泄漏快照文件。 | 非致命告警，`-o`生成报告时将不带`-l`泄漏过滤（见下一行）；如需泄漏过滤，重新采集。 |
