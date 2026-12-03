@@ -17,6 +17,7 @@
   - C/C++标准库<!--c-cpp-->
     - [C/C++标准库机制概述](c-cpp-overview.md)
     - [fdsan使用指导](fdsan.md)
+    - [使用thread_local管理线程私有数据](thread-private-data.md)
   - 使用Node-API实现ArkTS/JS与C/C++语言交互<!--using-napi-interaction-with-cpp-->
     - [Node-API简介](napi-introduction.md)
     - [Node-API接口返回状态码介绍](napi-status-introduction.md)
