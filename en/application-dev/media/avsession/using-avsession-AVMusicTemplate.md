@@ -117,7 +117,7 @@ The basic steps for a media application to access the audio template are as foll
 
    To display the main audio template interface, register both of the following callbacks:
 
-   - [onQueryMainTabs](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplate.md#onquerymaintabs): Registers a callback for querying the main tabs. Return the collection of tab data to display on the main interface. The `tabId` for **Home** must be `"minePage"`.
+   - [onQueryMainTabs](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplate.md#onquerymaintabs): Registers a callback for querying the main tabs. Return the collection of tab data to display on the main interface. The `tabId` for **Me** must be `"minePage"`.
    - [onQueryMediaTabContent](../../reference/apis-avsession-kit/arkts-apis-avMusicTemplate-AVMusicTemplate.md#onquerymediatabcontent): Registers the listener for querying media tab content events. Provides page display content data based on the `tabId`.
    
    <!-- @[template_register_listener](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/TemplateProvider/entry/src/main/ets/manager/TemplateManager.ets) -->
@@ -159,7 +159,7 @@ The basic steps for a media application to access the audio template are as foll
        };
        let mineTab: avMusicTemplate.MediaTab = {
          tabId: 'minePage',
-         tabName: 'My'
+         tabName: 'Me'
        };
        let mainTabs: avMusicTemplate.MediaTab[] = [homeTab, mineTab];
        return mainTabs;
