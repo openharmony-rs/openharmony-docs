@@ -350,6 +350,9 @@
     - [Navigation (系统接口)](arkui-ts/ts-basic-components-navigation-sys.md)
     <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
+    <!--Del-->
+    - [NavDestination (系统接口)](arkui-ts/ts-basic-components-navdestination-sys.md)
+    <!--DelEnd-->
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
