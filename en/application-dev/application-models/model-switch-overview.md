@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @wkljy-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:45:56.447Z pushedAt=2026-12-03T02:31:12.412Z nl=1 -->
 
 Perform the following operations to switch a declarative paradigm-based application developed based on the [FA model](ability-terminology.md#fa-model) to the [stage model](ability-terminology.md#stage-model).
 
@@ -21,7 +22,7 @@ Perform the following operations to switch a declarative paradigm-based applicat
 - [Component switch](pageability-switch.md): Switch the PageAbility, ServiceAbility, and DataAbility components of the FA model to the UIAbility and ExtensionAbility components of the stage model. The figure below shows only the switching from PageAbility to UIAbility. The left part is the FA model, and **app.ets** is the PageAbility component. The right part is the stage model, and **EntryAbility.ets** is the UIAbility component.
 
   ![model-switch-overview3](figures/model-switch-overview3.png)
-
+  
 - [Widget switch](widget-switch.md): Switch the FormAbility component of the FA model to the FormExtensionAbility component of the stage model. In the figure below, **Service Widget** is FormAbility in the FA model and FormExtensionAbility in the stage model.
 
   ![model-switch-overview4](figures/model-switch-overview4.png)

@@ -5,7 +5,8 @@
 <!--Owner: @liusu23-->
 <!--Designer: @xukeke-->
 <!--Tester: @lusq-->
-<!--Adviser: @huipeizi-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1ae1a09cda464a3c79f1a0bdf914de646c88037d translatedAt=2026-12-01T03:54:02.129Z pushedAt=2026-12-03T02:59:09.029Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of financial applications.
 
@@ -19,7 +20,7 @@ If the **type** field in **startAbilityByType** is set to **finance**, **wantPar
 | bankCardNo      | string                                               | No | Bank card number.|
 
 ## Developing a Caller Application
-1. Import the module.
+1. Import the module. 
     ```ts
     import { common } from '@kit.AbilityKit';
     ```

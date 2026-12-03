@@ -1,20 +1,17 @@
 # Independent Process Development Guide
-
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @SKY2001-->
 <!--Designer: @jsjzju-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=6a098da784d15a95521a34f2fd7e52cc656f398e translatedAt=2026-08-31T12:32:01.062Z pushedAt=2026-08-31T14:04:13.483Z -->
+<!-- md-trans-meta sourceCommit=ef9f5640dbf3159f6fd5e189934f43e2ec5198be translatedAt=2026-12-01T03:43:29.835Z pushedAt=2026-12-02T10:49:48.495Z nl=1 -->
 
 ## Overview
 
 In multi-module application development scenarios, developers often face issues such as mutual interference between modules and overall crashes caused by exception propagation. The process isolation mechanism allows developers to configure different functional modules to run in independent processes, achieving process isolation between modules and improving application stability and security. This mechanism is applicable to scenarios that require module isolation, fault isolation, and security isolation.
 
-> **NOTE**
->
-> The APIs of this module can be used only in the [Stage model](ability-terminology.md#stage-model).
+Process isolation includes three modes: [Static Specification of Process](#static-specification-of-process), [Dynamic Specification](#dynamic-specification), and [Module Independent Process](#module-independent-process). Developers can select a mode as needed based on the process allocation timing and isolation granularity.
 
 ## Static Specification of Process
 
@@ -25,19 +22,14 @@ Static specification of process applies to scenarios where process allocation ca
 Typical scenarios include:
 
 - **Isolating high-risk functional modules**: applicable to functional modules with high stability risks, such as third-party rendering engines, complex codecs, and JNI calls.
-
 - **Reusing the process of associated components**: applicable to multiple UIAbilities with similar responsibilities that need to coexist stably. By specifying the same process field for them, these UIAbilities run in the same process and share resources, such as the Settings, Personal Center, and Help Center pages.
-
 - **Isolating embedded UI extensions**: applicable to scenarios where embedded UI components are provided to other applications through EmbeddedUIExtensionAbility.
 
 ### Constraints
 
 - Static specification of process takes effect only for UIAbility and EmbeddedUIExtensionAbility.
-
 - Static specification of process is supported only on PC/2in1 and Tablet device types.
-
 - In the [abilities tag](../quick-start/module-configuration-file.md#abilities) or [extensionAbilities tag](../quick-start/module-configuration-file.md#extensionabilities), a process field starting with ":" indicates an application private process, and the actual process name format is "application bundle name:specified string".
-
 - If the process fields of multiple UIAbilities and EmbeddedUIExtensionAbilities are configured with the same string, they run in the same process.
 
 ### How to Develop
@@ -75,25 +67,19 @@ This sample code uses UIAbility as an example to describe how to configure stati
 ### Scenario Introduction
 
 Dynamic specification applies to scenarios where the running process is dynamically determined at runtime, for example, dynamically isolating certain components into an independent process to improve application stability and security. For UIAbility instances, developers need to set the isolationProcess field to true in the [abilities tag](../quick-start/module-configuration-file.md#abilities) corresponding to the UIAbility. When the system starts the UIAbility instance, the [Main Control Process](ability-terminology.md#master-process) triggers the [onNewProcessRequest](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11) callback method to return a string that identifies the independent process. The name of the independent process where the UIAbility runs is concatenated as "bundle name:string returned by the onNewProcessRequest callback method". If the returned string has been created by the developer before, the process corresponding to that identifier is reused; otherwise, a new process is created.
-
 <!--Del-->
-
 For UIExtensionAbility of the sys/commonUI type, developers need to set the isolationProcess field to true in the [extensionAbilities tag](../quick-start/module-configuration-file.md#extensionabilities) corresponding to the UIExtensionAbility. Similarly, when the system starts the UIExtensionAbility instance of the sys/commonUI type, the [Main Control Process](ability-terminology.md#master-process) triggers the [onNewProcessRequest](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11) callback method to return a string that identifies the independent process.
-
 <!--DelEnd-->
 
 Typical scenarios include:
 
 - **Multi-account/multi-tenant isolation**: Applies to scenarios where the same application serves multiple accounts, tenants, workspaces, and so on simultaneously.
-
 - **Multi-document/multi-instance dynamic allocation**: Applies to scenarios such as document editing and multi-tab browsing that require managing instances by document or session dimension.
-
 - **Process decision based on runtime context**: Applies to scenarios where process ownership is determined based on startup information such as data security level, content source, and user configuration.
 
 ### Constraints
 
 - Dynamic specification takes effect only for UIAbility<!--Del--> and UIExtensionAbility of the sys/commonUI type<!--DelEnd-->.
-
 - Dynamic specification is supported only on PC/2in1 and Tablet device types.
 
 ### How to Develop
@@ -107,7 +93,7 @@ This sample code uses UIAbility as an example to describe how to develop dynamic
     In the following example, the UIAbility instance named EntryAbility1 has isolationProcess set to true, and its running process is dynamically specified by the string returned by the onNewProcessRequest callback method of AbilityStage.
 
     <!-- @[dynamic_isolation_process_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/DynamicIsolationProcess/entry/src/main/module.json5) --> 
-
+    
     ``` JSON5
     {
       "module": {
@@ -133,9 +119,9 @@ This sample code uses UIAbility as an example to describe how to develop dynamic
     In the AbilityStage source file specified by srcEntry, implement the [onNewProcessRequest](../reference/apis-ability-kit/js-apis-app-ability-abilityStage.md#onnewprocessrequest11) callback method. When the system starts a UIAbility instance with isolationProcess set to true, it triggers this callback method, and then dynamically specifies the independent process in which the UIAbility instance runs based on the string returned by this method.
 
     <!-- @[dynamic_isolation_process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/DynamicIsolationProcess/entry/src/main/ets/MyAbilityStage/MyAbilityStage.ets) --> 
-
+    
     ``` TypeScript
-    import AbilityStage from '@ohos.app.ability.AbilityStage';
+    import { AbilityStage, Want } from '@kit.AbilityKit';
     
     export default class MyAbilityStage extends AbilityStage {
     // ...
@@ -155,15 +141,12 @@ For an application with multiple HAPs, different HAPs may carry different busine
 Typical scenarios include:
 
 - **Multi-HAP business isolation**: applicable to applications split into multiple HAPs by business domain, such as instant messaging, audio/video conferencing, and document collaboration business modules.
-
 - **Feature module isolation**: applicable to dynamic feature modules that carry relatively independent functions, decoupling the feature module from the main application.
 
 ### Constraints
 
 - It takes effect only for UIAbility.
-
 - It is supported only on PC/2in1 and Tablet device types.
-
 - When isolationMode is set to isolationOnly, the UIAbility in this HAP runs only in the independent process, not in the main process.
 
 ### How to Develop

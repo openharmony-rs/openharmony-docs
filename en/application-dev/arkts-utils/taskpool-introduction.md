@@ -2,9 +2,10 @@
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
 <!--Owner: @wang_zhaoyong-->
-<!--Designer: @weng-changcheng-->
+<!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @ge-yafang-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=a477ce6e7c17481f9139c1f0f5963bce793af92a translatedAt=2026-12-01T04:48:53.444Z pushedAt=2026-12-03T06:45:57.279Z nl=1 -->
 
 TaskPool is designed to provide a multithreaded runtime environment for applications. It helps reduce overall resource consumption and improve system performance. You do not need to manage the thread lifecycle. For details about the APIs and their usage, see [TaskPool](../reference/apis-arkts/js-apis-taskpool.md).
 
@@ -18,42 +19,73 @@ With TaskPool, you can submit tasks in the host thread to the task queue. The sy
 
 ## Precautions for TaskPool
 
+- When using TaskPool, also pay attention to [concurrency precautions](multi-thread-concurrency-overview.md#concurrency-precautions).
+
 - Functions implementing tasks must be decorated with [\@Concurrent](#concurrent-decorator) and are supported only in .ets files.
 
-- Starting from API version 11, when passing instances with methods across concurrent instances, the class must be decorated with [@Sendable](arkts-sendable.md#sendable-decorator) and are supported only in .ets files. If the @Sendable decorator is not used, you can use the worker method. For details, see [Synchronous Calls to Host Thread Interfaces from Worker](worker-invoke-mainthread-interface.md).
+- Since API version 11, when an instance object with methods is passed across concurrent instances, the class must be decorated with the [\@Sendable decorator](arkts-sendable.md#sendable-decorator) and is supported only in .ets files. If the \@Sendable decorator is not used, consider the worker method. For details, see [APIs for Synchronously Calling the Host Thread from Worker](worker-invoke-mainthread-interface.md).
 
-- A task function (except [LongTask](../reference/apis-arkts/js-apis-taskpool.md#longtask12)) must finish the execution in a TaskPool's worker thread within 3 minutes. Otherwise, if the task is blocked by the task logic and cannot be completed, the thread cannot schedule other tasks. If all threads are occupied due to timeout, subsequent tasks cannot be scheduled and executed. Note that the 3-minute limit only applies to the synchronous running duration of the TaskPool thread, excluding the waiting duration of asynchronous operations (such as Promise or async/await calls). For example, when database insert, delete, and update operations are asynchronous, only the actual CPU processing time (such as SQL parsing) is counted, excluding network transmission or disk I/O waiting time. For synchronous database insert, delete, and update operations, the entire operation duration (including I/O blocking time) is counted. You can obtain the asynchronous I/O duration and CPU duration of the current task through the **ioDuration** and **cpuDuration** properties of [Task](../reference/apis-arkts/js-apis-taskpool.md#task).
+- The CPU execution duration of a task function (except [LongTask](../reference/apis-arkts/js-apis-taskpool.md#longtask12)) cannot exceed 3 minutes (obtained through the cpuDuration attribute of Task). The asynchronous I/O waiting time is not counted toward this restriction and can be obtained through the ioDuration attribute. Otherwise, if the task logic causes blocking and prevents the task from completing, the thread cannot schedule other tasks subsequently. When all threads are occupied by timed-out tasks, subsequently submitted tasks cannot be scheduled and executed normally. Note that the 3-minute restriction counts only the synchronous execution duration of TaskPool threads, excluding the waiting time of asynchronous operations (such as Promise or async/await). For example, for asynchronous operations such as database insert, delete, and update, only the actual CPU processing time (such as SQL parsing) is counted, while the network transfer or disk I/O waiting time is not counted. For synchronous operations, the entire operation duration (including I/O blocking time) is counted toward the restriction. Developers can obtain the asynchronous I/O duration and CPU duration of the current task through the ioDuration and cpuDuration attributes of [Task](../reference/apis-arkts/js-apis-taskpool.md#task).
+
+
 
 - Parameters of functions implementing tasks must be of types supported by serialization. For details, see [Overview of Inter-Thread Communication Objects](serializable-overview.md). Currently, complex types decorated with [@State](../ui/state-management/arkts-state.md), [@Prop](../ui/state-management/arkts-prop.md), and [@Link](../ui/state-management/arkts-link.md) are not supported.
 
 - Parameters of the ArrayBuffer type are transferred in TaskPool by default. You can set the transfer list by calling [setTransferList()](../reference/apis-arkts/js-apis-taskpool.md#settransferlist10). If you need to call a task that uses ArrayBuffer as a parameter multiple times, call [setCloneList()](../reference/apis-arkts/js-apis-taskpool.md#setclonelist11) to change the transfer behavior of ArrayBuffer in the thread to pass-by-copy, avoiding affecting the original object.
 
-In addition to the preceding precautions, pay attention to [concurrency precautions](multi-thread-concurrency-overview.md#concurrency-precautions).
+<!-- @[concurrent_taskpool_notes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/notes.ets) --> 
 
-  ```ts
-  import { taskpool } from '@kit.ArkTS';
-  import { BusinessError } from '@kit.BasicServicesKit';
-  
-  @Concurrent
-  function printArrayBuffer(buffer: ArrayBuffer) {
-    return buffer;
+``` TypeScript
+import { taskpool } from '@kit.ArkTS';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Concurrent
+function printArrayBuffer(buffer: ArrayBuffer) {
+  return buffer;
+}
+
+function testArrayBuffer() {
+  const buffer = new ArrayBuffer(1);
+  const group = new taskpool.TaskGroup();
+  const task = new taskpool.Task(printArrayBuffer, buffer);
+  group.addTask(task);
+  // Set the parameter list that the task needs to clone to avoid sharing mutable state between different threads.
+  task.setCloneList([buffer]);
+  for (let i = 0; i < 5; i++) {
+    taskpool.execute(group).then(() => {
+      console.info('execute group success');
+    }).catch((e: BusinessError) => {
+      console.error(`execute group error: ${e.message}`);
+    })
   }
-  
-  function testArrayBuffer() {
-    const buffer = new ArrayBuffer(1);
-    const group = new taskpool.TaskGroup();
-    const task = new taskpool.Task(printArrayBuffer, buffer);
-    group.addTask(task);
-    task.setCloneList([buffer]);
-    for (let i = 0; i < 5; i++) {
-      taskpool.execute(group).then(() => {
-        console.info('execute group success');
-      }).catch((e: BusinessError) => {
-        console.error(`execute group error: ${e.message}`);
-      })
-    }
+}
+
+@Entry
+@Component
+struct Notes {
+  @State message: string = 'Hello World';
+
+  build() {
+    Row() {
+      Column() {
+        Text(this.message)
+          .fontSize(50)
+          .fontWeight(FontWeight.Bold)
+        Button() {
+          Text('notes start')
+        }.onClick(() => {
+          testArrayBuffer();
+          this.message = 'notes success';
+        })
+        .id('notes button')
+        .width('20%')
+        .height('10%')
+      }
+      .width('100%')
+    }.height('100%')
   }
-  ```
+}
+```
 
 - Context objects vary across different threads. TaskPool worker threads can only use thread-safe modules, and non-thread-safe UI-related modules are not allowed. Worker threads (such as those in TaskPool and Worker) do not support UI operation modules, non-thread-safe modules, or modules restricted to the main thread. UI modules are unsupported because worker threads do not support UI operations. Non-thread-safe modules are unsupported because using these modules in multiple threads may cause multi-thread problems. Modules that can be used only in the main thread are specified in the documentation, such as [ApplicationContext](../reference/apis-ability-kit/js-apis-inner-application-applicationContext.md). Thread-safe modules are those that can be used by multiple threads at the same time without introducing multithreading problems, such as TaskPool, [Worker](./worker-introduction.md), and [hilog](../dfx/hilog.md).
 
@@ -83,7 +115,7 @@ To pass function verification, concurrent functions executed in a [TaskPool](../
 | Use scenario| Used only in projects of the stage model and only in .ets files.|
 | Decorated function types| Used for async functions or regular functions. It cannot be used for generators, arrow functions, or class methods. It does not support class member functions or anonymous functions.|
 | Variable types in decorated functions| Local variables, parameters, and variables imported through **import** are allowed. Closure variables cannot be used.|
-| Return value types in decorated functions| Supported types are listed in [Overview of Inter-Thread Communication Objects](serializable-overview.md).|
+| Input parameter and return value types of the decorated function | For supported types, see [Inter-thread Communication Object Overview](serializable-overview.md). |
 
 Functions decorated with \@Concurrent cannot access closures. Therefore, they cannot call other functions within the same file. The following provides an example.
 
@@ -105,21 +137,14 @@ A concurrent function that calculates the sum of two numbers is executed by Task
 
 Example:
 
-```ts
+<!-- @[concurrent_taskpool_common_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/generaluse.ets) --> 
+
+``` TypeScript
 import { taskpool } from '@kit.ArkTS';
 
 @Concurrent
 function add(num1: number, num2: number): number {
   return num1 + num2;
-}
-
-async function concurrentFunc(): Promise<void> {
-  try {
-    const task: taskpool.Task = new taskpool.Task(add, 1, 2);
-    console.info(`taskpool res is: ${await taskpool.execute(task)}`); // Output: taskpool res is: 3
-  } catch (e) {
-    console.error(`taskpool execute error is: ${e}`);
-  }
 }
 
 @Entry
@@ -133,8 +158,13 @@ struct Index {
         Text(this.message)
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
-          .onClick(() => {
-            concurrentFunc();
+          .onClick(async () => {
+            try {
+              const task: taskpool.Task = new taskpool.Task(add, 1, 2);
+              console.info(`taskpool res is: ${await taskpool.execute(task)}`); // output result: taskpool res is: 3
+            } catch (e) {
+              console.error(`taskpool execute error is: ${e}`);
+            }
           })
       }
       .width('100%')
@@ -143,7 +173,6 @@ struct Index {
   }
 }
 ```
-<!-- @[concurrent_taskpool_common_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/generaluse.ets) -->
 
 ### Concurrent Functions Returning Promises
 
@@ -151,7 +180,9 @@ Pay attention to Promises returned by concurrent functions. In the following exa
 
 Example:
 
-```ts
+<!-- @[concurrent_taskpool_promise_return](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/returnpromise.ets) --> 
+
+``` TypeScript
 import { taskpool } from '@kit.ArkTS';
 
 @Concurrent
@@ -203,33 +234,33 @@ async function testConcurrentFunc() {
   const task6: taskpool.Task = new taskpool.Task(testPromise5);
 
   taskpool.execute(task1).then((d: object) => {
-    console.info(`task1 res is: ${d}`); // Output: task1 res is: 3
-  }).catch((e: object) => {
+    console.info(`task1 res is: ${d}`); // output result: task1 res is: 3
+  }).catch((e: BusinessError) => {
     console.error(`task1 catch e: ${e}`);
   })
   taskpool.execute(task2).then((d: object) => {
     console.info(`task2 res is: ${d}`);
-  }).catch((e: object) => {
-    console.error(`task2 catch e: ${e}`); // Output: task2 catch e: Error: Can't return Promise in pending state
+  }).catch((e: BusinessError) => {
+    console.error(`task2 catch e: ${e}`); // output result: task2 catch e: Error: Can't return Promise in pending state
   })
   taskpool.execute(task3).then((d: object) => {
-    console.info(`task3 res is: ${d}`); // Output: task3 res is: 3
-  }).catch((e: object) => {
+    console.info(`task3 res is: ${d}`); // output result: task3 res is: 3
+  }).catch((e: BusinessError) => {
     console.error(`task3 catch e: ${e}`);
   })
   taskpool.execute(task4).then((d: object) => {
-    console.info(`task4 res is: ${d}`); // Output: task4 res is: 1
-  }).catch((e: object) => {
+    console.info(`task4 res is: ${d}`); // output result: task4 res is: 1
+  }).catch((e: BusinessError) => {
     console.error(`task4 catch e: ${e}`);
   })
   taskpool.execute(task5).then((d: object) => {
-    console.info(`task5 res is: ${d}`); // Output: task5 res is: 1
-  }).catch((e: object) => {
+    console.info(`task5 res is: ${d}`); // output result: task5 res is: 1
+  }).catch((e: BusinessError) => {
     console.error(`task5 catch e: ${e}`);
   })
   taskpool.execute(task6).then((d: object) => {
-    console.info(`task6 res is: ${d}`); // Output: task6 res is: Promise setTimeout after resolve
-  }).catch((e: object) => {
+    console.info(`task6 res is: ${d}`); // output result: task6 res is: Promise setTimeout after resolve
+  }).catch((e: BusinessError) => {
     console.error(`task6 catch e: ${e}`);
   })
 }
@@ -246,7 +277,12 @@ struct Index {
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
           .onClick(() => {
-            testConcurrentFunc();
+            testConcurrentFunc().then(() => {
+              this.message = 'success';
+            }).catch((e: BusinessError) => {
+              this.message = 'failed';
+              console.error(`testConcurrentFunc catch e: ${e}`);
+            })
           })
       }
       .width('100%')
@@ -255,7 +291,6 @@ struct Index {
   }
 }
 ```
-<!-- @[concurrent_taskpool_promise_return](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/returnpromise.ets) -->
 
 ### Using Custom Classes or Functions in Concurrent Functions
 
@@ -263,8 +298,9 @@ Custom classes or functions used in concurrent functions must be defined in sepa
 
 Example:
 
-```ts
-// Index.ets
+<!-- @[concurrent_taskpool_custom_class_function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/customclasses.ets) --> 
+
+``` TypeScript
 import { taskpool } from '@kit.ArkTS';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { testAdd, MyTestA, MyTestB } from './Test';
@@ -277,7 +313,6 @@ class TestA {
   constructor(name: string) {
     this.name = name;
   }
-
   name: string = 'ClassA';
 }
 
@@ -286,14 +321,17 @@ class TestB {
 }
 
 @Concurrent
-function TestFunc() {
+function testFunc() {
   // Case 1: Directly call a class or function defined in the same file within a concurrent function.
 
-  // Directly call the add() function defined in the same file. The following error message is displayed: "Only imported variables and local variables can be used in @Concurrent decorated functions. <ArkTSCheck>"
+  // Directly call the function add() defined in the same file. add is red-underlined as an error:
+  // Only imported variables and local variables can be used in @Concurrent decorated functions. <ArkTSCheck>
   // add(1);
-  // Directly use the TestA constructor defined in the same file. The following error message is displayed: "Only imported variables and local variables can be used in @Concurrent decorated functions. <ArkTSCheck>"
-  // const a = new TestA('aaa');
-  // Directly access the nameStr member of TestB defined in the same file. The following error message is displayed: "Only imported variables and local variables can be used in @Concurrent decorated functions. <ArkTSCheck>"
+  // Directly use the TestA constructor defined in the same file. TestA is red-underlined as an error:
+  // Only imported variables and local variables can be used in @Concurrent decorated functions. <ArkTSCheck>
+  // let a = new TestA('aaa');
+  // Directly access the member nameStr of TestB defined in the same file. TestB is red-underlined as an error:
+  // Only imported variables and local variables can be used in @Concurrent decorated functions. <ArkTSCheck>
   // console.info(`TestB name is: ${TestB.nameStr}`);
 
   // Case 2: In the concurrent function, call classes or functions defined in the Test.ets file and imported into the current file.
@@ -324,10 +362,12 @@ struct Index {
           middle: { anchor: '__container__', align: HorizontalAlign.Center }
         })
         .onClick(() => {
-          const task = new taskpool.Task(TestFunc);
+          const task = new taskpool.Task(testFunc);
           taskpool.execute(task).then(() => {
+            this.message = 'success';
             console.info('taskpool: execute task success!');
-          }).catch((e: BusinessError) => {
+          }).catch((e:BusinessError) => {
+            this.message = 'failed';
             console.error(`taskpool: execute: Code: ${e.code}, message: ${e.message}`);
           })
         })
@@ -337,10 +377,10 @@ struct Index {
   }
 }
 ```
-<!-- @[concurrent_taskpool_custom_class_function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/customclasses.ets) -->
 
-```ts
-// Test.ets
+<!-- @[concurrent_taskpool_test_resources](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/Test.ets) -->
+
+``` TypeScript
 export function testAdd(arg: number) {
   return ++arg;
 }
@@ -354,10 +394,9 @@ export class MyTestA {
 }
 
 export class MyTestB {
-  static nameStr:string = 'MyTestB';
+  static nameStr: string = 'MyTestB';
 }
 ```
-<!-- @[concurrent_taskpool_test_resources](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/Test.ets) -->
 
 ### Using Promises in Concurrent Asynchronous Functions
 
@@ -365,29 +404,31 @@ If Promise is used in concurrent asynchronous functions, you are advised to use 
 
 Example:
 
-```ts
+<!-- @[concurrent_taskpool_async_promise_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/asynchronousfunctions.ets) -->
+
+``` TypeScript
 import { taskpool } from '@kit.ArkTS';
 
 @Concurrent
 async function testPromiseError() {
   await new Promise<number>((resolve, reject) => {
     resolve(1);
-  }).then(() => {
-    throw new Error('testPromise error');
+  }).then(()=>{
+    throw new Error('testPromise Error');
   })
 }
 
 @Concurrent
 async function testPromiseError1() {
   await new Promise<string>((resolve, reject) => {
-    reject('testPromiseError1 error msg');
+    reject('testPromiseError1 Error msg');
   })
 }
 
 @Concurrent
 function testPromiseError2() {
   return new Promise<string>((resolve, reject) => {
-    reject('testPromiseError2 error msg');
+    reject('testPromiseError2 Error msg');
   })
 }
 
@@ -398,18 +439,18 @@ async function testConcurrentFunc() {
 
   taskpool.execute(task1).then((d: object) => {
     console.info(`task1 res is: ${d}`);
-  }).catch((e: object) => {
-    console.error(`task1 catch e: ${e}`); // task1 catch e: Error: testPromise error
+  }).catch((e: BusinessError) => {
+    console.error(`task1 catch e: ${e}`); // task1 catch e: Error: testPromise Error
   })
   taskpool.execute(task2).then((d: object) => {
     console.info(`task2 res is: ${d}`);
-  }).catch((e: object) => {
-    console.error(`task2 catch e: ${e}`); // task2 catch e: testPromiseError1 error msg
+  }).catch((e: BusinessError) => {
+    console.error(`task2 catch e: ${e}`); // task2 catch e: testPromiseError1 Error msg
   })
   taskpool.execute(task3).then((d: object) => {
     console.info(`task3 res is: ${d}`);
-  }).catch((e: object) => {
-    console.error(`task3 catch e: ${e}`); // task3 catch e: testPromiseError2 error msg
+  }).catch((e: BusinessError) => {
+    console.error(`task3 catch e: ${e}`); // task3 catch e: testPromiseError2 Error msg
   })
 }
 
@@ -426,6 +467,7 @@ struct Index {
           .fontWeight(FontWeight.Bold)
           .onClick(() => {
             testConcurrentFunc();
+            // ...
           })
       }
       .width('100%')
@@ -434,7 +476,6 @@ struct Index {
   }
 }
 ```
-<!-- @[concurrent_taskpool_async_promise_usage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/TaskPoolIntroduction/entry/src/main/ets/managers/asynchronousfunctions.ets) -->
 
 ## TaskPool Scaling Mechanism
 
@@ -446,11 +487,11 @@ Generally, when you submit tasks to the task queue, an expansion check is trigge
 
 After expansion, TaskPool creates multiple worker threads. However, when the number of tasks decreases, these threads become idle, leading to resource wastage. Therefore, TaskPool provides a contraction mechanism. TaskPool uses a timer to detect the current load every 30 seconds and attempts to release idle worker threads. A thread can be released if it meets the following conditions:
 
-- The thread has been idle for at least 30 seconds.
+- The thread has been idle for 30 seconds.
 
 - The thread has not executed any [long tasks](../reference/apis-arkts/js-apis-taskpool.md#longtask12).
 
-- There are no service requests or unreleased handles on the thread, such as [Timers](../reference/common/js-apis-timer.md).
+- The thread has no handles that are requested by services and not released, such as [Timer](../reference/common/js-apis-timer.md).
 
 - The thread is not in a debugging or optimization phase.
 

@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @lidongrui-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:49:43.565Z pushedAt=2026-12-03T02:42:24.243Z nl=1 -->
 
 Generally, UI redirection within an application is triggered by users. However, an application can call **startAbility()** to implement UI redirection.
 
@@ -15,7 +16,8 @@ The PageAbility has a UI. It can use **startAbility()** to start an ability that
 
 The **visible** field under **abilities** in the **config.json** file specifies whether an ability can be started by other application components.
 
-**Table 1** Description of visible
+
+  **Table 1** Description of visible
 
 | Name| Description| Initial Value Allowed|
 | -------- | -------- | -------- |

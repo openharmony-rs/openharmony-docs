@@ -4,8 +4,9 @@
 <!--Subsystem: AGC-->
 <!--Owner: @liusu23-->
 <!--Designer: @xukeke-->
-<!--Tester: @lusq-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @hid12719688-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=d04b5651199f699f2b92195a9c339d1d07346f85 translatedAt=2026-12-01T03:52:41.464Z pushedAt=2026-12-03T02:58:57.773Z nl=1 -->
 
 This topic describes how to open the vertical domain panel of express delivery applications.
 
@@ -18,17 +19,17 @@ If the **type** field in **startAbilityByType** is set to **express**, the inten
 
 | Name   | Type  | Mandatory| Description                                  |
 | --------- | ------ | ---- | -------------------------------------- |
-| sceneType | number | No  | Intent scene, which indicates the purpose of the current request. The default value is **1**. In express delivery query scenarios, set it to **1** or leave it empty.|
+| sceneType | number | No   | Intent scenario, indicating the operation intent corresponding to this request. Defaults to 1. For the query express delivery scenario, fill in 1 or leave it blank. |
 | expressNo | string | Yes  | Express delivery tracking number.                              |
 
 
 ## Developing a Caller Application
 
-1. Import the module.
+1. Import the module. 
     ```ts
     import { common } from '@kit.AbilityKit';
     ```
-2. Construct parameters and call the **startAbilityByType** API.
+2. Construct parameters and call the **startAbilityByType** API. 
    
     ```ts
     @Entry

@@ -4,9 +4,10 @@
 <!--Owner: @wang_zhaoyong-->
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @ge-yafang-->
+<!--Adviser: @k1ngqaquuu-->
+<!-- md-trans-meta sourceCommit=0b71593aba90b0ed4bec2f7eb249c0a7035b7ec2 translatedAt=2026-12-01T04:43:20.661Z pushedAt=2026-12-03T06:39:02.100Z nl=1 -->
 
-Multithreaded concurrency refers to the execution of multiple threads simultaneously within a single program, enhancing performance and resource utilization through parallel or alternating task execution. In ArkTS application development, multithreaded concurrency applies to multiple service scenarios. The common service scenarios are classified into the following three types. For more details, see [Multithreaded Development Practice Cases](batch-database-operations-guide.md).
+Multithreaded concurrency refers to a programming model that runs multiple threads simultaneously in a single program, improving performance and resource utilization through parallel or alternating task execution. In ArkTS application development, multithreaded concurrency is applicable to various business scenarios. Common business scenarios are mainly divided into the following three categories. For more detailed usage, see [Multithreaded Application Development Overview](multithread-develop-overview.md).
 
 - Service logic that involves heavy computation or frequent I/O read/write operations, which require extended execution time, such as image/video encoding and decoding, file compression and decompression, and database operations.
 
@@ -27,7 +28,7 @@ For details about the comparison between the actor model and the shared memory c
 
 Shared memory concurrency model: In this model, multiple threads execute tasks simultaneously. These threads rely on the same memory resource and have access permissions. Before accessing memory, threads must compete for and lock the memory's usage rights. Threads that fail to acquire the lock must wait for other threads to release the lock before proceeding.
 
-Actor model: In this model, each thread is an independent actor, which has its own memory. Actors trigger the behavior of each other through message transfer. They cannot directly access the memory space of each other. 
+Actor model: In this model, each thread is an independent actor, which has its own memory. Actors trigger the behavior of each other through message transfer. They cannot directly access the memory space of each other.
 
 Different from the shared memory concurrency model, the actor model provides independent memory space for each thread. As such, it avoids memory preemption and enhances development efficiency.
 
@@ -43,7 +44,9 @@ The following figure illustrates how to solve the producer-consumer issue using 
 
 To prevent problems like dirty reads and writes caused by simultaneous access, only one producer or consumer can access a shared memory container at any given moment. This means that producers and consumers need to compete for the lock of the container. Once a role secures the lock, others must wait until the lock is released before they can attempt to access the container.
 
-```ts
+<!-- @[cale_model](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/MultiThreadConcurrencyOverview/entry/src/main/ets/managers/Cale.ets) --> 
+
+``` TypeScript
 // The pseudocode is used here to help you understand the differences between the shared memory model and the actor model.
 class Queue {
   // ...
@@ -77,8 +80,8 @@ class Mutex {
 }
 
 class BufferQueue {
-  queue: Queue = new Queue();
-  mutex: Mutex = new Mutex();
+  public queue: Queue = new Queue();
+  public mutex: Mutex = new Mutex();
 
   add(value: number) {
     // Attempt to acquire the lock.
@@ -93,6 +96,7 @@ class BufferQueue {
     // Attempt to acquire the lock.
     if (this.mutex.lock()) {
       if (this.queue.empty()) {
+        this.mutex.unlock();
         res = 1;
         return res;
       }
@@ -105,7 +109,7 @@ class BufferQueue {
 }
 
 // Construct a globally shared memory buffer.
-let g_bufferQueue = new BufferQueue();
+let gBufferQueue = new BufferQueue();
 
 class Producer {
   constructor() {
@@ -114,7 +118,7 @@ class Producer {
   run() {
     let value = Math.random();
     // Access to the bufferQueue object across threads.
-    g_bufferQueue.add(value);
+    gBufferQueue.add(value);
   }
 }
 
@@ -125,14 +129,15 @@ class ConsumerTest {
   run() {
     // Access to the bufferQueue object across threads.
     let num = 123;
-    let res = g_bufferQueue.take(num);
+    let res = gBufferQueue.take(num);
     if (res != null) {
       // Add consumption logic here.
+      console.info('Add logic');
     }
   }
 }
 
-function Main(): void {
+export function main(): void {
   let consumer: ConsumerTest = new ConsumerTest();
   let producer: Producer = new Producer();
   let threadNum: number = 10;
@@ -154,64 +159,13 @@ The following figure demonstrates how to use the TaskPool concurrency capability
 
 In the actor model, different roles operate independently without sharing memory. Each role, such as the producer thread and the UI thread, runs within its own virtual machine instance, each with its own exclusive memory space. After generating a result, the producer sends the result to the UI thread through serialization. The UI thread processes the result and then sends a new task to the producer thread.
 
-```ts
-import { taskpool } from '@kit.ArkTS';
-
-// Cross-thread concurrent tasks
-@Concurrent
-async function produce(): Promise<number> {
-  // Add production logic here.
-  console.info('producing...');
-  return Math.random();
-}
-
-class Consumer {
-  public consume(value: Object) {
-    // Add consumption logic here.
-    console.info('consuming value: ' + value);
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'Hello World';
-
-  build() {
-    Row() {
-      Column() {
-        Text(this.message)
-          .fontSize(50)
-          .fontWeight(FontWeight.Bold)
-        Button() {
-          Text('start')
-        }.onClick(() => {
-          let produceTask: taskpool.Task = new taskpool.Task(produce);
-          let consumer: Consumer = new Consumer();
-          for (let index: number = 0; index < 10; index++) {
-            // Execute the asynchronous concurrent production task.
-            taskpool.execute(produceTask).then((res: Object) => {
-              consumer.consume(res);
-            }).catch((e: Error) => {
-              console.error(e.message);
-            })
-          }
-        })
-        .width('20%')
-        .height('20%')
-      }
-      .width('100%')
-    }
-    .height('100%')
-  }
-}
-```
-<!-- @[actor_model](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/MultiThreadConcurrencyOverview/entry/src/main/ets/pages/Index.ets) -->
-
 You can also wait until all the producer's tasks are complete, and then pass the results to the UI thread through serialization. After the UI thread receives the results, the consumer can handle them all together.
 
-```ts
+<!-- @[actor_model](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/MultithreadedConcurrency/MultiThreadConcurrencyOverview/entry/src/main/ets/managers/actormodel.ets) -->
+
+``` TypeScript
 import { taskpool } from '@kit.ArkTS';
+import { main } from './Cale'
 
 // Cross-thread concurrent tasks
 @Concurrent
@@ -224,14 +178,14 @@ async function produce(): Promise<number> {
 class Consumer {
   public consume(value: number) {
     // Add consumption logic here.
-    console.info('consuming value: ' + value);
+    console.info(`consuming value: ${value}`);
   }
 }
 
 @Entry
 @Component
-struct Index {
-  @State message: string = 'Hello World'
+struct ActorModel {
+  @State message: string = 'Hello World';
 
   build() {
     Row() {
@@ -240,20 +194,53 @@ struct Index {
           .fontSize(50)
           .fontWeight(FontWeight.Bold)
         Button() {
-          Text('start')
-        }.onClick(async () => {
-          let dataArray = new Array<number>();
+          Text('Actor start')
+        }.onClick(() => {
           let produceTask: taskpool.Task = new taskpool.Task(produce);
           let consumer: Consumer = new Consumer();
           for (let index: number = 0; index < 10; index++) {
-            // Execute the asynchronous concurrent production task.
+            // Execute asynchronous concurrent production tasks.
+            taskpool.execute(produceTask).then((res: Object) => {
+              consumer.consume(res as number);
+              this.message = 'success';
+            }).catch((e: Error) => {
+              console.error(`produceTask is failed: ${e.message}`);
+              this.message = 'failed';
+            })
+          }
+        })
+        .id('button')
+        .width('20%')
+        .height('20%')
+
+        Button() {
+          Text('Actor start2')
+        }.onClick(async () => {
+          let dataArray: number[] = [];
+          let produceTask: taskpool.Task = new taskpool.Task(produce);
+          let consumer: Consumer = new Consumer();
+          for (let index: number = 0; index < 10; index++) {
+            // Execute asynchronous concurrent production tasks in batches and collect the results.
             let result = await taskpool.execute(produceTask) as number;
             dataArray.push(result);
           }
           for (let index: number = 0; index < dataArray.length; index++) {
             consumer.consume(dataArray[index]);
           }
+          this.message = 'success2';
         })
+        .id('button2')
+        .width('20%')
+        .height('20%')
+
+        // Click the button to call the main function of the Cale module to demonstrate the difference between the shared memory model and the Actor model.
+        Button() {
+          Text('cale start')
+        }.onClick(() => {
+          main();
+          this.message = 'cale success';
+        })
+        .id('button3')
         .width('20%')
         .height('20%')
       }
@@ -276,7 +263,7 @@ ArkTS provides two concurrency capabilities for you to choose from: TaskPool and
 
 - Data transmission must support serialization and deserialization.
 
-  When data is transferred between concurrent tasks, objects must be serializable (such as basic types and common objects). Functions, cyclic references, and special objects (such as Promise and Error) cannot be transferred. Promises in the fulfilled or rejected state can be transferred because their results are serializable.
+  When data is passed between concurrent tasks, the object must be serializable (such as basic types and common objects) or shareable (Sendable objects). Functions, circular references, and special objects (such as Promise and Error) cannot be passed. A Promise in the fulfilled or rejected state can be passed because its result is serializable.
 
 - Properly control the concurrency granularity.
 

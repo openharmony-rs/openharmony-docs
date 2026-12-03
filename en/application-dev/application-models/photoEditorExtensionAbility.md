@@ -1,4 +1,13 @@
 # Using startAbilityByType to Start an Image Editing Application
+
+<!--Kit: Ability Kit-->
+<!--Subsystem: AGC-->
+<!--Owner: @liusu23-->
+<!--Designer: @xukeke-->
+<!--Tester: @hid12719688-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=bce4044e54defd81c57412aaf835ada5fc34b28e translatedAt=2026-12-01T03:50:10.266Z pushedAt=2026-12-03T02:41:49.850Z nl=1 -->
+
 ## When to Use
 If an application does not have the image editing capability but needs to edit an image, it can call **startAbilityByType** to start the vertical domain panel that displays available image editing applications, which can be used to edit the image. An image editing application can use the PhotoEditorExtensionAbility to implement an image editing page and register the page with the image editing panel. In this way, its image editing capability is opened to other applications.
 
@@ -15,7 +24,7 @@ For details about the APIs, see [PhotoEditorExtensionAbility](../reference/apis-
 | **API** | **Description**|
 | -------- | -------- |
 | onStartContentEditing(uri: string, want:Want, session: UIExtensionContentSession):void       | Called when content editing starts. Operations such as reading original images and loading pages can be performed in the callback.|
-| saveEditedContentWithImage(pixeMap: image.PixelMap, option: image.PackingOption): Promise\<AbilityResult\>  | Saves the passed-in PixelMap object, which is an edited image.  |
+| saveEditedContentWithImage(pixelMap: image.PixelMap, option: image.PackingOption): Promise\<AbilityResult\>  | Pass in the PixelMap object of the edited image and save it.   |
 
 ## Target Application (Image Editing Application): Implementing an Image Editing Page
 
@@ -181,7 +190,7 @@ For details about the APIs, see [PhotoEditorExtensionAbility](../reference/apis-
 
     Set **type** to **photoEditor** and **srcEntry** to the code path of the PhotoEditorExtensionAbility.
 
-    ```json
+    ```json5
     {
       "module": {
         "extensionAbilities": [
@@ -240,7 +249,9 @@ On the UIAbility or UIExtensionAbility page, you can use **startAbilityByType** 
     } catch (e) {
       hilog.error(0x0000, TAG, `readImage failed:${e}`);
     } finally {
-      fileIo.close(file);
+      if (file) {
+        fileIo.close(file);
+      }
     }
    ```
 4. In the callback function of **startAbilityByType**, use **want.uri** to obtain the URI of the edited image and perform corresponding processing.
@@ -279,7 +290,7 @@ On the UIAbility or UIExtensionAbility page, you can use **startAbilityByType** 
     });
    ```
 
-Example 
+Example  
 ```ts
 import { common, wantConstant } from '@kit.AbilityKit';
 import { fileUri, picker } from '@kit.CoreFileKit';
@@ -323,33 +334,35 @@ struct Index {
     } catch(e) {
       hilog.error(0x0000, TAG, `readImage failed:${e}`);
     } finally {
-      fileIo.close(file);
+      if (file) {
+        fileIo.close(file);
+      }
     }
     return null;
   }
 
   // Select an image from Gallery.
   async photoPickerGetUri(): Promise<string> {
-	try {
-		let textInfo: photoAccessHelper.TextContextInfo = {
-			text: 'photo'
-		}
-		let recommendOptions: photoAccessHelper.RecommendationOptions = {
-			textContextInfo: textInfo
-		}
-		let options: photoAccessHelper.PhotoSelectOptions = {
-			MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
-			maxSelectNumber: 1,
-			recommendationOptions: recommendOptions
-		}
-		let photoPicker = new photoAccessHelper.PhotoViewPicker();
-		let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(options);
-		return photoSelectResult.photoUris[0];
-	} catch (error) {
-		let err: BusinessError = error as BusinessError;
-		hilog.error(0x0000, TAG, 'PhotoViewPicker failed with err: ' + JSON.stringify(err));
-	}
-	return "";
+    try {
+      let textInfo: photoAccessHelper.TextContextInfo = {
+        text: 'photo'
+      }
+      let recommendOptions: photoAccessHelper.RecommendationOptions = {
+        textContextInfo: textInfo
+      }
+      let options: photoAccessHelper.PhotoSelectOptions = {
+        MIMEType: photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,
+        maxSelectNumber: 1,
+        recommendationOptions: recommendOptions
+      }
+      let photoPicker = new photoAccessHelper.PhotoViewPicker();
+      let photoSelectResult: photoAccessHelper.PhotoSelectResult = await photoPicker.select(options);
+      return photoSelectResult.photoUris[0];
+    } catch (error) {
+      let err: BusinessError = error as BusinessError;
+      hilog.error(0x0000, TAG, 'PhotoViewPicker failed with err: ' + JSON.stringify(err));
+    }
+    return "";
   }
 
   build() {
@@ -379,7 +392,9 @@ struct Index {
             } catch (e) {
               hilog.info(0x0000, TAG, `readImage failed:${e}`);
             } finally {
-              fileIo.close(file);
+              if (file) {
+                fileIo.close(file);
+              }
             }
           })
 

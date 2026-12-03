@@ -1,11 +1,12 @@
-# Application Configuration File (Stage Model)
+# Application Configuration File
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @li-weifeng2024-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=ffed88145929cabc0fa8fa07781482a0e9dedeea translatedAt=2026-12-01T03:35:10.586Z pushedAt=2026-12-02T06:50:33.414Z nl=1 -->
 
 The application configuration file contains information about the application's configuration, components, and permissions, as well as custom information. The information will be provided for the compiler, application market, and operating system in the build, distribution, and running phases.
 

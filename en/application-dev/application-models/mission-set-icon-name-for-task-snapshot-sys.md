@@ -4,10 +4,11 @@
 <!--Subsystem: Ability-->
 <!--Owner: @littlejerry1-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:45:55.617Z pushedAt=2026-12-03T02:30:08.922Z nl=1 -->
 
-Setting a unique icon and name for each mission snapshot of an application helps you better manage the missions and functions of the application.  
+Setting a unique icon and name for each mission snapshot of an application helps you better manage the missions and functions of the application.
 
 By default, the **icon** and **label** fields in the [abilities tag](../quick-start/module-configuration-file.md#abilities) of the [module.json5 file](../quick-start/module-configuration-file.md) are used to set the icon and label.
 
@@ -46,7 +47,7 @@ context.setMissionIcon(pixelMap, (err: BusinessError) => {
   if (err.code) {
     hilog.error(DOMAIN_NUMBER, TAG, `Failed to set mission icon. Code is ${err.code}, message is ${err.message}`);
   } else {
-    hilog.info(DOMAIN_NUMBER, TAG, `Success to set mission icon.`);
+    hilog.info(DOMAIN_NUMBER, TAG, `Succeeded to set mission icon.`);
   }
 })
 ```

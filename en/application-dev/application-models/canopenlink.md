@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=e614db0ed9ef9e65ff9f340640f4a0fd5317e78d translatedAt=2026-12-01T03:32:32.409Z pushedAt=2026-12-02T06:50:29.182Z nl=1 -->
 
 ## When to Use
 Before starting application B, application A can call **canOpenLink** to check whether application B is accessible.
@@ -16,7 +17,7 @@ Before starting application B, application A can call **canOpenLink** to check w
 ## Constraints
 Starting from API version 21, a maximum of 200 URL schemes can be configured in the [querySchemes](../quick-start/module-configuration-file.md) field in the **module.json5** file of the entry module. In API version 20 and earlier versions, a maximum of 50 URL schemes can be configured.
 ## Available APIs
-**canOpenLink** is provided by the [bundleManager](../reference/apis-ability-kit/js-apis-bundleManager.md#bundlemanagercanopenlink12) module to check whether a target application is accessible.
+canOpenLink is an interface provided by [@ohos.bundle.bundleManager (application bundle management module)](../reference/apis-ability-kit/js-apis-bundleManager.md) that supports determining whether the target application can be accessed.
 
 For details about the matching rules, see [Matching Rules of Explicit Want and Implicit Want](explicit-implicit-want-mappings.md).
 ## How to Develop
@@ -27,7 +28,7 @@ For details about the matching rules, see [Matching Rules of Explicit Want and I
     ```json5
     {
       "module": {
-        //...
+        // ...
         "querySchemes": [
           "app1Scheme"
         ]
@@ -35,7 +36,7 @@ For details about the matching rules, see [Matching Rules of Explicit Want and I
     }
     ```
 
-2. Import the **ohos.bundle.bundleManager** module.
+2. Import the **ohos.bundle.bundleManager** module. 
 3. Call **canOpenLink**.
 
     ```ts
@@ -59,10 +60,10 @@ Configure the [uris](../quick-start/module-configuration-file.md#skills) field i
 ```json5
 {
   "module": {
-    //...
+    // ...
     "abilities": [
       {
-        //...
+        // ...
         "skills": [
           {
             // actions cannot be empty. Otherwise, matching the target application fails.

@@ -5,13 +5,13 @@
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=57b7b329f3b5c5d9978489bcd766a9d7a36f312c translatedAt=2026-11-04T09:37:31.304Z pushedAt=2026-11-04T09:40:05.134Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ff07368b74497900a3c38b7eae5b6166df306c26 translatedAt=2026-12-01T04:48:46.811Z pushedAt=2026-12-02T07:41:12.527Z nl=1 -->
 
 When a task needs to do more than just return a final result—such as periodically updating the host thread on its status, reporting data changes, or returning large volumes of data in segments (for example, fetching large datasets from a database)—you can use the approach described in this topic.
 
 The following example uses multiple image loading tasks that provide real-time updates to illustrate the process.
 
-In the Task to be executed, add the sendData() API to send messages to the host thread. On the host thread, receive messages through the onReceiveData() API. In this way, the host thread can receive the data sent by the Task through the notice() API.
+In the Task to be executed, add the sendData() API to send messages to the host thread. On the host thread, receive messages through the onReceiveData() API. In this way, the host thread can receive the data sent by the Task through the notice() method.
 
    <!-- @[implement_child_thread_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/IconItemSource.ets) -->
    

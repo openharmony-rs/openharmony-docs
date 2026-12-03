@@ -6,6 +6,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @huipeizi-->
+<!-- md-trans-meta sourceCommit=1b1a2102b49263bc89afda200e4331f74bae7b31 translatedAt=2026-12-01T03:25:45.570Z pushedAt=2026-12-02T08:01:30.913Z nl=1 -->
 
 ## Overview
 
@@ -140,19 +141,27 @@ Add code to the **onCreate()** or **onNewWant()** lifecycle callback of the abil
 ``` TypeScript
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { url } from '@kit.ArkTS';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+const DOMAIN_NUMBER = 0xF811;
+const TAG  = '[AppLinkEntryAbility]';
 
 export default class AppLinkEntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    // Obtain the input link information from want.
-    // For example, the input URL is https://www.example.com/programs?action=showall.
+    // Obtain the incoming link information from want.
+    // For example, if the incoming URL is: https://www.example.com/programs?action=showall
     let uri = want?.uri;
     if (uri) {
-      // Parse the query parameter from the link. You can perform subsequent processing based on service requirements.
-      let urlObject = url.URL.parseURL(want?.uri);
-      let action = urlObject.params.get('action');
-      // For example, if action is set to showall, all programs are displayed.
-      if (action === 'showall') {
-        // ...
+      // Parse the query parameters from the link. After obtaining the parameters, developers can perform subsequent handling based on their business requirements.
+      try {
+        let urlObject = url.URL.parseURL(want?.uri);
+        let action = urlObject.params.get('action');
+        // For example, when action is showall, display all programs.
+        if (action === 'showall') {
+          // ...
+        }
+      } catch (error) {
+        hilog.error(DOMAIN_NUMBER, TAG, 'Failed to parse URL: %{public}s', JSON.stringify(error));
       }
     }
   }
@@ -237,4 +246,3 @@ If the target application is started, the App Linking configuration of the targe
    You can configure the **applinking.json** file to associate a domain name with multiple applications. If the **uris** field in the **module.json5** file of each application is set to the same value, the system displays a dialog box for users to select the application to start.
    
    You can also use the **path** field to distinguish the applications to start. For example, use **https://www.example.com/path1** to start target application 1 and use **https://www.example.com/path2** to start target application 2.
-  
