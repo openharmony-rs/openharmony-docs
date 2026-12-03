@@ -1076,25 +1076,6 @@ Allows a device management application to receive SMS broadcasts.
  
 **Valid since**: 26.1.0
 
-## ohos.permission.GET_NETWORK_STATS
-
-Allows an application to query traffic data of other applications.
-
-<!--RP1--><!--RP1End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-<!--Del-->
-**Certificate-based authorization**: true<!--DelEnd-->
-
-**Supported devices**: general devices
-
-**Since**: 10
-
-**Changelog**: **Certificate-based authorization** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available only to system applications. Starting from API version 26.0.0, it is available to normal applications. Starting from API version 26.0.1, it is available to MDM applications.
-
 ## ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED
 
 Allows an MDM application to integrate with AppServiceExtension.
