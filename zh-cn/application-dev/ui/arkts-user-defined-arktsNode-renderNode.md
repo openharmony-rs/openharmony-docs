@@ -339,7 +339,7 @@ export struct RenderingProperties {
 
 > **说明：**
 > 
-> - 同时同步触发多个invalidate仅会触发一次重新绘制。
+> - 同时触发多个invalidate仅会触发一次重新绘制。
 > 
 > - 自定义绘制有两种绘制方式：通过ArkTS接口进行调用和通过Node-API进行调用。
 

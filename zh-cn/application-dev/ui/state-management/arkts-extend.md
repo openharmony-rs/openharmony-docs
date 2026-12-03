@@ -12,7 +12,7 @@
 
 > **说明：**
 >
-> 从API version 9开始支持。
+> 从API version 7开始支持。
 >
 > 从API version 9开始，该装饰器支持在ArkTS卡片中使用。
 >
@@ -69,7 +69,7 @@
   }
   ```
 
-- 和\@Styles不同，\@Extend装饰的方法支持传入参数，调用遵循TS方法传值调用。
+- 和\@Styles不同，\@Extend装饰的方法支持传入参数，调用遵循TS方法传值调用规则。
   <!-- @[Extend_private_property_fancy_two](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/extend/ExtendParameterUsage.ets) -->
   
   ``` TypeScript

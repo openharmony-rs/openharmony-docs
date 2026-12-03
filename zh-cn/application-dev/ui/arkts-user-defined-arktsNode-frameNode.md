@@ -1365,7 +1365,7 @@ class MyNodeController extends NodeController {
   // 销毁所有自定义节点
   disposeFrameNode(): void {
     if (this.rootNode !== null && this.builderNode !== null) {
-      hilog.info(0x0000, `${TEST_TAG} disposeFrameNode`, 'isCLicked');
+      hilog.info(0x0000, `${TEST_TAG} disposeFrameNode`, 'isClicked');
       this.rootNode.removeChild(this.builderNode.getFrameNode());
       this.builderNode.dispose();
 
