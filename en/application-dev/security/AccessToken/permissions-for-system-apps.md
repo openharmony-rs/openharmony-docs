@@ -9289,3 +9289,47 @@ Allows an application to bind to the automotive ambient light engine service (Aa
 **Supported devices**: cars
 
 **Since**: 26.0.1
+
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+Allows a system application to access the head-up display (HUD) management service.
+
+With this permission, the application can turn the HUD on/off, adjust its height and brightness, and retrieve HUD calibration parameters.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+Allows a system application to integrate with driver safety distraction mitigation capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+Allows a system application to integrate with driver safety and vehicle control safety capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.1

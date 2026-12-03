@@ -1748,3 +1748,19 @@ With this permission, the application can assist users in detecting whether hidd
 **Supported devices**: phones
 
 **Valid since**: 26.0.1
+
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+
+Allows an application to use the multi-screen seamless show capability.
+
+With this permission, on the premise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+
+<!--RP132--><!--RP132End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.1
