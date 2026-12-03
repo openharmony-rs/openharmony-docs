@@ -47,6 +47,8 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
+**设备行为差异**：在PC/2in1设备上，该接口允许AppServiceExtensionAbility从后台启动UIAbility。从API版本26.1.0开始，在手机和平板设备上从后台调用该接口时，若未通过后台启动权限校验，则返回201错误码。
+
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
