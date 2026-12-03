@@ -142,7 +142,7 @@ mem-analyzer profiler --list-apps
 mem-analyzer profiler -t 60 -o com.example.app
 ```
 
-采集完成后在当前目录下的`out/nativeheap-com.example.app-<时间戳>/`会话目录中生成htrace采集文件及HTML分析报告，报告展示Top函数及其上游调用者、下游被调用者的调用链，内容参见[trace输出说明](mem-analyzer-trace.md#输出说明)。
+采集完成后在当前目录下的`out/nativeheap-com.example.app-<时间戳>/`会话目录中生成htrace采集文件及HTML分析报告，报告展示Top函数及其上游调用者、下游被调用者的调用链，内容参见[native内存日志分析报告](mem-analyzer-trace.md#分析模式html格式)。
 
 > **说明：**
 >
@@ -170,7 +170,7 @@ mem-analyzer profiler --device 33Z0224A22021343 -c nativeheap -t 60 com.example.
 mem-analyzer profiler -c snapshot com.example.app
 ```
 
-采集完成后在当前目录下的`out/snapshot-com.example.app-<时间戳>/`目录中生成`.rawheap`堆快照文件；指定`-o`时会调用jsleak子命令生成HTML分析报告。
+采集完成后在当前目录下的`out/snapshot-com.example.app-<时间戳>/`目录中生成`.rawheap`堆快照文件；指定`-o`时会调用jsleak子命令生成[ArkTS堆快照分析报告](mem-analyzer-jsleak.md#html报告)。
 
 > **说明：**
 >
@@ -184,7 +184,7 @@ mem-analyzer profiler -c snapshot com.example.app
 mem-analyzer profiler -c snapshot -t 300 -o com.example.app
 ```
 
-采集完成后在`out/snapshot-session-com.example.app-<时间戳>/`目录中生成多份快照文件，通过文件名末尾的`-start`、`-peak`、`-end`区分；`-o`以开始快照为基线、结束快照为目标生成对比分析HTML报告。快照导出时机与对比报告的详细说明见[持续采集ArkTS堆快照](#持续采集arkts堆快照)。
+采集完成后在`out/snapshot-session-com.example.app-<时间戳>/`目录中生成多份快照文件，通过文件名末尾的`-start`、`-peak`、`-end`区分；`-o`以开始快照为基线、结束快照为目标生成[ArkTS堆快照对比分析报告](mem-analyzer-jsleak.md#html报告-1)。快照导出时机与对比报告的详细说明见[持续采集ArkTS堆快照](#持续采集arkts堆快照)。
 
 ### 采集native堆内存并过滤泄漏
 
@@ -243,7 +243,7 @@ mem-analyzer profiler -c nativeheap -S ./so_symbols -o com.example.app
 - **峰值快照**：当ArkTS堆内存连续10个采样点（每5秒采样一次，即约50秒）都高于已记录峰值50MB以上时，导出一份峰值快照，并刷新峰值基线。会话只保留最新一份峰值快照，峰值只会升高不会降低（即使进程重启也不重置）。
 - **结束快照**：会话结束时导出一份。
 
-三份快照平铺在会话目录中，通过文件名末尾的`-start`、`-peak`、`-end`区分。配合`-o`时不会对每份快照单独生成报告，而是以开始快照为基线、结束快照为目标生成一份对比分析HTML报告，复用jsleak对比模式的全部能力（对象增量、引用链差异、冰柱图等）。
+三份快照平铺在会话目录中，通过文件名末尾的`-start`、`-peak`、`-end`区分。配合`-o`时不会对每份快照单独生成报告，而是以开始快照为基线、结束快照为目标生成一份[ArkTS堆快照对比分析报告](mem-analyzer-jsleak.md#html报告-1)。
 
 ## 输出说明
 
@@ -295,14 +295,10 @@ out/snapshot-<目标应用>-<时间戳>/
 
 | 采集类型 | 采集产物文件 |
 |---|---|
-| `snapshot` | `hidumper-jsheap-*.rawheap`堆快照文件 |
-| `nativeheap` | `mem_analyzer_hiprofiler_data_*.htrace` |
-| `nativeleaks` | `mem_analyzer_hiprofiler_data_*.htrace` + `memleak-native-orphansnapshot-*.txt` |
-| `globalhandle`、`allhandle`、`localhandle` | `mem_analyzer_hiprofiler_data_*.zip` |
-| `fd` | `mem_analyzer_hiprofiler_data_*.htrace` |
-| `dma` | `mem_analyzer_hiprofiler_data_*.htrace` |
-| `thread` | `mem_analyzer_hiprofiler_data_*.htrace` |
-| `ashmem` | `mem_analyzer_hiprofiler_data_*.htrace` |
+| `nativeheap`、`fd`、`dma`、`thread`、`ashmem` | `mem_analyzer_hiprofiler_data_*.htrace`，即[hiprofiler](hiprofiler.md)采集的htrace内存日志文件。 |
+| `nativeleaks` | `mem_analyzer_hiprofiler_data_*.htrace`和`memleak-native-orphansnapshot-<pid>.txt`, 即[hiprofiler](hiprofiler.md#开启nativeleaks特性)采集的htrace内存日志文件和不可达内存快照文件。 |
+| `globalhandle`、`allhandle`、`localhandle` | `mem_analyzer_hiprofiler_data_*.zip`，即[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)采集的跨语言内存日志压缩包（三合一维测日志，ZIP格式）。 |
+| `snapshot` | `hidumper-jsheap-*.rawheap`，即[hidumper](hidumper.md)采集的堆内存快照。 |
 
 ### 分析报告说明
 
@@ -310,11 +306,10 @@ out/snapshot-<目标应用>-<时间戳>/
 
 | 采集类型 | 分析子命令 | 报告内容参考 |
 |---|---|---|
-| `nativeheap`、`fd`、`dma`、`thread`、`ashmem` | trace | [trace输出说明](mem-analyzer-trace.md#输出说明) |
-| `nativeleaks` | trace（带泄漏过滤） | [trace输出说明](mem-analyzer-trace.md#输出说明) |
-| `globalhandle`、`allhandle`、`localhandle` | tshandle | [tshandle输出说明](mem-analyzer-tshandle.md#输出说明) |
-| `snapshot`（单次导出） | jsleak | [jsleak输出说明](mem-analyzer-jsleak.md#html报告) |
-| `snapshot`（持续采集） | jsleak对比模式 | [jsleak对比报告说明](mem-analyzer-jsleak.md#html报告-1) |
+| `nativeheap`、`fd`、`dma`、`thread`、`ashmem`、`nativeleaks` | trace | [native内存日志分析报告](mem-analyzer-trace.md#分析模式html格式)。 |
+| `globalhandle`、`allhandle`、`localhandle` | tshandle | [跨语言内存日志分析报告](mem-analyzer-tshandle.md#分析模式html格式)。 |
+| `snapshot`（单次导出） | jsleak | [ArkTS堆快照分析报告](mem-analyzer-jsleak.md#html报告)。 |
+| `snapshot`（持续采集） | jsleak对比模式 | [ArkTS堆快照对比分析报告](mem-analyzer-jsleak.md#html报告-1)。 |
 
 > **说明：**
 >
