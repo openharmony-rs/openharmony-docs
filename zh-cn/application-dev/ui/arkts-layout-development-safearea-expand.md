@@ -137,7 +137,7 @@
 
 <!-- @[safe_area_expand_background](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Background.ets) -->
 
-```ts
+``` TypeScript
 // 在同一页面切换纯色和图片背景，观察上下边缘的覆盖范围和前景按钮的位置。
 @Entry
 @Component
@@ -210,7 +210,7 @@ struct Background {
 
 <!-- @[safe_area_expand_video_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/VideoArea.ets) -->
 
-```ts
+``` TypeScript
 // 让视频画面延伸至上下避让区域，播放按钮和进度文字继续按安全区域布局。
 @Entry
 @Component
@@ -287,7 +287,7 @@ struct VideoArea {
 
 <!-- @[safe_area_expand_system_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/SystemArea.ets) -->
 
-```ts
+``` TypeScript
 // 切换渐变装饰层的上下延伸，观察背景覆盖范围和居中按钮的位置。
 @Entry
 @Component
@@ -333,7 +333,7 @@ struct SystemArea {
 
 <!-- @[safe_area_expand_adjacent_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/AdjacentArea.ets) -->
 
-```ts
+``` TypeScript
 // 切换父容器的普通内边距，观察顶部延伸如何沿连续邻接的避让区域累计。
 const ORDINARY_GAP: number = 24;
 
@@ -401,7 +401,7 @@ struct AdjacentArea {
 
 <!-- @[safe_area_expand_navigation_bars](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/NavigationBars.ets) -->
 
-```ts
+``` TypeScript
 // 通过Navigation的底部工具栏提供收藏操作，观察工具栏背景与系统导航区域的衔接。
 @Entry
 @Component
@@ -463,7 +463,7 @@ struct NavigationBars {
 
 <!-- @[safe_area_expand_tabs_area](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/TabsArea.ets) -->
 
-```ts
+``` TypeScript
 // 用底部Tabs切换路线与收藏，观察页签栏背景如何延伸至系统导航区域。
 @Entry
 @Component
@@ -526,7 +526,7 @@ struct TabsArea {
 
 <!-- @[safe_area_expand_custom_tabs](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/CustomTabs.ets) -->
 
-```ts
+``` TypeScript
 // 在Stack中叠放内容和自定义底部页签栏，让页签栏的背景延伸到窗口底边。
 @Entry
 @Component
@@ -601,7 +601,7 @@ struct CustomTabs {
 
 <!-- @[safe_area_expand_rolling](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Rolling.ets) -->
 
-```ts
+``` TypeScript
 // 将标题栏和输入栏的背景铺到窗口边缘，再切换列表裁剪范围观察上下两端的消息。
 interface TrailMessage {
   id: number;
@@ -763,7 +763,7 @@ struct Rolling {
 
 <!-- @[safe_area_expand_strategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Strategy.ets) -->
 
-```ts
+``` TypeScript
 // 让三列List使用应用默认裁剪策略，重启后对比它们在上下避让区域中的显示效果。
 import { LengthMetrics } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -878,7 +878,7 @@ struct Strategy {
 
 <!-- @[safe_area_expand_dynamic_bar](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/DynamicBar.ets) -->
 
-```ts
+``` TypeScript
 // 展开或收起底部操作区，通过实测高度更新safeAreaPadding，观察Scroll的布局和显示范围。
 @Entry
 @Component
@@ -964,7 +964,7 @@ struct DynamicBar {
 
 <!-- @[safe_area_expand_columns](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Columns.ets) -->
 
-```ts
+``` TypeScript
 // 在横屏分栏页切换左栏路线图的延伸，观察右栏文字和按钮的位置。
 @Entry
 @Component
@@ -1055,7 +1055,7 @@ struct Columns {
 
 <!-- @[safe_area_expand_rotation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/SafeAreaExpand/entry/src/main/ets/scenes/Rotation.ets) -->
 
-```ts
+``` TypeScript
 // 旋转窗口，对比两个方向下路线背景的覆盖范围、卡片位置和内容区尺寸。
 @Entry
 @Component
