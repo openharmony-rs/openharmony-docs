@@ -214,6 +214,7 @@ libnet_connection.so
      }
    
      CodeNumber() {
+     // 非0表示传入有效的netHandle指针；0表示传入NULL，用于演示参数错误（401）
        let testParam = 1;
        // ...
          let codeNumber = testNetManager.GetDefaultNet(testParam);
