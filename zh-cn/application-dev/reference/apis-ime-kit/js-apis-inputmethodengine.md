@@ -4448,6 +4448,10 @@ changeFlag(flag: PanelFlag): void
 
 将输入法应用的面板状态改变为其他[PanelFlag](#panelflag10)形态，仅对[SOFT_KEYBOARD](#paneltype10)生效。
 
+> **注意：**
+>
+> 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800017。
+
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **ArkTS-Dyn起始版本：** 10
@@ -4469,6 +4473,7 @@ changeFlag(flag: PanelFlag): void
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.           |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
 | 12800013 | window manager service error. |
+| 12800017 | invalid panel type or panel flag. Possible causes: <br>1. Panel's type is not SOFT_KEYBOARD and the target flag is FLAG_DETACHED.</br><br>适用版本：26.1.0+</br>|
 
 **示例：**
 
@@ -4687,7 +4692,7 @@ ArkTS-Dyn: getSystemPanelCurrentInsets(displayId: number): Promise&lt;SystemPane
 
 ArkTS-Sta: getSystemPanelCurrentInsets(displayId: long): Promise&lt;SystemPanelInsets | null&gt;
 
-获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮或固定）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
 
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
@@ -4715,7 +4720,7 @@ ArkTS-Sta: getSystemPanelCurrentInsets(displayId: long): Promise&lt;SystemPanelI
 | -------- | ------------------------------------------------------- |
 | 12800002 | input method engine error. The panel has been destroyed or is unavailable. |
 | 12800013 | window manager service error. |
-| 12800017 | invalid panel type or panel flag. Possible causes: 1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED or FLG_FLOATING. |
+| 12800017 | invalid panel type or panel flag. Possible causes: 1. Current panel's type is not SOFT_KEYBOARD.  2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED. |
 | 12800022 | invalid displayId. |
 
 **示例：**
