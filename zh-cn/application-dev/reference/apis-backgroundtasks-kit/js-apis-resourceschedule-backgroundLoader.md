@@ -13,7 +13,7 @@
 
 ## 导入模块
 
-``` ts
+```ts
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 ```
 ## 常量
@@ -68,7 +68,7 @@ registerTask(taskInfo: TaskInfo): void
 
 **示例：**
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -147,7 +147,7 @@ unregisterTask(taskInfo: TaskInfo): void
 
 **示例：**
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -229,7 +229,7 @@ getTaskInfo(taskId: number): Promise\<TaskInfo>
 
 **示例：**
 
-``` ts
+```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
@@ -277,7 +277,7 @@ finishTask(taskInfo: TaskInfo): void
 
 **示例：**
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -359,7 +359,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 ## 完整示例代码
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
