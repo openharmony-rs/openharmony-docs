@@ -558,7 +558,7 @@ interface AvoidAreaInsets {
            this.updateLayout();
          });
        } catch (err) {
-          hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Code: %{public}d, message: %{public}s', err.code, err.message);
+         hilog.error(DOMAIN, '[Sample_RotationAdaptation]', 'Failed to initialize. Code: %{public}d, message: %{public}s', err.code, err.message);
        }
      }
 
