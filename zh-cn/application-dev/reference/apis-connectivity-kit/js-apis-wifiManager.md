@@ -1052,7 +1052,6 @@ connectToCandidateConfig(networkId: number): void
 
 - 调用此接口后，系统会弹框提示用户进行信任确认，弹框显示10秒后自动消失；用户在弹框中的操作（无论点击"连接"还是"取消"）均不影响连接过程，接口也不会返回用户响应结果。若需要根据用户在弹框中的操作决定是否连接，请使用[connectToCandidateConfigWithUserAction](#wifimanagerconnecttocandidateconfigwithuseraction20)接口，或调用[connectToCandidateConfig](#wifimanagerconnecttocandidateconfig-1)（settings入参）并设置[ConnectSettings](#connectsettings)中withUserAction为true。
 - 仅允许连接本应用添加的候选网络配置，一次仅能连接一个候选网络配置。
-- 应用需处于前台运行。
 
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
@@ -1104,7 +1103,6 @@ connectToCandidateConfig(settings: ConnectSettings): Promise&lt;void&gt;
   - 用户点击"连接"：系统正常发起连接；
   - 用户点击"取消"：接口报错2501006（用户拒绝连接请求）；
   - 弹框显示时长达到userActionTimeout仍无操作、或用户上滑关闭弹框：弹框自动消失，接口报错2501005（用户未响应连接请求）。
-- 应用需处于前台运行。
 
 调用此接口前，您可以调用[wifiManager.isWlanSupported](#wifimanageriswlansupported)查询设备是否支持Wi-Fi。
 
