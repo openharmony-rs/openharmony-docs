@@ -90,7 +90,7 @@
          }
          // ...
        } catch (err) {
-         console.warn('Unsubscribe failed:', String(err));
+         console.error('Unsubscribe failed:', String(err));
        }
      }
      this.mainWindow = null;
@@ -206,7 +206,7 @@
      try {
        this.decorHeight = win.getWindowDecorHeight();
      } catch (err) {
-       console.warn('Could not get title bar height:', String(err));
+       console.error('Could not get title bar height:', String(err));
      }
    }
    ```
@@ -242,7 +242,7 @@
            this.mainWindow.off('avoidAreaChange', this.onAvoidChange);
          }
        } catch (err) {
-         console.warn('Unsubscribe failed:', String(err));
+         console.error('Unsubscribe failed:', String(err));
        }
      }
      // ...
