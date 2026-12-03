@@ -4386,3 +4386,52 @@ try {
   console.error(`Failed to get enabled notification bundles. Code is ${err.code}, message is ${err.message}`);
 }
 ```
+
+## applicationManager.removeNotification
+
+removeNotification(hashcode: string): void
+
+清除单条通知。[SlotType.LIVE_VIEW](./js-apis-enterprise-common.md#slottype)（系统实况窗）类型的通知、企业设备管理服务发布的通知不会被清除。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型   | 必填 | 说明                                                         |
+| -------- | ------ | ---- | ------------------------------------------------------------ |
+| hashcode | string | 是   | 要删除的通知的唯一标识符，取自[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调中的hashCode。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed.                               |
+| 9200016  | Service timeout.                                             |
+| 9201066  | The system Live View cannot be deleted.                      |
+| 9201067  | Only the user can delete this notification.                  |
+| 9201068  | The notification does not exist.                             |
+
+**示例：**
+
+```ts
+import { applicationManager } from '@kit.MDMKit';
+
+try {
+  // 需根据实际情况进行替换
+  applicationManager.removeNotification('100_0_com.example.application_1_label_1700000000000');
+  console.info('Succeeded in removing notification.');
+} catch (err) {
+  console.error(`Failed to remove notification. Code is ${err.code}, message is ${err.message}`);
+}
+```
