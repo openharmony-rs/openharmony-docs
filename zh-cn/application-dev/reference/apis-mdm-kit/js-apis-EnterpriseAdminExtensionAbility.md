@@ -1231,3 +1231,40 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
   }
 }
 ```
+
+### onNotificationReceived
+
+onNotificationReceived(notificationInfo: common.NotificationInfo): void
+
+通知到达事件回调。当通知到达时触发此回调；实况窗通知每次内容更新时会再次触发此回调。需要先通过[adminManager.subscribeNotificationEvent](./js-apis-enterprise-adminManager.md#adminmanagersubscribenotificationevent)接口订阅通知到达事件，订阅成功后通知到达才会触发此回调，适用于企业需要对设备通知进行审计与管控等场景。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名           | 类型                                                                         | 必填 | 说明                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------- |
+| notificationInfo | [common.NotificationInfo](./js-apis-enterprise-common.md#notificationinfo)   | 是   | 通知信息。 |
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager, common } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeNotificationEvent();
+  console.info('Succeeded in subscribing notification event.');
+} catch (err) {
+  console.error(`Failed to subscribe notification event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void {
+    console.info(`Succeeded in calling onNotificationReceived callback, notificationInfo:${JSON.stringify(notificationInfo)}`);
+  }
+}
+```
