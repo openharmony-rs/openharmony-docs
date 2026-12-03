@@ -510,7 +510,7 @@ console.info(`${strContainer.getValue()}`); // 'Hello'
 
 ### 接口作为类的类型约束
 
-接口可用作泛型参数的约束（如`<T extends Comparable<T>>`），限制类型参数必须实现指定接口，从而在泛型代码中安全调用接口成员。
+接口可用作类型参数的约束（如`<T extends EquatableComparable<T>>`），限制类型参数必须实现指定接口，从而在泛型代码中安全调用接口成员。
 
 <!-- @[comparable_equatable_interface](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Interfaces.ets) -->
 

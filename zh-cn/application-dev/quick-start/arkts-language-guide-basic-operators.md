@@ -74,7 +74,7 @@ another.x = 30;    // point.x也变为30
 
 ## 算术运算符
 
-算术运算符包括加（+）、减（-）、乘（*）、除（/）、取余（%）以及递增递减（++/--）。
+算术运算符包括加（`+`）、减（`-`）、乘（`*`）、除（`/`）、取余（`%`）、一元负号（`-`）、指数（`**`）以及递增递减（`++`/`--`）。
 
 ### 加法运算符 (+)
 
@@ -165,7 +165,7 @@ let isOdd: boolean = (modA % 2) !== 0;
 
 ### 一元负号运算符 (-)
 
-一元负号（-）将数值取反，正变负、负变正。
+一元负号（`-`）将数值取反，正变负、负变正。
 
 <!-- @[unary_negation_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -191,6 +191,28 @@ let power: number = base ** exponent;  // 8 (2^3)
 
 let square: number = 5 ** 2;   // 25
 let cube: number = 3 ** 3;     // 27
+```
+
+### 递增递减运算符 (++/--)
+
+递增（`++`）和递减（`--`）对数值加1或减1，前置先变后用、后置先用后变。
+
+<!-- @[increment_decrement_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
+
+``` TypeScript
+let decrCount: number = 5;
+
+// 前置递增：先增加，再使用
+let preInc: number = ++decrCount;  // decrCount=6, preInc=6
+
+// 后置递增：先使用，再增加
+let postInc: number = decrCount++; // decrCount=7, postInc=6
+
+// 前置递减
+let preDec: number = --decrCount;  // decrCount=6, preDec=6
+
+// 后置递减
+let postDec: number = decrCount--; // decrCount=5, postDec=6
 ```
 
 ## 比较运算符
@@ -423,11 +445,11 @@ console.info(`${result3}`);  // 'default'
 
 ## 逻辑运算符
 
-逻辑运算符包括非（!）、与（&&）、或（||），对布尔值做逻辑运算并支持短路。
+逻辑运算符包括非（`!`）、与（`&&`）、或（`||`），对布尔值做逻辑运算并支持短路。
 
 ### 逻辑非运算符 (!)
 
-逻辑非（!）将`true`变`false`、`false`变`true`。
+逻辑非（`!`）将`true`变`false`、`false`变`true`。
 
 <!-- @[logical_not_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -445,7 +467,7 @@ console.info(`${!!notValue}`);  // true（等同于Boolean(notValue)）
 
 ### 逻辑与运算符 (&&)
 
-逻辑与（&&）两侧均为`true`才返回`true`，左侧为`false`时短路跳过右侧。
+逻辑与（`&&`）两侧均为`true`才返回`true`，左侧为`false`时短路跳过右侧。
 
 <!-- @[logical_and_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -473,7 +495,7 @@ let canDrive: boolean = andAge >= 18 && hasLicense && hasInsurance;
 
 ### 逻辑或运算符 (||)
 
-逻辑或（||）任一侧为`true`即返回`true`，左侧为`true`时短路跳过右侧。
+逻辑或（`||`）任一侧为`true`即返回`true`，左侧为`true`时短路跳过右侧。
 
 <!-- @[logical_or_operator](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -500,7 +522,7 @@ let canAccess: boolean = orRole === 'admin' || hasPermission;
 
 ### 短路求值
 
-逻辑与（&&）和逻辑或（||）在左侧已能决定结果时跳过右侧执行。
+逻辑与（`&&`）和逻辑或（`||`）在左侧已能决定结果时跳过右侧执行。
 
 <!-- @[short_circuit_evaluation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
 
@@ -531,28 +553,6 @@ function expensiveDefault(): string {
 
 let provided: string | null = 'text';
 let circuitResult2: string = provided ?? expensiveDefault();  // 不执行expensiveDefault
-```
-
-## 递增递减运算符
-
-递增（++）和递减（--）对数值加1或减1，前置先变后用、后置先用后变。
-
-<!-- @[increment_decrement_operators](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Operators.ets) -->
-
-``` TypeScript
-let decrCount: number = 5;
-
-// 前置递增：先增加，再使用
-let preInc: number = ++decrCount;  // decrCount=6, preInc=6
-
-// 后置递增：先使用，再增加
-let postInc: number = decrCount++; // decrCount=7, postInc=6
-
-// 前置递减
-let preDec: number = --decrCount;  // decrCount=6, preDec=6
-
-// 后置递减
-let postDec: number = decrCount--; // decrCount=5, postDec=6
 ```
 
 ## 可选链运算符
