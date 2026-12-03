@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource获取GIF、HEIFS、DNG、WebP、PNG、TIFF等多种图像格式的专有元数据，通过readImageMetadata按类型读取帧延迟、画布尺寸、DNG参数等信息。"
+keywords: [专有元数据, ImageSource, GIF元数据, HEIFS元数据, DNG元数据, WebP元数据, PNG元数据, TIFF元数据, readImageMetadataByType]
+doctype: guide
+status: active
+---
+
 # 使用ImageSource获取专有元数据
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

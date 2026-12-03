@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API读取和编辑图片Exif信息，包括拍摄时间、方向、焦距、地理位置等属性，适用于Native层图库、相机等获取或修正拍摄元数据的场景。"
+keywords: [Image_NativeModule, C API Exif信息, 图片元数据, 拍摄参数, GPS信息, 旋转方向, 焦距, OH_ImageSourceNative]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule读取和编辑图片Exif信息
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
