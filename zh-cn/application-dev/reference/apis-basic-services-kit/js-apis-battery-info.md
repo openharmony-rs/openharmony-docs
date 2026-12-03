@@ -38,7 +38,7 @@ import batteryInfo from '@ohos.batteryInfo';
 | batterySOC                                | number                                         | 是   | 表示当前设备剩余电池电量百分比，取值范围是[0，100]。<br><strong>原子化服务API（仅ArkTS-Dyn）：</strong> 从API version 12开始，该接口支持在原子化服务中使用。                           |
 | chargingStatus                            | [BatteryChargeState](#batterychargestate)      | 是   | 表示当前设备电池的充电状态。返回枚举值以外的值表示获取当前设备电池的充电状态失败。<br><strong>原子化服务API（仅ArkTS-Dyn）：</strong> 从API version 12开始，该接口支持在原子化服务中使用。                               |
 | healthStatus                              | [BatteryHealthState](#batteryhealthstate)      | 是   | 表示当前设备电池的健康状态。返回枚举值以外的值表示获取当前设备电池的健康状态失败。                               |
-| pluggedType                               | [BatteryPluggedType](#batterypluggedtype)      | 是   | 表示当前设备连接的充电器类型。回枚举值以外的值表示获取当前设备连接的充电器类型失败。                             |
+| pluggedType                               | [BatteryPluggedType](#batterypluggedtype)      | 是   | 表示当前设备连接的充电器类型。返回枚举值以外的值表示获取当前设备连接的充电器类型失败。                             |
 | voltage                                   | number                                         | 是   | 表示当前设备电池的电压，单位微伏。                         |
 | technology                                | string                                         | 是   | 表示当前设备电池的技术型号。                               |
 | batteryTemperature                        | number                                         | 是   | 表示当前设备电池的温度，单位0.1摄氏度。                    |
@@ -110,7 +110,7 @@ batterySOC(): int
 
 chargingStatus(): BatteryChargeState
 
-表示当前设备电池的充电状态。
+表示当前设备电池的充电状态。返回枚举值以外的值表示获取当前设备电池的充电状态失败。
 
 **系统能力：** SystemCapability.PowerManager.BatteryManager.Core
 
@@ -162,7 +162,7 @@ healthStatus(): BatteryHealthState
 
 pluggedType(): BatteryPluggedType
 
-表示当前设备连接的充电器类型。
+表示当前设备连接的充电器类型。返回枚举值以外的值表示获取当前设备连接的充电器类型失败。
 
 **系统能力：** SystemCapability.PowerManager.BatteryManager.Core
 
