@@ -16,7 +16,7 @@
 
 ## 导入模块
 
-``` ts
+```ts
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 ```
 ## 常量
@@ -73,7 +73,7 @@ registerTask(taskInfo: TaskInfo): void
 
 ArkTS-Dyn示例：
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -119,7 +119,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 ArkTS-Sta示例：
 
-``` ts
+```ts
 'use static'
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
@@ -203,7 +203,7 @@ unregisterTask(taskInfo: TaskInfo): void
 
 ArkTS-Dyn示例：
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -246,7 +246,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 ArkTS-Sta示例：
 
-``` ts
+```ts
 'use static'
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
@@ -337,7 +337,7 @@ ArkTs-Sta: getTaskInfo(taskId: int): Promise\<TaskInfo>
 
 ArkTS-Dyn示例：
 
-``` ts
+```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 
@@ -351,7 +351,7 @@ backgroundLoader.getTaskInfo(taskId).then((taskInfo: backgroundLoader.TaskInfo) 
 
 ArkTS-Sta示例：
 
-``` ts
+```ts
 'use static'
 import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
@@ -404,7 +404,7 @@ finishTask(taskInfo: TaskInfo): void
 
 ArkTS-Dyn示例：
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -434,7 +434,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 ArkTS-Sta示例：
 
-``` ts
+```ts
 'use static'
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
@@ -525,7 +525,7 @@ TaskStopInfo结构体中的错误码枚举定义。
 
 ArkTS-Dyn示例：
 
-``` ts
+```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
@@ -615,7 +615,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
 ArkTS-Sta示例：
 
-``` ts
+```ts
 'use static'
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@ohos.resourceschedule.backgroundLoader';
