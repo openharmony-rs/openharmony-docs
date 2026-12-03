@@ -7,6 +7,8 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
+从API版本20开始，支持该算法。
+
 对应的算法规格请查看[密钥协商算法规格：ECDH](crypto-key-agreement-overview.md#ecdh)。
 
 ## 在CMake脚本中链接相关动态库
