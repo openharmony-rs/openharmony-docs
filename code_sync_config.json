@@ -58317,19 +58317,19 @@
 						"start_line":206
 					},
 					{
-						"end_line":239,
+						"end_line":237,
 						"name":"napi_get_and_clear_last_exception",
-						"start_line":225
+						"start_line":223
 					},
 					{
-						"end_line":266,
+						"end_line":264,
 						"name":"napi_is_exception_pending",
-						"start_line":241
+						"start_line":239
 					},
 					{
-						"end_line":281,
+						"end_line":279,
 						"name":"napi_fatal_error",
-						"start_line":268
+						"start_line":266
 					},
 					{
 						"end_line":302,
@@ -58412,7 +58412,7 @@
 						"start_line":61
 					},
 					{
-						"end_line":91,
+						"end_line":92,
 						"name":"ark_napi_create_type_error",
 						"start_line":77
 					},
