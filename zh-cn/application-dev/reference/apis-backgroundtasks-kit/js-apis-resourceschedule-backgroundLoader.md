@@ -68,6 +68,10 @@ registerTask(taskInfo: TaskInfo): void
 
 **示例：**
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
@@ -149,6 +153,10 @@ unregisterTask(taskInfo: TaskInfo): void
 | 9710006 | Background load prohibited. |
 
 **示例：**
+
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
@@ -232,6 +240,10 @@ getTaskInfo(taskId: number): Promise\<TaskInfo>
 
 **示例：**
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
@@ -280,6 +292,10 @@ finishTask(taskInfo: TaskInfo): void
 
 **示例：**
 
+> **说明：**
+>
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
+
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
@@ -292,7 +308,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 
     let taskInfo: backgroundLoader.TaskInfo = {
       taskId: 1,
-      abilityName: 'EntryAbility'
+      abilityName: 'TestAppMainUIAbility'
     };
 
     try {
