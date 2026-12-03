@@ -40,6 +40,7 @@ import { cliManager } from '@kit.AbilityKit';
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | policy | string | 否 | 安全策略，参数格式为JSON字符串。该策略字符串由系统服务解析，用于对命令执行施加额外的安全约束。<br>**说明**：从API版本26.0.1开始支持。 |
+| taskId | string | 否 | 表示任务ID，用于将CLI工具调用归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的工具进程将纳入该任务管控；若使用ohos-arkTSScript技能命令，则根据技能形态将目标应用进程或脚本进程纳入管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用按原有流程执行。当CLI会话退出或关联进程终止后，相关进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## ExecCmdOptions
 
