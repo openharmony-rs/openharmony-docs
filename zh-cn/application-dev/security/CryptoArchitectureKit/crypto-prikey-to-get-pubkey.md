@@ -37,8 +37,9 @@
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function compareUint8Array(a: Uint8Array, b: Uint8Array): boolean {
     let buf1 = buffer.from(a);
     let buf2 = buffer.from(b);
@@ -48,7 +49,7 @@
         return false;
     }
   }
-  
+
   async function prikeyGetPubKeyAsync() {
     let skData =
       new Uint8Array([48, 130, 2, 119, 2, 1, 0, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 4, 130, 2, 97, 48,
@@ -97,7 +98,8 @@
       console.info('pk1 bin data: ' + pkBlob.data);
       let ret: boolean = compareUint8Array(pkBlob.data, expectPkdata);
       console.info('result: ' + ret);
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get pubkey from prikey failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }
@@ -111,8 +113,9 @@
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+  import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function compareUint8Array(a: Uint8Array, b: Uint8Array): boolean {
     let buf1 = buffer.from(a);
     let buf2 = buffer.from(b);
@@ -122,7 +125,7 @@
         return false;
     }
   }
-  
+
   function generateAsyKey() {
     let skData =
       new Uint8Array([48, 130, 2, 119, 2, 1, 0, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 4, 130, 2, 97, 48,
@@ -171,7 +174,8 @@
       console.info('pk1 bin data: ' + pkBlob.data);
       let ret: boolean = compareUint8Array(pkBlob.data, expectPkdata);
       console.info('result: ' + ret);
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get pubkey from prikey failed: errCode: ${e.code}, message: ${e.message}`);
       // ...
     }
