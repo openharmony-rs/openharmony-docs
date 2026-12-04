@@ -73361,14 +73361,14 @@
 						"start_line":127
 					},
 					{
-						"end_line":152,
+						"end_line":153,
 						"name":"MainThreadJank_Type0_Policy",
 						"start_line":140
 					},
 					{
-						"end_line":172,
+						"end_line":174,
 						"name":"MainThreadJank_Type1_Policy",
-						"start_line":156
+						"start_line":157
 					},
 					{
 						"end_line":187,
@@ -73403,10 +73403,10 @@
 					{
 						"end_line":2023,
 						"name":"MainThreadJank_Config_V2_Type0",
-						"start_line":2012
+						"start_line":2011
 					},
 					{
-						"end_line":2045,
+						"end_line":2046,
 						"name":"MainThreadJank_Config_V2_Type1",
 						"start_line":2029
 					},
