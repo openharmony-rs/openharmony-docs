@@ -15,11 +15,11 @@
 
 1. 获取3DES二进制密钥数据，封装成[DataBlob](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#datablob)对象。
 
-2. 调用[cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator)，指定字符串参数'3DES192'，创建密钥算法为3DES、密钥长度为192位的对称密钥生成器（SymKeyGenerator）。
+2. 调用[cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator)，指定字符串参数'3DES192'，创建密钥算法为3DES、密钥长度为192位的对称密钥生成器（SymKeyGenerator）。
 
-3. 调用[SymKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1)，根据指定的对称密钥二进制数据生成对称密钥对象（SymKey）。
+3. 调用[SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1)，根据指定的对称密钥二进制数据生成对称密钥对象（SymKey）。
 
-4. 调用[SymKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)，获取密钥对象的二进制数据。
+4. 调用[SymKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)，获取密钥对象的二进制数据。
 
 - 以使用callback方式生成3DES密钥为例：
 
@@ -38,32 +38,37 @@
     return { data: keyMaterial };
   }
   
-  function testConvertSymKey() {
-    // 创建SymKeyGenerator实例
-    let symKeyGenerator = cryptoFramework.createSymKeyGenerator('3DES192');
-    // 根据指定的数据生成对称密钥
-    let keyMaterialBlob = genKeyMaterialBlob();
-    try {
-      symKeyGenerator.convertKey(keyMaterialBlob, (error, key) => {
-        if (error) { // 如果业务逻辑执行失败，则callback的第一个参数返回错误信息，即异步抛出异常
-          let e: BusinessError = error as BusinessError;
-          console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
-          return;
-        }
-        console.info('key algName: ' + key.algName);
-        console.info('key format: ' + key.format);
-        let encodedKey = key.getEncoded(); // 获取对称密钥的二进制数据，并以字节数组形式输出。长度为24字节
-        console.info('key getEncoded hex: ' + encodedKey.data);
-      })
-    } catch (error) { // 参数检查发现错误立即抛出异常
-      let e: BusinessError = error as BusinessError;
-      console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
-    }
+  function testConvertSymKey(): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      // 创建SymKeyGenerator实例
+      let symKeyGenerator = cryptoFramework.createSymKeyGenerator('3DES192');
+      // 根据指定的数据生成对称密钥
+      let keyMaterialBlob = genKeyMaterialBlob();
+      try {
+        symKeyGenerator.convertKey(keyMaterialBlob, (error, key) => {
+          if (error) { // 如果业务逻辑执行失败，则callback的第一个参数返回错误信息，即异步抛出异常
+            let e: BusinessError = error as BusinessError;
+            console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
+            // ...
+            return;
+          }
+          console.info('key algName: ' + key.algName);
+          console.info('key format: ' + key.format);
+          let encodedKey = key.getEncoded(); // 获取对称密钥的二进制数据，并以字节数组形式输出。长度为24字节
+          console.info('key getEncoded hex: ' + encodedKey.data);
+          resolve();
+        })
+      } catch (error) { // 参数检查发现错误立即抛出异常
+        let e: BusinessError = error as BusinessError;
+        console.error(`convertKey failed: errCode: ${e.code}, message: ${e.message}`);
+        // ...
+      }
+    });
   }
   ```
 
 
-- 同步方法（调用方法[convertKeySync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkeysync12)）：
+- 同步方法（调用方法[convertKeySync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkeysync12)）：
 
   <!-- @[generate_3des_key_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/ConvertSymmetricKeyBinaryFormatArkTS/entry/src/main/ets/pages/3des/Sync.ets) -->
   
@@ -81,11 +86,12 @@
   }
   
   function testConvertSymKey() {
-    // 创建SymKeyGenerator实例
-    let symKeyGenerator = cryptoFramework.createSymKeyGenerator('3DES192');
-    // 根据指定的数据生成对称密钥
-    let keyMaterialBlob = genKeyMaterialBlob();
+  
     try {
+      // 创建SymKeyGenerator实例
+      let symKeyGenerator = cryptoFramework.createSymKeyGenerator('3DES192');
+      // 根据指定的数据生成对称密钥
+      let keyMaterialBlob = genKeyMaterialBlob();
       let key = symKeyGenerator.convertKeySync(keyMaterialBlob);
       console.info('key algName: ' + key.algName);
       console.info('key format: ' + key.format);
@@ -94,6 +100,7 @@
     } catch (error) { // 参数检查发现错误立即抛出异常
       let e: BusinessError = error as BusinessError;
       console.error(`convertKeySync failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -105,11 +112,11 @@
 
 1. 获取HMAC二进制密钥并封装成[DataBlob](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#datablob)对象。
 
-2. 调用[cryptoFramework.createSymKeyGenerator](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator)，指定字符串参数'HMAC'，创建密钥算法为HMAC对称密钥生成器（SymKeyGenerator），其支持生成的密钥长度为[1, 4096]字节。
+2. 调用[cryptoFramework.createSymKeyGenerator()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#cryptoframeworkcreatesymkeygenerator)，指定字符串参数'HMAC'，创建密钥算法为HMAC对称密钥生成器（SymKeyGenerator），其支持生成的密钥长度为[1, 4096]字节。
 
-3. 调用[SymKeyGenerator.convertKey](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1)，根据指定的对称密钥二进制数据，生成对称密钥对象（SymKey）。
+3. 调用[SymKeyGenerator.convertKey()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkey-1)，根据指定的对称密钥二进制数据，生成对称密钥对象（SymKey）。
 
-4. 调用[SymKey.getEncoded](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)，获取密钥的二进制数据。
+4. 调用[SymKey.getEncoded()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#getencoded)，获取密钥的二进制数据。
 
 - 以生成HMAC密钥为例，使用await方式：
 
@@ -134,12 +141,13 @@
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
 
 
-- 同步方法（调用方法[convertKeySync](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkeysync12)）：
+- 同步方法（调用方法[convertKeySync()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#convertkeysync12)）：
 
   <!-- @[generate_hmac_key_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/KeyGenerationConversion/ConvertSymmetricKeyBinaryFormatArkTS/entry/src/main/ets/pages/hmac/Sync.ets) -->
   
@@ -162,6 +170,7 @@
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

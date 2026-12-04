@@ -105,9 +105,7 @@ addContact(contact: Contact, callback: AsyncCallback&lt;number&gt;): void
   import { common } from '@kit.AbilityKit';
   import { contact } from '@kit.ContactsKit';
   
-  // 请在组件内获取context。
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  contact.addContact(context, {
+  contact.addContact({
     name: {
       fullName: 'xxx'
     },
@@ -308,8 +306,6 @@ deleteContact(key: string, callback: AsyncCallback&lt;void&gt;): void
 
   // 通过selectContacts接口选择联系人。
   contact.selectContacts().then((data) => {
-    // 请在组件内获取context。
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     // 第一个参数传入选择联系人的key
     contact.deleteContact(data[0].key, (err: BusinessError) => {
       if (err) {
@@ -4326,7 +4322,7 @@ saveToExistingContactViaUI(context: Context, contact: Contact): Promise&lt;numbe
 
 | 类型                  | 说明                                       |
 | --------------------- | ------------------------------------------ |
-| Promise&lt;number&gt; | Promise对象。返回添加的联系人id。 |
+| Promise&lt;number&gt; | Promise对象。返回保存的联系人id。 |
 
 **错误码：**
 
@@ -4909,7 +4905,7 @@ promise.then((data) => {
 | nickName          | [NickName](#nickname)                   | 否   | 是   | 联系人的昵称。                         |
 | note              | [Note](#note)                           | 否   | 是   | 联系人的备注。                         |
 | organization      | [Organization](#organization)           | 否   | 是   | 联系人的组织信息。                     |
-| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 26.0.1                    |
+| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 26.0.1 <br> **原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。<br> **模型约束**：此接口仅可在Stage模型下使用。                 |
 
 **示例：**
 
@@ -5301,7 +5297,7 @@ let organization: contact.Organization = {
 | NUM_OTHER_FAX    |  number  | 是   | 否   | 其它传真类型，默认值是13。                                   |
 | NUM_RADIO        |  number  | 是   | 否   | 无线电话类型，默认值是14。                                   |
 | NUM_TELEX        |  number  | 是   | 否   | 电传电话类型，默认值是15。                                   |
-| NUM_TTY_TDD      |  number  | 是   | 否   | 电传打字机(TTY)或测试驱动开发(TDD)电话类型，默认值是16。 |
+| NUM_TTY_TDD      |  number  | 是   | 否   | 电传打字机(TTY)或听障人士电信设备(TDD)电话类型，默认值是16。 |
 | NUM_WORK_MOBILE  |  number  | 是   | 否   | 工作移动电话类型，默认值是17。                               |
 | NUM_WORK_PAGER   |  number  | 是   | 否   | 工作寻呼机电话类型，默认值是18。                             |
 | NUM_ASSISTANT    |  number  | 是   | 否   | 助理电话类型，默认值是19。                                   |
@@ -5388,7 +5384,7 @@ async function SetPortraitPixelMap(photo: image.PixelMap) {
 | city          | string   | 否   | 是   | 联系人所在的城市。         |
 | country       | string   | 否   | 是   | 联系人所在的国家。         |
 | labelName     | string   | 否   | 是   | 邮政地址类型名称。         |
-| neighborhood  | string   | 否   | 是   | 联系人的邻居。             |
+| neighborhood  | string   | 否   | 是   | 联系人所在的街区或社区。             |
 | pobox         | string   | 否   | 是   | 联系人的邮箱。             |
 | postalAddress | string   | 否   | 否   | 联系人的邮政地址。         |
 | postcode      | string   | 否   | 是   | 联系人所在区域的邮政编码。 |

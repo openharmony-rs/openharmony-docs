@@ -33,6 +33,8 @@
 | querySchemes             | 允许应用进行跳转查询的URL schemes。| querySchemes              | -                          | -                                |
 | generateBuildHash        | 标识当前HAP或HSP是否由打包工具生成哈希值。| generateBuildHash    | generateBuildHash          | -                                |
 | buildVersion               | 应用的构建版本号。        | -                        | buildVersion                 | -                                |
+| keepDataOnUninstall | 标识应用卸载时是否保留数据。 | - | keepDataOnUninstall | - |
+| alternateModule | 标识当前模块是否为备用包。 | alternateModule | - | - |
 
 ## 约束与限制
 
@@ -150,6 +152,7 @@ java -jar app_packing_tool.jar --mode hsp --json-path <path> [--resources-path <
 | targetAPIVersion                 | 从API version 16开始，要求所有HAP的targetAPIVersion字段值均保持一致，且均不低于所有HSP对应字段的最大值。<br/>对于API version 15及之前版本，要求所有HAP或HSP的targetAPIVersion字段值均保持一致。    |
 | versionName                | 从API version 12开始，不再对versionName校验。      |
 | buildVersion                | 从API version 23开始，要求所有HAP或HSP的buildVersion字段值均保持一致。      |
+| keepDataOnUninstall | 从API版本26.1.0开始，所有HAP（entry和feature模块）的keepDataOnUninstall字段值必须保持一致。 |
 
 > **说明：** 
 >
@@ -189,13 +192,13 @@ java -jar app_packing_tool.jar --mode app [--hap-path <path>] [--hsp-path <path>
 | --deduplicate-so       | 否     | boolean       | 用于在打包时对so文件进行去重，从而有效减小App的包体积。<br/>默认值：`false`<br/>取值说明：<br/>`true`：执行so文件去重。去重完成后，将在`--out-path`指定的目录下生成去重报告[so_dedup_report.json](#so去重报告)，并在日志中打印去重结果。<br/>`false`：不执行so文件去重。<br/>去重策略：<br/>- 当App包中不同模块间存在相同的so文件，且这些so会解压到应用根目录时（即`module.json5`中`compressNativeLibs`和`extractNativeLibs`不同时为`false`，且`libIsolation`为`false`），打包工具会根据`deviceTypes`、`deliveryWithInstall`、`distributionFilter`、`requiredDeviceFeatures`、`anyOfDeviceFeatures`等配置进行去重，确保去重后应用在各个可安装设备上的功能保持不变。<br/>**说明**：<br/>- 若应用代码中有直接从原始安装包中读取so文件的操作，开启去重后应用行为将发生变化。此时请勿开启该功能，或修改代码逻辑改为读取解压后的so文件后再开启。<br/>- 开发者若在打包时开启了so去重功能，建议仔细检查去重结果，并在上架前充分验证去重后App包的功能完整性。<br/>从API版本26.0.0开始支持该参数。|
 | --deduplist-sdk-path | 否 | NA | 指定deduplist_sdk.json文件路径，用于在打包时删除HAP/HSP包内与系统预置so重复的so，上架应用市场及安装到ROM内的HAP/HSP均不含被删除的so。<br/>去重完成后，将在发生去重的HAP/HSP根目录下生成去重报告dedupfiles.json，并在日志中打印去重结果。deduplist_sdk.json和dedupfiles.json的详细说明请参见[SDK清单so去重](#sdk清单so去重)。<br/>去重策略：<br/>- 当App包中存在与系统预置so重复的so，且这些so会解压到应用根目录时（即`module.json5`中`compressNativeLibs`和`extractNativeLibs`不同时为`false`，且`libIsolation`为`false`），打包工具会根据`deviceTypes`、`requiredDeviceFeatures`、`anyOfDeviceFeatures`等配置进行去重，确保去重后应用在各个可安装设备上的功能保持不变。<br/>**说明**：<br/>- 若应用代码中有直接从原始安装包中读取so文件的操作，开启去重后应用行为将发生变化。此时请勿开启该功能，或修改代码逻辑改为读取解压后的so文件后再开启。<br/>- 开发者若在打包时开启了SDK清单so去重功能，建议仔细检查去重结果，并在上架前充分验证去重后App包的功能完整性。<br/>从API版本26.1.0开始支持该参数。|
 
-## installer模式打包指令
+## installer模式打包指令（本地安装）
 
-从API版本26.0.1开始支持installer模式。
+从API版本26.0.1开始，新增installer模式，支持将一个或多个应用的HAP、HSP和应用描述文件打包为一个.app包，用于本地安装。
 
-installer模式用于将一个或多个应用的HAP、HSP和应用描述文件打包为一个.app包，供安装器读取。生成的包采用ZIP格式，根目录包含manifest.json和Contents目录，Contents下按应用目录存放原始HAP、HSP文件。
+生成的.app包采用ZIP格式，其根目录包含manifest.json和Contents目录，Contents目录下按应用目录存放原始HAP和HSP文件。
 
-该包与[App打包指令](#app打包指令)生成的包具有不同的内部结构，使用时需要安装器支持installer包格式。打包工具负责生成容器，不执行应用安装或签名、验签。
+从API版本26.1.0开始，同一应用内所有HAP（包括entry和feature模块）的keepDataOnUninstall字段取值必须保持一致（未配置时默认按false处理），否则会导致打包失败。该一致性校验仅限同一应用内部，不同应用之间无此要求。
 
 ### 命令与参数
 
@@ -219,7 +222,7 @@ java -jar app_packing_tool.jar --mode installer --contents <path> [--manifest <p
 
 - 直接子项只能是应用目录，至少包含一个应用目录。
 - 每个应用目录必须非空，且只能直接包含可读的普通HAP、HSP文件，文件名以小写.hap或.hsp结尾。应用目录内不能包含子目录或其他文件。
-- 所有输入模块必须为Stage模型，module.json中有效的bundleType为app，deviceTypes数组中必须包含`2in1`，可以同时包含其他设备类型。
+- 所有输入模块必须为Stage模型，module.json中有效的bundleType为app，模块支持的设备类型仅为PC/2in1。
 
 例如，--contents指定`./payload`时，输入结构可以为：
 
@@ -292,6 +295,7 @@ versionCode和minAPIVersion均须为[0, 2147483647]范围内的整数，不接�
 | targetAPIVersion                 | 从API version 16开始，要求所有HAP的targetAPIVersion字段值均保持一致，且均不低于所有HSP对应字段的最大值。<br/>对于API version 15及之前版本，要求所有HAP或HSP的targetAPIVersion字段值均保持一致。    |
 | versionName                | 从API version 12开始，不再对versionName校验。      |
 | buildVersion                | 从API version 23开始，要求所有HAP或HSP的buildVersion字段值均保持一致。      |
+| keepDataOnUninstall | 从API版本26.1.0开始，所有HAP（entry和feature模块）的keepDataOnUninstall字段值必须保持一致。 |
 
 > **说明：** 
 >
@@ -482,6 +486,7 @@ java -jar app_packing_tool.jar --mode res --entrycard-path <path> --pack-info-pa
 | minCompatibleVersionCode         | 从API version 16开始，要求所有HAP的minCompatibleVersionCode字段值均保持一致，且均不低于所有HSP对应字段的最大值。<br/>对于API version 15及之前版本，要求所有HAP或HSP的minCompatibleVersionCode字段值均保持一致。    |
 | targetAPIVersion                 | 从API version 16开始，要求所有HAP的targetAPIVersion字段值均保持一致，且均不低于所有HSP对应字段的最大值。<br/>对于API version 15及之前版本，要求所有HAP或HSP的targetAPIVersion字段值均保持一致。    |
 | buildVersion                      | 从API version 23开始，要求所有HAP或HSP的buildVersion字段值均保持一致。 |
+| keepDataOnUninstall | 从API版本26.1.0开始，所有HAP（entry和feature模块）的keepDataOnUninstall字段值必须保持一致。 |
 
 > **说明：** 
 >
@@ -670,6 +675,18 @@ json统计结果：
 | generatedTime   | String          | 结果文件生成时间（UTC）。                                      |
 | description     | String          | 结果文件描述。      |
 | removedSoFiles  | Vector\<Object> | 被移除so文件列表。每个元素包含originalPathInHap（so在包内的原始路径）和originalSha256（so的SHA-256值）。 |
+
+## 备用包（alternateModule）
+
+用于应用市场快速发布提前准备的可用替换版本。将[module.json5](../quick-start/module-configuration-file.md#配置文件标签)中的alternateModule字段配置为true的模块称为备用包（该字段从API版本26.1.0开始支持，仅对Stage模型的HSP生效，默认值为false）。
+
+执行[App打包指令](#app打包指令)、[fastApp打包指令](#fastapp模式打包指令)或[多工程打包指令](#多工程打包指令)时，打包工具会对备用包进行如下校验，任一项不通过均会导致打包失败：
+
+1. 备用包的`bundleType`必须为`shared`。
+2. 每个备用包HSP在打包输入中必须存在同名的普通HSP，且每个普通HSP最多对应一个备用包。
+3. 备用包HSP的module.json除`alternateModule`字段外，必须与某个同名普通HSP的module.json完全一致。
+4. 备用包HSP文件大小不能超过800KiB（819200字节）。
+5. 备用包HSP包内根目录不能包含libs目录。
 
 ## 打包工具错误码
 
@@ -1840,6 +1857,93 @@ HSP/HAP在[module.json5](../quick-start/module-configuration-file.md)配置了�
 
 如果module.json5中配置了executableBinaryPaths且存在二进制文件，请确保配置为应用以解压libs库的方式进行安装，即module.json5配置文件中的extractNativeLibs或compressNativeLibs中至少有一项为true。
 
+### 10012056 备用包bundleType无效
+**错误信息**
+
+alternate module bundleType invalid.
+
+**错误描述**
+
+打包App时，校验备用包的bundleType失败。
+
+**可能原因**
+
+module.json中alternateModule为true的模块，其bundleType不是shared。
+
+**处理步骤**
+
+检查备用包的module.json，将bundleType修改为shared，或将alternateModule修改为false。
+
+### 10012057 备用包没有可用的同名普通模块
+**错误信息**
+
+alternate module has no available same-name normal module.
+
+**错误描述**
+
+打包App时，未找到与备用包同名的可用普通HSP。
+
+**可能原因**
+
+1. 打包输入中不存在与备用包module/name相同的普通HSP。
+2. 与备用包同名的普通HSP已被其他备用包匹配，每个普通HSP最多对应一个备用包。
+
+**处理步骤**
+
+1. 确认打包输入中包含与备用包同名的普通HSP。
+2. 确认每个普通HSP最多对应一个备用包。
+
+### 10012058 备用包module.json不匹配
+**错误信息**
+
+alternate module module.json mismatch.
+
+**错误描述**
+
+打包App时，备用包的module.json与同名普通HSP的module.json不匹配。
+
+**可能原因**
+
+备用包的module.json与所有同名普通HSP的module.json均不一致（除alternateModule字段外）。
+
+**处理步骤**
+
+检查备用包与同名普通HSP的module.json，确保除alternateModule字段外，两者的module.json完全一致。
+
+### 10012059 备用包HSP大小超限
+**错误信息**
+
+alternate module hsp size exceeds limit.
+
+**错误描述**
+
+打包App时，备用包HSP文件大小超过限制。
+
+**可能原因**
+
+备用包HSP文件大小超过800KiB（819200字节）。
+
+**处理步骤**
+
+减小备用包HSP文件大小，使其不超过819200字节。
+
+### 10012060 备用包包含libs目录
+**错误信息**
+
+alternate module contains libs directory.
+
+**错误描述**
+
+打包App时，备用包HSP包内根目录包含libs目录。
+
+**可能原因**
+
+备用包HSP包内根目录存在libs目录。
+
+**处理步骤**
+
+删除备用包HSP包内根目录的libs目录后重新打包。
+
 ### 10013001 解析module.json或config.json文件异常
 **错误信息**
 
@@ -2515,6 +2619,7 @@ Some app variable is different.
 5. 当前参与打包的HAP或HSP中，存在模块的targetBundleName（app.json5配置文件中的属性）与其他模块不一致。
 6. 当前参与打包的HAP或HSP中，存在模块的targetPriority（app.json5配置文件中的属性）与其他模块不一致。
 7. 当前参与打包的HAP中，存在模块的multiAppMode（app.json5配置文件中的属性）与其他模块不一致。
+8. 当前参与打包的HAP中，存在模块的keepDataOnUninstall（app.json5配置文件中的属性）与其他模块不一致。
 
 **处理步骤**
 
@@ -2525,6 +2630,7 @@ Some app variable is different.
 5. 确保当前参与打包的HAP或HSP的targetBundleName一致。
 6. 确保当前参与打包的HAP或HSP的targetPriority一致。
 7. 确保当前参与打包的HAP的multiAppMode一致。
+8. 确保当前参与打包的HAP的keepDataOnUninstall一致。
 
 ### 10016003 分发策略相交校验失败
 **错误信息**
@@ -3163,13 +3269,13 @@ installer模式下，输入HAP、HSP不能被正确解析，或模块类型、�
 
 1. 模块损坏、缺少有效的module.json，或模块内部配置、profile无法解析。
 2. 输入模块为FA模型，或有效的bundleType不是app。
-3. deviceTypes不是有效数组，或未包含2in1。
+3. deviceTypes不是有效数组，或支持的设备类型非PC/2in1。
 
 **处理步骤**
 
 1. 根据此前的模块解析日志定位问题，检查配置并重新构建HAP、HSP，确保文件完整。
 2. 使用Stage模型模块，在[app.json5](../quick-start/app-configuration-file.md)中核对bundleType。该模式要求有效值为app。
-3. 在[module.json5](../quick-start/module-configuration-file.md)中将deviceTypes配置为包含2in1的数组，并重新构建模块。
+3. 在[module.json5](../quick-start/module-configuration-file.md)中将deviceTypes配置为2in1，并重新构建模块。
 
 ### 10022005 installer应用校验失败
 
@@ -3185,11 +3291,13 @@ installer模式下，同一应用目录内的模块未通过应用校验。
 
 1. 同一应用的bundleName、bundleType、versionCode、buildVersion或versionName不一致。
 2. debug、API版本、模块名称、依赖关系或其他模块配置不符合应用打包要求。
+3. 同一应用目录内的HAP的keepDataOnUninstall不一致。
 
 **处理步骤**
 
 1. 核对同一应用目录下各模块的应用标识和版本配置，确保一致，修改后重新构建模块。
 2. 优先查看此前的模块校验错误，根据日志修正配置及跨模块关系。
+3. 核对同一应用目录下各模块的应用卸载时是否保留数据标识，确保一致，修改后重新构建模块。
 
 ### 10022006 installer应用描述文件无效
 

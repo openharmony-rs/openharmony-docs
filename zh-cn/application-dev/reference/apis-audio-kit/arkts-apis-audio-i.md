@@ -45,6 +45,7 @@
 | streamInfo   | [AudioStreamInfo](#audiostreaminfo8)     | 否 | 否 | 音频流信息。<br>**系统能力：** SystemCapability.Multimedia.Audio.Renderer<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
 | rendererInfo | [AudioRendererInfo](#audiorendererinfo8) | 否 | 否 | 音频渲染器信息。<br>**系统能力：** SystemCapability.Multimedia.Audio.Renderer<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
 | privacyType<sup>10+</sup> | [AudioPrivacyType](arkts-apis-audio-e.md#audioprivacytype10) | 否 | 是 | 表示音频流是否可以被其他应用录制，默认值为0。<br>**系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| keepActiveOnSilence | boolean | 否 | 是 | 表示是否在静音播放时保持音频通路运行，true表示保持，false表示不保持，默认值为false。在默认情况下，播放静音数据，包括音量为0和输入静音数据，系统会在检测到后停止音频通路和硬件，以达到节省功耗的效果。当恢复有声数据时，系统会立即恢复。但恢复存在短暂耗时，如果应用需要在播放静音数据时保持通路运行，以确保数据输出时间固定，可通过此接口设置关闭。关闭效果仅在音频播放流运行阶段有效。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.Audio.Renderer<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## InterruptEvent<sup>9+</sup>
 

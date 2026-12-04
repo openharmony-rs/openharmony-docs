@@ -14,7 +14,7 @@
 **指定签名参数，转换为DER格式**
 1. 构造[EccSignatureSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#eccsignaturespec20)对象，用于指定SM2签名参数。
 
-2. 调用[genEccSignature](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignature20)，将EccSignatureSpec对象传入，转换为DER格式的SM2签名数据。
+2. 调用[genEccSignature()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignature20)，将EccSignatureSpec对象传入，转换为DER格式的SM2签名数据。
 
 <!-- @[sm2_sign_data_rs_to_der](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerificationArkTs/entry/src/main/ets/pages/sm2_data_format_convertion/sm2_sign_data_rs_to_der.ets) -->
 
@@ -35,6 +35,7 @@ function testSm2SignDataRsToDer() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`ecc failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
 }
 ```
@@ -42,7 +43,7 @@ function testSm2SignDataRsToDer() {
 **指定DER格式，转换为（r、s）格式**
 1. 指定DER格式的SM2签名参数。
 
-2. 调用[genEccSignatureSpec](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignaturespec20)，将DER格式数据传入，转换为（r、s）格式的SM2签名数据。
+2. 调用[genEccSignatureSpec()](../../reference/apis-crypto-architecture-kit/js-apis-cryptoFramework.md#geneccsignaturespec20)，将DER格式数据传入，转换为（r、s）格式的SM2签名数据。
 
 <!-- @[sm2_sign_data_der_to_rs](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/SignatureVerification/SigningSignatureVerificationArkTs/entry/src/main/ets/pages/sm2_data_format_convertion/sm2_sign_data_der_to_rs.ets) -->
 
@@ -61,6 +62,7 @@ function testSm2SignDataDerToRs() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`ecc failed: errCode: ${e.code}, message: ${e.message}`);
+    // ...
   }
 }
 ```

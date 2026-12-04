@@ -25,8 +25,8 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
 
 ## 检查权限和网络状态
 如果应用未开启联网或文件访问权限或者设备网络状态不佳，将导致Web组件加载失败或页面元素缺失，进而引起白屏。
-* 验证设备的网络状态，包括是否已连接网络，设备自带的浏览器能否正常访问网页等（在线页面场景）。
-* 确保应用已添加网络权限：ohos.permission.INTERNET（在线页面必需）。
+- 验证设备的网络状态，包括是否已连接网络，设备自带的浏览器能否正常访问网页等（在线页面场景）。
+- 确保应用已添加网络权限：ohos.permission.INTERNET（在线页面必需）。
 
     <!-- @[INTERNET](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/module.json5) -->
 
@@ -38,7 +38,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     ],
     ```
 
-* 开启相关权限：
+- 开启相关权限：
     | 名称   | 说明  |                       
     | ----   | -------------------------------- |
     | [domStorageAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#domstorageaccess) | 设置是否开启文档对象模型存储接口（DOM Storage API）权限。若不开启，无法使用localStorage存储数据，任何调用localStorage的代码都将失效，依赖本地存储的功能会异常。 |
@@ -97,7 +97,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     ```
 
 
-* 修改[UserAgent](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setcustomuseragent10)后再观察页面是否恢复正常。
+- 修改[UserAgent](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setcustomuseragent10)后再观察页面是否恢复正常。
 
     ArkTS-Dyn示例：
     <!-- @[ChangeUserAgent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/ChangeUserAgent.ets) -->
@@ -502,12 +502,11 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
 ## 复杂的布局与渲染模式导致白屏
 若页面使用了复杂布局或渲染模式，需注意其应用场景和约束条件，不当使用可能导致布局混乱或白屏。
 
-Web组件提供了两种渲染模式，能够根据不同的容器大小进行适配，从而满足使用场景中对容器尺寸的需求，详情见[Web组件渲染模式](web-render-mode.md)。在使用过程中需要注意以下几点：
-- 异步渲染模式下（renderMode: [RenderMode](../reference/apis-arkweb/arkts-basic-components-web-e.md#rendermode12).ASYNC_RENDER），Web组件的宽高不能超过7,680px（物理像素），超过会导致白屏。
+Web组件提供了两种渲染模式，能够根据不同的容器大小进行适配，从而满足使用场景中对容器尺寸的需求，详情见[Web组件渲染模式](web-render-mode.md)。在使用过程中需要注意：异步渲染模式下（renderMode: [RenderMode](../reference/apis-arkweb/arkts-basic-components-web-e.md#rendermode12).ASYNC_RENDER），Web组件的宽高不能超过7,680px（物理像素），超过会导致白屏。
 
 Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自适应页面内容布局](web-fit-content.md)，使用时也需要注意以下约束条件：
-- 配置同步渲染模式：`webSetting({renderingMode: WebRenderingMode.SYNCHRONOUS})`。
-- 关闭滚动效果：`webSetting({overScrollMode: OverScrollMode.NEVER})`。
+- 配置同步渲染模式：`Web({renderMode: RenderMode.SYNC_RENDER})`。
+- 关闭滚动效果：`.overScrollMode(OverScrollMode.NEVER)`。
 - 此模式下不支持动态调整组件高度，确保页面高度固定。
 - 避免在FIT_CONTENT模式下启用键盘避让属性RESIZE_CONTENT，以免导致布局失效。
 - CSS样式`height: <number> vh`和Web组件大小自适应页面布局存在计算冲突，请检查`height: <number> vh`是否是由body节点以内的第一个高度CSS样式。如以下结构，id为2的dom节点高度将为0，导致白屏。
@@ -525,7 +524,7 @@ Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自
     ```html
     <body>
       <div id = "1">
-        <div id = "2"><div style = "height: 20px"><div/></div>
+        <div id = "2"><div style = "height: 20px"></div></div>
         <div id = "3" style = "height: 20px">子dom</div>
       </div>
     </body>
@@ -542,8 +541,8 @@ Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自
 
 ## 处理H5代码兼容性
 兼容性问题处理不当也会导致页面白屏。
-* 特殊协议拦截。
-* 若H5页面调用tel:、mailto:等协议导致白屏，需通过onInterceptRequest拦截并调用系统拨号能力：
+- 特殊协议拦截。
+- 若H5页面调用tel:、mailto:等协议导致白屏，需通过onInterceptRequest拦截并调用系统拨号能力：
 <!-- @[InterceptTelScheme](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/InterceptTelScheme.ets) -->
 
 ``` TypeScript
@@ -601,11 +600,11 @@ Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自
 
 **问题：**
 
-用WebView加载H5在Phone上表现正常，但是在Tablet/PC/2in1上白屏。
+用WebView加载H5在Phone上表现正常，但是在Tablet/2in1上白屏。
 
 **原因：**
 
-Tablet/PC/2in1的WebView默认采用多进程加载，iframe默认使用子进程加载。主进程加载完成后，若子进程尚未加载完成，会导致白屏现象。
+Tablet/2in1的WebView默认采用多进程加载，iframe默认使用子进程加载。主进程加载完成后，若子进程尚未加载完成，会导致白屏现象。
 
 **解决方案：**
 

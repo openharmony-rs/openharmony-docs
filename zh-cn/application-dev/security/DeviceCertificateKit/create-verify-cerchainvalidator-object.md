@@ -22,18 +22,19 @@
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. 调用[cert.createCertChainValidator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator)创建证书链校验器对象。
+2. 调用[cert.createCertChainValidator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator)创建证书链校验器对象。
 
 3. 基于已有的证书数据，创建证书链数据对象[CertChainData](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchaindata)。
    
    证书算法库框架提供了证书链校验器对象可用于校验证书链，以验证信任链根源，但待校验的证书链数据对象应符合证书链数据对象的数据结构定义[CertChainData](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchaindata)。
 
-4. 调用[CertChainValidator.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate)校验证书链数据。
+4. 调用[CertChainValidator.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate)校验证书链数据。
 
 <!-- @[certificate_chain_validator_object_creation_and_validation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateVerifyCerchainvalidatorObject.ets) -->
 
 ``` TypeScript
 import { cert } from '@kit.DeviceCertificateKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { util } from '@kit.ArkTS';
 
 // CA数据，这只是一个示例，需要根据具体业务来赋值。
@@ -83,7 +84,7 @@ let secondCaCertData = '-----BEGIN CERTIFICATE-----\n' +
   '-----END CERTIFICATE-----\n';
 
 // 证书链校验器示例。在这个示例中，验证了一个二级证书链。
-function certChainValidatorSample(): void {
+async function certChainValidatorSample() {
   let textEncoder = new util.TextEncoder();
   // 证书链校验器算法。目前仅支持PKIX。
   let algorithm = 'PKIX';
@@ -93,7 +94,9 @@ function certChainValidatorSample(): void {
   try {
     validator = cert.createCertChainValidator(algorithm);
   } catch (err) {
-    console.error(`createCertChainValidator failed, errCode: ${err.code}, errMsg: ${err.message}`);
+    let e: BusinessError = err as BusinessError;
+    console.error(`createCertChainValidator failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
     return;
   }
 
@@ -137,14 +140,15 @@ function certChainValidatorSample(): void {
   };
 
   // 验证证书链。
-  validator.validate(certChainData, (err, data) => {
-    if (err != null) {
-      // 校验失败。
-      console.error(`validate failed, errCode: ${err.code}, errMsg: ${err.message}`);
-    } else {
-      // 校验成功。
-      console.info('validate result: success.');
-    }
-  });
+  try {
+    await validator.validate(certChainData);
+    // 校验成功。
+    console.info('validate result: success.');
+  } catch (err) {
+    let e: BusinessError = err as BusinessError;
+    // 校验失败。
+    console.error(`validate failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
+  }
 }
 ```

@@ -18,7 +18,7 @@ API参数说明见：[ForEach](../../reference/apis-arkui/arkui-ts/ts-rendering-
 
 在`ForEach`循环渲染过程中，系统会为每个数组元素生成一个唯一且持久的键值，用于标识对应的组件。当键值变化时，ArkUI框架会视为该数组元素已被替换或修改，并会基于新的键值创建一个新的组件。
 
-`ForEach`提供了一个名为`keyGenerator`的参数，这是一个函数，开发者可以通过它自定义键值的生成规则。如果开发者没有定义`keyGenerator`函数，则ArkUI框架会使用默认的键值生成函数，即`(item: Object, index: number) => { return index + '__' + JSON.stringify(item); }`。
+`ForEach`提供了一个名为`keyGenerator`的参数，这是一个函数，开发者可以通过它自定义键值的生成规则。如果开发者没有定义`keyGenerator`函数，则ArkUI框架会使用默认的键值生成函数，即`(item: any, index: number) => { return index + '__' + JSON.stringify(item); }`。
 
 ArkUI框架对于`ForEach`的键值生成有一套特定的判断规则，这主要与`itemGenerator`函数和`keyGenerator`函数的第二个参数`index`有关。具体的键值生成规则判断逻辑如下图所示。
 
@@ -868,7 +868,7 @@ struct ArticleCardChangeData {
 ![ForEach-StateVarNoRender](figures/ForEach-StateVarNoRender.PNG)
 
 ### 非必要内存消耗
-如果开发者没有定义`keyGenerator`函数，则ArkUI框架会使用默认的键值生成函数，即`(item: Object, index: number) => { return index + '__' + JSON.stringify(item); }`。当`item`是复杂对象时，将其JSON序列化会得到长字符串，占用更多的内存。
+如果开发者没有定义`keyGenerator`函数，则ArkUI框架会使用默认的键值生成函数，即`(item: any, index: number) => { return index + '__' + JSON.stringify(item); }`。当`item`是复杂对象时，将其JSON序列化会得到长字符串，占用更多的内存。
 
 <!-- @[non_necessary_mem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/RenderingControl/entry/src/main/ets/pages/RenderingForeach/NonNecessaryMem.ets) -->
 
@@ -917,7 +917,7 @@ struct NonNecessaryMemory {
 }
 ```
 
-对比自定义`keyGenerator`函数和使用默认键值生成函数两种情况下的内存占用（通过DevEco->Profiler->Realtime Monitor工具，可以获取相关进程的内存数据）。自定义`keyGenerator`函数，这个示例代码的内存占用降低了约70MB。  
+对比自定义`keyGenerator`函数和使用默认键值生成函数两种情况下的内存占用（通过DevEco Studio->Profiler->Realtime Monitor工具，可以获取相关进程的内存数据）。自定义`keyGenerator`函数，这个示例代码的内存占用降低了约70MB。  
 
 **图14** 使用默认键值生成函数下的内存占用  
 ![ForEach-StateVarNoRender](figures/ForEach-default-keyGenerator.PNG)
@@ -926,7 +926,7 @@ struct NonNecessaryMemory {
 ![ForEach-StateVarNoRender](figures/ForEach-defined-keyGenerator.PNG)
 
 ### 键值生成失败
-如果开发者没有定义`keyGenerator`函数，则ArkUI框架会使用默认的键值生成函数，即`(item: Object, index: number) => { return index + '__' + JSON.stringify(item); }`。然而，`JSON.stringify`序列化在某些数据结构上会失败，导致应用发生jscrash并退出。例如，`bigint`无法被`JSON.stringify`序列化：
+如果开发者没有定义`keyGenerator`函数，则ArkUI框架会使用默认的键值生成函数，即`(item: any, index: number) => { return index + '__' + JSON.stringify(item); }`。然而，`JSON.stringify`序列化在某些数据结构上会失败，导致应用发生jscrash并退出。例如，`bigint`无法被`JSON.stringify`序列化：
 
 <!-- @[crash_normal_example](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/RenderingControl/entry/src/main/ets/pages/RenderingForeach/CrashNormalExample.ets) -->
 

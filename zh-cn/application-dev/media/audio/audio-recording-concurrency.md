@@ -74,3 +74,8 @@ status: active
 - 不同的录音流类型对应着不同的系统优化处理策略，建议开发者根据需求选择合适的[SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8)，具体可参考指南[选择合适的录制流类型](using-right-sourcetype-for-recording.md)。
 - 在没有录音需求时，应及时停止并释放录音资源，避免对其他录音流产生影响，并减少不必要的系统开销。
 - 应用实现不应过度依赖固定的录音并发规则，而应根据系统接口返回的状态进行自适应处理。
+
+## 相关资源
+ 
+- [查询和监听其他应用录制状态](audio-recording-stream-management.md)
+- [录音无声定位指导](audio-recording-no-audio-troubleshooting.md)
