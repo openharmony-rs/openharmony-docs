@@ -52,6 +52,7 @@ import { insightIntentDriver } from '@kit.AbilityKit';
 | userId<sup>23+</sup> | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 否 | 是 | 目标意图所属的用户ID。<br/>**说明：**<br/>如果调用方应用的用户ID与目标意图所属的用户ID不同，则需要申请权限`ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS`。<br>**ArkTS-Dyn起始版本：** 23<br/>**ArkTS-Sta起始版本：** 23 |
 | deviceId | string | 否 | 是 | 连接的目标设备ID。<br/>**说明：**<br/>如果调用方应用的设备ID与目标意图所属的设备ID不同，则需要申请权限`ohos.permission.EXECUTE_DISTRIBUTED_INTENT`。<br>**起始版本：** 26.0.0    |
 | cancellationSignal | [CancellationSignal](#cancellationsignal) | 否 | 是 | 与当前执行绑定的取消信号。设置该字段后，系统会将其与执行实例绑定，调用方随后可通过CancellationSignal.cancel终止在途任务。该信号仅对声明了可取消能力（即意图定义中的cancellable字段）的意图生效；若对未声明该能力的意图传入此信号，系统将在提交阶段直接拒绝。若未设置该字段，则不绑定取消信号并保持默认行为：调用方无法主动取消，但任务仍可能因超时或资源受限等原因被系统侧终止。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
+| context | [Context](js-apis-inner-application-context.md) | 否 | 是 | [UIAbilityContext](js-apis-inner-application-uiAbilityContext.md)实例。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0|
 
 ## CancellationSignal
 
