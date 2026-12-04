@@ -28,13 +28,14 @@
 ## 约束与限制
 
 - 本Kit能力仅可在Stage模型下使用。
+- 本Kit不允许个人用户接入。
 - 支持设备：Phone | PC/2in1 | Tablet。
 - 调用本Kit能力需申请受限权限，权限信息、审批规则与模块级规格参见[评估管理开发指南](assessment-guide.md#约束与限制)。
 
 ## 与相关Kit的关系
 
 - [Ability Kit](../application-models/abilitykit-overview.md)：本Kit依赖Ability Kit提供的应用模型与上下文能力，仅支持Stage模型应用，场景配置请求需由具备UIAbility上下文的应用发起。
-- [Notification Kit](../notification/notification-overview.md)：场景管控生效期间通知受限，包括无铃声、震动与横幅等，该限制由系统侧统一实施，本Kit不单独提供通知相关接口。
+- [Notification Kit](../notification/notification-overview.md)：场景管控生效期间通知受限，包括无铃声、振动与横幅等，该限制由系统侧统一实施，本Kit不单独提供通知相关接口。
 
 ## 与开发指南的关系
 
