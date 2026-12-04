@@ -1023,7 +1023,7 @@ napi_status napi_create_object_with_named_properties(napi_env env,
 
 - [in] keys: 一个指向const char*数组的指针，表示属性的名称。
 
-- [in] values: 一个指向napi_value数组的指针，表示属性的值，与属性名称一一对应。keys数组与values数组的元素个数须一致，若不匹配将返回napi_invalid_arg。
+- [in] values: 一个指向napi_value数组的指针，表示属性的值，与属性名称一一对应。调用方须确保keys数组、values数组的元素个数均与property_count一致，否则行为未定义。
 
 **返回：**
 
