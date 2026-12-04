@@ -43,7 +43,7 @@
                jsoncpp:    //  放置jsoncpp关联三方库的文件夹
            - types:
                libentry:
-                 - index.d.ts
+                 - Index.d.ts
            - CMakeLists.txt
            - napi_init.cpp
          ets:
@@ -290,9 +290,9 @@
       }
       ```
 
-6. 将RegisterWatcher注册为ArkTS接口。
+6. 将RegisterWatcherCrashEvent和RegisterWatcherClickCrash注册为ArkTS接口。
 
-   在"napi_init.cpp"文件中，将RegisterWatcher注册为ArkTS接口：
+   在"napi_init.cpp"文件中，将RegisterWatcherCrashEvent和RegisterWatcherClickCrash注册为ArkTS接口：
     <!-- @[Sys_Crash_Event_C++_Init](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/napi_init.cpp) -->
     
     ``` C++
@@ -311,7 +311,7 @@
     }
     ```
 
-   在"index.d.ts"文件中，定义ArkTS接口：
+   在"Index.d.ts"文件中，定义ArkTS接口：
 
     <!-- @[Sys_Crash_Event_C++_Index.d.ts](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/cpp/types/libentry/Index.d.ts) -->
     
@@ -322,13 +322,13 @@
 
 7. 在"EntryAbility.ets"文件的onCreate()函数中添加接口调用。
 
-    <!-- @[Sys_Crash_Event_Call_Capi_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
+    <!-- @[Sys_Crash_Event_Call_Capi_Function](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) --> 
     
     ``` TypeScript
     // 在onCreate()函数中添加C API接口调用
-    // 启动时，注册崩溃事件观察者
-    testNapi.registerWatcherClickCrash();
     // 启动时，注册按钮点击事件观察者
+    testNapi.registerWatcherClickCrash();
+    // 启动时，注册崩溃事件观察者
     testNapi.registerWatcherCrashEvent();
     ```
 
