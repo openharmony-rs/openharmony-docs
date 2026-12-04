@@ -7480,7 +7480,7 @@ struct WebComponent {
 
 ## setServiceWorkerWebSchemeHandler<sup>12+</sup>
 
-setServiceWorkerWebSchemeHandler(scheme: string, handler: WebSchemeHandler): void
+static setServiceWorkerWebSchemeHandler(scheme: string, handler: WebSchemeHandler): void
 
 为当前应用的所有Web组件设置WebSchemeHandler，用于拦截ServiceWorker中指定scheme的请求。
 
@@ -7532,7 +7532,7 @@ struct WebComponent {
 
 ## clearServiceWorkerWebSchemeHandler<sup>12+</sup>
 
-clearServiceWorkerWebSchemeHandler(): void
+static clearServiceWorkerWebSchemeHandler(): void
 
 清除应用中设置的所有用于拦截ServiceWorker的WebSchemeHandler。
 
