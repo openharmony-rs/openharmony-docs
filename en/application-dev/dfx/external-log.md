@@ -6,7 +6,7 @@
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=5c6e03ec7cfff0172ce10c87fa36d9c242ac74fb translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=57f22b6fd62aac0e1522bc913790f8cd7914719b translatedAt=2026-12-02T06:48:36.149Z nl=1 -->
 
 ## Overview
 
@@ -36,11 +36,11 @@ The process is as follows:
 
 ## Log Specifications
 
-The external_log directories include **/data/storage/el2/log/hiappevent**, **/data/storage/el2/log/watchdog**, and **/data/storage/el2/log/resourcelimit**.
+The external_log directories include **/data/storage/el2/log/hiappevent** and **/data/storage/el2/log/resourcelimit**.
 
 For log specifications, see [System Event Fault Log Directory Specifications](./hiappevent-intro.md#system-event-fault-log-directory-specifications).
 
-The sandbox fault log directory capacity thresholds are as follows:
+HiAppEvent notifies the application to clean up sandbox fault logs when the following directory capacity thresholds are reached:
 
 1. When **/data/storage/el2/log/hiappevent/** reaches 4 MB, the application is notified to clean up external_log files.
 

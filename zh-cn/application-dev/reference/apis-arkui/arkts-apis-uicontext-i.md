@@ -128,3 +128,19 @@ Swiper子组件的信息，包含子组件的唯一标识符和索引，可通�
 | touchEvent | [TouchEvent](arkui-ts/ts-universal-events-touch.md#touchevent对象说明) | 否 | 是 | 触摸事件，仅当type为NodeSensitiveInputEventType.TOUCH时该字段生效；type为其他值时，该字段不生效，默认为undefined。 |
 | mouseEvent | [MouseEvent](arkui-ts/ts-universal-mouse-key.md#mouseevent对象说明) | 否 | 是 | 鼠标事件，仅当type为NodeSensitiveInputEventType.MOUSE时该字段生效；type为其他值时，该字段不生效，默认为undefined。 |
 | keyEvent | [KeyEvent](arkui-ts/ts-universal-events-key.md#keyevent对象说明) | 否 | 是 | 按键事件，仅当type为NodeSensitiveInputEventType.KEY时该字段生效；type为其他值时，该字段不生效，默认为undefined。 |
+
+## ApplicationShortcutCallbackInfo
+
+应用级快捷键触发时的回调信息。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| uiContext | [UIContext](./arkts-apis-uicontext-uicontext.md) | 是 | 否 | 触发应用级快捷键的UI实例对应的UIContext。 |

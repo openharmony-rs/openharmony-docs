@@ -1119,7 +1119,7 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
 
 onUnmountExternalStorageDevice(deviceInfo: common.ExternalStorageDeviceInfo): void
 
-外置存储设备插入事件回调。通过[usbManager.setExternalStorageInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable)接口开启外置存储设备拦截后，当有外置存储设备插入时，系统会通过该回调将插入的外置存储设备信息上报给开启了该拦截的设备管理应用。仅当插入的外置存储设备类型为[DiskType](./js-apis-enterprise-common.md#disktype)枚举所列的三种类型（SD卡、U盘、光盘）时，才会触发该回调进行上报。
+外置存储设备插入事件回调。无需注册，通过[usbManager.setExternalStorageInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetexternalstorageinterceptenable)接口开启外置存储设备拦截后，当有外置存储设备插入时，系统会通过该回调将插入的外置存储设备信息上报给开启了该拦截的设备管理应用。仅当插入的外置存储设备类型为[DiskType](./js-apis-enterprise-common.md#disktype)枚举所列的三种类型（SD卡、U盘、光盘）时，才会触发该回调进行上报。
 
 **起始版本：** 26.0.1
 
@@ -1231,3 +1231,73 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
   }
 }
 ```
+
+### onNotificationReceived
+
+onNotificationReceived(notificationInfo: common.NotificationInfo): void
+
+通知到达事件回调。当通知到达时触发此回调；实况窗通知每次内容更新时会再次触发此回调。需要先通过[adminManager.subscribeNotificationEvent](./js-apis-enterprise-adminManager.md#adminmanagersubscribenotificationevent)接口订阅通知到达事件，订阅成功后通知到达才会触发此回调，适用于企业需要对设备通知进行审计与管控等场景。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名           | 类型                                                                         | 必填 | 说明                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------- | ---- | ---------------------------------------------------------------------------------------------------------- |
+| notificationInfo | [common.NotificationInfo](./js-apis-enterprise-common.md#notificationinfo)   | 是   | 通知信息。 |
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, adminManager, common } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeNotificationEvent();
+  console.info('Succeeded in subscribing notification event.');
+} catch (err) {
+  console.error(`Failed to subscribe notification event. Code: ${err.code}, message: ${err.message}`);
+}
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onNotificationReceived(notificationInfo: common.NotificationInfo): void {
+    console.info(`Succeeded in calling onNotificationReceived callback, notificationInfo:${JSON.stringify(notificationInfo)}`);
+  }
+}
+```
+
+### onUsbDeviceAdded
+
+onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void
+
+USB设备插入事件回调。通过[usbManager.setUsbInterceptEnable](./js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截后，当有新插入的非USB hub（端口扩展坞）设备时，系统会通过本回调将设备信息上报给设备管理应用，应用可据此按业务策略调用[usbManager.setUsbDeviceStates](./js-apis-enterprise-usbManager.md#usbmanagersetusbdevicestates)启用或禁用该设备，支持按device维度、config维度或interface维度操作。典型使用场景：企业启用USB拦截管控后，需要基于设备信息（如厂商ID、产品ID、序列号等）对新插入的USB设备执行启用或禁用策略。未启用USB拦截时插入设备不会触发本回调；USB hub不受动态管控，也不会触发本回调。启用USB拦截后系统会自动上报，无需额外注册事件。
+
+**起始版本：** 26.1.0
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名        | 类型                                                                     | 必填 | 说明                                                         |
+| ------------- | ------------------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| usbDeviceInfo | [common.UsbDeviceInfo](./js-apis-enterprise-common.md#usbdeviceinfo)     | 是   | USB设备信息。                                                |
+
+**示例：**
+
+```ts
+import { EnterpriseAdminExtensionAbility, common, usbManager } from '@kit.MDMKit';
+
+export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbility {
+  onUsbDeviceAdded(usbDeviceInfo: common.UsbDeviceInfo): void {
+    console.info(`Succeeded in calling onUsbDeviceAdded callback, usbDeviceInfo:${JSON.stringify(usbDeviceInfo)}`);
+    // 示例：按业务策略启用新插入的设备
+    // usbManager.setUsbDeviceStates({ busNum: usbDeviceInfo.busNum, devAddress: usbDeviceInfo.devAddress }, true);
+  }
+}
+```
+

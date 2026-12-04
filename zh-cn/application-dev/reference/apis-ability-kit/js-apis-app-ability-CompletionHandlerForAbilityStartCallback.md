@@ -89,7 +89,7 @@ struct Index {
       console.info(`testTag onRequestSuccess name` + name);
     },
     onRequestFailure: (name: string, failureCode: AbilityStartFailureCode, failureMessage: string) => {
-      console.info(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
+      console.error(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
         failureMessage);
     }
   };
@@ -109,7 +109,6 @@ struct Index {
         .type(ButtonType.Capsule)
         .offset({ x: 0, y: 60 })
         .width('80%')
-        .type(ButtonType.Capsule)
         .margin({ top: 10 })
         .onClick(() => {
           let wantParam: Record<string, Object> = {

@@ -50,7 +50,7 @@ target_link_libraries(sample PUBLIC libnative_drm.so)
 
 > **说明：**
 >
-> 上述'sample'字样仅为示例，此处由调用者根据实际工程目录自定义。
+> 上述“sample”字样仅为示例，此处由调用者根据实际工程目录自定义。
 >
 
 ## 开发步骤

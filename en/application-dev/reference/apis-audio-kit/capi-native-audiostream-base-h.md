@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0fde25f631d3ee2fada3354f6774fda4f0572fb3 translatedAt=2026-11-03T04:06:14.166Z pushedAt=2026-11-04T03:11:46.966Z nl=1 -->
+<!-- md-trans-meta sourceCommit=17e174502c598422c01a3c341642fded9a75c0a2 translatedAt=2026-11-30T12:43:46.956Z pushedAt=2026-12-03T07:51:54.570Z nl=1 -->
 
 ## Overview
 
@@ -91,6 +91,7 @@ Enumerates the audio operation results.
 | AUDIOSTREAM_ERROR_ILLEGAL_STATE = 2 | Invalid state.|
 | AUDIOSTREAM_ERROR_SYSTEM = 3 | System error.|
 | AUDIOSTREAM_ERROR_UNSUPPORTED_FORMAT = 4 | Unsupported audio format, such as unsupported encoding type or sampling format.<br>**Since**: 19|
+| AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED = 201 | Permission denied.<br>**Since:** 26.1.0 |
 | AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY = 6800104 | Unsupported audio stream capability, for example, unsupported function or configuration.<br>**Since:** 26.0.0 |
 | AUDIOSTREAM_ERROR_SERVICE_DIED = 6800302 | The audio service process terminated abnormally.<br>**Since:** 26.0.0 |
 
@@ -194,6 +195,7 @@ Enumerates the latency modes of audio streams.
 | -- | -- |
 | AUDIOSTREAM_LATENCY_MODE_NORMAL = 0 | Normal latency mode.|
 | AUDIOSTREAM_LATENCY_MODE_FAST = 1 | Low latency mode.|
+| AUDIOSTREAM_LATENCY_MODE_ULTRA_FAST = 2 | Ultra-low latency audio stream state.<br>**Since:** 26.1.0 |
 
 ### OH_AudioStream_DirectPlaybackMode
 
@@ -387,6 +389,7 @@ Enumerates the low-latency statuses.
 | -- | -- |
 | AUDIOSTREAM_FASTSTATUS_NORMAL = 0 | Normal audio stream status.|
 | AUDIOSTREAM_FASTSTATUS_FAST = 1 | Low-latency audio stream status.|
+| AUDIOSTREAM_FASTSTATUS_ULTRA_FAST = 2 | Ultra-low latency audio stream state.<br>**Since:** 26.1.0 |
 
 ### OH_AudioStream_DeviceChangeReason
 
@@ -425,7 +428,7 @@ Enumerates the privacy types of an audio stream. The privacy type specifies whet
 | -- | -- |
 | AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | The audio stream can be recorded or screen-projected by other applications and is not privacy-related.|
 | AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | The audio stream cannot be recorded or screen-projected by other applications.|
-| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | The audio stream can be recorded or screen-projected by other applications and is privacy-related.<br>     For example, if the privacy policy is **PRIVACY_TYPE_PUBLIC**, the [AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage) audio stream cannot be recorded or screen-projected by other applications. However, if the privacy policy is **PRIVACY_TYPE_SHARED**, these audio streams can be recorded or screen-projected by other applications.<br>**Since**: 21|
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | The audio stream can be screen-projected and is privacy-related.<br>     For example, if the privacy policy is **PRIVACY_TYPE_PUBLIC**, the [AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage) audio stream cannot be screen-projected. However, if the privacy policy is **PRIVACY_TYPE_SHARED**, these audio streams can be screen-projected.<br>**Since:** 21 |
 
 ### OH_AudioData_Callback_Result
 

@@ -6,7 +6,7 @@
 <!--Designer: @mgce1-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=5ba898f284ea81cae89e051fca6d8db546c99f03 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3f3fed7d4d6f78f4f8d774b3b2e70ea941c978e9 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 HiDebug can obtain the memory, CPU, and GPU data of the system or application processes, and enable process trace collection.
 
@@ -184,6 +184,7 @@ HiDebug can obtain VM memory data, GC statistics, and VM heap dump data.
 | hidebug.dumpJsHeapData | Exports the VM heap synchronously, assisting with [JS memory leak analysis](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-stability-js-memleak-detection).<br/>**Note:** Starting from, this API supports clearing nodeId cache. |
 | hidebug.getAppMemoryLimit | Obtains the memory limit of an application process. **vmHeapLimit** is the VM heap size limit of the current thread, and **vmTotalHeapSize** is the total size limit of all VM heaps in the current process.|
 | hidebug.getAppVMObjectUsedSize | Obtains the VM memory size occupied by ArkTS objects.<br>Note: This API is supported since API version 21.|
+| hidebug.getAppSharedHeapObjectUsedSize | Obtains the memory size occupied by objects in the VM shared heap.<br>Note: This API is supported since API version 26.1.0.|
 
 ## Obtaining Application Trace Records
 
@@ -394,7 +395,7 @@ Starting from API version 26.0.0, HiDebug supports registering a memory dump lis
 
 ## Managing Asynchronous Contexts
 
-Starting from API version 26.0.0, HiDebug provides asynchronous context management APIs for establishing and releasing asynchronous call chain relationships in custom asynchronous task scenarios. With these APIs, you can push and pop asynchronous contexts when submitting and completing asynchronous tasks, respectively. Only the [hiprofiler](hiprofiler.md#async_type-parameter-details) tuning component supports tracing the complete asynchronous call stack.
+Starting from API version 26.0.0, HiDebug provides asynchronous context management APIs for establishing and releasing asynchronous call chain relationships in custom asynchronous task scenarios. With these APIs, you can push and pop asynchronous contexts when submitting and completing asynchronous tasks, respectively. Tracing the complete asynchronous call stack requires the [hiprofiler](hiprofiler.md#async_type-parameter-details) tuning component and the configuration parameter described in [Step 2: Running the Project](hidebug-guidelines-ndk.md#step-2-running-the-project).
 
 > **NOTE**
 >

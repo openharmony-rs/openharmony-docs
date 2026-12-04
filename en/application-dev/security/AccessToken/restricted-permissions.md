@@ -6,7 +6,6 @@
 <!--Designer: @linshuqing; @hehehe-li-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=28af11ed79c46934da1ab57318c919f412319342 translatedAt=2026-10-31T07:00:25.319Z pushedAt=2026-10-31T08:05:58.233Z nl=1 -->
 
 ## How to Request
 
@@ -1339,7 +1338,7 @@ Allows an application to query the traffic data of other applications.
 
 **Since**: 10
 
-**Changelog**: **Enable via ACL** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available to system applications. Since API version 26.0.0, this permission is available to normal applications.
+**Changelog**: **Certificate-based authorization** is **false** for this permission in API versions 10 to 11, and is changed to **true** since API version 12. For API versions 10 to 24, this permission is available to system applications. Since API version 26.0.0, this permission is available to normal applications.
 
 ## ohos.permission.ACCESS_DLP_SERVICE
 
@@ -1490,6 +1489,22 @@ Allows an application to manage the printing system.
 **Supported devices**: PCs/2-in-1 devices | phones | tablets
 
 **Since**: 24
+
+## ohos.permission.vehicle.MDCS_SEAMLESS_SHOW
+
+Allows an application to use the multi-screen seamless show capability.
+
+With this permission, on the premise that the vehicle supports seamless show, the application can achieve seamless show across the control display screen and the front passenger screen.
+
+<!--RP132--><!--RP132End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Supported devices**: cars
+
+**Since**: 26.0.0
 
 ## ohos.permission.kernel.SUPPORT_LOCAL_PLUGIN
 
@@ -1779,39 +1794,6 @@ With this permission, the application can assist users in detecting whether hidd
 
 **Valid since**: 26.0.1
 
-## ohos.permission.ALLOW_CROSS_APP_IPC
-
-Allows IPC communication between applications of the same developer.
-
-<!--RP121-->
-The application must modify the "app-services-capabilities" field in the HarmonyAppProvision configuration file to add ipcGroupId. Only applications configured with the same ipcGroupId can perform cross-application IPC communication.
-
-Configuration example:
-
-```json5
-{
-  // ...
-  "acls":{
-    "allowed-acls":[
-      "ohos.permission.ALLOW_CROSS_APP_IPC"
-    ]
-  },
-  "app-services-capabilities": {
-    "ohos.permission.ALLOW_CROSS_APP_IPC": {"ipcGroupIds": ["ipcGroupId0000", "ipcGroupId1000"]}
-  }
-}
-```
-
-<!--RP121End-->
-
-**Permission level**: system_basic
-
-**Authorization mode**: system_grant
-
-**Supported devices**: PCs/2-in-1 devices
-
-**Since**: 26.0.1
-
 ## ohos.permission.INPUT_RECORDING
 
 Allows an application to listen for input events.
@@ -1897,6 +1879,34 @@ Allows an application to intercept input events.
 **Permission level**: system_basic
 
 **Authorization mode**: manual_settings
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Since**: 26.1.0
+
+## ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION
+
+Allows an application to manipulate text in focused input boxes of other applications.
+
+<!--RP124--><!--RP124End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: manual_settings
+
+**Supported devices**: PCs/2-in-1 devices
+
+**Since**: 26.1.0
+
+## ohos.permission.ACCESS_PUBLIC_FUNCTION
+
+Allows an application to access public functions.
+
+<!--RP125--><!--RP125End-->
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
 
 **Supported devices**: PCs/2-in-1 devices
 

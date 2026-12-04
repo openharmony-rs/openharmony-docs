@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e7554d4fdf6804e9d8e84917f943d2f09e968e66 translatedAt=2026-11-13T12:31:24.368Z pushedAt=2026-11-16T02:06:53.425Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:56:29.266Z pushedAt=2026-11-28T01:15:29.444Z nl=1 -->
 
 For details about the algorithm specifications, see [Supported Algorithms and Specifications](crypto-generate-message-digest-overview.md#supported-algorithms-and-specifications).
 
@@ -38,7 +38,7 @@ The following provides examples of MD operations with different data passing met
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function doMd() {
     try {
       let mdAlgName = 'SHA256'; // digest algorithm name
@@ -53,6 +53,7 @@ The following provides examples of MD operations with different data passing met
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -66,7 +67,7 @@ The following provides examples of MD operations with different data passing met
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function doMdBySync() {
     try {
       let mdAlgName = 'SHA256'; // digest algorithm name
@@ -81,6 +82,7 @@ The following provides examples of MD operations with different data passing met
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -103,12 +105,12 @@ The following provides examples of MD operations with different data passing met
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function doLoopMd() {
     try {
       let mdAlgName = 'SHA256'; // Digest algorithm name.
       let md = cryptoFramework.createMd(mdAlgName);
-      // Assume the total information is 43 bytes, and it is also 43 bytes after UTF-8 decoding.
+      // Assume the message has a total of 43 bytes, and it is also 43 bytes after UTF-8 encoding.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume using 20 bytes as the unit for segmenting the update; there is no actual requirement.
@@ -124,6 +126,7 @@ The following provides examples of MD operations with different data passing met
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -134,11 +137,11 @@ The following provides examples of MD operations with different data passing met
   <!-- @[message_digest_sha256_segmentation_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageDigestComputation/entry/src/main/ets/pages/sha256/segmentation/SegmentationSync.ets) -->
   
   ``` TypeScript
-  
+
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function doLoopMdBySync() {
     try {
       let mdAlgName = 'SHA256'; // Digest algorithm name.
@@ -159,6 +162,7 @@ The following provides examples of MD operations with different data passing met
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

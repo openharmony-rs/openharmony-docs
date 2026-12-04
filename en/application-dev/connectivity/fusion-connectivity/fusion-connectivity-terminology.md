@@ -1,12 +1,20 @@
+---
+kits: ["Connectivity Kit"]
+description: "Defines converged short-range terminology, currently covering High Accuracy Distance Measurement (HADM), which uses the round-trip time or phase difference of NearLink wireless signals to calculate distances with centimeter-level accuracy."
+keywords: ["converged short-range terminology", "HADM", "High Accuracy Distance Measurement", "NearLink ranging", "centimeter-level accuracy"]
+doctype: glossary
+status: active
+---
+
 # Converged Short-Range Glossary
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @guoxiadi-->
+<!--Owner: @enjoy_sunshine-->
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=7a50a1f5a655586856f3b21bce696e31279f84fd translatedAt=2026-08-19T07:05:57.840Z pushedAt=2026-08-19T07:46:42.757Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## H
 

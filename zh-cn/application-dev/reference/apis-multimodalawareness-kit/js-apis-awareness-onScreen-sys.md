@@ -4,7 +4,7 @@
 <!--Owner: @dilligencer-->
 <!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供对屏上内容的感知能力，支持获取页面内容、链接、截屏等信息，识别阅读场景、短视频场景等应用场景，提供文章标题、正文等实体信息，以及点击、滚动等交互信息。
 
@@ -144,6 +144,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |CollectStrategy|获取屏幕采集策略。<br> **起始版本：** 26.0.0|
     |SmartAutoFill|页面输入框内容智能填充。<br> **起始版本：** 26.0.0|
     |SmartAutoFillSwitch|订阅或取消订阅页面内容智能填充开关状态。<br> **使用规格**：仅允许智能填充应用（com.huawei.hms.textautofill）调用，非白名单应用调用将返回错误码34000002。<br> **起始版本：** 26.0.0|
+    |PrivacyWindow|监听是否有隐私窗口。<br> **起始版本：** 26.1.0|
+    |ModalDialog|监听是否有系统模态弹窗。<br> **起始版本：** 26.1.0|
+    |SystemNotification|监听是否有系统通知。<br> **起始版本：** 26.1.0|
 
   * groupId支持能力列表<br>
     按业务场景预设的一组能力集合。可统一订阅业务场景，如下：
@@ -156,6 +159,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |SmartEdge|Activity|获取基础服务的感知信息。|
     |CeliaMemory|Article|获取阅读场景的感知信息。|
     |SmartBar|SmartAutoFill|页面输入框内容智能填充。|
+    |StateAwareness|PrivacyWindow|监听是否有隐私窗口。|
+    |StateAwareness|ModalDialog|监听是否有系统模态弹窗。|
+    |StateAwareness|SystemNotification|监听是否有系统通知。|
 
 ## OnscreenAwarenessOptions<sup>23+</sup>
 
@@ -599,7 +605,7 @@ capture(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): P
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口仅支持 Phone、Tablet 以及 Car 设备（Car 设备下需满足 capList 为 UiTree），在其余设备类型中调用将返回801错误码。
+**设备行为差异**：该接口仅支持Phone、Tablet、2in1以及Car设备（2in1、Car设备下需满足capList为UiTree），在其余设备类型中调用将返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -663,8 +669,16 @@ let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
     'UiTree',
   ]
 }
+let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "UiTree" : {
+      "windowId": -1,    // （可选）窗口ID：-1表示前台的全屏窗口。
+      "displayId": -1,   // （可选）显示设备ID：-1表示使用默认显示设备。
+    }
+  }
+}
 try {
-  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.capture(onscreenAwarenessCap);
+  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.capture(onscreenAwarenessCap, onscreenAwarenessOptions);
   console.info(`capture resultCode: ${info[0].resultCode}`);
 } catch (err) {
   console.error(`capture failed, Code: ${err.code}, message: ${err.message}`);
@@ -683,7 +697,7 @@ interact(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): 
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口仅支持Phone、Tablet以及Car设备（Car 设备下需满足 capList 为 InjectEvent），在其余设备类型中调用将返回801错误码。
+**设备行为差异**：该接口仅支持Phone、Tablet、2in1以及Car设备（2in1、Car 设备下需满足 capList 为 InjectEvent），在其余设备类型中调用将返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -765,8 +779,8 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
     "InjectEvent": {
        // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含组件类型、执行动作、参数。
       "injectEvent": '{"componentType":"","action":"back","params":{}}',
-      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID。
-      "windowId": 0,      // （可选）窗口ID：指定注入事件的目标窗口，0表示当前激活窗口。
+      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
+      "windowId": 1,      // （可选）窗口ID：指定注入事件的目标窗口，必须大于等于1。
       "displayId": -1     // （可选）显示设备ID：-1表示使用默认显示设备。
     }
   }

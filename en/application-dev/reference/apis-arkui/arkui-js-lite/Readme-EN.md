@@ -1,27 +1,28 @@
-# JavaScript-compatible Web-like Development Paradigm (ArkUI.Lite)<!--arkui-js-lite-comp-->
+# JS-compatible Web-like Development Paradigm (ArkUI.Lite)<!--arkui-js-lite-comp-->
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:29:47.122Z pushedAt=2026-12-03T09:30:47.659Z nl=1 -->
 
-- Framework Overview<!--js-lite-framework-overview-->
+- Framework Description<!--js-lite-framework-overview-->
   - [File Organization](js-lite-framework-file.md)
   - ["js" Tag](js-lite-framework-js-tag.md)
   - [app.js](js-lite-framework-js-file.md)
   - [Lifecycle](js-lite-framework-lifecycle.md)
   - [Multi-Language Capability](js-lite-framework-localization.md)
   - Syntax<!--js-lite-syntax-->
-    - [HML](js-lite-framework-syntax-hml.md)
+    - [HML Syntax Reference](js-lite-framework-syntax-hml.md)
     - [CSS](js-lite-framework-syntax-css.md)
     - [JavaScript](js-lite-framework-syntax-js.md)
-- Universal Components<!--js-lite-universal-comp-inform-->
+- Common Component Information<!--js-lite-universal-comp-inform-->
   - [Universal Events](js-lite-common-events.md)
   - [Universal Attributes](js-lite-common-attributes.md)
-  - [Universal Styles](js-lite-common-styles.md)
+  - [Common Styles](js-lite-common-styles.md)
   - [Animation Styles](js-lite-components-common-animation.md)
-  - [Media Query](js-lite-components-common-mediaquery.md)
+  - [Media Queries](js-lite-components-common-mediaquery.md)
 - Container Components<!--js-lite-container-comp-->
   - [div](js-lite-components-container-div.md)
   - [list](js-lite-components-container-list.md)
@@ -41,6 +42,7 @@
   - [switch](js-lite-components-basic-switch.md)
   - [text](js-lite-components-basic-text.md)
 - Canvas Components<!--js-lite-canvas-comp-->
-  - [canvas](js-lite-components-canvas-canvas.md)
+  - [canvas Component](js-lite-components-canvas-canvas.md)
   - [CanvasRenderingContext2D](js-lite-components-canvas-canvasrenderingcontext2d.md)
+- Global APIs<!--js-lite-global-interface-->
   - [Monitoring Rotating Crown Events](js-lite-common-monitorcrownevents.md)

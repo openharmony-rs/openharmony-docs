@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e7554d4fdf6804e9d8e84917f943d2f09e968e66 translatedAt=2026-11-13T12:30:08.406Z pushedAt=2026-11-16T02:06:53.419Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:53:21.284Z pushedAt=2026-11-28T01:14:39.342Z nl=1 -->
 
 The hash-based message authentication code (HMAC) algorithm employs a designated digest algorithm and takes a shared key and message as inputs to generate a fixed-length message authentication code (MAC) to check the integrity of packets. The HMAC adds key input on the basis of the message digest algorithm to ensure information correctness.
 
@@ -39,7 +39,7 @@ The following provides examples of HMAC operations with different data passing m
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let hmacGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
@@ -47,7 +47,7 @@ The following provides examples of HMAC operations with different data passing m
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function doHmac() {
     try {
       // Convert the string to a Uint8Array according to UTF-8 encoding, and use a fixed 128-bit key, that is, 16 bytes.
@@ -66,6 +66,7 @@ The following provides examples of HMAC operations with different data passing m
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -79,15 +80,15 @@ The following provides examples of HMAC operations with different data passing m
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let hmacGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
     let symKey = hmacGenerator.convertKeySync(symKeyBlob);
-    console.info('[Sync]convertKey result: success.');
+    console.info('[Sync]convertKeySync result: success.');
     return symKey;
   }
-  
+
   function doHmacBySync() {
     try {
       // Convert the string to a Uint8Array encoded as UTF-8, and use a fixed 128-bit key, that is, 16 bytes.
@@ -106,6 +107,7 @@ The following provides examples of HMAC operations with different data passing m
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -132,11 +134,10 @@ The following provides examples of HMAC operations with different data passing m
   <!-- @[message_authentication_code_calculation_hmac_one_time_incoming](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/CryptoArchitectureKit/MessageAuthenticationCode/entry/src/main/ets/pages/HMACSegmentation/Async.ets) -->
   
   ``` TypeScript
-  
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let hmacGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
@@ -144,7 +145,7 @@ The following provides examples of HMAC operations with different data passing m
     console.info('convertKey result: success.');
     return symKey;
   }
-  
+
   async function doLoopHmac() {
     try {
       // Convert the string according to utf-8 encoding as Uint8Array, use a fixed 128-bit key, that is, 16 bytes.
@@ -152,7 +153,7 @@ The following provides examples of HMAC operations with different data passing m
       let key = await genSymKeyByData(keyData);
       let macAlgName = 'SHA256'; // Digest algorithm name.
       let mac = cryptoFramework.createMac(macAlgName);
-      // Assume the message is 43 bytes in total, and after UTF-8 decoding, it is also 43 bytes.
+      // Assume the information is 43 bytes in total, and it remains 43 bytes after UTF-8 encoding.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume that update is performed in segments of 20 bytes, though there is no actual requirement.
@@ -169,6 +170,7 @@ The following provides examples of HMAC operations with different data passing m
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -182,15 +184,15 @@ The following provides examples of HMAC operations with different data passing m
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let hmacGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
     let symKey = hmacGenerator.convertKeySync(symKeyBlob);
-    console.info('[Sync]convertKey result: success.');
+    console.info('[Sync]convertKeySync result: success.');
     return symKey;
   }
-  
+
   function doLoopHmacBySync() {
     try {
       // Encode the string into a Uint8Array using UTF-8, and use a fixed 128-bit key, that is, 16 bytes.
@@ -198,7 +200,7 @@ The following provides examples of HMAC operations with different data passing m
       let key = genSymKeyByData(keyData);
       let macAlgName = 'SHA256'; // Digest algorithm name.
       let mac = cryptoFramework.createMac(macAlgName);
-      // Assume the message is 43 bytes in total, and it is also 43 bytes after UTF-8 decoding.
+      // Assume the information is 43 bytes in total, and it remains 43 bytes after UTF-8 encoding.
       let messageText = 'aaaaa.....bbbbb.....ccccc.....ddddd.....eee';
       let messageData = new Uint8Array(buffer.from(messageText, 'utf-8').buffer);
       let updateLength = 20; // Assume the update is segmented in units of 20 bytes. There is no actual requirement.
@@ -215,6 +217,7 @@ The following provides examples of HMAC operations with different data passing m
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -243,7 +246,7 @@ The following provides examples of HMAC operations with different data passing m
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
   import { buffer } from '@kit.ArkTS';
-  
+
   async function genSymKeyByData(symKeyData: Uint8Array) {
     let symKeyBlob: cryptoFramework.DataBlob = { data: symKeyData };
     let hmacGenerator = cryptoFramework.createSymKeyGenerator('HMAC');
@@ -272,6 +275,7 @@ The following provides examples of HMAC operations with different data passing m
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```

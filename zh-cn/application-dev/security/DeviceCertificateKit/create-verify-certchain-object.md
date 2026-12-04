@@ -17,11 +17,11 @@
    import { cert } from '@kit.DeviceCertificateKit';
    ```
 
-2. 基于已有的证书数据，调用[cert.createX509CertChain](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11)创建X.509证书链对象，并返回结果。
+2. 基于已有的证书数据，调用[cert.createX509CertChain()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatex509certchain11)创建X.509证书链对象，并返回结果。
 
-3. 调用[x509CertChain.getCertList](../../reference/apis-device-certificate-kit/js-apis-cert.md#getcertlist11)获取证书链中的X.509证书列表。
+3. 调用[x509CertChain.getCertList()](../../reference/apis-device-certificate-kit/js-apis-cert.md#getcertlist11)获取证书链中的X.509证书列表。
 
-4. 调用[x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)使用校验参数校验证书链并返回结果。
+4. 调用[x509CertChain.validate()](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11)使用校验参数校验证书链并返回结果。
 
 <!-- @[certificate_chain_object_creation_and_validation](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Security/DeviceCertificateKit/CertificateAlgorithmLibrary/entry/src/main/ets/pages/CreateVerifyCertchainObject.ets) -->
 
@@ -100,6 +100,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`createX509CertChain failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 
   try {
@@ -107,6 +108,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`X509CertChain getCertList failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 
   // 证书链校验数据，需业务自行赋值。
@@ -130,6 +132,7 @@ async function sample() {
   } catch (err) {
     let e: BusinessError = err as BusinessError;
     console.error(`X509CertChain validate failed, errCode: ${e.code}, errMsg: ${e.message}`);
+    // ...
   }
 }
 ```

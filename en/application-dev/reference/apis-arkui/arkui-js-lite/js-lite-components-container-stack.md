@@ -1,12 +1,11 @@
 # stack
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @fenglinbailu-->
 <!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=75a7d62c0702c21a06ca0119552a942305a023cc translatedAt=2026-08-20T09:33:18.099Z pushedAt=2026-08-21T02:05:29.475Z -->
+<!-- md-trans-meta sourceCommit=158aff4675963fb77fc0839bf510afd155160ed6 translatedAt=2026-11-30T12:26:47.637Z pushedAt=2026-12-02T10:10:10.742Z nl=1 -->
 
 The **\<stack>** component provides a stack container where child components are successively stacked and the latter one overwrites the previous one.
 
@@ -14,9 +13,11 @@ The **\<stack>** component provides a stack container where child components are
 >
 > This component is supported since API version 4. Updates will be marked with a superscript to indicate their earliest API version.
 
+
 ## Child Components
 
 Supported.
+
 
 ## Attributes
 
@@ -27,6 +28,7 @@ Supported.
 | class | string | -    | No   | Style class of the component, which is used to refer to a style table.                         |
 | ref   | string | -    | No   | Reference information of child elements, which is registered with the parent component on **$refs**.|
 
+
 ## Events
 
 | Name                | Parameter                               | Description         |
@@ -34,6 +36,7 @@ Supported.
 | click              | -                                 | Triggered when the component is clicked. |
 | longpress          | -                                 | Triggered when the component is long pressed. |
 | swipe<sup>5+</sup> | [SwipeEvent](js-lite-common-events.md#swipeevent) | Triggered when a user quickly swipes on the component.|
+
 
 ## Styles
 
@@ -55,18 +58,21 @@ Supported.
 
 >  **NOTE**
 >
-> The absolute positioning does not support a percentage. Therefore, **margin** cannot be set for the child components of the **\<stack>** component.
+>  The absolute positioning does not support a percentage. Therefore, **margin** cannot be set for the child components of the **\\<stack>** component.
+
 
 ## Example
 
+
 ```html
-<!-- xxx.hml -->
-<stack class="stack-parent">
-  <div class="back-child bd-radius"></div>
-  <div class="positioned-child bd-radius"></div>
-  <div class="front-child bd-radius"></div>
+</!-- xxx.hml -->
+</stack class="stack-parent">
+  </div class="back-child bd-radius"></div>
+  </div class="positioned-child bd-radius"></div>
+  </div class="front-child bd-radius"></div>
 </stack>
 ```
+
 
 ```css
 /* xxx.css */

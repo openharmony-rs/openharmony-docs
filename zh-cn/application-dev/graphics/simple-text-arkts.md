@@ -27,8 +27,6 @@
    ``` TypeScript
    let canvas = context.canvas;
    ```
-   <!-- -->
-
 2. 初始化文本样式，此处设置字体颜色为红色，字体大小为100px。
 
    <!-- @[arkts_drawing_simple_text_create_text_style](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->
@@ -47,8 +45,6 @@
      fontSize: 100
    };
    ```
-   <!-- -->
-
 3. 初始化段落样式。
 
    <!-- @[arkts_drawing_simple_text_create_paragraph_style](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->
@@ -58,8 +54,6 @@
      textStyle: myTextStyle,
    };
    ```
-   <!-- -->
-
 4. 初始化段落对象，并添加文本。
 
    <!-- @[arkts_drawing_simple_text_builder_add_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->
@@ -72,8 +66,6 @@
    // 添加文本
    paragraphBuilder.addText("Hello World");
    ```
-   <!-- -->
-
 5. 排版段落并进行文本绘制。
 
    <!-- @[arkts_drawing_simple_text_layout_paint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->

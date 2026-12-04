@@ -828,6 +828,108 @@ inputMethod.onAttachmentDidFail(attachmentDidFailCallback);
 inputMethod.offAttachmentDidFail(attachmentDidFailCallback);
 ```
 
+## inputMethod.injectText
+
+injectText(text: string): Promise&lt;void&gt;
+
+向前台应用当前获焦的编辑框插入文本。使用Promise异步回调。仅支持PC设备。
+
+需要在当前调用中同步取得请求发送结果时，请使用[injectTextSync](#inputmethodinjecttextsync)。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION 或 ohos.permission.CONTROL_DEVICE
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)，[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                             |
+| -------- | -------------------------------------- |
+| 201 | permissions check fails. |
+| 801 | Capability not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800016 | input method client is not editable. |
+
+**示例：**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let text: string = 'a'.repeat(512);
+inputMethod.injectText(text).then(() => {
+  console.info(`Succeeded in inserting text, length: ${text.length}`);
+}).catch((err: BusinessError) => {
+  console.error(`Failed to injectText, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## inputMethod.injectTextSync
+
+injectTextSync(text: string): void
+
+同步向前台应用当前获焦的编辑框插入文本。仅支持PC设备。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION 或 ohos.permission.CONTROL_DEVICE
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| text | string | 是 | 待插入的文本，无默认值。UTF-8编码后的长度为0到512字节。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)，[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                             |
+| -------- | -------------------------------------- |
+| 201 | permissions check fails. |
+| 801 | Capability not supported. |
+| 12800003 | input method client error. Possible causes: 1. the edit box is not focused. 2. no edit box is bound to current input method application. 3. ipc failed due to the large amount of data transferred or other reasons. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+| 12800016 | input method client is not editable. |
+
+**示例：**
+
+```ts
+import { inputMethod } from '@kit.IMEKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let text: string = 'a'.repeat(512);
+try {
+  inputMethod.injectTextSync(text);
+  console.info(`Succeeded in inserting text synchronously, length: ${text.length}`);
+} catch (error) {
+  const err = error as BusinessError;
+  console.error(`Failed to injectTextSync, code: ${err.code}, message: ${err.message}`);
+}
+```
+
 ## TextInputType<sup>10+</sup>
 
 文本输入类型。
@@ -974,6 +1076,8 @@ type SetPreviewTextWithStyleCallback = (text: string, range: Range, style: Previ
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -- | -- | -- | -- |
@@ -1259,6 +1363,7 @@ attach(showKeyboard: boolean, textConfig: TextConfig, callback: AsyncCallback&lt
 | -------- | -------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
@@ -1315,6 +1420,7 @@ attach(showKeyboard: boolean, textConfig: TextConfig): Promise&lt;void&gt;
 | -------- | -------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
@@ -1370,6 +1476,7 @@ attach(showKeyboard: boolean, textConfig: TextConfig, requestKeyboardReason: Req
 | -------- | -------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
@@ -1426,6 +1533,7 @@ attachWithUIContext(uiContext: UIContext, textConfig: TextConfig, attachOptions?
 | 错误码ID | 错误信息                               |
 | -------- | -------------------------------------- |
 | 12800003 | input method client error. Possible causes:1.the edit box is not focused. 2.no edit box is bound to current input method application.3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800006 | Input method controller error: the operation queue is full or the queue wait timed out (ArkTS dynamic only). |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
@@ -1500,6 +1608,8 @@ requestSystemInputCapability(type: InputCapabilityType): Promise&lt;void&gt;
 
 **起始版本：** 26.1.0
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
@@ -1520,7 +1630,7 @@ requestSystemInputCapability(type: InputCapabilityType): Promise&lt;void&gt;
 | -------- | -------------------------------------- |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
-| 12800010 | Not the preconfigured default input method. |
+| 12800010 | current ime application is not the system-configured default input method. |
 | 12800029 | the input type is not supported. |
 
 **示例：**
@@ -1903,6 +2013,7 @@ setCallingWindow(windowId: number, callback: AsyncCallback&lt;void&gt;): void
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -1953,6 +2064,7 @@ setCallingWindow(windowId: number): Promise&lt;void&gt;
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -1996,6 +2108,7 @@ updateCursor(cursorInfo: CursorInfo, callback: AsyncCallback&lt;void&gt;): void
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -2052,6 +2165,7 @@ updateCursor(cursorInfo: CursorInfo): Promise&lt;void&gt;
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -2102,6 +2216,7 @@ changeSelection(text: string, start: number, end: number, callback: AsyncCallbac
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -2153,6 +2268,7 @@ changeSelection(text: string, start: number, end: number): Promise&lt;void&gt;
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -2191,6 +2307,7 @@ updateAttribute(attribute: InputAttribute, callback: AsyncCallback&lt;void&gt;):
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.             |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -2241,6 +2358,7 @@ updateAttribute(attribute: InputAttribute): Promise&lt;void&gt;
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached. |
+| 12800016 | input method client is not editable. |
 
 **示例：**
 
@@ -2586,6 +2704,7 @@ sendMessage(msgId: string, msgParam?: ArrayBuffer): Promise&lt;void&gt;
 | -------- | ------------------------------------------- |
 | 401      | Parameter error. Possible causes: 1. Incorrect parameter types. 2. Incorrect parameter length.  |
 | 12800003 | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to current input method application. 3.ipc failed due to the large amount of data transferred or other reasons. |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 | 12800009 | input method client detached.               |
 | 12800014 | the input method is in basic mode.          |
 | 12800015 | the other side does not accept the request. |
@@ -3756,6 +3875,14 @@ on(type: 'imeChange', callback: (inputMethodProperty: InputMethodProperty, input
 | type     | string                        | 是   | 设置监听类型，固定取值为'imeChange'。 |
 | callback | (inputMethodProperty: [InputMethodProperty](#inputmethodproperty8), inputMethodSubtype: [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)) => void  | 是 | 回调函数，返回输入法属性对象及子类型对象。 |
 
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)和[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
+
 **示例：**
 
 ```ts
@@ -3782,6 +3909,14 @@ off(type: 'imeChange', callback?: (inputMethodProperty: InputMethodProperty, inp
 | -------- | --------- | ---- | --------------- |
 | type     | string    | 是   | 设置监听类型，固定取值为'imeChange'。 |
 | callback | (inputMethodProperty: [InputMethodProperty](#inputmethodproperty8), inputMethodSubtype: [InputMethodSubtype](./js-apis-inputmethod-subtype.md#inputmethodsubtype)) => void  | 否 | 回调函数，返回取消订阅的输入法属性对象及子类型对象。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[输入法框架错误码](errorcode-inputmethod-framework.md)和[通用错误码说明文档](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 12800008 | input method manager service error. Possible cause: a system error, such as null pointer, IPC exception. |
 
 **示例：**
 
@@ -4461,6 +4596,8 @@ inputMethod.getSetting().getInputMethodState().then((status: inputMethod.Enabled
 **系统能力：** SystemCapability.MiscServices.InputMethodFramework
 
 **起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 值 | 说明 |
 | -------- | -------- | -------- |

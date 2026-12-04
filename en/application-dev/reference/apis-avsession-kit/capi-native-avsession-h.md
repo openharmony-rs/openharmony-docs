@@ -1,11 +1,11 @@
 # native_avsession.h
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=24e474de4473251d020526f4b2e5c7927649d47c translatedAt=2026-09-01T13:04:53.795Z pushedAt=2026-09-08T04:40:57.075Z -->
+<!-- md-trans-meta sourceCommit=b32c8f2376a7097e6006d0ff7e3033d92c398de6 translatedAt=2026-11-30T13:04:41.426Z pushedAt=2026-12-03T09:03:56.819Z nl=1 -->
 
 ## Overview
 
@@ -87,6 +87,14 @@ Defines a callback for a common playback control command.
 
 **Since**: 13
 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| [AVSession_ControlCommand](capi-native-avsession-base-h.md#avsession_controlcommand) command | Play command. |
+| void* userData | User data passed. |
+
 ### OH_AVSessionCallback_OnFastForward()
 
 ```c
@@ -98,6 +106,14 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_OnFastForward)(OH_AVSess
 Defines a callback for the fast-forward operation. The unit of **seekTime** is millisecond.
 
 **Since**: 13
+
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| uint32_t seekTime | Fast forward time, in milliseconds (ms). |
+| void* userData | User data passed. |
 
 ### OH_AVSessionCallback_OnRewind()
 
@@ -111,6 +127,14 @@ Defines a callback for the rewind operation. The unit of **seekTime** is millise
 
 **Since**: 13
 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| uint32_t seekTime | Rewind time, in milliseconds (ms). |
+| void* userData | User data passed. |
+
 ### OH_AVSessionCallback_OnSeek()
 
 ```c
@@ -122,6 +146,14 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_OnSeek)(OH_AVSession* se
 Defines a callback for the seek operation. The unit of **seekTime** is millisecond.
 
 **Since**: 13
+
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| uint64_t seekTime | Position after the skip, in milliseconds (ms). |
+| void* userData | User data passed. |
 
 ### OH_AVSessionCallback_OnSetLoopMode()
 
@@ -135,6 +167,14 @@ Defines a callback for the operation of setting the loop mode.
 
 **Since**: 13
 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| [AVSession_LoopMode](capi-native-avsession-base-h.md#avsession_loopmode) curLoopMode | Current loop mode. |
+| void* userData | User data passed. |
+
 ### OH_AVSessionCallback_OnToggleFavorite()
 
 ```c
@@ -147,6 +187,14 @@ Defines a callback for the operation of favoriting a media asset.
 
 **Since**: 13
 
+**Parameters**
+ 
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| const char* assetId | ID of the media asset whose favorite status is to be switched. |
+| void* userData | User data passed. |
+
 ### OH_AVSessionCallback_OutputDeviceChange()
 
 ```c
@@ -158,6 +206,12 @@ typedef AVSessionCallback_Result (*OH_AVSessionCallback_OutputDeviceChange)(OH_A
 Defines a callback for the device changes.
 
 **Since:** 23
+
+| Name | Description |
+| -- | -- |
+| [OH_AVSession](capi-ohavsession-oh-avsession.md)* session | Pointer to the **OH_AVSession** instance. |
+| [AVSession_ConnectionState](capi-native-avsession-base-h.md#avsession_connectionstate) state | Connection status of the output device. |
+| [AVSession_OutputDeviceInfo](capi-ohavsession-avsession-outputdeviceinfo.md)* outputDeviceInfo | Output device information. Do not release the outputDeviceInfo pointer separately. When it is no longer needed, release it by calling **OH_AVSession_ReleaseOutputDevice**. |
 
 ### OH_AVSession_Create()
 

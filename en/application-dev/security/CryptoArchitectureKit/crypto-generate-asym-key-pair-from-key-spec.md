@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=e7554d4fdf6804e9d8e84917f943d2f09e968e66 translatedAt=2026-11-13T12:29:15.302Z pushedAt=2026-11-16T02:06:53.413Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:55:22.211Z pushedAt=2026-11-28T01:15:04.276Z nl=1 -->
 
 This topic walks you through on how to generate an RSA, an ECC, and an SM2 asymmetric key pair (**KeyPair**) based on the specified key parameters and obtain the key parameter properties.
 
@@ -37,7 +37,8 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   // Generate an RSA public key parameter (rsaPubKeySpec).
   function genRsaPubKeySpec(nIn: bigint, eIn: bigint): cryptoFramework.RSAPubKeySpec {
     let rsaCommSpec: cryptoFramework.RSACommonParamsSpec = {
@@ -53,7 +54,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     };
     return rsaPubKeySpec;
   }
-  
+
   // Construct an RSA public key specification object based on the key parameter.
   function genRsa2048PubKeySpec() {
     let nIn =
@@ -65,7 +66,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     let eIn = BigInt('0x010001');
     return genRsaPubKeySpec(nIn, eIn);
   }
-  
+
   // Compare the RSA public key specifications with the expected value.
   function compareRsaPubKeyBySpec(rsaKeySpec: cryptoFramework.RSAPubKeySpec, n: bigint | string | number,
     e: bigint | string | number) {
@@ -85,23 +86,29 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     }
     return true;
   }
-  
+
   // Generate an RSA public key based on the RSA public key specifications, obtain the key specifications, and compare it with the expected value.
-  function rsaUsePubKeySpecGetCallback() {
-    let rsaPubKeySpec = genRsa2048PubKeySpec();
-    let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaPubKeySpec);
-    rsaGeneratorSpec.generatePubKey((error, key) => {
-      if (error) {
-        console.error('generate pubKey failed, ' + 'error code: ' + error.code + 'error message' + error.message);
-      }
-      let pubKey = key;
-      let nBN = pubKey.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.RSA_N_BN);
-      let eBN = pubKey.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.RSA_PK_BN);
-      if (compareRsaPubKeyBySpec(rsaPubKeySpec, nBN, eBN) != true) {
-        console.error('error pub key big number');
-      } else {
-        console.info('n, e in the pubKey are same as the spec.');
-      }
+  function rsaUsePubKeySpecGetCallback(): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      let rsaPubKeySpec = genRsa2048PubKeySpec();
+      let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaPubKeySpec);
+      rsaGeneratorSpec.generatePubKey((error, key) => {
+        if (error) {
+          let e: BusinessError = error as BusinessError;
+          console.error(`generate pubKey failed: errCode: ${e.code}, message: ${e.message}`);
+          // ...
+          return;
+        }
+        let pubKey = key;
+        let nBN = pubKey.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.RSA_N_BN);
+        let eBN = pubKey.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.RSA_PK_BN);
+        if (compareRsaPubKeyBySpec(rsaPubKeySpec, nBN, eBN) != true) {
+          console.error('error pub key big number');
+        } else {
+          console.info('n, e in the pubKey are same as the spec.');
+        }
+        resolve();
+      });
     });
   }
   ```
@@ -112,7 +119,8 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   // Generate an RSA public key parameter (rsaPubKeySpec).
   function genRsaPubKeySpec(nIn: bigint, eIn: bigint): cryptoFramework.RSAPubKeySpec {
     let rsaCommSpec: cryptoFramework.RSACommonParamsSpec = {
@@ -128,7 +136,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     };
     return rsaPubKeySpec;
   }
-  
+
   // Construct an RSA public key specification object based on the key parameter.
   function genRsa2048PubKeySpec() {
     let nIn =
@@ -140,7 +148,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     let eIn = BigInt('0x010001');
     return genRsaPubKeySpec(nIn, eIn);
   }
-  
+
   // Compare the RSA public key specifications with the expected value.
   function compareRsaPubKeyBySpec(rsaKeySpec: cryptoFramework.RSAPubKeySpec, n: bigint | string | number,
     e: bigint | string | number) {
@@ -160,26 +168,31 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     }
     return true;
   }
-  
+
   // Generate an RSA public key based on the RSA public key specifications, obtain the key specifications, and compare it with the expected value.
   function rsaUsePubKeySpecGetSync() {
-    let rsaPubKeySpec = genRsa2048PubKeySpec();
-    let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaPubKeySpec);
+
     try {
+      let rsaPubKeySpec = genRsa2048PubKeySpec();
+      let rsaGeneratorSpec = cryptoFramework.createAsyKeyGeneratorBySpec(rsaPubKeySpec);
       let pubKey = rsaGeneratorSpec.generatePubKeySync();
       if (pubKey != null) {
         let nBN = pubKey.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.RSA_N_BN);
         let eBN = pubKey.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.RSA_PK_BN);
         if (compareRsaPubKeyBySpec(rsaPubKeySpec, nBN, eBN) != true) {
           console.error('error pub key big number');
+          // ...
         } else {
           console.info('n, e in the pubKey are same as the spec.');
         }
       } else {
         console.error('get pub key result: fail!');
+        // ...
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get pub key result failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -207,7 +220,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   // Print bigint information.
   function showBigIntInfo(bnName: string, bnValue: bigint | string | number) {
     if (typeof bnValue === 'string') {
@@ -223,7 +236,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     console.info('. Hexadecimal: ' + bnValue.toString(16));
     console.info('. Length (bits): ' + bnValue.toString(2).length);
   }
-  
+
   // Construct the ECCCommonParamsSpec struct based on the key specifications, which defines the common parameters of the ECC public and private keys.
   function genEccCommonSpec(): cryptoFramework.ECCCommonParamsSpec {
     let fieldFp: cryptoFramework.ECFieldFp = {
@@ -246,7 +259,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     }
     return eccCommonSpec;
   }
-  
+
   // Print the ECC key specifications.
   function showEccSpecDetailInfo(key: cryptoFramework.PubKey | cryptoFramework.PriKey, keyType: string) {
     console.info('show detail of ' + keyType + ':');
@@ -285,24 +298,20 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
       console.error(`getAsyKeySpec failed: errCode: ${e.code}, message: ${e.message}`);
     }
   }
-  
+
   // Generate an ECC key pair based on the EccCommonSpec instance and obtain the key specifications.
-  function testEccUseCommKeySpecGet() {
+  async function testEccUseCommKeySpecGet() {
     try {
       let commKeySpec = genEccCommonSpec(); // Construct the commKeySpec parameter.
       let generatorBySpec = cryptoFramework.createAsyKeyGeneratorBySpec(commKeySpec); // Create a generatorBySpec instance based on the commKeySpec parameter.
-      let keyPairPromise = generatorBySpec.generateKeyPair(); // Generate the ECC key pair.
-      keyPairPromise.then(keyPair => {// Use generatorBySpec to create an ECC key pair.
-        showEccSpecDetailInfo(keyPair.priKey, "priKey"); // Obtain the private key specifications.
-        showEccSpecDetailInfo(keyPair.pubKey, "pubKey"); // Obtain the public key specifications.
-      }).catch((error: BusinessError) => {
-        // Capture synchronous exceptions such as logic errors here.
-        console.error(`generateComm failed: errCode: ${error.code}, message: ${error.message}`);
-      })
-    } catch (error) {
-      // Capture synchronous exceptions such as parameter errors here.
-      let e: BusinessError = error as BusinessError;
+      let keyPair = await generatorBySpec.generateKeyPair(); // Generate an ECC key pair.
+      showEccSpecDetailInfo(keyPair.priKey, 'priKey'); // Obtain the related key parameter attributes from the private key.
+      showEccSpecDetailInfo(keyPair.pubKey, 'pubKey'); // Obtain the related key parameter attributes from the public key.
+    } catch (err) {
+      // Synchronous exceptions such as parameter errors and asynchronous exceptions such as logical errors are caught here.
+      let e: BusinessError = err as BusinessError;
       console.error(`ecc comm spec failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -313,7 +322,8 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function showBigIntInfo(bnName: string, bnValue: bigint | string | number) {
     if (typeof bnValue === 'string') {
       console.error('type: string');
@@ -328,7 +338,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     console.info('. Hexadecimal: ' + bnValue.toString(16));
     console.info('. Length (bits): ' + bnValue.toString(2).length);
   }
-  
+
   // Construct the ECCCommonParamsSpec struct based on the key specifications, which defines the common parameters of the ECC public and private keys.
   function genEccCommonSpec(): cryptoFramework.ECCCommonParamsSpec {
     let fieldFp: cryptoFramework.ECFieldFp = {
@@ -351,7 +361,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     }
     return eccCommonSpec;
   }
-  
+
   // Print the ECC key specifications.
   function showEccSpecDetailInfo(key: cryptoFramework.PubKey | cryptoFramework.PriKey, keyType: string) {
     console.info('show detail of ' + keyType + ':');
@@ -385,11 +395,12 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
         let pkY = key.getAsyKeySpec(cryptoFramework.AsyKeySpecItem.ECC_PK_Y_BN);
         showBigIntInfo('--- pkY', pkY);
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`getAsyKeySpec failed: errCode: ${e.code}, message: ${e.message}`);
     }
   }
-  
+
   // Generate an ECC key pair based on the EccCommonSpec instance and obtain the key specifications.
   function testEccUseCommKeySpecGetSync() {
     try {
@@ -401,10 +412,13 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
         showEccSpecDetailInfo(keyPair.pubKey, 'pubKey'); // Obtain the public key specifications.
       } else {
         console.error('get key pair result: fail!');
+        // ...
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       // Capture exceptions such as logic errors here.
       console.error(`get key pair failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -433,7 +447,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-  
+
   function genSM2KeyPairSpec() {
     let sm2CommonParamsSpec = cryptoFramework.ECCKeyUtil.genECCCommonParamsSpec('NID_sm2');
     let sm2KeyPairSpec: cryptoFramework.ECCKeyPairSpec = {
@@ -448,7 +462,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     };
     return sm2KeyPairSpec;
   }
-  
+
   async function sm2Test() {
     try {
       let sm2KeyPairSpec = genSM2KeyPairSpec();
@@ -459,6 +473,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     } catch (err) {
       let e: BusinessError = err as BusinessError;
       console.error(`call failed: errCode: ${e.code}, errMsg: ${e.message}`);
+      // ...
     }
   }
   ```
@@ -469,7 +484,8 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
   
   ``` TypeScript
   import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-  
+  import { BusinessError } from '@kit.BasicServicesKit';
+
   function genSM2KeyPairSpec() {
     let sm2CommonParamsSpec = cryptoFramework.ECCKeyUtil.genECCCommonParamsSpec('NID_sm2');
     let sm2KeyPairSpec: cryptoFramework.ECCKeyPairSpec = {
@@ -484,7 +500,7 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
     };
     return sm2KeyPairSpec;
   }
-  
+
   function sm2TestSync() {
     let sm2KeyPairSpec = genSM2KeyPairSpec();
     let generatorBySpec = cryptoFramework.createAsyKeyGeneratorBySpec(sm2KeyPairSpec);
@@ -495,9 +511,12 @@ For the corresponding algorithm specification, see [Asymmetric Key Generation an
         console.info('ECC_CURVE_NAME_STR: ' + sm2CurveName); // NID_sm2
       } else {
         console.error('get key pair result: fail!');
+        // ...
       }
-    } catch (e) {
+    } catch (err) {
+      let e: BusinessError = err as BusinessError;
       console.error(`get key pair failed: errCode: ${e.code}, message: ${e.message}`);
+      // ...
     }
   }
   ```

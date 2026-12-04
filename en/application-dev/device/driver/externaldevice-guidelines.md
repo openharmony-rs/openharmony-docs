@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=420fe7283a5a5bbeb7040d7878ddd4e5e6a33613 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=4f9219cbe52c09c222dae883a06fbb58ad61a20e translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## When to Use
 
@@ -152,12 +152,12 @@ The following sample code is a demo that illustrates how to develop both the cli
      let option = new rpc.MessageOption();
      let data = new rpc.MessageSequence();
      let reply = new rpc.MessageSequence();
-   
-     // Send "Hello" to the driver.
-     hilog.info(DOMAIN, 'testTag', `communicateWithRemote, message=${this.message}`);
-     data.writeString(this.message);
-   
+
      try {
+       // Send "Hello" to the driver.
+       hilog.info(DOMAIN, 'testTag', `communicateWithRemote, message=${this.message}`);
+       data.writeString(this.message);
+
        await this.remote.sendMessageRequest(REQUEST_CODE, data, reply, option);
        // Obtain the "Hello world" information returned by the driver.
        this.message = reply.readString();

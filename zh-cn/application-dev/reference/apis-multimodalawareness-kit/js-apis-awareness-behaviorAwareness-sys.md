@@ -4,7 +4,7 @@
 <!--Owner: @krzngon-->
 <!--Designer: @kevin_lau-->
 <!--Tester: @chenwan188-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供MSDP设备状态感知能力，支持用户行为数据采集、序列模式聚类、感知事件判断。
 
@@ -577,7 +577,7 @@ offPerception(callback?: Callback\<PerceptionEvent\<BehaviorAwarenessPayload\>\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| callback | Callback\<[PerceptionEvent](#perceptionevent)\<[BehaviorAwarenessPayload](#behaviorawarenesspayload)\>\> | 否 | 用于返回感知事件的回调。用于清除所有订阅的感知事件。默认值：不传则取消当前包名下的所有订阅。 |
+| callback | Callback\<[PerceptionEvent](#perceptionevent)\<[BehaviorAwarenessPayload](#behaviorawarenesspayload)\>\> | 否 | 用于返回感知事件的回调。用于清除所有订阅的感知事件。默认值：空。不传则取消当前包名下的所有订阅。 |
 
 **返回值：**
 

@@ -5,21 +5,23 @@
 <!--Designer: @BlYynNe-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=d59a5f16eefd936e360981b93f0b77bb90d32ba1 translatedAt=2026-11-12T03:27:22.664Z pushedAt=2026-11-12T09:01:49.814Z nl=1 -->
+<!-- md-trans-meta sourceCommit=285e9af247851fa6a0d7b24c04033e75685c8b2b translatedAt=2026-11-28T07:04:17.980Z pushedAt=2026-11-30T08:45:15.588Z nl=1 -->
 
 In the preceding example, you can use [\@Styles](arkts-style.md) to reuse styles. Building on \@Styles, ArkUI provides [\@Extend](../../reference/apis-arkui/arkui-ts/ts-custom-component-decorator-extend.md#extend) for extending component styles.
 
 It also supports declaring the effective system version range of the extended style through the version condition parameter (VersionCondition). For details, see [Version Condition Parameter (VersionCondition)](#version-condition-parameter-versioncondition).
 
-> **Note:**
+> **NOTE**
 >
-> Supported since API version 9.
+> This decorator is supported since API version 9.
 >
-> Since API version 9, this decorator is supported in ArkTS cards.
+> Since API version 9, this decorator is supported in ArkTS widgets.
 >
 > Since API version 11, this decorator is supported in atomic services.
 >
 > Since API version 26.1.0, this decorator supports passing an optional version condition parameter (VersionCondition) as the second parameter.
+>
+> Since API version 26.1.0, this decorator supports same-type nesting, that is, methods decorated by \@Extend can call other methods decorated by \@Extend, and the [Version Condition Parameter (VersionCondition)](#version-condition-parameter-versioncondition) is supported when nesting.
 
 ## How to Use
 
@@ -154,6 +156,8 @@ It also supports declaring the effective system version range of the extended st
   ```
   
   ![](figures/arkts-extend-1.gif)
+
+- Since API version 26.1.0, \@Extend supports same-type nesting, that is, methods decorated by \@Extend can call other methods decorated by \@Extend. The [Version Condition Parameter (VersionCondition)](#version-condition-parameter-versioncondition) is supported when nesting. For a \@Extend method that carries a version condition, its extended style takes effect only within the declared system version range. For an example, see the [\@Extend Usage of Same-Type Nesting](#extend-usage-of-same-type-nesting).
 
 ### Version Condition Parameter (VersionCondition)
 
@@ -392,14 +396,14 @@ After being invoked in a component, the style takes effect normally when the dev
 const lowVersionExtendText: string = 'Lower version performance';
 const hightVersionExtendText: string = 'Higher version performance';
 
-// Low-version adaptation style: takes effect only when the system version is greater than or equal to API version 12 and less than API version 26.0.0.
+// Low version adaptation style: takes effect only when the system version is greater than or equal to 12 and less than 26.0.0.
 @Extend(Text, { minApiVersion: 12, maxApiVersion: '26.0.0' })
 function lowVersionText(color: Color) {
   .fontColor(color)
   .fontSize(16)
 }
 
-// High-version style: takes effect only when the system version is greater than or equal to API version 26.0.0.
+// High version adaptation style: takes effect only when the system version is greater than or equal to 26.0.0.
 @Extend(Text, { minApiVersion: '26.0.0' })
 function highVersionText(color: Color) {
   .fontColor(color)
@@ -433,4 +437,59 @@ struct VersionConditionUseDemo {
 
 ![](figures/arkts-extend-versionCondition-high.png)
 
-<!--no_check-->
+### \@Extend Usage of Same-Type Nesting
+
+Starting from API version 26.1.0, \@Extend supports same-type nesting, that is, \@Extend decorated methods can call other \@Extend decorated methods, combining and reusing extended styles layer by layer. The nested-called \@Extend method supports carrying a [version condition parameter](#version-condition-parameter-versioncondition), and its extended style takes effect only within the declared system version range; when outside the range, that part of the style produces no effect. In the following example, the nested style simultaneously calls the common style, the low-version style, and the high-version style, and the corresponding style is automatically presented when the device system version is within the corresponding range:
+<!-- @[Extend_Nested](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/extend/ExtendNested.ets) -->
+
+``` TypeScript
+// Common style: does not carry a version condition and takes effect on all system versions.
+@Extend(Text)
+function commonTextStyle() {
+  .fontSize(16)
+  .padding(10)
+}
+
+// Low-version style: takes effect only when the system version is greater than or equal to 12 and less than 26.0.0.
+@Extend(Text, { minApiVersion: 12, maxApiVersion: '26.0.0' })
+function lowVersionTextStyle() {
+  .fontColor(Color.Gray)
+}
+
+// High-version style: takes effect only when the system version is greater than or equal to 26.0.0.
+@Extend(Text, { minApiVersion: '26.0.0' })
+function highVersionTextStyle() {
+  .fontColor(Color.Blue)
+  .fontWeight(700)
+}
+
+// Nested style: simultaneously makes nested calls to the common style, low-version style, and high-version style, and automatically displays the corresponding style when the device system version is within the corresponding range.
+@Extend(Text)
+function nestedTextStyle() {
+  .commonTextStyle()
+  .lowVersionTextStyle()
+  .highVersionTextStyle()
+}
+
+@Entry
+@Component
+struct NestedExtendUseDemo {
+  build() {
+    Column({ space: 30 }) {
+      Text('FancyA')
+        .nestedTextStyle()
+    }
+    .width('90%')
+    .margin(20)
+    .borderWidth(1)
+  }
+}
+```
+
+**On devices with a system version earlier than API version 26.0.0, the behavior is as follows:**
+
+![](figures/arkts-extend-nested-low.png)
+
+**On devices with a system version equal to or later than API version 26.0.0, the behavior is as follows:**
+
+![](figures/arkts-extend-nested-high.png)

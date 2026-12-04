@@ -6,7 +6,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @hanjiawei; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=69b45c178990ec9e5457e0b4791f6638c738fb6a translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+<!-- md-trans-meta sourceCommit=4c3f8fb18ed8fe1479955d93e27289e5c0651869 translatedAt=2026-11-30T09:20:08.209Z nl=2 -->
 
 ## When to Use
 
@@ -50,7 +50,7 @@ The [DataShareExtensionAbility](../reference/apis-arkdata/js-apis-application-da
 | onCreate(want: Want, callback: AsyncCallback&lt;void&gt;): void | Called by the server to initialize service logic when the DataShare client connects to the DataShareExtensionAbility server. Override this method as needed.        |
 | insert(uri: string, value: ValuesBucket, callback: AsyncCallback&lt;number&gt;): void | Inserts data. This API is called when the client requests to insert data. Override this method as needed.        |
 | update(uri: string, predicates: dataSharePredicates.DataSharePredicates, value: ValuesBucket, callback: AsyncCallback&lt;number&gt;): void | Updates data. This API is called when the client requests to update data. Override this method as needed.        |
-| batchUpdate(operations: Record&lt;string, Array&lt;UpdateOperation&gt;&gt;): Promise&lt;Record&lt;string, Array&lt;number&gt;&gt;&gt; | Batch updates data. This API is called when the client requests to batch update data. Override this method as needed.   |
+| batchUpdate(operations: Record&lt;string, Array&lt;UpdateOperation&gt;&gt;, callback: AsyncCallback&lt;Record&lt;string, Array&lt;number&gt;&gt;&gt;): void | Batch updates data. This API is called when the client requests to batch update data. Override this method as needed.   |
 | delete(uri: string, predicates: dataSharePredicates.DataSharePredicates, callback: AsyncCallback&lt;number&gt;): void | Deletes data. This API is called when the client requests to delete data. Override this method as needed.   |
 | query(uri: string, predicates: dataSharePredicates.DataSharePredicates, columns: Array&lt;string&gt;, callback: AsyncCallback&lt;DataShareResultSet&gt;): void | Queries data. This API is called when the client requests to query data. Override this method as needed.          |
 | batchInsert(uri: string, values: Array&lt;ValuesBucket&gt;, callback: AsyncCallback&lt;number&gt;): void | Batch inserts data. This API is called when the client requests to batch insert data. Override this method as needed.   |

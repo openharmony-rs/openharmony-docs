@@ -1082,6 +1082,11 @@ let bundleInfoGetFlag: number = bundleManager.BundleInfoGetFlag.WITH_APPLICATION
   | bundleManager.BundleInfoGetFlag.WITH_SIGNATURE_INFO;
 bundleManager.getInstalledBundleList(wantTemp, accountId, bundleInfoGetFlag).then((result) => {
   console.info('Succeeded in getting installed bundle list.');
+  // 遍历已安装应用，读取应用UID
+  for (let i = 0; i < result.length; i++) {
+    let appUid: number = result[i].appInfo.appUid;
+    console.info(`bundleName: ${result[i].name}, appUid: ${appUid}`);
+  }
 }).catch((err: BusinessError) => {
   console.error(`Failed to get installed bundle list. Code is ${err.code}, message is ${err.message}`);
 });
@@ -1674,6 +1679,7 @@ try {
 | appIndex    | number    | 是   | 否   | 应用包的分身索引标识，仅在分身应用中生效。 |
 | installSource    | string    | 是   | 否   | 应用程序的安装来源，支持的取值如下：<br/> - pre-installed表示应用为第一次开机时安装的预置应用。<br/> - ota表示应用为系统升级时新增的预置应用。<br/> - recovery表示卸载后再恢复的预置应用。<br/> - bundleName表示应用由此包名对应的应用安装。<br/> - unknown表示应用安装来源未知。 |
 | releaseType      | string    | 是   | 否   | 标识应用打包时使用的SDK的发布类型。当前SDK的发布类型可能为Canary、Beta、Release，其中Canary和Beta可能通过序号进一步细分，例如Canary1、Canary2、Beta1、Beta2等。开发者可通过对比应用打包依赖的SDK发布类型和OS的发布类型（[deviceInfo.distributionOSReleaseType](../apis-basic-services-kit/js-apis-device-info.md)）来判断兼容性。 |
+| appUid | number | 是 | 否 | 应用程序的UID。当前版本该字段取值与uid相同。<br>**起始版本**：26.1.0|
 
 
 ## Resource<sup>20+</sup>

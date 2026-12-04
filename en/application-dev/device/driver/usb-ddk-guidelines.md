@@ -5,7 +5,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=f78ab21ce47ccf91f4a9260cbc609297b8e86f9f translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=a6d408810bff36c93c0f8322dfb125060e0b8f99 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## Overview
 
@@ -70,6 +70,10 @@ Before you get started, make necessary preparations by following instructions in
 | int32_t OH_Usb_GetDevices(struct Usb_DeviceArray *devices) | Obtains the USB device ID list. Ensure that the input pointer is valid and the number of devices does not exceed 128. To prevent resource leakage, release the member memory after usage. Besides, make sure that the obtained USB device ID has been filtered by **vid** in the driver configuration information.|
 | int32_t OH_Usb_ControlTransfer(uint64_t deviceID, const struct UsbControlRequestSetup *setupPacket, uint8_t *data, uint32_t timeout) | Performs USB control transfer. This API returns the result synchronously.|
 | int32_t OH_Usb_GetNonRootHubs(struct Usb_NonRootHubArray *nonRootHub) | Queries and returns the non-root hub list. Ensure that the input pointer is valid. It is recommended that the number of non-root hub IDs do not exceed 128 to prevent excessive memory usage. After using the struct, release the memory of its members; otherwise, resource leaks may occur.|
+| UsbDdkErrCode OH_Usb_CreateDeviceMemBuffer(uint64_t deviceId, uint32_t size, uint8_t \*\*buffer) | Creates a device memory buffer. To prevent resource leaks, call **OH_Usb_DestroyDeviceMemBuffer()** to destroy the buffer after use. |
+| UsbDdkErrCode OH_Usb_DestroyDeviceMemBuffer(uint8_t \*\*buffer) | Destroys a device memory buffer. To prevent resource leaks, destroy the buffer promptly after use. |
+| UsbDdkErrCode OH_Usb_WritePipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t writeLength, uint32_t \*transferredLength) | Sends a pipe write request. This synchronous API supports interrupt transfer and bulk transfer. |
+| UsbDdkErrCode OH_Usb_ReadPipe(const struct UsbRequestPipe \*pipe, uint8_t \*buffer, uint32_t bufferSize, uint32_t offset, uint32_t readLength, uint32_t \*transferredLength) | Sends a pipe read request. This synchronous API supports interrupt transfer and bulk transfer. |
 
 For details about the APIs, see [UsbDdk](../../reference/apis-driverdevelopment-kit/capi-usbddk.md).
 
@@ -219,7 +223,73 @@ libusb_ndk.z.so
     ret = OH_Usb_SendPipeRequest(&pipe, devMmap);
     ```
 
-6. Release resources.
+6. (Optional) Create a device memory buffer and send pipe requests using offsets.
+
+    In addition to using **OH_Usb_SendPipeRequest** for pipe transfer, you can create a device memory buffer using **OH_Usb_CreateDeviceMemBuffer**, then transfer data through the pipe using **OH_Usb_WritePipe** and **OH_Usb_ReadPipe**. The **offset** parameter specifies the starting position of data in the buffer for read and write operations. This approach is suitable for scenarios requiring efficient bulk data transfer, such as graphics tablets.
+
+    Call **OH_Usb_CreateDeviceMemBuffer** in **usb_ddk_api.h** to create a device memory buffer. This API allocates a buffer based on the device ID and the specified size. Use this buffer for subsequent data transfers with **OH_Usb_WritePipe** and **OH_Usb_ReadPipe**, specifying the starting position of data in the buffer through **offset**.
+
+    <!-- @[driver_usb_step8](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    // Call OH_Usb_CreateDeviceMemBuffer to create a device memory buffer.
+    UsbDdkErrCode ret = OH_Usb_CreateDeviceMemBuffer(g_devHandle, bufferSize, &g_devMemBuffer);
+    ```
+
+7. (Optional) Write data to the OUT endpoint of the USB device.
+
+    Call **OH_Usb_WritePipe** in **usb_ddk_api.h** to write data to the specified endpoint of the device. This synchronous API supports interrupt transfer and bulk transfer. Use **UsbRequestPipe** to specify the interface handle, endpoint address, and timeout. The **buffer** parameter is the buffer created using **OH_Usb_CreateDeviceMemBuffer**, **offset** specifies the starting position of data in the buffer, and **writeLength** specifies the length of data to write.
+
+    <!-- @[driver_usb_step9](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    // Call OH_Usb_WritePipe to write data to the OUT endpoint.
+    struct UsbRequestPipe pipe;
+    pipe.interfaceHandle = g_interfaceHandle;
+    pipe.endpoint = g_dataEpOut;
+    pipe.timeout = PIPE_TIMEOUT_MS;
+    uint32_t transferredLength = 0;
+    errCode = OH_Usb_WritePipe(&pipe, writeBuffer, bufferSize, 0, sizeof(writeData), &transferredLength);
+    ```
+
+8. (Optional) Read data from the USB device.
+
+    Call **OH_Usb_ReadPipe** in **usb_ddk_api.h** to read data from the specified endpoint of the device. This synchronous API supports interrupt transfer and bulk transfer. As with **OH_Usb_WritePipe**, use **UsbRequestPipe** to specify the pipe parameters. The **buffer** parameter is the device memory buffer, **offset** specifies the starting position for writing data into the buffer, and **readLength** specifies the expected length of data to read. After the read operation, obtain the actual length of transferred data from the **transferredLength** output parameter.
+
+    <!-- @[driver_usb_step10](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    struct UsbRequestPipe pipe;
+    pipe.interfaceHandle = g_interfaceHandle;
+    pipe.endpoint = g_dataEp;
+    pipe.timeout = 4; // Interrupt transfer timeout interval, which must be the same as the bInterval value of the handwriting tablet.
+    // Call OH_Usb_ReadPipe to read data from the graphics tablet.
+    uint32_t transferredLength = 0;
+    ret = OH_Usb_ReadPipe(&pipe, g_devMemBuffer, bufferSize, 0, bufferSize, &transferredLength);
+    ```
+
+9. Destroy the device memory buffer.
+
+    After using the device memory buffer, call **OH_Usb_DestroyDeviceMemBuffer** in **usb_ddk_api.h** to destroy it promptly and prevent resource leaks.
+
+    <!-- @[driver_usb_step11](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/DriverDevelopmentKit/UsbDriverDemo/entry/src/main/cpp/hello.cpp) -->  
+    
+    ``` C++
+    // Destroy the device memory buffer.
+    UsbDdkErrCode ret = OH_Usb_DestroyDeviceMemBuffer(&g_devMemBuffer);
+    if (ret != USB_DDK_SUCCESS) {
+        OH_LOG_ERROR(LOG_APP, "OH_Usb_DestroyDeviceMemBuffer failed, ret=%{public}d", ret);
+    }
+    // Release the USB interface.
+    int32_t releaseRet = OH_Usb_ReleaseInterface(g_interfaceHandle);
+    if (releaseRet != 0) {
+        OH_LOG_ERROR(LOG_APP, "ReleaseInterface failed %{public}d", releaseRet);
+    }
+    // Release the UsbDdk.
+    OH_Usb_Release();
+    ```
+
+10. Release resources.
 
     After all requests are processed and before the application exits, call **OH_Usb_DestroyDeviceMemMap** of **usb_ddk_api.h** to destroy the buffer, call **OH_Usb_ReleaseInterface** to release the USB interface, and call **OH_Usb_Release** to release the UsbDdk.
 
@@ -237,7 +307,7 @@ libusb_ndk.z.so
     OH_Usb_Release();
     ```
 
-7. (Optional) Obtain the USB device list.
+11. (Optional) Obtain the USB device list.
 
     After the driver is started, call **OH_Usb_GetDevices** to obtain the device ID that matches the VID in the driver configuration for subsequent application development. (VID is the ID of the device vendor and is configured in the driver application to indicate the applicable devices. The queried device IDs need to be filtered by VID.)
 

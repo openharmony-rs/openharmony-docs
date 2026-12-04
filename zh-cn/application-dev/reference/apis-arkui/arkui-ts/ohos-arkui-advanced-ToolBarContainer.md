@@ -81,12 +81,13 @@ ToolBarContainer组件，用于承载一个或多个浮动工具栏，支持停�
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| toolBarList | [AdvancedToolBarV2Item](ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)\[] | 否 | 否 | 工具栏子项列表，子项能力与普通ToolBarV2高级工具栏一致。<br/>装饰器类型：@Trace |
+| toolBarList | [AdvancedToolBarV2Item](ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2item)\[] | 否 | 否 | 工具栏子项列表，子项能力与普通ToolBarV2高级工具栏一致。<br/>**装饰器类型：** @Trace |
 | initialParams | [ToolBarInitialParams](#toolbarinitialparams) | 否 | 否 | 工具栏初始停靠位置、布局和状态。 |
-| advancedToolBarModifier | [AdvancedToolBarV2Modifier](ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2modifier) | 否 | 否 | 高级工具栏属性，用于设置主轴长度、交叉轴长度、布局方向、工具栏样式和溢出菜单样式。<br/>装饰器类型：@Trace |
-| floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置，包括拖拽开关、可停靠热区、角热区类型和最小化配置。<br/>默认值：undefined，即使用默认悬浮行为。<br/>装饰器类型：@Trace |
+| advancedToolBarModifier | [AdvancedToolBarV2Modifier](ohos-arkui-advanced-ToolBarV2.md#advancedtoolbarv2modifier) | 否 | 否 | 高级工具栏属性，用于设置主轴长度、交叉轴长度、布局方向、工具栏样式和溢出菜单样式。<br/>**装饰器类型：** @Trace |
+| floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置，包括拖拽开关、可停靠热区、角热区类型和最小化配置。<br/>默认值：undefined，即使用默认悬浮行为。<br/>**装饰器类型：** @Trace |
 | controller | [ToolBarController](#toolbarcontroller) | 否 | 是 | 工具栏控制器，用于命令式切换状态、停靠和查询当前状态。<br/>默认值：undefined，即不传入控制器。需要主动控制工具栏时，应传入由开发者持有的控制器实例。 |
-| callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。<br/>装饰器类型：@Trace |
+| callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。<br/>**装饰器类型：** @Trace |
+| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 用于控制工具栏显隐的控制器。<br/>默认值：undefined，即不控制工具栏显隐。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -128,6 +129,7 @@ ToolBarConfigs的构造函数。
 | floatingConfigs | [ToolBarFloatingConfigs](#toolbarfloatingconfigs) | 否 | 是 | 悬浮行为配置。<br/>默认值：undefined，即使用默认悬浮行为。 |
 | controller | [ToolBarController](#toolbarcontroller) | 否 | 是 | 工具栏控制器。<br/>默认值：undefined，即不传入控制器。 |
 | callbacks | [ToolBarCallbacks](#toolbarcallbacks) | 否 | 是 | 工具栏回调集合。<br/>默认值：undefined，即不注册回调。 |
+| hideController | [ToolBarHideController](#toolbarhidecontroller) | 否 | 是 | 用于控制工具栏显隐的控制器。<br/>默认值：undefined，即不控制工具栏显隐。 |
 
 ## ToolBarInitialParams
 
@@ -173,10 +175,10 @@ ToolBarConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| draggable | boolean | 否 | 是 | 是否允许拖拽。true表示允许[FLOATING](#toolbarstate)和[MINIMIZED](#toolbarstate)状态的工具栏拖拽；false表示忽略拖拽手势，且不触发拖拽回调。<br/>默认值：true。<br/>当工具栏数量大于2时，拖拽手势不生效，其余能力不受影响。<br/>装饰器类型：@Trace |
-| dockAreas | [DockArea](#dockarea)\[] | 否 | 是 | 拖拽释放时允许停靠的热区集合。该配置不影响[setDock](#setdock)命令。<br/>默认值：DockArea的全部边和角。<br/>装饰器类型：@Trace |
-| minimizeConfigs | [ToolBarMinimizeConfigs](#toolbarminimizeconfigs) | 否 | 是 | 最小化配置。<br/>默认值：undefined，即使用默认最小化配置。<br/>装饰器类型：@Trace |
-| cornerMode | [DockCornerMode](#dockcornermode) | 否 | 是 | 角热区类型。<br/>默认值：DockCornerMode.MINIMIZE。<br/>装饰器类型：@Trace |
+| draggable | boolean | 否 | 是 | 是否允许拖拽。true表示允许[FLOATING](#toolbarstate)和[MINIMIZED](#toolbarstate)状态的工具栏拖拽；false表示忽略拖拽手势，且不触发拖拽回调。<br/>默认值：true。<br/>当工具栏数量大于2时，仅拖拽手势不生效，停靠、避让等其余能力不受影响。<br/>**装饰器类型：** @Trace |
+| dockAreas | [DockArea](#dockarea)\[] | 否 | 是 | 拖拽释放时允许停靠的热区集合。该配置不影响[setDock](#setdock)命令。<br/>默认值：DockArea的全部边和角。<br/>**装饰器类型：** @Trace |
+| minimizeConfigs | [ToolBarMinimizeConfigs](#toolbarminimizeconfigs) | 否 | 是 | 最小化配置。<br/>默认值：undefined，即使用默认最小化配置。<br/>**装饰器类型：** @Trace |
+| cornerMode | [DockCornerMode](#dockcornermode) | 否 | 是 | 角热区类型。<br/>默认值：DockCornerMode.MINIMIZE。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -243,13 +245,13 @@ ToolBarFloatingConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined，即不显示自定义文本。<br/>装饰器类型：@Trace |
-| icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用首个激活态子项的图标，无激活态子项时使用首个非激活态子项的图标。<br/>默认值：undefined。<br/>装饰器类型：@Trace |
-| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：$r('sys.color.font_primary')。<br/>装饰器类型：@Trace |
-| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：$r('sys.color.icon_primary')。<br/>装饰器类型：@Trace |
-| builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。<br/>装饰器类型：@Trace |
-| iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，表示不设置图标尺寸，图标使用默认尺寸。<br/>装饰器类型：@Trace |
-| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined。<br/>装饰器类型：@Trace |
+| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用当前组首个激活态子项的图标，无激活态子项时使用当前组首个非激活态子项的图标。<br/>默认值：undefined。<br/>**装饰器类型：** @Trace |
+| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：undefined，使用$r('sys.color.font_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：undefined，使用$r('sys.color.icon_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。<br/>**装饰器类型：** @Trace |
+| iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，取对应工具栏上图标的尺寸。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined，取工具栏的交叉轴长度。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -285,17 +287,17 @@ ToolBarMinimizeConfigs的构造函数。
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined，即不显示自定义文本。 |
-| icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用首个激活态子项的图标，无激活态子项时使用首个非激活态子项的图标。<br/>默认值：undefined。 |
-| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：$r('sys.color.font_primary')。 |
-| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：$r('sys.color.icon_primary')。 |
+| text | [ResourceStr](ts-types.md#resourcestr) | 否 | 是 | 悬浮球文本。builder未配置时生效。<br/>默认值：undefined。当悬浮球图标来源于工具栏子项时，显示该子项的文本；否则不显示文本。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。 |
+| icon | [ResourceStr](ts-types.md#resourcestr) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) | 否 | 是 | 悬浮球图标。builder未配置时生效；未配置时，优先使用当前组首个激活态子项的图标，无激活态子项时使用当前组首个非激活态子项的图标。<br/>默认值：undefined。 |
+| textColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球文本颜色。<br/>默认值：undefined，使用$r('sys.color.font_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。 |
+| iconColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | 否 | 是 | 悬浮球图标颜色。<br/>默认值：undefined，使用$r('sys.color.icon_primary')。<br/>仅在配置了[minimizeConfigs](#toolbarminimizeconfigs)的自定义内容时生效。<br/>异常值按默认值处理。 |
 | builder | [CustomBuilder](ts-types.md#custombuilder8) | 否 | 是 | 悬浮球自定义内容构造器。配置后icon和text不生效。<br/>默认值：undefined，即不使用自定义内容。 |
-| iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，表示不设置图标尺寸，图标使用默认尺寸。 |
-| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined。 |
+| iconSize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 图标尺寸。<br/>单位：vp。<br/>默认值：undefined，取对应工具栏上图标的尺寸。<br/>异常值按默认值处理。 |
+| buoySize | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 最小化悬浮球的直径。<br/>单位：vp。<br/>默认值：undefined，取工具栏的交叉轴长度。<br/>异常值按默认值处理。 |
 
 ## ToolBarController
 
-工具栏控制器。开发者持有控制器实例并传入[ToolBarConfigs](#toolbarconfigs)后，可通过该实例切换状态、设置停靠位置以及查询当前状态和布局方向。不合法的命令会被静默忽略，不触发状态变化回调，也不抛出异常。
+工具栏控制器。开发者持有控制器实例并传入[ToolBarConfigs](#toolbarconfigs)后，可通过该实例切换状态、设置停靠位置以及查询当前状态和布局方向。不合法的命令会被静默忽略，不触发状态变化回调，也不抛出异常。若控制器未绑定到工具栏，getDockArea()返回DockArea.BOTTOM，getDirection()返回Axis.Horizontal，getState()返回ToolBarState.FLOATING，其余void返回值的方法调用不生效。不支持将同一个ToolBarController绑定到多个工具栏。
 
 **起始版本：** 26.1.0
 
@@ -386,7 +388,7 @@ restore(): void
 
 getState(): ToolBarState
 
-查询工具栏当前状态。
+查询工具栏当前状态。未绑定到工具栏时，返回ToolBarState.FLOATING。
 
 **起始版本：** 26.1.0
 
@@ -406,7 +408,7 @@ getState(): ToolBarState
 
 getDockArea(): DockArea
 
-查询工具栏当前停靠位置。
+查询工具栏当前停靠位置。未绑定到工具栏时，返回DockArea.BOTTOM。
 
 **起始版本：** 26.1.0
 
@@ -426,7 +428,7 @@ getDockArea(): DockArea
 
 getDirection(): Axis
 
-查询工具栏当前布局方向。
+查询工具栏当前布局方向。未绑定到工具栏时，返回Axis.Horizontal。
 
 **起始版本：** 26.1.0
 
@@ -441,6 +443,255 @@ getDirection(): Axis
 | 类型 | 说明 |
 | ---- | ---- |
 | [Axis](ts-appendix-enums.md#axis) | 当前布局方向。 |
+
+## ToolBarHideController
+
+工具栏显隐控制器。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### getVisibility
+
+getVisibility(): Visibility
+
+获取当前显隐状态。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| [Visibility](ts-appendix-enums.md#visibility) | 当前显隐状态。 |
+
+### hide
+
+hide(): void
+
+隐藏工具栏。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### show
+
+show(): void
+
+显示工具栏。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## ToolBarScrollController
+
+跟随滚动事件控制工具栏显隐的控制器。
+
+**起始版本：** 26.1.0
+
+**装饰器类型：** @ObservedV2
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+### 属性
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 否 | 当前隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。<br/>异常值按默认值处理。<br/>**装饰器类型：** @Trace |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 是 | 驱动显隐的滚动控制器。<br/>默认值：undefined，表示无滚动控制器。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 否 | 触发隐藏/显示的滚动偏移阈值。<br/>默认值：56vp。<br/>异常值按默认值处理。 |
+| onWillScroll | [OnWillScrollCallback](ts-container-scrollable-common.md#onwillscrollcallback12) | 是 | 否 | 驱动显隐的滚动回调。与通用滚动组件的[onWillScroll](ts-container-scrollable-common.md#onwillscroll12)回调匹配，可直接传它们的onWillScroll属性。 |
+| onScrollStop | [VoidCallback](ts-types.md#voidcallback12) | 是 | 否 | 驱动显隐的滚动停止回调。 |
+| onScrollEdge | [OnScrollEdgeCallback](ts-container-scroll.md#onscrolledgecallback18) | 是 | 否 | 驱动显隐的滚动边缘回调。 |
+
+### constructor
+
+constructor(hideMode?: ToolBarHideMode, scroller?: Scroller, hideOffsetThreshold?: LengthMetrics)
+
+构造ToolBarScrollController实例。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| hideMode | [ToolBarHideMode](#toolbarhidemode) | 否 | 初始隐藏模式。<br/>默认值：ToolBarHideMode.DEFAULT。 |
+| scroller | [Scroller](ts-container-scroll.md#scroller) | 否 | 驱动显隐的滚动控制器。<br/>默认值：undefined，表示无滚动控制器。 |
+| hideOffsetThreshold | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 偏移阈值，默认单位为vp。<br/>默认值：56vp。 |
+
+**示例：**
+
+```ts
+import {
+  ToolBarContainer,
+  ToolBarConfigs,
+  ToolBarState,
+  DockArea,
+  ToolBarScrollController,
+  ToolBarHideMode,
+  AdvancedToolBarV2Item,
+  ToolBarV2ItemText,
+  ToolBarV2SymbolGlyph,
+  ToolBarV2ItemPlacement,
+  SymbolGlyphModifier,
+  promptAction
+} from '@kit.ArkUI';
+
+@Entry
+@ComponentV2
+struct ToolBarScrollSample {
+  private scroller: Scroller = new Scroller();
+
+  // 初始化ToolBarScrollController：SCROLL_UP表示向上滚动隐藏、向下滚动显示。
+  private scrollController: ToolBarScrollController =
+    new ToolBarScrollController(ToolBarHideMode.SCROLL_UP, this.scroller);
+
+  private listItems: string[] = this.buildListItems();
+
+  // 工具栏配置：将scrollController作为hideController传入。
+  private toolbarConfig: ToolBarConfigs = new ToolBarConfigs({
+    toolBarList: [
+      new AdvancedToolBarV2Item({
+        content: new ToolBarV2ItemText({ text: 'Cut' }),
+        icon: new ToolBarV2SymbolGlyph({
+          normal: new SymbolGlyphModifier($r('sys.symbol.cut'))
+        }),
+        groupID: 'main',
+        placement: ToolBarV2ItemPlacement.MAIN,
+        action: () => {
+          promptAction.showToast({ message: 'Cut' });
+        }
+      }),
+      new AdvancedToolBarV2Item({
+        content: new ToolBarV2ItemText({ text: 'Copy' }),
+        icon: new ToolBarV2SymbolGlyph({
+          normal: new SymbolGlyphModifier($r('sys.symbol.paperplane'))
+        }),
+        groupID: 'main',
+        placement: ToolBarV2ItemPlacement.MAIN,
+        action: () => {
+          promptAction.showToast({ message: 'Copy' });
+        }
+      }),
+      new AdvancedToolBarV2Item({
+        content: new ToolBarV2ItemText({ text: 'Delete' }),
+        icon: new ToolBarV2SymbolGlyph({
+          normal: new SymbolGlyphModifier($r('sys.symbol.trash'))
+        }),
+        groupID: 'main',
+        placement: ToolBarV2ItemPlacement.MAIN,
+        action: () => {
+          promptAction.showToast({ message: 'Delete' });
+        }
+      })
+    ],
+    initialParams: {
+      dockArea: DockArea.BOTTOM,
+      state: ToolBarState.FLOATING
+    },
+    hideController: this.scrollController
+  });
+
+  private buildListItems(): string[] {
+    let items: string[] = [];
+    for (let i = 1; i <= 40; i++) {
+      items.push(`列表项 ${i}`);
+    }
+    return items;
+  }
+
+  build() {
+    Stack() {
+      ToolBarContainer({
+        toolbars: [this.toolbarConfig]
+      }) {
+        Column() {
+          Text('ToolBarScrollController Sample')
+            .fontSize(20)
+            .fontWeight(FontWeight.Bold)
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .margin({ top: 16, bottom: 8 })
+          Text('向上滚动隐藏工具栏，向下滚动显示，滚动到边缘强制显示')
+            .fontSize(12)
+            .fontColor('#666666')
+            .width('100%')
+            .textAlign(TextAlign.Center)
+            .margin({ bottom: 8 })
+          // 开发者的Scroll组件上监听回调，并透传给hideController。
+          Scroll(this.scroller) {
+            Column() {
+              ForEach(this.listItems, (item: string) => {
+                Text(item)
+                  .fontSize(14)
+                  .padding({ top: 16, bottom: 16, left: 16 })
+                  .width('100%')
+                  .backgroundColor('#FFFFFF')
+                  .borderRadius(8)
+                  .margin({ bottom: 8 })
+              }, (item: string) => item)
+            }
+            .padding({ left: 12, right: 12 })
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .scrollBar(BarState.Auto)
+          .onWillScroll((xOffset: number, yOffset: number, scrollState: ScrollState, scrollSource: ScrollSource) => {
+            this.scrollController.onWillScroll(yOffset, scrollState, scrollSource);
+          })
+          .onScrollStop(() => {
+            this.scrollController.onScrollStop();
+          })
+          .onScrollEdge((edge: Edge) => {
+            this.scrollController.onScrollEdge(edge);
+          })
+        }
+        .width('100%')
+        .height('100%')
+      }
+    }
+    .width('100%')
+    .height('100%')
+    .backgroundColor('#F1F3F5')
+  }
+}
+```
 
 ## ToolBarCallbacks
 
@@ -564,10 +815,10 @@ type ToolBarDockCallback = (area: DockArea, direction: Axis) => void
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| dockOffset | [ToolBarDockOffsetOptions](#toolbardockoffsetoptions) | 否 | 是 | 工具栏与容器各边之间的停靠偏移。边停靠时使用对应边的偏移，角停靠时分别使用两条邻边的偏移。<br/>单位：vp。<br/>默认值：undefined，即各边使用默认偏移。<br/>装饰器类型：@Trace |
-| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 多个工具栏之间的间距。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。<br/>装饰器类型：@Trace |
-| safeArea | [ToolBarSafeAreaOptions](#toolbarsafeareaoptions) | 否 | 是 | 业务内容的逐边避让策略，用于容器内业务内容与工具栏之间的布局避让。<br/>默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。<br/>装饰器类型：@Trace |
-| adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 跟手模式。<br/>默认值：HandednessAdaptationMode.NONE。<br/>装饰器类型：@Trace |
+| dockOffset | [ToolBarDockOffsetOptions](#toolbardockoffsetoptions) | 否 | 是 | 工具栏与容器各边之间的停靠偏移。边停靠时使用对应边的偏移，角停靠时分别使用两条邻边的偏移。<br/>单位：vp。<br/>默认值：undefined，即各边使用默认偏移。<br/>**装饰器类型：** @Trace |
+| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 工具栏之间的避让间隔。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。<br/>**装饰器类型：** @Trace |
+| safeArea | [ToolBarSafeAreaOptions](#toolbarsafeareaoptions) | 否 | 是 | 业务内容的逐边避让策略，用于容器内业务内容与工具栏之间的布局避让。<br/>默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。<br/>**装饰器类型：** @Trace |
+| adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 跟手模式。<br/>默认值：HandednessAdaptationMode.NONE。<br/>**装饰器类型：** @Trace |
 
 ### constructor
 
@@ -604,7 +855,7 @@ ToolBarContainerConfigs的构造函数。
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | dockOffset | [ToolBarDockOffsetOptions](#toolbardockoffsetoptions) | 否 | 是 | 工具栏与容器各边之间的停靠偏移。<br/>单位：vp。<br/>默认值：undefined，即各边使用默认偏移。 |
-| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 多个工具栏之间的间距。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。 |
+| gutter | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 否 | 是 | 工具栏之间的避让间隔。<br/>单位：vp。<br/>默认值：根据容器宽度自适应调整。 |
 | safeArea | [ToolBarSafeAreaOptions](#toolbarsafeareaoptions) | 否 | 是 | 业务内容的逐边避让策略。<br/>默认值：undefined，即四边均为ToolBarSafeAreaMode.NONE。 |
 | adaptToHandedness | [HandednessAdaptationMode](#handednessadaptationmode) | 否 | 是 | 跟手模式。<br/>默认值：HandednessAdaptationMode.NONE。 |
 
@@ -681,6 +932,26 @@ ToolBarContainerConfigs的构造函数。
 | FLOATING | 1 | 工具栏处于浮动状态，可被拖拽。 |
 | MINIMIZED | 2 | 工具栏被最小化为悬浮球。 |
 
+## ToolBarHideMode
+
+工具栏滚动隐藏模式，用于配置ToolBarScrollController在滚动时隐藏或显示工具栏的行为。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| DEFAULT | 0 | 不跟随滚动隐藏/显示。 |
+| SCROLL_UP | 1 | 内容向上滚动时隐藏工具栏。 |
+| SCROLL_DOWN | 2 | 内容向下滚动时隐藏工具栏。 |
+| SCROLL_UP_WITHMINI | 3 | 内容向上滚动时隐藏工具栏，并支持最小化为浮标的工具栏隐藏。 |
+| SCROLL_DOWN_WITHMINI | 4 | 内容向下滚动时隐藏工具栏，并支持最小化为浮标的工具栏隐藏。 |
+
 ## DockArea
 
 工具栏停靠位置枚举。
@@ -723,7 +994,7 @@ ToolBarContainerConfigs的构造函数。
 
 ## ToolBarSafeAreaMode
 
-业务内容避让策略枚举。
+业务内容避让策略枚举。效果请参考[示例2](#示例2toolbarsafeareamode避让策略与背景延伸)。
 
 **起始版本：** 26.1.0
 
@@ -737,7 +1008,8 @@ ToolBarContainerConfigs的构造函数。
 | ---- | -- | ---- |
 | NONE | 0 | 不进行避让，工具栏覆盖在业务内容上方。 |
 | PADDING | 1 | 通过内边距使业务内容和背景均避开工具栏区域。 |
-| SAFEAREA_PADDING | 2 | 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可延伸至工具栏下方。 |
+| SAFEAREA_PADDING | 2 | 通过安全区内边距使可交互内容避开工具栏区域，业务内容背景可通过对背景节点设置宽高[LayoutPolicy.matchParent](ts-universal-attributes-size.md#layoutpolicy15)及[ignoreLayoutSafeArea](ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)延伸至工具栏下方。 |
+
 
 ## 示例
 
@@ -848,3 +1120,170 @@ struct ToolBarContainerExample {
 ```
 
 ![zh-cn_image_ToolBarContainer_example01](figures/image-toolbarcontainer-example01.png)
+
+### 示例2（ToolBarSafeAreaMode避让策略与背景延伸）
+
+该示例使用ToolBarContainer创建一个底部停靠的工具栏，通过[ToolBarSafeAreaOptions](#toolbarsafeareaoptions)设置四边避让策略，并支持点击按钮在[ToolBarSafeAreaMode](#toolbarsafeareamode)的NONE、PADDING、SAFEAREA_PADDING之间循环切换。容器内第一个子节点为Stack，Stack中的背景节点通过设置宽高[LayoutPolicy.matchParent](ts-universal-attributes-size.md#layoutpolicy15)及[ignoreLayoutSafeArea](ts-universal-attributes-expand-safe-area.md#ignorelayoutsafearea20)延伸至工具栏下方。
+
+```ts
+import {
+  ToolBarContainer,
+  ToolBarController,
+  DockArea,
+  ToolBarConfigs,
+  ToolBarState,
+  ToolBarContainerConfigs,
+  ToolBarSafeAreaMode,
+  ToolBarV2ItemState,
+  AdvancedToolBarV2Item,
+  ToolBarV2ItemPlacement,
+  ToolBarV2ItemText,
+  promptAction,
+  SymbolGlyphModifier,
+  ToolBarV2SymbolGlyph
+} from '@kit.ArkUI';
+
+@Entry
+@ComponentV2
+struct ToolBarContainerSafeAreaExample {
+  private controller = new ToolBarController();
+
+  private togglePin(): void {
+    if (this.controller.getState() === ToolBarState.FLOATING) {
+      this.controller.pin();
+      this.item1.state = ToolBarV2ItemState.ACTIVATE;
+    } else {
+      this.controller.unpin();
+      this.item1.state = ToolBarV2ItemState.ENABLE;
+    }
+  }
+
+  @Local
+  private item1: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+    content: new ToolBarV2ItemText({ text: 'Pin' }),
+    // 引用系统图标资源。
+    icon: new ToolBarV2SymbolGlyph({
+      normal: new SymbolGlyphModifier($r('sys.symbol.pin')),
+      activated: new SymbolGlyphModifier($r('sys.symbol.pin_fill')),
+    }),
+    groupID: 'A',
+    state: ToolBarV2ItemState.ENABLE,
+    placement: ToolBarV2ItemPlacement.LEADING,
+    action: () => {
+      this.togglePin();
+    }
+  })
+  @Local
+  private item2: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+    content: new ToolBarV2ItemText({ text: 'Edit' }),
+    // 引用系统图标资源。
+    icon: new ToolBarV2SymbolGlyph({
+      normal: new SymbolGlyphModifier($r('sys.symbol.cut')),
+    }),
+    groupID: 'A',
+    action: () => {
+      promptAction.showToast({ message: 'edit' })
+    }
+  })
+  @Local
+  private item3: AdvancedToolBarV2Item = new AdvancedToolBarV2Item({
+    content: new ToolBarV2ItemText({ text: 'Delete' }),
+    // 引用系统图标资源。
+    icon: new ToolBarV2SymbolGlyph({
+      normal: new SymbolGlyphModifier($r('sys.symbol.trash')),
+    }),
+    groupID: 'A',
+    action: () => {
+      promptAction.showToast({ message: 'delete' })
+    }
+  })
+  private toolbarConfig: ToolBarConfigs = new ToolBarConfigs({
+    toolBarList: [this.item1, this.item2, this.item3],
+    controller: this.controller,
+    initialParams: {
+      dockArea: DockArea.BOTTOM
+    }
+  })
+  @Local
+  private currentMode: ToolBarSafeAreaMode = ToolBarSafeAreaMode.NONE;
+  @Local
+  private containerConfigs: ToolBarContainerConfigs = new ToolBarContainerConfigs({
+    safeArea: {
+      top: ToolBarSafeAreaMode.NONE,
+      right: ToolBarSafeAreaMode.NONE,
+      bottom: ToolBarSafeAreaMode.NONE,
+      left: ToolBarSafeAreaMode.NONE
+    }
+  });
+
+  private switchSafeAreaMode(): void {
+    // 在NONE、PADDING、SAFEAREA_PADDING之间循环切换四边避让策略。
+    if (this.currentMode === ToolBarSafeAreaMode.NONE) {
+      this.currentMode = ToolBarSafeAreaMode.PADDING;
+    } else if (this.currentMode === ToolBarSafeAreaMode.PADDING) {
+      this.currentMode = ToolBarSafeAreaMode.SAFEAREA_PADDING;
+    } else {
+      this.currentMode = ToolBarSafeAreaMode.NONE;
+    }
+    this.containerConfigs.safeArea = {
+      top: this.currentMode,
+      right: this.currentMode,
+      bottom: this.currentMode,
+      left: this.currentMode
+    };
+  }
+
+  private modeLabel(): string {
+    if (this.currentMode === ToolBarSafeAreaMode.NONE) {
+      return 'NONE';
+    } else if (this.currentMode === ToolBarSafeAreaMode.PADDING) {
+      return 'PADDING';
+    }
+    return 'SAFEAREA_PADDING';
+  }
+
+  build() {
+    Stack() {
+      ToolBarContainer({
+        toolbars: [this.toolbarConfig],
+        containerConfigs: this.containerConfigs
+      }) {
+        Stack() {
+          // 背景节点：设置宽高matchParent并忽略布局安全区，使背景延伸至工具栏下方。
+          Column()
+            .width(LayoutPolicy.matchParent)
+            .height(LayoutPolicy.matchParent)
+            .backgroundColor('rgb(217, 217, 217)')
+            .ignoreLayoutSafeArea([LayoutSafeAreaType.SYSTEM], [LayoutSafeAreaEdge.BOTTOM])
+
+          // 内容节点：可交互内容在避让策略下避开工具栏区域。
+          Column() {
+            Text('Content')
+              .fontSize(20)
+              .fontWeight(FontWeight.Bold)
+            Text(`当前避让策略：${this.modeLabel()}`)
+              .fontSize(16)
+              .margin({ top: 8 })
+            Button('切换四边避让策略')
+              .margin({ top: 16 })
+              .onClick(() => {
+                this.switchSafeAreaMode();
+              })
+          }
+          .borderWidth(1)
+          .width('100%')
+          .height('100%')
+          .alignItems(HorizontalAlign.Center)
+          .justifyContent(FlexAlign.Center)
+        }
+        .width('100%')
+        .height('100%')
+      }
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![zh-cn_image_ToolBarContainer_example02](figures/image-toolbarcontainer-example02.gif)

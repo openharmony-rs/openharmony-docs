@@ -4,7 +4,7 @@
 <!--Owner: @zgene94-->
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 概述
 
@@ -31,7 +31,7 @@
 | [int32_t OH_Hid_DestroyDevice(int32_t deviceId)](#oh_hid_destroydevice) | 销毁设备。必须与[OH_Hid_CreateDevice](#oh_hid_createdevice)成对使用，只能销毁由当前调用者创建的设备。 |
 | [int32_t OH_Hid_Init(void)](#oh_hid_init) | 初始化HID DDK。必须在使用其他所有HID DDK方法之前调用此方法。不再使用任何HID DDK功能时，必须调用[OH_Hid_Release](#oh_hid_release)释放资源。 |
 | [int32_t OH_Hid_Release(void)](#oh_hid_release) | 释放HID DDK。必须与[OH_Hid_Init](#oh_hid_init)成对使用。 |
-| [int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle **dev)](#oh_hid_open) | 打开deviceId和interfaceIndex指定的设备。在使用完毕后调用[OH_Hid_Close](#oh_hid_close)释放设备资源。 |
+| [int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle **dev)](#oh_hid_open) | 打开deviceId和interfaceIndex指定的设备。在使用完毕后或接口调用失败且dev输出参数已被赋值时，调用[OH_Hid_Close](#oh_hid_close)释放设备资源，避免内存泄漏。 |
 | [int32_t OH_Hid_Close(Hid_DeviceHandle **dev)](#oh_hid_close) | 关闭设备。必须与[OH_Hid_Open](#oh_hid_open)成对使用，适用于不再需要与HID设备通信时，释放设备资源的场景。 |
 | [int32_t OH_Hid_Write(Hid_DeviceHandle *dev, uint8_t *data, uint32_t length, uint32_t *bytesWritten)](#oh_hid_write) | 向设备写入HID报告。 |
 | [int32_t OH_Hid_ReadTimeout(Hid_DeviceHandle *dev, uint8_t *data, uint32_t bufSize, int timeout, uint32_t *bytesRead)](#oh_hid_readtimeout) | 在指定的超时时间内从设备读取报告。 |
@@ -179,7 +179,7 @@ int32_t OH_Hid_Open(uint64_t deviceId, uint8_t interfaceIndex, Hid_DeviceHandle 
 
 **描述**
 
-打开deviceId和interfaceIndex指定的设备。适用于需要与特定HID设备进行通信的场景，在使用完毕后调用[OH_Hid_Close](#oh_hid_close)释放设备资源。
+打开deviceId和interfaceIndex指定的设备。适用于需要与特定HID设备进行通信的场景，在使用完毕后或接口调用失败且dev输出参数已被赋值时，调用[OH_Hid_Close](#oh_hid_close)释放设备资源，避免内存泄漏。
 
 **需要权限：** ohos.permission.ACCESS_DDK_HID
 

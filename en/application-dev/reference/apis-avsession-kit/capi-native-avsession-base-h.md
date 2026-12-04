@@ -1,11 +1,11 @@
 # native_avsession_base.h
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6562fbd401d378f77bd26dc6da64bda65c04a650 translatedAt=2026-09-01T13:02:33.608Z pushedAt=2026-09-07T09:48:20.322Z -->
+<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-11-30T13:03:29.737Z pushedAt=2026-12-03T09:03:22.601Z nl=1 -->
 
 ## Overview
 
