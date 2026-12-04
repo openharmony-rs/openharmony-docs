@@ -57,7 +57,7 @@ cancelingUserAuthentication() {
     // 设置认证参数
     const authParam: userAuth.AuthParam = {
       challenge: randData,
-      authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE, userAuth.UserAuthType.FINGERPRINT],
+      authType: [userAuth.UserAuthType.PIN, userAuth.UserAuthType.FACE],
       authTrustLevel: userAuth.AuthTrustLevel.ATL3,
     };
     // 配置认证界面
