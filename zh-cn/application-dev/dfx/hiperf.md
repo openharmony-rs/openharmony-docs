@@ -244,8 +244,10 @@ Supported events for hardware:
 
 > **注意：**
 >
-> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。  
-> 从API version 24开始，PC通过终端hishell命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。
+>
+> 从API version 24开始，PC通过终端HiShell命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+>
 > 从API版本26.0.0开始，所有设备都可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
 
 **record命令参数说明**
@@ -321,8 +323,10 @@ $ hiperf record -p 267 -d 10 -s dwarf
 
 > **注意：**
 >
-> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。  
-> 从API version 24开始，PC通过终端hishell命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。
+>
+> 从API version 24开始，PC通过终端HiShell命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+>
 > 从API版本26.0.0开始，所有设备都可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
 
 **stat命令参数说明**
