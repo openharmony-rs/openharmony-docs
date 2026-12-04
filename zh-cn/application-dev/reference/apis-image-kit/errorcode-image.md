@@ -1080,6 +1080,24 @@ PixelMap对象被传递至另一个线程后，其使用权转移至该线程，
 
 不要在PixelMap对象被传递到另一个线程后仍在原线程调用该对象的接口。
 
+## 7600107 PixelMap NAPI操作失败
+
+**错误信息**
+
+PixelMap NAPI operation failed.
+
+**错误描述**
+
+PixelMap NAPI操作失败。
+
+**可能原因**
+
+获取调用信息、解析PixelMap对象或创建返回值时失败。
+
+**处理步骤**
+
+确认使用有效的PixelMap对象调用接口，仍失败时收集NAPI错误日志定位。
+
 ## 7600173 DMA内存不存在
 
 **错误信息**
@@ -1359,6 +1377,60 @@ Data conversion failed.
 
 1. 如果传入了一个缓冲区，检查缓冲区的大小是否符合预期。
 2. 检查PixelMap的像素数据和元数据是否正常。
+
+## 7600307 锁定可回收PixelMap内存失败
+
+**错误信息**
+
+Failed to pin purgeable PixelMap memory.
+
+**错误描述**
+
+锁定可回收PixelMap内存失败。
+
+**可能原因**
+
+像素内容重建失败，或底层返回异常的pin状态。
+
+**处理步骤**
+
+停止访问像素数据，检查重建日志，必要时重新解码创建PixelMap。
+
+## 7600308 解除可回收PixelMap内存锁定失败
+
+**错误信息**
+
+Failed to unpin purgeable PixelMap memory.
+
+**错误描述**
+
+解除可回收PixelMap内存锁定失败。
+
+**可能原因**
+
+pin计数已为0，或底层返回异常的pin状态。
+
+**处理步骤**
+
+检查pin/unpin调用配对及并发关系，避免重复unpin。
+
+## 7600309 查询PixelMap的可回收内存关联状态失败
+
+**错误信息**
+
+Failed to query the purgeable association status of the PixelMap.
+
+**错误描述**
+
+查询PixelMap的可回收内存关联状态失败。
+
+**可能原因**
+
+底层返回小于-1的异常pin状态值。
+
+**处理步骤**
+
+收集异常状态值及底层日志定位，不要将查询失败视为未关联。
 
 ## 7600501 不支持的分配器模式
 
