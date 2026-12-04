@@ -6967,7 +6967,7 @@ isPurgeable(): boolean
 
 | 类型    | 说明 |
 | ------- | ---- |
-| boolean | PixelMap是否关联可回收内存。true表示PixelMap已关联可回收内存，false表示PixelMap未关联可回收内存或功能未启用。 |
+| boolean | PixelMap是否关联可回收内存。true表示PixelMap已关联可回收内存或正在重建，false表示PixelMap未关联可回收内存或功能未启用。 |
 
 **错误码：**
 
