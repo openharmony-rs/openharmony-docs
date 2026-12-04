@@ -15,7 +15,7 @@ API接口的使用说明，包括参数使用限制和取值范围，请参考[h
 
 | 接口名 | 描述 |
 | -------- | -------- |
-| int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback) | 注册external_log日志文件管理者。 |
+| int OH_HiAppEvent_RegExternalLogCapacityReachedCallback(OH_HiAppEvent_ExternalLogCapacityReachedCallback callback) | 注册external_log日志管理者。 |
 
 ## 注册external_log日志管理者开发指导
 
