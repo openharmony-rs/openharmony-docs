@@ -44,7 +44,7 @@ target_link_libraries(entry PUBLIC libohaudiosuite.so)
 
 - 仅支持PCM格式的音频数据进行转换。
 - 回调数据大小限制：单次回调最多返回400KB数据，超出部分需要分多次返回。
-- 输出缓冲区容量：必须至少能容纳一个完整音频帧（采样率 × 声道数 × 采样格式字节数）。
+- 输出缓冲区容量：必须至少能容纳一个完整音频帧（声道数 × 采样格式字节数）。
 - 数据流结束处理：当输入回调函数返回`AUDIOCONVERTER_INPUT_DATA_FINISHED`表示输入数据已经输入完成时，仍需要继续调用[OH_AudioConverter_Process()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_process)直到`outputSize`为0，以确保所有缓存的转换数据都被输出。
 - 数据指针有效性：回调函数返回的数据指针在[OH_AudioConverter_Process()](../../reference/apis-audio-kit/capi-native-audio-converter-h.md#oh_audioconverter_process)返回前必须保持有效，不能在回调返回后立即释放。
 
