@@ -962,14 +962,14 @@ statistics.getUidTxBytes(20010038).then((stats: long) => {
  
 getUidRxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
  
-按网络类型获取指定应用自最近一次开机起的下行流量总和（单位：字节）。使用Promise异步回调。
+按网络类型获取指定应用从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
  
 > **说明：**
 >
 >- 仅当参数uid数值与接口调用方uid不同时需要申请，即查询非自身应用流量数据时需要申请。
->- 当前仅支持获取蜂窝网络和Wi-Fi网络两种网络类型的下行流量。返回对象中恒包含蜂窝网络和Wi-Fi网络对应的键，对应网络类型未产生流量时其值为0。
->- 双卡设备的蜂窝流量会合并计入蜂窝网络对应的键。
->- 各网络类型流量之和可能与[getUidRxBytes()](#statisticsgetuidrxbytes)的返回值不同，因为后者统计所有网络类型（如以太网）的流量；同时受内核统计口径差异影响，两者可能存在少量偏差。
+>- 当前仅支持获取蜂窝网络和Wi-Fi网络两种网络类型的下行流量。返回对象中始终包含蜂窝网络和Wi-Fi网络对应的键，对应网络类型未产生流量时其值为0。
+>- 多卡设备的蜂窝流量会合并计入蜂窝网络类型。
+>- 各网络类型流量之和可能与[getUidRxBytes()](#statisticsgetuidrxbytes-1)的返回值不同，因为后者统计所有网络类型（如蜂窝网络、Wi-Fi网络、以太网）的流量；同时受内核统计口径差异影响，两者可能存在少量偏差。
  
 **起始版本**：26.1.0
  
@@ -1013,7 +1013,7 @@ statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
   let statsMap: Record<string, number> = stats as Record<string, number>;
   let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
   let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
-  console.info(`getUidRxBytesByBearType succ, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
+  console.info(`getUidRxBytesByBearType success, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
 }).catch((err) => {
   let error: BusinessError = err as BusinessError;
   console.error(`getUidRxBytesByBearType error, code: ${error.code}, message: ${error.message}`);
@@ -1030,7 +1030,7 @@ statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
   let statsMap: Record<string, long> = stats as Record<string, long>;
   let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
   let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
-  console.info(`getUidRxBytesByBearType succ, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
+  console.info(`getUidRxBytesByBearType success, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
 }).catch((err) => {
   let error: BusinessError = err as BusinessError;
   console.error(`getUidRxBytesByBearType error, code: ${error.code}, message: ${error.message}`);
@@ -1040,15 +1040,15 @@ statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
 ## statistics.getUidTxBytesByBearType
  
 getUidTxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
- 
-按网络类型获取指定应用自最近一次开机起的上行流量总和（单位：字节）。使用Promise异步回调。
+
+按网络类型获取指定应用从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用Promise异步回调。
  
 > **说明：**
 >
 >- 仅当参数uid数值与接口调用方uid不同时需要申请，即查询非自身应用流量数据时需要申请。
->- 当前仅支持获取蜂窝网络和Wi-Fi网络两种网络类型的上行流量。返回对象中恒包含蜂窝网络和Wi-Fi网络对应的键，对应网络类型未产生流量时其值为0。
->- 双卡设备的蜂窝流量会合并计入蜂窝网络对应的键。
->- 各网络类型流量之和可能与[getUidTxBytes](#statisticsgetuidtxbytes)的返回值不同，因为后者统计所有网络类型（如以太网）的流量；同时受内核统计口径差异影响，两者可能存在少量偏差。
+>- 当前仅支持获取蜂窝网络和Wi-Fi网络两种网络类型的上行流量。返回对象中始终包含蜂窝网络和Wi-Fi网络对应的键，对应网络类型未产生流量时其值为0。
+>- 多卡设备的蜂窝流量会合并计入蜂窝网络类型。
+>- 各网络类型流量之和可能与[getUidTxBytes()](#statisticsgetuidtxbytes-1)的返回值不同，因为后者统计所有网络类型（如蜂窝网络、Wi-Fi网络、以太网）的流量；同时受内核统计口径差异影响，两者可能存在少量偏差。
  
 **起始版本**：26.1.0
  
@@ -1092,7 +1092,7 @@ statistics.getUidTxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
   let statsMap: Record<string, number> = stats as Record<string, number>;
   let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
   let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
-  console.info(`getUidTxBytesByBearType succ, cellular tx: ${cellularBytes}, wifi tx: ${wifiBytes}`);
+  console.info(`getUidTxBytesByBearType success, cellular tx: ${cellularBytes}, wifi tx: ${wifiBytes}`);
 }).catch((err: BusinessError) => {
   console.error(`getUidTxBytesByBearType error, code: ${err.code}, message: ${err.message}`);
 });
@@ -1108,7 +1108,7 @@ statistics.getUidTxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
   let statsMap: Record<string, long> = stats as Record<string, long>;
   let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
   let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
-  console.info(`getUidTxBytesByBearType succ, cellular tx: ${cellularBytes}, wifi tx: ${wifiBytes}`);
+  console.info(`getUidTxBytesByBearType success, cellular tx: ${cellularBytes}, wifi tx: ${wifiBytes}`);
 }).catch((err: BusinessError) => {
   console.error(`getUidTxBytesByBearType error, code: ${err.code}, message: ${err.message}`);
 });
@@ -1473,3 +1473,25 @@ type NetBearType = connection.NetBearType
 | txBytes   | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否  | 否 |流量上行数据(单位：字节)。 |
 | rxPackets | ArkTS-Dyn: number<br>ArkTS-Sta: long |否  | 否 |流量下行包个数。          |
 | txPackets | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否  | 否 |流量上行包个数。          |
+
+## NetBytesByBearType
+ 
+type NetBytesByBearType = Record<NetBearType, number>
+ 
+以网络类型为键的流量集合。
+ 
+> **说明：**
+>
+>- 集合中始终包含 BEARER_CELLULAR（蜂窝网络）和 BEARER_WIFI（Wi-Fi 网络）对应的键，对应网络类型未产生流量时其值为0。
+>- 其他网络类型（如以太网）对应的键当前不会返回。
+ 
+**起始版本**：26.1.0
+ 
+**模型约束**：此接口仅可在Stage模型下使用。
+ 
+**系统能力**：SystemCapability.Communication.NetManager.Core
+ 
+|       类型       |            说明             |
+| ---------------- | --------------------------- |
+| [NetBearType](#netbeartype12) | 键。网络类型。 |
+| number | 值。对应网络类型的流量总和（单位：字节）。 |
