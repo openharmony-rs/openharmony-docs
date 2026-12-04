@@ -14,13 +14,13 @@ status: active
 <!--Tester: @xdlinc-->
 <!--Adviser: @w_Machine_cc-->
 
-屏幕录制（Screen Capture）是Media Kit提供的核心能力之一，用于采集设备屏幕、窗口的图像以及设备内录、麦克风等音频源数据，并将采集到的音视频以**文件**或**原始码流**的形式输出，满足屏幕录制分享、会议共享、直播推流、在线教育等多样化场景需求。
+屏幕录制（Screen Capture）是Media Kit提供的核心能力之一，用于采集设备屏幕、窗口等视频源数据以及设备内录、麦克风等音频源数据，并将采集到的音视频以**文件**或**原始码流**的形式输出，满足屏幕录制分享、会议共享、在线教育等多样化场景需求。
 
 录屏模块与窗口（Window）、图形（Graphic）、显示管理（Display Manager）等模块协同完成整个音视频采集流程。
 
 ## 能力总览
 
-Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向C/C++开发者，支持将采集的音视频写入文件或输出原始码流（Buffer/Surface），便于将码流流转到其他模块做进一步处理（如编码、推流、桌面共享等），满足屏幕录制、会议共享、直播推流、桌面共享等需求。接口详情可参考[AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md)。
+Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向C/C++开发者，支持将采集的音视频写入文件或输出原始码流（Buffer/Surface），便于将码流流转到其他模块做进一步处理（如编码、推流、桌面共享等），满足屏幕录制、会议共享、桌面共享等需求。接口详情可参考[AVScreenCapture](../../reference/apis-media-kit/capi-avscreencapture.md)。
 
 ## 权限申请
 
@@ -140,7 +140,7 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 - **显示内容无变化**：当显示内容未发生变化时，系统不输出新的视频帧。
 - **虚拟扩展屏限制**：有内置屏的设备只能同时存在1个扩展屏幕；无内置屏的设备最多可同时存在2个扩展屏幕。
 
-## 相关文档
+## 相关资源
 
 - [Media Kit简介](media-kit-intro.md)：Media Kit整体能力介绍。
 - [AVScreenCapture录屏基础流程(C/C++)](avscreencapture-c-basic-process.md)：录屏存文件和录屏取码流的完整开发流程。

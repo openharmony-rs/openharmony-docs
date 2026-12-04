@@ -17,17 +17,21 @@ status: active
 
 从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式，分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。同时系统提供弹窗模式，通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker。推荐优先使用屏幕捕获Picker让用户选择录屏模式，无需开发者手动指定。通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置为true后，启动录屏时系统会弹出选择共享内容弹窗，用户可从列表中选择录制主屏幕、指定屏幕或指定窗口，详细配置见[弹窗模式说明](#弹窗模式说明)。
 
-![capture_specified_window](figures/capture_specified_window.png)
-
 ## 弹窗模式说明
 
-开发者可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户从已打开的应用窗口列表中选择期望录制的窗口。屏幕捕获Picker适用于教学演示、在线课程、会议记录等需要精准选择特定窗口的场景。
+弹窗模式包含两类弹窗：**屏幕捕获Picker**和**隐私保护弹窗**。
+
+可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制是否弹出屏幕捕获Picker，让用户从已打开的应用窗口列表中选择期望录制的窗口。
 
 从API版本20开始，支持在PC/2in1设备上设置弹出屏幕捕获Picker；从API版本23开始，支持PC/2in1设备、Phone/Tablet设备通过此接口控制是否统一弹出选择共享内容弹窗。
 
-### OH_AVScreenCapture_StrategyForPickerPopUp设为true（推荐）
+### 弹出屏幕捕获Picker
 
-代表设备录屏启动后统一弹出屏幕捕获Picker，无需指定录屏模式。用户可从Picker列表中选择期望录制的窗口，系统将根据用户选择自动配置窗口级录屏。
+屏幕捕获Picker是系统提供的录屏源选择界面。录屏启动时，屏幕捕获Picker会列出当前可选的录制内容，用户可在其中选择要录制的屏幕或窗口，系统将根据用户的选择自动配置对应的录屏模式及录制目标，开发者无需在代码中手动指定。屏幕捕获Picker适用于教学演示、在线课程、会议记录等需要精准选择特定窗口的场景。
+
+![capture_specified_window](figures/capture_specified_window.png)
+
+当用户希望弹出屏幕捕获Picker时，可设置OH_AVScreenCapture_StrategyForPickerPopUp()为true。
 
 <!-- @[screenCapture_createCaptureStrategy](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -39,9 +43,29 @@ OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
-### OH_AVScreenCapture_StrategyForPickerPopUp设为false
+当用户不显式调用OH_AVScreenCapture_StrategyForPickerPopUp()接口时，当前支持PC/2in1设备通过设置[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)控制是否弹出屏幕捕获Picker。
 
-代表设备录屏启动后不弹出Picker，仅弹出隐私保护弹窗，无需指定录屏模式。此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式录制某个窗口，或通过指定屏幕ID（displayId）配合OH_CAPTURE_SPECIFIED_SCREEN模式录制某个屏幕，详见下方[录制指定窗口](#录制指定窗口)和[录制指定屏幕](#录制指定屏幕)。
+- 在PC/2in1设备上，根据不同录屏模式有不同弹窗行为。
+
+  - **录制指定屏幕（OH_CAPTURE_SPECIFIED_SCREEN）**：启动录屏后会弹出选择共享内容弹窗，并默认选中displayId参数对应的屏幕。
+  - **录制主屏幕（OH_CAPTURE_HOME_SCREEN）**：启动录屏后不会弹出选择共享内容弹窗，仅弹出隐私保护弹窗，displayId参数不生效，默认使用主屏ID。
+  - **录制指定窗口（OH_CAPTURE_SPECIFIED_WINDOW）**：传入单个窗口ID时，弹出选择共享内容弹窗并默认选中指定窗口；传入多个窗口ID时，不弹出选择共享内容弹窗，仅弹出隐私保护弹窗。
+
+- 在Phone/Tablet设备上，不同录屏模式下统一不弹出Picker，仅弹出隐私保护弹窗。
+
+> **说明：**
+>
+> 推荐用户显式调用OH_AVScreenCapture_StrategyForPickerPopUp()控制是否弹出屏幕捕获Picker。
+>
+> 从API版本26.0.1开始，当录屏模式为[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN时，无论OH_AVScreenCapture_StrategyForPickerPopUp设置为任何值，都不会弹出Picker。
+
+### 弹出隐私保护弹窗
+
+当用户不希望弹出屏幕捕获Picker时，可设置OH_AVScreenCapture_StrategyForPickerPopUp()为false，系统仅弹出隐私保护弹窗。
+
+![privacy-pop-up](figures/privacy-pop-up.png)
+
+此时可通过指定窗口ID（missionIDs）配合OH_CAPTURE_SPECIFIED_WINDOW模式录制某个窗口，或通过指定屏幕ID（displayId）配合OH_CAPTURE_SPECIFIED_SCREEN模式录制某个屏幕，详见下方[录制指定窗口](#录制指定窗口)和[录制指定屏幕](#录制指定屏幕)。
 
 <!-- @[screenCapture_withWindow_forID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -59,23 +83,6 @@ OH_AVScreenCapture_SetCaptureStrategy(g_avCapture, strategy);
 OH_AVScreenCapture_ReleaseCaptureStrategy(strategy);
 ```
 
-
-
-### OH_AVScreenCapture_StrategyForPickerPopUp设为默认值
-
-对于PC/2in1设备、Phone/Tablet设备，录屏弹窗行为存在差异。
-
-- 在PC/2in1设备上，根据不同录屏模式有不同弹窗行为。
-
-  - **录制指定屏幕（OH_CAPTURE_SPECIFIED_SCREEN）**：启动录屏后会弹出选择共享内容弹窗，并默认选中displayId参数对应的屏幕。
-  - **录制主屏幕（OH_CAPTURE_HOME_SCREEN）**：启动录屏后不会弹出选择共享内容弹窗，仅弹出隐私保护弹窗，displayId参数不生效，默认使用主屏ID。
-  - **录制指定窗口（OH_CAPTURE_SPECIFIED_WINDOW）**：传入单个窗口ID时，弹出选择共享内容弹窗并默认选中指定窗口；传入多个窗口ID时，不弹出选择共享内容弹窗，仅弹出隐私保护弹窗。
-
-- 在Phone/Tablet设备上，不同录屏模式下统一不弹出Picker，仅弹出隐私保护弹窗。
-
-> **说明：**
->
-> 从API版本26.0.1开始，当录屏模式为[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode).OH_CAPTURE_VIRTUAL_EXTENDED_SCREEN时，无论OH_AVScreenCapture_StrategyForPickerPopUp设置为任何值，都不会弹出Picker。
 
 ## 录屏模式说明
 
