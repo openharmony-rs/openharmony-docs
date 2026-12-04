@@ -5,9 +5,10 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d9d760905c0c2b985a89f8de206fa099e14f74c4 translatedAt=2026-10-22T03:44:28.160Z pushedAt=2026-10-22T07:24:28.908Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c205bfa18f3157d65613975d0191164fda7f21e2 translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
 
 - [About This Kit](audio-kit-intro.md)
+- [Samples for Audio Kit Guides](audio-kit-samples.md)
 - Audio Focus and Audio Session Management<!--audio-session-->
   - [Audio Focus and Audio Session Overview](audio-playback-concurrency-audio-session-overview.md)
   - [Introduction to Audio Focus](audio-playback-concurrency.md)
@@ -17,6 +18,7 @@
   - [Audio Playback Development](audio-playback-overview.md)
   - [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)
   - [(Recommended) Using OHAudio for Audio Playback (C/C++)](using-ohaudio-for-playback.md)
+  - [Handling Audio Timestamps (C/C++)](using-ohaudio-for-audio-timestamp.md)
   - [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)
   <!--Del-->
   - [Using TonePlayer for Audio Playback (for System Applications Only)](using-toneplayer-for-playback-sys.md)

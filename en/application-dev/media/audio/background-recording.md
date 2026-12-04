@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Declare the background mode and request an audio recording continuous task to continue recording in the background after starting in the foreground, and handle interruptions and resource release."
+keywords: [background recording, audio recording continuous task, background recording mode, microphone permission, start recording in the foreground, mute-when-interrupted mode, continue recording in the background]
+doctype: guide
+status: active
+---
+
 # Implementing Background Recording
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=92455495f8e208c825cf89a5801a704215d4574f translatedAt=2026-09-18T03:22:42.469Z pushedAt=2026-09-18T10:11:44.786Z -->
+<!-- md-trans-meta sourceCommit=5b3b117ef4fba7da4c746305e7bf97e5aefa70e3 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 Starting from API version 9, the background continuous task development feature is supported. An app can configure a background continuous task to enable background recording.
 
@@ -59,12 +67,12 @@ For details about how to implement the recording feature, see [Using AudioCaptur
 
    When recording needs to continue running in the background, the app must apply for a continuous task of the `AUDIO_RECORDING` type so that the system can identify that the background task matches the recording service.
 
-   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->
-
+   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) --> 
+   
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { backgroundTaskManager } from '@kit.BackgroundTasksKit'
-   import { wantAgent, WantAgent } from '@kit.AbilityKit'
+   import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
+   import { wantAgent, WantAgent } from '@kit.AbilityKit';
    // ...
    
      // Start the continuous task.
@@ -114,8 +122,8 @@ For details about how to implement the recording feature, see [Using AudioCaptur
 
    When the user stops recording, recording is abnormally interrupted, or the service ends, the app must call the [release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8) API of AudioCapturer to stop recording, release audio capture resources, and simultaneously cancel the continuous task of the recording type.
 
-   <!-- @[background_task_cancel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) --> 
-
+   <!-- @[background_task_cancel](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->  
+   
    ``` TypeScript
    // Cancel the continuous task.
    stopContinuousTask(context: Context) {

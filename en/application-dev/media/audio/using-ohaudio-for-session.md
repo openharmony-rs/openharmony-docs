@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use OH_AudioSessionManager in C/C++ to manage audio sessions, customize audio focus strategies, and listen for session state changes in short video, live streaming, gaming, and VoIP scenarios."
+keywords: [audio session, custom audio focus strategy, session strategy, session activation, audio focus development, AudioSession, ConcurrencyMode]
+doctype: guide
+status: active
+---
 # Using OHAudio for Audio Session (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=155a37b301f9617552fd06df23d4e3691597be8a translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2a728a6813aaa8a63f147c6f3482eb72bb54b650 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 In the scenario where multiple audio streams are concurrently playing, the system has preset a [default audio focus strategy](audio-playback-concurrency.md#audio-focus-strategy) for unified audio focus management of all streams (including playback and recording).
 

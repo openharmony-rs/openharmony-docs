@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Describes how to obtain, adjust, and monitor system, application, and audio stream volumes, use the volume panel, adjust application volume by UID, and monitor active stream changes."
+keywords: [system volume, application volume, audio stream volume, media volume, call volume, AudioVolumeManager, getVolumeByStream, setAppVolumePercentage, volume panel, volume button, mute]
+doctype: guide
+status: active
+---
 # Volume Management
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=a5c4025f0a49c38ca3b820343623fb4e2630f524 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=91b66b67180fa68ca9a736d2866ce2163255fd0a translatedAt=2026-12-03T08:40:27.355Z nl=1 -->
 
 This module provides capabilities for managing playback volume, covering system volume, application volume, and audio stream volume.
 
@@ -141,6 +148,32 @@ Currently, adjusting the system volume is mainly conducted by using system APIs,
 An application cannot directly adjust the system volume. However, it can invoke the system volume panel for users to adjust the volume. When the user adjusts the volume, a volume prompt UI is displayed to explicitly notify the user that the system volume changes.
 
 The system provides the ArkTS component AVVolumePanel (volume panel), which applications can create. For details and examples, see [avVolumePanel](../../reference/apis-audio-kit/ohos-multimedia-avvolumepanel.md).
+
+### System Volume Mapping on PCs
+
+On phones, tablets, and similar devices, different stream types have independent system volumes, such as media, call, ringtone, and alarm volumes. On PCs, the system consolidates system volume types so that multiple stream types share the same system volume, aligning with desktop usage conventions.
+
+When an application queries the volume through [getVolumeByStream](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#getvolumebystream20), stream types are mapped to system volume types on PCs as follows:
+
+| Stream Type (StreamUsage) | System Volume Type on PCs |
+| -------- | -------- |
+| STREAM_USAGE_MUSIC<br>STREAM_USAGE_MOVIE<br>STREAM_USAGE_GAME<br>STREAM_USAGE_AUDIOBOOK<br>STREAM_USAGE_VOICE_COMMUNICATION<br>STREAM_USAGE_VIDEO_COMMUNICATION<br>STREAM_USAGE_VOICE_MESSAGE<br>STREAM_USAGE_RINGTONE<br>STREAM_USAGE_ALARM<br>STREAM_USAGE_VOICE_ASSISTANT<br>STREAM_USAGE_ACCESSIBILITY | Output volume |
+| STREAM_USAGE_NOTIFICATION | System volume |
+
+Compared with phones and similar devices, system volume mapping on PCs differs in the following ways:
+
+- **Call volume is merged with media volume**: VoIP calls, video calls, and voice messages use media volume on PCs, without an independent call volume.
+- **Ringtone and alarm volumes are merged with media volume**: Ringtones and alarms use media volume on PCs, with no separate controls for ringtone or alarm volume.
+- **Notification volume is merged with system volume**: PCs do not have an independent notification volume. System sounds and notifications are both controlled by system volume.
+- **No separate ringtone mode control is provided**: Because ringtones are merged with media volume on PCs, Settings does not provide a separate ringtone mode control for silent or vibration mode.
+- **Muting output also mutes system sounds**: When the output volume on a PC is muted, system volume is muted as well, effectively muting the entire device.
+
+> **NOTE**
+>
+> System volume types are consolidated on PCs mainly for the following reasons:
+> - PCs do not support cellular calls. Sharing a volume between call-related audio, such as VoIP and voice messages, and media playback better suits desktop usage and avoids maintaining a call volume tied to an earpiece.
+> - On PCs used for office work and productivity, notifications and system sounds do not require distinct ringing behavior. A shared system volume meets notification needs.
+> - Consolidating volume types simplifies volume controls and aligns them with common desktop operating systems.
 
 ## Application Volume
 
@@ -294,3 +327,10 @@ audioVolumeManager.off('activeVolumeTypeChange', activeVolumeTypeChangeCallback)
 audioVolumeManager.off('activeVolumeTypeChange');
 ```
 <!--DelEnd-->
+
+## Related Topics
+
+- [Audio Playback Development](audio-playback-overview.md)
+- [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)
+- [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)
+- [Troubleshooting Volume Change Callback Issues](audio-stream-volume-callback-debugging.md)

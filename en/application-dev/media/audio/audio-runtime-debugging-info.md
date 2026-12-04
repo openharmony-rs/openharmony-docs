@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces audio snapshots for playback, recording, loopback, sessions, and audio creation to help troubleshoot silent output, abnormal volume, and focus loss."
+keywords: [audio snapshot, audio debugging, audio runtime state, silent playback, focus loss]
+doctype: faq
+status: active
+---
 # Using Audio Snapshots for Troubleshooting
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4882f47f6c64101d8a55c7806ce63e17e8122e38 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=50d876e44796b6bb97f6e1d94a887457f2fceccd translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 26.0.0, the system provides audio snapshot (Audio Debugging Info) capability, which allows apps to obtain the runtime status of the audio subsystem in the current process. Audio Debugging Info captures a point-in-time snapshot of the audio subsystem, including key information such as audio stream parameters, routing status, volume information, audio focus state, and error records. It helps you inspect the internal state of the audio subsystem without affecting app behavior. You can use the captured snapshot to obtain diagnostic information for troubleshooting issues related to audio rendering, audio capture, audio loopback, and audio sessions, such as silent playback, abnormal volume levels, and audio focus loss.
 
@@ -477,7 +484,7 @@ OH_AudioSessionManager *audioSessionManager;
 import { audio } from '@kit.AudioKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 // ...
-import { fileIo as fs } from '@kit.CoreFileKit';
+import { fileIo } from '@kit.CoreFileKit';
 // ...
   // Set the audio concurrency mode.
   let strategy: audio.AudioSessionStrategy = {
@@ -494,10 +501,10 @@ import { fileIo as fs } from '@kit.CoreFileKit';
 
   // Obtain the fd based on the actual situation during use.
   let filePath = context.filesDir + '/audio_session_info.txt';
-  let fd = fs.openSync(filePath, fs.OpenMode.CREATE | fs.OpenMode.WRITE_ONLY | fs.OpenMode.TRUNC).fd;
+  let fd = fileIo.openSync(filePath, fileIo.OpenMode.CREATE | fileIo.OpenMode.WRITE_ONLY | fileIo.OpenMode.TRUNC).fd;
   // Output to a file.
   audioDebuggingManager.printSessionInfo(audioSessionManager, fd);
-  fs.closeSync(fd);
+  fileIo.closeSync(fd);
 ```
 
 **Output example:**

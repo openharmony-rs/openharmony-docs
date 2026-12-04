@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Defines audio terminology used in Audio Kit development, including audio focus, audio sessions, audio-haptic synchronization, audio loopback, 3A algorithms, and device routing."
+keywords: [glossary, audio focus, audio session, audio-haptic synchronization, audio loopback, 3A algorithms, audio device, audio stream]
+doctype: glossary
+status: active
+---
 # Glossary
 
 <!--Kit: Audio Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=45526eba67080b876eb51af31a33be43ae26f701 translatedAt=2026-07-13T13:17:13.033Z pushedAt=2026-07-14T03:22:44.432Z -->
+<!-- md-trans-meta sourceCommit=30f20e767cae5693b91003940db900826c784daf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 ## A
 

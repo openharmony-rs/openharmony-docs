@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Compares AudioCapturer, OHAudio, and AVRecorder recording capabilities to help select a solution by output format and programming language, and explains permissions, foreground startup, and background recording requirements."
+keywords: [AudioCapturer, OHAudio, AVRecorder, microphone recording, continuous recording task, background recording]
+doctype: guide
+status: active
+---
+
 # Audio Recording Development
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=020f10c8bc8834391f3fba8cb29edfc76127eaa9 translatedAt=2026-09-18T02:42:49.096Z pushedAt=2026-09-18T08:52:23.160Z -->
+<!-- md-trans-meta sourceCommit=74b37b41124dbd82e9c2e47ad96a788c47e487f2 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 ## Selecting an Audio Recording Development Mode
 
