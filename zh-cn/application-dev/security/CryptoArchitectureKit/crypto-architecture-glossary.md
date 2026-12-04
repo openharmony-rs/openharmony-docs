@@ -97,13 +97,13 @@ Ed25519是一种基于EdDSA算法、采用Edwards曲线（Curve25519）的数字
 
 通过HUKS从安全环境（如TEE、安全芯片）获取的硬件随机数熵源，用于生成更具“真随机性”的安全随机数，使结果更难以被猜测或复现。
 
-### HMAC Hash-based Message Authentication Code；基于哈希的消息认证码
-
-一种基于哈希的消息认证码算法，以通信双方共享的密钥和消息作为输入生成固定长度的认证码，用于检验消息完整性。在消息摘要算法基础上增加了密钥输入以确保信息正确性。
-
 ### HKDF HMAC-based Extract-and-Expand Key Derivation Function；基于HMAC的提取扩展密钥派生函数
 
 基于HMAC消息认证码的密钥派生算法，用于从较短的输入密钥派生出更长的输出密钥。包含提取（EXTRACT_ONLY）、扩展（EXPAND_ONLY）、提取和扩展（EXTRACT_AND_EXPAND）三个模式。
+
+### HMAC Hash-based Message Authentication Code；基于哈希的消息认证码
+
+一种基于哈希的消息认证码算法，以通信双方共享的密钥和消息作为输入生成固定长度的认证码，用于检验消息完整性。在消息摘要算法基础上增加了密钥输入以确保信息正确性。
 
 ## K
 
