@@ -35,13 +35,13 @@ MDM应用激活为DA的Admin角色，可对设备进行管控但无法管理其�
 
 企业设备管理框架中的核心底座服务，负责管理Admin组件的生命周期（创建、保活、启停）以及管控接口的权限校验与策略冲突处理。
 
-### Enterprise Mobility Management (EMM)；企业移动管理
-
-为企业提供移动设备管理全套软件、解决方案和服务的业务领域。EMM厂商指专门提供此类产品与服务的公司。
-
 ### EnterpriseAdminExtensionAbility；企业设备管理扩展能力
 
 企业设备管理扩展能力（EnterpriseAdminExtensionAbility）组件是MDM应用必备组件。开发者为企业开发MDM应用时，需继承EnterpriseAdminExtensionAbility，在EnterpriseAdminExtensionAbility实例中实现MDM业务逻辑，EnterpriseAdminExtensionAbility实现了系统管理状态变化通知功能，并定义了管理应用激活、解除激活、应用安装、卸载事件等回调接口。当MDM应用的企业设备管理扩展能力被激活后，此企业设备管理扩展能力会被保活，当重启、切换用户后会自动启动。企业设备管理扩展能力激活后的MDM应用无法被卸载。
+
+### Enterprise Mobility Management (EMM)；企业移动管理
+
+为企业提供移动设备管理全套软件、解决方案和服务的业务领域。EMM厂商指专门提供此类产品与服务的公司。
 
 ## M
 
