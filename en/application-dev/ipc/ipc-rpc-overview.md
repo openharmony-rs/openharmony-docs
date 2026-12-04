@@ -5,8 +5,13 @@
 <!--Designer: @zhaopeng_gitee-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=80458a2efe8cdf64abe6306e0832d2e2ed08da28 translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f6a56230fea600d4d66f8f4738d1e81499ab6ef9 translatedAt=2026-12-03T07:48:52.545Z nl=1 -->
 
+IPC Kit provides inter-process communication (IPC) and remote procedure call (RPC) capabilities. It is a fundamental communication service in OpenHarmony for cross-process and cross-device API calls and data transfer. IPC handles communication between processes on the same device, while RPC handles remote procedure calls across devices. Both use a unified client-server programming model, allowing you to develop for both scenarios with a consistent API style.
+
+OpenHarmony uses a multi-process architecture. Each process has its own virtual address space and resources and is isolated from other processes, preventing direct access to their memory and APIs. This isolation ensures system security and stability. Applications must therefore use a communication mechanism to cross process boundaries when calling APIs provided by other processes, such as system background services, exchanging data with other processes, or invoking remote-device capabilities in multi-device collaboration. IPC Kit establishes communication channels so that one process can use services provided by another process, even on another device, as if calling local methods. On the client, obtain a proxy for the server and send requests through it. The server-side stub processes the requests and returns the results, so you do not need to handle the underlying data copying and transport details.
+
+IPC Kit also provides data serialization through **MessageSequence**, supporting cross-process transfer of primitive data types, custom objects, file descriptors, and more. For data exceeding the per-transfer limit, use anonymous shared memory (**Ashmem**) for efficient transfer. IPC Kit provides remote state subscriptions (death notifications), which automatically trigger a callback when the process hosting the remote stub exits or the RPC connection is disconnected, allowing the client to clean up resources. It offers ArkTS and C APIs for different development scenarios.
 
 ## Basic Concepts
 
@@ -37,7 +42,7 @@ IPC and RPC use the client-server model. The client process obtains a proxy for 
 
 ### Specifications
 
-- A maximum of 200 KB data can be transferred in cross-process communication on a single device. If the amount of data to be transmitted is larger than 200 KB, use [anonymous shared memory](../reference/apis-ipc-kit/js-apis-rpc.md#ashmem8).
+- A maximum of 200 KB data can be transferred in cross-process communication on a single device. If the amount of data to be transmitted is larger than 200 KB, use [Ashmem](../reference/apis-ipc-kit/js-apis-rpc.md#ashmem8) anonymous shared memory.
 
 - Subscription to [death notifications](subscribe-remote-state.md) of anonymous stub objects (not registered with SAMgr) is not supported in RPC.
 

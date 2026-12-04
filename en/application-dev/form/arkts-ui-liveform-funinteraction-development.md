@@ -7,7 +7,7 @@
 <!--Adviser: @HelloShuo-->
 <!-- md-trans-meta sourceCommit=a08d450b4f575e3d4749ddeef9dd32275ec0a19e translatedAt=2026-08-26T04:40:46.485Z pushedAt=2026-08-28T08:01:49.945Z -->
 
-Currently, fun-based widgets support mini-games developed with quick games. This kind of widget is in the inactive state by default. When a user taps the widget, it switches to the active state and the game begins. During the game, users can tap the pause icon to pause the game. In the paused state, users can resume the game by tapping the resume icon or end the game by tapping the stop icon.
+Fun-based widgets are supported since API version 20. Currently, fun-based widgets support mini-games developed with quick games. This kind of widget is in the inactive state by default. When a user taps the widget, it switches to the active state and the game begins. During the game, users can tap the pause icon to pause the game. In the paused state, users can resume the game by tapping the resume icon or end the game by tapping the stop icon.
 ## Basic Concepts
 
 Fun-based widgets can be in one of the following states: active (game running), paused (game paused), and inactive (game ended).

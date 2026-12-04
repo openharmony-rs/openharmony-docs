@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes canvas clipping, matrix transformations, and state saving and restoration for controlling the drawing area and graphic positions."
+keywords: [Canvas, canvas clipping, matrix transformation, translation, scaling, rotation, skew transformation]
+doctype: guide
+status: active
+---
+
 # Canvas Operations and State Processing (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=d47aed805c9cbd62ce4e714ce8e213154a42a9a9 translatedAt=2026-10-19T01:16:00.701Z pushedAt=2026-10-19T03:43:25.556Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

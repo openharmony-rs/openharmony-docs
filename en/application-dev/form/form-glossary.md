@@ -6,7 +6,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=db89184ba67196d1451aad31d3a0d98b3b01295e translatedAt=2026-11-03T07:51:08.458Z pushedAt=2026-11-03T07:51:08.458Z -->
+<!-- md-trans-meta sourceCommit=e2b592352d8b1aae238b18c2bfffb8223b546681 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 ## A
 
@@ -42,7 +42,7 @@ A service widget developed using the web-like paradigm (HML, CSS, and JSON). It 
 
 ### Normal Widget
 
-A widget type that remains on the host until it is removed or modified by the user. Most functional widgets are normal widgets. This concept is defined from the perspective of the widget host and is the counterpart of a temporary widget.
+  A widget persistently stored by the Widget Manager. It is retained when the host process exits and restored from the database when the Widget Manager restarts. An example is a widget added to the home screen. It is the counterpart of a temporary widget. The host must explicitly delete normal widgets that are no longer needed by calling a widget deletion API; otherwise, they remain in memory.
 
 ## O
 
@@ -72,7 +72,7 @@ A type of ArkTS widget that supports only UI components and layout capabilities.
 
 ### Temporary Widget
 
-  A widget type that is not persistently stored by the widget host. Temporary widgets are not automatically destroyed while the widget host process is running; the system automatically clears them only when the process exits. Therefore, temporary widgets must be explicitly deleted when no longer needed, or converted to normal widgets if they need to be retained. A temporary widget is the counterpart of a normal widget and is a concept specific to widget hosts.
+  A widget that is not persistently stored by the Widget Manager. Temporary widgets are not automatically destroyed while the widget host process is running; the system automatically clears them only when the process exits. Therefore, temporary widgets must be explicitly deleted when no longer needed, or converted to normal widgets if they need to be retained. A temporary widget is the counterpart of a normal widget and is a concept specific to widget hosts.
 
 ## W
 

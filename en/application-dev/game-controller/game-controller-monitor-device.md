@@ -5,11 +5,11 @@
 <!--Designer: @wudejun2025-->
 <!--Tester: @fei_0805-->
 <!--Adviser: @yuwenliang0514-->
-<!-- md-trans-meta sourceCommit=651ce9a015ccb0a7fedbe7ff38277a5e01ee88b9 translatedAt=2026-11-03T08:12:16.817Z pushedAt=2026-11-03T08:12:16.817Z -->
+<!-- md-trans-meta sourceCommit=90d6acfc056b18f9c485ba64d897fff25f5a2905 translatedAt=2026-12-03T02:13:22.218Z nl=2 -->
 
 ## When to Use
 
-Game Controller Kit allows you to monitor game device online/offline events and query information about online devices. After registering a listener for these events, you can receive real-time callback notifications when devices are plugged in or unplugged. It also supports querying specific information about all online devices.
+Starting from API version 6.0.1(21), Game Controller Kit allows you to monitor game device online/offline events and query information about online devices. After registering a listener for these events, you can receive real-time callback notifications when devices are plugged in or unplugged. It also supports querying specific information about all online devices.
 
 
 ## Service Flow

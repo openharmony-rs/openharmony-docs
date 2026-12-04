@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=b5b6b01d9a6d838f0233eb9681dbc03ce52a038e translatedAt=2026-08-26T04:41:23.276Z pushedAt=2026-08-28T08:02:13.756Z -->
+<!-- md-trans-meta sourceCommit=1a1f365b216d49d55f28140c9f80369ddde30719 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 Supported since API version 20, interactive widgets provide animation capabilities such as overflow animations, rich information notifications, and shallow interactions, greatly enhancing user experience.
 

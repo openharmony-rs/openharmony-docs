@@ -6,7 +6,7 @@
 <!--Designer: @zw_feifei-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @ningningW-->
-<!-- md-trans-meta sourceCommit=9da32f18d9f596600b1bcf7b3e4ed4f31b219c61 translatedAt=2026-11-03T09:17:02.335Z pushedAt=2026-11-03T09:17:02.335Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e4a725a71066391a81fbe9980d4ce587982b1e1d translatedAt=2026-12-03T07:29:34.975Z nl=1 -->
 
 ## Function Description
 
