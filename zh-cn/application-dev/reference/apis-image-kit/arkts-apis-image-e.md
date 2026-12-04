@@ -855,11 +855,14 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 解码创建PixelMap时请求的可回收内存（purgeable memory）模式。
 
-**起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageSource
+
+**ArkTS-Dyn起始版本：** 26.1.0
+ 
+**ArkTS-Sta起始版本：** 26.1.0
 
 | 名称    | 值   | 说明 |
 | ------- | ---- | ---- |
