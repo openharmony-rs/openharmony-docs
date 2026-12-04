@@ -103,9 +103,9 @@ onCreate(): void {
 
 2. 单实例可保存的序列化数据上限为150KB，推荐数据总量不超过100KB。超出上限的数据不会被保存，系统侧将输出错误日志提示开发者。若connect时传入了`notifyOnError`，也会通过`notifyOnError`上报错误信息，不会导致应用崩溃。
 
-3. 建议在自定义组件内调用，`component`参数传`this`（组件实例）。运行时校验component有效性，持有有效组件实例时在组件外调用亦可连接成功，但不建议。
+3. 建议在自定义组件内调用，[component](../../reference/apis-arkui/js-apis-stateManagement.md#recoverableconnectoptionst-s)参数传`this`（组件实例）。运行时校验component有效性，持有有效组件实例时在组件外调用亦可连接成功，但不建议。
 
-4. [UIAbility组件启动模式](../../application-models/uiability-launch-type.md)中的多实例（multiton）模式下，各窗口各自独立分区，同一key在不同窗口互不干扰。
+4. [多实例](../../application-models/uiability-launch-type.md)（multiton启动模式的各窗口）各自独立分区，同一key在不同窗口互不干扰。
 
 5. 不支持[PixelMap](../../reference/apis-image-kit/arkts-apis-image-PixelMap.md)、NativePointer、[ArrayList](../../reference/apis-arkts/js-apis-arraylist.md)等非内置类型。
 

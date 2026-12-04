@@ -2898,7 +2898,7 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 &nbsp;&nbsp;&nbsp;&nbsp;params:&nbsp;RecoverableConnectOptions\<T,&nbsp;S\> <br>
 ):&nbsp;T
 
-声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过`defaultCreator`构造默认值并返回。
+声明一个可恢复的状态变量。若该变量已存在（内存或快照中），返回已存的值；否则通过[defaultCreator](#recoverableconnectoptionst-s)构造默认值并返回。
 
 >**说明：**
 >
@@ -2906,7 +2906,7 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 >
 >2. 同一实例的同一key以相同类型重复连接时，返回已有引用；类型不匹配时抛出错误码。
 >
->3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过`defaultCreator`构造的默认值，并经`notifyOnError`上报错误。
+>3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError`上报错误。
 >
 >4. 典型用法为修改所连接对象的属性。例如，对[状态管理V1](../../ui/state-management/arkts-state-management-overview.md#状态管理v1)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值，会导致已存引用失效，此后的修改不被跟踪。
 >
@@ -2996,7 +2996,7 @@ static&nbsp;keys(component:&nbsp;BaseCustomComponent):&nbsp;Array\<string\>
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------| ---- | ---------------------- |
-| component | `BaseCustomComponent` | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 
 **返回值：**
 
@@ -3059,7 +3059,7 @@ static&nbsp;remove\<T\>(component:&nbsp;BaseCustomComponent,&nbsp;keyOrType:&nbs
 
 | 参数名 | 类型 | 必填 | 说明 |
 |--------|------| ---- | ---------------------- |
-| component | `BaseCustomComponent` | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 | keyOrType | string&nbsp;\|&nbsp;[TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是 | 待注销的key。若传入类型，则注销以该类型名为key的变量。 |
 
 **示例：**
@@ -3111,7 +3111,7 @@ struct MyPage {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 |--------|------| ---- | ---- | ---------------------- |
-| component | `BaseCustomComponent` | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
 | type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 否 | 否 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
 | key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
 | defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 否 | 否 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
