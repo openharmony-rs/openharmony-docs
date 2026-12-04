@@ -50863,6 +50863,16 @@
 						"start_line":467
 					}
 				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets",
+				"functions":[
+					{
+						"end_line":854,
+						"name":"Sys_Crash_Event_Call_Capi_Function",
+						"start_line":848
+					}
+				]
 			}
 		]
 	},
