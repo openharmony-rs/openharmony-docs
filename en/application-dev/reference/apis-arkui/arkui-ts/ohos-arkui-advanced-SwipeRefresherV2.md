@@ -1,12 +1,12 @@
 # SwipeRefresherV2
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @wangrunsen-->
-<!--Designer: @YanSanzo-->
+<!--Owner: @song-song-song-->
+<!--Designer: @fenglinbailu-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=509c629682129872c95431baa7fdea382080692f translatedAt=2026-08-10T02:21:11.015Z pushedAt=2026-08-10T03:42:31.986Z -->
+<!-- md-trans-meta sourceCommit=da592bfca4d7f6cca14fde552dddf38596520f69 translatedAt=2026-12-01T02:08:50.392Z pushedAt=2026-12-04T08:49:48.922Z nl=1 -->
+
 
 The **SwipeRefresherV2** component is used for content loading, which refers to obtaining and loading content. It is commonly used to display pull-to-refresh content.
 
@@ -14,9 +14,9 @@ This component is implemented based on [state management V2](../../../ui/state-m
 
 > **NOTE**
 >
-> - This component can only be used in the stage model.
+> - The APIs of this module can be used only in the stage model.
 >
-> - If [universal attributes](ts-component-general-attributes.md) and [universal events](ts-component-general-events.md) are set for **SwipeRefresherV2**, the compilation toolchain will generate an additional node \_\_Common\_\_ and mount the universal attributes or universal events on \_\_Common\_\_, rather than directly applying them to **SwipeRefresherV2** itself. This may cause the set universal attributes or universal events to not take effect or behave unexpectedly. Therefore, it is not recommended to set universal attributes and universal events on **SwipeRefresherV2**.
+> - If [universal attributes](ts-component-general-attributes.md) or [universal events](ts-component-general-events.md) are set for **SwipeRefresherV2**, the compilation toolchain will generate an additional node **\_\_Common\_\_** and mount the universal attributes or universal events on **\_\_Common\_\_**, rather than directly applying them to **SwipeRefresherV2** itself. This may cause the set universal attributes or universal events to fail to take effect or behave unexpectedly. Therefore, it is not recommended to set universal attributes and universal events on **SwipeRefresherV2**.
 
 **Since:** 26.0.0
 
@@ -32,7 +32,7 @@ Not supported
 
 ## SwipeRefresherV2
 
-SwipeRefresherV2({content?: string, isLoading: boolean})
+SwipeRefresherV2({content?: ResourceStr, isLoading: boolean})
 
 Implements the pull-to-refresh feature. When the user pulls down the page, a content loading operation is triggered, that is, new content is obtained from the data source and dynamically displayed on the UI.
 
@@ -50,12 +50,8 @@ Implements the pull-to-refresh feature. When the user pulls down the page, a con
 
 | Name | Type | Mandatory | Decorator | Description |
 | -------- | -------- | -------- | -------- |----------|
-| content | string | No | @Param | Text displayed during content loading.<br/>Default value: empty string.<br/>**Note:** If the text exceeds the column width, it is truncated. |
+| content | [ResourceStr](ts-types.md#resourcestr) | No | \@Param | Text displayed when content is loading.<br/>Default value: an empty string.<br/>**Note:** If the text is wider than the column, it is truncated. |
 | isLoading | boolean | Yes | @Require<br/>@Param | Whether the content is currently being loaded.<br> **true**: The content is being loaded.<br> **false**: The content is not being loaded. |
-
-## Events
-
-The [universal events](ts-component-general-events.md) are not supported.
 
 ## Examples
 

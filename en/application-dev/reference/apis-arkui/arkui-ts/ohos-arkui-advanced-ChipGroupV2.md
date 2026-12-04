@@ -1,12 +1,11 @@
 # ChipGroupV2
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @song-song-song-->
 <!--Designer: @fenglinbailu-->
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=b4797ff84520f34081469c8824bbfa37af31b0f1 translatedAt=2026-07-17T10:00:19.510Z pushedAt=2026-07-21T01:04:58.044Z -->
+<!-- md-trans-meta sourceCommit=ae7353d2f17c23260678e426ab0d7c92c41e5ddc translatedAt=2026-12-01T01:48:22.710Z pushedAt=2026-12-04T08:49:48.879Z nl=1 -->
 
 The **ChipGroupV2** component provides a chip group container that supports single or multiple selection, custom styles and spacing, and custom suffix content. It is suitable for scenarios such as file or resource content categorization, tag selection, and filtering, helping you quickly build visually appealing and interactive chip group UIs.
 
@@ -14,8 +13,9 @@ This component is implemented based on [state management V2](../../../ui/state-m
 
 > **NOTE**
 >
-> The APIs of this module can be used only in the stage model.
+> - This module's APIs can only be used in the stage model.
 >
+> - If [universal attributes](ts-component-general-attributes.md) or [universal events](ts-component-general-events.md) are set for **ChipGroupV2**, the compilation toolchain will generate an additional node **\_\_Common\_\_** and mount the universal attributes or universal events on **\_\_Common\_\_**, rather than directly applying them to **ChipGroupV2** itself. This may cause the set universal attributes or universal events to not take effect or behave unexpectedly. Therefore, it is not recommended to set universal attributes and universal events on **ChipGroupV2**.
 
 **Since:** 26.0.0
 
@@ -31,23 +31,21 @@ None
 
 ## ChipGroupV2
 
-```ts
-ChipGroupV2({
-  items: ChipGroupV2Items,
-  $items?: Callback<ChipGroupV2Items>,
-  itemStyle?: ChipGroupV2ItemStyle,
-  selectedIndexes?: Array<number>,
-  $selectedIndexes?: Callback<Array<number>>,
-  multiple?: boolean,
-  chipGroupSpace?: ChipGroupV2Space,
-  chipGroupPadding?: ChipGroupV2Padding,
-  onChange?: Callback<Array<number>>,
-  suffix?: Callback<void>
+ChipGroupV2({ <br>
+  items: ChipGroupV2Items, <br>
+  $items?: Callback<ChipGroupV2Items\>, <br>
+  itemStyle?: ChipGroupV2ItemStyle, <br>
+  selectedIndexes?: Array<number\>, <br>
+  $selectedIndexes?: Callback<Array<number\>\>, <br>
+  multiple?: boolean, <br>
+  chipGroupSpace?: ChipGroupV2Space, <br>
+  chipGroupPadding?: ChipGroupV2Padding, <br>
+  onChange?: Callback<Array<number\>\>, <br>
+  suffix?: Callback<void\> <br>
 })
-```
-
+ 
 **Since:** 26.0.0
-
+ 
 **Decorator:** @ComponentV2
 
 **Model restriction:** This API can be used only in the stage model.
@@ -252,8 +250,8 @@ Defines the common attribute class of **ChipV2**.
 | fontColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | No | Yes | Font color of **ChipV2**.<br>Default value: **$r('sys.color.ohos_id_color_text_primary')**<br>If the value is **undefined**, the default value is used.<br>Decorator: **@Trace** |
 | selectedFontColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | No | Yes | Font color of **ChipV2** when selected. After this attribute is set, when the **ChipV2** is selected, the label text is displayed in this color, replacing the **fontColor** in the unselected state.<br>Default value: **$r('sys.color.ohos_id_color_text_primary_contrary')**<br>If the value is **undefined**, the default value is used.<br>Decorator: **@Trace** |
 | selectedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12) | No | Yes | Background color of **ChipV2** when selected. After this attribute is set, when the **ChipV2** is selected, the background is filled with this color, replacing the **backgroundColor** in the unselected state.<br>Default value: **$r('sys.color.ohos_id_color_emphasize')**<br>If the value is **undefined**, the default value is used.<br>Decorator: **@Trace** |
-| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, no material style is applied.<br>Decorator: **@Trace** |
-| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component in the selected state. After this attribute is set, when the **ChipV2** is selected, this material style is applied, replacing the **backgroundSystemMaterial** in the unselected state. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, no material style is applied.<br>Decorator: **@Trace** |
+| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component. The immersive light effect takes effect only when the component is placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of a horizontal **Tabs**. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, meaning no material style is applied.<br>**Decorator:** @Trace |
+| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component in the selected state. The immersive light effect takes effect only when the component is placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of a horizontal **Tabs**. After this attribute is set, when **ChipV2** is selected, this material style is applied, replacing **backgroundSystemMaterial** in the unselected state. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, meaning no material style is applied.<br>**Decorator:** @Trace |
 
 ### constructor
 
@@ -298,8 +296,8 @@ Defines the common attribute configuration of **ChipV2**.
 | fontColor               | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | No   | Yes   | Font color of **ChipV2**.<br>Default value: **$r('sys.color.ohos_id_color_text_primary')**<br>If the value is **undefined**, the default value is used. |
 | selectedFontColor       | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | No   | Yes   | Font color of **ChipV2** when selected. After this attribute is set, when the **ChipV2** is selected, the label text is displayed in this color, replacing the **fontColor** in the unselected state.<br>Default value: **$r('sys.color.ohos_id_color_text_primary_contrary')**<br>If the value is **undefined**, the default value is used. |
 | selectedBackgroundColor | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)                   | No   | Yes   | Background color of **ChipV2** when selected. After this attribute is set, when the **ChipV2** is selected, the background is filled with this color, replacing the **backgroundColor** in the unselected state.<br>Default value: **$r('sys.color.ohos_id_color_emphasize')**<br>If the value is **undefined**, the default value is used. |
-| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, no material style is applied. |
-| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component in the selected state. After this attribute is set, when the **ChipV2** is selected, this material style is applied, replacing the **backgroundSystemMaterial** in the unselected state. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, no material style is applied. |
+| backgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component. The immersive light effect takes effect only when the component is placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of horizontal **Tabs**. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, meaning no material style is applied. |
+| selectedBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | Yes | System material style of the component in the selected state. The immersive light effect takes effect only when the component is placed in the title bar of Navigation or **NavDestination**, or in the bottom **TabBar** of horizontal Tabs. After this attribute is set, when **ChipV2** is selected, this material style is applied, replacing the **backgroundSystemMaterial** in the unselected state. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, meaning no material style is applied. |
 
 ## ChipGroupV2Space
 
@@ -453,14 +451,14 @@ Defines the top and bottom padding configuration of **ChipGroupV2**, which is us
 
 ## ChipGroupV2IconGroupSuffix
 
-Display custom content on the far right of the **ChipGroupV2** component. It supports configuring image icons, symbol icons, symbol icon configuration items, and icon background material styles. It is suitable for scenarios where an additional operation entry needs to be added at the end of a chip group.
-
 ```typescript
 ChipGroupV2IconGroupSuffix({
   items: Array<ChipGroupV2IconItemConfig | SymbolGlyphModifier | ChipGroupV2SymbolItemConfig>,
   iconBackgroundSystemMaterial?: uiMaterial.Material
 })
 ```
+
+Display custom content on the far right of the **ChipGroupV2** component. It supports configuring image icons, symbol icons, symbol icon configuration items, and icon background material styles. It is suitable for scenarios where an additional operation entry needs to be added at the end of a chip group.
 
 **Since:** 26.0.0
 
@@ -477,7 +475,7 @@ ChipGroupV2IconGroupSuffix({
 | Name                        | Type                    | Mandatory | Decorator Type | Description                                                              |
 | --------------------------- | ---------------------- | ---- | ---------------------------------------------- | ---------------------------------------------- |
 | items                       | Array&lt;[ChipGroupV2IconItemConfig](#chipgroupv2iconitemconfig) \| [SymbolGlyphModifier](ts-universal-attributes-attribute-symbolglyphmodifier.md#symbolglyphmodifier) \| [ChipGroupV2SymbolItemConfig](#chipgroupv2symbolitemconfig)&gt; | Yes   | @Require<br>@Param | Array of custom items displayed in the suffix area, supporting **ChipGroupV2IconItemConfig** (image icon), **SymbolGlyphModifier** (symbol icon), or **ChipGroupV2SymbolItemConfig** (symbol icon configuration) types.<br>When **SymbolGlyphModifier** is passed, using **symbolEffect** to modify the animation type and [effectStrategy](./ts-basic-components-symbolGlyph.md#effectstrategy) to set the animation is not supported.|
-| iconBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | @Param | System material style of the component. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, meaning no material style is applied. |
+| iconBackgroundSystemMaterial | uiMaterial.[Material](../arkts-apis-uimaterial.md#material) | No | @Param | System material style of the component. The immersive light effect takes effect only when the component is placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of horizontal **Tabs**. Different materials have different effects, which can affect the component's [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [borderColor](ts-universal-attributes-border.md#bordercolor), [borderWidth](ts-universal-attributes-border.md#borderwidth), [shadow](ts-universal-attributes-image-effect.md#shadow) effect, and [materialFilter](ts-universal-attributes-filter-effect.md#materialfilter23) effect.<br>Default value: **undefined**, meaning no material style is applied. |
 
 ### build
 
@@ -612,7 +610,7 @@ struct Index {
 }
 ```
 
-![](figures/chipgroupv2_1.PNG)
+![](figures/chipgroupv2-1.png)
 
 ### Example 2: Setting the Rightmost Custom Component of ChipGroupV2
 
@@ -710,7 +708,7 @@ struct Index {
 }
 ```
 
-![](figures/chipgroupv2_2.PNG)
+![](figures/chipgroupv2-2.png)
 
 ### Example 3: Setting Symbol Icons
 
@@ -812,7 +810,7 @@ struct Index {
 }
 ```
 
-![](figures/chipgroupv2_3.PNG)
+![](figures/chipgroupv2-3.png)
 
 ### Example 4: Listening for Internal Attribute Changes of Object-Type Attributes in ChipGroupV2
 
@@ -890,3 +888,94 @@ struct Index {
 ```
 
 ![chipgroupv2-sample4](figures/chipgroupv2-make-observed.gif)
+
+### Example 5: Setting the System Material Style
+
+This example sets the **backgroundSystemMaterial** attribute of [ChipGroupV2ItemStyle](#chipgroupv2itemstyle) to implement the system material style effect of [ChipGroupV2](#chipgroupv2-1), including immersive material and automatic color inversion. The component must be placed in the title bar of **Navigation** for the immersive light effect to take effect.
+
+Since API version 26.0.0, [ChipGroupV2ItemStyle](#chipgroupv2itemstyle) has added the **backgroundSystemMaterial** attribute.
+
+```ts
+import {
+  ChipGroupV2,
+  ChipGroupV2Items,
+  ChipGroupV2ItemStyle,
+  ChipGroupV2Space,
+  ChipGroupV2Padding,
+  LengthMetrics,
+  UIUtils,
+  uiMaterial,
+  ColorMetrics
+} from '@kit.ArkUI';
+
+@Entry
+@ComponentV2
+struct Index {
+  @Local items: ChipGroupV2Items = new ChipGroupV2Items([
+    {
+      label: { text: 'Chip 1' }
+    },
+    {
+      label: { text: 'Chip 2' }
+    },
+    {
+      label: { text: 'Chip 3' }
+    },
+    {
+      label: { text: 'Chip 4' }
+    },
+    {
+      label: { text: 'Chip 5' }
+    }
+  ]);
+  @Local chipGroupSpace: ChipGroupV2Space = new ChipGroupV2Space({ itemSpace: 8 });
+  @Local chipGroupPadding: ChipGroupV2Padding = new ChipGroupV2Padding({ top: 10, bottom: 10 });
+  @Local itemStyle: ChipGroupV2ItemStyle = new ChipGroupV2ItemStyle({
+    backgroundSystemMaterial: new uiMaterial.ImmersiveMaterial({
+      style: uiMaterial.ImmersiveStyle.ULTRA_THIN,
+      colorInvert: true
+    }),
+  });
+  @Local selectedIndexes: number[] = [];
+
+  @Builder
+  NavigationTitle() {
+    Column({ space: 10 }) {
+      ChipGroupV2({
+        items: this.items,
+        $items: (items: ChipGroupV2Items) => { this.items = items; },
+        itemStyle: this.itemStyle,
+        chipGroupSpace: this.chipGroupSpace,
+        chipGroupPadding: this.chipGroupPadding,
+        selectedIndexes: this.selectedIndexes,
+        $selectedIndexes: (indexes: number[]) => { this.selectedIndexes = indexes; },
+      })
+    }
+    .linearGradient({
+      angle: 90, // Gradient angle. 90 degrees means from left to right.
+      colors: [
+        ['#FF9A9E', 0.0], // Initial color and position (0.0 indicates the start point).
+        ['#FECFEF', 0.5], // Intermediate color and position.
+        ['#3B324C', 1.0] // End color and position (1.0 indicates the end point).
+      ]
+    })
+    .padding(12)
+    .width('100%')
+  }
+
+
+  build() {
+    Column() {
+      Navigation() {
+        // Page content
+      }
+      .title({ builder: this.NavigationTitle, height: '100%' })
+    }.width('100%').height('100%')
+  }
+
+}
+```
+
+The illustration in this example shows the strong effect on a high-computing-power device.
+
+<!--Del--> <!--DelEnd-->

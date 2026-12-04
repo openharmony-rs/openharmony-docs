@@ -1,20 +1,23 @@
 # MultiNavigation
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @mayaolll-->
+<!--Owner: @tsj_20201-->
 <!--Designer: @fangzhiyuan1-->
-<!--Tester: @Giacinta-->
+<!--Tester: @gouyuanyuan-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=4b10a63b3dda2d5794f3f18b98b6efe8e6ca875d translatedAt=2026-12-01T02:03:45.358Z pushedAt=2026-12-04T08:49:48.918Z nl=1 -->
 
 **MultiNavigation** is a component designed for multi-column display and routing navigation on large-screen devices.
 
 > **NOTE**
 >
-> This component is supported since API version 14. Updates will be marked with a superscript to indicate their earliest API version.
+> - This component is supported since API version 14. Newly added content in later versions is marked with a superscript to indicate the version in which it was introduced.
 >
-> Due to the nested stack structure of **MultiNavigation**, calling APIs explicitly stated as unsupported in this document or APIs not listed in the supported API list (such as **getParent**, **setInterception**, and **pushDestination**) may lead to unpredictable issues.
+> - The APIs of this module can be used only in the stage model.
 >
-> In scenarios with deep nesting, **MultiNavigation** may encounter routing animation issues.
+> - Because **MultiNavigation** has a multi-level page stack structure (the home page, detail page, and full-screen page each maintain their own sub-stack, which is managed by **MultiNavPathStack** in a unified manner), calling unsupported APIs explicitly stated in this document or APIs not in the supported API list of this document (for example, [getParent](ts-basic-components-navigation.md#getparent11), [setInterception](ts-basic-components-navigation.md#setinterception12), and [pushDestination](ts-basic-components-navigation.md#pushdestination11)) may cause unexpected issues.
+>
+> - In deeply nested scenarios, **MultiNavigation** may have the issue of abnormal navigation animation effects.
 
 ## Modules to Import
 
@@ -32,28 +35,38 @@ MultiNavigation({navDestination: NavDestinationBuildFunction, multiStack: MultiN
 
 Creates and initializes a **MultiNavigation** component.
 
-The **MultiNavigation** component follows the default left-to-right stack clearing rule. This means that a click from the home page on the left triggers the loading of the detail page and simultaneously clears all other detail pages on the right, ensuring that only the most recently loaded detail page is displayed on the right. However, if a detail page loading operation is performed again on the right detail page, the system will not perform the stack clearing action. For visual reference, see the [demo of navigation from the home page to the detail page](#example).
+The **MultiNavigation** component follows the default left-to-right stack clearing rule: when a detail page is loaded from the home page, all existing detail pages in the stack are cleared to ensure that only the latest loaded detail page is displayed. However, if a detail page loading operation is performed again on the detail page on the right, the system will not clear the stack. For the effect, see [Example](#example).
 
-**Decorator**: @Component
+> **NOTE**
+>
+> - When a detail page is loaded by tapping from the home page (**HOME_PAGE**): all existing detail pages on the right are popped from the stack, and the new detail page is pushed onto the stack, ensuring that only the latest loaded detail page is displayed on the right.
+>
+> - When a detail page is loaded by tapping again from a detail page (**DETAIL_PAGE**): the stack is not cleared, and the new detail page is directly pushed onto the stack, with the existing detail pages retained.
+>
+> - When a detail page is loaded from a full-screen page (**FULL_PAGE**): the existing detail page stack is not affected, and the new detail page is pushed onto the stack.
+
+**Decorator:** [@Component](../../../ui/state-management/arkts-create-custom-components.md#component)
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-|   Name  |          Type         | Mandatory| Decorator| Description|
-|:---------:|:----------------------:|------ |:------:|-----------|
-| multiStack | [MultiNavPathStack](#multinavpathstack) |  Yes| @State | Navigation stack.|
-| navDestination | [NavDestinationBuildFunction](#navdestinationbuildfunction) | Yes| @BuilderParam | Routing rules for loading the target page.|
-| onNavigationModeChange | [OnNavigationModeChangeCallback](#onnavigationmodechangecallback) | No| - | Callback invoked when the mode of the **MultiNavigation** component changes.|
-| onHomeShowOnTop | [OnHomeShowOnTopCallback](#onhomeshowontopcallback) | No| - | Callback invoked when the home page is on the top of the navigation stack.|
+|   Name   |          Type          | Mandatory | Decorator | Description |
+|---------|----------------------|------ |------|-----------|
+| multiStack | [MultiNavPathStack](#multinavpathstack) |  Yes | [@State](../../../ui/state-management/arkts-state.md) | Routing stack. |
+| navDestination | [NavDestinationBuildFunction](#navdestinationbuildfunction) | Yes | [@BuilderParam](../../../ui/state-management/arkts-builderparam.md) | Routing rule for loading the target page. |
+| onNavigationModeChange | [OnNavigationModeChangeCallback](#onnavigationmodechangecallback) | No | - | Callback when the **MultiNavigation** mode changes. This callback is passed in when specific business logic (such as adjusting the page layout or updating the UI state) needs to be executed when the navigation mode changes. When not passed in, the navigation mode change event is not listened for, and no callback is triggered when the navigation mode changes. |
+| onHomeShowOnTop | [OnHomeShowOnTopCallback](#onhomeshowontopcallback) | No | - | Callback when the home page is at the top of the stack. When not passed in, changes in the home page stack top state are not listened for. |
 
 ## MultiNavPathStack
 
-Implements a navigation stack of the **MultiNavigation** component. Currently, this stack can be created only by the user and cannot be obtained through callbacks. Do not use events or APIs such as **onReady** of **NavDestination** to obtain the navigation stack and perform stack operations, as this may lead to unpredictable issues.
+The navigation stack of **MultiNavigation** can only be created by the user and cannot be obtained through callbacks. Do not use events or APIs such as [onReady](ts-basic-components-navdestination.md#onready11) of [NavDestination](ts-basic-components-navdestination.md) to obtain **NavPathStack** and perform stack operations, as this may cause unpredictable issues.
 
 ### constructor
 
 constructor()
+
+Creates a **MultiNavPathStack** navigation stack instance.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -75,7 +88,7 @@ Pushes the specified navigation destination page to the navigation stack.
 | :------: | :----------------------------------------------------------: | :--: | ----------------------------------------- |
 |   info   | [NavPathInfo](./ts-basic-components-navigation.md#navpathinfo10) |  Yes | Information about the navigation destination page.               |
 | animated |                           boolean                            |  No | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.         |
-|  policy  |               [SplitPolicy](#splitpolicy)                |  No | Policy for the current page being pushed. Default value: **DETAIL_PAGE**.|
+|  policy  |               [SplitPolicy](#splitpolicy)                |  No  | Policy of the currently pushed onto the stack page.<br/>Default value: **DETAIL_PAGE** |
 
 ### pushPath
 
@@ -92,8 +105,8 @@ Pushes the specified navigation destination page to the navigation stack, with s
 |  Name  |                             Type                            | Mandatory| Description                                      |
 | :-----: | :----------------------------------------------------------: | :--: | ------------------------------------------ |
 |  info   | [NavPathInfo](./ts-basic-components-navigation.md#navpathinfo10) |  Yes | Information about the navigation destination page.                |
-| options | [NavigationOptions](./ts-basic-components-navigation.md#navigationoptions12) |  No | Stack operation settings. Only the **animated** field is supported.|
-| policy  |               [SplitPolicy](#splitpolicy)                |  No | Policy for the current page being pushed. Default value: **DETAIL_PAGE**.   |
+| options | [NavigationOptions](./ts-basic-components-navigation.md#navigationoptions12) |  No  | Page stack operation options. Only the **animated** field is supported; other fields are ignored. The default animation configuration is used when omitted. |
+| policy  |               [SplitPolicy](#splitpolicy)                |  No  | Policy of the page currently pushed onto the stack.<br/>Default value: **DETAIL_PAGE**    |
 
 ### pushPathByName
 
@@ -109,10 +122,10 @@ Pushes the navigation destination page specified by **name** to the navigation s
 
 |  Name  |             Type             | Mandatory| Description          |
 |:---------------------:|:------------:|:------:| --------------------- |
-|         name          |    string    |   Yes   | Name of the navigation destination page.  |
-|         param         |   Object    |   Yes   | Detailed parameters of the navigation destination page.|
+|         name          |    string    |   Yes    | **NavDestination** page name, which must be consistent with the page name registered in **NavDestinationBuildFunction**.   |
+|         param         |   Object    |   Yes    | Detailed parameters of the **NavDestination** page, used to pass custom data to the target page. For details about the field specifications, see the **NavDestination** documentation. |
 |       animated        |   boolean    |   No   | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.|
-|        policy         | [SplitPolicy](#splitpolicy)  |   No   | Policy for the current page being pushed. Default value: **DETAIL_PAGE**.      |
+|        policy         | [SplitPolicy](#splitpolicy)  |   No    | Policy of the currently pushed page.<br/>Default value: **DETAIL_PAGE**       |
 
 ### pushPathByName
 
@@ -128,11 +141,11 @@ Pushes the navigation destination page specified by **name** to the navigation s
 
 |  Name  |             Type               | Mandatory| Description          |
 |:---------:|:-------------------------------------------------------------:|:------:|------|
-|   name    |                            string                             |   Yes   | Name of the navigation destination page.  |
-|   param   |                            Object                             |   Yes   | Detailed parameters of the navigation destination page.|
-|   onPop   | base.[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<[PopInfo](ts-basic-components-navigation.md#popinfo11)>  |   No   | Callback used to handle the return result.|
+|   name    |                            string                             |   Yes    | **NavDestination** page name, which must be consistent with the page name registered in **NavDestinationBuildFunction**.   |
+|   param   |                            Object                             |   Yes    | Detailed parameters of the **NavDestination** page, used to pass custom data to the target page. For details about the field specifications, see the **NavDestination** documentation. |
+|   onPop   | base.[Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<[PopInfo](ts-basic-components-navigation.md#popinfo11)>  |   No    | Callback triggered when the page is popped from the stack to process the return result. When omitted, callback processing is not triggered. Data can be passed to this callback through the result parameter of the **pop**, **popToName**, and **popToIndex** methods. |
 | animated  |                            boolean                            |   No   | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.|
-|  policy   |                          [SplitPolicy](#splitpolicy)                          |   No   | Policy for the current page being pushed. Default value: **DETAIL_PAGE**.      |
+|  policy   |                          [SplitPolicy](#splitpolicy)                          |   No    | Policy of the currently pushed page.<br/>Default value: **DETAIL_PAGE**       |
 
 ### replacePath
 
@@ -200,7 +213,7 @@ Removes the navigation destination pages specified by **indexes** from the navig
 
 |  Name  |             Type               | Mandatory| Description          |
 |:--------:|:---------------:|:------:| --------------------- |
-| indexes  | Array<number\>  |   Yes   | Array of indexes of the navigation destination pages to remove.<br>Value range of the number type: [0, +∞).|
+| indexes  | Array<number\>  |   Yes    | Array of indexes of the **NavDestination** pages to be deleted.<br/>Value range of the number type: [0, +∞). The operation does not take effect when out of range. |
 
 **Return value**
 
@@ -222,7 +235,7 @@ Removes the navigation destination page specified by **name** from the navigatio
 
 |  Name  |             Type               | Mandatory| Description          |
 |:-------:| ------- | ---- | --------------------- |
-|  name   | string  | Yes   | Name of the navigation destination page to be removed.|
+|  name   | string  | Yes    | Name of the **NavDestination** page to be deleted. |
 
 **Return value**
 
@@ -274,7 +287,7 @@ Pops the top element out of the navigation stack and invokes the **onPop** callb
 
 |  Name  |             Type               | Mandatory| Description          |
 |:---------:|:-------------------------------:|:------:| -------------------- |
-|  result   |             Object              |   No   | Custom processing result on the page.|
+|  result   |             Object              |   No    | Custom page processing result. The specific content is defined by the developer. It is recommended to include a clear business identifier and processing result data. This result will be passed to the **onPop** callback function set when pushing to the stack. If omitted, no result data is passed. |
 | animated  |             boolean             |   No   | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.|
 
 **Return value**
@@ -321,7 +334,7 @@ Pops pages until the first navigation destination page that matches **name** fro
 |  Name  |             Type               | Mandatory| Description          |
 |:---------:|:--------:|:------:| ------------------- |
 |   name    |  string  |   Yes   | Name of the navigation destination page.|
-|  result   |  Object  |   Yes   | Custom processing result on the page.|
+|  result   |  Object  |   Yes    | Custom page processing result. The specific content is user-defined. It is recommended to include a clear business identifier and processing result data. This result will be passed to the **onPop** callback function set when the page is pushed onto the stack. |
 | animated  | boolean  |   No   | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.|
 
 **Return value**
@@ -334,7 +347,7 @@ Pops pages until the first navigation destination page that matches **name** fro
 
 popToIndex(index: number, animated?: boolean): void
 
-Returns the navigation stack to the page specified by **index**.
+Pops the navigation stack back to the **NavDestination** page specified by **index**. If **index** is invalid (out of range), no pop operation is performed.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -344,7 +357,7 @@ Returns the navigation stack to the page specified by **index**.
 
 |  Name  |             Type               | Mandatory| Description          |
 |:------------:|:--------:|:------:| ---------------------- |
-|    index     |  number  |   Yes   | Index of the navigation destination page.<br>Value range: [0, +∞).|
+|    index     |  number  |   Yes    | Position index of the **NavDestination** page.<br/>Value range: [0, +∞). The operation does not take effect when out of range. |
 |   animated   | boolean  |   No   | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.|
 
 ### popToIndex
@@ -362,7 +375,7 @@ Returns the navigation stack to the page specified by **index** and invokes the 
 |  Name  |             Type               | Mandatory| Description          |
 | ----- | ------ | ---- | ---------------------- |
 | index | number | Yes   | Index of the navigation destination page.<br>Value range: [0, +∞). |
-| result | Object | Yes| Custom processing result on the page.|
+| result | Object | Yes | Custom page processing result. The specific content is user-defined. It is recommended to include a clear service identifier and processing result data. |
 | animated | boolean | No   | Whether to support the transition animation.<br>Default value: **true**.<br>**true**: The transition animation is supported.<br>**false**: The transition animation is not supported.|
 
 ### moveToTop
@@ -373,17 +386,19 @@ Moves the first navigation destination page that matches **name** from the botto
 
 > **NOTE**
 >
-> Depending on the type of page found, **MultiNavigation** performs different actions:
+> Depending on the first page named **name** that is found, **MultiNavigation** performs different processing:
 > 
-> 1. If the found page is the topmost home page or a full-screen page, no action is taken.
+> 1) When the found page is the topmost home page or full-screen page, no processing is performed at this time;
 > 
-> 2. If the found page is a detail page corresponding to the topmost home page, it is moved to the top.
+> 2) When the found page is the detail page corresponding to the topmost home page, the corresponding detail page is moved to the top of the stack;
 > 
-> 3. If the found page is a non-topmost home page, the home page and all corresponding detail pages are moved to the top, maintaining their relative stack order.
+> 3) When the found page is a non-topmost home page, the home page and all corresponding detail pages are moved to the top of the stack, and the relative stack relationship of detail pages remains unchanged;
 > 
-> 4. If the found page is a non-topmost detail page, the home page and all corresponding detail pages are moved to the top, and the target detail page is moved to the top of the corresponding detail pages.
+> 4) When the found page is a non-topmost detail page, the home page and all corresponding detail pages are moved to the top of the stack, and the target detail page is moved to the top of the stack of all corresponding detail pages;
 > 
-> 5. If the found page is a non-topmost full-screen page, it is moved to the top.
+> 5) When the found page is a non-topmost full-screen page, the full-screen page is moved to the top of the stack.
+>
+> **Scenario summary:** When the page is already at the top of the stack, no operation is performed; when the detail page is at the top of the stack, only that detail page is moved; when a non-topmost home page or detail page is moved, its associated detail page group is carried along; when a non-topmost full-screen page is moved, only itself is moved.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -410,17 +425,17 @@ Moves the navigation destination page specified by **index** to the top of the n
 
 > **NOTE**
 >
-> Depending on the type of page found, **MultiNavigation** performs different actions:
+> Depending on the page found by the specified **index**, **MultiNavigation** performs different processing:
 > 
-> 1. If the found page is the topmost home page or a full-screen page, no action is taken.
+> 1) When the specified index is that of the topmost home page or full-screen page, no processing is performed at this time;
 > 
-> 2. If the found page is a detail page corresponding to the topmost home page, it is moved to the top.
+> 2) When the specified index is that of the detail page corresponding to the topmost home page, the corresponding detail page is moved to the top of the stack;
 > 
-> 3. If the found page is a non-topmost home page, the home page and all corresponding detail pages are moved to the top, maintaining their relative stack order.
+> 3) When the specified index is that of a non-topmost home page, the home page and all corresponding detail pages are moved to the top of the stack, and the relative stack relationship of detail pages remains unchanged;
 > 
-> 4. If the found page is a non-topmost detail page, the home page and all corresponding detail pages are moved to the top, and the target detail page is moved to the top of the corresponding detail pages.
+> 4) When the specified index is that of a non-topmost detail page, the home page and all corresponding detail pages are moved to the top of the stack, and the target detail page is moved to the top of the stack of all corresponding detail pages;
 > 
-> 5. If the found page is a non-topmost full-screen page, it is moved to the top.
+> 5) When the specified index is that of a non-topmost full-screen page, the full-screen page is moved to the top of the stack.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -489,7 +504,7 @@ Obtains the parameter information of the navigation destination page specified b
 
 | Type       | Description                        |
 | --------- | -------------------------- |
-| Object&nbsp;\|&nbsp;undefined | **Object**: parameter information of the matching navigation destination page.<br>**undefined**: returned when an invalid index is provided. |
+| Object&nbsp;\|&nbsp;undefined | Object: parameter information of the corresponding **NavDestination** page. The specific fields are determined by the param passed in when **pushPath** or **pushPathByName** is called.<br/>**undefined**: returned when the passed-in index is invalid.  |
 
 ### getParamByName
 
@@ -555,7 +570,11 @@ Obtains the stack size.
 
 disableAnimation(disable: boolean): void
 
-Disables or enables the transition animation in the **MultiNavigation** component.
+Disables (**true**) or enables (**false**) all transition animations in the current **MultiNavigation**. This is suitable for scenarios where page switching performance needs to be improved or custom transition effects need to be implemented.
+
+> **NOTE**
+>
+> This configuration affects the animation effects of the following stack operation methods: **pushPath**, **pushPathByName**, **replacePath**, **replacePathByName**, **pop**, **popToName**, **popToIndex**, **moveToTop**, **moveIndexToTop**, and **clear**. The configuration takes effect immediately and remains effective throughout the lifecycle of **MultiNavigation**. It is recommended to call **disableAnimation(true)** to disable animations before batch stack operations to improve performance, and call **disableAnimation(false)** to restore animations after the operations are complete.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -571,7 +590,7 @@ Disables or enables the transition animation in the **MultiNavigation** componen
 
 switchFullScreenState(isFullScreen?: boolean): boolean
 
-Switches the display mode of the current top detail page in the stack.
+Switches the display mode of the detail page at the top of the current stack. This is suitable for scenarios such as video playback and image browsing that require full-screen display.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -581,7 +600,7 @@ Switches the display mode of the current top detail page in the stack.
 
 |  Name  |             Type               | Mandatory| Description          |
 | :----------: | :-----: | :--: | ----------------------------------------------------- |
-| isFullScreen | boolean |  No | Whether to enable full-screen mode. The default value is **false**. The value **true** means to enable full-screen mode, and **false** means to enable split-screen mode.|
+| isFullScreen | boolean |  No  | Whether to switch to full-screen mode.<br/>Default value: **false**<br/>**true**: full-screen mode; **false**: split mode. |
 
 **Return value**
 
@@ -603,8 +622,8 @@ Sets the draggable range for the home page width. If not set, the width defaults
 
 |  Name  |             Type               | Mandatory| Description          |
 |:-------------:|:--------:|:-----:|-------------------|
-| minPercent  | number  |   Yes  | Minimum width percentage of the home page.<br>Value range: [0, 100]|
-| maxPercent  | number  |   Yes  | Maximum width percentage of the home page.<br>Value range: [0, 100]|
+| minPercent  | number  |   Yes   | Minimum home page width percentage.<br/>Value range: [0, 100], and must be less than or equal to maxPercent. |
+| maxPercent  | number  |   Yes   | Maximum home page width percentage.<br/>Value range: [0, 100], and must be greater than or equal to minPercent. |
 
 ### keepBottomPage
 
@@ -614,8 +633,8 @@ Sets whether to retain the bottom page when the **pop** or **clear** APIs is cal
 
 > **NOTE**
 >
-> **MultiNavigation** treats the home page as a navigation destination page in the stack. By default, calling **pop** or **clear** will also remove the bottom page.
-> If this API is called with **TRUE**, **MultiNavigation** will retain the bottom page when the **pop** or **clear** API is called.
+> **MultiNavigation** also pushes the home page onto the stack as a **NavDestination** page, so calling the **pop** or **clear** API will also pop the bottom page of the stack.
+> When an app calls this API and sets it to **true**, **MultiNavigation** retains the bottom page of the stack when the **pop** and **clear** APIs are called.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -635,10 +654,11 @@ Sets a placeholder page.
 
 > **NOTE**
 >
-> The placeholder page is a special page type. When set, it forms a default split-screen effect with the home page on some large-screen devices, that is, the left side is the home page, and the right side is the placeholder page.
+> The placeholder page is a special page type. After it is set by the application, on some large-screen devices it forms a left-right split with the home page by default, that is, the home page on the left and the placeholder page on the right.
 > 
-> In scenarios where the application's drawable area is less than 600 vp, or when a foldable screen switches from the expanded state to the folded state, or when a tablet switches from landscape to portrait mode, the placeholder page will be automatically removed, resulting in only the home page being shown.
-> Conversely, when the application's drawable area is greater than or equal to 600 vp, or when a foldable screen switches from the folded state to the expanded state, or when a tablet switches from portrait to landscape mode, the placeholder page will be automatically added to form a split-screen.
+> In scenarios such as when the drawable area of the application is smaller than 600 vp, when a foldable device switches from the expanded state to the folded state, and when a tablet switches from landscape to portrait orientation, the placeholder page is automatically popped from the stack, and only the home page is displayed;
+> 
+> In scenarios such as when the drawable area of the application is greater than or equal to 600 vp, when a foldable device switches from the folded state to the expanded state, and when a tablet switches from portrait to landscape orientation, the placeholder page is automatically supplemented to form a split screen.
 
 **Atomic service API**: This API can be used in atomic services since API version 14.
 
@@ -648,7 +668,7 @@ Sets a placeholder page.
 
 |  Name  |        Type       | Mandatory| Description        |
 |:-------------:|:--------:|:-----:|----------|
-| info  | [NavPathInfo](./ts-basic-components-navigation.md#navpathinfo10)  |   Yes  | Information about the placeholder page.|
+| info  | [NavPathInfo](./ts-basic-components-navigation.md#navpathinfo10)  |   Yes   | Page information of the placeholder page, used to set the placeholder page. On a large-screen device, the placeholder page will form a left-right split with the home page. |
 
 ## SplitPolicy
 
@@ -660,9 +680,9 @@ Enumerates the types of pages in **MultiNavigation**.
 
 |       Name       |  Value|  Description          |
 | :---------------: | :-: | :-------------: |
-|     HOME_PAGE     |  0  | Home page. Displayed in full-screen mode. |
-|    DETAIL_PAGE    |  1  | Detail page. Displayed in split-screen mode.|
-|     FULL_PAGE     |  2  | Full-screen page. Displayed in full-screen mode.|
+|     HOME_PAGE     |  0  | Home page type. Displayed in full-screen mode. Suitable for the application home page, serving as the starting page of navigation.  |
+|    DETAIL_PAGE    |  1  | Detail page type. Displayed in split mode. Suitable for detail pages, forming a left-right split layout with the home page on a large-screen device. |
+|     FULL_PAGE     |  2  | Full-screen page type. Displayed in full-screen mode. Suitable for pages that require full-screen display, such as video playback and image browsing. |
 
 ## NavDestinationBuildFunction
 
@@ -679,7 +699,7 @@ Represents the function used by the **MultiNavigation** component to load naviga
 | Name| Type| Mandatory| Description|
 | --------------- | ------ |------ |------ |
 |name | string |Yes| ID of the navigation destination page.|
-| param | object | No| Parameters passed when the page is created during navigation.|
+| param | object | No | Parameter passed when a page is created during navigation navigation. Default effect: No callback if not passed. |
 
 ## OnNavigationModeChangeCallback
 
@@ -867,6 +887,7 @@ export struct PageHome1 {
                 .margin(20)
                 .onClick(() => {
                   if (this.pageStack !== undefined && this.pageStack !== null) {
+                    // Pop the stack top element from the navigation stack.
                     this.pageStack.pop();
                   }
                 })
@@ -1052,7 +1073,7 @@ export struct PageDetail1 {
                 .margin(20)
                 .onClick(() => {
                   if (this.pageStack !== undefined && this.pageStack !== null) {
-                    // Replace the current page with the PageDetail2 page.
+                    // Replace the current page with PageDetail2.
                     this.pageStack.replacePathByName('PageDetail2', 'testParam');
                   }
                 })
@@ -1156,7 +1177,7 @@ export struct PageDetail1 {
                 .margin(20)
                 .onClick(() => {
                   if (this.pageStack !== undefined && this.pageStack !== null) {
-                    // Clear the current route stack.
+                    // Clear the current navigation stack.
                     this.pageStack.clear();
                   }
                 })
@@ -1286,7 +1307,7 @@ export struct PageDetail2 {
                 .margin(20)
                 .onClick(() => {
                   if (this.pageStack !== undefined && this.pageStack !== null) {
-                    // Replace the current page with the PageDetail2 page.
+                    // Replace the current page with PageDetail2.
                     this.pageStack.replacePathByName('PageDetail2', 'testParam');
                   }
                 })
@@ -1353,7 +1374,7 @@ export struct PageDetail2 {
                 .margin(20)
                 .onClick(() => {
                   if (this.pageStack !== undefined && this.pageStack !== null) {
-                    // Clear the current route stack.
+                    // Clear the current navigation stack.
                     this.pageStack.clear();
                   }
                 })

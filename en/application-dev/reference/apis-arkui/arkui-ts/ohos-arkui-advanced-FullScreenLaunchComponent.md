@@ -1,14 +1,14 @@
 # FullScreenLaunchComponent
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @autojuan-->
 <!--Designer: @autojuan-->
 <!--Tester: @wonlee-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=d48b25fbdf3d5a7616f4fe164eda05c7cd3edcba translatedAt=2026-08-26T06:21:36.393Z pushedAt=2026-08-26T09:20:29.335Z -->
+<!-- md-trans-meta sourceCommit=3865125c2de295ba7a1717df9d5a8b03371cc330 translatedAt=2026-12-01T01:56:43.962Z pushedAt=2026-12-04T08:49:48.900Z nl=1 -->
 
 A component for launching atomic services in full screen. When the provider grants the invoker the authorization to run the atomic service in embedded mode, the invoker runs the atomic service in full-screen embedded mode; otherwise, the invoker launches the atomic service in jump-out mode.
+
 
 > **NOTE**
 >
@@ -16,22 +16,22 @@ A component for launching atomic services in full screen. When the provider gran
 >
 > To implement an atomic service that can run in embedded mode in this component, the atomic service must inherit from [EmbeddableUIAbility](../../apis-ability-kit/js-apis-app-ability-embeddableUIAbility.md). Otherwise, the system cannot guarantee that the atomic service functions properly.
 
+
 ## Modules to Import
 
 ```ts
 import { FullScreenLaunchComponent } from '@kit.ArkUI';
 ```
 
+
 ## Child Components
 
 Not supported
 
 ## Attributes
-
 The [universal attributes](ts-component-general-attributes.md) are not supported.
 
 ## Events
-
 The [universal events](ts-component-general-events.md) are not supported.
 
 ## FullScreenLaunchComponent
@@ -59,7 +59,7 @@ FullScreenLaunchComponent({ content: Callback\<void>, appId: string, options?: A
 >
 > - If the atomic service exits by calling [terminateSelfWithResult](../../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult), the information it carries is passed to the input parameter of the callback.
 > - If the atomic service exits by calling [terminateSelf](../../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateself), in the input parameter of the callback, "code" takes the default value "0" and "want" is "undefined".
-> - Since API version 26.0.0, the **onTerminated** callback is triggered when the atomic service exits through a side-swipe gesture.
+> - Since API version 26.0.0, the **onTerminated** callback is triggered when the atomic service exits through a gesture swipe.
 
 ## Example
 
@@ -117,13 +117,10 @@ function ColumnChild() {
   }
 }
 ```
-
 **Provider Implementation**
 
 You need to modify the following files for the atomic service provider:
-
 - Entry point file: **/src/main/ets/entryability/EntryAbility.ets**
-
 ```ts
 import { AbilityConstant, Want, EmbeddableUIAbility } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
@@ -164,7 +161,6 @@ export default class EntryAbility extends EmbeddableUIAbility {
 ```
 
 - Extended ability entry page file: **/src/main/ets/pages/Index.ets**
-
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 import { window } from '@kit.ArkUI';

@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=5f9641223852d0ea4cd267be46368b149768fb5b translatedAt=2026-09-15T13:41:14.296Z pushedAt=2026-09-16T07:50:15.752Z -->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:39:03.769Z pushedAt=2026-12-04T08:49:48.858Z nl=1 -->
 
 This module is a part of the Unified Data Management Framework (UDMF). It provides a standardized data channel for various many-to-many cross-application data sharing scenarios, and offers standardized data access and read APIs. It also provides standardized definitions for data types such as text and images, facilitating data exchange between different applications and reducing the workload of data type adaptation.
 
@@ -242,7 +242,7 @@ Creates a unified data object that contains a data record. After the call is suc
 
 | Name | Type                            | Mandatory | Description                                      |
 | ------ | ------------------------------- | ---- |-----------------------------------------|
-| record | [UnifiedRecord](#unifiedrecord) | Yes   | Data record to add to the unified data object. The record is a UnifiedRecord object or an object of its subclass. |
+| record | [UnifiedRecord](#unifiedrecord) | Yes   | Data record to add to the unified data object. The record is a UnifiedRecord object or an object of its child class. |
 
 **Error codes**
 
@@ -279,7 +279,7 @@ Adds a data record to the current unified data object. After the call is success
 
 | Name | Type                            | Mandatory | Description                                          |
 | ------ | ------------------------------- | ---- |---------------------------------------------|
-| record | [UnifiedRecord](#unifiedrecord) | Yes   | Data record to add to the unified data object. The record is a UnifiedRecord object or an object of its subclass.|
+| record | [UnifiedRecord](#unifiedrecord) | Yes   | Data record to add to the unified data object. The record is a UnifiedRecord object or an object of its child class.|
 
 **Error codes**
 
@@ -315,7 +315,7 @@ unifiedData.addRecord(link);
 
 getRecords(): Array\<UnifiedRecord\>
 
-Obtains all data records in the current unified data object. The data obtained through this API is of the UnifiedRecord type. You need to obtain the data type through [getType](#gettype) and then convert it to a subclass before use.
+Obtains all data records in the current unified data object. The data obtained through this API is of the UnifiedRecord type. You need to obtain the data type through [getType](#gettype) and then convert it to a child class before use.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -325,7 +325,7 @@ Obtains all data records in the current unified data object. The data obtained t
 
 | Type                                     | Description                      |
 | ---------------------------------------- |-------------------------|
-| Array\<[UnifiedRecord](#unifiedrecord)\> | Array of all data records contained in the current unified data object. Each record can be converted to a specific subclass after its type is obtained through getType, for reading and processing various types of data in the unified data. |
+| Array\<[UnifiedRecord](#unifiedrecord)\> | Array of all data records contained in the current unified data object. Each record can be converted to a specific child class after its type is obtained through getType, for reading and processing various types of data in the unified data. |
 
 **Example**
 
@@ -349,8 +349,7 @@ let link = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformDat
 unifiedData.addRecord(link);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let record = records[i];
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let types = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
     let plainText = record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as unifiedDataChannel.PlainText;
@@ -359,7 +358,7 @@ for (let i = 0; i < records.length; i++) {
     let hyperlink = record.getEntry(uniformTypeDescriptor.UniformDataType.HYPERLINK) as unifiedDataChannel.Hyperlink;
     console.info(`linkUrl: ${hyperlink.url}`);
   }
-}
+});
 ```
 
 ### hasType<sup>12+</sup>
@@ -470,6 +469,7 @@ Describes the data summary of a unified data object, including the data type and
 | summary   | Record<string, number> | No | No | A dictionary object whose key indicates the data type (see [UniformDataType](js-apis-data-uniformTypeDescriptor.md#uniformdatatype)) and whose value is the total size (in bytes) of the records of that type in the unified data object.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | totalSize | number | No | No | Total size (in bytes) of the records in the unified data object.<br/>**Atomic service API:** This API can be used in atomic services since API version 11. |
 | overview<sup>22+</sup>   | Record<string, number> | Yes | No | Mapping between all data types in the unified data object and the sizes of the records of each type, where the data size is in bytes. When the obtained unified data object is empty, the value of this overview attribute is empty.<br/>**Atomic service API:** This API can be used in atomic services since API version 22. |
+| filenameExtensions   | Array\<string> | Yes | No | Array of file name extensions of the file record in the unified data object. The extensions are unique, include the leading period, and use lowercase ASCII letters. For example, the extension of the file **myphoto.png** is '.png'. If no valid file extension exists, an empty array is returned.<br/>**Since:** 26.0.1<br/>**Atomic service API:** This API can be used in atomic services since API version 26.0.1. |
 
 **Example**
 
@@ -477,21 +477,22 @@ Describes the data summary of a unified data object, including the data type and
 function parseSummary(summary: unifiedDataChannel.Summary) {
   let summaryRecord = summary.summary as Record<string, number>;
   if (summaryRecord) {
-    for (let item of Object.entries(summaryRecord)) {
+    Object.entries(summaryRecord).forEach((item) => {
       if (item && item.length <= 1) {
-        continue;
+        return;
       }
       let summaryStr: string = String(item[1]);
       let info: string[] = summaryStr.split(",");
       if (info.length <= 1) {
-        continue;
+        return;
       }
       let key: string = info[0];
       let value: string = info[1];
-    }
+    });
   }
   let overviewRecord = summary.overview as Record<string, number>;
   let totalSize = summary.totalSize;
+  let filenameExtensions = summary.filenameExtensions;
 }
 ```
 
@@ -579,7 +580,7 @@ let pixelMapRecord =
 
 getType(): string
 
-Obtains the type of the current data record. Since the data obtained by calling [getRecords](#getrecords) from a unified data object is a UnifiedRecord object, you need to use this API to query the specific type of the record, and then convert the UnifiedRecord object to its subclass and call the subclass APIs.
+Obtains the type of the current data record. Since the data obtained by calling [getRecords](#getrecords) from a unified data object is a UnifiedRecord object, you need to use this API to query the specific type of the record, and then convert the UnifiedRecord object to its child class and call the child class APIs.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -767,19 +768,18 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let fileUriRead: uniformDataStruct.FileUri =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
   let formRead =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
   }
-}
+});
 ```
 
 ### getEntries<sup>15+</sup>
@@ -833,9 +833,8 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let entries : Record<string, unifiedDataChannel.ValueType> = unifiedDataRecord.getEntries();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let entries : Record<string, unifiedDataChannel.ValueType> = record.getEntries();
   let formRead : uniformDataStruct.Form = entries[uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM] as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
@@ -844,7 +843,7 @@ for (let i = 0; i < records.length; i++) {
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
-}
+});
 ```
 
 ### getTypes<sup>15+</sup>
@@ -898,18 +897,17 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let types: Array<string> = unifiedDataRecord.getTypes();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let types: Array<string> = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM)) {
     console.info(`Types include: ${uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM}`);
   }
-};
+});
 ```
 
 ## Text
 
-Represents text data. It is a subclass of [UnifiedRecord](#unifiedrecord) and the base class of text data, used to describe text data. You are advised to use subclasses of Text, such as [PlainText](#plaintext), [Hyperlink](#hyperlink), and [HTML](#html), to describe data.
+Represents text data. It is a child class of [UnifiedRecord](#unifiedrecord) and the base class of text data, used to describe text data. You are advised to use child classes of Text, such as [PlainText](#plaintext), [Hyperlink](#hyperlink), and [HTML](#html), to describe data.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -932,7 +930,7 @@ let unifiedData = new unifiedDataChannel.UnifiedData(text);
 
 ## PlainText
 
-A subclass of [Text](#text) that describes plain text data.
+A child class of [Text](#text) that describes plain text data.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -953,7 +951,7 @@ text.abstract = 'This is abstract';
 
 ## Hyperlink
 
-A subclass of [Text](#text) that describes hyperlink data.
+A child class of [Text](#text) that describes hyperlink data.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -974,7 +972,7 @@ link.description = 'This is description';
 
 ## HTML
 
-The HTML type data, a subclass of [Text](#text), is used to describe HyperText Markup Language data.
+The HTML type data, a child class of [Text](#text), is used to describe HyperText Markup Language data.
 
 **System capability**: SystemCapability.DistributedDataManager.UDMF.Core
 
@@ -998,7 +996,7 @@ html.uriAuthorizationPolicies = [
 
 ## File
 
-The File type data is a subclass of [UnifiedRecord](#unifiedrecord) and the base class of file type data. It is used to describe file type data. You are advised to use subclasses of File, such as [Image](#image), [Video](#video), and [Folder](#folder), to describe data.
+The File type data is a child class of [UnifiedRecord](#unifiedrecord) and the base class of file type data. It is used to describe file type data. You are advised to use child classes of File, such as [Image](#image), [Video](#video), and [Folder](#folder), to describe data.
 
 **System capability**: SystemCapability.DistributedDataManager.UDMF.Core
 
@@ -1037,7 +1035,7 @@ export default class EntryAbility extends UIAbility {
 
 ## Image
 
-Represents image data. It is a subclass of [File](#file) and is used to describe an image file.
+Represents image data. It is a child class of [File](#file) and is used to describe an image file.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1068,7 +1066,7 @@ export default class EntryAbility extends UIAbility {
 
 ## Video
 
-Video data, a subclass of [File](#file), used to describe a video file.
+Video data, a child class of [File](#file), used to describe a video file.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1099,7 +1097,7 @@ export default class EntryAbility extends UIAbility {
 
 ## Audio
 
-Audio data, a subclass of [File](#file), used to describe an audio file.
+Audio data, a child class of [File](#file), used to describe an audio file.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1130,7 +1128,7 @@ export default class EntryAbility extends UIAbility {
 
 ## Folder
 
-Folder type data, a subclass of [File](#file), used to describe a folder.
+Folder type data, a child class of [File](#file), used to describe a folder.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1161,7 +1159,7 @@ export default class EntryAbility extends UIAbility {
 
 ## SystemDefinedRecord
 
-SystemDefinedRecord is a subclass of [UnifiedRecord](#unifiedrecord) and the base class of OpenHarmony system-specific data types. It is used to describe data types that circulate only within the OpenHarmony system. You are advised to use subclasses of SystemDefinedRecord, such as [SystemDefinedForm](#systemdefinedform), [SystemDefinedAppItem](#systemdefinedappitem), and [SystemDefinedPixelMap](#systemdefinedpixelmap), to describe data.
+SystemDefinedRecord is a child class of [UnifiedRecord](#unifiedrecord) and the base class of OpenHarmony system-specific data types. It is used to describe data types that circulate only within the OpenHarmony system. You are advised to use child classes of SystemDefinedRecord, such as [SystemDefinedForm](#systemdefinedform), [SystemDefinedAppItem](#systemdefinedappitem), and [SystemDefinedPixelMap](#systemdefinedpixelmap), to describe data.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1186,7 +1184,7 @@ let unifiedData = new unifiedDataChannel.UnifiedData(sdr);
 
 ## SystemDefinedForm
 
-Represents the system-defined widget data, which is a subclass of [SystemDefinedRecord](#systemdefinedrecord).
+Represents the system-defined widget data, which is a child class of [SystemDefinedRecord](#systemdefinedrecord).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1220,7 +1218,7 @@ let unifiedData = new unifiedDataChannel.UnifiedData(form);
 
 ## SystemDefinedAppItem
 
-System-defined desktop icon data, which is a subclass of [SystemDefinedRecord](#systemdefinedrecord).
+System-defined desktop icon data, which is a child class of [SystemDefinedRecord](#systemdefinedrecord).
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1256,7 +1254,7 @@ let unifiedData = new unifiedDataChannel.UnifiedData(appItem);
 
 ## SystemDefinedPixelMap
 
-An image data type corresponding to the system-defined [PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) data type. It is a subclass of [SystemDefinedRecord](#systemdefinedrecord) and stores only the binary data of a PixelMap.
+An image data type corresponding to the system-defined [PixelMap](../apis-image-kit/arkts-apis-image-PixelMap.md) data type. It is a child class of [SystemDefinedRecord](#systemdefinedrecord) and stores only the binary data of a PixelMap.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1293,9 +1291,9 @@ image.createPixelMap(color, opts, (error, pixelMap) => {
 
     // Read the record of the pixelMap type from unifiedData.
     let records = unifiedData.getRecords();
-    for (let i = 0; i < records.length; i++) {
-      if (records[i].getType() === uniformTypeDescriptor.UniformDataType.OPENHARMONY_PIXEL_MAP) {
-        let pixelMapRecord = records[i] as unifiedDataChannel.SystemDefinedPixelMap;
+    records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+      if (record.getType() === uniformTypeDescriptor.UniformDataType.OPENHARMONY_PIXEL_MAP) {
+        let pixelMapRecord = record as unifiedDataChannel.SystemDefinedPixelMap;
         let newArrayBuf = pixelMapRecord.rawData.buffer;
         pixelMap.writeBufferToPixels(newArrayBuf).then(() => {
           console.info('Succeeded in writing data from buffer to a pixelMap');
@@ -1303,14 +1301,14 @@ image.createPixelMap(color, opts, (error, pixelMap) => {
           console.error(`Failed to write data from a buffer to a PixelMap. code is ${error.code}, message is ${error.message}`);
         })
       }
-    }
+    });
   }
 })
 ```
 
 ## ApplicationDefinedRecord
 
-ApplicationDefinedRecord is a subclass of [UnifiedRecord](#unifiedrecord) and the base class of application-defined data types. It describes custom data types that circulate only within the application ecosystem. Applications can extend custom data types based on this class.
+ApplicationDefinedRecord is a child class of [UnifiedRecord](#unifiedrecord) and the base class of application-defined data types. It describes custom data types that circulate only within the application ecosystem. Applications can extend custom data types based on this class.
 
 **Atomic service API**: This API can be used in atomic services since API version 11.
 
@@ -1861,16 +1859,16 @@ try {
   unifiedDataChannel.queryData(options, (err, data) => {
     if (err === undefined) {
       console.info(`Succeeded in querying data. size = ${data.length}`);
-      for (let i = 0; i < data.length; i++) {
-        let records = data[i].getRecords();
-        for (let j = 0; j < records.length; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+        let records = dataItem.getRecords();
+        records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     } else {
       console.error(`Failed to query data. code is ${err.code}, message is ${err.message}`);
     }
@@ -1924,16 +1922,16 @@ let options: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.queryData(options).then((data) => {
     console.info(`Succeeded in querying data. size = ${data.length}`);
-    for (let i = 0; i < data.length; i++) {
-      let records = data[i].getRecords();
-      for (let j = 0; j < records.length; j++) {
-        if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+    data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+      let records = dataItem.getRecords();
+      records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+        if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
           let text =
-            records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-          console.info(`${i + 1}.${text.textContent}`);
+            record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+          console.info(`${index + 1}.${text.textContent}`);
         }
-      }
-    }
+      });
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to query data. code is ${err.code}, message is ${err.message}`);
   });
@@ -1982,16 +1980,16 @@ try {
   unifiedDataChannel.deleteData(options, (err, data) => {
     if (err === undefined) {
       console.info(`Succeeded in deleting data. size = ${data.length}`);
-      for (let i = 0; i < data.length; i++) {
-        let records = data[i].getRecords();
-        for (let j = 0; j < records.length; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+        let records = dataItem.getRecords();
+        records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     } else {
       console.error(`Failed to delete data. code is ${err.code}, message is ${err.message}`);
     }
@@ -2045,16 +2043,16 @@ let options: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.deleteData(options).then((data) => {
     console.info(`Succeeded in deleting data. size = ${data.length}`);
-    for (let i = 0; i < data.length; i++) {
-      let records = data[i].getRecords();
-      for (let j = 0; j < records.length; j++) {
-        if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+    data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+      let records = dataItem.getRecords();
+      records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+        if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
           let text =
-            records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-          console.info(`${i + 1}.${text.textContent}`);
+            record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+          console.info(`${index + 1}.${text.textContent}`);
         }
-      }
-    }
+      });
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to delete data. code is ${err.code}, message is ${err.message}`);
   });

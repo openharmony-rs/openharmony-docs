@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=81165a532e10b3d1517ed6f395ac6f3808130ce3 translatedAt=2026-09-15T09:23:03.523Z pushedAt=2026-09-16T07:50:15.614Z -->
+<!-- md-trans-meta sourceCommit=ee6cde7e7bfd7435b2f595b4d308db48c3b089eb translatedAt=2026-12-01T01:13:01.219Z pushedAt=2026-12-04T08:49:48.796Z nl=1 -->
 
 Provides APIs for managing data in an RDB store.
 
@@ -2421,7 +2421,7 @@ if (store != undefined) {
     } catch (err) {
       console.error(`Query failed, code is ${err.code},message is ${err.message}`);
     } finally {
-      // Release the memory of the result set. Otherwise, fd leakage and memory leakage may occur.
+      // Release the memory of the result set. Otherwise, fd leaks and memory leaks may occur.
       resultSet.close();
     }
   });
@@ -2668,7 +2668,7 @@ if (store != undefined) {
   } catch (err) {
     console.error(`Query failed, code is ${err.code}, message is ${err.message}`);
   } finally {
-    // Release the memory of the result set. Failure to release it may cause fd leakage and memory leakage.
+    // Release the memory of the result set. Failure to release it may cause fd leaks and memory leaks.
     if (resultSet != undefined) {
       resultSet.close();
     }
@@ -2729,7 +2729,7 @@ async function querySqlWithoutRowCountEmployee(store : relationalStore.RdbStore)
     } catch (err) {
       console.error(`Query failed, code is ${err.code}, message is ${err.message}`);
     } finally {
-      // Release the memory of the result set. Failure to release it may cause fd leakage and memory leakage.
+      // Release the memory of the result set. Failure to release it may cause fd leaks and memory leaks.
       if (resultSet != undefined) {
         resultSet.close();
       }
@@ -2875,7 +2875,7 @@ if (store != undefined && deviceId != undefined) {
     } catch (err) {
       console.error(`Query failed, code is ${err.code},message is ${err.message}`);
     } finally {
-      // Release the memory of the result set. Failure to release it may cause fd leakage and memory leakage.
+      // Release the memory of the result set. Failure to release it may cause fd leaks and memory leaks.
       resultSet.close();
     }
   });
@@ -3233,7 +3233,7 @@ if (store != undefined) {
   } catch (err) {
     console.error(`Query failed, code is ${err.code},message is ${err.message}`);
   } finally {
-    // Release the memory of the result set. Failure to release it may cause fd leakage and memory leakage.
+    // Release the memory of the result set. Failure to release it may cause fd leaks and memory leaks.
     if (resultSet) {
       resultSet.close();
     }
@@ -3296,7 +3296,7 @@ if (store != undefined) {
     } catch (err) {
       console.error(`Query failed, code is ${err.code}, message is ${err.message}`);
     } finally {
-      // Release the memory of the data set. Failure to release it may cause fd leakage and memory leakage.
+      // Release the memory of the data set. Failure to release it may cause fd leaks and memory leaks.
       resultSet.close();
     }
   }).catch((err: BusinessError) => {
@@ -3360,7 +3360,7 @@ if (store != undefined) {
     } catch (err) {
       console.error(`Query failed, code is ${err.code}, message is ${err.message}`);
     } finally {
-      // Release the memory of the data set. Failure to release it may cause fd leakage and memory leakage.
+      // Release the memory of the data set. Failure to release it may cause fd leaks and memory leaks.
       resultSet.close();
     }
   }).catch((err: BusinessError) => {
@@ -5447,7 +5447,7 @@ Starts device-cloud sync based on the cloud sync configuration. This API uses a 
 > **NOTE**
 >
 > [CloudSyncConfig](arkts-apis-data-relationalStore-i.md#cloudsyncconfig) supports only the following predicates:
->
+> 
 > - [beginWrap](arkts-apis-data-relationalStore-RdbPredicates.md#beginwrap)
 > - [endWrap](arkts-apis-data-relationalStore-RdbPredicates.md#endwrap)
 > - [or](arkts-apis-data-relationalStore-RdbPredicates.md#or)
@@ -5462,7 +5462,7 @@ Starts device-cloud sync based on the cloud sync configuration. This API uses a 
 >   - [lessThan](arkts-apis-data-relationalStore-RdbPredicates.md#lessthan)
 >   - [greaterThanOrEqualTo](arkts-apis-data-relationalStore-RdbPredicates.md#greaterthanorequalto)
 >   - [lessThanOrEqualTo](arkts-apis-data-relationalStore-RdbPredicates.md#lessthanorequalto)
->
+> 
 > The predicates support using the primary key (mandatory) and assets (optional) as the synchronization conditions. When assets are selected as the synchronization conditions, the synchronization mode must be set to relationalStore.SyncMode.SYNC_MODE_CLOUD_FIRST. When a large number of assets are specified (up to 50 assets are supported), it is recommended that only the primary key be used as the synchronization condition in the predicates.
 
 **Since:** 26.0.0
@@ -6699,7 +6699,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 14800033  | SQLite: Data type mismatch. |
 | 14800034  | SQLite: Library used incorrectly. |
 
-Example 1: Attach a non-encrypted RDB store to a non-encrypted RDB store.
+**Example 1: Attach a non-encrypted RDB store to a non-encrypted RDB store.**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -6726,7 +6726,7 @@ relationalStore.getRdbStore(this.context, STORE_CONFIG1).then(async (rdbStore: r
 });
 ```
 
-Example 2: Attach an encrypted RDB store to a non-encrypted RDB store.
+**Example 2: Attach an encrypted RDB store to a non-encrypted RDB store.**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -7026,7 +7026,7 @@ if (store != undefined) {
     } catch (err) {
       console.error(`Query failed, code is ${err.code},message is ${err.message}`);
     } finally {
-      // Release the memory of the result set. Failure to release it may cause fd leakage and memory leakage.
+      // Release the memory of the result set. Failure to release it may cause fd leaks and memory leaks.
       resultSet.close();
     }
   }).catch((err: BusinessError) => {
@@ -7625,7 +7625,49 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
-**Example 6: The original database is a non-encrypted database. Change it to a database encrypted using custom parameters.**
+**Example 6: The original database is an encrypted database using default parameters. Change it to a non-encrypted database.**
+
+```ts
+// EntryAbility.ets
+import { UIAbility } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+export default class EntryAbility extends UIAbility {
+  async onCreate() {
+    let store: relationalStore.RdbStore | undefined = undefined;
+    const configV1: relationalStore.StoreConfig = {
+      name: 'rdbStore1.db',
+      securityLevel: relationalStore.SecurityLevel.S3,
+      encrypt: true
+    };
+
+    try {
+      const rdbStore = await relationalStore.getRdbStore(this.context, configV1);
+      store = rdbStore;
+      console.info('Get RdbStore successfully.');
+
+      let cryptoParam1: relationalStore.CryptoParam = {
+        encryptionKey: new Uint8Array(),
+        encryptionAlgo: relationalStore.EncryptionAlgo.PLAIN_TEXT
+      };
+
+      if (store != undefined) {
+        try {
+          await (store as relationalStore.RdbStore).rekeyEx(cryptoParam1);
+          console.info('rekeyEx is successful');
+        } catch (err) {
+          console.error(`rekeyEx is failed, code is ${err.code},message is ${err.message}`);
+        }
+      }
+      // After the rekeyEx operation is complete, if getRdbStore needs to be called again subsequently, new parameters must be used to open the database.
+    } catch (err) {
+      console.error(`Get RdbStore failed, code is ${err.code},message is ${err.message}`);
+    };
+  }
+}
+```
+
+**Example 7: The original database is a non-encrypted database. Change it to a database encrypted using custom parameters.**
 
 ```ts
 // EntryAbility.ets

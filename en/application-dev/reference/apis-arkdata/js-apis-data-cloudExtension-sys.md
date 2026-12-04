@@ -5,6 +5,7 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @ltttjs; @logic42-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=d05fa9694d9c85c10db3390b4df2ec54fcec060d translatedAt=2026-12-01T01:34:28.783Z pushedAt=2026-12-04T08:49:48.846Z nl=1 -->
 
 The **cloudExtension** module provides APIs for third-party vendors to implement the device-cloud sharing service. You can use these APIs to share the device data to the server and implement device-cloud data sharing, including sharing and unsharing data, exiting a share, changing the privilege (operation permissions) on the shared data, querying participants by data identifier or invitation code, and confirming or changing a sharing invitation. Before you get started, it is helpful to understand the following concepts:
 
@@ -18,7 +19,7 @@ The **cloudExtension** module provides APIs for third-party vendors to implement
 
 **ShareCenter**: device-cloud sharing server, which implements cross-account and cross-device data sharing for the same application.
 
-> **NOTE**
+> **NOTE** 
 >
 > - The initial APIs of this module are supported since API version 11. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
@@ -54,6 +55,8 @@ Represents the cloud asset information.
 | hash    | string | No  | No  | Hashed value of the asset modification time and size.|
 
 ## CloudAssets
+
+type CloudAssets = Array&lt;CloudAsset&gt;
 
 Represents an array of [CloudAsset](#cloudasset).
 
@@ -2080,4 +2083,4 @@ export default class MyServiceExtension extends ServiceExtensionAbility {
   }
 }
 ```
- 
+<!--no_check-->

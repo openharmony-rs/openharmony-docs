@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4029353a2603444f2bedb0389028b8df4055b070 translatedAt=2026-09-15T09:04:16.102Z pushedAt=2026-09-16T07:50:15.609Z -->
+<!-- md-trans-meta sourceCommit=21261d87e182386999b1e4ebaacd86224a2d2034 translatedAt=2026-12-01T01:12:03.340Z pushedAt=2026-12-04T08:49:48.783Z nl=1 -->
 
 Defines APIs to access the result set obtained by querying the RDB store. This result set is the collection of results returned with the **query()** method called.
 
@@ -266,7 +266,7 @@ Obtains the column type based on the specified column index or column name.
 
 **Model restriction**: This API can be used only in the stage model.
 
-**System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
+**System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core 
 
 **Parameters**
 
@@ -908,7 +908,7 @@ async function getRowsExample(store : relationalStore.RdbStore) {
       let rows: Array<relationalStore.ValuesBucket>;
       let maxCount: number = 50;
       // Obtain data from the current row of the result set. By default, the first fetch starts from the first row of the current result set. Subsequent fetches start from the row following the last row retrieved.
-      // getRows automatically moves the current row of the result set to the next row after the end position of the last retrieval by getRows. You do not need to use the goToNextRow API to move the row.
+      // getRows automatically moves the current row of the result set to the next row after the position where the last getRows call ended, so there is no need to use APIs such as goToFirstRow and goToNextRow to move it.
       while ((rows = await resultSet.getRows(maxCount)).length != 0) {
         console.info(JSON.stringify(rows[0]));
       }

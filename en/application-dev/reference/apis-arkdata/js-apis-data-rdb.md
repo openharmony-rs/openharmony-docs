@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=81165a532e10b3d1517ed6f395ac6f3808130ce3 translatedAt=2026-09-15T13:16:02.176Z pushedAt=2026-09-16T07:50:15.740Z -->
+<!-- md-trans-meta sourceCommit=5620201923def49525c09ed471948ecd861a9565 translatedAt=2026-12-01T01:37:24.704Z pushedAt=2026-12-04T08:49:48.862Z nl=1 -->
 
 The relational database (RDB) manages data based on relational models. With the underlying SQLite database, the RDB provides a complete mechanism for managing local databases. To satisfy different needs in complicated scenarios, the RDB offers a series of methods for performing operations such as adding, deleting, modifying, and querying data, and supports direct execution of SQL statements. The worker threads are not supported.
 
@@ -38,7 +38,7 @@ Obtains an RDB store. This API uses an asynchronous callback to return the resul
 
 | Name  | Type                                      | Mandatory| Description                                                        |
 | -------- | ------------------------------------------ | ---- | ------------------------------------------------------------ |
-| context  | Context                                    | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).|
+| context  | Context                                    | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). |
 | config   | [StoreConfig](#storeconfig)                | Yes  | Configuration of the RDB store.                               |
 | version  | number                                     | Yes  | RDB store version.<br>Currently, automatic RDB upgrades and downgrades performed based on **version** is not supported.                                                |
 | callback | AsyncCallback&lt;[RdbStore](#rdbstore)&gt; | Yes | Callback invoked when the operation is successful, in which case **err** is **undefined** and **data** is the **RdbStore** object; otherwise, it is an error object. |
@@ -96,9 +96,9 @@ Obtains an RDB store. This API uses a promise to return the result. You can set 
 
 | Name | Type                       | Mandatory| Description                                                        |
 | ------- | --------------------------- | ---- | ------------------------------------------------------------ |
-| context | Context                     | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).|
+| context | Context                     | Yes   | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). |
 | config  | [StoreConfig](#storeconfig) | Yes  | Configuration of the RDB store.                               |
-| version | number                      | Yes  | RDB store version.<br>Currently, automatic RDB upgrades and downgrades performed based on **version** is not supported.                                                |
+| version | number                      | Yes  | RDB store version.<br>Currently, automatic RDB upgrades and downgrades performed based on **version** are not supported.                                                |
 
 **Return value**
 
@@ -157,7 +157,7 @@ Deletes an RDB store. This API uses an asynchronous callback to return the resul
 
 | Name  | Type                     | Mandatory| Description                                                        |
 | -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| context  | Context                   | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).|
+| context  | Context                   | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). |
 | name     | string                    | Yes   | Database name, which cannot be empty and cannot contain the path separator /.                                                 |
 | callback | AsyncCallback&lt;void&gt; | Yes   | Callback invoked when the operation succeeds, **err** is **undefined**; otherwise, it is an error object.                                       |
 
@@ -209,9 +209,9 @@ Deletes an RDB store. This API uses a promise to return the result.
 
 **Parameters**
 
-| Name | Type   | Mandatory| Description                                                        |
+| Name | Type   | Mandatory | Description                                                        |
 | ------- | ------- | ---- | ------------------------------------------------------------ |
-| context | Context | Yes  | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).|
+| context | Context | Yes | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). |
 | name    | string  | Yes   | Database name, which cannot be empty and cannot contain the path separator /.                                                 |
 
 **Return value**
@@ -347,9 +347,9 @@ inDevices(devices: Array&lt;string&gt;): RdbPredicates
 
 Creates an **RdbPredicates** object to specify the remote devices to connect on the network during distributed database sync.
 
-> **NOTE**<br/>
+> **NOTE**
 >
-> The value of **devices** can be obtained by using <!--RP2-->[deviceManager.getTrustedDeviceListSync](../apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync). <!--RP2End-->The APIs of the **deviceManager** module are system interfaces and available only to system applications.
+> The devices are obtained by calling the **deviceManager.getTrustedDeviceListSync** method. The APIs of the **deviceManager** module are all system APIs and are available only to system applications.
 
 **System capability**: SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -385,7 +385,7 @@ deviceManager.createDeviceManager("com.example.appdatamgrverify", (err: Business
     deviceIds[i] = devices[i].deviceId;
   }
 })
-                                  
+
 let predicates = new data_rdb.RdbPredicates("EMPLOYEE");
 predicates.inDevices(deviceIds);
 ```
@@ -1198,7 +1198,7 @@ Inserts a row of data into a table. This API uses an asynchronous callback to re
 | -------- | -------- | -------- | -------- |
 | table | string | Yes | Name of the specified target table. It cannot be an empty string. |
 | values | [ValuesBucket](#valuesbucket) | Yes| Row of data to insert.|
-| callback | AsyncCallback&lt;number&gt; | Yes | Callback function invoked to return the row ID. If the operation succeeds, **err** is **undefined** and **data** is the row ID; otherwise, data is an error object. |
+| callback | AsyncCallback&lt;number&gt; | Yes | Callback function invoked to return the row ID. If the operation succeeds, **err** is **undefined** and **data** is the row ID; otherwise, it is an error object. |
 
 **Example**
 
@@ -1587,9 +1587,8 @@ Queries data from the RDB store based on specified conditions. This API uses an 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | predicates | [RdbPredicates](#rdbpredicates) | Yes| Query conditions specified by the **RdbPredicates** object.|
-| columns | Array&lt;string&gt; | Yes| Columns to query. If this parameter is not specified, the query applies to all columns.|
-| callback | AsyncCallback&lt;[ResultSet](js-apis-data-resultset.md#resultset-1)&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined** and **data** is the obtained **ResultSet** object. Otherwise, **err** is an error object. |
-| callback | AsyncCallback&lt;[ResultSet](js-apis-data-resultset.md#resultset-1)&gt; | Yes | Callback invoked to return the result. If the operation is successful, **err** is **undefined** and **data** is the **ResultSet** object; otherwise, data is an error object. |
+| columns | Array&lt;string&gt; | Yes| Columns to query. If the value is empty, the query applies to all columns.|
+| callback | AsyncCallback&lt;[ResultSet](js-apis-data-resultset.md#resultset-1)&gt; | Yes | Callback invoked to return the result. If the operation is successful, **err** is **undefined** and **data** is the **ResultSet** object; otherwise, it is an error object. |
 
 **Example**
 
@@ -1654,9 +1653,8 @@ Queries data using the specified SQL statement. This API uses an asynchronous ca
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
 | sql | string | Yes | SQL statement to execute. It cannot be empty. |
-| bindArgs | Array&lt;[ValueType](#valuetype)&gt; | Yes| Arguments in the SQL statement. The value corresponds to the placeholders in the SQL parameter statement. If the SQL parameter statement is complete, the value of this parameter must be an empty array.|
-| callback | AsyncCallback&lt;[ResultSet](js-apis-data-resultset.md#resultset-1)&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined** and **data** is the obtained **ResultSet** object. Otherwise, **err** is an error object. |
-| callback | AsyncCallback&lt;[ResultSet](js-apis-data-resultset.md#resultset-1)&gt; | Yes | Callback invoked to return the result. If the operation is successful, **err** is **undefined** and **data** is the **ResultSet** object; otherwise, data is an error object. |
+| bindArgs | Array&lt;[ValueType](#valuetype)&gt; | Yes| Arguments in the SQL statement. The values correspond to the placeholders in the SQL parameter statement. If the SQL parameter statement is complete, the value of this parameter must be an empty array.|
+| callback | AsyncCallback&lt;[ResultSet](js-apis-data-resultset.md#resultset-1)&gt; | Yes | Callback invoked to return the result. If the operation is successful, **err** is **undefined** and **data** is the **ResultSet** object; otherwise, it is an error object. |
 
 **Example**
 
@@ -1950,9 +1948,9 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 
 Obtains the distributed table name of a remote device based on the local table name of the device. The distributed table name is required when the RDB store of a remote device is queried. This API uses an asynchronous callback to return the result.
 
-> **NOTE**<br/>
+> **NOTE**
 >
-> The value of **device** can be obtained by <!--RP1-->[deviceManager.getTrustedDeviceListSync](../apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync). <!--RP1End-->The APIs of the **deviceManager** module are system interfaces and available only to system applications.
+> The **device** is obtained by calling the **deviceManager.getTrustedDeviceListSync** method. The APIs of the **deviceManager** module are all system APIs and are available only to system applications.
 
 **Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 
@@ -1998,9 +1996,9 @@ rdbStore.obtainDistributedTableName(deviceId, "EMPLOYEE", (err: BusinessError, t
 
 Obtains the distributed table name of a remote device based on the local table name of the device. The distributed table name is required when the RDB store of a remote device is queried. This API uses a promise to return the result.
 
-> **NOTE**<br/>
+> **NOTE**
 >
-> The value of **device** can be obtained by <!--RP1-->[deviceManager.getTrustedDeviceListSync](../apis-distributedservice-kit/js-apis-device-manager-sys.md#gettrusteddevicelistsync). <!--RP1End-->The APIs of the **deviceManager** module are system interfaces and available only to system applications.
+> The **device** is obtained by calling the **deviceManager.getTrustedDeviceListSync** method. The APIs of the **deviceManager** module are all system APIs and are available only to system applications.
 
 **Required permissions**: ohos.permission.DISTRIBUTED_DATASYNC
 

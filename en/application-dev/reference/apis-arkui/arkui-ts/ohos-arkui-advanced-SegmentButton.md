@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f3d825726f012647e19d66fd3d76325af1c023c5 translatedAt=2026-09-01T09:23:44.903Z pushedAt=2026-09-01T10:49:23.612Z -->
+<!-- md-trans-meta sourceCommit=658da9133a9f18875ee10ae0571197f654869bb4 translatedAt=2026-12-01T02:02:53.255Z pushedAt=2026-12-04T08:49:48.911Z nl=1 -->
 
 The segment button component includes tab-style segment buttons and capsule-style segment buttons. Tab-style segment buttons are suitable for switching between pages or content areas. Capsule-style segment buttons are suitable for single-select or multi-select scenarios, including capsule-style single-select segment buttons and capsule-style multi-select segment buttons. This component supports custom appearance attributes such as text color, font size, font weight, background color, image size, padding, and background blur material. It supports three button styles: text-only, icon-only, and icon + text. It also provides capabilities such as accessibility reading, layout direction mirroring, custom rounded corners, and property animation, making it suitable for scenarios where you need to quickly build a segmented selection interface that complies with design specifications.
 
@@ -43,7 +43,7 @@ SegmentButton({ options: SegmentButtonOptions, selectedIndexes: number[], onItem
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
->**NOTE**
+>**NOTE** 
 >
 > - The segment button does not support [universal attributes](ts-component-general-attributes.md). The segment button uses the maximum available width in the current area as the component width, and evenly distributes the width among the buttons based on the number of buttons. The segment button height automatically adapts to the button content (text and images), with a minimum height of 28 vp.
 >
@@ -54,12 +54,12 @@ SegmentButton({ options: SegmentButtonOptions, selectedIndexes: number[], onItem
 | options         | [SegmentButtonOptions](#segmentbuttonoptions) | Yes   | @ObjectLink | Configuration options of the segment button, used to set the button type (tab type or capsule type), appearance style (color, font, size, etc.), button content, selected state, and other attributes.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
 | selectedIndexes | number[]                                      | Yes   | @Link       | Index of the selected item in the segment button. The index of the first item is 0, and subsequent items are numbered sequentially.<br>**NOTE**<br>`selectedIndexes` uses the [@Link decorator: two-way synchronization between parent and child](../../../ui/state-management/arkts-link.md). Only valid button indexes are supported (the first button index is 0, and subsequent indexes increase sequentially, with the maximum index being the number of buttons minus 1). If an invalid index is passed in, it does not take effect. If no item is selected, an empty array `[]` can be passed in.<br>**Atomic service API:** This API can be used in atomic services since API version 12. |
 | onItemClicked<sup>13+</sup> | Callback\<number\> | No | - | Callback invoked when a segment button option is clicked. It receives the index of the clicked option as a parameter. If this parameter is not passed in, no callback is triggered when clicked.<br>**Atomic service API:** This API can be used in atomic services since API version 13. |
-| maxFontScale<sup>14+</sup> | number&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | No | @Prop | Maximum font scale factor of the segment button option text, used to limit the upper bound of font scaling. Pass in this parameter when you need to control the font scale factor to adapt to a specific UI layout or avoid oversized text.<br>Value range: [1, 2]<br>When the set value is less than 1, it is processed as 1; when the set value is greater than 2, it is processed as 2.<br>Default value: 1<br>**Atomic service API:** This API can be used in atomic services since API version 14. |
-| enableStateAnimation<sup>24+</sup>       | boolean   | No | @Prop | Whether to enable the attribute animation of the segment button when the selectedIndexes value is modified through a variable.<br>true indicates that the attribute animation of the segment button is enabled; false indicates that the attribute animation of the segment button is not enabled.<br>Default value: false<br>**Atomic service API:** This API can be used in atomic services since API version 24.<br>**Model constraint:** This API can be used only in the stage model. |
+| maxFontScale<sup>14+</sup> | number&nbsp;\|&nbsp;[Resource](ts-types.md#resource) | Yes | @Prop | Maximum font scale of the segment button option text, used to limit the upper limit of font scaling. Pass in this parameter when the font scale needs to be controlled to adapt to a specific UI layout or to prevent the text from being too large.<br>Value range: [1, 2]<br>When the set value is less than 1, it is processed as 1; when the set value is greater than 2, it is processed as 2.<br>Default value: 1<br>**Atomic service API:** Since API version 14, this API supports use in atomic services. |
+| enableStateAnimation<sup>24+</sup>       | boolean   | Yes | @Prop | Whether to enable the attribute animation of the segment button when the selectedIndexes value is modified through a variable.<br>**true** indicates that the attribute animation of the segment button is enabled; **false** indicates that the attribute animation of the segment button is not enabled.<br>Default value: **false**<br>**Atomic service API:** This API can be used in atomic services since API version 24.<br>**Model restriction:** This API can be used only in the stage model. |
 
 ## SegmentButtonOptions
 
->**NOTE**
+>**NOTE** 
 > 
 > The component does not support custom font type settings.
 
@@ -97,7 +97,7 @@ Provides initial data and custom properties for the **SegmentButton** component.
 | borderRadiusMode<sup>20+</sup> | [BorderRadiusMode](#borderradiusmode20) | No | Yes | Border radius mode, which controls how the radius is calculated.<br>Default value: **BorderRadiusMode.DEFAULT**<br>When the value is **undefined**, the default value is used.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
 | backgroundBorderRadius<sup>20+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | No | Yes | Border radius of the overall container of the segment button component.<br>**Note:**<br>This attribute takes effect only when **borderRadiusMode** is **BorderRadiusMode.CUSTOM**.<br>For capsule-type multi-select segment buttons (type is **"capsule"** and **multiply** is **true**), this attribute does not take effect. Use **itemBorderRadius** to configure the radius instead.<br>The radius is limited by the component size. The maximum value is half of the component width or height. Percentage setting is not supported. When the value exceeds the maximum, it is automatically corrected to the maximum. When a percentage is used, the default value is used.<br>Default value: `$r('sys.float.segmentbutton_container_shape')`<br>When the value is **undefined**, the default value is used.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
 | itemBorderRadius<sup>20+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | No | Yes | Border radius of the button items in the segment button component.<br>**Note:**<br>This attribute takes effect only when **borderRadiusMode** is **BorderRadiusMode.CUSTOM**.<br>For capsule-type multi-select segment buttons (type is **"capsule"** and **multiply** is **true**), only the radius of the options at both ends can be controlled.<br>The radius is limited by the component size. The maximum value is half of the component width or height. Percentage setting is not supported. When the value exceeds the maximum, it is automatically corrected to the maximum. When a percentage is used, the default value is used.<br>Default value: `$r('sys.float.segmentbutton_selected_background_shape')`<br>When the value is **undefined**, the default value is used.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
-| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)    | No | Yes | System material of the background of the segment button component. Different system materials have different properties and produce different effects. After a material is passed in, the animation effect of SegmentButton changes.<br>For capsule-type multi-select segment buttons (type is **"capsule"** and **multiply** is **true**), this attribute does not take effect.<br>Default value: no material effect.<br>**Since:** 26.0.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.<br>**Model constraint:** This API can be used only in the stage model. |
+| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)    | No | Yes | System material of the background of the **SegmentButton** component. The component must be placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of horizontal Tabs, for the immersive light effect to take effect. Different system materials have different properties and produce different effects. After a material is passed in, the animation effect of **SegmentButton** changes.<br>For a capsule-type multi-select **SegmentButton** (where **type** is **"capsule"** and **multiply** is **true**), this attribute does not take effect.<br>Default value: no material effect.<br>**Since:** 26.0.0 <br>**Atomic service API:** Since API version 26.0.0, this API is supported in atomic services. <br>**Model restriction:** This API can only be used in the stage model. |
 
 > **NOTE**
 >
@@ -217,7 +217,7 @@ Defines the customizable attributes of a segment button component.
 | borderRadiusMode<sup>20+</sup> | [BorderRadiusMode](#borderradiusmode20) | No | Yes | Border radius mode, which is used to control the radius calculation method.<br>Default value: **BorderRadiusMode.DEFAULT**<br>If the value is **undefined**, the default value is used.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
 | backgroundBorderRadius<sup>20+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | No | Yes | Border radius of the overall container of the segment button.<br>**Note:**<br>This attribute takes effect only when **borderRadiusMode** is **BorderRadiusMode.CUSTOM**.<br>For capsule-type multi-select segment buttons (**type** is **"capsule"** and **multiply** is **true**), this attribute does not take effect, and **itemBorderRadius** must be used to configure the radius.<br>The radius is limited by the component size. The maximum value is half of the component width or height, and percentage setting is not supported. If the value exceeds the maximum, it is automatically corrected to the maximum. If a percentage is used, the default value is used.<br>Default value: `$r('sys.float.segmentbutton_container_shape')`<br>If the value is **undefined**, the default value is used.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
 | itemBorderRadius<sup>20+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)   | No | Yes | Border radius of the button items in the segment button.<br>**Note:**<br>This attribute takes effect only when **borderRadiusMode** is **BorderRadiusMode.CUSTOM**.<br>For capsule-type multi-select segment buttons (**type** is **"capsule"** and **multiply** is **true**), only the radius of the options at both ends can be controlled.<br>The radius is limited by the component size. The maximum value is half of the component width or height, and percentage setting is not supported. If the value exceeds the maximum, it is automatically corrected to the maximum. If a percentage is used, the default value is used.<br>Default value: `$r('sys.float.segmentbutton_selected_background_shape')`<br>If the value is **undefined**, the default value is used.<br>**Atomic service API:** This API can be used in atomic services since API version 20. |
-| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)   | No | Yes | System material of the background of the segment button component. Different system materials have different properties and produce different effects. After a material is passed in, the animation effects of the **SegmentButton** change.<br>For capsule-type multi-select segment buttons (**type** is **"capsule"** and **multiply** is **true**), this attribute does not take effect.<br>Default value: no material effect.<br>Since API version 26.0.0, except for capsule-type multi-select segment buttons (**type** is \"capsule\" and **multiply** is **true**), when **backgroundSystemMaterial** is set to a system material with automatic inverted color, **fontColor** and **selectedFontColor** use special system resources that support inverted color, and the colors automatically adapt to the inverted color of the material background color.<br>**Since:** 26.0.0<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.<br>**Model restriction:** This API can be used only in the stage model. |
+| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)   | No | Yes | System material of the background of the **SegmentButton** component. The immersive light effect takes effect only when the component is placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of horizontal **Tabs**. Different system materials have different properties and produce different effects. After a material is passed in, the animation effects of **SegmentButton** change.<br>For a capsule-type multi-select segment button (that is, **type** is **"capsule"** and **multiply** is **true**), this attribute does not take effect.<br>Default value: no material effect.<br>Since API version 26.0.0, except for the capsule-type multi-select segment button (that is, **type** is **\"capsule\"** and **multiply** is **true**), when **backgroundSystemMaterial** is set to a system material with automatic inverted color, **fontColor** and **selectedFontColor** use special system resources that support inverted color, and the colors automatically adapt to the inverted color of the material background color.<br>**Since:** 26.0.0 <br>**Atomic service API:** Since API version 26.0.0, this API is supported in atomic services. <br>**Model restriction:** This API can be used only in the stage model. |
 
 ## BorderRadiusMode<sup>20+</sup>
 
@@ -427,7 +427,7 @@ Removes the first element from this array and returns that element.
 
 > **NOTE**
 >
-> The segment button component array supports storing only 2 to 5 button information elements. If the number of buttons after removal is fewer than 2, the operation is not performed, **undefined** is returned, and the array remains unchanged.
+> The segment button component array supports storing only 2 to 5 button information elements. If the number of buttons after removal is fewer than 2, the operation is not performed, **undefined** is returned, and the array remains unchanged. 
 
 ### unshift
 
@@ -456,7 +456,7 @@ Adds new elements to the beginning of the array and returns the length of the ar
 
 > **NOTE**
 >
-> The segment button component array supports storing only 2 to 5 button information elements. When the number of elements to be added causes the array to exceed 5, the operation is not performed and the current array length is returned.
+> The segment button component array supports storing only 2 to 5 button information elements. When the number of elements to be added causes the array to exceed 5, the operation is not performed and the current array length is returned. 
 
 ### splice
 
@@ -501,7 +501,7 @@ Creates a **SegmentButtonItemOptionsArray** object. It accepts the same paramete
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Parameters**
+**Parameters** 
 
 
 | Name  | Type                                             | Mandatory| Description      |
@@ -1208,6 +1208,8 @@ struct Index {
 }
 ```
 
+<!--Del--> <!--DelEnd-->
+
 ### Example 6: Setting Custom Border Radius
 
 This example demonstrates how to set a custom border radius for the **SegmentButton** component.
@@ -1364,7 +1366,8 @@ struct Index {
   });
   @State tabSelectedIndexes: number[] = [0];
 
-  build() {
+  @Builder
+  NavigationTitle() {
     Column({ space: 20 }) {
       SegmentButton({
         options: this.tabOptions,
@@ -1383,8 +1386,19 @@ struct Index {
       ]
     })
   }
+
+  build() {
+    Column() {
+      Navigation() {
+        // Page content
+      }
+      .title({ builder: this.NavigationTitle, height: '100%' })
+    }.width('100%').height('100%')
+  }
 }
 ```
+
+The illustration in this example shows the strong effect on a high-computing-power device.
 
 <!--Del--> <!--DelEnd-->
 

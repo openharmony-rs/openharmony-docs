@@ -1,12 +1,11 @@
 # DatePickerComponent
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @luoying_ace_admin-->
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e3759c69d65e24a59d611c9befe1266734e11881 translatedAt=2026-07-27T11:06:24.154Z pushedAt=2026-07-28T06:53:26.456Z -->
+<!-- md-trans-meta sourceCommit=d1fe512eedbe1f2120241e78ec9fb9a3ff0f4f1b translatedAt=2026-12-01T01:51:56.615Z pushedAt=2026-12-04T08:49:48.888Z nl=1 -->
 
 The **DatePickerComponent** is used to select dates (year, month, and day) and times (hour, minute, and second).
 
@@ -169,6 +168,7 @@ Defines the common options of the date and time picker.
 > - **onChange** is triggered when the user selects a date or time, and is used to respond to the user's selection.
 > - **onScrollStop** is triggered after scrolling completely stops, and returns the current selected item regardless of whether the value has changed.
 > - Both can be used together or separately as needed: **onChange** is used for immediate response to user selection, and **onScrollStop** is used to obtain the stable result after scrolling stops.
+
 
 **Exception handling for the start date, end date, and selected date**
 

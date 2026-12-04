@@ -1,16 +1,15 @@
 # SegmentButtonV2
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @song-song-song-->
 <!--Designer: @fenglinbailu-->
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=f61ce95179b4c1b9fc3671fde09ef06c73b5f91d translatedAt=2026-08-24T06:51:17.953Z pushedAt=2026-08-25T07:34:36.023Z -->
+<!-- md-trans-meta sourceCommit=73bb2f56844c2f4438eb8c28af124aec842cffa8 translatedAt=2026-12-01T02:03:11.849Z pushedAt=2026-12-04T08:49:48.914Z nl=1 -->
 
 The segmented button component is used to create tab-type, single-selection, or multi-selection capsule segmented buttons. It supports multiple option types such as text, icons, and symbols, as well as graphic-text hybrid configurations, and allows customization of fonts, colors, corner radii, and other styles. The tab segmented button is suitable for tab switching scenarios, the single-selection capsule segmented button is suitable for single-selection switching scenarios, and the multi-selection capsule segmented button is suitable for multi-selection filtering scenarios.
 
-> **NOTE**
+> **NOTE** 
 >
 > - This component is supported since API version 18. Updates will be marked with a superscript to indicate their earliest API version.
 >
@@ -116,7 +115,7 @@ TabSegmentButtonV2({
 | itemSelectedSymbolFontColor      | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)  | No   | @Param             | Color of the HM Symbol type icon for the selected option in the segmented button.<br>Default value: `$r('sys.color.font_primary')`<br>When the value is **undefined**, the default value is used.<br>**NOTE**<br>When **items** sets the **symbolModifier**/**fontColor** attribute, **itemSelectedSymbolFontColor** does not take effect.<br>When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses a special system resource that supports color inversion, and the color automatically adapts to the inverted color of the material background.<br>This member is read-only and cannot be changed.<br>**Atomic service API:** This API can be used in atomic services since API version 18. |
 | languageDirection                | [Direction](ts-appendix-enums.md#direction)                  | No   | @Param             | Layout direction of the segmented button.<br>Default value: **Direction.Auto**<br>If the value is out of range, the default value is used.<br>This member is read-only and cannot be changed.<br>**Atomic service API:** This API can be used in atomic services since API version 18. |
 | enableStateAnimation<sup>24+</sup>             | boolean                                                      | No   | @Param             | Whether to enable the attribute animation of the segmented button when the **selectedIndex** value is modified through a variable.<br>The value **true** enables the attribute animation of the segmented button. When this attribute is not configured or the value is **false**, the attribute animation of the segmented button is disabled and the default switching animation effect of the component is used.<br>Default value: **false**<br>This member is read-only and cannot be changed.<br>**Atomic service API:** This API can be used in atomic services since API version 24.<br>**Model restriction:** This API can be used only in the stage model. |
-| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)    | No | @Param | System material of the background of the segmented button component. Different system materials have different attribute effects. After a material is passed in, the animation effect of **SegmentButtonV2** changes.<br>Default value: no material effect. <br>This member is read-only and cannot be changed.<br>**Since:** 26.0.0 <br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0. <br>**Model restriction:** This API can be used only in the stage model.|
+| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)    | No | @Param | System material of the segment button component background. The component needs to be placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of horizontal **Tabs**, for the immersive light effect to take effect. Different system materials have different attribute effects. After a material is passed in, the animation effect of **SegmentButtonV2** changes.<br>When using system materials, the segment button supports the selected item's background to follow finger dragging. The index of the selected option of the segment button remains unchanged during finger dragging and is updated at the end of dragging.<br>Default value: no material effect. <br>This member is read-only and cannot be changed.<br>**Since:** 26.0.0 <br>**Atomic service API:** Since API version 26.0.0, this API supports use in atomic services. <br>**Model restriction:** This API can only be used in the stage model.|
 
 > **NOTE**
 >
@@ -204,7 +203,7 @@ CapsuleSegmentButtonV2({
 | itemSelectedSymbolFontColor      | [ColorMetrics](../js-apis-arkui-graphics.md#colormetrics12)  | No   | @Param             | HM Symbol-type icon color of the selected option in the segmented button.<br>Default value: `$r('sys.color.font_on_primary')`<br>When the value is **undefined**, the default value is used.<br>**Note:**<br>When **items** sets the **symbolModifier**/**fontColor** attribute, **itemSelectedSymbolFontColor** does not take effect.<br>When **backgroundSystemMaterial** is set to a system material with automatic color inversion, this attribute uses a special system resource that supports color inversion, and the color automatically adapts to the inverted color of the material background.<br>This member is read-only and cannot be changed.<br>**Atomic service API:** This API can be used in atomic services since API version 18. |
 | languageDirection                | [Direction](ts-appendix-enums.md#direction)                  | No   | @Param             | Layout direction of the segmented button.<br>Default value: **Direction.Auto**<br>If the value is out of range, the default value is used.<br>This member is read-only and cannot be changed.<br>**Atomic service API:** This API can be used in atomic services since API version 18. |
 | enableStateAnimation<sup>24+</sup>             | boolean                                                      | No   | @Param             | Whether to enable the attribute animation of the segmented button when the **selectedIndex** value is modified through a variable.<br>The value **true** means to enable the attribute animation of the segmented button; when this attribute is not configured or the value is **false**, the attribute animation of the segmented button is not enabled, and the default transition animation effect of the component is used.<br>Default value: **false**<br>This member is read-only and cannot be changed.<br>**Atomic service API:** This API can be used in atomic services since API version 24.<br>**Model restriction:** This API can be used only in the stage model. |
-| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)    | No | @Param | System material of the background of the segmented button component. Different system materials have different attribute effects. After a material is passed in, the animation effect of **SegmentButtonV2** changes.<br>Default value: no material effect. <br>This member is read-only and cannot be changed.<br>**Since:** 26.0.0 <br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.  <br>**Model restriction:** This API can be used only in the stage model.|
+| backgroundSystemMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)    | No | @Param | System material of the segment button component background. The component needs to be placed in the title bar of **Navigation** or **NavDestination**, or in the bottom **TabBar** of horizontal Tabs, for the immersive light effect to take effect. Different system materials have different attribute effects. After a material is passed in, the animation effect of **SegmentButtonV2** changes.<br>When using system materials, the segment button supports the ability of the selected item's background to follow finger dragging. The index of the selected option of the segment button remains unchanged during finger dragging and updates at the end of dragging.<br>Default value: no material effect. <br>This member is read-only and cannot be changed.<br>**Since:** 26.0.0 <br>**Atomic service API:** Since API version 26.0.0, this API supports use in atomic services.  <br>**Model restriction:** This API can only be used in the stage model.|
 
 > **NOTE**
 >
@@ -304,7 +303,7 @@ Constructs a **SegmentButtonV2ItemOptions** instance.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Parameters**
+**Parameters** 
 
 | Name | Type                                                             | Mandatory| Description                      |
 | ----- | ----------------------------------------------------------------- | ---- | -------------------------- |
@@ -322,7 +321,7 @@ Checks whether the component contains mixed icon and text items.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Return value**
+**Return value** 
 
 | Type   | Description                                                        |
 | ------- | ------------------------------------------------------------ |
@@ -353,7 +352,7 @@ Checks whether the component contains mixed icon and text items.
 | accessibilityDescription | [ResourceStr](ts-types.md#resourcestr)                               | No| Yes| [Accessibility description](ts-universal-attributes-accessibility.md#accessibilitydescription) of the segmented button item.<br>Default value: **""**<br>If the value is **undefined**, the default value is used.<br>Decorator type: @Trace|
 | accessibilityLevel | string | No | Yes | Accessibility level of the segmented button item [accessibilityLevel](ts-universal-attributes-accessibility.md#accessibilitylevel).<br>Default value: **"auto"**<br>If the value is **undefined**, the default value is used.<br>**Decorator:** @Trace |
 
-> **Description**
+> **Description** 
 >
 > 1. If both **symbol** and **icon** are configured, **symbol** takes precedence.
 > 2. If both **symbol** and **symbolModifier** are configured with HM Symbol resources, the resources specified by **symbolModifier** take precedence.
@@ -370,7 +369,7 @@ Constructs a **SegmentButtonV2ItemOptions** instance.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                                     | Mandatory| Description                  |
 | ------- | --------------------------------------------------------- | ---- | ---------------------- |
@@ -388,7 +387,7 @@ Checks whether the segmented button item has text and icon configured. Differenc
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Return value**
+**Return value** 
 
 | Type   | Description                                                        |
 | ------- | ------------------------------------------------------------ |
@@ -417,7 +416,7 @@ Defines segmented button item options.
 | accessibilityDescription | [ResourceStr](ts-types.md#resourcestr)                       | No  | Yes  | [Accessibility description](ts-universal-attributes-accessibility.md#accessibilitydescription) of the segmented button item.<br>Default value: **""**<br>If the value is **undefined**, the default value is used.|
 | accessibilityLevel       | string                                                       | No   | Yes   | Accessibility level of the segmented button item. For details, see [accessibilityLevel](ts-universal-attributes-accessibility.md#accessibilitylevel).<br>Default value: **"auto"**<br>If the value is **undefined**, the default value is used. |
 
-> **Description**
+> **Description** 
 >
 > 1. If both **symbol** and **icon** are configured, **symbol** takes precedence.
 > 2. If both **symbol** and **symbolModifier** are configured with HM Symbol resources, the resources specified by **symbolModifier** take precedence.
@@ -434,7 +433,7 @@ Defines a callback invoked when the selected segmented button item changes.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Parameters**
+**Parameters** 
 
 | Name       | Type  | Mandatory| Description              |
 | ------------- | ------ | ---- | ------------------ |
@@ -452,7 +451,7 @@ Defines a callback invoked when the selected segmented button items change.
 
 **Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
 
-**Parameters**
+**Parameters** 
 
 | Name         | Type    | Mandatory| Description                  |
 | --------------- | -------- | ---- | ---------------------- |
@@ -612,7 +611,7 @@ struct CapsuleSegmentButtonV2Example {
     // Sets the item text for the segmented button.
     { text: 'Phone' },
     { text: 'Tablet' },
-    { text: '2-in-1' }, 
+    { text: '2-in-1' },
     { text: 'Wearable' },
   ]);
   @Local textSelectedIndex: number = 0;
@@ -742,7 +741,7 @@ struct MultiCapsuleSegmentButtonV2Example {
     // Sets the item text for the segmented button.
     { text: 'Phone' },
     { text: 'Tablet' },
-    { text: '2-in-1' }, 
+    { text: '2-in-1' },
     { text: 'Wearable' },
   ]);
   @Local textSelectedIndexes: number[] = [0];
@@ -1049,7 +1048,6 @@ export struct VCard {
 <!--Del--> <!--DelEnd-->
 
 ### Example 6: Setting the Background Material
-
 The following example uses the **backgroundSystemMaterial** attribute to set a transparent background material for the segment button, enable automatic color inversion and interactive deformation effects, and customize the color of the feedback light effect.
 
 Since API version 26.0.0, the **backgroundSystemMaterial** attribute is added to [TabSegmentButtonV2](#tabsegmentbuttonv2) and [CapsuleSegmentButtonV2](#capsulesegmentbuttonv2).
@@ -1075,7 +1073,8 @@ struct SegmentButtonV2Example {
   ]);
   @Local imageSelectedIndex: number = 0;
 
-  build() {
+  @Builder
+  NavigationTitle() {
     Column({ space: 12 }) {
       VCard({ title: 'Text Button' }) {
         TabSegmentButtonV2({
@@ -1110,7 +1109,6 @@ struct SegmentButtonV2Example {
           })
         })
       }
-
     }
     .linearGradient({
       angle: 180, // Gradient angle. 180 degrees means from top to bottom.
@@ -1123,6 +1121,15 @@ struct SegmentButtonV2Example {
     .height(225)
     .justifyContent(FlexAlign.Start)
     .padding(16)
+  }
+
+  build() {
+    Column() {
+      Navigation() {
+        // Page content
+      }
+      .title({ builder: this.NavigationTitle, height: '100%' })
+    }.width('100%').height('100%')
   }
 }
 
@@ -1154,6 +1161,8 @@ export struct VCard {
   }
 }
 ```
+
+The illustration in this example shows the strong effect on a high-computing-power device.
 
 <!--Del--> <!--DelEnd-->
 

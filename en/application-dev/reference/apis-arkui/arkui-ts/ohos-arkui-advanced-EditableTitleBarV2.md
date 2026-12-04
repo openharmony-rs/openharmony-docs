@@ -1,12 +1,11 @@
 # EditableTitleBarV2
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @wangrunsen-->
 <!--Designer: @YanSanzo-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e3759c69d65e24a59d611c9befe1266734e11881 translatedAt=2026-07-27T11:06:28.475Z pushedAt=2026-07-29T03:42:15.819Z -->
+<!-- md-trans-meta sourceCommit=e9a97a68d126c7235376425c6dd78a98d1147512 translatedAt=2026-12-01T01:55:11.903Z pushedAt=2026-12-04T08:49:48.902Z nl=1 -->
 
 The **EditableTitleBarV2** component defines an editable title bar, which is applicable to multi-select or content editing screens, typically in a left-cancel-right-confirm layout.
 
@@ -37,9 +36,9 @@ EditableTitleBarV2({leftIcon?: EditableLeftIconV2, title: ResourceStr | Editable
 Defines an editable title bar, which is applicable to multi-select or content editing screens, typically in a left-cancel-right-confirm layout.
 
 > **NOTE**
->
+> 
 > - The input parameter object cannot be **undefined**, that is, **EditableTitleBarV2(undefined)** is not allowed.
->
+> 
 > - If multiple operable areas of the title bar are set as the default focus, the first one in display order among those areas will be the default focus.
 
 **Since:** 26.0.0
@@ -63,6 +62,7 @@ Defines an editable title bar, which is applicable to multi-select or content ed
 | saveButton | [EditableSaveButtonV2](#editablesavebuttonv2) | No | @Param | Save button configuration. Pass this parameter when you need to control the visibility of the save button on the right side of the title bar, set its default focus, or configure the callback triggered upon saving. If not passed, the default value is used and the save button is displayed.<br />Default value: **undefined**, indicating that the save button is displayed. |
 | options | [EditableTitleBarStyleV2](#editabletitlebarstylev2) | Yes | @Param | Title bar style and layout configuration. Pass this parameter when you need to customize the title bar background, safe area, margins, and other styles.<br />Default value: **new EditableTitleBarStyleV2()**. |
 
+
 ## OnActionCallback
 
 type OnActionCallback = () => void
@@ -78,6 +78,7 @@ Defines the callback for the tap event.
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Device behavior differences:** The actual device types supported by this API (phone, PC/2-in-1 device, tablet, and TV) are fewer than those supported by its system capability (phone, PC/2-in-1 device, tablet, TV, and wearable). Due to hardware capability restrictions, calling this API on wearables results in a runtime exception indicating that the API is undefined.
+
 
 ## EditableLeftIconTypeV2
 
@@ -134,6 +135,7 @@ Defines the left icon configuration class, which is decorated with **@ObservedV2
 
 **Device behavior differences:** The actual device types supported by this API (phone, PC/2-in-1 device, tablet, and TV) are fewer than those supported by its system capability (phone, PC/2-in-1 device, tablet, TV, and wearable). Due to hardware capability restrictions, calling this API on wearables results in a runtime exception indicating that the API is undefined.
 
+
 | Name | Type | Read-Only | Optional | Description |
 | -------- | -------- | -------- | -------- | -------- |
 | iconType | [EditableLeftIconTypeV2](#editablelefticontypev2) | No | No | Icon type.<br/>Default value: **EditableLeftIconTypeV2.Back**.<br>**Decorator:** @Trace |
@@ -161,6 +163,7 @@ A constructor used to create an **EditableLeftIconV2** instance.
 | Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
 | options | [EditableLeftIconV2Options](#editablelefticonv2options) | No | Left icon configuration options. |
+
 
 ## EditableTitleV2Options
 
@@ -223,6 +226,7 @@ A constructor used to create an **EditableTitleV2** instance.
 | Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
 | options | [EditableTitleV2Options](#editabletitlev2options) | No | Title configuration options. |
+
 
 ## EditableTitleBarMenuItemV2Options
 
@@ -335,6 +339,7 @@ Defines the type alias of the left image item configuration options.
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 **Device behavior differences:** The actual device types supported by this API (phone, PC/2-in-1 device, tablet, and TV) are fewer than those supported by its system capability (phone, PC/2-in-1 device, tablet, TV, and wearable). Due to hardware capability restrictions, calling this API on wearables results in a runtime exception indicating that the API is undefined.
+
 
 | Type | Description |
 | -------- | -------- |
@@ -485,8 +490,8 @@ This example uses the **EditableTitleBarV2** API to display the left icon, main 
 **EditableTitleBarV2** is supported since API version 26.0.0.
 
 ```ts
-import { Prompt } from '@kit.ArkUI';
 import {
+  Prompt,
   EditableLeftIconTypeV2,
   EditableTitleBarV2,
   EditableLeftIconV2,
@@ -549,7 +554,6 @@ struct EditableTitleBarV2Demo01 {
   }
 }
 ```
-
 <!--Del--> <!--DelEnd-->
 
 ### Example 2: Title Bar with Avatar and Blur Background
@@ -559,8 +563,9 @@ This example uses the EditableTitleBarV2 interfaces such as leftIcon, title, and
 **EditableTitleBarV2** is supported since API version 26.0.0.
 
 ```ts
-import { LengthMetrics, Prompt } from '@kit.ArkUI';
 import {
+  LengthMetrics,
+  Prompt,
   EditableLeftIconTypeV2,
   EditableTitleBarV2,
   EditableLeftIconV2,
@@ -697,7 +702,6 @@ struct EditableTitleBarV2Demo02 {
   }
 }
 ```
-
 <!--Del--> <!--DelEnd-->
 
 ### Example 3: Custom Button Announcement on the Right
@@ -707,8 +711,8 @@ This example uses the right-side custom button attributes such as **accessibilit
 The **EditableTitleBarV2** API is supported since API version 26.0.0.
 
 ```ts
-import { Prompt } from '@kit.ArkUI';
 import {
+  Prompt,
   EditableLeftIconTypeV2,
   EditableTitleBarV2,
   EditableLeftIconV2,
@@ -778,7 +782,6 @@ struct EditableTitleBarV2Demo03 {
   }
 }
 ```
-
 <!--Del--> <!--DelEnd-->
 
 ### Example 4: Setting the Left Icon as the Default Focus
@@ -788,8 +791,7 @@ In the focus state, this example uses the **leftIconDefaultFocus** attribute of 
 The **EditableTitleBarV2** API is supported since API version 26.0.0.
 
 ```ts
-import { Prompt } from '@kit.ArkUI';
-import { EditableLeftIconTypeV2, EditableTitleBarV2, EditableLeftIconV2, EditableSaveButtonV2 } from '@kit.ArkUI';
+import { Prompt, EditableLeftIconTypeV2, EditableTitleBarV2, EditableLeftIconV2, EditableSaveButtonV2 } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -815,7 +817,6 @@ struct EditableTitleBarV2Demo04 {
   }
 }
 ```
-
 <!--Del--> <!--DelEnd-->
 
 ### Example 5: Setting the Right Custom Icon as the Default Focus
@@ -825,8 +826,8 @@ In the focus state, this example uses the right icon attribute **defaultFocus** 
 The **EditableTitleBarV2** API is supported since API version 26.0.0.
 
 ```ts
-import { Prompt } from '@kit.ArkUI';
 import {
+  Prompt,
   EditableLeftIconTypeV2,
   EditableTitleBarV2,
   EditableLeftIconV2,
@@ -875,7 +876,6 @@ struct EditableTitleBarV2Demo05 {
   }
 }
 ```
-
 <!--Del--> <!--DelEnd-->
 
 ### Example 6: Setting a Symbol Icon
@@ -885,8 +885,9 @@ This example implements the custom symbol icon feature of the editable title bar
 The **EditableTitleBarV2** API is supported since API version 26.0.0.
 
 ```ts
-import { Prompt, SymbolGlyphModifier } from '@kit.ArkUI';
 import {
+  Prompt,
+  SymbolGlyphModifier,
   EditableLeftIconTypeV2,
   EditableTitleBarV2,
   EditableLeftIconV2,
@@ -930,8 +931,8 @@ struct Index {
             iconType: EditableLeftIconTypeV2.Back
           }),
           title: new EditableTitleV2({
-            mainTitle: 'Title.',
-            subTitle: 'Subtitle.',
+            mainTitle: 'Title',
+            subTitle: 'Subtitle',
           }),
           // Set the clickable avatar.
           imageItem: new EditableTitleBarMenuItemV2({
@@ -964,5 +965,5 @@ struct Index {
   }
 }
 ```
-
 <!--Del--> <!--DelEnd-->
+
