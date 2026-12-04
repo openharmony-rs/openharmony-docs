@@ -1632,21 +1632,25 @@ struct WebComponent {
 
 ## refresh<sup>24+</sup>
 
-refresh(ignoreCache: boolean): void
+ArkTS-Dyn: refresh(ignoreCache: boolean): void
+
+ArkTS-Sta: refresh(ignoreCache: boolean): void
 
 通知Web组件刷新网页，可以选择是否忽略缓存刷新。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
-**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **ArkTS-Dyn起始版本：** 24
+
+**ArkTS-Sta起始版本：** 24
 
 **参数：**
 
 | 参数名  | 类型 | 必填 | 说明               |
 | ------- | -------- | ---- | ---------------------- |
-| ignoreCache | boolean  | 是   | Web组件刷新网页，选择是否忽略缓存刷新。<br>true表示忽略缓存刷新，false表示不忽略缓存刷新。<br/>**说明：**<br/>ArkTS-Dyn: 传入undefined或null时为false。|
+| ignoreCache | boolean  | 是   | Web组件刷新网页，选择是否忽略缓存刷新。<br>true表示忽略缓存刷新，false表示不忽略缓存刷新。<br/>**说明：**<br/>ArkTS-Dyn: 传入undefined或null时为false。<br/>ArkTS-Sta: 不支持传入undefined或null。|
 
 **错误码：**
 
@@ -1658,6 +1662,7 @@ refresh(ignoreCache: boolean): void
 
 **示例：**
 
+ArkTS-Dyn示例：
 ```ts
 // xxx.ets
 import { webview } from '@kit.ArkWeb';
@@ -1684,36 +1689,7 @@ struct WebComponent {
 }
 ```
 
-## refresh<sup>24+</sup>
-
-refresh(ignoreCache: boolean): void
-
-通知Web组件刷新网页，可以选择是否忽略缓存刷新。
-
-**系统能力：** SystemCapability.Web.Webview.Core
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**ArkTS模式：** 该接口仅适用于ArkTS-Sta。
-
-**ArkTS-Sta起始版本：** 24
-
-**参数：**
-
-| 参数名  | 类型 | 必填 | 说明               |
-| ------- | -------- | ---- | ---------------------- |
-| ignoreCache | boolean  | 是   | Web组件刷新网页，选择是否忽略缓存刷新。<br>true表示忽略缓存刷新，false表示不忽略缓存刷新。<br/>**说明：**ArkTS-Sta: 不支持传入undefined或null。|
-
-**错误码：**
-
-以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 17100001 | Init error. The WebviewController must be associated with a Web component. |
-
-**示例：**
-
+ArkTS-Sta示例：
 ```ts
 'use static'
 
@@ -12616,7 +12592,7 @@ struct WebComponent {
 
 ## setServiceWorkerWebSchemeHandler<sup>12+</sup>
 
-setServiceWorkerWebSchemeHandler(scheme: string, handler: WebSchemeHandler): void
+static setServiceWorkerWebSchemeHandler(scheme: string, handler: WebSchemeHandler): void
 
 为当前应用的所有Web组件设置WebSchemeHandler，用于拦截ServiceWorker中指定scheme的请求。
 
@@ -12703,7 +12679,7 @@ struct WebComponent {
 
 ## clearServiceWorkerWebSchemeHandler<sup>12+</sup>
 
-clearServiceWorkerWebSchemeHandler(): void
+static clearServiceWorkerWebSchemeHandler(): void
 
 清除应用中设置的所有用于拦截ServiceWorker的WebSchemeHandler。
 
@@ -18883,7 +18859,7 @@ static setUserAgentClientHintsEnabled(enabled: boolean): void
 >
 > - User-Agent Client Hints（UA-CH）是一种替代传统User-Agent字符串的隐私保护机制，通过按需请求和结构化数据传递客户端信息，减少过度追踪风险。
 >
-> - 不使用该方法时，默认不开启UserAgent Client Hints功能。
+> - 不使用该方法时，默认不开启User-Agent Client Hints功能。
 >
 > - 在调用本接口前，若Web内核尚未初始化（即未创建Web组件且未调用[initializeWebEngine](#initializewebengine)），必须先调用[initializeWebEngine](#initializewebengine)完成初始化，否则接口调用无效。
 

@@ -371,7 +371,7 @@ void OH_ArkWebRequestHeaderList_GetHeader(const ArkWeb_RequestHeaderList* reques
 | 参数项 | 描述 |
 | -- | -- |
 | const ArkWeb_RequestHeaderList* requestHeaderList | 请求头列表。 |
-| int32_t index | 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。 |
+| int32_t index | 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。超出范围时行为未定义。 |
 | char** key | 请求头的键（key）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。 |
 | char** value | 请求头的值（value）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。 |
 
@@ -726,7 +726,7 @@ void OH_ArkWebHttpBodyStream_Read(const ArkWeb_HttpBodyStream* httpBodyStream, u
 | 参数项 | 描述 |
 | -- | -- |
 | const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。 |
-| uint8_t* buffer | 接收数据的buffer。 |
+| uint8_t* buffer | 接收数据的buffer。buffer的大小必须大于或等于bufLen。 |
 | int bufLen | 要读取的字节数。取值范围必须为正整数，传入负数时行为未定义。 |
 
 ### OH_ArkWebHttpBodyStream_AsyncRead()
@@ -1092,7 +1092,7 @@ bool OH_ArkWebServiceWorker_SetSchemeHandler(const char* scheme, ArkWeb_SchemeHa
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scheme | 需要被拦截的scheme。 |
+| const char* scheme | 需要被拦截的scheme，需符合RFC 3986规范。 |
 | [ArkWeb_SchemeHandler](capi-web-arkweb-schemehandler.md)* schemeHandler | 该scheme的拦截器ArkWeb_SchemeHandler。只有通过ServiceWorker触发的请求才会通过这个schemeHandler进行通知。 |
 
 **返回：**
