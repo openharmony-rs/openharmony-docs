@@ -57,7 +57,8 @@
 
 ### 解决措施
 
-目前，`ohos.permission.ACCESS_DDK_DRIVERS`权限在应用市场的申请和运营流程正在维护中，涉及工程中使用了[bindDriverWithDeviceId](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerbinddriverwithdeviceid19)、[unbindDriverWithDeviceId](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerunbinddriverwithdeviceid19)接口的，可以替换为[bindDeviceDriver](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerbinddevicedriverdeprecated-1)、[unbindDevice](../../reference/apis-driverdevelopment-kit/js-apis-driver-deviceManager.md#devicemanagerunbinddevicedeprecated-1)接口，接口的业务功能完全一致。
+<!--RP4-->
+<!--RP4End-->
 
 ## 使用基于缓冲区发送数据的DDK接口时，未按照指定的offset和bufferLength发送
 
