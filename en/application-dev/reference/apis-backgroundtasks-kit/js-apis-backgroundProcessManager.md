@@ -6,11 +6,11 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=2041fbedbdac475325c766ada1b1f6cc4b3c8b40 translatedAt=2026-11-03T03:26:56.342Z pushedAt=2026-11-03T06:03:12.745Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8c9913da53dac982dd70dcb9466f4bdcc0d1cf5f translatedAt=2026-12-03T10:51:00.041Z pushedAt=2026-12-03T12:17:39.418Z nl=1 -->
 
 The **backgroundProcessManager** module provides APIs for background child process management. You can use these APIs to suppress and unsuppress child processes to prevent child processes from occupying too many system resources and causing system stuttering. The APIs take effect only for the child processes created through [OH_Ability_StartNativeChildProcess](../apis-ability-kit/capi-native-child-process-h.md#oh_ability_startnativechildprocess).
 
->  **NOTE**
+> **NOTE**
 >
 > The initial APIs of this module are supported since API version 17. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 

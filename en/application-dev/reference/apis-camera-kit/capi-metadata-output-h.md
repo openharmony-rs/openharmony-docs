@@ -1,12 +1,11 @@
 # metadata_output.h
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=17b79f4ced47e70fbefe457a866e0e5356de74a6 translatedAt=2026-08-20T09:38:17.177Z pushedAt=2026-08-21T03:39:28.311Z -->
+<!-- md-trans-meta sourceCommit=a53b9119dab21fcec5915761175cb9447344e493 translatedAt=2026-12-03T11:18:34.910Z pushedAt=2026-12-04T08:37:08.545Z nl=1 -->
 
 ## Overview
 
@@ -42,8 +41,8 @@ Declares the metadata output concepts.
 | [Camera_ErrorCode OH_MetadataOutput_Start(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_start) | - | Starts metadata output.|
 | [Camera_ErrorCode OH_MetadataOutput_Stop(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_stop) | - | Stops metadata output.|
 | [Camera_ErrorCode OH_MetadataOutput_Release(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_release) | - | Releases a MetadataOutput instance.|
-| [Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes(Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#oh_metadataoutput_addmetadataobjecttypes) | - | Adds the metadata object types.|
-| [Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes(Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#oh_metadataoutput_removemetadataobjecttypes) | - | Removes the metadata object types.|
+| [Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes(Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#oh_metadataoutput_addmetadataobjecttypes) | - | Adds metadata object types. You are advised to use [OH_CameraManager_GetSupportedCameraOutputCapability](./capi-camera-manager-h.md#oh_cameramanager_getsupportedcameraoutputcapability) to obtain the array of camera metadata object types. |
+| [Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes(Camera_MetadataOutput* metadataOutput, Camera_MetadataObjectType* types, uint32_t size)](#oh_metadataoutput_removemetadataobjecttypes) | - | Removes metadata object types. You are advised to use [OH_CameraManager_GetSupportedCameraOutputCapability](./capi-camera-manager-h.md#oh_cameramanager_getsupportedcameraoutputcapability) to obtain the array of camera metadata object types. |
 | [typedef void (\*OH_MetadataOutput_OnMetadataObjectExtAvailable)(void* context, OH_Camera_MetadataObjectExt** metadataObjectExt, uint32_t size)](#oh_metadataoutput_onmetadataobjectextavailable) | OH_MetadataOutput_OnMetadataObjectExtAvailable | Defines a callback to listen for metadata object reporting events. The callback can be registered by calling [OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_registermetadataobjectextavailablecallback).|
 | [typedef void (\*OH_MetadataOutput_OnErrorExt)(void* context, Camera_ErrorCode errorCode)](#oh_metadataoutput_onerrorext) | OH_MetadataOutput_OnErrorExt | Defines a callback to listen for error events during metadata output.|
 | [Camera_ErrorCode OH_MetadataOutput_RegisterMetadataObjectExtAvailableCallback(Camera_MetadataOutput* metadataOutput, void* context, OH_MetadataOutput_OnMetadataObjectExtAvailable callback)](#oh_metadataoutput_registermetadataobjectextavailablecallback) | - | Registers a callback to listen for metadata object reporting events. This callback can be unregistered using [OH_MetadataOutput_UnregisterMetadataObjectExtAvailableCallback](capi-metadata-output-h.md#oh_metadataoutput_unregistermetadataobjectextavailablecallback). |
@@ -53,6 +52,8 @@ Declares the metadata output concepts.
 | [bool OH_MetadataOutput_IsLockMetadataObjectTrackingSupported(const Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_islockmetadataobjecttrackingsupported) | - | Checks whether the device supports the function of locking a metadata object (such as a cat or dog face) for tracking.|
 | [Camera_ErrorCode OH_MetadataOutput_LockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput, Camera_Point* pointOfInterest)](#oh_metadataoutput_lockmetadataobjecttracking) | - | Locks a metadata object (such as a cat or dog face) for tracking.<br> This function tracks the object pointed to by **pointOfInterest**. If such object does not exist, this function does not take effect.<br> Locking for tracking is automatically canceled when the tracked object has left the viewfinder range for more than three seconds or the object is unlocked.|
 | [Camera_ErrorCode OH_MetadataOutput_UnlockMetadataObjectTracking(Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_unlockmetadataobjecttracking) | - | Unlocks the metadata object (such as a cat or dog face) for tracking.|
+| [Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput* metadataOutput, bool enable)](#oh_metadataoutput_setinframemetadataforencoderenabled) | - | Enables or disables encoder in-frame metadata delivery.<br>Before calling this method, call [OH_MetadataOutput_IsInFrameMetadataForEncoderSupported](capi-metadata-output-h.md#oh_metadataoutput_isinframemetadataforencodersupported) first to check whether the device supports the encoder in-frame metadata delivery capability. |
+| [bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput* metadataOutput)](#oh_metadataoutput_isinframemetadataforencodersupported) | - | Checks whether the device supports encoder in-frame metadata. |
 
 ## Function Description
 
@@ -98,6 +99,7 @@ Defines the callback defined in the [MetadataOutput_Callbacks](capi-oh-camera-me
 **See also**
 
 [CAMERA_SERVICE_FATAL_ERROR](capi-camera-h.md#camera_errorcode)
+
 
 ### OH_MetadataOutput_RegisterCallback()
 
@@ -229,7 +231,7 @@ Camera_ErrorCode OH_MetadataOutput_AddMetadataObjectTypes(Camera_MetadataOutput*
 
 **Description**
 
-Adds the metadata object types.
+Adds metadata object types. You are advised to use [OH_CameraManager_GetSupportedCameraOutputCapability](./capi-camera-manager-h.md#oh_cameramanager_getsupportedcameraoutputcapability) to obtain the array of camera metadata object types.
 
 **Since**: 23
 
@@ -255,7 +257,7 @@ Camera_ErrorCode OH_MetadataOutput_RemoveMetadataObjectTypes(Camera_MetadataOutp
 
 **Description**
 
-Removes the metadata object types.
+Removes metadata object types. You are advised to use [OH_CameraManager_GetSupportedCameraOutputCapability](./capi-camera-manager-h.md#oh_cameramanager_getsupportedcameraoutputcapability) to obtain the array of camera metadata object types.
 
 **Since**: 23
 
@@ -488,3 +490,52 @@ Unlocks the metadata object (such as a cat or dog face) for tracking.
 | Type| Description|
 | -- | -- |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>         **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SESSION_NOT_CONFIG**: The capture session is not configured.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal.|
+
+### OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled()
+
+```c
+Camera_ErrorCode OH_MetadataOutput_SetInFrameMetadataForEncoderEnabled(Camera_MetadataOutput* metadataOutput, bool enable)
+```
+
+**Description**
+
+Enables or disables encoder in-frame metadata delivery.<br>Before calling this method, call [OH_MetadataOutput_IsInFrameMetadataForEncoderSupported](capi-metadata-output-h.md#oh_metadataoutput_isinframemetadataforencodersupported) first to check whether the camera device supports the encoder in-frame metadata delivery capability.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | [Input parameter] Pointer to the metadata output instance. |
+| bool enable | [Input parameter] Whether to enable or disable encoder in-frame metadata delivery.<br>The value **true** indicates that this function should be enabled, and **false** indicates the opposite. |
+
+**Returns:**
+
+| Type | Description |
+| -- | -- |
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>         **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal. |
+
+### OH_MetadataOutput_IsInFrameMetadataForEncoderSupported()
+
+```c
+bool OH_MetadataOutput_IsInFrameMetadataForEncoderSupported(const Camera_MetadataOutput* metadataOutput)
+```
+
+**Description**
+
+Checks whether the device supports delivering in-frame metadata for the encoder.
+
+**Since:** 26.0.1
+
+**Parameters**
+
+| Name | Description |
+| -- | -- |
+| const [Camera_MetadataOutput](capi-oh-camera-camera-metadataoutput.md)* metadataOutput | [Input parameter] Pointer to the **MetadataOutput** instance. |
+
+**Returns:**
+
+| Type | Description |
+| -- | -- |
+| bool | **true**: The function is supported.<br>         **false**: The function is not supported. |

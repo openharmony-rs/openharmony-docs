@@ -5,6 +5,7 @@
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=ee165421c4cf5b2ec12d7c8759c252d1f54c0438 translatedAt=2026-12-03T11:09:24.573Z pushedAt=2026-12-04T07:07:00.245Z nl=1 -->
 
 **OIS** inherits from [OISQuery](arkts-apis-camera-OISQuery.md).
 
@@ -26,6 +27,8 @@ import { camera } from '@kit.CameraKit';
 setOISMode(mode: OISMode): void
 
 Sets the OIS mode.
+
+Before setting the OIS mode, call [isOISModeSupported](arkts-apis-camera-OISQuery.md#isoismodesupported24) to check whether the mode to be set supports the OIS capability.
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -55,7 +58,9 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 function setOISMode(photoSession: camera.PhotoSession, mode: camera.OISMode): void {
   try {
-    photoSession.setOISMode(mode);
+    if (photoSession.isOISModeSupported(mode)) {
+      photoSession.setOISMode(mode);
+    }
   } catch (error) {
     let err = error as BusinessError;
     console.error(`The setOISMode call failed. error code: ${err.code}`);
@@ -67,7 +72,7 @@ function setOISMode(photoSession: camera.PhotoSession, mode: camera.OISMode): vo
 
 setOISModeCustom(pitch: number, yaw: number): void
 
-Sets the OIS offset on each axis. This API can be called only when [OISMode](arkts-apis-camera-e.md#oismode24) is set to **CUSTOM**.
+Sets the custom OIS bias value for each axis. This API can be called only when [OISMode](arkts-apis-camera-e.md#oismode24) is **CUSTOM**. The current OIS mode is obtained using [getCurrentOISMode](arkts-apis-camera-OISQuery.md#getcurrentoismode24).
 
 **Model restriction**: This API can be used only in the stage model.
 
@@ -97,6 +102,10 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function setOISModeCustom(photoSession: camera.PhotoSession, pitch: number, yaw: number): void {
+  if (photoSession.getCurrentOISMode() != camera.OISMode.CUSTOM) {
+    console.error(`current OISmode not supported for setting`);
+    return;
+  }
   try {
     photoSession.setOISModeCustom(pitch, yaw);
   } catch (error) {

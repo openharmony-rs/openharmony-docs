@@ -1,12 +1,11 @@
 # camera_device.h
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=8abc921623bf52ffc968c96766f92fa03409ea7c translatedAt=2026-08-20T09:36:43.844Z pushedAt=2026-08-21T02:04:47.262Z -->
+<!-- md-trans-meta sourceCommit=f1667dc35c11730d26b8d208f83a66cfc58c22cc translatedAt=2026-12-03T11:15:09.814Z pushedAt=2026-12-04T04:53:42.748Z nl=1 -->
 
 ## Overview
 
@@ -69,7 +68,7 @@ Obtains the sensor direction of a camera device.
 
 | Type| Description|
 | -- | -- |
-| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>         **CAMERA_CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal.|
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful, and the sensor orientation attribute is returned.<br>     **CAMERA_INVALID_ARGUMENT**: A parameter is missing or incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal. |
 
 ### OH_CameraDevice_GetHostDeviceName()
 
@@ -94,7 +93,7 @@ Obtains the name of a remote device.
 
 | Type| Description|
 | -- | -- |
-| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful, and the remote device name is returned.<br>         **CAMERA_CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal.|
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful, and the remote device name attribute is returned.<br>      **CAMERA_INVALID_ARGUMENT**: A parameter is missing or incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal. |
 
 ### OH_CameraDevice_GetHostDeviceType()
 
@@ -119,7 +118,7 @@ Obtains the type of a remote device.
 
 | Type| Description|
 | -- | -- |
-| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful, and the remote device name is returned.<br>         **CAMERA_CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal.|
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful, and the remote device type attribute is returned.<br>    **CAMERA_INVALID_ARGUMENT**: A parameter is missing or incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal. |
 
 ### OH_CameraDevice_GetLensEquivalentFocalLengths()
 
@@ -427,3 +426,4 @@ Obtains the camera position on a car.
 | Type | Description |
 | -- | -- |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>         **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal. |
+

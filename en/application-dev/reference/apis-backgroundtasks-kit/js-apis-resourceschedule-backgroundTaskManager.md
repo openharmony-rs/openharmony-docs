@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=7022635a724f7ef8479873d99f91a0cb7d21f85a translatedAt=2026-11-03T03:30:39.779Z pushedAt=2026-11-04T01:02:50.952Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b04490ad3eecb5619b0781b7683853f8deeaa47a translatedAt=2026-12-03T11:00:42.126Z pushedAt=2026-12-04T03:45:05.427Z nl=1 -->
 
 This module provides APIs to request background tasks. You can use the APIs to request transient tasks, continuous tasks, or efficiency resources to prevent the app process from being terminated or suspended when the app is switched to the background. For details, see [Continuous Task](../../task-management/continuous-task.md) and [Transient Task](../../task-management/transient-task.md).
 
@@ -52,7 +52,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 | --------- | ------- |
-| 401    | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
+| 401    | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9800003 | Internal transaction failed. |
@@ -73,7 +73,7 @@ try {
   // Callback function, which is triggered when the transient task is about to time out. The application can carry out data clear and annotation, and cancel the task in the callback.
   // The callback is independent of the service of the application. After the request for the transient task is successful, the application normally executes its own service logic.
     console.info('Request suspension delay will time out.');
-  })
+  });
   let requestId = delayInfo.requestId;
   let time = delayInfo.actualDelayTime;
   console.info('The requestId is: ' + requestId);
@@ -123,7 +123,7 @@ import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 // Request ID of the transient task, which is used to query the remaining time.
 let requestId = 1;
 backgroundTaskManager.getRemainingDelayTime(requestId, (error: BusinessError, res: number) => {
-  if(error) {
+  if (error) {
     console.error(`callback => Operation getRemainingDelayTime failed. code is ${error.code} message is ${error.message}`);
   } else {
     console.info('callback => Operation getRemainingDelayTime succeeded. Data: ' + JSON.stringify(res));
@@ -268,7 +268,7 @@ try {
 
 startBackgroundRunning(context: Context, bgMode: BackgroundMode, wantAgent: WantAgent, callback: AsyncCallback&lt;void&gt;): void
 
-Requests a continuous task of a specific type. This API uses an asynchronous callback to return the result. After a continuous task is successfully requested, there will be a notification message without prompt tone. A UIAbility (ServiceAbility in the FA model) can request only one continuous task at a time through this API. You can request multiple continuous tasks by calling [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) added in API version 21.<br>Since API version 26.0.1, if the continuous task requested using this API contains the data transfer type, you can call [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notifications. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
+Requests a continuous task of a specific type. This API uses an asynchronous callback to return the result. After a continuous task is successfully requested, there will be a notification message without prompt tone. A UIAbility (**ServiceAbility** in the FA model) can request only one continuous task at a time using this API. You can request multiple continuous tasks by calling [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) available since API version 21.<br>Since API version 26.0.1, if the continuous task requested using this API contains the data transfer type, you can call [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notifications. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
 
 **Required permissions**: ohos.permission.KEEP_BACKGROUND_RUNNING
 
@@ -291,8 +291,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
@@ -359,7 +359,7 @@ import { wantAgent, WantAgent } from '@kit.AbilityKit';
 
 startBackgroundRunning(context: Context, bgMode: BackgroundMode, wantAgent: WantAgent): Promise&lt;void&gt;
 
-Requests a continuous task of a specific type. This API uses a promise to return the result. After a continuous task is successfully requested, there will be a notification message without prompt tone. A UIAbility (ServiceAbility in the FA model) can request only one continuous task at a time through this API. You can request multiple continuous tasks by calling [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) added in API version 21.<br>Since API version 26.0.1, if the continuous task requested using this API contains the data transfer type, you can call [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notifications. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
+Requests a continuous task of a specific type. This API uses a promise to return the result. After a continuous task is successfully requested, there will be a notification message without prompt tone. A UIAbility (**ServiceAbility** in the FA model) can request only one continuous task at a time using this API. You can request multiple continuous tasks by calling [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) available since API version 21.<br>Since API version 26.0.1, if the continuous task requested using this API contains the data transfer type, you can call [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notifications. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
 
 **Required permissions**: ohos.permission.KEEP_BACKGROUND_RUNNING
 
@@ -387,8 +387,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
@@ -451,7 +451,7 @@ import { wantAgent, WantAgent } from '@kit.AbilityKit';
 
 startBackgroundRunning(context: Context, bgModes: string[], wantAgent: WantAgent): Promise&lt;ContinuousTaskNotification&gt;
 
-Requests continuous tasks of multiple types. This API uses a promise to return the result. After a continuous task is successfully requested, there will be a notification message without prompt tone. A UIAbility (ServiceAbility in the FA model) can request only one continuous task at a time through this API. You can request multiple continuous tasks by calling [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) added in API version 21.<br>Since API version 26.0.1, if the continuous task requested using this API contains the data transfer type, you can call [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notifications. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
+Requests a continuous tasks. Multiple types of tasks are supported. This API uses a promise to return the result. After a continuous task is successfully requested, there will be a notification message without prompt tone. A UIAbility (**ServiceAbility** in the FA model) can request only one continuous task at a time using this API. You can request multiple continuous tasks by calling [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) available since API version 21.<br>Since API version 26.0.1, if the continuous task requested using this API contains the data transfer type, you can call [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notifications. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
 
 **Required permissions**: ohos.permission.KEEP_BACKGROUND_RUNNING
 
@@ -479,7 +479,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
@@ -493,93 +493,92 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
-import { UIAbility } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { notificationManager } from '@kit.NotificationKit';
-import { wantAgent, WantAgent } from '@kit.AbilityKit';
-// In atomic services, please remove the WantAgent import.
+import { UIAbility, wantAgent, WantAgent } from '@kit.AbilityKit';
+// In atomic services, delete the WantAgent import.
 
-  export default class EntryAbility extends UIAbility {
-notificationId: number = 0; // Save the notification ID.
-  
-    onCreate() {
-      let wantAgentInfo: wantAgent.WantAgentInfo = {
-      // List of operations to be executed after the notification is clicked.
-        wants: [
-          {
+export default class EntryAbility extends UIAbility {
+  notificationId: number = 0; // Save the notification ID.
+
+  onCreate() {
+    let wantAgentInfo: wantAgent.WantAgentInfo = {
+      // List of actions to be performed after clicking the notification
+      wants: [
+        {
           bundleName: 'com.example.myapplication',
-        abilityName: 'EntryAbility'
-      }
+          abilityName: 'EntryAbility'
+        }
       ],
-      // Type of the operation to perform after the notification is clicked.
+      // Action type after clicking the notification
       actionType: wantAgent.OperationType.START_ABILITY,
-      // Custom request code.
+      // Private value defined by the user
       requestCode: 0,
-      // Execution attribute of the operation to perform after the notification is clicked.
-    wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
-};
-    
-      try {
-      // Obtain the WantAgent object by using the getWantAgent API of the wantAgent module.
-      // In atomic services, please replace the following line of code with wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => {.
-        wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
-          try {
-          // The app needs to update the progress only for continuous tasks of the dataTransfer type.
+      // Action execution attribute after clicking the notification
+      wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
+    };
+
+    try {
+      // Obtain the WantAgent object using the getWantAgent method under the wantAgent module.
+      // In atomic services, use wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => { to replace the following line of code.
+      wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
+        try {
+          // When the continuous task type includes data transfer (dataTransfer), the application needs to update progress. Update is not required for other task types.
           let list: Array<string> = ['dataTransfer'];
           // In atomic services, let list: Array<string> = ['audioPlayback'];
-            backgroundTaskManager.startBackgroundRunning(this.context, list, wantAgentObj).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
+          backgroundTaskManager.startBackgroundRunning(this.context, list, wantAgentObj).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
             console.info('Operation startBackgroundRunning succeeded');
-            // For a continuous task of the upload and download type, the application can use the notification ID returned in res to update the notification, for example, sending a template notification with a progress bar.
-          this.notificationId = res.notificationId;
-            }).catch((error: BusinessError) => {
-          console.error(`Operation startBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
-        });
-          } catch (error) {
-        console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-      }
-    });
-      } catch (error) {
-    console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-  }
-}
-  
-  // The application needs to update the progress only for continuous tasks of the dataTransfer type.
-  // Since API version 26.0.1, you can use the updateDataTransferProgress API to update continuous task notifications that contain the data transfer type. You can choose whether to display a progress ring in the notification and whether to play the ringtone when the progress reaches 100%.
-    updateProcess(process: number) {
-    // Define the notification type. The notification type of the progress update must be live view.
-      let downLoadTemplate: notificationManager.NotificationTemplate = {
-      name: 'downloadTemplate', // Currently, only downloadTemplate is supported. Retain the value.
-        data: {
-        title: 'File download: music.mp4', // Mandatory.
-        fileName: 'senTemplate', // Mandatory.
-      progressValue: process, // The application updates the progress, which is user-defined.
+            // For upload/download continuous tasks, the application can use the notificationId returned in res to update the notification, for example, by sending a template notification with a progress bar.
+            this.notificationId = res.notificationId;
+          }).catch((error: BusinessError) => {
+            console.error(`Operation startBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
+          });
+        } catch (error) {
+          console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+        }
+      });
+    } catch (error) {
+      console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     }
-    };
-      let request: notificationManager.NotificationRequest = {
-        content: {
-        // System live view type, which remains unchanged.
-        notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_SYSTEM_LIVE_VIEW,
-          systemLiveView: {
-          typeCode: 8, // Set this parameter to 8 for the dataTransfer type. Currently, only the dataTransfer type is supported. Retain the value.
-          title: 'test', // Customized by the app
-        text: 'test', // Customized by the app
-      }
-      },
-      id: this.notificationId, // The value must be the notification ID returned for a continuous-task request. Otherwise, the application fails to update the notification.
-      notificationSlotType: notificationManager.SlotType.LIVE_VIEW, // Live view type. Retain the value.
-    template: downLoadTemplate // Name of the template to be set for the application.
-};
-    
-      try {
-        notificationManager.publish(request).then(() => {
-      console.info('publish success, id= ' + this.notificationId);
-        }).catch((err: BusinessError) => {
-      console.error(`publish fail: ${JSON.stringify(err)}`);
-    });
-      } catch (err) {
-    console.error(`publish fail: ${JSON.stringify(err)}`);
   }
-}
+
+  // When the continuous task type includes data transfer (dataTransfer), the application needs to update progress. Update is not required for other task types.
+  // Starting from API version 26.0.1, the updateDataTransferProgress API can be used to update the continuous task notification that includes the data transfer type. You can set whether the notification has a progress ring and whether to ring when the progress ring reaches 100.
+  updateProcess(process: number) {
+    // Define the notification type. The notification type must be a live view when updating progress.
+    let downloadTemplate: notificationManager.NotificationTemplate = {
+      name: 'downloadTemplate', // Currently only downloadTemplate is supported. Keep it unchanged.
+      data: {
+        title: 'File download: music.mp4', // Mandatory
+        fileName: 'senTemplate', // Mandatory
+        progressValue: process, // Progress value updated by the application, which is customized
+      }
+    };
+    let request: notificationManager.NotificationRequest = {
+      content: {
+        // System live view type. Keep it unchanged.
+        notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_SYSTEM_LIVE_VIEW,
+        systemLiveView: {
+          typeCode: 8, // For the data transfer (dataTransfer) type, enter 8. Currently only this type is supported. Keep it unchanged.
+          title: 'test', // Customized by the application
+          text: 'test', // Customized by the application
+        }
+      },
+      id: this.notificationId, // It must be the notificationId returned by the continuous task request; otherwise, the application fails to update the notification.
+      notificationSlotType: notificationManager.SlotType.LIVE_VIEW, // Live view type. Keep it unchanged.
+      template: downloadTemplate // Name of the template to be set by the application.
+    };
+
+    try {
+      notificationManager.publish(request).then(() => {
+        console.info('publish success, id= ' + this.notificationId);
+      }).catch((error: BusinessError) => {
+        console.error(`publish fail. code is ${error.code} message is ${error.message}`);
+      });
+    } catch (error) {
+      console.error(`publish fail. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+    }
+  }
 };
 ```
 
@@ -587,7 +586,7 @@ notificationId: number = 0; // Save the notification ID.
 
 startBackgroundRunning(context: Context, request: ContinuousTaskRequest): Promise&lt;ContinuousTaskNotification&gt;
 
-Applies for a continuous task. A UIAbility (ServiceAbility in the FA model) can request multiple continuous tasks through this API, which uses a promise to return the result. When requesting a continuous task through this API, you can merge the notification with an existing continuous task. For details, see [ContinuousTaskRequest](#continuoustaskrequest21).<br>A maximum of 10 continuous tasks can exist at the same time. After a continuous task is successfully requested, a notification is displayed in the notification panel without a prompt tone.<br>If a continuous task requested through this API contains multiple types at the same time and includes the data transfer type, two continuous task notifications are sent in the notification panel: one for the data transfer type and the other as a merged notification of the other types. When either notification is removed, the continuous task is canceled, and the other notification is removed synchronously. The continuous task notification ID returned by the API is the ID of the data transfer type, which is mainly used for updating the data transfer progress.<br>Starting from API version 26.0.1, when a continuous task requested through this API includes the data transfer type, you can use [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notification, and choose whether the notification has a progress ring and whether a tone is played when the progress reaches 100.
+Requests continuous tasks. A UIAbility (**ServiceAbility** in the FA model) can request multiple continuous tasks using this API. This API uses a promise to return the result. When requesting a continuous task using this API, you can merge the notification with an existing continuous task. For details, see [ContinuousTaskRequest](#continuoustaskrequest21).<br>A maximum of 10 continuous tasks can be requested at the same time. After a continuous task is successfully requested, a notification is displayed in the notification panel without a prompt tone.<br>If a continuous task requested through this API contains multiple types and includes the data transfer type, two continuous task notifications are sent in the notification panel: one for the data transfer type and the other as a merged notification of the other types. When either notification is removed, the continuous task is canceled, and the other notification is removed synchronously. The continuous task notification ID returned by the API is the ID of the data transfer type, which is mainly used for updating the data transfer progress.<br>Starting from API version 26.0.1, when a continuous task requested through this API includes the data transfer type, you can use [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) to update the continuous task notification, and choose whether the notification has a progress ring and whether a tone is played when the progress reaches 100.
 
 **Required permissions**: ohos.permission.KEEP_BACKGROUND_RUNNING
 
@@ -614,7 +613,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800001 | Memory operation failed. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
@@ -626,37 +625,36 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
-import { UIAbility } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { wantAgent, WantAgent } from '@kit.AbilityKit';
-// In atomic services, please remove the WantAgent import.
+import { UIAbility, wantAgent, WantAgent } from '@kit.AbilityKit';
+// In atomic services, delete the WantAgent import.
 
-  export default class EntryAbility extends UIAbility {
+export default class EntryAbility extends UIAbility {
   notificationId: number = 0; // Save the notification ID.
   continuousTaskId: number | undefined = -1;
-    onCreate() {
-      let wantAgentInfo: wantAgent.WantAgentInfo = {
-      // Replace the bundleName and abilityName of the application with the actual ones.
-        wants: [
-          {
+  onCreate() {
+    let wantAgentInfo: wantAgent.WantAgentInfo = {
+      // Replace with the actual bundleName and abilityName of the application to be started.
+      wants: [
+        {
           bundleName: 'com.example.myapplication',
-        abilityName: 'EntryAbility'
-      }
+          abilityName: 'EntryAbility'
+        }
       ],
-      // Set the operation type after the notification is tapped.
+      // Set the action type after clicking the notification.
       actionType: wantAgent.OperationType.START_ABILITY,
-      // Custom request code, which is used to identify the operation to execute.
+      // Customized code used to identify the action to be performed
       requestCode: 0,
-      // Set the operation properties after the notification is tapped.
-    wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
-};
-    
-      try {
-      // Obtain the WantAgent object by using the getWantAgent API of the wantAgent module.
-      // In atomic services, please replace the following line of code with wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => {.
-        wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
-          try {
-          // If notifications need to be combined, the main type and subtype must be the same, combinedTaskNotification must be set to true, and continuousTaskId must exist and be valid.
+      // Set the action execution attribute after clicking the notification.
+      wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
+    };
+
+    try {
+      // Obtain the WantAgent object using the getWantAgent method under the wantAgent module.
+      // In atomic services, use wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => { to replace the following line of code.
+      wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
+        try {
+          // To merge notifications, the main type and subtype must be the same, combinedTaskNotification must be true, and continuousTaskId must exist and be valid.
           // Request a continuous task whose main type is MODE_LOCATION.
           let modeList: Array<number> = [backgroundTaskManager.BackgroundTaskMode.MODE_LOCATION];
           let subModeList: Array<number> = [backgroundTaskManager.BackgroundTaskSubmode.SUBMODE_NORMAL_NOTIFICATION];
@@ -667,21 +665,21 @@ import { wantAgent, WantAgent } from '@kit.AbilityKit';
           continuousTaskRequest.wantAgent = wantAgentObj;
           continuousTaskRequest.combinedTaskNotification = false;
           continuousTaskRequest.continuousTaskId = this.continuousTaskId;
-            backgroundTaskManager.startBackgroundRunning(this.context, continuousTaskRequest).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
+          backgroundTaskManager.startBackgroundRunning(this.context, continuousTaskRequest).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
             console.info(`Operation startBackgroundRunning succeeded. notificationId is ${res.notificationId} continuousTaskId is ${res.continuousTaskId}`);
             this.notificationId = res.notificationId;
-          this.continuousTaskId = res.continuousTaskId;
-            }).catch((error: BusinessError) => {
-          console.error(`Operation startBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
-        });
-          } catch (error) {
-        console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-      }
-    });
-      } catch (error) {
-    console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+            this.continuousTaskId = res.continuousTaskId;
+          }).catch((error: BusinessError) => {
+            console.error(`Operation startBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
+          });
+        } catch (error) {
+          console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+        }
+      });
+    } catch (error) {
+      console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+    }
   }
-}
 };
 ```
 
@@ -697,7 +695,7 @@ A maximum of 10 continuous tasks can exist at the same time. After a continuous 
 
 If a continuous task requested through this API contains multiple types at the same time and includes the data transfer type, two continuous task notifications are sent in the notification panel: one for the data transfer type and the other as a merged notification for the other types. When either notification is removed, the continuous task is canceled, and the other notification is removed synchronously.
 
-When requesting a continuous task through this API, a continuous task that includes the data transfer type can directly send a progress template notification. You can choose whether the notification has a progress ring and whether a tone is played when the progress reaches 100. For details, see [ProgressInfo](#progressinfo). You can also update the continuous task notification through the [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) API.<!--RP1--><!--RP1End-->
+When requesting a continuous task using this API, a continuous task that includes the data transfer type can directly send a progress template notification. You can choose whether the notification has a progress ring and whether a tone is played when the progress reaches 100. For details, see [ProgressInfo](#progressinfo). You can also update the continuous task notification through the [updateDataTransferProgress()](#backgroundtaskmanagerupdatedatatransferprogress) API.<!--RP1--><!--RP1End-->
 
 **Since:** 26.0.1
 
@@ -808,7 +806,7 @@ export default class EntryAbility extends UIAbility {
 
 stopBackgroundRunning(context: Context, callback: AsyncCallback&lt;void&gt;): void
 
-Cancels all continuous tasks in the current UIAbility (ServiceAbility in the FA model). This API uses an asynchronous callback to return the result. You can also call the [stopBackgroundRunning](#backgroundtaskmanagerstopbackgroundrunning21) API to cancel a continuous task with the specified ID. This API is applicable when the application functions are complete and the application is about to exit.
+Cancels all continuous tasks in the current UIAbility (**ServiceAbility** in the FA model). This API uses an asynchronous callback to return the result. You can also call the [stopBackgroundRunning](#backgroundtaskmanagerstopbackgroundrunning21) API to cancel a continuous task with the specified ID. This API is applicable when the application functions are complete and the application is about to exit.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -827,8 +825,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied.<br>Applicable versions: 9-18|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.<br>Applicable versions: 9-18 |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9800003 | Internal transaction failed. |
@@ -867,7 +865,7 @@ export default class EntryAbility extends UIAbility {
 
 stopBackgroundRunning(context: Context): Promise&lt;void&gt;
 
-Cancels all continuous tasks in the current UIAbility (ServiceAbility in the FA model). This API uses a promise to return the result. You can also call the [stopBackgroundRunning](#backgroundtaskmanagerstopbackgroundrunning21) API to cancel a continuous task with the specified ID. This API is applicable when the application functions are complete and the application is about to exit.
+Cancels all continuous tasks in the current UIAbility (**ServiceAbility** in the FA model). This API uses a promise to return the result. You can also call the [stopBackgroundRunning](#backgroundtaskmanagerstopbackgroundrunning21) API to cancel a continuous task with the specified ID. This API is applicable when the application functions are complete and the application is about to exit.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
@@ -891,8 +889,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied.<br>Applicable versions: 9-18|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.<br>Applicable versions: 9-18 |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9800003 | Internal transaction failed. |
@@ -987,7 +985,7 @@ updateBackgroundRunning(context: Context, bgModes: string[]): Promise&lt;Continu
 
 Updates a continuous task. This API uses a promise to return the result. After the update is successful, only a notification message is displayed, and no prompt tone is played. This API is applicable to scenarios where continuous tasks need to be adjusted to match new services, such as when an application switches from audio/video playback to recording.
 
-Before updating a continuous task, you can call [getAllContinuousTasks](#backgroundtaskmanagergetallcontinuoustasks20) to retrieve information about all existing continuous tasks. If there are no continuous tasks, the update will fail.<br>Before calling this API, you must request a continuous task. This API can only be used to update continuous tasks that were requested via the following APIs:<br>[startBackgroundRunning(context: Context, bgMode: BackgroundMode, wantAgent: WantAgent, callback: AsyncCallback&lt;void&gt;): void](#backgroundtaskmanagerstartbackgroundrunning)<br>[startBackgroundRunning(context: Context, bgMode: BackgroundMode, wantAgent: WantAgent): Promise&lt;void&gt;](#backgroundtaskmanagerstartbackgroundrunning-1)<br>[startBackgroundRunning(context: Context, bgModes: string[], wantAgent: WantAgent): Promise&lt;ContinuousTaskNotification&gt;](#backgroundtaskmanagerstartbackgroundrunning12)
+Before updating a continuous task, call [getAllContinuousTasks](#backgroundtaskmanagergetallcontinuoustasks20) to obtain information about all existing continuous tasks. If there are no existing continuous tasks, the update will fail.<br>Before calling this API, a continuous task must have been requested. This API can only be used to update continuous tasks that were requested via the following APIs:<br>[startBackgroundRunning(context: Context, bgMode: BackgroundMode, wantAgent: WantAgent, callback: AsyncCallback&lt;void&gt;): void](#backgroundtaskmanagerstartbackgroundrunning)<br>[startBackgroundRunning(context: Context, bgMode: BackgroundMode, wantAgent: WantAgent): Promise&lt;void&gt;](#backgroundtaskmanagerstartbackgroundrunning-1)<br>[startBackgroundRunning(context: Context, bgModes: string[], wantAgent: WantAgent): Promise&lt;ContinuousTaskNotification&gt;](#backgroundtaskmanagerstartbackgroundrunning12)
 
 **Required permissions**: ohos.permission.KEEP_BACKGROUND_RUNNING
 
@@ -1014,7 +1012,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
@@ -1084,7 +1082,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800001 | Memory operation failed. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
@@ -1096,37 +1094,36 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```js
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
-import { UIAbility } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { wantAgent, WantAgent } from '@kit.AbilityKit';
-// In atomic services, please remove the WantAgent import.
+import { UIAbility, wantAgent, WantAgent } from '@kit.AbilityKit';
+// In atomic services, delete the WantAgent import.
 
-  export default class EntryAbility extends UIAbility {
+export default class EntryAbility extends UIAbility {
   notificationId: number = 0; // Save the notification ID.
-  continuousTaskId: number | undefined = -1; // Continuous task ID.
-    onCreate() {
-      let wantAgentInfo: wantAgent.WantAgentInfo = {
-      // Add the bundleName and abilityName of the application to be started. Replace them with the actual ones.
-        wants: [
-          {
+  continuousTaskId: number | undefined = -1; // Continuous task ID
+  onCreate() {
+    let wantAgentInfo: wantAgent.WantAgentInfo = {
+      // Add the bundleName and abilityName of the application to be started. Replace them with the actual bundleName and abilityName.
+      wants: [
+        {
           bundleName: 'com.example.myapplication',
-        abilityName: 'EntryAbility'
-      }
+          abilityName: 'EntryAbility'
+        }
       ],
-      // Set the operation type after the notification is tapped.
+      // Set the action type after clicking the notification.
       actionType: wantAgent.OperationType.START_ABILITY,
-      // Custom request code, which is used to identify the operation to execute.
+      // Customized request code used to identify the action to be performed.
       requestCode: 0,
-      // Set the operation properties after the notification is tapped.
-    wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
-};
-    
-      try {
-      // Obtain the WantAgent object by using the getWantAgent API of the wantAgent module.
-      // In atomic services, please replace the following line of code with wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => {.
-        wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
-          try {
-          // You must call startBackgroundRunning before updateBackgroundRunning. Apply for a continuous task in advance.
+      // Set the action execution attribute after clicking the notification.
+      wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
+    };
+
+    try {
+      // Obtain the WantAgent object through the getWantAgent method under the wantAgent module.
+      // In atomic services, use wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: object) => { to replace the following line of code.
+      wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
+        try {
+          // startBackgroundRunning must be executed before updateBackgroundRunning can be called. Request a continuous task in advance.
           let modeList: Array<number> = [backgroundTaskManager.BackgroundTaskMode.MODE_LOCATION];
           let subModeList: Array<number> = [backgroundTaskManager.BackgroundTaskSubmode.SUBMODE_NORMAL_NOTIFICATION];
           // Create a continuous task request object.
@@ -1135,21 +1132,21 @@ import { wantAgent, WantAgent } from '@kit.AbilityKit';
           continuousTaskRequest.backgroundTaskSubmodes = subModeList;
           continuousTaskRequest.wantAgent = wantAgentObj;
           continuousTaskRequest.combinedTaskNotification = false;
-          continuousTaskRequest.continuousTaskId = this.continuousTaskId; // For the update API, the continuous task ID must be passed and the ID must exist. Otherwise, the update fails.
-            backgroundTaskManager.updateBackgroundRunning(this.context, continuousTaskRequest).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
+          continuousTaskRequest.continuousTaskId = this.continuousTaskId; // For the update API, the continuous task ID must be passed and must be an existing ID; otherwise, the update fails.
+          backgroundTaskManager.updateBackgroundRunning(this.context, continuousTaskRequest).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
             console.info('Operation updateBackgroundRunning succeeded. Data: ' + JSON.stringify(res));
-          this.notificationId = res.notificationId;
-            }).catch((error: BusinessError) => {
-          console.error(`Operation updateBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
-        });
-          } catch (error) {
-        console.error(`Operation updateBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-      }
-    });
-      } catch (error) {
-    console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+            this.notificationId = res.notificationId;
+          }).catch((error: BusinessError) => {
+            console.error(`Operation updateBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
+          });
+        } catch (error) {
+          console.error(`Operation updateBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+        }
+      });
+    } catch (error) {
+      console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+    }
   }
-}
 };
 ```
 
@@ -1180,7 +1177,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 | --------- | ------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 | 9800006 | Notification verification failed for a continuous task. |
@@ -1191,67 +1188,66 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```ts
 import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { UIAbility } from '@kit.AbilityKit';
-import { wantAgent, WantAgent } from '@kit.AbilityKit';
+import { UIAbility, wantAgent, WantAgent } from '@kit.AbilityKit';
 
-  export default class EntryAbility extends UIAbility {
-  continuousTaskId: number = -1; // ID of the continuous task
-    onCreate() {
-      let wantAgentInfo: wantAgent.WantAgentInfo = {
-      // List of operations to be executed after the notification is clicked.
-        wants: [
-          {
+export default class EntryAbility extends UIAbility {
+  continuousTaskId: number = -1; // Save the continuous task ID.
+  onCreate() {
+    let wantAgentInfo: wantAgent.WantAgentInfo = {
+      // List of actions to be performed after clicking the notification
+      wants: [
+        {
           bundleName: 'com.example.myapplication',
-        abilityName: 'EntryAbility'
-      }
+          abilityName: 'EntryAbility'
+        }
       ],
-      // Type of the operation to perform after the notification is clicked.
+      // Action type after clicking the notification
       actionType: wantAgent.OperationType.START_ABILITY,
-      // Custom request code.
+      // Private value defined by the user
       requestCode: 0,
-      // Execution attribute of the operation to perform after the notification is clicked.
-    wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
+      // Action execution attribute after clicking the notification
+      wantAgentFlags: [wantAgent.WantAgentFlags.UPDATE_PRESENT_FLAG]
     };
-      let progress: backgroundTaskManager.ProgressInfo = {
+    let progress: backgroundTaskManager.ProgressInfo = {
       title: 'Notification title', // Mandatory
       fileName: 'Notification content', // Mandatory
-      progressValue: 20, // The app updates the progress, which is user-defined.
-    isMute: false, // Whether to mute the notification when the progress reaches 100%. This parameter is user-defined.
-};
-    
-      try {
-      // Obtain the WantAgent object by using the getWantAgent API of the wantAgent module.
-        wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
-          try {
-          // Request a continuous data transfer task.
+      progressValue: 20, // Progress value updated by the application, which is customized
+      isMute: false, // Whether to mute when the notification progress reaches 100, which is customized
+    };
+
+    try {
+      // Obtain the WantAgent object through the getWantAgent method under the wantAgent module.
+      wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
+        try {
+          // Request a continuous task of the data transfer type.
           let list: Array<string> = ['dataTransfer'];
-            backgroundTaskManager.startBackgroundRunning(this.context, list, wantAgentObj).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
+          backgroundTaskManager.startBackgroundRunning(this.context, list, wantAgentObj).then((res: backgroundTaskManager.ContinuousTaskNotification) => {
             console.info('Operation startBackgroundRunning succeeded');
-            // For a continuous task of the data transfer type, the app can use the continuous task ID returned in res to update the notification, for example, sending a template notification with a progress bar.
-            this.continuousTaskId = res.continuousTaskId;
-              try {
-                let progressInfo: backgroundTaskManager.DataTransferProgress = {
+            // For data transfer continuous tasks, the application can use the continuousTaskId returned in res to update the notification, for example, by sending a template notification with a progress bar.
+            this.continuousTaskId = res.continuousTaskId ?? -1;
+            try {
+              let progressInfo: backgroundTaskManager.DataTransferProgress = {
                 continuousTaskId: this.continuousTaskId,
                 wantAgent: wantAgentObj,
-              progressInfo: progress,
+                progressInfo: progress,
               }
-              // Update notification
+              // Update the notification.
               backgroundTaskManager.updateDataTransferProgress(this.context, progressInfo);
-            console.info('Operation updateDataTransferProgress succeeded');
-              } catch(error) {
-            console.error(`Operation updateDataTransferProgress failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-          }
-            }).catch((error: BusinessError) => {
-          console.error(`Operation startBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
-        });
-          } catch (error) {
-        console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
-      }
-    });
-      } catch (error) {
-    console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+              console.info('Operation updateDataTransferProgress succeeded');
+            } catch(error) {
+              console.error(`Operation updateDataTransferProgress failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+            }
+          }).catch((error: BusinessError) => {
+            console.error(`Operation startBackgroundRunning failed. code is ${error.code} message is ${error.message}`);
+          });
+        } catch (error) {
+          console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+        }
+      });
+    } catch (error) {
+      console.error(`Operation getWantAgent failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+    }
   }
-}
 };
 ```
 
@@ -1283,7 +1279,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 | --------- | ------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
@@ -1340,7 +1336,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 | --------- | ------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
@@ -1391,8 +1387,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 401 | Parameter error. Possible cause: 1. Callback parameter error; 2. Register a exist callback type; 3. Parameter verification failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | Parameter error. Possible cause: 1. Callback parameter error; 2. Register an existing callback type; 3. Parameter verification failed. |
 
 **Example**
 
@@ -1439,8 +1435,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 401 | Parameter error. Possible cause: 1. Callback parameter error; 2. Unregister type has not register; 3. Parameter verification failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 401 | Parameter error. Possible cause: 1. Callback parameter error; 2. Unregister type has not been registered; 3. Parameter verification failed. |
 
 **Example**
 
@@ -1487,7 +1483,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800005 | Continuous task verification failed. |
 
 **Example**
@@ -1537,7 +1533,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800005 | Continuous task verification failed. |
 
 **Example**
@@ -1586,7 +1582,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800005 | Continuous task verification failed. |
 
 **Example**
@@ -1633,7 +1629,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800005 | Continuous task verification failed. |
 
 **Example**
@@ -1667,7 +1663,7 @@ Defines the information about the transient task.
 | Name            | Type    | Read-Only  | Optional  | Description                                      |
 | --------------- | ------ | ---- | ---- | ---------------------------------------- |
 | requestId       | number | No   | No   | Request ID of the transient task.                              |
-| actualDelayTime | number | No   | No   | Actual duration of the transient task requested by the application, in milliseconds.<br> Note: The maximum duration of a transient task is 3 minutes in normal cases. In the case of a low battery ([BatteryCapacityLevel](../apis-basic-services-kit/js-apis-battery-info.md#batterycapacitylevel9) set to **LEVEL_LOW**), the maximum duration is decreased to 1 minute.|
+| actualDelayTime | number | No    | No    | Actual duration of the transient task requested by the application, in milliseconds.<br> Note: The maximum duration of a transient task is 3 minutes in normal cases. In the case of a low battery ([BatteryCapacityLevel](../apis-basic-services-kit/js-apis-battery-info.md#batterycapacitylevel9) set to **LEVEL_LOW**), the maximum duration is decreased to 1 minute. |
 
 ## TransientTaskInfo<sup>20+</sup>
 
@@ -1689,14 +1685,14 @@ Defines the type of a continuous task.
 <!--Table: 30%; 10%; 60%-->
 | Name                    | Value | Description                   |
 | ----------------------- | ---- | --------------------- |
-| DATA_TRANSFER           | 1    | Data transfer.<br>Use scenarios: upload and download in non-hosting mode, for example, uploading or downloading data in the background of a browser.<br>Note: During data transfer, the application needs to update the progress. If the progress is not updated for more than 10 minutes, the continuous task of the **DATA_TRANSFER** type will be canceled.<br>The notification type of the progress update must be live view. For details, see the example in [startBackgroundRunning()](#backgroundtaskmanagerstartbackgroundrunning12).      |
-| AUDIO_PLAYBACK          | 2    | Audio and video playback.<br>Use scenarios: audio/video playback in the background and audio/video casting.<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>Note: Since API version 20, if an application requests or updates a continuous task of the **AUDIO_PLAYBACK** type without connecting to AVSession, a notification will appear in the notification panel once the task is successfully requested or updated.<br>Once AVSession is connected, notifications will be sent by AVSession instead of the background task module.<br>For API version 19 and earlier versions, the background task module does not display notifications in the notification panel.                |
-| AUDIO_RECORDING         | 3    | Audio recording.<br>Use scenarios: recording and screen capture in the background.<!--Del--><br>Note: No notification is displayed if a system application requests or updates a continuous task.<!--DelEnd-->                    |
-| LOCATION                | 4    | Positioning and navigation.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.                  |
-| BLUETOOTH_INTERACTION   | 5    | Bluetooth-related services.<br>Use scenarios: An application moves to the background while transferring files via Bluetooth.                 |
-| MULTI_DEVICE_CONNECTION | 6    | Multi-device connection.<br>Use scenarios: distributed service connection and casting.<br>**Atomic service API**: This API can be used in atomic services since API version 12.                |
-| VOIP<sup>13+</sup> | 8    | Audio and video calls.<br>Use scenarios: Chat applications (with audio and video services) transition into the background during audio and video calls.<!--Del--><br>Note: No notification is displayed if a system application requests or updates a continuous task.<!--DelEnd-->                 |
-| TASK_KEEPING            | 9    | Computing tasks.<br>Use scenarios: antivirus software.<br>Note: Starting from API version 21, this capability is available for PCs/2-in-1 devices, and non-PCs/2-in-1 devices that have obtained the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). In API version 20 and earlier versions, this task type is limited to PCs/2-in-1 devices only.       |
+| DATA_TRANSFER           | 1    | Data transfer.<br>Use scenarios: upload and download in non-hosting mode, for example, uploading or downloading data in the background of a browser.<br>**Note:** During data transfer, the application needs to update the progress. If the progress is not updated for more than 10 minutes, the continuous task of the **DATA_TRANSFER** type will be canceled.<br>The notification type of the progress update must be live view. For details, see the example in [startBackgroundRunning()](#backgroundtaskmanagerstartbackgroundrunning12).       |
+| AUDIO_PLAYBACK          | 2    | Audio and video playback.<br>Use scenarios: audio and video playback in the background, and audio and video casting.<br>**Atomic service API:** This API can be used in atomic services since API version 12. <br>**Note:** Starting from API version 20, if a continuous task of the **AUDIO_PLAYBACK** type is requested or updated without connecting to AVSession, a notification will be displayed in the notification bar after the continuous task is requested or updated successfully. <br>After connecting to AVSession, the background task module will not send a notification bar notification; instead, AVSession sends the notification. <br>For API version 19 and earlier versions, the background task module will not display a notification in the notification bar.                 |
+| AUDIO_RECORDING         | 3    | Audio recording.<br>Use scenarios: recording and screen capture in the background.<!--Del--><br>**Note:** No notification is displayed if a system application requests or updates a continuous task of this type.<!--DelEnd-->                    |
+| LOCATION                | 4    | Positioning and navigation.<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.                   |
+| BLUETOOTH_INTERACTION   | 5    | Bluetooth-related services.<br>Use scenarios: An application moves to the background while transferring files via Bluetooth.                  |
+| MULTI_DEVICE_CONNECTION | 6    | Multi-device interconnection.<br>Use scenarios: distributed service connection and casting.<br>**Atomic service API:** This API can be used in atomic services since API version 12.                 |
+| VOIP<sup>13+</sup> | 8    | Audio and video calls.<br>Use scenarios: Chat applications (with audio and video services) transition into the background during audio and video calls.<!--Del--><br>**Note:** No notification is displayed if a system application requests or updates a continuous task of this type.<!--DelEnd-->                 |
+| TASK_KEEPING            | 9    | Computing tasks.<br>Use scenarios: antivirus software.<br>**Note:** Starting from API version 21, this capability is available for PCs/2-in-1 devices, and non-PCs/2-in-1 devices that have obtained the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). In API version 20 and earlier versions, this task type is limited to PCs/2-in-1 devices only.        |
 
 ## ContinuousTaskNotification<sup>12+</sup>
 
@@ -1706,10 +1702,10 @@ Describes the information about a continuous-task notification.
 
 | Name            | Type    | Read-Only    | Optional  | Description                                      |
 | --------------- | ------ | ---- | ---- | ---------------------------------------- |
-| slotType       | [notificationManager.SlotType](../apis-notification-kit/js-apis-notificationManager.md#slottype) | No   | No   | Slot type of a continuous-task notification.<br>Note: After a continuous task is successfully requested or updated, no prompt tone is played.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| contentType | [notificationManager.ContentType](../apis-notification-kit/js-apis-notificationManager.md#contenttype) | No   | No   | Content type of a continuous-task notification.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| notificationId | number | No   | No   | ID of the continuous-task notification.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| continuousTaskId<sup>15+</sup> | number | No   | Yes   | ID of a continuous task.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| slotType       | [notificationManager.SlotType](../apis-notification-kit/js-apis-notificationManager.md#slottype) | No    | No    | Slot type of a continuous-task notification.<br>**Note:** After a continuous task is successfully requested or updated, no prompt tone is played.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| contentType | [notificationManager.ContentType](../apis-notification-kit/js-apis-notificationManager.md#contenttype) | No    | No    | Content type of a continuous-task notification.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| notificationId | number | No    | No    | ID of the continuous task notification.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| continuousTaskId<sup>15+</sup> | number | No    | Yes    | ID of a continuous task.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
 
 ## ContinuousTaskCancelInfo<sup>15+</sup>
 
@@ -1721,7 +1717,7 @@ Describes the information about the cancellation of a continuous task.
 | --------------- | ------ | ---- | ---- | ---------------------------------------- |
 | reason | [ContinuousTaskCancelReason](#continuoustaskcancelreason15) | No   | No   | Reason for canceling the continuous task.|
 | id | number | No   | No   | ID of the continuous task canceled.|
-| detailedReason | [ContinuousTaskDetailedCancelReason](#continuoustaskdetailedcancelreason) | No   | Yes   | Detailed reason for canceling the continuous task.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
+| detailedReason | [ContinuousTaskDetailedCancelReason](#continuoustaskdetailedcancelreason) | No    | Yes    | Detailed reason for canceling the continuous task.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
 
 ## ContinuousTaskCancelReason<sup>15+</sup>
 
@@ -1758,7 +1754,7 @@ Describes the detailed reason for canceling a continuous task.
 | ----------------------- | ---- | --------------------- |
 | USER_CANCEL_REMOVE_NOTIFICATION           | 3    | The user removed the notification. |
 | SYSTEM_CANCEL_DATA_TRANSFER_LOW_SPEED     | 4    | A continuous task of the **DATA_TRANSFER** type was requested, but the data transfer rate is low. |
-| SYSTEM_CANCEL_AUDIO_PLAYBACK_NOT_RUNNING  | 6    | A continuous task of the **AUDIO_PLAYBACK** type was requested, but no audio or video is being played.<br>**Note:**  [on('continuousTaskSuspend')](#backgroundtaskmanageroncontinuoustasksuspend20) must be registered first. When continuous detection fails, the system cancels the corresponding continuous task and returns this cancellation reason.   |
+| SYSTEM_CANCEL_AUDIO_PLAYBACK_NOT_RUNNING  | 6    | A continuous task of the **AUDIO_PLAYBACK** type is requested, but the audio and video are not played.<br>**Note:** [on('continuousTaskSuspend')](#backgroundtaskmanageroncontinuoustasksuspend20) must be registered first to pause the callback. When the continuous detection fails, the system cancels the corresponding continuous task and returns the cancellation reason.   |
 | SYSTEM_CANCEL_AUDIO_RECORDING_NOT_RUNNING | 7    | A continuous task of the **AUDIO_RECORDING** type was requested, but no recording is in progress.       |
 | SYSTEM_CANCEL_NOT_USE_LOCATION            | 8    | A continuous task of the **LOCATION** type was requested, but positioning and navigation are not in use.      |
 | SYSTEM_CANCEL_NOT_USE_BLUETOOTH           | 9    | A continuous task of the **BLUETOOTH_INTERACTION** type was requested, but no Bluetooth-related service is in use. |
@@ -1767,9 +1763,9 @@ Describes the detailed reason for canceling a continuous task.
 | SYSTEM_CANCEL_DATA_TRANSFER_NOT_UPDATE    | 12   | A continuous task of the **DATA_TRANSFER** type was requested, but the progress has not been updated for a long time (more than 10 minutes since the first update).  |
 | SYSTEM_CANCEL_VOIP_NOT_RUNNING            | 13   | A continuous task of the **VOIP** type was requested, but no audio stream or recording stream is detected.  |
 | SYSTEM_CANCEL_USER_UNAUTHORIZED           | 14   | A continuous task of a special scenario type was requested, but the user has not authorized it.  |
-| SYSTEM_CANCEL_NOT_USE_NEARLINK            | 15   | A continuous task of the **NEARLINK** type was requested, but no NearLink-related service is in use.<br>**Since:** 26.0.1 |
-| SYSTEM_CANCEL_NOT_USE_USB                 | 16   | A continuous task of the USB type was requested, but no USB device is detected.<br>**Since:** 26.0.1  |
-| SYSTEM_CANCEL_USB_ALREADY_OCCUPIED        | 17   | A continuous task of the USB type was requested, but the USB device is already occupied.<br>**Since:** 26.0.1  |
+| SYSTEM_CANCEL_NOT_USE_NEARLINK            | 15   | A continuous task of the NearLink type is requested, but no NearLink-related service is in use.<br>**Since:** 26.0.1 |
+| SYSTEM_CANCEL_NOT_USE_USB                 | 16   | A continuous task of the USB type is requested, but no USB device is detected.<br>**Since:** 26.0.1  |
+| SYSTEM_CANCEL_USB_ALREADY_OCCUPIED        | 17   | A continuous task of the USB type is requested, but the USB device is already occupied.<br>**Since:** 26.0.1  |
 
 ## BackgroundSubMode<sup>16+</sup>
 
@@ -1779,7 +1775,7 @@ Defines the subtype of a continuous task.
 
 | Name                    | Value | Description                   |
 | ----------------------- | ---- | --------------------- |
-| CAR_KEY           | 1    | Car key.<br>**NOTE**<br>1. The car key subtype takes effect only when a continuous task of the BLUETOOTH_INTERACTION type is requested.<br>2. Continuous tasks of this type cannot be updated through the [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning12) API.                 |
+| CAR_KEY           | 1    | Car key.<br>**NOTE**<br>1. The car key subtype takes effect only when a continuous task of the **BLUETOOTH_INTERACTION** type is requested.<br>2. Continuous tasks of this type cannot be updated through the [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning12) API.                  |
 
 ## BackgroundModeType<sup>16+</sup>
 
@@ -1801,8 +1797,8 @@ Describes the information about a suspended continuous task.
 | --------------- | ------ | ---- | ---- | ---------------------------------------- |
 | continuousTaskId | number | No   | No   | ID of the suspended continuous task.|
 | suspendState | boolean | No   | No   | Continuous task state. The value **false** indicates that the task is activated, and the value **true** indicates that the task is suspended.|
-| suspendReason | [ContinuousTaskSuspendReason](#continuoustasksuspendreason20) | No   | No   | Reason why the continuous task is suspended. The value is always **-1**. You are advised to use the [suspendMessage](#suspendmessage) field to obtain the specific reason why the continuous task is suspended.|
-| suspendMessage | [SuspendMessage](#suspendmessage) | No   | Yes   | Describes the information about a suspended continuous task.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model.|
+| suspendReason | [ContinuousTaskSuspendReason](#continuoustasksuspendreason20) | No   | No   | Reason why the continuous task is suspended. The value is always **-1**. You are advised to use the [SuspendMessage](#suspendmessage) field to obtain the specific reason why the continuous task is suspended.|
+| suspendMessage | [SuspendMessage](#suspendmessage) | No    | Yes    | Message about a suspended continuous task.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model.|
 
 ## SuspendMessage
 
@@ -1836,15 +1832,15 @@ Describes the reason why a continuous task is suspended.
 | SYSTEM_SUSPEND_MULTI_DEVICE_NOT_USED       | 10   | A continuous task of the **MULTI_DEVICE_CONNECTION** type was requested, but multi-device interconnection is not in use.  |
 | SYSTEM_SUSPEND_USED_ILLEGALLY              | 11    | A continuous task of an illegal type is used, for example, a continuous task of the **AUDIO_PLAYBACK** type is requested, but audio/video playback and positioning and navigation services are used. This is a reserved API and is not enabled yet.        |
 | SYSTEM_SUSPEND_SYSTEM_LOAD_WARNING         | 12    | The continuous task is suspended due to high system load. This is a reserved API and is not enabled yet.        |
-| SYSTEM_SUSPEND_VOIP_NOT_USED               | 13   | A continuous task of the **VOIP** type was requested, but no audio stream or recording stream is detected.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_BLUETOOTH_DATA_NOT_EXIST    | 14   | A continuous task of the **BLUETOOTH_INTERACTION** type was requested, but there is no Bluetooth data stream for a period of time.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_POSITION_NOT_MOVED          | 15   | A continuous task of the **LOCATION** type was requested, but the device remains absolutely stationary for a period of time.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_AUDIO_PLAYBACK_MUTE         | 16   | A continuous task of the **AUDIO_PLAYBACK** type was requested, but the device is in the mute state for a period of time.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_NEARLINK_NOT_USED         | 17   | A continuous task of the NearLink type was requested, but there is no NearLink pairing connection for a period of time.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_NEARLINK_DATA_NOT_EXIST           | 18   | A continuous task of the NearLink type was requested, but there is no NearLink data stream for a period of time.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_USER_UNAUTHORIZED           | 19   | A continuous task of a special type was requested, but the user has not authorized it.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_VOIP_NOT_USED               | 13   | A continuous task of the **VOIP** type is requested, but no audio stream or recording stream is in progress.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_BLUETOOTH_DATA_NOT_EXIST    | 14   | A continuous task of the **BLUETOOTH_INTERACTION** type is requested, but there is no Bluetooth data flow for a period of time.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_POSITION_NOT_MOVED          | 15   | A continuous task of the **LOCATION** type is requested, but the device is absolutely still for a period of time.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_AUDIO_PLAYBACK_MUTE         | 16   | A continuous task of the **AUDIO_PLAYBACK** type is requested, but the device is muted for a period of time.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_NEARLINK_NOT_USED         | 17   | A continuous task of the **NEARLINK** type is requested, but there is no NearLink connection for a period of time.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_NEARLINK_DATA_NOT_EXIST           | 18   | A continuous task of the **NEARLINK** type is requested, but there is no NearLink data flow for a period of time.<br>**Since**: 26.0.0<br>**Model restriction**: This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_USER_UNAUTHORIZED           | 19   | A continuous task of a special scenario type was requested, but the user has not authorized it.<br>**Since:** 26.0.0<br>**Model restriction:** This API can only be used in the stage model. |
 | SYSTEM_SUSPEND_USB_NOT_USED                | 20   | A continuous task of the USB type was requested, but no USB device is in use.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model. |
-| SYSTEM_SUSPEND_USB_ALREADY_OCCUPIED        | 21   | A continuous task of the USB type was requested, but the USB device is already occupied.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model. |
+| SYSTEM_SUSPEND_USB_ALREADY_OCCUPIED        | 21   | A continuous task of the USB type is requested, but the USB device is already occupied.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model. |
 
 ## ContinuousTaskActiveInfo<sup>20+</sup>
 
@@ -1871,9 +1867,9 @@ Describes the continuous task information.
 | isFromWebView | boolean  | No   | No   | Whether to request a continuous task in WebView mode, that is, whether to request a continuous task through the system proxy application. The value **true** indicates that the Webview mode is used, and the value **false** indicates that the Webview mode is not used.|
 | backgroundModes | string[] | No   | No   | [Type of a continuous task](#backgroundmode).              |
 | backgroundSubModes | string[] | No   | No   | [Subtype of a continuous task](#backgroundsubmode16).             |
-| notificationId | number   | No   | No   | Notification ID.               |
+| notificationId | number   | No    | No    | Notification ID.                |
 | continuousTaskId | number   | No   | No   | Continuous task ID.             |
-| abilityId | number   | No   | No   | UIAbility ID.        |
+| abilityId | number   | No    | No    | UIAbility ID.         |
 | wantAgentBundleName | string   | No   | No   |  Bundle name configured in [WantAgent](../apis-ability-kit/js-apis-app-ability-wantAgent.md). **WantAgent** is a notification parameter used to specify the target page when a continuous task notification is tapped.       |
 | wantAgentAbilityName | string   | No   | No   |  Ability name configured in [WantAgent](../apis-ability-kit/js-apis-app-ability-wantAgent.md). **WantAgent** is a notification parameter used to specify the target page when a continuous task notification is tapped.|
 | suspendState | boolean   | No   | No   | Whether the requested continuous task is suspended. The value **true** indicates that the task is suspended, and the value **false** indicates that the task is activated.|
@@ -1898,12 +1894,12 @@ Specifies details of the continuous task being requested or updated. It is typic
 <!--Table: 25%; 25%; 8%; 8%; 44%-->
 | Name            | Type    | Read-Only  | Optional  | Description                                      |
 | --------------- | ------ | ---- | ---- | ---------------------------------------- |
-| backgroundTaskModes       | [BackgroundTaskMode](#backgroundtaskmode21)[] | No   | No   | Main type of a continuous task.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>Note: The main type must match the subtype. For details, see the mapping between the main type and subtype of a continuous task.    |
-| backgroundTaskSubmodes | [BackgroundTaskSubmode](#backgroundtasksubmode21)[] | No   | No   | Subtype of a continuous task.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>Note: The main type must match the subtype. For details, see the mapping between the main type and subtype of a continuous task.|
-| wantAgent | [WantAgent](../apis-ability-kit/js-apis-app-ability-wantAgent.md#wantagent) | No   | No   | Notification parameters, which are used to specify the target page that is redirected to when a continuous task notification is clicked.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
-| combinedTaskNotification | boolean   | No   | Yes   | Whether to combine notifications. The value **true** means to combine notifications, and the value **false** (default) means the opposite.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>Note: This property does not take effect in [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning21) API. If notifications need to be combined for an existing task, request the task again and set the value to **true**.|
-| continuousTaskId | number   | No   | Yes   | Continuous task ID. The default value is **-1**.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>Note: If **combinedTaskNotification** is set to true, this property is mandatory and the corresponding ID must exist.<br>Additionally, this property is mandatory (with the corresponding ID required) when used as an input parameter for the [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning21) API.<br>You can call the [getAllContinuousTasks](#backgroundtaskmanagergetallcontinuoustasks20-1) API to view information about all continuous tasks.  |
-| progressInfo | [ProgressInfo](#progressinfo)   | No    | Yes    | Progress information of the continuous task notification.<br/>**Since:** 26.0.1<br/> **Model restriction:** This API can be used only in the stage model.<br/>**Note:** This attribute takes effect only when a continuous task is requested through the [startcontinuoustask()](#backgroundtaskmanagerstartcontinuoustask) API and the continuous task type includes the data transfer type [MODE_DATA_TRANSFER](#backgroundtaskmode21).<br/>If this attribute is used in the [updateBackgroundRunning()](#backgroundtaskmanagerupdatebackgroundrunning21) API, an error is reported with error code [9800006](errorcode-backgroundTaskMgr.md#9800006-notification-verification-failure-for-a-continuous-task).<!--RP1--><!--RP1End--> |
+| backgroundTaskModes       | [BackgroundTaskMode](#backgroundtaskmode21)[] | No    | No    | Continuous task main type.<br>**Atomic service API:** Since API version 26.0.0, this API can be used in atomic services.<br>**Note:** The main type and subtype must match. For details about the mapping, see [Continuous Task Main Type and Subtype Mapping](js-apis-resourceschedule-backgroundTaskManager-continuousTaskTypeMapping.md).     |
+| backgroundTaskSubmodes | [BackgroundTaskSubmode](#backgroundtasksubmode21)[] | No    | No    | Continuous task subtype.<br>**Atomic service API:** Since API version 26.0.0, this API can be used in atomic services. <br>**Note:** The main type and subtype must match. For details about the mapping, see [Continuous Task Main Type and Subtype Mapping](js-apis-resourceschedule-backgroundTaskManager-continuousTaskTypeMapping.md).|
+| wantAgent | [WantAgent](../apis-ability-kit/js-apis-app-ability-wantAgent.md#wantagent) | No    | No    | Notification parameters, which are used to specify the target page that is redirected to when a continuous task notification is clicked.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0. |
+| combinedTaskNotification | boolean   | No    | Yes    | Whether to combine notifications. The value **true** means to combine notifications, and the value **false** (default) means the opposite.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Note:** This property does not take effect in the [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning21) API. If notifications need to be combined for an existing task, request the task again and set the value to **true**.|
+| continuousTaskId | number   | No    | Yes    | Continuous task ID. The default value is **-1**.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Note:** If **combinedTaskNotification** is set to true, this property is mandatory and the corresponding ID must exist.<br>Additionally, this property is mandatory (with the corresponding ID required) when used as an input parameter for the [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning21) API.<br>You can call the [getAllContinuousTasks](#backgroundtaskmanagergetallcontinuoustasks20-1) API to view information about all continuous tasks.   |
+| progressInfo | [ProgressInfo](#progressinfo)   | No    | Yes    | Continuous task notification progress information. If it is not passed in, no progress is set.<br>**Since:** 26.0.1<br> **Model restriction:** This API can only be used in the stage model.<br>**Note:** This attribute takes effect only when a continuous task is requested through the [startcontinuoustask()](#backgroundtaskmanagerstartcontinuoustask) API and the continuous task type includes the data transmission type [MODE_DATA_TRANSFER](#backgroundtaskmode21).<br>If this attribute is used in the [updateBackgroundRunning()](#backgroundtaskmanagerupdatebackgroundrunning21) API, an error is reported, and the error code is [9800006](errorcode-backgroundTaskMgr.md#9800006-notification-verification-failure-for-a-continuous-task).<!--RP1--><!--RP1End--> |
 
 ### isModeSupported<sup>21+</sup>
 
@@ -1929,7 +1925,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800005 | Continuous task verification failed. |
 
 **Example**
@@ -1949,7 +1945,7 @@ export default class EntryAbility extends UIAbility {
       isModeSupported = continuousTaskRequest.isModeSupported();
       console.info(`Operation isModeSupported succeeded. isModeSupported is ${isModeSupported}`);
     } catch (error) {
-      console.error(`Operation startBackgroundRunning failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
+      console.error(`Operation isModeSupported failed. code is ${(error as BusinessError).code} message is ${(error as BusinessError).message}`);
     }
   }
 };
@@ -1973,7 +1969,7 @@ Requests user authorization to run tasks continuously in the background. This AP
 
 | Name     | Type                                                 | Mandatory  | Description          |
 | -------- |-----------------------------------------------------| ---- |--------------|
-| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes   | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).<br> Note: Continuous tasks can be requested only by the UIAbility in the stage model and the ServiceAbility in the FA model.|
+| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes    | Context in which the application runs.<br>For the definition of the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). <br> **Note:** In the stage model, only UIAbility can request tasks of this type. |
 | callback | Callback&lt;[UserAuthResult](#userauthresult22)&gt; | Yes   | Callback used to return the user authorization result.|
 
 **Error codes**
@@ -1982,7 +1978,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -2034,7 +2030,7 @@ Requests user authorization to run tasks continuously in the background. This AP
 
 | Name     | Type                                                 | Mandatory  | Description          |
 | -------- |-----------------------------------------------------| ---- |--------------|
-| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes   | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).<br> Note: Continuous tasks can be requested only by the UIAbility in the stage model and the ServiceAbility in the FA model.|
+| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes    | Context in which the application runs.<br>For the definition of the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). <br> **Note:** In the stage model, only UIAbility can request tasks of this type. |
 | callback | Callback&lt;[UserAuthResult](#userauthresult22)&gt; | Yes   | Callback used to return the user authorization result.|
 
 **Error codes**
@@ -2043,7 +2039,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -2099,7 +2095,7 @@ Checks whether the user has authorized tasks to run continuously in the backgrou
 
 | Name     | Type                                                 | Mandatory  | Description          |
 | -------- |-----------------------------------------------------| ---- |--------------|
-| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes   | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).<br> Note: Continuous tasks can be requested only by the UIAbility in the stage model and the ServiceAbility in the FA model.|
+| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes    | Context in which the application runs.<br>For the definition of the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). <br> **Note:** In the stage model, only UIAbility can request tasks of this type. |
 
 **Return value**
 
@@ -2113,7 +2109,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -2160,7 +2156,7 @@ Checks whether the user has authorized tasks to run continuously in the backgrou
 
 | Name     | Type                                                 | Mandatory  | Description          |
 | -------- |-----------------------------------------------------| ---- |--------------|
-| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes   | Application context.<br>For details about the application context of the FA model, see [Context](../apis-ability-kit/js-apis-inner-app-context.md).<br>For details about the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md).<br> Note: Continuous tasks can be requested only by the UIAbility in the stage model and the ServiceAbility in the FA model.|
+| context  | [Context](../apis-ability-kit/js-apis-inner-application-context.md) | Yes    | Context in which the application runs.<br>For the definition of the application context of the stage model, see [Context](../apis-ability-kit/js-apis-inner-application-context.md). <br> **Note:** In the stage model, only UIAbility can request tasks of this type.|
 
 **Return value**
 
@@ -2174,7 +2170,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -2203,29 +2199,29 @@ export default class EntryAbility extends UIAbility {
 
 ## BackgroundTaskMode<sup>21+</sup>
 
-Main type of a continuous task. It is usually used together with the subtype [BackgroundTaskSubmode](#backgroundtasksubmode21). For details, see the mapping table. They are used as the input parameters of [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) and [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning21) newly added in API version 21, which are used to specify the type of a continuous task.<br>When the main type of the continuous task is **MODE_SPECIAL_SCENARIO_PROCESSING**, or that of a non-PC/2-in-1 device is **MODE_TASK_KEEPING**, you need to request the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system) before calling APIs related to continuous tasks. In other scenarios, this permission is not required.
+Defines the continuous task main type. It is usually used together with the continuous task subtype [BackgroundTaskSubmode](#backgroundtasksubmode21). For the mapping between them, see [Main Type and Subtype Mapping of Continuous Tasks](js-apis-resourceschedule-backgroundTaskManager-continuousTaskTypeMapping.md). Together, they serve as the input parameters of the [startBackgroundRunning](#backgroundtaskmanagerstartbackgroundrunning21) and [updateBackgroundRunning](#backgroundtaskmanagerupdatebackgroundrunning21) APIs (available since in API version 21) for requesting and updating continuous tasks to specify the continuous task type.<br>Only when the main type is **MODE_SPECIAL_SCENARIO_PROCESSING** (starting from API version 24, the required ACL permission is changed to [ohos.permission.KEEP_BACKGROUND_RUNNING_SPECIAL_SCENARIO](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_special_scenario), and for API version 23 and earlier, it is [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system)), or when the main type is **MODE_TASK_KEEPING** (computing task) on non-PC/2-in-1 devices, the corresponding ACL permission must be requested when calling the continuous task related APIs. In other scenarios, this permission is not required.
 
 **System capability**: SystemCapability.ResourceSchedule.BackgroundTaskManager.ContinuousTask
 
 <!--Table: 40%; 10%; 50%-->
 | Name                     | Value  | Description                    |
 | ------------------------ | ---- | --------------------- |
-| MODE_DATA_TRANSFER              | 1         | Data transfer.<br>Use scenarios: upload and download in non-hosting mode, for example, uploading or downloading data in the background of a browser.<br>**NOTE**<br>1. During data transfer, the app needs to update the progress. If the progress is not updated for a long time (more than 10 minutes), the continuous task of the data transfer type will be canceled.<br>2. The notification type of the progress update must be live view. For details, see the example in [startBackgroundRunning()](#backgroundtaskmanagerstartbackgroundrunning12).                 |
-| MODE_AUDIO_PLAYBACK             | 2         | Audio and video playback.<br>Use scenarios: audio/video playback in the background and audio/video casting.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Note:** If a continuous task of the **MODE_AUDIO_PLAYBACK** type is requested or updated without connecting to AVSession, a notification will appear in the notification panel once the task is successfully requested or updated. Once AVSession is connected, notifications will be sent by AVSession instead of the background task module.              |
-| MODE_AUDIO_RECORDING            | 3         | Recording.<br>Use scenarios: recording audio or screen while transitioning to the background. <!--Del--><br>**Note:** When a system app requests or updates a continuous task of this type, no notification is displayed in the notification panel. <!--DelEnd-->                 |
-| MODE_LOCATION                   | 4         | Positioning and navigation.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.                   |
-| MODE_BLUETOOTH_INTERACTION      | 5         | Bluetooth-related services.<br>Use scenarios: An app transitions into the background during the process of file transfer using Bluetooth.            |
+| MODE_DATA_TRANSFER              | 1         | Data transfer.<br>Use scenarios: upload and download in non-hosting mode, for example, uploading or downloading data in the background of a browser.<br>**NOTE**<br>1. During data transfer, the application needs to update the progress. If the progress is not updated for a long time (more than 10 minutes), the continuous task of the data transfer type will be canceled.<br>2. The notification type of the progress update must be live view. For details, see the example in [startBackgroundRunning()](#backgroundtaskmanagerstartbackgroundrunning12).                 |
+| MODE_AUDIO_PLAYBACK             | 2         | Audio and video playback.<br>Use scenarios: audio/video playback in the background and audio/video casting.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.<br>**Note:** If a continuous task of the **MODE_AUDIO_PLAYBACK** type is requested or updated without connecting to AVSession, a notification will be displayed in the notification bar after the continuous task is requested or updated successfully. Once AVSession is connected, the background task module will not send notifications in the notification bar; instead, AVSession sends the notifications.              |
+| MODE_AUDIO_RECORDING            | 3         | Audio recording.<br>Use scenarios: recording and screen capture in the background.<!--Del--><br>**Note:** No notification is displayed if a system application requests or updates a continuous task of this type.<!--DelEnd-->                 |
+| MODE_LOCATION                   | 4         | Positioning and navigation.<br>**Atomic service API:** This API can be used in atomic services since API version 26.0.0.                   |
+| MODE_BLUETOOTH_INTERACTION      | 5         | Bluetooth-related services.<br>Use scenarios: An application moves to the background while transferring files via Bluetooth.            |
 | MODE_MULTI_DEVICE_CONNECTION    | 6         | Multi-device interconnection.<br>Use scenarios: distributed service connection and casting.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.           |
-| MODE_VOIP                       | 8         | Audio and video calls.<br>Use scenarios: Some chat apps (with audio/video services) transition into the background during audio or video calls. <!--Del--><br>**Note:** When a system app requests or updates a continuous task of this type, no notification is displayed in the notification panel. <!--DelEnd-->            |
-| MODE_TASK_KEEPING               | 9         | Computing tasks.<br>Use scenarios: antivirus software.<br>**Note:** This capability is available only to PCs/2-in-1 devices, or non-PCs/2-in-1 devices that have obtained the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). |
-| MODE_AV_PLAYBACK_AND_RECORD<sup>22+</sup>    | 12         | Multimedia services.<br>Use scenarios: audio/video playback, recording, and audio/video calls. The scenario must match that of the subtype. You can select this task type or the corresponding main type for the preceding scenarios. For example, you can request a continuous task of the **MODE_AUDIO_PLAYBACK** or **MODE_AV_PLAYBACK_AND_RECORD** type for audio/video playback.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.             |
-| MODE_SPECIAL_SCENARIO_PROCESSING<sup>22+</sup> | 13 | Special scenario type (available only to phones, tablets, and PCs/2-in-1 devices).<br>Use scenarios: An app exports media files in the background, an app uses a third-party casting component for casting in the background, or an app has an indoor sports scenario in the background. The scenario must match that of the subtype.<br>**NOTE**<br>1. If an app needs to run in the background for a long time, it can call [requestAuthFromUser](#requestauthfromuser22) to request user authorization and call [checkSpecialScenarioAuth](#checkspecialscenarioauth22) to query the user authorization result.<br>2. Since API version 24, this capability is available only to apps that have obtained the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SPECIAL_SCENARIO](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_special_scenario). In API version 23 and earlier, this capability is available only to apps that have obtained the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). Apps that have already obtained this permission are not affected after API version 24.<br>3. This type must be used alone and does not support notification merging. That is, when requesting or updating a continuous task, the continuous task type can only be the special scenario type; otherwise, an error is returned. |
-| MODE_NEARLINK | 14 | NearLink service.<br>Use scenarios: An app transitions into the background during the process of file transfer using NearLink.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model.|
-| MODE_USB_CONNECTION | 16 | USB service (available only to phones, tablets, PCs/2-in-1 devices, and TVs).<br>Use scenarios: An app transitions into the background during audio playback through a USB device.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.|
+| MODE_VOIP                       | 8         | Audio and video calls.<br>Use scenarios: Chat applications (with audio and video services) move to the background during audio and video calls. <!--Del--><br>**Note:** No notification bar message is displayed if a system application requests or updates a continuous task of this type.<!--DelEnd-->            |
+| MODE_TASK_KEEPING               | 9         | Computing tasks.<br>Use scenarios: antivirus software.<br>**Note:** This capability is available only to PCs/2-in-1 devices, or non-PCs/2-in-1 devices that have requested the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). |
+| MODE_AV_PLAYBACK_AND_RECORD<sup>22+</sup>    | 12         | Multimedia-related services.<br>Use scenarios: audio and video playback, recording, and audio and video call scenarios. The scenario must match the continuous task subtype. In the preceding scenarios, either this type or the corresponding main type of continuous task can be selected. For example, in the audio and video playback scenario, the application can request the **MODE_AUDIO_PLAYBACK** or **MODE_AV_PLAYBACK_AND_RECORD** main type of continuous task.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.             |
+| MODE_SPECIAL_SCENARIO_PROCESSING<sup>22+</sup> | 13 | Special scenario type (available only to phones, tablets, and PCs/2-in-1 devices).<br>Use scenarios: An application exports media files in the background, an application uses a third-party casting component for casting in the background, or an application has an indoor sports scenario in the background. The scenario must match the continuous task subtype.<br>**NOTE**<br>1. If an application needs to run in the background for a long time, it can request user authorization through the [requestAuthFromUser](#requestauthfromuser22) API and query the user authorization result through the [checkSpecialScenarioAuth](#checkspecialscenarioauth22) API.<br>2. Since API version 24, this capability is available only to applications that have requested the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SPECIAL_SCENARIO](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_special_scenario). In API version 23 and earlier, this capability is available only to applications that have requested the ACL permission [ohos.permission.KEEP_BACKGROUND_RUNNING_SYSTEM](../../../application-dev/security/AccessToken/restricted-permissions.md#ohospermissionkeep_background_running_system). Applications that have already requested this permission are not affected after API version 24.<br>3. This type must be used alone and does not support notification merging. That is, when a continuous task is requested or updated, the continuous task type can contain only the special scenario type; otherwise, an error is returned. |
+| MODE_NEARLINK | 14 | NearLink services.<br>Use scenarios: An application moves to the background while transferring files via NearLink.<br>**Since:** 26.0.0<br>**Model restriction:** This API can only be used in the stage model.|
+| MODE_USB_CONNECTION | 16 | USB services (available only to phone, tablet, PCs/2-in-1, and TV devices).<br>Use scenarios: An application moves to the background while playing audio through a USB device.<br>**Since:** 26.0.1<br>**Model restriction:** This API can only be used in the stage model.|
 
 ## BackgroundTaskSubmode<sup>21+</sup>
 
-Defines the subtype of a continuous task. It is usually used together with the main type [BackgroundTaskMode](#backgroundtaskmode21). For details, see the mapping table. The two types are newly added in API version 21 for requesting and updating continuous tasks.
+Defines the continuous task subtype. It is usually used together with the continuous task main type [BackgroundTaskMode](#backgroundtaskmode21). For the mapping between them, see [Continuous Task Main Type and Subtype Mapping](js-apis-resourceschedule-backgroundTaskManager-continuousTaskTypeMapping.md). Together, they serve as the input parameters of the APIs for requesting and updating continuous tasks (available since API version 21) to specify the continuous task type.
 
 **System capability**: SystemCapability.ResourceSchedule.BackgroundTaskManager.ContinuousTask
 
@@ -2233,32 +2229,16 @@ Defines the subtype of a continuous task. It is usually used together with the m
 | Name                    | Value | Description                   |
 | ----------------------- | ---- | --------------------- |
 | SUBMODE_CAR_KEY_NORMAL_NOTIFICATION     | 1    | **CAR_KEY** type. It is of the normal text notification type.      |
-| SUBMODE_NORMAL_NOTIFICATION    | 2    | Normal text notification.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.                  |
+| SUBMODE_NORMAL_NOTIFICATION    | 2    | Normal text notification.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.                   |
 | SUBMODE_LIVE_VIEW_NOTIFICATION  | 3    | Live view notification.           |
-| SUBMODE_AUDIO_PLAYBACK_NORMAL_NOTIFICATION<sup>22+</sup>  | 4    | Audio and video playback. It is of the normal text notification type. You can access [AVSession](../../media/avsession/avsession-overview.md) as needed.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.            |
-| SUBMODE_AVSESSION_AUDIO_PLAYBACK<sup>22+</sup>  | 5    | Audio and video playback scenario where [AVSession](../../media/avsession/avsession-overview.md) is accessed. No notification is sent.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.            |
+| SUBMODE_AUDIO_PLAYBACK_NORMAL_NOTIFICATION<sup>22+</sup>  | 4    | Audio and video playback. It is of the normal text notification type. You can access [AVSession](../../media/avsession/avsession-overview.md) as needed.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.             |
+| SUBMODE_AVSESSION_AUDIO_PLAYBACK<sup>22+</sup>  | 5    | Audio and video playback scenario where [AVSession](../../media/avsession/avsession-overview.md) is accessed. No notification is sent.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.             |
 | SUBMODE_AUDIO_RECORD_NORMAL_NOTIFICATION<sup>22+</sup>  | 6    | Recording. It is of the normal text notification type.           |
 | SUBMODE_SCREEN_RECORD_NORMAL_NOTIFICATION<sup>22+</sup>  | 7    | Recording. It is of the normal text notification type.           |
 | SUBMODE_VOICE_CHAT_NORMAL_NOTIFICATION<sup>22+</sup>  | 8    | Call. It is of the normal text notification type.           |
 | SUBMODE_MEDIA_PROCESS_NORMAL_NOTIFICATION<sup>22+</sup>  | 9 | Media processing. For example, an application exports media files in the background. It is of the normal text notification type.   |
 | SUBMODE_VIDEO_BROADCAST_NORMAL_NOTIFICATION<sup>22+</sup>  | 10 | Video casting. For example, an application uses a third-party casting component to cast a video in the background, and the notification type is common text notification. |
-| SUBMODE_WORK_OUT_NORMAL_NOTIFICATION<sup>23+</sup>  | 11 | Exercise. For example, an application has an indoor running scenario in the background, and the notification type is common text notification.<br>**Model restriction**: This API can be used only in the stage model.|
-
-Mapping table of main types and subtypes of continuous tasks
-
-| [BackgroundTaskMode](#backgroundtaskmode21)| Continuous task sub-type [BackgroundTaskSubmode](#backgroundtasksubmode21).  |
-| --------------------------------- | ----------------------------------- |
-| MODE_DATA_TRANSFER                | SUBMODE_LIVE_VIEW_NOTIFICATION      |
-| MODE_AUDIO_PLAYBACK               | SUBMODE_NORMAL_NOTIFICATION         |
-| MODE_AUDIO_RECORDING              | SUBMODE_NORMAL_NOTIFICATION         |
-| MODE_LOCATION                     | SUBMODE_NORMAL_NOTIFICATION         |
-| MODE_BLUETOOTH_INTERACTION        | SUBMODE_NORMAL_NOTIFICATION <br>SUBMODE_CAR_KEY_NORMAL_NOTIFICATION         |
-| MODE_MULTI_DEVICE_CONNECTION      | SUBMODE_NORMAL_NOTIFICATION         |
-| MODE_VOIP                         | SUBMODE_NORMAL_NOTIFICATION         |
-| MODE_TASK_KEEPING                 | SUBMODE_NORMAL_NOTIFICATION         |
-| MODE_AV_PLAYBACK_AND_RECORD  | SUBMODE_AUDIO_PLAYBACK_NORMAL_NOTIFICATION<br>SUBMODE_AVSESSION_AUDIO_PLAYBACK<br>SUBMODE_AUDIO_RECORD_NORMAL_NOTIFICATION<br>SUBMODE_SCREEN_RECORD_NORMAL_NOTIFICATION<br>SUBMODE_VOICE_CHAT_NORMAL_NOTIFICATION  |
-| MODE_SPECIAL_SCENARIO_PROCESSING  | SUBMODE_MEDIA_PROCESS_NORMAL_NOTIFICATION <br>SUBMODE_VIDEO_BROADCAST_NORMAL_NOTIFICATION  <br>SUBMODE_WORK_OUT_NORMAL_NOTIFICATION |
-| MODE_NEARLINK                   | SUBMODE_NORMAL_NOTIFICATION         |
+| SUBMODE_WORK_OUT_NORMAL_NOTIFICATION<sup>23+</sup>  | 11 | Workout. For example, an application has an indoor running scenario in the background, and the notification type is common text notification.<br>**Model restriction**: This API can be used only in the stage model. |
 
 ## UserAuthResult<sup>22+</sup>
 
@@ -2272,8 +2252,8 @@ Describes the user authorization result, indicating the authorization status of 
 | NOT_SUPPORTED | 0 | The authorization is not supported. For example, if the main type of the requested continuous task is not **MODE_SPECIAL_SCENARIO_PROCESSING**, continuous task running in the background is not supported.|
 | NOT_DETERMINED | 1 | No user operation.|
 | DENIED  | 2 | The authorization is denied.   |
-| GRANTED_ONCE | 3 | The authorization is granted this time.<br>Note: The authorization record will be cleared when the application exits. |
-| GRANTED_ALWAYS | 4 | The authorization is granted always.<br>**NOTE**<br>When the following common events are received, the related authorization records will be cleared:<br>[COMMON_EVENT_PACKAGE_ADDED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_added), [COMMON_EVENT_PACKAGE_REMOVED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_removed), [COMMON_EVENT_BUNDLE_REMOVED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_bundle_removed), [COMMON_EVENT_PACKAGE_FULLY_REMOVED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_fully_removed), [COMMON_EVENT_PACKAGE_CHANGED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_changed). |
+| GRANTED_ONCE | 3 | Authorization granted once.<br>**Note:** The authorization record will be cleared when the application exits.  |
+| GRANTED_ALWAYS | 4 | Authorization granted always.<br>**Note:** <br>The related authorization records will be cleared when the following common events are received:<br>[COMMON_EVENT_PACKAGE_ADDED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_added), [COMMON_EVENT_PACKAGE_REMOVED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_removed), [COMMON_EVENT_BUNDLE_REMOVED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_bundle_removed), [COMMON_EVENT_PACKAGE_FULLY_REMOVED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_fully_removed), [COMMON_EVENT_PACKAGE_CHANGED](../../../application-dev/reference/apis-basic-services-kit/common_event/commonEventManager-definitions.md#common_event_package_changed).  |
 
 ## ProgressInfo
 
@@ -2289,8 +2269,8 @@ Describes the notification progress information.
 | --------------- | --------------------------------- | ---- | ---- | ---------------- |
 | title           | string                            | No   | No   | Notification title.|
 | fileName        | string                            | No   | No   | Notification content.|
-| progressValue   | number                            | No   | Yes   | Notification progress. The value range is [0, 100].<br>Note: If this field exists, the notification has a progress ring, and the notification type is live view notification. If this field does not exist or its value is **100**, the notification does not have a progress ring, and the notification type is common notification.|
-| isMute          | boolean                           | No   | Yes   | Whether to mute the notification when the progress reaches 100. **true** indicates that the notification is muted, and **false** indicates that the notification is not muted (ringtone + vibration). The default value is **false**.<br>Note: This parameter is valid only when **progressValue** is set to **100**.|
+| progressValue   | number                            | No    | Yes    | Notification progress. The value range is [0, 100].<br>**Note:** If this field exists, the notification has a progress ring, and the notification type is live view notification. If this field does not exist or its value is **100**, the notification does not have a progress ring, and the notification type is common notification. |
+| isMute          | boolean                           | No    | Yes    | Whether to mute the notification when the progress reaches 100. The value **true** indicates that the notification is muted, and **false** indicates that the notification is not muted (ringtone + vibration). The default value is **false**.<br>**Note:** This parameter is valid only when **progressValue** is set to **100**.|
 
 ## DataTransferProgress
 

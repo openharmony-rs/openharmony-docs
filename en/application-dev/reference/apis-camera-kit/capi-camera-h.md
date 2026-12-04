@@ -1,12 +1,11 @@
 # camera.h
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=dca2324ae631933114982a39fd134872979315e6 translatedAt=2026-08-21T07:27:09.198Z pushedAt=2026-08-21T07:42:52.074Z -->
+<!-- md-trans-meta sourceCommit=bab8a547c4866177b83448a73aba120d4c479278 translatedAt=2026-12-03T11:16:34.961Z pushedAt=2026-12-04T07:41:12.401Z nl=1 -->
 
 ## Overview
 
@@ -97,6 +96,7 @@ Defines the basic APIs of the camera.
 | [OH_Camera_ExposureState](#oh_camera_exposurestate) | OH_Camera_ExposureState | Enumerates the exposure states of the camera.|
 | [OH_Camera_MetadataObjectEmotion](#oh_camera_metadataobjectemotion) | OH_Camera_MetadataObjectEmotion | Enumerates the metadata object emotion types.|
 | [OH_Camera_AutomotiveCameraPosition](#oh_camera_automotivecameraposition) | OH_Camera_AutomotiveCameraPosition | Enumerates the camera positions on a car. |
+| [OH_Camera_AuxiliaryPhotoType](#oh_camera_auxiliaryphototype) | OH_Camera_AuxiliaryPhotoType | Enumerates auxiliary image types. Use this enum type to specify the detection target in auxiliary images for skin health assessment capture. |
 
 ### Functions
 
@@ -135,6 +135,8 @@ Enumerates the camera error codes.
 | CAMERA_ERROR_OPTIONAL_PROPERTY_NOT_EXIST = 7400113 | The optional attribute does not exist.<br>**Since:** 26.0.0 |
 | CAMERA_SERVICE_FATAL_ERROR = 7400201 | The camera service is abnormal,<br> for example, no camera permission, camera service restart, or abnormal cross-process invocation.|
 | CAMERA_ERROR_CAPABILITY_NOT_SUPPORTED = 7400114 | The device currently does not support this capability.<br>**Since:** 26.0.0 |
+| CAMERA_ERROR_UNSUPPORTED_MULTI_CAMERA_COMBINATION = 7400115 | Unsupported multi-camera combination. This error is returned when an attempt is made to use an unsupported multi-camera combination due to hardware limitations or driver constraints. Consider using another camera combination, or check the camera configurations supported by the device.<br>**Since:** 26.0.1 |
+| CAMERA_ERROR_PARAM_OUT_OF_RANGE = 7400116 | Parameter out of range. This error is returned when a parameter value (such as ISO, exposure time, or focus distance) exceeds the valid range. Ensure that the value is within the range supported by the current camera configuration.<br>**Since:** 26.0.1 |
 
 ### Camera_Status
 
@@ -524,7 +526,7 @@ Enumerates the system pressure levels.
 | SYSTEM_PRESSURE_NORMAL = 0 | The system pressure is normal.|
 | SYSTEM_PRESSURE_MILD = 1 | The system pressure is elevated but not actively managed by the system.|
 | SYSTEM_PRESSURE_SEVERE = 2 | The system pressure may affect the overall image quality and performance.|
-| SYSTEM_PRESSURE_CRITICAL = 3 | The system pressure has a significant impact on the image quality and performance.|
+| SYSTEM_PRESSURE_CRITICAL = 3 | The system pressure may have a significant impact on the image quality and performance. |
 | SYSTEM_PRESSURE_SHUTDOWN = 4 | The system pressure is too high, causing the system to shut down.|
 
 ### Camera_PreconfigType
@@ -541,9 +543,9 @@ Enumerates the preconfigured photo resolution types.
 
 | Enum Item| Description|
 | -- | -- |
-| PRECONFIG_720P = 0 | 720p resolution.|
-| PRECONFIG_1080P = 1 | 1080p resolution.|
-| PRECONFIG_4K = 2 | 4K resolution.|
+| PRECONFIG_720P = 0 | 720p resolution. |
+| PRECONFIG_1080P = 1 | 1080p resolution. |
+| PRECONFIG_4K = 2 | 4K resolution. |
 | PRECONFIG_HIGH_QUALITY = 3 | High-quality photos.|
 | PRECONFIG_HIGH_QUALITY_PHOTOSESSION_BT2020 = 4 | Resolution that supports HDR preview and GIF photography.<br>**Since**: 23|
 
@@ -582,6 +584,7 @@ Enumerates the remote device types.
 | HOST_DEVICE_TYPE_UNKNOWN_TYPE = 0 | Unknown type.|
 | HOST_DEVICE_TYPE_PHONE = 0x0E | Mobile phone.|
 | HOST_DEVICE_TYPE_TABLET = 0x11 | Tablet.|
+| HOST_DEVICE_TYPE_GLASSES = 0xA31 | Glasses.<br>**Since:** 26.0.1 |
 
 ### Camera_FoldStatus
 
@@ -676,7 +679,7 @@ Enumerates the effect types of a camera controller.
 | -- | -- |
 | CONTROL_CENTER_EFFECT_TYPE_BEAUTY = 0 | Beauty effect.|
 | CONTROL_CENTER_EFFECT_TYPE_PORTRAIT = 1 | Portrait blur effect.|
-| CONTROL_CENTER_EFFECT_TYPE_AUTO_FRAMING = 2 | Auto focus effect.<br>**Since**: 24|
+| CONTROL_CENTER_EFFECT_TYPE_AUTO_FRAMING = 2 | Auto framing effect.<br>**Since**: 24 |
 | CONTROL_CENTER_EFFECT_TYPE_COLOR_EFFECT = 3 | Effect types of a camera controller, which is the XMAGE style.<br>**Since**: 26.0.0|
 
 ### Camera_PhotoQualityPrioritization
@@ -695,6 +698,7 @@ Enumerates the photo quality prioritization strategies.
 | -- | -- |
 | CAMERA_PHOTO_QUALITY_PRIORITIZATION_HIGH_QUALITY = 0 | Focuses on image quality, which may increase the time required for capturing photos to ensure high-quality output.|
 | CAMERA_PHOTO_QUALITY_PRIORITIZATION_SPEED = 1 | Focuses on performance, trading off image quality for faster capture times.|
+| CAMERA_PHOTO_QUALITY_PRIORITIZATION_LOW_QUALITY = 2 | Low quality priority, using the shortest capture time while reducing image quality to minimize system overhead.<br>**Since:** 26.1.0  |
 
 ### OH_Camera_OISMode
 
@@ -797,6 +801,23 @@ Enumerates the camera positions on a car.
 | OH_CAMERA_AUTOMOTIVE_CAMERA_POSITION_INTERIOR_ROW_3_CENTER = 13 | Central camera in the third row inside the car.<br>**Since:** 26.0.0 |
 | OH_CAMERA_AUTOMOTIVE_CAMERA_POSITION_INTERIOR_ROW_3_RIGHT = 14 | Right camera in the third row inside the car.<br>**Since:** 26.0.0 |
 
+### OH_Camera_AuxiliaryPhotoType
+
+```c
+enum OH_Camera_AuxiliaryPhotoType
+```
+
+**Description**
+
+Enumerates auxiliary image types. Use this enum type to specify the detection target in auxiliary images for skin health assessment capture.
+
+**Since:** 26.0.1
+
+| Enum Item | Description |
+| -- | -- |
+| OH_CAMERA_AUXILIARY_PHOTO_TYPE_OXYGEN = 0 | Blood oxygen image.<br>**Since:** 26.0.1 |
+| OH_CAMERA_AUXILIARY_PHOTO_TYPE_PIGMENTATION = 1 | Pigmentation image.<br>**Since:** 26.0.1 |
+
 ## Function Description
 
 ### OH_Camera_GetCameraManager()
@@ -846,3 +867,5 @@ Deletes a Camera_Manager instance.
 | Type| Description|
 | -- | -- |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>         **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal.|
+
+
