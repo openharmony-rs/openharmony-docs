@@ -28,7 +28,7 @@ SurfaceId获取方式可参考[getXComponentSurfaceId](../../reference/apis-arku
 
 **问题现象**
 
-直接运行时surfaceId赋值经常失败（例如10次有9次失败），但调试运行（打断点）时能稳定赋值成功。
+直接运行时surfaceId赋值经常失败，但调试运行（打断点）时能稳定赋值成功。
 
 **可能原因**
 
