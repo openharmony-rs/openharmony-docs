@@ -8242,9 +8242,11 @@ Allows a system application to query CLI tools.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets| cars
 
 **Valid since**: 26.0.0
+
+**Changelog**: Since API version 26.1.0, this permission is also available on cars.
 
 ## ohos.permission.EXEC_CLI_TOOL
 
@@ -8256,9 +8258,11 @@ Allows a system application to run CLI tools.
 
 **Certificate-based authorization**: true
 
-**Supported devices**: phones | PCs/2-in-1 devices | tablets
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | cars
 
 **Valid since**: 26.0.0
+
+**Changelog**: Since API version 26.1.0, this permission is also available on cars.
 
 ## ohos.permission.cli.GET_STORAGE_MANAGER
 
