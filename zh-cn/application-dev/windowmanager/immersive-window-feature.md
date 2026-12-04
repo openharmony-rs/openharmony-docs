@@ -2,8 +2,8 @@
 
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
-<!--Owner: @aodongbiao96-->
-<!--Designer: @qiaodong_-->
+<!--Owner: @qiaodong_-->
+<!--Designer: @aodongbiao96-->
 <!--Tester: @jingbotao-->
 <!--Adviser: @ge-yafang-->
 
