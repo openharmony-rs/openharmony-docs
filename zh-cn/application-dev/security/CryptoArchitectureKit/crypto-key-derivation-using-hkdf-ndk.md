@@ -7,6 +7,8 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
+从API版本20开始，支持使用HKDF进行密钥派生。
+
 对应算法规格请查看[密钥派生算法规格：HKDF](crypto-key-derivation-overview.md#hkdf算法)。
 
 ## 在CMake脚本中链接相关动态库
