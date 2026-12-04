@@ -1356,6 +1356,77 @@ struct TabsShowBottomBarOnSidebarCollapseSample {
 
 ![showBottomBarOnSidebarCollapse](figures/showBottomBarOnSidebarCollapse.gif)
 
+### sidebarResizable
+
+sidebarResizable(value: Optional\<boolean>)
+
+设置是否开启侧边页签栏的无级拖拽功能。开启后，侧边页签栏支持通过无级拖拽调整宽度，并在折叠、展开状态之间切换；若同时设置了显示侧边页签栏的展开或收起按钮，还可切换至隐藏状态。未通过该接口设置时，不开启无级拖拽功能。
+
+> **说明：**
+>
+> - 开启无级拖拽功能时，需要同时设置[sidebarDivider](#sidebardivider)属性显示侧边页签栏分割线，否则无级拖拽功能不生效。
+
+> - 开启无级拖拽功能后，若同时通过[showSidebarControlButton](#showsidebarcontrolbutton)设置了显示侧边页签栏的展开或收起按钮，则可以通过拖拽分割线将侧边页签栏切换至隐藏状态。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | -------- | ---- | --------- |
+| value   | Optional\<boolean> | 是 | 是否开启侧边页签栏的无级拖拽功能。<br/>true表示开启无级拖拽功能；false表示关闭无级拖拽功能。<br/>设置undefined时，取默认值false。 |
+
+**示例：**
+
+该示例通过[sidebarResizable](#sidebarresizable)接口开启侧边页签栏的无级拖拽功能，设置[sidebarDivider](#sidebardivider)显示分割线（无级拖拽功能的必要条件），并配合[onSidebarStatusChange](#onsidebarstatuschange)接口监听侧边页签栏显示状态变化。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct SidebarResizableExample {
+  build() {
+    Column() {
+      Tabs({ barPosition: BarPosition.Start }) {
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Pink)
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Pink'))
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Green)
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Green'))
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Orange)
+        }.tabBar(new BottomTabBarStyle($r('app.media.startIcon'), 'Orange'))
+      }
+      // 设置Tabs为侧边页签栏样式
+      .barStyle(TabBarStyle.SIDEBAR)
+      // 显示侧边页签栏的展开或收起按钮
+      .showSidebarControlButton(true)
+      // 设置侧边页签栏分割线
+      .sidebarDivider({ strokeWidth: 1 })
+      // 开启侧边页签栏的无级拖拽功能
+      .sidebarResizable(true)
+      // 监听侧边页签栏显示状态变化
+      .onSidebarStatusChange((status: TabsSidebarStatus) => {
+        console.info(`testTag TabsSidebarStatus change to ${status}`)
+      })
+      .width('50%')
+      .height('50%')
+    }
+    .width('100%')
+    .height(600)
+  }
+}
+```
+
+![tabsSidebarResizable](figures/tabsSidebarResizable.gif)
+
 ## DividerStyle<sup>10+</sup>对象说明
 
 分割线样式对象。
@@ -1480,6 +1551,7 @@ TabBar悬浮样式。
 | systemMaterial | [UIMaterial](#uimaterial).[ImmersiveMaterial](../arkts-apis-uimaterial.md#immersivematerial) | 否 | 是 | TabBar的背板沉浸式材质样式。仅当Tabs为横向布局且barPosition为BarPosition.End时，底部TabBar的沉浸光感效果生效。<br/>**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 | maxWidth | [Length](ts-types.md#length) | 否 | 是 | TabBar的最大宽度。<br/>单位：vp<br/>取值范围：[0, +∞)<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 | offset | [Position](ts-types.md#position) \| [Edges](ts-types.md#edges12) \| [LocalizedEdges](ts-types.md#localizededges12) | 否 | 是 | TabBar的偏移量。<br/>单位：vp<br/>默认值为{ x: 0, y: 0 }。<br/>x、y的取值范围：(-∞, +∞)<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| adaptiveTabItemLayout | boolean | 否 | 是 | 是否随断点变化自适应切换页签图标和文本的布局。<br/>true表示根据断点变化在上下布局和水平布局之间切换；false表示不进行切换。<br/>**说明：**<br/>断点判断条件为：Tabs宽度大于600vp且Tabs高宽比（高度/宽度）小于0.8。<br/>默认值：false<br/>**起始版本：** 26.1.0<br/>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## TopFloatingTabBarStyle
 
@@ -1748,6 +1820,24 @@ Tabs组件和父组件的嵌套滚动模式枚举。
 | ---- | -- | ---- |
 | EMBED | 0 | 嵌入模式。侧边栏嵌入到容器内，与内容区并列显示。显示侧边栏时内容区宽度相应减少，侧边栏与内容区共同占满容器宽度。适用于需要同时展示侧边栏和内容区的场景。 |
 | DISPLACE | 1 | 推挤模式。内容区宽度保持不变，显示侧边栏时将内容区部分区域挤出容器外。适用于需要保持内容区宽度不变的场景。 |
+
+## TabsSidebarStatus
+
+侧边页签栏显示状态枚举。该枚举用于[onSidebarStatusChange](#onsidebarstatuschange)回调，通知开发者侧边页签栏在隐藏、折叠、展开状态之间切换。仅在页签栏以侧边栏样式显示时有效。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 值 | 说明 |
+| ---- | -- | ---- |
+| HIDDEN | 0 | 隐藏状态。侧边页签栏完全隐藏，不可见。 |
+| COLLAPSED | 1 | 折叠状态。侧边页签栏以固定96vp宽度显示。 |
+| EXPANDED | 2 | 展开状态。侧边页签栏以大于96vp的宽度显示。 |
 
 ## 事件
 
@@ -2030,6 +2120,26 @@ onBarDisplayModeChange(callback: Optional\<Callback\<TabBarDisplayMode>>)
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | callback | Optional\<[Callback](./ts-types.md#callback12)\<[TabBarDisplayMode](#tabbardisplaymode)>> | 是 | 当Tabs的显示模式发生切换时，触发该回调。 |
+
+### onSidebarStatusChange
+
+onSidebarStatusChange(callback: Optional\<Callback\<TabsSidebarStatus>>)
+
+侧边页签栏显示状态变化时触发该回调。仅在开启侧边页签栏的无级拖拽功能（即[sidebarResizable](#sidebarresizable)设置为true）时才会触发该回调。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Optional\<[Callback](./ts-types.md#callback12)\<[TabsSidebarStatus](#tabssidebarstatus)>> | 是 | 当侧边页签栏显示状态变化时，触发该回调。回调返回当前的侧边页签栏显示状态。 |
 
 ## OnTabsAnimationStartCallback<sup>18+</sup>
 
