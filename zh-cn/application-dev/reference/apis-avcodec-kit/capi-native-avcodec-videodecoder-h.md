@@ -871,13 +871,13 @@ OH_AVCodec实例由于资源压力被系统回收，例如：硬件解码资源�
 
 | 参数项 | 描述 |
 | -- | -- |
-| [struct OH_AVCodec](capi-codecbase-oh-avcodec.md) *codec | [in] OH_AV编解码器实例。该值不能为NULL，在函数执行期间保证codec有效。 |
+| [OH_AVCodec](capi-codecbase-oh-avcodec.md) *codec | [in] OH_AV编解码器实例。该值不能为NULL，在函数执行期间保证codec有效。 |
 | void *userData | [in] 用户用于执行回调的数据，该值可以为NULL。 |
 
 ### OH_VideoDecoder_RegisterReclaimCallback()
 
 ```c
-OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData);
+OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData)
 ```
 
 **描述**
