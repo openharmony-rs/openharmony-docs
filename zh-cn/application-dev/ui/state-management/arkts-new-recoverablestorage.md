@@ -43,7 +43,7 @@ RecoverableStorage需要与应用已有的恢复能力配合使用。已有恢�
 
 <!-- @[recoverable_storage_set_restore_enabled](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
-```ts
+``` TypeScript
 // 开启应用的恢复能力，未开启时应用被终止后不会恢复
 this.context.setRestoreEnabled(true);
 ```
@@ -62,14 +62,14 @@ this.context.setRestoreEnabled(true);
 
 <!-- @[recoverable_storage_restore_window_stage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
-```ts
+``` TypeScript
 // 初始化页面内容存储，异常退出后的恢复依赖此调用
 this.context.restoreWindowStage(new LocalStorage());
 ```
 
 <!-- @[recoverable_storage_enable_app_recovery](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/myabilitystage/MyAbilityStage.ets) -->
 
-```ts
+``` TypeScript
 onCreate(): void {
   // 必须在AbilityStage.onCreate调用，写在UIAbility.onCreate会因晚于配置固化而无效
   appRecovery.enableAppRecovery(
@@ -82,15 +82,20 @@ onCreate(): void {
 
 <!-- @[recoverable_storage_module_config](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/module.json5) -->
 
-```json5
+``` JSON5
 {
   "module": {
+    // ...
     "abilities": [
       {
         "name": "EntryAbility",
+        // ...
         "recoverable": true,
+        // ...
       },
+      // ...
     ],
+    // ...
   }
 }
 ```
@@ -125,7 +130,7 @@ onCreate(): void {
 
 <!-- @[recoverable_storage_plain_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStoragePlainObject.ets) -->
 
-```ts
+``` TypeScript
 import { RecoverableStorage } from '@kit.ArkUI';
 
 // 普通类
@@ -173,7 +178,7 @@ struct MyPage {
 
 <!-- @[recoverable_storage_observed_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageObservedObject.ets) -->
 
-```ts
+``` TypeScript
 import { RecoverableStorage } from '@kit.ArkUI';
 
 // @Observed装饰的类
@@ -221,7 +226,7 @@ struct CartPage {
 
 <!-- @[recoverable_storage_observed_v2_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageObservedV2Object.ets) -->
 
-```ts
+``` TypeScript
 import { RecoverableStorage, Type } from '@kit.ArkUI';
 
 @ObservedV2
@@ -275,7 +280,7 @@ struct MyPage {
 
 <!-- @[recoverable_storage_container](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageContainer.ets) -->
 
-```ts
+``` TypeScript
 import { RecoverableStorage } from '@kit.ArkUI';
 
 // 容器元素类型
@@ -330,7 +335,7 @@ struct CartPage {
 
 <!-- @[recoverable_storage_notify_on_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageNotifyOnError.ets) -->
 
-```ts
+``` TypeScript
 import { RecoverableStorage, RecoverableStorageError } from '@kit.ArkUI';
 
 // 含大字符串属性的类型
