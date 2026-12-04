@@ -6985,7 +6985,6 @@ isPurgeable(): boolean
 ArkTS-Dyn示例：
 
 ```ts
-import { image } from '@kit.ImageKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function isPurgeable(pixelMap: image.PixelMap) {
@@ -7053,7 +7052,6 @@ pinPurgeableMemory(): void
 ArkTS-Dyn示例：
 
 ```ts
-import { image } from '@kit.ImageKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function pinPurgeableMemory(pixelMap: image.PixelMap) {
@@ -7120,7 +7118,6 @@ unpinPurgeableMemory(): void
 ArkTS-Dyn示例：
 
 ```ts
-import { image } from '@kit.ImageKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function unpinPurgeableMemory(pixelMap: image.PixelMap) {
@@ -7187,7 +7184,6 @@ disablePurgeable(): void
 ArkTS-Dyn示例：
 
 ```ts
-import { image } from '@kit.ImageKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function disablePurgeable(pixelMap: image.PixelMap) {
