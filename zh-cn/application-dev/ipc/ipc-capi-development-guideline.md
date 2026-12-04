@@ -346,7 +346,7 @@ int IpcStub::OnRemoteRequest(uint32_t code, const OHIPCParcel *data, OHIPCParcel
 
 void* IpcStub::OnIpcMemAlloc(int32_t len)
 {
-    // limit ipc memory alloc size to 128 bytes
+    // 限制IPC内存分配大小为128字节
     if (len > 128) {
         return nullptr;
     }
