@@ -64,8 +64,8 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    | -------- | -------- |
    | `MODE_DEFAULT` | 默认模式，录制大部分音频流，不包括提示音流和隐私流。 |
    | `MODE_MEDIA` | 媒体模式，录制媒体、语音消息和未知类型的音频流。 |
-   | `MODE_EXCLUDING_SELF` | 排除自身模式，录制除应用自身播放音频以外的音频流。 |
-   | `MODE_MEDIA \| MODE_EXCLUDING_SELF` | 录制媒体类音频，同时排除应用自身播放的音频。 |
+   | `MODE_EXCLUDING_SELF` | 排除自身模式。录制大部分允许被采集的音频流，但不录制发起内录的进程播放的音频。“自身”按进程粒度界定，同一应用的其他进程不在排除范围内。 |
+   | `MODE_MEDIA \| MODE_EXCLUDING_SELF` | 录制媒体类音频，但不包含发起内录的进程播放的音频。 |
 
    > **说明：**
    >
@@ -275,10 +275,10 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    | -------- | -------- |
    | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_DEFAULT` | 默认模式，录制大部分音频流，不包括提示音流和隐私流。 |
    | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA` | 媒体模式，录制媒体、语音消息和未知流等。 |
-   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 排除自身模式，录制除应用自身播放音频以外的音频流。 |
-   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA \| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 录制媒体类音频，同时排除应用自身播放的音频。 |
+   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 排除自身模式。录制大部分允许被采集的音频流，但不录制发起内录的进程播放的音频。“自身”按进程粒度界定，同一应用的其他进程不在排除范围内。 |
+   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA \| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 录制媒体类音频，但不包含发起内录的进程播放的音频。 |
 
-   单独使用排除自身模式时，会录制大部分允许被采集的音频流并排除应用自身播放的音频；与媒体模式组合时，只录制媒体类音频并排除应用自身播放的音频。
+   单独使用排除自身模式时，录制大部分允许被采集的音频流；与媒体模式组合时，仅录制媒体类音频。两种配置均不录制发起内录的进程播放的音频。
 
    <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
    ``` C++

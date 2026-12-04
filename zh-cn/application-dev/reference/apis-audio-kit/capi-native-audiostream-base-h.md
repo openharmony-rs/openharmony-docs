@@ -476,8 +476,8 @@ enum OH_AudioStream_PlaybackCaptureMode
 | 枚举项 | 描述 |
 | -- | -- |
 | AUDIOSTREAM_PLAYBACKCAPTURE_MODE_DEFAULT = 0x0 | 默认模式。录制大部分音频流，但不包括提示音流和隐私流。<br>**起始版本：** 23 |
-| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA = 0x1 | 媒体模式。获取媒体、语音消息和未知流等。<br>**起始版本：** 23 |
-| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF = 0x8000 | 排除自身模式。获取除应用自身播放的音频以外的流。<br>**起始版本：** 23 |
+| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA = 0x1 | 媒体模式。录制媒体、语音消息和未知流等。<br>**起始版本：** 23 |
+| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF = 0x8000 | 排除自身模式。录制大部分允许被采集的音频流，但不录制发起内录的进程播放的音频。“自身”按进程粒度界定，同一应用的其他进程不在排除范围内。<br>**起始版本：** 23 |
 
 ### OH_AudioStream_PlaybackCaptureStartState
 
