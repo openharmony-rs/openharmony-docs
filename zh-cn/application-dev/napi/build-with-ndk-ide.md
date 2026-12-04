@@ -1,10 +1,10 @@
 # 使用DevEco Studio模板构建NDK工程
-<!--Kit: Common-->
-<!--Subsystem: Common-->
-<!--Owner: @fang-jinxu-->
-<!--Designer: @lingminghw-->
-<!--Tester: @RayShih-->
-<!--Adviser: @fang-jinxu-->
+<!--Kit: ArkTS-->
+<!--Subsystem: arkcompiler-->
+<!--Owner: @da_wei_li11-->
+<!--Designer: @liyiming13-->
+<!--Tester: @zsw_zhushiwei-->
+<!--Adviser: @k1ngqaquuu-->
 
 
 NDK通过CMake和Ninja编译应用的C/C++代码，编译过程如下图所示。
@@ -43,12 +43,12 @@ include_directories(${NATIVERENDER_ROOT_PATH}
 # 声明一个产物libentry.so，SHARED表示产物为动态库，hello.cpp为产物的源代码
 add_library(entry SHARED hello.cpp)
 
-# 声明产物entry链接时需要的三方库libace_napi.z.so
-# 这里直接写三方库的名称是因为它是在ndk中，已在链接寻址路径中，无需额外声明
+# 声明产物entry链接时需要的系统库libace_napi.z.so
+# 这里直接写系统库的名称是因为它是在ndk中，已在链接寻址路径中，无需额外声明
 target_link_libraries(entry PUBLIC libace_napi.z.so)
 ```
 
-默认的CMakeLists.txt脚本中添加了编译所需的源代码、头文件以及三方库，开发者可根据实际工程添加自定义编译参数、函数声明、简单的逻辑控制等。
+默认的CMakeLists.txt脚本中添加了编译所需的源代码、头文件以及系统库，开发者可根据实际工程添加自定义编译参数、函数声明、简单的逻辑控制等。
 
 
 ## externalNativeOptions
