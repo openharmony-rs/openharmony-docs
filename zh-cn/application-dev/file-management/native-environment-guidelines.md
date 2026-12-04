@@ -13,7 +13,7 @@
 ## 约束限制
 
 - 使用此接口，需确认设备具有以下系统能力：SystemCapability.FileManagement.File.Environment.FolderObtain。
-- 此接口仅用作公共沙箱目录路径的获取接口，操作对应的公共目录及其子目录需获取通过弹窗授权方式向用户申请授予对应目录的权限，具体参考[访问控制-向用户申请授权](../security/AccessToken/request-user-authorization.md)。
+- 此接口仅用作公共沙箱目录路径的获取接口，操作公共目录及其子目录时，需通过弹窗授权的方式向用户申请授予对应目录的权限，具体参考[访问控制-向用户申请授权](../security/AccessToken/request-user-authorization.md)。
 
 ## 接口说明
 
