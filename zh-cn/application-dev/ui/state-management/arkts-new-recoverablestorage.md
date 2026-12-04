@@ -167,6 +167,8 @@ struct MyPage {
 }
 ```
 
+![保存普通对象示意图](./figures/recoverablestorage-plain-object.gif)
+
 \@Observed装饰的类的使用方式相同。下面的示例连接\@Observed装饰的类Cart的实例，点击文本使count加1，恢复后显示恢复后的count：
 
 <!-- @[recoverable_storage_observed_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageObservedObject.ets) -->
@@ -208,6 +210,8 @@ struct CartPage {
   }
 }
 ```
+
+![保存\@Observed装饰的对象示意图](./figures/recoverablestorage-observed-object.gif)
 
 ### 保存\@ObservedV2装饰的对象
 
@@ -263,6 +267,8 @@ struct MyPage {
 }
 ```
 
+![保存\@ObservedV2装饰的对象示意图](./figures/recoverablestorage-observedv2-object.gif)
+
 ### 保存容器类数据
 
 容器类（Array/Map/Set）须同时传入`defaultSubCreator`，作为容器元素构造器，使元素恢复为类实例。下面的示例连接一个CartItem数组，点击add item向数组中添加元素，恢复后数组中的元素仍是CartItem实例：
@@ -313,6 +319,8 @@ struct CartPage {
   }
 }
 ```
+
+![保存容器类数据示意图](./figures/recoverablestorage-container.gif)
 
 ### 通过notifyOnError获取错误信息
 
@@ -375,3 +383,5 @@ struct BigPage {
 ```text
 notifyOnError: reason=serialization, keys=bigDraft, message=serialize budget exceeded, key 'bigDraft' evicted from snapshot
 ```
+
+![notifyOnError回调示意图](./figures/recoverablestorage-notify-on-error.gif)
