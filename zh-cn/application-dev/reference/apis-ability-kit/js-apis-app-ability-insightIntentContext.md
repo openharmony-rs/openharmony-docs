@@ -59,15 +59,15 @@ ArkTS-Dyn示例：
         // 通过意图实例唯一ID返回意图执行结果
         insightIntentProvider.sendExecuteResult(this.context.instanceId, result)
           .then(() => {
-            console.info('testTag setExecuteResult success');
+            console.info('testTag sendExecuteResult success');
           })
           .catch((error: BusinessError) => {
-            console.error(`Failed to setExecuteResult. Code: ${error.code}, message: ${error.message}`);
+            console.error(`Failed to sendExecuteResult. Code: ${error.code}, message: ${error.message}`);
           });
       } catch (e) {
         let code = (e as BusinessError).code;
         let msg = (e as BusinessError).message;
-        console.error(`testTag setExecuteResult fail2, error code: ${code}, error msg: ${msg}`);
+        console.error(`testTag sendExecuteResult fail2, error code: ${code}, error msg: ${msg}`);
       }
       return result;
     }
@@ -98,21 +98,43 @@ ArkTS-Sta示例：
         // 通过意图实例唯一ID返回意图执行结果
         insightIntentProvider.sendExecuteResult(this.context.instanceId, result)
           .then(() => {
-            console.info('testTag setExecuteResult success');
+            console.info('testTag sendExecuteResult success');
           })
           .catch((err: Error) => {
             let error = err as BusinessError;
-            console.error(`testTag setExecuteResult fail1, error code: ${JSON.stringify(error)}`);
+            console.error(`testTag sendExecuteResult fail1, error code: ${JSON.stringify(error)}`);
           });
       } catch (e) {
         let code = (e as BusinessError).code;
         let msg = (e as BusinessError).message;
-        console.error(`testTag setExecuteResult fail2, error code: ${JSON.stringify(code)}, error msg: ${JSON.stringify(msg)}`);
+        console.error(`testTag sendExecuteResult fail2, error code: ${JSON.stringify(code)}, error msg: ${JSON.stringify(msg)}`);
       }
       return result;
     }
   }
   ```
+
+## InsightIntentContext.isExecutionCancelled
+
+isExecutionCancelled(): boolean
+
+检查当前意图执行是否已被取消。仅适用于声明了“可取消”能力的意图，否则恒返回false。在通过[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)注册的监听器无法及时响应的场景下（例如执行入口内的同步循环或清理路径），实现方可通过轮询本接口来感知取消状态。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| boolean | 表示本次意图执行是否已被取消。true：本次意图执行已被取消或收到取消请求；false：本次意图执行未被取消，未声明可取消能力的执行恒返回false。 |
 
 ## InsightIntentContext.startAbility
 

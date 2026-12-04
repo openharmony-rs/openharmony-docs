@@ -1433,6 +1433,26 @@ Device disconnected during cross-device intent execution.
 **处理步骤**
 
 检查设备状态是否正常，并重新连接。
+
+## 16000139 意图执行被取消
+
+**错误信息**
+
+The intent execution was cancelled.
+
+**错误描述**
+
+意图执行被取消。
+
+**可能原因**
+
+1. 调用方通过[CancellationSignal.cancel](js-apis-app-ability-insightIntentDriver-sys.md#cancel)主动取消了执行中的意图。
+2. 系统因超时或资源约束等原因触发了取消。
+
+**处理步骤**
+
+1. 若为调用方主动取消，实现方应通过取消监听器或轮询[isCancelled](js-apis-app-ability-insightIntentDriver-sys.md#iscancelled)感知取消，完成资源清理后返回。
+2. 若为系统取消，检查执行是否存在超时或资源占用过高的问题。
 <!--DelEnd-->
 
 ## 16000150 发送请求失败
@@ -2985,6 +3005,60 @@ No hook is registered; nothing to unregister.
 
 确认是否已注册Hook，仅在已注册Hook后调用取消注册接口。
 
+## 35600037 工具不支持取消
+
+**错误信息**
+
+The tool does not support cancellation.
+
+**错误描述**
+
+取消会话失败，目标工具未配置取消能力，当前进程未被终止。
+
+**可能原因**
+
+调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)取消会话时，目标工具（或其子命令）未在配置中声明cancelable。
+
+**处理步骤**
+
+检查工具（或子命令）配置，确认其已声明cancelable；若工具不支持协作式取消，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600038 向工具进程发送信号失败
+
+**错误信息**
+
+Failed to send the signal to the tool process.
+
+**错误描述**
+
+取消会话失败，向工具进程发送取消信号失败，当前进程未被终止。
+
+**可能原因**
+
+系统内部向目标工具进程发送取消信号时失败。
+
+**处理步骤**
+
+请稍后重试；若持续失败，可调用[clearSession()](js-apis-app-cli-cliManager.md#climanagerclearsession)强制结束进程。
+
+## 35600039 调用方非会话所有者
+
+**错误信息**
+
+The caller is not the session owner.
+
+**错误描述**
+
+取消会话失败，调用方非会话所有者，当前进程未被终止。
+
+**可能原因**
+
+只有创建该会话的进程可以取消会话，当前调用方不是会话的创建进程。
+
+**处理步骤**
+
+确认sessionId对应的会话是否由当前进程创建，需由会话创建进程调用[cancelSession()](js-apis-app-cli-cliManager-sys.md#climanagercancelsession)。
+
 ## 35600050 偶发性报错
 
 **错误信息**
@@ -3059,6 +3133,24 @@ The function execution timed out.
 **处理步骤**
 
 检查函数执行过程和执行环境，稍后重试。
+
+## 35600063 Function执行被取消
+
+**错误信息**
+
+The function invocation was cancelled through InvokeOptions.cancellationSignal.
+
+**错误描述**
+
+函数调用被取消。
+
+**可能原因**
+
+调用方通过[InvokeOptions.cancellationSignal](js-apis-app-function-functionManager-sys.md#invokeoptions)传入取消信号，并调用[CancellationSignal.cancel](js-apis-app-ability-insightIntentDriver-sys.md#cancel)取消了正在执行的函数调用。
+
+**处理步骤**
+
+检查函数调用流程，确认是否为调用方主动取消；若为主动取消，实现方应通过取消监听器或轮询感知取消，完成资源清理后返回。
 <!--DelEnd-->
 
 ## 16000161 当前进程延迟退出未处于等待状态，无法调用此API
@@ -3284,7 +3376,7 @@ The approval request was rejected.
 
 确认已获得用户授权，并在用户同意后重新发起操作；传入token时，确保使用有效的授权令牌。
 
-## 16000216 指定的观察者ID无效
+## 16000216 指定的ID无效
 
 **错误信息**
 
@@ -3292,12 +3384,78 @@ The specified id is invalid.
 
 **错误描述**
 
-指定的观察者ID无效。
+指定的ID无效。
 
 **可能原因**
 
-调用offLaunchServiceObserver接口时，传入的观察者ID无效。
+1. 调用offLaunchServiceObserver接口时，传入的观察者ID无效。
+2. 调用[disconnectService](js-apis-app-ability-launchServiceManager.md#launchservicemanagerdisconnectservice)接口时，传入的连接ID无效。
 
 **处理步骤**
 
-使用onLaunchServiceObserver接口返回的有效观察者ID注销监听，避免使用未注册或已注销的ID。
+1. 注销LaunchService监听时，使用onLaunchServiceObserver接口返回的有效观察者ID，避免使用未注册或已注销的ID。
+2. 断开LaunchService连接时，使用[connectService](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口返回的有效连接ID，避免使用未连接或已断开的连接ID。
+
+## 16000217 指定的服务已发布
+
+**错误信息**
+
+The specified service has already been published.
+
+**错误描述**
+
+指定的服务已经发布。
+
+**可能原因**
+
+调用[OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布LaunchService时，该LaunchService已经发布。
+
+**处理步骤**
+
+LaunchService仅能发布一次，无需重复发布。
+
+## 16000218 指定的服务无效
+
+**错误信息**
+
+The specified service is invalid.
+
+**错误描述**
+
+指定的服务无效。
+
+**可能原因**
+
+调用[OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布LaunchService时：
+
+1. 当前进程不是LaunchService进程。
+2. module.json5中声明的服务未将provideIpcService配置为true。
+
+**处理步骤**
+
+1. 确认当前进程为LaunchService进程后，重新发布服务。
+2. 将module.json5中声明的服务的provideIpcService配置为true后，重新发布服务。
+
+## 16000219 连接指定的服务超时
+
+**错误信息**
+
+Connection to the specified service timed out.
+
+**错误描述**
+
+连接指定的服务超时。
+
+**可能原因**
+
+调用[connectService](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口连接LaunchService进程时，连接未能在超时时间内建立，可能原因如下：
+
+1. 若LaunchService进程尚未运行，系统会在建立连接前自动将其启动，进程启动流程耗时过长。
+2. LaunchService进程未调用[OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布IPC服务。
+3. LaunchService进程处理[OH_AbilityRuntime_LaunchService_OnConnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_onconnectfunc)回调耗时过长。
+
+**处理步骤**
+
+1. 若目标LaunchService进程尚未运行，可等待进程启动完成后再调用[connectService](js-apis-app-ability-launchServiceManager.md#launchservicemanagerconnectservice)接口重新发起连接。
+2. 检查LaunchService进程的IPC服务发布逻辑，确保其已正确调用[OH_AbilityRuntime_LaunchService_Publish](capi-launch-service-h.md#oh_abilityruntime_launchservice_publish)接口发布IPC服务。
+3. 若持续超时，请检查LaunchService进程处理[OH_AbilityRuntime_LaunchService_OnConnectFunc](capi-launch-service-h.md#oh_abilityruntime_launchservice_onconnectfunc)回调是否耗时过长，并优化其处理逻辑。

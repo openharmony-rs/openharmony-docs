@@ -222,7 +222,7 @@ java -jar app_packing_tool.jar --mode installer --contents <path> [--manifest <p
 
 - 直接子项只能是应用目录，至少包含一个应用目录。
 - 每个应用目录必须非空，且只能直接包含可读的普通HAP、HSP文件，文件名以小写.hap或.hsp结尾。应用目录内不能包含子目录或其他文件。
-- 所有输入模块必须为Stage模型，module.json中有效的bundleType为app，deviceTypes数组中必须包含`2in1`，可以同时包含其他设备类型。
+- 所有输入模块必须为Stage模型，module.json中有效的bundleType为app，模块支持的设备类型仅为PC/2in1。
 
 例如，--contents指定`./payload`时，输入结构可以为：
 
@@ -3269,13 +3269,13 @@ installer模式下，输入HAP、HSP不能被正确解析，或模块类型、�
 
 1. 模块损坏、缺少有效的module.json，或模块内部配置、profile无法解析。
 2. 输入模块为FA模型，或有效的bundleType不是app。
-3. deviceTypes不是有效数组，或未包含2in1。
+3. deviceTypes不是有效数组，或支持的设备类型非PC/2in1。
 
 **处理步骤**
 
 1. 根据此前的模块解析日志定位问题，检查配置并重新构建HAP、HSP，确保文件完整。
 2. 使用Stage模型模块，在[app.json5](../quick-start/app-configuration-file.md)中核对bundleType。该模式要求有效值为app。
-3. 在[module.json5](../quick-start/module-configuration-file.md)中将deviceTypes配置为包含2in1的数组，并重新构建模块。
+3. 在[module.json5](../quick-start/module-configuration-file.md)中将deviceTypes配置为2in1，并重新构建模块。
 
 ### 10022005 installer应用校验失败
 

@@ -318,11 +318,11 @@ try {
 
 ## connection.cancelPairedDevice
 
-cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
+cancelPairedDevice(deviceId: string, callback: AsyncCallback&lt;void&gt;): void
 
-删除已配对的对端设备。使用Promise异步回调。
+删除已配对的对端设备。使用callback异步回调。
 
-删除行为因调用方的身份而异：对于第三方应用，删除配对前会弹出系统确认对话框，只有在用户确认对话框后，配对才会被移除。
+API版本26.1.0及以上，第三方应用调用本接口时，删除配对前会弹出系统确认对话框，只有在用户确认对话框后，配对才会被移除。
 
 **模型约束**： 此接口仅可在Stage模型下使用。
 
@@ -338,7 +338,61 @@ cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
 
 | 参数名      | 类型     | 必填   | 说明                                    |
 | -------- | ------ | ---- | ------------------------------------- |
-| deviceId | string | 是    | 表示要删除的远程设备的地址，例如："11:22:33:44:55:66"。 |
+| deviceId | string | 是    | 表示要删除配对的对端设备MAC地址，例如："11:22:33:44:55:66"。 |
+| callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当删除已配对设备成功，err为undefined，否则为错误对象。   |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|401 | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.                 |
+|801 | Capability not supported.          |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900013 | The user did not respond. |
+|2900014 | The user refused the action. |
+|2900016 | Device unpaired. |
+|2900099 | Operation failed.                        |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+// callback
+try {
+    connection.cancelPairedDevice('11:22:33:44:55:66', (err: BusinessError) => {
+        console.info(`cancelPairedDevice, device name err:${JSON.stringify(err)}`);
+    });
+} catch (err) {
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${(err as BusinessError).message}`);
+}
+```
+
+
+## connection.cancelPairedDevice
+
+cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
+
+删除已配对的对端设备。使用Promise异步回调。
+
+API版本26.1.0及以上，第三方应用调用本接口时，删除配对前会弹出系统确认对话框，只有在用户确认对话框后，配对才会被移除。
+
+**起始版本**： 26.1.0
+
+**模型约束**： 此接口仅可在Stage模型下使用。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**参数：**
+
+| 参数名      | 类型     | 必填   | 说明                                    |
+| -------- | ------ | ---- | ------------------------------------- |
+| deviceId | string | 是    | 表示要删除配对的对端设备MAC地址，例如："11:22:33:44:55:66"。 |
 
 **返回值：**
 
@@ -357,9 +411,9 @@ cancelPairedDevice(deviceId: string): Promise&lt;void&gt;
 |801 | Capability not supported.          |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
-|2900013 | The user does not respond.<br>适用版本：26.1.0+ |
-|2900014 | User refuse the action.<br>适用版本：26.1.0+ |
-|2900016 | Device unpaired.<br>适用版本：26.1.0+ |
+|2900013 | The user did not respond. |
+|2900014 | The user refused the action. |
+|2900016 | Device unpaired. |
 |2900099 | Operation failed.                        |
 
 **示例：**
@@ -370,10 +424,10 @@ try {
     connection.cancelPairedDevice('11:22:33:44:55:66').then(() => {
         console.info('cancelPairedDevice');
     }, (error: BusinessError) => {
-        console.error('cancelPairedDevice: errCode:' + error.code + ',errMessage' + error.message);
+        console.error(`cancelPairedDevice: errCode: ${error.code}, errMessage: ${error.message}`);
     })
 } catch (err) {
-    console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + err.message);
+    console.error(`errCode: ${(err as BusinessError).code}, errMessage: ${err.message}`);
 }
 ```
 

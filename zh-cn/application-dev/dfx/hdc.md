@@ -1324,7 +1324,7 @@ hdc track-jpid [-a|-p]
 
 | 返回信息 | 说明 |
 | -------- | -------- |
-| 进程号和包名/进程名列表。 | 不加参数时仅显示已打开应用的进程pid，使用-p参数额外显示应用包名，使用-a参数同时显示debug和release标签。 |
+| 进程号和包名/进程名列表。 | 不加参数时仅显示已打开debug应用的进程pid和包名，使用-p参数显示debug和release应用的进程pid和包名，但不显示debug和release的标签，使用-a参数同时显示debug和release标签。 |
 | [Empty] | 无已打开的应用进程。 |
 
 **使用方法**：
@@ -1749,7 +1749,7 @@ Kill subservers finish
 
 | 操作系统 | 配置方法 |
 | -------- | -------- |
-| Windows | 在电脑设置中搜索“查看高级系统设置”，在环境变量>系统变量>Path>编辑中，添加环境变量名称为OHOS_HDC_LOG_LEVEL，变量值为5。配置完毕后点击确认。环境变量配置完成后，关闭并重启命令行或其他使用到OpenHarmony SDK的软件，以生效新配置的环境变量。 |
+| Windows | 在电脑设置中搜索“查看高级系统设置”，在环境变量>系统变量中，添加环境变量名称为OHOS_HDC_LOG_LEVEL，变量值为5。配置完毕后点击确认。环境变量配置完成后，关闭并重启命令行或其他使用到OpenHarmony SDK的软件，以生效新配置的环境变量。 |
 | Linux | 在~/.bash_profile文件末尾追加内容export OHOS_HDC_LOG_LEVEL=5并保存后，执行source ~/.bash_profile生效当前环境变量。 |
 | MacOS | 在~/.zshrc文件末尾追加内容export OHOS_HDC_LOG_LEVEL=5并保存后，执行source ~/.zshrc生效当前环境变量。环境变量配置完成后，关闭并重启命令行或其他使用到OpenHarmony SDK的软件，以生效新配置的环境变量。 |
 | OpenHarmony | 在~/.zshrc文件末尾追加内容export OHOS_HDC_LOG_LEVEL=5并保存后，执行source ~/.zshrc生效当前环境变量。环境变量配置完成后，关闭并重启命令行或其他使用到OpenHarmony SDK的软件，以生效新配置的环境变量。 |
@@ -1904,7 +1904,7 @@ MacOS环境：
    计算机\HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Class\{88bae032-5a81-49f0-bc3d-a4ff138216d6}
    ```
 
-3. 找到UpperFilters，右键点击”修改”，**备份**并清空其中的数值数据内容（如果清空后无法解决问题，可以依照备份恢复）；
+3. 找到UpperFilters，右键点击“修改”，**备份**并清空其中的数值数据内容（如果清空后无法解决问题，可以依照备份恢复）；
 
 4. 刷新设备管理器，插拔USB接口，或重启计算机。
 
@@ -2109,7 +2109,7 @@ hdc版本太低，需更新至最新版本。
 
 **可能原因**
 
-hdc版本低于3.0.0b时，不支持授权，无法接入系统。
+hdc版本低于3.1.0a时，不支持授权，无法接入系统。
 
 **处理步骤**
 

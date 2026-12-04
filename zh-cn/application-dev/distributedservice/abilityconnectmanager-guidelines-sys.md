@@ -296,7 +296,7 @@ createSessionFromWant(collabParam: Record<string, Object>): number {
     })
     abilityConnectionManager.on('receiveData',sessionId,(callbackInfo) => {
       let decoder = util.TextDecoder.create('utf-8');
-      let str = decoder.decodeWithStream(new Uint8Array(callbackInfo.data));
+      let str = decoder.decodeToString(new Uint8Array(callbackInfo.data));
       AppStorage.setOrCreate<string>('receiveMessage', str);
     })
   }
@@ -336,7 +336,7 @@ function registerSessionEvent(sessionId: number): void {
   // 注册接收数据事件监听
   abilityConnectionManager.onReceiveData(sessionId, (callbackInfo) => {
     const decoder = util.TextDecoder.create('utf-8');
-    const str = decoder.decodeWithStream(new Uint8Array(callbackInfo.data));
+    const str = decoder.decodeToString(new Uint8Array(callbackInfo.data));
     AppStorage.setOrCreate<string>('receiveMessage', str);
   });
 
@@ -420,7 +420,7 @@ function registerSessionEvent(sessionId: number): void {
           abilityConnectionManager.sendImage(this.sessionId, pixelMap)
         });
       } else {
-        hilog.info(0x0000, 'testTag', 'imageSourceApi is undefined');
+        hilog.error(0x0000, 'testTag', 'imageSourceApi is undefined');
       }
     })
   } catch (error) {
@@ -460,7 +460,7 @@ function registerSessionEvent(sessionId: number): void {
 
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
   return;
   }
   abilityConnectionManager.disconnect(this.sessionId);
