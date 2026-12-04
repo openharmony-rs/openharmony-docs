@@ -960,7 +960,9 @@ statistics.getUidTxBytes(20010038).then((stats: long) => {
 
 ## statistics.getUidRxBytesByBearType
  
-getUidRxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
+ArkTS-Dyn: getUidRxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
+
+ArkTS-Sta: getUidRxBytesByBearType(uid: int): Promise\<NetBytesByBearType>
  
 按网络类型获取指定应用从最近一次开机开始至接口调用时刻的下行流量总和（单位：字节）。使用Promise异步回调。
  
@@ -1039,7 +1041,9 @@ statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
  
 ## statistics.getUidTxBytesByBearType
  
-getUidTxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
+ArkTS-Dyn: getUidTxBytesByBearType(uid: number): Promise\<NetBytesByBearType>
+
+ArkTS-Sta: getUidTxBytesByBearType(uid: int): Promise\<NetBytesByBearType>
 
 按网络类型获取指定应用从最近一次开机开始至接口调用时刻的上行流量总和（单位：字节）。使用Promise异步回调。
  
@@ -1476,7 +1480,9 @@ type NetBearType = connection.NetBearType
 
 ## NetBytesByBearType
  
-type NetBytesByBearType = Record<NetBearType, number>
+ArkTS-Dyn: type NetBytesByBearType = Record<NetBearType, number>
+
+ArkTS-Sta: type NetBytesByBearType = Record<NetBearType, long>
  
 以网络类型为键的流量集合。
  
@@ -1494,4 +1500,4 @@ type NetBytesByBearType = Record<NetBearType, number>
 |       类型       |            说明             |
 | ---------------- | --------------------------- |
 | [NetBearType](#netbeartype12) | 键。网络类型。 |
-| number | 值。对应网络类型的流量总和（单位：字节）。 |
+| ArkTS-Dyn: number<br>ArkTS-Sta: long | 值。对应网络类型的流量总和（单位：字节）。 |
