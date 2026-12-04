@@ -6944,3 +6944,274 @@ async function isReleased(pixelMap: image.PixelMap) { // 未释放的PixelMap。
   pixelMap.isReleased(); // 返回true。
 }
 ```
+
+## isPurgeable
+
+isPurgeable(): boolean
+
+查询PixelMap是否关联可回收内存（purgeable memory）。
+
+> **说明：**
+>
+> 已关联可回收内存或正在重建时，将返回true，与Pin计数以及PixelMap内容是否被回收无关；未关联可回收内存时，将返回false。此接口不执行Pin或重建，也不判断PixelMap内容是否被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**返回值：**
+
+| 类型    | 说明 |
+| ------- | ---- |
+| boolean | PixelMap是否关联可回收内存。true表示PixelMap已关联可回收内存，false表示PixelMap未关联可回收内存或功能未启用。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Image错误码](errorcode-image.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------- |
+| 7600105 | PixelMap has been released. |
+| 7600106 | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| 7600309 | Failed to query the purgeable association status of the PixelMap. |
+
+**示例：**
+
+ArkTS-Dyn示例：
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function isPurgeable(pixelMap: image.PixelMap) {
+  try {
+    // 返回值仅表示PixelMap是否关联可回收内存，不表示PixelMap内容是否已被系统回收。
+    const associated: boolean = pixelMap.isPurgeable();
+    console.info(`Succeeded in querying purgeable association: ${associated}.`);
+  } catch (error) {
+    const err = error as BusinessError;
+    console.error(`Failed to query purgeable association. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+function isPurgeable(pixelMap: image.PixelMap) {
+  try {
+    // 返回值仅表示PixelMap是否关联可回收内存，不表示PixelMap内容是否已被系统回收。
+    const associated: boolean = pixelMap.isPurgeable();
+    console.info(`Succeeded in querying purgeable association: ${associated}.`);
+  } catch (err) {
+    console.error(`Failed to query purgeable association. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## pinPurgeableMemory
+
+pinPurgeableMemory(): void
+
+对PixelMap关联的可回收内存（purgeable memory）执行Pin操作，使PixelMap内容在Pin计数降为0之前不会被系统回收。
+
+> **说明：**
+>
+> - 如果PixelMap内容已被系统回收，则先同步重建；调用成功后，PixelMap内容可正常访问。解码时的关联条件见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。
+> - 每次成功调用使Pin计数加1，使用结束后应调用一次[unpinPurgeableMemory](#unpinpurgeablememory)释放本次增加的Pin引用。Pin/Unpin不提供PixelMap访问互斥锁，也不能替代[release](#release7)。
+> - 此接口同步执行，重建可能阻塞UI线程。
+> - PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+> - 内容保护或重建失败时抛出7600307错误码，此时不得访问未受保护的PixelMap内容。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Image错误码](errorcode-image.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------- |
+| 7600105 | PixelMap has been released. |
+| 7600106 | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| 7600201 | Unsupported operation. Possible causes: <br>1. The PixelMap is not associated with purgeable memory. <br>2. Purgeable support is disabled. <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600307 | Failed to pin purgeable PixelMap memory. |
+
+**示例：**
+
+ArkTS-Dyn示例：
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function pinPurgeableMemory(pixelMap: image.PixelMap) {
+  try {
+    // 每次成功调用使Pin计数加1，使用结束后需调用一次unpinPurgeableMemory()释放本次增加的Pin引用。
+    pixelMap.pinPurgeableMemory();
+    console.info('Succeeded in pinning purgeable memory.');
+  } catch (error) {
+    const err = error as BusinessError;
+    console.error(`Failed to pin purgeable memory. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+function pinPurgeableMemory(pixelMap: image.PixelMap) {
+  try {
+    // 每次成功调用使Pin计数加1，使用结束后需调用一次unpinPurgeableMemory()释放本次增加的Pin引用。
+    pixelMap.pinPurgeableMemory();
+    console.info('Succeeded in pinning purgeable memory.');
+  } catch (err) {
+    console.error(`Failed to pin purgeable memory. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## unpinPurgeableMemory
+
+unpinPurgeableMemory(): void
+
+对PixelMap的可回收内存（purgeable memory）执行Unpin操作，使Pin计数减1。
+
+> **说明：**
+>
+> - 计数降为0后，系统可以在内存压力下回收PixelMap内存，但不表示会立即回收。
+> - 应在停止读写PixelMap内容后调用。解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。此操作不释放PixelMap对象；计数降为0后不得读写未受保护的PixelMap内容。
+> - 此接口同步执行。
+> - Pin计数已经为0时，抛出7600308错误码，计数不变。PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Image错误码](errorcode-image.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------- |
+| 7600105 | PixelMap has been released. |
+| 7600106 | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| 7600201 | Unsupported operation. Possible causes: <br>1. The PixelMap is not associated with purgeable memory. <br>2. Purgeable support is disabled. <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600308 | Failed to unpin purgeable PixelMap memory. |
+
+**示例：**
+
+ArkTS-Dyn示例：
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function unpinPurgeableMemory(pixelMap: image.PixelMap) {
+  try {
+    // 解码关联成功后可回收内存的Pin计数初始值为1，首次使用结束后调用一次Unpin释放该计数。
+    pixelMap.unpinPurgeableMemory();
+    console.info('Succeeded in unpinning purgeable memory.');
+  } catch (error) {
+    const err = error as BusinessError;
+    console.error(`Failed to unpin purgeable memory. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+function unpinPurgeableMemory(pixelMap: image.PixelMap) {
+  try {
+    // 解码关联成功后可回收内存的Pin计数初始值为1，首次使用结束后调用一次Unpin释放该计数。
+    pixelMap.unpinPurgeableMemory();
+    console.info('Succeeded in unpinning purgeable memory.');
+  } catch (err) {
+    console.error(`Failed to unpin purgeable memory. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+## disablePurgeable
+
+disablePurgeable(): void
+
+取消PixelMap与可回收内存（purgeable memory）的关联，将PixelMap内存转换为非可回收内存，并释放用于重建的资源。
+
+> **说明：**
+>
+> - 取消关联时会按需恢复PixelMap内容。成功后，[isPurgeable](#ispurgeable)返回false，该PixelMap不能再次关联可回收内存，Pin/Unpin抛出7600201错误码。
+> - 调用方无需先调用Pin，也无需先将Pin计数减至0；成功后无需再调用Unpin。此操作保留PixelMap对象及其内存，不替代[release](#release7)。对未关联可回收内存的PixelMap调用本接口，直接成功，不执行额外操作。
+> - 此接口同步执行，恢复内容可能阻塞UI线程。
+> - 在重建回调中，同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。取消关联过程中，系统Pin或PixelMap内容恢复失败时，抛出7600307错误码；此时保留可回收内存的关联及重建资源，调用方可以重试。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Image错误码](errorcode-image.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------- |
+| 7600105 | PixelMap has been released. |
+| 7600106 | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| 7600201 | Unsupported operation. The API is called on the PixelMap being rebuilt <br>from its rebuild callback on the same thread. |
+| 7600307 | Failed to pin purgeable PixelMap memory. |
+
+**示例：**
+
+ArkTS-Dyn示例：
+
+```ts
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function disablePurgeable(pixelMap: image.PixelMap) {
+  try {
+    // 取消关联后PixelMap内存转换为非可回收内存，用于重建的资源被释放。
+    pixelMap.disablePurgeable();
+    console.info('Succeeded in disabling purgeable memory.');
+  } catch (error) {
+    const err = error as BusinessError;
+    console.error(`Failed to disable purgeable memory. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+function disablePurgeable(pixelMap: image.PixelMap) {
+  try {
+    // 取消关联后PixelMap内存转换为非可回收内存，用于重建的资源被释放。
+    pixelMap.disablePurgeable();
+    console.info('Succeeded in disabling purgeable memory.');
+  } catch (err) {
+    console.error(`Failed to disable purgeable memory. Code: ${err.code}, message: ${err.message}`);
+  }
+}
+```
