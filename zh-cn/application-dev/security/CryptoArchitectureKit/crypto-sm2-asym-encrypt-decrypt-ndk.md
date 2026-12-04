@@ -7,6 +7,8 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
+从API版本20开始，支持SM2非对称密钥加解密。
+
 对应的算法规格请查看[非对称密钥加解密算法规格：SM2](crypto-encryption-decryption.md#sm2)。
 
 ## 在CMake脚本中链接相关动态库
