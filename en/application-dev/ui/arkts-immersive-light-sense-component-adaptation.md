@@ -143,7 +143,7 @@ Component-level enablement: The dropdown button supports setting the immersive l
 - The immersive lighting of the drop-down button and the dropdown menu is independent of each other and can be enabled or disabled separately. To disable immersive lighting separately, set [uiMaterial.Material.empty](../reference/apis-arkui/arkts-apis-uimaterial.md#empty) instead of setting systemMaterial to undefined.
 - When the immersive lighting of the dropdown button enables the light sensing interaction feedback effect ([lightEffect](../reference/apis-arkui/arkts-apis-uimaterial.md#immersiveoptions)), the default pressed-state and hover-state visual feedback of the dropdown button is no longer displayed and is replaced by the light sensing interaction feedback effect of the material.
 
-For the effect of enabling immersive lighting for the component, see [Example 11: Setting the Immersive Light Effect for the Select Component and Drop-Down Menu](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#example-11-setting-system-material-for-the-select-component-and-drop-down-menu).
+For the effect of enabling immersive lighting for the component, see [Example 11: Setting the Immersive Light Effect for the Select Component and Drop-Down Menu](../reference/apis-arkui/arkui-ts/ts-basic-components-select.md#example-11-setting-the-immersive-light-effect-for-the-select-component-and-drop-down-menu).
 
 ### Toggle
 
