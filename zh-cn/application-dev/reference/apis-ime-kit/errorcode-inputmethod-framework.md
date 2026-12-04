@@ -573,3 +573,39 @@ The input type is not supported.
 **处理步骤**
 
 开发者需确认当前输入法已配置对应能力的子类型后再发起请求。
+
+## 12800030 指定窗口不存在
+
+**错误信息**
+
+The specified window does not exist.
+
+**错误描述**
+
+指定的窗口不存在。
+
+**可能原因**
+
+调用接口时传入的窗口ID（windowId）对应的窗口不存在。
+
+**处理步骤**
+
+开发者可通过窗口管理相关接口确认目标窗口是否存在，并使用有效的窗口ID重新发起调用。
+
+## 12800031 指定窗口不支持此操作
+
+**错误信息**
+
+The specified window does not support this operation. Possible cause: multiple windows exist in the same application process.
+
+**错误描述**
+
+指定的窗口不支持此操作。
+
+**可能原因**
+
+同一应用进程存在多个窗口。
+
+**处理步骤**
+
+确认目标应用为单窗口应用，或改用需要持有焦点的常规文本注入接口。
