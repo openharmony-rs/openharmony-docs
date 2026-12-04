@@ -130,7 +130,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 普通类
 class Draft {
-  text: string = '';
+  public text: string = '';
 
   constructor(text: string = '') {
     this.text = text;
@@ -179,7 +179,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 // @Observed装饰的类
 @Observed
 class Cart {
-  count: number = 0;
+  public count: number = 0;
 }
 
 @Entry
@@ -226,15 +226,15 @@ import { RecoverableStorage, Type } from '@kit.ArkUI';
 
 @ObservedV2
 class Attachment {
-  @Trace name: string = '';
+  @Trace public name: string = '';
 }
 
 // @ObservedV2装饰的类，嵌套成员使用@Type标注
 @ObservedV2
 class Envelope {
-  @Trace title: string = '';
+  @Trace public title: string = '';
   @Type(Attachment)
-  attach: Attachment = new Attachment();
+  public attach: Attachment = new Attachment();
 }
 
 @Entry
@@ -280,7 +280,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 容器元素类型
 class CartItem {
-  name: string = '';
+  public name: string = '';
 
   constructor(name: string = '') {
     this.name = name;
@@ -335,7 +335,7 @@ import { RecoverableStorage, RecoverableStorageError } from '@kit.ArkUI';
 
 // 含大字符串属性的类型
 class BigDraft {
-  data: string = '';
+  public data: string = '';
 }
 
 @Entry

@@ -2949,7 +2949,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 可恢复状态变量的类型
 class Draft {
-  text: string = '';
+  public text: string = '';
   constructor(text: string = '') {
     this.text = text;
   }
@@ -3011,7 +3011,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 可恢复状态变量的类型
 class Draft {
-  text: string = '';
+  public text: string = '';
 }
 
 @Entry
@@ -3069,7 +3069,7 @@ import { RecoverableStorage } from '@kit.ArkUI';
 
 // 可恢复状态变量的类型
 class Draft {
-  text: string = '';
+  public text: string = '';
 }
 
 @Entry
