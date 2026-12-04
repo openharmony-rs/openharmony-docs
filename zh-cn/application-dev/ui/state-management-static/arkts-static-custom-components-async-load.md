@@ -42,7 +42,7 @@
 - **仅首次生效**：同一组件重复调用enableAsyncLoad无效，仅首次调用生效；重复调用会记录维测告警日志（可观察于hilog）。
 - **嵌套规则**：祖先自定义组件异步构建过程中创建的子组件，其enableAsyncLoad调用不生效——子组件随父组件同步构建，父组件的异步加载预算与超时兜底已覆盖其构建。
 - **LazyForEach预加载子项**：[LazyForEach](../rendering-control/arkts-rendering-control-lazyforeach.md)在宿主容器（List/Grid/Swiper/WaterFlow）中启用cachedCount预加载时，预加载区域内的子项在挂入组件树前即按预加载既有语义（空闲分帧）完成内容构建，其enableAsyncLoad调用不生效——此类子项滑入可视区域时直接显示实际内容，不推迟构建、不显示占位组件。
-- **占位模板要求**：占位模板须先通过[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册，且builder须为全局、无参、只读静态渲染的[\@Builder](../state-management/arkts-builder.md)({ isPlaceholder: true })函数（不得访问响应式状态、注册手势/动画/回调；动画组件如LoadingProgress不可用于占位模板），受限Builder要求详见[\@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)；占位模板注册表按UI实例隔离，注册结果对其他UI实例不可见。
+- **占位模板要求**：占位模板须先通过[getPlaceholderRegister()](../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册，且builder须为全局、无参、只读静态渲染的[\@Builder](../state-management/arkts-builder.md)({ isPlaceholder: true })函数（不得访问响应式状态，不得注册手势、动画或回调，动画组件如LoadingProgress不可用于占位模板），受限Builder要求详见[\@ohos.arkui.placeholderRegister (滚动占位注册)](../../reference/apis-arkui/arkts-apis-placeholderregister.md)；占位模板注册表按UI实例隔离，注册结果对其他UI实例不可见。
 - **生命周期时序变化**：启用异步加载后，aboutToAppear/[\@ComponentAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentappear)不在首帧触发，推迟至实际内容构建所在的帧（先于该帧内内容构建）触发；[\@ComponentBuilt](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentbuilt)、[onDidBuild](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#ondidbuild)、[onWillApplyTheme](../../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#onwillapplytheme12)的触发时机与顺序为：onWillApplyTheme → \@ComponentBuilt → onDidBuild（onWillApplyTheme 先于内容构建，后两者在构建完成后依次触发，与同步加载场景一致）；每个回调仍恰好触发一次。
 - **测量回调**：[onMeasureSize](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onmeasuresize10)/[onPlaceChildren](../../reference/apis-arkui/arkui-ts/ts-custom-component-layout.md#onplacechildren10)首次触发于加载完成后，占位期间不触发，占位子树不作为LayoutChild暴露。
 - **失败处理**：当前版本不处理异步加载失败场景，由超时强制加载机制兜底。
@@ -98,7 +98,7 @@ struct Index {
 
 **定义占位模板**
 
-占位模板须为全局、无参、只读静态渲染的受限[\@Builder](../state-management/arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容，不得访问响应式状态、注册手势/动画/回调——动画组件（如LoadingProgress）不可用，违反约束的模板无法注册成功：
+占位模板须为全局、无参、只读静态渲染的受限[\@Builder](../state-management/arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。违反任一约束的模板将无法注册成功。合规的占位模板定义如下：
 
 ```ts
 @Builder({ isPlaceholder: true })
@@ -116,7 +116,7 @@ function HeavyPlaceholder() {
 
 **注册占位模板**
 
-占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面aboutToAppear中注册占位模板，aboutToDisappear中注销：
+占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面aboutToAppear中注册占位模板，aboutToDisappear中注销。未注销不会造成跨UI实例的内存泄漏：注册条目（含占位模板的常驻实例）随UI实例销毁统一释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应id持续被占用，以不同id重复注册还会持续累积，因此建议随页面生命周期注销：
 
 ```ts
 aboutToAppear() {

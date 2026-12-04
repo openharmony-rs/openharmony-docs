@@ -220,7 +220,7 @@ struct ParentComponent {
 
 ### build()函数
 
-build()函数用于定义自定义组件的声明式UI描述，自定义组件必须定义build()函数。若build()函数构建耗时较长（如深层嵌套、大量子组件），可启用[自定义组件异步加载](arkts-custom-components-async-load.md)，将实际内容的构建推迟至首帧之后的空闲时段执行，避免挤占帧内渲染预算。
+build()函数用于定义自定义组件的声明式UI描述，自定义组件必须定义build()函数。若build()函数构建耗时较长（如深层嵌套、大量子组件），可启用[自定义组件异步加载](arkts-custom-components-async-load.md)（从API版本26.1.0开始支持），将实际内容的构建推迟至首帧之后的空闲时段执行，避免挤占帧内渲染预算。
 
   <!-- @[Declarative_UI_description](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/createCustomComponents/entry/src/main/ets/component/BuildFunction.ets) -->   
   
