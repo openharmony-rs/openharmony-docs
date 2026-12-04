@@ -6,7 +6,7 @@
 <!--Designer: @Maplestroy91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=456fe2f1321bc472dec9c4aac55a6dd86679d1a1 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=1406ac32813ba4011dc2e344b4768c542f5eb92e translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 
 ## Overview
@@ -184,6 +184,7 @@ Obtains the call stack information of heap memory allocations (by the **malloc**
 | async_stack_enable | bool | Whether to capture async stacks.<br>The value **true** means to enable async stack capture.<br>The value **false** means to disable async stack capture.| The default value is **false**.<br>Note: This parameter is supported since API version 24.|
 | async_type | AsyncFlagType | Type of async stack supported by the current system.| This parameter takes effect only when **async_stack_enable** is **true**. By default, all async stack types are captured. For currently supported types, see [async_type Parameter Details](#async_type-parameter-details).<br>Note: This parameter is supported since API version 24.|
 | discard_destroyed_traces | bool | Whether to discard call stack data for released memory.<br>The value **true** means to discard released call stack data as much as possible and retain unreleased call stack data.<br>The value **false** means to retain all allocation and release call stack data.<br>The default value is **false**.| When this parameter is set to **true**, the performance impact on the profiled application can be reduced.<br>Note:<br>This capability takes effect only within a statistics interval or file cache interval. The plugin tries to match and discard call stack data for released memory. If the data has already been persisted, it cannot be discarded.<br>When shared memory mode (**use_file_cache_mode** = **false**) and detail mode (**statistics_interval** = **0**) are both enabled, call stack data for released memory cannot be discarded.<br>Note: This parameter is supported since API version 26.0.0.|
+| native_orphansnapshots_enable | bool | Whether to enable NativeLeaks (collection of unreachable memory data).<br>**true**: enables NativeLeaks.<br>**false**: disables NativeLeaks.<br>The default value is **false**. | When [NativeLeaks is enabled](#enabling-nativeleaks), a snapshot of heap allocation addresses that were not freed during profiling is generated at the end of profiling and saved to /data/local/tmp/memleak-native-orphansnapshot-&lt;pid&gt;.txt. In the file name, pid is the target process ID, or 0 when **startup_mode** is **true**.<br>The binary snapshot records the addresses and sizes of heap allocations that were not freed during profiling. Use it with the htrace file to locate the call stacks of suspected memory leaks.<br>**Note:**<br>This parameter is supported since API version 26.0.0.<br>The previous unreachable memory snapshot is automatically deleted at the start of each profiling session.|
 
 ### restrace_tag Parameter Details
 
@@ -1356,6 +1357,75 @@ CONFIG
 ```
 
 The collected data is saved to **/data/local/tmp/hiprofiler_data.htrace**. The file contains V8 JS heap allocation call stacks, PartitionAlloc memory allocation tracking data, cross-language (mixed JS and Native) call stacks, asynchronous call stacks, and statistics on call stack occurrence counts and allocation sizes for chromium/cef/electron.
+
+### Enabling NativeLeaks
+
+NativeLeaks, which collects unreachable memory data, is supported since API version 26.0.0. When enabled, it generates an unreachable memory snapshot at the end of profiling, containing information about heap allocations that were not freed during profiling. The snapshot is saved to /data/local/tmp/memleak-native-orphansnapshot-&lt;pid&gt;.txt. In the file name, pid is the target process ID, or 0 when **startup_mode** is **true**.
+
+> **NOTE**
+>
+> To enable NativeLeaks, set **native_orphansnapshots_enable** in the [nativehook plugin](#nativehook) to **true**.
+
+```shell
+$ hiprofiler_cmd \
+  -c - \
+  -o /data/local/tmp/hiprofiler_data.htrace \
+  -t 180 \
+  -s \
+  -k \
+<<CONFIG
+ request_id: 1
+ session_config {
+  buffers {
+   pages: 16384
+  }
+ }
+ plugin_configs {
+  plugin_name: "nativehook"
+  sample_interval: 5000
+  config_data {
+   smb_pages: 16384
+   max_stack_depth: 30
+   process_name: "com.example.insight_test_stage"
+   fp_unwind: true
+   blocked: true
+   offline_symbolization: true
+   startup_mode: false
+   statistics_interval: 30
+   js_stack_report: 1
+   max_js_stack_depth: 10
+   use_file_cache_mode: true
+   discard_destroyed_traces: true
+   native_orphansnapshots_enable: true
+  }
+ }
+CONFIG
+```
+
+After profiling, two files are generated in /data/local/tmp/:
+- hiprofiler_data.htrace: contains complete call stack data for heap memory allocation and deallocation. It can be parsed using SmartPerf or DevEco Studio.
+- memleak-native-orphansnapshot-&lt;pid&gt;.txt: an unreachable memory snapshot recording the addresses and sizes of heap allocations that were not freed during profiling. It contains no call stack information. Use it with the htrace file to locate call stacks for suspected memory leaks.
+
+> **NOTE**
+>
+> When NativeLeaks is enabled, each profiling session automatically deletes the previous memleak-native-orphansnapshot-*.txt snapshot in /data/local/tmp/, retaining only the latest one. The file is binary and must be viewed with a hexadecimal editor. Numeric values use little-endian encoding.
+
+Snapshot file format:
+
+```tex
+4E 53 4E 41 50 31 2E 30 64 00 00 00 00 00 00 00
+20 C0 E0 8F 5A 00 00 00 20 00 00 00 00 00 00 00
+C0 B7 E0 8F 5A 00 00 00 40 00 00 00 00 00 00 00
+60 80 E0 8F 5A 00 00 00 30 00 00 00 00 00 00 00
+...
+```
+The first 8 bytes of the first line, 4E 53 4E 41 50 31 2E 30, represent the string NSNAP1.0, which is the fixed file version identifier.
+
+The last 8 bytes of the first line, 64 00 00 00 00 00 00 00, specify the number of leak points: 0x0000000000000064, or 100 in decimal. This example contains 100 detected leak points. The value varies with the number of reported nodes.
+
+Starting from the second line, one 16-byte record is displayed for each detected leak point.
+
+For example, in the second line, the first 8 bytes represent address 0x0000005A8FE0C020, and the last 8 bytes represent size 0x0000000000000020, or 32 bytes.
 
 ## FAQs
 

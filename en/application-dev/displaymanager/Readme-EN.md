@@ -5,12 +5,15 @@
 <!--Designer: @wulong158-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=0d8c45b21d8a570119acc3e826554bd3c3d6e189 translatedAt=2026-11-12T12:34:02.129Z pushedAt=2026-11-03T12:47:30.238Z nl=1 -->
+<!-- md-trans-meta sourceCommit=29fe405eb0852bd211030908da17409255f4ae4b translatedAt=2026-12-02T07:56:07.055Z nl=1 -->
 
 - [Display Management Overview](displayManager-overview.md)
 - [Obtaining Display Properties and Listening for Status Changes (C/C++)](native-display-manager.md)
 - [Obtaining Display Properties and Listening for Status Changes (ArkTS)](screenProperty-guideline.md)
-- [Coordinate Conversion for Extended Screens](extended-coordinate-transformation-guideline.md)
+- Extended Screen Development (PC/2-in-1) (ArkTS)<!--extended-screen-->
+  - [Extended Screen Development Overview](extended-screen-overview.md)
+  - [Coordinate Conversion for Extended Screens](extended-coordinate-transformation-guideline.md)
+  - [Adapting to Display Density](extended-screen-density.md)
 <!--Del-->
 - [Creating and Using a Virtual Screen (ArkTS) (for System Applications Only)](virtualScreen-guideline-sys.md)
 <!--DelEnd-->

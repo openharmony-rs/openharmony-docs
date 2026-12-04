@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Summarizes common NearLink development issues and solutions, including standard and custom UUIDs, event subscription permissions, property descriptor roles, random addresses, frame type selection, choosing between SSAP and port channels, and writeData send failures."
+keywords: ["NearLink FAQs", "standard UUIDs", "custom UUIDs", "client property configuration descriptor", "NearLink random addresses", "frame type selection", "SSAP and port channel selection", "writeData send failures"]
+doctype: faq
+status: active
+---
+
 # NearLink FAQs
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=8f2b98826059af486cf63a9d4c41fbaa00f93886 translatedAt=2026-11-16T01:41:08.739Z pushedAt=2026-11-16T12:43:09.118Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2a27a7bd8bdf9a6e8e808a59a7362c8d6aa8dd16 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 ## What Is the Difference Between Standard UUIDs and Custom UUIDs
 

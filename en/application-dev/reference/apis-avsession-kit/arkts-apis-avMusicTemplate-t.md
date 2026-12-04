@@ -2,10 +2,10 @@
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @gcw_gyH0B0hP-->
-<!--Designer: @ccfriend-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3afa4fd3e808878967edf771b363da0aa57bd0a3 translatedAt=2026-09-01T12:39:18.726Z pushedAt=2026-09-07T03:44:41.711Z -->
+<!-- md-trans-meta sourceCommit=e20617a5d94c22ca83ceca490031970e20536f06 translatedAt=2026-11-30T12:57:13.187Z pushedAt=2026-12-03T08:32:18.369Z nl=1 -->
 
 > **NOTE**
 >
@@ -387,7 +387,7 @@ Defines the membership purchase query event. Defines the membership purchase que
 
 type QueryCustomContentEvent = (queryType: CustomType[]) => Promise&lt;CustomElement&gt;
 
-Defines the content query event. This API is used to query custom content such as the user information, tab configuration, code build options, and system settings. This API uses a promise to return the result.
+Queries a custom content event, such as basic user information, tab configuration, collection information, and settings. This API uses a promise to return the result.
 
 **Model restriction:** This API can be used only in the stage model.
 
@@ -397,7 +397,7 @@ Defines the content query event. This API is used to query custom content such a
 
 | Name   | Type                         | Mandatory| Description                                       |
 | --------- | --------------------------- | ---- | ------------------------------------------- |
-| queryType | [CustomType](#customtype)[] | Yes  | Custom type, which contains the user information, tab configuration, code build options, and system settings.|
+| queryType | [CustomType](#customtype)[] | Yes | Custom type, which contains the user information, tab configuration, collection information, and settings. |
 
 **Return value**
 

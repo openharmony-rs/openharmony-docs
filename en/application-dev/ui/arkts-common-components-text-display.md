@@ -5,7 +5,7 @@
 <!--Designer: @xiangyuan6-->
 <!--Tester: @jiaoaozihao-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=0343ad56d42e26eda6bc28a12b6d16a9b839072e translatedAt=2026-11-12T03:34:00.330Z pushedAt=2026-11-13T01:09:23.911Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b2ac4467b9ed465dc61f2b81e0331f8787b64209 translatedAt=2026-11-28T06:10:49.258Z pushedAt=2026-11-30T11:16:49.614Z nl=1 -->
 
 
 Text is a component used to display content in the user view, such as the text of an article. This component supports binding custom text selection menus, allowing users to choose different functions as needed. In addition, you can extend custom menus to enrich available options and further improve the user experience. Span is used to display inline text.  
@@ -1288,11 +1288,32 @@ The Text component implements AI menu display via the [enableDataDetector](../re
       }
     })
   ```
-
+<!--RP2--><!--RP2End-->
 
 - If needed, to adjust the recognized styles, you can use [dataDetectorConfig](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#datadetectorconfig11). For details, see the [TextDataDetectorConfig](../reference/apis-arkui/arkui-ts/ts-text-common.md#textdatadetectorconfig11) configuration item.
 - If needed, to adjust the menu position, you can use [editMenuOptions](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#editmenuoptions12). For details, see [Setting Custom Menu Extensions](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#example-12-setting-custom-menu-extensions). 
-<!--RP2--><!--RP2End-->
+
+- Starting from API version 22, if you only need to display entity recognition options in the text selection menu, you can configure [enableSelectedDataDetector](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#enableselecteddatadetector22) to `true`. A specific example is shown below:
+  <!-- @[selectedDataDetector_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/TextComponent/entry/src/main/ets/pages/text/SelectedDataDetector.ets) --> 
+  
+  ``` TypeScript
+  @Entry
+  @Component
+  struct SelectedDataDetector {
+    build() {
+        Column({ space: 12 }) {
+          // Replace $r('app.string.SelectedDataDetector_Text_One') with the actual resource file. In this example, the value of the resource file is "Example URL: www.example.com"
+          Text($r('app.string.SelectedDataDetector_Text_One'))
+            .copyOption(CopyOptions.LocalDevice)
+            .enableSelectedDataDetector(true)
+            .border({ width: 1, color: Color.Black })
+            .padding(10)
+            .margin(10)
+        }
+    }
+  }
+  ```
+<!--RP3--><!--RP3End-->
 
 ### Setting a Custom Menu
 
@@ -1858,7 +1879,7 @@ This example demonstrates the trending searches list effect using the [maxLines]
             Column() {
               Row() {
                 Text('1').fontSize(14).fontColor(Color.Red).margin({ left: 10, right: 10 })
-                // Replace $r('app.string.TextHotSearch_textContent_one') with the actual resource file. In this example, the value of the resource file is "I am trending search term 1"
+                // Replace $r('app.string.TextHotSearch_textContent_one') with the actual resource file. In this example, the value of the resource file is "I am entry 1"
                 Text($r('app.string.TextHotSearch_textContent_one'))
                   .fontSize(12)
                   .fontColor(Color.Blue)
@@ -1881,7 +1902,7 @@ This example demonstrates the trending searches list effect using the [maxLines]
               Row() {
                 Text('2').fontSize(14).fontColor(Color.Red).margin({ left: 10, right: 10 })
                 /*Replace $r('app.string.TextHotSearch_textContent_three') with the actual resource file.
-                 * In this example, the value of the resource file is "I am trending search term 2 I am trending search term 2 I am trending search term 2 I am trending search term 2 I am trending search term 2"
+                 * In this example, the value of the resource file is "I am entry 2 I am entry 2 I am entry 2 I am entry 2 I am entry 2"
                  */
                 Text($r('app.string.TextHotSearch_textContent_three'))
                   .fontSize(12)
@@ -1905,7 +1926,7 @@ This example demonstrates the trending searches list effect using the [maxLines]
   
               Row() {
                 Text('3').fontSize(14).fontColor(Color.Orange).margin({ left: 10, right: 10 })
-                // Replace $r('app.string.TextHotSearch_textContent_five') with the actual resource file. In this example, the value of this resource file is "I am hot search term 3".
+                // Replace $r('app.string.TextHotSearch_textContent_five') with the actual resource file. In this example, the value of this resource file is "I am entry 3".
                 Text($r('app.string.TextHotSearch_textContent_five'))
                   .fontSize(12)
                   .fontColor(Color.Blue)
@@ -1929,7 +1950,7 @@ This example demonstrates the trending searches list effect using the [maxLines]
               Row() {
                 Text('4').fontSize(14).fontColor(Color.Grey).margin({ left: 10, right: 10 })
                 /*Replace $r('app.string.TextHotSearch_textContent_six') with the actual resource file.
-                 * In this example, the value of the resource file is "I am trending search term 4 I am trending search term 4 I am trending search term 4 I am trending search term 4 I am trending search term 4"
+                 * In this example, the value of the resource file is "I am entry 4 I am entry 4 I am entry 4 I am entry 4 I am entry 4"
                  */
                 Text($r('app.string.TextHotSearch_textContent_six'))
                   .fontSize(12)
@@ -1954,4 +1975,5 @@ This example demonstrates the trending searches list effect using the [maxLines]
 
 ![text-hot-search](figures/text-hot-search.png)
 <!--RP1--><!--RP1End-->
+
 <!--no_check-->

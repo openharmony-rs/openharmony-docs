@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=daefa119b292efd58a4a0d6a5121804b0c99c0a5 translatedAt=2026-11-03T04:44:59.716Z pushedAt=2026-11-04T03:11:47.073Z nl=1 -->
+<!-- md-trans-meta sourceCommit=aea9e5a414e6c05f49457c4261758bc14bc0f9b6 translatedAt=2026-11-30T12:50:51.367Z pushedAt=2026-12-03T08:25:59.551Z nl=1 -->
 
 The systemSoundManager module provides basic capabilities for managing system sounds, including setting and obtaining ringtones and obtaining a player to play the ringtones.
 
@@ -109,8 +109,8 @@ Enumerates the tone customization types.
 
 | Name                        | Value  | Description        |
 | ----------------------------|-----|------------|
-| PRE_INSTALLED<sup>12+</sup> | 0   | Preinstalled tone.|
-| CUSTOMIZED<sup>12+</sup>    | 1   | Custom tone.|
+| PRE_INSTALLED<sup> | 0   | Pre-installed ringtone. |
+| CUSTOMIZED<sup>    | 1   | Custom ringtone. |
 
 ## ToneAttrs<sup>12+</sup>
 
@@ -503,6 +503,7 @@ Enumerates the haptics types for different tones.
 | TEXT_MESSAGE_ESIM_CARD_0 | 22 | Vibration of the text message notification tone of eSIM card 1.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
 | TEXT_MESSAGE_ESIM_CARD_1 | 23 | Vibration of the text message notification tone of eSIM card 2.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
 | NOTIFICATION            | 40 | Haptic feedback for notification tone.|
+| ALARM            | 41 | Vibration of the alarm.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model. |
 
 ## ToneHapticsMode<sup>14+</sup>
 

@@ -41,6 +41,8 @@ import { ToolInfo, ToolSummary, SubCommandInfo } from '@kit.AbilityKit';
 | subcommands        | Record<string, [SubCommandInfo](#subcommandinfo)>       | 是   | 是   | 子命令信息列表。以键值对形式存储，键为子命令名称，值为子命令的详细信息。默认值为空对象。 |
 | isLockScreenExecutionAllowed        | boolean       | 是   | 是   | 指示该工具是否支持在锁屏状态下执行。true表示工具支持在锁屏状态下执行，false表示工具不支持在锁屏状态下执行。默认值为false。 |
 | supportedDevices   | Array\<string> | 是   | 是   | CLI工具支持的设备类型列表。默认值为空数组。<br>**起始版本：** 26.1.0 |
+| isLongRunningHint  | boolean                                                | 是   | 是   | 标识当前工具是否为长时工具，默认为false。<br>**说明**：本字段仅作为状态声明，不会改变execTool的超时行为。<br>**起始版本：** 26.1.0 |
+| cancelable         | boolean                                                | 是   | 是   | 标识当前工具是否支持通过cancelSession进行协作式取消，默认为false。true表示可接收取消信号，false表示不支持接收取消信号。<br>**起始版本：** 26.1.0 |
 
 ## ToolSummary
 
@@ -76,3 +78,5 @@ import { ToolInfo, ToolSummary, SubCommandInfo } from '@kit.AbilityKit';
 | outputSchema       | Record<string, Object>  | 是   | 否   | 子命令的输出模式定义。使用JSON Schema格式定义输出数据的结构和类型。 |
 | eventTypes         | Array\<string>                                         | 是   | 是   | 子命令支持的自定义事件类型列表。所有事件类型必须为唯一的字符串。默认值为空数组。 |
 | eventSchemas       | Record<string, Record<string, Object>> | 是   | 是   | 子命令自定义事件的模式定义。以键值对形式存储，键为事件类型，值为该事件的JSON Schema定义。默认值为空对象。 |
+| isLongRunningHint  | boolean                                                | 是   | 是   | 标识当前子命令是否为长时命令，默认为false。<br>**说明**：本字段仅作为状态声明，不会改变execTool的超时行为。<br>**起始版本：** 26.1.0 |
+| cancelable         | boolean                                                | 是   | 是   | 标识当前子命令是否支持通过cancelSession进行协作式取消，默认为false。true表示可接收取消信号，false表示不支持接收取消信号。<br>**起始版本：** 26.1.0 |

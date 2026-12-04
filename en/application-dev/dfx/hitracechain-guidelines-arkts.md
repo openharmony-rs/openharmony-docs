@@ -2,11 +2,11 @@
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
-<!--Owner: @yu_haoqiaida-->
+<!--Owner: @mcai_wu-->
 <!--Designer: @MontSaintMichel-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=9e7305fd2d0bf3a25be65abfadf2e97b359f1ac7 translatedAt=2026-07-30T03:05:40.188Z pushedAt=2026-07-30T08:55:24.262Z -->
+<!-- md-trans-meta sourceCommit=5972725bd95866e86d10fdf47db78cfd705d23be translatedAt=2026-12-02T02:19:33.675Z nl=2 -->
 
 ## Available APIs
 
@@ -54,8 +54,8 @@ For details about how to use HiTraceChain in ArkTS, see the following example. Y
 
    Define the test methods:
 
-   <!-- @[TestHiTraceChain_TestFunc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiTrace/HitraceChain_ArkTS/entry/src/main/ets/pages/Index.ets) -->
-
+   <!-- @[TestHiTraceChain_TestFunc](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiTrace/HitraceChain_ArkTS/entry/src/main/ets/pages/Index.ets) -->  
+   
    ``` TypeScript
    function initTraceId() {
      let traceId = hiTraceChain.getId();
@@ -81,6 +81,8 @@ For details about how to use HiTraceChain in ArkTS, see the following example. Y
      hilog.info(0x0000, 'testTag', 'record with traceId at first task');
      test(10).then(()=>{
        hilog.info(0x0000, 'testTag', 'record with traceId at then function');
+     }).catch((err: Error) => {
+       hilog.error(0x0000, 'testTag', `test failed, code: ${err.message}`);
      })
      hiTraceChain.end(traceId);
      hilog.info(0x0000, 'testTag', 'hiTraceChain end in main thread');
@@ -144,7 +146,7 @@ For details about how to use HiTraceChain in ArkTS, see the following example. Y
 
       - Both the **promise**/**then** and **async**/**await** asynchronous mechanisms automatically transfer **HiTraceId** and generate span identifiers. For example, **32a835e**, **23e9386**, and **38a1eb2** in the sample HiLog logs are span identifiers automatically generated for asynchronous tasks, and the generation chain of these span identifiers can be inferred from the **parentSpanId** information.
 
-      - Both **hiTraceChain.end()** and **hiTraceChain.clear()** can end tracing. After tracing is ended, HiLog logs no longer carry **HiTraceId** information. For example, the log "hiTraceChain end in main thread" no longer carries **HiTraceId** information.
+      - Both **hiTraceChain.end()** and **hiTraceChain.clearId()** can end tracing. After tracing is ended, HiLog logs no longer carry **HiTraceId** information. For example, the log "hiTraceChain end in main thread" no longer carries **HiTraceId** information.
 
    - Scenario where HiTraceId does not support automatic transfer:
 

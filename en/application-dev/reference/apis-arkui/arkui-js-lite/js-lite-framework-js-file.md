@@ -1,12 +1,11 @@
 # app.js
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=828befee530895124aaf1637c9402999a598c883 translatedAt=2026-07-31T01:13:18.194Z pushedAt=2026-07-31T12:04:26.583Z -->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:28:31.163Z pushedAt=2026-12-02T10:11:56.997Z nl=1 -->
 
 The app.js file defines application-level lifecycle functions and global data objects of an application. It can execute initialization or resource release logic during application creation and destruction, and supports global data sharing between different pages. This file can be used to implement unified management of the application status and lifecycle.
 
@@ -14,11 +13,15 @@ The app.js file defines application-level lifecycle functions and global data ob
 
 You can implement lifecycle logic specific to your application in the app.js file. Available application lifecycle functions are as follows:
 
+
 - **onCreate()**: called when an application is created
 
 - **onDestroy()**: called when an application is destroyed
 
+
 In the following example, logs are printed only in the lifecycle functions.
+
+
 
 ```js
 // app.js

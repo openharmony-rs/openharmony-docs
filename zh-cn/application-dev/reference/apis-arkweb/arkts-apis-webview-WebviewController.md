@@ -6090,6 +6090,48 @@ export default class EntryAbility extends UIAbility {
 }
 ```
 
+## getDefaultUserAgentLite
+
+static getDefaultUserAgentLite(): string
+
+获取默认User-Agent的轻量接口，查询过程中不触发ArkWeb内核初始化。Lite指轻量化实现，即无需初始化ArkWeb内核即可获取默认User-Agent。
+
+> **说明：**
+>
+> - 与[getDefaultUserAgent](#getdefaultuseragent14)不同，本接口不会触发ArkWeb内核初始化，因此可在应用启动阶段调用，将默认User-Agent上报服务器，且不产生内核初始化带来的额外内存开销。
+>
+> - 与[getUserAgent](#getuseragent)的区别：getUserAgent为实例方法，需在关联Web组件后调用，返回当前Web组件使用的用户代理，若已通过[setCustomUserAgent](#setcustomuseragent10)设置自定义用户代理，则返回自定义值；本接口为静态方法，无需关联Web组件，始终返回默认User-Agent。
+>
+> - 若ArkWeb引擎库不可用，则返回空字符串。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**返回值：**
+
+| 类型     | 说明           |
+| ------ | ------------ |
+| string | ArkWeb默认User-Agent字符串，若未通过[setCustomUserAgent](#setcustomuseragent10)设置自定义用户代理，ArkWeb内核初始化完成后与[getUserAgent](#getuseragent)返回值一致。 |
+
+**示例：**
+
+```ts
+// EntryAbility.ets
+import { webview } from '@kit.ArkWeb';
+import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
+
+export default class EntryAbility extends UIAbility {
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
+    console.info("EntryAbility onCreate");
+    let defaultUserAgent = webview.WebviewController.getDefaultUserAgentLite();
+    console.info("defaultUserAgent: " + defaultUserAgent);
+  }
+}
+```
+
 ## enableAdsBlock<sup>12+</sup>
 
 enableAdsBlock(enable: boolean): void
@@ -11697,6 +11739,14 @@ setNavigationThrottle(throttle: NavigationThrottle): void
 
 设置NavigationThrottle，在四个导航阶段拦截Web组件的导航请求，由应用决策放行、取消或挂起。
 
+> **说明：**
+>
+> - 每个WebviewController至多一个生效的NavigationThrottle，重复调用本接口会替换旧实例，被替换的实例不再收到回调。
+>
+> - 本接口不影响[onOverrideUrlLoading](./arkts-basic-components-web-events.md#onoverrideurlloading12)。两者同时设置时，先回调onOverrideUrlLoading，其返回true（应用接管）时本次导航不再触发NavigationThrottle回调。
+>
+> - 需在WebviewController关联Web组件后调用，否则抛出错误码17100001。
+
 **起始版本：** 26.1.0
 
 **系统能力：** SystemCapability.Web.Webview.Core
@@ -11708,14 +11758,6 @@ setNavigationThrottle(throttle: NavigationThrottle): void
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | throttle | [NavigationThrottle](./arkts-apis-webview-NavigationThrottle.md) | 是 | 导航拦截器实例。传入undefined或null时清除当前设置的NavigationThrottle，清除后导航行为与未注册时一致。 |
-
-> **说明：**
->
-> - 每个WebviewController至多一个生效的NavigationThrottle，重复调用本接口会替换旧实例，被替换的实例不再收到回调。
->
-> - 本接口不影响[onOverrideUrlLoading](./arkts-basic-components-web-events.md#onoverrideurlloading12)。两者同时设置时，先回调onOverrideUrlLoading，其返回true（应用接管）时本次导航不再触发NavigationThrottle回调。
->
-> - 需在WebviewController关联Web组件后调用，否则抛出错误码17100001。
 
 **错误码：**
 
@@ -12277,4 +12319,186 @@ struct WebComponent {
     }
   }
 }
+```
+
+## getLastPostMessageUrl
+
+getLastPostMessageUrl(): string
+
+获取最近一次接收到的postMessage发送方所在frame的URL。建议应用在[onMessageEvent](./arkts-apis-webview-WebMessagePort.md#onmessageevent)或[onMessageEventExt](./arkts-apis-webview-WebMessagePort.md#onmessageeventext10)回调中同步调用本接口并立即使用返回值。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**返回值：**
+
+| 类型     | 说明           |
+| ------ | ------------ |
+| string | 最近一次接收到的postMessage发送方所在frame的URL。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[Webview错误码](errorcode-webview.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 17100001 | Init error. The WebviewController must be associated with a Web component. |
+
+**示例：**
+
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+  ports: webview.WebMessagePort[] = [];
+  @State sendFromEts: string = 'Send this message from ets to HTML';
+  @State receivedFromHtml: string = 'Display received message send from HTML';
+
+  build() {
+    Column() {
+      // 展示接收到的来自HTML的内容
+      Text(this.receivedFromHtml);
+      // 输入框的内容发送到HTML
+      TextInput({ placeholder: 'Send this message from ets to HTML' })
+        .onChange((value: string) => {
+          this.sendFromEts = value;
+        })
+
+      // 该内容可以放在onPageEnd生命周期中调用。
+      Button('postMessage')
+        .onClick(() => {
+          try {
+            // 1、创建两个消息端口。
+            this.ports = this.controller.createWebMessagePorts();
+            if (this.ports && this.ports[0] && this.ports[1]) {
+              // 2、在应用侧的消息端口(如端口1)上注册回调事件。
+              this.ports[1].onMessageEvent((result: webview.WebMessage) => {
+                let msg = 'Got msg from HTML:';
+                if (typeof (result) === 'string') {
+                  console.info(`received string message from html5, string is: ${result}`);
+                  msg = msg + result;
+                } else if (typeof (result) === 'object') {
+                  if (result instanceof ArrayBuffer) {
+                    console.info(`received arraybuffer from html5, length is: ${result.byteLength}`);
+                    msg = msg + 'length is ' + result.byteLength;
+                  } else {
+                    console.info('not support');
+                  }
+                } else {
+                  console.info('not support');
+                }
+                this.receivedFromHtml = msg;
+                console.info('Url of the sender frame is: ' + this.controller.getLastPostMessageUrl());
+              })
+              // 3、将另一个消息端口(如端口0)发送到HTML侧，由HTML侧保存并使用。
+              this.controller.postMessage('__init_port__', [this.ports[0]], '*');
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 4、使用应用侧的端口给另一个已经发送到html的端口发送消息。
+      Button('SendDataToHTML')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports[1]) {
+              this.ports[1].postMessageEvent(this.sendFromEts);
+            } else {
+              console.error(`ports is null, Please initialize first`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+
+      // 5、关闭端口。
+      Button('closePort')
+        .onClick(() => {
+          try {
+            if (this.ports && this.ports.length == 2) {
+              this.ports[0].close();
+              this.ports = [];
+            } else {
+              console.error(`ports is null, not need close`);
+            }
+          } catch (error) {
+            console.error(
+              `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+          }
+        })
+      Web({ src: $rawfile('index.html'), controller: this.controller })
+    }
+  }
+}
+```
+
+加载的html文件。
+```html
+<!--index.html-->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebView Message Port Demo</title>
+</head>
+<body>
+    <h1>WebView Message Port Demo</h1>
+    <div>
+        <input type="button" value="SendToEts" onclick="PostMsgToEts(msgFromJS.value);"/><br/>
+        <input id="msgFromJS" type="text" value="send this message from HTML to ets"/><br/>
+    </div>
+    <p class="output">display received message send from ets</p>
+</body>
+<script>
+var h5Port;
+var output = document.querySelector('.output');
+window.addEventListener('message', function (event) {
+    if (event.data === '__init_port__') {
+        if (event.ports[0] !== null) {
+            h5Port = event.ports[0]; // 1. 保存从应用侧发送过来的端口。
+            h5Port.onmessage = function (event) {
+              // 2. 接收ets侧发送过来的消息。
+              var msg = 'Got message from ets:';
+              var result = event.data;
+              if (typeof(result) === 'string') {
+                console.info(`received string message from ets, string is: ${result}`);
+                msg = msg + result;
+              } else if (typeof(result) === 'object') {
+                if (result instanceof ArrayBuffer) {
+                  console.info(`received arraybuffer from ets, length is: ${result.byteLength}`);
+                  msg = msg + 'length is ' + result.byteLength;
+                } else {
+                  console.info('not support');
+                }
+              } else {
+                console.info('not support');
+              }
+              output.innerHTML = msg;
+            }
+        }
+    }
+})
+// 3. 使用h5Port向应用侧发送消息。
+function PostMsgToEts(data) {
+    if (h5Port) {
+      h5Port.postMessage(data);
+    } else {
+      console.error('h5Port is null, Please initialize first');
+    }
+}
+</script>
+</html>
 ```

@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to implement foreground and background NFC tag read/write and customize NDEF tags, including declaring technology types, configuring permissions, obtaining tag objects, and reading and writing data."
+keywords: [NFC tag, tag read/write, foreground read/write, background read/write, NDEF, IsoDep, tap, Airtouch]
+doctype: guide
+status: active
+---
 # NFC Tag Read/Write Development
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=867dff6707e1fc0d1e9df0b4be8959bfab722ca7 translatedAt=2026-11-16T01:42:55.569Z pushedAt=2026-11-16T12:49:01.390Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b5faa334ad4cc49814ebf91d0b4eaa50b63b0de8 translatedAt=2026-12-02T06:48:36.149Z nl=1 -->
 
 ## Introduction
 Near Field Communication (NFC) is a high-frequency radio technology that enables communication between devices over a distance less than 10 cm. NFC operates at 13.56 MHz. With NFC technologies, electronic devices can read data from tags or write data to tags.<br>
@@ -163,6 +170,7 @@ async function readerModeCb(error: BusinessError, tagInfo: tag.TagInfo) {
 
     // Connect to the NFC tag via IsoDep.
     try {
+      // connect is synchronous and may take time. Handle this as needed when calling it.
       isoDep.connect();
     } catch (error) {
       hilog.error(0x0000, 'testTag', 'readerModeCb isoDep.connect() error = %{public}s', JSON.stringify(error));
@@ -196,7 +204,7 @@ export default class EntryAbility extends UIAbility {
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onCreate');
 
     // Check whether the device supports the NFC feature.
-    if (!canIUse("SystemCapability.Communication.NFC.Core")) {
+    if (!canIUse("SystemCapability.Communication.NFC.Tag")) {
       hilog.error(0x0000, 'testTag', 'NFC System Capability not supported.');
       return;
     }
@@ -358,6 +366,7 @@ export default class EntryAbility extends UIAbility {
 
     // Connect to the NFC tag via IsoDep.
     try {
+      // connect is synchronous and may take time. Handle this as needed when calling it.
       isoDep.connect();
     } catch (error) {
       hilog.error(0x0000, 'testTag', 'isoDep.connect() error = %{public}s', JSON.stringify(error));

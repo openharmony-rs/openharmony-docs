@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=931e1e821a7760f82d78eb9d7a4a4ec7e495cd4d translatedAt=2026-11-03T04:06:58.586Z pushedAt=2026-11-04T03:11:46.972Z nl=1 -->
+<!-- md-trans-meta sourceCommit=6a215499e30862bd02f71ba4fb2f8981d3a6b828 translatedAt=2026-11-30T12:44:04.156Z pushedAt=2026-12-03T07:58:38.303Z nl=1 -->
 
 ## Overview
 
@@ -519,7 +519,7 @@ Creates an audio renderer instance.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr.<br>                                                2. The **StreamType** parameter is invalid.<br>                                                3. The OHAudioRenderer instance fails to be created.|
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr;<br>                                                2. **StreamType** is invalid;<br>                                                3. Failed to create **OHAudioRenderer**.<br>**AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED**: Missing permission.<br>Applicable versions: 26.1.0+<br>**AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY**: The device does not support ultra-low latency.<br>Applicable versions: 26.1.0+ |
 
 ### OH_AudioStreamBuilder_GenerateCapturer()
 
@@ -545,7 +545,7 @@ Creates an audio capturer instance.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr.<br>                                                2. The **StreamType** parameter is invalid.<br>                                                3. The OHAudioCapturer instance fails to be created.|
+| [OH_AudioStream_Result](capi-native-audiostream-base-h.md#oh_audiostream_result) | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>        **AUDIOSTREAM_ERROR_INVALID_PARAM**:<br>                                                1. The **builder** parameter is nullptr;<br>                                                2. **StreamType** is invalid;<br>                                                3. Failed to create **OHAudioCapturer**.<br>**AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED**: Missing permission.<br>Applicable versions: 26.1.0+<br>**AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY**: The device does not support ultra-low latency.<br>Applicable versions: 26.1.0+ |
 
 ### OH_AudioStreamBuilder_SetFrameSizeInCallback()
 

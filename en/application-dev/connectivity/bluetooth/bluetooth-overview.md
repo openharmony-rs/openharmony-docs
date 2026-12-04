@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Explains the differences between Bluetooth Classic (BR/EDR) and Bluetooth Low Energy (BLE) in data rate, power consumption, and communication range, and describes Bluetooth device address types and Central/Peripheral device roles to help you choose a suitable Bluetooth technology."
+keywords: ["Bluetooth Classic", "BR/EDR", "Bluetooth Low Energy", "BLE", "Bluetooth device address types", "resolvable private addresses", "Central devices", "Peripheral devices"]
+doctype: guide
+status: active
+---
+
 # Bluetooth Overview
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=867dff6707e1fc0d1e9df0b4be8959bfab722ca7 translatedAt=2026-11-16T01:37:41.732Z pushedAt=2026-11-16T09:15:31.014Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 ## Introduction
 Bluetooth is a wireless communication technology that enables short-range data transmission. Its technical specifications are developed by the Bluetooth Special Interest Group (SIG). It can be used to connect a variety of devices, including smartphones, headsets, speakers, keyboards, mouse devices, and printers. Currently, Bluetooth has two common technical categories: Bluetooth Classic (BR/EDR) and Bluetooth Low Energy (BLE).

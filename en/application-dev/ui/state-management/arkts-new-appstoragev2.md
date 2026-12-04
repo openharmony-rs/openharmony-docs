@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=4556237c40588b45737665445826f2a954e917fa translatedAt=2026-09-21T11:06:47.785Z pushedAt=2026-09-23T08:32:48.489Z -->
+<!-- md-trans-meta sourceCommit=483168b94fb3168415e100d3f4b27be616e09f1d translatedAt=2026-11-28T07:05:11.232Z pushedAt=2026-11-30T09:01:01.003Z nl=1 -->
 
 To enhance the state management framework's capability of sharing application‑wide UI state variables, you can use AppStorageV2 to store the data of global UI state variables for the application.
 
@@ -318,7 +318,7 @@ struct PageTwo {
 }
 ```
 
-When using **Navigation**, create a **route_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **PageTwo**. Then, add **"routerMap": "$profile: route_map"** to the **module.json5** file.
+When using **Navigation**, create a **router_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **PageTwo**. Then, add **"routerMap": "$profile:router_map"** to the **module.json5** file.
 
 ```json
 {

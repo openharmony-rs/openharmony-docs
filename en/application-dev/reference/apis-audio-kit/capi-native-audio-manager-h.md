@@ -5,7 +5,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=efd692774de5d0093c10be9111901aa99e22d225 translatedAt=2026-11-03T03:48:42.936Z pushedAt=2026-11-04T03:11:46.945Z nl=1 -->
+<!-- md-trans-meta sourceCommit=42c7be1a5ec96883cb7e2fc12fc0d46a7f148ce1 translatedAt=2026-11-30T12:38:53.241Z pushedAt=2026-12-03T07:39:07.004Z nl=1 -->
 
 ## Overview
 
@@ -110,7 +110,7 @@ Obtains the audio scene.
 
 | Type| Description|
 | -- | -- |
-| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | AUDIOCOMMON_RESULT_SUCCESS: The function execution is successful.<br>         AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM:<br>                                                        1. The parameter audioManager is nullptr;<br>                                                        2. The parameter scene is nullptr. |
+| [OH_AudioCommon_Result](capi-native-audio-common-h.md#oh_audiocommon_result) | **AUDIOCOMMON_RESULT_SUCCESS**: The function is executed successfully.<br>         **AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM**:<br>                                                        1. The **manager** parameter is nullptr;<br>                                                        2. The **scene** parameter is nullptr. |
 
 ### OH_AudioManager_RegisterAudioSceneChangeCallback()
 

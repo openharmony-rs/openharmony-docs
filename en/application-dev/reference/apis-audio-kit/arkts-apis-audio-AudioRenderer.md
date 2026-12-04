@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=189e83265126273b6725e208f7564237b84823a1 translatedAt=2026-11-03T03:35:43.676Z pushedAt=2026-11-04T03:11:46.919Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b6150dc0ef194061b21da235b3df6f638d42f68 translatedAt=2026-11-30T12:35:33.016Z pushedAt=2026-12-02T11:13:01.128Z nl=1 -->
 
 This interface provides APIs for audio rendering.
 
@@ -1531,16 +1531,16 @@ audioRenderer.getCurrentOutputDevices((err: BusinessError, deviceInfo: audio.Aud
   if (err) {
     console.error(`getCurrentOutputDevices Fail: ${err}`);
   } else {
-    for (let i = 0; i < deviceInfo.length; i++) {
-      console.info(`DeviceInfo id: ${deviceInfo[i].id}`);
-      console.info(`DeviceInfo type: ${deviceInfo[i].deviceType}`);
-      console.info(`DeviceInfo role: ${deviceInfo[i].deviceRole}`);
-      console.info(`DeviceInfo name: ${deviceInfo[i].name}`);
-      console.info(`DeviceInfo address: ${deviceInfo[i].address}`);
-      console.info(`DeviceInfo samplerate: ${deviceInfo[i].sampleRates[0]}`);
-      console.info(`DeviceInfo channelcount: ${deviceInfo[i].channelCounts[0]}`);
-      console.info(`DeviceInfo channelmask: ${deviceInfo[i].channelMasks[0]}`);
-    }
+    deviceInfo.forEach((device) => {
+      console.info(`DeviceInfo id: ${device.id}`);
+      console.info(`DeviceInfo type: ${device.deviceType}`);
+      console.info(`DeviceInfo role: ${device.deviceRole}`);
+      console.info(`DeviceInfo name: ${device.name}`);
+      console.info(`DeviceInfo address: ${device.address}`);
+      console.info(`DeviceInfo samplerate: ${device.sampleRates[0]}`);
+      console.info(`DeviceInfo channelcount: ${device.channelCounts[0]}`);
+      console.info(`DeviceInfo channelmask: ${device.channelMasks[0]}`);
+    });
   }
 });
 ```
@@ -1564,16 +1564,16 @@ Obtains the output device information of the audio stream. This API uses a promi
 import { BusinessError } from '@kit.BasicServicesKit';
 
 audioRenderer.getCurrentOutputDevices().then((deviceInfo: audio.AudioDeviceDescriptors) => {
-  for (let i = 0; i < deviceInfo.length; i++) {
-    console.info(`DeviceInfo id: ${deviceInfo[i].id}`);
-    console.info(`DeviceInfo type: ${deviceInfo[i].deviceType}`);
-    console.info(`DeviceInfo role: ${deviceInfo[i].deviceRole}`);
-    console.info(`DeviceInfo name: ${deviceInfo[i].name}`);
-    console.info(`DeviceInfo address: ${deviceInfo[i].address}`);
-    console.info(`DeviceInfo samplerate: ${deviceInfo[i].sampleRates[0]}`);
-    console.info(`DeviceInfo channelcount: ${deviceInfo[i].channelCounts[0]}`);
-    console.info(`DeviceInfo channelmask: ${deviceInfo[i].channelMasks[0]}`);
-  }
+  deviceInfo.forEach((device) => {
+    console.info(`DeviceInfo id: ${device.id}`);
+    console.info(`DeviceInfo type: ${device.deviceType}`);
+    console.info(`DeviceInfo role: ${device.deviceRole}`);
+    console.info(`DeviceInfo name: ${device.name}`);
+    console.info(`DeviceInfo address: ${device.address}`);
+    console.info(`DeviceInfo samplerate: ${device.sampleRates[0]}`);
+    console.info(`DeviceInfo channelcount: ${device.channelCounts[0]}`);
+    console.info(`DeviceInfo channelmask: ${device.channelMasks[0]}`);
+  });
 }).catch((err: BusinessError) => {
   console.error(`Get current output devices Fail: ${err}`);
 });
@@ -1600,16 +1600,16 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
   let deviceInfo: audio.AudioDeviceDescriptors = audioRenderer.getCurrentOutputDevicesSync();
-  for (let i = 0; i < deviceInfo.length; i++) {
-    console.info(`DeviceInfo id: ${deviceInfo[i].id}`);
-    console.info(`DeviceInfo type: ${deviceInfo[i].deviceType}`);
-    console.info(`DeviceInfo role: ${deviceInfo[i].deviceRole}`);
-    console.info(`DeviceInfo name: ${deviceInfo[i].name}`);
-    console.info(`DeviceInfo address: ${deviceInfo[i].address}`);
-    console.info(`DeviceInfo samplerate: ${deviceInfo[i].sampleRates[0]}`);
-    console.info(`DeviceInfo channelcount: ${deviceInfo[i].channelCounts[0]}`);
-    console.info(`DeviceInfo channelmask: ${deviceInfo[i].channelMasks[0]}`);
-  }
+  deviceInfo.forEach((device) => {
+    console.info(`DeviceInfo id: ${device.id}`);
+    console.info(`DeviceInfo type: ${device.deviceType}`);
+    console.info(`DeviceInfo role: ${device.deviceRole}`);
+    console.info(`DeviceInfo name: ${device.name}`);
+    console.info(`DeviceInfo address: ${device.address}`);
+    console.info(`DeviceInfo samplerate: ${device.sampleRates[0]}`);
+    console.info(`DeviceInfo channelcount: ${device.channelCounts[0]}`);
+    console.info(`DeviceInfo channelmask: ${device.channelMasks[0]}`);
+  });
 } catch (err) {
   let error = err as BusinessError;
   console.error(`Get current output devices Fail: ${error}`);
@@ -2704,7 +2704,7 @@ Sets the playback loudness. This API uses a promise to return the result.
 > **NOTE**
 >
 > - This API applies only to audio streams of the [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [STREAM_USAGE_MOVIE](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), or [STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) type.
-> - Loudness settings are not supported for high-definition channels.
+> - Starting from API version 26.0.0, this API supports loudness settings for high-definition channels. It is not supported in earlier versions.
 > - Due to the buffer between the audio framework and hardware, there may be a delay in the actual effect of loudness adjustment. The delay duration depends on the buffer length.
 > - You are advised to set the loudness before starting playback of different audio streams to achieve the optimal balance effect.
 
@@ -2795,4 +2795,72 @@ let strategy: audio.AudioSessionStrategy = {
 };
 let behavior: number = audio.AudioSessionBehaviorFlags.MUTE_WHEN_INTERRUPTED;
 audioRenderer.setIndependentAudioSessionStrategy(strategy, behavior);
+```
+
+## standby
+
+standby(on: boolean): Promise\<void>
+
+Enters or exits the audio standby state.
+
+The standby state is mainly used when there is no data for a short period during audio playback, for example, when streaming media playback is waiting for network download.
+
+After entering the standby state, the audio path remains unchanged. Only the loop thread that requests data from the application is paused, and actively written data is not received. The data already written to the system continues to be played.
+
+This API can be called to enter the standby state only when the playback stream state is [AudioState](arkts-apis-audio-e.md#audiostate8).STATE_RUNNING. The API can be called again to exit the standby state only in the standby state.
+
+In the standby state, [pause](#pause8), [stop](#stop8), and [release](#release8) can also be called directly to stop playback, but [start](#start8) cannot be called.
+
+This API uses a promise to return the result.
+
+> **NOTE**
+>
+> This API does not change the state obtained through **state**.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Renderer
+
+**Parameters**
+
+| Name | type    | Mandatory | Description                                                      |
+| ------ | ------- | ---- | --------------------------------------------------------- |
+| on     | boolean | Yes   | Enters or exits the standby state. The value true indicates entering, and false indicates exiting.         |
+
+**Return value**
+
+| type           | Description                      |
+| -------------- | ------------------------- |
+| Promise\<void> | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message                                    |
+| -------- | ------------------------------------------ |
+| 6800103  | The operation is not allowed in the current state. |
+
+**Example**:
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// Enter the standby state.
+audioRenderer.standby(true).then(() => {
+  console.info('Succeeded in entering standby.');
+  // The data callback is paused, and the written cache continues playback.
+}).catch((err: BusinessError) => {
+  console.error(`Failed to enter standby. Code: ${err.code}, message: ${err.message}`);
+});
+
+// Exit the standby state.
+audioRenderer.standby(false).then(() => {
+  console.info('Succeeded in exiting standby.');
+  // The data callback resumes.
+}).catch((err: BusinessError) => {
+  console.error(`Failed to exit standby. Code: ${err.code}, message: ${err.message}`);
+});
 ```

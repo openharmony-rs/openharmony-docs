@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to obtain information about all member devices in a Coordinated Devices Set through active queries or subscriptions. This capability applies to NearLink earbuds."
+keywords: ["Coordinated Devices Set", "CDSM", "CDS", "createCdsmClient", "getCdsmInfo", "onCdsmInfoChange", "NearLink earbuds", "member device information"]
+doctype: guide
+status: active
+---
+
 # Obtaining NearLink Coordinated Devices Set Information
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=0331a80a2631c55d2d3d88a8180d5918e41aad9c translatedAt=2026-09-29T10:56:35.301Z pushedAt=2026-09-30T06:11:51.450Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Overview
 

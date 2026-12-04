@@ -6,7 +6,7 @@
 <!--Designer: @MontSaintMichel-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=e8b77f0fb40d0f417e16b7e7db61d514692b13cd translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=594902a49cf46b755d107af0ed12b789abf8ba7f translatedAt=2026-12-02T06:48:36.149Z nl=1 -->
 
 OpenHarmony Device Connector (hdc) is a command-line tool for interacting with and debugging devices, transferring data, viewing logs, and installing applications. It runs on Windows, Linux, macOS, and OpenHarmony to provide efficient device debugging capabilities.
 
@@ -151,6 +151,7 @@ hdc -t connect-key shell echo "Hello world"
 | [start](#starting-a-service)| Starts the hdc server process.|
 | [kill](#terminating-a-service)| Terminates the hdc server process.|
 | [reconnect](#reconnecting-usb-devices)| Resets the session of the connected USB device and triggers USB re-enumeration.<br>**NOTE**: This command is supported since API version 26.0.0.|
+| [server loglevel](#dynamically-adjusting-the-server-log-level) | Queries or dynamically adjusts the runtime log level of the server process.<br>**Note:** This command is supported since API version 26.1.0. |
 | [hilog](#printing-device-logs)| Obtains device log information.|
 | [jpid](#displaying-pids-of-started-applications)| Displays the PIDs of started applications on the device.|
 | [track-jpid](#displaying-pids-and-names-of-started-applications-in-real-time)| Displays the PIDs and names of started applications on the device in real time.|
@@ -1020,6 +1021,7 @@ Remove forward ruler success, ruler:tcp:1234 tcp:1080
 | start [-r] | Starts the hdc service process. **-r** restarts the process. |
 | kill [-r] | Terminates the hdc service process. **-r** restarts the process. |
 | reconnect connect-key | Resets the session for a target connected through USB and managed by the local service process, triggering USB re-enumeration.<br>**connect-key** is the device's USB identifier, which can be queried using `hdc list targets`. |
+| server loglevel [level] | Queries or dynamically adjusts the runtime log level of the server process without restarting it. |
 | -p | Skips querying the service process to execute client commands more quickly. |
 | -m | Starts the service process in the foreground.<br/>With **-m**, service logs are printed to the client window in real time.<br/>Without **-m**, the service runs in the background and writes logs to disk rather than the client window. For file locations, see [Server Logs](#server-logs). |
 | -e | Specifies the local listening IP address for TCP port forwarding. The default is **127.0.0.1**. Use this parameter with **-m**. |
@@ -1107,6 +1109,66 @@ connect-key
 $ hdc reconnect connect-key
 Reconnecting connect-key ...
 ```
+
+### Dynamically Adjusting the Server Log Level
+
+Query or dynamically adjust the log level of a running server without terminating and restarting it. The command format is as follows:
+
+```shell
+hdc server loglevel [level]
+```
+
+**Parameters**
+
+| Parameter | Description |
+| -------- | -------- |
+| level | If `level` is omitted, queries and returns the current server log level.<br>If `level` is specified, sets the server log level to that value immediately. The value must be a single digit from 0 to 6. For details, see the following table. |
+
+**Log Levels**
+
+| Value | Description |
+| -------- | -------- |
+| 0 | LOG_OFF: disables log output. |
+| 1 | LOG_FATAL: outputs only fatal error logs. |
+| 2 | LOG_WARN: outputs warning and fatal error logs. |
+| 3 | LOG_INFO: outputs information, warning, and fatal error logs. |
+| 4 | LOG_DEBUG: outputs debug logs and logs at lower levels. |
+| 5 | LOG_ALL: outputs logs at all levels. |
+| 6 | LOG_VERBOSE: outputs the most detailed logs (LOG_LIBUSB) and enables incremental libusb logs. |
+
+**Return Information**
+
+| Return Information | Description |
+| -------- | -------- |
+| Current server log level: *level* (*name*) | Query successful. *level* is the current log level number, and *name* is the corresponding level name. |
+| Server log level changed: *oldLevel* (*oldName*) -> *newLevel* (*newName*) | Setting successful. Returns the log levels before and after the change. |
+| [Fail]Usage: server loglevel [0-6] | Invalid argument, for example, a value outside the range 0 to 6, multiple characters, or extra content. |
+
+**Usage**
+
+```shell
+# Query the current server log level.
+$ hdc server loglevel
+Current server log level: 3 (info)
+
+# Set the server log level to LOG_DEBUG. The change takes effect immediately.
+$ hdc server loglevel 4
+Server log level changed: 3 (info) -> 4 (debug)
+
+# Return usage information for an invalid argument.
+$ hdc server loglevel 7
+[Fail]Usage: server loglevel [0-6]
+```
+
+> **NOTE**
+>
+> 1. This command changes only the runtime log level of the server process. It does not affect the client or device-side daemon log levels.
+>
+> 2. The change is valid only for the lifetime of the current server process. After the server restarts, its log level returns to the value configured at startup. For the configuration priority, see [Server Logs](#server-logs) and [OHOS_HDC_LOG_LEVEL](#ohos_hdc_log_level).
+>
+> 3. Setting the level to 6 (LOG_VERBOSE) also enables incremental libusb logs in the server process to help diagnose USB-related exceptions.
+>
+> 4. This command acts directly on the local server process. No target device is required.
 
 ### Quick Command Execution
 
@@ -1459,7 +1521,7 @@ hdc -l [level] [command]
 >
 > 1. When the log level is set to **6** (**LOG_LIBUSB**), incremental logs related to libusb are generated. The incremental logs are detailed and contain a large amount of data, which helps accurately diagnose USB-related exceptions in server processes. You are advised to set the log level as required. USB-related operations are mainly performed by server processes. Therefore, incremental logs are available only for server processes. Accordingly, the client logs almost do not contain incremental log information.
 >
-> 2. You can change only the log levels of the current client and server.
+> 2. The specified runtime log level applies only to the current process (client or server) and cannot change the log level of an existing process. To adjust the server log level without restarting it, run [hdc server loglevel](#dynamically-adjusting-the-server-log-level).
 
 **Return value**
 
@@ -1619,7 +1681,9 @@ For example, set **OHOS_HDC_SERVER_PORT** to **18710**.
 
 Default value: 3.
 
-Used to set the log level for the server. For details, see [Server Logs](#server-logs).
+Used to set the log level for the server at startup. For details, see [Server Logs](#server-logs).
+
+This environment variable takes effect only when the server starts. To change the log level while the server is running, use [hdc server loglevel](#dynamically-adjusting-the-server-log-level) to adjust it dynamically.
 
 ### OHOS_HDC_HEARTBEAT
 
@@ -1699,6 +1763,8 @@ The following example describes how to set environment variables by setting **OH
 | 3.1.0e | 15 or later| - The **file send** command supports the **-b** parameter. For details, see [Transferring Files](#transferring-files).<br>- The **file recv** command supports the **-b** parameter. For details, see [Transferring Files](#transferring-files).<br>- The **shell** command supports the **-b** parameter. For details, see [Running Interactive Commands](#running-interactive-commands).|
 | 3.2.0b | 20 | - The port forwarding task can listen for the IP address of the remote host. For details, see [Creating a Local Port Forwarding](#creating-a-local-port-forwarding).|
 | 3.2.0e | 26.0.0 or later| - The **shell** command supports entering an interactive shell session when the **command** parameter is omitted for the **-b** parameter. For details, see [Running Interactive Commands](#running-interactive-commands).|
+| 3.2.0g | 26.1.0 or later | - Adds the **server loglevel** command for dynamically adjusting the runtime server log level. For details, see [Dynamically Adjusting the Server Log Level](#dynamically-adjusting-the-server-log-level). |
+
 > **NOTE**
 >
 > If the current hdc version is too early, the compatibility of some functionalities may be affected. You can download the latest version based on the API version description.
@@ -2160,6 +2226,26 @@ Public key verification fails on the device side, and the current computer is re
 **Solution**
 
 Retrieve the public key file used for debugging authentication again on the device side.
+
+### E000011 Device Manufacturer-Controlled Authentication Failed
+
+**Error Message**
+
+Additional authentication failed.
+
+If a specific failure reason is available, it is appended to the error message on a new line.
+
+**Symptom**
+
+Device manufacturer-controlled authentication fails. hdc cannot complete the additional identity authentication required by the device manufacturer.
+
+**Possible Causes**
+
+The device manufacturer has enabled additional identity authentication on this device.
+
+**Solution**
+
+Contact the device manufacturer to confirm the management rules and authentication requirements for this device.
 
 ### E001000 tmode Does Not Support USB Debugging
 

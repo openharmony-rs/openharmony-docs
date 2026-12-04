@@ -6,7 +6,7 @@
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=5c6e03ec7cfff0172ce10c87fa36d9c242ac74fb translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T06:41:24.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a130063cb3a226fb67c1d4bbd12997088e8436ef translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 Starting from API version 26.0.1, you can register an external_log manager so that the application is notified to clean up files when a fault log directory in the application sandbox reaches its capacity threshold.
 
@@ -23,10 +23,12 @@ For API usage, including parameter constraints and value ranges, see [@ohos.hivi
 
 1. Create an ArkTS application project. Edit the **entry > src > main > ets > entryability > EntryAbility.ets** file and import the required modules:
 
-   <!-- @[AppEvent_Crash_Click_ArkTS_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
-
+   <!-- @[External_Log_ArkTS_Header](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
+   
    ``` TypeScript
    import { hiAppEvent, hilog } from '@kit.PerformanceAnalysisKit';
+   // ...
+   import { fileIo } from '@kit.CoreFileKit';
    ```
 
 2. In **entry > src > main > ets > entryability > EntryAbility.ets**, register an external_log manager in the **onCreate** function.
@@ -38,7 +40,7 @@ For API usage, including parameter constraints and value ranges, see [@ohos.hivi
    let deleteFiles: (files: string[]) => void = (files: string[]): void => {
      for (const file of files) {
        try {
-         fs.unlinkSync(file);
+         fileIo.unlinkSync(file);
          hilog.info(0x0000, 'testTag', `[MyLogManager] Deleted: ${file}`);
        } catch (e) {
          hilog.info(0x0000, 'testTag', `[MyLogManager] Failed to delete: ${file}, error: ${e}`);

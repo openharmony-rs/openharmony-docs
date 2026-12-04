@@ -1318,7 +1318,7 @@ Camera_ErrorCode OH_PhotoOutput_IsC2PASignatureSupported(const Camera_PhotoOutpu
 
 检查是否支持C2PA签名。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **参数：**
 
@@ -1343,7 +1343,7 @@ OH_Camera_C2PASignatureConfig* OH_Camera_C2PASignatureConfig_Create(void)
 
 创建[OH_Camera_C2PASignatureConfig](capi-oh-camera-camera-c2pasignatureconfig.md)实例。通过调用[OH_Camera_C2PASignatureConfig_Destroy](#oh_camera_c2pasignatureconfig_destroy)销毁C2PA签名配置。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **返回：**
 
@@ -1361,7 +1361,7 @@ void OH_Camera_C2PASignatureConfig_Destroy(OH_Camera_C2PASignatureConfig* config
 
 销毁[OH_Camera_C2PASignatureConfig](capi-oh-camera-camera-c2pasignatureconfig.md)实例。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **参数：**
 
@@ -1379,7 +1379,7 @@ Camera_ErrorCode OH_Camera_C2PASignatureConfig_SetAuthorName(OH_Camera_C2PASigna
 
 设置C2PA签名配置的作者名称。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **参数：**
 
@@ -1404,7 +1404,7 @@ Camera_ErrorCode OH_Camera_C2PASignatureConfig_SetAuthorID(OH_Camera_C2PASignatu
 
 设置C2PA签名配置的作者ID。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **参数：**
 
@@ -1429,7 +1429,7 @@ Camera_ErrorCode OH_PhotoOutput_ConfigureC2PASignature(Camera_PhotoOutput* photo
 
 配置C2PA签名设置。该函数用于启用或禁用C2PA签名，并可设置签名作者信息。调用该函数前，需先调用[OH_PhotoOutput_IsC2PASignatureSupported](#oh_photooutput_isc2pasignaturesupported)检查是否支持C2PA签名。
 
-**起始版本：** 26.0.1
+**起始版本：** 26.1.0
 
 **参数：**
 

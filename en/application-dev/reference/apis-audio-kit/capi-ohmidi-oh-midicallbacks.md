@@ -5,7 +5,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c7c129955ac3e0a437f10080843a22cc9c8a307d translatedAt=2026-11-03T04:31:06.176Z pushedAt=2026-11-04T03:11:47.050Z nl=1 -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:48:08.467Z pushedAt=2026-12-03T08:17:52.936Z nl=1 -->
 
 ```c
 typedef struct {...} OH_MIDICallbacks

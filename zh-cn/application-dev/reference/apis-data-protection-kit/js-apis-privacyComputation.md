@@ -9,7 +9,7 @@
 
 本模块提供隐私保护的计算能力，包括隐私目标生成、隐私搜索、搜索结果检索等，可用于在不向对方透露原始数据与数据集内容的前提下完成数据比对与检索。
 
-一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult](#privacycomputationgetsearchresult)解密结果密文得到命中结果及响应端的原始附加值。
+一次完整的隐私计算包含三个步骤：发起端调用[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成隐私目标，响应端调用[privacySearch()](#privacycomputationprivacysearch)执行隐私搜索并返回结果密文，发起端调用[getSearchResult()](#privacycomputationgetsearchresult)解密结果密文得到命中结果及响应端的原始附加值。
 
 **起始版本**：26.0.1
 
@@ -127,7 +127,7 @@ import { privacyComputation } from '@kit.DataProtectionKit';
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult](#privacycomputationgetsearchresult)进行解密。 |
+| resultCipherText | Uint8Array[] | 否 | 否 | 隐私搜索生成的结果密文数组。可通过[getSearchResult()](#privacycomputationgetsearchresult)进行解密。 |
 | valueCipherText | Uint8Array[] | 否 | 是 | 使用PIR协议进行隐私搜索时生成的值密文数组。这些密文包含与匹配元素相关的加密值。<br>**说明：** 仅PIR协议下存在，PSI协议不读取该值。 |
 
 ## SearchResult
@@ -222,7 +222,7 @@ privacySearch(privacyTarget: Uint8Array, elements: Element[], privacyProtocol: P
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| privacyTarget | Uint8Array | 是 | 由[genPrivacyTarget](#privacycomputationgenprivacytarget)生成的加密隐私目标。 |
+| privacyTarget | Uint8Array | 是 | 由[genPrivacyTarget()](#privacycomputationgenprivacytarget)生成的加密隐私目标。 |
 | elements | [Element](#element)[] | 是 | 要搜索的数据集元素。 |
 | privacyProtocol | [PrivacyProtocol](#privacyprotocol) | 是 | 隐私协议配置，需与生成隐私目标时一致。 |
 
@@ -276,7 +276,7 @@ async function search(privacyTarget: Uint8Array) {
 
 getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: PrivacyProtocol): Promise&lt;SearchResult&gt;
 
-获取隐私搜索结果与最终搜索结果。解密[privacySearch](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
+获取隐私搜索结果与最终搜索结果。解密[privacySearch()](#privacycomputationprivacysearch)返回的结果密文，获取最终匹配结果与可选的附加值。使用Promise异步回调。
 
 <!--PR1><!--PR1End-->
 
@@ -290,7 +290,7 @@ getSearchResult(privacySearchResult: PrivacySearchResult, privacyProtocol: Priva
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| privacySearchResult | [PrivacySearchResult](#privacysearchresult) | 是 | [privacySearch](#privacycomputationprivacysearch)返回的结果。 |
+| privacySearchResult | [PrivacySearchResult](#privacysearchresult) | 是 | [privacySearch()](#privacycomputationprivacysearch)返回的结果。 |
 | privacyProtocol | [PrivacyProtocol](#privacyprotocol) | 是 | 隐私协议配置，需与生成隐私目标时一致。 |
 
 **返回值**：

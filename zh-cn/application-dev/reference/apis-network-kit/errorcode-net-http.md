@@ -326,6 +326,8 @@ Operation timeout.
 
 5. 调用[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，导致域名解析到过期或错误的IP地址，连接无法建立。
 
+6. 低速超时：同时设置[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)后，整段传输的平均速率（上传与下载合并计算）持续低于lowSpeedLimit，且持续时间超过lowSpeedTime，请求被中断。
+
 **处理步骤**
 
 1. 检查网络连接状态，确认网络稳定。
@@ -337,6 +339,8 @@ Operation timeout.
 4. 检查是否通过[connection.addCustomDnsRule](js-apis-net-connection.md#connectionaddcustomdnsrule11)设置了自定义DNS规则，若设置的IP地址已过期或错误，调用[removeCustomDnsRule](js-apis-net-connection.md#connectionremovecustomdnsrule11)或[clearCustomDnsRules](js-apis-net-connection.md#connectionclearcustomdnsrules11)清除规则后重试。
 
 5. 可查看日志关键词"HttpClient CURLcode result 28"定位该错误。
+
+6. 检查[lowSpeedLimit](js-apis-http.md#httprequestoptions)和[lowSpeedTime](js-apis-http.md#httprequestoptions)配置是否合理：若可接受较低的传输速率，可调低lowSpeedLimit或增大lowSpeedTime；若不需要低速检测，不设置这两个参数即可。
 
 ## 2300047 重定向次数达到最大值
 

@@ -5122,3 +5122,123 @@ struct Index {
   }
 }
 ```
+
+## registerApplicationShortcut
+
+static registerApplicationShortcut(value: string | FunctionKey, keys: Array\<ModifierKey\>, callback: Callback\<ApplicationShortcutCallbackInfo\>): number
+
+注册应用级快捷键。快捷键在应用内全局生效，每次注册返回一个应用内唯一的正整数注册标识符。
+
+同一个快捷键的多次注册均被保留，按键时所有未注销绑定的回调均触发。注册标识符在应用运行期间不复用。
+
+> **说明：**
+>
+> 该接口不支持在[卡片](../../form/formkit-overview.md)渲染容器<!--Del-->和[DynamicComponent](./arkui-ts/ts-container-dynamic-component-sys.md)<!--DelEnd-->中调用。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填   | 说明                                     |
+| ----- | ------------------------------------- | ---- | ---------------------------------------- |
+| value | string \| [FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10) | 是 | 热键的单个字符（可以通过键盘输入的字符）或[FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10)。 |
+| keys  | Array\<[ModifierKey](./arkui-ts/ts-appendix-enums.md#modifierkey10)> | 是 | 热键组合。仅当value为[FunctionKey](./arkui-ts/ts-appendix-enums.md#functionkey10)的情况下keys的值可以为空。 |
+| callback  | Callback\<[ApplicationShortcutCallbackInfo](./arkts-apis-uicontext-i.md#applicationshortcutcallbackinfo)\> | 是    | 快捷键触发时的回调函数，回调参数包含触发该快捷键的UI实例对应的[UIContext](arkts-apis-uicontext-uicontext.md)。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| number | 本次快捷键绑定的唯一注册标识符（正整数）。返回0表示注册失败。 |
+
+**示例：**
+
+```ts
+import { UIContext } from '@kit.ArkUI';
+import { ApplicationShortcutCallbackInfo } from '@ohos.arkui.UIContext';
+
+@Entry
+@Component
+struct MultiBindingExample {
+  private firstId: number = 0;
+  private secondId: number = 0;
+  @State message: string = 'ready';
+
+  aboutToAppear() {
+    // 第一次注册Ctrl+S
+    this.firstId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
+      (info: ApplicationShortcutCallbackInfo) => {
+        console.info('first Ctrl+S triggered');
+      });
+
+    // 第二次注册Ctrl+S，两次注册均保留，按键时两个回调均触发
+    this.secondId = UIContext.registerApplicationShortcut('S', [ModifierKey.CTRL],
+      (info: ApplicationShortcutCallbackInfo) => {
+        console.info('second Ctrl+S triggered');
+      });
+  }
+
+  build() {
+    Column({ space: 10 }) {
+      Text(this.message)
+        .fontSize(20)
+      Button('注销第二次注册')
+        .onClick(() => {
+          if (this.secondId > 0) {
+            UIContext.unregisterApplicationShortcut(this.secondId);
+            this.secondId = 0;
+            this.message = 'second ApplicationShortcutCallback unregistered';
+          }
+        })
+      Button('注销第一次注册')
+        .onClick(() => {
+          if (this.firstId > 0) {
+            UIContext.unregisterApplicationShortcut(this.firstId);
+            this.firstId = 0;
+            this.message = 'first ApplicationShortcutCallback unregistered';
+          }
+        })
+    }
+    .margin(20)
+  }
+
+  aboutToDisappear() {
+    if (this.firstId > 0) {
+      UIContext.unregisterApplicationShortcut(this.firstId);
+    }
+    if (this.secondId > 0) {
+      UIContext.unregisterApplicationShortcut(this.secondId);
+    }
+  }
+}
+```
+
+## unregisterApplicationShortcut
+
+static unregisterApplicationShortcut(registrationId: number): void
+
+注销指定注册标识符对应的应用级快捷键绑定。仅移除该标识符对应的绑定，其他绑定不受影响。标识符不存在或已注销时，不执行任何操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填   | 说明                                     |
+| ----- | ------------------------------------- | ---- | ---------------------------------------- |
+| registrationId | number | 是 | 注册快捷键时返回的注册标识符。 |
+
+**示例：**
+
+完整示例请参考[registerApplicationShortcut](#registerapplicationshortcut)的示例。

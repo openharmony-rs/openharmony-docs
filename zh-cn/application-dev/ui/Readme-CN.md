@@ -130,15 +130,15 @@
     - [Router切换Navigation](arkts-router-to-navigation.md)
   - 组件布局<!--arkts-layout-development-->
     - [布局概述](arkts-layout-development-overview.md)
-    - 构建布局<!--arkts-build-layout-->
-      - [线性布局 (Row/Column)](arkts-layout-development-linear.md)
-      - [层叠布局 (Stack)](arkts-layout-development-stack-layout.md)
-      - [弹性布局 (Flex)](arkts-layout-development-flex-layout.md)
-      - [相对布局 (RelativeContainer)](arkts-layout-development-relative-layout.md)
-      - [栅格布局 (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
-      - [动态布局 (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
-      - [容器断点 (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1-->
-      - [选项卡 (Tabs)](arkts-navigation-tabs.md)<!--RP1End-->
+    - [线性布局 (Row/Column)](arkts-layout-development-linear.md)
+    - [层叠布局 (Stack)](arkts-layout-development-stack-layout.md)
+    - [弹性布局 (Flex)](arkts-layout-development-flex-layout.md)
+    - [相对布局 (RelativeContainer)](arkts-layout-development-relative-layout.md)
+    - [栅格布局 (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
+    - [动态布局 (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
+    - [容器断点 (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1-->
+    - [选项卡 (Tabs)](arkts-navigation-tabs.md)<!--RP1End-->
+    - [安全区域延伸](arkts-layout-development-safearea-expand.md)
   - 列表与网格<!--arkts-list-and-grid-->
     - [列表与网格概述](arkts-list-grid-development-overview.md)
     - [创建列表 (List)](arkts-layout-development-create-list.md)
@@ -344,6 +344,7 @@
     - [采集控件树信息](ndk-ui-info-collect-tree.md)
     - [采集图文信息](ndk-ui-info-collect-text-image.md)
     - [注入控件命令](ndk-ui-command-injection.md)
+    - [注入交互命令](ndk-ui-event-injection.md)
     - [监听页面变化事件](ndk-ui-content-change-event.md)
     - [监听全局手势](ndk-sense-gestures-and-events.md)
     - [UI结构化数据映射附录](ndk-ui-appendix.md)

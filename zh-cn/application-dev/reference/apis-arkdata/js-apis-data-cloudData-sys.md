@@ -109,6 +109,7 @@ let extraData: cloudData.ExtraData = {
 | finishTime | Date                                                         | 否   | 否   | 最近一次端云同步的结束时间。 |
 | code       | [relationalStore.ProgressCode](arkts-apis-data-relationalStore-e.md#progresscode10) | 否 | 否 | 最近一次端云同步的结果。 |
 | syncStatus<sup>18+</sup> | [SyncStatus](#syncstatus18) | 否 | 是 | 最近一次端云同步的状态，默认值为cloudData.SyncStatus.RUNNING。 |
+| message | string | 否 | 是 | 表示发生错误时的详细错误信息，仅当code为**错误码**（即为除**ProgressCode.SUCCESS**之外的其他值）时才有具体信息，否则为空字符串。<br>默认值为""。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此字段仅可在Stage模型下使用。 |
 
 ## DBSwitchInfo<sup>23+</sup>
 

@@ -6,7 +6,7 @@
 <!--Designer: @lingminghw-->
 <!--Tester: @RayShih-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=906890335bf480362f63f05961ebc2618e5bb601 translatedAt=2026-07-02T12:58:09.556Z pushedAt=2026-07-03T10:42:31.353Z -->
+<!-- md-trans-meta sourceCommit=369cfd87d8055df3ba6337ec7d0b273602badcbb translatedAt=2026-12-02T08:05:55.852Z nl=2 -->
 
 Purgeable Memory refers to memory that can be discarded at any time. This memory area is used to store data that can be easily reconstructed through recalculation. The data can be directly released when the system is low on memory and reconstructed when the user accesses it again. Purgeable Memory is suitable for storing large blocks (at least 4 KB) of data with low recovery cost. It is reclaimed with priority when the system is under high memory pressure (here, it refers to dropping anonymous pages in a manner similar to file pages, rather than compressing them). When used again, the user needs to restore the data themselves before use.
 

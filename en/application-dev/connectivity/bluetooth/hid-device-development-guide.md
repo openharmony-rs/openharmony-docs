@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to register the local device as a Bluetooth HID device, such as a keyboard or mouse, connect to an HID host, and send and receive HID reports."
+keywords: ["Bluetooth HID", "HID device registration", "HID host", "HID report descriptor", "sendReport", "replyReport", "GET_REPORT events", "SET_REPORT events"]
+doctype: guide
+status: active
+---
+
 # HID Device Development
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +14,7 @@
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=1cdd305776bcaacdd45f57f863b06eb9c8b2cb12 translatedAt=2026-08-19T07:05:20.769Z pushedAt=2026-08-19T07:43:04.433Z -->
+<!-- md-trans-meta sourceCommit=2a27a7bd8bdf9a6e8e808a59a7362c8d6aa8dd16 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Overview
 
@@ -25,6 +33,10 @@ Either the HID device or the HID host can actively disconnect. The application n
 ### Requesting Bluetooth Permissions
 
 The **ohos.permission.ACCESS_BLUETOOTH** permission must be requested. For details about how to configure and request permissions, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md) and [Requesting User Authorization](../../security/AccessToken/request-user-authorization.md).
+
+### Checking Whether Bluetooth Is Supported
+
+Call [isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported) to check whether the device supports Bluetooth. Proceed with the following steps only if Bluetooth is supported; otherwise, do not use the related APIs.
 
 ### Importing Required Modules
 
