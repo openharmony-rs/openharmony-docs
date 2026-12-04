@@ -863,8 +863,6 @@ typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData)
 
 OH_AVCodec实例由于资源压力被系统回收，例如：硬件解码资源或内存占用率高，影响系统体验。该函数指针将被调用。调用该回调后，[OH_VideoDecoder_Destroy](#oh_videodecoder_destroy)可以正常调用。对编解码器的任何其他接口调用都返回AV_ERR_RECLAIM。用户收到回调后，需要及时释放业务对象。如果还需要解码，请重新创建解码器实例。
 
-**系统能力：** SystemCapability.Multimedia.Media.VideoDecoder
-
 **起始版本：** 26.1.0
 
 **参数：**
@@ -883,8 +881,6 @@ OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCod
 **描述**
 
 视频解码器注册回收回调函数，使应用能够在解码实例被系统回收时收到通知。该接口必须在[OH_VideoDecoder_Prepare](#oh_videodecoder_prepare)之前调用。注册成功后不允许重复注册，但在[OH_VideoDecoder_Reset](#oh_videodecoder_reset)成功后允许重新注册。只有已注册回收回调的实例才会进入回收候选名单，并在实例被回收后回调通知。
-
-**系统能力：** SystemCapability.Multimedia.Media.VideoDecoder
 
 **起始版本：** 26.1.0
 
