@@ -30,9 +30,9 @@ The passed-in parameter is invalid.
 
 **Solution**
 
-1. Before calling [unregisterSuspendStateObserver](js-apis-resourceschedule-suspendManager-sys.md#suspendmanagerunregistersuspendstateobserver) to unregister the listener, ensure that registration has been completed using [registerSuspendStateObserver](js-apis-resourceschedule-suspendManager-sys.md#suspendmanagerregistersuspendstateobserver).
-2. When calling the registering API, ensure that the **stateList** parameter is not null and that all array elements are valid enumerated values in [FreezeState](js-apis-resourceschedule-suspendManager-sys.md#freezestate).
-3. Before calling [getSuspendStateByPidList](js-apis-resourceschedule-suspendManager-sys.md#suspendmanagergetsuspendstatebypidlist) to query the state, verify that all PIDs in **pidList** correspond to valid processes that actually exist in the current system.
+1. Before calling **unregisterSuspendStateObserver** to unregister the listener, ensure that registration has been completed using **registerSuspendStateObserver**.
+2. When calling the registering API, ensure that the **stateList** parameter is not null and that all array elements are valid enumerated values in **FreezeState**.
+3. Before calling **getSuspendStateByPidList** to query the state, verify that all PIDs in **pidList** correspond to valid processes that actually exist in the current system.
 
 ## 31800006 Failed to Obtain the Frozen Management Service
 
