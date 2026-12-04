@@ -1365,7 +1365,7 @@ sidebarResizable(value: Optional\<boolean>)
 > **说明：**
 >
 > - 开启无级拖拽功能时，需要同时设置[sidebarDivider](#sidebardivider)属性显示侧边页签栏分割线，否则无级拖拽功能不生效。
-
+>
 > - 开启无级拖拽功能后，若同时通过[showSidebarControlButton](#showsidebarcontrolbutton)设置了显示侧边页签栏的展开或收起按钮，则可以通过拖拽分割线将侧边页签栏切换至隐藏状态。
 
 **起始版本：** 26.1.0
