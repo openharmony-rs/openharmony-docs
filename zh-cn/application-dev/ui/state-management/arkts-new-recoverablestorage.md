@@ -84,9 +84,15 @@ onCreate(): void {
 
 ```json5
 {
-  "name": "EntryAbility",
-  "recoverable": true,
-},
+  "module": {
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "recoverable": true,
+      },
+    ],
+  }
+}
 ```
 
 完成上述配置后，应用发生JS_ERROR或APP_FREEZE异常退出时自动保存，并在系统自动重启后恢复。
