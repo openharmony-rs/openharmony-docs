@@ -13,15 +13,15 @@ profiler子命令（别名`prof`）是mem-analyzer工具的采集入口，通过
 >
 > profiler子命令在PC侧封装了设备侧的[hiprofiler](hiprofiler.md)、[hidumper](hidumper.md)采集命令，自动完成目标设备选择、应用拉起、数据拉取与报告生成；如需在设备侧手动执行采集命令，可直接使用hiprofiler或hidumper。
 >
-> profiler子命令只负责采集，不直接分析本地文件。采集到的文件如需单独分析，可使用trace、tshandle或jsleak子命令，详见[使用trace分析native内存日志](mem-analyzer-trace.md)、[使用tshandle分析跨语言内存日志](mem-analyzer-tshandle.md)、[使用jsleak分析ArkTS堆快照](mem-analyzer-jsleak.md)。
+> profiler子命令只负责采集，是否在采集完成后自动调用对应的分析子命令生成HTML报告由`-o`参数控制（见[参数列表](#参数列表)）。采集到的文件如需单独分析，也可使用trace、tshandle或jsleak子命令，详见[使用trace分析native内存日志](mem-analyzer-trace.md)、[使用tshandle分析跨语言内存日志](mem-analyzer-tshandle.md)、[使用jsleak分析ArkTS堆快照](mem-analyzer-jsleak.md)。
 
 ## 环境要求
 
-- **安装hdc工具**：profiler通过hdc与设备通信，需安装OpenHarmony SDK工具链并将hdc所在目录加入系统PATH环境变量。可在命令行运行`hdc version`验证是否安装成功。
+- **安装hdc工具**：profiler通过[hdc](hdc.md)与设备通信，需安装OpenHarmony SDK工具链并将hdc所在目录加入系统PATH环境变量。可在命令行运行`hdc version`验证是否安装成功。
 - **连接设备**：通过USB连接OpenHarmony设备，并在开发者选项中开启USB调试。可在命令行运行`hdc list targets`验证设备是否连接成功，连接成功会输出设备序列号。
 - **设备API版本满足要求**：各采集类型对设备API版本的要求见[采集类型说明](#采集类型说明)。
 - **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集其余类型（`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`）数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
-- **目标应用签名**：非root设备上无法采集release签名应用，会提示`permission check failed`错误；请使用debug签名版本的应用，或在已root的设备上采集。
+- **目标应用签名**：非root设备上无法采集release签名应用，会提示`permission check failed`错误；请使用debug签名版本的应用，或在已root的OpenHarmony设备上采集。
 
 ## 参数列表
 
@@ -41,10 +41,10 @@ profiler子命令支持的参数及其功能如下：
 | `-t <SECONDS>` | 采集时长，单位秒，默认120（对`snapshot`采集类型不生效）。`snapshot`类型不指定该参数时为单次导出；指定后进入持续采集模式。其他类型为指定[hiprofiler](hiprofiler.md)采集时长。 |
 | `--device <ID>` | 目标设备序列号，取值为`hdc list targets`的输出。仅连接1台设备时可省略；连接2台及以上设备时必填；`hdc list targets`输出无法唯一确定目标设备时也需指定，详见[运行流程](#运行流程)。 |
 | `-d, --out-dir <DIR>` | 输出目录，默认当前目录下的`out`目录。 |
-| `-o, --auto-open` | 采集完成后生成并在默认浏览器中打开HTML分析报告。 |
+| `-o, --auto-open` | 采集完成后自动调用对应的分析子命令生成HTML分析报告，并在默认浏览器中打开。 |
 | `-S, --so-dir <DIR>` | native `.so`符号表目录，用于离线符号化。对`snapshot`类型无效，对其他类型在`-o`生成报告时透传给trace或tshandle。 |
-| `--sourcemap <PATH>` | sourceMap文件或目录（含`sourceMaps.map`），用于还原混淆的源码路径。`-o`生成报告时对`snapshot`及句柄类（`globalhandle`、`allhandle`、`localhandle`）类型生效；`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型请勿指定，trace子命令不支持该参数，指定后会导致报告生成失败。 |
-| `--namecache <PATH>` | nameCache文件或目录（含`nameCache.json`），用于还原混淆的函数或属性名。`-o`生成报告时对`snapshot`及句柄类（`globalhandle`、`allhandle`、`localhandle`）类型生效；`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型请勿指定，trace子命令不支持该参数，指定后会导致报告生成失败。 |
+| `--sourcemap <PATH>` | sourceMap文件或目录（含`sourceMaps.map`），用于还原混淆的源码路径。`-o`生成报告时对`snapshot`及句柄类（`globalhandle`、`allhandle`、`localhandle`）类型生效；`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型请勿指定，指定后会导致报告生成失败，原因见[分析报告说明](#分析报告说明)。 |
+| `--namecache <PATH>` | nameCache文件或目录（含`nameCache.json`），用于还原混淆的函数或属性名。`-o`生成报告时对`snapshot`及句柄类（`globalhandle`、`allhandle`、`localhandle`）类型生效；`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型请勿指定，指定后会导致报告生成失败，原因见[分析报告说明](#分析报告说明)。 |
 | `--list-apps` | 列出设备上已安装的应用后退出，不执行采集。 |
 | `-h, --help` | 显示帮助信息。 |
 
@@ -79,7 +79,7 @@ profiler子命令支持的参数及其功能如下：
 
 ### 查询并匹配目标应用
 
-通过`bm dump -a -l`查询设备已安装应用列表，将用户传入的`<目标应用>`与应用包名或应用名进行匹配：
+工具通过`bm dump -a -l`查询设备已安装应用列表，将用户传入的`<目标应用>`与应用包名或应用名进行匹配：
 
 - **精确匹配**：传入的名称与某个应用的包名或应用名完全一致（大小写不敏感）时，直接使用该包名。
 - **模糊匹配**：传入的名称是某个应用名的子串时，匹配该应用。若匹配到多个应用，会列出候选并要求提供更精确的名称。
