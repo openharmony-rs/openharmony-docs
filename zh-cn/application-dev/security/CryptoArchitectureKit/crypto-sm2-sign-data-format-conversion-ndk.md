@@ -7,7 +7,7 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API版本20开始，支持该算法。
+从API版本20开始，支持SM2签名数据格式转换。
 
 当前支持DER格式与r、s格式互转的能力。
 

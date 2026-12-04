@@ -7,7 +7,7 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API版本20开始，支持该算法。
+从API版本20开始，支持SM2密文格式转换。
 
 当前支持的SM2密文格式为国密标准的ASN.1格式，其中各参数组合顺序为C1C3C2，具体参数含义请参考非对称密钥加解密算法规格中的[SM2](crypto-encryption-decryption.md#sm2)。
 
