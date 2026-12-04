@@ -260,6 +260,8 @@ enum InputMethod_ErrorCode
 | OH_INPUTMETHOD_ERR_NOT_DEFAULT_IME = 12800010 | 当前输入法应用不是系统配置的默认输入法。当调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求翻译输入能力时，若当前输入法不是系统配置的默认输入法，将返回此错误码。 |
 | OH_INPUTMETHOD_ERR_EDITABLE = 12800016 | 输入框处于非编辑态。输入框可能仍保持绑定，不能将此错误等同于已解绑。 |
 | OH_INPUTMETHOD_ERR_INPUT_TYPE_NOT_SUPPORTED = 12800029 | 输入类型不支持。当请求的输入能力类型在当前输入法中未配置对应子类型时返回此错误码。典型场景：调用[OH_InputMethod_InputMethodProxy_RequestSystemInputCapability](capi-inputmethod-inputmethod-proxy-capi-h.md#oh_inputmethod_inputmethodproxy_requestsysteminputcapability)请求翻译输入能力时，当前输入法未配置翻译子类型。 |
+| IME_ERR_WINDOW_NOT_EXIST = 12800030 | 指定窗口不存在。可能是传入的windowId对应的窗口已销毁、尚未创建或不属于当前用户，请确认窗口ID的有效性。<br>**起始版本：** 26.1.0 |
+| IME_ERR_WINDOW_NOT_SUPPORT_OPERATION = 12800031 | 指定窗口不支持此操作。典型场景：同一应用进程存在多个窗口，无法唯一确定目标编辑对象。<br>**起始版本：** 26.1.0 |
 | IME_ERR_NULL_POINTER = 12802000 | 空指针异常。可能是传入的参数为空指针，请检查输入参数是否正确初始化。部分C API接口收到NULL指针参数时返回此错误码。开发者应在调用接口前确保所有指针参数均为非NULL。 |
 | IME_ERR_QUERY_FAILED = 12802001 | 查询失败。可能是查询条件无效或目标数据不存在，请检查查询参数和数据状态。该错误码在Get类接口的查询条件与实际数据不匹配时返回，典型场景：OH_PrivateCommand_GetBoolValue在value实际类型为int32_t时调用，将返回此错误码表示类型不匹配——命令中没有布尔值。 |
 
