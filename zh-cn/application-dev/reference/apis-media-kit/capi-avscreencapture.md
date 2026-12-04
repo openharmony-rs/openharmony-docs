@@ -12,7 +12,7 @@
 
 开发者可根据实际的开发需求，参考对应的开发指南及样例：
 
-- [AVScreenCapture录屏基础流程(C/C++)](../../media/media/avscreencapture-c-basic-process.md)
+[AVScreenCapture录屏基础流程(C/C++)](../../media/media/avscreencapture-c-basic-process.md)
 
 **起始版本：** 10
 
