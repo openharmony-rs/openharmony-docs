@@ -80,13 +80,13 @@ A type of ArkTS widget that supports only UI components and layout capabilities.
 
   The host application that displays widget content and interacts directly with users. It supports adding, removing, displaying, and positioning widgets. Currently, only system applications can act as widget hosts. The desktop application is a typical widget host.
 
-### Widget Provider
-
-  An application or atomic service that provides widget content. The widget provider is responsible for implementing the widget UI, updating data, handling user interactions, and implementing the FormExtensionAbility lifecycle to create, update, and delete widgets.
-
 ### Widget Manager
 
 A system service that manages widget information across the device and serves as the bridge between widget providers and widget hosts. It provides widget hosts with capabilities such as querying, adding, and removing widgets, and notifies widget providers when widgets are added, removed, refreshed, or clicked. It also manages widget objects and periodic widget refreshes.
+
+### Widget Provider
+
+  An application or atomic service that provides widget content. The widget provider is responsible for implementing the widget UI, updating data, handling user interactions, and implementing the FormExtensionAbility lifecycle to create, update, and delete widgets.
 
 ### Widget Rendering Service
 
