@@ -14,7 +14,9 @@
 
 在CMake脚本中链接动态库
 
-```c
+<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/RequestMediaAssetsCppSample/entry/src/main/cpp/CMakeLists.txt) --> 
+
+```cmake
 target_link_libraries(sample PUBLIC libmedia_asset_manager.so)
 ```
 
