@@ -68,7 +68,7 @@ This API is used only in Stage Mode, but the current Mode is FA.
 
 **错误描述**
 
-当前为FA工程，但使用的接口为Stage工程接口。
+当前为FA工程，但使用的接口为Stage模型接口。
 
 **可能原因**
 
@@ -122,7 +122,7 @@ The {apiName} API is supported since SDK version {sinceVersion}. However, the cu
 
 方案二：更换为低版本兼容的替代接口。        
 
-## 11706012 @Available接口在低版本设备上运行存在兼容性风险
+## 11706012 @Available装饰器标注的接口在低版本设备上运行存在兼容性风险
 
 **错误信息**
 
@@ -130,7 +130,7 @@ The {apiName} API is available since SDK version {sinceVersion}. However, the cu
 
 **错误描述**
 
-应用调用@Available标注的高版本接口在低版本设备上运行，存在兼容性风险。
+应用调用@Available装饰器标注的高版本接口在低版本设备上运行，存在兼容性风险。
 
 **可能原因**
 
@@ -189,7 +189,7 @@ apiAvailable接口参数格式不符合规范，包括：参数包含非法字�
 2. 根据参数类型修正版本号：
    - 整数格式：取值范围为1~25，例如：`apiAvailable(12)`。
    - M.S.F格式：M>=26且M<=99，S和F为0~99的整数，例如：`apiAvailable("26.0.1")`。
-   - 版本范围表达式：仅允许使用数字、点和括号，例如：`apiAvailable("26.0.0")`。
+   - 版本范围表达式：仅允许使用数字、点和括号，例如：`apiAvailable("6.1.1(24)")`。
 
 3. 确保参数不为null或undefined。
 
@@ -273,7 +273,7 @@ The runtime OS for the current project is {runtimeOS}. @Available is not support
 
 1. 根据错误信息中的{runtimeOS}确认当前项目的运行操作系统，根据{osName}定位@Available装饰器中不合规的操作系统名称。
 
-2. 将@Available装饰器中的操作系统名称替换为与项目运行时匹配的正确名称，例如：项目运行时为OpenHarmony时，使用`@Available({minApiVersion: "OpenHarmony"})`。
+2. 将@Available装饰器中的操作系统名称替换为与项目运行时匹配的正确名称，例如：项目运行时为OpenHarmony时，使用`@Available({minApiVersion: "OpenHarmony 22"})`。
 
 3. 确认操作系统名称拼写正确，且为当前运行时所支持的名称。
 
