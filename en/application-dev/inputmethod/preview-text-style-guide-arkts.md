@@ -120,3 +120,5 @@ private async connectEditor(): Promise<void> {
 The following shows the edit box in the sample after it receives preview text and styles.
 
 ![Preview text styles in the edit box](figures/preview-text-style-js.gif)
+
+<!--no_check-->

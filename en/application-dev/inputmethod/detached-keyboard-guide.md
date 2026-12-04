@@ -439,3 +439,5 @@ public switchToFixedPanel(): void {
 ## Result
 
 ![Detached keyboard](./figures/detached_keyboard.jpeg)
+
+<!--no_check-->

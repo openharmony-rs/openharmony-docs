@@ -59,7 +59,7 @@ The procedure is the same as that in [Method 1](#method-1-creating-a-shared-pack
 The procedure is the same as that in [Method 1](#method-1-creating-a-shared-package). Follow step 1 for creating a shared package.<br>
 
 **2. Create a HAR module.**<br>
-Create a **library** directory in the project root directory. Right-click the directory and choose **New** > **Module** > **Static Library**. Enter a **Module name** (for example, **formhar**) and click **Finish** to create the HAR module in the **library** directory. For details about how to create a HAR module, see [Developing a HAR](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-har).<br>
+Create a **library** directory in the project root directory. Right-click the directory and choose **New** > **Module** > **Static Library**. Enter a **Module name** (for example, **formhar**) and click **Finish** to create the HAR module in the **library** directory. For details about how to create a HAR module, see [Developing a Static Shared Package](https://developer.huawei.com/consumer/en/doc/doccenter-deveco-studio/ide-har).<br>
 
 ![WidgetCreateProject](figures/creating-a-widget-in-a-har-package_1.png)
 

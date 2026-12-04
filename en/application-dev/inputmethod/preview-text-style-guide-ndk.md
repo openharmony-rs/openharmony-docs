@@ -90,3 +90,5 @@ return OH_TextEditorProxy_SetFinishTextPreviewFunc(textEditorProxy, FinishTextPr
 The following shows the C edit box running in the same sample.
 
 ![Preview text styles in the C edit box](figures/preview-text-style-c.gif)
+
+<!--no_check-->
