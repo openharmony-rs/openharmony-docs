@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @li-weifeng2024-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=7997bb31e9ede0a5765781d3a2b777caea43c656 translatedAt=2026-12-01T03:40:15.077Z pushedAt=2026-12-02T10:46:06.266Z nl=1 -->
 
 Both explicit [Want](../reference/apis-ability-kit/js-apis-app-ability-want.md) and implicit [Want](../reference/apis-ability-kit/js-apis-app-ability-want.md) can be used to match an application component to start based on certain rules. These rules determine how the parameters set in [want](../reference/apis-ability-kit/js-apis-app-ability-want.md) match the configuration file declared by the target application component.
 
@@ -54,7 +55,7 @@ Get familiar with the following about implicit Want:
 
 The system matches the **want** parameter (including the **action**, **entities**, **uri**, **type**, and **parameters** attributes) passed by the caller against the **skills** configuration (including the **actions**, **entities**, **uris**, and **type** attributes) of the application components. If none of the five attributes in the **want** parameter is configured, implicit matching fails.
 - If the **linkFeature** field in **parameters** is not null, a matching against **linkFeature** is carried out preferentially.
-  - If **linkFeature** is matched and **uri** or **type** in the **want** parameter is configured, the system continues to match **uri** or **type**. If they are matched, the implicit matching is successful. Otherwise, the matching fails. If neither **uri** nor **type** in the **want** parameter is configured, the implicit matching is successful.
+  - If **linkFeature** match succeeds and **uri** or **type** is configured in the **want**, matching of the **uri** and **type** attributes continues. If they all match succeeds, the implicit matching succeeds; otherwise, the match fails. If **uri** and **type** are not configured in the **want**, the implicit matching succeeds.
   - If **linkFeature** is not matched, no matching is performed and the matching fails.
 - If the **linkFeature** field in **parameters** is not specified or is null, the matching is successful only when the **action**, **entities**, **uri**, and **type** attributes are all matched.
 
@@ -155,11 +156,11 @@ The matching rules are as follows:
 
 - If **pathRegex** of **s_uri** is not null and **w_uri** meets the regular expression of **s_uri**, the matching is successful. Otherwise, the matching fails.
 
-> **NOTE**<br>
+> **NOTE**
 >
-> The **scheme**, **host**, **port**, **path**, **pathStartWith**, and **pathRegex** attributes of **uris** under **skills** of an application component are concatenated. If **path**, **pathStartWith**, and **pathRegex** are declared in sequence, **uris** can be concatenated into the following expressions:
+> The **scheme**, **host**, **port**, **path**, **pathStartWith**, and **pathRegex** attributes in the **uris** of the **skills** configuration of the application component to be matched are concatenated. If the **path**, **pathStartWith**, and **pathRegex** attributes are declared in sequence, **uris** are concatenated into the following four types of expressions:
 >
-> - **Prefix URI expression**: When only **scheme**, a combination of **scheme** and **host**, or a combination of **scheme**, **host**, and **port** is configured in the configuration file, the matching is successful if a URI prefixed with the configuration file is passed in.
+> - **Prefix uri expression**: When the configuration file configures only **scheme**, or only **scheme** and **host**, or only **scheme**, **host**, and **port**, the parameter passes in a Uri prefixed with the configuration file.
 >     * `scheme://`
 >     * `scheme://host`
 >     * `scheme://host:port`
@@ -167,7 +168,8 @@ The matching rules are as follows:
 > - **Prefix expression**: `scheme://host:port/pathStartWith`
 > - **Regular expression**: `scheme://host:port/pathRegex`
 >
-> For system applications, **scheme** of their URIs starts with **ohos**, for example, **ohosclock://**. The URI of a third-party application cannot be the same as that of a system application. Otherwise, the third-party application cannot be started using the URI.
+> The **scheme** prefixed with `ohos` is reserved by the system, for example, `ohosclock://`. It is recommended that third-party application components avoid using `ohos` as the prefix when configuring **scheme**; otherwise, the target component may fail to be started through the uri.
+<!--RP1--><!--RP1End-->
 
 **Figure 5** Example of the matching rules of uri in the want parameter
 
@@ -195,9 +197,9 @@ The matching rules are as follows:
 >
 > The linkFeature matching rules described below apply to the scenario where **parameters** in the **want** parameter contains the **linkFeature** key and the value of the key is not null.
 
-The system matches **parameters** in the **want** parameter passed by the caller against **uris** under **skills** of the application components. To simplify the description, **linkFeature** in the **want** parameter passed in by the caller is called **w_linkFeature**. The matching rules are as follows:
-- If both **uri** and **type** in the **want** parameter are null, only **linkFeature** is used for matching. If the value of **w_linkFeature** matches that of **s_uri**, the matching is successful. Otherwise, the matching fails.
-- If **uri** or **type** in the **want** parameter is not null, the system matches **linkFeature**, **uri**, and **type** in sequence. For details, see [Matching Rules of uri and type in the want Parameter](#matching-rules-of-uri-and-type-in-the-want-parameter). If all the three fields are matched, the matching is successful. Otherwise, the matching fails.
+Pass the caller-provided **parameters** of the **want** parameter to match against the **uris** in the **skills** configuration of the application component to be matched. To simplify the description, the **linkFeature** parameter in the **want** parameter passed in by the caller is called w_linkFeature. The specific matching rule is as follows:
+- If both **uri** and **type** in the **want** parameter are empty, only **linkFeature** is matched. The match succeeds when w_linkFeature and the **linkFeature** of s_uri are the same; otherwise, the match fails.
+- If **uri** or **type** in the **want** parameter is not empty, **linkFeature**, **uri**, and **type** are matched in sequence (see [Matching Rules of uri and type in the want Parameter](#matching-rules-of-uri-and-type-in-the-want-parameter)). The match succeeds when all three fields match succeeds; otherwise, the match fails.
 
 
 

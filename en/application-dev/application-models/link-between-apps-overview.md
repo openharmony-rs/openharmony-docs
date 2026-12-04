@@ -1,11 +1,12 @@
-# Overview of Application Redirection
+# Application Redirection Overview
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=4bad8126d6f63924da12d96cf1b3dfae2cb11cb2 translatedAt=2026-12-01T03:45:47.377Z pushedAt=2026-12-03T08:50:09.516Z nl=1 -->
 
 Application redirection enables users to jump from one application to another to transfer data or perform a specific action. It improves the convenience and smoothness of user interactions.
 
@@ -23,16 +24,15 @@ Application redirection is widely used in social media sharing and marketing pro
 
     > **NOTE**
     >
-    > Starting from API version 12, it is not recommended that third-party applications start other applications by specifying an ability (implicit Want mode). For details about how to switch from the implicit Want mode to the [linking mode](app-startup-overview.md#application-links), see [Switching from Explicit Want Redirection to Linking Redirection](uiability-startup-adjust.md).
+    > Starting from API version 12, it is no longer recommended that third-party applications start other applications by specifying an Ability (that is, the explicit Want mode). For details about how to switch from specifying an Ability to specifying [application links](app-startup-overview.md#application-links), see [Switching from Explicit Want Redirection to Application Linking Redirection](uiability-startup-adjust.md).
 
-    - Specifying an application link (recommended): Use [openLink](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) or [startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) to specify an [application link](app-startup-overview.md#application-links) and start the target application page.
+    - Specified app link (recommended): Use the [openLink()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#openlink12) or [startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) interface to specify the [app link](app-startup-overview.md#application-links) and launch the target application page.
 
-    - Specifying an ability (not recommended): Use [startAbility](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) to specify an ability and explicitly start the target application page. This is the explicit Want mode.
+
+    - Specified ability (not recommended): Use the [startAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#startability) API to specify a specific ability (that is, explicit Want mode) and launch the target application page.
+
 
 
 - [Starting an Application of the Specified Type](start-intent-panel.md): The caller application starts a vertical domain panel based on the specified application type. The panel displays all the vertical applications that can handle the intent, and users can choose to open one of them.
 
 
-## Typical Scenario: Starting a System Application
-
-Starting a system application is a typical scenario of application redirection. The system provides some capabilities and interfaces for you to quickly implement system application redirection while ensuring access security. For details, see [Starting a System Application](system-app-startup.md).

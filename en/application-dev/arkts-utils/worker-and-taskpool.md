@@ -5,7 +5,7 @@
 <!--Designer: @huanghello-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=5f2bc820d02c0fb06b1bd1ea2345bc0bf048c408 translatedAt=2026-11-04T09:40:56.539Z pushedAt=2026-11-04T09:42:49.757Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2e8070c3477b1302e6328ffb1d2c3a6830be155c translatedAt=2026-12-01T04:34:58.342Z pushedAt=2026-12-02T07:41:15.840Z nl=1 -->
 
 In ArkTS application development, you can choose between TaskPool and Worker threads for concurrent task processing, or you utilize both capabilities.
 
@@ -66,8 +66,7 @@ This section describes how to execute concurrent tasks through TaskPool within a
    
    ``` TypeScript
    // Worker.ets
-   import { MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
-   import { taskpool } from '@kit.ArkTS';
+   import { MessageEvents, ThreadWorkerGlobalScope, worker, taskpool } from '@kit.ArkTS';
    
    const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
    workerPort.onmessage = async (e: MessageEvents) => {

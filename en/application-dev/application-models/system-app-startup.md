@@ -1,11 +1,12 @@
-# Starting a System Application
+# Launch System Applications
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
-<!--Owner: @huipeizi-->
+<!--Owner: @HelloCrease-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1b1a2102b49263bc89afda200e4331f74bae7b31 translatedAt=2026-12-01T03:59:56.800Z pushedAt=2026-12-03T09:32:18.382Z nl=1 -->
 
 This topic describes how to start a system application. It also lists the supported redirection capabilities of system applications.
 
@@ -24,7 +25,7 @@ In addition to the methods described in the preceding topics (for example, using
     > The system-level **Picker** components have been pre-authorized. When using such a component, you can temporarily access the corresponding resources without requesting the permissions. For example, before accessing a user's image, an application normally needs to request user authorization. However, by using **PhotoViewPicker**, the application can directly access the image selected by the user.
     >
     > A system-level **Picker** component is implemented by an independent system process.
-
+   
 
 - **Using Specific APIs**
 
@@ -35,7 +36,7 @@ In addition to the methods described in the preceding topics (for example, using
 ### Settings
 
 Currently, the following screens in Settings can be directly opened:
-- **Permission setting**: When an application uses [requestPermissionsFromUser()](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9) to display a dialog box to request certain permissions from the user and the user rejects the request, the application cannot use this API to open the dialog box again. However, it can call [requestPermissionOnSetting](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#requestpermissiononsetting12) to display a permission setting dialog box.
+- **Permission settings:** When an application launches the permission request dialog box using the [requestPermissionsFromUser()](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#requestpermissionsfromuser9) API, if the user denies authorization, the dialog box cannot be displayed again using this API. In this case, the [requestPermissionOnSetting()](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#requestpermissiononsetting12) API must be called to launch the permission settings dialog box.
 
   For details about how to display the permission setting dialog box, see [Requesting User Authorization for the Second Time](../security/AccessToken/request-user-authorization-second.md). The sample code in this topic applies to all permissions in the [application's permission groups](../security/AccessToken/app-permission-group-list.md). You only need to replace the corresponding permission names. Here are some common scenarios:
   
@@ -45,9 +46,9 @@ Currently, the following screens in Settings can be directly opened:
     - Displaying the music and audio permission setting dialog box
     - Displaying the contacts permission setting dialog box
     - Displaying the calendar permission setting dialog box
+ 
 
-
-- **Notification management**: When an application uses [requestEnableNotification()](../reference/apis-notification-kit/js-apis-notificationManager.md#notificationmanagerrequestenablenotification10) to display a dialog box for notification authorization and the user rejects the authorization, the application cannot use this API to open the dialog box again. However, it can call [openNotificationSettings()](../reference/apis-notification-kit/js-apis-notificationManager.md#notificationmanageropennotificationsettings13) to display a notification management dialog box.
+- **Notification management:** When an application launches the notification authorization dialog box using the [requestEnableNotification()](../reference/apis-notification-kit/js-apis-notificationManager.md#notificationmanagerrequestenablenotification10) API, if the user denies authorization, the dialog box cannot be displayed again using this API. In this case, the [openNotificationSettingsWithResult()](../reference/apis-notification-kit/js-apis-notificationManager.md#notificationmanageropennotificationsettingswithresult) API can be called to launch the notification management dialog box.
 - **Network management**: When an application needs to connect to a network through WLAN, it can call [openNetworkManagerSettings()](../reference/apis-basic-services-kit/js-apis-settings.md#settingsopennetworkmanagersettings18) to display a WLAN settings dialog box.
 
 
@@ -59,7 +60,7 @@ Currently, the following screens in Settings can be directly opened:
 [Telephony Kit](../telephony/telephony-overview.md) provides [makeCall()](../reference/apis-telephony-kit/js-apis-call.md#callmakecall7), which allows users to jump to the dialing screen, where the number to dial is displayed.
 
 ### Calendar
-[Calendar Kit](../calendarmanager/calendarmanager-overview.md) provides [addEvent](../reference/apis-calendar-kit/js-apis-calendarManager.md#addevent), which allows users to create a schedule.
+[Calendar Kit](../calendarmanager/calendarmanager-overview.md) provides the [addEvent()](../reference/apis-calendar-kit/js-apis-calendarManager.md#addevent) API for creating events.
 
 
 
@@ -82,3 +83,8 @@ Currently, the following screens in Settings can be directly opened:
 
 <!--RP3-->
 <!--RP3End-->
+
+
+
+
+

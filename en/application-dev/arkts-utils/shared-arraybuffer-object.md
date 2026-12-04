@@ -5,7 +5,7 @@
 <!--Designer: @weng-changcheng-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
-<!-- md-trans-meta sourceCommit=57b7b329f3b5c5d9978489bcd766a9d7a36f312c translatedAt=2026-11-04T09:32:11.215Z pushedAt=2026-11-04T09:37:13.827Z nl=1 -->
+<!-- md-trans-meta sourceCommit=568280b719969ec222a813f9d3858458ed2f1e04 translatedAt=2026-12-01T04:26:28.193Z pushedAt=2026-12-02T07:41:05.052Z nl=1 -->
 
 A SharedArrayBuffer object contains a block of native memory, and its JS object wrapper is allocated in the local heap of the virtual machine. It allows sharing native memory across concurrent instances but requires the use of the Atomics class to access and modify the shared native memory, thereby preventing data races. It is suitable for sharing state or data among multiple concurrent instances. The following figure shows the communication process.
 
@@ -14,7 +14,7 @@ A SharedArrayBuffer object contains a block of native memory, and its JS object 
 
 ## Usage Example
 
-The following is an example of using TaskPool to pass an Int32Array object:
+The following example uses TaskPool to pass an Int32Array, demonstrating how SharedArrayBuffer serves as a shared memory carrier:
 
 <!-- @[example_pass_obj](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/CommunicationObjects/entry/src/main/ets/managers/SharedArrayBufferObject.ets) -->
 

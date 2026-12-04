@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c-->
 <!--Designer: @xhz-sz-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=e6693c7e3467fc83da37592065a3dc8118ac09a4 translatedAt=2026-12-01T03:39:23.685Z pushedAt=2026-12-02T10:44:53.337Z nl=1 -->
 
 ## Overview
 
@@ -36,11 +37,11 @@ The [EmbeddedUIExtensionAbility](../reference/apis-ability-kit/js-apis-app-abili
 
 > **NOTE**
 >
-> The **EmbeddedComponent** can be used only in the UIAbility, and the EmbeddedUIExtensionAbility to start must belong to the same application as the UIAbility.<!--Del-->
+> EmbeddedComponent can be used only in UIAbility, and the started EmbeddedUIExtensionAbility must belong to the same application as the UIAbility. Starting from API version 26.0.0, if the application to which EmbeddedComponent belongs has applied for the ohos.permission.SUPPORT_CROSS_APP_EMBED_FOR_OA permission (this permission can be applied for only by enterprise normal applications), and the [appIdentifier](../quick-start/common-problem-of-application.md#what-is-appidentifier) of the application is in the application list supported by EmbeddedUIExtensionAbility (that is, the appIdentifierAllowList attribute of the [extensionAbilities tag](../quick-start/module-configuration-file.md#extensionabilities)), EmbeddedComponent is allowed to start EmbeddedUIExtensionAbility across applications. <!--Del-->
 > 
-> The EmbeddedUIExtensionAbility supports the multiton pattern and inherits the process model of the UIExtensionAbility. For details about the multiton pattern and process configuration of the UIExtensionAbility, see [UIExtensionAbility](uiextensionability-sys.md).<!--DelEnd-->
+> The currently provided EmbeddedUIExtensionAbility supports the multi-instance scenario and inherits the process model of UIExtensionAbility. For details about the multi-instance and process configuration of UIExtensionAbility, see [UIExtensionAbility](uiextensionability-sys.md). <!--DelEnd-->
 >
-> The EmbeddedUIExtensionAbility supports application clones. The EmbeddedUIExtensionAbility to start and the UIAbility belong to the same application clone.
+> EmbeddedUIExtensionAbility supports app clone. The started EmbeddedUIExtensionAbility and the UIAbility belong to the same clone application.
 
 The EmbeddedUIExtensionAbility provides related capabilities through the [UIExtensionContext](../reference/apis-ability-kit/js-apis-inner-application-uiExtensionContext.md) and [UIExtensionContentSession](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md). In this document, the started EmbeddedUIExtensionAbility is called the provider, and the EmbeddedComponent that starts the EmbeddedUIExtensionAbility is called the client.
 
@@ -48,9 +49,9 @@ The EmbeddedUIExtensionAbility provides related capabilities through the [UIExte
 
 To implement a provider, create an [EmbeddedUIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-embeddedUIExtensionAbility.md) in DevEco Studio as follows:
 
-1. In the **ets** directory of a module in the project, right-click and choose **New > Directory** to create a directory named **EmbeddedUIExtAbility**.
+1. In the **ets** directory of a module in the project, right-click and choose **New > Directory** to create a directory named **embeddeduiextability**.
 
-2. Right-click the **EmbeddedUIExtAbility** directory, and choose **New > File** to create a file named **EmbeddedUIExtAbility.ets**.
+2. In the **embeddeduiextability** directory, right-click and choose **New > File** to create an .ets file named **EmbeddedUIExtAbility.ets**.
 
 3. Open the **EmbeddedUIExtAbility.ets** file and import its dependencies. Customize a class that inherits from **EmbeddedUIExtensionAbility** and implement the lifecycle callbacks **onCreate**, **onSessionCreate**, and **onSessionDestroy**, **onForeground**, **onBackground**, and **onDestroy**.
 
@@ -153,7 +154,7 @@ To implement a provider, create an [EmbeddedUIExtensionAbility](../reference/api
 ## Developing the EmbeddedUIExtensionAbility Client
 
 You can load the [EmbeddedUIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-embeddedUIExtensionAbility.md) in the application through the [EmbeddedComponent](../reference/apis-arkui/arkui-ts/ts-container-embedded-component.md) on the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) page. Two fields are added to [want](../reference/apis-ability-kit/js-apis-app-ability-want.md).parameters for the EmbeddedUIExtensionAbility: **ohos.extension.processMode.hostSpecified** and **ohos.extension.processMode.hostInstance**.
-- **ohos.extension.processMode.hostSpecified** specifies the name of the process in which the EmbeddedUIExtensionAbility that is not started for the first time runs. If this field is not configured, the EmbeddedUIExtensionAbility runs in the same process as the [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md). Example configuration: "ohos.extension.processMode.hostSpecified": "com.ohos.inentexecutedemo:embeddedUI"
+- **ohos.extension.processMode.hostSpecified** specifies whether a non-first-started EmbeddedUIExtensionAbility runs in the same process as the [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md). The parameter is the process name. For example, "ohos.extension.processMode.hostSpecified": "com.ohos.intentexecutedemo:embeddedUI".
 - **ohos.extension.processMode.hostInstance** specifies whether to start the EmbeddedUIExtensionAbility as an independent process. If **false** is passed in, the EmbeddedUIExtensionAbility is started based on the UIExtensionAbility process model. If **true** is passed in, a process is created, regardless of the process model configured for the UIExtensionAbility. Example configuration: "ohos.extension.processMode.hostInstance": "true".
 
 If both fields are configured, **ohos.extension.processMode.hostSpecified** takes precedence, meaning that the EmbeddedUIExtensionAbility runs in the specified process.
@@ -198,3 +199,4 @@ struct BasicClass {
   }
 }
 ```
+

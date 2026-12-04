@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @linjunjie6-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=79e2b0709a488b07e5881d61578e00850aa4f234 translatedAt=2026-12-01T03:42:56.398Z pushedAt=2026-12-02T06:51:11.282Z nl=1 -->
 
 There are two methods to define intents.
 
@@ -31,4 +32,4 @@ If standard intents do not cover your application's features, you can create cus
 - Parameter type definition: custom parameter format following the JSON Schema specification, including parameter descriptions, types, and whether they are mandatory or optional.
 - Result type definition: custom execution result format following the JSON Schema specification, specifying the result type.
 
-For example, for an application with weather query capabilities, the model description could be: "Query real-time weather conditions of a geographical location by inputting longitude and latitude coordinates."  
+For example, for an application with weather query capabilities, the model description could be: "Query real-time weather conditions of a geographical location by inputting longitude and latitude coordinates."

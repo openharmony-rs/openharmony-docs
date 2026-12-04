@@ -1,10 +1,11 @@
 # ServiceExtensionAbility (for System Applications Only)
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
-<!--Owner: @yewei0794-->
+<!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=0e0720d551a21f9455cd6f2f479b2a214d6bf9fb translatedAt=2026-12-01T03:52:44.233Z pushedAt=2026-12-03T02:48:20.311Z nl=1 -->
 
 ## Overview
 
@@ -36,7 +37,7 @@ Note the following:
 
 The [ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md) class provides the lifecycle callbacks [onCreate()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#oncreate), [onRequest()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#onrequest), [onConnect()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#onconnect), [onDisconnect()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#ondisconnect), and [onDestroy()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#ondestroy). Override them as required. The following figure shows the ServiceExtensionAbility lifecycle.
 
-  **Figure 1** ServiceExtensionAbility lifecycle 
+  **Figure 1** ServiceExtensionAbility lifecycle  
 ![ServiceExtensionAbility-lifecycle](figures/ServiceExtensionAbility-lifecycle.png)
 
 - **onCreate**
@@ -53,7 +54,7 @@ The [ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-
 
 - **onConnect**
 
-  This callback is triggered when another component calls the [connectServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability) method to connect to a ServiceExtensionAbility. In this method, a remote proxy object, namely, [IRemoteObject](../reference/apis-ipc-kit/js-apis-rpc.md#iremoteobject), is returned, through which the client communicates with the server by means of RPC. At the same time, the system stores the IRemoteObject. If another component calls the **connectServiceExtensionAbility()** method to connect to this ServiceExtensionAbility, the system returns the saved IRemoteObject, without triggering the callback.
+  When another component calls the [connectServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectserviceextensionability) method to connect to this service, this callback is triggered. In this method, the developer returns a remote proxy object ([IRemoteObject](../reference/apis-ipc-kit/js-apis-rpc.md#iremoteobject)). After the client obtains this object, it can perform RPC communication with the server through this object. At the same time, the system side also stores this remote proxy object (IRemoteObject). If another component calls the connectServiceExtensionAbility() method again later, the system side directly returns the stored remote proxy object (IRemoteObject) without triggering this callback again.
 
 - **onDisconnect**
 
@@ -145,7 +146,7 @@ To manually create a ServiceExtensionAbility in the DevEco Studio project, perfo
     └
     ```
 
-3. In the **ServiceExtAbility.ets** file, import the [ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md) module. Customize a class that inherits from ServiceExtensionAbility and implement the lifecycle callbacks. Return the previously defined ServiceExtImpl object in the [onConnect](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#oncreate) lifecycle callback.
+3. In the ServiceExtAbility.ets file, import the dependency package of [ServiceExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md), define a custom class that inherits ServiceExtensionAbility and implements the lifecycle callbacks. In the [onConnect](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#onconnect) lifecycle callback, return the previously defined ServiceExtImpl object.
 
     ```ts
     import { ServiceExtensionAbility, Want } from '@kit.AbilityKit';
@@ -206,7 +207,7 @@ To manually create a ServiceExtensionAbility in the DevEco Studio project, perfo
 
 ## Starting a Background Service (for System Applications Only)
 
-A system application uses the [startServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext-sys.md#startserviceextensionability) method to start a background service. The [onRequest()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#onrequest) callback is invoked, through which the background service receives the [Want](../reference/apis-ability-kit/js-apis-app-ability-want.md) object passed by the caller. After the background service is started, its lifecycle is independent of the client. In other words, even if the client is destroyed, the background service remains alive. Therefore, the background service must be stopped by calling [terminateSelf()](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextterminateself) when its work is complete. Alternatively, another component can call [stopServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext-sys.md#stopserviceextensionability) to stop the background service.
+A system application starts a background service through [startServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext-sys.md#startserviceextensionability) or [requestDialogService()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#requestdialogservice). The [onRequest()](../reference/apis-ability-kit/js-apis-app-ability-serviceExtensionAbility-sys.md#onrequest) callback of the service will be called, and the [Want](../reference/apis-ability-kit/js-apis-app-ability-want.md) object passed by the caller is received in this callback method. After the background service starts, its lifecycle is independent of the client. Even if the client is destroyed, the background service can continue to run. Therefore, the background service needs to stop by itself by calling [terminateSelf()](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextterminateself) of [ServiceExtensionContext](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md) when its work is complete, or be stopped by another component calling [stopServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext-sys.md#stopserviceextensionability).
 
 > **NOTE**
 >
@@ -582,7 +583,7 @@ When a ServiceExtensionAbility is used to provide sensitive services, the client
 
 - **Verifying the client identity based on callerUid**
 
-  Call the [getCallingUid()](../reference/apis-ipc-kit/js-apis-rpc.md#getcallinguid) method to obtain the UID of the client, and then call the [getBundleNameByUid()](../reference/apis-ability-kit/js-apis-bundleManager-sys.md#bundlemanagergetbundlenamebyuid14) method to obtain the corresponding bundle name. In this way, the client identity is verified. Note that [getBundleNameByUid()](../reference/apis-ability-kit/js-apis-bundleManager-sys.md#bundlemanagergetbundlenamebyuid14) is asynchronous, and therefore the server cannot return the verification result to the client. This verification mode applies when the client sends an asynchronous task request to the server. The sample code is as follows:
+  Obtain the client's uid by calling the [getCallingUid()](../reference/apis-ipc-kit/js-apis-rpc.md#getcallinguid) interface, and then call the [getBundleNameByUid()](../reference/apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundlenamebyuid14) interface to obtain the bundleName corresponding to the uid, thereby identifying the client identity. Note here that [getBundleNameByUid()](../reference/apis-ability-kit/js-apis-bundleManager.md#bundlemanagergetbundlenamebyuid14) is an asynchronous interface. Therefore, the server cannot return the verification result to the client. This verification method is suitable for scenarios where the client initiates an asynchronous task execution request to the server. The example code is as follows:
 
   ```ts
   import { bundleManager } from '@kit.AbilityKit';
@@ -631,7 +632,7 @@ When a ServiceExtensionAbility is used to provide sensitive services, the client
   Call the [getCallingTokenId()](../reference/apis-ipc-kit/js-apis-rpc.md#getcallingtokenid8) method to obtain the token ID of the client, and then call the [verifyAccessTokenSync()](../reference/apis-ability-kit/js-apis-abilityAccessCtrl.md#verifyaccesstokensync9) method to check whether the client has the required permission. Currently, the system does not support permission customization. Therefore, only [system-defined permissions](../security/AccessToken/app-permissions.md) can be verified. The sample code is as follows:
 
   ```ts
-  import { abilityAccessCtrl, bundleManager } from '@kit.AbilityKit';
+  import { abilityAccessCtrl } from '@kit.AbilityKit';
   import { rpc } from '@kit.IPCKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   import { BusinessError } from '@kit.BasicServicesKit';
@@ -649,24 +650,10 @@ When a ServiceExtensionAbility is used to provide sensitive services, the client
     processData(data: number, callback: ProcessDataCallback): void {
       // Implement service logic.
       hilog.info(DOMAIN_NUMBER, TAG, `processData: ${data}`);
-  
-      let callerUid = rpc.IPCSkeleton.getCallingUid();
-      bundleManager.getBundleNameByUid(callerUid).then((callerBundleName) => {
-        hilog.info(DOMAIN_NUMBER, TAG, 'getBundleNameByUid: ' + callerBundleName);
-        // Identify the bundle name of the client.
-        if (callerBundleName !== 'com.samples.stagemodelabilitydevelop') { // The verification fails.
-          hilog.info(DOMAIN_NUMBER, TAG, 'The caller bundle is not in trustlist, reject');
-          return;
-        }
-        // The verification is successful, and service logic is executed normally.
-      }).catch((err: BusinessError) => {
-        hilog.error(DOMAIN_NUMBER, TAG, 'getBundleNameByUid failed: ' + err.message);
-      });
-  
       let callerTokenId = rpc.IPCSkeleton.getCallingTokenId();
-      let accessManger = abilityAccessCtrl.createAtManager();
+      let accessManager = abilityAccessCtrl.createAtManager();
       // The permission to be verified varies depending on the service requirements. ohos.permission.GET_BUNDLE_INFO_PRIVILEGED is only an example.
-      let grantStatus = accessManger.verifyAccessTokenSync(callerTokenId, 'ohos.permission.GET_BUNDLE_INFO_PRIVILEGED');
+      let grantStatus = accessManager.verifyAccessTokenSync(callerTokenId, 'ohos.permission.GET_BUNDLE_INFO_PRIVILEGED');
       if (grantStatus === abilityAccessCtrl.GrantStatus.PERMISSION_DENIED) {
         hilog.info(DOMAIN_NUMBER, TAG, 'PERMISSION_DENIED');
         callback(ERR_DENY, data); // The verification fails and an error is returned.

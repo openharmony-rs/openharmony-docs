@@ -4,14 +4,15 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c-->
 <!--Designer: @xhz-sz-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=74f3464c7ef1e27ca2f01f452c50ecb77790f261 translatedAt=2026-12-01T04:05:23.810Z pushedAt=2026-12-03T03:28:07.233Z nl=1 -->
 
 ## Overview
 
 [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md) is an ExtensionAbility component of the UI type. It is usually used in modular development scenarios where process isolation is required, for example, system dialog boxes, status bars, and capsules. There are two forms: embedded and system pop-ups.
 - The UIExtensionAbility in embedded mode must be used together with the [UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md). Specifically, with the UIExtensionComponent, you can embed the UI provided by the UIExtensionAbility of another application into a UIAbility of your application. The UIExtensionAbility runs in a process independent of the UIAbility for UI layout and rendering.
-- To start the UIExtensionAbility in system pop-up mode, call [requestModalUIExtensionAbility](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11) or the specified interface encapsulated in the application.
+- The system pop-up form requires calling the specified API [ServiceExtensionContext.requestModalUIExtension](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11) or calling the specified API encapsulated by the application to start the UIExtensionAbility.
 
 ## Constraints
 - Currently, the UIExtensionAbility of the **sys/commonUI**, **sysDialog**, and **sysPicker** types can be used only by system applications. For details about the UIExtensionAbility types and corresponding permission control, see the [module.json5 file](../quick-start/module-configuration-file.md).
@@ -30,7 +31,7 @@ The [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExt
 ## Selecting a Proper Process Model for the UIExtensionAbility
 The [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md) supports the multiton pattern. Each embedded UI corresponds to a UIExtensionAbility instance. In the multiton scenario, the multi-process model is used by default.
 
-When multiple UIExtensionAbility instances exist in an application, these instances can run in independent processes or share one process. They can also be grouped, and each group share one process. You can select a process model based on the **extensionProcessMode** field in the [module.json5](../quick-start/module-configuration-file.md) file. The table below describes the comparison between the process models.
+When multiple UIExtensionAbility instances exist in an application, these instances can run in multiple independent processes, share the same process, or be divided into multiple groups with instances in the same group sharing the same process. The corresponding process model can be selected through the extensionProcessMode field in the [module.json5](../quick-start/module-configuration-file.md) configuration file. The three models are compared as follows:
 
 | Process Model| extensionProcessMode Field Value| Description|
 | --------| --------| --------|
@@ -372,7 +373,7 @@ struct Index {
 
 If this process model is used, the process name format is as follows:
 
-process name [{bundleName}: {UIExtensionAbility type}: {instance suffix}]
+process name [{bundleName}:{UIExtensionAbility type}:{instance suffix}]
 
 Example: process name [com.ohos.intentexecutedemo:xxx:n]
 
@@ -384,7 +385,7 @@ The UIExtensionAbility provides related capabilities through the [UIExtensionCon
 
 ## How to Develop
 
- For details about how to develop a system dialog box, see [requestModalUIExtension](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11).
+For details about how to develop a system dialog box, see [requestModalUIExtension](../reference/apis-ability-kit/js-apis-inner-application-serviceExtensionContext-sys.md#serviceextensioncontextrequestmodaluiextension11).
 
 ### Developing the UIExtensionAbility Provider
 
@@ -431,7 +432,7 @@ To implement a provider, create a [UIExtensionAbility](../reference/apis-ability
     }
     ```
 
-4. Write the entry page file **pages/extension.ets**, which will be loaded in [onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate) of the [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md), and declare "pages/Extension" in the **entry\src\main\resources\base\profile\main_pages.json** file. The content of **extension.ets** is as follows:
+4. The [onSessionCreate](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md#onsessioncreate) of [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md) loads the entry page file pages/extension.ets, and the "pages/Extension" declaration is added in the entry\src\main\resources\base\profile\main_pages.json file. The content of extension.ets is as follows.
 
     ```ts
     import { UIExtensionContentSession } from '@kit.AbilityKit';
@@ -507,12 +508,12 @@ To implement a provider, create a [UIExtensionAbility](../reference/apis-ability
             "type": "sys/commonUI",
             "exported": true,
             "extensionProcessMode": "bundle"
-          },
+          }
         ]
       }
     }
     ```
-## Developing the UIExtensionAbility Client
+### Developing the UIExtensionAbility User
 
 You can load the [UIExtensionAbility](../reference/apis-ability-kit/js-apis-app-ability-uiExtensionAbility.md) in the application through the [UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md) on the [UIAbility](../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md) page.
 
