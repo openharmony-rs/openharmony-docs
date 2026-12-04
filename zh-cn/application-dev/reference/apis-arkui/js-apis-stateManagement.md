@@ -2908,7 +2908,7 @@ static&nbsp;connect\<T&nbsp;extends&nbsp;object,&nbsp;S&nbsp;extends&nbsp;object
 >
 >3. 恢复重启时恢复值优先于默认值；恢复失败时返回通过[defaultCreator](#recoverableconnectoptionst-s)构造的默认值，并经`notifyOnError`上报错误。
 >
->4. 典型用法为修改所连接对象的属性。例如，对[状态管理V1](../../ui/state-management/arkts-state-management-overview.md#状态管理v1)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值，会导致已存引用失效，此后的修改不被跟踪。
+>4. 典型用法为修改所连接对象的属性（如`this.draft.text = 'new text'`）。反之，对[状态管理V1](../../ui/state-management/arkts-state-management-overview.md#状态管理v1)的[\@State](../../ui/state-management/arkts-state.md)变量整体重新赋值（如`this.draft = new Draft()`）会导致已存引用失效，此后的修改不被跟踪。
 >
 >5. 变量按component入参获取的窗口级实例ID隔离，归属于不同窗口实例的变量互不影响。
 >
