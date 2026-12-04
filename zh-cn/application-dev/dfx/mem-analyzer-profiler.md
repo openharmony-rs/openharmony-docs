@@ -21,7 +21,7 @@ profiler子命令（别名`prof`）是mem-analyzer工具的采集入口，通过
 - **连接设备**：通过USB连接OpenHarmony设备，并在开发者选项中开启USB调试。可在命令行运行`hdc list targets`验证设备是否连接成功，连接成功会输出设备序列号。
 - **设备API版本满足要求**：各采集类型对设备API版本的要求见[采集类型说明](#采集类型说明)。
 - **目标应用已安装**：采集`snapshot`和句柄类（`globalhandle`、`allhandle`、`localhandle`）数据时，目标必须是设备上已安装的应用；采集其余类型（`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`）数据时也可为系统进程，详见[参数列表](#参数列表)中`<目标应用>`的说明。可通过`mem-analyzer profiler --list-apps`查看设备上已安装的应用列表。
-- **目标应用签名**：采集release签名应用需设备已root，否则请使用debug签名版本的应用，否则会采集失败，提示`permission check failed`错误。
+- **目标应用签名**：非root设备上无法采集release签名应用，会提示`permission check failed`错误；请使用debug签名版本的应用，或在已root的设备上采集。
 
 ## 参数列表
 
@@ -31,7 +31,7 @@ profiler子命令的使用方式如下：
 mem-analyzer profiler [参数] <目标应用>
 ```
 
-`<目标应用>`指定待采集的应用包名（如`com.example.app`）或应用名（如`内存泄漏演示`）：包名须精确匹配（不区分大小写），应用名支持模糊匹配。采集`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型时，也可传入系统进程名（如`render_service`）。`--list-apps`模式下可省略。
+`<目标应用>`指定待采集的应用包名（如：com.example.app）或应用名（如：内存泄漏演示）：包名须精确匹配（不区分大小写），应用名支持模糊匹配。采集`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型时，也可传入系统进程名（如：render_service）。`--list-apps`模式下可省略。
 
 profiler子命令支持的参数及其功能如下：
 
@@ -52,28 +52,20 @@ profiler子命令支持的参数及其功能如下：
 
 | 采集类型 | 缩写 | 功能描述 | 设备API版本要求 |
 |---|---|---|---|
-| `nativeheap`（默认） | nh、native | 采集native堆内存分配（malloc/free）调用栈。 | 不低于26.0.0 |
-| `nativeleaks` | nl | 采集native堆内存分配调用栈，并额外导出不可达内存泄漏快照，用于泄漏过滤。 | 不低于26.0.0 |
-| `snapshot` | snap、sn | 采集ArkTS虚拟机堆内存快照。 | 不低于24 |
-| `globalhandle` | global、gh | 采集ArkTS全局句柄（Global Handle）分配。 | 不低于26.0.0 |
-| `localhandle` | local、lh | 采集ArkTS局部句柄（Local Handle）分配，需应用冷启动。 | 不低于26.0.0 |
-| `allhandle` | handle、ah | 同时采集ArkTS局部句柄和全局句柄分配，需应用冷启动。 | 不低于26.0.0 |
-| `fd` | 无 | 采集文件描述符分配。 | 不低于26.0.0 |
-| `dma` | 无 | 采集DMA/ION内存分配。 | 不低于26.0.0 |
-| `thread` | 无 | 采集线程创建和销毁调用栈。 | 不低于26.0.0 |
-| `ashmem` | 无 | 采集匿名共享内存分配。 | 不低于26.0.0 |
+| `nativeheap`（默认） | nh、native | 采集native堆内存分配（malloc/free）调用栈。 | 26.0.0+ |
+| `nativeleaks` | nl | 采集native堆内存分配调用栈，并额外导出不可达内存泄漏快照，用于泄漏过滤。 | 26.0.0+ |
+| `snapshot` | snap、sn | 采集ArkTS虚拟机堆内存快照。 | 24+ |
+| `globalhandle` | global、gh | 采集ArkTS全局句柄（Global Handle）分配。 | 26.0.0+ |
+| `localhandle` | local、lh | 采集ArkTS局部句柄（Local Handle）分配，需应用冷启动。 | 26.0.0+ |
+| `allhandle` | handle、ah | 同时采集ArkTS局部句柄和全局句柄分配，需应用冷启动。 | 26.0.0+ |
+| `fd` | 无 | 采集文件描述符分配。 | 26.0.0+ |
+| `dma` | 无 | 采集DMA/ION内存分配。 | 26.0.0+ |
+| `thread` | 无 | 采集线程创建和销毁调用栈。 | 26.0.0+ |
+| `ashmem` | 无 | 采集匿名共享内存分配。 | 26.0.0+ |
 
 ## 运行流程
 
-profiler子命令的完整运行流程如下：
-
-### 环境检查
-
-确认hdc工具可用且至少有一台设备连接。若hdc未安装或无设备连接，采集终止并给出修复建议。
-
-> **说明：**
->
-> 指定`--list-apps`时，应用列表查询发生在环境检查之前，此时若hdc不可用或无设备连接，会报应用查询相关错误（见[报错说明](#报错说明)），而非环境检查错误。
+采集开始前，工具会先检查[环境要求](#环境要求)是否满足（hdc可用且至少一台设备连接），不满足时终止采集并给出修复建议（见[报错说明](#报错说明)）。环境检查通过后的运行流程如下：
 
 ### 选择目标设备
 
@@ -91,7 +83,7 @@ profiler子命令的完整运行流程如下：
 
 - **精确匹配**：传入的名称与某个应用的包名或应用名完全一致（大小写不敏感）时，直接使用该包名。
 - **模糊匹配**：传入的名称是某个应用名的子串时，匹配该应用。若匹配到多个应用，会列出候选并要求提供更精确的名称。
-- **系统进程**：对于`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型，目标也可以是不在已安装应用列表中的系统进程名（如`render_service`），此时按原样使用。
+- **系统进程**：对于`nativeheap`、`nativeleaks`、`fd`、`dma`、`thread`、`ashmem`类型，目标也可以是不在已安装应用列表中的系统进程名（如：render_service），此时按原样使用。
 
 可使用`mem-analyzer profiler --list-apps`查看设备已安装应用的包名和应用名，辅助确定目标。
 
@@ -181,7 +173,7 @@ mem-analyzer profiler -c snapshot com.example.app
 
 > **说明：**
 >
-> `<目标应用>`也可直接传入应用名（如`内存泄漏演示`），支持模糊匹配。
+> `<目标应用>`也可直接传入应用名（如：内存泄漏演示），支持模糊匹配。
 
 ### 持续采集ArkTS堆快照并生成对比报告
 
@@ -273,7 +265,7 @@ out/<设备序列号>/<采集类型>-<目标应用>-<时间戳>/
 out/<采集类型>-<目标应用>-<时间戳>/
 ```
 
-**持续采集快照的目录**：`-c snapshot`指定`-t`时，目录名中会包含`session`段以区分单次导出：
+**持续采集快照的目录**：`-c snapshot`指定`-t`时，目录名中会包含`session`段以区分单次导出（各快照的导出时机与峰值条件见[持续采集ArkTS堆快照并生成对比报告](#持续采集arkts堆快照并生成对比报告)）：
 
 ```bash
 out/snapshot-session-<目标应用>-<时间戳>/
@@ -333,7 +325,7 @@ out/snapshot-<目标应用>-<时间戳>/
 | `[Fail]Not match target founded, check connect-key please` | `--device`指定的设备序列号不匹配当前已连接设备。 | 运行`hdc list targets`查看可用设备，使用正确的序列号。 |
 | `[Fail]ExecuteCommand need connect-key? please confirm a device by help info` | 连接2台及以上设备且未通过`--device`指定目标设备。 | 通过`--device`指定目标设备序列号（报错信息中会列出当前可用设备）。 |
 | `Error: --device requires a non-empty value (device serial number).` | `--device`传了空值。 | 提供有效的设备序列号，或省略`--device`由工具自动选择。 |
-| `Error: invalid category '<值>'. Valid: ...` | `-c`指定了不支持的采集类型。 | 使用参数列表中列出的有效值。 |
+| `Error: invalid category '<值>'. Valid: ...` | `-c`指定了不支持的采集类型。 | 使用[采集类型说明](#采集类型说明)中列出的有效值。 |
 | `Error: <bundle> is required for capture.` | 未提供目标应用。 | 在命令行补充目标应用名称或包名。 |
 | `Error: no app matches '<名称>'.` | 传入的应用名未匹配到已安装应用。 | 运行`mem-analyzer profiler --list-apps`查看已安装应用，使用正确的名称。 |
 | `Error: '<名称>' matches N apps:` | 传入的应用名模糊匹配到多个应用。 | 提供更精确的应用名或包名。 |
