@@ -3075,7 +3075,7 @@ class Draft {
 @Entry
 @Component
 struct MyPage {
-  // 连接可恢复状态变量
+  // 连接可恢复状态变量，未指定key时使用类型名作为key
   @State draft: Draft = RecoverableStorage.connect({
     component: this,   // 传入当前组件实例
     type: Draft,
@@ -3084,12 +3084,12 @@ struct MyPage {
 
   build() {
     Column() {
-      // 按key注销
-      Button('remove draft').onClick(() => {
-        RecoverableStorage.remove(this, 'draft');
+      // 按key注销，key为类型名Draft
+      Button('remove by key').onClick(() => {
+        RecoverableStorage.remove(this, 'Draft');
       })
-      // 按类型注销
-      Button('remove Draft').onClick(() => {
+      // 按类型注销，等价于注销以类型名Draft为key的变量
+      Button('remove by type').onClick(() => {
         RecoverableStorage.remove(this, Draft);
       })
     }

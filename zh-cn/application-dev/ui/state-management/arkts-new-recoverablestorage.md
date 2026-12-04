@@ -121,6 +121,8 @@ onCreate(): void {
 
 普通类与[\@Observed](./arkts-observed-and-objectlink.md)装饰的类均可作为可恢复状态变量的类型。嵌套成员在声明时创建实例，恢复时数据直接填充到这些已创建的实例中，实例的类信息不丢失（instanceof判断仍成立）。
 
+下面的示例将普通类Draft的实例连接为可恢复状态变量。在输入框中修改草稿内容，修改的是所连接对象的属性，会被保存；恢复后输入框和下方显示的都是恢复的草稿。
+
 <!-- @[recoverable_storage_plain_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStoragePlainObject.ets) -->
 
 ```ts
@@ -146,18 +148,26 @@ struct MyPage {
     defaultCreator: (): Draft => new Draft()
   });
 
+  aboutToDisappear(): void {
+    // 组件销毁时注销可恢复状态变量，注销后不再保存与恢复
+    RecoverableStorage.remove(this, 'draft');
+  }
+
   build() {
-    Column() {
+    Column({ space: 10 }) {
       TextInput({ text: this.draft.text })
         .onChange((v: string) => {
           this.draft.text = v;
         })
+      // 显示当前草稿内容
+      Text(`draft: ${this.draft.text}`)
+        .fontSize(20)
     }
   }
 }
 ```
 
-\@Observed装饰的类的使用方式相同：
+\@Observed装饰的类的使用方式相同。下面的示例连接\@Observed装饰的类Cart的实例，点击文本使count加1，恢复后显示恢复后的count：
 
 <!-- @[recoverable_storage_observed_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageObservedObject.ets) -->
 
@@ -181,9 +191,16 @@ struct CartPage {
     defaultCreator: (): Cart => new Cart()
   });
 
+  aboutToDisappear(): void {
+    // 组件销毁时注销可恢复状态变量，注销后不再保存与恢复
+    RecoverableStorage.remove(this, 'cart');
+  }
+
   build() {
-    Column() {
+    Column({ space: 10 }) {
+      // 点击文本使count加1
       Text(`count: ${this.cart.count}`)
+        .fontSize(20)
         .onClick(() => {
           this.cart.count += 1;
         })
@@ -195,6 +212,8 @@ struct CartPage {
 ### 保存\@ObservedV2装饰的对象
 
 [\@ObservedV2](./arkts-new-observedV2-and-trace.md)装饰的类配合[\@Trace](./arkts-new-observedV2-and-trace.md)与[\@Type](./arkts-new-type.md)使用，嵌套对象由\@Type元数据驱动重建。
+
+下面的示例中，Envelope的嵌套成员attach使用\@Type标注了类型。在输入框中修改title，恢复时嵌套对象attach会按标注的类型重建，实例的类信息不丢失：
 
 <!-- @[recoverable_storage_observed_v2_object](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageObservedV2Object.ets) -->
 
@@ -225,12 +244,20 @@ struct MyPage {
     defaultCreator: (): Envelope => new Envelope()
   });
 
+  aboutToDisappear(): void {
+    // 组件销毁时注销可恢复状态变量，注销后不再保存与恢复
+    RecoverableStorage.remove(this, 'envelope');
+  }
+
   build() {
-    Column() {
+    Column({ space: 10 }) {
       TextInput({ text: this.env.title })
         .onChange((v: string) => {
           this.env.title = v;
         })
+      // 显示当前的title值
+      Text(`title: ${this.env.title}`)
+        .fontSize(20)
     }
   }
 }
@@ -238,7 +265,7 @@ struct MyPage {
 
 ### 保存容器类数据
 
-容器类（Array/Map/Set）须同时传入`defaultSubCreator`，作为容器元素构造器，使元素恢复为类实例。示例中点击add item可向容器中添加元素。
+容器类（Array/Map/Set）须同时传入`defaultSubCreator`，作为容器元素构造器，使元素恢复为类实例。下面的示例连接一个CartItem数组，点击add item向数组中添加元素，恢复后数组中的元素仍是CartItem实例：
 
 <!-- @[recoverable_storage_container](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageContainer.ets) -->
 
@@ -266,8 +293,13 @@ struct CartPage {
     defaultSubCreator: (): CartItem => new CartItem()
   });
 
+  aboutToDisappear(): void {
+    // 组件销毁时注销可恢复状态变量，注销后不再保存与恢复
+    RecoverableStorage.remove(this, 'cartItems');
+  }
+
   build() {
-    Column() {
+    Column({ space: 10 }) {
       // 添加一个容器元素
       Button('add item')
         .onClick(() => {
@@ -275,6 +307,7 @@ struct CartPage {
         })
       ForEach(this.cart, (item: CartItem) => {
         Text(item.name)
+          .fontSize(20)
       }, (item: CartItem) => item.name)
     }
   }
@@ -284,6 +317,8 @@ struct CartPage {
 ### 通过notifyOnError获取错误信息
 
 保存或恢复失败时（如数据超出150KB上限），失败的数据不会被保存，经回调上报原因、受影响的key与附加信息。
+
+下面的示例注册notifyOnError回调，并将回调上报的信息显示在界面上。aboutToAppear中构造了超过150KB上限的数据，应用退后台触发保存时保存失败，回调被调用：
 
 <!-- @[recoverable_storage_notify_on_error](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ParadigmStateManagement/entry/src/main/ets/pages/recoverableStorage/RecoverableStorageNotifyOnError.ets) -->
 
@@ -298,6 +333,8 @@ class BigDraft {
 @Entry
 @Component
 struct BigPage {
+  // 回调上报的错误信息，显示在界面上
+  @State errorInfo: string = 'notifyOnError: not called yet';
   // 连接可恢复状态变量并注册错误回调
   @State big: BigDraft = RecoverableStorage.connect({
     component: this, // 传入当前组件实例
@@ -305,8 +342,8 @@ struct BigPage {
     key: 'bigDraft',
     defaultCreator: (): BigDraft => new BigDraft(),
     notifyOnError: (e: RecoverableStorageError) => {
-      // 保存或恢复失败时上报原因、受影响的key与附加信息
-      console.error(`reason: ${e.reason}, keys: ${e.keys.join(',')}, message: ${e.message}`);
+      // 保存或恢复失败时，将上报的原因、受影响的key与附加信息显示在界面上
+      this.errorInfo = `notifyOnError: reason=${e.reason}, keys=${e.keys.join(',')}, message=${e.message}`;
     }
   });
 
@@ -315,16 +352,26 @@ struct BigPage {
     this.big.data = 'a'.repeat(200 * 1024);
   }
 
+  aboutToDisappear(): void {
+    // 组件销毁时注销可恢复状态变量，注销后不再保存与恢复
+    RecoverableStorage.remove(this, 'bigDraft');
+  }
+
   build() {
-    Column() {
+    Column({ space: 10 }) {
       Text(`data length: ${this.big.data.length}`)
+        .fontSize(20)
+      Text(this.errorInfo)
+        .fontSize(16)
+        .fontColor(Color.Red)
+        .textAlign(TextAlign.Center)
     }
   }
 }
 ```
 
-应用退后台触发保存时，超出上限的数据不会被保存，回调输出如下内容：
+将应用退后台后重新进入，界面上显示的回调信息如下：
 
 ```text
-reason: serialization, keys: bigDraft, message: serialize budget (153600 bytes) exceeded, 1 key(s) evicted
+notifyOnError: reason=serialization, keys=bigDraft, message=serialize budget exceeded, key 'bigDraft' evicted from snapshot
 ```
