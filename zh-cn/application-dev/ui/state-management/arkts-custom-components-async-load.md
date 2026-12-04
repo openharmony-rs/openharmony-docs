@@ -38,7 +38,7 @@
 ## 约束与限制
 
 - **调用时机与作用范围**：仅在组件构造期调用生效，即[\@ComponentInit](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#componentinit)装饰的函数内（组件构造函数尾部执行）；仅对当前自定义组件实例生效，未调用enableAsyncLoad的组件保持既有同步加载行为。
-- **构造期外调用无效**：其余时机（含[aboutToAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#abouttoappear)、build执行中、组件已显示后）调用时无异步效果：调用正常返回、不抛异常，也无错误日志等可观测的失败信号，组件按既有同步方式完成加载显示。
+- **构造期外调用无效**：构造期以外的其余时机（含[aboutToAppear](../../reference/apis-arkui/arkui-ts/ts-custom-component-new-lifecycle.md#abouttoappear)、build执行中、组件已显示后）调用时无异步效果：调用正常返回、不抛异常，也无错误日志等可观测的失败信号，组件按既有同步方式完成加载显示。
 - **仅首次生效**：同一组件重复调用enableAsyncLoad无效，仅首次调用生效；重复调用会记录维测告警日志（可观察于hilog）。
 - **嵌套规则**：祖先自定义组件异步构建过程中创建的子组件，其enableAsyncLoad调用不生效——子组件随父组件同步构建，父组件的异步加载预算与超时兜底已覆盖其构建。
 - **LazyForEach预加载子项**：[LazyForEach](../rendering-control/arkts-rendering-control-lazyforeach.md)在宿主容器（List/Grid/Swiper/WaterFlow）中启用cachedCount预加载时，预加载区域内的子项在挂入组件树前即按预加载既有语义（空闲分帧）完成内容构建，其enableAsyncLoad调用不生效——此类子项滑入可视区域时直接显示实际内容，不推迟构建、不显示占位组件。
@@ -97,7 +97,7 @@ struct Index {
 
 **定义占位模板**
 
-占位模板须为全局、无参、只读静态渲染的受限[\@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。违反任一约束的模板将无法注册成功。合规的占位模板定义如下：
+占位模板须为全局、无参、只读静态渲染的受限[\@Builder](./arkts-builder.md)函数，通过isPlaceholder参数声明。受限Builder只能包含静态渲染内容：不得访问响应式状态（如绑定状态变量），不得注册手势、动画或回调；动画组件（如LoadingProgress）依赖动画驱动，同样不可用。违反任一约束的模板将注册失败。合规的占位模板定义如下：
 
 ```ts
 @Builder({ isPlaceholder: true })
@@ -115,7 +115,7 @@ function HeavyPlaceholder() {
 
 **注册占位模板**
 
-占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面aboutToAppear中注册占位模板，aboutToDisappear中注销。未注销不会造成跨UI实例的内存泄漏：注册条目（含占位模板的常驻实例）随UI实例销毁统一释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应id持续被占用，以不同id重复注册还会持续累积，因此建议随页面生命周期注销：
+占位注册表经getUIContext().getPlaceholderRegister()获取，按UI实例隔离。在页面aboutToAppear中注册占位模板，aboutToDisappear中注销。未注销不会造成跨UI实例的内存泄漏：注册条目（含占位模板的常驻实例）随UI实例销毁统一释放。但条目在UI实例存续期间常驻内存，不及时注销会使对应id持续被占用；此外，以不同id重复注册还会持续累积。因此建议随页面生命周期注销：
 
 ```ts
 aboutToAppear() {
