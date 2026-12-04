@@ -10036,6 +10036,20 @@ With this permission, the system application can query daemon service informatio
  
 **Valid since**: 26.1.0
 
+## ohos.permission.ALLOW_PROFESSION_UPGRADE
+ 
+Allows an application to upgrade to the professional version.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
 ## ohos.permission.ACCESS_SECURE_AIGATEWAY
 
 Allows an application to access the AI gateway.
