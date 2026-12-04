@@ -3107,14 +3107,14 @@ struct MyPage {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------| ---- | ---------------------- |
-| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 是 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
-| type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 是 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
-| key | string | 否 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
-| defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 是 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
-| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 集合嵌套\@Type成员的构造器，恢复时用于重建嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
-| notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+|--------|------| ---- | ---- | ---------------------- |
+| component | [BaseCustomComponent](../../ui/state-management/arkts-create-custom-components.md) | 否 | 否 | 自定义组件实例，在自定义组件中使用时，直接传入**this**。 |
+| type | [TypeConstructorWithArgs\<T\>](#typeconstructorwithargst) | 否 | 否 | 可恢复状态变量的类型。<br>仅支持对象类型。 |
+| key | string | 否 | 是 | 可恢复状态变量的key。<br>不指定时使用类型名作为key。 |
+| defaultCreator | [StorageDefaultCreator\<T\>](#storagedefaultcreatort) | 否 | 否 | 默认值构造器。<br>首次连接时使用，恢复失败时作为回退。 |
+| defaultSubCreator | StorageDefaultCreator\<S\> | 否 | 是 | 集合嵌套\@Type成员的构造器，恢复时用于重建嵌套对象。<br>仅对容器类型（Array/Map/Set）顶层生效。 |
+| notifyOnError | [NotifyOnErrorCallback](#notifyonerrorcallback) | 否 | 是 | 序列化/反序列化错误回调，用于在保存/恢复失败时获取原因与受影响的key。<br>不指定时错误在内部处理，不会导致应用崩溃。 |
 
 ## RecoverableStorageError
 
@@ -3128,11 +3128,11 @@ struct MyPage {
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-| 参数名 | 类型 | 必填 | 说明 |
-|--------|------| ---- | ---------------------- |
-| reason | 'serialization' \| 'deserialization' | 是 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。推荐数据总量：每实例≤100KB。（150KB序列化数据上限，与系统数据共享） |
-| keys | Array\<string\> | 是 | 保存或恢复失败所影响的可恢复状态变量key列表。 |
-| message | string | 是 | 错误的附加信息。 |
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+|--------|------| ---- | ---- | ---------------------- |
+| reason | 'serialization' \| 'deserialization' | 否 | 否 | 错误原因。'serialization'表示保存失败（如数据超出上限或包含不支持的数据），'deserialization'表示恢复失败（如数据损坏、类型不匹配）。connect入口错误（类型不支持、参数非法）直接抛出，不经本回调上报。推荐数据总量：每实例≤100KB。（150KB序列化数据上限，与系统数据共享） |
+| keys | Array\<string\> | 否 | 否 | 保存或恢复失败所影响的可恢复状态变量key列表。 |
+| message | string | 否 | 否 | 错误的附加信息。 |
 
 ## NotifyOnErrorCallback
 

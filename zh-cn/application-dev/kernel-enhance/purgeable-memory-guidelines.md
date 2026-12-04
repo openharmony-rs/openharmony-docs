@@ -1,4 +1,4 @@
-# 内存管理 Purgeable Memory 开发指导
+# 内存管理Purgeable Memory开发指导
 
 <!--Kit: Common-->
 <!--Subsystem: Common-->

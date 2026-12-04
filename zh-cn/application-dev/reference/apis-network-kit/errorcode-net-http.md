@@ -486,6 +486,8 @@ Invalid SSL peer certificate or SSH remote key.
 
 7. 目标域名与服务端证书中的DNS名称不匹配。
 
+8. 启用enableCertRevocationCheck时，证书已被吊销，或因无法获取证书吊销列表（Certificate Revocation List, CRL）或在线证书状态协议（Online Certificate Status Protocol, OCSP）导致吊销状态无法确定。
+
 **处理步骤**
 
 1. 建议参考[tls客户端证书验证流程](../../network/http-request.md#tls客户端证书验证流程)自排查问题原因。
@@ -499,6 +501,11 @@ Invalid SSL peer certificate or SSH remote key.
 5. 确保证书SAN中包含匹配的iPAddress。
 
 6. 检查用于校验的域名或IP地址是否正确。
+
+7. 启用enableCertRevocationCheck时，可根据以下日志关键词进一步定位：
+ 
+   - "certificate is revoked"：表示服务端证书已被吊销，请更换有效证书。
+   - "status undetermined"：表示无法确定证书的吊销状态，请检查OCSP/CRL服务器连通性，并确认OCSP响应或CRL可获取且有效。
 
 ## 2300061 无法识别或错误的HTTP编码格式
 

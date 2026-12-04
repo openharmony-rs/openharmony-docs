@@ -327,3 +327,8 @@ OH_AudioStream_Result unsetResult = OH_AudioCapturer_SetMuteHint(audioCapturer, 
   ```
 <!--RP1-->
 <!--RP1End-->
+
+## 相关资源
+
+- [低时延音频录制(C/C++)](audio-fast-recording.md)
+- [选择合适的录制流类型](using-right-sourcetype-for-recording.md)

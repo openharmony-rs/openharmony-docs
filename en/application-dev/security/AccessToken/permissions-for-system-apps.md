@@ -6678,6 +6678,50 @@ Allows an application to read recording files from the file manager directory.
 
 **Valid since**: 20
 
+## ohos.permission.vehicle.ACCESS_HUD_SERVICE
+
+Allows a system application to access the head-up display(HUD) management service.
+
+With this permission, the application can turn the HUD on/off, adjust its height and brightness, and retrieve HUD calibration parameters.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
+## ohos.permission.vehicle.DISTRACTION_STRATEGY
+
+Allows a system application to integrate with driver safety distraction mitigation capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
+## ohos.permission.vehicle.VEHICLE_CONTROL_STRATEGY
+
+Allows a system application to integrate with driver safety and vehicle control safety capabilities.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: cars
+
+**Valid since**: 26.0.0
+
 ## ohos.permission.WRITE_SOUND_RECORD_IN_FILE_MANAGER
 
 Allows an application to write recording files to the file manager directory.
@@ -9932,6 +9976,36 @@ Allows an application to manage mouse cursor styles.
 
 **Since**: 26.1.0
 
+## ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY
+
+Allows a system application to promote the priority of a background process.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
+
+**Since**: 26.1.0
+
+## ohos.permission.SUPPORT_HIGH_PRIORITY_STARTUP
+
+Allows a system application to start with high priority.
+
+With this permission, the application (callee) can be started with high priority by another application (caller) that holds the [ohos.permission.PROMOTE_BACKGROUND_PROCESS_PRIORITY](#ohospermissionpromote_background_process_priority) permission.
+
+**Permission level**: system_basic
+
+**Authorization mode**: system_grant
+
+**Certificate-based authorization**: true
+
+**Supported devices**: phones | PCs/2-in-1 devices | tablets | TVs | wearables | cars
+
+**Since**: 26.1.0
+
 ## ohos.permission.MANAGE_DAEMON_SERVICE
  
 Allows a system application to manage daemon services.
@@ -9945,6 +10019,20 @@ With this permission, the system application can query daemon service informatio
 **Certificate-based authorization**: true
  
 **Supported devices**: PCs/2-in-1 devices | tablets
+ 
+**Valid since**: 26.1.0
+
+## ohos.permission.SCAN_SIDELOAD_ABILITY
+ 
+Allows an application to initiate virus scanning for freely distributable applications.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: PCs/2-in-1 devices
  
 **Valid since**: 26.1.0
 
