@@ -149,13 +149,13 @@ getReceivingSurfaceIdSync(): string
 
 用于获取一个Surface ID供Camera或其他组件使用。同步返回结果。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
 **系统能力：** SystemCapability.Multimedia.Image.ImageReceiver
 
 **ArkTS-Dyn起始版本：** 26.1.0
 
 **ArkTS-Sta起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
 
 **返回值：**
 
