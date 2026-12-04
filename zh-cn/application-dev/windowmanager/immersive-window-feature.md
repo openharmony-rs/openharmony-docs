@@ -102,13 +102,13 @@
 
 窗口与系统界面元素显示的交叉区域称为**避让区域**，应用内组件通过避让，将关键显示组件避开避让区域显示，从而达到沉浸式效果。
 
-系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示，常见类型包括TYPE_SYSTEM（系统默认区域，如状态栏）、TYPE_CUTOUT（挖孔区域）、TYPE_NAVIGATION_INDICATOR（底部导航区域）等。
+系统支持的避让区域类型通过枚举[AvoidAreaType](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)表示。
 
 系统提供两类避让相关数据用于布局避让：[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)表示按类型划分的窗口避让区域，由四个方向的[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)描述其范围；[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)表示窗口的避让区边衬，用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离。
 
 ### 避让区域AvoidArea的计算方式
 
-避让区域的数据结构如下所示：
+避让区域（[AvoidArea](../reference/apis-arkui/arkts-apis-window-i.md#avoidarea7)、[Rect](../reference/apis-arkui/arkts-apis-window-i.md#rect7)）的数据结构如下所示：
 
 ``` TypeScript
 interface AvoidArea {
@@ -137,14 +137,14 @@ interface Rect {
 
 其中每个Rect为(X, Y, Width, Height)构成的四元组，表示以**窗口左上角为原点**的唯一矩形区域。
 
-如下图，挖孔区域表示为 **topRect（x1, y1, w1, h1）** ，底部导航区域表示为 **bottomRect（0, H-h2, W, h2）** 。
+如下图，挖孔区域表示为 **topRect(x1, y1, w1, h1)** ，底部导航区域表示为 **bottomRect(0, H-h2, W, h2)** 。
 
 ![避让区域计算示例](figures/avoid-area-calculation-example.png)
 
 
-### 避让区域AvoidAreaInsets的计算方式
+### 避让区边衬AvoidAreaInsets的计算方式
 
-避让区边衬用于描述由于避让区的存在，应用窗口需要在上下左右四个方向上避让的距离，其数据结构如下所示：
+避让区边衬（[AvoidAreaInsets](../reference/apis-arkui/arkts-apis-window-i.md#avoidareainsets)）表示应用窗口在上下左右四个方向上需要避让的距离，数据结构如下所示：
 
 ``` TypeScript
 interface AvoidAreaInsets {
@@ -159,25 +159,9 @@ interface AvoidAreaInsets {
 
 - 避让区边衬的计算不包括[TYPE_KEYBOARD](../reference/apis-arkui/arkts-apis-window-e.md#avoidareatype7)类型的避让区。
 
-> **说明：**
->
-> 与精确避让方案由开发者利用Rect位置字段自行计算padding不同，避让区边衬由系统聚合各类型避让区后直接返回四方向距离，开发者无需关心避让区来源与计算。
-
-### 布局避让方案
-
-系统提供三种避让方案，开发者可根据实际场景选择：
-
-- **精确避让方案**：基于AvoidArea按需只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。初始化时调用[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取默认避让区域，之后通过[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听变化，回调返回避让区域类型及对应的避让区域，可按类型分别处理。适用于需要精准避让挖孔区域的场景。
-
-- **响应式环境变量方案**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
-
-- **避让区边衬方案**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。初始化时调用[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，之后通过[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，回调不携带参数，需重新调用getAvoidAreaInsets()获取最新的避让区边衬。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
 
 
-
-## 窗口沉浸式布局适配方式
-
-### 隐藏系统界面元素实现沉浸式效果
+## 隐藏系统界面元素实现沉浸式效果
 
 可通过隐藏系统界面元素实现沉浸式效果，适用于游戏、电影等应用场景。例如，在相机大图页面隐藏状态栏以获得沉浸式的图片查看效果。
 
@@ -223,17 +207,21 @@ interface AvoidAreaInsets {
   }
   ```
 
-### 适配沉浸式布局实现沉浸式效果
+## 沉浸式布局下，避让实现沉浸式效果
 
-适配沉浸式布局的通用步骤如下：
+系统提供三种布局避让方案，开发者可根据实际场景选择：
 
-1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
+- **基于AvoidArea实现精确避让**：基于AvoidArea只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精准避让的场景，比如避让挖孔区域。
 
-2. 获取并监听窗口避让区域AvoidArea或避让区边衬AvoidAreaInsets，并在布局中进行避让。根据场景需求从以下方案中选择其一：
+- **基于@Env实现响应式避让**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
 
-   **精确避让方案**
+- **基于AvoidAreaInsets实现聚合避让**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
 
-   通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
+### 基于AvoidArea实现精确避让
+
+   1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
+
+   2. 通过[getWindowAvoidArea()](../reference/apis-arkui/arkts-apis-window-Window.md#getwindowavoidarea9)获取当前窗口避让区域，使用[on('avoidAreaChange')](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareachange9)监听避让区域的动态变化。按需只监听需要的避让区域类型（如只监听挖孔），获取到的AvoidArea包含四个方向的Rect，可利用Rect的位置字段精确计算窗口边缘到避让区内边缘的距离，实现精准避让。
 
    > **说明：**
    > 
@@ -285,7 +273,7 @@ interface AvoidAreaInsets {
    }
    ```
 
-   获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四个方向的padding，避让挖孔区域，示例代码如下：
+   3. 获取避让区域后，利用AvoidArea中各Rect的位置字段精确计算四个方向的padding，避让挖孔区域，示例代码如下：
 
    <!--@[ImmersiveLayout_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayout/entry/src/main/ets/pages/Index.ets)-->
    
@@ -374,9 +362,11 @@ interface AvoidAreaInsets {
    }
    ```
 
-   **响应式环境变量方案**
+### 基于@Env实现响应式避让
 
-   使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
+   1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
+
+   2. 使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新，并触发相关组件刷新，从而实现沉浸式布局的动态适配。示例代码如下：
 
    <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/pages/Index.ets)-->
 
@@ -448,9 +438,11 @@ interface AvoidAreaInsets {
    }
    ```
 
-   **避让区边衬方案**
+### 基于AvoidAreaInsets实现聚合避让
 
-   通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。常见的触发避让区边衬回调的场景与精确避让方案一致。
+   1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
+
+   2. 通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。常见的触发避让区边衬回调的场景与精确避让方案一致。
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
    
@@ -490,7 +482,7 @@ interface AvoidAreaInsets {
    }
    ```
 
-   与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
+   3. 与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
    
