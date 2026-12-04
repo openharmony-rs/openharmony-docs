@@ -894,27 +894,11 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **变更信息**：在API 9-19，该权限面向系统应用开放；从API 20开始，面向普通应用开放。
 
-## ohos.permission.vehicle.CAR_CONTROL
-
-允许应用通过车机查询、设置、订阅对手件状态信息。
-
-<!--RP102--><!--RP102End-->
-
-**权限级别**：system_basic
-
-**授权方式**：系统授权（system_grant）
-
-**支持设备**：Car
-
-**起始版本**：26.0.1
-
 ## ohos.permission.vehicle.STEERINGWHEEL_INFO
 
 允许应用订阅、获取方向盘对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP126--><!--RP126End-->
 
 **权限级别**：system_basic
 
@@ -928,9 +912,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取车内灯光对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP127--><!--RP127End-->
 
 **权限级别**：system_basic
 
@@ -944,9 +926,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用设置车内灯光对手件状态。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP128--><!--RP128End-->
 
 **权限级别**：system_basic
 
@@ -960,9 +940,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取行车信息模块对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP129--><!--RP129End-->
 
 **权限级别**：system_basic
 
@@ -976,9 +954,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取加速踏板对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP130--><!--RP130End-->
 
 **权限级别**：system_basic
 
@@ -992,9 +968,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 允许应用订阅、获取制动踏板对手件状态信息。
 
-申请此权限前，需要先申请ohos.permission.vehicle.CAR_CONTROL。
-
-<!--RP102--><!--RP102End-->
+<!--RP131--><!--RP131End-->
 
 **权限级别**：system_basic
 
