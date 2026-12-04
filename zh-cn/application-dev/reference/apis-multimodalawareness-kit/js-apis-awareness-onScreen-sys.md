@@ -425,7 +425,7 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone、Tablet、2in1、PC中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、2in1、PC中可正常调用（2in1、PC设备下需满足groupId为MagicPointer），在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
  
@@ -511,7 +511,7 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用（2in1、PC设备下需满足groupId为MagicPointer），在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
@@ -931,7 +931,7 @@ apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions)
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用，在其他设备类型中返回801错误码。
+**设备行为差异**：该接口在Phone、Tablet、PC、2in1中可正常调用（2in1、PC设备下需满足groupId为MagicPointer），在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
 
