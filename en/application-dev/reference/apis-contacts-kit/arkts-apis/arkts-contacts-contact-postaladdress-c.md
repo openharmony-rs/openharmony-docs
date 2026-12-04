@@ -186,7 +186,7 @@ Name of the Postal address type.
 neighborhood?: string
 ```
 
-Neighbor of the contact.
+Neighborhood or area where the contact is located.
 
 **Type:** string
 

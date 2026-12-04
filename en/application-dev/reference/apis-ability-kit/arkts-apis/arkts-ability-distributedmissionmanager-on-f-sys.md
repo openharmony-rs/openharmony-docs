@@ -31,6 +31,7 @@ Subscribes to continuation state change events of the current mission.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'continueStateChange' | Yes | Event type. The value **'continueStateChange'** indicates the continuation state change event of the current mission. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ state: ContinueState, info: ContinuableInfo }&gt; | Yes | Callback used to return the continuation state and information of the current mission.<br>**Since:** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[ContinueCallbackInfo](arkts-ability-distributedmissionmanager-continuecallbackinfo-i-sys.md)&gt; | Yes | Callback used to return the continuation state and information of the current mission.<br>**Since:** 11 |
 
 **Error codes:**

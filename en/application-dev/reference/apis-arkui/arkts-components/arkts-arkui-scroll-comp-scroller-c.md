@@ -156,7 +156,7 @@ Obtains the FrameNode corresponding to this scroller.
 
 | Type | Description |
 | --- | --- |
-| FrameNode &#124; undefined | Returns the FrameNode bound to this scroller. If the scroller is not bound to a component, the return value is undefined. |
+| [FrameNode](../arkts-apis/arkts-arkui-framenode-c.md) &#124; undefined | Returns the FrameNode bound to this scroller. If the scroller is not bound to a component, the return value is undefined. |
 
 ## getItemIndex
 
@@ -409,6 +409,7 @@ Scrolls to the next or previous page.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Paging mode. It contains the **next** (whether to page down) and **animation** (whether to enable the paging animation) fields, which are used to specify the paging behavior.<br>**Since:** 9 - 13 |
 | value | [ScrollPageOptions](arkts-arkui-scroll-comp-scrollpageoptions-i.md) | Yes | Paging mode. It contains the **next** (whether to page down) and **animation** (whether to enable the paging animation) fields, which are used to specify the paging behavior.<br>**Since:** 14 |
 
 ## scrollPage
@@ -489,7 +490,7 @@ When the smooth animation is enabled, all items passed through are loaded and la
 > 
 > 2. When refreshing the data source in [LazyForEach](arkts-arkui-lazyforeach-comp.md), [ForEach](arkts-arkui-foreach-comp-attribute.md#foreachattribute), or [Repeat](arkts-arkui-repeat-comp.md), ensure that this API is called after the data refresh is complete.
 > 
-> 3. Since API version 11, [contentStartOffset](arkts-arkui-list-comp-attribute.md#contentstartoffset-1) and [contentEndOffset](arkts-arkui-list-comp-attribute.md#contentendoffset-1) are supported in **List**. Since API version 22,contentStartOffsetand contentEndOffsetcan be set in the **Grid** and **WaterFlow** components.
+> 3. Since API version 11, [contentStartOffset](arkts-arkui-list-comp-attribute.md#contentstartoffset) and [contentEndOffset](arkts-arkui-list-comp-attribute.md#contentendoffset) are supported in **List**. Since API version 22,contentStartOffsetand contentEndOffsetcan be set in the **Grid** and **WaterFlow** components.
 > 
 > - When **contentStartOffset** is set for the scroll container component and **ScrollAlign** is set to **START**,the head of the specified item is aligned with the **contentStartOffset** position of the scroll container component when scrolling ends.
 > 
@@ -517,6 +518,8 @@ When the smooth animation is enabled, all items passed through are loaded and la
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | value | number | Yes | Index of the item to be scrolled to in the container. <br>**NOTE:** <br>If the value set is a negative value or greater than the maximum index of the items in the container, the value is deemed abnormal, and no scrolling will be performed. |
+| smooth | boolean | No | Whether to animate scrolling to the index of a list item. The value **true** indicates that animation is used, and **false** indicates that no animation is used. When not passed, no animation is used by default.<br>Default value: **false**.<br>**Since:** 7 - 11 |
 | smooth | boolean | No | Whether to animate scrolling to the index of a list item. The value **true** indicates that animation is used, and **false** indicates that no animation is used. When not passed, no animation is used by default.<br>Default value: **false**.<br>**Since:** 12 |
+| align | [ScrollAlign](arkts-arkui-scroll-comp-scrollalign-e.md) | No | Alignment between the element to scroll to and the current container. You can select the corresponding alignment based on whether the item is expected to be displayed at the start, end, or center. <br>Default value: **ScrollAlign.START** for **List**, **ScrollAlign.AUTO** for **Grid**, and **ScrollAlign.START** for **WaterFlow**.<br>**NOTE:** <br>This parameter is supported only by the **List**, **Grid**, and **WaterFlow** components.<br>**Since:** 7 - 11 |
 | align | [ScrollAlign](arkts-arkui-scroll-comp-scrollalign-e.md) | No | Alignment between the element to scroll to and the current container. You can select the corresponding alignment based on whether the item is expected to be displayed at the start, end, or center.<br>Default value: **ScrollAlign.START** for **List**, **ScrollAlign.AUTO** for **Grid**, and **ScrollAlign.START** for **WaterFlow**.<br>**NOTE:** <br>This parameter is supported only by the **List**, **Grid**, and **WaterFlow** components.<br>**Since:** 12 |
 | options | [ScrollToIndexOptions](arkts-arkui-scroll-comp-scrolltoindexoptions-i.md) | No | Options for scrolling to the specified index, including the **extraOffset** field, which specifies the extra offset after scrolling.<br>When not passed, there is no extra offset.<br><br>**Since:** 12 |

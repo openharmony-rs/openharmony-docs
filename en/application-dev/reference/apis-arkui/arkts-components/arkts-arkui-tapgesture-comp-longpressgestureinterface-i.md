@@ -167,7 +167,7 @@ Registers the callback for long press gesture cancellation. This callback is tri
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback for long press gesture cancellation. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback for long press gesture cancellation. |
 
 **Return value:**
 

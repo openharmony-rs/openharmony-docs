@@ -14,7 +14,7 @@ interface DividerStyle
 
 > 当[showSideBar](arkts-arkui-sidebarcontainer-comp-attribute.md#showsidebar)属性未设置时，依据组件大小进行自动显示：
 
-> - 小于[minSideBarWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#minsidebarwidth-1) +[minContentWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#mincontentwidth)：默认不显示侧边栏。
+> - 小于[minSideBarWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#minsidebarwidth) +[minContentWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#mincontentwidth)：默认不显示侧边栏。
 > 
 > - 大于等于minSideBarWidth + minContentWidth：默认显示侧边栏。
 

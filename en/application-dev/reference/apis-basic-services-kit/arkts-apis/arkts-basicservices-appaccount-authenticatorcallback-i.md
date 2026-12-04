@@ -39,6 +39,8 @@ Called to redirect a request.
 > 
 > This API is supported since API version 8 and deprecated since API version 9. Use [onRequestRedirected](arkts-basicservices-appaccount-authcallback-i.md#onrequestredirected) instead.
 
+**Type:** (request: Want) =&gt; void
+
 **Since:** 8
 
 **Deprecated since:** 9
@@ -48,12 +50,6 @@ Called to redirect a request.
 <!--Device-AuthenticatorCallback-onRequestRedirected: (request: Want) => void--><!--Device-AuthenticatorCallback-onRequestRedirected: (request: Want) => void-End-->
 
 **System capability:** SystemCapability.Account.AppAccount
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| request | [Want](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-want-want-c.md) | Yes |  |
 
 **Examples**
 
@@ -93,6 +89,8 @@ Called to return the result of an authentication request.
 > 
 > This API is supported since API version 8 and deprecated since API version 9. Use [onResult](arkts-basicservices-appaccount-authcallback-i.md#onresult) instead.
 
+**Type:** (code: number, result: { [key: string]: any }) =&gt; void
+
 **Since:** 8
 
 **Deprecated since:** 9
@@ -102,13 +100,6 @@ Called to return the result of an authentication request.
 <!--Device-AuthenticatorCallback-onResult: (code: number, result: { [key: string]: any }) => void--><!--Device-AuthenticatorCallback-onResult: (code: number, result: { [key: string]: any }) => void-End-->
 
 **System capability:** SystemCapability.Account.AppAccount
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| code | number | Yes |  |
-| result | { [key: string]: any } | Yes |  |
 
 **Examples**
 

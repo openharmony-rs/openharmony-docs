@@ -4,6 +4,8 @@
 type AppStatsMap = Record<string, Array<BundleStatsInfo>>
 ```
 
+Provides the detailed usage information of an application (including application clones).
+
 **Type:** Record&lt;string, Array&lt;[BundleStatsInfo](arkts-backgroundtasks-usagestatistics-bundlestatsinfo-i-sys.md)&gt;&gt;
 
 **Since:** 15

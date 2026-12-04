@@ -135,6 +135,7 @@ Typical usage: Adjust the app layout based on the fold status, for example, disp
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the fold state of the device changes.<br>**Since:** 11 - 17 |
 | callback | [OnFoldStatusChangeCallback](arkts-arkui-folderstack-comp-onfoldstatuschangecallback-t.md) | Yes | Callback invoked when the fold state of the device changes.<br>**Since:** 18 |
 
 ## onHoverStatusChange
@@ -165,4 +166,5 @@ Typical usage: Adjust the app layout and interaction logic based on the hover st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| handler | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the hover state of the device changes.<br>**Since:** 12 - 17 |
 | handler | [OnHoverStatusChangeCallback](arkts-arkui-folderstack-comp-onhoverstatuschangecallback-t.md) | Yes | Callback invoked when the hover state of the device changes.<br>**Since:** 18 |

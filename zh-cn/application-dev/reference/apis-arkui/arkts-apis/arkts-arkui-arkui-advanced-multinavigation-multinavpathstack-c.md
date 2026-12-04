@@ -148,7 +148,7 @@ getIndexByName(name: string): Array<number>
 
 | 类型 | 说明 |
 | --- | --- |
-| Array&lt;number&gt; | Indexes of all the matching navigation destination pages. <br>Value range of the number type: [0, +∞). |
+| Array&lt;number&gt; | Indexes of all the matching navigation destination pages. <br>Value range of the number type: [0, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## getParamByIndex
 
@@ -172,13 +172,7 @@ getParamByIndex(index: number): Object | undefined
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞) |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| unknown &#124; undefined | **Object**: 返回对应NavDestination页面的参数信息，具体字段由pushPath或pushPathByName时传入的param决定。<br>undefined: 传入index无效时返回undefined。 |
+| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞) @returns { unknown &#124; undefined } **Object**: 返回对应NavDestination页面的参数信息，具体字段由pushPath或pushPathByName时传入的param决定。<br>undefined: 传入index无效时返回undefined。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## getParamByName
 
@@ -276,8 +270,8 @@ moveIndexToTop(index: number, animated?: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞)。超出范围时操作不生效。 |
-| animated | boolean | 否 | 是否支持转场动画。<br>默认值：true<br>true：支持转场动画。<br>false：不支持转场动画。 |
+| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞)。超出范围时操作不生效。 @param { boolean } [animated] - 是否支持转场动画。<br>默认值：true<br>true：支持转场动画。<br>false：不支持转场动画。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| animated | boolean | 否 |  |
 
 ## moveToTop
 
@@ -415,8 +409,8 @@ popToIndex(index: number, animated?: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞)。超出范围时操作不生效。 |
-| animated | boolean | 否 | 是否支持转场动画。<br>默认值：true<br>true：支持转场动画。<br>false：不支持转场动画。 |
+| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞)。超出范围时操作不生效。 @param { boolean } [animated] - 是否支持转场动画。<br>默认值：true<br>true：支持转场动画。<br>false：不支持转场动画。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| animated | boolean | 否 |  |
 
 ## popToIndex
 
@@ -440,9 +434,9 @@ popToIndex(index: number, result: Object, animated?: boolean): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞)。超出范围时操作不生效。 |
-| result | Object | 是 | 页面自定义处理结果。具体内容由开发者自定义，建议包含明确的业务标识和处理结果数据。 |
-| animated | boolean | 否 | 是否支持转场动画。<br>默认值：true<br>true：支持转场动画。<br>false：不支持转场动画。 |
+| index | number | 是 | NavDestination页面的位置索引。<br>取值范围：[0, +∞)。超出范围时操作不生效。 @param { Object } result - 页面自定义处理结果。具体内容由开发者自定义，建议包含明确的业务标识和处理结果数据。 @param { boolean } [animated] - 是否支持转场动画。<br>默认值：true<br>true：支持转场动画。<br>false：不支持转场动画。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| result | Object | 是 |  |
+| animated | boolean | 否 |  |
 
 ## popToName
 
@@ -473,7 +467,7 @@ popToName(name: string, animated?: boolean): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). |
+| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## popToName
 
@@ -505,7 +499,7 @@ popToName(name: string, result: Object, animated?: boolean): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). |
+| number | Returns the index of the first navigation destination page that matches **name** from the bottom of the navigation stack; returns **-1** if no such a page is found. <br>Value range: [-1, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## pushPath
 
@@ -637,13 +631,7 @@ removeByIndexes(indexes: Array<number>): number
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| indexes | Array&lt;number&gt; | 是 | 待删除NavDestination页面的索引值数组。<br>number类型的取值范围：[0, +∞)。超出范围时操作不生效。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| number | 返回删除的NavDestination页面数量。 |
+| indexes | Array&lt;number&gt; | 是 | 待删除NavDestination页面的索引值数组。<br>number类型的取值范围：[0, +∞)。超出范围时操作不生效。 @returns { number } 返回删除的NavDestination页面数量。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## removeByName
 
@@ -830,7 +818,7 @@ size(): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | Stack size. <br>Value range: [0, +∞). |
+| number | Stack size. <br>Value range: [0, +∞). @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
 
 ## switchFullScreenState
 

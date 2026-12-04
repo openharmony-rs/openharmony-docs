@@ -18,6 +18,30 @@ declare class InsightIntentContext
 import { InsightIntentContext } from '@kit.AbilityKit';
 ```
 
+## isExecutionCancelled
+
+```TypeScript
+isExecutionCancelled(): boolean
+```
+
+检查本次意图执行是否已被取消。仅当意图声明了可取消能力时可用：未声明该能力的执行恒返回**false**。在通过[setOnCancelListener](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#setoncancellistener)注册的取消监听器无法及时送达的清理路径（例如执行入口内的同步循环）中，实现方可轮询本接口。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-InsightIntentContext-isExecutionCancelled(): boolean--><!--Device-InsightIntentContext-isExecutionCancelled(): boolean-End-->
+
+**系统能力：** SystemCapability.Ability.AbilityRuntime.Core
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | 若本次意图执行已被取消或收到取消请求则为true。 |
+
 ## setReturnModeForUIAbilityForeground
 
 ```TypeScript

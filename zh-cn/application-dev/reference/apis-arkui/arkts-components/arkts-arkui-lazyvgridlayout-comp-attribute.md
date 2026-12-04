@@ -38,7 +38,7 @@ auto-fit模式和auto-stretch模式只支持track-size为一个有效列宽值�
 
 非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
 
-使用效果可以参考[示例3](arkts-arkui-lazyvgridlayout-comp.md#示例3设置自适应列数)。
+使用效果可以参考[示例3](../../../reference/apis-arkui/arkui-ts/ts-container-lazyvgridlayout.md#示例3设置自适应列数)。
 
 设置为'0fr'时，该列的列宽为0，不显示子组件。设置为其他非法值时，子组件显示为固定1列。
 
@@ -66,7 +66,7 @@ columnsTemplate(template: string | ItemFillPolicy)
 
 设置当前网格布局列的数量、固定列宽或最小列宽值，不设置时默认1列。
 
-当template设置为string类型时，使用方法参考[columnsTemplate(value: string)](#columnstemplate-1)。
+当template设置为string类型时，使用方法参考[columnsTemplate(value: string)](#columnstemplate)。
 
 当template设置为ItemFillPolicy类型时，将根据LazyVGridLayout内容区宽度对应的[断点类型](../../../ui/arkts-layout-development-grid-layout.md#栅格容器断点)确定列数。
 

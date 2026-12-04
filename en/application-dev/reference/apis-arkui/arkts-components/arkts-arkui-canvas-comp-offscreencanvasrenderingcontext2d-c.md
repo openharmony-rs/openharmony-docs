@@ -12,7 +12,7 @@ Use **OffscreenCanvasRenderingContext2D** to draw shapes, images, and text offsc
 > **ServiceExtensionAbility**, you are advised to use the
 > [drawing module](../../apis-arkgraphics2d/arkts-apis/arkts-arkgraphics2d-graphics-drawing.md) for offscreen drawing.
 > 
-> The beginPath, [moveTo](arkts-arkui-canvas-comp-canvaspath-c.md#moveto),
+> The [beginPath](arkts-arkui-canvas-comp-canvasrenderer-c.md#beginpath), [moveTo](arkts-arkui-canvas-comp-canvaspath-c.md#moveto),
 > [lineTo](arkts-arkui-canvas-comp-canvaspath-c.md#lineto), [closePath](arkts-arkui-canvas-comp-canvaspath-c.md#closepath),
 > [bezierCurveTo](arkts-arkui-canvas-comp-canvaspath-c.md#beziercurveto), [quadraticCurveTo](arkts-arkui-canvas-comp-canvaspath-c.md#quadraticcurveto),
 > [arc](arkts-arkui-canvas-comp-canvaspath-c.md#arc),
@@ -89,7 +89,7 @@ Creates an offscreen canvas object. You can configure the canvas width, canvas h
 | width | number | Yes | Width of the offscreen canvas. The default unit is vp.<br> Invalid values **NaN** and **Infinity** are treated as invalid. |
 | height | number | Yes | Height of the offscreen canvas. The default unit is vp.<br> Invalid values **NaN** and **Infinity** are treated as invalid. |
 | settings | [RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md) | No | Used to configure the parameters of the **OffscreenCanvasRenderingContext2D** object. Pass this parameter when advanced configurations such as antialiasing need to be enabled. See the description of the **RenderingContextSettings** API.<br>The exception value **undefined** is handled as the default value of [RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md).<br> Default value: **null** |
-| unit | LengthMetricsUnit | No | Used to configure the unit mode of the **OffscreenCanvasRenderingContext2D** object. **DEFAULT** (default vp unit, suitable for most scenarios) and PX (px pixel unit, suitable for scenarios that require precise pixel control). Once configured, it cannot be changed dynamically. The configuration method is the same as that of [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md).<br> The exception values **undefined**, **NaN**, and **Infinity** are handled as default values.<br> Default value: **DEFAULT** |
+| unit | [LengthMetricsUnit](../arkts-apis/arkts-arkui-graphics-lengthmetricsunit-e.md) | No | Used to configure the unit mode of the **OffscreenCanvasRenderingContext2D** object. **DEFAULT** (default vp unit, suitable for most scenarios) and PX (px pixel unit, suitable for scenarios that require precise pixel control). Once configured, it cannot be changed dynamically. The configuration method is the same as that of [CanvasRenderingContext2D](arkts-arkui-canvas-comp-canvasrenderingcontext2d-c.md).<br> The exception values **undefined**, **NaN**, and **Infinity** are handled as default values.<br> Default value: **DEFAULT** |
 
 ## toDataURL
 

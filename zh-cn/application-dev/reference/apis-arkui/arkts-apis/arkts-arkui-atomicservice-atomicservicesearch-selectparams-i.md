@@ -18,22 +18,6 @@ AtomicServiceSearch中“选择区”的可选属性。
 import { AtomicServiceSearch, InputFilterParams, SearchButtonParams, MenuAlignParams, SearchParams, SelectParams, OperationParams, } from '@kit.ArkUI';
 ```
 
-## onSelect
-
-```TypeScript
-onSelect?: OnSelectCallback
-```
-
-下拉菜单选中某一项的回调。默认值为undefined。
-
-**起始版本：** 18
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-SelectParams-onSelect?: OnSelectCallback--><!--Device-SelectParams-onSelect?: OnSelectCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## arrowPosition
 
 ```TypeScript
@@ -175,6 +159,24 @@ menuItemContentModifier?: ContentModifier<MenuItemConfiguration>
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-SelectParams-menuItemContentModifier?: ContentModifier<MenuItemConfiguration>--><!--Device-SelectParams-menuItemContentModifier?: ContentModifier<MenuItemConfiguration>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onSelect
+
+```TypeScript
+onSelect?: OnSelectCallback
+```
+
+下拉菜单选中某一项的回调。默认值为undefined。
+
+**类型：** [OnSelectCallback](arkts-arkui-onselectcallback-t.md)
+
+**起始版本：** 18
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-SelectParams-onSelect?: OnSelectCallback--><!--Device-SelectParams-onSelect?: OnSelectCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

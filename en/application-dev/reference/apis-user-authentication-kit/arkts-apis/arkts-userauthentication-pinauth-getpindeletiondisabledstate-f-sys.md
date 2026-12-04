@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## getPinDeletionDisabledState
 
 ```TypeScript
-function getPinDeletionDisabledState(userId: number): boolean | undefined
+function getPinDeletionDisabledState(userId?: number): boolean | undefined
 ```
 
-Gets the disable state of the PIN deletion feature.
+Obtains the disabling status of the PIN deletion function.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Gets the disable state of the PIN deletion feature.
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function getPinDeletionDisabledState(userId: int): boolean | undefined--><!--Device-pinAuth-function getPinDeletionDisabledState(userId: int): boolean | undefined-End-->
+<!--Device-pinAuth-function getPinDeletionDisabledState(userId?: int): boolean | undefined--><!--Device-pinAuth-function getPinDeletionDisabledState(userId?: int): boolean | undefined-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,13 +30,13 @@ Gets the disable state of the PIN deletion feature.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. <br>The value should be an integer. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is queried. Otherwise, query the individual configuration of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| boolean &#124; undefined | True if the PIN deletion feature is disabled, false otherwise.Returns undefined if the enabled state has not been set for the specified user. |
+| boolean &#124; undefined | If the PIN deletion function is disabled, true is returned. Otherwise, false is returned. If neither the individual configuration nor the global configuration is set, undefined is returned. |
 
 **Error codes:**
 

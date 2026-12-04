@@ -29,6 +29,14 @@ Creates a DistortionComponent with content.
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [DistortionComponentAttribute](arkts-arkui-distortioncomponent-comp-attribute.md#distortioncomponentattribute-system-api) | Defines the DistortionComponent attribute functions |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

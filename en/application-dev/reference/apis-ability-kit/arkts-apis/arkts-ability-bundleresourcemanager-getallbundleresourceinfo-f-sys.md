@@ -39,50 +39,6 @@ Obtains the bundle resource information of all applications based on the given r
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission denied, non-system app called system api. |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { bundleResourceManager } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-let resourceFlag = bundleResourceManager.ResourceFlag.GET_RESOURCE_INFO_ALL;
-try {
-  bundleResourceManager.getAllBundleResourceInfo(resourceFlag, (err, data) => {
-    if (err) {
-      hilog.error(0x0000, 'testTag', 'getAllBundleResourceInfo failed. err: %{public}s', err.message);
-      return;
-    }
-    hilog.info(0x0000, 'testTag', 'getAllBundleResourceInfo successfully. Data length: %{public}s',
-      JSON.stringify(data.length));
-  });
-} catch (err) {
-  let message = (err as BusinessError).message;
-}
-```
-
-```TypeScript
-import { bundleResourceManager } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-
-let resourceFlag = bundleResourceManager.ResourceFlag.GET_RESOURCE_INFO_ALL;
-try {
-  bundleResourceManager.getAllBundleResourceInfo(resourceFlag).then(data => {
-    hilog.info(0x0000, 'testTag', 'getAllBundleResourceInfo successfully. Data length: %{public}s',
-      JSON.stringify(data.length));
-  }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'getAllBundleResourceInfo failed. err: %{public}s', err.message);
-  })
-} catch (err) {
-  let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'getAllBundleResourceInfo failed: %{public}s', message);
-}
-```
-
-<!--DelEnd-->
-
 
 ## getAllBundleResourceInfo
 
@@ -121,10 +77,3 @@ Obtains the bundle resource information of all applications based on the given r
 | [201](../../errorcode-universal.md#201-permission-denied) | Permission denied. |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission denied, non-system app called system api. |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
-<!--Del-->
-**Examples**
-
-See [getAllBundleResourceInfo](#getallbundleresourceinfo)
-
-<!--DelEnd-->

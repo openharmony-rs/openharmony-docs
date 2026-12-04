@@ -550,6 +550,7 @@ install(hapFilePaths: Array<string>, installParam?: InstallParam): Promise<void>
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | hapFilePaths | Array&lt;string&gt; | 是 | 存储应用程序包的路径。路径应该是当前应用程序中存放HAP或APP的数据目录。当传入的路径是一个目录时，该目录下只能放同一个应用的HAP或一个APP。同一个应用的HAP的签名需要保持一致。 |
+| installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | 否 | 指定安装所需的其他参数，默认值：参照[InstallParam](arkts-ability-installer-installparam-i-sys.md)的默认值。<br>**适用版本：** 9 - 11 |
 | installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | 否 | 指定安装所需的其他参数，默认值：参照[InstallParam](arkts-ability-installer-installparam-i-sys.md)的默认值。<br>**适用版本：** 12 |
 
 **返回值：**
@@ -825,6 +826,7 @@ recover(bundleName: string, installParam: InstallParam, callback: AsyncCallback<
 | [17700004](../errorcode-bundle.md#17700004-指定的用户不存在) | The specified user ID is not found. |
 | [17700073](../errorcode-bundle.md#17700073-由于设备上存在具有相同包名称但不同签名信息的应用程序导致安装失败) | Failed to install the HAP because an application with the same <br>bundle name but different signature information exists on the device.<br>**适用版本：** 13+ |
 | [17700058](../errorcode-bundle.md#17700058-指定的应用禁止在本设备或指定用户下安装) | Failed to install the HAP because this application is prohibited <br>from being installed on this device or by specified users.<br>**适用版本：** 14+ |
+| 17700063 | Failed to recover the app <br>because a recovery disposal rule exists.<br>**适用版本：** 26.1.0+ |
 
 <!--Del-->
 **示例**
@@ -895,6 +897,7 @@ recover(bundleName: string, callback: AsyncCallback<void>): void
 | [17700001](../errorcode-bundle.md#17700001-指定的bundlename不存在) | The specified bundle name is not found. |
 | [17700073](../errorcode-bundle.md#17700073-由于设备上存在具有相同包名称但不同签名信息的应用程序导致安装失败) | Failed to install the HAP because an application with the same <br>bundle name but different signature information exists on the device.<br>**适用版本：** 13+ |
 | [17700058](../errorcode-bundle.md#17700058-指定的应用禁止在本设备或指定用户下安装) | Failed to install the HAP because this application is prohibited <br>from being installed on this device or by specified users.<br>**适用版本：** 14+ |
+| 17700063 | Failed to recover the app <br>because a recovery disposal rule exists.<br>**适用版本：** 26.1.0+ |
 
 <!--Del-->
 **示例**
@@ -967,6 +970,7 @@ recover(bundleName: string, installParam?: InstallParam): Promise<void>
 | [17700004](../errorcode-bundle.md#17700004-指定的用户不存在) | The specified user ID is not found. |
 | [17700073](../errorcode-bundle.md#17700073-由于设备上存在具有相同包名称但不同签名信息的应用程序导致安装失败) | Failed to install the HAP because an application with the same <br>bundle name but different signature information exists on the device.<br>**适用版本：** 13+ |
 | [17700058](../errorcode-bundle.md#17700058-指定的应用禁止在本设备或指定用户下安装) | Failed to install the HAP because this application is prohibited <br>from being installed on this device or by specified users.<br>**适用版本：** 14+ |
+| 17700063 | Failed to recover the app <br>because a recovery disposal rule exists.<br>**适用版本：** 26.1.0+ |
 
 <!--Del-->
 **示例**
@@ -1236,6 +1240,7 @@ uninstall(bundleName: string, installParam?: InstallParam): Promise<void>
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | bundleName | string | 是 | 待卸载应用的包名。 |
+| installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | 否 | 指定卸载所需的其他参数，默认值：参照[InstallParam](arkts-ability-installer-installparam-i-sys.md)的默认值。<br>**适用版本：** 9 - 14 |
 | installParam | [InstallParam](arkts-ability-installer-installparam-i-sys.md) | 否 | 指定卸载所需的其他参数，默认值：参照[InstallParam](arkts-ability-installer-installparam-i-sys.md)的默认值。<br>**适用版本：** 15 |
 
 **返回值：**

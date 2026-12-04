@@ -37,6 +37,12 @@ Creates a horizontal split layout container with dividers between child componen
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [RowSplitAttribute](arkts-arkui-rowsplit-comp-attribute.md#rowsplitattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) are supported. |
+
 ## Examples
 
 This example shows the basic usage of RowSplit, which implements a horizontally laid-out layout with a draggable divider.

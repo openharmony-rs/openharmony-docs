@@ -136,7 +136,7 @@ static readonly WINDOW_SIZE_PX: ReadonlySystemEnvKey<window.Size>
 
 系统环境变量窗口尺寸键，用于获取窗口大小，单位px。
 
-**类型：** [ReadonlySystemEnvKey](arkts-arkui-common-comp-readonlysystemenvkey-c.md)&lt;window.Size&gt;
+**类型：** [ReadonlySystemEnvKey](arkts-arkui-common-comp-readonlysystemenvkey-c.md)&lt;[window.Size](arkts-arkui-canvas-comp-size-i.md)&gt;
 
 **起始版本：** 26.0.0
 

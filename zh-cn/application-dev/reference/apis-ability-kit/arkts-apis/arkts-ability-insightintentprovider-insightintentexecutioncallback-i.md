@@ -26,6 +26,8 @@ onWillInsightIntentExecuteCallBack?: OnWillInsightIntentExecuteCallBackFn
 
 在意图执行前调用。
 
+**类型：** [OnWillInsightIntentExecuteCallBackFn](arkts-ability-insightintentprovider-onwillinsightintentexecutecallbackfn-t.md)
+
 **起始版本：** 26.1.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。

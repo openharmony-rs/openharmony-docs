@@ -26,6 +26,8 @@ onAbilityBackground: AbilityCallbackFn
 
 Ability状态切换至后台时，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -41,6 +43,8 @@ onAbilityContinue?: AbilityCallbackFn
 ```
 
 Ability准备迁移时，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -58,6 +62,8 @@ onAbilityCreate: AbilityCallbackFn
 
 Ability被创建时，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -73,6 +79,8 @@ onAbilityDestroy: AbilityCallbackFn
 ```
 
 Ability被销毁时，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 23
 
@@ -90,6 +98,8 @@ onAbilityForeground: AbilityCallbackFn
 
 Ability状态切换至前台时，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -105,6 +115,8 @@ onAbilitySaveState?: AbilityCallbackFn
 ```
 
 Ability调用onSaveState后，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -122,6 +134,8 @@ onAbilityWillBackground?: AbilityCallbackFn
 
 Ability状态切换至后台前，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -137,6 +151,8 @@ onAbilityWillContinue?: AbilityCallbackFn
 ```
 
 Ability准备调用onContinue时，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -154,6 +170,8 @@ onAbilityWillCreate?: AbilityCallbackFn
 
 Ability被创建前，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -169,6 +187,8 @@ onAbilityWillDestroy?: AbilityCallbackFn
 ```
 
 Ability被销毁前，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -186,6 +206,8 @@ onAbilityWillForeground?: AbilityCallbackFn
 
 Ability状态切换至前台前，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -201,6 +223,8 @@ onAbilityWillSaveState?: AbilityCallbackFn
 ```
 
 Ability准备调用onSaveState时，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -218,6 +242,8 @@ onNewWant?: AbilityCallbackFn
 
 UIAbility调用onNewWant后，触发该回调函数。
 
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -233,6 +259,8 @@ onWillNewWant?: AbilityCallbackFn
 ```
 
 UIAbility调用onNewWant前，触发该回调函数。
+
+**类型：** [AbilityCallbackFn](arkts-ability-abilitycallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -250,6 +278,8 @@ onWindowStageActive?: WindowStageCallbackFn
 
 WindowStage获焦时，触发该回调函数。
 
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -265,6 +295,8 @@ onWindowStageCreate: WindowStageCallbackFn
 ```
 
 WindowStage被创建时，触发该回调函数。
+
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
 
 **起始版本：** 23
 
@@ -282,6 +314,8 @@ onWindowStageDestroy: WindowStageCallbackFn
 
 WindowStage被销毁时，触发该回调函数。
 
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -297,6 +331,8 @@ onWindowStageInactive?: WindowStageCallbackFn
 ```
 
 WindowStage失焦时，触发该回调函数。
+
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -314,6 +350,8 @@ onWindowStageRestore?: WindowStageCallbackFn
 
 Ability调用onWindowStageRestore后，触发该回调函数。
 
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -329,6 +367,8 @@ onWindowStageWillCreate?: WindowStageCallbackFn
 ```
 
 WindowStage被创建前，触发该回调函数。
+
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
 
 **起始版本：** 26.0.0
 
@@ -346,6 +386,8 @@ onWindowStageWillDestroy?: WindowStageCallbackFn
 
 WindowStage被销毁前，触发该回调函数。
 
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -361,6 +403,8 @@ onWindowStageWillRestore?: WindowStageCallbackFn
 ```
 
 Ability调用onWindowStageWillRestore后，触发该回调函数。
+
+**类型：** [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
 
 **起始版本：** 26.0.0
 

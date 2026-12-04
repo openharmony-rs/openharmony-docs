@@ -400,8 +400,7 @@ applyRotate(angle: number): Promise<void>
 
 > **说明：** 
 > 
-> - YUV格式仅支持90°倍数的旋转角。
-> - 图像旋转角度的取值范围为[0, 360]。超出取值范围时，将根据圆周360°自动矫正。例如，-100°与260°效果相同。
+> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
 > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
 
 **起始版本：** 26.0.0
@@ -466,8 +465,7 @@ applyRotateSync(angle: number): void
 
 > **说明：** 
 > 
-> - YUV格式仅支持90°倍数的旋转角。
-> - 图像旋转角度的取值范围为[0, 360]。超出取值范围时，将根据圆周360°自动矫正。例如，-100°与260°效果相同。
+> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
 > - 当旋转角度不是90°的倍数时，图像的尺寸会扩大为旋转后的外接矩形尺寸，以容纳旋转后的图像内容。例如：正方形图像旋转45°后，输出图像的尺寸（边长）变为原图像的√2倍。
 
 **起始版本：** 26.0.0
@@ -654,7 +652,8 @@ applyTranslate(x: number, y: number): Promise<void>
 
 > **说明：** 
 > 
-> 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
+> - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
+> - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
 
 **起始版本：** 26.0.0
 
@@ -720,7 +719,8 @@ applyTranslateSync(x: number, y: number): void
 
 > **说明：** 
 > 
-> 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
+> - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
+> - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
 
 **起始版本：** 26.0.0
 
@@ -874,7 +874,7 @@ function cloneSync(pixelMap: image.PixelMap) {
 convertPixelFormat(targetPixelFormat: PixelMapFormat): Promise<void>
 ```
 
-YUV和RGB类型互转。使用Promise异步回调。
+[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)和[RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)类型互转。使用Promise异步回调。
 
 支持NV12/NV21与RGB_888/RGBA_8888/RGB_565/BGRA_8888/RGBA_F16互转，YCRCB_P010/YCBCR_P010与RGBA_1010102互转。
 
@@ -939,9 +939,9 @@ createAlphaPixelmap(): Promise<PixelMap>
 
 > **说明：** 
 > 
-> - YUV格式不支持此接口。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式不支持此接口。
 > - 如果原PixelMap的格式是ALPHA_F16，则新生成的PixelMap将维持ALPHA_F16格式。
-> - 从API版本26.0.0开始，建议使用[extractAlphaPixelMap](#extractalphapixelmap)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[extractAlphaPixelMap()](#extractalphapixelmap)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -983,9 +983,9 @@ createAlphaPixelmap(callback: AsyncCallback<PixelMap>): void
 
 > **说明：** 
 > 
-> - YUV格式不支持此接口。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式不支持此接口。
 > - 如果原PixelMap的格式是ALPHA_F16，则新生成的PixelMap将维持ALPHA_F16格式。
-> - 从API版本26.0.0开始，建议使用[extractAlphaPixelMap](#extractalphapixelmap)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[extractAlphaPixelMap()](#extractalphapixelmap)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -1029,9 +1029,9 @@ createAlphaPixelmapSync(): PixelMap
 
 > **说明：** 
 > 
-> - YUV格式不支持此接口。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式不支持此接口。
 > - 如果原PixelMap的格式是ALPHA_F16，则新生成的PixelMap将维持ALPHA_F16格式。
-> - 从API版本26.0.0开始，建议使用[extractAlphaPixelMapSync](#extractalphapixelmapsync)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[extractAlphaPixelMapSync()](#extractalphapixelmapsync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -1328,7 +1328,7 @@ crop(region: Region, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[applyCrop](#applycrop)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[applyCrop()](#applycrop)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -1374,7 +1374,7 @@ crop(region: Region): Promise<void>
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[applyCrop](#applycrop)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[applyCrop()](#applycrop)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -1463,6 +1463,38 @@ function cropSync(pixelMap: image.PixelMap) {
 }
 ```
 
+## disablePurgeable
+
+```TypeScript
+disablePurgeable(): void
+```
+
+取消PixelMap与可回收内存（purgeable memory）的关联，将PixelMap内存转换为非可回收内存，并释放用于重建的资源。取消关联时会按需恢复PixelMap内容。成功后，[isPurgeable](#ispurgeable)返回false，该PixelMap不能再次关联可回收内存，Pin/Unpin抛出7600201错误码。
+
+调用方无需先调用Pin，也无需先将Pin计数减至0；成功后无需再调用Unpin。此操作保留PixelMap对象及其内存，不替代[release](#release)。对未关联可回收内存的PixelMap调用本接口，直接成功，不执行额外操作。
+
+此接口同步执行，恢复内容可能阻塞UI线程。
+
+在重建回调中，同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。取消关联过程中，系统Pin或PixelMap内容恢复失败时，抛出7600307错误码；此时保留可回收内存的关联及重建资源，调用方可以重试。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-PixelMap-disablePurgeable(): void--><!--Device-PixelMap-disablePurgeable(): void-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap已被释放) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap已被传递至另一个线程) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| [7600201](../errorcode-image.md#7600201-不支持的操作) | Unsupported operation. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600307 | Failed to pin purgeable PixelMap memory. |
+
 ## extractAlphaPixelMap
 
 ```TypeScript
@@ -1473,7 +1505,7 @@ extractAlphaPixelMap(): Promise<PixelMap>
 
 > **说明：** 
 > 
-> - YUV格式不支持此接口。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式不支持此接口。
 > - 如果原PixelMap的格式是ALPHA_F16，则新生成的PixelMap将维持ALPHA_F16格式。
 
 **起始版本：** 26.0.0
@@ -1530,7 +1562,7 @@ extractAlphaPixelMapSync(): PixelMap
 
 > **说明：** 
 > 
-> - YUV格式不支持此接口。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式不支持此接口。
 > - 如果原PixelMap的格式是ALPHA_F16，则新生成的PixelMap将维持ALPHA_F16格式。
 
 **起始版本：** 26.0.0
@@ -1587,7 +1619,7 @@ flip(horizontal: boolean, vertical: boolean, callback: AsyncCallback<void>): voi
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[applyFlip](#applyflip)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[applyFlip()](#applyflip)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -1635,7 +1667,7 @@ flip(horizontal: boolean, vertical: boolean): Promise<void>
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[applyFlip](#applyflip)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[applyFlip()](#applyflip)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -2101,6 +2133,37 @@ function getUniqueId(pixelMap: image.PixelMap) {
 }
 ```
 
+## isPurgeable
+
+```TypeScript
+isPurgeable(): boolean
+```
+
+查询PixelMap是否关联可回收内存（purgeable memory）。已关联可回收内存或正在重建时，将返回true，与Pin计数以及PixelMap内容是否被回收无关；未关联可回收内存时，将返回false。此接口不执行Pin或重建，也不判断PixelMap内容是否被回收。查询结果仅表示查询时刻的关联状态，不能替代Pin操作。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-PixelMap-isPurgeable(): boolean--><!--Device-PixelMap-isPurgeable(): boolean-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | 已关联可回收内存时返回true；PixelMap未关联可回收内存或功能未启用时返回false。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap已被释放) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap已被传递至另一个线程) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| 7600309 | Failed to query the purgeable association status of the PixelMap. |
+
 ## isReleased
 
 ```TypeScript
@@ -2227,8 +2290,8 @@ opacity(rate: number, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> - YUV格式的图像不支持设置不透明度。
-> - 从API版本26.0.0开始，建议使用[setOpacity](#setopacity)代替，以获得更完善的异常处理能力。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的图像不支持设置不透明度。
+> - 从API版本26.0.0开始，建议使用[setOpacity()](#setopacity)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -2274,8 +2337,8 @@ opacity(rate: number): Promise<void>
 
 > **说明：** 
 > 
-> - YUV格式的图像不支持设置不透明度。
-> - 从API版本26.0.0开始，建议使用[setOpacity](#setopacity)代替，以获得更完善的异常处理能力。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的图像不支持设置不透明度。
+> - 从API版本26.0.0开始，建议使用[setOpacity()](#setopacity)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -2324,8 +2387,8 @@ opacitySync(rate: number): void
 
 > **说明：** 
 > 
-> - YUV格式的图像不支持设置不透明度。
-> - 从API版本26.0.0开始，建议使用[setOpacitySync](#setopacitysync)代替，以获得更完善的异常处理能力。
+> - [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的图像不支持设置不透明度。
+> - 从API版本26.0.0开始，建议使用[setOpacitySync()](#setopacitysync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -2365,6 +2428,40 @@ function opacitySync(pixelMap: image.PixelMap) {
 }
 ```
 
+## pinPurgeableMemory
+
+```TypeScript
+pinPurgeableMemory(): void
+```
+
+对PixelMap关联的可回收内存（purgeable memory）执行Pin操作，使PixelMap内容在Pin计数降为0之前不会被系统回收。如果PixelMap内容已被系统回收，则先同步重建；调用成功后，PixelMap内容可正常访问。解码时的关联条件见[purgeableMode](arkts-image-image-decodingoptions-i.md#purgeablemode)。
+
+每次成功调用使Pin计数加1，使用结束后应调用一次[unpinPurgeableMemory](#unpinpurgeablememory)释放本次增加的Pin引用。Pin/Unpin不提供PixelMap访问互斥锁，也不能替代[release](#release)。
+
+此接口同步执行，重建可能阻塞UI线程。
+
+PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+
+内容保护或重建失败时抛出7600307错误码，此时不得访问未受保护的PixelMap内容。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-PixelMap-pinPurgeableMemory(): void--><!--Device-PixelMap-pinPurgeableMemory(): void-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap已被释放) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap已被传递至另一个线程) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| [7600201](../errorcode-image.md#7600201-不支持的操作) | Unsupported operation. Possible causes: <br>1. The PixelMap is not associated with purgeable memory. <br>2. Purgeable support is disabled. <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600307 | Failed to pin purgeable PixelMap memory. |
+
 ## readAllPixelsToBuffer
 
 ```TypeScript
@@ -2389,7 +2486,7 @@ readAllPixelsToBuffer(dst: ArrayBuffer): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber()](#getpixelbytesnumber)接口获取。 |
 
 **返回值：**
 
@@ -2449,7 +2546,7 @@ readAllPixelsToBufferSync(dst: ArrayBuffer): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber()](#getpixelbytesnumber)接口获取。 |
 
 **错误码：**
 
@@ -2485,16 +2582,28 @@ function readAllPixelsToBufferSync(pixelMap: image.PixelMap) {
 readPixels(area: PositionArea): Promise<void>
 ```
 
-读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为YUV类型，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。使用Promise异步回调。
+读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。使用Promise异步回调。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：读取区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：读取区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
-> 
-> 从API版本26.0.0开始，建议使用[readPixelsToArea](#readpixelstoarea)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[readPixelsToArea()](#readpixelstoarea)代替，以获得更完善的异常处理能力。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 读取区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 读取区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 7
 
@@ -2510,7 +2619,7 @@ readPixels(area: PositionArea): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV类型，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV格式，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
 
 **返回值：**
 
@@ -2560,16 +2669,28 @@ function readPixelsYUV(pixelMap: image.PixelMap) {
 readPixels(area: PositionArea, callback: AsyncCallback<void>): void
 ```
 
-读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为YUV类型，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。使用callback异步回调。
+读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。使用callback异步回调。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：读取区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：读取区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
-> 
-> 从API版本26.0.0开始，建议使用[readPixelsToArea](#readpixelstoarea)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[readPixelsToArea()](#readpixelstoarea)代替，以获得更完善的异常处理能力。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 读取区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 读取区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 7
 
@@ -2585,7 +2706,7 @@ readPixels(area: PositionArea, callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV类型，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV格式，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数。当读取区域内的图片数据成功，err为undefined，否则为错误对象。 |
 
 **示例**
@@ -2634,16 +2755,28 @@ function readPixelsYUV(pixelMap: image.PixelMap) {
 readPixelsSync(area: PositionArea): void
 ```
 
-读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为YUV类型，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。同步返回结果。
+读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。同步返回结果。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：读取区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：读取区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
-> 
-> 从API版本26.0.0开始，建议使用[readPixelsToAreaSync](#readpixelstoareasync)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[readPixelsToAreaSync()](#readpixelstoareasync)代替，以获得更完善的异常处理能力。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 读取区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 读取区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 12
 
@@ -2657,7 +2790,7 @@ readPixelsSync(area: PositionArea): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV类型，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV格式，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
 
 **错误码：**
 
@@ -2694,14 +2827,24 @@ function readPixelsSync(pixelMap: image.PixelMap) {
 readPixelsToArea(area: PositionArea): Promise<void>
 ```
 
-读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为YUV类型，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。使用Promise异步回调。
+读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。使用Promise异步回调。
 
-> **说明：** 
-> 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：读取区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：读取区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 读取区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 读取区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 26.0.0
 
@@ -2719,7 +2862,7 @@ readPixelsToArea(area: PositionArea): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV类型，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV格式，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
 
 **返回值：**
 
@@ -2793,14 +2936,24 @@ function readPixelsToAreaYUV(pixelMap: image.PixelMap) {
 readPixelsToAreaSync(area: PositionArea): void
 ```
 
-读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为YUV类型，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。同步返回结果。
+读取PixelMap指定区域内的像素数据并存入缓冲区。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则按照PixelMap的像素格式存入缓冲区，否则按照BGRA_8888格式存入缓冲区。同步返回结果。
 
-> **说明：** 
-> 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：读取区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：读取区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 读取区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 读取区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 26.0.0
 
@@ -2818,7 +2971,7 @@ readPixelsToAreaSync(area: PositionArea): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV类型，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 读取的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，获取的像素数据会被拷贝至[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区。如果PixelMap的像素格式为YUV格式，则获取的像素数据格式与PixelMap相同，否则会被转换为BGRA_8888格式。 |
 
 **错误码：**
 
@@ -2890,7 +3043,7 @@ readPixelsToBuffer(dst: ArrayBuffer): Promise<void>
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[readAllPixelsToBuffer](#readallpixelstobuffer)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[readAllPixelsToBuffer()](#readallpixelstobuffer)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 7
 
@@ -2906,7 +3059,7 @@ readPixelsToBuffer(dst: ArrayBuffer): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber()](#getpixelbytesnumber)接口获取。 |
 
 **返回值：**
 
@@ -2939,7 +3092,7 @@ readPixelsToBuffer(dst: ArrayBuffer, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[readAllPixelsToBuffer](#readallpixelstobuffer)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[readAllPixelsToBuffer()](#readallpixelstobuffer)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 7
 
@@ -2955,7 +3108,7 @@ readPixelsToBuffer(dst: ArrayBuffer, callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber()](#getpixelbytesnumber)接口获取。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数。当读取像素数据到ArrayBuffer成功，err为undefined，否则为错误对象。 |
 
 **示例**
@@ -2985,7 +3138,7 @@ readPixelsToBufferSync(dst: ArrayBuffer): void
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[readAllPixelsToBufferSync](#readallpixelstobuffersync)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[readAllPixelsToBufferSync()](#readallpixelstobuffersync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -3001,7 +3154,7 @@ readPixelsToBufferSync(dst: ArrayBuffer): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| dst | ArrayBuffer | 是 | 目标缓冲区，获取的像素数据会被拷贝至该缓冲区。缓冲区内像素的格式与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小由[getPixelBytesNumber()](#getpixelbytesnumber)接口获取。 |
 
 **错误码：**
 
@@ -3131,10 +3284,9 @@ rotate(angle: number, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> - YUV格式仅支持90°倍数的旋转角。
-> - 图像旋转的角度取值范围：[0, 360]。超出取值范围时，根据圆周360°自动矫正。例如，-100°与260°效果相同。
+> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
-> - 从API版本26.0.0开始，建议使用[applyRotate](#applyrotate)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyRotate()](#applyrotate)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -3180,10 +3332,9 @@ rotate(angle: number): Promise<void>
 
 > **说明：** 
 > 
-> - YUV格式仅支持90°倍数的旋转角。
-> - 图像旋转的角度取值范围：[0, 360]。超出取值范围时，根据圆周360°自动矫正。例如，-100°与260°效果相同。
+> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
-> - 从API版本26.0.0开始，建议使用[applyRotate](#applyrotate)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyRotate()](#applyrotate)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -3232,10 +3383,9 @@ rotateSync(angle: number): void
 
 > **说明：** 
 > 
-> - YUV格式仅支持90°倍数的旋转角。
-> - 图像旋转的角度取值范围：[0, 360]。超出取值范围时，根据圆周360°自动矫正。例如，-100°与260°效果相同。
+> - 旋转角度入参无限制，超出[0, 360]时将根据圆周360°自动矫正（例如，-100°与260°效果相同）； [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式仅支持90°倍数的旋转角。
 > - 如果图片旋转的角度不是90的整数倍，旋转后图片的尺寸会发生改变。
-> - 从API版本26.0.0开始，建议使用[applyRotateSync](#applyrotatesync)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyRotateSync()](#applyrotatesync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -3286,7 +3436,7 @@ scale(x: number, y: number, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > - 宽高的缩放倍数 = 缩放后的图片宽高 / 缩放前的图片宽高。
-> - 从API版本26.0.0开始，建议使用[applyScale](#applyscale)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyScale()](#applyscale)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -3335,7 +3485,7 @@ scale(x: number, y: number): Promise<void>
 > **说明：** 
 > 
 > - 宽高的缩放倍数 = 缩放后的图片宽高 / 缩放前的图片宽高。
-> - 从API版本26.0.0开始，建议使用[applyScale](#applyscale)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyScale()](#applyscale)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -3387,7 +3537,7 @@ scale(x: number, y: number, level: AntiAliasingLevel): Promise<void>
 > **说明：** 
 > 
 > - 宽高的缩放倍数 = 缩放后的图片宽高 / 缩放前的图片宽高。
-> - 从API版本26.0.0开始，建议使用[applyScale](#applyscale)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyScale()](#applyscale)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -3447,7 +3597,7 @@ scaleSync(x: number, y: number): void
 > **说明：** 
 > 
 > - 宽高的缩放倍数 = 缩放后的图片宽高 / 缩放前的图片宽高。
-> - 从API版本26.0.0开始，建议使用[applyScaleSync](#applyscalesync)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyScaleSync()](#applyscalesync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -3500,7 +3650,7 @@ scaleSync(x: number, y: number, level: AntiAliasingLevel): void
 > **说明：** 
 > 
 > - 宽高的缩放倍数 = 缩放后的图片宽高 / 缩放前的图片宽高。
-> - 从API版本26.0.0开始，建议使用[applyScaleSync](#applyscalesync)代替，以获得更完善的异常处理能力。
+> - 从API版本26.0.0开始，建议使用[applyScaleSync()](#applyscalesync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -3711,7 +3861,7 @@ setOpacity(value: number): Promise<void>
 
 > **说明：** 
 > 
-> YUV格式的图像不支持设置不透明度。
+> [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的图像不支持设置不透明度。
 
 **起始版本：** 26.0.0
 
@@ -3775,7 +3925,7 @@ setOpacitySync(value: number): void
 
 > **说明：** 
 > 
-> YUV格式的图像不支持设置不透明度。
+> [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的图像不支持设置不透明度。
 
 **起始版本：** 26.0.0
 
@@ -3963,7 +4113,8 @@ translate(x: number, y: number, callback: AsyncCallback<void>): void
 > **说明：** 
 > 
 > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
-> - 从API版本26.0.0开始，建议使用[applyTranslate](#applytranslate)代替，以获得更完善的异常处理能力。
+> - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+> - 从API版本26.0.0开始，建议使用[applyTranslate()](#applytranslate)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -4012,7 +4163,8 @@ translate(x: number, y: number): Promise<void>
 > **说明：** 
 > 
 > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
-> - 从API版本26.0.0开始，建议使用[applyTranslate](#applytranslate)代替，以获得更完善的异常处理能力。
+> - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+> - 从API版本26.0.0开始，建议使用[applyTranslate()](#applytranslate)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 9
 
@@ -4064,7 +4216,8 @@ translateSync(x: number, y: number): void
 > **说明：** 
 > 
 > - 平移后的图像尺寸将变为：宽度 = 原宽度 + x，高度 = 原高度 + y。
-> - 从API版本26.0.0开始，建议使用[applyTranslateSync](#applytranslatesync)代替，以获得更完善的异常处理能力。
+> - 如果平移造成图像尺寸扩大，新增的区域（原图范围之外）以空白填充： 非[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式填充为透明黑色（所有分量为0），YUV格式填充为白色（Y分量为255、UV分量为128）。
+> - 从API版本26.0.0开始，建议使用[applyTranslateSync()](#applytranslatesync)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -4199,6 +4352,38 @@ async function unmarshal() {
 }
 ```
 
+## unpinPurgeableMemory
+
+```TypeScript
+unpinPurgeableMemory(): void
+```
+
+对PixelMap的可回收内存（purgeable memory）执行Unpin操作，使Pin计数减1。计数降为0后，系统可以在内存压力下回收PixelMap内存，但不表示会立即回收。
+
+应在停止读写PixelMap内容后调用。解码后的首次Unpin可以直接释放初始引用，无需先额外调用Pin。此操作不释放PixelMap对象；计数降为0后不得读写未受保护的PixelMap内容。
+
+此接口同步执行。
+
+Pin计数已经为0时，抛出7600308错误码，计数不变。PixelMap未关联可回收内存、系统未启用可回收内存功能，或在重建回调中同一线程对正在重建的PixelMap调用本接口时，抛出7600201错误码。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-PixelMap-unpinPurgeableMemory(): void--><!--Device-PixelMap-unpinPurgeableMemory(): void-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.Core
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap已被释放) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap已被传递至另一个线程) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| [7600201](../errorcode-image.md#7600201-不支持的操作) | Unsupported operation. Possible causes: <br>1. The PixelMap is not associated with purgeable memory. <br>2. Purgeable support is disabled. <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600308 | Failed to unpin purgeable PixelMap memory. |
+
 ## writeAllPixelsFromBuffer
 
 ```TypeScript
@@ -4206,6 +4391,10 @@ writeAllPixelsFromBuffer(src: ArrayBuffer): Promise<void>
 ```
 
 将缓冲区内的像素数据写入整个PixelMap。使用Promise异步回调。
+
+> **说明：** 
+> 
+> 如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量，请使用[writePixelsFromArea()](#writepixelsfromarea-1)。
 
 **起始版本：** 26.0.0
 
@@ -4223,7 +4412,7 @@ writeAllPixelsFromBuffer(src: ArrayBuffer): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源数据缓冲区，该缓冲区内的图像像素数据会被写入PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且像素格式需与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按PixelMap自身的像素格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于整个PixelMap的像素字节数，即[getPixelBytesNumber()](#getpixelbytesnumber)接口的返回值，超出部分不会被写入。 |
 
 **返回值：**
 
@@ -4274,13 +4463,19 @@ function writeAllPixelsFromBuffer(pixelMap: image.PixelMap) {
 writeAllPixelsFromBuffer(src: ArrayBuffer, sourcePixelFormat: PixelMapFormat): Promise<void>
 ```
 
-将缓冲区内指定像素格式的像素数据写入整个PixelMap。支持的源像素格式为BGRA_8888、RGBA_8888、RGB_888、RGB_565和RGBA_F16。使用Promise异步回调。
+将缓冲区内指定像素格式的像素数据写入整个PixelMap。使用Promise异步回调。
 
 > **说明：** 
 > 
-> - 本接口支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
-> - 如需写入与当前PixelMap像素格式相同的源数据（包括YUV格式），请使用[writeAllPixelsFromBuffer](#writeallpixelsfrombuffer)。
-> - 如需写入具有自定义行跨距或偏移量的源数据，请使用[writePixelsFromArea](#writepixelsfromarea)。
+> - 本接口仅支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
+> - 如需写入与当前PixelMap像素格式相同的源数据（包括[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式）， 请使用[writeAllPixelsFromBuffer()](#writeallpixelsfrombuffer-1)。
+> - 如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量， 请使用[writePixelsFromArea()](#writepixelsfromarea-2)。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+`PixelMap宽度 × PixelMap高度 × 每像素字节数`
+
+公式中每像素字节数取决于`sourcePixelFormat`，各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。
 
 **起始版本：** 26.1.0
 
@@ -4294,7 +4489,7 @@ writeAllPixelsFromBuffer(src: ArrayBuffer, sourcePixelFormat: PixelMapFormat): P
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源像素数据的缓冲区，该缓冲区内的像素数据会被拷贝至PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且不包含内存对齐填充字节。所需的最小缓冲区大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按`sourcePixelFormat`格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
 | sourcePixelFormat | [PixelMapFormat](arkts-image-image-pixelmapformat-e.md) | 是 | 源数据的像素格式。支持的值为BGRA_8888、RGBA_8888、RGB_888、RGB_565和RGBA_F16。 |
 
 **返回值：**
@@ -4315,10 +4510,6 @@ writeAllPixelsFromBuffer(src: ArrayBuffer, sourcePixelFormat: PixelMapFormat): P
 | [7600206](../errorcode-image.md#7600206-无效参数) | Invalid parameter. Possible causes: 1. The source buffer is too small. 2. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-内存拷贝失败) | Failed to copy or convert the pixel data. |
 
-**示例**
-
-参见 [writeAllPixelsFromBuffer](#writeallpixelsfrombuffer)
-
 ## writeAllPixelsFromBufferSync
 
 ```TypeScript
@@ -4326,6 +4517,10 @@ writeAllPixelsFromBufferSync(src: ArrayBuffer): void
 ```
 
 将缓冲区内的像素数据写入整个PixelMap。同步返回结果。
+
+> **说明：** 
+> 
+> 如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量，请使用[writePixelsFromAreaSync()](#writepixelsfromareasync-1)。
 
 **起始版本：** 26.0.0
 
@@ -4343,7 +4538,7 @@ writeAllPixelsFromBufferSync(src: ArrayBuffer): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源数据缓冲区，该缓冲区内的图像像素数据会被写入PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且像素格式需与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按PixelMap自身的像素格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于整个PixelMap的像素字节数，即[getPixelBytesNumber()](#getpixelbytesnumber)接口的返回值，超出部分不会被写入。 |
 
 **错误码：**
 
@@ -4388,13 +4583,19 @@ function writeAllPixelsFromBufferSync(pixelMap: image.PixelMap) {
 writeAllPixelsFromBufferSync(src: ArrayBuffer, sourcePixelFormat: PixelMapFormat): void
 ```
 
-将缓冲区内指定像素格式的像素数据写入整个PixelMap。支持的源像素格式为BGRA_8888、RGBA_8888、RGB_888、RGB_565和RGBA_F16。同步返回结果。
+将缓冲区内指定像素格式的像素数据写入整个PixelMap。同步返回结果。
 
 > **说明：** 
 > 
-> - 本接口支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
-> - 如需写入与当前PixelMap像素格式相同的源数据（包括YUV格式），请使用[writeAllPixelsFromBufferSync](#writeallpixelsfrombuffersync)。
-> - 如需写入具有自定义行跨距或偏移量的源数据，请使用[writePixelsFromAreaSync](#writepixelsfromareasync)。
+> - 本接口仅支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
+> - 如需写入与当前PixelMap像素格式相同的源数据（包括[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式）， 请使用[writeAllPixelsFromBufferSync()](#writeallpixelsfrombuffersync-1)。
+> - 如需写入指定区域的像素数据，或源数据具有自定义行跨距或偏移量， 请使用[writePixelsFromAreaSync()](#writepixelsfromareasync-2)。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+`PixelMap宽度 × PixelMap高度 × 每像素字节数`
+
+公式中每像素字节数取决于`sourcePixelFormat`，各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。
 
 **起始版本：** 26.1.0
 
@@ -4408,7 +4609,7 @@ writeAllPixelsFromBufferSync(src: ArrayBuffer, sourcePixelFormat: PixelMapFormat
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源像素数据的缓冲区，该缓冲区内的像素数据会被拷贝至PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且不包含内存对齐填充字节。所需的最小缓冲区大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按`sourcePixelFormat`格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于上方公式的计算结果，超出部分不会被写入。 |
 | sourcePixelFormat | [PixelMapFormat](arkts-image-image-pixelmapformat-e.md) | 是 | 源数据的像素格式。支持的值为BGRA_8888、RGBA_8888、RGB_888、RGB_565和RGBA_F16。 |
 
 **错误码：**
@@ -4423,10 +4624,6 @@ writeAllPixelsFromBufferSync(src: ArrayBuffer, sourcePixelFormat: PixelMapFormat
 | [7600206](../errorcode-image.md#7600206-无效参数) | Invalid parameter. Possible causes: 1. The source buffer is too small. 2. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-内存拷贝失败) | Failed to copy or convert the pixel data. |
 
-**示例**
-
-参见 [writeAllPixelsFromBufferSync](#writeallpixelsfrombuffersync)
-
 ## writeBufferToPixels
 
 ```TypeScript
@@ -4437,7 +4634,7 @@ writeBufferToPixels(src: ArrayBuffer): Promise<void>
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[writeAllPixelsFromBuffer](#writeallpixelsfrombuffer)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[writeAllPixelsFromBuffer()](#writeallpixelsfrombuffer)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 7
 
@@ -4453,7 +4650,7 @@ writeBufferToPixels(src: ArrayBuffer): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源数据缓冲区，该缓冲区内的图像像素数据会被写入PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且像素格式需与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按PixelMap自身的像素格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于整个PixelMap的像素字节数，即[getPixelBytesNumber()](#getpixelbytesnumber)接口的返回值，超出部分不会被写入。 |
 
 **返回值：**
 
@@ -4490,7 +4687,7 @@ writeBufferToPixels(src: ArrayBuffer, callback: AsyncCallback<void>): void
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[writeAllPixelsFromBuffer](#writeallpixelsfrombuffer)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[writeAllPixelsFromBuffer()](#writeallpixelsfrombuffer)代替，以获得更完善的异常处理能力。
 
 **起始版本：** 7
 
@@ -4506,7 +4703,7 @@ writeBufferToPixels(src: ArrayBuffer, callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源数据缓冲区，该缓冲区内的图像像素数据会被写入PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且像素格式需与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按PixelMap自身的像素格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于整个PixelMap的像素字节数，即[getPixelBytesNumber()](#getpixelbytesnumber)接口的返回值，超出部分不会被写入。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数。当缓冲区中的图像像素数据写入PixelMap成功，err为undefined，否则为错误对象。 |
 
 **示例**
@@ -4540,7 +4737,7 @@ writeBufferToPixelsSync(src: ArrayBuffer): void
 
 > **说明：** 
 > 
-> 从API版本26.0.0开始，建议使用[writeAllPixelsFromBufferSync](#writeallpixelsfrombuffersync) 代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[writeAllPixelsFromBufferSync()](#writeallpixelsfrombuffersync) 代替，以获得更完善的异常处理能力。
 
 **起始版本：** 12
 
@@ -4554,7 +4751,7 @@ writeBufferToPixelsSync(src: ArrayBuffer): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | ArrayBuffer | 是 | 源数据缓冲区，该缓冲区内的图像像素数据会被写入PixelMap。缓冲区内的像素数据必须是整个PixelMap的像素数据，且像素格式需与PixelMap相同，不包含内存对齐填充字节。缓冲区的大小可通过[getPixelBytesNumber](#getpixelbytesnumber)接口获取。 |
+| src | ArrayBuffer | 是 | 源像素数据的缓冲区，其数据会被拷贝并覆盖写入整个PixelMap。<br>数据按PixelMap自身的像素格式紧密排列，不含行末填充字节。缓冲区大小必须大于等于整个PixelMap的像素字节数，即[getPixelBytesNumber()](#getpixelbytesnumber)接口的返回值，超出部分不会被写入。 |
 
 **错误码：**
 
@@ -4590,16 +4787,28 @@ function writeBufferToPixelsSync(pixelMap: image.PixelMap) {
 writePixels(area: PositionArea): Promise<void>
 ```
 
-将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。使用Promise异步回调。
+将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。使用Promise异步回调。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：写入区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：写入区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
-> 
-> 从API版本26.0.0开始，建议使用[writePixelsFromArea](#writepixelsfromarea)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[writePixelsFromArea()](#writepixelsfromarea)代替，以获得更完善的异常处理能力。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 7
 
@@ -4615,7 +4824,7 @@ writePixels(area: PositionArea): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV格式，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
 
 **返回值：**
 
@@ -4671,16 +4880,28 @@ function writePixelsYUV(pixelMap: image.PixelMap) {
 writePixels(area: PositionArea, callback: AsyncCallback<void>): void
 ```
 
-将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。使用callback异步回调。
+将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。使用callback异步回调。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：写入区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：写入区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
-> 
-> 从API版本26.0.0开始，建议使用[writePixelsFromArea](#writepixelsfromarea)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[writePixelsFromArea()](#writepixelsfromarea)代替，以获得更完善的异常处理能力。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 7
 
@@ -4696,7 +4917,7 @@ writePixels(area: PositionArea, callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV格式，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数，当写入成功，err为undefined，否则为错误对象。 |
 
 **示例**
@@ -4751,14 +4972,28 @@ function writePixelsYUV(pixelMap: image.PixelMap) {
 writePixelsFromArea(area: PositionArea): Promise<void>
 ```
 
-将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。使用Promise异步回调。
+将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。使用Promise异步回调。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：写入区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：写入区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
+> 如需指定源像素数据的格式，请使用[writePixelsFromArea()](#writepixelsfromarea-2)。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 26.0.0
 
@@ -4776,7 +5011,7 @@ writePixelsFromArea(area: PositionArea): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV格式，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
 
 **返回值：**
 
@@ -4865,14 +5100,26 @@ function writePixelsFromAreaYUV(pixelMap: image.PixelMap) {
 writePixelsFromArea(area: PositionArea, sourcePixelFormat: PixelMapFormat): Promise<void>
 ```
 
-将缓冲区内指定像素格式的像素数据写入PixelMap的指定区域。支持的源像素格式为BGRA_8888、RGBA_8888、RGB_888、RGB_565和RGBA_F16。使用Promise异步回调。
-
-所需的最小缓冲区大小计算公式为：PositionArea.offset + (PositionArea.region.size.height - 1) * PositionArea.stride + PositionArea.region.size.width * sourcePixelFormat的每像素字节数。其中PositionArea.stride的值必须大于或等于PositionArea.region.size.width乘以sourcePixelFormat的每像素字节数。
+将缓冲区内指定像素格式的像素数据写入PixelMap的指定区域。使用Promise异步回调。
 
 > **说明：** 
 > 
-> - 本接口支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
-> - 如需将YUV格式的像素数据写入同一YUV格式的PixelMap，请使用[writePixelsFromArea](#writepixelsfromarea)。
+> - 本接口仅支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
+> - 如需向[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的PixelMap中写入相同格式的像素数据， 请使用[writePixelsFromArea()](#writepixelsfromarea-1)。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 取决于sourcePixelFormat，各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md) | - |
 
 **起始版本：** 26.1.0
 
@@ -4907,24 +5154,34 @@ writePixelsFromArea(area: PositionArea, sourcePixelFormat: PixelMapFormat): Prom
 | [7600206](../errorcode-image.md#7600206-无效参数) | Invalid parameter. Possible causes: 1. PositionArea.pixels is too small. 2. PositionArea.region is out of range.         3. PositionArea.offset or PositionArea.stride is invalid. 4. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-内存拷贝失败) | Failed to copy or convert the pixel data. |
 
-**示例**
-
-参见 [writePixelsFromArea](#writepixelsfromarea)
-
 ## writePixelsFromAreaSync
 
 ```TypeScript
 writePixelsFromAreaSync(area: PositionArea): void
 ```
 
-将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。同步返回结果。
+将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。同步返回结果。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：写入区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：写入区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
+> 如需指定源像素数据的格式，请使用[writePixelsFromAreaSync()](#writepixelsfromareasync-2)。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 26.0.0
 
@@ -4942,7 +5199,7 @@ writePixelsFromAreaSync(area: PositionArea): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV格式，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
 
 **错误码：**
 
@@ -5025,14 +5282,26 @@ function writePixelsFromAreaSyncYUV(pixelMap: image.PixelMap) {
 writePixelsFromAreaSync(area: PositionArea, sourcePixelFormat: PixelMapFormat): void
 ```
 
-将缓冲区内指定像素格式的像素数据写入PixelMap的指定区域。支持的源像素格式为BGRA_8888、RGBA_8888、RGB_888、RGB_565和RGBA_F16。同步返回结果。
-
-所需的最小缓冲区大小计算公式为：PositionArea.offset + (PositionArea.region.size.height - 1) * PositionArea.stride + PositionArea.region.size.width * sourcePixelFormat的每像素字节数。其中PositionArea.stride的值必须大于或等于PositionArea.region.size.width乘以sourcePixelFormat的每像素字节数。
+将缓冲区内指定像素格式的像素数据写入PixelMap的指定区域。同步返回结果。
 
 > **说明：** 
 > 
-> - 本接口支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
-> - 如需将YUV格式的像素数据写入同一YUV格式的PixelMap，请使用[writePixelsFromAreaSync](#writepixelsfromareasync)。
+> - 本接口仅支持被以下像素格式的PixelMap调用：BGRA_8888、RGBA_8888、ARGB_8888、RGB_888、RGB_565、RGBA_F16、RGBA_1010102。
+> - 如需向[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式的PixelMap中写入相同格式的像素数据， 请使用[writePixelsFromAreaSync()](#writepixelsfromareasync-1)。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 取决于sourcePixelFormat，各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md) | - |
 
 **起始版本：** 26.1.0
 
@@ -5061,26 +5330,34 @@ writePixelsFromAreaSync(area: PositionArea, sourcePixelFormat: PixelMapFormat): 
 | [7600206](../errorcode-image.md#7600206-无效参数) | Invalid parameter. Possible causes: 1. PositionArea.pixels is too small. 2. PositionArea.region is out of range.         3. PositionArea.offset or PositionArea.stride is invalid. 4. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-内存拷贝失败) | Failed to copy or convert the pixel data. |
 
-**示例**
-
-参见 [writePixelsFromAreaSync](#writepixelsfromareasync)
-
 ## writePixelsSync
 
 ```TypeScript
 writePixelsSync(area: PositionArea): void
 ```
 
-将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。同步返回结果。
+将缓冲区内的像素数据写入PixelMap的指定区域。如果PixelMap的像素格式为[YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式，则缓冲区内的数据会按照PixelMap的像素格式解析，否则按照BGRA_8888格式解析。同步返回结果。
 
 > **说明：** 
 > 
-> 可使用公式计算PositionArea需要申请的缓冲区大小。
-> 
-> - RGBA的区域计算公式：写入区域像素数量（Region.size {width * height}）* 4（1倍R分量 + 1倍G分量 + 1倍B分量 + 1倍A分量）
-> - YUV的区域计算公式：写入区域像素数量（Region.size {width * height}）* 1.5（1倍Y分量 + 0.25倍U分量 + 0.25倍V分量）
-> 
-> 从API版本26.0.0开始，建议使用[writePixelsFromAreaSync](#writepixelsfromareasync)代替，以获得更完善的异常处理能力。
+> 从API版本26.0.0开始，建议使用[writePixelsFromAreaSync()](#writepixelsfromareasync)代替，以获得更完善的异常处理能力。
+
+所需的最小缓冲区大小，单位为字节（Byte），计算公式如下：
+
+- [RGB](../../../media/image/image-glossary.md#rgb-pixel-formatrgb像素格式)格式：  
+`offset + (height - 1) × stride + width × 每像素字节数`（其中`stride ≥ width × 每像素字节数`且`stride`为每像素字节数的整数倍，当`stride`等于`width × 每像素字节数`（无行末填充）时，该公式可化简为`offset + width × height × 每像素字节数`）  
+- [YUV](../../../media/image/image-glossary.md#yuv-pixel-formatyuv像素格式)格式：  
+`offset + width × height × 每像素字节数`（此类格式不使用`stride`）
+
+公式中各符号的含义如下：
+
+| 符号 | 含义 | 对应字段 |  
+| --- | --- | --- |  
+| `offset` | 缓冲区内第一个像素的字节偏移量。 | `PositionArea.offset` |  
+| `stride` | 内存中每行像素（含行末填充字节）所占的字节数。 | `PositionArea.stride` |  
+| `width` | 写入区域的宽度，单位为像素（px）。 | `PositionArea.region.size.width` |  
+| `height` | 写入区域的高度，单位为像素（px）。 | `PositionArea.region.size.height` |  
+| 每像素字节数 | 各格式的每像素占用字节数请参见[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)。 | - |
 
 **起始版本：** 12
 
@@ -5096,7 +5373,7 @@ writePixelsSync(area: PositionArea): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV类型，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
+| area | [PositionArea](arkts-image-image-positionarea-i.md) | 是 | 写入的区域数据。<br>该区域由[PositionArea](arkts-image-image-positionarea-i.md).region指定，[PositionArea](arkts-image-image-positionarea-i.md).pixels缓冲区内的像素数据会被写入PixelMap的该区域。如果PixelMap的像素格式为YUV格式，则缓冲区内的像素数据格式需与PixelMap相同，否则需要为BGRA_8888格式。 |
 
 **错误码：**
 

@@ -37,7 +37,7 @@ import { xml } from '@kit.ArkTS';
 
 | Name | Description |
 | --- | --- |
-| [AttributeWithTagCb](arkts-arkts-xml-attributewithtagcb-t.md) | The type of ParseOptions attributeWithTagCallbackFunction. |
+| [AttributeWithTagCb](arkts-arkts-xml-attributewithtagcb-t.md) | The type of ParseOptions attributeWithTagCallbackFunction.All three string parameters are automatically extracted by the XML parser during parsing and cannot be directly customized by developers. Developers can only determine how to handle these existing attributes through the return value of the callback function. |
 
 ### Enums
 

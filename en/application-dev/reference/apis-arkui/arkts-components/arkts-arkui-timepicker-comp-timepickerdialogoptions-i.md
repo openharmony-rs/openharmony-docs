@@ -16,181 +16,6 @@ Inherited from [TimePickerOptions](arkts-arkui-timepicker-comp-timepickeroptions
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onAccept
-
-```TypeScript
-onAccept?: (value: TimePickerResult) => void
-```
-
-Callback invoked when the OK button in the dialog box is clicked. The callback parameter is the selected time value, which is of the **TimePickerResult** type.
-
-**Since:** 8
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TimePickerDialogOptions-onAccept?: (value: TimePickerResult) => void--><!--Device-TimePickerDialogOptions-onAccept?: (value: TimePickerResult) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | [TimePickerResult](arkts-arkui-timepicker-comp-timepickerresult-i.md) | Yes |  |
-
-## onCancel
-
-```TypeScript
-onCancel?: () => void
-```
-
-Callback invoked when the cancel button in the dialog box is clicked. This callback has no parameter.
-
-**Since:** 8
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TimePickerDialogOptions-onCancel?: () => void--><!--Device-TimePickerDialogOptions-onCancel?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onChange
-
-```TypeScript
-onChange?: (value: TimePickerResult) => void
-```
-
-Triggered when the text picker in the dialog box snaps to the selected item. The callback parameter is the selected time value, which is of the **TimePickerResult** type.
-
-**Since:** 8
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TimePickerDialogOptions-onChange?: (value: TimePickerResult) => void--><!--Device-TimePickerDialogOptions-onChange?: (value: TimePickerResult) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | [TimePickerResult](arkts-arkui-timepicker-comp-timepickerresult-i.md) | Yes |  |
-
-## onDidAppear
-
-```TypeScript
-onDidAppear?: () => void
-```
-
-Event callback after the dialog box appears.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
-
-> onWillDisappear
-> onDidDisappear.
-2. You can set the callback event for changing the dialog box display effect in **onDidAppear**. The settings
-take effect next time the dialog box appears.
-3. If the user closes the dialog box immediately after it appears, **onWillDisappear** is invoked before  
-**onDidAppear**.
-4. If the dialog box is closed before its entrance animation is finished, this callback is not invoked.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TimePickerDialogOptions-onDidAppear?: () => void--><!--Device-TimePickerDialogOptions-onDidAppear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidDisappear
-
-```TypeScript
-onDidDisappear?: () => void
-```
-
-Event callback after the dialog box disappears.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
-
-> onWillDisappear
-> onDidDisappear.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TimePickerDialogOptions-onDidDisappear?: () => void--><!--Device-TimePickerDialogOptions-onDidDisappear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillAppear
-
-```TypeScript
-onWillAppear?: () => void
-```
-
-Event callback when the dialog box is about to appear.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
-
-> onWillDisappear
-> onDidDisappear.
-2. You can set the callback event for changing the dialog box display effect in **onWillAppear**. The settings
-take effect next time the dialog box appears.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TimePickerDialogOptions-onWillAppear?: () => void--><!--Device-TimePickerDialogOptions-onWillAppear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillDisappear
-
-```TypeScript
-onWillDisappear?: () => void
-```
-
-Event callback when the dialog box is about to disappear.
-
-**NOTE:** 
-
-1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
-
-> onWillDisappear
-> onDidDisappear.
-2. If the user closes the dialog box immediately after it appears, **onWillDisappear** is invoked before  
-**onDidAppear**.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-TimePickerDialogOptions-onWillDisappear?: () => void--><!--Device-TimePickerDialogOptions-onWillDisappear?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## acceptButtonStyle
 
 ```TypeScript
@@ -228,7 +53,7 @@ adaptToHandedness?: HandednessFollowMode
 
 Whether and how the dialog adapts to the handedness. FOLLOW_ANCHOR: the dialog is offset towards the position of the component that triggers it (the last interacted component); falls back to the current layout when no trigger component exists. FOLLOW_GRIP_HAND: the dialog is offset towards the grip hand (the hand holding the device, distinguished from the operating hand) reported by the awareness platform; falls back to the current layout when unavailable.
 
-**Type:** HandednessFollowMode
+**Type:** [HandednessFollowMode](../arkts-apis/arkts-arkui-arkui-dialog-handednessfollowmode-e.md)
 
 **Default:** HandednessFollowMode.NONE
 
@@ -611,7 +436,7 @@ Default value: **{ dx: 0 , dy: 0 }**
 
 Unit: vp
 
-**Type:** Offset
+**Type:** [Offset](../arkts-apis/arkts-arkui-componentutils-offset-i.md)
 
 **Since:** 10
 
@@ -620,6 +445,125 @@ Unit: vp
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-TimePickerDialogOptions-offset?: Offset--><!--Device-TimePickerDialogOptions-offset?: Offset-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAccept
+
+```TypeScript
+onAccept?: (value: TimePickerResult) => void
+```
+
+Callback invoked when the OK button in the dialog box is clicked. The callback parameter is the selected time value, which is of the **TimePickerResult** type.
+
+**Type:** (value: TimePickerResult) =&gt; void
+
+**Since:** 8
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TimePickerDialogOptions-onAccept?: (value: TimePickerResult) => void--><!--Device-TimePickerDialogOptions-onAccept?: (value: TimePickerResult) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: () => void
+```
+
+Callback invoked when the cancel button in the dialog box is clicked. This callback has no parameter.
+
+**Type:** () =&gt; void
+
+**Since:** 8
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TimePickerDialogOptions-onCancel?: () => void--><!--Device-TimePickerDialogOptions-onCancel?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: TimePickerResult) => void
+```
+
+Triggered when the text picker in the dialog box snaps to the selected item. The callback parameter is the selected time value, which is of the **TimePickerResult** type.
+
+**Type:** (value: TimePickerResult) =&gt; void
+
+**Since:** 8
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TimePickerDialogOptions-onChange?: (value: TimePickerResult) => void--><!--Device-TimePickerDialogOptions-onChange?: (value: TimePickerResult) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidAppear
+
+```TypeScript
+onDidAppear?: () => void
+```
+
+Event callback after the dialog box appears.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
+
+> onWillDisappear
+> onDidDisappear.
+2. You can set the callback event for changing the dialog box display effect in **onDidAppear**. The settings
+take effect next time the dialog box appears.
+3. If the user closes the dialog box immediately after it appears, **onWillDisappear** is invoked before  
+**onDidAppear**.
+4. If the dialog box is closed before its entrance animation is finished, this callback is not invoked.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TimePickerDialogOptions-onDidAppear?: () => void--><!--Device-TimePickerDialogOptions-onDidAppear?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidDisappear
+
+```TypeScript
+onDidDisappear?: () => void
+```
+
+Event callback after the dialog box disappears.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
+
+> onWillDisappear
+> onDidDisappear.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TimePickerDialogOptions-onDidDisappear?: () => void--><!--Device-TimePickerDialogOptions-onDidDisappear?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -635,7 +579,7 @@ Callback invoked when the sliding distance of the current column exceeds half of
 
 When **enableCascade** is set to **true**, using this callback is not recommended due to the interdependent relationship between the AM/PM and hour columns. This callback indicates the moment an option enters the divider area during scrolling, and only the value of the currently scrolled column will change. The values of other non- scrolled columns will remain unchanged.
 
-**Type:** Callback&lt;[TimePickerResult](arkts-arkui-timepicker-comp-timepickerresult-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TimePickerResult](arkts-arkui-timepicker-comp-timepickerresult-i.md)&gt;
 
 **Since:** 18
 
@@ -644,6 +588,64 @@ When **enableCascade** is set to **true**, using this callback is not recommende
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-TimePickerDialogOptions-onEnterSelectedArea?: Callback<TimePickerResult>--><!--Device-TimePickerDialogOptions-onEnterSelectedArea?: Callback<TimePickerResult>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillAppear
+
+```TypeScript
+onWillAppear?: () => void
+```
+
+Event callback when the dialog box is about to appear.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
+
+> onWillDisappear
+> onDidDisappear.
+2. You can set the callback event for changing the dialog box display effect in **onWillAppear**. The settings
+take effect next time the dialog box appears.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TimePickerDialogOptions-onWillAppear?: () => void--><!--Device-TimePickerDialogOptions-onWillAppear?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillDisappear
+
+```TypeScript
+onWillDisappear?: () => void
+```
+
+Event callback when the dialog box is about to disappear.
+
+**NOTE:** 
+
+1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; (onAccept/onCancel/onChange)
+
+> onWillDisappear
+> onDidDisappear.
+2. If the user closes the dialog box immediately after it appears, **onWillDisappear** is invoked before  
+**onDidAppear**.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-TimePickerDialogOptions-onWillDisappear?: () => void--><!--Device-TimePickerDialogOptions-onWillDisappear?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

@@ -41,6 +41,14 @@ import { insightIntentDriver } from '@kit.AbilityKit';
 <!--DelEnd-->
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md) | 取消信号，用于取消在途的意图执行。调用方创建实例后，通过[ExecuteParam.cancellationSignal](arkts-ability-insightintentdriver-executeparam-i-sys.md#cancellationsignal)传入[execute](arkts-ability-insightintentdriver-execute-f-sys.md)，此后可调用cancel()取消该执行。仅当意图声明了可取消能力（意图定义的**cancellable**字段）时才会建立取消链路：对未声明该能力的意图传入本signal将在提交时以401拒绝。 |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |

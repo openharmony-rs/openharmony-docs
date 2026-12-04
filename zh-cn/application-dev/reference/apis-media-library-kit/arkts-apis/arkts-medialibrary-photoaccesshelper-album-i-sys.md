@@ -110,7 +110,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 getFaceId(): Promise<string>
 ```
 
-获取人像相册或合影相册的封面人脸标识。
+获取人像相册或合影相册的封面人脸标识。API版本26.1.0开始，也支持宠物相册及人和宠物合影相册、宠物和宠物合影相册，返回脸部标识。
 
 **起始版本：** 13
 
@@ -126,7 +126,7 @@ getFaceId(): Promise<string>
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;string&gt; | Promise对象，人像相册返回tag_id，合影相册返回group_tag，未找到返回空字符串。 |
+| Promise&lt;string&gt; | Promise对象，人像相册返回tag_id，合影相册返回group_tag，未找到返回空字符串。<br>API版本26.1.0开始，宠物相册返回tag_id，人和宠物合影相册、宠物和宠物合影相册返回group_tag。 |
 
 **错误码：**
 
@@ -742,41 +742,6 @@ setCoverUri(uri: string): Promise<void>
 | 13900012 | Permission denied |
 | 13900020 | Invalid argument. Possible causes: <br>This operation is not supported for this album type. |
 | 14000011 | System inner fail |
-
-<!--Del-->
-**示例**
-
-phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  try {
-    console.info('setCoverUriDemoCallback');
-    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-    let fetchOption: photoAccessHelper.FetchOptions = {
-      fetchColumns: [],
-      predicates: predicates
-    };
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.USER, photoAccessHelper.AlbumSubtype.USER_GENERIC);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOption);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-    album.setCoverUri(asset.uri, (err) => {
-      if (err === undefined) {
-        console.info('album setCoverUri successfully');
-      } else {
-        console.error(`album setCoverUri failed with error: ${err.code}, ${err.message}`);
-      }
-    });
-  } catch (err) {
-    console.error(`setCoverUriDemoCallback failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
 
 ## cloudId
 

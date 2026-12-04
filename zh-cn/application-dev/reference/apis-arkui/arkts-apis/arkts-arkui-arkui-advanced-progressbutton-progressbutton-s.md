@@ -28,6 +28,8 @@ clickCallback: () => void
 
 下载按钮的点击回调。
 
+**类型：** () =&gt; void
+
 **起始版本：** 10
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -152,7 +154,7 @@ progressButtonRadius?: LengthMetrics
 
 设置值小于0时按照0处理，设置其他非法数值时，按照默认值处理。当直接入参为undefined时，按照默认值处理，入参为LengthMetrics.vp时，建议传入具体数值，传入null/undefined会导致显示异常。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 18
 

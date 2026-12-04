@@ -34,9 +34,9 @@ constructor(value: number, total: number, color: ResourceColor)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 进度遮罩的当前值，与total配合使用确定进度比例，当value等于total时表示进度满。<br>取值范围：[0.0, +∞)。传入负数时自动修正为0。 |
-| total | number | 是 | 进度遮罩的最大值。<br> 取值范围：[0.0, +∞)。传入负数时自动修正为100。 |
-| color | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | 是 | 进度遮罩的颜色。 |
+| value | number | 是 | 进度遮罩的当前值，与total配合使用确定进度比例，当value等于total时表示进度满。<br>取值范围：[0.0, +∞)。传入负数时自动修正为0。 @param { number } total - 进度遮罩的最大值。<br> 取值范围：[0.0, +∞)。传入负数时自动修正为100。 @param { ResourceColor } color - 进度遮罩的颜色。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**适用版本：** 11 |
+| total | number | 是 |  |
+| color | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | 是 |  |
 
 ## enableBreathingAnimation
 
@@ -108,4 +108,4 @@ updateProgress(value: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 进度遮罩的当前值。<br>取值范围：[0.0, +∞)。传入负数时自动修正为0。 |
+| value | number | 是 | 进度遮罩的当前值。<br>取值范围：[0.0, +∞)。传入负数时自动修正为0。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**适用版本：** 11 |

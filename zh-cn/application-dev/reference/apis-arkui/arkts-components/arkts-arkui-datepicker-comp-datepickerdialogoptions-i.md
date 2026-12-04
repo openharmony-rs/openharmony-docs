@@ -16,192 +16,6 @@ declare interface DatePickerDialogOptions extends DatePickerOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## onCancel
-
-```TypeScript
-onCancel?: VoidCallback
-```
-
-点击弹窗中的“取消”按钮时触发该回调。回调签名：() =&gt; void，无参数和返回值。
-
-**起始版本：** 8
-
-**模型约束：** 此接口可在Stage模型和FA模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-DatePickerDialogOptions-onCancel?: VoidCallback--><!--Device-DatePickerDialogOptions-onCancel?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidAppear
-
-```TypeScript
-onDidAppear?: VoidCallback
-```
-
-弹窗弹出后的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 在onDidAppear内设置改变弹窗显示效果的回调事件，再次调用showDatePickerDialog时生效。
-> 
-> 3. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
-> 
-> 4. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidDisappear
-
-```TypeScript
-onDidDisappear?: VoidCallback
-```
-
-弹窗消失后的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
-> 
-> 3. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillAppear
-
-```TypeScript
-onWillAppear?: VoidCallback
-```
-
-弹窗显示动效前的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 在onWillAppear内设置改变弹窗显示效果的回调事件，再次调用showDatePickerDialog时生效。
-> 
-> 3. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
-> 
-> 4. 当弹窗入场动效未完成时关闭弹窗，onDidAppear和后续回调不会触发。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillDisappear
-
-```TypeScript
-onWillDisappear?: VoidCallback
-```
-
-弹窗退出动效前的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
-> 
-> 3. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onAccept
-
-```TypeScript
-onAccept?: (value: DatePickerResult) => void
-```
-
-点击弹窗中的“确定”按钮时触发该回调。回调参数value为当前选中的日期，包含年、月、日信息。
-
-> **说明：** 
-> 
-> 从API version 8开始支持，从API version 10开始废弃。建议使用onDateAccept。
-
-**起始版本：** 8
-
-**废弃版本：** 10
-
-**替代接口：** onDateAccept
-
-**模型约束：** 此接口可在Stage模型和FA模型下使用。
-
-<!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| value | [DatePickerResult](arkts-arkui-datepicker-comp-datepickerresult-i.md) | 是 |  |
-
-## onChange
-
-```TypeScript
-onChange?: (value: DatePickerResult) => void
-```
-
-滑动弹窗中的滑动选择器使当前选中项改变时触发该回调。回调参数value为当前选中的日期，包含年、月、日信息。
-
-> **说明：** 
-> 
-> 从API version 8开始支持，从API version 10开始废弃。建议使用onDateChange。
-
-**起始版本：** 8
-
-**废弃版本：** 10
-
-**替代接口：** onDateChange
-
-**模型约束：** 此接口可在Stage模型和FA模型下使用。
-
-<!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| value | [DatePickerResult](arkts-arkui-datepicker-comp-datepickerresult-i.md) | 是 |  |
-
 ## acceptButtonStyle
 
 ```TypeScript
@@ -707,7 +521,7 @@ offset?: Offset
 
 > 默认值：{ dx: 0 , dy: 0 }
 
-**类型：** Offset
+**类型：** [Offset](../arkts-apis/arkts-arkui-componentutils-offset-i.md)
 
 **默认值：** 
 - API版本11+：{ dx: 0 , dy: 0 }
@@ -719,6 +533,26 @@ offset?: Offset
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-DatePickerDialogOptions-offset?: Offset--><!--Device-DatePickerDialogOptions-offset?: Offset-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: VoidCallback
+```
+
+点击弹窗中的“取消”按钮时触发该回调。回调签名：() =&gt; void，无参数和返回值。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 8
+
+**模型约束：** 此接口可在Stage模型和FA模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-DatePickerDialogOptions-onCancel?: VoidCallback--><!--Device-DatePickerDialogOptions-onCancel?: VoidCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -734,7 +568,7 @@ onDateAccept?: Callback<Date>
 > 
 > 当showTime设置为true时，value中时和分为选择器选择的时和分。否则，value中时和分为系统时间的时和分。
 
-**类型：** Callback&lt;Date&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **起始版本：** 10
 
@@ -758,7 +592,7 @@ onDateChange?: Callback<Date>
 > 
 > 当showTime设置为true时，value中时和分为选择器选择的时和分。否则，value中时和分为系统时间的时和分。
 
-**类型：** Callback&lt;Date&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **起始版本：** 10
 
@@ -767,6 +601,122 @@ onDateChange?: Callback<Date>
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-DatePickerDialogOptions-onDateChange?: Callback<Date>--><!--Device-DatePickerDialogOptions-onDateChange?: Callback<Date>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidAppear
+
+```TypeScript
+onDidAppear?: VoidCallback
+```
+
+弹窗弹出后的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 在onDidAppear内设置改变弹窗显示效果的回调事件，再次调用showDatePickerDialog时生效。
+> 
+> 3. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
+> 
+> 4. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidDisappear
+
+```TypeScript
+onDidDisappear?: VoidCallback
+```
+
+弹窗消失后的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
+> 
+> 3. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillAppear
+
+```TypeScript
+onWillAppear?: VoidCallback
+```
+
+弹窗显示动效前的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 在onWillAppear内设置改变弹窗显示效果的回调事件，再次调用showDatePickerDialog时生效。
+> 
+> 3. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
+> 
+> 4. 当弹窗入场动效未完成时关闭弹窗，onDidAppear和后续回调不会触发。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillDisappear
+
+```TypeScript
+onWillDisappear?: VoidCallback
+```
+
+弹窗退出动效前的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onDateAccept/onCancel/onDateChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
+> 
+> 3. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -791,7 +741,7 @@ selectedTextStyle?: PickerTextStyle
 **类型：** [PickerTextStyle](arkts-arkui-common-comp-pickertextstyle-i.md)
 
 **默认值：** 
-- API版本11+：{ color: '#ff007dff', font: { size: '20vp', weight: FontWeight.Medium }
+- API版本11+：{ color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium }
 
 **起始版本：** 10
 
@@ -945,5 +895,57 @@ useMilitaryTime?: boolean
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-DatePickerDialogOptions-useMilitaryTime?: boolean--><!--Device-DatePickerDialogOptions-useMilitaryTime?: boolean-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onAccept
+
+```TypeScript
+onAccept?: (value: DatePickerResult) => void
+```
+
+点击弹窗中的“确定”按钮时触发该回调。回调参数value为当前选中的日期，包含年、月、日信息。
+
+> **说明：** 
+> 
+> 从API version 8开始支持，从API version 10开始废弃。建议使用onDateAccept。
+
+**类型：** (value: DatePickerResult) =&gt; void
+
+**起始版本：** 8
+
+**废弃版本：** 10
+
+**替代接口：** onDateAccept
+
+**模型约束：** 此接口可在Stage模型和FA模型下使用。
+
+<!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: DatePickerResult) => void
+```
+
+滑动弹窗中的滑动选择器使当前选中项改变时触发该回调。回调参数value为当前选中的日期，包含年、月、日信息。
+
+> **说明：** 
+> 
+> 从API version 8开始支持，从API version 10开始废弃。建议使用onDateChange。
+
+**类型：** (value: DatePickerResult) =&gt; void
+
+**起始版本：** 8
+
+**废弃版本：** 10
+
+**替代接口：** onDateChange
+
+**模型约束：** 此接口可在Stage模型和FA模型下使用。
+
+<!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

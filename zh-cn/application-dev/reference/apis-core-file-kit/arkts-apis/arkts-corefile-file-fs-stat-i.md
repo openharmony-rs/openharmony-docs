@@ -4,7 +4,7 @@
 declare interface Stat
 ```
 
-文件具体信息，包含文件大小、权限模式、访问时间、修改时间等属性。在调用Stat的方法前，需要先通过[stat()](arkts-corefile-file-fs.md)方法（同步或异步）构建一个Stat实例。
+文件具体信息，包含文件大小、权限模式、访问时间、修改时间等属性。在调用Stat的方法前，需要先通过[stat()](../../../reference/apis-core-file-kit/js-apis-file-fs.md#fileiostat)方法（同步或异步）构建一个Stat实例。
 
 **起始版本：** 9
 
@@ -317,7 +317,7 @@ readonly atimeNs?:bigint
 readonly blocks?: number
 ```
 
-分配给文件的块数，以512字节为单位。
+该字段表示为文件分配的块数，以 512 字节为单位计数。
 
 **类型：** number
 

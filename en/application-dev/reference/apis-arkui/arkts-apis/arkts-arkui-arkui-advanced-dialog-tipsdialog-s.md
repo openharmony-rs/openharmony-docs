@@ -30,6 +30,8 @@ State change event of the checkbox. When **isChecked** is **true**, the checkbox
 
 **Note:** It is recommended to use onCheckedChange<sup>12+</sup>.
 
+**Type:** (isChecked: boolean) =&gt; void
+
 **Since:** 12
 
 **Model restriction:** This API can be used only in the stage model.
@@ -39,12 +41,6 @@ State change event of the checkbox. When **isChecked** is **true**, the checkbox
 <!--Device-TipsDialog-checkAction?: (isChecked: boolean) => void--><!--Device-TipsDialog-checkAction?: (isChecked: boolean) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| isChecked | boolean | Yes |  |
 
 ## checkTips
 
@@ -186,7 +182,7 @@ onCheckedChange?: Callback<boolean>
 
 Callback invoked when the checked state of the checkbox changes. The callback parameter is of the boolean type. The value **true** indicates that the checkbox is checked, and **false** indicates that the checkbox is not checked.
 
-**Type:** Callback&lt;boolean&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;boolean&gt;
 
 **Since:** 12
 

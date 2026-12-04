@@ -26,6 +26,8 @@ attributeValueCallbackFunction?: (name: string, value: string) => boolean
 
 Attribute value callback function.
 
+**Type:** (name: string, value: string) =&gt; boolean
+
 **Since:** 8
 
 **Atomic service API:** This API can be used in atomic services since API version 11.
@@ -33,13 +35,6 @@ Attribute value callback function.
 <!--Device-ParseOptions-attributeValueCallbackFunction?: (name: string, value: string) => boolean--><!--Device-ParseOptions-attributeValueCallbackFunction?: (name: string, value: string) => boolean-End-->
 
 **System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| name | string | Yes |  |
-| value | string | Yes |  |
 
 ## attributeWithTagCallbackFunction
 
@@ -49,6 +44,8 @@ attributeWithTagCallbackFunction?: AttributeWithTagCb
 
 Attribute value and tag callback function.
 
+**Type:** [AttributeWithTagCb](arkts-arkts-xml-attributewithtagcb-t.md)
+
 **Since:** 20
 
 **Atomic service API:** This API can be used in atomic services since API version 20.
@@ -56,52 +53,6 @@ Attribute value and tag callback function.
 <!--Device-ParseOptions-attributeWithTagCallbackFunction?: AttributeWithTagCb--><!--Device-ParseOptions-attributeWithTagCallbackFunction?: AttributeWithTagCb-End-->
 
 **System capability:** SystemCapability.Utils.Lang
-
-## tagValueCallbackFunction
-
-```TypeScript
-tagValueCallbackFunction?: (name: string, value: string) => boolean
-```
-
-Tag value callback function.
-
-**Since:** 8
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean--><!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| name | string | Yes |  |
-| value | string | Yes |  |
-
-## tokenValueCallbackFunction
-
-```TypeScript
-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean
-```
-
-Token value callback function.
-
-**Since:** 8
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean--><!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| eventType | [EventType](arkts-arkts-xml-eventtype-e.md) | Yes |  |
-| value | [ParseInfo](arkts-arkts-xml-parseinfo-i.md) | Yes |  |
 
 ## ignoreNameSpace
 
@@ -136,5 +87,41 @@ Whether to parsing Doctype of the elements.
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-ParseOptions-supportDoctype?: boolean--><!--Device-ParseOptions-supportDoctype?: boolean-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## tagValueCallbackFunction
+
+```TypeScript
+tagValueCallbackFunction?: (name: string, value: string) => boolean
+```
+
+Tag value callback function.
+
+**Type:** (name: string, value: string) =&gt; boolean
+
+**Since:** 8
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean--><!--Device-ParseOptions-tagValueCallbackFunction?: (name: string, value: string) => boolean-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## tokenValueCallbackFunction
+
+```TypeScript
+tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean
+```
+
+Token value callback function.
+
+**Type:** (eventType: EventType, value: ParseInfo) =&gt; boolean
+
+**Since:** 8
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean--><!--Device-ParseOptions-tokenValueCallbackFunction?: (eventType: EventType, value: ParseInfo) => boolean-End-->
 
 **System capability:** SystemCapability.Utils.Lang

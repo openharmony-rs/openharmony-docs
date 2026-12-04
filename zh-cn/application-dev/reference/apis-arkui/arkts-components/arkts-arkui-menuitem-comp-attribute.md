@@ -184,6 +184,8 @@ selectIcon(value: boolean | ResourceStr | SymbolGlyphModifier)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | boolean | 是 | 菜单项被选中时的图标显示方式。<br>true：显示默认的对勾图标；false：不显示图标。<br>ResourceStr：显示指定的图标。<br> SymbolGlyphModifier：显示指定的HMSymbol图标。<br>默认值：false<br>**适用版本：** 9 |
+| value | boolean &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | 菜单项被选中时的图标显示方式。<br>true：显示默认的对勾图标；false：不显示图标。<br>ResourceStr：显示指定的图标。<br>SymbolGlyphModifier：显示指定的HMSymbol图标。<br>默认值：false<br>**适用版本：** 10 - 11 |
 | value | boolean &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | 是 | 菜单项被选中时的图标显示方式。<br>true：显示默认的对勾图标；false：不显示图标。<br>ResourceStr：显示指定的图标。<br>SymbolGlyphModifier：显示指定的HMSymbol图标。<br>默认值：false<br>**适用版本：** 12 |
 
 ## subMenuBuilder

@@ -12,9 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function queryAppGroup(callback: AsyncCallback<number>): void
 ```
 
-Queries the app group of the calling application.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+Queries the priority group of this application. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -30,7 +28,7 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**, and data is the app group of the calling application. Otherwise, **err** is an error object. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | Yes | Callback used to return the priority group. A smaller value indicates a higher priority. |
 
 **Error codes:**
 
@@ -73,9 +71,7 @@ usageStatistics.queryAppGroup((err: BusinessError, res: number) => {
 function queryAppGroup(): Promise<number>
 ```
 
-Queries the app group of the calling application.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+Queries the priority group of this application. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -91,7 +87,7 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;number&gt; | the promise returned by queryAppGroup. Returns the app group of the calling application. |
+| Promise&lt;number&gt; | Promise used to return the priority group. A smaller value indicates a higher priority. |
 
 **Error codes:**
 
@@ -131,9 +127,7 @@ usageStatistics.queryAppGroup().then((res: number) => {
 function queryAppGroup(bundleName: string, callback: AsyncCallback<number>): void
 ```
 
-Queries the usage priority group by bundleName.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+Queries the priority group of the application specified by **bundleName**. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -149,8 +143,8 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bundleName | string | Yes | name of the application. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**, and data is the usage priority group of the calling application. Otherwise, **err** is an error object. |
+| bundleName | string | Yes | Bundle name of the application. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | Yes | Callback used to return the priority group. A smaller value indicates a higher priority. |
 
 **Error codes:**
 
@@ -194,9 +188,7 @@ usageStatistics.queryAppGroup(bundleName, (err: BusinessError, res: number) => {
 function queryAppGroup(bundleName: string): Promise<number>
 ```
 
-Queries the usage priority group by bundleName.
-
-The priority defined in a priority group restricts the resource usage of an application, for example, restricting the running of background tasks.
+Queries the priority group of the application specified by **bundleName**. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -212,13 +204,13 @@ The priority defined in a priority group restricts the resource usage of an appl
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| bundleName | string | Yes | name of the application. |
+| bundleName | string | Yes | Bundle name of the application. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;number&gt; | Promise used to return the calling application. |
+| Promise&lt;number&gt; | Promise used to return the priority group. A smaller value indicates a higher priority. |
 
 **Error codes:**
 

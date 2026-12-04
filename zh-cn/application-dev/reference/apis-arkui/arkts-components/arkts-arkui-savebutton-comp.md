@@ -49,6 +49,12 @@ SaveButton(options: SaveButtonOptions)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [SaveButtonAttribute](arkts-arkui-savebutton-comp-attribute.md) | 不支持通用属性，除了继承[安全控件通用属性](../arkts-apis/arkts-arkui-securitycomponentmethod-c.md)，还支持以下属性。不支持通用事件，仅支持以下事件。 |
+
 ### 接口
 
 | 名称 | 说明 |

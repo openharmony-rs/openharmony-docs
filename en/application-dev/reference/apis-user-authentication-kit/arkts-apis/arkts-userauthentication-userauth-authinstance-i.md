@@ -36,6 +36,8 @@ Cancels this authentication.
 > This [AuthInstance](arkts-userauthentication-userauth-authinstance-i.md) must be the object that is currently performing
 > authentication.
 
+**Type:** () =&gt; void
+
 **Since:** 9
 
 **Deprecated since:** 10
@@ -90,6 +92,8 @@ authentication result, and the value **tip** means to unsubscribe from the authe
 > The [AuthInstance](arkts-userauthentication-userauth-authinstance-i.md) instance used to invoke this API must be the one used to
 > subscribe to the event.
 
+**Type:** (name: AuthEventKey) =&gt; void
+
 **Since:** 9
 
 **Deprecated since:** 10
@@ -99,12 +103,6 @@ authentication result, and the value **tip** means to unsubscribe from the authe
 <!--Device-AuthInstance-off: (name: AuthEventKey) => void--><!--Device-AuthInstance-off: (name: AuthEventKey) => void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| name | [AuthEventKey](arkts-userauthentication-userauth-autheventkey-t.md) | Yes |  |
 
 **Error codes:**
 
@@ -154,6 +152,8 @@ authentication result, and the value **tip** means that the callback returns the
 > 
 > Use the [AuthInstance](arkts-userauthentication-userauth-authinstance-i.md) instance obtained to call this API.
 
+**Type:** (name: AuthEventKey, callback: AuthEvent) =&gt; void
+
 **Since:** 9
 
 **Deprecated since:** 10
@@ -163,13 +163,6 @@ authentication result, and the value **tip** means that the callback returns the
 <!--Device-AuthInstance-on: (name: AuthEventKey, callback: AuthEvent) => void--><!--Device-AuthInstance-on: (name: AuthEventKey, callback: AuthEvent) => void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| name | [AuthEventKey](arkts-userauthentication-userauth-autheventkey-t.md) | Yes |  |
-| callback | [AuthEvent](arkts-userauthentication-userauth-authevent-i.md) | Yes |  |
 
 **Error codes:**
 
@@ -228,6 +221,8 @@ Starts authentication.
 > **NOTE:** 
 > 
 > Use the obtained [AuthInstance](arkts-userauthentication-userauth-authinstance-i.md) object to call this API for authentication.
+
+**Type:** () =&gt; void
 
 **Since:** 9
 

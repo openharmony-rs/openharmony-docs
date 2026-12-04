@@ -20,28 +20,6 @@ Defines the type of the right icon element of the list item.
 import { ComposeListItemV2, ContentItemV2, ContentItemV2Options, IconTypeV2, OperateButtonV2, OperateButtonV2Options, OperateCheckV2, OperateCheckV2Options, OperateIconV2, OperateIconV2Options, OperateItemV2, OperateItemV2Options } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-public action?: OnActionCallback
-```
-
-Callback invoked when the icon or arrow of the right element of the list item is tapped.
-
-If this parameter is not set or is set to **undefined**, tapping the icon or arrow does not trigger the callback.
-
-**Since:** 26.0.0
-
-**Decorator:** @Trace
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-OperateIconV2-public action?: OnActionCallback--><!--Device-OperateIconV2-public action?: OnActionCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## constructor
 
 ```TypeScript
@@ -147,6 +125,30 @@ Default value: **""**
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-OperateIconV2-public accessibilityText?: ResourceStr--><!--Device-OperateIconV2-public accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+public action?: OnActionCallback
+```
+
+Callback invoked when the icon or arrow of the right element of the list item is tapped.
+
+If this parameter is not set or is set to **undefined**, tapping the icon or arrow does not trigger the callback.
+
+**Type:** [OnActionCallback](arkts-arkui-composelistitemv2-onactioncallback-t.md)
+
+**Since:** 26.0.0
+
+**Decorator:** @Trace
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-OperateIconV2-public action?: OnActionCallback--><!--Device-OperateIconV2-public action?: OnActionCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

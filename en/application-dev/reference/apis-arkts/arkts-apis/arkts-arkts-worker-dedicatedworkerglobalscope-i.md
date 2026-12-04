@@ -62,56 +62,6 @@ parentPort.onmessage = (): void => {
 }
 ```
 
-## onmessage
-
-```TypeScript
-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
-```
-
-The onmessage attribute of parentPort specifies the event handler to be called then the worker thread receives a message sent by the host thread through worker postMessage. The event handler is executed in the worker thread.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onmessage](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessage)
-
-<!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| this | [DedicatedWorkerGlobalScope](arkts-arkts-worker-dedicatedworkerglobalscope-i.md) | Yes |  |
-| ev | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | Yes |  |
-
-## onmessageerror
-
-```TypeScript
-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
-```
-
-The onmessage attribute of parentPort specifies the event handler to be called then the worker receives a message that cannot be deserialized. The event handler is executed in the worker thread.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onmessageerror](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessageerror)
-
-<!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| this | [DedicatedWorkerGlobalScope](arkts-arkts-worker-dedicatedworkerglobalscope-i.md) | Yes |  |
-| ev | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | Yes |  |
-
 ## postMessage
 
 ```TypeScript
@@ -136,54 +86,6 @@ Send a message to be host thread from the worker
 | --- | --- | --- | --- |
 | messageObject | Object | Yes | messageObject Data to be sent to the worker |
 | transfer | Transferable[] | Yes | transfer array cannot contain null. |
-
-**Examples**
-
-```TypeScript
-// Index.ets
-import { worker } from '@kit.ArkTS';
-
-const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
-workerInstance.postMessage("hello world");
-workerInstance.onmessage = (e: MessageEvents): void => {
-    // let data = e.data;
-    console.info("receive data from worker.ets");
-}
-```
-
-```TypeScript
-// worker.ets
-import { DedicatedWorkerGlobalScope, worker } from '@kit.ArkTS';
-
-const workerPort: DedicatedWorkerGlobalScope = worker.parentPort;
-
-workerPort.onmessage = (): void => {
-    // let data = e.data;
-    let buffer = new ArrayBuffer(5)
-    workerPort.postMessage(buffer, [buffer]);
-}
-```
-
-```TypeScript
-// Index.ets
-import { worker } from '@kit.ArkTS';
-
-const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
-workerInstance.postMessage("hello world");
-workerInstance.onmessage = (): void => {
-    console.info("receive data from worker.ets");
-}
-```
-
-```TypeScript
-// worker.ets
-import { ErrorEvent, MessageEvents, worker } from '@kit.ArkTS';
-
-const parentPort = worker.parentPort;
-parentPort.onmessage = (e: MessageEvents) => {
-  parentPort.postMessage("receive data from main thread");
-}
-```
 
 ## postMessage
 
@@ -284,3 +186,43 @@ workerPort.onmessage = (): void => {
     workerPort.postMessage(buffer, [buffer]);
 }
 ```
+
+## onmessage
+
+```TypeScript
+onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
+```
+
+The onmessage attribute of parentPort specifies the event handler to be called then the worker thread receives a message sent by the host thread through worker postMessage. The event handler is executed in the worker thread.
+
+**Type:** (this: DedicatedWorkerGlobalScope, ev: MessageEvent) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onmessage](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessage)
+
+<!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## onmessageerror
+
+```TypeScript
+onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
+```
+
+The onmessage attribute of parentPort specifies the event handler to be called then the worker receives a message that cannot be deserialized. The event handler is executed in the worker thread.
+
+**Type:** (this: DedicatedWorkerGlobalScope, ev: MessageEvent) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onmessageerror](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessageerror)
+
+<!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
+
+**System capability:** SystemCapability.Utils.Lang

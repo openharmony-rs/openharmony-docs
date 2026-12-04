@@ -38,7 +38,7 @@ batchInsert(table: string, values: Array<ValuesBucket>, callback: AsyncCallback<
 
 **替代接口：** [batchInsert](arkts-arkdata-relationalstore-rdbstore-i.md#batchinsert)
 
-<!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;, callback: AsyncCallback&lt;number&gt;): void--><!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;, callback: AsyncCallback&lt;number&gt;): void-End-->
+<!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>, callback: AsyncCallback<number>): void--><!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>, callback: AsyncCallback<number>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -114,7 +114,7 @@ batchInsert(table: string, values: Array<ValuesBucket>): Promise<number>
 
 **替代接口：** [batchInsert](arkts-arkdata-relationalstore-rdbstore-i.md#batchinsert)
 
-<!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;): Promise&lt;number&gt;--><!--Device-RdbStore-batchInsert(table: string, values: Array&lt;ValuesBucket&gt;): Promise&lt;number&gt;-End-->
+<!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>): Promise<number>--><!--Device-RdbStore-batchInsert(table: string, values: Array<ValuesBucket>): Promise<number>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -288,7 +288,7 @@ delete(predicates: RdbPredicates, callback: AsyncCallback<number>): void
 
 **替代接口：** [delete](arkts-arkdata-relationalstore-rdbstore-i.md#delete)
 
-<!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback&lt;number&gt;): void--><!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback&lt;number&gt;): void-End-->
+<!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback<number>): void--><!--Device-RdbStore-delete(predicates: RdbPredicates, callback: AsyncCallback<number>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -327,7 +327,7 @@ delete(predicates: RdbPredicates): Promise<number>
 
 **替代接口：** [delete](arkts-arkdata-relationalstore-rdbstore-i.md#delete)
 
-<!--Device-RdbStore-delete(predicates: RdbPredicates): Promise&lt;number&gt;--><!--Device-RdbStore-delete(predicates: RdbPredicates): Promise&lt;number&gt;-End-->
+<!--Device-RdbStore-delete(predicates: RdbPredicates): Promise<number>--><!--Device-RdbStore-delete(predicates: RdbPredicates): Promise<number>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -370,7 +370,7 @@ executeSql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<void
 
 **替代接口：** [executeSql](arkts-arkdata-relationalstore-rdbstore-i.md#executesql)
 
-<!--Device-RdbStore-executeSql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-executeSql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-executeSql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<void>): void--><!--Device-RdbStore-executeSql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -409,7 +409,7 @@ executeSql(sql: string, bindArgs?: Array<ValueType>): Promise<void>
 
 **替代接口：** [executeSql](arkts-arkdata-relationalstore-rdbstore-i.md#executesql)
 
-<!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array<ValueType>): Promise<void>--><!--Device-RdbStore-executeSql(sql: string, bindArgs?: Array<ValueType>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -452,7 +452,7 @@ insert(table: string, values: ValuesBucket, callback: AsyncCallback<number>): vo
 
 **替代接口：** [insert](arkts-arkdata-relationalstore-rdbstore-i.md#insert)
 
-<!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback&lt;number&gt;): void--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback&lt;number&gt;): void-End-->
+<!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback<number>): void--><!--Device-RdbStore-insert(table: string, values: ValuesBucket, callback: AsyncCallback<number>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -507,7 +507,7 @@ insert(table: string, values: ValuesBucket): Promise<number>
 
 **替代接口：** [insert](arkts-arkdata-relationalstore-rdbstore-i.md#insert)
 
-<!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise&lt;number&gt;--><!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise&lt;number&gt;-End-->
+<!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise<number>--><!--Device-RdbStore-insert(table: string, values: ValuesBucket): Promise<number>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -563,7 +563,7 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 > **说明：** 
 > 
 > 其中device通过调用<!--RP1-->
-> deviceManager.getTrustedDeviceListSync
+> [deviceManager.getTrustedDeviceListSync](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-devicemanager-devicemanager-i-sys.md#gettrusteddevicelistsync)
 > 方法得到。<!--RP1End-->deviceManager模块的接口均为系统接口，仅系统应用可用。
 
 **起始版本：** 8
@@ -574,7 +574,7 @@ obtainDistributedTableName(device: string, table: string, callback: AsyncCallbac
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback&lt;string&gt;): void--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback&lt;string&gt;): void-End-->
+<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback<string>): void--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string, callback: AsyncCallback<string>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -623,7 +623,7 @@ obtainDistributedTableName(device: string, table: string): Promise<string>
 > **说明：** 
 > 
 > 其中device通过调用<!--RP1-->
-> deviceManager.getTrustedDeviceListSync
+> [deviceManager.getTrustedDeviceListSync](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-devicemanager-devicemanager-i-sys.md#gettrusteddevicelistsync)
 > 方法得到。<!--RP1End-->deviceManager模块的接口均为系统接口，仅系统应用可用。
 
 **起始版本：** 8
@@ -634,7 +634,7 @@ obtainDistributedTableName(device: string, table: string): Promise<string>
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise&lt;string&gt;--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise&lt;string&gt;-End-->
+<!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise<string>--><!--Device-RdbStore-obtainDistributedTableName(device: string, table: string): Promise<string>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -690,7 +690,7 @@ off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>)
 
 **替代接口：** [off](arkts-arkdata-relationalstore-rdbstore-i.md#off)
 
-<!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void--><!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void-End-->
+<!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void--><!--Device-RdbStore-off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -700,7 +700,7 @@ off(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>)
 | --- | --- | --- | --- |
 | event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
 | type | [SubscribeType](arkts-arkdata-rdb-subscribetype-e.md) | 是 | 订阅类型。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指已注册的数据更改观察者。Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指已注册的数据更改观察者。Array<string>为数据库中的数据发生改变的对端设备ID。 |
 
 **示例**
 
@@ -732,7 +732,7 @@ on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>):
 
 **替代接口：** [on](arkts-arkdata-relationalstore-rdbstore-i.md#on)
 
-<!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void--><!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback&lt;Array&lt;string&gt;&gt;): void-End-->
+<!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void--><!--Device-RdbStore-on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -742,7 +742,7 @@ on(event: 'dataChange', type: SubscribeType, observer: Callback<Array<string>>):
 | --- | --- | --- | --- |
 | event | 'dataChange' | 是 | 取值为'dataChange'，表示数据更改。 |
 | type | [SubscribeType](arkts-arkdata-rdb-subscribetype-e.md) | 是 | 订阅类型。 |
-| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指分布式数据库中数据更改事件的观察者。Array&lt;string&gt;为数据库中的数据发生改变的对端设备ID。 |
+| observer | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;Array&lt;string&gt;&gt; | 是 | 指分布式数据库中数据更改事件的观察者。Array<string>为数据库中的数据发生改变的对端设备ID。 |
 
 **示例**
 
@@ -774,7 +774,7 @@ query(predicates: RdbPredicates, columns: Array<string>, callback: AsyncCallback
 
 **替代接口：** [query](arkts-arkdata-relationalstore-rdbstore-i.md#query)
 
-<!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array&lt;string&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void--><!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array&lt;string&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void-End-->
+<!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array<string>, callback: AsyncCallback<ResultSet>): void--><!--Device-RdbStore-query(predicates: RdbPredicates, columns: Array<string>, callback: AsyncCallback<ResultSet>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -815,7 +815,7 @@ query(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>
 
 **替代接口：** [query](arkts-arkdata-relationalstore-rdbstore-i.md#query)
 
-<!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array&lt;string&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>--><!--Device-RdbStore-query(predicates: RdbPredicates, columns?: Array<string>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -860,7 +860,7 @@ querySql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<Result
 
 **替代接口：** [querySql](arkts-arkdata-relationalstore-rdbstore-i.md#querysql)
 
-<!--Device-RdbStore-querySql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void--><!--Device-RdbStore-querySql(sql: string, bindArgs: Array&lt;ValueType&gt;, callback: AsyncCallback&lt;ResultSet&gt;): void-End-->
+<!--Device-RdbStore-querySql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<ResultSet>): void--><!--Device-RdbStore-querySql(sql: string, bindArgs: Array<ValueType>, callback: AsyncCallback<ResultSet>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -899,7 +899,7 @@ querySql(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>
 
 **替代接口：** [querySql](arkts-arkdata-relationalstore-rdbstore-i.md#querysql)
 
-<!--Device-RdbStore-querySql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;ResultSet&gt;--><!--Device-RdbStore-querySql(sql: string, bindArgs?: Array&lt;ValueType&gt;): Promise&lt;ResultSet&gt;-End-->
+<!--Device-RdbStore-querySql(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>--><!--Device-RdbStore-querySql(sql: string, bindArgs?: Array<ValueType>): Promise<ResultSet>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -996,7 +996,7 @@ setDistributedTables(tables: Array<string>, callback: AsyncCallback<void>): void
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, callback: AsyncCallback&lt;void&gt;): void--><!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;, callback: AsyncCallback&lt;void&gt;): void-End-->
+<!--Device-RdbStore-setDistributedTables(tables: Array<string>, callback: AsyncCallback<void>): void--><!--Device-RdbStore-setDistributedTables(tables: Array<string>, callback: AsyncCallback<void>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1035,7 +1035,7 @@ setDistributedTables(tables: Array<string>): Promise<void>
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;): Promise&lt;void&gt;--><!--Device-RdbStore-setDistributedTables(tables: Array&lt;string&gt;): Promise&lt;void&gt;-End-->
+<!--Device-RdbStore-setDistributedTables(tables: Array<string>): Promise<void>--><!--Device-RdbStore-setDistributedTables(tables: Array<string>): Promise<void>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1078,7 +1078,7 @@ sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback<Array<[s
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback&lt;Array&lt;[string, number]&gt;&gt;): void--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback&lt;Array&lt;[string, number]&gt;&gt;): void-End-->
+<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback<Array<[string, number]>>): void--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates, callback: AsyncCallback<Array<[string, number]>>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1139,7 +1139,7 @@ sync(mode: SyncMode, predicates: RdbPredicates): Promise<Array<[string, number]>
 
 **需要权限：** ohos.permission.DISTRIBUTED_DATASYNC
 
-<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;[string, number]&gt;&gt;--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise&lt;Array&lt;[string, number]&gt;&gt;-End-->
+<!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise<Array<[string, number]>>--><!--Device-RdbStore-sync(mode: SyncMode, predicates: RdbPredicates): Promise<Array<[string, number]>>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1202,7 +1202,7 @@ update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback<
 
 **替代接口：** [update](arkts-arkdata-relationalstore-rdbstore-i.md#update)
 
-<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback&lt;number&gt;): void--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback&lt;number&gt;): void-End-->
+<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback<number>): void--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates, callback: AsyncCallback<number>): void-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 
@@ -1259,7 +1259,7 @@ update(values: ValuesBucket, predicates: RdbPredicates): Promise<number>
 
 **替代接口：** [update](arkts-arkdata-relationalstore-rdbstore-i.md#update)
 
-<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise&lt;number&gt;--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise&lt;number&gt;-End-->
+<!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise<number>--><!--Device-RdbStore-update(values: ValuesBucket, predicates: RdbPredicates): Promise<number>-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.RelationalStore.Core
 

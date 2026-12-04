@@ -27,7 +27,7 @@ adjustPanelRect(flag: PanelFlag, rect: PanelRect): void
 预设置输入法应用横竖屏大小。接口调用完毕表示adjust请求已提交到输入法框架，不表示执行完毕。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。<br>
 > <br>
 > 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用<br>
 > [updatePanelRect](#updatepanelrect-1)或<br>
@@ -97,14 +97,14 @@ adjustPanelRect(flag: PanelFlag, rect: EnhancedPanelRect): void
 预设置输入法应用横竖屏大小、位置、自定义避让区域以及热区。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。此接口兼容<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容<br>
 > [adjustPanelRect](#adjustpanelrect-1)的调用方法，若入参rect <br>
 > 仅填写属性landscapeRect和portraitRect，则默认调用<br>
 > [adjustPanelRect](#adjustpanelrect-1)。<br>
 > <br>
 > 此接口为同步接口，接口返回成功仅代表系统侧收到设置的请求，不代表设置完成。如果需要感知执行过程中的异常，建议使用<br>
-> updatePanelRect或<br>
-> updatePanelRectSync <br>
+> [updatePanelRect](#updatepanelrect-2)或<br>
+> [updatePanelRectSync](#updatepanelrectsync-2) <br>
 > 。<br>
 > <br>
 > 手机的PanelFlag是FLG_FLOATING且面板宽度在0~288vp之间时，面板底部功能键将随面板宽度动态调整大小，为了保证最佳用户体验，建议面板宽度不小于90vp。<br>
@@ -172,7 +172,10 @@ panel.adjustPanelRect(panelFlag, panelRect);
 changeFlag(flag: PanelFlag): void
 ```
 
-将输入法应用的面板状态改变为其他[PanelFlag](arkts-ime-inputmethodengine-panelflag-e.md)形态，仅对[SOFT_KEYBOARD](arkts-ime-inputmethodengine-paneltype-e.md)生效。
+将输入法应用的面板状态改变为其他[PanelFlag](arkts-ime-inputmethodengine-panelflag-e.md)形态，仅对[SOFT_KEYBOARD](arkts-ime-inputmethodengine-paneltype-e.md)生效。<br> <br>  
+> **注意** <br>
+> <br>
+> 当目标flag为26.1.0版本新增的FLAG_DETACHED时，仅限SOFT_KEYBOARD类型面板调用，其他类型面板调用时将返回错误码12800027。
 
 **起始版本：** 10
 
@@ -193,6 +196,7 @@ changeFlag(flag: PanelFlag): void
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types; 3.Parameter verification failed. |
 | [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
 | [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
+| [12800017](../errorcode-inputmethod-framework.md#12800017-无效的面板类型或面板状态) | invalid panel type or panel flag. Possible causes: <br>1. Panel's type is not SOFT_KEYBOARD and the target flag is FLAG_DETACHED.<br>**适用版本：** 26.1.0+ |
 
 **示例**
 
@@ -264,7 +268,7 @@ getImmersiveMode(): ImmersiveMode
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | Failed to obtain panel execution order. |
+| [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
 | [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
 
 **示例**
@@ -279,7 +283,7 @@ let mode: inputMethodEngine.ImmersiveMode = panel.getImmersiveMode();
 getSystemPanelCurrentInsets(displayId: number): Promise<SystemPanelInsets>
 ```
 
-获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮或固定）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
+获取指定屏幕当前状态（例如：折叠或展开）下，当前输入法键盘状态（例如：悬浮、固定或分离态）下输入法软键盘相对系统面板的偏移区域。使用Promise异步回调。
 
 **起始版本：** 21
 
@@ -304,7 +308,7 @@ getSystemPanelCurrentInsets(displayId: number): Promise<SystemPanelInsets>
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
-| [12800017](../errorcode-inputmethod-framework.md#12800017-无效的面板类型或面板状态) | invalid panel type or panel flag. Possible causes:         1. Current panel's type is not SOFT_KEYBOARD. 2. Panel's flag is not FLG_FIXED or FLG_FLOATING. |
+| [12800017](../errorcode-inputmethod-framework.md#12800017-无效的面板类型或面板状态) | invalid panel type or panel flag. Possible causes:         1. Current panel's type is not SOFT_KEYBOARD. 2. Panel's flag is not FLG_FIXED, FLG_FLOATING or FLAG_DETACHED. |
 | [12800022](../errorcode-inputmethod-framework.md#12800022-无效的displayid) | invalid displayId. |
 | [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
 
@@ -586,11 +590,11 @@ off(type: 'sizeChange', callback?: SizeChangeCallback): void
 取消监听当前面板大小变化，使用callback异步回调。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景<br>
 > ），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。<br>
 > <br>
 > - 从API version 12-14开始支持，此接口回调函数中仅包含[window.Size](../../apis-arkui/arkts-apis/arkts-arkui-window-size-i.md)类型的必选参数。<br><br>
-> - 从API version 15起，调用<br>adjustPanelRect接口后，此<br>接口回调函数增加[KeyboardArea](arkts-ime-inputmethodengine-keyboardarea-i.md)类型的可选参数。
+> - 从API version 15起，调用<br>[adjustPanelRect](#adjustpanelrect-2)接口后，此<br>接口回调函数增加[KeyboardArea](arkts-ime-inputmethodengine-keyboardarea-i.md)类型的可选参数。
 
 **起始版本：** 12
 
@@ -603,7 +607,8 @@ off(type: 'sizeChange', callback?: SizeChangeCallback): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'sizeChange' | 是 | 监听当前面板的大小是否产生变化，固定取值为'sizeChange'。 |
-| callback | [SizeChangeCallback](arkts-ime-inputmethodengine-sizechangecallback-t.md) | 否 | 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。参数不填写时，取消订阅type对应的所有回调事件。<br>**适用版本：** 15 |
+| callback | ?Callback&lt;[window.Size](../../apis-arkui/arkts-apis/arkts-arkui-window-size-i.md)&gt; | 否 | 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。参数不填写时，取消订阅type对应的所有回调事件。<br>**适用版本：** 12 - 14 |
+| callback | ?SizeChangeCallback | 否 | 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。参数不填写时，取消订阅type对应的所有回调事件。<br>**适用版本：** 15 |
 
 **错误码：**
 
@@ -700,11 +705,11 @@ on(type: 'sizeChange', callback: SizeChangeCallback): void
 监听当前面板大小变化，使用callback异步回调。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。输入法通过adjustPanelRect等接口对面板大小进行调节时，系统会根据一定规则校验计算出最终的数值（例如超出屏幕等场景<br>
 > ），输入法应用可通过该回调获取的真实面板大小，完成最终的面板布局刷新。<br>
 > <br>
 > - 从API version 12-14开始支持，此接口回调函数中仅包含[window.Size](../../apis-arkui/arkts-apis/arkts-arkui-window-size-i.md)类型的必选参数。<br><br>
-> - 从API version 15起，调用<br>adjustPanelRect接口后，此<br>接口回调函数增加[KeyboardArea](arkts-ime-inputmethodengine-keyboardarea-i.md)类型的可选参数。
+> - 从API version 15起，调用<br>[adjustPanelRect](#adjustpanelrect-2)接口后，此<br>接口回调函数增加[KeyboardArea](arkts-ime-inputmethodengine-keyboardarea-i.md)类型的可选参数。
 
 **起始版本：** 12
 
@@ -717,6 +722,7 @@ on(type: 'sizeChange', callback: SizeChangeCallback): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'sizeChange' | 是 | 监听当前面板的大小是否产生变化，固定值为'sizeChange'。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[window.Size](../../apis-arkui/arkts-apis/arkts-arkui-window-size-i.md)&gt; | 是 | 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。<br>**适用版本：** 12 - 14 |
 | callback | [SizeChangeCallback](arkts-ime-inputmethodengine-sizechangecallback-t.md) | 是 | 回调函数。返回当前软键盘面板的大小，包含宽度和高度值。<br>**适用版本：** 15 |
 
 **错误码：**
@@ -851,7 +857,7 @@ panel.resize(500, 1000).then(() => {
 setImmersiveEffect(effect: ImmersiveEffect): void
 ```
 
-设置输入法应用的沉浸效果。<br> <br>- 只有在[启用沉浸式模式](#setimmersivemode)时，才能使用渐变模式和流光模式。<br>- 只有在启用渐变模式时，才能使用流光模式。<br>- 未启用渐变模式时，渐变高度必须为0px。<br>- 只有系统应用才能设置流光模式。<br>- 必须先调用以下任一接口，才能调用当前接口：<br> - [adjustPanelRect](#adjustpanelrect-1)(支持API version 12) <br> - adjustPanelRect(支持API version 15) <br> - [resize](#resize)(支持API version 10)
+设置输入法应用的沉浸效果。<br> <br>- 只有在[启用沉浸式模式](#setimmersivemode)时，才能使用渐变模式和流光模式。<br>- 只有在启用渐变模式时，才能使用流光模式。<br>- 未启用渐变模式时，渐变高度必须为0px。<br>- 只有系统应用才能设置流光模式。<br>- 必须先调用以下任一接口，才能调用当前接口：<br> - [adjustPanelRect](#adjustpanelrect-1)(支持API version 12) <br> - [adjustPanelRect](#adjustpanelrect-2)(支持API version 15) <br> - [resize](#resize)(支持API version 10)
 
 **起始版本：** 20
 
@@ -1037,7 +1043,7 @@ setSystemPanelButtonColor(fillColor: string | undefined, backgroundColor: string
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | Failed to obtain panel execution order. |
+| [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
 | [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
 
 **示例**
@@ -1273,7 +1279,7 @@ show(callback: AsyncCallback<void>): void
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
-| [12800003](../errorcode-inputmethod-framework.md#12800003-客户端应用异常) | input client error. Bind the input method to an editor before showing the panel. |
+| [12800003](../errorcode-inputmethod-framework.md#12800003-客户端应用异常) | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
 
 **示例**
@@ -1315,7 +1321,7 @@ show(): Promise<void>
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [12800002](../errorcode-inputmethod-framework.md#12800002-输入法应用异常) | input method engine error. The panel has been destroyed or is unavailable. |
-| [12800003](../errorcode-inputmethod-framework.md#12800003-客户端应用异常) | input client error. Bind the input method to an editor before showing the panel. |
+| [12800003](../errorcode-inputmethod-framework.md#12800003-客户端应用异常) | input method client error. Possible causes: 1.the edit box is not focused. 2.no edit box is bound to the proxy input method. 3.ipc failed due to the large amount of data transferred or other reasons. |
 | [12800013](../errorcode-inputmethod-framework.md#12800013-窗口管理服务错误) | window manager service error. |
 
 **示例**
@@ -1368,7 +1374,7 @@ updatePanelRect(flag: PanelFlag, rect: PanelRect): Promise<void>
 预设置输入法应用横竖屏大小。使用Promise异步回调。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。<br>
 > <br>
 > 此接口为异步接口，接口返回仅代表系统侧收到设置的请求，不代表已完成设置。<br>
 > <br>
@@ -1440,7 +1446,7 @@ updatePanelRect(flag: PanelFlag, rect: EnhancedPanelRect): Promise<void>
 预设置输入法应用横竖屏大小、位置、自定义避让区域以及热区。使用Promise异步回调。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。此接口兼容<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容<br>
 > [adjustPanelRect](#adjustpanelrect-1)的调用方法，若入参rect <br>
 > 仅填写属性landscapeRect和portraitRect，则默认调用<br>
 > [adjustPanelRect](#adjustpanelrect-1)。<br>
@@ -1525,7 +1531,7 @@ updatePanelRectSync(flag: PanelFlag, rect: PanelRect): void
 > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口<br>
 > [updatePanelRect](#updatepanelrect-1)。<br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。<br>
 > <br>
 > 此接口为同步接口，接口返回代表系统侧收到设置的请求，并已完成设置。<br>
 > <br>
@@ -1594,7 +1600,7 @@ updatePanelRectSync(flag: PanelFlag, rect: EnhancedPanelRect): void
 > 同步接口阻塞主线程，容易影响UI交互，需谨慎使用。建议优先使用对应的异步接口<br>
 > [updatePanelRect](#updatepanelrect-1)。<br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。此接口兼容<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。此接口兼容<br>
 > [adjustPanelRect](#adjustpanelrect-1)的调用方法，若入参rect <br>
 > 仅填写属性landscapeRect和portraitRect，则默认调用<br>
 > [adjustPanelRect](#adjustpanelrect-1)。<br>
@@ -1670,7 +1676,7 @@ updateRegion(inputRegion: Array<window.Rect>): void
 更新当前状态下输入法面板内的热区。<br> <br>  
 > **说明：** <br>
 > <br>
-> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED或FLG_FLOATING的面板。<br>
+> 仅用于SOFT_KEYBOARD类型，状态为FLG_FIXED、FLG_FLOATING或FLAG_DETACHED的面板。<br>
 > <br>
 > 此接口为同步接口，接口返回仅代表系统侧收到更新热区的请求，不代表已完成热区更新。<br>
 > <br>

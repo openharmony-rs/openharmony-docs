@@ -36,6 +36,7 @@ import { cliManager, CliHook, ExecToolParam, ExecCmdParam, ExecResultWrap } from
 
 | Name | Description |
 | --- | --- |
+| [cancelSession](arkts-ability-climanager-cancelsession-f-sys.md#cancelsession-1) | Sends a cooperative cancellation signal to the process of a running CLI tool session. |
 | [execTool](arkts-ability-climanager-exectool-f-sys.md#exectool-1) | Execute a CLI command |
 | [registerCliHook](arkts-ability-climanager-registerclihook-f-sys.md#registerclihook-1) | Register a CLI hook for intercepting tool and command execution. Only one CLI hook can be registered at a time; registering again while one is already active will fail. This API is only available in developer mode. To update a registered hook, call unregisterCliHook first, then register again. The hook object must implement at least one of the optional methods in CliHook. |
 | [unregisterCliHook](arkts-ability-climanager-unregisterclihook-f-sys.md#unregisterclihook-1) | Unregister the previously registered CLI hook. The hook object must be the same as the one passed to registerCliHook. If no hook is registered, the call will fail with an error. |
@@ -63,3 +64,11 @@ import { cliManager, CliHook, ExecToolParam, ExecCmdParam, ExecResultWrap } from
 | Name | Description |
 | --- | --- |
 | [SessionStatus](arkts-ability-climanager-sessionstatus-e.md) | Enumerates the status values of a CLI tool or commad execution session. |
+
+<!--Del-->
+### Enums(System API)
+
+| Name | Description |
+| --- | --- |
+| [CancellationSignal](arkts-ability-climanager-cancellationsignal-e-sys.md) | Enumerates the cancellation signals that can be sent to a CLI tool process. The values are aligned with the Linux signal values. |
+<!--DelEnd-->

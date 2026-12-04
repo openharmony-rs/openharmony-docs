@@ -38,24 +38,6 @@ Obtain the information about the found devices.
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. |
 | [2801000](../errorcode-wifi.md#2801000-p2p-module-error) | Operation failed. |
 
-**Examples**
-
-```TypeScript
-import { wifiManager } from '@kit.ConnectivityKit';
-  // The P2P peer device list information can be obtained only after the P2P discovery phase is complete.
-  wifiManager.getP2pPeerDevices((err, data:wifiManager.WifiP2pDevice[]) => {
-    if (err) {
-        console.error("get P2P peer devices error");
-        return;
-    }
-    console.info("get P2P peer devices: " + JSON.stringify(data));
-  });
-
-  wifiManager.getP2pPeerDevices().then(data => {
-    console.info("get P2P peer devices: " + JSON.stringify(data));
-  });
-```
-
 
 ## getP2pPeerDevices
 
@@ -92,4 +74,18 @@ Obtain the information about the found devices.
 
 **Examples**
 
-See [getP2pPeerDevices](#getp2ppeerdevices)
+```TypeScript
+import { wifiManager } from '@kit.ConnectivityKit';
+  // The P2P peer device list information can be obtained only after the P2P discovery phase is complete.
+  wifiManager.getP2pPeerDevices((err, data:wifiManager.WifiP2pDevice[]) => {
+    if (err) {
+        console.error("get P2P peer devices error");
+        return;
+    }
+    console.info("get P2P peer devices: " + JSON.stringify(data));
+  });
+
+  wifiManager.getP2pPeerDevices().then(data => {
+    console.info("get P2P peer devices: " + JSON.stringify(data));
+  });
+```

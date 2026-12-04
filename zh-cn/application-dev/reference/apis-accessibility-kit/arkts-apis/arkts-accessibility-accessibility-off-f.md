@@ -30,6 +30,7 @@ function off(type: 'accessibilityStateChange', callback?: Callback<boolean>): vo
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'accessibilityStateChange' | 是 | 取消监听的事件名，固定为‘accessibilityStateChange’，即辅助应用启用状态变化事件。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;boolean&gt; | 否 | 回调函数，取消指定callback对象的事件响应。需与[accessibility.on('accessibilityStateChange')](arkts-accessibility-accessibility-on-f.md#onaccessibilitystatechange)的callback一致。缺省时，表示注销所有已注册事件。<br>**适用版本：** 7 - 19 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;boolean&gt; | 否 | 回调函数，取消指定callback对象的事件响应。需与[accessibility.on('accessibilityStateChange')](arkts-accessibility-accessibility-on-f.md#onaccessibilitystatechange)的callback一致。缺省时，表示注销所有已注册事件。<br>**适用版本：** 20 |
 
 **错误码：**

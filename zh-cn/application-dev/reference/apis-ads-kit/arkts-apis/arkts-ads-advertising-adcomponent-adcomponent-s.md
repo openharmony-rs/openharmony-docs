@@ -28,24 +28,6 @@ declare struct AdComponent
 import { AdComponent } from '@kit.AdsKit';
 ```
 
-## adRenderer
-
-```TypeScript
-adRenderer?: () => void
-```
-
-应用自渲染广告样式。应用自渲染广告样式为受限使用能力，具体请前往[流量变现官网客服支持](https://developer.huawei.com/consumer/cn/doc/monetize/kefuzhichi-0000001104461922)进行咨询。
-
-**起始版本：** 12
-
-**装饰器类型：** @BuilderParam
-
-**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
-
-<!--Device-AdComponent-adRenderer?: () => void--><!--Device-AdComponent-adRenderer?: () => void-End-->
-
-**系统能力：** SystemCapability.Advertising.Ads
-
 ## build
 
 ```TypeScript
@@ -59,6 +41,26 @@ build(): void
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-AdComponent-build(): void--><!--Device-AdComponent-build(): void-End-->
+
+**系统能力：** SystemCapability.Advertising.Ads
+
+## adRenderer
+
+```TypeScript
+adRenderer?: () => void
+```
+
+应用自渲染广告样式。应用自渲染广告样式为受限使用能力，具体请前往[流量变现官网客服支持](https://developer.huawei.com/consumer/cn/doc/monetize/kefuzhichi-0000001104461922)进行咨询。
+
+**类型：** () =&gt; void
+
+**起始版本：** 12
+
+**装饰器类型：** @BuilderParam
+
+**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
+
+<!--Device-AdComponent-adRenderer?: () => void--><!--Device-AdComponent-adRenderer?: () => void-End-->
 
 **系统能力：** SystemCapability.Advertising.Ads
 

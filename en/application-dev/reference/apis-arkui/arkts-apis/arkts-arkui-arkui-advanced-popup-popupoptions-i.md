@@ -18,26 +18,6 @@ Defines the style parameters of the popup.
 import { Popup, PopupButtonOptions, PopupIconOptions, PopupOptions, PopupTextOptions } from '@kit.ArkUI';
 ```
 
-## onClose
-
-```TypeScript
-onClose?: () => void
-```
-
-Popup close button callback.
-
-No close button callback is set by default.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-PopupOptions-onClose?: () => void--><!--Device-PopupOptions-onClose?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## buttons
 
 ```TypeScript
@@ -159,6 +139,28 @@ Hidden by default.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-PopupOptions-message: PopupTextOptions--><!--Device-PopupOptions-message: PopupTextOptions-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onClose
+
+```TypeScript
+onClose?: () => void
+```
+
+Popup close button callback.
+
+No close button callback is set by default.
+
+**Type:** () =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-PopupOptions-onClose?: () => void--><!--Device-PopupOptions-onClose?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

@@ -12,6 +12,22 @@ Enumerates device features.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## ADVANCED_MESSAGE
+
+```TypeScript
+ADVANCED_MESSAGE = 55
+```
+
+Enhanced information.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForDevice-ADVANCED_MESSAGE = 55--><!--Device-FeatureForDevice-ADVANCED_MESSAGE = 55-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## AIRPLANE_MODE
 
 ```TypeScript
@@ -92,6 +108,22 @@ Device camera capability.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-FeatureForDevice-CAMERA = 19--><!--Device-FeatureForDevice-CAMERA = 19-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## COMPANION_AI
+
+```TypeScript
+COMPANION_AI = 56
+```
+
+Companion AI.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForDevice-COMPANION_AI = 56--><!--Device-FeatureForDevice-COMPANION_AI = 56-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -385,6 +417,22 @@ MTP server capability, currently supported only on phone and tablets.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## MULTI_WINDOW_DOCK
+
+```TypeScript
+MULTI_WINDOW_DOCK = 62
+```
+
+Multi Window Dock.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForDevice-MULTI_WINDOW_DOCK = 62--><!--Device-FeatureForDevice-MULTI_WINDOW_DOCK = 62-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## NEAR_LINK
 
 ```TypeScript
@@ -561,6 +609,22 @@ Random MAC address capability for Wi-Fi connections. When this feature is disabl
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## RECENT_TASKS
+
+```TypeScript
+RECENT_TASKS = 58
+```
+
+Recent Tasks.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForDevice-RECENT_TASKS = 58--><!--Device-FeatureForDevice-RECENT_TASKS = 58-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## REMOTE_DESK
 
 ```TypeScript
@@ -622,6 +686,22 @@ RS-232 serial port control policy. If this capability is disabled, data cannot b
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-FeatureForDevice-RS232 = 7--><!--Device-FeatureForDevice-RS232 = 7-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SAFE_MODE
+
+```TypeScript
+SAFE_MODE = 63
+```
+
+Safe mode.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForDevice-SAFE_MODE = 63--><!--Device-FeatureForDevice-SAFE_MODE = 63-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -752,6 +832,24 @@ Super privacy mode. Once disabled, the super privacy mode cannot be enabled.
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-FeatureForDevice-SUPER_PRIVACY = 53--><!--Device-FeatureForDevice-SUPER_PRIVACY = 53-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SWITCH_DATACARD
+
+```TypeScript
+SWITCH_DATACARD = 54
+```
+
+Switch data card.
+
+Once this feature is disabled, the default data card cannot be switched, and only the current default data card can be used to access the internet. Voice and SMS services are not affected.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForDevice-SWITCH_DATACARD = 54--><!--Device-FeatureForDevice-SWITCH_DATACARD = 54-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 

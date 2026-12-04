@@ -10,7 +10,7 @@ declare class TextClockAttribute extends CommonMethod<TextClockAttribute>
 
 **起始版本：** 8
 
-<!--Device-unnamed-declare class TextClockAttribute extends CommonMethod&lt;TextClockAttribute&gt;--><!--Device-unnamed-declare class TextClockAttribute extends CommonMethod&lt;TextClockAttribute&gt;-End-->
+<!--Device-unnamed-declare class TextClockAttribute extends CommonMethod<TextClockAttribute>--><!--Device-unnamed-declare class TextClockAttribute extends CommonMethod<TextClockAttribute>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -28,7 +28,7 @@ contentModifier(modifier: ContentModifier<TextClockConfiguration>)
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-TextClockAttribute-contentModifier(modifier: ContentModifier&lt;TextClockConfiguration&gt;): TextClockAttribute--><!--Device-TextClockAttribute-contentModifier(modifier: ContentModifier&lt;TextClockConfiguration&gt;): TextClockAttribute-End-->
+<!--Device-TextClockAttribute-contentModifier(modifier: ContentModifier<TextClockConfiguration>): TextClockAttribute--><!--Device-TextClockAttribute-contentModifier(modifier: ContentModifier<TextClockConfiguration>): TextClockAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -54,7 +54,7 @@ dateTimeOptions(dateTimeOptions: Optional<DateTimeOptions>)
 
 **卡片能力：** 从API版本12开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextClockAttribute-dateTimeOptions(dateTimeOptions: Optional&lt;DateTimeOptions&gt;): TextClockAttribute--><!--Device-TextClockAttribute-dateTimeOptions(dateTimeOptions: Optional&lt;DateTimeOptions&gt;): TextClockAttribute-End-->
+<!--Device-TextClockAttribute-dateTimeOptions(dateTimeOptions: Optional<DateTimeOptions>): TextClockAttribute--><!--Device-TextClockAttribute-dateTimeOptions(dateTimeOptions: Optional<DateTimeOptions>): TextClockAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -120,11 +120,11 @@ fontFeature(value: string)
 
 设置文字特性效果，比如数字等宽的特性。
 
-格式为：normal \| \&lt;feature-tag-value\&gt;
+格式为：normal \| \<feature-tag-value\>
 
-\&lt;feature-tag-value\&gt;的格式为：\&lt;string\&gt; \[ \&lt;integer\&gt; \| on \| off ]
+\<feature-tag-value\>的格式为：\<string\> \[ \<integer\> \| on \| off ]
 
-\&lt;feature-tag-value\&gt;的个数可以有多个，中间用','隔开。
+\<feature-tag-value\>的个数可以有多个，中间用','隔开。
 
 例如，使用等宽时钟数字的输入格式为："ss01" on。
 
@@ -144,7 +144,7 @@ fontFeature(value: string)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | string | 是 | 文字特性效果，用于设置文字的OpenType特性。格式为：normal &#124; &lt;feature-tag-value&gt;，其中&lt;feature-tag-value&gt;格式为：&lt;string&gt; [ &lt;integer&gt; &#124; on &#124; off ]。可设置多个特性，中间用','隔开。例如，使用等宽时钟数字的格式为：'"ss01" on'。 |
+| value | string | 是 | 文字特性效果，用于设置文字的OpenType特性。格式为：normal &#124; <feature-tag-value>，其中<feature-tag-value>格式为：<string> [ <integer> &#124; on &#124; off ]。可设置多个特性，中间用','隔开。例如，使用等宽时钟数字的格式为：'"ss01" on'。 |
 
 ## fontSize
 
@@ -310,6 +310,7 @@ a：上午/下午（当设置小时制式为H时，该参数不生效）
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string | 是 | Time format to set.<br>**适用版本：** 8 - 19 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | 显示时间格式。<br>**适用版本：** 20 |
 
 ## onDateChange
@@ -358,7 +359,7 @@ textShadow(value: ShadowOptions | Array<ShadowOptions>)
 
 **卡片能力：** 从API版本11开始，该接口支持在ArkTS卡片中使用。
 
-<!--Device-TextClockAttribute-textShadow(value: ShadowOptions | Array&lt;ShadowOptions&gt;): TextClockAttribute--><!--Device-TextClockAttribute-textShadow(value: ShadowOptions | Array&lt;ShadowOptions&gt;): TextClockAttribute-End-->
+<!--Device-TextClockAttribute-textShadow(value: ShadowOptions | Array<ShadowOptions>): TextClockAttribute--><!--Device-TextClockAttribute-textShadow(value: ShadowOptions | Array<ShadowOptions>): TextClockAttribute-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -366,4 +367,4 @@ textShadow(value: ShadowOptions | Array<ShadowOptions>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) &#124; Array&lt;[ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md)&gt; | 是 | 文字阴影效果。支持单个阴影对象或阴影数组实现多重阴影效果。ShadowOptions对象包含radius（模糊半径）、color（阴影颜色）、offsetX（X轴偏移）、offsetY（Y轴偏移）等属性。<br>不支持fill字段，不支持智能取色模式。具体属性说明请参考ShadowOptions。 |
+| value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) &#124; Array&lt;[ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md)&gt; | 是 | 文字阴影效果。支持单个阴影对象或阴影数组实现多重阴影效果。ShadowOptions对象包含radius（模糊半径）、color（阴影颜色）、offsetX（X轴偏移）、offsetY（Y轴偏移）等属性。<br>不支持fill字段，不支持智能取色模式。具体属性说明请参考[ShadowOptions](../../../reference/apis-arkui/arkui-ts/ts-universal-attributes-image-effect.md#shadowoptions)。 |

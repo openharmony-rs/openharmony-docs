@@ -32,6 +32,8 @@ fail?: (data: string, code: number) => void
 
 Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 8
@@ -44,13 +46,6 @@ Callback invoked when an API call fails. The callback parameters are **data** of
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -58,6 +53,8 @@ success: (data: LightResponse) => void
 ```
 
 Callback function invoked when the ambient light sensor data changes. The callback parameter is a **LightResponse** object.
+
+**Type:** (data: LightResponse) =&gt; void
 
 **Since:** 3
 
@@ -70,9 +67,3 @@ Callback function invoked when the ambient light sensor data changes. The callba
 <!--Device-SubscribeLightOptions-success: (data: LightResponse) => void--><!--Device-SubscribeLightOptions-success: (data: LightResponse) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [LightResponse](arkts-sensorservice-system-sensor-lightresponse-i.md) | Yes |  |

@@ -12,6 +12,26 @@ Defines the floating style of the tab bar.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## adaptiveTabItemLayout
+
+```TypeScript
+adaptiveTabItemLayout?: boolean
+```
+
+Indicates whether to adaptively switch the layout of the tab icon and text with the change of the breakpoint. If this parameter is set to true, the top-down layout and horizontal layout are switched based on the breakpoint change. If this parameter is set to false, the switchover is not performed. Default value: false.
+
+**Type:** boolean
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-FloatingTabBarStyle-adaptiveTabItemLayout?: boolean--><!--Device-FloatingTabBarStyle-adaptiveTabItemLayout?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## adaptToHandedness
 
 ```TypeScript

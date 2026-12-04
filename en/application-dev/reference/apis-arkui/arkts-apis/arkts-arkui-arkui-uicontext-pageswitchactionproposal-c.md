@@ -46,7 +46,7 @@ Constructor for the smart gesture page turning action handling.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | node | [FrameNode](arkts-arkui-framenode-c.md) | Yes | Target node that responds to the page turning action. |
-| pageCount | number | Yes | Number of pages to turn.<br>Value range: [0, +∞). Values less than 0 are treated as 0.<br>Unit: page. |
+| pageCount | number | Yes | Number of pages to turn.<br>Value range: [0, +∞). Values less than 0 are treated as 0.<br>Unit: page. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @atomicservice @since 26.0.0 dynamic |
 
 ## pageCount
 

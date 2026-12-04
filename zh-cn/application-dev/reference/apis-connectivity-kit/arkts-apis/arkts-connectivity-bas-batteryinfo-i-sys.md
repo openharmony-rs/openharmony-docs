@@ -48,7 +48,7 @@ deviceId: BluetoothAddress
 
 表示远端设备的地址信息。
 
-**类型：** BluetoothAddress
+**类型：** [BluetoothAddress](arkts-connectivity-common-bluetoothaddress-i.md)
 
 **起始版本：** 26.0.0
 

@@ -16,24 +16,6 @@ export declare class EditableTitleBarMenuItem
 import { EditableLeftIconType, EditableTitleBar, EditableTitleBarMenuItem, EditableTitleBarItem, EditableTitleBarOptions } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: () => void
-```
-
-标题栏右侧自定义按钮点击事件。不设置时点击按钮无响应。
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-EditableTitleBarMenuItem-action?: () => void--><!--Device-EditableTitleBarMenuItem-action?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -109,6 +91,26 @@ accessibilityText?: ResourceStr
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-EditableTitleBarMenuItem-accessibilityText?: ResourceStr--><!--Device-EditableTitleBarMenuItem-accessibilityText?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: () => void
+```
+
+标题栏右侧自定义按钮点击事件。不设置时点击按钮无响应。
+
+**类型：** () =&gt; void
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-EditableTitleBarMenuItem-action?: () => void--><!--Device-EditableTitleBarMenuItem-action?: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

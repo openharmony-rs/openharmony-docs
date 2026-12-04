@@ -29,6 +29,14 @@ Called when the RootScene is used.
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [RootSceneAttribute](arkts-arkui-rootscene-comp-attribute.md#rootsceneattribute-system-api) | Defines the attribute functions of RootScene. |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

@@ -39,6 +39,12 @@ Hyperlink(address: string | Resource, content?: string | Resource)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [HyperlinkAttribute](arkts-arkui-hyperlink-comp-attribute.md) | 除支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)外，还支持以下属性： |
+
 ## 示例
 
 该示例展示了超链接图片和文本跳转的效果。

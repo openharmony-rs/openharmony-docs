@@ -32,26 +32,6 @@ Obtains Wi-Fi connection information. This API uses a promise to return the resu
 | --- | --- |
 | Promise&lt;[WifiLinkedInfo](arkts-connectivity-wifi-wifilinkedinfo-i.md)&gt; | Promise used to return the Wi-Fi connection information. |
 
-**Examples**
-
-```TypeScript
-import wifi from '@ohos.wifi';
-
-wifi.getLinkedInfo((err, data:wifi.WifiLinkedInfo) => {
-    if (err) {
-        console.error("get linked info error");
-        return;
-    }
-    console.info("get wifi linked info: " + JSON.stringify(data));
-});
-
-wifi.getLinkedInfo().then(data => {
-    console.info("get wifi linked info: " + JSON.stringify(data));
-}).catch((error:number) => {
-    console.info("get linked info error");
-});
-```
-
 
 ## getLinkedInfo
 
@@ -81,4 +61,20 @@ Obtains Wi-Fi connection information. This API uses an asynchronous callback to 
 
 **Examples**
 
-See [getLinkedInfo](#getlinkedinfo)
+```TypeScript
+import wifi from '@ohos.wifi';
+
+wifi.getLinkedInfo((err, data:wifi.WifiLinkedInfo) => {
+    if (err) {
+        console.error("get linked info error");
+        return;
+    }
+    console.info("get wifi linked info: " + JSON.stringify(data));
+});
+
+wifi.getLinkedInfo().then(data => {
+    console.info("get wifi linked info: " + JSON.stringify(data));
+}).catch((error:number) => {
+    console.info("get linked info error");
+});
+```

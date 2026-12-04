@@ -245,6 +245,7 @@ Fills this **Buffer** object at the specified position. By default, data is fill
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; Buffer &#124; Uint8Array &#124; number | Yes | Value to fill.<br>**Since:** 9 - 10 |
 | value | string &#124; Buffer &#124; Uint8Array &#124; number | Yes | Value to fill.<br>**Since:** 11 |
 | offset | number | No | Offset to the start position in this **Buffer** object where data is filled. The default value is **0**. |
 | end | number | No | Offset to the end position in this **Buffer** object (not inclusive). The default value is the length of this **Buffer** object. |
@@ -261,16 +262,6 @@ Fills this **Buffer** object at the specified position. By default, data is fill
 | Error Code ID | Error Message |
 | --- | --- |
 | [10200001](../errorcode-utils.md#10200001-value-out-of-range) | The value of "[offset/end]" is out of range. It must be &gt;= 0 and &lt;= [right range]. Received value is: [offset/end] |
-
-**Examples**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let b = buffer.allocUninitializedFromPool(50).fill('h');
-console.info(b.toString());
-// Output: hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
-```
 
 ## includes
 
@@ -292,6 +283,7 @@ Checks whether this **Buffer** object contains the specified value.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; number &#124; Buffer &#124; Uint8Array | Yes | Value to match.<br>**Since:** 9 - 10 |
 | value | string &#124; number &#124; Buffer &#124; Uint8Array | Yes | Value to match.<br>**Since:** 11 |
 | byteOffset | number | No | Number of bytes to skip before starting to check data. If the offset is a negative number, data is checked from the end of the **Buffer** object. The default value is **0**. |
 | encoding | BufferEncoding | No | Encoding format (valid only when **value** is a string). The default value is **'utf8'**. |
@@ -301,18 +293,6 @@ Checks whether this **Buffer** object contains the specified value.
 | Type | Description |
 | --- | --- |
 | boolean | Check result. The value **true** is returned if the object contains the specified value; otherwise, **false** is returned. |
-
-**Examples**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let buf = buffer.from('this is a buffer');
-console.info(buf.includes('this').toString());
-// Output: true
-console.info(buf.includes('be').toString());
-// Output: false
-```
 
 ## indexOf
 
@@ -334,6 +314,7 @@ Obtains the index of the first occurrence of the specified value in this **Buffe
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; number &#124; Buffer &#124; Uint8Array | Yes | Value to match.<br>**Since:** 9 - 10 |
 | value | string &#124; number &#124; Buffer &#124; Uint8Array | Yes | Value to match.<br>**Since:** 11 |
 | byteOffset | number | No | Number of bytes to skip before starting to check data. If the offset is a negative number, data is checked from the end of the **Buffer** object. The default value is **0**. |
 | encoding | BufferEncoding | No | Encoding format (valid only when **value** is a string). The default value is **'utf8'**. |
@@ -343,18 +324,6 @@ Obtains the index of the first occurrence of the specified value in this **Buffe
 | Type | Description |
 | --- | --- |
 | number | Index obtained. |
-
-**Examples**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let buf = buffer.from('this is a buffer');
-console.info(buf.indexOf('this').toString());
-// Output: 0
-console.info(buf.indexOf('is').toString());
-// Output: 2
-```
 
 ## keys
 
@@ -418,6 +387,7 @@ Obtains the index of the last occurrence of the specified value in this **Buffer
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string &#124; number &#124; Buffer &#124; Uint8Array | Yes | Value to match.<br>**Since:** 9 - 10 |
 | value | string &#124; number &#124; Buffer &#124; Uint8Array | Yes | Value to match.<br>**Since:** 11 |
 | byteOffset | number | No | Number of bytes to skip before starting to check data. If the offset is a negative number, data is checked from the end of the **Buffer** object. The default value is the length of this **Buffer** object. |
 | encoding | BufferEncoding | No | Encoding format (valid only when **value** is a string). The default value is **'utf8'**. |
@@ -427,18 +397,6 @@ Obtains the index of the last occurrence of the specified value in this **Buffer
 | Type | Description |
 | --- | --- |
 | number | Index obtained. |
-
-**Examples**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let buf = buffer.from('this buffer is a buffer');
-console.info(buf.lastIndexOf('this').toString());
-// Output: 0
-console.info(buf.lastIndexOf('buffer').toString());
-// Output: 17
-```
 
 ## readBigInt64BE
 
@@ -1954,7 +1912,7 @@ console.info("result = " + result);
 writeBigUInt64BE(value: bigint, offset?: number): number
 ```
 
-Writes a 64-bit, big-endian, signed big integer to this **Buffer** object at the specified offset.
+Writes a 64-bit, big-endian, unsigned big integer to this **Buffer** object at the specified offset.
 
 **Since:** 9
 

@@ -82,6 +82,12 @@ Creates a cross-process embedded component to display the UI of the **EmbeddedUI
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [EmbeddedComponentAttribute](arkts-arkui-embeddedcomponent-comp-attribute.md#embeddedcomponentattribute) | The [universal attributes](arkts-arkui-common-comp.md) are supported. |
+
 ### Interfaces
 
 | Name | Description |

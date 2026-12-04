@@ -98,6 +98,24 @@ skipRemoteValidation?: boolean
 
 **系统能力：** SystemCapability.Communication.NetStack
 
+## sslServerHostnameVerification
+
+```TypeScript
+sslServerHostnameVerification?: boolean
+```
+
+是否校验SSL服务端主机名。设置为true需要校验SSL服务端主机名，设置为false时将完全忽略主机名校验。默认值：false。
+
+**类型：** boolean
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-TLSConnectOptions-sslServerHostnameVerification?: boolean--><!--Device-TLSConnectOptions-sslServerHostnameVerification?: boolean-End-->
+
+**系统能力：** SystemCapability.Communication.NetStack
+
 ## timeout
 
 ```TypeScript

@@ -143,13 +143,6 @@ Called on unlocking the screen.
 | --- | --- | --- | --- |
 | finishCallback | [WindowAnimationFinishedCallback](arkts-arkui-windowanimationmanager-windowanimationfinishedcallback-i-sys.md) | Yes | Animation finished callback. |
 
-<!--Del-->
-**Examples**
-
-For details, see the sample code under windowAnimationManager.setController.
-
-<!--DelEnd-->
-
 ## onStartAppFromLauncher
 
 ```TypeScript

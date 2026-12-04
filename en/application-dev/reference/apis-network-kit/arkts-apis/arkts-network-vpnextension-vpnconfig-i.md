@@ -136,6 +136,30 @@ Whether IPv6 is supported. The value **true** indicates support, and **false** i
 
 **System capability:** SystemCapability.Communication.NetManager.Vpn
 
+## isLocalNetworkRouted
+
+```TypeScript
+isLocalNetworkRouted?: boolean
+```
+
+Whether to route local network (LAN) traffic to the VPN. When set to true, LAN traffic is allowed to be forwarded through the VPN. When set to false, LAN traffic bypasses the VPN and is sent directly over the physical network interface.
+
+> **NOTE:** 
+> 
+> When set to true, the VPN application must configure **routes** that cover local network
+> segments (for example, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, and fc00::/7);
+> otherwise, LAN traffic will still be sent over the physical network. The default value is **false**.
+
+**Type:** boolean
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-VpnConfig-isLocalNetworkRouted?: boolean--><!--Device-VpnConfig-isLocalNetworkRouted?: boolean-End-->
+
+**System capability:** SystemCapability.Communication.NetManager.Vpn
+
 ## mtu
 
 ```TypeScript

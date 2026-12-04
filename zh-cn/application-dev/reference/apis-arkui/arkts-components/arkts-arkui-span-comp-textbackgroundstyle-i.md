@@ -18,7 +18,7 @@ declare interface TextBackgroundStyle
 borderColor?: ResourceColor
 ```
 
-文本背景边框颜色。默认值：**Color.Transparent**。
+文本背景边框颜色。默认跟随字体颜色。
 
 **类型：** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md)
 
@@ -80,7 +80,7 @@ radius?: Dimension | BorderRadiuses
 
 文本背景圆角。默认无圆角。
 
-**类型：** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md)
+**类型：** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; BorderRadiuses
 
 **起始版本：** 11
 

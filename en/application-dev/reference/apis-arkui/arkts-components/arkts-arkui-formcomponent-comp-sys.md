@@ -27,6 +27,14 @@ Set a new value of form info.
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [FormComponentAttribute](arkts-arkui-formcomponent-comp-attribute.md#formcomponentattribute-system-api) |  |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

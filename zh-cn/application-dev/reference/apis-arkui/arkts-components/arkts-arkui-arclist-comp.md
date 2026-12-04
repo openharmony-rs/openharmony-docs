@@ -52,6 +52,7 @@ ArcList(options?: ArkListOptions)
 
 | 名称 | 说明 |
 | --- | --- |
+| [ArcListAttribute](arkts-arkui-arclist-comp-attribute.md) | 除支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)外，还支持以下属性（不支持[滚动组件通用属性](arkts-arkui-common-comp-scrollablecommonmethod-c.md)）： |
 | [ArcListItemAttribute](arkts-arkui-arclist-comp-arclistitemattribute-c.md) | 除支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)外，还支持以下属性： |
 
 ### 接口

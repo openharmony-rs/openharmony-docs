@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function registerAppGroupCallBack(groupCallback: Callback<AppGroupCallbackInfo>, callback: AsyncCallback<void>): void
 ```
 
-Register appGroup change callback to service.
+Registers a callback for application group changes. When an application group of the user changes, an [AppGroupCallbackInfo](arkts-backgroundtasks-usagestatistics-appgroupcallbackinfo-i-sys.md) instance is returned to all applications that have registered the callback. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -28,8 +28,8 @@ Register appGroup change callback to service.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| groupCallback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[AppGroupCallbackInfo](arkts-backgroundtasks-usagestatistics-appgroupcallbackinfo-i-sys.md)&gt; | Yes | callback of AppGroupCallbackInfo when the group of app changed. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. If the registration is successful, **err** is **undefined**. Otherwise, **err** is an error object. |
+| groupCallback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[AppGroupCallbackInfo](arkts-backgroundtasks-usagestatistics-appgroupcallbackinfo-i-sys.md)&gt; | Yes | Application group change information. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
 **Error codes:**
 
@@ -78,7 +78,7 @@ usageStatistics.registerAppGroupCallBack(onBundleGroupChanged, (err: BusinessErr
 function registerAppGroupCallBack(groupCallback: Callback<AppGroupCallbackInfo>): Promise<void>
 ```
 
-Register appGroup change callback to service.
+Registers a callback for application group changes. When an application group of the user changes, an [AppGroupCallbackInfo](arkts-backgroundtasks-usagestatistics-appgroupcallbackinfo-i-sys.md) instance is returned to all applications that have registered the callback. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -94,13 +94,13 @@ Register appGroup change callback to service.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| groupCallback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[AppGroupCallbackInfo](arkts-backgroundtasks-usagestatistics-appgroupcallbackinfo-i-sys.md)&gt; | Yes | callback of AppGroupCallbackInfo when the group of app changed. |
+| groupCallback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[AppGroupCallbackInfo](arkts-backgroundtasks-usagestatistics-appgroupcallbackinfo-i-sys.md)&gt; | Yes | Application group change information. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;void&gt; | the promise returned by registerAppGroupCallBack. |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes:**
 

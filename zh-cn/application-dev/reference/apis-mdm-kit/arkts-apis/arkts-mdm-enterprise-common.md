@@ -35,6 +35,7 @@ import { common } from '@kit.MDMKit';
 | [ApplicationInstance](arkts-mdm-common-applicationinstance-i.md) | 应用的实例数据。 |
 | [ExternalStorageDeviceInfo](arkts-mdm-common-externalstoragedeviceinfo-i.md) | 外置存储设备信息。 |
 | [InstallationResult](arkts-mdm-common-installationresult-i.md) | 应用安装结果。 |
+| [NotificationInfo](arkts-mdm-common-notificationinfo-i.md) | 通知信息。 |
 | [PolicyChangedEvent](arkts-mdm-common-policychangedevent-i.md) | 策略变更事件。 |
 | [SmsReceiveInfo](arkts-mdm-common-smsreceiveinfo-i.md) | 短信接收信息。 |
 | [USBConfigurationInfo](arkts-mdm-common-usbconfigurationinfo-i.md) | USB配置信息。 |
@@ -57,4 +58,5 @@ import { common } from '@kit.MDMKit';
 | [ManagedPolicy](arkts-mdm-common-managedpolicy-e.md) | 企业设备管控策略。 |
 | [QueryPolicy](arkts-mdm-common-querypolicy-e.md) | 查询企业设备管理策略 |
 | [Result](arkts-mdm-common-result-e.md) | 应用安装结果码。 |
+| [SlotType](arkts-mdm-common-slottype-e.md) | 通知类型。 |
 | [StartupScene](arkts-mdm-common-startupscene-e.md) | 开机向导完成场景。端侧系统在首次切换子用户完成（仅限PC）、OTA升级完成、首次开机完成开机向导时会通过[onStartupGuideCompleted](arkts-mdm-enterprise-enterpriseadminextensionability-enterpriseadminextensionability-c.md#onstartupguidecompleted)回调接口通知设备管理应用。 |

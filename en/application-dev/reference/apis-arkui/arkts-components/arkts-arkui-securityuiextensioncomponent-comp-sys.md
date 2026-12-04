@@ -39,6 +39,14 @@ Creates a **SecurityUIExtensionComponent** component to embed and display the UI
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [SecurityUIExtensionComponentAttribute](arkts-arkui-securityuiextensioncomponent-comp-attribute.md#securityuiextensioncomponentattribute-system-api) | The [universal attributes](arkts-arkui-common-comp.md) are supported. |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

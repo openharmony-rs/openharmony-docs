@@ -4,7 +4,7 @@
 export class ToolBarCallbacks
 ```
 
-用于工具栏拖拽、吸附以及状态回调的合集。
+Defines a collection of callbacks for toolbar dragging, snapping, and state changes.
 
 **Since:** 26.1.0
 
@@ -15,7 +15,7 @@ export class ToolBarCallbacks
 ## Modules to Import
 
 ```TypeScript
-import { ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode, ToolBarFloatingOptions, ToolBarFloatingConfigs, ToolBarMinimizeOptions, ToolBarMinimizeConfigs, ToolBarController, ToolBarInitialParams, ToolBarParams, ToolBarConfigs, ToolBarCallbacks, ToolBarDockOffsetOptions, ToolBarSafeAreaOptions, ToolBarContainerOptions, ToolBarContainerConfigs, ToolBarContainer, ToolBarDragStateCallback, ToolBarDragOffsetCallback, ToolBarStateCallback, ToolBarDockCallback, } from '@kit.ArkUI';
+import { ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode, ToolBarFloatingOptions, ToolBarFloatingConfigs, ToolBarMinimizeOptions, ToolBarMinimizeConfigs, ToolBarController, ToolBarInitialParams, ToolBarParams, ToolBarConfigs, ToolBarCallbacks, ToolBarDockOffsetOptions, ToolBarSafeAreaOptions, ToolBarContainerOptions, ToolBarContainerConfigs, ToolBarHideMode, ToolBarHideController, ToolBarScrollController, ToolBarContainer, ToolBarDragStateCallback, ToolBarDragOffsetCallback, ToolBarStateCallback, ToolBarDockCallback, } from '@kit.ArkUI';
 ```
 
 ## onDock
@@ -24,7 +24,9 @@ import { ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, Handedness
 onDock?: ToolBarDockCallback
 ```
 
-工具栏停靠到新区域时的回调。
+Callback invoked when the toolbar docks to a new area.
+
+**Type:** [ToolBarDockCallback](arkts-arkui-toolbardockcallback-t.md)
 
 **Since:** 26.1.0
 
@@ -42,7 +44,9 @@ onDock?: ToolBarDockCallback
 onDrag?: ToolBarDragOffsetCallback
 ```
 
-拖拽过程中的回调，返回X/Y轴偏移量，单位为vp。
+Callback invoked during dragging, which returns the X-axis and Y-axis offsets in vp.
+
+**Type:** [ToolBarDragOffsetCallback](arkts-arkui-toolbardragoffsetcallback-t.md)
 
 **Since:** 26.1.0
 
@@ -60,7 +64,9 @@ onDrag?: ToolBarDragOffsetCallback
 onDragEnd?: ToolBarDragStateCallback
 ```
 
-用户结束拖拽时的回调。
+Callback invoked when the user finishes dragging the toolbar.
+
+**Type:** [ToolBarDragStateCallback](arkts-arkui-toolbardragstatecallback-t.md)
 
 **Since:** 26.1.0
 
@@ -78,7 +84,9 @@ onDragEnd?: ToolBarDragStateCallback
 onDragStart?: ToolBarDragStateCallback
 ```
 
-用户开始拖拽工具栏时的回调。
+Callback invoked when the user starts dragging the toolbar.
+
+**Type:** [ToolBarDragStateCallback](arkts-arkui-toolbardragstatecallback-t.md)
 
 **Since:** 26.1.0
 
@@ -96,7 +104,9 @@ onDragStart?: ToolBarDragStateCallback
 onStateChange?: ToolBarStateCallback
 ```
 
-工具栏状态变化时的回调。
+Callback invoked when the toolbar state changes.
+
+**Type:** [ToolBarStateCallback](arkts-arkui-toolbarstatecallback-t.md)
 
 **Since:** 26.1.0
 

@@ -28,6 +28,8 @@ Action triggered when the button is clicked.
 
 By default, there is no event.
 
+**Type:** [AdvancedDialogV2ButtonAction](arkts-arkui-advanceddialogv2buttonaction-t.md)
+
 **Since:** 18
 
 **Model restriction:** This API can be used only in the stage model.
@@ -48,7 +50,7 @@ Background of the button.
 
 The setting follows **buttonStyle** by default.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 18
 
@@ -170,7 +172,7 @@ Font color of the button.
 
 The setting follows **buttonStyle** by default.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 18
 

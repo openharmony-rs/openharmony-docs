@@ -42,13 +42,7 @@ Sets the gap between columns. The default value is **LengthMetrics.vp(0)**. If a
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics &#124; undefined | Yes | Gap between columns.<br>(0)<br>**. <br>When the method input parameter is **undefined**, it is restored to the default value (**LengthMetrics.vp(0)**). <br>Value range: [0, +∞)<br>When set to a value less than 0, it is treated as **LengthMetrics.vp(0). Default value: **LengthMetrics.vp**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current **LazyVWaterFlowLayout** component itself, used to support chained calls. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | Yes | Gap between columns.<br>(0)<br>**. <br>When the method input parameter is **undefined**, it is restored to the default value (**LengthMetrics.vp(0)**). <br>Value range: [0, +∞)<br>When set to a value less than 0, it is treated as **LengthMetrics.vp(0). Default value: **LengthMetrics.vp**. @returns { T } Current **LazyVWaterFlowLayout** component itself, used to support chained calls. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## footer
 
@@ -204,13 +198,7 @@ Sets the gap between rows. The default value is **LengthMetrics.vp(0)**. If a va
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics &#124; undefined | Yes | Gap between rows.<br>(0)<br>** is used. <br>If the method input parameter is **undefined**, the default value (**LengthMetrics.vp(0)**) is restored. <br>Value range: [0, +∞)<br>If set to a value less than 0, **LengthMetrics.vp(0). Default value: **LengthMetrics.vp**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current **LazyVWaterFlowLayout** component itself, used to support chained calls. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | Yes | Gap between rows.<br>(0)<br>** is used. <br>If the method input parameter is **undefined**, the default value (**LengthMetrics.vp(0)**) is restored. <br>Value range: [0, +∞)<br>If set to a value less than 0, **LengthMetrics.vp(0). Default value: **LengthMetrics.vp**. @returns { T } Current **LazyVWaterFlowLayout** component itself, used to support chained calls. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## sticky
 

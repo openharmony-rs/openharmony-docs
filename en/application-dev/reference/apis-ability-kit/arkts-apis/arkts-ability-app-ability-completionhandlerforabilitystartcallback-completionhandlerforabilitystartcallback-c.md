@@ -28,6 +28,8 @@ Callback invoked when launching the specified ability fails.
 
 This API can be used in atomic services since API version 21.
 
+**Type:** [OnRequestFailureFn](arkts-ability-onrequestfailurefn-t.md)
+
 **Since:** 21
 
 **Model restriction:** This API can be used only in the stage model.
@@ -47,6 +49,8 @@ onRequestSuccess?: OnRequestSuccessFn
 Callback invoked when the specified ability is successfully launched.
 
 This API can be used in atomic services since API version 21.
+
+**Type:** [OnRequestSuccessFn](arkts-ability-onrequestsuccessfn-t.md)
 
 **Since:** 21
 

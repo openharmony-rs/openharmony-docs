@@ -27,24 +27,6 @@ export declare struct CustomContentDialog
 import { AlertDialog, ButtonOptions, ConfirmDialog, LoadingDialog, SelectDialog, TipsDialog, CustomContentDialog, PopoverDialog, PopoverOptions } from '@kit.ArkUI';
 ```
 
-## contentBuilder
-
-```TypeScript
-contentBuilder: () => void
-```
-
-用于构建弹出框内容区域的组件构建函数。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-CustomContentDialog-contentBuilder: () => void--><!--Device-CustomContentDialog-contentBuilder: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## buttons
 
 ```TypeScript
@@ -73,7 +55,7 @@ contentAreaPadding?: Padding
 
 弹出框内容区内边距。设置了localizedContentAreaPadding属性时该属性不生效。
 
-**类型：** Padding
+**类型：** [Padding](arkts-arkui-padding-t.md)
 
 **起始版本：** 12
 
@@ -82,6 +64,26 @@ contentAreaPadding?: Padding
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-CustomContentDialog-contentAreaPadding?: Padding--><!--Device-CustomContentDialog-contentAreaPadding?: Padding-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## contentBuilder
+
+```TypeScript
+contentBuilder: () => void
+```
+
+用于构建弹出框内容区域的组件构建函数。
+
+**类型：** () =&gt; void
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-CustomContentDialog-contentBuilder: () => void--><!--Device-CustomContentDialog-contentBuilder: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

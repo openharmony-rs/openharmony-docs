@@ -58,6 +58,12 @@ Creates a save button with the specified icon, text and button type. When the us
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [SaveButtonAttribute](arkts-arkui-savebutton-comp-attribute.md#savebuttonattribute) | Universal attributes are not supported. This component supports the attributes listed below, as well as [universal attributes of security components](../arkts-apis/arkts-arkui-securitycomponentmethod-c.md). Only the following events are supported. |
+
 ### Interfaces
 
 | Name | Description |

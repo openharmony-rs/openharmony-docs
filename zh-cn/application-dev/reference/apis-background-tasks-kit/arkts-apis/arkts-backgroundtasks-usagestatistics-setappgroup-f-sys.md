@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function setAppGroup(bundleName: string, newGroup: GroupType, callback: AsyncCallback<void>): void
 ```
 
-将指定bundleName应用的分组设置为newGroup，仅支持当前应用为其他应用设置，使用CallBack异步回调。
+将指定bundleName应用的分组设置为newGroup，仅支持当前应用为其他应用设置，使用Callback异步回调。
 
 **起始版本：** 9
 
@@ -30,7 +30,7 @@ function setAppGroup(bundleName: string, newGroup: GroupType, callback: AsyncCal
 | --- | --- | --- | --- |
 | bundleName | string | 是 | 应用的bundleName。 |
 | newGroup | [GroupType](arkts-backgroundtasks-usagestatistics-grouptype-e-sys.md) | 是 | 应用分组类型。 |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数。当设置成功，err为undefined；否则为错误对象。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数，返回是否设置成功。 |
 
 **错误码：**
 

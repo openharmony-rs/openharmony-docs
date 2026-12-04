@@ -68,86 +68,6 @@ See ArkTS-based Declarative Development Paradigm.
 animator.finish();
 ```
 
-## onCancel
-
-```TypeScript
-onCancel: () => void
-```
-
-Called when this animation is canceled.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AnimatorResult-onCancel: () => void--><!--Device-AnimatorResult-onCancel: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onFinish
-
-```TypeScript
-onFinish: () => void
-```
-
-Called when this animation is finished.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AnimatorResult-onFinish: () => void--><!--Device-AnimatorResult-onFinish: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onFrame
-
-```TypeScript
-onFrame: (progress: number) => void
-```
-
-Called when a frame is received.
-
-**progress**: current value of the animation. Value range: [begin, end] defined in [AnimatorOptions](arkts-arkui-animator-animatoroptions-i.md). Default value range: [0, 1]
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AnimatorResult-onFrame: (progress: number) => void--><!--Device-AnimatorResult-onFrame: (progress: number) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| progress | number | Yes |  |
-
-## onRepeat
-
-```TypeScript
-onRepeat: () => void
-```
-
-Called when this animation repeats.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AnimatorResult-onRepeat: () => void--><!--Device-AnimatorResult-onRepeat: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## pause
 
 ```TypeScript
@@ -407,100 +327,6 @@ struct AnimatorTest {
 }
 ```
 
-## oncancel
-
-```TypeScript
-oncancel: () => void
-```
-
-Called when this animation is canceled.
-
-Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onCancel** instead.
-
-**Since:** 6
-
-**Deprecated since:** 12
-
-**Substitutes:** [onCancel](#oncancel)
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AnimatorResult-oncancel: () => void--><!--Device-AnimatorResult-oncancel: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onfinish
-
-```TypeScript
-onfinish: () => void
-```
-
-Called when this animation is finished.
-
-Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onFinish** instead.
-
-**Since:** 6
-
-**Deprecated since:** 12
-
-**Substitutes:** [onFinish](#onfinish)
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AnimatorResult-onfinish: () => void--><!--Device-AnimatorResult-onfinish: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onframe
-
-```TypeScript
-onframe: (progress: number) => void
-```
-
-Called when a frame is received.
-
-Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onFrame** instead.
-
-**Since:** 6
-
-**Deprecated since:** 12
-
-**Substitutes:** [onFrame](#onframe)
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AnimatorResult-onframe: (progress: number) => void--><!--Device-AnimatorResult-onframe: (progress: number) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| progress | number | Yes |  |
-
-## onrepeat
-
-```TypeScript
-onrepeat: () => void
-```
-
-Called when this animation repeats.
-
-Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onRepeat** instead.
-
-**Since:** 6
-
-**Deprecated since:** 12
-
-**Substitutes:** [onRepeat](#onrepeat)
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AnimatorResult-onrepeat: () => void--><!--Device-AnimatorResult-onrepeat: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## update
 
 ```TypeScript
@@ -533,3 +359,181 @@ See ArkTS-based Declarative Development Paradigm.
 // Obtain the AnimatorResult object through this.getUIContext().createAnimator() for the animator first.
 animator.update(options);
 ```
+
+## onCancel
+
+```TypeScript
+onCancel: () => void
+```
+
+Called when this animation is canceled.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AnimatorResult-onCancel: () => void--><!--Device-AnimatorResult-onCancel: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onFinish
+
+```TypeScript
+onFinish: () => void
+```
+
+Called when this animation is finished.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AnimatorResult-onFinish: () => void--><!--Device-AnimatorResult-onFinish: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onFrame
+
+```TypeScript
+onFrame: (progress: number) => void
+```
+
+Called when a frame is received.
+
+**progress**: current value of the animation. Value range: [begin, end] defined in [AnimatorOptions](arkts-arkui-animator-animatoroptions-i.md). Default value range: [0, 1]
+
+**Type:** (progress: number) =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AnimatorResult-onFrame: (progress: number) => void--><!--Device-AnimatorResult-onFrame: (progress: number) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onRepeat
+
+```TypeScript
+onRepeat: () => void
+```
+
+Called when this animation repeats.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AnimatorResult-onRepeat: () => void--><!--Device-AnimatorResult-onRepeat: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## oncancel
+
+```TypeScript
+oncancel: () => void
+```
+
+Called when this animation is canceled.
+
+Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onCancel** instead.
+
+**Type:** () =&gt; void
+
+**Since:** 6
+
+**Deprecated since:** 12
+
+**Substitutes:** [onCancel](#oncancel)
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AnimatorResult-oncancel: () => void--><!--Device-AnimatorResult-oncancel: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onfinish
+
+```TypeScript
+onfinish: () => void
+```
+
+Called when this animation is finished.
+
+Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onFinish** instead.
+
+**Type:** () =&gt; void
+
+**Since:** 6
+
+**Deprecated since:** 12
+
+**Substitutes:** [onFinish](#onfinish)
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AnimatorResult-onfinish: () => void--><!--Device-AnimatorResult-onfinish: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onframe
+
+```TypeScript
+onframe: (progress: number) => void
+```
+
+Called when a frame is received.
+
+Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onFrame** instead.
+
+**Type:** (progress: number) =&gt; void
+
+**Since:** 6
+
+**Deprecated since:** 12
+
+**Substitutes:** [onFrame](#onframe)
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AnimatorResult-onframe: (progress: number) => void--><!--Device-AnimatorResult-onframe: (progress: number) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onrepeat
+
+```TypeScript
+onrepeat: () => void
+```
+
+Called when this animation repeats.
+
+Note: This API is supported since API version 6 and deprecated since API version 12. You are advised to use **onRepeat** instead.
+
+**Type:** () =&gt; void
+
+**Since:** 6
+
+**Deprecated since:** 12
+
+**Substitutes:** [onRepeat](#onrepeat)
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AnimatorResult-onrepeat: () => void--><!--Device-AnimatorResult-onrepeat: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full

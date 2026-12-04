@@ -29,6 +29,7 @@ Obtain current location.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| request | [CurrentLocationRequest](arkts-location-geolocationmanager-currentlocationrequest-i.md) | Yes | Indicates the location request parameters.<br>**Since:** 9 - 11 |
 | request | [CurrentLocationRequest](arkts-location-geolocationmanager-currentlocationrequest-i.md) &#124; [SingleLocationRequest](arkts-location-geolocationmanager-singlelocationrequest-i.md) | Yes | Indicates the location request parameters.<br>**Since:** 12 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[Location](arkts-location-geolocationmanager-location-i.md)&gt; | Yes | Indicates the callback for reporting the location result. |
 
@@ -172,6 +173,7 @@ Obtain current location.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| request | [CurrentLocationRequest](arkts-location-geolocationmanager-currentlocationrequest-i.md) | No | Indicates the location request parameters.<br>**Since:** 9 - 11 |
 | request | [CurrentLocationRequest](arkts-location-geolocationmanager-currentlocationrequest-i.md) &#124; [SingleLocationRequest](arkts-location-geolocationmanager-singlelocationrequest-i.md) | No | Indicates the location request parameters.<br>**Since:** 12 |
 
 **Return value:**

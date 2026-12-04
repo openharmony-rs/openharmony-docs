@@ -16,208 +16,6 @@ Inherited from [DatePickerOptions](arkts-arkui-datepicker-comp-datepickeroptions
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onCancel
-
-```TypeScript
-onCancel?: VoidCallback
-```
-
-Triggered when the "Cancel" button in the dialog box is tapped. Callback signature: () =&gt; void, with no parameters and no return value.
-
-**Since:** 8
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-DatePickerDialogOptions-onCancel?: VoidCallback--><!--Device-DatePickerDialogOptions-onCancel?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidAppear
-
-```TypeScript
-onDidAppear?: VoidCallback
-```
-
-Event callback after the dialog box is displayed.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;>
-(**onDateAccept**\/**onCancel**\/**onDateChange**) &gt;  
-> **onWillDisappear** &gt;
-> **onDidDisappear**.
-2. Callback events that change the display effect of the dialog box set in **onDidAppear** take effect the next
-time **showDatePickerDialog** is called.
-3. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
-effect before **onDidAppear**.
-4. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidDisappear
-
-```TypeScript
-onDidDisappear?: VoidCallback
-```
-
-Event callback after the dialog box disappears.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;
-> (onDateAccept/onCancel/onDateChange)
-> 
-> **onWillDisappear** &gt;
-> **onDidDisappear**.
-2. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
-effect before **onDidAppear**.
-3. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillAppear
-
-```TypeScript
-onWillAppear?: VoidCallback
-```
-
-Event callback before the dialog box display animation.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;
-> (onDateAccept/onCancel/onDateChange)
-> 
-> **onWillDisappear** &gt;
-> **onDidDisappear**.
-2. Callback events that change the display effect of the dialog box set in **onWillAppear** take effect the next
-time **showDatePickerDialog** is called.
-3. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
-effect before **onDidAppear**.
-4. When the dialog box is closed before its entrance animation is complete, **onDidAppear** and subsequent
-callbacks are not triggered.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillDisappear
-
-```TypeScript
-onWillDisappear?: VoidCallback
-```
-
-Event callback before the dialog box exit animation.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;
-> (onDateAccept/onCancel/onDateChange)
-> 
-> **onWillDisappear** &gt;
-> **onDidDisappear**.
-2. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
-effect before **onDidAppear**.
-3. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onAccept
-
-```TypeScript
-onAccept?: (value: DatePickerResult) => void
-```
-
-Triggered when the "OK" button in the dialog box is tapped. The callback parameter value is the currently selected date, including the year, month, and day.
-
-**NOTE:** 
-
-Supported since API version 8 and deprecated since API version 10. Use **onDateAccept** instead.
-
-**Since:** 8
-
-**Deprecated since:** 10
-
-**Substitutes:** onDateAccept
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-<!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | [DatePickerResult](arkts-arkui-datepicker-comp-datepickerresult-i.md) | Yes |  |
-
-## onChange
-
-```TypeScript
-onChange?: (value: DatePickerResult) => void
-```
-
-Triggered when the current selected item changes as the sliding picker in the dialog box is swiped. The callback parameter value is the currently selected date, including the year, month, and day.
-
-**NOTE:** 
-
-Supported since API version 8 and deprecated since API version 10. Use onDateChange instead.
-
-**Since:** 8
-
-**Deprecated since:** 10
-
-**Substitutes:** onDateChange
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-<!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | [DatePickerResult](arkts-arkui-datepicker-comp-datepickerresult-i.md) | Yes |  |
-
 ## acceptButtonStyle
 
 ```TypeScript
@@ -253,7 +51,7 @@ adaptToHandedness?: HandednessFollowMode
 
 Whether and how the dialog adapts to the handedness. FOLLOW_ANCHOR: the dialog is offset towards the position of the component that triggers it (the last interacted component); falls back to the current layout when no trigger component exists. FOLLOW_GRIP_HAND: the dialog is offset towards the grip hand (the hand holding the device, distinguished from the operating hand) reported by the awareness platform; falls back to the current layout when unavailable.
 
-**Type:** HandednessFollowMode
+**Type:** [HandednessFollowMode](../arkts-apis/arkts-arkui-arkui-dialog-handednessfollowmode-e.md)
 
 **Default:** HandednessFollowMode.NONE
 
@@ -738,7 +536,7 @@ Offset of the dialog box relative to the position specified by alignment. Set th
 
 Default value: **{ dx: 0 , dy: 0 }**
 
-**Type:** Offset
+**Type:** [Offset](../arkts-apis/arkts-arkui-componentutils-offset-i.md)
 
 **Default:** 
 - API version 11+: { dx: 0 , dy: 0 }
@@ -750,6 +548,26 @@ Default value: **{ dx: 0 , dy: 0 }**
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-DatePickerDialogOptions-offset?: Offset--><!--Device-DatePickerDialogOptions-offset?: Offset-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: VoidCallback
+```
+
+Triggered when the "Cancel" button in the dialog box is tapped. Callback signature: () =&gt; void, with no parameters and no return value.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 8
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-DatePickerDialogOptions-onCancel?: VoidCallback--><!--Device-DatePickerDialogOptions-onCancel?: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -765,7 +583,7 @@ Triggered when the "OK" button in the dialog box is tapped. Callback signature: 
 
 When **showTime** is set to **true**, the hour and minute in **value** are those selected by the picker. Otherwise, the hour and minute in **value** are those of the system time.
 
-**Type:** Callback&lt;Date&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **Since:** 10
 
@@ -789,7 +607,7 @@ Triggered when the current selected item changes as the date in the dialog box i
 
 When **showTime** is set to **true**, the hour and minute in value are those selected by the picker. Otherwise, the hour and minute in value are those of the system time.
 
-**Type:** Callback&lt;Date&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **Since:** 10
 
@@ -798,6 +616,138 @@ When **showTime** is set to **true**, the hour and minute in value are those sel
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-DatePickerDialogOptions-onDateChange?: Callback<Date>--><!--Device-DatePickerDialogOptions-onDateChange?: Callback<Date>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidAppear
+
+```TypeScript
+onDidAppear?: VoidCallback
+```
+
+Event callback after the dialog box is displayed.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;>
+(**onDateAccept**\/**onCancel**\/**onDateChange**) &gt;  
+> **onWillDisappear** &gt;
+> **onDidDisappear**.
+2. Callback events that change the display effect of the dialog box set in **onDidAppear** take effect the next
+time **showDatePickerDialog** is called.
+3. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
+effect before **onDidAppear**.
+4. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidAppear?: VoidCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidDisappear
+
+```TypeScript
+onDidDisappear?: VoidCallback
+```
+
+Event callback after the dialog box disappears.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;
+> (onDateAccept/onCancel/onDateChange)
+> 
+> **onWillDisappear** &gt;
+> **onDidDisappear**.
+2. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
+effect before **onDidAppear**.
+3. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onDidDisappear?: VoidCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillAppear
+
+```TypeScript
+onWillAppear?: VoidCallback
+```
+
+Event callback before the dialog box display animation.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;
+> (onDateAccept/onCancel/onDateChange)
+> 
+> **onWillDisappear** &gt;
+> **onDidDisappear**.
+2. Callback events that change the display effect of the dialog box set in **onWillAppear** take effect the next
+time **showDatePickerDialog** is called.
+3. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
+effect before **onDidAppear**.
+4. When the dialog box is closed before its entrance animation is complete, **onDidAppear** and subsequent
+callbacks are not triggered.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillAppear?: VoidCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillDisappear
+
+```TypeScript
+onWillDisappear?: VoidCallback
+```
+
+Event callback before the dialog box exit animation.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;
+> (onDateAccept/onCancel/onDateChange)
+> 
+> **onWillDisappear** &gt;
+> **onDidDisappear**.
+2. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may take
+effect before **onDidAppear**.
+3. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback--><!--Device-DatePickerDialogOptions-onWillDisappear?: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -828,7 +778,7 @@ weight: FontWeight.Medium
 **Type:** [PickerTextStyle](arkts-arkui-common-comp-pickertextstyle-i.md)
 
 **Default:** 
-- API version 11+: { color: '#ff007dff', font: { size: '20vp', weight: FontWeight.Medium }
+- API version 11+: { color: '#ff007dff', font: { size: '20fp', weight: FontWeight.Medium }
 
 **Since:** 10
 
@@ -991,5 +941,57 @@ When the displayed time picker uses the 12-hour format, the AM and PM indicators
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-DatePickerDialogOptions-useMilitaryTime?: boolean--><!--Device-DatePickerDialogOptions-useMilitaryTime?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAccept
+
+```TypeScript
+onAccept?: (value: DatePickerResult) => void
+```
+
+Triggered when the "OK" button in the dialog box is tapped. The callback parameter value is the currently selected date, including the year, month, and day.
+
+**NOTE:** 
+
+Supported since API version 8 and deprecated since API version 10. Use **onDateAccept** instead.
+
+**Type:** (value: DatePickerResult) =&gt; void
+
+**Since:** 8
+
+**Deprecated since:** 10
+
+**Substitutes:** onDateAccept
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+<!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onAccept?: (value: DatePickerResult) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: DatePickerResult) => void
+```
+
+Triggered when the current selected item changes as the sliding picker in the dialog box is swiped. The callback parameter value is the currently selected date, including the year, month, and day.
+
+**NOTE:** 
+
+Supported since API version 8 and deprecated since API version 10. Use onDateChange instead.
+
+**Type:** (value: DatePickerResult) =&gt; void
+
+**Since:** 8
+
+**Deprecated since:** 10
+
+**Substitutes:** onDateChange
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+<!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void--><!--Device-DatePickerDialogOptions-onChange?: (value: DatePickerResult) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

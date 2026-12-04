@@ -102,7 +102,7 @@ maxWindowHeight?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -124,7 +124,7 @@ maxWindowWidth?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -146,7 +146,7 @@ minWindowHeight?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -168,7 +168,7 @@ minWindowWidth?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -337,11 +337,11 @@ supportWindowModes?: Array<bundleManager.SupportWindowMode>
 - SPLIT：支持分屏模式。通常需要配合FULL_SCREEN或FLOATING一起使用，不建议只配置SPLIT。当仅配置SPLIT时，2in1设备上的窗口默认为悬浮窗模式，支持进入分屏模式；Tablet设备上的窗口默认为全屏模  
 式，支持进入分屏模式。
 
-在[自由窗口](../../../windowmanager/window-terminology.md)状态下同时配置FULL_SCREEN和SPLIT时，如果应用的[targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)小于15，窗口将以悬浮窗模式启动；如果应用的[targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)大于等于15，窗口将以全屏模式启动。
+在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下同时配置FULL_SCREEN和SPLIT时，如果应用的[targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)小于15，窗口将以悬浮窗模式启动；如果应用的[targetAPIVersion](../../../quick-start/app-configuration-file.md#配置文件标签)大于等于15，窗口将以全屏模式启动。
 
 **约束：**
 
-该功能仅在2in1和Tablet设备上生效。对于Tablet设备，还需要在[自由多窗模式](../../../windowmanager/window-terminology.md)下，该字段方可生效。
+该功能仅在2in1和Tablet设备上生效。对于Tablet设备，还需要在[自由多窗模式](../../../windowmanager/window-terminology.md#自由多窗模式)下，该字段方可生效。
 
 **类型：** Array&lt;[bundleManager.SupportWindowMode](arkts-ability-bundlemanager-supportwindowmode-e.md)&gt;
 
@@ -383,7 +383,7 @@ windowHeight?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -405,7 +405,7 @@ windowLeft?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -445,7 +445,7 @@ windowTop?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -469,7 +469,7 @@ windowWidth?: number
 
 **约束：**
 
-该功能仅在[自由窗口](../../../windowmanager/window-terminology.md)状态下生效。
+该功能仅在[自由窗口](../../../windowmanager/window-terminology.md#自由窗口)状态下生效。
 
 **类型：** number
 
@@ -493,7 +493,7 @@ withAnimation?: boolean
 
 **约束：**
 
-该功能仅在[自由窗口状态](../../../windowmanager/window-terminology.md)下生效，且调用方和目标方必须是同一应用。
+该功能仅在[自由窗口状态](../../../windowmanager/window-terminology.md#自由窗口)下生效，且调用方和目标方必须是同一应用。
 
 此参数不填时，默认为undefined，跟随系统默认动画效果。
 
@@ -508,122 +508,3 @@ withAnimation?: boolean
 <!--Device-StartOptions-withAnimation?: boolean--><!--Device-StartOptions-withAnimation?: boolean-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityRuntime.Core
-
-**示例**
-
-```TypeScript
-import { UIAbility, Want, StartOptions, bundleManager, CompletionHandler } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { image } from '@kit.ImageKit';
-import { window } from '@kit.ArkUI';
-
-export default class EntryAbility extends UIAbility {
-  onForeground() {
-    let want: Want = {
-      deviceId: '',
-      bundleName: 'com.example.myapplication',
-      abilityName: 'EntryAbility'
-    };
-
-    let completionHandler: CompletionHandler = {
-      onRequestSuccess: (elementName: bundleManager.ElementName, message: string): void => {
-        console.info(`${elementName.bundleName}-${elementName.moduleName}-${elementName.abilityName} start succeeded: ${message}`);
-      },
-      onRequestFailure: (elementName: bundleManager.ElementName, message: string): void => {
-        console.error(`${elementName.bundleName}-${elementName.moduleName}-${elementName.abilityName} start failed: ${message}`);
-      }
-    };
-
-    let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
-    let imagePixelMap: image.PixelMap;
-    let windowParam: window.WindowCreateParams = {};
-    let bufferArr = new Uint8Array(color);
-    for (let i = 0; i < bufferArr.length; i += 4) {
-      bufferArr[i] = 255;
-      bufferArr[i+1] = 0;
-      bufferArr[i+2] = 122;
-      bufferArr[i+3] = 255;
-    }
-    image.createPixelMap(color, {
-      editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
-    }).then((data) => {
-      imagePixelMap = data;
-      // 配置启动UIAbility的选项参数
-      let options: StartOptions = {
-        displayId: 0,
-        startWindowIcon: imagePixelMap,
-        startWindowBackgroundColor: '#E510FFFF',
-        supportWindowModes: [
-          bundleManager.SupportWindowMode.FULL_SCREEN,
-          bundleManager.SupportWindowMode.SPLIT,
-          bundleManager.SupportWindowMode.FLOATING
-        ],
-        minWindowWidth: 320,
-        minWindowHeight: 240,
-        maxWindowWidth: 2560,
-        maxWindowHeight: 2560,
-        completionHandler: completionHandler,
-        hideStartWindow: true,
-        windowCreateParams: windowParam
-      };
-
-      try {
-        // 调用startAbility接口启动目标UIAbility，传入Want参数和启动选项
-        this.context.startAbility(want, options, (err: BusinessError) => {
-          if (err.code) {
-            // 处理业务逻辑错误
-            console.error(`startAbility failed, code is ${err.code}, message is ${err.message}`);
-            return;
-          }
-          // 执行正常业务
-          console.info('startAbility succeed');
-        });
-      } catch (err) {
-        // 处理入参错误异常
-        let code = (err as BusinessError).code;
-        let message = (err as BusinessError).message;
-        console.error(`startAbility failed, code is ${code}, message is ${message}`);
-      }
-    }).catch((err: BusinessError) => {
-      console.error(`createPixelMap failed, code is ${err.code}, message is ${err.message}`);
-    });
-  }
-}
-```
-
-```TypeScript
-import { UIAbility, Want, StartOptions } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-export default class EntryAbility extends UIAbility {
-
-  onForeground() {
-    let want: Want = {
-      deviceId: '',
-      bundleName: 'com.example.myapplication',
-      abilityName: 'EntryAbility'
-    };
-    let options: StartOptions = {
-      displayId: 0
-    };
-
-    try {
-      // 启动指定的Ability，传入Want和StartOptions参数
-      this.context.startAbility(want, options, (err: BusinessError) => {
-        if (err.code) {
-          // 处理业务逻辑错误
-          console.error(`startAbility failed, code is ${err.code}, message is ${err.message}`);
-          return;
-        }
-        // 执行正常业务
-        console.info('startAbility succeed');
-      });
-    } catch (err) {
-      // 处理入参错误异常
-      let code = (err as BusinessError).code;
-      let message = (err as BusinessError).message;
-      console.error(`startAbility failed, code is ${code}, message is ${message}`);
-    }
-  }
-}
-```

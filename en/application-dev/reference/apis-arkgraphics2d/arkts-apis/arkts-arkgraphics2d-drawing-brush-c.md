@@ -554,6 +554,7 @@ Sets a color filter for this brush.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| filter | [ColorFilter](arkts-arkgraphics2d-drawing-colorfilter-c.md) | Yes | Defines a color filter. If **null** is passed in, the color filter is cleared.<br>**Since:** 11 - 19 |
 | filter | [ColorFilter](arkts-arkgraphics2d-drawing-colorfilter-c.md) &#124; null | Yes | Defines a color filter. If **null** is passed in, the color filter is cleared.<br>**Since:** 20 |
 
 **Error codes:**
@@ -627,6 +628,7 @@ Adds a mask filter for this brush.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| filter | [MaskFilter](arkts-arkgraphics2d-drawing-maskfilter-c.md) | Yes | Mask filter. If **null** is passed in, the mask filter is cleared.<br>**Since:** 12 - 19 |
 | filter | [MaskFilter](arkts-arkgraphics2d-drawing-maskfilter-c.md) &#124; null | Yes | Mask filter. If **null** is passed in, the mask filter is cleared.<br>**Since:** 20 |
 
 **Error codes:**
@@ -668,6 +670,7 @@ Sets the shader effect for this brush.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| shaderEffect | [ShaderEffect](arkts-arkgraphics2d-drawing-shadereffect-c.md) | Yes | **ShaderEffect** object. If **null** is passed in, the shader effect will be cleared.<br>**Since:** 12 - 19 |
 | shaderEffect | [ShaderEffect](arkts-arkgraphics2d-drawing-shadereffect-c.md) &#124; null | Yes | **ShaderEffect** object. If **null** is passed in, the shader effect will be cleared.<br>**Since:** 20 |
 
 **Error codes:**
@@ -704,6 +707,7 @@ Sets a shadow layer for this brush. The shadow layer effect takes effect only wh
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| shadowLayer | [ShadowLayer](arkts-arkgraphics2d-drawing-shadowlayer-c.md) | Yes | Implements a shadow layer. If **null** is passed in, the shadow layer is cleared.<br>**Since:** 12 - 19 |
 | shadowLayer | [ShadowLayer](arkts-arkgraphics2d-drawing-shadowlayer-c.md) &#124; null | Yes | Implements a shadow layer. If **null** is passed in, the shadow layer is cleared.<br>**Since:** 20 |
 
 **Error codes:**

@@ -168,7 +168,7 @@ Default value: 48.0vp
 
 **Atomic service API:** Since API version 23, this API can be used in atomic services.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 23
 

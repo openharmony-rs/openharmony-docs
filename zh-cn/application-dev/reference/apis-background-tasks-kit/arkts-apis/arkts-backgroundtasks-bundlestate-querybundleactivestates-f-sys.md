@@ -12,7 +12,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 function queryBundleActiveStates(begin: number, end: number, callback: AsyncCallback<Array<BundleActiveState>>): void
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+通过指定起始和结束时间查询所有应用的事件集合，使用Callback形式返回。
 
 **起始版本：** 7
 
@@ -30,9 +30,9 @@ Queries state data of all bundles within a specified period identified by the st
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| begin | number | 是 | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | 是 | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | 是 | the state data of all bundles. |
+| begin | number | 是 | 起始时间，单位：ms。 |
+| end | number | 是 | 结束时间，单位：ms。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | 是 | 指定的callback回调方法。返回指定起始和结束时间查询所有应用的事件集合。 |
 
 <!--Del-->
 **示例**
@@ -63,7 +63,7 @@ bundleState.queryBundleActiveStates(0, 20000000000000, (err: BusinessError, res:
 function queryBundleActiveStates(begin: number, end: number): Promise<Array<BundleActiveState>>
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+通过指定起始和结束时间查询所有应用的事件集合，使用Promise形式返回。
 
 **起始版本：** 7
 
@@ -81,14 +81,14 @@ Queries state data of all bundles within a specified period identified by the st
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| begin | number | 是 | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | 是 | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | 是 | 起始时间，单位：ms。 |
+| end | number | 是 | 结束时间，单位：ms。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | the state data of all bundles. |
+| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | 指定的Promise回调方法。返回指定起始和结束时间查询所有应用的事件集合。 |
 
 <!--Del-->
 **示例**

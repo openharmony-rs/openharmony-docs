@@ -12,34 +12,6 @@ Describes the configuration of the water flow item section.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onGetItemMainSizeByIndex
-
-```TypeScript
-onGetItemMainSizeByIndex?: GetItemMainSizeByIndex
-```
-
-Used to obtain the main axis size of the **FlowItem** at the specified index during the layout of the **WaterFlow** component. For a vertical **WaterFlow**, it is the height; for a horizontal **WaterFlow**, it is the width, in vp. When not set, the **WaterFlow** determines the main axis size based on the regular measurement result of the **FlowItem**.
-
-**NOTE:** 
-
-1. When both **onGetItemMainSizeByIndex** and the width and height attributes of the **FlowItem** are used,
-the main axis size is subject to the result returned by **onGetItemMainSizeByIndex**, which overrides the main axis length of the **FlowItem**.
-2. Using **onGetItemMainSizeByIndex** can improve the efficiency of jumping to a specified position or index
-in the **WaterFlow**. Avoid mixing groups with and without **onGetItemMainSizeByIndex** set, which may cause layout exceptions.
-3. When **onGetItemMainSizeByIndex** returns a negative number, the main axis size of the **FlowItem** is 0.
-4. If the main axis size of the **FlowItem** changes dynamically with the data,
-ensure that the value returned by **onGetItemMainSizeByIndex** is consistent with the data source. When using [LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md), call [onDataChange](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatachange), [onDataReloaded](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatareloaded), or [onDatasetChange](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatasetchange) to notify the framework that the data has changed after the data changes. When using [Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md), modify the state array according to the data update rules of Repeat.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SectionOptions-onGetItemMainSizeByIndex?: GetItemMainSizeByIndex--><!--Device-SectionOptions-onGetItemMainSizeByIndex?: GetItemMainSizeByIndex-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## columnsGap
 
 ```TypeScript
@@ -131,6 +103,36 @@ When **margin** is set to a percentage, the width of the **WaterFlow** component
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-SectionOptions-margin?: Margin | Dimension--><!--Device-SectionOptions-margin?: Margin | Dimension-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onGetItemMainSizeByIndex
+
+```TypeScript
+onGetItemMainSizeByIndex?: GetItemMainSizeByIndex
+```
+
+Used to obtain the main axis size of the **FlowItem** at the specified index during the layout of the **WaterFlow** component. For a vertical **WaterFlow**, it is the height; for a horizontal **WaterFlow**, it is the width, in vp. When not set, the **WaterFlow** determines the main axis size based on the regular measurement result of the **FlowItem**.
+
+**NOTE:** 
+
+1. When both **onGetItemMainSizeByIndex** and the width and height attributes of the **FlowItem** are used,
+the main axis size is subject to the result returned by **onGetItemMainSizeByIndex**, which overrides the main axis length of the **FlowItem**.
+2. Using **onGetItemMainSizeByIndex** can improve the efficiency of jumping to a specified position or index
+in the **WaterFlow**. Avoid mixing groups with and without **onGetItemMainSizeByIndex** set, which may cause layout exceptions.
+3. When **onGetItemMainSizeByIndex** returns a negative number, the main axis size of the **FlowItem** is 0.
+4. If the main axis size of the **FlowItem** changes dynamically with the data,
+ensure that the value returned by **onGetItemMainSizeByIndex** is consistent with the data source. When using [LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md), call [onDataChange](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatachange), [onDataReloaded](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatareloaded), or [onDatasetChange](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatasetchange) to notify the framework that the data has changed after the data changes. When using [Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md), modify the state array according to the data update rules of Repeat.
+
+**Type:** [GetItemMainSizeByIndex](arkts-arkui-waterflow-comp-getitemmainsizebyindex-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SectionOptions-onGetItemMainSizeByIndex?: GetItemMainSizeByIndex--><!--Device-SectionOptions-onGetItemMainSizeByIndex?: GetItemMainSizeByIndex-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

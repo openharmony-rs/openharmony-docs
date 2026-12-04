@@ -26,6 +26,8 @@ callback: (buffer: ArrayBuffer, length: number, pos?: number) => number
 
 Callback function implemented by users, which is used to fill data. buffer - The buffer need to fill. length - The stream length player want to get. pos - The stream position player want get start, and is an optional parameter. When fileSize set to -1, this parameter is not used. Returns length of the data to be filled, Return -1 to indicate that the end of the stream is reached, Return -2 to indicate that an unrecoverable error has been encountered.
 
+**Type:** (buffer: ArrayBuffer, length: number, pos?: number) =&gt; number
+
 **Since:** 10
 
 **Atomic service API:** This API can be used in atomic services since API version 11.
@@ -33,14 +35,6 @@ Callback function implemented by users, which is used to fill data. buffer - The
 <!--Device-AVDataSrcDescriptor-callback: (buffer: ArrayBuffer, length: long, pos?: long) => int--><!--Device-AVDataSrcDescriptor-callback: (buffer: ArrayBuffer, length: long, pos?: long) => int-End-->
 
 **System capability:** SystemCapability.Multimedia.Media.AVPlayer
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| buffer | ArrayBuffer | Yes |  |
-| length | number | Yes |  |
-| pos | number | No |  |
 
 ## fileSize
 

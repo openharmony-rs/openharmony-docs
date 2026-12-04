@@ -28,6 +28,8 @@ Context menu component bound to the node, displayed when the user right-clicks t
 
 Default value: () =&gt; void
 
+**Type:** () =&gt; void
+
 **Since:** 10
 
 **Model restriction:** This API can be used only in the stage model.

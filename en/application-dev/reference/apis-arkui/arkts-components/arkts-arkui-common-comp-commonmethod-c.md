@@ -928,6 +928,8 @@ Sets the data types allowed to be dropped on this component. If **allowDrop** is
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | Array&lt;[UniformDataType](arkts-arkui-common-comp-uniformdatatype-t.md)&gt; | Yes | Types of data that can be dropped to the component. Since API version 12, this parameter can be set to **null** to make the component reject all data types. Starting from API version 23, this parameter can be set to an application-defined data type string array Array<string> is supported. While there is no strict format requirement for the string, it should not duplicate the format of standard types in **UniformDataType**. You are advised to define them based on the principle of being easy to remember and distinguish.<br>**Since:** 10 - 11 |
+| value | Array&lt;[UniformDataType](arkts-arkui-common-comp-uniformdatatype-t.md)&gt; &#124; null | Yes | Types of data that can be dropped to the component. Since API version 12, this parameter can be set to **null** to make the component reject all data types. Starting from API version 23, this parameter can be set to an application-defined data type string array Array<string> is supported. While there is no strict format requirement for the string, it should not duplicate the format of standard types in **UniformDataType**. You are advised to define them based on the principle of being easy to remember and distinguish.<br>**Since:** 12 - 22 |
 | value | Array&lt;[UniformDataType](arkts-arkui-common-comp-uniformdatatype-t.md)&gt; &#124; null &#124; Array&lt;string&gt; | Yes | Sets the data types allowed to be dropped on this component. Since API version 12, **null** can be set so that this component does not accept any data type. Since API version 23, custom data types **Array<string>** can be set. A custom data type is a data type string defined by the application. The string has no explicit format requirements, but it should not duplicate the standard type format of **UniformDataType** to avoid confusion with standard types. It is recommended to define it based on the principle of being easy to remember and distinguish.<br>**Since:** 23 |
 
 **Return value:**
@@ -1191,6 +1193,7 @@ Anonymous Object Rectification.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | content | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | Yes | <br>**Since:** 20 |
+| options | object | No | Alignment mode between the custom background and the component. <br>If **background**, **backgroundColor**, and **backgroundImage** are set at the same time <br>They will all take effect, with **background** at the top layer.<br>**Since:** 10 - 19 |
 | options | [BackgroundOptions](arkts-arkui-common-comp-backgroundoptions-i.md) | No | <br>**Since:** 20 |
 
 **Return value:**
@@ -1443,7 +1446,7 @@ Background color
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; ColorMetrics&gt; | Yes |  |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes |  |
 
 **Return value:**
 
@@ -1598,6 +1601,7 @@ Background image src: Image address url
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| src | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | <br>**Since:** 7 - 11 |
 | src | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) | Yes | <br>**Since:** 12 |
 | repeat | [ImageRepeat](../arkts-apis/arkts-arkui-imagerepeat-e.md) | No |  |
 
@@ -1757,7 +1761,7 @@ Binds a full-screen modal to the component, which can be displayed when the comp
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | isShow | boolean | Yes | Whether to display the full-screen modal. <br>- **true**: Display the modal. <br>- **false**: Hide the modal. <br>Since API version 10, this attribute supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md). <br>Since API version 18, this attribute supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). |
-| builder | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Content of the modal. The root node in **builder** must be unique. |
+| builder | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Content of the modal. <!--RP1--><!--RP1End--> |
 | type | [ModalTransition](arkts-arkui-common-comp-modaltransition-e.md) | No | System transition mode of the modal. <br> Default value: **ModalTransition.DEFAULT**. <br>**NOTE:** <br> This property has no effect when it is set together with **transition**. |
 
 **Return value:**
@@ -1789,7 +1793,7 @@ Binds a full-screen modal to the component, which can be displayed when the comp
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | isShow | boolean | Yes | Whether to display the full-screen modal. <br>- **true**: Display the modal. <br>- **false**: Hide the modal. <br>Since API version 10, this attribute supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md). <br>Since API version 18, this attribute supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters). |
-| builder | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Content of the modal. |
+| builder | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Content of the modal. <!--RP1--><!--RP1End--> |
 | options | [ContentCoverOptions](arkts-arkui-common-comp-contentcoveroptions-i.md) | No | Optional attributes of the modal. |
 
 **Return value:**
@@ -2046,6 +2050,7 @@ Menu control
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| content | { value: ResourceStr; icon?: ResourceStr; action: () =&gt; void }[] &#124; CustomBuilder | Yes | action: () =&gt; void }[] &#124; CustomBuilder } content - Indicates the content of menu.<br>**Since:** 7 - 10 |
 | content | Array&lt;[MenuElement](arkts-arkui-common-comp-menuelement-i.md)&gt; &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Indicates the content of menu.<br>**Since:** 11 |
 | options | [MenuOptions](arkts-arkui-common-comp-menuoptions-i.md) | No | Indicates the options of menu. |
 
@@ -2108,6 +2113,7 @@ Popup control <p><strong>NOTE</strong>: <br>The popup can be displayed only afte
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | show | boolean | Yes |  |
+| popup | [PopupOptions](arkts-arkui-common-comp-popupoptions-i.md) | Yes | <br>**Since:** 7 |
 | popup | [PopupOptions](arkts-arkui-common-comp-popupoptions-i.md) &#124; [CustomPopupOptions](arkts-arkui-common-comp-custompopupoptions-i.md) | Yes | <br>**Since:** 8 |
 
 **Return value:**
@@ -2409,7 +2415,9 @@ Sets the border color.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; EdgeColors &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md) | Yes | Sets the border color of the element. After setting, the border is displayed in the corresponding color.<br>Default value: **Color.Black**<br>**Note:** When using the LocalizedEdgeColors type, the border color settings differ under different language directions. See Example 2. |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | Yes | <br>**Since:** 7 - 8 |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) | Yes | <br>**Since:** 9 - 11 |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md) | Yes | Sets the border color of the element. After setting, the border is displayed in the corresponding color.<br>Default value: **Color.Black**<br>**Note:** When using the LocalizedEdgeColors type, the border color settings differ under different language directions. See Example 2. |
 
 **Return value:**
 
@@ -2470,7 +2478,9 @@ Sets the border radius.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md) | Yes | Element border corner radius. Percentage is supported, and the percentage is based on the component width. Default unit: vp.<br>Default value: **0**. After the corner radius is set, you can use the [clip](#clip) attribute to clip the component so that child components do not exceed the component itself.<br>**NOTE:** <br>When the LocalizedBorderRadiuses type is used, the border corner radius settings differ under different language directions. See Also example 2.<br>Set four different corner radii. If a corner radius exceeds half of the smaller value between the height and the width, the irregular corner radius is drawn differently by value ratio. See example 4 for the effect.<br>**Since:** 12 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | <br>**Since:** 7 - 8 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; BorderRadiuses | Yes | <br>**Since:** 9 - 11 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; BorderRadiuses &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md) | Yes | Element border corner radius. Percentage is supported, and the percentage is based on the component width. Default unit: vp.<br>Default value: **0**. After the corner radius is set, you can use the [clip](#clip) attribute to clip the component so that child components do not exceed the component itself.<br>**NOTE:** <br>When the LocalizedBorderRadiuses type is used, the border corner radius settings differ under different language directions. See Also example 2.<br>Set four different corner radii. If a corner radius exceeds half of the smaller value between the height and the width, the irregular corner radius is drawn differently by value ratio. See example 4 for the effect.<br>**Since:** 12 |
 
 **Return value:**
 
@@ -2503,7 +2513,7 @@ Sets the border corner radius and the rendering strategy for rounded corners.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md) | Yes | Set the border corner radius of the element. Percentage is supported, and the percentage is based on the component width. Default you can use the [clip](#clip) attribute to clip the component so that child components do not exceed the component itself.<br> **Note:** When using the LocalizedBorderRadiuses type, the border corner radius settings differ under different language directions. See also example 2.<br>Set four different corner radius values. If a corner radius value exceeds half of the smaller value of the height and width, the irregular corner radius is drawn differently by value ratio. See example 4 for the effect. <br>Unit: vp.<br>After the corner radius is set. Default value: **0**. |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; BorderRadiuses &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md) | Yes | Set the border corner radius of the element. Percentage is supported, and the percentage is based on the component width. Default you can use the [clip](#clip) attribute to clip the component so that child components do not exceed the component itself.<br> **Note:** When using the LocalizedBorderRadiuses type, the border corner radius settings differ under different language directions. See also example 2.<br>Set four different corner radius values. If a corner radius value exceeds half of the smaller value of the height and width, the irregular corner radius is drawn differently by value ratio. See example 4 for the effect. <br>Unit: vp.<br>After the corner radius is set. Default value: **0**. |
 | type | [RenderStrategy](../arkts-apis/arkts-arkui-renderstrategy-e.md) | No | Sets the mode for drawing the corner radius of the component.<br><br>Optional values:<br>- **RenderStrategy.FAST**: fast rendering mode, suitable for common corner radius scenarios with better performance. If the component contains complex visual effects such as blur, using this mode may cause abnormal corner radius clipping.<br>- **RenderStrategy.OFFSCREEN**: offscreen rendering mode, suitable for corner radius scenarios with complex visual effects such as blur. It can render the corner radius correctly but incurs higher performance overhead. <br>Default value: **RenderStrategy.FAST**. |
 
 **Return value:**
@@ -2534,7 +2544,7 @@ Sets the border style.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [BorderStyle](../arkts-apis/arkts-arkui-borderstyle-e.md) &#124; EdgeStyles | Yes | Element border style.<br>Default value: **BorderStyle.Solid**<br>**Since:** 9 |
+| value | [BorderStyle](../arkts-apis/arkts-arkui-borderstyle-e.md) &#124; [EdgeStyles](../arkts-apis/arkts-arkui-edgestyles-t.md) | Yes | Element border style.<br>Default value: **BorderStyle.Solid**<br>**Since:** 9 |
 
 **Return value:**
 
@@ -2564,7 +2574,9 @@ Sets the border width.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; EdgeWidths &#124; [LocalizedEdgeWidths](../arkts-apis/arkts-arkui-localizededgewidths-i.md) | Yes | Sets the border width of the element. Percentage is not supported. Default unit: vp.<br>Default value: **0**.<br>**Note:** When the LocalizedEdgeWidths type is used, the border width setting differs under different language directions. See Example 2.<br>**Since:** 12 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | <br>**Since:** 7 - 8 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [EdgeWidths](../arkts-apis/arkts-arkui-edgewidths-t.md) | Yes | <br>**Since:** 9 - 11 |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [EdgeWidths](../arkts-apis/arkts-arkui-edgewidths-t.md) &#124; [LocalizedEdgeWidths](../arkts-apis/arkts-arkui-localizededgewidths-i.md) | Yes | Sets the border width of the element. Percentage is not supported. Default unit: vp.<br>Default value: **0**.<br>**Note:** When the LocalizedEdgeWidths type is used, the border width setting differs under different language directions. See Example 2.<br>**Since:** 12 |
 
 **Return value:**
 
@@ -2594,13 +2606,7 @@ Applies a brightness effect to the component. If this API is not used, there wil
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Brightness effect of the component. **1**: No brightness adjustment. Less than 1.0: decreases brightness. 0 or less: Complete black. Greater than 1: increases brightness. 2 or greater: complete white. <br>Value range: [0, +∞) <br>Recommended value range: [0, 2] <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number | Yes | Brightness effect of the component. **1**: No brightness adjustment. Less than 1.0: decreases brightness. 0 or less: Complete black. Greater than 1: increases brightness. 2 or greater: complete white. <br>Value range: [0, +∞) <br>Recommended value range: [0, 2] <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**Since:** 10 |
 
 ## brightness
 
@@ -2626,13 +2632,7 @@ Applies a brightness effect to the component. If this API is not used, there wil
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| brightness | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Brightness effect of the component. **1**: No brightness adjustment. Less than 1.0: decreases brightness. 0 or less: Complete black. Greater than 1: increases brightness. 2 or greater: complete white. <br>Value range: [0, +∞) <br>Recommended value range: [0, 2] <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. <br>If **brightness** is **undefined**, the brightness level is reset to **1**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| brightness | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Brightness effect of the component. **1**: No brightness adjustment. Less than 1.0: decreases brightness. 0 or less: Complete black. Greater than 1: increases brightness. 2 or greater: complete white. <br>Value range: [0, +∞) <br>Recommended value range: [0, 2] <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. <br>If **brightness** is **undefined**, the brightness level is reset to **1**. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 18 dynamic |
 
 ## chainMode
 
@@ -2945,6 +2945,44 @@ Clips this component according to the specified shape (which may include positio
 | --- | --- |
 | T | Current component. |
 
+## clipShape
+
+```TypeScript
+clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T
+```
+
+Clips this component according to the specified shape (which may include position information). Compared with [clipShape<sup>18+</sup>](#clipshape), this API supports the **AnimatableRectShape** type.
+
+> **NOTE:** 
+> 
+> - Different shapes support different ranges of attributes. A path is one type of shape, along with others like ellipses and rectangles.
+> 
+> - Path shapes do not support setting width and height attributes. For details about the supported attributes, see the specific shape documentation.
+> 
+> - The [fill](../arkts-apis/arkts-arkui-arkui-shape-commonshapemethod-c.md#fill) attribute of shapes has no effect on the **clipShape**API.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-CommonMethod-clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T--><!--Device-CommonMethod-clipShape(shape: Optional<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| shape | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[CircleShape](arkts-arkui-common-comp-circleshape-t.md) &#124; [EllipseShape](arkts-arkui-common-comp-ellipseshape-t.md) &#124; [PathShape](arkts-arkui-common-comp-pathshape-t.md) &#124; [RectShape](arkts-arkui-common-comp-rectshape-t.md) &#124; [AnimatableRectShape](arkts-arkui-common-comp-animatablerectshape-t.md)&gt; | Yes | Shape (which may include position information) to clip the current component. <br>The clipped area remains responsive to bound gesture events. <br>If the value of **shape** is **undefined**, the specified shape clip is removed. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| T | Current component. |
+
 ## colorBlend
 
 ```TypeScript
@@ -3000,6 +3038,36 @@ Applies a color blend effect to the component. Compared with [colorBlend](#color
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Color](../arkts-apis/arkts-arkui-color-e.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Color to blend with the component. The value can be a string, for example, **'0x000000'** or **'rgba(0,0,0,1)'**. <br>If **color** is **undefined**, the component reverts to its original effect with no color blending. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| T | Current component. |
+
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect(filter: ColorFilter | undefined): T
+```
+
+Adds a color filter effect to the component. The color filter transforms the component's pixels through a 4 x 5 color matrix. This can be used to implement eye-care mode, color temperature adjustment, and other visual effects.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-CommonMethod-colorFilterEffect(filter: ColorFilter | undefined): T--><!--Device-CommonMethod-colorFilterEffect(filter: ColorFilter | undefined): T-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| filter | [ColorFilter](../arkts-apis/arkts-arkui-colorfilter-c.md) &#124; undefined | Yes | Color filter applied to the component. The value is a ColorFilter object constructed with a 4 x 5 color matrix (20 numbers). <br>**NOTE:** <br>When **filter** is a valid **ColorFilter** (not **undefined**), the color filter takes priority, and the following properties do not take effect: [grayscale](#grayscale-1), [brightness](#brightness-1), [contrast](#contrast-1), [saturate](#saturate-1), [sepia](#sepia-1), [invert](#invert), [hueRotate](#huerotate), and [colorBlend](#colorblend). <br>When **filter** is **undefined**, the color filter is cleared and the above properties resume effect. |
 
 **Return value:**
 
@@ -3115,13 +3183,7 @@ Applies a contrast effect to the component. If this API is not used, there will 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Contrast of the component. The input parameter is a contrast value. If the value is **1**, the source image is displayed. If the value is greater than 1, a larger value indicates a higher contrast and a clearer image. If the value is less than 1, a smaller value indicates a lower contrast is. If the value is **0**, the image becomes all gray. <br>Recommended value range: [0, 10) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number | Yes | Contrast of the component. The input parameter is a contrast value. If the value is **1**, the source image is displayed. If the value is greater than 1, a larger value indicates a higher contrast and a clearer image. If the value is less than 1, a smaller value indicates a lower contrast is. If the value is **0**, the image becomes all gray. <br>Recommended value range: [0, 10) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## contrast
 
@@ -3147,13 +3209,7 @@ Applies a contrast effect to the component. If this API is not used, there will 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| contrast | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Contrast of the component. The input parameter is a contrast value. If the value is **1**, the source image is displayed. If the value is greater than 1, a larger value indicates a higher contrast and a clearer image. If the value is less than 1, a smaller value indicates a lower contrast is. If the value is **0**, the image becomes all gray. <br>Recommended value range: [0, 10) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. <br>If **contrast** is **undefined**, the contrast effect is reset to **1.0**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| contrast | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Contrast of the component. The input parameter is a contrast value. If the value is **1**, the source image is displayed. If the value is greater than 1, a larger value indicates a higher contrast and a clearer image. If the value is less than 1, a smaller value indicates a lower contrast is. If the value is **0**, the image becomes all gray. <br>Recommended value range: [0, 10) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. <br>If **contrast** is **undefined**, the contrast effect is reset to **1.0**. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 18 dynamic |
 
 ## customProperty
 
@@ -3279,13 +3335,7 @@ Sets the display priority of the current component in a Row/Column/Flex (single-
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Sets the display priority of the current component in the layout container. The value range is 0, +∞). <br>Default value: **1** <br>**NOTE:** <br> Takes effect only in [Row/Column/Flex (single-line) container components. <br>Used when the container space is limited and the display order of components needs to be controlled or low-priority components need to be hidden (for example, dynamically displaying content based on the available space in a Flex container). It is recommended to set the priority based on the importance of the component, with a larger value (such as 2-10) for key components and a smaller value (such as 1) for secondary components. <br>The digits after the decimal point do not affect the priority. All values not greater than 1 have the same priority. When the value is greater than 1, the larger the integer part of displayPriority, the higher the priority; values within the same integer range have the same priority. For example, **0.5** and **1.0** have the same priority (both are not greater than 1); **1.5** and **1.9** have the same priority (both have an integer part of 1); **2.0** and **2.9** have the same priority (both have an integer part of 2), and their priority is higher than that of 1.x. <br>If the parent container has insufficient space, child components with lower priority are hidden. If child components at a certain priority level are hidden, all child components with lower priority are also hidden. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number | Yes | Sets the display priority of the current component in the layout container. The value range is 0, +∞). <br>Default value: **1** <br>**NOTE:** <br> Takes effect only in [Row/Column/Flex (single-line) container components. <br>Used when the container space is limited and the display order of components needs to be controlled or low-priority components need to be hidden (for example, dynamically displaying content based on the available space in a Flex container). It is recommended to set the priority based on the importance of the component, with a larger value (such as 2-10) for key components and a smaller value (such as 1) for secondary components. <br>The digits after the decimal point do not affect the priority. All values not greater than 1 have the same priority. When the value is greater than 1, the larger the integer part of displayPriority, the higher the priority; values within the same integer range have the same priority. For example, **0.5** and **1.0** have the same priority (both are not greater than 1); **1.5** and **1.9** have the same priority (both have an integer part of 1); **2.0** and **2.9** have the same priority (both have an integer part of 2), and their priority is higher than that of 1.x. <br>If the parent container has insufficient space, child components with lower priority are hidden. If child components at a certain priority level are hidden, all child components with lower priority are also hidden. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## doubleSided
 
@@ -3377,6 +3427,7 @@ Sets the preview image displayed during component drag operations.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [DragItemInfo](arkts-arkui-common-comp-dragiteminfo-i.md) | Yes | Preview image displayed during component drag operations. It only applies to [onDragStart](#ondragstart) drag mode.<br>If the component supports drag and drop and a preview is specified through [bindContextMenu](#bindcontextmenu-1), that specified preview is displayed when the component is dragged. The priority of the background image returned in [onDragStart](#ondragstart) is lower than that of the preview set in [dragPreview](#dragpreview). This means that, once set, the latter will be used in place of the former. Using [CustomBuilder](../../../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8) requires offline rendering and may increase performance overhead and latency. In light of this, you are advised to use [PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md) in [DragItemInfo](arkts-arkui-common-comp-dragiteminfo-i.md) instead.<br> When an ID of the string type is passed in, the snapshot of the component assigned the ID is used as the preview image. If the component assigned the ID cannot be found or its Visibility attribute is set to **None** or **Hidden**, a snapshot of the current component is used as the preview image. Currently, snapshots do not support visual effects, such as brightness, shadow, blur, and rotation.<br>**Since:** 11 |
 | value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [DragItemInfo](arkts-arkui-common-comp-dragiteminfo-i.md) &#124; string | Yes | Preview image displayed during component drag operations. It only applies to [onDragStart](#ondragstart) drag mode.<br>If the component supports drag and drop and a preview is specified through [bindContextMenu](#bindcontextmenu-1), that specified preview is displayed when the component is dragged. The priority of the background image returned in [onDragStart](#ondragstart) is lower than that of the preview set in [dragPreview](#dragpreview). This means that, once set, the latter will be used in place of the former. Using [CustomBuilder](../../../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8) requires offline rendering and may increase performance overhead and latency. In light of this, you are advised to use [PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md) in [DragItemInfo](arkts-arkui-common-comp-dragiteminfo-i.md) instead.<br> When an ID of the string type is passed in, the snapshot of the component assigned the ID is used as the preview image. If the component assigned the ID cannot be found or its Visibility attribute is set to **None** or **Hidden**, a snapshot of the current component is used as the preview image. Currently, snapshots do not support visual effects, such as brightness, shadow, blur, and rotation.<br>**Since:** 12 |
 
 **Return value:**
@@ -3667,13 +3718,7 @@ Sets the proportion of the component in the remaining space of the parent contai
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Sets the proportion of the remaining space in the parent container along the main axis (horizontal for row layout and vertical for column layout) allocated to the component where this attribute resides. The value 0 means the component does not participate in the allocation of remaining space and keeps its original size. When the value is greater than 0, the remaining space of the parent container is allocated proportionally; the larger the value, the more space is allocated.<br>Value range: 0, +∞)<br>Default value: 0<br>When the parent container is [Column or Row, you need to set the size along the main axis (width/height/size); otherwise, the remaining space allocation effect of flexGrow may be affected.<br>[constraintSize](#constraintsize) restricts the size range of the component. When the component size after flexGrow expansion exceeds the maximum limit of constraintSize, it is constrained by constraintSize.<br>When an invalid value is set, this attribute takes the default value. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number | Yes | Sets the proportion of the remaining space in the parent container along the main axis (horizontal for row layout and vertical for column layout) allocated to the component where this attribute resides. The value 0 means the component does not participate in the allocation of remaining space and keeps its original size. When the value is greater than 0, the remaining space of the parent container is allocated proportionally; the larger the value, the more space is allocated.<br>Value range: 0, +∞)<br>Default value: 0<br>When the parent container is [Column or Row, you need to set the size along the main axis (width/height/size); otherwise, the remaining space allocation effect of flexGrow may be affected.<br>[constraintSize](#constraintsize) restricts the size range of the component. When the component size after flexGrow expansion exceeds the maximum limit of constraintSize, it is constrained by constraintSize.<br>When an invalid value is set, this attribute takes the default value. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## flexShrink
 
@@ -3706,13 +3751,7 @@ Sets the proportion of the shrink size allocated to the component where this att
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Sets the proportion of the compressed size allocated to the component to which this attribute belongs when the parent container space is insufficient. The value 0 indicates that the component does not participate in compression; when the value is greater than 0, compression is performed proportionally, and a larger value indicates a larger compression amount.<br>When the parent container is Column or Row, default value: 0, value range: [0, +∞).<br>When the parent container is [Flex](arkts-arkui-flex-comp.md), default value: 1, value range: [0, +∞).<br>[constraintSize](#constraintsize) restricts the size range of the component. Even if [constraintSize](#constraintsize) is set for Column and Row, when the main axis size (width/height/size) is not set in the parent container, the default layout behavior is still followed, and the component size is adapted to the children on the main axis. In this case, flexShrink does not take effect.<br>When an exception value is set, this attribute uses the default value. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number | Yes | Sets the proportion of the compressed size allocated to the component to which this attribute belongs when the parent container space is insufficient. The value 0 indicates that the component does not participate in compression; when the value is greater than 0, compression is performed proportionally, and a larger value indicates a larger compression amount.<br>When the parent container is Column or Row, default value: 0, value range: [0, +∞).<br>When the parent container is [Flex](arkts-arkui-flex-comp.md), default value: 1, value range: [0, +∞).<br>[constraintSize](#constraintsize) restricts the size range of the component. Even if [constraintSize](#constraintsize) is set for Column and Row, when the main axis size (width/height/size) is not set in the parent container, the default layout behavior is still followed, and the component size is adapted to the children on the main axis. In this case, flexShrink does not take effect.<br>When an exception value is set, this attribute uses the default value. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## focusable
 
@@ -4267,7 +4306,7 @@ Binds a gesture.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| gesture | GestureType | Yes | Type of the gesture to bind. |
+| gesture | [GestureType](arkts-arkui-tapgesture-comp-gesturetype-e.md) | Yes | Type of the gesture to bind. |
 | mask | [GestureMask](arkts-arkui-tapgesture-comp-gesturemask-e.md) | No | Event response setting. Pass this parameter when you need to set whether to block child component gestures when the parent component recognizes a gesture first: **GestureMask.Normal** indicates that child component gestures are not blocked, which applies to the scenario where the parent component recognizes the gesture first but child component gestures are still allowed to participate in recognition according to the default rules; **GestureMask.IgnoreInternal** indicates that child component gestures are blocked, which applies to the scenario where you want the gesture bound by the parent component's **priorityGesture** to respond first and ignore child component gestures.<br>Default value: **GestureMask.Normal**. |
 
 **Return value:**
@@ -4717,6 +4756,7 @@ Inverts an image.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number | Yes | How an image is inverted. <br>When the input parameter is a number: If the value is **1**, the component is completely inverted. If the value is **0**, the component remains unchanged. <br>Value range: [0, 1]. <br>A value less than 0 evaluates to the value **0**. A value larger than 1 is treated as **1**. <br>If the value is of the InvertOptions type, the grayscale value of the background color is compared with the threshold range. If the grayscale value is greater than the upper bound of the threshold range, the **high** value is used. If the grayscale value is less than the lower bound of the threshold range, the **low** value is used. If the grayscale value is within the threshold range, the background color changes linearly from high to low. <br>**NOTE:** <br>The number and InvertOptions parameter types produce different inversion effects. When you switch parameter types, previous effects persist and both effects coexist. Use consistent parameter types for predictable results.<br>**Since:** 7 - 10 |
 | value | number &#124; [InvertOptions](arkts-arkui-common-comp-invertoptions-i.md) | Yes | How an image is inverted. <br>When the input parameter is a number: If the value is **1**, the component is completely inverted. If the value is **0**, the component remains unchanged. <br>Value range: [0, 1]. <br>A value less than 0 evaluates to the value **0**. A value larger than 1 is treated as **1**. <br>If the value is of the InvertOptions type, the grayscale value of the background color is compared with the threshold range. If the grayscale value is greater than the upper bound of the threshold range, the **high** value is used. If the grayscale value is less than the lower bound of the threshold range, the **low** value is used. If the grayscale value is within the threshold range, the background color changes linearly from high to low. <br>**NOTE:** <br>The number and InvertOptions parameter types produce different inversion effects. When you switch parameter types, previous effects persist and both effects coexist. Use consistent parameter types for predictable results.<br>**Since:** 11 |
 
 **Return value:**
@@ -4877,13 +4917,7 @@ Sets the layout weight of a component so that the component is allocated a size 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; string | Yes | When the size of the parent container is determined, child components that do not have the **layoutWeight** attribute set or whose effective **layoutWeight** value is **0** take priority in occupying space. The space left on the main axis after these child components occupy space is called the remaining space on the main axis. Child components that have the **layoutWeight** attribute set and whose effective **layoutWeight** value is greater than 0 are allocated sizes from the remaining space on the main axis according to their respective weight proportions. During allocation, the **width**\/**height** settings of the child components are ignored, but the **minWidth**\/ **minHeight** constraints are retained.<br>Default value: 0<br>Value range: 0, +∞)<br>When the value is out of range: if a value less than 0 is passed in, it is processed as 0.<br>**NOTE:** <br>This attribute takes effect only in the [Row/Column/[Flex](arkts-arkui-flex-comp.md) layout.<br>The optional value is a number greater than or equal to 0, or a string that can be converted to a number (integer and decimal formats are supported).<br>If a child component in the container has the **layoutWeight** attribute set and the set value is greater than 0, all child components are no longer laid out based on [flexShrink](#flexshrink) and [flexGrow](#flexgrow). |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number &#124; string | Yes | When the size of the parent container is determined, child components that do not have the **layoutWeight** attribute set or whose effective **layoutWeight** value is **0** take priority in occupying space. The space left on the main axis after these child components occupy space is called the remaining space on the main axis. Child components that have the **layoutWeight** attribute set and whose effective **layoutWeight** value is greater than 0 are allocated sizes from the remaining space on the main axis according to their respective weight proportions. During allocation, the **width**\/**height** settings of the child components are ignored, but the **minWidth**\/ **minHeight** constraints are retained.<br>Default value: 0<br>Value range: 0, +∞)<br>When the value is out of range: if a value less than 0 is passed in, it is processed as 0.<br>**NOTE:** <br>This attribute takes effect only in the [Row/Column/[Flex](arkts-arkui-flex-comp.md) layout.<br>The optional value is a number greater than or equal to 0, or a string that can be converted to a number (integer and decimal formats are supported).<br>If a child component in the container has the **layoutWeight** attribute set and the set value is greater than 0, all child components are no longer laid out based on [flexShrink](#flexshrink) and [flexGrow](#flexgrow). @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## lightUpEffect
 
@@ -4967,6 +5001,7 @@ Creates a linear gradient.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Linear gradient.<br>**Since:** 7 - 17 |
 | value | [LinearGradientOptions](arkts-arkui-common-comp-lineargradientoptions-i.md) | Yes | Linear gradient.<br>**Since:** 18 |
 
 **Return value:**
@@ -5091,6 +5126,7 @@ Sets the margin of the component. The margin is considered as a part of the comp
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [Margin](../arkts-apis/arkts-arkui-margin-t.md) &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | <br>**Since:** 7 - 11 |
 | value | [Margin](../arkts-apis/arkts-arkui-margin-t.md) &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [LocalizedMargin](../arkts-apis/arkts-arkui-localizedmargin-t.md) | Yes | Margin of the component.<br>When the parameter is of the **Length** type, the margins in all four directions take effect at the same time.<br>Default value: **0**<br>Unit: vp<br>When **margin** is set as a percentage, the top, bottom, left, and right margins all use the width of the parent container as the base value. When laying out in the cross-axis direction of Row, Column, and [Flex](arkts-arkui-flex-comp.md), the space occupied by a child component in the cross-axis direction includes the size of the child component itself and the **margin** value.<br>For example, if a **Column** container has a width of 100, a child component has a width of 50, and the left and right margins are 10 and 20 respectively, the sum of the child component width and the left and right margins is 50 + 10 + 20 = 80, which is less than the container width of 100. The child component is center-aligned in the cross-axis direction, leaving (100 - 80)/2 = 10 of blank space on each of the left and right sides in the horizontal direction.<br>**Since:** 12 |
 
 **Return value:**
@@ -5121,6 +5157,7 @@ Sets the anchor for element positioning. This attribute supports dynamic configu
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | Position | Yes | Positioning anchor that offsets an element from the position specified by position or offset. <br>**.position({x: value1, y: value2}).markAnchor({x: value3, y: value4})** has the same effect as **.position({x: value1 - value3, y: value2 - value4})**. The same applies to **offset**. <br>If **.markAnchor({x: value1, y: value2})** is set separately, the effect is the same as that of **.offset({x: -value1, y: -value2})**. <br>API version 9 and earlier: The default value is **{x: 0, y: 0}**. <br>API version 10: no default value. <br>This attribute does not take effect when it is set to an abnormal value.<br>**Since:** 7 - 11 |
 | value | Position &#124; [LocalizedPosition](../arkts-apis/arkts-arkui-localizedposition-i.md) | Yes | Positioning anchor that offsets an element from the position specified by position or offset **.position({x: value1, y: value2}).markAnchor({x: value3, y: value4})** has the same effect as **.position({x: value1 - value3, y: value2 - value4})**. The same applies to **offset**. <br>If **.markAnchor({x: value1, y: value2})** is set separately, the effect is the same as that of **.offset({x: -value1, y: -value2})**. <br>API version 9 and earlier: The default value is **{x: 0, y: 0}**. <br>API version 10: no default value. <br>This attribute does not take effect when it is set to an abnormal value.<br>**Since:** 12 |
 
 **Return value:**
@@ -5575,6 +5612,7 @@ Sets the offset of the component relative to its original position. When **offse
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | Position | Yes | Relative offset. The component is offset based on its original layout position. The offset attribute does not affect the parent component layout; it only adjusts the position during drawing. The Position type is offset based on the top-left corner of the component itself. In API version 9 and earlier, the default value is {x: 0, y: 0}. Default unit: vp. API version 10: no default value. When the value is abnormal, this attribute does not take effect.<br>**Since:** 7 - 11 |
 | value | Position &#124; Edges &#124; [LocalizedEdges](../arkts-apis/arkts-arkui-localizededges-i.md) | Yes | Relative offset. The component is offset based on its original layout position. The **offset** attribute does not affect the parent component layout; it only adjusts the position during drawing. <br>The Position type is offset based on the top-left corner of the component itself, and the Edges type is offset based on the four edges of the component itself. Setting **{x: x, y: y}** for the **offset** attribute has the same effect as setting **{left: x, top: y}** and **{right: -x, bottom: -y}**. The [LocalizedEdges](../arkts-apis/arkts-arkui-localizededges-i.md) type supports mirroring mode: in LTR mode, **start** is equivalent to **x**; in RTL mode, **start** is equivalent to **-x**. <br>API version 9 and earlier: The default value is **{x: 0, y: 0}**. <br>Default unit: vp <br>API version 10: no default value. <br>When the value is abnormal, this attribute does not take effect.<br>**Since:** 12 |
 
 **Return value:**
@@ -5683,7 +5721,7 @@ Triggered in accessibility mode when a single finger touches the bound component
 onAccessibilityHoverTransparent(callback: AccessibilityTransparentCallback): T
 ```
 
-This callback is triggered when a screen-reading accessibility application (such as a screen reader) is enabled, a finger touches the component area, and neither the component nor any of its child components is identified as focusable by the accessibility hover event. The callback parameter returns the **TouchEvent** corresponding to the touch event. Only single-finger touch is supported. Scenarios where the touch position is within the area of the following components are not supported, including UIExtension, Web, XComponent, and scenarios integrated with third-party UI frameworks. In the preceding scenarios, this callback API does not take effect. <br>This API is complementary to **onAccessibilityHover**. Only one of the two callbacks is triggered for the same component at a time. This API cannot be called in **attributeModifier**.
+This callback is triggered when a screen-reading accessibility application (such as a screen reader) is enabled, a finger touches the component area, and neither the component nor any of its child components is identified as focusable by the accessibility hover event. The callback parameter returns the **TouchEvent** corresponding to the touch event. Only single-finger touch is supported. Scenarios where the touch position is within the area of the following components are not supported, including UIExtension, [Web](../../apis-arkweb/arkts-components/arkts-arkweb-web-comp.md)<!--Del-->, [FormComponent](arkts-arkui-formcomponent-comp-sys.md)<!--DelEnd-->, [XComponent](arkts-arkui-xcomponent-comp.md), and scenarios integrated with third-party UI frameworks. In the preceding scenarios, this callback API does not take effect. <br>This API is complementary to **onAccessibilityHover**. Only one of the two callbacks is triggered for the same component at a time. This API cannot be called in **attributeModifier**.
 
 **Since:** 20
 
@@ -6954,6 +6992,66 @@ Provides components with a custom event interception capability. The callback ca
 | --- | --- |
 | T | Current component. |
 
+## onTouchPadEvent
+
+```TypeScript
+onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): T
+```
+
+Invoked when a raw touchpad event is reported.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-CommonMethod-onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): T--><!--Device-CommonMethod-onTouchPadEvent(event: Callback<TouchPadEvent> | undefined): T-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TouchPadEvent](arkts-arkui-common-comp-touchpadevent-c.md)&gt; &#124; undefined | Yes | Callback used to return ${TouchPadEvent}. Passing **undefined** unregisters the callback. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| T | Current component. |
+
+## onTouchPadEventIntercept
+
+```TypeScript
+onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): T
+```
+
+Binds an interception callback for touchpad event hit testing. The returned [HitTestMode](../arkts-apis/arkts-arkui-hittestmode-e.md) determines the hit test behavior of the component for the current touchpad event chain and does not affect touch, mouse, axis, or system gesture event chains.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-CommonMethod-onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): T--><!--Device-CommonMethod-onTouchPadEventIntercept(callback: Callback<TouchPadEvent, HitTestMode> | undefined): T-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TouchPadEvent](arkts-arkui-common-comp-touchpadevent-c.md), [HitTestMode](../arkts-apis/arkts-arkui-hittestmode-e.md)&gt; &#124; undefined | Yes | Callback used to return ${TouchPadEvent}. Passing **undefined** unregisters the callback. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| T | Current component. |
+
 ## onTouchTestDone
 
 ```TypeScript
@@ -7069,6 +7167,7 @@ Called when the visible area of the component changes. For details about the dev
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | ratios | Array&lt;number&gt; | Yes | Threshold array. Each threshold represents a ratio of the component's visible area (that is, the area of the component that is visible on screen; only the area within the parent component is counted) to the component's total area. This callback is invoked when the ratio of the component's visible area to its total area is greater than or less than the threshold. The value of each threshold ranges from 0.0 to 1.0. If a threshold value is less than 0.0, it is clamped to 0.0; if it is greater than 1.0, it is clamped to 1.0.<br>**NOTE:** <br>When the value is close to the boundary 0 or 1, it is rounded off with a round-off error not greater than 0.001. For example, 0.9997 is rounded off to 1. |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback for visible area changes of the component.<br>**Since:** 9 - 12 |
 | event | [VisibleAreaChangeCallback](arkts-arkui-common-comp-visibleareachangecallback-t.md) | Yes | Callback for visible area changes of the component.<br>**Since:** 13 |
 
 **Return value:**
@@ -7267,7 +7366,8 @@ Sets the outline color. If this API is not used, the default color black will be
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; EdgeColors &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md) | Yes | Outline color.<br>**Since:** 12 |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) | Yes | Outline color.<br>**Since:** 11 |
+| value | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md) | Yes | Outline color.<br>**Since:** 12 |
 
 **Return value:**
 
@@ -7299,7 +7399,7 @@ Sets the outline color. If this API is not used, the default color black will be
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; EdgeColors &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md)&gt; | Yes | Outline color. <br>If **color** is **undefined**, the component reverts to its original style with the outline color of **Color.Black**. |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md)&gt; | Yes | Outline color. <br>If **color** is **undefined**, the component reverts to its original style with the outline color of **Color.Black**. |
 
 **Return value:**
 
@@ -7331,7 +7431,7 @@ Sets the radius of the outline corners. If this API is not used, there will be n
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; OutlineRadiuses | Yes | Radius of the outline corners. Percentage values are not supported.<br>Maximum effective value: Component width/2 + outlineWidth or component height/2 + outlineWidth |
+| value | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [OutlineRadiuses](../arkts-apis/arkts-arkui-outlineradiuses-t.md) | Yes | Radius of the outline corners. Percentage values are not supported.<br>Maximum effective value: Component width/2 + outlineWidth or component height/2 + outlineWidth |
 
 **Return value:**
 
@@ -7363,7 +7463,7 @@ Sets the radius of the outline corners. If this API is not used, there will be n
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| radius | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; OutlineRadiuses&gt; | Yes | Radius of the outline corners. Percentage values are not supported. <br>Maximum effective value: Component width/2 + outlineWidth or component height/2 + outlineWidth <br>If **radius** is **undefined**, the component reverts to its original style with the outline corner radius of 0. |
+| radius | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [OutlineRadiuses](../arkts-apis/arkts-arkui-outlineradiuses-t.md)&gt; | Yes | Radius of the outline corners. Percentage values are not supported. <br>Maximum effective value: Component width/2 + outlineWidth or component height/2 + outlineWidth <br>If **radius** is **undefined**, the component reverts to its original style with the outline corner radius of 0. |
 
 **Return value:**
 
@@ -7395,7 +7495,7 @@ Sets the outline style. If this API is not used, a solid line is displayed by de
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [OutlineStyle](arkts-arkui-common-comp-outlinestyle-e.md) &#124; EdgeOutlineStyles | Yes | Outline style. |
+| value | [OutlineStyle](arkts-arkui-common-comp-outlinestyle-e.md) &#124; [EdgeOutlineStyles](../arkts-apis/arkts-arkui-edgeoutlinestyles-t.md) | Yes | Outline style. |
 
 **Return value:**
 
@@ -7427,7 +7527,7 @@ Sets the outline style. If this API is not used, a solid line is displayed by de
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[OutlineStyle](arkts-arkui-common-comp-outlinestyle-e.md) &#124; EdgeOutlineStyles&gt; | Yes | Outline style. <br>If **style** is **undefined**, the component reverts to its original style with no outline. |
+| style | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[OutlineStyle](arkts-arkui-common-comp-outlinestyle-e.md) &#124; [EdgeOutlineStyles](../arkts-apis/arkts-arkui-edgeoutlinestyles-t.md)&gt; | Yes | Outline style. <br>If **style** is **undefined**, the component reverts to its original style with no outline. |
 
 **Return value:**
 
@@ -7459,7 +7559,7 @@ Sets the thickness of the outline. If this API is not used, there will be no cha
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; EdgeOutlineWidths | Yes | Outline thickness. Percentage values are not supported. |
+| value | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [EdgeOutlineWidths](../arkts-apis/arkts-arkui-edgeoutlinewidths-t.md) | Yes | Outline thickness. Percentage values are not supported. |
 
 **Return value:**
 
@@ -7491,7 +7591,7 @@ Sets the thickness of the outline. If this API is not used, there will be no cha
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; EdgeOutlineWidths&gt; | Yes | Outline thickness. Percentage values are not supported.<br>If **width** is **undefined**, the component reverts to its original style with no outline width. |
+| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [EdgeOutlineWidths](../arkts-apis/arkts-arkui-edgeoutlinewidths-t.md)&gt; | Yes | Outline thickness. Percentage values are not supported.<br>If **width** is **undefined**, the component reverts to its original style with no outline width. |
 
 **Return value:**
 
@@ -7536,7 +7636,10 @@ Adds an overlay to this component, which can be text, a custom component, or [Co
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string | Yes | Content of the overlay, which can be text or a custom component.<br>**NOTE:** <br>When the overlay is a custom component, it cannot obtain focus through sequential keyboard navigation. Using **CustomBuilder** will cause the overlay content to be destroyed and recreated on page refresh, which may incur performance overhead. For scenarios with frequent page updates, using **ComponentContent** is recommended.<br>**Since:** 7 - 9 |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Content of the overlay, which can be text or a custom component.<br> **NOTE:** <br>When the overlay is a custom component, it cannot obtain focus through sequential keyboard navigation. Using **CustomBuilder** will cause the overlay content to be destroyed and recreated on page refresh, which may incur performance overhead. For scenarios with frequent page updates, using **ComponentContent** is recommended.<br>**Since:** 10 - 11 |
 | value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [ComponentContent](arkts-arkui-common-comp-componentcontent-t.md) | Yes | Entity encapsulation of the mask text content, custom component constructor, or component content.<br>**NOTE:** <br>When a custom component is used as an overlay, keyboard focus cannot move into the custom component. When the overlay is set through **CustomBuilder**, the content in the overlay is destroyed and recreated on page refresh, causing performance loss. For scenarios with frequent page refresh, it is recommended that you set the overlay using **ComponentContent**.<br>**Since:** 12 |
+| options | object | No | Options for positioning the overlay.<br>**NOTE:** <br>In versions earlier than API version 12, **options** is defined as follows:<br>{<br>align?: [Alignment](../arkts-apis/arkts-arkui-alignment-e.md), <br>offset?: {x?: number, y?: number}<br>}<br>**Since:** 7 - 11 |
 | options | [OverlayOptions](arkts-arkui-common-comp-overlayoptions-i.md) | No | Positioning of the overlay. Pass in this parameter when you need to customize the overlay relative to the component after positioning, then based on the current position's top-left corner for offset. If this parameter is not passed in, the overlay is positioned at the top-left corner of the component by default, using the default value **TopStart** of **align** and the default offset **offset: { x: 0, y: 0 }**.<br>**NOTE:** <br>Before API version 12, **options** is defined as follows:<br>{<br> align?: [Alignment](../arkts-apis/arkts-arkui-alignment-e.md), <br>offset?: {x?: number, y?: number}<br>}<br>**Since:** 12 |
 
 **Return value:**
@@ -7567,7 +7670,8 @@ Sets the padding attribute of the component. After the setting, extra space is c
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | Padding &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [LocalizedPadding](../arkts-apis/arkts-arkui-localizedpadding-i.md) | Yes | Padding of the component.<br>When the parameter is of the **Length** type, the padding takes effect on all four sides simultaneously.<br>Default value: **0** <br>Unit: vp <br> When padding is set to a percentage, the padding on all four sides uses the **width** of the parent container as the base value.<br>**Since:** 12 |
+| value | [Padding](../arkts-apis/arkts-arkui-padding-t.md) &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | <br>**Since:** 7 - 11 |
+| value | [Padding](../arkts-apis/arkts-arkui-padding-t.md) &#124; [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [LocalizedPadding](../arkts-apis/arkts-arkui-localizedpadding-i.md) | Yes | Padding of the component.<br>When the parameter is of the **Length** type, the padding takes effect on all four sides simultaneously.<br>Default value: **0** <br>Unit: vp <br> When padding is set to a percentage, the padding on all four sides uses the **width** of the parent container as the base value.<br>**Since:** 12 |
 
 **Return value:**
 
@@ -7599,7 +7703,7 @@ Binds a gesture that can be triggered together with the child component gesture.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| gesture | GestureType | Yes | Gesture object to bind. |
+| gesture | [GestureType](arkts-arkui-tapgesture-comp-gesturetype-e.md) | Yes | Gesture object to bind. |
 | mask | [GestureMask](arkts-arkui-tapgesture-comp-gesturemask-e.md) | No | Event response setting. When the parent and child component gestures need to be triggered simultaneously, you can pass this parameter to control whether to block the child component gesture. **GestureMask.Normal** indicates that the child component gesture is not blocked, which applies to scenarios where both the parent and child component gestures need to respond; **GestureMask.IgnoreInternal** indicates that the child component gesture is blocked, which applies to scenarios where only the gesture bound by the parent component **parallelGesture** needs to respond.<br>Default value: **GestureMask.Normal**. |
 
 **Return value:**
@@ -7747,6 +7851,7 @@ Sets the absolute positioning, which determines the position of a child componen
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | Position | Yes | Absolute positioning that determines the child component's position relative to the parent's content area. The content area of the parent component is calculated by subtracting the [border](#border), padding, and [safeAreaPadding](#safeareapadding) values from the parent component's total size. This resulting content area defines the available layout space for child components. This attribute does not take effect when it is set to an abnormal value.<br>**Since:** 7 - 11 |
 | value | Position &#124; Edges &#124; [LocalizedEdges](../arkts-apis/arkts-arkui-localizededges-i.md) | Yes | Absolute positioning that determines the child component's position relative to the parent's content area. The content area of the parent component is calculated by subtracting the [border](#border), padding, and [safeAreaPadding](#safeareapadding) values from the parent component's total size. This resulting content area defines the available layout space for child components. This attribute does not take effect when it is set to an abnormal value.<br>**Since:** 12 |
 
 **Return value:**
@@ -7784,7 +7889,7 @@ component preferentially recognizes the gesture specified by **priorityGesture**
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| gesture | GestureType | Yes | Gesture object to bind. When a long press gesture is bound, the component with a smaller minimum long press duration takes precedence in responding and ignores the **priorityGesture** setting. |
+| gesture | [GestureType](arkts-arkui-tapgesture-comp-gesturetype-e.md) | Yes | Gesture object to bind. When a long press gesture is bound, the component with a smaller minimum long press duration takes precedence in responding and ignores the **priorityGesture** setting. |
 | mask | [GestureMask](arkts-arkui-tapgesture-comp-gesturemask-e.md) | No | Event response setting.<br>Default value: **GestureMask.Normal**. |
 
 **Return value:**
@@ -7817,6 +7922,7 @@ Anonymous Object Rectification.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | <br>**Since:** 7 - 17 |
 | value | [RadialGradientOptions](arkts-arkui-common-comp-radialgradientoptions-i.md) | Yes | <br>**Since:** 18 |
 
 **Return value:**
@@ -8282,7 +8388,7 @@ Sets the safe area padding attribute. It allows a container to add a component-l
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| paddingValue | Padding &#124; LengthMetrics &#124; [LocalizedPadding](../arkts-apis/arkts-arkui-localizedpadding-i.md) | Yes | Safe area padding of the component, which is used to create a component-level safe area inside the component for child components to extend into.<br>Default value: **0** <br>Unit: vp<br>When **paddingValue** is set to a percentage, the top, bottom, left, and right padding all use the width of the parent container as the base value. |
+| paddingValue | [Padding](../arkts-apis/arkts-arkui-padding-t.md) &#124; [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; [LocalizedPadding](../arkts-apis/arkts-arkui-localizedpadding-i.md) | Yes | Safe area padding of the component, which is used to create a component-level safe area inside the component for child components to extend into.<br>Default value: **0** <br>Unit: vp<br>When **paddingValue** is set to a percentage, the top, bottom, left, and right padding all use the width of the parent container as the base value. |
 
 **Return value:**
 
@@ -8312,13 +8418,7 @@ Applies a saturation effect to the component. If this API is not used, there wil
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Saturation of the component. The saturation is the ratio of the chromatic component to the achromatic component (gray) in a color. If the value is **1**, the original image is displayed. If the value is greater than **1**, a higher percentage of the chromatic component indicates a higher saturation. If the value is less than **1**, a higher percentage of the achromatic component indicates a lower saturation. <br>Recommended value range: [0, 50) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| value | number | Yes | Saturation of the component. The saturation is the ratio of the chromatic component to the achromatic component (gray) in a color. If the value is **1**, the original image is displayed. If the value is greater than **1**, a higher percentage of the chromatic component indicates a higher saturation. If the value is less than **1**, a higher percentage of the achromatic component indicates a lower saturation. <br>Recommended value range: [0, 50) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**Since:** 10 |
 
 ## saturate
 
@@ -8344,13 +8444,7 @@ Applies a saturation effect to the component. If this API is not used, there wil
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| saturate | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Saturation of the component. The saturation is the ratio of the chromatic component to the achromatic component (gray) in a color. If the value is **1**, the original image is displayed. If the value is greater than **1**, a higher percentage of the chromatic component indicates a higher saturation. If the value is less than **1**, a higher percentage of the achromatic component indicates a lower saturation. <br>Recommended value range: [0, 50) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. <br>If **saturate** is **undefined**, the saturation effect is reset to **1.0**. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current component. |
+| saturate | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Saturation of the component. The saturation is the ratio of the chromatic component to the achromatic component (gray) in a color. If the value is **1**, the original image is displayed. If the value is greater than **1**, a higher percentage of the chromatic component indicates a higher saturation. If the value is less than **1**, a higher percentage of the achromatic component indicates a lower saturation. <br>Recommended value range: [0, 50) <br>**NOTE:** <br>A value less than 0 evaluates to the value **0**. <br>If **saturate** is **undefined**, the saturation effect is reset to **1.0**. @returns { T } Current component. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 18 dynamic |
 
 ## scale
 
@@ -8498,6 +8592,7 @@ Applies a shadow effect to the component.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) | Yes | Shadow of the component. <br>When the value type is **ShadowOptions**, the blur radius, shadow color, and offset along the x-axis and y-axis can be specified. <br>When the value type is **ShadowStyle**, the shadow style can be specified.<br>**Since:** 7 - 9 |
 | value | [ShadowOptions](arkts-arkui-common-comp-shadowoptions-i.md) &#124; [ShadowStyle](arkts-arkui-common-comp-shadowstyle-e.md) | Yes | Shadow of the component. <br>When the value type is **ShadowOptions**, the blur radius, shadow color, and offset along the x-axis and y-axis can be specified. <br>When the value type is **ShadowStyle**, the shadow style can be specified.<br>**Since:** 10 |
 
 **Return value:**
@@ -8869,6 +8964,7 @@ Anonymous Object Rectification.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | <br>**Since:** 7 - 17 |
 | value | [SweepGradientOptions](arkts-arkui-common-comp-sweepgradientoptions-i.md) | Yes | <br>**Since:** 18 |
 
 **Return value:**

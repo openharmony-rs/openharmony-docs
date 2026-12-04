@@ -35,7 +35,7 @@ Obtains all PluginBundleInfo based on the given hostBundleName and userId. This 
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;PluginBundleInfo&gt;&gt; | Promise used to return the result. If the call succeeds, it returns a list of PluginBundleInfo objects; if the call fails, it returns an error object. |
+| Promise&lt;Array&lt;[PluginBundleInfo](arkts-ability-pluginbundleinfo-i.md)&gt;&gt; | Promise used to return the result. If the call succeeds, it returns a list of PluginBundleInfo objects; if the call fails, it returns an error object. |
 
 **Error codes:**
 

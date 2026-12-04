@@ -28,24 +28,6 @@ declare interface CustomDialogControllerOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## cancel
-
-```TypeScript
-cancel?: () => void
-```
-
-返回、ESC键和点击遮障层弹窗退出时的回调。未设置时不执行任何操作。
-
-**起始版本：** 7
-
-**模型约束：** 此接口可在Stage模型和FA模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-CustomDialogControllerOptions-cancel?: () => void--><!--Device-CustomDialogControllerOptions-cancel?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## adaptToHandedness
 
 ```TypeScript
@@ -218,7 +200,7 @@ borderColor?: ResourceColor | EdgeColors
 
 如果使用borderColor属性，需要和borderWidth属性一起使用。
 
-**类型：** [ResourceColor](arkts-arkui-resourcecolor-t.md) &#124; EdgeColors
+**类型：** [ResourceColor](arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](arkts-arkui-edgecolors-t.md)
 
 **起始版本：** 12
 
@@ -242,7 +224,7 @@ borderStyle?: BorderStyle | EdgeStyles
 
 如果使用borderStyle属性，需要和borderWidth属性一起使用。
 
-**类型：** [BorderStyle](arkts-arkui-borderstyle-e.md) &#124; EdgeStyles
+**类型：** [BorderStyle](arkts-arkui-borderstyle-e.md) &#124; [EdgeStyles](arkts-arkui-edgestyles-t.md)
 
 **起始版本：** 12
 
@@ -270,7 +252,7 @@ borderWidth?: Dimension | EdgeWidths
 
 当弹窗左边框和右边框大于弹窗宽度，弹窗上边框和下边框大于弹窗高度，显示可能不符合预期。
 
-**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; EdgeWidths
+**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; [EdgeWidths](arkts-arkui-edgewidths-t.md)
 
 **起始版本：** 12
 
@@ -308,6 +290,26 @@ builder: any
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## cancel
+
+```TypeScript
+cancel?: () => void
+```
+
+返回、ESC键和点击遮障层弹窗退出时的回调。未设置时不执行任何操作。
+
+**类型：** () =&gt; void
+
+**起始版本：** 7
+
+**模型约束：** 此接口可在Stage模型和FA模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-CustomDialogControllerOptions-cancel?: () => void--><!--Device-CustomDialogControllerOptions-cancel?: () => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## closeAnimation
 
 ```TypeScript
@@ -338,6 +340,26 @@ playMode控制动画播放模式，默认值为PlayMode.Normal，设置为其他
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect?: ColorFilter
+```
+
+为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。取值为[ColorFilter]对象。
+
+**类型：** [ColorFilter](arkts-arkui-colorfilter-c.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-CustomDialogControllerOptions-colorFilterEffect?: ColorFilter--><!--Device-CustomDialogControllerOptions-colorFilterEffect?: ColorFilter-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## cornerRadius
 
 ```TypeScript
@@ -352,7 +374,7 @@ cornerRadius?: Dimension | BorderRadiuses
 
 **说明：** 自定义弹窗默认的背板圆角半径为32vp，如果需要使用cornerRadius属性，请和[borderRadius](../arkts-components/arkts-arkui-common-comp-commonmethod-c.md#borderradius-1)属性一起使用。
 
-**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](arkts-arkui-borderradiuses-t.md)
+**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; BorderRadiuses
 
 **起始版本：** 10
 
@@ -643,7 +665,7 @@ keyboardAvoidMode?: KeyboardAvoidMode
 
 默认值：KeyboardAvoidMode.DEFAULT
 
-**类型：** KeyboardAvoidMode
+**类型：** [KeyboardAvoidMode](arkts-arkui-arkui-uicontext-keyboardavoidmode-e.md)
 
 **默认值：** KeyboardAvoidMode.DEFAULT
 
@@ -795,7 +817,7 @@ offset?: Offset
 
 默认值：{ dx: 0, dy: 0 }
 
-**类型：** [Offset](arkts-arkui-offset-t.md)
+**类型：** Offset
 
 **起始版本：** 7
 
@@ -825,7 +847,7 @@ onDidAppear?: Callback<void>
 
 4.弹窗入场动效未完成时彻底关闭弹窗，动效打断，onDidAppear不会触发。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -849,7 +871,7 @@ onDidDisappear?: Callback<void>
 
 1.正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -875,7 +897,7 @@ onWillAppear?: Callback<void>
 
 2.在onWillAppear内设置改变弹窗显示效果的回调事件，二次弹出生效。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -899,7 +921,7 @@ onWillDisappear?: Callback<void>
 
 1.正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -925,7 +947,7 @@ onWillDismiss?: Callback<DismissDialogAction>
 
 2.在onWillDismiss回调中，不能再做onWillDismiss拦截。
 
-**类型：** Callback&lt;[DismissDialogAction](arkts-arkui-dismissdialogaction-i.md)&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;[DismissDialogAction](arkts-arkui-customdialog-comp-dismissdialogaction-i.md)&gt;
 
 **起始版本：** 12
 

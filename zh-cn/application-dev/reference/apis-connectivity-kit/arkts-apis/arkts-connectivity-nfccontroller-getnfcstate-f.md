@@ -27,13 +27,3 @@ function getNfcState(): NfcState
 | 类型 | 说明 |
 | --- | --- |
 | [NfcState](arkts-connectivity-nfccontroller-nfcstate-e.md) | NFC状态值，详细请见[NfcState](arkts-connectivity-nfccontroller-nfcstate-e.md)枚举值。 |
-
-**示例**
-
-```TypeScript
-import { nfcController } from '@kit.ConnectivityKit';
-
-// 查询nfc状态
-let nfcState: nfcController.NfcState = nfcController.getNfcState();
-console.info("nfcController on callback nfcstate: " + nfcState);
-```

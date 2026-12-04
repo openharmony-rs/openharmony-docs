@@ -28,6 +28,8 @@ complete?: () => void
 
 接口调用结束的回调函数。
 
+**类型：** () =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 9
@@ -37,55 +39,6 @@ complete?: () => void
 <!--Device-DownloadRequestOptions-complete?: () => void--><!--Device-DownloadRequestOptions-complete?: () => void-End-->
 
 **系统能力：** SystemCapability.MiscServices.Download
-
-## fail
-
-```TypeScript
-fail?: (data: any, code: number) => void
-```
-
-Called when downloading fails.
-
-**起始版本：** 3
-
-**废弃版本：** 9
-
-**替代接口：** [on](arkts-basicservices-agent-task-i.md#on)
-
-<!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void--><!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void-End-->
-
-**系统能力：** SystemCapability.MiscServices.Download
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | any | 是 |  |
-| code | number | 是 |  |
-
-## success
-
-```TypeScript
-success?: (data: DownloadResponse) => void
-```
-
-Called when the files are successfully downloaded.
-
-**起始版本：** 3
-
-**废弃版本：** 9
-
-**替代接口：** [on](arkts-basicservices-agent-task-i.md#on)
-
-<!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void--><!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void-End-->
-
-**系统能力：** SystemCapability.MiscServices.Download
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [DownloadResponse](arkts-basicservices-system-request-downloadresponse-i.md) | 是 |  |
 
 ## description
 
@@ -104,6 +57,26 @@ Download description. The default value is the file name.
 **替代接口：** [description](arkts-basicservices-agent-config-i.md#description)
 
 <!--Device-DownloadRequestOptions-description?: string--><!--Device-DownloadRequestOptions-description?: string-End-->
+
+**系统能力：** SystemCapability.MiscServices.Download
+
+## fail
+
+```TypeScript
+fail?: (data: any, code: number) => void
+```
+
+Called when downloading fails.
+
+**类型：** (data: any, code: number) =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 9
+
+**替代接口：** [on](arkts-basicservices-agent-task-i.md#on)
+
+<!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void--><!--Device-DownloadRequestOptions-fail?: (data: any, code: number) => void-End-->
 
 **系统能力：** SystemCapability.MiscServices.Download
 
@@ -144,6 +117,26 @@ Request header.
 **替代接口：** [headers](arkts-basicservices-agent-config-i.md#headers)
 
 <!--Device-DownloadRequestOptions-header?: string--><!--Device-DownloadRequestOptions-header?: string-End-->
+
+**系统能力：** SystemCapability.MiscServices.Download
+
+## success
+
+```TypeScript
+success?: (data: DownloadResponse) => void
+```
+
+Called when the files are successfully downloaded.
+
+**类型：** (data: DownloadResponse) =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 9
+
+**替代接口：** [on](arkts-basicservices-agent-task-i.md#on)
+
+<!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void--><!--Device-DownloadRequestOptions-success?: (data: DownloadResponse) => void-End-->
 
 **系统能力：** SystemCapability.MiscServices.Download
 

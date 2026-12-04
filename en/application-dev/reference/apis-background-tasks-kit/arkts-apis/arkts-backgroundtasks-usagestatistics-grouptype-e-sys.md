@@ -4,7 +4,7 @@
 export enum GroupType
 ```
 
-Declares group type.
+Enumerates the application group types.
 
 **Since:** 9
 
@@ -20,7 +20,7 @@ Declares group type.
 ALIVE_GROUP = 10
 ```
 
-Indicates the alive group.
+Group of active applications.
 
 **Since:** 9
 
@@ -36,7 +36,7 @@ Indicates the alive group.
 DAILY_GROUP = 20
 ```
 
-Indicates the daily group.
+Group of frequently used applications that are not in the active state.
 
 **Since:** 9
 
@@ -52,7 +52,7 @@ Indicates the daily group.
 FIXED_GROUP = 30
 ```
 
-Indicates the fixed group.
+Group of applications that are used periodically but not every day.
 
 **Since:** 9
 
@@ -68,7 +68,7 @@ Indicates the fixed group.
 LIMITED_GROUP = 50
 ```
 
-Indicates the limit group.
+Group of restricted applications.
 
 **Since:** 9
 
@@ -84,7 +84,7 @@ Indicates the limit group.
 NEVER_GROUP = 60
 ```
 
-Indicates the never group.
+Group of applications that have been installed but never run.
 
 **Since:** 9
 
@@ -100,7 +100,7 @@ Indicates the never group.
 RARE_GROUP = 40
 ```
 
-Indicates the rare group.
+Group of rarely used applications.
 
 **Since:** 9
 

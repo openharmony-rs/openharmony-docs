@@ -104,7 +104,7 @@ cachedCount(value: number)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 预加载子组件个数。<br>默认值：1<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 |
+| value | number | 是 | 预加载子组件个数。<br>默认值：1<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 @returns { SwiperAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**适用版本：** 10 |
 
 ## cachedCount
 
@@ -134,8 +134,8 @@ cachedCount(count: number, isShown: boolean)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| count | number | 是 | 预加载子组件个数。<br>默认值：1<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 |
-| isShown | boolean | 是 | 预加载范围内的节点是否进行绘制，不下渲染树。<br>true：预加载范围内的节点进行绘制；false：预加载范围内的节点不进行绘制。<br>传入非法值时，按false处理。 |
+| count | number | 是 | 预加载子组件个数。<br>默认值：1<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 @param { boolean } isShown - 预加载范围内的节点是否进行绘制，不下渲染树。<br>true：预加载范围内的节点进行绘制；false：预加载范围内的节点不进行绘制。<br>传入非法值时，按false处理。 @returns { SwiperAttribute } the attribute of the swiper. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 15 dynamic |
+| isShown | boolean | 是 |  |
 
 ## cachedCount
 
@@ -147,7 +147,7 @@ cachedCount(count: number, options: CachedCountOptions)
 
 > **说明：** 
 
-> - 当options的independent设置为true时，预加载子组件个数按count个数计算，与displayCount的分组swipeByGroup计算解耦。例如cachedCount的count为1时，会将当前显示子节点的前一个和后一个子组件预加载。
+> - 当options的independent设置为true时，预加载子组件个数按count个数计算，与[displayCount](#displaycount-1)的分组swipeByGroup计算解耦。例如cachedCount的count为1时，会将当前显示子节点的前一个和后一个子组件预加载。
 > 
 > - 当displayCount的swipeByGroup参数设为true，且options的independent为false（默认值）时，预加载子组件个数以组为基本单位。例如cachedCount的count为1，displayCount的value为2，displayCount的swipeByGroup为true时，会将当前显示组的前一组和后一组的各两个子组件预加载。
 > 
@@ -169,8 +169,8 @@ cachedCount(count: number, options: CachedCountOptions)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| count | number | 是 | 预加载子组件个数。<br>。<br>取值范围：[0, +∞)。 |
-| options | [CachedCountOptions](arkts-arkui-swiper-comp-cachedcountoptions-i.md) | 是 | 预加载子组件的配置选项。对象属性包括：isShown（预加载范围内的节点是否进行绘制）和independent（是否按实际子组件个数计算）。 |
+| count | number | 是 | 预加载子组件个数。<br>。<br>取值范围：[0, +∞)。 @param { CachedCountOptions } options - 预加载子组件的配置选项。对象属性包括：isShown（预加载范围内的节点是否进行绘制）和independent（是否按实际子组件个数计算）。 @returns { SwiperAttribute } the attribute of the swiper. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 24 dynamic |
+| options | [CachedCountOptions](arkts-arkui-swiper-comp-cachedcountoptions-i.md) | 是 |  |
 
 ## curve
 
@@ -194,7 +194,8 @@ curve(value: Curve | string | ICurve)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Curve &#124; string &#124; ICurve | 是 | Swiper的动画曲线。<br>string类型来源[curves.init](../arkts-apis/arkts-arkui-curves-init-f.md)，[curves.steps](../arkts-apis/arkts-arkui-curves-steps-f.md)，[curves.cubicBezier](../arkts-apis/arkts-arkui-curves-cubicbezier-f.md)，[curves.spring](../arkts-apis/arkts-arkui-curves-spring-f.md)函数从API version 9开始废弃，推荐使用Curve和ICurve类型。<br>默认值：[interpolatingSpring](../arkts-apis/arkts-arkui-curves-interpolatingspring-f.md)(-1, 1, 328, 34)<br>**适用版本：** 8 - 9 |
+| value | Curve &#124; string | 是 | Animation curve.<br>The **string** type is deprecated since API version 9 (see [curves.init](../arkts-apis/arkts-arkui-curves-init-f.md), [curves.steps](../arkts-apis/arkts-arkui-curves-steps-f.md), [curves.cubicBezier](../arkts-apis/arkts-arkui-curves-cubicbezier-f.md), and [curves.spring](../arkts-apis/arkts-arkui-curves-spring-f.md)). Use **Curve** or **ICurve** instead.<br>Default value: **[interpolatingSpring](../arkts-apis/arkts-arkui-curves-interpolatingspring-f.md)(-1, 1, 328, 34)**.<br>**适用版本：** 8 - 9 |
+| value | Curve &#124; string &#124; [ICurve](arkts-arkui-common-comp-icurve-i.md) | 是 | Swiper的动画曲线。<br>string类型来源[curves.init](../arkts-apis/arkts-arkui-curves-init-f.md)，[curves.steps](../arkts-apis/arkts-arkui-curves-steps-f.md)，[curves.cubicBezier](../arkts-apis/arkts-arkui-curves-cubicbezier-f.md)，[curves.spring](../arkts-apis/arkts-arkui-curves-spring-f.md)函数从API version 9开始废弃，推荐使用Curve和ICurve类型。<br>默认值：[interpolatingSpring](../arkts-apis/arkts-arkui-curves-interpolatingspring-f.md)(-1, 1, 328, 34)<br>**适用版本：** 8 - 9 |
 
 ## customContentTransition
 
@@ -337,6 +338,7 @@ displayCount(value: number | string | SwiperAutoFill, swipeByGroup?: boolean)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string | 是 | Number of elements to display per page.<br> Default value: **1**<br>Value range: (0, +∞). If this parameter is set to a value less than or equal to 0, the default value is used.<br>**适用版本：** 8 - 9 |
 | value | number &#124; string &#124; [SwiperAutoFill](arkts-arkui-swiper-comp-swiperautofill-i.md) | 是 | 视窗内显示的子元素个数。<br> 默认值：1<br>取值范围：(0, +∞)，设置小于等于0的值时，按照默认值处理。<br>**适用版本：** 8 - 9 |
 | swipeByGroup | boolean | 否 | 是否按组进行翻页。如果设为true，在翻页时会按组进行翻页，每组内子元素的数量为displayCount value的值；如果为false，则为默认翻页行为，即按照子元素进行翻页。<br> 默认值：false<br>**适用版本：** 11 |
 
@@ -356,7 +358,7 @@ displayCount(value: number | string | SwiperAutoFill | ItemFillPolicy, swipeByGr
 
 使用ItemFillPolicy类型时，子元素主轴宽度会基于Swiper主轴宽度适应。将根据Swiper组件宽度对应断点类型确定显示个数。例如，设置断点类型为ItemFillPolicy.BREAKPOINT_DEFAULT时，在组件宽度相当于sm及更小断点区间时显示1列，相当于md断点区间时显示2列，相当于lg及更大断点区间时显示3列。
 
-参数说明参考[displayCount](#displaycount-1)。
+参数说明参考[displayCount](#displaycount)。
 
 **起始版本：** 22
 
@@ -383,7 +385,7 @@ displayCount(value: number | string | SwiperAutoFill | ItemFillPolicy, swipeByGr
 displayMode(value: SwiperDisplayMode)
 ```
 
-设置主轴方向上元素排列的模式，优先以[displayCount](#displaycount-1)设置的个数显示，displayCount未设置时本属性生效。
+设置主轴方向上元素排列的模式，优先以[displayCount](#displaycount)设置的个数显示，displayCount未设置时本属性生效。
 
 **起始版本：** 7
 
@@ -425,7 +427,7 @@ curve默认曲线为[interpolatingSpring](../arkts-apis/arkts-arkui-curves-inter
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 子组件切换的动画时长。<br>默认值：400<br>单位：毫秒<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 |
+| value | number | 是 | 子组件切换的动画时长。<br>默认值：400<br>单位：毫秒<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 @returns { SwiperAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**适用版本：** 10 |
 
 ## effectMode
 
@@ -499,6 +501,7 @@ indicator(value: DotIndicator | DigitIndicator | boolean)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | boolean | 是 | Style of the navigation indicator.<br> - **DotIndicator**: dot-style indicator.<br> - **DigitIndicator**: digit-style indicator.<br> - **boolean**: whether to enable the navigation indicator. **true** to enable, **false** otherwise.<br> Default value: **true**<br> Default style: **DotIndicator**<br>**适用版本：** 7 - 9 |
 | value | [DotIndicator](arkts-arkui-swiper-comp-dotindicator-c.md) &#124; [DigitIndicator](arkts-arkui-swiper-comp-digitindicator-c.md) &#124; boolean | 是 | 导航点指示器样式。<br> - DotIndicator：圆点指示器样式，适用于展示简洁的位置提示。<br> - DigitIndicator：数字指示器样式，适用于需要明确显示当前位置的场景。<br> - boolean：是否启用导航点指示器。设置为true启用，false不启用。<br>默认值：true<br>默认类型：DotIndicator<br>**适用版本：** 7 - 9 |
 
 ## indicator
@@ -577,7 +580,7 @@ interval(value: number)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number | 是 | 自动播放时播放的时间间隔。当该值小于[duration](#duration)属性值时，翻页完成后会立即开始下一次轮播。<br>默认值：3000<br>单位：毫秒<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 |
+| value | number | 是 | 自动播放时播放的时间间隔。当该值小于[duration](#duration)属性值时，翻页完成后会立即开始下一次轮播。<br>默认值：3000<br>单位：毫秒<br>取值范围：[0, +∞)，设置小于0的值时，按照默认值处理。 @returns { SwiperAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**适用版本：** 10 |
 
 ## itemSpace
 
@@ -603,7 +606,7 @@ itemSpace(value: number | string)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string | 是 | 子组件与子组件之间间隙。<br>默认值：0<br>取值范围：[0, +∞)，当设置数值小于0或超出Swiper组件宽度范围时，按照默认值处理。 |
+| value | number &#124; string | 是 | 子组件与子组件之间间隙。<br>默认值：0<br>取值范围：[0, +∞)，当设置数值小于0或超出Swiper组件宽度范围时，按照默认值处理。 @returns { SwiperAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**适用版本：** 10 |
 
 ## loop
 
@@ -637,7 +640,7 @@ maintainVisibleContentPosition(enabled: boolean)
 
 设置显示区域上方或前方插入或删除数据时是否保持可见内容位置不变。适用于使用单一[LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md)作为Swiper子节点的情况，通过LazyForEach的[onDataAdd](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondataadd)、[onDataDelete](arkts-arkui-lazyforeach-comp-datachangelistener-i.md#ondatadelete)等接口修改数据源。其他场景下，显示区域上方或前方插入或删除数据，可见内容位置会变化。
 
-在[displayCount](#displaycount-1)属性的swipeByGroup参数设置为true，即按组翻页生效时，一次在显示区域上方或前方插入或删除数据，且插入或删除的是一组节点数量倍数的数据量时，才能保持可见内容位置不变，否则可见内容位置可能会随每组数据重新分组改变。
+在[displayCount](#displaycount)属性的swipeByGroup参数设置为true，即按组翻页生效时，一次在显示区域上方或前方插入或删除数据，且插入或删除的是一组节点数量倍数的数据量时，才能保持可见内容位置不变，否则可见内容位置可能会随每组数据重新分组改变。
 
 **起始版本：** 20
 
@@ -692,7 +695,7 @@ nestedScroll(value: SwiperNestedScrollMode)
 nextMargin(value: Length, ignoreBlank?: boolean)
 ```
 
-设置后边距，用于露出后一项的一小部分，使用效果可以参考示例1设置导航点交互及翻页动效。仅当Swiper子组件的布局方式为拉伸时生效，主要包括两种场景：1、displayMode属性设置为SwiperDisplayMode.STRETCH；2、displayCount属性设置为number类型。
+设置后边距，用于露出后一项的一小部分，使用效果可以参考[示例1设置导航点交互及翻页动效](../../../reference/apis-arkui/arkui-ts/ts-container-swiper.md#示例1设置导航点交互及翻页动效)。仅当Swiper子组件的布局方式为拉伸时生效，主要包括两种场景：1、displayMode属性设置为SwiperDisplayMode.STRETCH；2、displayCount属性设置为number类型。
 
 当主轴方向为横向布局时，nextMargin或prevMargin中任意一个大于子组件测算的宽度，nextMargin和prevMargin均不显示。
 
@@ -745,6 +748,7 @@ onAnimationEnd(event: OnSwiperAnimationEndCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered when the page transition animation ends.<br>**适用版本：** 9 - 17 |
 | event | [OnSwiperAnimationEndCallback](arkts-arkui-swiper-comp-onswiperanimationendcallback-t.md) | 是 | 切换动画结束时触发的回调。<br>**适用版本：** 18 |
 
 ## onAnimationStart
@@ -776,6 +780,7 @@ onAnimationStart(event: OnSwiperAnimationStartCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered when the page transition animation starts.<br>**适用版本：** 9 - 17 |
 | event | [OnSwiperAnimationStartCallback](arkts-arkui-swiper-comp-onswiperanimationstartcallback-t.md) | 是 | 切换动画开始时触发的回调。<br>**适用版本：** 18 |
 
 ## onChange
@@ -807,7 +812,8 @@ Swiper组件结合LazyForEach使用时，不能在onChange事件里触发子页�
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | 是 | 当前显示元素的索引。<br>**适用版本：** 18 |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Index of the currently displayed element.<br>**适用版本：** 7 - 17 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | 是 | 当前显示元素的索引。<br>**适用版本：** 18 |
 
 ## onContentDidScroll
 
@@ -895,6 +901,7 @@ onGestureSwipe(event: OnSwiperGestureSwipeCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Callback triggered on a frame-by-frame basis when the page is turned by a swipe. **onGestureSwipe** is called after **onTouch**. For post-release operations, consider using [onAnimationStart](#onanimationstart).<br>**适用版本：** 10 - 17 |
 | event | [OnSwiperGestureSwipeCallback](arkts-arkui-swiper-comp-onswipergestureswipecallback-t.md) | 是 | 在页面跟手滑动过程中，逐帧触发的回调。onGestureSwipe回调触发时机在onTouch之后，如果需要在离手后执行操作建议使用[onAnimationStart](#onanimationstart)。<br>**适用版本：** 18 |
 
 ## onScrollStateChanged
@@ -921,7 +928,7 @@ Swiper滑动状态变化事件回调，在跟手滑动、离手动画、停止�
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;[ScrollState](arkts-arkui-list-comp-scrollstate-e.md)&gt; | 是 | 滑动状态变化的回调。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[ScrollState](arkts-arkui-list-comp-scrollstate-e.md)&gt; | 是 | 滑动状态变化的回调。 |
 
 ## onSelected
 
@@ -947,7 +954,7 @@ onSelected(event: Callback<number>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | 是 | 当前选中元素的索引。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | 是 | 当前选中元素的索引。 |
 
 ## onUnselected
 
@@ -973,7 +980,7 @@ onUnselected(event: Callback<number>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | 是 | 将要隐藏元素的索引。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | 是 | 将要隐藏元素的索引。 |
 
 ## pageFlipMode
 
@@ -1007,7 +1014,7 @@ pageFlipMode(mode: Optional<PageFlipMode>)
 prevMargin(value: Length, ignoreBlank?: boolean)
 ```
 
-设置前边距，用于露出前一项的一小部分，使用效果可以参考示例1设置导航点交互及翻页动效。仅当Swiper子组件的布局方式为拉伸时生效，主要包括两种场景：1、displayMode属性设置为SwiperDisplayMode.STRETCH；2、displayCount属性设置为number类型。
+设置前边距，用于露出前一项的一小部分，使用效果可以参考[示例1设置导航点交互及翻页动效](../../../reference/apis-arkui/arkui-ts/ts-container-swiper.md#示例1设置导航点交互及翻页动效)。仅当Swiper子组件的布局方式为拉伸时生效，主要包括两种场景：1、displayMode属性设置为SwiperDisplayMode.STRETCH；2、displayCount属性设置为number类型。
 
 当主轴方向为横向布局时，nextMargin/prevMargin中任意一个大于子组件测算的宽度，nextMargin和prevMargin均不显示。
 
@@ -1071,13 +1078,13 @@ indicatorStyle(value?: IndicatorStyle)
 > **说明：** 
 
 > 从API version 8开始支持，从API version 10开始废弃，建议使用
-> [indicator](#indicator-1)替代。
+> [indicator](#indicator)替代。
 
 **起始版本：** 8
 
 **废弃版本：** 10
 
-**替代接口：** [indicator](#indicator-1)(value: DotIndicator | DigitIndicator | boolean)
+**替代接口：** [indicator](#indicator)(value: DotIndicator | DigitIndicator | boolean)
 
 <!--Device-SwiperAttribute-indicatorStyle(value?: IndicatorStyle): SwiperAttribute--><!--Device-SwiperAttribute-indicatorStyle(value?: IndicatorStyle): SwiperAttribute-End-->
 

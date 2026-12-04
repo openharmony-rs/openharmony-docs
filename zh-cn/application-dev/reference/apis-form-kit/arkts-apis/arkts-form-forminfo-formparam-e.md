@@ -138,6 +138,24 @@ FORM_RENDERING_MODE_KEY = 'ohos.extra.param.key.form_rendering_mode'
 
 **系统能力：** SystemCapability.Ability.Form
 
+## HAS_REMINDER_AGENT_REFRESH_DATA_KEY
+
+```TypeScript
+HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'
+```
+
+表示卡片刷新有代理提醒刷新数据其表示为want：{"parameters":{HAS_REMINDER_AGENT_REFRESH_DATA_KEY: true}}
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-FormParam-HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'--><!--Device-FormParam-HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'-End-->
+
+**系统能力：** SystemCapability.Ability.Form
+
 ## HEIGHT_KEY
 
 ```TypeScript

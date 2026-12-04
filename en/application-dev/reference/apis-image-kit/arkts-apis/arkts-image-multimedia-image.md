@@ -230,6 +230,7 @@ import { image } from '@kit.ImageKit';
 | [PixelMapFormat](arkts-image-image-pixelmapformat-e.md) | Enumerates the pixel formats of images. |
 | [PngPropertyKey](arkts-image-image-pngpropertykey-e.md) | Enumerates the properties available for the metadata of a PNG image. |
 | [PropertyKey](arkts-image-image-propertykey-e.md) | Enumerates the types of Exchangeable Image File Format (Exif) data of an image. |
+| [PurgeableMode](arkts-image-image-purgeablemode-e.md) | Purgeable memory modes requested when decoding a PixelMap. |
 | [ScaleMode](arkts-image-image-scalemode-e.md) | Enumerates the scale modes of images. |
 | [TiffPropertyKey](arkts-image-image-tiffpropertykey-e.md) | Enumerates the properties available for the metadata of a TIFF image. |
 | [WebPPropertyKey](arkts-image-image-webppropertykey-e.md) | Enumerates the properties available for the metadata of a WebP image. |

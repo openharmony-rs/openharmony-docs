@@ -22,6 +22,32 @@ This API inherits from [CounterV2InlineStyleOptions](arkts-arkui-arkui-advanced-
 import { CounterV2Component, CounterV2Options, CounterV2DateData, CounterV2Type } from '@kit.ArkUI';
 ```
 
+## label
+
+```TypeScript
+label?: ResourceStr
+```
+
+Description text of **CounterV2**.
+
+Default value: ''
+
+Note: Pass this parameter when description text (such as price and quantity) needs to be displayed next to **CounterV2**.
+
+When the value is **undefined**, the default value is used.
+
+**Type:** [ResourceStr](arkts-arkui-resourcestr-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-CounterV2NumberStyleOptions-label?: ResourceStr--><!--Device-CounterV2NumberStyleOptions-label?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## onBlurDecrease
 
 ```TypeScript
@@ -35,6 +61,8 @@ Use scenario: Pass this callback when custom operations (such as validating inpu
 Default value: **undefined**, indicating that this callback is not triggered.
 
 When the value is **undefined**, the default value is used.
+
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
 
 **Since:** 26.0.0
 
@@ -60,6 +88,8 @@ Default value: **undefined**, indicating that this callback is not triggered.
 
 When the value is **undefined**, the default value is used.
 
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -83,6 +113,8 @@ Use scenario: Pass this callback when custom operations (such as changing styles
 Default value: **undefined**, indicating that this callback is not triggered.
 
 When the value is **undefined**, the default value is used.
+
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
 
 **Since:** 26.0.0
 
@@ -108,6 +140,8 @@ Default value: **undefined**, indicating that this callback is not triggered.
 
 When the value is **undefined**, the default value is used.
 
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -115,31 +149,5 @@ When the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-CounterV2NumberStyleOptions-onFocusIncrease?: VoidCallback--><!--Device-CounterV2NumberStyleOptions-onFocusIncrease?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## label
-
-```TypeScript
-label?: ResourceStr
-```
-
-Description text of **CounterV2**.
-
-Default value: ''
-
-Note: Pass this parameter when description text (such as price and quantity) needs to be displayed next to **CounterV2**.
-
-When the value is **undefined**, the default value is used.
-
-**Type:** [ResourceStr](arkts-arkui-resourcestr-t.md)
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-CounterV2NumberStyleOptions-label?: ResourceStr--><!--Device-CounterV2NumberStyleOptions-label?: ResourceStr-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

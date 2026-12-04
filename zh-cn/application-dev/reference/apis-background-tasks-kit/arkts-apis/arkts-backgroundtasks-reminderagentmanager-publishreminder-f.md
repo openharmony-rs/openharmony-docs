@@ -18,7 +18,8 @@ function publishReminder(reminderReq: ReminderRequest, callback: AsyncCallback<n
 > 
 > 该接口需要申请通知弹窗权限
 > [notificationManager.requestEnableNotification](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager-requestenablenotification-f.md#requestenablenotification-2)
-> 后调用。 &gt;
+> 后调用。
+> 
 
 **起始版本：** 9
 
@@ -77,7 +78,8 @@ function publishReminder(reminderReq: ReminderRequest): Promise<number>
 > 
 > 该接口需要申请通知弹窗权限
 > [notificationManager.requestEnableNotification](../../apis-notification-kit/arkts-apis/arkts-notification-notificationmanager-requestenablenotification-f.md#requestenablenotification-2)
-> 后调用。 &gt;
+> 后调用。
+> 
 
 **起始版本：** 9
 

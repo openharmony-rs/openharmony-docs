@@ -28,6 +28,12 @@ RowSplit()
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [RowSplitAttribute](arkts-arkui-rowsplit-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)。 |
+
 ## 示例
 
 RowSplit的基本用法。实现分割线可拖动的横向布局。

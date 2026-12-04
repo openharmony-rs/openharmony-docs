@@ -363,39 +363,6 @@ Permanently deletes assets from the trash.
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 | 14000016 | Operation Not Support |
 
-<!--Del-->
-**Examples**
-
-For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  console.info('deleteAssetsWithUriDemo');
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.TRASH);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = new photoAccessHelper.MediaAlbumChangeRequest(album);
-    albumChangeRequest.deleteAssetsWithUri([asset.uri]);
-    await phAccessHelper.applyChanges(albumChangeRequest);
-    console.info('succeed to deleteAssets permanently');
-  } catch (err) {
-    console.error(`deleteAssetsWithUriDemo failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
-
 ## dismiss
 
 ```TypeScript
@@ -452,7 +419,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 dismissAssets(assets: Array<PhotoAsset>): void
 ```
 
-Removes assets from this portrait album or group photo album.
+Removes assets from this portrait album or group photo album. Starting from API version 26.1.0, this API also supports removing images from pet albums, human-pet group photo albums, and pet group photo albums.
 
 **Since:** 11
 
@@ -522,7 +489,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 mergeAlbum(target: Album): void
 ```
 
-Merges two portrait albums.
+Merges two portrait albums. Starting from API version 26.1.0, this API also supports merging two pet albums.
 
 **Since:** 11
 
@@ -685,47 +652,6 @@ Moves assets in an album to another album.
 | 13900020 | Invalid argument. Possible causes: <br>This operation is not supported for assets in shared albums. |
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 | 14000016 | Operation Not Support |
-
-<!--Del-->
-**Examples**
-
-For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  console.info('moveAssetsWithUriDemo');
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.USER, photoAccessHelper.AlbumSubtype.USER_GENERIC);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-    if (asset === undefined) {
-      console.error('asset is undefined');
-      return;
-    }
-    if (albumFetchResult.isAfterLast()) {
-      console.error('lack of album to be moved into');
-      return;
-    }
-    let nextAlbum: photoAccessHelper.Album = await albumFetchResult.getNextObject();
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = new photoAccessHelper.MediaAlbumChangeRequest(album);
-    albumChangeRequest.moveAssetsWithUri([asset.uri], nextAlbum);
-    await phAccessHelper.applyChanges(albumChangeRequest);
-    console.info('moveAssetsWithUri successfully');
-  } catch (err) {
-    console.error(`moveAssetsWithUriDemo failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
 
 ## operateAttribute
 
@@ -961,39 +887,6 @@ Restores the assets corresponding to the specified URI string array from the tra
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 | 14000016 | Operation Not Support |
 
-<!--Del-->
-**Examples**
-
-For details about how to create a phAccessHelper instance, see the example provided in [photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper).
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  console.info('recoverAssetsWithUriDemo');
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.TRASH);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = new photoAccessHelper.MediaAlbumChangeRequest(album);
-    albumChangeRequest.recoverAssetsWithUri([asset.uri]);
-    await phAccessHelper.applyChanges(albumChangeRequest);
-    console.info('recoverAssetsWithUri successfully');
-  } catch (err) {
-    console.error(`recoverAssetsWithUriDemo failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
-
 ## resetCoverUri
 
 ```TypeScript
@@ -1070,7 +963,7 @@ set album name by filemanger.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| name | string | Yes | Album name to set. <br>Value range:1-255 <br>Album name parameter specifications: The album name contains 1 to 255 characters. Invalid English characters, including: \ /: *? "'`&lt; &gt; &#124; {} []It is not allowed to name only. or.. English characters are case insensitive. The album name must be unique. |
+| name | string | Yes | Album name to set. <br>Value range:1-255 <br>Album name parameter specifications: The album name contains 1 to 255 characters. It must not contain the following invalid characters: \ /: *? "'`&lt; &gt; &#124; {} []It is not allowed to name only. or.. English characters are case insensitive. The album name must be unique. |
 
 **Error codes:**
 
@@ -1185,7 +1078,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 setDisplayLevel(displayLevel: number): void
 ```
 
-Sets the display level of the portrait album.
+Sets the display level of the portrait album. Starting from API version 26.1.0, this API also supports setting the display level of pet albums.
 
 **Since:** 11
 
@@ -1199,7 +1092,7 @@ Sets the display level of the portrait album.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| displayLevel | number | Yes | Display level to set. The options are as follows: <br>**0**: unfavorite the portrait album. <br>**1**: set the portrait album as the first to display. <br>**2**: do not display the portrait album as the first one. <br>**3**: favorite the portrait album. |
+| displayLevel | number | Yes | Display level to set for a portrait album or pet album. The options are as follows: <br>**0**: unfavorite this album. <br>**1**: set this album to appear on the first screen. <br>**2**: set this album to appear on the More screen. <br>**3**: set this album to appear on the Favorites screen. |
 
 **Error codes:**
 

@@ -20,28 +20,6 @@ export declare class OperateIconV2
 import { ComposeListItemV2, ContentItemV2, ContentItemV2Options, IconTypeV2, OperateButtonV2, OperateButtonV2Options, OperateCheckV2, OperateCheckV2Options, OperateIconV2, OperateIconV2Options, OperateItemV2, OperateItemV2Options } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-public action?: OnActionCallback
-```
-
-列表项右侧图标/箭头点击回调。
-
-默认不设置或设置为undefined时，点击图标/箭头不触发回调。
-
-**起始版本：** 26.0.0
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-OperateIconV2-public action?: OnActionCallback--><!--Device-OperateIconV2-public action?: OnActionCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## constructor
 
 ```TypeScript
@@ -147,6 +125,30 @@ public accessibilityText?: ResourceStr
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-OperateIconV2-public accessibilityText?: ResourceStr--><!--Device-OperateIconV2-public accessibilityText?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+public action?: OnActionCallback
+```
+
+列表项右侧图标/箭头点击回调。
+
+默认不设置或设置为undefined时，点击图标/箭头不触发回调。
+
+**类型：** [OnActionCallback](arkts-arkui-composelistitemv2-onactioncallback-t.md)
+
+**起始版本：** 26.0.0
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-OperateIconV2-public action?: OnActionCallback--><!--Device-OperateIconV2-public action?: OnActionCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

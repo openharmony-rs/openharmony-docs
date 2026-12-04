@@ -4,7 +4,7 @@
 type AttributeWithTagCb = (tagName: string, key: string, value: string) => boolean
 ```
 
-The type of ParseOptions attributeWithTagCallbackFunction.
+The type of ParseOptions attributeWithTagCallbackFunction.All three string parameters are automatically extracted by the XML parser during parsing and cannot be directly customized by developers. Developers can only determine how to handle these existing attributes through the return value of the callback function.
 
 **Since:** 20
 

@@ -21,129 +21,6 @@ declare interface CalendarDialogOptions extends CalendarOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## onCancel
-
-```TypeScript
-onCancel?: VoidCallback
-```
-
-点击弹窗中的“取消”按钮时触发该回调。
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-CalendarDialogOptions-onCancel?: VoidCallback--><!--Device-CalendarDialogOptions-onCancel?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidAppear
-
-```TypeScript
-onDidAppear?: VoidCallback
-```
-
-弹窗弹出后的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 在onDidAppear内设置改变显示效果的回调事件，再次调用show时生效。
-> 
-> 3. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
-> 
-> 4. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
-
-> **选取指导：**
-> 
-> - onWillAppear：适合在弹窗显示前准备数据、重置状态。
-> - onDidAppear：适合在弹窗完全显示后执行动画、发起网络请求、设置焦点等需要弹窗可见才能进行的操作。
-> - onWillDisappear：适合在弹窗消失前保存数据、清理资源、取消网络请求。
-> - onDidDisappear：适合在弹窗完全消失后执行清理工作、重置状态、恢复其他UI。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidDisappear
-
-```TypeScript
-onDidDisappear?: VoidCallback
-```
-
-弹窗消失后的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillAppear
-
-```TypeScript
-onWillAppear?: VoidCallback
-```
-
-弹窗显示动效前的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 在onWillAppear内设置改变弹窗显示效果的回调事件，二次弹出生效。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillDisappear
-
-```TypeScript
-onWillDisappear?: VoidCallback
-```
-
-弹窗退出动效前的事件回调。
-
-> **说明：** 
-> 
-> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
-> 
-> 2. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## acceptButtonStyle
 
 ```TypeScript
@@ -436,7 +313,7 @@ onAccept?: Callback<Date>
 
 回调函数的参数表示选中的日期值。
 
-**类型：** Callback&lt;Date&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **起始版本：** 10
 
@@ -445,6 +322,26 @@ onAccept?: Callback<Date>
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-CalendarDialogOptions-onAccept?: Callback<Date>--><!--Device-CalendarDialogOptions-onAccept?: Callback<Date>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: VoidCallback
+```
+
+点击弹窗中的“取消”按钮时触发该回调。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-CalendarDialogOptions-onCancel?: VoidCallback--><!--Device-CalendarDialogOptions-onCancel?: VoidCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -458,7 +355,7 @@ onChange?: Callback<Date>
 
 回调函数的参数表示选中的日期值。
 
-**类型：** Callback&lt;Date&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **起始版本：** 10
 
@@ -467,6 +364,119 @@ onChange?: Callback<Date>
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-CalendarDialogOptions-onChange?: Callback<Date>--><!--Device-CalendarDialogOptions-onChange?: Callback<Date>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidAppear
+
+```TypeScript
+onDidAppear?: VoidCallback
+```
+
+弹窗弹出后的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 在onDidAppear内设置改变显示效果的回调事件，再次调用show时生效。
+> 
+> 3. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
+> 
+> 4. 当弹窗入场动效未完成时关闭弹窗，该回调不会触发。
+
+> **选取指导：**
+> 
+> - onWillAppear：适合在弹窗显示前准备数据、重置状态。
+> - onDidAppear：适合在弹窗完全显示后执行动画、发起网络请求、设置焦点等需要弹窗可见才能进行的操作。
+> - onWillDisappear：适合在弹窗消失前保存数据、清理资源、取消网络请求。
+> - onDidDisappear：适合在弹窗完全消失后执行清理工作、重置状态、恢复其他UI。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidDisappear
+
+```TypeScript
+onDidDisappear?: VoidCallback
+```
+
+弹窗消失后的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillAppear
+
+```TypeScript
+onWillAppear?: VoidCallback
+```
+
+弹窗显示动效前的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 在onWillAppear内设置改变弹窗显示效果的回调事件，二次弹出生效。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillDisappear
+
+```TypeScript
+onWillDisappear?: VoidCallback
+```
+
+弹窗退出动效前的事件回调。
+
+> **说明：** 
+> 
+> 1. 正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;(onAccept/onCancel/onChange)&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
+> 
+> 2. 快速连续触发弹出与关闭时，存在onWillDisappear在onDidAppear前生效。
+
+**类型：** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

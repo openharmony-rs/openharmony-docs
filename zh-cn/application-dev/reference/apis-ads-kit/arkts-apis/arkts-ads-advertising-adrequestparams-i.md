@@ -82,7 +82,7 @@ adId: string
 
 广告位ID。
 
-说明：getAdRequestBody接口可以不传该参数。
+说明：[getAdRequestBody](arkts-ads-advertising-getadrequestbody-f.md)接口可以不传该参数。
 
 **类型：** string
 

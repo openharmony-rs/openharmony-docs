@@ -12,6 +12,22 @@ enum FeatureForDevice
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
+## ADVANCED_MESSAGE
+
+```TypeScript
+ADVANCED_MESSAGE = 55
+```
+
+增强信息。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-FeatureForDevice-ADVANCED_MESSAGE = 55--><!--Device-FeatureForDevice-ADVANCED_MESSAGE = 55-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## AIRPLANE_MODE
 
 ```TypeScript
@@ -89,6 +105,22 @@ CAMERA = 19
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 <!--Device-FeatureForDevice-CAMERA = 19--><!--Device-FeatureForDevice-CAMERA = 19-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+## COMPANION_AI
+
+```TypeScript
+COMPANION_AI = 56
+```
+
+伴随式AI。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-FeatureForDevice-COMPANION_AI = 56--><!--Device-FeatureForDevice-COMPANION_AI = 56-End-->
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -382,6 +414,22 @@ MTP服务端能力，当前仅支持手机、平板设备使用。
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
+## MULTI_WINDOW_DOCK
+
+```TypeScript
+MULTI_WINDOW_DOCK = 62
+```
+
+智慧多窗应用栏。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-FeatureForDevice-MULTI_WINDOW_DOCK = 62--><!--Device-FeatureForDevice-MULTI_WINDOW_DOCK = 62-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## NEAR_LINK
 
 ```TypeScript
@@ -542,6 +590,22 @@ Wi-Fi连接时使用随机MAC能力，设置禁用后，连接Wi-Fi仅能使用�
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
+## RECENT_TASKS
+
+```TypeScript
+RECENT_TASKS = 58
+```
+
+最近任务。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-FeatureForDevice-RECENT_TASKS = 58--><!--Device-FeatureForDevice-RECENT_TASKS = 58-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## REMOTE_DESK
 
 ```TypeScript
@@ -603,6 +667,22 @@ RS-232串口管控策略。禁用后，无法通过RS-232串口传输数据。�
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 <!--Device-FeatureForDevice-RS232 = 7--><!--Device-FeatureForDevice-RS232 = 7-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SAFE_MODE
+
+```TypeScript
+SAFE_MODE = 63
+```
+
+安全模式。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-FeatureForDevice-SAFE_MODE = 63--><!--Device-FeatureForDevice-SAFE_MODE = 63-End-->
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 
@@ -731,6 +811,24 @@ SUPER_PRIVACY = 53
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 <!--Device-FeatureForDevice-SUPER_PRIVACY = 53--><!--Device-FeatureForDevice-SUPER_PRIVACY = 53-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SWITCH_DATACARD
+
+```TypeScript
+SWITCH_DATACARD = 54
+```
+
+切换上网卡。
+
+禁用后，默认上网卡不可切换，且仅允许当前默认上网卡承载上网业务。语音、短信业务不受影响。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-FeatureForDevice-SWITCH_DATACARD = 54--><!--Device-FeatureForDevice-SWITCH_DATACARD = 54-End-->
 
 **系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
 

@@ -39,6 +39,12 @@ A constructor used to create an **ArcScrollBar** instance.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [ArcScrollBarAttribute](arkts-arkui-arcscrollbar-comp-attribute.md#arcscrollbarattribute) | Defines the arc scroll bar attribute functions. |
+
 ### Interfaces
 
 | Name | Description |

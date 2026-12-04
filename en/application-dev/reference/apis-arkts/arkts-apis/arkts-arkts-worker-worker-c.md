@@ -171,102 +171,6 @@ workerInstance.once("alert", () => {
 })
 ```
 
-## onerror
-
-```TypeScript
-onerror?: (err: ErrorEvent) => void
-```
-
-The onerror attribute of the worker specifies the event handler to be called when an exception occurs during worker execution. The event handler is executed in the host thread.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onerror](arkts-arkts-worker-threadworker-c.md#onerror)
-
-<!--Device-Worker-onerror?: (err: ErrorEvent) => void--><!--Device-Worker-onerror?: (err: ErrorEvent) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| err | [ErrorEvent](arkts-arkts-worker-errorevent-i.md) | Yes |  |
-
-## onexit
-
-```TypeScript
-onexit?: (code: number) => void
-```
-
-Called when the Worker thread exits. The event handler is executed in the host thread. In the callback function, the code value is of the number type, where the value 1 indicates abnormal exit and 0 indicates normal exit.The default value is undefined.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onexit](arkts-arkts-worker-threadworker-c.md#onexit)
-
-<!--Device-Worker-onexit?: (code: number) => void--><!--Device-Worker-onexit?: (code: number) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| code | number | Yes |  |
-
-## onmessage
-
-```TypeScript
-onmessage?: (event: MessageEvent) => void
-```
-
-The onmessage attribute of the worker specifies the event handler to be called then the host thread receives a message created by itself and sent by the worker through the parentPort.postMessage. The event handler is executed in the host thread.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onmessage](arkts-arkts-worker-threadworker-c.md#onmessage)
-
-<!--Device-Worker-onmessage?: (event: MessageEvent) => void--><!--Device-Worker-onmessage?: (event: MessageEvent) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| event | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | Yes |  |
-
-## onmessageerror
-
-```TypeScript
-onmessageerror?: (event: MessageEvent) => void
-```
-
-The onmessage attribute of the worker specifies the event handler when the worker receives a message that cannot be serialized. The event handler is executed in the host thread.
-
-**Since:** 7
-
-**Deprecated since:** 9
-
-**Substitutes:** [onmessageerror](arkts-arkts-worker-threadworker-c.md#onmessageerror)
-
-<!--Device-Worker-onmessageerror?: (event: MessageEvent) => void--><!--Device-Worker-onmessageerror?: (event: MessageEvent) => void-End-->
-
-**System capability:** SystemCapability.Utils.Lang
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| event | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | Yes |  |
-
 ## postMessage
 
 ```TypeScript
@@ -370,3 +274,83 @@ import { worker } from '@kit.ArkTS';
 const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
 workerInstance.terminate();
 ```
+
+## onerror
+
+```TypeScript
+onerror?: (err: ErrorEvent) => void
+```
+
+The onerror attribute of the worker specifies the event handler to be called when an exception occurs during worker execution. The event handler is executed in the host thread.
+
+**Type:** (err: ErrorEvent) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onerror](arkts-arkts-worker-threadworker-c.md#onerror)
+
+<!--Device-Worker-onerror?: (err: ErrorEvent) => void--><!--Device-Worker-onerror?: (err: ErrorEvent) => void-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## onexit
+
+```TypeScript
+onexit?: (code: number) => void
+```
+
+Called when the Worker thread exits. The event handler is executed in the host thread. In the callback function, the code value is of the number type, where the value 1 indicates abnormal exit and 0 indicates normal exit.The default value is undefined.
+
+**Type:** (code: number) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onexit](arkts-arkts-worker-threadworker-c.md#onexit)
+
+<!--Device-Worker-onexit?: (code: number) => void--><!--Device-Worker-onexit?: (code: number) => void-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## onmessage
+
+```TypeScript
+onmessage?: (event: MessageEvent) => void
+```
+
+The onmessage attribute of the worker specifies the event handler to be called then the host thread receives a message created by itself and sent by the worker through the parentPort.postMessage. The event handler is executed in the host thread.
+
+**Type:** (event: MessageEvent) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onmessage](arkts-arkts-worker-threadworker-c.md#onmessage)
+
+<!--Device-Worker-onmessage?: (event: MessageEvent) => void--><!--Device-Worker-onmessage?: (event: MessageEvent) => void-End-->
+
+**System capability:** SystemCapability.Utils.Lang
+
+## onmessageerror
+
+```TypeScript
+onmessageerror?: (event: MessageEvent) => void
+```
+
+The onmessage attribute of the worker specifies the event handler when the worker receives a message that cannot be serialized. The event handler is executed in the host thread.
+
+**Type:** (event: MessageEvent) =&gt; void
+
+**Since:** 7
+
+**Deprecated since:** 9
+
+**Substitutes:** [onmessageerror](arkts-arkts-worker-threadworker-c.md#onmessageerror)
+
+<!--Device-Worker-onmessageerror?: (event: MessageEvent) => void--><!--Device-Worker-onmessageerror?: (event: MessageEvent) => void-End-->
+
+**System capability:** SystemCapability.Utils.Lang

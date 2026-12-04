@@ -4,6 +4,8 @@
 interface HapFormInfo
 ```
 
+Defines the information about the usage record of FA widgets.
+
 **Since:** 9
 
 <!--Device-usageStatistics-interface HapFormInfo--><!--Device-usageStatistics-interface HapFormInfo-End-->
@@ -24,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 count: number
 ```
 
-The click count of module.
+Number of clicks on the widget.
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The click count of module.
 formDimension: number
 ```
 
-The form dimension.
+Widget dimensions.
 
 **Type:** number
 
@@ -60,7 +62,7 @@ The form dimension.
 formId: number
 ```
 
-The form id.
+Widget ID.
 
 **Type:** number
 
@@ -78,7 +80,7 @@ The form id.
 formLastUsedTime: number
 ```
 
-The last time when the form was accessed, in milliseconds. <br> Unit:ms
+Last time when the widget was clicked, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -96,7 +98,7 @@ The last time when the form was accessed, in milliseconds. <br> Unit:ms
 formName: string
 ```
 
-The form name.
+Widget name.
 
 **Type:** string
 

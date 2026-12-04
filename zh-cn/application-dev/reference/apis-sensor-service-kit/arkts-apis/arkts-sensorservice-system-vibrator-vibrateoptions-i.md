@@ -36,6 +36,8 @@ complete?: () => void
 
 振动接口调用结束时的回调函数。使用场景：开发者需要在振动接口调用完成后（无论成功或失败）执行清理或状态更新操作时，使用此回调。不填写此参数时，接口调用结束将不会有回调通知。使用后效果：无论振动触发成功或失败，系统都会调用此回调函数，无返回参数。
 
+**类型：** () =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 8
@@ -58,6 +60,8 @@ fail?: (data: string, code: number) => void
 
 振动触发失败时的回调函数。使用场景：开发者需要处理振动触发失败的情况（如权限未授予、设备不支持振动等）时，通过此回调获取错误信息。不填写此参数时，振动触发失败将不会有回调通知。使用后效果：振动触发失败时，系统将调用此回调函数，传入错误信息data和错误码code。回调函数签名：(data: string, code: number) =&gt; void，其中data为错误信息字符串描述，code为错误码数字，标识具体的错误类型。
 
+**类型：** (data: string, code: number) =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 8
@@ -69,35 +73,6 @@ fail?: (data: string, code: number) => void
 **模型约束：** 此接口仅可在FA模型下使用。
 
 <!--Device-VibrateOptions-fail?: (data: string, code: number) => void--><!--Device-VibrateOptions-fail?: (data: string, code: number) => void-End-->
-
-**系统能力：** SystemCapability.Sensors.MiscDevice.Lite
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | string | 是 |  |
-| code | number | 是 |  |
-
-## success
-
-```TypeScript
-success: () => void
-```
-
-振动触发成功时的回调函数。使用场景：开发者需要监听振动触发成功事件时，通过此回调获取成功通知。使用后效果：振动成功触发后，系统将调用此回调函数，无返回参数。
-
-**起始版本：** 3
-
-**废弃版本：** 8
-
-**替代接口：** [startVibration](arkts-sensorservice-vibrator-startvibration-f.md)
-
-**需要权限：** ohos.permission.VIBRATE
-
-**模型约束：** 此接口仅可在FA模型下使用。
-
-<!--Device-VibrateOptions-success: () => void--><!--Device-VibrateOptions-success: () => void-End-->
 
 **系统能力：** SystemCapability.Sensors.MiscDevice.Lite
 
@@ -122,5 +97,29 @@ mode?: 'number' | 'short'
 **模型约束：** 此接口仅可在FA模型下使用。
 
 <!--Device-VibrateOptions-mode?: 'long' | 'short'--><!--Device-VibrateOptions-mode?: 'long' | 'short'-End-->
+
+**系统能力：** SystemCapability.Sensors.MiscDevice.Lite
+
+## success
+
+```TypeScript
+success: () => void
+```
+
+振动触发成功时的回调函数。使用场景：开发者需要监听振动触发成功事件时，通过此回调获取成功通知。使用后效果：振动成功触发后，系统将调用此回调函数，无返回参数。
+
+**类型：** () =&gt; void
+
+**起始版本：** 3
+
+**废弃版本：** 8
+
+**替代接口：** [startVibration](arkts-sensorservice-vibrator-startvibration-f.md)
+
+**需要权限：** ohos.permission.VIBRATE
+
+**模型约束：** 此接口仅可在FA模型下使用。
+
+<!--Device-VibrateOptions-success: () => void--><!--Device-VibrateOptions-success: () => void-End-->
 
 **系统能力：** SystemCapability.Sensors.MiscDevice.Lite

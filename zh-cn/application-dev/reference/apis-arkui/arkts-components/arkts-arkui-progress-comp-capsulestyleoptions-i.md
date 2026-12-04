@@ -54,7 +54,7 @@ Capsule进度条圆角半径（不支持百分比设置）。
 
 设置非法数值时，按照默认值处理。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **默认值：** min(width, height) / 2
 

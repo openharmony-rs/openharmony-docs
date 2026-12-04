@@ -2818,6 +2818,7 @@ Maximizes the window. The main window can use this API to maximize. For child wi
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| presentation | [MaximizePresentation](arkts-arkui-window-maximizepresentation-e.md) | No | set window presentation when maximize.<br>**Since:** 12 - 19 |
 | presentation | [MaximizePresentation](arkts-arkui-window-maximizepresentation-e.md) | No | Layout when the window is maximized. The default value is window.MaximizePresentation.ENTER_IMMERSIVE, indicating that the window enters the immersive layout when maximized.<br>**Since:** 20 |
 
 **Return value:**
@@ -3801,6 +3802,8 @@ Unsubscribes from the event indicating changes to the area where this window can
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'avoidAreaChange' | Yes | Event type. The value is fixed at **'avoidAreaChange'**, indicating the event of changes to the area where the window cannot be displayed. |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;{ type: AvoidAreaType, area: AvoidArea }&gt; | No | Callback used to return the area and area type. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled.<br>**Since:** 9 - 11 |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;[AvoidAreaOptions](arkts-arkui-window-avoidareaoptions-i.md)&gt; | No | Callback used to return the area and area type. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled.<br>**Since:** 12 - 19 |
 | callback | [Callback](arkts-arkui-window-callback-i.md)&lt;[AvoidAreaOptions](arkts-arkui-window-avoidareaoptions-i.md)&gt; | No | Callback used to return the area and area type. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled.<br>**Since:** 20 |
 
 **Error codes:**
@@ -4187,6 +4190,7 @@ Unsubscribes from the visibility status change event of this window.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'windowVisibilityChange' | Yes | Event type. The value is fixed at **'windowVisibilityChange'**, indicating the visibility status change event. |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;boolean&gt; | No | Callback used to return the visibility status of the window. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled.<br>**Since:** 11 |
 | callback | [Callback](arkts-arkui-window-callback-i.md)&lt;boolean&gt; | No | Callback used to return the visibility status of the window. If a value is passed in, the corresponding subscription is canceled. If no value is passed in, all subscriptions to the specified event are canceled.<br>**Since:** 12 |
 
 **Error codes:**
@@ -5390,6 +5394,7 @@ Global floating window, modal window, or system window:
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'avoidAreaChange' | Yes | Event type. The value is fixed at **'avoidAreaChange'**, indicating the event of changes to the area where the window cannot be displayed. |
+| callback | [Callback](arkts-arkui-window-callback-i.md)&lt;{ type: AvoidAreaType, area: AvoidArea }&gt; | Yes | Callback used to return the area and area type.<br>**Since:** 9 - 11 |
 | callback | [Callback](arkts-arkui-window-callback-i.md)&lt;[AvoidAreaOptions](arkts-arkui-window-avoidareaoptions-i.md)&gt; | Yes | Callback used to return the area and area type.<br>**Since:** 12 |
 
 **Error codes:**
@@ -6754,10 +6759,6 @@ Restores the main window from full-screen, maximized, or split-screen mode to a 
 | [1300004](../errorcode-window.md#1300004-unauthorized-operation) | Unauthorized operation. Possible cause:         1. The snapshotAnimationConfig parameter only supports main windows. |
 | [1300016](../errorcode-window.md#1300016-parameter-error) | Parameter error. Possible cause: Invalid parameter range. |
 
-**Examples**
-
-See [recover](#recover)
-
 ## resetAspectRatio
 
 ```TypeScript
@@ -7175,7 +7176,7 @@ Restores the main window of the current window to the foreground. If the main wi
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| wantParameters | Record&lt;string, Object&gt; | No | Want parameters. Custom want parameter delivered when restoring the main window. Want parameters are used for UIAbility onNewWant. |
+| wantParameters | Record&lt;string, Object&gt; | No | Custom parameters passed to the main window when the window is started. The main window will receive the parameters when the onNewWant callback is triggered. The default value is null, indicating that no custom parameters are passed to the main window. |
 
 **Return value:**
 
@@ -7191,7 +7192,7 @@ Restores the main window of the current window to the foreground. If the main wi
 | [1300002](../errorcode-window.md#1300002-abnormal-window-state) | This window state is abnormal. Possible cause:         1. The window is not created or destroyed.         2. Internal task error. |
 | [1300003](../errorcode-window.md#1300003-abnormal-window-manager-service) | This window manager service works abnormally. |
 | [1300004](../errorcode-window.md#1300004-unauthorized-operation) | Unauthorized operation. Possible cause:         1. The window is not float window.         2. The window is not at foreground or has never been clicked.         3. The window cannot find main window. |
-| [1300007](../errorcode-window.md#1300007-application-startup-failure-by-windowextensionability) | Restore parent main window failed. Possible cause:         1. The main window is in PAUSED lifecycle state.         2. The main window is in background during recent. |
+| [1300007](../errorcode-window.md#1300007-failed-to-restore-the-main-window-of-the-current-window-to-the-foreground) | Restore parent main window failed. Possible cause:         1. The main window is in PAUSED lifecycle state.         2. The main window is in background during recent. |
 
 **Examples**
 
@@ -9582,6 +9583,7 @@ In the stage model, this API must be used after the call of [loadContent](#loadc
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| color | string | Yes | the specified color.<br>**Since:** 9 - 17 |
 | color | string &#124; [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md) | Yes | the specified color.<br>**Since:** 18 |
 
 **Error codes:**
@@ -11715,7 +11717,7 @@ Sets whether this window is touchable. This API uses a promise to return the res
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| isTouchable | boolean | Yes | is touchable if true, or not if false. |
+| isTouchable | boolean | Yes | Whether the window is touchable. **true** if touchable, **false** otherwise. |
 
 **Return value:**
 
@@ -11769,7 +11771,7 @@ Sets whether this window is touchable. This API uses an asynchronous callback to
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| isTouchable | boolean | Yes | is touchable if true, or not if false. |
+| isTouchable | boolean | Yes | Whether the window is touchable. **true** if touchable, **false** otherwise. |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
 **Error codes:**
@@ -12695,34 +12697,6 @@ Global floating window, modal window, or system window:
 | type | [AvoidAreaType](arkts-arkui-window-avoidareatype-e.md) | Yes | Type of the area. |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[AvoidArea](arkts-arkui-window-avoidarea-i.md)&gt; | Yes | Callback used to return the area. |
 
-**Examples**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let type = window.AvoidAreaType.TYPE_SYSTEM;
-windowClass.getAvoidArea(type, (err: BusinessError, data) => {
-  const errCode: number = err.code;
-  if (errCode) {
-    console.error(`Failed to obtain the area. Cause code: ${err.code}, message: ${err.message}`);
-    return;
-  }
-  console.info('Succeeded in obtaining the area. Data:' + JSON.stringify(data));
-});
-```
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let type = window.AvoidAreaType.TYPE_SYSTEM;
-let promise = windowClass.getAvoidArea(type);
-promise.then((data) => {
-  console.info('Succeeded in obtaining the area. Data:' + JSON.stringify(data));
-}).catch((err: BusinessError) => {
-  console.error(`Failed to obtain the area. Cause code: ${err.code}, message: ${err.message}`);
-});
-```
-
 ## getAvoidArea
 
 ```TypeScript
@@ -12766,10 +12740,6 @@ Global floating window, modal window, or system window:
 | Type | Description |
 | --- | --- |
 | Promise&lt;[AvoidArea](arkts-arkui-window-avoidarea-i.md)&gt; | Promise used to return the area. |
-
-**Examples**
-
-See [getAvoidArea](#getavoidarea)
 
 ## getColorSpace
 

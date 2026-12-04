@@ -28,6 +28,8 @@ Click callback of the button.
 
 By default, no operation is performed.
 
+**Type:** () =&gt; void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.

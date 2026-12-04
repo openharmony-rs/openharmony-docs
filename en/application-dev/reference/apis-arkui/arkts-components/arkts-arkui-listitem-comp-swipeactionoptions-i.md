@@ -14,30 +14,6 @@ The swipe gesture works only in the list item area. If a child component is swip
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onOffsetChange
-
-```TypeScript
-onOffsetChange?: (offset: number) => void
-```
-
-Callback invoked when the location of the list item changes, in vp, when it is swiped left or right (in vertical list layout) or up or down (in horizontal list layout).
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SwipeActionOptions-onOffsetChange?: (offset: number) => void--><!--Device-SwipeActionOptions-onOffsetChange?: (offset: number) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| offset | number | Yes |  |
-
 ## edgeEffect
 
 ```TypeScript
@@ -75,6 +51,26 @@ Swipe action item displayed on the right of the list item when the item is swipe
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-SwipeActionOptions-end?: CustomBuilder | SwipeActionItem--><!--Device-SwipeActionOptions-end?: CustomBuilder | SwipeActionItem-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onOffsetChange
+
+```TypeScript
+onOffsetChange?: (offset: number) => void
+```
+
+Callback invoked when the location of the list item changes, in vp, when it is swiped left or right (in vertical list layout) or up or down (in horizontal list layout).
+
+**Type:** (offset: number) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SwipeActionOptions-onOffsetChange?: (offset: number) => void--><!--Device-SwipeActionOptions-onOffsetChange?: (offset: number) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

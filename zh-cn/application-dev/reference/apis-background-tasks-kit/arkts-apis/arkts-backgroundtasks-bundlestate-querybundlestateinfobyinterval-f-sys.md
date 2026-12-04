@@ -17,7 +17,7 @@ function queryBundleStateInfoByInterval(
   ): void
 ```
 
-Queries usage information about each bundle within a specified period at a specified interval.
+通过指定时间段间隔（天、周、月、年）查询应用使用时长统计信息，使用Callback形式返回。
 
 **起始版本：** 7
 
@@ -35,10 +35,10 @@ Queries usage information about each bundle within a specified period at a speci
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| byInterval | [IntervalType](arkts-backgroundtasks-bundlestate-intervaltype-e.md) | 是 | Indicates the interval at which the usage statistics are queried. The value can be BY_OPTIMIZED, BY_DAILY, BY_WEEKLY, BY_MONTHLY, or BY_ANNUALLY. |
-| begin | number | 是 | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | 是 | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md)&gt;&gt; | 是 | the callback of usage information about each bundle. |
+| byInterval | [IntervalType](arkts-backgroundtasks-bundlestate-intervaltype-e.md) | 是 | 查询类型。 |
+| begin | number | 是 | 起始时间，单位：ms。 |
+| end | number | 是 | 结束时间，单位：ms。 |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md)&gt;&gt; | 是 | 指定的callback回调方法。返回指定时间段间隔（天、周、月、年）查询应用使用时长统计信息。 |
 
 <!--Del-->
 **示例**
@@ -73,7 +73,7 @@ function queryBundleStateInfoByInterval(
   ): Promise<Array<BundleStateInfo>>
 ```
 
-Queries usage information about each bundle within a specified period at a specified interval.
+通过指定时间段间隔（天、周、月、年）查询应用使用时长统计信息，使用Promise形式返回。
 
 **起始版本：** 7
 
@@ -91,15 +91,15 @@ Queries usage information about each bundle within a specified period at a speci
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| byInterval | [IntervalType](arkts-backgroundtasks-bundlestate-intervaltype-e.md) | 是 | Indicates the interval at which the usage statistics are queried. The value can be BY_OPTIMIZED, BY_DAILY, BY_WEEKLY, BY_MONTHLY, or BY_ANNUALLY. |
-| begin | number | 是 | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | 是 | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| byInterval | [IntervalType](arkts-backgroundtasks-bundlestate-intervaltype-e.md) | 是 | 查询类型。 |
+| begin | number | 是 | 起始时间，单位：ms。 |
+| end | number | 是 | 结束时间，单位：ms。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md)&gt;&gt; | the usage information about each bundle. |
+| Promise&lt;Array&lt;[BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md)&gt;&gt; | 指定的Promise回调方法。返回指定时间段间隔（天、周、月、年）查询应用使用时长统计信息。 |
 
 <!--Del-->
 **示例**

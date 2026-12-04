@@ -22,7 +22,7 @@ Sets the background color of the backboard when a BuilderSpan is dragged individ
 
 Default value: the drag backboard color that follows the system theme.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 18
 

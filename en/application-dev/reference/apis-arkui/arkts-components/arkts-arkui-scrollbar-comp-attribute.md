@@ -75,4 +75,4 @@ Sets the color of the scrollbar. This parameter takes effect only when the scrol
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Color of the scrollbar. This parameter takes effect only when the scrollbar does not contain any child component.<br>Default value: ColorMetrics.numeric(0x66182431) |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Color of the scrollbar. This parameter takes effect only when the scrollbar does not contain any child component.<br>Default value: ColorMetrics.numeric(0x66182431) |

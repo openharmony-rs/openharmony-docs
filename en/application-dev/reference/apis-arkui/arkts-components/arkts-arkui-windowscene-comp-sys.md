@@ -27,3 +27,11 @@ Called when the WindowScene is used.
 | persistentId | number | Yes | indicates the persistent identifier of WindowScene. |
 
 ## Summary
+
+<!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [WindowSceneAttribute](arkts-arkui-windowscene-comp-attribute.md#windowsceneattribute-system-api) | Defines the attribute functions of WindowScene. |
+<!--DelEnd-->

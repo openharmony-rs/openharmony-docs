@@ -4,7 +4,7 @@
 declare class ShapeAttribute extends CommonMethod<ShapeAttribute>
 ```
 
-支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)以及图形绘制通用属性。
+支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)以及[图形绘制通用属性](../../../reference/apis-arkui/arkui-ts/ts-drawing-components-common.md)。
 
 **继承/实现关系：** ShapeAttribute extends CommonMethod&lt;ShapeAttribute&gt;
 
@@ -204,6 +204,7 @@ strokeDashOffset(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string | 是 | 边框绘制起点的偏移量。<br>默认值：0<br>默认单位：vp <br>异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。<br>**适用版本：** 7 - 10 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 边框绘制起点的偏移量。<br>默认值：0<br>默认单位：vp <br>异常值undefined和null按照默认值处理，NaN和Infinity会导致strokeDashArray失效。<br>**适用版本：** 11 |
 
 ## strokeLineCap
@@ -284,6 +285,7 @@ strokeMiterLimit(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string | 是 | 斜接长度与边框宽度比值的极限值。<br>默认值：4 <br>异常值undefined、null和NaN按照默认值处理，Infinity会导致stroke失效。<br>**适用版本：** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 斜接长度与边框宽度比值的极限值。<br>默认值：4 <br>异常值undefined、null和NaN按照默认值处理，Infinity会导致stroke失效。<br>**适用版本：** 20 |
 
 ## strokeOpacity
@@ -336,6 +338,7 @@ strokeWidth(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string | 是 | 边框宽度，取值范围≥0。<br>默认值：1 <br>默认单位：vp<br>异常值undefined、null和NaN按照默认值处理，Infinity按0处理。<br>**适用版本：** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 边框宽度，取值范围≥0。<br>默认值：1 <br>默认单位：vp<br>异常值undefined、null和NaN按照默认值处理，Infinity按0处理。<br>**适用版本：** 20 |
 
 ## viewPort
@@ -364,4 +367,5 @@ viewPort(value: ViewportRect)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | object | 是 | Viewport绘制属性。<br>默认值：{x: 0, y: 0, width: 0, height: 0} <br>异常值undefined和null按照默认值处理。<br>**适用版本：** 7 - 17 |
 | value | [ViewportRect](arkts-arkui-shape-comp-viewportrect-i.md) | 是 | Viewport绘制属性。<br>默认值：{x: 0, y: 0, width: 0, height: 0} <br>异常值undefined和null按照默认值处理。<br>**适用版本：** 18 |

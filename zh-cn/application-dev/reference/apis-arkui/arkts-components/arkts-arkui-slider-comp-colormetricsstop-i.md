@@ -20,7 +20,7 @@ color: ColorMetrics
 
 线性渐变颜色断点的颜色值。
 
-**类型：** ColorMetrics
+**类型：** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **起始版本：** 23
 

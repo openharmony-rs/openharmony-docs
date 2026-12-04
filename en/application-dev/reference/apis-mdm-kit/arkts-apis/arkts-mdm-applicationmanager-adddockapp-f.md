@@ -47,23 +47,23 @@ Adds an application to the bottom shortcut bar of a PC/2-in-1 device based on th
 | admin | [Want](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-want-want-c.md) | Yes | EnterpriseAdminExtensionAbility. **Want** must contain the ability name of the EnterpriseAdminExtensionAbility and the bundle name of the application. |
 | bundleName | string | Yes | Bundle name of the application. |
 | abilityName | string | Yes | Ability name of the application. Only the application entry ability is supported. |
-| index | number | No | Location index of the application in the shortcut bar. The value range is [0, 100). The default value is 99. <br>Value range: [0,100). |
+| index | number | No | Location index of the application in the shortcut bar. The value range is [0, 100). The default value is 99. <br>Value range: [0,100). @throws { BusinessError } 9200001 - The application is not an administrator application of the device. @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device. @throws { BusinessError } 9200012 - Parameter verification failed. @throws { BusinessError } 9200015 - The ability does not exist. @throws { BusinessError } 9201013 - The number of applications in the Dock has reached the maximum. @throws { BusinessError } 9201014 - The application is already in the Dock. @throws { BusinessError } 9201015 - The application is not installed. @throws { BusinessError } 9201018 - The application is inoperable. @throws { BusinessError } 9201019 - The location is inoperable. @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API. @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device capabilities. @syscap SystemCapability.Customization.EnterpriseDeviceManager @stagemodelonly @since 24 |
 
 **Error codes:**
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [9200001](../errorcode-enterpriseDeviceManager.md#9200001-deviceadmin-not-enabled) | The application is not an administrator application of the device. |
-| [9200002](../errorcode-enterpriseDeviceManager.md#9200002-permission-denied) | The administrator application does not have permission to manage the device. |
-| [9200012](../errorcode-enterpriseDeviceManager.md#9200012-parameter-verification-failed) | Parameter verification failed. |
-| [9200015](../errorcode-enterpriseDeviceManager.md#9200015-component-not-exist) | The ability does not exist. |
-| [9201013](../errorcode-enterpriseDeviceManager.md#9201013-number-of-applications-in-dock-reaches-maximum) | The number of applications in the Dock has reached the maximum. |
-| [9201014](../errorcode-enterpriseDeviceManager.md#9201014-specified-application-already-in-docker) | The application is already in the Dock. |
-| [9201015](../errorcode-enterpriseDeviceManager.md#9201015-specified-application-not-installed) | The application is not installed. |
-| [9201018](../errorcode-enterpriseDeviceManager.md#9201018-specified-application-inoperable) | The application is inoperable. |
-| [9201019](../errorcode-enterpriseDeviceManager.md#9201019-specified-location-inoperable) | The location is inoperable. |
-| [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
-| [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Failed to call the API due to limited device capabilities. |
+| [9200001](../errorcode-enterpriseDeviceManager.md#9200001-deviceadmin-not-enabled) |  |
+| [9200002](../errorcode-enterpriseDeviceManager.md#9200002-permission-denied) |  |
+| [9200012](../errorcode-enterpriseDeviceManager.md#9200012-parameter-verification-failed) |  |
+| [9200015](../errorcode-enterpriseDeviceManager.md#9200015-component-not-exist) |  |
+| [9201013](../errorcode-enterpriseDeviceManager.md#9201013-number-of-applications-in-dock-reaches-maximum) |  |
+| [9201014](../errorcode-enterpriseDeviceManager.md#9201014-specified-application-already-in-docker) |  |
+| [9201015](../errorcode-enterpriseDeviceManager.md#9201015-specified-application-not-installed) |  |
+| [9201018](../errorcode-enterpriseDeviceManager.md#9201018-specified-application-inoperable) |  |
+| [9201019](../errorcode-enterpriseDeviceManager.md#9201019-specified-location-inoperable) |  |
+| [201](../../errorcode-universal.md#201-permission-denied) |  |
+| [801](../../errorcode-universal.md#801-api-not-supported) |  |
 
 **Examples**
 

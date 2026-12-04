@@ -12,26 +12,6 @@ Defines parameters related to animation effects.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onFinish
-
-```TypeScript
-onFinish?: () => void
-```
-
-Callback invoked when the animation playback is complete. If the UIAbility moves from the foreground to the background, any finite loop animation that is still in progress will be immediately terminated, triggering the completion callback.
-
-If the transition animation is disabled in the developer options and **tempo** is set to **+∞**, the callback is executed immediately when the animation playback is complete.
-
-**Since:** 7
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-**Widget capability:** This API can be used in ArkTS widgets since API version 9.
-
-<!--Device-AnimateParam-onFinish?: () => void--><!--Device-AnimateParam-onFinish?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## curve
 
 ```TypeScript
@@ -224,6 +204,28 @@ Note: Floating-point values are floored to integers. For example, if the value s
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-AnimateParam-iterations?: number--><!--Device-AnimateParam-iterations?: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onFinish
+
+```TypeScript
+onFinish?: () => void
+```
+
+Callback invoked when the animation playback is complete. If the UIAbility moves from the foreground to the background, any finite loop animation that is still in progress will be immediately terminated, triggering the completion callback.
+
+If the transition animation is disabled in the developer options and **tempo** is set to **+∞**, the callback is executed immediately when the animation playback is complete.
+
+**Type:** () =&gt; void
+
+**Since:** 7
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+**Widget capability:** This API can be used in ArkTS widgets since API version 9.
+
+<!--Device-AnimateParam-onFinish?: () => void--><!--Device-AnimateParam-onFinish?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

@@ -48,7 +48,7 @@ Bidirectional binding callback for the **ChipV2** item. Pass in this callback wh
 
 Default value: **undefined**, meaning no callback is triggered.
 
-**Type:** Callback&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
 
 **Since:** 26.0.0
 
@@ -72,7 +72,7 @@ Bidirectional binding callback for the selected **ChipV2** indexes. Pass in this
 
 Default value: **undefined**, meaning no callback is triggered.
 
-**Type:** Callback&lt;Array&lt;number&gt;&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;Array&lt;number&gt;&gt;
 
 **Since:** 26.0.0
 
@@ -228,7 +228,7 @@ Trigger scenario: triggered when the user taps a **ChipV2** to change its select
 
 Default value: **undefined**, meaning no event is triggered.
 
-**Type:** Callback&lt;Array&lt;number&gt;&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;Array&lt;number&gt;&gt;
 
 **Since:** 26.0.0
 
@@ -250,7 +250,7 @@ onItemsChange?: Callback<ChipGroupV2Items>
 
 ChipGroupV2Items Change Callback Method.
 
-**Type:** Callback&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
 
 **Since:** 26.1.0
 
@@ -304,7 +304,7 @@ Custom builder. To display custom content on the far right of the component, con
 
 Default value: **undefined**, meaning no custom content is displayed on the far right.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 26.0.0
 

@@ -104,7 +104,7 @@ spacing?: LengthMetrics
 
 默认值：跑马灯组件宽度。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 23
 
@@ -176,7 +176,7 @@ step?: number
 
 默认值：6
 
-单位：vp
+单位：[vp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#基本像素单位)
 
 **类型：** number
 

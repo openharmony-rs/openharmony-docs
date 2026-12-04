@@ -20,24 +20,6 @@ export declare struct FoldSplitContainer
 import { ExtraRegionPosition, ExpandedRegionLayoutOptions, HoverModeRegionLayoutOptions, FoldedRegionLayoutOptions, PresetSplitRatio, FoldSplitContainer, HoverModeStatus, OnHoverStatusChangeHandler, } from '@kit.ArkUI';
 ```
 
-## onHoverStatusChange
-
-```TypeScript
-onHoverStatusChange?: OnHoverStatusChangeHandler
-```
-
-折叠屏进入或退出悬停模式时触发的回调函数。不传入时，不回调悬停状态变化。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler--><!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## animationOptions
 
 ```TypeScript
@@ -147,6 +129,26 @@ hoverModeLayoutOptions: HoverModeRegionLayoutOptions
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-FoldSplitContainer-hoverModeLayoutOptions: HoverModeRegionLayoutOptions--><!--Device-FoldSplitContainer-hoverModeLayoutOptions: HoverModeRegionLayoutOptions-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onHoverStatusChange
+
+```TypeScript
+onHoverStatusChange?: OnHoverStatusChangeHandler
+```
+
+折叠屏进入或退出悬停模式时触发的回调函数。不传入时，不回调悬停状态变化。
+
+**类型：** [OnHoverStatusChangeHandler](arkts-arkui-onhoverstatuschangehandler-t.md)
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler--><!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

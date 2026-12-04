@@ -62,56 +62,6 @@ parentPort.onmessage = (): void => {
 }
 ```
 
-## onmessage
-
-```TypeScript
-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
-```
-
-回调函数，表示Worker线程收到来自其宿主线程通过postMessage接口发送的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身DedicatedWorkerGlobalScope，ev类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onmessage](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessage)
-
-<!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| this | [DedicatedWorkerGlobalScope](arkts-arkts-worker-dedicatedworkerglobalscope-i.md) | 是 |  |
-| ev | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | 是 |  |
-
-## onmessageerror
-
-```TypeScript
-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
-```
-
-回调函数，表示当Worker对象接收到一条无法被反序列化的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身DedicatedWorkerGlobalScope，ev类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onmessageerror](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessageerror)
-
-<!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| this | [DedicatedWorkerGlobalScope](arkts-arkts-worker-dedicatedworkerglobalscope-i.md) | 是 |  |
-| ev | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | 是 |  |
-
 ## postMessage
 
 ```TypeScript
@@ -136,54 +86,6 @@ Worker线程通过转移对象所有权的方式向宿主线程发送消息。
 | --- | --- | --- | --- |
 | messageObject | Object | 是 | 发送至宿主线程的数据，该数据对象必须是可序列化对象，序列化支持类型见序列化支持类型。 |
 | transfer | Transferable[] | 是 | 暂不支持该参数类型。 |
-
-**示例**
-
-```TypeScript
-// Index.ets
-import { worker } from '@kit.ArkTS';
-
-const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
-workerInstance.postMessage("hello world");
-workerInstance.onmessage = (e: MessageEvents): void => {
-    // let data = e.data;
-    console.info("receive data from worker.ets");
-}
-```
-
-```TypeScript
-// worker.ets
-import { DedicatedWorkerGlobalScope, worker } from '@kit.ArkTS';
-
-const workerPort: DedicatedWorkerGlobalScope = worker.parentPort;
-
-workerPort.onmessage = (): void => {
-    // let data = e.data;
-    let buffer = new ArrayBuffer(5)
-    workerPort.postMessage(buffer, [buffer]);
-}
-```
-
-```TypeScript
-// Index.ets
-import { worker } from '@kit.ArkTS';
-
-const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
-workerInstance.postMessage("hello world");
-workerInstance.onmessage = (): void => {
-    console.info("receive data from worker.ets");
-}
-```
-
-```TypeScript
-// worker.ets
-import { ErrorEvent, MessageEvents, worker } from '@kit.ArkTS';
-
-const parentPort = worker.parentPort;
-parentPort.onmessage = (e: MessageEvents) => {
-  parentPort.postMessage("receive data from main thread");
-}
-```
 
 ## postMessage
 
@@ -284,3 +186,43 @@ workerPort.onmessage = (): void => {
     workerPort.postMessage(buffer, [buffer]);
 }
 ```
+
+## onmessage
+
+```TypeScript
+onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
+```
+
+回调函数，表示Worker线程收到来自其宿主线程通过postMessage接口发送的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身DedicatedWorkerGlobalScope，ev类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
+
+**类型：** (this: DedicatedWorkerGlobalScope, ev: MessageEvent) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onmessage](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessage)
+
+<!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessage?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## onmessageerror
+
+```TypeScript
+onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void
+```
+
+回调函数，表示当Worker对象接收到一条无法被反序列化的消息时被调用的事件处理程序，处理程序在Worker线程中执行。其中this指调用者对象本身DedicatedWorkerGlobalScope，ev类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
+
+**类型：** (this: DedicatedWorkerGlobalScope, ev: MessageEvent) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onmessageerror](arkts-arkts-worker-threadworkerglobalscope-i.md#onmessageerror)
+
+<!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void--><!--Device-DedicatedWorkerGlobalScope-onmessageerror?: (this: DedicatedWorkerGlobalScope, ev: MessageEvent) => void-End-->
+
+**系统能力：** SystemCapability.Utils.Lang

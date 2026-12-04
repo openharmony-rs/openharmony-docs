@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## getPinComplexityPolicy
 
 ```TypeScript
-function getPinComplexityPolicy(userId: number): PinComplexityPolicy | undefined
+function getPinComplexityPolicy(userId?: number): PinComplexityPolicy | undefined
 ```
 
-获取PIN复杂度检查策略和描述。
+获取PIN码复杂度检查策略和描述。如果存在指定用户的个体配置，则返回个体配置；否则返回全局配置。
 
 **起始版本：** 26.1.0
 
@@ -20,7 +20,7 @@ function getPinComplexityPolicy(userId: number): PinComplexityPolicy | undefined
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-pinAuth-function getPinComplexityPolicy(userId: int): PinComplexityPolicy | undefined--><!--Device-pinAuth-function getPinComplexityPolicy(userId: int): PinComplexityPolicy | undefined-End-->
+<!--Device-pinAuth-function getPinComplexityPolicy(userId?: int): PinComplexityPolicy | undefined--><!--Device-pinAuth-function getPinComplexityPolicy(userId?: int): PinComplexityPolicy | undefined-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,13 +30,13 @@ function getPinComplexityPolicy(userId: number): PinComplexityPolicy | undefined
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| userId | number | 是 | 用户ID。<br>取值限定为整数。 |
+| userId | number | 否 | 用户ID。如果该参数未传入，则查询全局配置；否则查询指定用户的个体配置。个体配置优先于全局配置；不存在个体配置时，使用全局配置。<br>取值限定为整数。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| [PinComplexityPolicy](arkts-userauthentication-pinauth-pincomplexitypolicy-i-sys.md) &#124; undefined | PIN码复杂度检查策略及说明。如果尚未为指定的用户设置复杂度策略或者为指定用户同时设置的正则表达式和空的正则表达式描述均为空，则返回undefined。 |
+| [PinComplexityPolicy](arkts-userauthentication-pinauth-pincomplexitypolicy-i-sys.md) &#124; undefined | PIN码复杂度检查策略及说明。如果个体配置和全局配置均未设置，则返回undefined。 |
 
 **错误码：**
 

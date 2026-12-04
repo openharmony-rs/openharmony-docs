@@ -26,6 +26,8 @@ onRequestContinued?: () => void
 
 通知请求被继续处理。
 
+**类型：** () =&gt; void
+
 **起始版本：** 9
 
 <!--Device-AuthCallback-onRequestContinued?: () => void--><!--Device-AuthCallback-onRequestContinued?: () => void-End-->
@@ -56,17 +58,13 @@ onRequestRedirected: (request: Want) => void
 
 通知请求被跳转。
 
+**类型：** (request: Want) =&gt; void
+
 **起始版本：** 9
 
 <!--Device-AuthCallback-onRequestRedirected: (request: Want) => void--><!--Device-AuthCallback-onRequestRedirected: (request: Want) => void-End-->
 
 **系统能力：** SystemCapability.Account.AppAccount
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| request | [Want](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-want-want-c.md) | 是 |  |
 
 **示例**
 
@@ -108,18 +106,13 @@ onResult: (code: number, result?: AuthResult) => void
 
 通知请求结果。
 
+**类型：** (code: number, result?: AuthResult) =&gt; void
+
 **起始版本：** 9
 
 <!--Device-AuthCallback-onResult: (code: int, result?: AuthResult) => void--><!--Device-AuthCallback-onResult: (code: int, result?: AuthResult) => void-End-->
 
 **系统能力：** SystemCapability.Account.AppAccount
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| code | number | 是 |  |
-| result | [AuthResult](arkts-basicservices-appaccount-authresult-i.md) | 否 |  |
 
 **示例**
 

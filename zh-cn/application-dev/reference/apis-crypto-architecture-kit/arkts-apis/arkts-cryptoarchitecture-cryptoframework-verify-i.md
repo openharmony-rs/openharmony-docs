@@ -364,7 +364,7 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number): void
 
 设置验签参数。常用的验签参数直接通过[createVerify](arkts-cryptoarchitecture-cryptoframework-createverify-f.md) 来指定，剩余参数通过本接口指定。
 
-<br>支持RSA算法和SM2算法，从API version 11开始，支持SM2算法设置验签参数。
+<br>支持RSA算法和SM2算法，从API版本11开始，支持SM2算法设置验签参数。
 
 <br>验签的参数应当与签名的参数保持一致。
 
@@ -394,27 +394,6 @@ setVerifySpec(itemType: SignSpecItem, itemValue: number): void
 | [17620001](../errorcode-crypto-framework.md#17620001-内存操作失败) | Memory operation failed. |
 | [17630001](../errorcode-crypto-framework.md#17630001-密码操作错误) | Crypto operation error. |
 | [17620003](../errorcode-crypto-framework.md#17620003-参数检查失败) | Parameter check failed.<br>**适用版本：** 26.0.0+ |
-
-**示例**
-
-```TypeScript
-import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-
-function testSetVerifySpec() {
-  let verifier = cryptoFramework.createVerify('RSA2048|PSS|SHA256|MGF1_SHA256');
-  let setN = 20;
-  verifier.setVerifySpec(cryptoFramework.SignSpecItem.PSS_SALT_LEN_NUM, setN);
-}
-```
-
-```TypeScript
-import { cryptoFramework } from '@kit.CryptoArchitectureKit';
-
-function testSetVerifySpec() {
-  let verifier = cryptoFramework.createVerify('ML-DSA');
-  verifier.setVerifySpec(cryptoFramework.SignSpecItem.ML_DSA_MU_BOOL, false);
-}
-```
 
 ## setVerifySpec
 

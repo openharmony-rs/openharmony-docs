@@ -134,13 +134,7 @@ contentStartOffset + contentEndOffset超过滚动组件内容区长度后content
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 内容区末尾偏移量。<br>默认值：0<br>单位：vp <br>取值范围：[0, +∞)<br>设置异常值如负数、非数字Resource时，按默认值处理。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T | 返回当前滚动组件。 |
+| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 内容区末尾偏移量。<br>默认值：0<br>单位：vp <br>取值范围：[0, +∞)<br>设置异常值如负数、非数字Resource时，按默认值处理。 @returns { T }返回当前滚动组件。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 22 dynamic |
 
 ## contentStartOffset
 
@@ -166,13 +160,7 @@ contentStartOffset + contentEndOffset超过滚动组件内容区长度后content
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 内容区域起始偏移量。<br>默认值：0<br>单位：vp <br>取值范围：[0, +∞)<br>设置异常值如负数、非数字Resource时，按默认值处理。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T | 返回当前滚动组件。 |
+| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 内容区域起始偏移量。<br>默认值：0<br>单位：vp <br>取值范围：[0, +∞)<br>设置异常值如负数、非数字Resource时，按默认值处理。 @returns { T }返回当前滚动组件。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 22 dynamic |
 
 ## digitalCrownSensitivity
 
@@ -273,7 +261,7 @@ enableScrollInteraction(value: boolean): T
 enableScrollWithKeyboard(enabled: boolean | undefined): T
 ```
 
-设置是否支持键盘方向键滚动。开启后，组件在获焦且未激活焦点态时会响应键盘方向键滚动。
+设置滚动组件是否支持键盘方向键滚动。开启后，滚动组件在获焦且未激活焦点态时会响应键盘方向键滚动。未通过该接口设置时，默认不支持键盘方向键滚动。
 
 **起始版本：** 26.1.0
 
@@ -289,7 +277,7 @@ enableScrollWithKeyboard(enabled: boolean | undefined): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| enabled | boolean &#124; undefined | 是 | 是否支持键盘方向键滚动。<br>默认值：true。 |
+| enabled | boolean &#124; undefined | 是 | 是否支持键盘方向键滚动。<br>true：支持键盘方向键滚动。<br>false：不支持键盘方向键滚动。<br>undefined：不支持键盘方向键滚动。 |
 
 **返回值：**
 
@@ -337,29 +325,13 @@ fadingEdge(enabled: Optional<boolean>, options?: FadingEdgeOptions): T
 
 > **说明：** 
 > 
-> fadingEdge是通过设置[overlay](arkts-arkui-common-comp-commonmethod-c.md#overlay)属性和
-> [blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1)属性（参数值为BlendMode.SRC_OVER，
-> BlendApplyType.OFFSCREEN）实现的。当fadingEdge生效时，会覆盖原组件的.overlay()属性和.blendMode()属性，并将导致当前组件和其子组件需要截屏的接口无法截取到正确的画面。需要截
-> 屏的接口有：[blur](arkts-arkui-common-comp-commonmethod-c.md#blur-1)、
-> [linearGradientBlur](arkts-arkui-common-comp-commonmethod-c.md#lineargradientblur-1)、
-> [brightness](arkts-arkui-common-comp-commonmethod-c.md#brightness-1)、[visualEffect](arkts-arkui-common-comp-commonmethod-c.md#visualeffect)、
-> [grayscale](arkts-arkui-common-comp-commonmethod-c.md#grayscale-1)、[saturate](arkts-arkui-common-comp-commonmethod-c.md#saturate-1)、
-> [contrast](arkts-arkui-common-comp-commonmethod-c.md#contrast-1)、
-> [invert](arkts-arkui-common-comp-commonmethod-c.md#invert-1)、
-> [sepia](arkts-arkui-common-comp-commonmethod-c.md#sepia-1)、
-> [hueRotate](arkts-arkui-common-comp-commonmethod-c.md#huerotate-1)、
-> [colorBlend](arkts-arkui-common-comp-commonmethod-c.md#colorblend-1)、
-> [lightUpEffect](arkts-arkui-common-comp-commonmethod-c.md#lightupeffect-1)、
-> [pixelStretchEffect](arkts-arkui-common-comp-commonmethod-c.md#pixelstretcheffect-1)、
-> [blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1)、
-> [backgroundBrightness](arkts-arkui-common-comp-commonmethod-c.md#backgroundbrightness-1)。
+> - fadingEdge是通过设置[overlay](arkts-arkui-common-comp-commonmethod-c.md#overlay)属性和[blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1)属性（参数值为BlendMode.SRC_OVER，BlendApplyType.OFFSCREEN）实现的。当fadingEdge生效时，会覆盖原组件的.overlay()属性和.blendMode()属性，并将导致当前组件和其子组件需要截屏的接口无法截取到正确的画面。需要截屏的接口有：[blur](arkts-arkui-common-comp-commonmethod-c.md#blur-1)、[linearGradientBlur](arkts-arkui-common-comp-commonmethod-c.md#lineargradientblur-1)、[brightness](arkts-arkui-common-comp-commonmethod-c.md#brightness-1)、[visualEffect](arkts-arkui-common-comp-commonmethod-c.md#visualeffect)、[grayscale](arkts-arkui-common-comp-commonmethod-c.md#grayscale-1)、[saturate](arkts-arkui-common-comp-commonmethod-c.md#saturate-1)、[contrast](arkts-arkui-common-comp-commonmethod-c.md#contrast-1)、[invert](arkts-arkui-common-comp-commonmethod-c.md#invert-1)、[sepia](arkts-arkui-common-comp-commonmethod-c.md#sepia-1)、[hueRotate](arkts-arkui-common-comp-commonmethod-c.md#huerotate-1)、[colorBlend](arkts-arkui-common-comp-commonmethod-c.md#colorblend-1)、[lightUpEffect](arkts-arkui-common-comp-commonmethod-c.md#lightupeffect-1)、[pixelStretchEffect](arkts-arkui-common-comp-commonmethod-c.md#pixelstretcheffect-1)、[blendMode](arkts-arkui-common-comp-commonmethod-c.md#blendmode-1)、[backgroundBrightness](arkts-arkui-common-comp-commonmethod-c.md#backgroundbrightness-1)。
 > 
-> fadingEdge生效时，建议不在设置fadingEdge属性的组件上设置[background](arkts-arkui-common-comp-commonmethod-c.md#background)相关属性，会影响渐隐的显示效果。
+> - fadingEdge生效时，建议不在设置fadingEdge属性的组件上设置[background](arkts-arkui-common-comp-commonmethod-c.md#background)相关属性，会影响渐隐的显示效果。
 > 
-> fadingEdge生效时，建议不在设置fadingEdge属性的组件以及其子组件上设置[systemMaterial](arkts-arkui-common-comp-commonmethod-c.md#systemmaterial)相关属性，会影响系统材质的显示效果，
-> 导致材质效果与预期效果不一致。
+> - fadingEdge生效时，建议不在设置fadingEdge属性的组件以及其子组件上设置[systemMaterial](arkts-arkui-common-comp-commonmethod-c.md#systemmaterial)相关属性，会影响系统材质的显示效果，导致材质效果与预期效果不一致。
 > 
-> fadingEdge生效时，设置fadingEdge属性的组件会裁剪到边界，在该组件上设置[clip](arkts-arkui-common-comp-commonmethod-c.md#clip-1)属性为false不生效。
+> - fadingEdge生效时，设置fadingEdge属性的组件会裁剪到边界，所以不建议将[clip](arkts-arkui-common-comp-commonmethod-c.md#clip-1)属性设置为false，或将cachedCount属性的show参数设置为true。
 
 **起始版本：** 14
 
@@ -926,7 +898,7 @@ scrollBarColor(color: Color | number | string): T
 scrollBarColor(color: Color | number | string | Resource): T
 ```
 
-设置滚动条的颜色。与scrollBarColor<sup>11+</sup>相比，color参数开始支持Resource类型。
+设置滚动条的颜色。与[scrollBarColor<sup>11+</sup>](../../../reference/apis-arkui/arkui-ts/ts-container-scrollable-common.md#scrollbarcolor11)相比，color参数开始支持Resource类型。
 
 **起始版本：** 22
 
@@ -980,7 +952,7 @@ scrollBarHeight(height: LengthMetrics | undefined): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| height | LengthMetrics &#124; undefined | 是 | 滚动条滑轨高度。<br>值必须大于等于0。设置为undefined或小于0时，自适应滚动组件高度，儿童智能表则恢复至默认值37vp。设置为0时，不显示滚动条。 |
+| height | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; undefined | 是 | 滚动条滑轨高度。<br>值必须大于等于0。设置为undefined或小于0时，自适应滚动组件高度，儿童智能表则恢复至默认值37vp。设置为0时，不显示滚动条。 |
 
 **返回值：**
 
@@ -1040,13 +1012,7 @@ scrollBarWidth(value: number | string): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string | 是 | 滚动条的宽度。<br>单位：vp <br>取值范围：[0, +∞)。设置为小于0的值时，按4vp处理，儿童智能表则恢复至5vp。设置为0时，不显示滚动条。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T | 返回当前滚动组件。 |
+| value | number &#124; string | 是 | 滚动条的宽度。<br>单位：vp <br>取值范围：[0, +∞)。设置为小于0的值时，按4vp处理，儿童智能表则恢复至5vp。设置为0时，不显示滚动条。 @returns { T }返回当前滚动组件。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 11 dynamic |
 
 ## scrollBarWidth
 
@@ -1072,13 +1038,7 @@ scrollBarWidth(value: number | string | Resource): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 滚动条的宽度。<br>单位：vp <br>取值范围：[0, +∞)。设置为小于0的值时，按4vp处理，儿童智能表则恢复至5vp。设置为0时，不显示滚动条。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T | 返回当前滚动组件。 |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 滚动条的宽度。<br>单位：vp <br>取值范围：[0, +∞)。设置为小于0的值时，按4vp处理，儿童智能表则恢复至5vp。设置为0时，不显示滚动条。 @returns { T }返回当前滚动组件。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## onScroll
 

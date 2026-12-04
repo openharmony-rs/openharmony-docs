@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function queryModuleUsageRecords(maxNum: number, callback: AsyncCallback<Array<HapModuleInfo>>): void
 ```
 
-Queries recently module usage records with maxNum.
+Queries a given number of usage records of different HAP files for each app in the FA model based on **maxNum**. If the HAP file contains FA widgets, the usage records also contain the widget information. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -28,8 +28,8 @@ Queries recently module usage records with maxNum.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| maxNum | number | Yes | Indicates max record number in result, max value is 1000, default value is 1000. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**, and data is the [HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md) object Array containing the usage data of the modules. Otherwise, **err** is an error object. |
+| maxNum | number | Yes | Number of usage records, in the range [1, 1000]. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | Yes | Callback used to return the usage records of different HAP packages of each app in the FA model, with no more than **maxNum** records. |
 
 **Error codes:**
 
@@ -75,7 +75,7 @@ usageStatistics.queryModuleUsageRecords(1000, (err: BusinessError, res: Array<us
 function queryModuleUsageRecords(maxNum: number): Promise<Array<HapModuleInfo>>
 ```
 
-Queries recently module usage records with maxNum.
+Queries a given number of usage records of different HAP files for each app in the FA model based on **maxNum**. If the HAP file contains FA widgets, the usage records also contain the widget information. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -91,13 +91,13 @@ Queries recently module usage records with maxNum.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| maxNum | number | Yes | Indicates max record number in result, max value is 1000, default value is 1000. |
+| maxNum | number | Yes | Number of usage records, in the range [1, 1000]. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | the promise returned by queryModuleUsageRecords. the [HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md) object Array containing the usage data of the modules. |
+| Promise&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | Promise object used to return the usage records of different HAP packages of each app in the FA model, with no more than **maxNum** records. |
 
 **Error codes:**
 
@@ -141,7 +141,7 @@ usageStatistics.queryModuleUsageRecords(1000).then((res: Array<usageStatistics.H
 function queryModuleUsageRecords(callback: AsyncCallback<Array<HapModuleInfo>>): void
 ```
 
-Queries recently module usage records.
+Queries the usage records of different HAP files for each app in the FA model (no more than 1000 records). If the HAP file contains FA widgets, the usage records also contain the widget information. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -157,7 +157,7 @@ Queries recently module usage records.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**, and data is the [HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md) object Array containing the usage data of the modules. Otherwise, **err** is an error object. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | Yes | Callback used to return the usage records of different HAP packages of each app in the FA model (no more than 1000 records). |
 
 **Error codes:**
 
@@ -203,7 +203,9 @@ usageStatistics.queryModuleUsageRecords((err: BusinessError, res: Array<usageSta
 function queryModuleUsageRecords(): Promise<Array<HapModuleInfo>>
 ```
 
-Queries recently module usage records.
+Queries the usage records of different HAP files for each app in the FA model (no more than 1000 records). If the HAP file contains FA widgets, the usage records also contain the widget information. This API uses a promise to return the result.
+
+This API uses a promise to return a maximum of 1000 FA usage records sorted by time (most recent first).
 
 **Since:** 9
 
@@ -219,7 +221,7 @@ Queries recently module usage records.
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | the promise returned by queryModuleUsageRecords. the [HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md) object Array containing the usage data of the modules. |
+| Promise&lt;Array&lt;[HapModuleInfo](arkts-backgroundtasks-usagestatistics-hapmoduleinfo-i-sys.md)&gt;&gt; | Promise object. Returns the usage records of different HAP packages of each application in the FA model (no more than 1000 records). |
 
 **Error codes:**
 

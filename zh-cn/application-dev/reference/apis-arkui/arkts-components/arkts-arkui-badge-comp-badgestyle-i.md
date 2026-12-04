@@ -282,7 +282,7 @@ outerBorderWidth?: LengthMetrics
 
 不支持设置百分比，当设置为百分比时，按照默认值处理。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **默认值：** 0vp
 

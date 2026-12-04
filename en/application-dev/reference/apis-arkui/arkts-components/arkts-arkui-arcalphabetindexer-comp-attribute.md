@@ -64,7 +64,7 @@ Sets the text color of the index items in the normal state.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Text color. <br>Default value: **0xFFFFFF**, displayed as white |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Text color. <br>Default value: **0xFFFFFF**, displayed as white |
 
 ## font
 
@@ -108,7 +108,7 @@ Sets the size of the index item area for the arc alphabet indexer.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| size | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | Yes | Size of the index item area of the arc index bar (diameter of the circular area). Percentage setting is not supported.<br>Default value: **24.0**<br>Unit: vp |
+| size | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | Yes | Size of the index item area of the arc index bar (diameter of the circular area). Percentage setting is not supported.<br>Default value: **24.0**<br>Unit: vp |
 
 ## onSelect
 
@@ -152,7 +152,7 @@ Sets the background color of the pop-up window.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Background color of the pop-up window. <br>Default value: **0xD8404040**, displayed as dark gray with slight transparency |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Background color of the pop-up window. <br>Default value: **0xD8404040**, displayed as dark gray with slight transparency |
 
 ## popupBackgroundBlurStyle
 
@@ -201,7 +201,7 @@ Sets the text color for the pop-up window.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Text color of the pop-up window. <br>Default value: **0xFFFFFF**, displayed as white |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Text color of the pop-up window. <br>Default value: **0xFFFFFF**, displayed as white |
 
 ## popupFont
 
@@ -267,7 +267,7 @@ Sets the background color of the selected item.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Background color of the selected item. <br>Default value: **0x1F71FF**, displayed as dark blue |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Background color of the selected item. <br>Default value: **0x1F71FF**, displayed as dark blue |
 
 ## selectedColor
 
@@ -289,7 +289,7 @@ Sets the text color of the selected item.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Text color of the selected item. <br>Default value: **0xFFFFFF**, displayed as white |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Text color of the selected item. <br>Default value: **0xFFFFFF**, displayed as white |
 
 ## selectedFont
 

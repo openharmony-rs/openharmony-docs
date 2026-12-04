@@ -60,7 +60,7 @@ onAction(event: Callback<GestureEvent>): SwipeGestureHandler
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | 是 | 快滑手势处理器识别成功回调。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | 是 | 快滑手势处理器识别成功回调。 |
 
 **返回值：**
 

@@ -26,7 +26,7 @@ context: UIContext
 
 Context corresponding to the page when the screen pixel density changes.
 
-**Type:** UIContext
+**Type:** [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md)
 
 **Since:** 12
 

@@ -49,67 +49,6 @@ ComponentContent的构造函数。
 | uiContext | [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md) | 是 | 创建对应节点时所需要的UI上下文。 |
 | builder | WrappedBuilder&lt;[]&gt; | 是 | 封装不带参builder函数的WrappedBuilder对象。 |
 
-**示例**
-
-```TypeScript
-import { ComponentContent, NodeContent, typeNode } from '@kit.ArkUI';
-
-interface ParamsInterface {
-  text: string;
-  func: Function;
-}
-
-@Builder
-function buildTextWithFunc(func: Function) {
-  Text(func())
-    .fontSize(20)
-    .fontWeight(FontWeight.Bold)
-    .margin({ bottom: 36 })
-}
-
-@Builder
-function buildText(params: ParamsInterface) {
-  Column() {
-    Text(params.text)
-      .fontSize(20)
-      .fontWeight(FontWeight.Bold)
-      .margin({ bottom: 12 })
-    buildTextWithFunc(params.func)
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'HELLO';
-  private content: NodeContent = new NodeContent();
-
-  build() {
-    Row() {
-      Column({ space: 12 }) {
-        Button('addComponentContent')
-          .onClick(() => {
-            let column = typeNode.createNode(this.getUIContext(), 'Column');
-            column.initialize();
-            column.addComponentContent(new ComponentContent<ParamsInterface>(this.getUIContext(),
-              wrapBuilder<[ParamsInterface]>(buildText), {
-                text: this.message, func: () => {
-                  return 'FUNCTION'
-                }
-              }, { nestingBuilderSupported: true }));
-            this.content.addFrameNode(column);
-          })
-        ContentSlot(this.content)
-      }
-      .id('column')
-      .width('100%')
-      .height('100%')
-    }
-    .height('100%')
-  }
-}
-```
-
 ## constructor
 
 ```TypeScript
@@ -135,67 +74,6 @@ ComponentContent的构造函数。
 | uiContext | [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md) | 是 | 创建对应节点时所需要的UI上下文。 |
 | builder | WrappedBuilder&lt;[T]&gt; | 是 | 封装带参builder函数的WrappedBuilder对象。 |
 | args | T | 是 | WrappedBuilder对象封装的builder函数的参数，类型T需与`WrappedBuilder&lt;[T]&gt;`中指定的参数类型保持一致，用于将外部数据传递给builder函数以构建UI内容。 |
-
-**示例**
-
-```TypeScript
-import { ComponentContent, NodeContent, typeNode } from '@kit.ArkUI';
-
-interface ParamsInterface {
-  text: string;
-  func: Function;
-}
-
-@Builder
-function buildTextWithFunc(func: Function) {
-  Text(func())
-    .fontSize(20)
-    .fontWeight(FontWeight.Bold)
-    .margin({ bottom: 36 })
-}
-
-@Builder
-function buildText(params: ParamsInterface) {
-  Column() {
-    Text(params.text)
-      .fontSize(20)
-      .fontWeight(FontWeight.Bold)
-      .margin({ bottom: 12 })
-    buildTextWithFunc(params.func)
-  }
-}
-
-@Entry
-@Component
-struct Index {
-  @State message: string = 'HELLO';
-  private content: NodeContent = new NodeContent();
-
-  build() {
-    Row() {
-      Column({ space: 12 }) {
-        Button('addComponentContent')
-          .onClick(() => {
-            let column = typeNode.createNode(this.getUIContext(), 'Column');
-            column.initialize();
-            column.addComponentContent(new ComponentContent<ParamsInterface>(this.getUIContext(),
-              wrapBuilder<[ParamsInterface]>(buildText), {
-                text: this.message, func: () => {
-                  return 'FUNCTION'
-                }
-              }, { nestingBuilderSupported: true }));
-            this.content.addFrameNode(column);
-          })
-        ContentSlot(this.content)
-      }
-      .id('column')
-      .width('100%')
-      .height('100%')
-    }
-    .height('100%')
-  }
-}
-```
 
 ## constructor
 

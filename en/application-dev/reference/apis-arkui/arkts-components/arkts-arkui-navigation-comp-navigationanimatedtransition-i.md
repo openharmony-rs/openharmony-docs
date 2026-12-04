@@ -12,54 +12,6 @@ Defines the custom transition animation protocol. You need to implement this pro
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onTransitionEnd
-
-```TypeScript
-onTransitionEnd?: (success: boolean) => void
-```
-
-Callback invoked when the transition is complete.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void--><!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| success | boolean | Yes | whether the transition is successful. |
-
-## transition
-
-```TypeScript
-transition: (transitionProxy: NavigationTransitionProxy) => void
-```
-
-Callback for executing the custom transition animation.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void--><!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| transitionProxy | [NavigationTransitionProxy](arkts-arkui-navigation-comp-navigationtransitionproxy-i.md) | Yes | proxy for the custom transition animation. |
-
 ## isInteractive
 
 ```TypeScript
@@ -86,6 +38,26 @@ Default value: **false**
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## onTransitionEnd
+
+```TypeScript
+onTransitionEnd?: (success: boolean) => void
+```
+
+Callback invoked when the transition is complete.
+
+**Type:** (success: boolean) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void--><!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## timeout
 
 ```TypeScript
@@ -109,5 +81,25 @@ Default value: no default value for interactive animations; 1000 ms for non-inte
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-NavigationAnimatedTransition-timeout?: number--><!--Device-NavigationAnimatedTransition-timeout?: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## transition
+
+```TypeScript
+transition: (transitionProxy: NavigationTransitionProxy) => void
+```
+
+Callback for executing the custom transition animation.
+
+**Type:** (transitionProxy: NavigationTransitionProxy) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void--><!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

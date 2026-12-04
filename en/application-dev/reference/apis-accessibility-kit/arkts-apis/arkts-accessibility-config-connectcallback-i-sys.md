@@ -28,6 +28,8 @@ onDisconnect: OnDisconnectCallback
 
 Callback invoked when the connection to the accessibility extension app is disconnected.
 
+**Type:** [OnDisconnectCallback](arkts-accessibility-config-ondisconnectcallback-t-sys.md)
+
 **Since:** 23
 
 **Model restriction:** This API can be used only in the stage model.

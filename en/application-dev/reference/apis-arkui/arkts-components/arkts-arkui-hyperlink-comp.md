@@ -39,6 +39,12 @@ Defines the constructor of Hyperlink.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [HyperlinkAttribute](arkts-arkui-hyperlink-comp-attribute.md#hyperlinkattribute) | In addition to the [universal attributes](arkts-arkui-common-comp-commonmethod-c.md), the following attributes are supported. |
+
 ## Examples
 
 This example shows how to create hyperlinks with both images and text that can be clicked to navigate to a specified URL.

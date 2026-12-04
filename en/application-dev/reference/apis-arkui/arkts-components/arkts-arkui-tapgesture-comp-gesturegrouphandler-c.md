@@ -60,7 +60,7 @@ Sets the cancellation callback for the gesture group handler. The callback is tr
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;void&gt; | Yes | Callback for the gesture group handler cancellation, which takes no input parameter and is used to receive a notification after the sequential combined gesture is canceled. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Callback for the gesture group handler cancellation, which takes no input parameter and is used to receive a notification after the sequential combined gesture is canceled. |
 
 **Return value:**
 

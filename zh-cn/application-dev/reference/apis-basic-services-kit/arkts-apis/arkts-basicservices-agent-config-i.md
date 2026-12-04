@@ -75,7 +75,7 @@ data?: string | Array<FormItem>
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-Config-data?: string | Array&lt;FormItem&gt;--><!--Device-Config-data?: string | Array&lt;FormItem&gt;-End-->
+<!--Device-Config-data?: string | Array<FormItem>--><!--Device-Config-data?: string | Array<FormItem>-End-->
 
 **系统能力：** SystemCapability.Request.FileTransferAgent
 
@@ -401,7 +401,7 @@ proxy?: string
 
 设置代理地址，其最大长度为512个字符，默认为空。
 
-代理地址格式:"http://&lt;domain or address&gt;:&lt;port&gt;"
+代理地址格式:"http://<domain or address>:<port>"
 
 **类型：** string
 
@@ -543,7 +543,7 @@ title?: string
 token?: string
 ```
 
-任务令牌。查询带有token的任务需提供token并通过[request.agent.touch](arkts-basicservices-agent-touch-f.md#touch-1)查询，否则无法查询到指定任务。其最小为8个字节，最大为2048个字节。默认为空。
+任务令牌。查询带有token的任务需提供token并通过[request.agent.touch](arkts-basicservices-request-agent-touch-f.md#touch-1)查询，否则无法查询到指定任务。其最小为8个字节，最大为2048个字节。默认为空。
 
 **类型：** string
 

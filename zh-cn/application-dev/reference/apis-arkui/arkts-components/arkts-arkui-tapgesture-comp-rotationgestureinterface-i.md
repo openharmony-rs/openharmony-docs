@@ -10,7 +10,7 @@ interface RotationGestureInterface extends GestureInterface<RotationGestureInter
 
 **起始版本：** 7
 
-<!--Device-unnamed-interface RotationGestureInterface extends GestureInterface&lt;RotationGestureInterface&gt;--><!--Device-unnamed-interface RotationGestureInterface extends GestureInterface&lt;RotationGestureInterface&gt;-End-->
+<!--Device-unnamed-interface RotationGestureInterface extends GestureInterface<RotationGestureInterface>--><!--Device-unnamed-interface RotationGestureInterface extends GestureInterface<RotationGestureInterface>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -20,7 +20,7 @@ interface RotationGestureInterface extends GestureInterface<RotationGestureInter
 (value?: { fingers?: number; angle?: number }): RotationGestureInterface
 ```
 
-继承自[GestureInterface&lt;T&gt;](arkts-arkui-tapgesture-comp-gestureinterface-i.md)，设置旋转手势事件。
+继承自[GestureInterface<T>](arkts-arkui-tapgesture-comp-gestureinterface-i.md)，设置旋转手势事件。
 
 **起始版本：** 7
 
@@ -114,7 +114,7 @@ Rotation手势识别成功，接收到触摸取消事件触发的回调。与[on
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-RotationGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): RotationGestureInterface--><!--Device-RotationGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): RotationGestureInterface-End-->
+<!--Device-RotationGestureInterface-onActionCancel(event: Callback<GestureEvent>): RotationGestureInterface--><!--Device-RotationGestureInterface-onActionCancel(event: Callback<GestureEvent>): RotationGestureInterface-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -122,7 +122,7 @@ Rotation手势识别成功，接收到触摸取消事件触发的回调。与[on
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | 是 | 手势事件回调函数。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | 是 | 手势事件回调函数。 |
 
 **返回值：**
 

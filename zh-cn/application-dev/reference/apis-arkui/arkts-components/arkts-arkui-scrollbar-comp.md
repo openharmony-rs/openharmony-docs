@@ -33,7 +33,7 @@
 | 名称 | 类型 | 只读 | 可选 | 说明 |  
 | -------- | -------- | -------- | -- | -------- |  
 | scroller | [Scroller](arkts-arkui-scroll-comp-scroller-c.md) | 否 | 否 | 可滚动组件的控制器。用于与可滚动组件进行绑定。 |  
-| direction | [ScrollBarDirection](arkts-arkui-scrollbar-comp.md#scrollbardirection枚举说明) | 否 | 是 | 滚动条的方向，控制可滚动组件对应方向的滚动。<br>默认值：ScrollBarDirection.Vertical |  
+| direction | [ScrollBarDirection](../../../reference/apis-arkui/arkui-ts/ts-basic-components-scrollbar.md#scrollbardirection枚举说明) | 否 | 是 | 滚动条的方向，控制可滚动组件对应方向的滚动。<br>默认值：ScrollBarDirection.Vertical |  
 | state | [BarState](../arkts-apis/arkts-arkui-barstate-e.md) | 否 | 是 | 滚动条状态。<br>默认值：BarState.Auto |
 
 ## ScrollBarDirection枚举说明
@@ -233,6 +233,12 @@ ScrollBar(value: ScrollBarOptions)
 | value | [ScrollBarOptions](arkts-arkui-scrollbar-comp-scrollbaroptions-i.md) | 是 | 滚动条组件参数。 |
 
 ## 汇总
+
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [ScrollBarAttribute](arkts-arkui-scrollbar-comp-attribute.md) | 除支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)外，还支持以下属性： |
 
 ### 接口
 

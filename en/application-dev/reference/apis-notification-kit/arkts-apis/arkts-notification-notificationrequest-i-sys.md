@@ -153,33 +153,6 @@ Custom information of the [group notification](../../../notification/notificatio
 
 **System API:** This is a system API.
 
-## isRemoveAllowed
-
-```TypeScript
-isRemoveAllowed?: boolean
-```
-
-Whether the notification can be removed. If a notification is not removable, it will not be deleted when the user touches the delete button below the notification, and it also cannot be deleted by swiping left on the notification and touching the delete button. The default value is **true**.
-
-- **true**: The notification can be removed.  
-- **false**: The notification cannot be removed.
-
-**Type:** boolean
-
-**Default:** true
-
-**Since:** 8
-
-**Required permissions:** 
-- API version 11 and later: ohos.permission.SET_UNREMOVABLE_NOTIFICATION
-- API versions 8 to 10: N/A
-
-<!--Device-NotificationRequest-isRemoveAllowed?: boolean--><!--Device-NotificationRequest-isRemoveAllowed?: boolean-End-->
-
-**System capability:** SystemCapability.Notification.Notification
-
-**System API:** This is a system API.
-
 ## notDistributed
 
 ```TypeScript
@@ -319,6 +292,35 @@ Creator instance key.
 **Substitutes:** [appInstanceKey](#appinstancekey)
 
 <!--Device-NotificationRequest-readonly creatorInstanceKey?: number--><!--Device-NotificationRequest-readonly creatorInstanceKey?: number-End-->
+
+**System capability:** SystemCapability.Notification.Notification
+
+**System API:** This is a system API.
+
+## isRemoveAllowed
+
+```TypeScript
+isRemoveAllowed?: boolean
+```
+
+Whether the notification can be removed. If a notification is not removable, it will not be deleted when the user touches the delete button below the notification, and it also cannot be deleted by swiping left on the notification and touching the delete button. The default value is **true**.
+
+- **true**: The notification can be removed.  
+- **false**: The notification cannot be removed.
+
+**Type:** boolean
+
+**Default:** true
+
+**Since:** 8
+
+**Deprecated since:** 26.1.0
+
+**Required permissions:** 
+- API version 11 and later: ohos.permission.SET_UNREMOVABLE_NOTIFICATION
+- API versions 8 to 10: N/A
+
+<!--Device-NotificationRequest-isRemoveAllowed?: boolean--><!--Device-NotificationRequest-isRemoveAllowed?: boolean-End-->
 
 **System capability:** SystemCapability.Notification.Notification
 

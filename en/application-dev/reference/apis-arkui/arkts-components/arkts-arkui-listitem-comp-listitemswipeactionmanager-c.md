@@ -34,7 +34,7 @@ Collapses the swipe action menu for the specified list item.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| node | FrameNode | Yes | **ListItem** node object. |
+| node | [FrameNode](../arkts-apis/arkts-arkui-framenode-c.md) | Yes | **ListItem** node object. |
 
 **Error codes:**
 
@@ -71,7 +71,7 @@ Expands the swipe action menu for the specified list item.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| node | FrameNode | Yes | **ListItem** node object. |
+| node | [FrameNode](../arkts-apis/arkts-arkui-framenode-c.md) | Yes | **ListItem** node object. |
 | direction | [ListItemSwipeActionDirection](arkts-arkui-listitem-comp-listitemswipeactiondirection-e.md) | Yes | Swipe action menu display direction for the **ListItem** component. |
 
 **Error codes:**

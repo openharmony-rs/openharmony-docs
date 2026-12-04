@@ -352,10 +352,4 @@ Sets the spacing between dot-style navigation indicators of the **Swiper** compo
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| space | LengthMetrics | Yes | Spacing between dot indicators. Percentages are not supported.<br>Default value: **10** on PC/2-in-1 devices and **8** on other devices.<br>Unit: vp<br>Value range: [0, +∞). If a value less than 0 is set, the default value is used. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [DotIndicator](arkts-arkui-swiper-comp-dotindicator-c.md) | Returns the current dot indicator, which supports chained calls to configure other dot style attributes. |
+| space | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Spacing between dot indicators. Percentages are not supported.<br>Default value: **10** on PC/2-in-1 devices and **8** on other devices.<br>Unit: vp<br>Value range: [0, +∞). If a value less than 0 is set, the default value is used. @returns { DotIndicator } Returns the current dot indicator, which supports chained calls to configure other dot style attributes. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 19 dynamic |

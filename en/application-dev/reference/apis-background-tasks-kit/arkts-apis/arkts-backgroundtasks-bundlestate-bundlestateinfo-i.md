@@ -4,6 +4,8 @@
 interface BundleStateInfo
 ```
 
+Provides the usage duration information of an application.
+
 **Since:** 7
 
 **Deprecated since:** 9
@@ -24,7 +26,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 merge(toMerge: BundleStateInfo): void
 ```
 
-Merges a specified BundleActiveInfo object with this BundleActiveInfo object. The bundle name of both objects must be the same.
+Merges the device usage statistics of applications with the same bundle name.
 
 **Since:** 7
 
@@ -38,7 +40,7 @@ Merges a specified BundleActiveInfo object with this BundleActiveInfo object. Th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| toMerge | [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md) | Yes | Indicates the BundleActiveInfo object to merge. If the bundle names of the two BundleActiveInfo objects are different. |
+| toMerge | [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md) | Yes | Device usage statistics to merge. |
 
 ## abilityInFgTotalTime
 
@@ -46,7 +48,7 @@ Merges a specified BundleActiveInfo object with this BundleActiveInfo object. Th
 abilityInFgTotalTime?: number
 ```
 
-The total duration, in milliseconds. <br> Unit:ms
+Total time that the application runs in the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -64,7 +66,7 @@ The total duration, in milliseconds. <br> Unit:ms
 abilityPrevAccessTime?: number
 ```
 
-The last time when the application was accessed, in milliseconds. <br> Unit:ms
+Last time when the application was used, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -82,7 +84,7 @@ The last time when the application was accessed, in milliseconds. <br> Unit:ms
 abilityPrevSeenTime?: number
 ```
 
-The last time when the application was visible in the foreground, in milliseconds. <br> Unit:ms
+Last time when the application was visible in the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -100,7 +102,7 @@ The last time when the application was visible in the foreground, in millisecond
 abilitySeenTotalTime?: number
 ```
 
-The total duration when the application was visible in the foreground, in milliseconds. <br> Unit:ms
+Total time that the application is visible in the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -118,7 +120,7 @@ The total duration when the application was visible in the foreground, in millis
 bundleName?: string
 ```
 
-The bundle name of the application.
+Bundle name of the application.
 
 **Type:** string
 
@@ -136,7 +138,7 @@ The bundle name of the application.
 fgAbilityAccessTotalTime?: number
 ```
 
-The total duration when the foreground application was accessed, in milliseconds. <br> Unit:ms
+Total time that the application accesses the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -154,7 +156,7 @@ The total duration when the foreground application was accessed, in milliseconds
 fgAbilityPrevAccessTime?: number
 ```
 
-The last time when the foreground application was accessed, in milliseconds. <br> Unit:ms
+Last time when the application accessed the foreground, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -172,7 +174,7 @@ The last time when the foreground application was accessed, in milliseconds. <br
 id: number
 ```
 
-The identifier of BundleStateInfo.
+User ID.
 
 **Type:** number
 
@@ -190,7 +192,7 @@ The identifier of BundleStateInfo.
 infosBeginTime?: number
 ```
 
-The time of the first bundle usage record in this `BundleActiveInfo` object, in milliseconds. <br> Unit:ms
+Time logged in the first application usage record in the **BundleActiveInfo** object, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -208,7 +210,7 @@ The time of the first bundle usage record in this `BundleActiveInfo` object, in 
 infosEndTime?: number
 ```
 
-The time of the last bundle usage record in this `BundleActiveInfo` object, in milliseconds. <br> Unit:ms
+Time logged in the last application usage record in the **BundleActiveInfo** object, in milliseconds. <br> Unit:ms
 
 **Type:** number
 

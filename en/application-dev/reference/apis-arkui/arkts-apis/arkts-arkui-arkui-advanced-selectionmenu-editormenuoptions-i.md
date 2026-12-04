@@ -26,6 +26,8 @@ action?: () => void
 
 Event callback for tapping a menu item. When both builder and action are configured, tapping the icon triggers both. When not set, no response occurs on tap.
 
+**Type:** () =&gt; void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.
@@ -43,6 +45,8 @@ builder?: () => void
 ```
 
 Displays a user-defined component when tapped. The custom component is used with @Builder during construction. When not set, no custom component is displayed.
+
+**Type:** () =&gt; void
 
 **Since:** 11
 

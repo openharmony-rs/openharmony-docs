@@ -55,9 +55,15 @@
   <!--Del-->
   - [FaceAuthManager(system api)](arkts-userauthentication-faceauth-faceauthmanager-c-sys.md)<!--DelEnd-->
 <!--Del-->
-- [@ohos.userIAM.pinAuth(PIN Authentication)](arkts-userauthentication-useriam-pinauth.md)<!--DelEnd-->
+- [@ohos.userIAM.pinAuth(PIN authentication)](arkts-userauthentication-useriam-pinauth.md)<!--DelEnd-->
+  <!--Del-->
+  - [clearPinComplexityPolicy(system api)](arkts-userauthentication-pinauth-clearpincomplexitypolicy-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [clearPinDeletionDisabledState(system api)](arkts-userauthentication-pinauth-clearpindeletiondisabledstate-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [clearPinHistoryCheckRange(system api)](arkts-userauthentication-pinauth-clearpinhistorycheckrange-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [clearPinValidityPeriod(system api)](arkts-userauthentication-pinauth-clearpinvalidityperiod-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [getPinComplexityPolicy(system api)](arkts-userauthentication-pinauth-getpincomplexitypolicy-f-sys.md)<!--DelEnd-->
   <!--Del-->

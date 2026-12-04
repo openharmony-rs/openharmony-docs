@@ -24,34 +24,34 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 | --- | --- |
 | [isIdleState](arkts-backgroundtasks-bundlestate-isidlestate-f.md#isidlestate-1) | 判断指定bundleName的应用当前是否是空闲状态，三方应用只能查询自身的空闲状态。系统应用支持查询其他应用的空闲状态，查询前需要申请权限ohos.permission.BUNDLE_ACTIVE_INFO。使用Callback异步回调。 |
 | [isIdleState](arkts-backgroundtasks-bundlestate-isidlestate-f.md#isidlestate-2) | 判断指定bundleName的应用当前是否是空闲状态，三方应用只能查询自身的空闲状态。系统应用支持查询其他应用的空闲状态，查询前需要申请权限ohos.permission.BUNDLE_ACTIVE_INFO，使用Promise异步回调。 |
-| [queryAppUsagePriorityGroup](arkts-backgroundtasks-bundlestate-queryappusageprioritygroup-f.md#queryappusageprioritygroup-1) | Queries the usage priority group of the calling application. |
-| [queryAppUsagePriorityGroup](arkts-backgroundtasks-bundlestate-queryappusageprioritygroup-f.md#queryappusageprioritygroup-2) | Queries the usage priority group of the calling application. |
-| [queryCurrentBundleActiveStates](arkts-backgroundtasks-bundlestate-querycurrentbundleactivestates-f.md#querycurrentbundleactivestates-1) | Queries state data of the current bundle within a specified period. |
-| [queryCurrentBundleActiveStates](arkts-backgroundtasks-bundlestate-querycurrentbundleactivestates-f.md#querycurrentbundleactivestates-2) | Queries state data of the current bundle within a specified period. |
+| [queryAppUsagePriorityGroup](arkts-backgroundtasks-bundlestate-queryappusageprioritygroup-f.md#queryappusageprioritygroup-1) | 查询当前应用的优先级分组。使用callback异步回调。 |
+| [queryAppUsagePriorityGroup](arkts-backgroundtasks-bundlestate-queryappusageprioritygroup-f.md#queryappusageprioritygroup-2) | 查询当前应用的优先级分组。使用Promise异步回调。 |
+| [queryCurrentBundleActiveStates](arkts-backgroundtasks-bundlestate-querycurrentbundleactivestates-f.md#querycurrentbundleactivestates-1) | 通过指定起始和结束时间查询当前应用的事件集合，使用Callback异步回调。 |
+| [queryCurrentBundleActiveStates](arkts-backgroundtasks-bundlestate-querycurrentbundleactivestates-f.md#querycurrentbundleactivestates-2) | 通过指定起始和结束时间查询当前应用的事件集合，使用Promise异步回调。 |
 
 <!--Del-->
 ### 函数（系统接口）
 
 | 名称 | 说明 |
 | --- | --- |
-| [queryBundleActiveStates](arkts-backgroundtasks-bundlestate-querybundleactivestates-f-sys.md#querybundleactivestates-1) | Queries state data of all bundles within a specified period identified by the start and end time. |
-| [queryBundleActiveStates](arkts-backgroundtasks-bundlestate-querybundleactivestates-f-sys.md#querybundleactivestates-2) | Queries state data of all bundles within a specified period identified by the start and end time. |
-| [queryBundleStateInfoByInterval](arkts-backgroundtasks-bundlestate-querybundlestateinfobyinterval-f-sys.md#querybundlestateinfobyinterval-1) | Queries usage information about each bundle within a specified period at a specified interval. |
-| [queryBundleStateInfoByInterval](arkts-backgroundtasks-bundlestate-querybundlestateinfobyinterval-f-sys.md#querybundlestateinfobyinterval-2) | Queries usage information about each bundle within a specified period at a specified interval. |
-| [queryBundleStateInfos](arkts-backgroundtasks-bundlestate-querybundlestateinfos-f-sys.md#querybundlestateinfos-1) | Queries usage information about each bundle within a specified period. |
-| [queryBundleStateInfos](arkts-backgroundtasks-bundlestate-querybundlestateinfos-f-sys.md#querybundlestateinfos-2) | Queries usage information about each bundle within a specified period. |
+| [queryBundleActiveStates](arkts-backgroundtasks-bundlestate-querybundleactivestates-f-sys.md#querybundleactivestates-1) | 通过指定起始和结束时间查询所有应用的事件集合，使用Callback形式返回。 |
+| [queryBundleActiveStates](arkts-backgroundtasks-bundlestate-querybundleactivestates-f-sys.md#querybundleactivestates-2) | 通过指定起始和结束时间查询所有应用的事件集合，使用Promise形式返回。 |
+| [queryBundleStateInfoByInterval](arkts-backgroundtasks-bundlestate-querybundlestateinfobyinterval-f-sys.md#querybundlestateinfobyinterval-1) | 通过指定时间段间隔（天、周、月、年）查询应用使用时长统计信息，使用Callback形式返回。 |
+| [queryBundleStateInfoByInterval](arkts-backgroundtasks-bundlestate-querybundlestateinfobyinterval-f-sys.md#querybundlestateinfobyinterval-2) | 通过指定时间段间隔（天、周、月、年）查询应用使用时长统计信息，使用Promise形式返回。 |
+| [queryBundleStateInfos](arkts-backgroundtasks-bundlestate-querybundlestateinfos-f-sys.md#querybundlestateinfos-1) | 通过指定起始和结束时间查询应用使用时长统计信息，使用Callback形式返回。 |
+| [queryBundleStateInfos](arkts-backgroundtasks-bundlestate-querybundlestateinfos-f-sys.md#querybundlestateinfos-2) | 通过指定起始和结束时间查询应用使用时长统计信息，使用Promise形式返回。 |
 <!--DelEnd-->
 
 ### 接口
 
 | 名称 | 说明 |
 | --- | --- |
-| [BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md) |  |
-| [BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md) |  |
-| [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md) |  |
+| [BundleActiveInfoResponse](arkts-backgroundtasks-bundlestate-bundleactiveinforesponse-i.md) | 提供应用使用时长的具体信息。 |
+| [BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md) | 提供应用事件的具体信息。 |
+| [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md) | 提供应用使用时长的具体信息。 |
 
 ### 枚举
 
 | 名称 | 说明 |
 | --- | --- |
-| [IntervalType](arkts-backgroundtasks-bundlestate-intervaltype-e.md) | Declares interval type. |
+| [IntervalType](arkts-backgroundtasks-bundlestate-intervaltype-e.md) | 提供应用使用时长的查询类型。 |

@@ -115,7 +115,3 @@ The caller must have been enabled as an enterprise administrator in advance. Thi
 | [9200012](../errorcode-enterpriseDeviceManager.md#9200012-parameter-verification-failed) | Parameter verification failed. |
 | [9200016](../errorcode-enterpriseDeviceManager.md#9200016-service-timeout) | Service timeout. |
 | 9200020 | Cross-user configuration is not supported. |
-
-**Examples**
-
-See [getValueForAccount](#getvalueforaccount)

@@ -666,37 +666,6 @@ getCertificate(callback: AsyncCallback<X509CertRawData>): void
 | [2303504](../errorcode-net-socket.md#2303504-查找x509时出错) | An error occurred when verifying the X.509 certificate. |
 | [2300002](../errorcode-net-socket.md#2300002-系统内部错误) | System internal error. |
 
-**示例**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getCertificate callback error = " + err);
-  } else {
-    console.info("getCertificate callback = " + data);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getCertificate: " + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
-
 ## getCertificate
 
 ```TypeScript
@@ -724,37 +693,6 @@ getCertificate(): Promise<X509CertRawData>
 | [2303501](../errorcode-net-socket.md#2303501-ssl为空) | SSL is null. |
 | [2303504](../errorcode-net-socket.md#2303504-查找x509时出错) | An error occurred when verifying the X.509 certificate. |
 | [2300002](../errorcode-net-socket.md#2300002-系统内部错误) | System internal error. |
-
-**示例**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getCertificate callback error = " + err);
-  } else {
-    console.info("getCertificate callback = " + data);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getCertificate: " + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
 
 ## getCipherSuite
 
@@ -1087,40 +1025,6 @@ getRemoteCertificate(callback: AsyncCallback<X509CertRawData>): void
 | [2303501](../errorcode-net-socket.md#2303501-ssl为空) | SSL is null. |
 | [2300002](../errorcode-net-socket.md#2300002-系统内部错误) | System internal error. |
 
-**示例**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getRemoteCertificate callback error = " + err);
-  } else {
-    const decoder = util.TextDecoder.create();
-    const str = decoder.decodeToString(data.data);
-    console.info("getRemoteCertificate callback = " + str);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getRemoteCertificate:" + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
-
 ## getRemoteCertificate
 
 ```TypeScript
@@ -1147,40 +1051,6 @@ getRemoteCertificate(): Promise<X509CertRawData>
 | --- | --- |
 | [2303501](../errorcode-net-socket.md#2303501-ssl为空) | SSL is null. |
 | [2300002](../errorcode-net-socket.md#2300002-系统内部错误) | System internal error. |
-
-**示例**
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate((err: BusinessError, data: socket.X509CertRawData) => {
-  if (err) {
-    console.error("getRemoteCertificate callback error = " + err);
-  } else {
-    const decoder = util.TextDecoder.create();
-    const str = decoder.decodeToString(data.data);
-    console.info("getRemoteCertificate callback = " + str);
-  }
-});
-```
-
-```TypeScript
-import { socket } from '@kit.NetworkKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { util } from '@kit.ArkTS';
-
-let tls: socket.TLSSocket = socket.constructTLSSocketInstance();
-tls.getRemoteCertificate().then((data: socket.X509CertRawData) => {
-  const decoder = util.TextDecoder.create();
-  const str = decoder.decodeToString(data.data);
-  console.info("getRemoteCertificate:" + str);
-}).catch((err: BusinessError) => {
-  console.error("failed" + err);
-});
-```
 
 ## getSignatureAlgorithms
 
@@ -1439,6 +1309,7 @@ off(type: 'message', callback?: Callback<SocketMessageInfo>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'message' | 是 | 订阅的事件类型。'message'：接收消息事件。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ message: ArrayBuffer, remoteInfo: SocketRemoteInfo }&gt; | 否 | Callback used to return the result.<br>**适用版本：** 9 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[SocketMessageInfo](arkts-network-socket-socketmessageinfo-i.md)&gt; | 否 | 回调函数。TLSSocket连接取消订阅某类接收消息事件触发的调用函数，返回TLSSocket连接信息。<br>**适用版本：** 11 |
 
 **错误码：**
@@ -1584,6 +1455,7 @@ on(type: 'message', callback: Callback<SocketMessageInfo>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'message' | 是 | 订阅的事件类型。'message'：接收消息事件。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ message: ArrayBuffer, remoteInfo: SocketRemoteInfo }&gt; | 是 | Callback used to return the result.<br>**适用版本：** 9 - 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[SocketMessageInfo](arkts-network-socket-socketmessageinfo-i.md)&gt; | 是 | 回调函数。TLSSocket连接订阅某类接收消息事件触发的调用函数，返回TLSSocket连接信息。<br>**适用版本：** 11 |
 
 **错误码：**
@@ -1752,6 +1624,7 @@ send(data: string | ArrayBuffer, callback: AsyncCallback<void>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| data | string | 是 | 发送的数据内容。<br>**适用版本：** 9 - 11 |
 | data | string &#124; ArrayBuffer | 是 | 发送的数据内容。<br>**适用版本：** 12 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | 是 | 回调函数,返回TLSSocket发送数据的结果。失败返回错误码、错误信息。 |
 
@@ -1800,6 +1673,7 @@ send(data: string | ArrayBuffer): Promise<void>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| data | string | 是 | 发送的数据内容。<br>**适用版本：** 9 - 11 |
 | data | string &#124; ArrayBuffer | 是 | 发送的数据内容。<br>**适用版本：** 12 |
 
 **返回值：**

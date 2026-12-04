@@ -21,7 +21,7 @@ function getProfileByExtensionAbilitySync(moduleName: string, extensionAbilityNa
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
-<!--Device-bundleManager-function getProfileByExtensionAbilitySync(moduleName: string, extensionAbilityName: string, metadataName?: string): Array&lt;string&gt;--><!--Device-bundleManager-function getProfileByExtensionAbilitySync(moduleName: string, extensionAbilityName: string, metadataName?: string): Array&lt;string&gt;-End-->
+<!--Device-bundleManager-function getProfileByExtensionAbilitySync(moduleName: string, extensionAbilityName: string, metadataName?: string): Array<string>--><!--Device-bundleManager-function getProfileByExtensionAbilitySync(moduleName: string, extensionAbilityName: string, metadataName?: string): Array<string>-End-->
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
@@ -37,7 +37,7 @@ function getProfileByExtensionAbilitySync(moduleName: string, extensionAbilityNa
 
 | 类型 | 说明 |
 | --- | --- |
-| Array&lt;string&gt; | 返回Array&lt;string&gt;对象。 |
+| Array&lt;string&gt; | 返回Array<string>对象。 |
 
 **错误码：**
 

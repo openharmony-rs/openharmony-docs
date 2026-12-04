@@ -4,7 +4,7 @@
 interface BundleEvents
 ```
 
-FA模型的使用信息属性集合。
+应用事件的具体信息。
 
 **起始版本：** 9
 
@@ -44,7 +44,7 @@ appGroup?: number
 bundleName?: string
 ```
 
-应用名称。
+应用包名。
 
 **类型：** string
 

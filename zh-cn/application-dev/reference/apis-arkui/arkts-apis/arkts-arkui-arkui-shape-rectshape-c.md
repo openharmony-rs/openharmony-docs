@@ -19,7 +19,7 @@ export declare class RectShape extends BaseShape<RectShape>
 ## 导入模块
 
 ```TypeScript
-import { RectShape, CircleShape, EllipseShape, PathShape } from '@kit.ArkUI';
+import { RectShape, AnimatableRectShape, CircleShape, EllipseShape, PathShape } from '@kit.ArkUI';
 ```
 
 ## constructor
@@ -80,13 +80,7 @@ radius(radius: number | string | Array<number | string>): RectShape
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| radius | number &#124; string &#124; Array&lt;number &#124; string&gt; | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkts-arkui-length-t.md)。<br>单位：vp <br>取值为异常值时按照0vp处理。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [RectShape](arkts-arkui-arkui-shape-rectshape-c.md) | 返回设置圆角半径宽度后的RectShape对象，可用于链式调用继续配置矩形形状。 |
+| radius | number &#124; string &#124; Array&lt;number &#124; string&gt; | 是 | 矩形形状的圆角半径。仅接受数组的前四个元素，分别为矩形左上、右上、左下、右下的圆角半径。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkts-arkui-length-t.md)。<br>单位：vp <br>取值为异常值时按照0vp处理。 @returns { RectShape } 返回设置圆角半径宽度后的RectShape对象，可用于链式调用继续配置矩形形状。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 12 dynamic |
 
 ## radiusHeight
 
@@ -112,13 +106,7 @@ radiusHeight(rHeight: number | string): RectShape
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| rHeight | number &#124; string | 是 | 矩形形状圆角半径的高度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkts-arkui-length-t.md)。<br>单位：vp <br>取值为异常值时按照0vp处理。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [RectShape](arkts-arkui-arkui-shape-rectshape-c.md) | 返回设置圆角半径高度后的RectShape对象，可用于链式调用继续配置矩形形状。 |
+| rHeight | number &#124; string | 是 | 矩形形状圆角半径的高度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkts-arkui-length-t.md)。<br>单位：vp <br>取值为异常值时按照0vp处理。 @returns { RectShape } 返回设置圆角半径高度后的RectShape对象，可用于链式调用继续配置矩形形状。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 12 dynamic |
 
 ## radiusWidth
 
@@ -144,10 +132,4 @@ radiusWidth(rWidth: number | string): RectShape
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| rWidth | number &#124; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkts-arkui-length-t.md)。<br>单位：vp <br>取值为异常值时按照0vp处理。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [RectShape](arkts-arkui-arkui-shape-rectshape-c.md) | 返回设置圆角半径后的RectShape对象，可用于链式调用继续配置矩形形状。 |
+| rWidth | number &#124; string | 是 | 矩形形状圆角半径的宽度。<br> 类型为number时取值范围是[0, +∞)，string时是[Length](arkts-arkui-length-t.md)。<br>单位：vp <br>取值为异常值时按照0vp处理。 @returns { RectShape } 返回设置圆角半径后的RectShape对象，可用于链式调用继续配置矩形形状。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 12 dynamic |

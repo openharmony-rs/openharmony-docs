@@ -28,6 +28,8 @@ onError: OnErrorFn
 
 Called when some error occurred except disconnected from UIAbility or UIExtensionAbility.
 
+**Type:** [OnErrorFn](arkts-ability-onerrorfn-t-sys.md)
+
 **Since:** 20
 
 **Model restriction:** This API can be used only in the stage model.
@@ -45,6 +47,8 @@ onResult?: OnResultFn
 ```
 
 Called when UIExtensionAbility terminate with result.
+
+**Type:** [OnResultFn](arkts-ability-onresultfn-t-sys.md)
 
 **Since:** 20
 

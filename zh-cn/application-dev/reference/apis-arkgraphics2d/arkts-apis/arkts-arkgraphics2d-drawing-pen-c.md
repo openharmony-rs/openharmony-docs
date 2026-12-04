@@ -772,6 +772,7 @@ setColorFilter(filter: ColorFilter | null): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| filter | [ColorFilter](arkts-arkgraphics2d-drawing-colorfilter-c.md) | 是 | 颜色滤波器。null表示清空颜色滤波器。<br>**适用版本：** 11 - 19 |
 | filter | [ColorFilter](arkts-arkgraphics2d-drawing-colorfilter-c.md) &#124; null | 是 | 颜色滤波器。null表示清空颜色滤波器。<br>**适用版本：** 20 |
 
 **错误码：**
@@ -924,6 +925,7 @@ setMaskFilter(filter: MaskFilter | null): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| filter | [MaskFilter](arkts-arkgraphics2d-drawing-maskfilter-c.md) | 是 | 蒙版滤镜。null表示清空蒙版滤镜。<br>**适用版本：** 12 - 19 |
 | filter | [MaskFilter](arkts-arkgraphics2d-drawing-maskfilter-c.md) &#124; null | 是 | 蒙版滤镜。null表示清空蒙版滤镜。<br>**适用版本：** 20 |
 
 **错误码：**
@@ -1002,6 +1004,7 @@ setPathEffect(effect: PathEffect | null): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| effect | [PathEffect](arkts-arkgraphics2d-drawing-patheffect-c.md) | 是 | 路径效果对象，用于设置虚线、转角等路径绘制样式。null表示清空路径效果。<br>**适用版本：** 12 - 19 |
 | effect | [PathEffect](arkts-arkgraphics2d-drawing-patheffect-c.md) &#124; null | 是 | 路径效果对象，用于设置虚线、转角等路径绘制样式。null表示清空路径效果。<br>**适用版本：** 20 |
 
 **错误码：**
@@ -1046,6 +1049,7 @@ setShaderEffect(shaderEffect: ShaderEffect | null): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| shaderEffect | [ShaderEffect](arkts-arkgraphics2d-drawing-shadereffect-c.md) | 是 | 着色器效果对象。null表示清空着色器效果。<br>**适用版本：** 12 - 19 |
 | shaderEffect | [ShaderEffect](arkts-arkgraphics2d-drawing-shadereffect-c.md) &#124; null | 是 | 着色器效果对象。null表示清空着色器效果。<br>**适用版本：** 20 |
 
 **错误码：**
@@ -1082,6 +1086,7 @@ setShadowLayer(shadowLayer: ShadowLayer | null): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| shadowLayer | [ShadowLayer](arkts-arkgraphics2d-drawing-shadowlayer-c.md) | 是 | 阴影层对象。null表示清空阴影层效果。<br>**适用版本：** 12 - 19 |
 | shadowLayer | [ShadowLayer](arkts-arkgraphics2d-drawing-shadowlayer-c.md) &#124; null | 是 | 阴影层对象。null表示清空阴影层效果。<br>**适用版本：** 20 |
 
 **错误码：**

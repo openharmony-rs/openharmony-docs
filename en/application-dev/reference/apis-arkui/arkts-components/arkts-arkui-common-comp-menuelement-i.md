@@ -20,6 +20,8 @@ action: () => void
 
 Action triggered when a menu item is clicked.
 
+**Type:** () =&gt; void
+
 **Since:** 7
 
 **Atomic service API:** This API can be used in atomic services since API version 11.

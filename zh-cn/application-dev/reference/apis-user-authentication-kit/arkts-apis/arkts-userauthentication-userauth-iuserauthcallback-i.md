@@ -34,6 +34,8 @@ onAcquireInfo?: (module: number, acquire: number, extraInfo: any) => void
 - **acquire**: 认证执过程中的提示信息。  
 - **extraInfo**: 预留字段。
 
+**类型：** (module: number, acquire: number, extraInfo: any) =&gt; void
+
 **起始版本：** 8
 
 **废弃版本：** 9
@@ -43,14 +45,6 @@ onAcquireInfo?: (module: number, acquire: number, extraInfo: any) => void
 <!--Device-IUserAuthCallback-onAcquireInfo?: (module: number, acquire: number, extraInfo: any) => void--><!--Device-IUserAuthCallback-onAcquireInfo?: (module: number, acquire: number, extraInfo: any) => void-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| module | number | 是 |  |
-| acquire | number | 是 |  |
-| extraInfo | any | 是 |  |
 
 **示例**
 
@@ -94,6 +88,8 @@ onResult: (result: number, extraInfo: AuthResult) => void
 - **extraInfo**: 扩展信息，不同情况下的具体信息。如果身份验证通过，则在extraInfo中返回用户认证令牌；如果身份验证失败，则在extraInfo中返回剩余的用户认证次数；如果身份验证执行器被锁定，则在  
 extraInfo中返回冻结时间，类型为[AuthResult](arkts-userauthentication-userauth-authresult-i.md)。
 
+**类型：** (result: number, extraInfo: AuthResult) =&gt; void
+
 **起始版本：** 8
 
 **废弃版本：** 9
@@ -103,13 +99,6 @@ extraInfo中返回冻结时间，类型为[AuthResult](arkts-userauthentication-
 <!--Device-IUserAuthCallback-onResult: (result: number, extraInfo: AuthResult) => void--><!--Device-IUserAuthCallback-onResult: (result: number, extraInfo: AuthResult) => void-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| result | number | 是 |  |
-| extraInfo | [AuthResult](arkts-userauthentication-userauth-authresult-i.md) | 是 |  |
 
 **示例**
 

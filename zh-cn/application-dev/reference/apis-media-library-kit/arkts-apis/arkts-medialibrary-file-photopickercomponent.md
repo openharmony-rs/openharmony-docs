@@ -42,7 +42,6 @@ import { PhotoPickerComponent, PickerController, PickerOptions, DataType, BaseIt
 | [PickerOptions](arkts-medialibrary-file-photopickercomponent-pickeroptions-c.md) | Picker配置选项，继承自[photoAccessHelper.BaseSelectOptions](arkts-medialibrary-photoaccesshelper-baseselectoptions-c.md)。 |
 | [PreselectedInfo](arkts-medialibrary-file-photopickercomponent-preselectedinfo-c.md) | 预选中的文件以及文件对应的图片选择器组件序号。 |
 | [RecommendedLabel](arkts-medialibrary-file-photopickercomponent-recommendedlabel-c.md) | 用户在搜索页面点击的推荐标签。推荐标签要么是纯文本标签（只提供`text`）或智能实体标签（提供了`smartEntity`）。这两种情况是互斥的。 |
-| [RecoveryResult](arkts-medialibrary-file-photopickercomponent-recoveryresult-c.md) | 恢复结果 |
 | [SearchInfo](arkts-medialibrary-file-photopickercomponent-searchinfo-c.md) | 用于调用picker搜索能力的搜索信息。`text`和`smartEntityIds`中至少有一个必须为非空，否则将抛出错误。 |
 | [SingleLineConfig](arkts-medialibrary-file-photopickercomponent-singlelineconfig-c.md) | 单行显示模式配置项。单行模式下，组件不提供打开大图浏览相关功能。组件不支持大图相关回调，PickerController不支持大图相关的接口，接口调用将无效。 |
 | [SmartEntity](arkts-medialibrary-file-photopickercomponent-smartentity-c.md) | 推荐标签中的智能实体。 |
@@ -67,7 +66,6 @@ import { PhotoPickerComponent, PickerController, PickerOptions, DataType, BaseIt
 | [MovingPhotoBadgeStateChangedCallback](arkts-medialibrary-movingphotobadgestatechangedcallback-t.md) | 用户在Picker组件中打开/关闭动态效果时的回调事件。 |
 | [PhotoBrowserChangeStartCallback](arkts-medialibrary-photobrowserchangestartcallback-t.md) | 宫格视图进入到大图视图、大图浏览切换时产生的回调。 |
 | [PhotoBrowserZoomCallback](arkts-medialibrary-photobrowserzoomcallback-t.md) | 图片选择器组件进入大图后，大图放大缩小时的回调。 |
-| [PickerRecoveryCallback](arkts-medialibrary-pickerrecoverycallback-t.md) | onPickerRecovery事件的回调 |
 | [PickerStateChangedCallback](arkts-medialibrary-pickerstatechangedcallback-t.md) | onPickerStateChanged事件的回调。 |
 | [PinchGridSwitchedCallback](arkts-medialibrary-pinchgridswitchedcallback-t.md) | 用户在宫格组件内捏合时产生的回调事件。 |
 | [RecommendedLabelClickedCallback](arkts-medialibrary-recommendedlabelclickedcallback-t.md) | onRequestLabelClicked事件的回调。 |

@@ -38,7 +38,7 @@ When **size** is **ChipSize.NORMAL**, the default value of **end** is:
 
 If the value is **undefined**, the default value is used.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 12
 
@@ -70,7 +70,7 @@ When **size** is **ChipSize.NORMAL**, the default value of **start** is:
 
 If the value is **undefined**, the default value is used.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 12
 

@@ -24,7 +24,7 @@ import { fastbuffer } from '@kit.ArkTS';
 compare(target: FastBuffer | Uint8Array, targetStart?: number, targetEnd?: number, sourceStart?: number, sourceEnd?: number): -1 | 0 | 1
 ```
 
-Compares buf with target and returns a number indicating whether buf comes before, after, or is the same as target in sort order. Comparison is based on the actual sequence of bytes in each FastBuffer.
+Compares this with target and returns the comparison result.
 
 **Since:** 20
 
@@ -48,7 +48,7 @@ Compares buf with target and returns a number indicating whether buf comes befor
 
 | Type | Description |
 | --- | --- |
-| -1 &#124; 0 &#124; 1 | 0 is returned if target is the same as buf 1 is returned if target should come before buf when sorted. -1 is returned if target should come after buf when sorted. |
+| -1 &#124; 0 &#124; 1 | Returns the comparison result. -1: The current object is placed before the target; 0: The current object is the same as the target; 1: The current object is placed after the target. |
 
 **Error codes:**
 

@@ -20,6 +20,8 @@ onDidChange?: OnDidChangeCallback
 
 文本内容完成变化回调函数。
 
+**类型：** [OnDidChangeCallback](arkts-arkui-ondidchangecallback-t.md)
+
 **起始版本：** 12
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -38,7 +40,7 @@ onWillChange?: Callback<StyledStringChangeValue, boolean>
 
 文本内容将要变化回调函数。
 
-**类型：** Callback&lt;[StyledStringChangeValue](arkts-arkui-styledstringchangevalue-i.md), boolean&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;[StyledStringChangeValue](arkts-arkui-styledstringchangevalue-i.md), boolean&gt;
 
 **起始版本：** 12
 

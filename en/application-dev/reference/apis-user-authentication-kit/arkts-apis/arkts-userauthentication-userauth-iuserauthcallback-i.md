@@ -34,6 +34,8 @@ Called to acquire authentication tip information. This API is optional.
 - **acquire**: Authentication tip information.  
 - **extraInfo**: Reserved field.
 
+**Type:** (module: number, acquire: number, extraInfo: any) =&gt; void
+
 **Since:** 8
 
 **Deprecated since:** 9
@@ -43,14 +45,6 @@ Called to acquire authentication tip information. This API is optional.
 <!--Device-IUserAuthCallback-onAcquireInfo?: (module: number, acquire: number, extraInfo: any) => void--><!--Device-IUserAuthCallback-onAcquireInfo?: (module: number, acquire: number, extraInfo: any) => void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| module | number | Yes |  |
-| acquire | number | Yes |  |
-| extraInfo | any | Yes |  |
 
 **Examples**
 
@@ -94,6 +88,8 @@ Called to return the authentication result.
 - **extraInfo**: Extended information, which varies depending on the authentication result. If the authentication  
 is successful, the user authentication token will be returned in **extraInfo**. If the authentication fails, the remaining number of authentication times will be returned in **extraInfo**. If the authentication executor is locked, the freeze time will be returned in **extraInfo**.
 
+**Type:** (result: number, extraInfo: AuthResult) =&gt; void
+
 **Since:** 8
 
 **Deprecated since:** 9
@@ -103,13 +99,6 @@ is successful, the user authentication token will be returned in **extraInfo**. 
 <!--Device-IUserAuthCallback-onResult: (result: number, extraInfo: AuthResult) => void--><!--Device-IUserAuthCallback-onResult: (result: number, extraInfo: AuthResult) => void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| result | number | Yes |  |
-| extraInfo | [AuthResult](arkts-userauthentication-userauth-authresult-i.md) | Yes |  |
 
 **Examples**
 

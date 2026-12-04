@@ -47,6 +47,12 @@ Defines a stack container where child components are successively stacked and th
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [StackAttribute](arkts-arkui-stack-comp-attribute.md#stackattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) are supported. |
+
 ### Interfaces
 
 | Name | Description |

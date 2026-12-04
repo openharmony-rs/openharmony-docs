@@ -198,6 +198,35 @@ index?: number
 
 **系统能力：** SystemCapability.Multimedia.Image.ImageSource
 
+## purgeableMode
+
+```TypeScript
+purgeableMode?: PurgeableMode
+```
+
+请求为解码后的PixelMap关联可回收内存（purgeable memory）。默认值为[NONE](arkts-image-image-purgeablemode-e.md#none)。`PurgeableMode.REBUILD`模式按以下条件尝试关联：
+1. 只有解码创建的新PixelMap才会关联可回收内存，已有的PixelMap接收解码结果或增量解码场景得到的PixelMap不关联可回收内存。
+
+2. 解码后的PixelMap必须使用共享内存或DMA内存。设置此选项不会改变解码流程选择的内存类型。
+
+3. 原始图片数据（解码前的编码数据，如PNG/JPEG数据）的大小不超过PixelMap实际分配内存大小的50%。
+
+关联条件不满足、系统未启用可回收内存功能、备份创建失败或内存关联失败时，无法关联可回收内存，解码仍正常成功并返回未关联可回收内存的PixelMap；实际状态通过[isPurgeable](arkts-image-image-pixelmap-i.md#ispurgeable)确认。
+
+允许传入的值参考[PurgeableMode](arkts-image-image-purgeablemode-e.md)。
+
+关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-image-image-pixelmap-i.md#unpinpurgeablememory)释放该计数。系统保留原始图片数据和解码选项，不记录后续对PixelMap内容的编辑。
+
+**类型：** [PurgeableMode](arkts-image-image-purgeablemode-e.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-DecodingOptions-purgeableMode?: PurgeableMode--><!--Device-DecodingOptions-purgeableMode?: PurgeableMode-End-->
+
+**系统能力：** SystemCapability.Multimedia.Image.ImageSource
+
 ## rotate
 
 ```TypeScript

@@ -46,29 +46,6 @@ Obtains the trustlist or blocklist for incoming calls.
 | [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. Failed to call the API due to limited device capabilities. |
 
-**Examples**
-
-```TypeScript
-import { Want } from '@kit.AbilityKit';
-import { telephonyManager } from '@kit.MDMKit';
-import { adminManager } from '@kit.MDMKit';
-
-let wantTemp: Want = {
-  // Replace the values as required.
-  bundleName: 'com.example.myapplication',
-  abilityName: 'EnterpriseAdminAbility'
-};
-try {
-  // Set the policy type to blocklist.
-  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
-  // Obtain the incoming call blocklist.
-  let numbers: Array<string> = telephonyManager.getIncomingCallPolicyNumbers(wantTemp, policy);
-  console.info(`Succeeded in getting incoming call policy. result: ${JSON.stringify(numbers)}`);
-} catch (err) {
-  console.error(`Failed to get incoming call policy. Code: ${err.code}, message: ${err.message}`);
-}
-```
-
 
 ## getIncomingCallPolicyNumbers
 
@@ -112,4 +89,23 @@ Obtains the trustlist or blocklist for incoming calls.
 
 **Examples**
 
-See [getIncomingCallPolicyNumbers](#getincomingcallpolicynumbers)
+```TypeScript
+import { Want } from '@kit.AbilityKit';
+import { telephonyManager } from '@kit.MDMKit';
+import { adminManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // Replace the values as required.
+  bundleName: 'com.example.myapplication',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  // Set the policy type to blocklist.
+  let policy: adminManager.Policy = adminManager.Policy.BLOCK_LIST;
+  // Obtain the incoming call blocklist.
+  let numbers: Array<string> = telephonyManager.getIncomingCallPolicyNumbers(wantTemp, policy);
+  console.info(`Succeeded in getting incoming call policy. result: ${JSON.stringify(numbers)}`);
+} catch (err) {
+  console.error(`Failed to get incoming call policy. Code: ${err.code}, message: ${err.message}`);
+}
+```

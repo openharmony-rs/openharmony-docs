@@ -18,24 +18,6 @@ Defines the left icon configuration options.
 import { EditableLeftIconTypeV2, EditableTitleBarV2, EditableLeftIconV2, EditableLeftIconV2Options, EditableTitleV2, EditableTitleV2Options, EditableTitleBarItemV2, EditableTitleBarItemV2Options, EditableTitleBarMenuItemV2, EditableTitleBarMenuItemV2Options, EditableSaveButtonV2, EditableSaveButtonV2Options, EditableTitleBarStyleV2, EditableTitleBarStyleV2Options } from '@kit.ArkUI';
 ```
 
-## onAction
-
-```TypeScript
-onAction?: OnActionCallback
-```
-
-Callback triggered when the left icon is tapped. If not set, the Back type performs route return by default, and the Cancel type has no operation.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-EditableLeftIconV2Options-onAction?: OnActionCallback--><!--Device-EditableLeftIconV2Options-onAction?: OnActionCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -85,5 +67,25 @@ Default value: **EditableLeftIconTypeV2.Back**.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-EditableLeftIconV2Options-iconType?: EditableLeftIconTypeV2--><!--Device-EditableLeftIconV2Options-iconType?: EditableLeftIconTypeV2-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+onAction?: OnActionCallback
+```
+
+Callback triggered when the left icon is tapped. If not set, the Back type performs route return by default, and the Cancel type has no operation.
+
+**Type:** [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-EditableLeftIconV2Options-onAction?: OnActionCallback--><!--Device-EditableLeftIconV2Options-onAction?: OnActionCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

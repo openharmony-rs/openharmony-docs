@@ -364,7 +364,7 @@ offset?: Offset
 
 对话框相对alignment所在位置的偏移量。<br>默认值：{&nbsp;dx:&nbsp;0&nbsp;,&nbsp;dy:&nbsp;0&nbsp;}
 
-**类型：** Offset
+**类型：** [Offset](arkts-arkui-componentutils-offset-i.md)
 
 **起始版本：** 10
 
@@ -384,7 +384,7 @@ onDidAppear?: Callback<void>
 
 对话框弹出后的事件回调。<br>**说明：** <br>1.正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。<br>2.在onDidAppear内设置改变弹窗显示效果的回调事件，二次弹出生效。<br>3.快速点击弹出，关闭对话框时，onWillDisappear在onDidAppear前生效。<br>4.对话框入场动效未完成时彻底关闭对话框，动效打断，onDidAppear不会触发。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -404,7 +404,7 @@ onDidDisappear?: Callback<void>
 
 对话框消失后的事件回调。<br>**说明：** <br>1.正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -424,7 +424,7 @@ onWillAppear?: Callback<void>
 
 对话框显示动效前的事件回调。<br>**说明：** <br>1.正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。<br>2.在onWillAppear内设置改变对话框显示效果的回调事件，二次弹出生效。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 
@@ -444,7 +444,7 @@ onWillDisappear?: Callback<void>
 
 对话框退出动效前的事件回调。<br>**说明：** <br>1.正常时序依次为：onWillAppear&gt;&gt;onDidAppear&gt;&gt;onWillDisappear&gt;&gt;onDidDisappear。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 19
 

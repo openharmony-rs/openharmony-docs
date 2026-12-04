@@ -197,6 +197,12 @@ Creates a scroll bar.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [ScrollBarAttribute](arkts-arkui-scrollbar-comp-attribute.md#scrollbarattribute) | In addition to the [universal attributes](arkts-arkui-common-comp-commonmethod-c.md), the following attributes are supported. |
+
 ### Interfaces
 
 | Name | Description |

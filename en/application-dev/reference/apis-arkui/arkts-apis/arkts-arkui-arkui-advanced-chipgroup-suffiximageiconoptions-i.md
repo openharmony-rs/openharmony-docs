@@ -20,26 +20,6 @@ Defines the configuration options for suffix icons.
 import { IconOptions, LabelOptions as ChipItemLabelOptions, ChipGroupItemOptions, ChipItemStyle, ChipGroupSpaceOptions, IconItemOptions, IconGroupSuffix, ChipGroup, SuffixImageIconOptions, SymbolItemOptions } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: VoidCallback
-```
-
-Response event of the suffix icon. The callback is triggered when the user taps the suffix icon. Set this parameter when you need to add custom interaction to the suffix icon, such as performing a search, opening a menu, or deleting an item.
-
-If the value is **undefined**, there is no suffix icon response event.
-
-**Since:** 14
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 14.
-
-<!--Device-SuffixImageIconOptions-action?: VoidCallback--><!--Device-SuffixImageIconOptions-action?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -121,5 +101,27 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 14.
 
 <!--Device-SuffixImageIconOptions-accessibilityText?: ResourceStr--><!--Device-SuffixImageIconOptions-accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: VoidCallback
+```
+
+Response event of the suffix icon. The callback is triggered when the user taps the suffix icon. Set this parameter when you need to add custom interaction to the suffix icon, such as performing a search, opening a menu, or deleting an item.
+
+If the value is **undefined**, there is no suffix icon response event.
+
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
+**Since:** 14
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 14.
+
+<!--Device-SuffixImageIconOptions-action?: VoidCallback--><!--Device-SuffixImageIconOptions-action?: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

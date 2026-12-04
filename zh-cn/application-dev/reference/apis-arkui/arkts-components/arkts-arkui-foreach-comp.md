@@ -37,3 +37,9 @@ ForEach(
 | keyGenerator | (item: any, index: number) =&gt; string | 否 | 键值生成函数。<br>- 为数据源`arr`的每个数据项生成唯一且稳定的键值。开发者可以通过该函数自定义键值生成规则，例如当数据项包含唯一标识符时，可使用该标识符作为键值以提升渲染性能；当数据项可能被增删或重排序时，自定义稳定键值可保证组件正确复用。若键值不唯一或不持久，可能导致组件复用错误或渲染异常。<br>- `item`参数（可选）：`arr`数组中的数据项。建议`item`的数据类型与`arr`的数据类型保持一致，否则，当`keyGenerator`中存在与数据类型强相关的操作时，会导致子组件无法正常渲染，甚至运行时崩溃。<br>- `index`参数（可选）：`arr`数组中的数据项索引。<br>**说明：** <br>- 如果函数缺省，框架默认的键值生成函数为`(item: any, index: number) =&gt; { return index + '__' + JSON.stringify(item); }` <br>- 键值生成函数不应改变任何组件状态。 |
 
 ## 汇总
+
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [ForEachAttribute](arkts-arkui-foreach-comp-attribute.md) | 支持[拖拽排序](arkts-arkui-common-comp-commonmethod-c.md)属性。 |

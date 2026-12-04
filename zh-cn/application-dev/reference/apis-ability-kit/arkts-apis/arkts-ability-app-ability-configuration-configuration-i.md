@@ -146,6 +146,26 @@ fontWeightScale?: number
 
 **系统能力：** SystemCapability.Ability.AbilityBase
 
+## hasBrandColorChanged
+
+```TypeScript
+hasBrandColorChanged?: boolean
+```
+
+表示品牌色是否发生过变化。true表示品牌色曾经发生过变化，false表示品牌色未发生变化。
+
+**类型：** boolean
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-Configuration-hasBrandColorChanged?: boolean--><!--Device-Configuration-hasBrandColorChanged?: boolean-End-->
+
+**系统能力：** SystemCapability.Ability.AbilityBase
+
 ## hasPointerDevice
 
 ```TypeScript
@@ -273,42 +293,3 @@ screenDensity?: ConfigurationConstant.ScreenDensity
 <!--Device-Configuration-screenDensity?: ConfigurationConstant.ScreenDensity--><!--Device-Configuration-screenDensity?: ConfigurationConstant.ScreenDensity-End-->
 
 **系统能力：** SystemCapability.Ability.AbilityBase
-
-**示例**
-
-```TypeScript
-import { UIAbility, AbilityConstant, EnvironmentCallback, Want, Configuration } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-export default class EntryAbility extends UIAbility {
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam) {
-    let envCallback: EnvironmentCallback = {
-      onConfigurationUpdated(config: Configuration): void {
-        console.info(`envCallback onConfigurationUpdated success: ${JSON.stringify(config)}`);
-        let language = config.language;
-        let colorMode = config.colorMode;
-        let direction = config.direction;
-        let screenDensity = config.screenDensity;
-        let displayId = config.displayId;
-        let hasPointerDevice = config.hasPointerDevice;
-        let fontId = config.fontId;
-        let fontSizeScale = config.fontSizeScale;
-        let fontWeightScale = config.fontWeightScale;
-        let mcc = config.mcc;
-        let mnc = config.mnc;
-        let locale = config.locale;
-      },
-      onMemoryLevel(level) {
-        console.info(`onMemoryLevel level: ${level}`);
-      }
-    };
-    try {
-      let applicationContext = this.context.getApplicationContext();
-      let callbackId = applicationContext.on('environment', envCallback);
-      console.info(`callbackId: ${callbackId}`);
-    } catch (paramError) {
-      console.error(`error: ${(paramError as BusinessError).code}, ${(paramError as BusinessError).message}`);
-    }
-  }
-}
-```

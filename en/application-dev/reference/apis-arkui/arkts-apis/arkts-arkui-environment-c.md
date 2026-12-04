@@ -194,15 +194,6 @@ Works in a way similar to the [EnvProp](#envprop) API, with the difference that 
 | --- | --- | --- | --- |
 | props | {       key: string;       defaultValue: any;     }[] | Yes | Array of key-value pairs consisting of system environment variables and default values. |
 
-**Examples**
-
-```TypeScript
-Environment.EnvProps([{ key: 'accessibilityEnabled', defaultValue: 'default' }, {
-  key: 'languageCode',
-  defaultValue: 'en'
-}, { key: 'prop', defaultValue: 'hhhh' }]);
-```
-
 ## Keys
 
 ```TypeScript

@@ -70,7 +70,7 @@ borderColor?: ResourceColor | EdgeColors
 
 设置弹窗背板的边框颜色。<br>默认值：Color.Black <br> 如果使用borderColor属性，需要和borderWidth属性一起使用。
 
-**类型：** [ResourceColor](arkts-arkui-resourcecolor-t.md) &#124; EdgeColors
+**类型：** [ResourceColor](arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](arkts-arkui-edgecolors-t.md)
 
 **起始版本：** 12
 
@@ -90,7 +90,7 @@ borderStyle?: BorderStyle | EdgeStyles
 
 设置弹窗背板的边框样式。<br>默认值：BorderStyle.Solid <br> 如果使用borderStyle属性，需要和borderWidth属性一起使用。
 
-**类型：** [BorderStyle](arkts-arkui-borderstyle-e.md) &#124; EdgeStyles
+**类型：** [BorderStyle](arkts-arkui-borderstyle-e.md) &#124; [EdgeStyles](arkts-arkui-edgestyles-t.md)
 
 **起始版本：** 12
 
@@ -110,7 +110,7 @@ borderWidth?: Dimension | EdgeWidths
 
 设置弹窗背板的边框宽度。<br>可分别设置4个边框宽度。<br>默认值：0 <br>单位：vp <br> 百分比参数方式：以父元素弹窗宽的百分比来设置弹窗的边框宽度。<br>当弹窗左边框和右边框大于弹窗宽度，弹窗上边框和下边框大于弹窗高度，显示可能不符合预期。
 
-**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; EdgeWidths
+**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; [EdgeWidths](arkts-arkui-edgewidths-t.md)
 
 **起始版本：** 12
 
@@ -142,6 +142,26 @@ builder: CustomBuilder
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect?: ColorFilter
+```
+
+为对话框内容添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对像素进行变换，可用于实现护眼模式、色温调节等视觉效果。取值为[ColorFilter]对象。
+
+**类型：** [ColorFilter](arkts-arkui-colorfilter-c.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-CustomDialogOptions-colorFilterEffect?: ColorFilter--><!--Device-CustomDialogOptions-colorFilterEffect?: ColorFilter-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## cornerRadius
 
 ```TypeScript
@@ -150,7 +170,7 @@ cornerRadius?: Dimension | BorderRadiuses
 
 设置背板的圆角半径。<br>可分别设置4个圆角的半径。<br>默认值：{ topLeft: '32vp', topRight: '32vp', bottomLeft: '32vp', bottomRight: '32vp' } <br> 圆角大小受组件尺寸限制，最大值为组件宽或高的一半，若值为负，则按照默认值处理。<br> 百分比参数方式：以父元素弹窗宽和高的百分比来设置弹窗的圆角。
 
-**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](arkts-arkui-borderradiuses-t.md)
+**类型：** [Dimension](arkts-arkui-dimension-t.md) &#124; BorderRadiuses
 
 **起始版本：** 12
 

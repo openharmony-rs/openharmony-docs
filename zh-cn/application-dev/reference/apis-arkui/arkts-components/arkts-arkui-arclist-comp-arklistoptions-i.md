@@ -26,7 +26,7 @@ header?: ComponentContent
 
 ArcList的头部组件，用于在列表顶部显示标题或自定义内容。不设置时不显示头部组件。
 
-**类型：** ComponentContent
+**类型：** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **起始版本：** 18
 

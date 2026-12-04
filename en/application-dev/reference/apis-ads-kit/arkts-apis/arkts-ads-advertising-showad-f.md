@@ -34,6 +34,7 @@ Shows a full-screen ad.
 | --- | --- | --- | --- |
 | ad | [Advertisement](arkts-ads-advertising-advertisement-t.md) | Yes | Ad object. |
 | options | [AdDisplayOptions](arkts-ads-advertising-addisplayoptions-i.md) | Yes | Ad display parameters. |
+| context | [common.UIAbilityContext](../../apis-ability-kit/arkts-apis/arkts-ability-common-uiabilitycontext-t.md) | No | Context of the UIAbility. If not set, it is obtained from the api: [@ohos.app.ability.common](https://developer.huawei.com/consumer/en/doc/harmonyos-references/\ js-apis-app-ability-common).<br>**Since:** 11 |
 | context | [common.UIAbilityContext](../../apis-ability-kit/arkts-apis/arkts-ability-common-uiabilitycontext-t.md) | No | Context of the UIAbility. If this parameter is not set, the value is obtained from @ohos.app.ability.common.<br>**Since:** 12 |
 
 **Error codes:**

@@ -38,7 +38,7 @@ Sets the corner radius of the icon of the **SaveButton** component.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| radius | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) | Yes | Corner radius of the icon of the **SaveButton** component. You can set the radius for each of the four corners individually. <br>The default value is 0 vp for all four corners. Units such as vp and px are supported, and valid values are greater than or equal to 0. Negative values are automatically clamped to **0**. <br>If the app does not have the **ohos.permission.CUSTOMIZE_SAVE_BUTTON** permission, the corner radius setting of the icon does not take effect. |
+| radius | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; BorderRadiuses | Yes | Corner radius of the icon of the **SaveButton** component. You can set the radius for each of the four corners individually. <br>The default value is 0 vp for all four corners. Units such as vp and px are supported, and valid values are greater than or equal to 0. Negative values are automatically clamped to **0**. <br>If the app does not have the **ohos.permission.CUSTOMIZE_SAVE_BUTTON** permission, the corner radius setting of the icon does not take effect. |
 
 ## iconSize
 
@@ -94,6 +94,7 @@ Triggered when the **SaveButton** component is clicked. When a user clicks the s
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback object for the click event, which carries click details, authorization result and error information. <br>From API version 10 to 17, the parameter type is (event: [ClickEvent](arkts-arkui-common-comp-clickevent-i.md), result: [SaveButtonOnClickResult](arkts-arkui-savebutton-comp-savebuttononclickresult-e.md)) =&gt; void.<br>**Since:** 10 - 17 |
 | event | [SaveButtonCallback](arkts-arkui-savebutton-comp-savebuttoncallback-t.md) | Yes | Callback object for the click event, which carries click details, authorization result and error information. <br>Starting from API version 18, **SaveButtonCallback** is adopted uniformly, which additionally provides error information.<br>**Since:** 18 |
 
 ## setIcon
@@ -202,7 +203,7 @@ style icon resource (i.e., **$r('sys.symbol.*xxx*')**).
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| fontWeight | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Symbol icon font weight of the save button. <br>For the number type: The value range is [100, 900] with an increment of 100. Larger values result in bolder font weight. <br>For the string type: The value can be a numeric string of the number type (for example, **"400"**) or a lowercase string of the enumerated value of FontWeight (for example, **"normal"**). <br>Default value: **FontWeight.Normal** (the corresponding value is **400**) <br>If the app does not have the **ohos.permission.CUSTOMIZE_SAVE_BUTTON** permission, the setting does not take effect. |
+| fontWeight | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Symbol icon font weight of the save button. <br>For the number type: The value range is 100, 900] with an increment of 100. Larger values result in bolder font weight. <br>For the string type: The value can be a numeric string of the number type (for example, **"400"**) or a lowercase string of the enumerated value of [FontWeight (for example, **"normal"**). <br>Default value: **FontWeight.Normal** (the corresponding value is **400**) <br>If the app does not have the **ohos.permission.CUSTOMIZE_SAVE_BUTTON** permission, the setting does not take effect. |
 
 ## symbolIconColor
 

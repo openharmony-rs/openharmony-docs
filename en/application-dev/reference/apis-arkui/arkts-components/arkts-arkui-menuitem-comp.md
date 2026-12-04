@@ -37,6 +37,12 @@ Creates the MenuItem component.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [MenuItemAttribute](arkts-arkui-menuitem-comp-attribute.md#menuitemattribute) | In addition to the [universal attributes](arkts-arkui-common-comp.md), the following attributes are supported. |
+
 ### Interfaces
 
 | Name | Description |

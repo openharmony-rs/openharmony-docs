@@ -36,6 +36,7 @@ Sets the text decoration line style and its color. If this API is not used, the 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object | Yes | Text decoration line style object. <br>**Note:** <br>The style parameter does not support the card capability.<br>**Since:** 7 - 11 |
 | value | [DecorationStyleInterface](../arkts-apis/arkts-arkui-decorationstyleinterface-i.md) | Yes | Text decoration line style object. <br>**Note:** <br>The style parameter does not support the card capability.<br>**Since:** 12 |
 
 ## font
@@ -240,7 +241,8 @@ Sets the font weight of the text. If the value is too large, the text may be cli
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Font weight of the text. <br>For the number type, the value ranges from [100, 900], at an interval of 100. A larger value indicates a heavier font. For the string type, only the string form of the number type value is supported, for example, "400", as well as "bold", "bolder", "lighter", "regular", and "medium", which correspond to the respective enumvalues in FontWeight. If the value is set too large, the font may be truncated under different fonts. If a value outside the value range or not meeting the interval requirement is passed in, the default value is used. <br>Since API version 20, the Resource type is supported.<br>**Since:** 20 |
+| value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string | Yes | Font weight of the text. <br>For the number type, the value ranges from 100, 900], at an interval of 100. A larger value indicates a heavier font. For the string type, only the string form of the number type value is supported, for example, "400", as well as "bold", "bolder", "lighter", "regular", and "medium", which correspond to the respective enumvalues in FontWeight. If the value is set too large, the font may be truncated under different fonts. If a value outside the value range or not meeting the interval requirement is passed in, the default value is used. <br>Since API version 20, the [Resource type is supported.<br>**Since:** 7 - 19 |
+| value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Font weight of the text. <br>For the number type, the value ranges from 100, 900], at an interval of 100. A larger value indicates a heavier font. For the string type, only the string form of the number type value is supported, for example, "400", as well as "bold", "bolder", "lighter", "regular", and "medium", which correspond to the respective enumvalues in FontWeight. If the value is set too large, the font may be truncated under different fonts. If a value outside the value range or not meeting the interval requirement is passed in, the default value is used. <br>Since API version 20, the [Resource type is supported.<br>**Since:** 20 |
 
 ## fontWeight
 
@@ -295,6 +297,7 @@ Sets the text character spacing. If the value is less than 0, the characters gat
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; string | Yes | Text character spacing. <br>Unit: [fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#basic-pixel-units) <br>Since API version 20, the Resource type is supported.<br>**Since:** 7 - 19 |
 | value | number &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Text character spacing. <br>Unit: [fp](../../../reference/apis-arkui/arkui-ts/ts-pixel-units.md#basic-pixel-units) <br>Since API version 20, the Resource type is supported.<br>**Since:** 20 |
 
 ## lineHeight

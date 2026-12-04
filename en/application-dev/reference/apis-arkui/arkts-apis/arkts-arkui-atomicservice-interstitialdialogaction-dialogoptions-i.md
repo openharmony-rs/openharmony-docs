@@ -98,7 +98,7 @@ onDialogClick?: Callback<void>
 
 The action after clicking dialog.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 
@@ -116,7 +116,7 @@ onDialogClose?: Callback<void>
 
 The action after clicking close button.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 

@@ -36,13 +36,7 @@ Sets the gap between columns. The default value is **0vp**. If a value less than
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Spacing between columns.<br>Value range: [0, +∞) |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current **LazyVGridLayout** component itself, which supports chained calls. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Spacing between columns.<br>Value range: [0, +∞) @returns { T } Current **LazyVGridLayout** component itself, which supports chained calls. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 19 dynamic |
 
 ## footer
 
@@ -196,13 +190,7 @@ Sets the gap between rows. The default value is **0vp**. If a value less than 0 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Spacing between rows.<br>Value range: [0, +∞) |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current **LazyVGridLayout** component itself, used to support chained calls. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Spacing between rows.<br>Value range: [0, +∞) @returns { T } Current **LazyVGridLayout** component itself, used to support chained calls. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 19 dynamic |
 
 ## sticky
 

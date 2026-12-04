@@ -50,7 +50,7 @@ transition: Callback<TabContentTransitionProxy>
 
 Specific content of the custom switching animation.
 
-**Type:** Callback&lt;[TabContentTransitionProxy](arkts-arkui-tabs-comp-tabcontenttransitionproxy-i.md)&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TabContentTransitionProxy](arkts-arkui-tabs-comp-tabcontenttransitionproxy-i.md)&gt;
 
 **Since:** 11
 

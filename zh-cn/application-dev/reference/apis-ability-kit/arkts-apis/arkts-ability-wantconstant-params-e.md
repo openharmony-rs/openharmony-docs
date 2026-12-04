@@ -120,9 +120,11 @@ APP_LAUNCH_TRUSTLIST = 'ohos.params.appLaunchTrustList'
 ATOMIC_SERVICE_SHARE_ROUTER = 'ohos.params.atomicservice.shareRouter'
 ```
 
-表示被拉起的原子化服务的页面栈信息。仅当拉起方为UIAbilityContext，被拉起方为原子化服务时生效。
+表示被拉起的原子化服务的页面栈信息，用于指定跳转的目标页面。值为string类型的页面栈信息，开发者可以通过UIAbilityContext获取当前页面栈信息并传递。仅当拉起方为UIAbilityContext，被拉起方为原子化服务时生效。
 
 例如，某原子化服务中包含首页和第2页，如果希望直接拉起原子化服务的第2页，可以在拉起原子化服务时通过该字段传递第2页的页面栈信息。
+
+**说明：** 从API版本26.0.0开始，如果拉起方具有ohos.permission.START_ABILITY_TO_PAGE权限，目标方不是原子化服务也能生效。
 
 **起始版本：** 20
 

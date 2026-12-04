@@ -32,28 +32,6 @@ ChipOptions定义Chip的样式及具体样式参数。
 import { Chip, ChipOptions, ChipSize, IconCommonOptions, LabelMarginOptions, LabelOptions, PrefixIconOptions, SuffixIconOptions, ChipSymbolGlyphOptions, AccessibilitySelectedType, AccessibilityOptions, CloseOptions, ChipSuffixSymbolGlyphOptions } from '@kit.ArkUI';
 ```
 
-## onClose
-
-```TypeScript
-onClose?: () => void
-```
-
-默认关闭图标点击事件回调，无参数和返回值。当用户点击默认关闭图标时触发该回调。
-
-值为undefined时，不触发关闭图标点击事件。
-
-**说明：** 仅当关闭图标显示时生效，即suffixSymbol和suffixIcon都未传入参数且allowClose为true时。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-ChipOptions-onClose?: () => void--><!--Device-ChipOptions-onClose?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -517,7 +495,7 @@ Chip组件点击事件回调，无参数和返回值。当用户点击Chip组件
 
 值为undefined时，Chip不能被点击。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 12
 
@@ -526,6 +504,30 @@ Chip组件点击事件回调，无参数和返回值。当用户点击Chip组件
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-ChipOptions-onClicked?: Callback<void>--><!--Device-ChipOptions-onClicked?: Callback<void>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onClose
+
+```TypeScript
+onClose?: () => void
+```
+
+默认关闭图标点击事件回调，无参数和返回值。当用户点击默认关闭图标时触发该回调。
+
+值为undefined时，不触发关闭图标点击事件。
+
+**说明：** 仅当关闭图标显示时生效，即suffixSymbol和suffixIcon都未传入参数且allowClose为true时。
+
+**类型：** () =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-ChipOptions-onClose?: () => void--><!--Device-ChipOptions-onClose?: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

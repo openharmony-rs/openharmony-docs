@@ -1,4 +1,4 @@
-# @ohos.multimedia.videoProcessingEngine(Provides the capability of image quality processing.)
+# @ohos.multimedia.videoProcessingEngine(Video Processing Engine)
 
 This module provides the capability of content processing for images, including image scaling. @namespace videoProcessingEngine
 

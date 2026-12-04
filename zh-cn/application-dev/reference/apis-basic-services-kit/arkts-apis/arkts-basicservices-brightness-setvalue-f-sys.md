@@ -127,24 +127,3 @@ function setValue(value: number, continuous: boolean, displayId: number): void
 | --- | --- |
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed. A non-system application calls a system API. |
 | [4700101](../errorcode-brightness.md#4700101-连接服务失败) | Failed to connect to the service. |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-try {
-    brightness.setValue(128);
-} catch (err) {
-    console.error(`Failed to set brightness. Code: ${err.code}, message: ${err.message}`);
-}
-```
-
-```TypeScript
-try {
-    brightness.setValue(128, true);
-} catch (err) {
-    console.error(`Failed to set brightness. Code: ${err.code}, message: ${err.message}`);
-}
-```
-
-<!--DelEnd-->

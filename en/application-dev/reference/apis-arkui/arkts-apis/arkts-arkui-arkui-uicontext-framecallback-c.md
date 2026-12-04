@@ -47,7 +47,7 @@ Called when the next frame is rendered.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| frameTimeInNano | number | Yes | Time when the rendering of the next frame starts, in nanoseconds.<br>Value range: [0, +∞) |
+| frameTimeInNano | number | Yes | Time when the rendering of the next frame starts, in nanoseconds.<br>Value range: [0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 **Examples**
 
@@ -111,7 +111,7 @@ Called after the rendering of the subsequent frame has finished and there is mor
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| timeLeftInNano | number | Yes | Remaining idle time for the current frame, in nanoseconds.<br>Value range: [0, +∞) |
+| timeLeftInNano | number | Yes | Remaining idle time for the current frame, in nanoseconds.<br>Value range: [0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 **Examples**
 

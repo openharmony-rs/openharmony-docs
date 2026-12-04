@@ -66,7 +66,7 @@ triggerChange: Callback<boolean>
 
 Callback invoked when the selected state of the check box changes. The value **true** indicates the checkbox is set to the selected state, and **false** indicates the opposite.
 
-**Type:** Callback&lt;boolean&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt;
 
 **Since:** 12
 

@@ -38,32 +38,6 @@ getCurrentLocalPosition?(): Coordinate2D
 | --- | --- |
 | [Coordinate2D](../arkts-apis/arkts-arkui-coordinate2d-i.md) | 点击位置相对于当前组件实时位置的左上角坐标。 |
 
-## preventDefault
-
-```TypeScript
-preventDefault: () => void
-```
-
-阻止默认事件。
-
-**说明：**  该接口仅支持部分组件使用，当前支持组件：RichEditor、Hyperlink，不支持的组件使用时会抛出异常。暂不支持异步调用和提供Modifier接口。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-ClickEvent-preventDefault: () => void--><!--Device-ClickEvent-preventDefault: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**错误码：**
-
-| 错误码ID | 错误信息 |
-| --- | --- |
-| [100017](../errorcode-event.md#100017-组件不支持阻止默认事件) | Component does not support prevent function. |
-
 ## displayX
 
 ```TypeScript
@@ -114,7 +88,7 @@ displayY: number
 globalDisplayX?: number
 ```
 
-点击位置在[全局坐标系](../../../windowmanager/window-terminology.md)中的X坐标。
+点击位置在[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)中的X坐标。
 
 单位：vp
 
@@ -138,7 +112,7 @@ globalDisplayX?: number
 globalDisplayY?: number
 ```
 
-点击位置在[全局坐标系](../../../windowmanager/window-terminology.md)中的Y坐标。
+点击位置在[全局坐标系](../../../windowmanager/window-terminology.md#全局坐标系)中的Y坐标。
 
 单位：vp
 
@@ -175,6 +149,34 @@ hand?: InteractionHand
 <!--Device-ClickEvent-hand?: InteractionHand--><!--Device-ClickEvent-hand?: InteractionHand-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## preventDefault
+
+```TypeScript
+preventDefault: () => void
+```
+
+阻止默认事件。
+
+**说明：**  该接口仅支持部分组件使用，当前支持组件：RichEditor、Hyperlink，不支持的组件使用时会抛出异常。暂不支持异步调用和提供Modifier接口。
+
+**类型：** () =&gt; void
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-ClickEvent-preventDefault: () => void--><!--Device-ClickEvent-preventDefault: () => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [100017](../errorcode-event.md#100017-组件不支持阻止默认事件) | Component does not support prevent function. |
 
 ## windowX
 
@@ -226,7 +228,7 @@ windowY: number
 x: number
 ```
 
-点击位置在被点击元素为基准的[组件坐标系](../../../ui/arkui-glossary.md#组件坐标系)中的X坐标。onClick的[distanceThreshold](arkts-arkui-common-comp-commonmethod-c.md)设置后，点击位置为抬手点。触发事件的是键盘或手柄时，点击位置为被点击元素的中心点。
+点击位置在被点击元素为基准的[组件坐标系](../../../ui/arkui-glossary.md#组件坐标系)中的X坐标。onClick的[distanceThreshold](arkts-arkui-common-comp-commonmethod-c.md#onclick-2)设置后，点击位置为抬手点。触发事件的是键盘或手柄时，点击位置为被点击元素的中心点。
 
 单位：vp
 

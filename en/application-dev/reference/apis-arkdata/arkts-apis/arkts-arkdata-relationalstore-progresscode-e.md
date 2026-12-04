@@ -40,6 +40,22 @@ The cloud is unavailable.
 
 **System capability:** SystemCapability.DistributedDataManager.RelationalStore.Core
 
+## DEVICE_TEMPERATURE_TOO_HIGH
+
+```TypeScript
+DEVICE_TEMPERATURE_TOO_HIGH = 10
+```
+
+DEVICE_TEMPERATURE_TOO_HIGH: indicates that the device temperature has exceeded the safe threshold for performing asset operations. This error code is returned when an asset operation is attempted while the device is in a high-temperature state that may compromise data integrity or device safety. The developer should retry the operation after the device temperature returns to a normal range.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-ProgressCode-DEVICE_TEMPERATURE_TOO_HIGH = 10--><!--Device-ProgressCode-DEVICE_TEMPERATURE_TOO_HIGH = 10-End-->
+
+**System capability:** SystemCapability.DistributedDataManager.RelationalStore.Core
+
 ## LOCKED_BY_OTHERS
 
 ```TypeScript
@@ -67,6 +83,22 @@ A network error occurs during the device-cloud sync.
 **Since:** 10
 
 <!--Device-ProgressCode-NETWORK_ERROR = 2--><!--Device-ProgressCode-NETWORK_ERROR = 2-End-->
+
+**System capability:** SystemCapability.DistributedDataManager.RelationalStore.Core
+
+## NO_LOCAL_SPACE_FOR_ASSET
+
+```TypeScript
+NO_LOCAL_SPACE_FOR_ASSET = 9
+```
+
+NO_LOCAL_SPACE_FOR_ASSET: indicates that the local storage space is insufficient to complete the requested asset operation. This error code is returned when an asset download or write is attempted but the available local storage is insufficient. The developer should check the available storage space and free up space before retrying the operation.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-ProgressCode-NO_LOCAL_SPACE_FOR_ASSET = 9--><!--Device-ProgressCode-NO_LOCAL_SPACE_FOR_ASSET = 9-End-->
 
 **System capability:** SystemCapability.DistributedDataManager.RelationalStore.Core
 

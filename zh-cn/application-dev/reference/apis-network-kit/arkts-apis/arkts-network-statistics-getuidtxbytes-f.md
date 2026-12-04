@@ -16,7 +16,8 @@ function getUidTxBytes(uid: number, callback: AsyncCallback<number>): void
 
 > **说明：** 
 > 
-> 若重启后该应用未产生流量消耗，则会抛出2103005错误码。 &gt;
+> 若重启后该应用未产生流量消耗，则会抛出2103005错误码。
+> 
 
 **起始版本：** 10
 
@@ -73,7 +74,8 @@ function getUidTxBytes(uid: number): Promise<number>
 
 > **说明：** 
 > 
-> 若重启后该应用未产生流量消耗，则会抛出2103005错误码。 &gt;
+> 若重启后该应用未产生流量消耗，则会抛出2103005错误码。
+> 
 
 **起始版本：** 10
 

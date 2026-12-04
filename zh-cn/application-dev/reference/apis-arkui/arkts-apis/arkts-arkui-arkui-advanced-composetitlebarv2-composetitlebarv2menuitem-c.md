@@ -20,26 +20,6 @@ export declare class ComposeTitleBarV2MenuItem
 import { ComposeTitleBarV2, ComposeTitleBarV2MenuItem, ComposeTitleBarV2MenuItemParams } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: OnActionCallback
-```
-
-触发时的动作闭包，item属性不支持触发action事件。
-
-**起始版本：** 26.0.0
-
-**装饰器类型：** @Trace
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-ComposeTitleBarV2MenuItem-action?: OnActionCallback--><!--Device-ComposeTitleBarV2MenuItem-action?: OnActionCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## constructor
 
 ```TypeScript
@@ -145,6 +125,28 @@ accessibilityText?: ResourceStr
 **原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
 <!--Device-ComposeTitleBarV2MenuItem-accessibilityText?: ResourceStr--><!--Device-ComposeTitleBarV2MenuItem-accessibilityText?: ResourceStr-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: OnActionCallback
+```
+
+触发时的动作闭包，item属性不支持触发action事件。
+
+**类型：** [OnActionCallback](arkts-arkui-composetitlebarv2-onactioncallback-t.md)
+
+**起始版本：** 26.0.0
+
+**装饰器类型：** @Trace
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-ComposeTitleBarV2MenuItem-action?: OnActionCallback--><!--Device-ComposeTitleBarV2MenuItem-action?: OnActionCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

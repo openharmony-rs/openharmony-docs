@@ -52,3 +52,4 @@ function invokeFunction(functionNamespace: string, functionName: string,
 | [35600060](../errorcode-ability.md#35600060-function不存在) | The function does not exist. |
 | [35600061](../errorcode-ability.md#35600061-function执行失败) | The function execute failed. |
 | [35600062](../errorcode-ability.md#35600062-function执行超时) | The function execute timeout. |
+| [35600063](../errorcode-ability.md#35600063-function执行被取消) | The function invocation was cancelled through InvokeOptions.cancellationSignal. |

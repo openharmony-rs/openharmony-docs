@@ -26,6 +26,8 @@ action: VoidCallback
 
 Callback executed when the button is clicked.
 
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **Since:** 26.0.1
 
 **Model restriction:** This API can be used only in the stage model.

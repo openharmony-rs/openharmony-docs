@@ -28,47 +28,13 @@ countProgressListener?: ProgressListener
 
 复制操作的数量进度监听器。
 
+**类型：** [ProgressListener](arkts-medialibrary-photoaccesshelper-progresslistener-t-sys.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 <!--Device-BatchOperationOptions-countProgressListener?: ProgressListener--><!--Device-BatchOperationOptions-countProgressListener?: ProgressListener-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**系统接口：** 此接口为系统接口。
-
-## resultListener
-
-```TypeScript
-resultListener?: ResultListener
-```
-
-复制操作的结果监听器。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-<!--Device-BatchOperationOptions-resultListener?: ResultListener--><!--Device-BatchOperationOptions-resultListener?: ResultListener-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**系统接口：** 此接口为系统接口。
-
-## sizeProgressListener
-
-```TypeScript
-sizeProgressListener?: ProgressListener
-```
-
-复制操作的大小进度监听器。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-<!--Device-BatchOperationOptions-sizeProgressListener?: ProgressListener--><!--Device-BatchOperationOptions-sizeProgressListener?: ProgressListener-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -89,6 +55,46 @@ mode?: number
 **模型约束：** 此接口仅可在Stage模型下使用。
 
 <!--Device-BatchOperationOptions-mode?: int--><!--Device-BatchOperationOptions-mode?: int-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**系统接口：** 此接口为系统接口。
+
+## resultListener
+
+```TypeScript
+resultListener?: ResultListener
+```
+
+复制操作的结果监听器。
+
+**类型：** [ResultListener](arkts-medialibrary-photoaccesshelper-resultlistener-t-sys.md)
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-BatchOperationOptions-resultListener?: ResultListener--><!--Device-BatchOperationOptions-resultListener?: ResultListener-End-->
+
+**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**系统接口：** 此接口为系统接口。
+
+## sizeProgressListener
+
+```TypeScript
+sizeProgressListener?: ProgressListener
+```
+
+复制操作的大小进度监听器。
+
+**类型：** [ProgressListener](arkts-medialibrary-photoaccesshelper-progresslistener-t-sys.md)
+
+**起始版本：** 26.0.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-BatchOperationOptions-sizeProgressListener?: ProgressListener--><!--Device-BatchOperationOptions-sizeProgressListener?: ProgressListener-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 

@@ -14,7 +14,7 @@ interface PinchGestureInterface extends GestureInterface<PinchGestureInterface>
 
 **起始版本：** 7
 
-<!--Device-unnamed-interface PinchGestureInterface extends GestureInterface&lt;PinchGestureInterface&gt;--><!--Device-unnamed-interface PinchGestureInterface extends GestureInterface&lt;PinchGestureInterface&gt;-End-->
+<!--Device-unnamed-interface PinchGestureInterface extends GestureInterface<PinchGestureInterface>--><!--Device-unnamed-interface PinchGestureInterface extends GestureInterface<PinchGestureInterface>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -24,7 +24,7 @@ interface PinchGestureInterface extends GestureInterface<PinchGestureInterface>
 (value?: { fingers?: number; distance?: number }): PinchGestureInterface
 ```
 
-继承自[GestureInterface&lt;T&gt;](arkts-arkui-tapgesture-comp-gestureinterface-i.md)，设置捏合手势事件。
+继承自[GestureInterface<T>](arkts-arkui-tapgesture-comp-gestureinterface-i.md)，设置捏合手势事件。
 
 **起始版本：** 7
 
@@ -118,7 +118,7 @@ Pinch手势识别成功并接收到触摸取消事件的回调。与[onActionCan
 
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
-<!--Device-PinchGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): PinchGestureInterface--><!--Device-PinchGestureInterface-onActionCancel(event: Callback&lt;GestureEvent&gt;): PinchGestureInterface-End-->
+<!--Device-PinchGestureInterface-onActionCancel(event: Callback<GestureEvent>): PinchGestureInterface--><!--Device-PinchGestureInterface-onActionCancel(event: Callback<GestureEvent>): PinchGestureInterface-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -126,7 +126,7 @@ Pinch手势识别成功并接收到触摸取消事件的回调。与[onActionCan
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | 是 | 手势事件回调函数。 |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | 是 | 手势事件回调函数。 |
 
 **返回值：**
 

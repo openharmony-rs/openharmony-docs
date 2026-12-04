@@ -26,6 +26,8 @@ onCreateMenu?: OnCreateMenuCallback
 
 Triggered before the menu is displayed each time. It passes in the default menu items and returns the processed menu items. The default value is empty, and this callback is not triggered.
 
+**Type:** [OnCreateMenuCallback](../arkts-apis/arkts-arkui-oncreatemenucallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -44,6 +46,8 @@ onMenuItemClick?: OnMenuItemClickWithTextCallback
 
 Triggered when a menu item is clicked. It can intercept the default menu execution behavior of the system. The default value is empty, and this callback is not triggered.
 
+**Type:** [OnMenuItemClickWithTextCallback](arkts-arkui-selectioncontainer-comp-onmenuitemclickwithtextcallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.
@@ -61,6 +65,8 @@ onPrepareMenu?: OnPrepareMenuCallback
 ```
 
 Triggered after the selected text content changes and before the menu is displayed. The menu data can be adjusted in this callback. The default value is empty, and this callback is not triggered.
+
+**Type:** [OnPrepareMenuCallback](../arkts-apis/arkts-arkui-onpreparemenucallback-t.md)
 
 **Since:** 26.0.0
 

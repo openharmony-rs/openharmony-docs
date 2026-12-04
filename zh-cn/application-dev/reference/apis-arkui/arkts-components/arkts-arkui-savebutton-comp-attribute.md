@@ -38,7 +38,7 @@ iconBorderRadius(radius: Dimension | BorderRadiuses)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| radius | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) | 是 | 保存控件图标的圆角半径，支持设置四个圆角。<br>默认值：四个圆角均为0vp。支持像素单位（vp、px等），取值范围≥0。传入负值时自动修正为0。<br>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则图标的圆角半径设置不生效。 |
+| radius | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; BorderRadiuses | 是 | 保存控件图标的圆角半径，支持设置四个圆角。<br>默认值：四个圆角均为0vp。支持像素单位（vp、px等），取值范围≥0。传入负值时自动修正为0。<br>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则图标的圆角半径设置不生效。 |
 
 ## iconSize
 
@@ -75,7 +75,7 @@ iconSize(size: Dimension | SizeOptions)
 onClick(event: SaveButtonCallback)
 ```
 
-点击保存控件触发该回调。用户首次点击保存控件时会展示授权弹窗，点击允许后授权成功，应用会获取访问媒体库接口的临时授权（授权持续时间见SaveButton构造函数说明）；点击拒绝或关闭弹窗则授权失败。
+点击保存控件触发该回调。用户首次点击保存控件时会展示授权弹窗，点击允许后授权成功，应用会获取访问媒体库接口的临时授权（授权持续时间见[SaveButton](arkts-arkui-savebutton-comp.md#savebutton)构造函数说明）；点击拒绝或关闭弹窗则授权失败。
 
 **起始版本：** 10
 
@@ -91,6 +91,7 @@ onClick(event: SaveButtonCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 点击事件的回调对象，包含点击事件信息、授权结果和错误信息。<br>从API version 10-17时, 参数类型为 (event: [ClickEvent](arkts-arkui-common-comp-clickevent-i.md), result: [SaveButtonOnClickResult](arkts-arkui-savebutton-comp-savebuttononclickresult-e.md)) =&gt; void.<br>**适用版本：** 10 - 17 |
 | event | [SaveButtonCallback](arkts-arkui-savebutton-comp-savebuttoncallback-t.md) | 是 | 点击事件的回调对象，包含点击事件信息、授权结果和错误信息。<br>从APIversion 18开始，统一使用SaveButtonCallback，可额外获取error信息。<br>**适用版本：** 18 |
 
 ## setIcon
@@ -117,7 +118,7 @@ setIcon(icon: Resource)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| icon | [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 自定义图标资源信息，仅支持Resource类型的数据源。<br>可支持的图片格式：png、jpg、jpeg、bmp、svg、webp、gif和heif等，支持的图片格式范围见Image。当资源为非图片资源或不支持的格式时，图标显示为空白。<br>从API版本26.0.0开始，支持Symbol格式的Resource类型的数据源。<br>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则自定义图标设置不生效，保存控件保持默认样式。 |
+| icon | [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 自定义图标资源信息，仅支持Resource类型的数据源。<br>可支持的图片格式：png、jpg、jpeg、bmp、svg、webp、gif和heif等，支持的图片格式范围见[Image](arkts-arkui-image-comp.md#image)。当资源为非图片资源或不支持的格式时，图标显示为空白。<br>从API版本26.0.0开始，支持Symbol格式的Resource类型的数据源。<br>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则自定义图标设置不生效，保存控件保持默认样式。 |
 
 ## setText
 
@@ -198,7 +199,7 @@ symbolFontWeight(fontWeight: number | FontWeight | string | Resource)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| fontWeight | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 设置保存控件Symbol图标粗细。<br>支持number类型：取值范围为[100, 900]，取值间隔为100，数值越大字体越粗。<br>支持string类型：可传入number类型的数字字符串（如"400"），或FontWeight的枚举值的小写字符串（如"normal"）。<br>默认值：FontWeight.Normal（对应数值400）。<br>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则该设置不生效。 |
+| fontWeight | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | 设置保存控件Symbol图标粗细。<br>支持number类型：取值范围为100, 900]，取值间隔为100，数值越大字体越粗。<br>支持string类型：可传入number类型的数字字符串（如"400"），或[FontWeight的枚举值的小写字符串（如"normal"）。<br>默认值：FontWeight.Normal（对应数值400）。<br>若应用不具备ohos.permission.CUSTOMIZE_SAVE_BUTTON权限，则该设置不生效。 |
 
 ## symbolIconColor
 

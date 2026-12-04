@@ -32,6 +32,12 @@ Creates a vertical grid layout container.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [GridContainerAttribute](arkts-arkui-gridcontainer-comp-attribute.md#gridcontainerattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) and attributes of the [Column](../../../reference/apis-arkui/arkui-ts/ts-container-column.md#attributes) component are supported. |
+
 ### Interfaces
 
 | Name | Description |

@@ -32,6 +32,8 @@ SystemCapability.Multimedia.Audio.Capturer
 
 **起始版本：** 8
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 <!--Device-AudioCapturerOptions-capturerInfo: AudioCapturerInfo--><!--Device-AudioCapturerOptions-capturerInfo: AudioCapturerInfo-End-->
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
@@ -70,6 +72,8 @@ SystemCapability.Multimedia.Audio.Capturer
 
 **起始版本：** 8
 
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
 <!--Device-AudioCapturerOptions-streamInfo: AudioStreamInfo--><!--Device-AudioCapturerOptions-streamInfo: AudioStreamInfo-End-->
 
 **系统能力：** SystemCapability.Multimedia.Audio.Capturer
@@ -84,7 +88,7 @@ playbackCaptureConfig?: AudioPlaybackCaptureConfig
 
 SystemCapability.Multimedia.Audio.PlaybackCapture
 
-从API version 10开始支持，从API version 12开始废弃，建议使用录屏接口AVScreenCapture替代。
+从API version 10开始支持，从API version 12开始废弃，建议使用[录屏接口AVScreenCapture](../apis-media-kit/capi-avscreencapture.md)替代。
 
 **类型：** [AudioPlaybackCaptureConfig](arkts-audio-audio-audioplaybackcaptureconfig-i.md)
 

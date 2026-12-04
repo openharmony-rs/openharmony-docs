@@ -184,6 +184,8 @@ Sets how the icon of a menu item is displayed when the menu item is selected.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | boolean | Yes | How the icon is displayed when the menu item is selected.<br>**true**: display the default check mark icon. **false**: do not display the icon.<br>**ResourceStr**: display the specified icon.<br>**SymbolGlyphModifier**: display the specified HMSymbol icon.<br>Default value: **false**<br>**Since:** 9 |
+| value | boolean &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | How the icon is displayed when the menu item is selected.<br>**true**: display the default check mark icon. **false**: do not display the icon.<br>**ResourceStr**: display the specified icon.<br>**SymbolGlyphModifier**: display the specified HMSymbol icon.<br>Default value: **false**<br>**Since:** 10 - 11 |
 | value | boolean &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | Yes | How the icon is displayed when the menu item is selected.<br>**true**: display the default check mark icon. **false**: do not display the icon.<br> **ResourceStr**: display the specified icon.<br>**SymbolGlyphModifier**: display the specified HMSymbol icon.<br>Default value: **false**<br>**Since:** 12 |
 
 ## subMenuBuilder

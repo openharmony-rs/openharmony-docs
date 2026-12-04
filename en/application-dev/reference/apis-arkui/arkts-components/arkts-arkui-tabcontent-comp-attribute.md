@@ -16,6 +16,30 @@ In addition to the [universal events](arkts-arkui-common-comp.md), the following
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## keepAlive
+
+```TypeScript
+keepAlive(keepAlive: Optional<boolean>)
+```
+
+Mark this TabContent as non-recyclable. When configuring Tabs.cachedMaxCount, if *keepAlive* of tabContent is set to true, tabContent will not be destroyed by the cache mechanism even if it is outside the cache range.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-TabContentAttribute-keepAlive(keepAlive: Optional<boolean>): TabContentAttribute--><!--Device-TabContentAttribute-keepAlive(keepAlive: Optional<boolean>): TabContentAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| keepAlive | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | Yes | Whether to keep this TabContent alive and not recyclable.<br>Passing **undefined** resets this property to its default value (**false**). <br>Default value: **false**. |
+
 ## onWillHide
 
 ```TypeScript
@@ -180,7 +204,7 @@ If the content exceeds the space provided by the tab bar, it will be clipped.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| content | ComponentContent &#124; [SubTabBarStyle](arkts-arkui-tabcontent-comp-subtabbarstyle-c.md) &#124; [BottomTabBarStyle](arkts-arkui-tabcontent-comp-bottomtabbarstyle-c.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [TabBarOptions](arkts-arkui-tabcontent-comp-tabbaroptions-i.md) | Yes | Content displayed on the tab bar. <br>**ComponentContent**: encapsulation of the component content, which can be customized. <br>**NOTE:** <br>1. Custom content does not support the **labelStyle** attribute. <br>2. If the custom content exceeds the content box of the tab page, the excess part is not displayed. <br>3. If the custom content is within the content box of the tab page, it is aligned in the center. <br>4. If the custom content is abnormal or no display component is available, a blank area is displayed. <br>**SubTabBarStyle**: subtab style. <br>**BottomTabBarStyle**: style of the bottom and side tabs. The bottom style does not have the underline effect. <br>**string**: string type. <br>**Resource**: resource reference for importing strings from system or application resources. <br>**CustomBuilder**: builder that can take components as arguments. <br>**TabBarOptions**: options for configuring images and text content on the tabs. |
+| content | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) &#124; [SubTabBarStyle](arkts-arkui-tabcontent-comp-subtabbarstyle-c.md) &#124; [BottomTabBarStyle](arkts-arkui-tabcontent-comp-bottomtabbarstyle-c.md) &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [TabBarOptions](arkts-arkui-tabcontent-comp-tabbaroptions-i.md) | Yes | Content displayed on the tab bar. <br>**ComponentContent**: encapsulation of the component content, which can be customized. <br>**NOTE:** <br>1. Custom content does not support the **labelStyle** attribute. <br>2. If the custom content exceeds the content box of the tab page, the excess part is not displayed. <br>3. If the custom content is within the content box of the tab page, it is aligned in the center. <br>4. If the custom content is abnormal or no display component is available, a blank area is displayed. <br>**SubTabBarStyle**: subtab style. <br>**BottomTabBarStyle**: style of the bottom and side tabs. The bottom style does not have the underline effect. <br>**string**: string type. <br>**Resource**: resource reference for importing strings from system or application resources. <br>**CustomBuilder**: builder that can take components as arguments. <br>**TabBarOptions**: options for configuring images and text content on the tabs. |
 
 ## tabBarVisibility
 

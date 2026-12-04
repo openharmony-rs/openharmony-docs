@@ -17,7 +17,7 @@ declare enum ChainEdgeEffect
 ## DEFAULT
 
 ```TypeScript
-DEFAULT
+DEFAULT = 0
 ```
 
 默认效果，列表滚动到边缘以后继续拖动，拖拽方向上的列表项间距缩小，
@@ -28,7 +28,7 @@ DEFAULT
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ChainEdgeEffect-DEFAULT--><!--Device-ChainEdgeEffect-DEFAULT-End-->
+<!--Device-ChainEdgeEffect-DEFAULT = 0--><!--Device-ChainEdgeEffect-DEFAULT = 0-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -37,7 +37,7 @@ DEFAULT
 ## STRETCH
 
 ```TypeScript
-STRETCH
+STRETCH = 1
 ```
 
 列表滚动到边缘以后继续拖动，所有列表项间距扩大，适用于需要所有列表项同步拉伸反馈的场景。
@@ -46,7 +46,7 @@ STRETCH
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-ChainEdgeEffect-STRETCH--><!--Device-ChainEdgeEffect-STRETCH-End-->
+<!--Device-ChainEdgeEffect-STRETCH = 1--><!--Device-ChainEdgeEffect-STRETCH = 1-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

@@ -84,6 +84,7 @@ onDec(event: VoidCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Counter 数值减少的回调函数。<br>**适用版本：** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | 是 | Counter 数值减少的回调函数。<br>**适用版本：** 18 |
 
 ## onInc
@@ -108,4 +109,5 @@ onInc(event: VoidCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | Counter 数值增加的回调函数。<br>**适用版本：** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | 是 | Counter 数值增加的回调函数。<br>**适用版本：** 18 |

@@ -52,6 +52,8 @@ onCurrentAlbumDeleted?: CurrentAlbumDeletedCallback
 
 当前相册被删除时产生的回调。
 
+**类型：** [CurrentAlbumDeletedCallback](arkts-medialibrary-currentalbumdeletedcallback-t.md)
+
 **起始版本：** 13
 
 **原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
@@ -68,6 +70,8 @@ onDeselect?: (uri: string) => void
 
 用户在Picker组件中取消勾选图片时产生的回调事件，同时也会将图片uri报给应用。
 
+**类型：** (uri: string) =&gt; void
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
@@ -75,12 +79,6 @@ onDeselect?: (uri: string) => void
 <!--Device-PhotoPickerComponent-onDeselect?: (uri: string) => void--><!--Device-PhotoPickerComponent-onDeselect?: (uri: string) => void-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| uri | string | 是 |  |
 
 ## onEnterPhotoBrowser
 
@@ -90,6 +88,8 @@ onEnterPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean
 
 点击进入大图时产生的回调事件，将大图相关信息报给应用。不对返回值做特殊处理。
 
+**类型：** (photoBrowserInfo: PhotoBrowserInfo) =&gt; boolean
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
@@ -98,12 +98,6 @@ onEnterPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| photoBrowserInfo | [PhotoBrowserInfo](arkts-medialibrary-file-photopickercomponent-photobrowserinfo-c.md) | 是 |  |
-
 ## onError
 
 ```TypeScript
@@ -111,6 +105,8 @@ onError?: ErrorCallback
 ```
 
 使用PhotoPickerComponent组件发生错误时产生的回调。
+
+**类型：** [ErrorCallback](arkts-medialibrary-errorcallback-t.md)
 
 **起始版本：** 23
 
@@ -130,6 +126,8 @@ onExceedMaxSelected?: ExceedMaxSelectedCallback
 
 选择达到最大选择数量（最大图片选择数量或者是最大视频选择数量亦或是总的最大选择数量）之后再次点击勾选时产生的回调
 
+**类型：** [ExceedMaxSelectedCallback](arkts-medialibrary-exceedmaxselectedcallback-t.md)
+
 **起始版本：** 13
 
 **原子化服务API：** 从API版本13开始，该接口支持在原子化服务中使用。
@@ -146,6 +144,8 @@ onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean
 
 退出大图时产生的回调事件，将大图相关信息报给应用。不对返回值做特殊处理。
 
+**类型：** (photoBrowserInfo: PhotoBrowserInfo) =&gt; boolean
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
@@ -153,12 +153,6 @@ onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean
 <!--Device-PhotoPickerComponent-onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean--><!--Device-PhotoPickerComponent-onExitPhotoBrowser?: (photoBrowserInfo: PhotoBrowserInfo) => boolean-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| photoBrowserInfo | [PhotoBrowserInfo](arkts-medialibrary-file-photopickercomponent-photobrowserinfo-c.md) | 是 |  |
 
 ## onItemClicked
 
@@ -168,6 +162,8 @@ onItemClicked?: (itemInfo: ItemInfo, clickType: ClickType) => boolean
 
 用户在picker组件中点击宫格产生的回调事件。点击图片（缩略图宫格）时，返回值为true则勾选此图片，否则不响应勾选，URI不授权；点击相机宫格，返回值为true则拉起系统相机，否则不拉起相机，由应用自行处理。
 
+**类型：** (itemInfo: ItemInfo, clickType: ClickType) =&gt; boolean
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
@@ -176,13 +172,6 @@ onItemClicked?: (itemInfo: ItemInfo, clickType: ClickType) => boolean
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| itemInfo | [ItemInfo](arkts-medialibrary-file-photopickercomponent-iteminfo-c.md) | 是 |  |
-| clickType | [ClickType](arkts-medialibrary-file-photopickercomponent-clicktype-e.md) | 是 |  |
-
 ## onItemClickedNotify
 
 ```TypeScript
@@ -190,6 +179,8 @@ onItemClickedNotify?: ItemClickedNotifyCallback
 ```
 
 用户在picker组件中点击宫格产生的回调事件。应用可执行自身是否选中逻辑，需要配合addData方法一同使用，通过SET_ITEM_CLICK_RESULT进行选中或不选中。若未设置选中结果，在2秒或PhotoPicker被关闭时取消授权。
+
+**类型：** [ItemClickedNotifyCallback](arkts-medialibrary-itemclickednotifycallback-t.md)
 
 **起始版本：** 23
 
@@ -209,6 +200,8 @@ onMovingPhotoBadgeStateChanged?: MovingPhotoBadgeStateChangedCallback
 
 用户在Picker组件中打开/关闭动态效果时产生的回调。将图片uri和动态照片状态报给应用。
 
+**类型：** [MovingPhotoBadgeStateChangedCallback](arkts-medialibrary-movingphotobadgestatechangedcallback-t.md)
+
 **起始版本：** 22
 
 **原子化服务API：** 从API版本22开始，该接口支持在原子化服务中使用。
@@ -225,6 +218,8 @@ onPhotoBrowserChanged?: (browserItemInfo: BaseItemInfo) => boolean
 
 大图左右滑动时产生的回调事件，将大图相关信息报给应用。仅在多选模式下生效。不对返回值做特殊处理。
 
+**类型：** (browserItemInfo: BaseItemInfo) =&gt; boolean
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
@@ -233,12 +228,6 @@ onPhotoBrowserChanged?: (browserItemInfo: BaseItemInfo) => boolean
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| browserItemInfo | [BaseItemInfo](arkts-medialibrary-file-photopickercomponent-baseiteminfo-c.md) | 是 |  |
-
 ## onPhotoBrowserChangeStart
 
 ```TypeScript
@@ -246,6 +235,8 @@ onPhotoBrowserChangeStart?: PhotoBrowserChangeStartCallback
 ```
 
 宫格视图进入到大图视图、大图浏览切换时产生的回调。
+
+**类型：** [PhotoBrowserChangeStartCallback](arkts-medialibrary-photobrowserchangestartcallback-t.md)
 
 **起始版本：** 23
 
@@ -265,6 +256,8 @@ onPhotoBrowserZoom?: PhotoBrowserZoomCallback
 
 大图浏览时，缩放比例发生变化时的回调。
 
+**类型：** [PhotoBrowserZoomCallback](arkts-medialibrary-photobrowserzoomcallback-t.md)
+
 **起始版本：** 26.0.0
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -283,29 +276,13 @@ onPickerControllerReady?: () => void
 
 当pickerController可用时产生的回调事件。调用PickerController相关接口需在该回调后才能生效。
 
+**类型：** () =&gt; void
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-PhotoPickerComponent-onPickerControllerReady?: () => void--><!--Device-PhotoPickerComponent-onPickerControllerReady?: () => void-End-->
-
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
-
-## onPickerRecovery
-
-```TypeScript
-onPickerRecovery?: PickerRecoveryCallback
-```
-
-当照片拾取器恢复之前的网格状态时的回调。
-
-**起始版本：** 26.1.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
-
-<!--Device-PhotoPickerComponent-onPickerRecovery?: PickerRecoveryCallback--><!--Device-PhotoPickerComponent-onPickerRecovery?: PickerRecoveryCallback-End-->
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
@@ -316,6 +293,8 @@ onPickerStateChanged?: PickerStateChangedCallback
 ```
 
 当选择器状态在默认状态和搜索状态之间更改时调用。初始状态为PickerState.DEFAULT。
+
+**类型：** [PickerStateChangedCallback](arkts-medialibrary-pickerstatechangedcallback-t.md)
 
 **起始版本：** 26.1.0
 
@@ -335,6 +314,8 @@ onPinchGridSwitched?: PinchGridSwitchedCallback
 
 宫格捏合时产生的回调事件。仅在GridPinchModeType配置为FULL_FUNCTION_GRID时被触发。
 
+**类型：** [PinchGridSwitchedCallback](arkts-medialibrary-pinchgridswitchedcallback-t.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -352,6 +333,8 @@ onRecommendedLabelClicked?: RecommendedLabelClickedCallback
 ```
 
 当用户在搜索页面点击推荐标签时调用。标签可以是纯文本标签，也可以是智能实体标签。第三方应用可以使用回调payload来渲染自己的搜索框。
+
+**类型：** [RecommendedLabelClickedCallback](arkts-medialibrary-recommendedlabelclickedcallback-t.md)
 
 **起始版本：** 26.1.0
 
@@ -371,6 +354,8 @@ onScrollStopAtEnd?: ScrollStopAtEndCallback
 
 用户在Picker组件滑动停止、处于宫格内容结束位置时的回调。
 
+**类型：** [ScrollStopAtEndCallback](arkts-medialibrary-scrollstopatendcallback-t.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -388,6 +373,8 @@ onScrollStopAtStart?: ScrollStopAtStartCallback
 ```
 
 用户在Picker组件滑动停止、处于宫格内容起始位置时的回调。
+
+**类型：** [ScrollStopAtStartCallback](arkts-medialibrary-scrollstopatstartcallback-t.md)
 
 **起始版本：** 23
 
@@ -407,6 +394,8 @@ onSelect?: (uri: string) => void
 
 用户在Picker组件中勾选图片时产生的回调事件，将图片uri报给应用
 
+**类型：** (uri: string) =&gt; void
+
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
@@ -415,12 +404,6 @@ onSelect?: (uri: string) => void
 
 **系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
 
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| uri | string | 是 |  |
-
 ## onSelectedItemsDeleted
 
 ```TypeScript
@@ -428,6 +411,8 @@ onSelectedItemsDeleted?: ItemsDeletedCallback
 ```
 
 已勾选的图片被删除时产生的回调，并将被删除图片的相关信息回调给应用。
+
+**类型：** [ItemsDeletedCallback](arkts-medialibrary-itemsdeletedcallback-t.md)
 
 **起始版本：** 13
 
@@ -444,6 +429,8 @@ onUnselectableItemClicked?: UnselectableItemClickedCallback
 ```
 
 点击不可选项时的回调。
+
+**类型：** [UnselectableItemClickedCallback](arkts-medialibrary-unselectableitemclickedcallback-t.md)
 
 **起始版本：** 26.0.1
 
@@ -462,6 +449,8 @@ onVideoPlayStateChanged?: videoPlayStateChangedCallback
 ```
 
 大图页视频播放状态改变时回调。
+
+**类型：** [videoPlayStateChangedCallback](arkts-medialibrary-videoplaystatechangedcallback-t.md)
 
 **起始版本：** 14
 

@@ -36,7 +36,7 @@ clearCache(): void
 constructor()
 ```
 
-构造函数，用于创建一个*RepeatController*对象。
+构造函数，用于创建一个<em>RepeatController</em>对象。
 
 **起始版本：** 26.1.0
 

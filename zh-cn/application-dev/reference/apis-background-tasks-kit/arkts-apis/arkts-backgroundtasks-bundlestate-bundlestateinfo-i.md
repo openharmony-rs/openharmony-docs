@@ -4,6 +4,8 @@
 interface BundleStateInfo
 ```
 
+提供应用使用时长的具体信息。
+
 **起始版本：** 7
 
 **废弃版本：** 9
@@ -24,7 +26,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 merge(toMerge: BundleStateInfo): void
 ```
 
-Merges a specified BundleActiveInfo object with this BundleActiveInfo object. The bundle name of both objects must be the same.
+合并相同包名的应用使用信息。
 
 **起始版本：** 7
 
@@ -38,7 +40,7 @@ Merges a specified BundleActiveInfo object with this BundleActiveInfo object. Th
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| toMerge | [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md) | 是 | Indicates the BundleActiveInfo object to merge. If the bundle names of the two BundleActiveInfo objects are different. |
+| toMerge | [BundleStateInfo](arkts-backgroundtasks-bundlestate-bundlestateinfo-i.md) | 是 | 相同包名的应用使用统计信息。 |
 
 ## abilityInFgTotalTime
 
@@ -46,7 +48,7 @@ Merges a specified BundleActiveInfo object with this BundleActiveInfo object. Th
 abilityInFgTotalTime?: number
 ```
 
-The total duration, in milliseconds. <br> Unit:ms
+应用在前台使用的总时间，单位：ms。
 
 **类型：** number
 
@@ -64,7 +66,7 @@ The total duration, in milliseconds. <br> Unit:ms
 abilityPrevAccessTime?: number
 ```
 
-The last time when the application was accessed, in milliseconds. <br> Unit:ms
+应用最后一次使用的时间，单位：ms。
 
 **类型：** number
 
@@ -82,7 +84,7 @@ The last time when the application was accessed, in milliseconds. <br> Unit:ms
 abilityPrevSeenTime?: number
 ```
 
-The last time when the application was visible in the foreground, in milliseconds. <br> Unit:ms
+应用最后一次在前台可见的时间，单位：ms。
 
 **类型：** number
 
@@ -100,7 +102,7 @@ The last time when the application was visible in the foreground, in millisecond
 abilitySeenTotalTime?: number
 ```
 
-The total duration when the application was visible in the foreground, in milliseconds. <br> Unit:ms
+应用在前台可见的总时间，单位：ms。
 
 **类型：** number
 
@@ -118,7 +120,7 @@ The total duration when the application was visible in the foreground, in millis
 bundleName?: string
 ```
 
-The bundle name of the application.
+应用包名。
 
 **类型：** string
 
@@ -136,7 +138,7 @@ The bundle name of the application.
 fgAbilityAccessTotalTime?: number
 ```
 
-The total duration when the foreground application was accessed, in milliseconds. <br> Unit:ms
+应用访问前台的总时间，单位：ms。
 
 **类型：** number
 
@@ -154,7 +156,7 @@ The total duration when the foreground application was accessed, in milliseconds
 fgAbilityPrevAccessTime?: number
 ```
 
-The last time when the foreground application was accessed, in milliseconds. <br> Unit:ms
+应用最后一次访问前台的时间，单位：ms。
 
 **类型：** number
 
@@ -172,7 +174,7 @@ The last time when the foreground application was accessed, in milliseconds. <br
 id: number
 ```
 
-The identifier of BundleStateInfo.
+用户id。
 
 **类型：** number
 
@@ -190,7 +192,7 @@ The identifier of BundleStateInfo.
 infosBeginTime?: number
 ```
 
-The time of the first bundle usage record in this `BundleActiveInfo` object, in milliseconds. <br> Unit:ms
+BundleActiveInfo对象中第一条应用使用统计的记录时间，单位：ms。
 
 **类型：** number
 
@@ -208,7 +210,7 @@ The time of the first bundle usage record in this `BundleActiveInfo` object, in 
 infosEndTime?: number
 ```
 
-The time of the last bundle usage record in this `BundleActiveInfo` object, in milliseconds. <br> Unit:ms
+BundleActiveInfo对象中最后一条应用使用统计的记录时间，单位：ms。
 
 **类型：** number
 

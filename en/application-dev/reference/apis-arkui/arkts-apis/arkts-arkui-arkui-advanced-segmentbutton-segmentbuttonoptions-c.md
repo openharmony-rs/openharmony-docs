@@ -160,7 +160,7 @@ Default value: `$r('sys.float.segmentbutton_container_shape')`
 
 When the value is **undefined**, the default value is used.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 20
 
@@ -258,7 +258,7 @@ The padding for icon + text buttons is: `{ top: 6, right: 8, bottom: 6, left: 8 
 
 Unit: vp
 
-**Type:** Padding &#124; [Dimension](arkts-arkui-dimension-t.md)
+**Type:** [Padding](arkts-arkui-padding-t.md) &#124; [Dimension](arkts-arkui-dimension-t.md)
 
 **Since:** 11
 
@@ -452,7 +452,7 @@ Default value: `$r('sys.float.segmentbutton_selected_background_shape')`
 
 When the value is **undefined**, the default value is used.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 20
 
@@ -652,7 +652,7 @@ When the value is **undefined**, the text padding is **0**.
 
 Unit: vp
 
-**Type:** Padding &#124; [Dimension](arkts-arkui-dimension-t.md)
+**Type:** [Padding](arkts-arkui-padding-t.md) &#124; [Dimension](arkts-arkui-dimension-t.md)
 
 **Since:** 11
 

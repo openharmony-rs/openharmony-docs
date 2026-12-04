@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## getPinHistoryCheckRange
 
 ```TypeScript
-function getPinHistoryCheckRange(userId: number): number | undefined
+function getPinHistoryCheckRange(userId?: number): number | undefined
 ```
 
-获取更改PIN时要检查的最近历史PIN数。
+获取更改PIN码时要检查的最近历史PIN码数。如果存在指定用户的个体配置，则返回个体配置；否则返回全局配置。
 
 **起始版本：** 26.1.0
 
@@ -20,7 +20,7 @@ function getPinHistoryCheckRange(userId: number): number | undefined
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-<!--Device-pinAuth-function getPinHistoryCheckRange(userId: int): int | undefined--><!--Device-pinAuth-function getPinHistoryCheckRange(userId: int): int | undefined-End-->
+<!--Device-pinAuth-function getPinHistoryCheckRange(userId?: int): int | undefined--><!--Device-pinAuth-function getPinHistoryCheckRange(userId?: int): int | undefined-End-->
 
 **系统能力：** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,13 +30,13 @@ function getPinHistoryCheckRange(userId: number): number | undefined
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| userId | number | 是 | 用户ID。<br>取值限定为整数。 |
+| userId | number | 否 | 用户ID。如果该参数未传入，则查询全局配置；否则查询指定用户的个体配置。个体配置优先于全局配置；不存在个体配置时，使用全局配置。<br>取值限定为整数。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | --- | --- |
-| number &#124; undefined | 要检查的最近历史PIN数。如果尚未为指定的用户设置历史检查范围，则返回undefined。 |
+| number &#124; undefined | 要检查的最近历史PIN码数。如果个体配置和全局配置均未设置，则返回undefined。 |
 
 **错误码：**
 

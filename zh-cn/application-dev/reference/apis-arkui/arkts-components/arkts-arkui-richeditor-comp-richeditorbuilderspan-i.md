@@ -64,7 +64,7 @@ onAttach?: Callback<BuilderSpanInfo>
 
 BuilderSpan挂载到**RichEditor**时触发的回调。回调接收一个[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)对象，包含id和offset。
 
-**类型：** Callback&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
 
 **起始版本：** 26.1.0
 
@@ -89,7 +89,7 @@ BuilderSpan从**RichEditor**中被移除时触发的回调。包括通过deleteS
 > 在拖拽撤销（undoStyle=KEEP_STYLE）场景中，onDetach回调不会被触发，
 > 因为BuilderSpan正在被恢复而非被删除。
 
-**类型：** Callback&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[BuilderSpanInfo](arkts-arkui-richeditor-comp-builderspaninfo-i.md)&gt;
 
 **起始版本：** 26.1.0
 

@@ -216,6 +216,59 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 
 <!--DelEnd-->
 
+## getHighlightAlbumInfos
+
+```TypeScript
+static getHighlightAlbumInfos(context: Context, type: HighlightAlbumInfoType, uris: string[]): Promise<ResultSet>
+```
+
+Obtains cover information for the specified highlight albums in a batch. This API uses a promise.
+
+> **NOTE:** 
+> 
+> - Only COVER_INFO is supported. It returns the cover information for the specified highlight albums.Passing PLAY_INFO or ALBUM_INFO results in error 23800151.
+> 
+> - Each row in the returned [ResultSet](arkts-medialibrary-photoaccesshelper-resultset-c-sys.md) contains cover information for one highlight album in the uris array. Use [goToNextRow](arkts-medialibrary-photoaccesshelper-resultset-c-sys.md#gotonextrow)to iterate through the rows and [getValue](arkts-medialibrary-photoaccesshelper-resultset-c-sys.md#getvalue) to read values by column index.
+> 
+> - The result rows may appear in a different order from the uris array. Use the album_id column to match each row to its URI.
+> 
+> - For COVER_INFO, the ResultSet columns appear in the following order:Album ID (album_id), highlight dataset ID (ai_album_id),highlight subtitle (sub_title), highlight category (cluster_type),highlight subcategory (cluster_sub_type), clustering dimension (cluster_condition),earliest capture time (min_date_added), latest capture time (max_date_added),generation or update time (generate_time), highlight version (highlight_version),placeholder for extended information (remarks), highlight status (highlight_status),aspect ratio (ratio), background image (background), foreground image (foreground),decorative text (wordart), whether the cover is obscured (is_covered),decorative text color (color), blur radius (radius), saturation (saturation),brightness (brightness), background color type (background_color_type),whether a shadow is applied (shadow_level), horizontal title scale (title_scale_x),vertical title scale (title_scale_y), title area width (title_rect_width),title area height (title_rect_height), horizontal background scale (background_scale_x),vertical background scale (background_scale_y), background area width (background_rect_width),background area height (background_rect_height), layout index (layout_index),cover algorithm version (cover_algo_version), cover key (cover_key), status (status),whether muted (is_muted), whether favorited (is_favorite), highlight theme (theme),pinned display time (pin_time), and whether the user has set a subtitle (use_subtitle).Column value types are determined by the actual database schema.
+
+**Since:** 26.1.0
+
+**Required permissions:** ohos.permission.READ_IMAGEVIDEO
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-HighlightAlbum-static getHighlightAlbumInfos(context: Context, type: HighlightAlbumInfoType, uris: string[]): Promise<ResultSet>--><!--Device-HighlightAlbum-static getHighlightAlbumInfos(context: Context, type: HighlightAlbumInfoType, uris: string[]): Promise<ResultSet>-End-->
+
+**System capability:** SystemCapability.FileManagement.PhotoAccessHelper.Core
+
+**System API:** This is a system API.
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| context | [Context](../../apis-ability-kit/arkts-apis/arkts-ability-context-c.md) | Yes | Context of the ability instance. |
+| type | [HighlightAlbumInfoType](arkts-medialibrary-photoaccesshelper-highlightalbuminfotype-e-sys.md) | Yes | Type of highlight album information to obtain. |
+| uris | string[] | Yes | URIs of the highlight albums to query. The array can contain up to 100 URIs. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;[ResultSet](arkts-medialibrary-photoaccesshelper-resultset-c-sys.md)&gt; | Promise used to return the query results. Each row contains information for one highlight album. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
+| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
+| [23800151](../errorcode-medialibrary.md#23800151-failed-to-verify-scene-parameters) | The scenario parameter verification fails. Possible causes: <br>1. The uri format is incorrect; <br>2. The number of uris exceeds the 100 limit; <br>3. The context is invalid; <br>4. The type is not supported. |
+| [23800301](../errorcode-medialibrary.md#23800301-system-internal-error) | Internal system error. It is recommended to retry and check the logs. Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
+
 ## getHighlightResource
 
 ```TypeScript
@@ -401,36 +454,3 @@ The subtitle must meet the following requirements:
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | [Sync] Parameter error. Possible causes: <br>1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; <br>3. Parameter verification failed. |
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(context: Context) {
-  try {
-    console.info('setSubTitle');
-    let helper: photoAccessHelper.PhotoAccessHelper = photoAccessHelper.getPhotoAccessHelper(context);
-    let albumFetchOption: photoAccessHelper.FetchOptions = {
-      fetchColumns: [],
-      predicates: new dataSharePredicates.DataSharePredicates()
-    };
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> =
-      await helper.getAlbums(photoAccessHelper.AlbumType.SMART, photoAccessHelper.AlbumSubtype.HIGHLIGHT, albumFetchOption);
-    if (albumFetchResult.getCount() === 0) {
-      console.error('No album');
-      return;
-    }
-    let highlightAlbum: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    albumFetchResult.close();
-    let changeHighlightAlbumRequest: photoAccessHelper.HighlightAlbum = new photoAccessHelper.HighlightAlbum(highlightAlbum);
-    changeHighlightAlbumRequest.setSubTitle("testName");
-    console.info('setSubTitle success');
-  } catch (err) {
-    console.error(`setSubTitle with error: ${err}`);
-  }
-}
-```
-
-<!--DelEnd-->

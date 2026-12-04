@@ -28,7 +28,7 @@ Animation curve.
 
 Default value: **Curve.EaseInOut**
 
-**Type:** Curve &#124; ICurve
+**Type:** Curve &#124; [ICurve](arkts-arkui-curves-icurve-i.md)
 
 **Since:** 11
 

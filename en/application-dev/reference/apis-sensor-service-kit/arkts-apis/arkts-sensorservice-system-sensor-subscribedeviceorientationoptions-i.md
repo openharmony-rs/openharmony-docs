@@ -32,6 +32,8 @@ fail?: (data: string, code: number) => void
 
 Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 6
 
 **Deprecated since:** 8
@@ -43,39 +45,6 @@ Callback invoked when an API call fails. The callback parameters are **data** of
 <!--Device-SubscribeDeviceOrientationOptions-fail?: (data: string, code: number) => void--><!--Device-SubscribeDeviceOrientationOptions-fail?: (data: string, code: number) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: (data: DeviceOrientationResponse) => void
-```
-
-Callback invoked when the device orientation sensor data changes. The callback parameter is a **DeviceOrientationResponse** object.
-
-**Since:** 6
-
-**Deprecated since:** 8
-
-**Substitutes:** on
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-SubscribeDeviceOrientationOptions-success: (data: DeviceOrientationResponse) => void--><!--Device-SubscribeDeviceOrientationOptions-success: (data: DeviceOrientationResponse) => void-End-->
-
-**System capability:** SystemCapability.Sensors.Sensor.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [DeviceOrientationResponse](arkts-sensorservice-system-sensor-deviceorientationresponse-i.md) | Yes |  |
 
 ## interval
 
@@ -104,5 +73,27 @@ Possible values:
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-SubscribeDeviceOrientationOptions-interval: string--><!--Device-SubscribeDeviceOrientationOptions-interval: string-End-->
+
+**System capability:** SystemCapability.Sensors.Sensor.Lite
+
+## success
+
+```TypeScript
+success: (data: DeviceOrientationResponse) => void
+```
+
+Callback invoked when the device orientation sensor data changes. The callback parameter is a **DeviceOrientationResponse** object.
+
+**Type:** (data: DeviceOrientationResponse) =&gt; void
+
+**Since:** 6
+
+**Deprecated since:** 8
+
+**Substitutes:** on
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-SubscribeDeviceOrientationOptions-success: (data: DeviceOrientationResponse) => void--><!--Device-SubscribeDeviceOrientationOptions-success: (data: DeviceOrientationResponse) => void-End-->
 
 **System capability:** SystemCapability.Sensors.Sensor.Lite

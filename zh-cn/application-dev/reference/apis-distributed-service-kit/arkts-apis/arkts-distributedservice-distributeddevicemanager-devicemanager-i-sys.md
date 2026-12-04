@@ -307,7 +307,7 @@ getLocalDisplayDeviceName(maxNameLength: number): Promise<string>
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;string&gt; | 指定名称长度最大字节数的本机设备显示名。 |
+| Promise&lt;string&gt; | 本机设备显示名，长度不超过maxNameLength指定的字节数。 |
 
 **错误码：**
 

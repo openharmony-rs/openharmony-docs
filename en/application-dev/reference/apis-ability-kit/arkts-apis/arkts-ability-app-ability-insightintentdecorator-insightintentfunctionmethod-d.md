@@ -10,6 +10,9 @@ This decorator must be used together with the [@InsightIntentFunction](arkts-abi
 > 
 > The class containing static methods must be exported using export.
 > Parameter names and types of a function must align with those specified in the intent definition.
+> When **cancellable** is set to **true**, the function can additionally declare an extra parameter of type
+> InsightIntentExecutionContext as its last parameter to perceive the cancellation state. This trailing parameter is
+> not included in the intent parameter schema and is automatically injected by the framework at each execution.
 
 **Since:** 20
 

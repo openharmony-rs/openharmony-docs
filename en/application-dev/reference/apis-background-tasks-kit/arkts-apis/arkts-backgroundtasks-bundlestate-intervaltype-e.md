@@ -4,7 +4,7 @@
 export enum IntervalType
 ```
 
-Declares interval type.
+Enumerates the interval types for querying the application usage duration.
 
 **Since:** 7
 
@@ -20,7 +20,7 @@ Declares interval type.
 BY_ANNUALLY = 4
 ```
 
-Indicates the annually interval.
+The system queries the application usage duration statistics in the specified time frame on an annual basis.
 
 **Since:** 7
 
@@ -36,7 +36,7 @@ Indicates the annually interval.
 BY_DAILY = 1
 ```
 
-Indicates the daily interval.
+The system queries the application usage duration statistics in the specified time frame on a daily basis.
 
 **Since:** 7
 
@@ -52,7 +52,7 @@ Indicates the daily interval.
 BY_MONTHLY = 3
 ```
 
-Indicates the monthly interval.
+The system queries the application usage duration statistics in the specified time frame on a monthly basis.
 
 **Since:** 7
 
@@ -68,7 +68,7 @@ Indicates the monthly interval.
 BY_OPTIMIZED = 0
 ```
 
-Indicates the interval type that will determine the optimal interval based on the start and end time.
+The system obtains the application usage duration statistics in the specified time frame at the interval the system deems appropriate.
 
 **Since:** 7
 
@@ -84,7 +84,7 @@ Indicates the interval type that will determine the optimal interval based on th
 BY_WEEKLY = 2
 ```
 
-Indicates the weekly interval.
+The system queries the application usage duration statistics in the specified time frame on a weekly basis.
 
 **Since:** 7
 

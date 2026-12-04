@@ -216,7 +216,7 @@ A constructor that creates an ArkTS Uint8Array from an ArrayBuffer.
 | --- | --- | --- | --- |
 | buffer | ArrayBuffer | Yes | ArrayBuffer object used to construct the ArkTS Uint8Array. The number of bytes occupied by the buffer must be an integer multiple of 1. |
 | byteOffset | number | No | Byte offset of the buffer, beginning at 0. The default value is **0**. |
-| length | number | No | Length of the ArkTS Uint8Array. The default value is **0**. |
+| length | number | No | Length of the ArkTS Uint8Array. The sum of byteOffset and length must not exceed buffer.byteLength; otherwise, an exception is thrown.The default value is buffer.byteLength - byteOffset. |
 
 **Error codes:**
 

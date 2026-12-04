@@ -4,6 +4,8 @@
 type BundleStatsMap = Record<string, BundleStatsInfo>
 ```
 
+Provides the usage duration information of an application.
+
 **Type:** Record&lt;string, [BundleStatsInfo](arkts-backgroundtasks-usagestatistics-bundlestatsinfo-i-sys.md)&gt;
 
 **Since:** 9

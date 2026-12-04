@@ -42,7 +42,7 @@ onChange(callback: (prevIndex: number, index: number) => void)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | (prevIndex: number, index: number) =&gt; void | 是 | 页面切换时触发的回调。<br>prevIndex: 切换前的步骤页索引值。<br>取值范围：[0, +∞)。<br>index: 切换后的步骤页（前一页或者下一页）索引值。<br>取值范围：[0, +∞)。 |
+| callback | (prevIndex: number, index: number) =&gt; void | 是 | 页面切换时触发的回调。<br>prevIndex: 切换前的步骤页索引值。<br>取值范围：[0, +∞)。<br>index: 切换后的步骤页（前一页或者下一页）索引值。<br>取值范围：[0, +∞)。 @returns { StepperAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform<br>**适用版本：** 10 |
 
 ## onFinish
 

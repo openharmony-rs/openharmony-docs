@@ -26,6 +26,8 @@ onWillInsightIntentExecuteCallBack?: OnWillInsightIntentExecuteCallBackFn
 
 Called before insight intent execute.
 
+**Type:** [OnWillInsightIntentExecuteCallBackFn](arkts-ability-insightintentprovider-onwillinsightintentexecutecallbackfn-t.md)
+
 **Since:** 26.1.0
 
 **Model restriction:** This API can be used only in the stage model.

@@ -90,11 +90,11 @@ fontFeature?: string
 
 设置文字特性效果，比如数字等宽的特性。如果未设置，默认为变宽数字。设置无效字符保持默认。
 
-格式为：normal | &lt;feature-tag-value&gt;
+格式为：normal | <feature-tag-value>
 
-&lt;feature-tag-value&gt;的格式为：&lt;string&gt; [ &lt;integer&gt; | on | off ]
+<feature-tag-value>的格式为：<string> [ <integer> | on | off ]
 
-&lt;feature-tag-value&gt;的个数可以有多个，中间用','隔开。
+<feature-tag-value>的个数可以有多个，中间用','隔开。
 
 例如，使用等宽时钟数字的输入格式为："ss01" on。
 
@@ -316,7 +316,7 @@ strokeWidth?: LengthMetrics | number
 
 与[shaderStyle](arkts-arkui-richeditor-comp-richeditorparagraphstyle-i.md)同时设置时，shaderStyle不生效。
 
-**类型：** LengthMetrics &#124; number
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; number
 
 **起始版本：** 23
 
@@ -376,6 +376,6 @@ textShadow?: ShadowOptions | Array<ShadowOptions>
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-RichEditorTextStyle-textShadow?: ShadowOptions | Array&lt;ShadowOptions&gt;--><!--Device-RichEditorTextStyle-textShadow?: ShadowOptions | Array&lt;ShadowOptions&gt;-End-->
+<!--Device-RichEditorTextStyle-textShadow?: ShadowOptions | Array<ShadowOptions>--><!--Device-RichEditorTextStyle-textShadow?: ShadowOptions | Array<ShadowOptions>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

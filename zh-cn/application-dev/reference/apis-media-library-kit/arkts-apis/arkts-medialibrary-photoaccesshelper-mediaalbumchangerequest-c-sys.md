@@ -367,39 +367,6 @@ deleteAssetsWithUri(assetUris: Array<string>): void
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 | 14000016 | Operation Not Support |
 
-<!--Del-->
-**示例**
-
-phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  console.info('deleteAssetsWithUriDemo');
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.TRASH);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = new photoAccessHelper.MediaAlbumChangeRequest(album);
-    albumChangeRequest.deleteAssetsWithUri([asset.uri]);
-    await phAccessHelper.applyChanges(albumChangeRequest);
-    console.info('succeed to deleteAssets permanently');
-  } catch (err) {
-    console.error(`deleteAssetsWithUriDemo failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
-
 ## dismiss
 
 ```TypeScript
@@ -454,7 +421,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 dismissAssets(assets: Array<PhotoAsset>): void
 ```
 
-从该人像相册或合影相册中移除指定图片。
+从该人像相册或合影相册中移除指定图片。API版本26.1.0开始，也支持从宠物相册及人和宠物合影相册、宠物和宠物合影相册中移除指定图片。
 
 **起始版本：** 11
 
@@ -524,7 +491,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 mergeAlbum(target: Album): void
 ```
 
-将两个人像相册合并。
+将两个人像相册合并。API版本26.1.0开始，也支持将两个宠物相册合并。
 
 **起始版本：** 11
 
@@ -687,47 +654,6 @@ moveAssetsWithUri(assetUris: Array<string>, targetAlbum: Album): void
 | 13900020 | Invalid argument. Possible causes: <br>This operation is not supported for assets in shared albums. |
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 | 14000016 | Operation Not Support |
-
-<!--Del-->
-**示例**
-
-phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  console.info('moveAssetsWithUriDemo');
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.USER, photoAccessHelper.AlbumSubtype.USER_GENERIC);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-    if (asset === undefined) {
-      console.error('asset is undefined');
-      return;
-    }
-    if (albumFetchResult.isAfterLast()) {
-      console.error('lack of album to be moved into');
-      return;
-    }
-    let nextAlbum: photoAccessHelper.Album = await albumFetchResult.getNextObject();
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = new photoAccessHelper.MediaAlbumChangeRequest(album);
-    albumChangeRequest.moveAssetsWithUri([asset.uri], nextAlbum);
-    await phAccessHelper.applyChanges(albumChangeRequest);
-    console.info('moveAssetsWithUri successfully');
-  } catch (err) {
-    console.error(`moveAssetsWithUriDemo failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
 
 ## operateAttribute
 
@@ -963,39 +889,6 @@ recoverAssetsWithUri(assetUris: Array<string>): void
 | 14000011 | Internal system error. It is recommended to retry and check the logs. <br>Possible causes: <br>1. Database corrupted; <br>2. The file system is abnormal; <br>3. The IPC request timed out. |
 | 14000016 | Operation Not Support |
 
-<!--Del-->
-**示例**
-
-phAccessHelper的创建请参考[photoAccessHelper.getPhotoAccessHelper](arkts-apis-photoAccessHelper-f.md#photoaccesshelpergetphotoaccesshelper)的示例使用。
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-
-async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
-  console.info('recoverAssetsWithUriDemo');
-  let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-  let fetchOptions: photoAccessHelper.FetchOptions = {
-    fetchColumns: [],
-    predicates: predicates
-  };
-  try {
-    let albumFetchResult: photoAccessHelper.FetchResult<photoAccessHelper.Album> = await phAccessHelper.getAlbums(photoAccessHelper.AlbumType.SYSTEM, photoAccessHelper.AlbumSubtype.TRASH);
-    let album: photoAccessHelper.Album = await albumFetchResult.getFirstObject();
-    let fetchResult: photoAccessHelper.FetchResult<photoAccessHelper.PhotoAsset> = await album.getAssets(fetchOptions);
-    let asset: photoAccessHelper.PhotoAsset = await fetchResult.getFirstObject();
-
-    let albumChangeRequest: photoAccessHelper.MediaAlbumChangeRequest = new photoAccessHelper.MediaAlbumChangeRequest(album);
-    albumChangeRequest.recoverAssetsWithUri([asset.uri]);
-    await phAccessHelper.applyChanges(albumChangeRequest);
-    console.info('recoverAssetsWithUri successfully');
-  } catch (err) {
-    console.error(`recoverAssetsWithUriDemo failed with error: ${err.code}, ${err.message}`);
-  }
-}
-```
-
-<!--DelEnd-->
-
 ## resetCoverUri
 
 ```TypeScript
@@ -1187,7 +1080,7 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper) {
 setDisplayLevel(displayLevel: number): void
 ```
 
-设置人像相册的显示级别。
+设置人像相册的显示级别。API版本26.1.0开始，也支持设置宠物相册的显示级别。
 
 **起始版本：** 11
 
@@ -1201,7 +1094,7 @@ setDisplayLevel(displayLevel: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| displayLevel | number | 是 | 设置人像相册的显示级别，<br>0：取消该人像相册收藏；<br>1：设置人像相册为首届面；<br>2：设置人像相册为更多界面；<br>3：设置人像相册为收藏界面。 |
+| displayLevel | number | 是 | 设置人像相册或宠物相册的显示级别，<br>0：取消该相册收藏；<br>1：设置该相册为首届面；<br>2：设置该相册为更多界面；<br>3：设置该相册为收藏界面。 |
 
 **错误码：**
 

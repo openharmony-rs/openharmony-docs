@@ -52,3 +52,4 @@ Invoke a function by functionNamespace and functionName.
 | [35600060](../errorcode-ability.md#35600060-function-does-not-exist) | The function does not exist. |
 | [35600061](../errorcode-ability.md#35600061-function-execution-failed) | The function execute failed. |
 | [35600062](../errorcode-ability.md#35600062-function-execution-timeout) | The function execute timeout. |
+| 35600063 | The function invocation was cancelled through InvokeOptions.cancellationSignal. |

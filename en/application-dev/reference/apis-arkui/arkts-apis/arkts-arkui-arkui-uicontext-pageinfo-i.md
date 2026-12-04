@@ -29,7 +29,7 @@ navDestinationInfo?: observer.NavDestinationInfo
 
 Navigation destination information.
 
-**Type:** [observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)
+**Type:** [observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)
 
 **Since:** 12
 
@@ -49,7 +49,7 @@ routerPageInfo?: observer.RouterPageInfo
 
 Router information.
 
-**Type:** [observer.RouterPageInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)
+**Type:** [observer.RouterPageInfo](arkts-arkui-uiobserver-routerpageinfo-c.md)
 
 **Since:** 12
 

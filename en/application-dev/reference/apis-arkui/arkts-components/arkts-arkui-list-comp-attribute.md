@@ -94,7 +94,7 @@ When **LazyForEach** is nested under **List**, and **ListItemGroup** is nested u
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Number of list items or list item groups to be preloaded (cached). <br>Default value: number of nodes visible on the screen, with the maximum value of 16 <br>Value range: [0, +∞). <br>Values less than 0 are treated as **1**. |
+| value | number | Yes | Number of list items or list item groups to be preloaded (cached). <br>Default value: number of nodes visible on the screen, with the maximum value of 16 <br>Value range: [0, +∞). <br>Values less than 0 are treated as **1**. @returns { ListAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## cachedCount
 
@@ -128,8 +128,8 @@ After **cachedCount** is set for the list, **cachedCount** rows are preloaded an
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| count | number | Yes | Number of preloaded rows in the list.<br>Default value: determined by the number of nodes displayed on the screen, with a maximum of 16. <br>Value range: [0, +∞). If the value is less than 0, it is processed as 1. |
-| show | boolean | Yes | Whether the preloaded **ListItem** or **ListItemGroup** needs to be displayed. The value **true** means to display the preloaded **ListItem** or **ListItemGroup**, and **false** means not to display the preloaded **ListItem** or **ListItemGroup**. <br> Default value: **false** |
+| count | number | Yes | Number of preloaded rows in the list.<br>Default value: determined by the number of nodes displayed on the screen, with a maximum of 16. <br>Value range: [0, +∞). If the value is less than 0, it is processed as 1. @param { boolean } show - Whether the preloaded **ListItem** or **ListItemGroup** needs to be displayed. The value **true** means to display the preloaded **ListItem** or **ListItemGroup**, and **false** means not to display the preloaded **ListItem** or **ListItemGroup**. <br> Default value: **false** @returns { ListAttribute } the attribute of the list. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 14 dynamic |
+| show | boolean | Yes |  |
 
 ## cachedCount
 
@@ -173,8 +173,8 @@ Default behavior: The **count** parameter is of the **number** type by default, 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| count | number &#124; [CacheCountInfo](../arkts-apis/arkts-arkui-cachecountinfo-i.md) | Yes | When the parameter type is number, this parameter indicates the number of preloaded rows in the list. <br>Value range: [0, +∞). If a value less than 0 is set, 1 is used. <br>When the parameter type is **CacheCountInfo**, this parameter indicates the maximum and minimum preloading range. |
-| show | boolean | Yes | Whether the preloaded ** or **ListItemGroup** needs to be displayed. <br>**true**: The preloaded **ListItem** or **ListItemGroup** is displayed. <br>**false**: The preloaded **ListItem** or **ListItemGroup** is not displayed. |
+| count | number &#124; [CacheCountInfo](../arkts-apis/arkts-arkui-cachecountinfo-i.md) | Yes | When the parameter type is number, this parameter indicates the number of preloaded rows in the list. <br>Value range: [0, +∞). If a value less than 0 is set, 1 is used. <br>When the parameter type is **CacheCountInfo**, this parameter indicates the maximum and minimum preloading range. @param { boolean } show - Whether the preloaded ** or **ListItemGroup** needs to be displayed. <br>**true**: The preloaded **ListItem** or **ListItemGroup** is displayed. <br>**false**: The preloaded **ListItem** or **ListItemGroup** is not displayed. @returns { ListAttribute } the attribute of the list. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 22 dynamic |
+| show | boolean | Yes |  |
 
 ## chainAnimation
 
@@ -275,7 +275,7 @@ If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Offset of the end of the content area.<br>Default value: **0**<br>Unit: vp<br>**NOTE:** <br>If this parameter is set to a negative value, the default value is used.<br>Value range: [0, +∞) |
+| value | number | Yes | Offset of the end of the content area.<br>Default value: **0**<br>Unit: vp<br>**NOTE:** <br>If this parameter is set to a negative value, the default value is used.<br>Value range: [0, +∞) @returns { ListAttribute } the attribute of the list. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**Since:** 12 |
 
 ## contentEndOffset
 
@@ -283,7 +283,7 @@ If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length
 contentEndOffset(offset: number | Resource)
 ```
 
-Sets the offset from the end of the list content to the boundary of the list display area. Compared with [contentEndOffset<sup>11+</sup>](#contentendoffset-1), the parameter name is changed to **offset** and the Resource type is supported.
+Sets the offset from the end of the list content to the boundary of the list display area. Compared with [contentEndOffset<sup>11+</sup>](#contentendoffset), the parameter name is changed to **offset** and the Resource type is supported.
 
 If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length of the list content area, both offsets are reset to **0**.
 
@@ -301,7 +301,7 @@ If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Offset from the end of the content area.<br>Default value: **0**<br>When the parameter type is number, the unit is vp. <br>If an invalid value such as a negative number or a non- numeric Resource is set, the default value is used.<br>When the parameter type is number, the value range is [0, +∞) |
+| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Offset from the end of the content area.<br>Default value: **0**<br>When the parameter type is number, the unit is vp. <br>If an invalid value such as a negative number or a non- numeric Resource is set, the default value is used.<br>When the parameter type is number, the value range is [0, +∞) @returns { ListAttribute } the attribute of the list. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 22 dynamic |
 
 ## contentStartOffset
 
@@ -327,7 +327,7 @@ If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Start offset of the content area.<br>Default value: **0**<br>Unit: vp<br>**Note:** <br/ >If this parameter is set to a negative value, the default value is used.<br>Value range: [0, +∞) |
+| value | number | Yes | Start offset of the content area.<br>Default value: **0**<br>Unit: vp<br>**Note:** <br/ >If this parameter is set to a negative value, the default value is used.<br>Value range: [0, +∞) @returns { ListAttribute } the attribute of the list. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**Since:** 12 |
 
 ## contentStartOffset
 
@@ -335,7 +335,7 @@ If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length
 contentStartOffset(offset: number | Resource)
 ```
 
-Sets the offset from the start of the list content to the boundary of the list display area. Compared with [contentStartOffset<sup>11+</sup>](#contentstartoffset-1), the parameter name is changed to **offset** and the Resource type is supported.
+Sets the offset from the start of the list content to the boundary of the list display area. Compared with [contentStartOffset<sup>11+</sup>](#contentstartoffset), the parameter name is changed to **offset** and the Resource type is supported.
 
 If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length of the list content area, both offsets are reset to **0**.
 
@@ -353,7 +353,7 @@ If the sum of **contentStartOffset** and **contentEndOffset** exceeds the length
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Start offset of the content area.<br>Default value: **0**<br>The unit is vp when the parameter type is number. <br>If an invalid value such as a negative number or a non-numeric Resource is set, the default value is used.<br>Value range when the parameter type is number: [0, +∞) |
+| offset | number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Start offset of the content area.<br>Default value: **0**<br>The unit is vp when the parameter type is number. <br>If an invalid value such as a negative number or a non-numeric Resource is set, the default value is used.<br>Value range when the parameter type is number: [0, +∞) @returns { ListAttribute } the attribute of the list. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 22 dynamic |
 
 ## divider
 
@@ -387,6 +387,8 @@ When a list item has [polymorphic styles](arkts-arkui-common-comp-commonmethod-c
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | object &#124; null | Yes | Style of the divider for the list items. <br>Default value: **null**<br>**Since:** 7 - 8 |
+| value | {strokeWidth: Length;color?: ResourceColor;startMargin?: Length;endMargin?: Length;} &#124; null | Yes | Style of the divider for the list items. <br>Default value: **null**<br>**Since:** 9 - 17 |
 | value | [ListDividerOptions](arkts-arkui-list-comp-listdivideroptions-i.md) &#124; null | Yes | Style of the divider for the list items. <br>Default value: **null**<br>**Since:** 18 |
 
 ## edgeEffect
@@ -576,8 +578,8 @@ on the width of **ListItemGroup**. Therefore, when the width of **ListItemGroup*
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; LengthConstrain | Yes | Number of columns or rows in the layout of the **List** component.<br> Default value: **1**<br>Value range: [1, +∞). If a value less than 1 is passed, the default value is used. |
-| gutter | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) | No | Column spacing or row spacing.<br>Default value: **0**<br>When the parameter type is number, the unit is vp.<br>Value range: [0, +∞).If a negative value is passed, the default value is used. <br>**NOTE:** <br>**gutter** specifies the column spacing or row spacing, which takes effect only when the number of columns or rows is greater than 1.<br> |
+| value | number &#124; [LengthConstrain](../arkts-apis/arkts-arkui-lengthconstrain-t.md) | Yes | Number of columns or rows in the layout of the **List** component.<br> Default value: **1**<br>Value range: [1, +∞). If a value less than 1 is passed, the default value is used. @param { Dimension } gutter - Column spacing or row spacing.<br>Default value: **0**<br>When the parameter type is number, the unit is vp.<br>Value range: [0, +∞).If a negative value is passed, the default value is used. <br>**NOTE:** <br>**gutter** specifies the column spacing or row spacing, which takes effect only when the number of columns or rows is greater than 1.<br> @returns { ListAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
+| gutter | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) | No |  |
 
 ## lanes
 
@@ -603,8 +605,8 @@ Sets the number of layouts and the spacing along the cross axis of the **List** 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; LengthConstrain &#124; [ItemFillPolicy](../arkts-apis/arkts-arkui-itemfillpolicy-i.md) | Yes | Number of layouts in the cross axis direction of the current **List** component. When the **List** scrolls vertically, it indicates the number of columns; when it scrolls horizontally, it indicates the number of rows.<br>When set to the number type, the number of columns or rows is determined by the numeric value. The value range of the number type is [1, +∞). If a value less than 1 is passed, the default value is used.<br> When set to the LengthConstrain type, the number of columns is determined by the maximum and minimum column widths when the **List** scrolls vertically, and the number of rows is determined by the maximum and minimum row heights when it scrolls horizontally.<br> When set to the ItemFillPolicy type, the number of columns is determined by the [breakpoint type](../../../ui/arkts-layout-development-grid-layout.md#breakpoints) corresponding to the **List** component width. This type takes effect only when the **List** scroll direction is vertical. |
-| gutter | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) | No | When the **List** scrolls vertically, it indicates the column spacing; when it scrolls horizontally, it indicates the row spacing.<br><br>When the parameter type is number, the unit is vp.<br> If a negative value is passed, the default value is used.<br>**NOTE:** <br>This takes effect only when the number of columns or rows is greater than 1. <br>The value must be greater than or equal to 0. Default value: **0**. |
+| value | number &#124; [LengthConstrain](../arkts-apis/arkts-arkui-lengthconstrain-t.md) &#124; [ItemFillPolicy](../arkts-apis/arkts-arkui-itemfillpolicy-i.md) | Yes | Number of layouts in the cross axis direction of the current **List** component. When the **List** scrolls vertically, it indicates the number of columns; when it scrolls horizontally, it indicates the number of rows.<br>When set to the number type, the number of columns or rows is determined by the numeric value. The value range of the number type is [1, +∞). If a value less than 1 is passed, the default value is used.<br> When set to the LengthConstrain type, the number of columns is determined by the maximum and minimum column widths when the **List** scrolls vertically, and the number of rows is determined by the maximum and minimum row heights when it scrolls horizontally.<br> When set to the ItemFillPolicy type, the number of columns is determined by the [breakpoint type](../../../ui/arkts-layout-development-grid-layout.md#breakpoints) corresponding to the **List** component width. This type takes effect only when the **List** scroll direction is vertical. @param { Dimension } [gutter] - When the **List** scrolls vertically, it indicates the column spacing; when it scrolls horizontally, it indicates the row spacing.<br><br>When the parameter type is number, the unit is vp.<br> If a negative value is passed, the default value is used.<br>**NOTE:** <br>This takes effect only when the number of columns or rows is greater than 1. <br>The value must be greater than or equal to 0. Default value: **0**. @returns { ListAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 22 dynamic |
+| gutter | [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) | No |  |
 
 ## listDirection
 
@@ -728,7 +730,7 @@ Triggered when the edit mode state changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;boolean&gt; &#124; undefined | Yes | Callback invoked when the edit mode state changes. <br>The value **true** indicates entering the edit mode, and **false** indicates exiting the edit mode. <br>If **undefined** is passed in, the callback is canceled. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt; &#124; undefined | Yes | Callback invoked when the edit mode state changes. <br>The value **true** indicates entering the edit mode, and **false** indicates exiting the edit mode. <br>If **undefined** is passed in, the callback is canceled. |
 
 ## onItemDragEnter
 
@@ -830,6 +832,7 @@ Automatic scrolling of **List** is not supported when dragging to the edge of **
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the [ListItem](arkts-arkui-listitem-comp.md) child component of the **List** starts to be dragged. <br> In API version 22 and earlier versions, the type of this parameter is **(event: ItemDragInfo, itemIndex: number) =&gt; (() =&gt; any) &#124; void**, where the meanings of the **event** and **itemIndex** parameters are described in [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md).<br>**Since:** 8 - 22 |
 | event | [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md) | Yes | Callback invoked when the [ListItem](arkts-arkui-listitem-comp.md) child component of the **List** starts to be dragged. <br> In API version 22 and earlier versions, the type of this parameter is **(event: ItemDragInfo, itemIndex: number) =&gt; (() =&gt; any) &#124; void**, where the meanings of the **event** and **itemIndex** parameters are described in [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md).<br>**Since:** 23 |
 
 ## onItemDrop
@@ -978,6 +981,7 @@ This event is not triggered in the following scenarios:
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when each frame scrolling starts.<br>**Since:** 9 - 19 |
 | event | [OnScrollFrameBeginCallback](arkts-arkui-scroll-comp-onscrollframebegincallback-t.md) | Yes | Callback triggered when each frame scrolling starts.<br>**Since:** 20 |
 
 ## onScrollIndex
@@ -1208,6 +1212,38 @@ Sets the speed of the snap animation for list item scrolling. This parameter tak
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | speed | [ScrollSnapAnimationSpeed](arkts-arkui-list-comp-scrollsnapanimationspeed-e.md) | Yes | Speed of the snap animation for listing scrolling.<br>Default value: **ScrollSnapAnimationSpeed.NORMAL** |
+
+## scrollSnapStrategy
+
+```TypeScript
+scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider)
+```
+
+Set the limit scrolling strategy of the list so that the list aligns subcomponents in a specified way or stops at a customized suction position when the scrolling ends.
+
+> **Note:** 
+> 
+> - The final adsorption position is always within the legal rolling range. For example, when the alignment is ScrollSnapAlign.CENTER, the first and last subcomponents are docked at the scrollable boundary, not at the center of the viewport.This behavior is different from scrollSnapAlign: scrollSnapAlign is aligned first, the first and last subcomponents are still centered in the CENTER gear, and the list may expose blank areas.
+> - After limit scrolling is enabled, limit scrolling is also triggered when the drag initiated through the onMove interface ends or the mouse selection operation ends.
+> - ListItemGroup participates in alignment as a whole.
+> - This attribute and scrollSnapAlign are mutually exclusive. The later setting takes effect.
+> - The limit animation of scrollSnapStrategy is not affected by scrollSnapAnimationSpeed. scrollSnapAnimationSpeed affects only the limit animation speed generated by scrollSnapAlign.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-ListAttribute-scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider): ListAttribute--><!--Device-ListAttribute-scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider): ListAttribute-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+**Parameters:**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| strategy | [ScrollSnapAlign](arkts-arkui-list-comp-scrollsnapalign-e.md) &#124; [ScrollSnapOffsetProvider](../arkts-apis/arkts-arkui-scrollsnapoffsetprovider-i.md) | No | Limit rolling policy. When passing in the ScrollSnapAlign enumeration, the built-in alignments are used: START, CENTER, END to align the subcomponents to the start, center, and end positions of the viewport along the scroll axis, respectively. When the object that implements the ScrollSnapOffsetProvider interface is transferred, the developer calculates the scrolling distance and final suction position: calculateApproachOffset determines the scrolling distance in the inertia phase, and calculateSnapOffset determines the final suction position. When ScrollSnapAlign.NONE and undefined are not set or transferred, the limit scrolling is not enabled, and the list is not aligned. Instead, it slides naturally according to the inertia until it stops. |
 
 ## stackFromEnd
 

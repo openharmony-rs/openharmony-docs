@@ -34,9 +34,9 @@ Constructs a **ProgressMask** object.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Current value of the progress mask. It is used together with total to determine the progress ratio. When value equals total, the progress is full. <br>Value range: [0.0, +∞). If a negative number is passed in, it is automatically corrected to 0. |
-| total | number | Yes | Maximum value of the progress mask. <br> Value range: [0.0, +∞). If a negative number is passed in, it is automatically corrected to 100. |
-| color | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | Yes | Color of the progress mask. |
+| value | number | Yes | Current value of the progress mask. It is used together with total to determine the progress ratio. When value equals total, the progress is full. <br>Value range: [0.0, +∞). If a negative number is passed in, it is automatically corrected to 0. @param { number } total - Maximum value of the progress mask. <br> Value range: [0.0, +∞). If a negative number is passed in, it is automatically corrected to 100. @param { ResourceColor } color - Color of the progress mask. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**Since:** 11 |
+| total | number | Yes |  |
+| color | [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) | Yes |  |
 
 ## enableBreathingAnimation
 

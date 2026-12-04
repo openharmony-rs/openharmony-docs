@@ -41,35 +41,6 @@ function queryAllPrintJobs(callback: AsyncCallback<void>): void
 | [201](../../errorcode-universal.md#201-api权限校验失败) | the application does not have permission to call this function. |
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | not system application |
 
-<!--Del-->
-**示例**
-
-```TypeScript
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-print.queryAllPrintJobs((error: BusinessError) => {
-    if (error) {
-        console.error(`Failed to query all print jobs. Code: ${error.code}, message: ${error.message}`);
-    } else {
-        console.info('queryAllPrintJobs success');
-    }
-});
-```
-
-```TypeScript
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-print.queryAllPrintJobs().then(() => {
-    console.info('queryAllPrintJobs success');
-}).catch((error: BusinessError) => {
-    console.error(`Failed to query all print jobs. Code: ${error.code}, message: ${error.message}`);
-});
-```
-
-<!--DelEnd-->
-
 
 ## queryAllPrintJobs
 
@@ -105,10 +76,3 @@ function queryAllPrintJobs(): Promise<void>
 | --- | --- |
 | [201](../../errorcode-universal.md#201-api权限校验失败) | the application does not have permission to call this function. |
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | not system application |
-
-<!--Del-->
-**示例**
-
-参见 [queryAllPrintJobs](#queryallprintjobs)
-
-<!--DelEnd-->

@@ -28,6 +28,8 @@ clickCallback: () => void
 
 Callback invoked when the button is clicked.
 
+**Type:** () =&gt; void
+
 **Since:** 10
 
 **Model restriction:** This API can be used only in the stage model.
@@ -144,7 +146,7 @@ Default value: height/2
 
 If the value is less than 0, the value **0** is used. If the value is invalid, the default value is used. If the input parameter is **undefined**, the default value is used. When using LengthMetrics.vp, you are advised to provide a specific numeric value. Passing **null** or **undefined** will result in an exception.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 18
 

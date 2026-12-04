@@ -43,6 +43,7 @@ Set value.
 
 | Name | Description |
 | --- | --- |
+| [CalendarAttribute](arkts-arkui-calendar-comp-attribute.md#calendarattribute-system-api) | Defines the attributes of the Calendar component. |
 | [CalendarController](arkts-arkui-calendar-comp-calendarcontroller-c-sys.md) | Calendar controller. |
 <!--DelEnd-->
 

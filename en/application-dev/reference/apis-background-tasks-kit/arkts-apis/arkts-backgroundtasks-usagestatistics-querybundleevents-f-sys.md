@@ -12,7 +12,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 function queryBundleEvents(begin: number, end: number, callback: AsyncCallback<Array<BundleEvents>>): void
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+Queries events of all applications based on the specified start time and end time. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -28,9 +28,9 @@ Queries state data of all bundles within a specified period identified by the st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**, and data is the list of [BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md) objects containing the state data of all bundles. Otherwise, **err** is an error object. |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | Yes | Callback used to return the events. |
 
 **Error codes:**
 
@@ -76,7 +76,7 @@ usageStatistics.queryBundleEvents(0, 20000000000000, (err: BusinessError, res: A
 function queryBundleEvents(begin: number, end: number): Promise<Array<BundleEvents>>
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+Queries events of all applications based on the specified start time and end time. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -92,14 +92,14 @@ Queries state data of all bundles within a specified period identified by the st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | the promise returned by queryBundleEvents. the list of [BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md) objects containing the state data of all bundles. |
+| Promise&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | Promise used to return the events obtained. |
 
 **Error codes:**
 
@@ -143,7 +143,7 @@ usageStatistics.queryBundleEvents(0, 20000000000000).then((res: Array<usageStati
 function queryBundleEvents(begin: number, end: number, maxNum: number): Promise<Array<BundleEvents>>
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+Queries events of all applications in a specified period based on the specified start time, end time, and maximum number of events to be returned. If the number of events is greater than the value of **maxNum**, the events are sorted in descending order of occurrence time and the first **maxNum** events are returned. Otherwise, all events are returned. This API uses a promise to return the result.
 
 **Since:** 26.0.0
 
@@ -161,15 +161,15 @@ Queries state data of all bundles within a specified period identified by the st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| maxNum | number | Yes | Indicates max record number in result, max value is 1000, default value is 1000. |
+| begin | number | Yes | Start time.<br>Unit: ms |
+| end | number | Yes | End time.<br>Unit: ms |
+| maxNum | number | Yes | Number of returned events.<br>The value ranges from 1 to 1000. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | the promise returned by queryBundleEvents. the list of [BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md) objects containing the state data of all bundles. |
+| Promise&lt;Array&lt;[BundleEvents](arkts-backgroundtasks-usagestatistics-bundleevents-i-sys.md)&gt;&gt; | Promise used to return the events obtained. |
 
 **Error codes:**
 

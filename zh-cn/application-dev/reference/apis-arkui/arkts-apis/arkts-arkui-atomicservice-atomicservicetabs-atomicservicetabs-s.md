@@ -26,22 +26,6 @@ AtomicServiceTabs高级组件，对Tabs组件中不需要暴露给用户进行�
 import { AtomicServiceTabs, TabBarOptions, TabBarPosition, TabContentBuilder, OnContentWillChangeCallback } from '@kit.ArkUI';
 ```
 
-## onContentWillChange
-
-```TypeScript
-onContentWillChange?: OnContentWillChangeCallback
-```
-
-Tabs页面切换拦截事件，新页面即将显示时触发该回调。当回调返回false拦截页面切换时，onChange事件不会被触发。默认值为空。
-
-**起始版本：** 12
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback--><!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## barBackgroundColor
 
 ```TypeScript
@@ -148,13 +132,31 @@ onChange?: Callback<number>
 
 Tabs页签切换后触发的事件，回调参数为切换后的页签索引，索引值从0开始。当onContentWillChange回调返回false拦截页面切换时，该事件不会被触发。默认值为空。
 
-**类型：** Callback&lt;number&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **起始版本：** 12
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-AtomicServiceTabs-onChange?: Callback<number>--><!--Device-AtomicServiceTabs-onChange?: Callback<number>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onContentWillChange
+
+```TypeScript
+onContentWillChange?: OnContentWillChangeCallback
+```
+
+Tabs页面切换拦截事件，新页面即将显示时触发该回调。当回调返回false拦截页面切换时，onChange事件不会被触发。默认值为空。
+
+**类型：** [OnContentWillChangeCallback](arkts-arkui-oncontentwillchangecallback-t.md)
+
+**起始版本：** 12
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback--><!--Device-AtomicServiceTabs-onContentWillChange?: OnContentWillChangeCallback-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -166,7 +168,7 @@ onTabBarClick?: Callback<number>
 
 Tabs页签点击后触发的事件，回调参数为被点击页签的索引值，索引值从0开始。默认值为空。
 
-**类型：** Callback&lt;number&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **起始版本：** 12
 

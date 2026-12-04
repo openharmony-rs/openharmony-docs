@@ -245,6 +245,7 @@ fill(
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; Buffer &#124; Uint8Array &#124; number | 是 | 用于填充的值。<br>**适用版本：** 9 - 10 |
 | value | string &#124; Buffer &#124; Uint8Array &#124; number | 是 | 用于填充的值。<br>**适用版本：** 11 |
 | offset | number | 否 | 起始偏移量。取值范围：&gt;= 0且&lt;= Buffer.length。默认值：0。 |
 | end | number | 否 | 结束偏移量（不包含结束位置）。 默认值：当前对象的字节长度。 |
@@ -261,16 +262,6 @@ fill(
 | 错误码ID | 错误信息 |
 | --- | --- |
 | [10200001](../errorcode-utils.md#10200001-参数范围越界错误) | The value of "[offset/end]" is out of range. It must be &gt;= 0 and &lt;= [right range]. Received value is: [offset/end] |
-
-**示例**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let b = buffer.allocUninitializedFromPool(50).fill('h');
-console.info(b.toString());
-// 输出结果：hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh
-```
 
 ## includes
 
@@ -292,6 +283,7 @@ includes(value: string | number | Buffer | Uint8Array, byteOffset?: number, enco
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; number &#124; Buffer &#124; Uint8Array | 是 | 要搜索的内容。<br>**适用版本：** 9 - 10 |
 | value | string &#124; number &#124; Buffer &#124; Uint8Array | 是 | 要搜索的内容。<br>**适用版本：** 11 |
 | byteOffset | number | 否 | 字节偏移量。如果为负数，则从末尾开始计算偏移量。默认值：0。 |
 | encoding | BufferEncoding | 否 | 字符编码格式（`value`参数为string时才有意义）。默认值：'utf8'。 |
@@ -301,18 +293,6 @@ includes(value: string | number | Buffer | Uint8Array, byteOffset?: number, enco
 | 类型 | 说明 |
 | --- | --- |
 | boolean | 存在为true，否则为false。 |
-
-**示例**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let buf = buffer.from('this is a buffer');
-console.info(buf.includes('this').toString());
-// 输出结果：true
-console.info(buf.includes('be').toString());
-// 输出结果：false
-```
 
 ## indexOf
 
@@ -334,6 +314,7 @@ indexOf(value: string | number | Buffer | Uint8Array, byteOffset?: number, encod
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; number &#124; Buffer &#124; Uint8Array | 是 | 要查找的内容。<br>**适用版本：** 9 - 10 |
 | value | string &#124; number &#124; Buffer &#124; Uint8Array | 是 | 要查找的内容。<br>**适用版本：** 11 |
 | byteOffset | number | 否 | 字节偏移量。如果为负数，则从末尾开始计算偏移量。默认值：0。 |
 | encoding | BufferEncoding | 否 | 字符编码格式（`value`参数为string时才有意义）。默认值：'utf8'。 |
@@ -343,18 +324,6 @@ indexOf(value: string | number | Buffer | Uint8Array, byteOffset?: number, encod
 | 类型 | 说明 |
 | --- | --- |
 | number | 第一次出现位置。 |
-
-**示例**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let buf = buffer.from('this is a buffer');
-console.info(buf.indexOf('this').toString());
-// 输出结果：0
-console.info(buf.indexOf('is').toString());
-// 输出结果：2
-```
 
 ## keys
 
@@ -418,6 +387,7 @@ lastIndexOf(value: string | number | Buffer | Uint8Array, byteOffset?: number, e
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; number &#124; Buffer &#124; Uint8Array | 是 | 要搜索的内容。<br>**适用版本：** 9 - 10 |
 | value | string &#124; number &#124; Buffer &#124; Uint8Array | 是 | 要搜索的内容。<br>**适用版本：** 11 |
 | byteOffset | number | 否 | 字节偏移量。如果为负数，则从末尾开始计算偏移量。默认值：Buffer.length。 |
 | encoding | BufferEncoding | 否 | 字符编码格式（`value`参数为string时才有意义）。默认值：'utf8'。 |
@@ -427,18 +397,6 @@ lastIndexOf(value: string | number | Buffer | Uint8Array, byteOffset?: number, e
 | 类型 | 说明 |
 | --- | --- |
 | number | 最后一次出现`value`值的索引。 |
-
-**示例**
-
-```TypeScript
-import { buffer } from '@kit.ArkTS';
-
-let buf = buffer.from('this buffer is a buffer');
-console.info(buf.lastIndexOf('this').toString());
-// 输出结果：0
-console.info(buf.lastIndexOf('buffer').toString());
-// 输出结果：17
-```
 
 ## readBigInt64BE
 

@@ -27,6 +27,14 @@ Set a new value of form info.
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [FormComponentAttribute](arkts-arkui-formcomponent-comp-attribute.md#formcomponentattribute系统接口) |  |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |
@@ -46,111 +54,4 @@ Set a new value of form info.
 | [FormDimension](arkts-arkui-formcomponent-comp-formdimension-e-sys.md) | 卡片尺寸枚举 |
 | [FormRenderingMode](arkts-arkui-formcomponent-comp-formrenderingmode-e-sys.md) | 卡片渲染模式枚举 |
 | [FormShape](arkts-arkui-formcomponent-comp-formshape-e-sys.md) | 定义卡片形状枚举。 |
-<!--DelEnd-->
-
-<!--Del-->
-## 示例
-
-### 示例1（创建卡片并注册事件回调）
-
-该示例创建一张2 * 2尺寸大小的卡片，并注册事件回调，在onAcquired回调中获取卡片标识。
-
-
-
-```TypeScript
-// card.ets
-@Entry
-@Component
-struct CardExample {
-  @State formId: string = '0';
-  build() {
-    Column() {
-      Text('this is a card')
-        .fontSize(50)
-        .fontWeight(FontWeight.Bold)
-      FormComponent({
-        id: this.formId,
-        name: "Form1",
-        bundle: "com.example.cardexample",
-        ability: "FormAbility",
-        module: "entry",
-        dimension: FormDimension.Dimension_2_2,
-        temporary: false
-      })
-        .allowUpdate(true)
-        .size({width:360,height:360})
-        .visibility(Visibility.Visible)
-        .onAcquired((form: FormCallbackInfo)=>{
-          console.info(`form info : ${form?.id}`);
-          // Invalid form id
-          if (form.id == -1) {
-            this.formId = form.idString;
-          } else {
-            this.formId = form.id.toString();
-          }
-        })
-        .onError((error)=>{
-          console.error(`fail to add form, error code: ${error?.errcode}, error message: ${error?.msg}`);
-        })
-        .onUninstall((form: FormCallbackInfo)=>{
-          console.info(`uninstall form success : ${form?.id}`);
-          // Invalid form id
-          if (form.id == -1) {
-            this.formId = form.idString;
-          } else {
-            this.formId = form.id.toString();
-          }
-        })
-        .onUpdate((form: FormCallbackInfo)=>{
-          console.info(`form update done : ${form?.id}`);
-        })
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-### 示例2（同一应用的不同进程使用相同卡片标识挂载卡片）
-
-从API版本26.1.0开始：同一应用的不同进程可以使用相同卡片标识（id）挂载卡片，多个使用方共享同一卡片实例。该示例中，formId为同一应用其他进程已获取的卡片标识。
-
-```TypeScript
-// card.ets
-@Entry
-@Component
-struct CardExample2 {
-  // 已存在的卡片标识（示例值），实际开发中由同一应用的其他进程获取后传递
-  @State formId: string = '1747282432568508160';
-  build() {
-    Column() {
-      FormComponent({
-        id: this.formId,
-        name: "Form1",
-        bundle: "com.example.cardexample",
-        ability: "FormAbility",
-        module: "entry",
-        dimension: FormDimension.Dimension_2_2,
-        temporary: false
-      })
-        .allowUpdate(true)
-        .size({width:360,height:360})
-        .onAcquired((form: FormCallbackInfo)=>{
-          console.info(`form info : ${form?.id}`);
-          if (form.id == -1) {
-            this.formId = form.idString;
-          } else {
-            this.formId = form.id.toString();
-          }
-        })
-        .onError((error)=>{
-          console.error(`fail to add form, error code: ${error?.errcode}, error message: ${error?.msg}`);
-        })
-    }
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
 <!--DelEnd-->

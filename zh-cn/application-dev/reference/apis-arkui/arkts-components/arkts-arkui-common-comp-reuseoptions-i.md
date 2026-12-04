@@ -24,6 +24,8 @@ reuseId? : ReuseIdCallback
 
 在API版本26.0.0及以后，支持将非显式返回字符串字面量形式的reuseId作为实际的复用标识ID。例如，`Child().reuse({ reuseId: () =&gt; getReuseId() })`的实际复用标识ID为`getReuseId()`的返回结果。
 
+**类型：** [ReuseIdCallback](arkts-arkui-common-comp-reuseidcallback-t.md)
+
 **起始版本：** 18
 
 **模型约束：** 此接口仅可在Stage模型下使用。

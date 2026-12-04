@@ -12,160 +12,6 @@ The module provides the capability of listening for lifecycle state changes of a
 
 **System capability:** SystemCapability.Ability.AbilityRuntime.Core
 
-## onAbilityBackground
-
-```TypeScript
-onAbilityBackground?: (ability: UIAbility) => void
-```
-
-Callback invoked when the UIAbility object transitions to the background.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onAbilityBackground?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityBackground?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
-## onAbilityCreate
-
-```TypeScript
-onAbilityCreate?: (ability: UIAbility) => void
-```
-
-Callback invoked when the UIAbility object is created.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onAbilityCreate?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityCreate?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
-## onAbilityDestroy
-
-```TypeScript
-onAbilityDestroy?: (ability: UIAbility) => void
-```
-
-Callback invoked when the UIAbility object is destroyed.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onAbilityDestroy?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityDestroy?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
-## onAbilityForeground
-
-```TypeScript
-onAbilityForeground?: (ability: UIAbility) => void
-```
-
-Callback invoked when the UIAbility object transitions to the foreground.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onAbilityForeground?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityForeground?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
-## onWindowStageCreate
-
-```TypeScript
-onWindowStageCreate?: (ability: UIAbility) => void
-```
-
-Callback invoked when a WindowStage instance is created.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onWindowStageCreate?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onWindowStageCreate?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
-## onWindowStageDestroy
-
-```TypeScript
-onWindowStageDestroy?: (ability: UIAbility) => void
-```
-
-Callback invoked when the WindowStage instance is destroyed.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onWindowStageDestroy?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onWindowStageDestroy?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
-## onWindowStageRestore
-
-```TypeScript
-onWindowStageRestore?: (ability: UIAbility) => void
-```
-
-Callback invoked when the page stack is restored for the target UIAbility during cross-device migration.
-
-**Since:** 9
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-AbilityMonitor-onWindowStageRestore?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onWindowStageRestore?: (ability: UIAbility) => void-End-->
-
-**System capability:** SystemCapability.Ability.AbilityRuntime.Core
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| ability | [UIAbility](arkts-ability-app-ability-uiability-uiability-c.md) | Yes |  |
-
 ## abilityName
 
 ```TypeScript
@@ -202,27 +48,128 @@ Module name of the UIAbility object.
 
 **System capability:** SystemCapability.Ability.AbilityRuntime.Core
 
-**Examples**
+## onAbilityBackground
 
 ```TypeScript
-import { abilityDelegatorRegistry } from '@kit.TestKit';
-import { UIAbility } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-function onAbilityCreateCallback(data: UIAbility) {
-  console.info(`onAbilityCreateCallback, data: ${JSON.stringify(data)}`);
-}
-
-let monitor: abilityDelegatorRegistry.AbilityMonitor = {
-  abilityName: 'abilityname',
-  moduleName: 'moduleName',
-  onAbilityCreate: onAbilityCreateCallback
-}
-
-let abilityDelegator: abilityDelegatorRegistry.AbilityDelegator = abilityDelegatorRegistry.getAbilityDelegator();
-abilityDelegator.addAbilityMonitor(monitor, (error: BusinessError) => {
-  if (error) {
-    console.error(`Failed to add ability monitor. Code: ${error.code}, message: ${error.message}`);
-  }
-});
+onAbilityBackground?: (ability: UIAbility) => void
 ```
+
+Callback invoked when the UIAbility object transitions to the background.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onAbilityBackground?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityBackground?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+## onAbilityCreate
+
+```TypeScript
+onAbilityCreate?: (ability: UIAbility) => void
+```
+
+Callback invoked when the UIAbility object is created.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onAbilityCreate?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityCreate?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+## onAbilityDestroy
+
+```TypeScript
+onAbilityDestroy?: (ability: UIAbility) => void
+```
+
+Callback invoked when the UIAbility object is destroyed.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onAbilityDestroy?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityDestroy?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+## onAbilityForeground
+
+```TypeScript
+onAbilityForeground?: (ability: UIAbility) => void
+```
+
+Callback invoked when the UIAbility object transitions to the foreground.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onAbilityForeground?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onAbilityForeground?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+## onWindowStageCreate
+
+```TypeScript
+onWindowStageCreate?: (ability: UIAbility) => void
+```
+
+Callback invoked when a WindowStage instance is created.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onWindowStageCreate?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onWindowStageCreate?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+## onWindowStageDestroy
+
+```TypeScript
+onWindowStageDestroy?: (ability: UIAbility) => void
+```
+
+Callback invoked when the WindowStage instance is destroyed.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onWindowStageDestroy?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onWindowStageDestroy?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+## onWindowStageRestore
+
+```TypeScript
+onWindowStageRestore?: (ability: UIAbility) => void
+```
+
+Callback invoked when the page stack is restored for the target UIAbility during cross-device migration.
+
+**Type:** (ability: UIAbility) =&gt; void
+
+**Since:** 9
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-AbilityMonitor-onWindowStageRestore?: (ability: UIAbility) => void--><!--Device-AbilityMonitor-onWindowStageRestore?: (ability: UIAbility) => void-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core

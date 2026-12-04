@@ -1,6 +1,6 @@
-# @ohos.multimedia.videoProcessingEngine(提供图像画质处理能力。)
+# @ohos.multimedia.videoProcessingEngine(视频处理引擎)
 
-提供图像内容处理能力，包括图像缩放。@namespace videoProcessingEngine
+提供图像内容处理能力，包括图像缩放。 @namespace videoProcessingEngine
 
 **起始版本：** 18
 
@@ -28,7 +28,7 @@ import { videoProcessingEngine } from '@kit.ImageKit';
 
 | 名称 | 说明 |
 | --- | --- |
-| [ImageProcessor](arkts-image-videoprocessingengine-imageprocessor-i.md) | 提供ImageProcessor类型，包括图像处理功能。@typedef ImageProcessor |
+| [ImageProcessor](arkts-image-videoprocessingengine-imageprocessor-i.md) | 提供ImageProcessor类型，包括图像处理功能。 @typedef ImageProcessor |
 
 ### 枚举
 

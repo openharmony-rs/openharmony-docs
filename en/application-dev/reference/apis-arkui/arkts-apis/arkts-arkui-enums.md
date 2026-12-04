@@ -110,6 +110,7 @@
 | [TextSelectableMode](arkts-arkui-textselectablemode-e.md) | Sets whether text can be selected and focused on. |
 | [TipsAnchorType](arkts-arkui-tipsanchortype-e.md) | Enumerates anchor types of the tooltip. |
 | [TitleHeight](arkts-arkui-titleheight-e.md) | Sets the recommended height of the title bar. |
+| [TouchPadEventPhase](arkts-arkui-touchpadeventphase-e.md) | Enumerates the phases of a touchpad event. |
 | [TouchType](arkts-arkui-touchtype-e.md) | Sets the trigger status type of a touch operation. |
 | [TransitionType](arkts-arkui-transitiontype-e.md) | Sets the transition type. |
 | [VerticalAlign](arkts-arkui-verticalalign-e.md) | Sets the vertical alignment mode of child components. |
@@ -128,4 +129,5 @@
 | [ColorSpace](arkts-arkui-colorspace-e-sys.md) | Enumerates color space types for specifying color rendering modes. |
 | [EdgeLightPosition](arkts-arkui-edgelightposition-e-sys.md) | Defines the edge light position. |
 | [IlluminatedType](arkts-arkui-illuminatedtype-e-sys.md) | Defines the illumination types, which specify whether a component can be illuminated by a light source and the type of illumination. |
+| [VibrancyMode](arkts-arkui-vibrancymode-e-sys.md) | Defines the vibrancy modes, which specify whether to apply a brighten or darken effect to the content to improve readability against translucent material backgrounds. |
 <!--DelEnd-->

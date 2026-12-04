@@ -42,16 +42,6 @@ getType(): tag.MifareUltralightType
 | --- | --- |
 | [tag.MifareUltralightType](arkts-connectivity-tag-mifareultralighttype-e.md) | MIFARE Ultralight标签的类型。 |
 
-**示例**
-
-```TypeScript
-import { tag } from '@kit.ConnectivityKit';
-
-// 参考 @ohos.nfc.tag（标准NFC-Tag）中 tag.TagInfo 接口，获取正确的 mifareUltralight
-let getType : tag.MifareUltralightType = mifareUltralight.getType();
-console.info("mifareUltralight getType: " + getType);
-```
-
 ## readMultiplePages
 
 ```TypeScript

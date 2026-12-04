@@ -30,9 +30,9 @@ declare interface ContextMenuOptions
 | 接口 | 菜单默认位置 |  
 |------|-------------|  
 | [bindMenu](arkts-arkui-common-comp-commonmethod-c.md#bindmenu-1) | Placement.BottomLeft |  
-| [bindMenu<sup>11+</sup>](arkts-arkui-common-comp-commonmethod-c.md) | Placement.BottomLeft |  
+| [bindMenu<sup>11+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindmenu-2) | Placement.BottomLeft |  
 | [bindContextMenu<sup>8+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenu-1) | Placement.Top |  
-| [bindContextMenu<sup>12+</sup>](arkts-arkui-common-comp-commonmethod-c.md) | Placement.BottomLeft |  
+| [bindContextMenu<sup>12+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenu-2) | Placement.BottomLeft |  
 | [bindContextMenuWithResponse<sup>23+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenuwithresponse-1) | Placement.Top |
 
 **起始版本：** 10
@@ -48,6 +48,8 @@ aboutToAppear?: () => void
 ```
 
 菜单显示动效前的事件回调。
+
+**类型：** () =&gt; void
 
 **起始版本：** 11
 
@@ -67,6 +69,8 @@ aboutToDisappear?: () => void
 
 菜单退出动效前的事件回调。
 
+**类型：** () =&gt; void
+
 **起始版本：** 11
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -74,42 +78,6 @@ aboutToDisappear?: () => void
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-ContextMenuOptions-aboutToDisappear?: () => void--><!--Device-ContextMenuOptions-aboutToDisappear?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onAppear
-
-```TypeScript
-onAppear?: () => void
-```
-
-菜单弹出后的事件回调。
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-ContextMenuOptions-onAppear?: () => void--><!--Device-ContextMenuOptions-onAppear?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onDisappear
-
-```TypeScript
-onDisappear?: () => void
-```
-
-菜单消失后的事件回调。
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-ContextMenuOptions-onDisappear?: () => void--><!--Device-ContextMenuOptions-onDisappear?: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -317,7 +285,7 @@ borderRadius?: Length | BorderRadiuses | LocalizedBorderRadiuses
 
 当设置BorderRadiuses或LocalizedBorderRadiuses类型且传参为异常值时，菜单默认没有圆角。
 
-**类型：** [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
+**类型：** [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; BorderRadiuses &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
 
 **默认值：** 8vp for 2-in-1 devices and 20vp for other devices
 
@@ -328,6 +296,26 @@ borderRadius?: Length | BorderRadiuses | LocalizedBorderRadiuses
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-ContextMenuOptions-borderRadius?: Length | BorderRadiuses | LocalizedBorderRadiuses--><!--Device-ContextMenuOptions-borderRadius?: Length | BorderRadiuses | LocalizedBorderRadiuses-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect?: ColorFilter
+```
+
+为组件添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。参数类型为ColorFilter对象。
+
+**类型：** [ColorFilter](../arkts-apis/arkts-arkui-colorfilter-c.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-ContextMenuOptions-colorFilterEffect?: ColorFilter--><!--Device-ContextMenuOptions-colorFilterEffect?: ColorFilter-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -581,7 +569,7 @@ maxHeight?: LengthMetrics
 
 如果菜单所有选项的实际高度之和小于设定的高度，菜单的高度按实际高度显示。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 26.0.0
 
@@ -605,7 +593,7 @@ minKeyboardAvoidDistance?: LengthMetrics
 
 未设置、设置为负数或undefined时，按照8vp处理。仅在keyboardAvoidMode设置为避让软键盘时生效。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 23
 
@@ -679,6 +667,26 @@ offset最终取值与placement设置值的关系参见表1：同时设置offset�
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## onAppear
+
+```TypeScript
+onAppear?: () => void
+```
+
+菜单弹出后的事件回调。
+
+**类型：** () =&gt; void
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-ContextMenuOptions-onAppear?: () => void--><!--Device-ContextMenuOptions-onAppear?: () => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## onDidAppear
 
 ```TypeScript
@@ -729,6 +737,26 @@ onDidDisappear?: Callback<void>
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
 <!--Device-ContextMenuOptions-onDidDisappear?: Callback<void>--><!--Device-ContextMenuOptions-onDidDisappear?: Callback<void>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onDisappear
+
+```TypeScript
+onDisappear?: () => void
+```
+
+菜单消失后的事件回调。
+
+**类型：** () =&gt; void
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-ContextMenuOptions-onDisappear?: () => void--><!--Device-ContextMenuOptions-onDisappear?: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -795,7 +823,7 @@ outlineColor?: ResourceColor | EdgeColors
 
 默认值：'#19ffffff'
 
-**类型：** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; EdgeColors
+**类型：** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md)
 
 **默认值：** '#19ffffff'
 
@@ -823,7 +851,7 @@ outlineWidth?: Dimension | EdgeOutlineWidths
 
 不支持百分比，若需要外描边效果，outlineWidth为必填项。
 
-**类型：** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; EdgeOutlineWidths
+**类型：** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [EdgeOutlineWidths](../arkts-apis/arkts-arkui-edgeoutlinewidths-t.md)
 
 **默认值：** 0vp - Percentage values are not supported.
 
@@ -847,9 +875,9 @@ placement?: Placement
 
 **说明：** 
 
-1. 作为[bindMenu](arkts-arkui-common-comp-commonmethod-c.md)入参时，默认值为Placement.BottomLeft。
+1. 作为[bindMenu](arkts-arkui-common-comp-commonmethod-c.md#bindmenu-2)入参时，默认值为Placement.BottomLeft。
 2. 作为[bindContextMenu<sup>8+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenu-1)或[bindContextMenuWithResponse<sup>23+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenuwithresponse-1)入参时，默认效果为菜单跟随点击位置弹出。
-3. 作为[bindContextMenu<sup>12+</sup>](arkts-arkui-common-comp-commonmethod-c.md)入参时，默认值为Placement.BottomLeft。
+3. 作为[bindContextMenu<sup>12+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenu-2)入参时，默认值为Placement.BottomLeft。
 4. placement值设置为undefined、null或缺省时，按默认值处理。
 
 **类型：** [Placement](../arkts-apis/arkts-arkui-placement-e.md)
@@ -874,7 +902,7 @@ placement?: Placement
 preview?: MenuPreviewMode | CustomBuilder
 ```
 
-长按悬浮菜单或使用[bindContextMenu<sup>12+</sup>](arkts-arkui-common-comp-commonmethod-c.md)显示菜单的预览内容样式，可以为目标组件的截图，也可以为用户自定义的内容。
+长按悬浮菜单或使用[bindContextMenu<sup>12+</sup>](arkts-arkui-common-comp-commonmethod-c.md#bindcontextmenu-2)显示菜单的预览内容样式，可以为目标组件的截图，也可以为用户自定义的内容。
 
 默认值：MenuPreviewMode.NONE，无预览内容。
 
@@ -1052,7 +1080,7 @@ targetSpace?: LengthMetrics
 - anchorPosition的优先级要高于targetSpace。  
 - 不支持设置百分比。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 26.0.0
 

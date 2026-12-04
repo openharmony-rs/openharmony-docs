@@ -4,7 +4,7 @@
 export interface ToolBarMinimizeOptions
 ```
 
-配置工具栏最小化悬浮球的选项。
+Defines options for configuring the minimized floating ball of the toolbar.
 
 **Since:** 26.1.0
 
@@ -15,7 +15,7 @@ export interface ToolBarMinimizeOptions
 ## Modules to Import
 
 ```TypeScript
-import { ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode, ToolBarFloatingOptions, ToolBarFloatingConfigs, ToolBarMinimizeOptions, ToolBarMinimizeConfigs, ToolBarController, ToolBarInitialParams, ToolBarParams, ToolBarConfigs, ToolBarCallbacks, ToolBarDockOffsetOptions, ToolBarSafeAreaOptions, ToolBarContainerOptions, ToolBarContainerConfigs, ToolBarContainer, ToolBarDragStateCallback, ToolBarDragOffsetCallback, ToolBarStateCallback, ToolBarDockCallback, } from '@kit.ArkUI';
+import { ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, HandednessAdaptationMode, ToolBarFloatingOptions, ToolBarFloatingConfigs, ToolBarMinimizeOptions, ToolBarMinimizeConfigs, ToolBarController, ToolBarInitialParams, ToolBarParams, ToolBarConfigs, ToolBarCallbacks, ToolBarDockOffsetOptions, ToolBarSafeAreaOptions, ToolBarContainerOptions, ToolBarContainerConfigs, ToolBarHideMode, ToolBarHideController, ToolBarScrollController, ToolBarContainer, ToolBarDragStateCallback, ToolBarDragOffsetCallback, ToolBarStateCallback, ToolBarDockCallback, } from '@kit.ArkUI';
 ```
 
 ## builder
@@ -24,7 +24,7 @@ import { ToolBarState, DockArea, DockCornerMode, ToolBarSafeAreaMode, Handedness
 builder?: CustomBuilder
 ```
 
-自定义构建器。默认值为undefined，表示无自定义内容。
+Custom builder. Default value: undefined, indicating that there is no custom content.
 
 **Type:** [CustomBuilder](../arkts-components/arkts-arkui-common-comp-custombuilder-t.md)
 
@@ -44,7 +44,7 @@ builder?: CustomBuilder
 buoySize?: LengthMetrics
 ```
 
-最小化悬浮球的直径。
+Diameter of the minimized floating ball.
 
 **Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
@@ -64,7 +64,7 @@ buoySize?: LengthMetrics
 icon?: ResourceStr | SymbolGlyphModifier
 ```
 
-图标。默认值为undefined，表示无图标内容。
+Icon. Default value: undefined, indicating that there is no icon content.
 
 **Type:** [ResourceStr](arkts-arkui-resourcestr-t.md) &#124; [SymbolGlyphModifier](../../apis-default/arkts-apis/arkts-default-arkui-modifier.md)
 
@@ -84,7 +84,7 @@ icon?: ResourceStr | SymbolGlyphModifier
 iconColor?: ColorMetrics
 ```
 
-图标颜色。默认值为$r('sys.color.icon_primary')。
+Icon color. Default value: $r('sys.color.icon_primary').
 
 **Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
@@ -104,7 +104,7 @@ iconColor?: ColorMetrics
 iconSize?: LengthMetrics
 ```
 
-图标尺寸。
+Icon size.
 
 **Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
@@ -124,7 +124,7 @@ iconSize?: LengthMetrics
 text?: ResourceStr
 ```
 
-文本标签。默认值为undefined，表示无文本内容。
+Text label. Default value: undefined, indicating that there is no text content.
 
 **Type:** [ResourceStr](arkts-arkui-resourcestr-t.md)
 
@@ -144,7 +144,7 @@ text?: ResourceStr
 textColor?: ColorMetrics
 ```
 
-文本颜色。默认值为$r('sys.color.font_primary')。
+Text color. Default value: $r('sys.color.font_primary').
 
 **Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 

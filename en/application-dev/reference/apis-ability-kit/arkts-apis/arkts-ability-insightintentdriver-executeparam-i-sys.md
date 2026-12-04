@@ -60,6 +60,46 @@ Name of the bundle to which the ability to be called belongs.
 
 **System API:** This is a system API.
 
+## cancellationSignal
+
+```TypeScript
+cancellationSignal?: CancellationSignal
+```
+
+Cancellation signal bound to this execution. After this field is set, the system binds it to this execution, after which the caller can cancel the in-flight execution through [CancellationSignal.cancel](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md#cancel). The signal takes effect only when the intent declares the cancellable capability (the **cancellable** field of the intent definition): passing a signal for an intent that does not declare the capability is rejected with 401 at submission (fail fast, not dispatched). When this field is not set, no cancellation signal is bound to this execution, and the existing behavior is maintained: the execution cannot be proactively cancelled by the caller, but can still be cancelled by the system (timeout and resource constraints).
+
+**Type:** [CancellationSignal](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md)
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-ExecuteParam-cancellationSignal?: CancellationSignal--><!--Device-ExecuteParam-cancellationSignal?: CancellationSignal-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**System API:** This is a system API.
+
+## context
+
+```TypeScript
+context?: Context
+```
+
+Context.
+
+**Type:** [Context](arkts-ability-context-c.md)
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-ExecuteParam-context?: Context--><!--Device-ExecuteParam-context?: Context-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**System API:** This is a system API.
+
 ## deviceId
 
 ```TypeScript

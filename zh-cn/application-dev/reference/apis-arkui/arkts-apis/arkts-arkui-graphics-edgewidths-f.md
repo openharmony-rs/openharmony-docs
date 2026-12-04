@@ -22,13 +22,7 @@ export function edgeWidths(all: number): Edges<number>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| all | number | 是 | 边框宽度，单位为vp。<br>取值范围：[0, +∞) <br>负数按默认值处理。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [Edges](arkts-arkui-graphics-edges-i.md)&lt;number&gt; | 边框宽度均设置为传入值的边框宽度对象。 |
+| all | number | 是 | 边框宽度，单位为vp。<br>取值范围：[0, +∞) <br>负数按默认值处理。 @returns { Edges<number> } 边框宽度均设置为传入值的边框宽度对象。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 **示例**
 

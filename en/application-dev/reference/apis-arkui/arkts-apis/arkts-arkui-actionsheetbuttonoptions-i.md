@@ -26,6 +26,8 @@ action: VoidCallback
 
 Callback invoked when the button is selected.
 
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **Since:** 8
 
 **Model restriction:** This API can be used in both the stage model and FA model.

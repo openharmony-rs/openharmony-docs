@@ -1,6 +1,20 @@
 # @ohos.web.webview(WebView Controller)
 
-This module provides the capability to manage web modules.
+The WebView module is a web control capability module provided by the HarmonyOS ArkWeb framework. It is used to programmatically control the behavior of the **Web** component on the application side. This module does not involve the display and rendering of web pages (the display capability is provided by the **Web** component); instead, it focuses on the control logic during the running of the **Web** component, including page loading and navigation, JavaScript script execution and bidirectional message communication, cookie management, database management, Web component storage operations, download task management, network request interception and custom responses, proxy configuration, geolocation permission management, ad filtering, forward and backward cache, media playback hosting, and PDF generation.
+
+When developers use **Web** components to display web page content, if they need to intervene, monitor, or extend web page behavior on the application side (for example, sending messages to web pages, intercepting specific Scheme requests and returning local resources, managing the download process, configuring proxies, controlling cache policies, etc.), they should implement this through the Controller and various Manager/Delegate classes provided by this module.
+
+For the web page display capability, see [component description](../arkts-components/arkts-arkweb-web-comp.md).
+
+<!--RP1--><!--RP1End-->
+
+> **NOTE:** 
+> 
+> - The initial APIs of this module are supported since API version 9. Updates will be marked with a superscript to indicate their earliest API version.
+> 
+> - The sample effect is subject to the actual device.
+> 
+> - The static methods in this module must be called on the user interface (UI) thread. Otherwise, exceptions may occur.
 
 ## Required Permissions
 
@@ -46,6 +60,7 @@ import { webview } from '@kit.ArkWeb';
 | [UserAgentMetadata](arkts-arkweb-webview-useragentmetadata-c.md) | UserAgentMetadata is a class in the ArkWeb framework used to configure the complete metadata for User-Agent Client Hints. User-Agent Client Hints is a modern HTTP request header mechanism that reports client information to the server through a set of Sec-CH-UA series headers, replacing the traditional User-Agent string to achieve more secure and more granular browser identity identification. Through UserAgentMetadata, apps can customize all client information fields reported by the Web component to the server. |
 | [WebCookieManager](arkts-arkweb-webview-webcookiemanager-c.md) | WebCookieManager is the cookie manager for Web components, providing global management capabilities for cookies in Web components. With this class, developers can obtain, set, save, and clear cookies, as well as control cookie permissions. All methods of this class are static, and all Web components in an app share a single WebCookieManager instance. The cookie format complies with the [RFC6265](https://www.rfc-editor.org/info/rfc6265/) standard. |
 | [WebDataBase](arkts-arkweb-webview-webdatabase-c.md) | Implements a **WebDataBase** object. |
+| [WebDevicePermissionDelegate](arkts-arkweb-webview-webdevicepermissiondelegate-c.md) | Web device permission delegation class, which is used to process device permission interaction between ArkWeb and applications. The delegation method is executed synchronously in the UI thread. The application must respond in time. Do not perform time-consuming operations. |
 | [WebDownloadDelegate](arkts-arkweb-webview-webdownloaddelegate-c.md) | WebDownloadDelegate is a delegate class in the ArkWeb framework used to listen for and handle download task events of the Web component. When a web page in the Web component triggers a file download (for example, when the user taps a download link or the **startDownload** method is called), the download task state changes are notified to the app through the callback APIs of this class. Developers register a **WebDownloadDelegate** instance with the Web component through **setDownloadDelegate** to take over the complete lifecycle management of the download process. |
 | [WebDownloadItem](arkts-arkweb-webview-webdownloaditem-c.md) | WebDownloadItem is a class in the ArkWeb framework used to represent and manage a single download task. Through the callback parameters of [WebDownloadDelegate](arkts-arkweb-webview-webdownloaddelegate-c.md), an app can obtain a WebDownloadItem instance and then query and control the download task, including starting the download to a specified path, querying the download progress and status, pausing/resuming/canceling the task, and serializing failed tasks for later recovery. |
 | [WebDownloadManager](arkts-arkweb-webview-webdownloadmanager-c.md) | WebDownloadManager is a static management class for download tasks of the Web component in the ArkWeb framework. It manages all file download processes triggered by the Web component. Developers can use this class to set a download delegate to receive download progress callbacks and resume failed download tasks. All methods of this class are static methods and take effect globally within the entire app. |
@@ -84,9 +99,21 @@ import { webview } from '@kit.ArkWeb';
 | [SnapshotInfo](arkts-arkweb-webview-snapshotinfo-i.md) | Provides information used to obtain a full drawing result. |
 | [SnapshotResult](arkts-arkweb-webview-snapshotresult-i.md) | Represents a full drawing result. |
 | [WebCustomScheme](arkts-arkweb-webview-webcustomscheme-i.md) | Defines a custom URL scheme. |
+| [WebDeviceGuardConfig](arkts-arkweb-webview-webdeviceguardconfig-i.md) | Protection policy configuration for a single hardware type. |
+| [WebDeviceIdentifier](arkts-arkweb-webview-webdeviceidentifier-i.md) | Indicates a specific hardware device. Its type is one of WebHardwareType. Forged app identifiers cannot match real devices, and related operations will be ignored. |
+| [WebDeviceListUpdateEvent](arkts-arkweb-webview-webdevicelistupdateevent-i.md) | Event data for device list updates during permission picker display. |
+| [WebDevicePermissionConfig](arkts-arkweb-webview-webdevicepermissionconfig-i.md) | Complete device permission configuration for a single hardware type. |
+| [WebDevicePermissionItem](arkts-arkweb-webview-webdevicepermissionitem-i.md) | A device authorization record indicates the authorization relationship between a website and a device. Constructed by the application in reply(); The device field should be copied from the identity provided by ArkWeb and should not be falsified. Many-to-many relationship between websites and devices: A device can be authorized to multiple websites, and a website can access multiple devices. |
+| [WebDevicePermissionQuery](arkts-arkweb-webview-webdevicepermissionquery-i.md) | Query object used to obtain the complete device permission configuration. |
+| [WebDevicePermissionRequest](arkts-arkweb-webview-webdevicepermissionrequest-i.md) | Represents device authorization from ArkWeb. The application can invoke the method on this object to submit the user selection result. |
+| [WebDevicePermissionRequestInfo](arkts-arkweb-webview-webdevicepermissionrequestinfo-i.md) | Basic information about device authorization. |
+| [WebDevicePermissionRevokeEvent](arkts-arkweb-webview-webdevicepermissionrevokeevent-i.md) | Indicates the event data when the device permission is revoked. |
+| [WebDeviceSiteGuardPolicy](arkts-arkweb-webview-webdevicesiteguardpolicy-i.md) | Website-level protection policy. |
 | [WebHeader](arkts-arkweb-webview-webheader-i.md) | Describes the request/response header returned by the **Web** component. |
 | [WebHttpCookie](arkts-arkweb-webview-webhttpcookie-i.md) | Defines cookie-related fields. |
 | [WebMessagePort](arkts-arkweb-webview-webmessageport-i.md) | WebMessagePort is a message port interface in the Web component used for bidirectional communication between the app side (ArkTS) and the HTML5 side (JavaScript). A pair of associated ports is created through createWebMessagePorts, with one port sent to the HTML5 side and the other retained on the app side, enabling cross- runtime message passing. WebMessagePort supports two message protocols: the basic protocol uses WebMessage as the message carrier (postMessageEvent/onMessageEvent), and the extended protocol uses WebMessageExt to support richer data types (postMessageEventExt/onMessageEventExt). |
+| [WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md) | Represents the parameters passed to the website configuration query callback registered by [setWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setwebsiteconfigcallback) or [setGlobalWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setglobalwebsiteconfigcallback). |
+| [WebSiteConfigResult](arkts-arkweb-webview-websiteconfigresult-i.md) | Represents the result returned by the [setWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setwebsiteconfigcallback) callback. |
 | [WebStorageOrigin](arkts-arkweb-webview-webstorageorigin-i.md) | Provides usage information of the Web SQL Database. |
 
 ### Types
@@ -95,6 +122,7 @@ import { webview } from '@kit.ArkWeb';
 | --- | --- |
 | [CreateNativeMediaPlayerCallback](arkts-arkweb-webview-createnativemediaplayercallback-t.md) | Parameter of the [onCreateNativeMediaPlayer](arkts-arkweb-webview-webviewcontroller-c.md#oncreatenativemediaplayer) method. A callback invoked when the webpage needs to play media, used to create a player to take over media playback in the webpage. Through this takeover mechanism, the app can use a custom player to implement special features or optimize performance. |
 | [OnProxyConfigChangeCallback](arkts-arkweb-webview-onproxyconfigchangecallback-t.md) | Callback invoked when the proxy configuration changes. A successful callback indicates that the proxy settings are applied successfully. |
+| [OnQueryWebSiteConfigCallback](arkts-arkweb-webview-onquerywebsiteconfigcallback-t.md) | Represents the callback triggered by [setWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setwebsiteconfigcallback) or [setGlobalWebSiteConfigCallback](arkts-arkweb-webview-webviewcontroller-c.md#setglobalwebsiteconfigcallback) to obtain the website configuration. When invoked by the instance-level callback, all optional fields of [WebSiteConfigParams](arkts-arkweb-webview-websiteconfigparams-i.md) are populated; when invoked by the static global callback, only `url` and `source` are populated. |
 | [WebMessage](arkts-arkweb-webview-webmessage-t.md) | Defines the data types supported by [onMessageEventExt](arkts-arkweb-webview-webmessageport-i.md#onmessageeventext). |
 
 ### Enums
@@ -111,6 +139,7 @@ import { webview } from '@kit.ArkWeb';
 | [NavigationThrottleAction](arkts-arkweb-webview-navigationthrottleaction-e.md) | NavigationThrottle callback action enumeration. |
 | [NetworkState](arkts-arkweb-webview-networkstate-e.md) | Enumerates the network statuses of the player. |
 | [OfflineResourceType](arkts-arkweb-webview-offlineresourcetype-e.md) | Enumerates the offline resource types corresponding to the [OfflineResourceMap](arkts-arkweb-webview-offlineresourcemap-i.md) object. |
+| [PageTransition](arkts-arkweb-webview-pagetransition-e.md) | Enumerates the page transition types. The `PageTransition` value consists of two parts: |
 | [PlaybackStatus](arkts-arkweb-webview-playbackstatus-e.md) | Enumerates the playback statuses of the player, which is an input parameter of the [handleStatusChanged](arkts-arkweb-webview-nativemediaplayerhandler-i.md#handlestatuschanged) API. |
 | [Preload](arkts-arkweb-webview-preload-e.md) | Enumerates how the player preloads media data. |
 | [PressureLevel](arkts-arkweb-webview-pressurelevel-e.md) | Enumerates the memory pressure levels. When an application clears the cache occupied by the **Web** component, the **Web** kernel releases the cache based on the memory pressure level. |
@@ -127,10 +156,14 @@ import { webview } from '@kit.ArkWeb';
 | [UserAgentFormFactor](arkts-arkweb-webview-useragentformfactor-e.md) | Enumerates the user device forms. |
 | [WebBlanklessErrorCode](arkts-arkweb-webview-webblanklesserrorcode-e.md) | Enumerates the error codes of the blankless loading. |
 | [WebDestroyMode](arkts-arkweb-webview-webdestroymode-e.md) | Enumerates the destroy modes of the **Web** component. When the Web component is destroyed, the destroy mode affects the resource release time of the Web kernel, such as the JavaScript running context and rendering context. |
+| [WebDeviceGuardPolicy](arkts-arkweb-webview-webdeviceguardpolicy-e.md) | Device access protection policy. |
+| [WebDeviceListUpdateAction](arkts-arkweb-webview-webdevicelistupdateaction-e.md) | Update the device list authorized by the device. |
 | [WebDownloadErrorCode](arkts-arkweb-webview-webdownloaderrorcode-e.md) | Enumerates the download task error codes. |
 | [WebDownloadState](arkts-arkweb-webview-webdownloadstate-e.md) | Enumerates the states of a download task. |
+| [WebHardwareType](arkts-arkweb-webview-webhardwaretype-e.md) | Hardware device types supported by device rights management. A specific device is identified by WebDeviceIdentifier. |
 | [WebHitTestType](arkts-arkweb-webview-webhittesttype-e.md) | Enumerates the node types that the cursor hits. |
 | [WebHttpCookieSameSitePolicy](arkts-arkweb-webview-webhttpcookiesamesitepolicy-e.md) | Enumerates the policies for sending cookies in cross-site requests. |
 | [WebMessageType](arkts-arkweb-webview-webmessagetype-e.md) | Enumerates the data types supported by the [WebMessagePort](arkts-arkweb-webview-webmessageport-i.md) API. |
 | [WebResourceType](arkts-arkweb-webview-webresourcetype-e.md) | Enumerates the types of requested resources. |
+| [WebSiteSource](arkts-arkweb-webview-websitesource-e.md) | Enumerates the sources that trigger the website configuration query. |
 | [WebSoftKeyboardBehaviorMode](arkts-arkweb-webview-websoftkeyboardbehaviormode-e.md) | Enumerates the behavior modes of the web soft keyboard. |

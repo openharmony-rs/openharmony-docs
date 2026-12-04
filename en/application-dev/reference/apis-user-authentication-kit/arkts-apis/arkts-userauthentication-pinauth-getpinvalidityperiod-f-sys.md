@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## getPinValidityPeriod
 
 ```TypeScript
-function getPinValidityPeriod(userId: number): number | undefined
+function getPinValidityPeriod(userId?: number): number | undefined
 ```
 
-Get PIN validity period.
+Obtains the validity period of the PIN. If the individual configuration of the specified user exists, the individual configuration is returned. Otherwise, the global configuration is returned.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Get PIN validity period.
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function getPinValidityPeriod(userId: int): long | undefined--><!--Device-pinAuth-function getPinValidityPeriod(userId: int): long | undefined-End-->
+<!--Device-pinAuth-function getPinValidityPeriod(userId?: int): long | undefined--><!--Device-pinAuth-function getPinValidityPeriod(userId?: int): long | undefined-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,13 +30,13 @@ Get PIN validity period.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. <br>The value should be an integer. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is queried. Otherwise, query the individual configuration of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| number &#124; undefined | Validity period of a PIN, in milliseconds. If no validity period or zero is set for the specified userId, or if the validity period is set to 0, undefined is returned. |
+| number &#124; undefined | Validity period of a PIN, in milliseconds. If neither the individual configuration nor the global configuration is set, undefined is returned. |
 
 **Error codes:**
 

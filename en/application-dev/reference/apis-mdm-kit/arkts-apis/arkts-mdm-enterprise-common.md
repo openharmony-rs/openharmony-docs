@@ -35,6 +35,7 @@ import { common } from '@kit.MDMKit';
 | [ApplicationInstance](arkts-mdm-common-applicationinstance-i.md) | Defines application instance data. |
 | [ExternalStorageDeviceInfo](arkts-mdm-common-externalstoragedeviceinfo-i.md) | External storage device information. |
 | [InstallationResult](arkts-mdm-common-installationresult-i.md) | An object that holds the application installation result. |
+| [NotificationInfo](arkts-mdm-common-notificationinfo-i.md) | Notification information. |
 | [PolicyChangedEvent](arkts-mdm-common-policychangedevent-i.md) | Defines the policy change event. |
 | [SmsReceiveInfo](arkts-mdm-common-smsreceiveinfo-i.md) | SMS received information. |
 | [USBConfigurationInfo](arkts-mdm-common-usbconfigurationinfo-i.md) | Indicates the USB configuration information. |
@@ -57,4 +58,5 @@ import { common } from '@kit.MDMKit';
 | [ManagedPolicy](arkts-mdm-common-managedpolicy-e.md) | Enumerates enterprise device management policies. |
 | [QueryPolicy](arkts-mdm-common-querypolicy-e.md) | The policy of query enterprise device management policy. |
 | [Result](arkts-mdm-common-result-e.md) | Enumerates application installation results. |
+| [SlotType](arkts-mdm-common-slottype-e.md) | Notification type. |
 | [StartupScene](arkts-mdm-common-startupscene-e.md) | Startup wizard completion scenario. When the initial switch to a sub-user (only on PCs), OTA upgrade, and first- time startup wizard are complete, the device system calls the [onStartupGuideCompleted](arkts-mdm-enterprise-enterpriseadminextensionability-enterpriseadminextensionability-c.md#onstartupguidecompleted) API to notify the device administrator application. |

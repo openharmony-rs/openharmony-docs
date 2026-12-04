@@ -1,12 +1,12 @@
 # ArkTS API<!--arkts-corefilekit-->
 
-- [@ohos.application.BackupExtensionAbility(Backup and restore extention ability)](arkts-corefile-application-backupextensionability.md)
+- [@ohos.application.BackupExtensionAbility(Backup and Restore Extension Capability)](arkts-corefile-application-backupextensionability.md)
   - [BackupExtensionAbility](arkts-corefile-application-backupextensionability-backupextensionability-c.md)
   <!--Del-->
   - [BackupExtensionAbility(system api)](arkts-corefile-application-backupextensionability-backupextensionability-c-sys.md)<!--DelEnd-->
   - [BundleVersion](arkts-corefile-application-backupextensionability-bundleversion-i.md)
 <!--Del-->
-- [@ohos.file.backup(backup and restore)](arkts-corefile-file-backup.md)<!--DelEnd-->
+- [@ohos.file.backup(Backup and Restore)](arkts-corefile-file-backup.md)<!--DelEnd-->
   <!--Del-->
   - [fileSystemServiceRequest(system api)](arkts-corefile-backup-filesystemservicerequest-f-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -51,7 +51,7 @@
   - [OnBackupSizeReport(system api)](arkts-corefile-backup-onbackupsizereport-t-sys.md)<!--DelEnd-->
   <!--Del-->
   - [OnFileReadyBatch(system api)](arkts-corefile-backup-onfilereadybatch-t-sys.md)<!--DelEnd-->
-- [@ohos.file.BackupExtensionContext(Backup and restore extention context)](arkts-corefile-file-backupextensioncontext.md)
+- [@ohos.file.BackupExtensionContext(Backup and Restore Extension Capability)](arkts-corefile-file-backupextensioncontext.md)
   - [BackupExtensionContext](arkts-corefile-file-backupextensioncontext-backupextensioncontext-c.md)
 <!--Del-->
 - [@ohos.file.cloudDiskManager(Cloud Disk Management)](arkts-corefile-file-clouddiskmanager.md)<!--DelEnd-->
@@ -142,8 +142,16 @@
   <!--Del-->
   - [notifyDataChange(system api)](arkts-corefile-cloudsyncmanager-notifydatachange-f-sys.md)<!--DelEnd-->
   <!--Del-->
+  - [offCheckTrigger(system api)](arkts-corefile-cloudsyncmanager-offchecktrigger-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [onCheckTrigger(system api)](arkts-corefile-cloudsyncmanager-onchecktrigger-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [triggerCloudCheck(system api)](arkts-corefile-cloudsyncmanager-triggercloudcheck-f-sys.md)<!--DelEnd-->
+  <!--Del-->
   - [DowngradeDownload(system api)](arkts-corefile-cloudsyncmanager-downgradedownload-c-sys.md)<!--DelEnd-->
   - [DownloadProgress](arkts-corefile-cloudsyncmanager-downloadprogress-c.md)
+  <!--Del-->
+  - [CheckTriggerInfo(system api)](arkts-corefile-cloudsyncmanager-checktriggerinfo-i-sys.md)<!--DelEnd-->
   - [CloudFileInfo](arkts-corefile-cloudsyncmanager-cloudfileinfo-i.md)
   <!--Del-->
   - [ExtraData(system api)](arkts-corefile-cloudsyncmanager-extradata-i-sys.md)<!--DelEnd-->
@@ -153,6 +161,8 @@
   - [TransferProgress(system api)](arkts-corefile-cloudsyncmanager-transferprogress-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [Action(system api)](arkts-corefile-cloudsyncmanager-action-e-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [CheckTriggerReason(system api)](arkts-corefile-cloudsyncmanager-checktriggerreason-e-sys.md)<!--DelEnd-->
   - [DownloadState](arkts-corefile-cloudsyncmanager-downloadstate-e.md)
   <!--Del-->
   - [DownloadState(system api)](arkts-corefile-cloudsyncmanager-downloadstate-e-sys.md)<!--DelEnd-->
@@ -175,6 +185,7 @@
   - [getUserHomeDir(system api)](arkts-corefile-environment-getuserhomedir-f-sys.md)<!--DelEnd-->
 - [@ohos.file.fileuri(File URI)](arkts-corefile-file-fileuri.md)
   - [getUriFromPath](arkts-corefile-fileuri-geturifrompath-f.md)
+  - [getUriFromPathWithExtName](arkts-corefile-fileuri-geturifrompathwithextname-f.md)
   - [FileUri](arkts-corefile-fileuri-fileuri-c.md)
 - [@ohos.file.fs(File Management)](arkts-corefile-file-fs.md)
   - [fileIo](arkts-corefile-fileio-n.md)
@@ -385,8 +396,11 @@
   - [getAllVolumes(system api)](arkts-corefile-volumemanager-getallvolumes-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [getDiskById(system api)](arkts-corefile-volumemanager-getdiskbyid-f-sys.md)<!--DelEnd-->
+  - [getDiskPowerCycleCount](arkts-corefile-volumemanager-getdiskpowercyclecount-f.md)
+  - [getDiskPowerOnHours](arkts-corefile-volumemanager-getdiskpoweronhours-f.md)
   - [getExternalDiskInfos](arkts-corefile-volumemanager-getexternaldiskinfos-f.md)
   - [getExternalVolumeInfos](arkts-corefile-volumemanager-getexternalvolumeinfos-f.md)
+  - [getLocalDiskInfos](arkts-corefile-volumemanager-getlocaldiskinfos-f.md)
   <!--Del-->
   - [getOpProcess(system api)](arkts-corefile-volumemanager-getopprocess-f-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -411,6 +425,7 @@
   - [ExternalVolumeInfo](arkts-corefile-volumemanager-externalvolumeinfo-i.md)
   <!--Del-->
   - [FormatParams(system api)](arkts-corefile-volumemanager-formatparams-i-sys.md)<!--DelEnd-->
+  - [LocalDiskInfo](arkts-corefile-volumemanager-localdiskinfo-i.md)
   <!--Del-->
   - [PartitionInfo(system api)](arkts-corefile-volumemanager-partitioninfo-i-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -421,7 +436,7 @@
   - [Volume(system api)](arkts-corefile-volumemanager-volume-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [DiskType(system api)](arkts-corefile-volumemanager-disktype-e-sys.md)<!--DelEnd-->
-- [@ohos.fileshare(File share)](arkts-corefile-fileshare.md)
+- [@ohos.fileshare(File Sharing)](arkts-corefile-fileshare.md)
   - [activatePermission](arkts-corefile-fileshare-activatepermission-f.md)
   <!--Del-->
   - [checkPathPermission(system api)](arkts-corefile-fileshare-checkpathpermission-f-sys.md)<!--DelEnd-->
@@ -460,9 +475,8 @@
   - [PolicyErrorCode](arkts-corefile-fileshare-policyerrorcode-e.md)
   - [PolicyType](arkts-corefile-fileshare-policytype-e.md)
 - [@ohos.document(File Operation)](arkts-corefile-document.md)
-  - [document](arkts-corefile-document-depr-n.md)
-  - [choose](arkts-corefile-document-choose-f.md)
-  - [show](arkts-corefile-document-show-f.md)
+  - [document](arkts-corefile-document-depr-document-n.md)
+  - [choose](arkts-corefile-document-depr--f.md)
 <!--Del-->
 - [@ohos.file.fileAccess(User File Access and Management)](arkts-corefile-file-fileaccess.md)<!--DelEnd-->
   <!--Del-->
@@ -528,71 +542,14 @@
   <!--Del-->
   - [FileInfo(system api)](arkts-corefile-trash-fileinfo-i-sys.md)<!--DelEnd-->
 - [@ohos.fileio(File Management)](arkts-corefile-fileio.md)
-  - [fileIO](arkts-corefile-fileio-depr-n.md)
-  - [access](arkts-corefile-fileio-access-f.md)
-  - [accessSync](arkts-corefile-fileio-accesssync-f.md)
-  - [chmod](arkts-corefile-fileio-chmod-f.md)
-  - [chmodSync](arkts-corefile-fileio-chmodsync-f.md)
-  - [chown](arkts-corefile-fileio-chown-f.md)
-  - [chownSync](arkts-corefile-fileio-chownsync-f.md)
-  - [close](arkts-corefile-fileio-close-f.md)
-  - [closeSync](arkts-corefile-fileio-closesync-f.md)
-  - [copyFile](arkts-corefile-fileio-copyfile-f.md)
-  - [copyFileSync](arkts-corefile-fileio-copyfilesync-f.md)
-  - [createStream](arkts-corefile-fileio-createstream-f.md)
-  - [createStreamSync](arkts-corefile-fileio-createstreamsync-f.md)
-  - [createWatcher](arkts-corefile-fileio-createwatcher-f.md)
-  - [fchmod](arkts-corefile-fileio-fchmod-f.md)
-  - [fchmodSync](arkts-corefile-fileio-fchmodsync-f.md)
-  - [fchown](arkts-corefile-fileio-fchown-f.md)
-  - [fchownSync](arkts-corefile-fileio-fchownsync-f.md)
-  - [fdatasync](arkts-corefile-fileio-fdatasync-f.md)
-  - [fdatasyncSync](arkts-corefile-fileio-fdatasyncsync-f.md)
-  - [fdopenStream](arkts-corefile-fileio-fdopenstream-f.md)
-  - [fdopenStreamSync](arkts-corefile-fileio-fdopenstreamsync-f.md)
-  - [fstat](arkts-corefile-fileio-fstat-f.md)
-  - [fstatSync](arkts-corefile-fileio-fstatsync-f.md)
-  - [fsync](arkts-corefile-fileio-fsync-f.md)
-  - [fsyncSync](arkts-corefile-fileio-fsyncsync-f.md)
-  - [ftruncate](arkts-corefile-fileio-ftruncate-f.md)
-  - [ftruncateSync](arkts-corefile-fileio-ftruncatesync-f.md)
-  - [hash](arkts-corefile-fileio-hash-f.md)
-  - [lchown](arkts-corefile-fileio-lchown-f.md)
-  - [lchownSync](arkts-corefile-fileio-lchownsync-f.md)
-  - [lstat](arkts-corefile-fileio-lstat-f.md)
-  - [lstatSync](arkts-corefile-fileio-lstatsync-f.md)
-  - [mkdir](arkts-corefile-fileio-mkdir-f.md)
-  - [mkdirSync](arkts-corefile-fileio-mkdirsync-f.md)
-  - [mkdtemp](arkts-corefile-fileio-mkdtemp-f.md)
-  - [mkdtempSync](arkts-corefile-fileio-mkdtempsync-f.md)
-  - [open](arkts-corefile-fileio-open-f.md)
-  - [opendir](arkts-corefile-fileio-opendir-f.md)
-  - [opendirSync](arkts-corefile-fileio-opendirsync-f.md)
-  - [openSync](arkts-corefile-fileio-opensync-f.md)
-  - [read](arkts-corefile-fileio-read-f.md)
-  - [readSync](arkts-corefile-fileio-readsync-f.md)
-  - [readText](arkts-corefile-fileio-readtext-f.md)
-  - [readTextSync](arkts-corefile-fileio-readtextsync-f.md)
-  - [rename](arkts-corefile-fileio-rename-f.md)
-  - [renameSync](arkts-corefile-fileio-renamesync-f.md)
-  - [rmdir](arkts-corefile-fileio-rmdir-f.md)
-  - [rmdirSync](arkts-corefile-fileio-rmdirsync-f.md)
-  - [stat](arkts-corefile-fileio-stat-f.md)
-  - [statSync](arkts-corefile-fileio-statsync-f.md)
-  - [symlink](arkts-corefile-fileio-symlink-f.md)
-  - [symlinkSync](arkts-corefile-fileio-symlinksync-f.md)
-  - [truncate](arkts-corefile-fileio-truncate-f.md)
-  - [truncateSync](arkts-corefile-fileio-truncatesync-f.md)
-  - [unlink](arkts-corefile-fileio-unlink-f.md)
-  - [unlinkSync](arkts-corefile-fileio-unlinksync-f.md)
-  - [write](arkts-corefile-fileio-write-f.md)
-  - [writeSync](arkts-corefile-fileio-writesync-f.md)
-  - [Dir](arkts-corefile-fileio-dir-depr-i.md)
-  - [Dirent](arkts-corefile-fileio-dirent-depr-i.md)
-  - [ReadOut](arkts-corefile-fileio-readout-depr-i.md)
-  - [Stat](arkts-corefile-fileio-stat-depr-i.md)
-  - [Stream](arkts-corefile-fileio-stream-depr-i.md)
-  - [Watcher](arkts-corefile-fileio-watcher-depr-i.md)
+  - [fileIO](arkts-corefile-fileio-depr-fileio-n.md)
+  - [access](arkts-corefile-fileio-depr--f.md)
+  - [Dir](arkts-corefile-fileio-depr-dir-i.md)
+  - [Dirent](arkts-corefile-fileio-depr-dirent-i.md)
+  - [ReadOut](arkts-corefile-fileio-depr-readout-i.md)
+  - [Stat](arkts-corefile-fileio-depr-stat-i.md)
+  - [Stream](arkts-corefile-fileio-depr-stream-i.md)
+  - [Watcher](arkts-corefile-fileio-depr-watcher-i.md)
 <!--Del-->
 - [@ohos.filemanagement.userFileManager](arkts-corefile-filemanagement-userfilemanager.md)<!--DelEnd-->
   <!--Del-->
@@ -646,23 +603,23 @@
   <!--Del-->
   - [PrivateAlbumType(system api)](arkts-corefile-userfilemanager-privatealbumtype-e-sys.md)<!--DelEnd-->
 - [@ohos.statfs(statfs)](arkts-corefile-statfs.md)
-  - [getFreeBytes](arkts-corefile-statfs-getfreebytes-depr-f.md)
-  - [getTotalBytes](arkts-corefile-statfs-gettotalbytes-depr-f.md)
-- [@system.file(File interface)](arkts-corefile-system-file.md)
-  - [File](arkts-corefile-system-file-file-depr-c.md)
-  - [FileAccessOption](arkts-corefile-system-file-fileaccessoption-depr-i.md)
-  - [FileCopyOption](arkts-corefile-system-file-filecopyoption-depr-i.md)
-  - [FileDeleteOption](arkts-corefile-system-file-filedeleteoption-depr-i.md)
-  - [FileGetOption](arkts-corefile-system-file-filegetoption-depr-i.md)
-  - [FileListOption](arkts-corefile-system-file-filelistoption-depr-i.md)
-  - [FileListResponse](arkts-corefile-system-file-filelistresponse-depr-i.md)
-  - [FileMkdirOption](arkts-corefile-system-file-filemkdiroption-depr-i.md)
-  - [FileMoveOption](arkts-corefile-system-file-filemoveoption-depr-i.md)
-  - [FileReadArrayBufferOption](arkts-corefile-system-file-filereadarraybufferoption-depr-i.md)
-  - [FileReadArrayBufferResponse](arkts-corefile-system-file-filereadarraybufferresponse-depr-i.md)
-  - [FileReadTextOption](arkts-corefile-system-file-filereadtextoption-depr-i.md)
-  - [FileReadTextResponse](arkts-corefile-system-file-filereadtextresponse-depr-i.md)
-  - [FileResponse](arkts-corefile-system-file-fileresponse-depr-i.md)
-  - [FileRmdirOption](arkts-corefile-system-file-filermdiroption-depr-i.md)
-  - [FileWriteArrayBufferOption](arkts-corefile-system-file-filewritearraybufferoption-depr-i.md)
-  - [FileWriteTextOption](arkts-corefile-system-file-filewritetextoption-depr-i.md)
+  - [getFreeBytes](arkts-corefile-statfs-depr-getfreebytes-f.md)
+  - [getTotalBytes](arkts-corefile-statfs-depr-gettotalbytes-f.md)
+- [@system.file(File Storage)](arkts-corefile-system-file.md)
+  - [File](arkts-corefile-file-depr-file-c.md)
+  - [FileAccessOption](arkts-corefile-file-depr-fileaccessoption-i.md)
+  - [FileCopyOption](arkts-corefile-file-depr-filecopyoption-i.md)
+  - [FileDeleteOption](arkts-corefile-file-depr-filedeleteoption-i.md)
+  - [FileGetOption](arkts-corefile-file-depr-filegetoption-i.md)
+  - [FileListOption](arkts-corefile-file-depr-filelistoption-i.md)
+  - [FileListResponse](arkts-corefile-file-depr-filelistresponse-i.md)
+  - [FileMkdirOption](arkts-corefile-file-depr-filemkdiroption-i.md)
+  - [FileMoveOption](arkts-corefile-file-depr-filemoveoption-i.md)
+  - [FileReadArrayBufferOption](arkts-corefile-file-depr-filereadarraybufferoption-i.md)
+  - [FileReadArrayBufferResponse](arkts-corefile-file-depr-filereadarraybufferresponse-i.md)
+  - [FileReadTextOption](arkts-corefile-file-depr-filereadtextoption-i.md)
+  - [FileReadTextResponse](arkts-corefile-file-depr-filereadtextresponse-i.md)
+  - [FileResponse](arkts-corefile-file-depr-fileresponse-i.md)
+  - [FileRmdirOption](arkts-corefile-file-depr-filermdiroption-i.md)
+  - [FileWriteArrayBufferOption](arkts-corefile-file-depr-filewritearraybufferoption-i.md)
+  - [FileWriteTextOption](arkts-corefile-file-depr-filewritetextoption-i.md)

@@ -117,6 +117,7 @@
   - [PropertyKey](arkts-image-image-propertykey-e.md)
   <!--Del-->
   - [PropertyKey（系统接口）](arkts-image-image-propertykey-e-sys.md)<!--DelEnd-->
+  - [PurgeableMode](arkts-image-image-purgeablemode-e.md)
   <!--Del-->
   - [ResolutionQuality（系统接口）](arkts-image-image-resolutionquality-e-sys.md)<!--DelEnd-->
   - [ScaleMode](arkts-image-image-scalemode-e.md)
@@ -143,7 +144,7 @@
   - [Region](arkts-image-sendableimage-region-i.md)
   - [Size](arkts-image-sendableimage-size-i.md)
   - [ISendable](arkts-image-sendableimage-isendable-t.md)
-- [@ohos.multimedia.videoProcessingEngine（提供图像画质处理能力。）](arkts-image-multimedia-videoprocessingengine.md)
+- [@ohos.multimedia.videoProcessingEngine（视频处理引擎）](arkts-image-multimedia-videoprocessingengine.md)
   - [create](arkts-image-videoprocessingengine-create-f.md)
   - [deinitializeEnvironment](arkts-image-videoprocessingengine-deinitializeenvironment-f.md)
   - [initializeEnvironment](arkts-image-videoprocessingengine-initializeenvironment-f.md)

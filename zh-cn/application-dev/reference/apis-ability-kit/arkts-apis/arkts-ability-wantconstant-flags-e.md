@@ -32,7 +32,7 @@ FLAG_ABILITY_ON_COLLABORATE = 0x00002000
 FLAG_AUTH_PERSISTABLE_URI_PERMISSION = 0x00000040
 ```
 
-表示该URI可被接收方持久化。目标应用可以通过[fileShare.persistPermission](../../apis-core-file-kit/arkts-apis/arkts-corefile-fileshare-persistpermission-f.md)接口进行权限持久化。
+表示该URI可被接收方持久化。接收方可以通过[fileShare.persistPermission](../../apis-core-file-kit/arkts-apis/arkts-corefile-fileshare-persistpermission-f.md)接口进行权限持久化。该字段仅在PC/2in1设备和平板上生效。
 
 **起始版本：** 12
 

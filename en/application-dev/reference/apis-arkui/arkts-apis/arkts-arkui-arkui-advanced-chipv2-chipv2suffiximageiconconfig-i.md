@@ -6,7 +6,7 @@ export interface ChipV2SuffixImageIconConfig extends ChipV2ImageIconConfig, Chip
 
 Defines the attribute configuration of the suffix icon.
 
-**Inheritance/Implementation:** ChipV2SuffixImageIconConfig extends [ChipV2ImageIconConfig](arkts-arkui-arkui-advanced-chipv2-chipv2imageiconconfig-i.md), [ChipV2AccessibilityConfig](arkts-arkui-arkui-advanced-chipv2-chipv2accessibilityconfig-i.md)
+**Inheritance/Implementation:** ChipV2SuffixImageIconConfig extends [ChipV2ImageIconConfig](arkts-arkui-arkui-advanced-chipv2-chipv2imageiconconfig-i.md) and [ChipV2AccessibilityConfig](arkts-arkui-arkui-advanced-chipv2-chipv2accessibilityconfig-i.md)
 
 **Since:** 26.0.0
 
@@ -29,6 +29,8 @@ action?: VoidCallback
 Callback for the suffix icon tap event. Pass in this callback when you need to bind a tap event to the suffix icon and perform a custom operation (such as triggering a specific function or opening a dialog box). This callback is invoked when the suffix icon is tapped.
 
 Default value: **undefined**, meaning no suffix icon event is set. When **undefined** or no value is passed, tapping the suffix icon triggers no custom response.
+
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
 
 **Since:** 26.0.0
 

@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## clearPinHistoryCheckRange
 
 ```TypeScript
-function clearPinHistoryCheckRange(userId: number): void
+function clearPinHistoryCheckRange(userId?: number): void
 ```
 
-Clears the history pin check range policy. After the policy is cleared, the user can reuse any historical pin when changing the PIN.
+This command is used to clear the historical PIN check range policy. After the policy is cleared, users can reuse any historical PIN when changing PINs.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Clears the history pin check range policy. After the policy is cleared, the user
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function clearPinHistoryCheckRange(userId: int): void--><!--Device-pinAuth-function clearPinHistoryCheckRange(userId: int): void-End-->
+<!--Device-pinAuth-function clearPinHistoryCheckRange(userId?: int): void--><!--Device-pinAuth-function clearPinHistoryCheckRange(userId?: int): void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,7 +30,7 @@ Clears the history pin check range policy. After the policy is cleared, the user
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. If the value is 0, the policy is cleared for all users; otherwise, the policy is cleared for the specified user. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is cleared. Otherwise, clear the individual configuration of the specified user. <br>The value must be an integer. |
 
 **Error codes:**
 

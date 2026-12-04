@@ -46,22 +46,3 @@ Queries the printer capability by the printer URI. This API uses a promise to re
 | [201](../../errorcode-universal.md#201-permission-denied) | the application does not have permission to call this function. |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | not system application. |
 | [13100005](../errorcode-print.md#13100005-invalid-printer) | Can not find the printer in system. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { print } from '@kit.BasicServicesKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain printerUri from PrinterInformation returned by the discoverUsbPrinters API.
-let printerUri : string = 'testPrinterUri';
-let printerId : string = 'testPrinterId';
-print.queryPrinterCapabilityByUri(printerUri, printerId).then((capabilities: print.PrinterCapabilities) => {
-    console.info('queryPrinterCapabilityByUri success' + JSON.stringify(capabilities));
-}).catch((error: BusinessError) => {
-    console.error(`Failed to query printer capability by uri. Code: ${error.code}, message: ${error.message}`);
-});
-```
-
-<!--DelEnd-->

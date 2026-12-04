@@ -38,7 +38,7 @@ Adds an empty element.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| name | string | Yes | Name of the empty element to add. |
+| name | string | Yes | Name of the element.The value must not start with a digit. |
 
 **Examples**
 

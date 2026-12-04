@@ -120,7 +120,7 @@ onCheckedChange?: Callback<boolean>
 
 Callback invoked when the checked state of the checkbox changes. The callback parameter is of the boolean type. The value **true** indicates that the checkbox is checked, and **false** indicates that the checkbox is not checked.
 
-**Type:** Callback&lt;boolean&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;boolean&gt;
 
 **Since:** 12
 

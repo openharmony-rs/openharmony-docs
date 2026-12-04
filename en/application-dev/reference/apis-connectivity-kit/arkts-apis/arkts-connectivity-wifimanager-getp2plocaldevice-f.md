@@ -38,24 +38,6 @@ Obtain the information about own device information. DeviceAddress in the return
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. |
 | [2801000](../errorcode-wifi.md#2801000-p2p-module-error) | Operation failed. |
 
-**Examples**
-
-```TypeScript
-import { wifiManager } from '@kit.ConnectivityKit';
-  // The local device information can be obtained only after a P2P group is created or a connection is established.
-  wifiManager.getP2pLocalDevice((err, data:wifiManager.WifiP2pDevice) => {
-    if (err) {
-        console.error("get P2P local device error");
-        return;
-    }
-    console.info("get P2P local device: " + JSON.stringify(data));
-  });
-
-  wifiManager.getP2pLocalDevice().then(data => {
-    console.info("get P2P local device: " + JSON.stringify(data));
-  });
-```
-
 
 ## getP2pLocalDevice
 
@@ -92,4 +74,18 @@ Obtain the information about own device information. DeviceAddress in the return
 
 **Examples**
 
-See [getP2pLocalDevice](#getp2plocaldevice)
+```TypeScript
+import { wifiManager } from '@kit.ConnectivityKit';
+  // The local device information can be obtained only after a P2P group is created or a connection is established.
+  wifiManager.getP2pLocalDevice((err, data:wifiManager.WifiP2pDevice) => {
+    if (err) {
+        console.error("get P2P local device error");
+        return;
+    }
+    console.info("get P2P local device: " + JSON.stringify(data));
+  });
+
+  wifiManager.getP2pLocalDevice().then(data => {
+    console.info("get P2P local device: " + JSON.stringify(data));
+  });
+```

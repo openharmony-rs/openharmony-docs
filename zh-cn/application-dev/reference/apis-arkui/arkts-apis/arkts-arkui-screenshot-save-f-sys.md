@@ -160,6 +160,7 @@ function save(options?: ScreenshotOptions): Promise<image.PixelMap>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| options | [ScreenshotOptions](arkts-arkui-screenshot-screenshotoptions-i-sys.md) | 否 | 要截取的图像信息。当指定截取屏幕为虚拟屏时，截取图像为白屏。<br>**适用版本：** 7 - 21 |
 | options | [ScreenshotOptions](arkts-arkui-screenshot-screenshotoptions-i-sys.md) | 否 | 要截取的图像信息。当指定截取屏幕为虚拟屏时，截取图像为白屏。<br>**适用版本：** 22 |
 
 **返回值：**

@@ -32,6 +32,12 @@ Defines a grid column layout component. After creation, it participates in the l
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [GridColAttribute](arkts-arkui-gridcol-comp-attribute.md#gridcolattribute) | The [universal attributes](arkts-arkui-common-comp-commonmethod-c.md) are supported. |
+
 ### Interfaces
 
 | Name | Description |

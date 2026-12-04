@@ -26,26 +26,6 @@ export declare struct TabTitleBar
 import { TabTitleBar, TabTitleBarMenuItem, TabTitleBarTabItem } from '@kit.ArkUI';
 ```
 
-## swiperContent
-
-```TypeScript
-swiperContent: () => void
-```
-
-Constructor for page content pertaining to the tab list.
-
-**Since:** 10
-
-**Decorator:** @BuilderParam
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-TabTitleBar-swiperContent: () => void--><!--Device-TabTitleBar-swiperContent: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## menuItems
 
 ```TypeScript
@@ -63,6 +43,28 @@ List of menu items on the right. If this parameter is not passed, the right menu
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-TabTitleBar-menuItems?: Array<TabTitleBarMenuItem>--><!--Device-TabTitleBar-menuItems?: Array<TabTitleBarMenuItem>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## swiperContent
+
+```TypeScript
+swiperContent: () => void
+```
+
+Constructor for page content pertaining to the tab list.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Decorator:** @BuilderParam
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-TabTitleBar-swiperContent: () => void--><!--Device-TabTitleBar-swiperContent: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

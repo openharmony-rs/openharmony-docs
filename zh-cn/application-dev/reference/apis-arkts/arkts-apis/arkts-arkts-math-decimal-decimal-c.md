@@ -2103,6 +2103,7 @@ static random(significantDigits: number): Decimal
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| significantDigits | [Value](arkts-arkts-value-t.md) | 是 | {number} 随机值保留的有效数字。取值范围为[0, 1e9]的整数。<br>**适用版本：** 12 - 17 |
 | significantDigits | number | 是 | 随机值保留的有效数字。取值范围为[0, 1e9]的整数。<br>**适用版本：** 18 |
 
 **返回值：**

@@ -30,6 +30,8 @@ cancel?: (errMsg: string) => void
 
 Called when the dialog box fails to be closed. **errMsg** indicates the returned information.
 
+**Type:** (errMsg: string) =&gt; void
+
 **Since:** 6
 
 **Deprecated since:** 8
@@ -40,12 +42,6 @@ Called when the dialog box fails to be closed. **errMsg** indicates the returned
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| errMsg | string | Yes |  |
-
 ## complete
 
 ```TypeScript
@@ -53,6 +49,8 @@ complete?: () => void
 ```
 
 Called when the dialog box is closed.
+
+**Type:** () =&gt; void
 
 **Since:** 6
 
@@ -72,6 +70,8 @@ success?: (errMsg: string) => void
 
 Called when the dialog box is closed. **errMsg** indicates the returned information.
 
+**Type:** (errMsg: string) =&gt; void
+
 **Since:** 6
 
 **Deprecated since:** 8
@@ -81,9 +81,3 @@ Called when the dialog box is closed. **errMsg** indicates the returned informat
 <!--Device-DisableAlertBeforeBackPageOptions-success?: (errMsg: string) => void--><!--Device-DisableAlertBeforeBackPageOptions-success?: (errMsg: string) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| errMsg | string | Yes |  |

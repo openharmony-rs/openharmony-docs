@@ -27,13 +27,3 @@ Obtains the NFC state.
 | Type | Description |
 | --- | --- |
 | [NfcState](arkts-connectivity-nfccontroller-nfcstate-e.md) | NFC state obtained. For details, see [NfcState](arkts-connectivity-nfccontroller-nfcstate-e.md). |
-
-**Examples**
-
-```TypeScript
-import { nfcController } from '@kit.ConnectivityKit';
-
-// Obtain the NFC state.
-let nfcState: nfcController.NfcState = nfcController.getNfcState();
-console.info("nfcController on callback nfcstate: " + nfcState);
-```

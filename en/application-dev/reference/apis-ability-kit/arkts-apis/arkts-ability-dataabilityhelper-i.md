@@ -700,50 +700,6 @@ Inserts a single data record into the database. This API uses an asynchronous ca
 | valuesBucket | [rdb.ValuesBucket](../../apis-arkdata/arkts-apis/arkts-arkdata-rdb-valuesbucket-t.md) | Yes | Data record to insert. If this parameter is null, a blank row will be inserted. |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;number&gt; | Yes | Callback used to return the index of the inserted data record. |
 
-**Examples**
-
-```TypeScript
-import ability from '@ohos.ability.ability';
-import featureAbility from '@ohos.ability.featureAbility';
-import rdb from '@ohos.data.rdb';
-
-let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
-    'dataability:///com.example.DataAbility'
-);
-const valueBucket: rdb.ValuesBucket = {
-    'name': 'rose',
-    'age': 22,
-    'salary': 200.5,
-    'blobType': 'u8',
-};
-DAHelper.insert('dataability:///com.example.DataAbility', valueBucket, (error, data) => {
-    if (error && error.code !== 0) {
-        console.error(`insert fail, error: ${JSON.stringify(error)}`);
-    } else {
-        console.info(`insert success, data: ${JSON.stringify(data)}`);
-    }
-});
-```
-
-```TypeScript
-import ability from '@ohos.ability.ability';
-import featureAbility from '@ohos.ability.featureAbility';
-import rdb from '@ohos.data.rdb';
-
-let DAHelper: ability.DataAbilityHelper = featureAbility.acquireDataAbilityHelper(
-    'dataability:///com.example.DataAbility'
-);
-const valueBucket: rdb.ValuesBucket = {
-    'name': 'rose1',
-    'age': 221,
-    'salary': 20.5,
-    'blobType': 'u8',
-};
-DAHelper.insert('dataability:///com.example.DataAbility', valueBucket).then((data) => {
-    console.info(`insert data: ${JSON.stringify(data)}`);
-});
-```
-
 ## insert
 
 ```TypeScript
@@ -772,10 +728,6 @@ Inserts a single data record into the database. This API uses a promise to retur
 | Type | Description |
 | --- | --- |
 | Promise&lt;number&gt; | Promise used to return the index of the inserted data record. |
-
-**Examples**
-
-See [insert](#insert)
 
 ## normalizeUri
 
@@ -1148,7 +1100,7 @@ Queries data in the database. This API uses an asynchronous callback to return t
 | uri | string | Yes | URI of the data to query. |
 | columns | Array&lt;string&gt; | Yes | Columns to query. If this parameter is null, all columns will be queried. |
 | predicates | [dataAbility.DataAbilityPredicates](../../apis-arkdata/arkts-apis/arkts-arkdata-dataability-dataabilitypredicates-c.md) | Yes | Filter criteria. When null is passed in, you need to customize the logic for querying data in the database. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | Yes | Callback used to return the result. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | Yes | Callback used to return the result. |
 
 **Examples**
 
@@ -1192,7 +1144,7 @@ Queries data in the database. This API uses an asynchronous callback to return t
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | uri | string | Yes | URI of the data to query. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | Yes | Callback used to return the result. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | Yes | Callback used to return the result. |
 
 **Examples**
 
@@ -1234,7 +1186,7 @@ Queries data in the database. This API uses an asynchronous callback to return t
 | --- | --- | --- | --- |
 | uri | string | Yes | URI of the data to query. |
 | columns | Array&lt;string&gt; | Yes | Columns to query. If this parameter is null, all columns will be queried. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | Yes | Callback used to return the result. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | Yes | Callback used to return the result. |
 
 **Examples**
 
@@ -1277,7 +1229,7 @@ Queries data in the database. This API uses an asynchronous callback to return t
 | --- | --- | --- | --- |
 | uri | string | Yes | URI of the data to query. |
 | predicates | [dataAbility.DataAbilityPredicates](../../apis-arkdata/arkts-apis/arkts-arkdata-dataability-dataabilitypredicates-c.md) | Yes | Filter criteria. When null is passed in, you need to customize the logic for querying data in the database. |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | Yes | Callback used to return the result. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | Yes | Callback used to return the result. |
 
 **Examples**
 
@@ -1327,7 +1279,7 @@ Queries data in the database. This API uses a promise to return the result.
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md)&gt; | Returns the query result [ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-i.md). |
+| Promise&lt;[ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md)&gt; | Returns the query result [ResultSet](../../apis-arkdata/arkts-apis/arkts-arkdata-resultset-depr-resultset-i.md). |
 
 **Examples**
 

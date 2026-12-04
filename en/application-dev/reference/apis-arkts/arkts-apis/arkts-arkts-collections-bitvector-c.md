@@ -309,7 +309,7 @@ Checks whether a bit value is included in a given range of this bit vector.
 | --- | --- | --- | --- |
 | element | number | Yes | Bit value. The value **0** indicates bit value 0, and other values indicate bit value 1. |
 | fromIndex | number | Yes | Start index of the range (inclusive). If **fromIndex** is less than **0** or greater than or equal to **toIndex**, an error is thrown. |
-| toIndex | number | Yes | End index of the range (inclusive). If **toIndex** is less than **0** or greater than or equal to **length**, an error is thrown. |
+| toIndex | number | Yes | End index of the range (inclusive). If **toIndex** is less than **0** or greater than **length**, an error is thrown. |
 
 **Return value:**
 

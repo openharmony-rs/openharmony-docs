@@ -24,30 +24,6 @@ Worker线程自身的运行环境，与宿主线程环境隔离。
 import { worker, DedicatedWorkerGlobalScope, ErrorEvent, Event, EventListener, EventTarget, MessageEvent, MessageEvents, PostMessageOptions, ThreadWorkerGlobalScope, WorkerEventListener, WorkerEventTarget, WorkerOptions, ThreadWorkerPriority, Priority } from '@kit.ArkTS';
 ```
 
-## onerror
-
-```TypeScript
-onerror?: (ev: ErrorEvent) => void
-```
-
-onerror属性用于指定Worker在执行过程中发生异常被调用的回调函数，该回调函数在Worker线程中执行。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onerror](arkts-arkts-worker-globalscope-i.md#onerror)
-
-<!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void--><!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| ev | [ErrorEvent](arkts-arkts-worker-errorevent-i.md) | 是 |  |
-
 ## name
 
 ```TypeScript
@@ -65,6 +41,26 @@ Worker的名字，new Worker时指定。
 **替代接口：** [name](arkts-arkts-worker-globalscope-i.md#name)
 
 <!--Device-WorkerGlobalScope-readonly name: string--><!--Device-WorkerGlobalScope-readonly name: string-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## onerror
+
+```TypeScript
+onerror?: (ev: ErrorEvent) => void
+```
+
+onerror属性用于指定Worker在执行过程中发生异常被调用的回调函数，该回调函数在Worker线程中执行。
+
+**类型：** (ev: ErrorEvent) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onerror](arkts-arkts-worker-globalscope-i.md#onerror)
+
+<!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void--><!--Device-WorkerGlobalScope-onerror?: (ev: ErrorEvent) => void-End-->
 
 **系统能力：** SystemCapability.Utils.Lang
 

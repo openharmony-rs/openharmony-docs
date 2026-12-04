@@ -26,6 +26,8 @@ complete?: () => void
 
 Called when the execution is completed.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 6
@@ -44,6 +46,8 @@ fail?: (data: string, code: number) => void
 
 Called when the stored content fails to be cleared.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 6
@@ -54,13 +58,6 @@ Called when the stored content fails to be cleared.
 
 **System capability:** SystemCapability.DistributedDataManager.Preferences.Core.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -68,6 +65,8 @@ success?: () => void
 ```
 
 Called when the stored content is cleared successfully.
+
+**Type:** () =&gt; void
 
 **Since:** 3
 

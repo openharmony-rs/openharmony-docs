@@ -157,8 +157,8 @@ insertItem(start: number, count: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| start | number | 是 | 新增的节点开始索引值。<br>取值范围：0, +∞) |
-| count | number | 是 | 新增数据节点的数量。<br>取值范围：[0, +∞) |
+| start | number | 是 | 新增的节点开始索引值。<br>取值范围：0, +∞) @param { number } count - 新增数据节点的数量。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
+| count | number | 是 |  |
 
 ## isDisposed
 
@@ -210,8 +210,8 @@ moveItem(from: number, to: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| from | number | 是 | 数据移动的原始索引值。<br>取值范围：[0, +∞) |
-| to | number | 是 | 数据移动的目的索引值。<br>取值范围：[0, +∞) |
+| from | number | 是 | 数据移动的原始索引值。<br>取值范围：[0, +∞) @param { number } to - 数据移动的目的索引值。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
+| to | number | 是 |  |
 
 ## onAttachToNode
 
@@ -268,13 +268,7 @@ onCreateChild?(index: number): FrameNode
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| index | number | 是 | 加载节点索引值。<br>取值范围：[0, +∞) |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [FrameNode](arkts-arkui-framenode-c.md) | 返回开发者创建的FrameNode节点。 |
+| index | number | 是 | 加载节点索引值。<br>取值范围：[0, +∞) @returns { FrameNode } 返回开发者创建的FrameNode节点。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 ## onDetachFromNode
 
@@ -341,13 +335,7 @@ onGetChildId?(index: number): number
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| index | number | 是 | 加载节点索引值。<br>取值范围：[0, +∞) |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| number | 返回开发者自定义生成的Id，需要开发者自行保证Id的唯一性。 |
+| index | number | 是 | 加载节点索引值。<br>取值范围：[0, +∞) @returns { number } 返回开发者自定义生成的Id，需要开发者自行保证Id的唯一性。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 ## onUpdateChild
 
@@ -414,8 +402,8 @@ reloadItem(start: number, count: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| start | number | 是 | 重新加载的节点开始索引值。<br>取值范围：0, +∞) |
-| count | number | 是 | 重新加载数据节点的数量。<br>取值范围：[0, +∞) |
+| start | number | 是 | 重新加载的节点开始索引值。<br>取值范围：[0, +∞) @param { number } count - 重新加载数据节点的数量。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
+| count | number | 是 |  |
 
 ## removeItem
 
@@ -439,8 +427,8 @@ removeItem(start: number, count: number): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| start | number | 是 | 删除的节点开始索引值。<br>取值范围：[0, +∞) |
-| count | number | 是 | 删除数据节点的数量。<br>取值范围：[0, +∞) |
+| start | number | 是 | 删除的节点开始索引值。<br>取值范围：[0, +∞) @param { number } count - 删除数据节点的数量。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
+| count | number | 是 |  |
 
 ## totalNodeCount
 
@@ -466,7 +454,7 @@ set totalNodeCount(count: number)
 get totalNodeCount(): number
 ```
 
-Get the total number of node count.
+获取数据节点总数。
 
 **类型：** number
 
@@ -479,7 +467,3 @@ Get the total number of node count.
 <!--Device-NodeAdapter-get totalNodeCount(): number--><!--Device-NodeAdapter-get totalNodeCount(): number-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**示例**
-
-请参考[NodeAdapter使用示例。

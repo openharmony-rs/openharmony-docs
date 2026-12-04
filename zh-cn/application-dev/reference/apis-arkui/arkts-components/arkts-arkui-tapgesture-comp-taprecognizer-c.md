@@ -36,4 +36,4 @@ getTapCount(): number
 
 | 类型 | 说明 |
 | --- | --- |
-| number | 预设点击手势识别器连续点击次数阈值。<br>取值范围：[0, +∞) |
+| number | 预设点击手势识别器连续点击次数阈值。<br>取值范围：[0, +∞) @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |

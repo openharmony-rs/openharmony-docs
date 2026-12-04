@@ -18,26 +18,6 @@ Defines options for the **OperateIconV2** constructor.
 import { ComposeListItemV2, ContentItemV2, ContentItemV2Options, IconTypeV2, OperateButtonV2, OperateButtonV2Options, OperateCheckV2, OperateCheckV2Options, OperateIconV2, OperateIconV2Options, OperateItemV2, OperateItemV2Options } from '@kit.ArkUI';
 ```
 
-## action
-
-```TypeScript
-action?: OnActionCallback
-```
-
-Callback invoked when the icon or arrow of the right element of the list item is tapped.
-
-By default, or when it is set to **undefined**, tapping the icon or arrow does not trigger the callback.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-OperateIconV2Options-action?: OnActionCallback--><!--Device-OperateIconV2Options-action?: OnActionCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -97,6 +77,28 @@ Accessibility text of the icon or arrow. When a component does not contain a tex
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-OperateIconV2Options-accessibilityText?: ResourceStr--><!--Device-OperateIconV2Options-accessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## action
+
+```TypeScript
+action?: OnActionCallback
+```
+
+Callback invoked when the icon or arrow of the right element of the list item is tapped.
+
+By default, or when it is set to **undefined**, tapping the icon or arrow does not trigger the callback.
+
+**Type:** [OnActionCallback](arkts-arkui-composelistitemv2-onactioncallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-OperateIconV2Options-action?: OnActionCallback--><!--Device-OperateIconV2Options-action?: OnActionCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

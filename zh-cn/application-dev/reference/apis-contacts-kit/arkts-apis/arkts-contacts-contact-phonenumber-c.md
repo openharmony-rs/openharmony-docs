@@ -384,7 +384,7 @@ static readonly NUM_TELEX: 15
 static readonly NUM_TTY_TDD: 16
 ```
 
-电传打字机(TTY)或测试驱动开发(TDD)电话类型，默认值是16。
+电传打字机(TTY)或听障人士电信设备(TDD)电话类型，默认值是16。
 
 **类型：** 16
 

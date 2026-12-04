@@ -80,7 +80,7 @@
     - [SwitchType](arkts-ability-abilityaccessctrl-switchtype-e.md)
   - [Context](arkts-ability-context-t.md)
   - [PermissionRequestResult](arkts-ability-permissionrequestresult-t.md)
-- [@ohos.abilityToolAccessCtrl(This module provides the capabilities of tools access control)](arkts-ability-abilitytoolaccessctrl.md)
+- [@ohos.abilityToolAccessCtrl(Tool Access Control Management)](arkts-ability-abilitytoolaccessctrl.md)
   <!--Del-->
   - [generateControlledDevicePackage(system api)](arkts-ability-abilitytoolaccessctrl-generatecontrolleddevicepackage-f-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -94,12 +94,14 @@
   <!--Del-->
   - [grantToolPermissionsByUser(system api)](arkts-ability-abilitytoolaccessctrl-granttoolpermissionsbyuser-f-sys.md)<!--DelEnd-->
   - [queryControlAppStatus](arkts-ability-abilitytoolaccessctrl-querycontrolappstatus-f.md)
+  - [registerControlComponentResultCallback](arkts-ability-abilitytoolaccessctrl-registercontrolcomponentresultcallback-f.md)
   - [requestControlAppPermissionFromUser](arkts-ability-abilitytoolaccessctrl-requestcontrolapppermissionfromuser-f.md)
   <!--Del-->
   - [requestToolPermissions(system api)](arkts-ability-abilitytoolaccessctrl-requesttoolpermissions-f-sys.md)<!--DelEnd-->
   - [requestToolTicket](arkts-ability-abilitytoolaccessctrl-requesttoolticket-f.md)
   <!--Del-->
   - [revokeTaskIdentity(system api)](arkts-ability-abilitytoolaccessctrl-revoketaskidentity-f-sys.md)<!--DelEnd-->
+  - [unregisterControlComponentResultCallback](arkts-ability-abilitytoolaccessctrl-unregistercontrolcomponentresultcallback-f.md)
   <!--Del-->
   - [updateRemoteGrantStatus(system api)](arkts-ability-abilitytoolaccessctrl-updateremotegrantstatus-f-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -111,6 +113,7 @@
   - [AuthStatusInfo(system api)](arkts-ability-abilitytoolaccessctrl-authstatusinfo-i-sys.md)<!--DelEnd-->
   - [CliCmdInfo](arkts-ability-abilitytoolaccessctrl-clicmdinfo-i.md)
   - [ControlAppStatusResult](arkts-ability-abilitytoolaccessctrl-controlappstatusresult-i.md)
+  - [ControlComponentClickResult](arkts-ability-abilitytoolaccessctrl-controlcomponentclickresult-i.md)
   <!--Del-->
   - [OperationInfo(system api)](arkts-ability-abilitytoolaccessctrl-operationinfo-i-sys.md)<!--DelEnd-->
   - [PermissionInfo](arkts-ability-abilitytoolaccessctrl-permissioninfo-i.md)
@@ -140,6 +143,7 @@
   - [TicketQueryResult](arkts-ability-abilitytoolaccessctrl-ticketqueryresult-i.md)
   <!--Del-->
   - [UserAuthResult(system api)](arkts-ability-abilitytoolaccessctrl-userauthresult-i-sys.md)<!--DelEnd-->
+  - [ResultCallback](arkts-ability-abilitytoolaccessctrl-resultcallback-t.md)
   <!--Del-->
   - [AuthStatus(system api)](arkts-ability-abilitytoolaccessctrl-authstatus-e-sys.md)<!--DelEnd-->
   - [ControlAppStatus](arkts-ability-abilitytoolaccessctrl-controlappstatus-e.md)
@@ -585,6 +589,8 @@
   <!--Del-->
   - [InteractionUI(system api)](arkts-ability-insightintent-interactionui-i-sys.md)<!--DelEnd-->
   - [QueryEntityParam](arkts-ability-insightintent-queryentityparam-i.md)
+  - [CancelListenerCallback](arkts-ability-insightintent-cancellistenercallback-t.md)
+  - [CancelReason](arkts-ability-insightintent-cancelreason-e.md)
   - [ExecuteMode](arkts-ability-insightintent-executemode-e.md)
   <!--Del-->
   - [ExecuteMode(system api)](arkts-ability-insightintent-executemode-e-sys.md)<!--DelEnd-->
@@ -628,6 +634,8 @@
   <!--Del-->
   - [queryEntityInfo(system api)](arkts-ability-insightintentdriver-queryentityinfo-f-sys.md)<!--DelEnd-->
   <!--Del-->
+  - [CancellationSignal(system api)](arkts-ability-insightintentdriver-cancellationsignal-c-sys.md)<!--DelEnd-->
+  <!--Del-->
   - [EntityInfo(system api)](arkts-ability-insightintentdriver-entityinfo-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [EntryIntentInfo(system api)](arkts-ability-insightintentdriver-entryintentinfo-i-sys.md)<!--DelEnd-->
@@ -666,6 +674,8 @@
 - [@ohos.app.ability.InsightIntentEntryExecutor(Base Class for @InsightIntentEntry Intent Execution)](arkts-ability-app-ability-insightintententryexecutor.md)
   - [InsightIntentEntryExecutor](arkts-ability-app-ability-insightintententryexecutor-insightintententryexecutor-c.md)
 - [@ohos.app.ability.InsightIntentExecutor(Base Class for Intent Execution)](arkts-ability-app-ability-insightintentexecutor.md)
+  - [InsightIntentCancellationSignal](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md)
+  - [InsightIntentExecutionContext](arkts-ability-app-ability-insightintentexecutor-insightintentexecutioncontext-c.md)
   - [InsightIntentExecutor](arkts-ability-app-ability-insightintentexecutor-insightintentexecutor-c.md)
 - [@ohos.app.ability.insightIntentProvider(Intent Provider Management)](arkts-ability-app-ability-insightintentprovider.md)
   - [offWillInsightIntentExecute](arkts-ability-insightintentprovider-offwillinsightintentexecute-f.md)
@@ -680,10 +690,12 @@
   - [WindowStageCallbackFn](arkts-ability-windowstagecallbackfn-t.md)
 - [@ohos.app.ability.kioskManager(Kiosk Mode Management)](arkts-ability-app-ability-kioskmanager.md)
   - [enterKioskMode](arkts-ability-kioskmanager-enterkioskmode-f.md)
+  - [enterKioskModeWithExitPolicy](arkts-ability-kioskmanager-enterkioskmodewithexitpolicy-f.md)
   - [exitKioskMode](arkts-ability-kioskmanager-exitkioskmode-f.md)
   <!--Del-->
   - [getKioskStatus(system api)](arkts-ability-kioskmanager-getkioskstatus-f-sys.md)<!--DelEnd-->
   - [KioskStatus](arkts-ability-kioskmanager-kioskstatus-t.md)
+  - [KioskExitPolicy](arkts-ability-kioskmanager-kioskexitpolicy-e.md)
 - [@ohos.app.ability.launchServiceManager](arkts-ability-app-ability-launchservicemanager.md)
   - [connectService](arkts-ability-launchservicemanager-connectservice-f.md)
   - [disconnectService](arkts-ability-launchservicemanager-disconnectservice-f.md)
@@ -941,6 +953,8 @@
   <!--Del-->
   - [BusinessType(system api)](arkts-ability-businessabilityrouter-businesstype-e-sys.md)<!--DelEnd-->
 - [@ohos.app.cli.cliManager(CLI Tool Management)](arkts-ability-app-cli-climanager.md)
+  <!--Del-->
+  - [cancelSession(system api)](arkts-ability-climanager-cancelsession-f-sys.md)<!--DelEnd-->
   - [clearSession](arkts-ability-climanager-clearsession-f.md)
   - [execCmd](arkts-ability-climanager-execcmd-f.md)
   <!--Del-->
@@ -962,6 +976,8 @@
   <!--Del-->
   - [ExecOptions(system api)](arkts-ability-climanager-execoptions-i-sys.md)<!--DelEnd-->
   - [ExecResult](arkts-ability-climanager-execresult-i.md)
+  <!--Del-->
+  - [CancellationSignal(system api)](arkts-ability-climanager-cancellationsignal-e-sys.md)<!--DelEnd-->
   - [SessionStatus](arkts-ability-climanager-sessionstatus-e.md)
 - [@ohos.app.function.functionManager(Function Manager)](arkts-ability-app-function-functionmanager.md)
   <!--Del-->
@@ -975,6 +991,8 @@
   <!--Del-->
   - [unregisterFunctionHook(system api)](arkts-ability-functionmanager-unregisterfunctionhook-f-sys.md)<!--DelEnd-->
   - [InvokeOptions](arkts-ability-functionmanager-invokeoptions-i.md)
+  <!--Del-->
+  - [InvokeOptions(system api)](arkts-ability-functionmanager-invokeoptions-i-sys.md)<!--DelEnd-->
   - [InvokeResult](arkts-ability-functionmanager-invokeresult-i.md)
 <!--Del-->
 - [@ohos.application.uriPermissionManager(URI Permission Manager)](arkts-ability-application-uripermissionmanager.md)<!--DelEnd-->
@@ -1164,9 +1182,13 @@
   <!--Del-->
   - [getSpecifiedDistributionType(system api)](arkts-ability-bundlemanager-getspecifieddistributiontype-f-sys.md)<!--DelEnd-->
   <!--Del-->
+  - [getThemeRefreshTime(system api)](arkts-ability-bundlemanager-getthemerefreshtime-f-sys.md)<!--DelEnd-->
+  <!--Del-->
   - [isAbilityEnabled(system api)](arkts-ability-bundlemanager-isabilityenabled-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [isAbilityEnabledSync(system api)](arkts-ability-bundlemanager-isabilityenabledsync-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [isAlternateModuleEnabled(system api)](arkts-ability-bundlemanager-isalternatemoduleenabled-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [isApplicationDisableForbidden(system api)](arkts-ability-bundlemanager-isapplicationdisableforbidden-f-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -1198,6 +1220,8 @@
   <!--Del-->
   - [setAdditionalInfoByIndex(system api)](arkts-ability-bundlemanager-setadditionalinfobyindex-f-sys.md)<!--DelEnd-->
   - [setAlternateIcon](arkts-ability-bundlemanager-setalternateicon-f.md)
+  <!--Del-->
+  - [setAlternateModuleEnabled(system api)](arkts-ability-bundlemanager-setalternatemoduleenabled-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [setAppClonePreference(system api)](arkts-ability-bundlemanager-setappclonepreference-f-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -1576,73 +1600,73 @@
 - [permissions(Defines all permissions.)](arkts-ability-permissions.md)
   - [Permissions](arkts-ability-permissions-t.md)
 - [@ohos.ability.dataUriUtils(DataUriUtils Module)](arkts-ability-ability-datauriutils.md)
-  - [attachId](arkts-ability-datauriutils-attachid-depr-f.md)
-  - [deleteId](arkts-ability-datauriutils-deleteid-depr-f.md)
-  - [getId](arkts-ability-datauriutils-getid-depr-f.md)
-  - [updateId](arkts-ability-datauriutils-updateid-depr-f.md)
+  - [attachId](arkts-ability-datauriutils-depr-attachid-f.md)
+  - [deleteId](arkts-ability-datauriutils-depr-deleteid-f.md)
+  - [getId](arkts-ability-datauriutils-depr-getid-f.md)
+  - [updateId](arkts-ability-datauriutils-depr-updateid-f.md)
 - [@ohos.ability.wantConstant(wantConstant)](arkts-ability-ability-wantconstant.md)
-  - [Action](arkts-ability-wantconstant-action-depr-e.md)
-  - [Entity](arkts-ability-wantconstant-entity-depr-e.md)
-  - [Flags](arkts-ability-wantconstant-flags-depr-e.md)
+  - [Action](arkts-ability-wantconstant-depr-action-e.md)
+  - [Entity](arkts-ability-wantconstant-depr-entity-e.md)
+  - [Flags](arkts-ability-wantconstant-depr-flags-e.md)
   <!--Del-->
-  - [Flags(system api)](arkts-ability-wantconstant-flags-depr-e-sys.md)<!--DelEnd-->
+  - [Flags(system api)](arkts-ability-wantconstant-depr-flags-e-sys.md)<!--DelEnd-->
 - [@ohos.app.ability.ActionExtensionAbility(ExtensionAbility for Custom Actions)](arkts-ability-app-ability-actionextensionability.md)
   - [ActionExtensionAbility](arkts-ability-app-ability-actionextensionability-actionextensionability-c.md)
 <!--Del-->
 - [@ohos.application.abilityManager](arkts-ability-application-abilitymanager.md)<!--DelEnd-->
   <!--Del-->
-  - [getAbilityRunningInfos(system api)](arkts-ability-abilitymanager-getabilityrunninginfos-depr-f-sys.md)<!--DelEnd-->
+  - [getAbilityRunningInfos(system api)](arkts-ability-abilitymanager-depr-getabilityrunninginfos-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [updateConfiguration(system api)](arkts-ability-abilitymanager-updateconfiguration-depr-f-sys.md)<!--DelEnd-->
+  - [updateConfiguration(system api)](arkts-ability-abilitymanager-depr-updateconfiguration-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [AbilityState(system api)](arkts-ability-abilitymanager-abilitystate-depr-e-sys.md)<!--DelEnd-->
+  - [AbilityState(system api)](arkts-ability-abilitymanager-depr-abilitystate-e-sys.md)<!--DelEnd-->
 - [@ohos.application.appManager(appManager)](arkts-ability-application-appmanager.md)
   <!--Del-->
-  - [clearUpApplicationData(system api)](arkts-ability-appmanager-clearupapplicationdata-depr-f-sys.md)<!--DelEnd-->
-  - [getAppMemorySize](arkts-ability-appmanager-getappmemorysize-depr-f.md)
+  - [clearUpApplicationData(system api)](arkts-ability-appmanager-depr-clearupapplicationdata-f-sys.md)<!--DelEnd-->
+  - [getAppMemorySize](arkts-ability-appmanager-depr-getappmemorysize-f.md)
   <!--Del-->
-  - [getForegroundApplications(system api)](arkts-ability-appmanager-getforegroundapplications-depr-f-sys.md)<!--DelEnd-->
+  - [getForegroundApplications(system api)](arkts-ability-appmanager-depr-getforegroundapplications-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [getProcessRunningInformation(system api)](arkts-ability-appmanager-getprocessrunninginformation-depr-f-sys.md)<!--DelEnd-->
-  - [getProcessRunningInfos](arkts-ability-appmanager-getprocessrunninginfos-depr-f.md)
-  - [isRamConstrainedDevice](arkts-ability-appmanager-isramconstraineddevice-depr-f.md)
-  - [isRunningInStabilityTest](arkts-ability-appmanager-isrunninginstabilitytest-depr-f.md)
+  - [getProcessRunningInformation(system api)](arkts-ability-appmanager-depr-getprocessrunninginformation-f-sys.md)<!--DelEnd-->
+  - [getProcessRunningInfos](arkts-ability-appmanager-depr-getprocessrunninginfos-f.md)
+  - [isRamConstrainedDevice](arkts-ability-appmanager-depr-isramconstraineddevice-f.md)
+  - [isRunningInStabilityTest](arkts-ability-appmanager-depr-isrunninginstabilitytest-f.md)
   <!--Del-->
-  - [killProcessesByBundleName(system api)](arkts-ability-appmanager-killprocessesbybundlename-depr-f-sys.md)<!--DelEnd-->
+  - [killProcessesByBundleName(system api)](arkts-ability-appmanager-depr-killprocessesbybundlename-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [killProcessWithAccount(system api)](arkts-ability-appmanager-killprocesswithaccount-depr-f-sys.md)<!--DelEnd-->
+  - [killProcessWithAccount(system api)](arkts-ability-appmanager-depr-killprocesswithaccount-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [registerApplicationStateObserver(system api)](arkts-ability-appmanager-registerapplicationstateobserver-depr-f-sys.md)<!--DelEnd-->
+  - [registerApplicationStateObserver(system api)](arkts-ability-appmanager-depr-registerapplicationstateobserver-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [unregisterApplicationStateObserver(system api)](arkts-ability-appmanager-unregisterapplicationstateobserver-depr-f-sys.md)<!--DelEnd-->
+  - [unregisterApplicationStateObserver(system api)](arkts-ability-appmanager-depr-unregisterapplicationstateobserver-f-sys.md)<!--DelEnd-->
 - [@ohos.application.Configuration(Configuration)](arkts-ability-application-configuration.md)
-  - [Configuration](arkts-ability-application-configuration-configuration-depr-i.md)
+  - [Configuration](arkts-ability-configuration-depr-configuration-i.md)
 - [@ohos.application.ConfigurationConstant(ConfigurationConstant)](arkts-ability-application-configurationconstant.md)
-  - [ColorMode](arkts-ability-configurationconstant-colormode-depr-e.md)
+  - [ColorMode](arkts-ability-configurationconstant-depr-colormode-e.md)
 <!--Del-->
 - [@ohos.application.missionManager](arkts-ability-application-missionmanager.md)<!--DelEnd-->
   <!--Del-->
-  - [clearAllMissions(system api)](arkts-ability-missionmanager-clearallmissions-depr-f-sys.md)<!--DelEnd-->
+  - [clearAllMissions(system api)](arkts-ability-missionmanager-depr-clearallmissions-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [clearMission(system api)](arkts-ability-missionmanager-clearmission-depr-f-sys.md)<!--DelEnd-->
+  - [clearMission(system api)](arkts-ability-missionmanager-depr-clearmission-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [getMissionInfo(system api)](arkts-ability-missionmanager-getmissioninfo-depr-f-sys.md)<!--DelEnd-->
+  - [getMissionInfo(system api)](arkts-ability-missionmanager-depr-getmissioninfo-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [getMissionInfos(system api)](arkts-ability-missionmanager-getmissioninfos-depr-f-sys.md)<!--DelEnd-->
+  - [getMissionInfos(system api)](arkts-ability-missionmanager-depr-getmissioninfos-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [getMissionSnapShot(system api)](arkts-ability-missionmanager-getmissionsnapshot-depr-f-sys.md)<!--DelEnd-->
+  - [getMissionSnapShot(system api)](arkts-ability-missionmanager-depr-getmissionsnapshot-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [lockMission(system api)](arkts-ability-missionmanager-lockmission-depr-f-sys.md)<!--DelEnd-->
+  - [lockMission(system api)](arkts-ability-missionmanager-depr-lockmission-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [moveMissionToFront(system api)](arkts-ability-missionmanager-movemissiontofront-depr-f-sys.md)<!--DelEnd-->
+  - [moveMissionToFront(system api)](arkts-ability-missionmanager-depr-movemissiontofront-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [registerMissionListener(system api)](arkts-ability-missionmanager-registermissionlistener-depr-f-sys.md)<!--DelEnd-->
+  - [registerMissionListener(system api)](arkts-ability-missionmanager-depr-registermissionlistener-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [unlockMission(system api)](arkts-ability-missionmanager-unlockmission-depr-f-sys.md)<!--DelEnd-->
+  - [unlockMission(system api)](arkts-ability-missionmanager-depr-unlockmission-f-sys.md)<!--DelEnd-->
   <!--Del-->
-  - [unregisterMissionListener(system api)](arkts-ability-missionmanager-unregistermissionlistener-depr-f-sys.md)<!--DelEnd-->
+  - [unregisterMissionListener(system api)](arkts-ability-missionmanager-depr-unregistermissionlistener-f-sys.md)<!--DelEnd-->
 - [@ohos.application.Want(Want)](arkts-ability-application-want.md)
-  - [Want](arkts-ability-application-want-want-depr-c.md)
+  - [Want](arkts-ability-want-depr-want-c.md)
 - [@ohos.bundle(Bundle Module)](arkts-ability-bundle.md)
   <!--Del-->
   - [cleanBundleCacheFiles(system api)](arkts-ability-bundle-cleanbundlecachefiles-f-sys.md)<!--DelEnd-->
@@ -1726,19 +1750,19 @@
   <!--Del-->
   - [getRemoteAbilityInfos(system api)](arkts-ability-distributedbundle-getremoteabilityinfos-f-sys.md)<!--DelEnd-->
 - [@ohos.wantAgent(WantAgent Module)](arkts-ability-wantagent.md)
-  - [wantAgent](arkts-ability-wantagent-depr-n.md)
-    - [cancel](arkts-ability-wantagent-cancel-depr-f.md)
-    - [equal](arkts-ability-wantagent-equal-depr-f.md)
-    - [getBundleName](arkts-ability-wantagent-getbundlename-depr-f.md)
-    - [getUid](arkts-ability-wantagent-getuid-depr-f.md)
+  - [wantAgent](arkts-ability-wantagent-depr-wantagent-n.md)
+    - [cancel](arkts-ability-wantagent-depr-cancel-f.md)
+    - [equal](arkts-ability-wantagent-depr-equal-f.md)
+    - [getBundleName](arkts-ability-wantagent-depr-getbundlename-f.md)
+    - [getUid](arkts-ability-wantagent-depr-getuid-f.md)
     <!--Del-->
-    - [getWant(system api)](arkts-ability-wantagent-getwant-depr-f-sys.md)<!--DelEnd-->
-    - [getWantAgent](arkts-ability-wantagent-getwantagent-depr-f.md)
-    - [trigger](arkts-ability-wantagent-trigger-depr-f.md)
-    - [CompleteData](arkts-ability-wantagent-completedata-depr-i.md)
-    - [OperationType](arkts-ability-wantagent-operationtype-depr-e.md)
-    - [WantAgentFlags](arkts-ability-wantagent-wantagentflags-depr-e.md)
-  - [WantAgent](arkts-ability-wantagent-depr-t.md)
+    - [getWant(system api)](arkts-ability-wantagent-depr-getwant-f-sys.md)<!--DelEnd-->
+    - [getWantAgent](arkts-ability-wantagent-depr-getwantagent-f.md)
+    - [trigger](arkts-ability-wantagent-depr-trigger-f.md)
+    - [CompleteData](arkts-ability-wantagent-depr-completedata-i.md)
+    - [OperationType](arkts-ability-wantagent-depr-operationtype-e.md)
+    - [WantAgentFlags](arkts-ability-wantagent-depr-wantagentflags-e.md)
+  - [WantAgent](arkts-ability-wantagent-depr-wantagent-t.md)
 - [@system.package(Bundle Management)](arkts-ability-system-package.md)
   - [Package](arkts-ability-system-package-package-c.md)
   - [CheckPackageHasInstalledOptions](arkts-ability-system-package-checkpackagehasinstalledoptions-i.md)
@@ -1761,13 +1785,13 @@
     - [Want](arkts-ability-want-i.md)
 - app<!--arkts-abilitykit-app-->
   - [appVersionInfo(AppVersionInfo)](arkts-ability-appversioninfo.md)
-    - [AppVersionInfo](arkts-ability-appversioninfo-depr-i.md)
+    - [AppVersionInfo](arkts-ability-appversioninfo-depr-appversioninfo-i.md)
   - [context(Context Base Class of the FA Model)](arkts-ability-context.md)
-    - [Context](arkts-ability-context-depr-i.md)
-    - [PermissionOptions](arkts-ability-context-permissionoptions-depr-i.md)
-    - [PermissionRequestResult](arkts-ability-context-permissionrequestresult-depr-i.md)
+    - [Context](arkts-ability-context-depr-context-i.md)
+    - [PermissionOptions](arkts-ability-context-depr-permissionoptions-i.md)
+    - [PermissionRequestResult](arkts-ability-context-depr-permissionrequestresult-i.md)
   - [processInfo](arkts-ability-processinfo.md)
-    - [ProcessInfo](arkts-ability-processinfo-depr-i.md)
+    - [ProcessInfo](arkts-ability-processinfo-depr-processinfo-i.md)
 - application<!--arkts-abilitykit-application-->
   - [AbilityDelegator(AbilityDelegator)](arkts-ability-abilitydelegator.md)
     - [AbilityDelegator](arkts-ability-abilitydelegator-i.md)
@@ -2038,12 +2062,13 @@
     - [ToolEventCallback](arkts-ability-tooleventcallback-i.md)
     - [OnEventFn](arkts-ability-oneventfn-t.md)
   - [ToolInfo(CLI Tool Information)](arkts-ability-toolinfo.md)
+    - [SubCommandInfo](arkts-ability-toolinfo-subcommandinfo-i.md)
     <!--Del-->
     - [SubCommandInfo(system api)](arkts-ability-toolinfo-subcommandinfo-i-sys.md)<!--DelEnd-->
+    - [ToolInfo](arkts-ability-toolinfo-i.md)
     <!--Del-->
     - [ToolInfo(system api)](arkts-ability-toolinfo-i-sys.md)<!--DelEnd-->
-    <!--Del-->
-    - [ToolSummary(system api)](arkts-ability-toolinfo-toolsummary-i-sys.md)<!--DelEnd-->
+    - [ToolSummary](arkts-ability-toolinfo-toolsummary-i.md)
   - [UIAbilityContext(UIAbility Context)](arkts-ability-uiabilitycontext.md)
     - [UIAbilityContext](arkts-ability-uiabilitycontext-c.md)
     <!--Del-->
@@ -2072,49 +2097,49 @@
     - [ProcessRunningInfo](arkts-ability-processrunninginfo-i.md)
 - bundle<!--arkts-abilitykit-bundle-->
   - [abilityInfo(AbilityInfo)](arkts-ability-abilityinfo.md)
-    - [AbilityInfo](arkts-ability-abilityinfo-depr-i.md)
+    - [AbilityInfo](arkts-ability-abilityinfo-depr-abilityinfo-i.md)
   - [applicationInfo(ApplicationInfo)](arkts-ability-applicationinfo.md)
-    - [ApplicationInfo](arkts-ability-applicationinfo-depr-i.md)
+    - [ApplicationInfo](arkts-ability-applicationinfo-depr-applicationinfo-i.md)
   - [bundleInfo(BundleInfo)](arkts-ability-bundleinfo.md)
-    - [BundleInfo](arkts-ability-bundleinfo-depr-i.md)
-    - [ReqPermissionDetail](arkts-ability-bundleinfo-reqpermissiondetail-depr-i.md)
-    - [UsedScene](arkts-ability-bundleinfo-usedscene-depr-i.md)
+    - [BundleInfo](arkts-ability-bundleinfo-depr-bundleinfo-i.md)
+    - [ReqPermissionDetail](arkts-ability-bundleinfo-depr-reqpermissiondetail-i.md)
+    - [UsedScene](arkts-ability-bundleinfo-depr-usedscene-i.md)
   <!--Del-->
   - [bundleInstaller(BundleInstaller)](arkts-ability-bundleinstaller.md)<!--DelEnd-->
     <!--Del-->
-    - [BundleInstaller(system api)](arkts-ability-bundleinstaller-depr-i-sys.md)<!--DelEnd-->
+    - [BundleInstaller(system api)](arkts-ability-bundleinstaller-depr-bundleinstaller-i-sys.md)<!--DelEnd-->
     <!--Del-->
-    - [InstallParam(system api)](arkts-ability-bundleinstaller-installparam-depr-i-sys.md)<!--DelEnd-->
+    - [InstallParam(system api)](arkts-ability-bundleinstaller-depr-installparam-i-sys.md)<!--DelEnd-->
     <!--Del-->
-    - [InstallStatus(system api)](arkts-ability-bundleinstaller-installstatus-depr-i-sys.md)<!--DelEnd-->
+    - [InstallStatus(system api)](arkts-ability-bundleinstaller-depr-installstatus-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [bundleStatusCallback(BundleStatusCallback)](arkts-ability-bundlestatuscallback.md)<!--DelEnd-->
     <!--Del-->
-    - [BundleStatusCallback(system api)](arkts-ability-bundlestatuscallback-depr-i-sys.md)<!--DelEnd-->
+    - [BundleStatusCallback(system api)](arkts-ability-bundlestatuscallback-depr-bundlestatuscallback-i-sys.md)<!--DelEnd-->
   - [customizeData(CustomizeData)](arkts-ability-customizedata.md)
-    - [CustomizeData](arkts-ability-customizedata-depr-i.md)
+    - [CustomizeData](arkts-ability-customizedata-depr-customizedata-i.md)
   - [elementName(ElementName)](arkts-ability-elementname.md)
-    - [ElementName](arkts-ability-elementname-depr-i.md)
+    - [ElementName](arkts-ability-elementname-depr-elementname-i.md)
   - [hapModuleInfo(HapModuleInfo)](arkts-ability-hapmoduleinfo.md)
-    - [HapModuleInfo](arkts-ability-hapmoduleinfo-depr-i.md)
+    - [HapModuleInfo](arkts-ability-hapmoduleinfo-depr-hapmoduleinfo-i.md)
   <!--Del-->
   - [launcherAbilityInfo(LauncherAbilityInfo)](arkts-ability-launcherabilityinfo.md)<!--DelEnd-->
     <!--Del-->
-    - [LauncherAbilityInfo(system api)](arkts-ability-launcherabilityinfo-depr-i-sys.md)<!--DelEnd-->
+    - [LauncherAbilityInfo(system api)](arkts-ability-launcherabilityinfo-depr-launcherabilityinfo-i-sys.md)<!--DelEnd-->
   - [moduleInfo(ModuleInfo)](arkts-ability-moduleinfo.md)
-    - [ModuleInfo](arkts-ability-moduleinfo-depr-i.md)
+    - [ModuleInfo](arkts-ability-moduleinfo-depr-moduleinfo-i.md)
   <!--Del-->
   - [PermissionDef(PermissionDef)](arkts-ability-permissiondef.md)<!--DelEnd-->
     <!--Del-->
-    - [PermissionDef(system api)](arkts-ability-permissiondef-depr-i-sys.md)<!--DelEnd-->
+    - [PermissionDef(system api)](arkts-ability-permissiondef-depr-permissiondef-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [remoteAbilityInfo(RemoteAbilityInfo)](arkts-ability-remoteabilityinfo.md)<!--DelEnd-->
     <!--Del-->
-    - [RemoteAbilityInfo(system api)](arkts-ability-remoteabilityinfo-depr-i-sys.md)<!--DelEnd-->
+    - [RemoteAbilityInfo(system api)](arkts-ability-remoteabilityinfo-depr-remoteabilityinfo-i-sys.md)<!--DelEnd-->
   - [shortcutInfo(ShortcutInfo)](arkts-ability-shortcutinfo.md)
-    - [ShortcutInfo](arkts-ability-shortcutinfo-depr-i.md)
+    - [ShortcutInfo](arkts-ability-shortcutinfo-depr-shortcutinfo-i.md)
     <!--Del-->
-    - [ShortcutWant(system api)](arkts-ability-shortcutinfo-shortcutwant-depr-i-sys.md)<!--DelEnd-->
+    - [ShortcutWant(system api)](arkts-ability-shortcutinfo-depr-shortcutwant-i-sys.md)<!--DelEnd-->
 - bundleManager<!--arkts-abilitykit-bundlemanager-->
   - [AbilityInfo(AbilityInfo)](arkts-ability-abilityinfo.md)
     - [AbilityInfo](arkts-ability-abilityinfo-i.md)

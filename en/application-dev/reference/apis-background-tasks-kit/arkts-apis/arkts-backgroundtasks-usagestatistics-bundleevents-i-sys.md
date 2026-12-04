@@ -4,6 +4,8 @@
 interface BundleEvents
 ```
 
+Provides information about an application event.
+
 **Since:** 9
 
 <!--Device-usageStatistics-interface BundleEvents--><!--Device-usageStatistics-interface BundleEvents-End-->
@@ -24,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 appGroup?: number
 ```
 
-The usage group of the application.
+Group of the application by usage priority.
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The usage group of the application.
 bundleName?: string
 ```
 
-The bundle name.
+Bundle name of the application.
 
 **Type:** string
 
@@ -60,7 +62,7 @@ The bundle name.
 eventId?: number
 ```
 
-The event id.
+Application event type.
 
 **Type:** number
 
@@ -78,7 +80,7 @@ The event id.
 eventOccurredTime?: number
 ```
 
-The time when this state occurred, in milliseconds. <br> Unit:ms
+Timestamp when the application event occurs, in milliseconds. <br> Unit:ms
 
 **Type:** number
 
@@ -96,7 +98,7 @@ The time when this state occurred, in milliseconds. <br> Unit:ms
 indexOfLink?: string
 ```
 
-The shortcut ID.
+Shortcut ID.
 
 **Type:** string
 
@@ -114,7 +116,7 @@ The shortcut ID.
 nameOfClass?: string
 ```
 
-The class name.
+Class name.
 
 **Type:** string
 

@@ -4,6 +4,8 @@
 interface AppGroupCallbackInfo
 ```
 
+Provides the application group changes returned through a callback.
+
 **Since:** 9
 
 <!--Device-usageStatistics-interface AppGroupCallbackInfo--><!--Device-usageStatistics-interface AppGroupCallbackInfo-End-->
@@ -24,7 +26,7 @@ import { usageStatistics } from '@kit.BackgroundTasksKit';
 appNewGroup: number
 ```
 
-The usage new group of the application
+Application group after the change.
 
 **Type:** number
 
@@ -42,7 +44,7 @@ The usage new group of the application
 appOldGroup: number
 ```
 
-The usage old group of the application
+Application group before the change.
 
 **Type:** number
 
@@ -60,7 +62,7 @@ The usage old group of the application
 bundleName: string
 ```
 
-The bundle name
+Bundle name.
 
 **Type:** string
 
@@ -78,7 +80,7 @@ The bundle name
 changeReason: number
 ```
 
-The change reason
+Reason for the group change.<br>- 256 (default): A record is initially created.<br>- 512: An exception occurs when the priority group is calculated.<br>- 768: The usage duration changes.<br>- 1024: Another application forcibly sets a priority group for the current application.
 
 **Type:** number
 
@@ -96,7 +98,7 @@ The change reason
 userId: number
 ```
 
-The use id
+User ID.
 
 **Type:** number
 

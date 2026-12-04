@@ -208,65 +208,6 @@ Obtains hidden albums based on the specified display mode and retrieval options.
 | [401](../../errorcode-universal.md#401-parameter-check-failed) | [Sync] Parameter error. Possible causes: <br>1. Mandatory parameters are left unspecified; <br>2. Incorrect parameter types; <br>3. Parameter verification failed. |
 | 14000011 | MediaLibrary inner fail. |
 
-<!--Del-->
-**Examples**
-
-For details about how to create a phAccessHelper instance, see the example provided in [@ohos.file.sendablePhotoAccessHelper (Album Management Based on a Sendable Object)](arkts-medialibrary-file-sendablephotoaccesshelper.md).
-
-```TypeScript
-import { dataSharePredicates } from '@kit.ArkData';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// Obtain the preset hidden album.
-async function getSysHiddenAlbum(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelper) {
-  console.info('getSysHiddenAlbumDemo');
-  phAccessHelper.getHiddenAlbums(photoAccessHelper.HiddenPhotosDisplayMode.ASSETS_MODE)
-    .then( async (fetchResult) => {
-      if (fetchResult === undefined) {
-        console.error('getSysHiddenAlbumPromise fetchResult is undefined');
-        return;
-      }
-      let hiddenAlbum: sendablePhotoAccessHelper.Album = await fetchResult.getFirstObject();
-      console.info('getAlbumsPromise successfully, albumUri: ' + hiddenAlbum.albumUri);
-      fetchResult.close();
-    }).catch((err: BusinessError) => {
-      console.error(`getSysHiddenAlbumPromise failed with err: ${err.code}, ${err.message}`);
-    });
-}
-
-// Obtain the hidden albums displayed by album, that is, the albums with hidden files. Such albums do not include the preset hidden album and the albums in the trash.
-async function getHiddenAlbumsView(phAccessHelper: sendablePhotoAccessHelper.PhotoAccessHelper) {
-  console.info('getHiddenAlbumsViewDemo');
-  phAccessHelper.getHiddenAlbums(photoAccessHelper.HiddenPhotosDisplayMode.ALBUMS_MODE).then( async (fetchResult) => {
-    if (fetchResult === undefined) {
-      console.error('getHiddenAlbumsViewPromise fetchResult is undefined');
-      return;
-    }
-    let albums: Array<sendablePhotoAccessHelper.Album> = await fetchResult.getAllObjects();
-    console.info('getHiddenAlbumsViewPromise successfully, albums size: ' + albums.length);
-
-    let predicates: dataSharePredicates.DataSharePredicates = new dataSharePredicates.DataSharePredicates();
-    let fetchOption: photoAccessHelper.FetchOptions = {
-      fetchColumns: [],
-      predicates: predicates
-    };
-    for (let i = 0; i < albums.length; i++) {
-      // Obtain hidden files in the album.
-      albums[i].getAssets(fetchOption).then((assetFetchResult) => {
-        console.info('album get hidden assets successfully, getCount: ' + assetFetchResult.getCount());
-      }).catch((err: BusinessError) => {
-        console.error(`album get hidden assets failed with error: ${err.code}, ${err.message}`);
-      });
-    }
-    fetchResult.close();
-  }).catch((err: BusinessError) => {
-    console.error(`getHiddenAlbumsViewPromise failed with err: ${err.code}, ${err.message}`);
-  });
-}
-```
-
-<!--DelEnd-->
-
 ## getPhotoAssets
 
 ```TypeScript

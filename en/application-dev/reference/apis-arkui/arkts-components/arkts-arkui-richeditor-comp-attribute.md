@@ -42,7 +42,8 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md), boolean&gt; | Yes | [RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md) is the text or image Span information where the content to be deleted is located. <br>**true** indicates that the component performs the deletion operation, and **false** indicates that the component does not perform the deletion operation. <br>Callback before the input method deletes content. This callback is executed when the English preview text is tapped to select a candidate word.<br>**Since:** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | [RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md) is the text or image Span information where the content to be deleted is located. <br>**true** indicates that the component performs the deletion operation, and **false** indicates that the component does not perform the deletion operation. <br>Callback before the input method deletes content. This callback is executed when the English preview text is tapped to select a candidate word.<br>**Since:** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md), boolean&gt; | Yes | [RichEditorDeleteValue](arkts-arkui-richeditor-comp-richeditordeletevalue-i.md) is the text or image Span information where the content to be deleted is located. <br>**true** indicates that the component performs the deletion operation, and **false** indicates that the component does not perform the deletion operation. <br>Callback before the input method deletes content. This callback is executed when the English preview text is tapped to select a candidate word.<br>**Since:** 12 |
 
 ## aboutToIMEInput
 
@@ -70,7 +71,8 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md), boolean&gt; | Yes | [RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md) is the content information to be input by the input method. <br>The value true means that the component performs the content addition operation, and false means that the component does not perform the content addition operation. <br>Callback invoked before the input method inputs content.<br>**Since:** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | [RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md) is the content information to be input by the input method. <br>The value true means that the component performs the content addition operation, and false means that the component does not perform the content addition operation. <br>Callback invoked before the input method inputs content.<br>**Since:** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md), boolean&gt; | Yes | [RichEditorInsertValue](arkts-arkui-richeditor-comp-richeditorinsertvalue-i.md) is the content information to be input by the input method. <br>The value true means that the component performs the content addition operation, and false means that the component does not perform the content addition operation. <br>Callback invoked before the input method inputs content.<br>**Since:** 12 |
 
 ## barState
 
@@ -256,7 +258,9 @@ The custom keyboard supports the continue function. You can call the [setCustomK
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; ComponentContent &#124; undefined | Yes | Custom keyboard. <br>When **undefined** is passed, the system keyboard is used by default.<br>**Since:** 23 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Custom keyboard. <br>When **undefined** is passed, the system keyboard is used by default.<br>**Since:** 10 - 22 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) &#124; undefined | Yes | Custom keyboard. <br>When **undefined** is passed, the system keyboard is used by default.<br>**Since:** 23 |
+| options | [KeyboardOptions](arkts-arkui-richeditor-comp-keyboardoptions-i.md) | No | Sets whether the custom keyboard supports the avoidance feature. <br>When undefined is passed in or the parameter is omitted, avoidance is not supported by default.<br>**Since:** 12 - 22 |
 | options | [KeyboardOptions](arkts-arkui-richeditor-comp-keyboardoptions-i.md) &#124; undefined | No | Sets whether the custom keyboard supports the avoidance feature.  <br>When undefined is passed in or the parameter is omitted, avoidance is not supported by default.<br>**Since:** 23 |
 
 ## dataDetectorConfig
@@ -650,7 +654,7 @@ Sets the maximum length of the component content.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| maxLength | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Maximum input length of the content. When the total length of the content (including text, images, symbols, and builders) reaches this value, no more content can be added. <br>Default value: Infinity, which means unlimited input. <br>**NOTE:** <br>Value range: [0, +∞). If this attribute is not set or is set to undefined or a negative number, the default value Infinity is used. If it is set to 0, no content can be entered. If it is set to a decimal, the integer part is used. |
+| maxLength | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number&gt; | Yes | Maximum input length of the content. When the total length of the content (including text, images, symbols, and builders) reaches this value, no more content can be added. <br>Default value: Infinity, which means unlimited input. <br>**NOTE:** <br>Value range: [0, +∞). If this attribute is not set or is set to undefined or a negative number, the default value Infinity is used. If it is set to 0, no content can be entered. If it is set to a decimal, the integer part is used. @returns { RichEditorAttribute } returns the instance of the RichEditorAttribute. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 18 dynamic |
 
 ## maxLines
 
@@ -700,7 +704,7 @@ The **RichEditor** component built with [RichEditorStyledStringOptions](arkts-ar
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[CopyEvent](arkts-arkui-richeditor-comp-copyevent-i.md)&gt; | Yes | User copy event. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[CopyEvent](arkts-arkui-richeditor-comp-copyevent-i.md)&gt; | Yes | User copy event. |
 
 ## onCut
 
@@ -726,7 +730,7 @@ The **RichEditor** component built with [RichEditorStyledStringOptions](arkts-ar
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[CutEvent](arkts-arkui-richeditor-comp-cutevent-i.md)&gt; | Yes | Defines a custom cut event. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[CutEvent](arkts-arkui-richeditor-comp-cutevent-i.md)&gt; | Yes | Defines a custom cut event. |
 
 ## onDeleteComplete
 
@@ -752,7 +756,8 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Triggered when deletion in the input method is completed.<br>**Since:** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Triggered when deletion in the input method is completed.<br>**Since:** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Triggered when deletion in the input method is completed.<br>**Since:** 12 |
 
 ## onDidChange
 
@@ -812,7 +817,7 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[TextRange](../arkts-apis/arkts-arkui-textrange-i.md)&gt; | Yes | **TextRange** indicates the text range for the current input. <br>Callback invoked when IME input is completed. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TextRange](../arkts-apis/arkts-arkui-textrange-i.md)&gt; | Yes | **TextRange** indicates the text range for the current input. <br>Callback invoked when IME input is completed. |
 
 ## onEditingChange
 
@@ -836,7 +841,7 @@ Triggered when the content editing state in the component changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;boolean&gt; | Yes | Callback invoked when the editing state changes. <br>true indicates the editing state, and false indicates the non-editing state. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt; | Yes | Callback invoked when the editing state changes. <br>true indicates the editing state, and false indicates the non-editing state. |
 
 ## onIMEInputComplete
 
@@ -864,7 +869,8 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)&gt; | Yes | [RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md) indicates the text span information after text input is complete. <br>Callback invoked after IME input is completed.<br>**Since:** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | [RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md) indicates the text span information after text input is complete. <br>Callback invoked after IME input is completed.<br>**Since:** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md)&gt; | Yes | [RichEditorTextSpanResult](arkts-arkui-richeditor-comp-richeditortextspanresult-i.md) indicates the text span information after text input is complete. <br>Callback invoked after IME input is completed.<br>**Since:** 12 |
 
 ## onPaste
 
@@ -890,6 +896,7 @@ Developers can use this method to override the default system behavior and imple
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used to subscribe to the pasted content.<br>**Since:** 11 |
 | callback | [PasteEventCallback](arkts-arkui-richeditor-comp-pasteeventcallback-t.md) | Yes | Callback used to subscribe to the pasted content.<br>**Since:** 12 |
 
 ## onReady
@@ -914,7 +921,8 @@ Triggered after the rich text component is initialized. After initialization, th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;void&gt; | Yes | Callback invoked when the initialization of the **RichEditor** component is complete.<br>**Since:** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the initialization of the **RichEditor** component is complete.<br>**Since:** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Callback invoked when the initialization of the **RichEditor** component is complete.<br>**Since:** 12 |
 
 ## onSelect
 
@@ -944,7 +952,8 @@ If the selection area needs to be detected in real time or the **RichEditor** co
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)&gt; | Yes | [RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md) indicates information about all the selected spans. <br>Callback invoked when content is selected.<br>**Since:** 12 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | [RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md) indicates information about all the selected spans. <br>Callback invoked when content is selected.<br>**Since:** 10 - 11 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md)&gt; | Yes | [RichEditorSelection](arkts-arkui-richeditor-comp-richeditorselection-i.md) indicates information about all the selected spans. <br>Callback invoked when content is selected.<br>**Since:** 12 |
 
 ## onSelectionChange
 
@@ -968,7 +977,7 @@ Triggered when the selection area or caret position changes in the editing state
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md)&gt; | Yes | [RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md) indicates the start and end positions of the content selection area. <br>Callback invoked when the content selection area changes or the caret position changes in the editing state. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md)&gt; | Yes | [RichEditorRange](arkts-arkui-richeditor-comp-richeditorrange-i.md) indicates the start and end positions of the content selection area. <br>Callback invoked when the content selection area changes or the caret position changes in the editing state. |
 
 ## onSubmit
 
@@ -1024,7 +1033,7 @@ Since API version 26.0.0, before the input box is about to bind the input method
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; &#124; undefined | Yes | Callback invoked before the component is bound to the input method. <br>When the value is undefined, the bound callback event is cleared. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; &#124; undefined | Yes | Callback invoked before the component is bound to the input method. <br>When the value is undefined, the bound callback event is cleared. |
 
 ## onWillChange
 
@@ -1054,7 +1063,7 @@ This callback is not supported when the **RichEditor** component built with [Ric
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md), boolean&gt; | Yes | [RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md) indicates the image and text change information. The **boolean** value indicates whether the image and text can be modified. **true**: The image and text can be modified. **false**: The image and text cannot be modified. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md), boolean&gt; | Yes | [RichEditorChangeValue](arkts-arkui-richeditor-comp-richeditorchangevalue-i.md) indicates the image and text change information. The **boolean** value indicates whether the image and text can be modified. **true**: The image and text can be modified. **false**: The image and text cannot be modified. |
 
 ## orphanCharOptimization
 
@@ -1161,7 +1170,7 @@ Sets the color of the scrollbar.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | Yes | Color of the scrollbar. <br>Default value: **'#66182431'**, displayed as gray. <br>Note: Invalid values are treated as the default value. |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | Yes | Color of the scrollbar. <br>Default value: **'#66182431'**, displayed as gray. <br>Note: Invalid values are treated as the default value. |
 
 ## selectedBackgroundColor
 

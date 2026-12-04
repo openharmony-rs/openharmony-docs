@@ -22,7 +22,7 @@ Whether to prevent the system default copy event.
 
 If omitted, the system default copy behavior is executed.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 

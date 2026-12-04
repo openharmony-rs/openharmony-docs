@@ -159,7 +159,8 @@ Stops an animation.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | No | Callback invoked when the animation stops.<br>**Since:** 18 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | No | Callback invoked when the animation stops.<br>**Since:** 7 - 17 |
+| callback | ?VoidCallback | No | Callback invoked when the animation stops.<br>**Since:** 18 |
 
 ## isFakeDragging
 

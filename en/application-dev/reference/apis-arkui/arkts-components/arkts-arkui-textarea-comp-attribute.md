@@ -246,7 +246,8 @@ Since API version 23, the custom keyboard can enable continuation through [setCu
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; ComponentContent &#124; undefined | Yes | Custom keyboard. When the value is set to undefined, the custom keyboard is closed.<br>**Since:** 22 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | Yes | Custom keyboard. When the value is set to undefined, the custom keyboard is closed.<br>**Since:** 10 - 21 |
+| value | [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) &#124; undefined | Yes | Custom keyboard. When the value is set to undefined, the custom keyboard is closed.<br>**Since:** 22 |
 | options | [KeyboardOptions](arkts-arkui-richeditor-comp-keyboardoptions-i.md) | No | Whether the custom keyboard supports the avoidance feature. If this parameter is not passed, the avoidance feature is not supported by default.<br>**Since:** 12 |
 
 ## decoration
@@ -317,9 +318,9 @@ When [disableMenuItems](../arkts-apis/arkts-arkui-arkui-uicontext-textmenucontro
 ellipsisMode(mode: Optional<EllipsisMode>)
 ```
 
-Sets the ellipsis position. The ellipsisMode attribute must be used together with [textOverflow](#textoverflow) set to TextOverflow.Ellipsis and [maxLines](#maxlines-1). Setting the ellipsisMode attribute alone does not take effect. If this API is not called, the default ellipsis position is EllipsisMode.END.
+Sets the ellipsis position. The ellipsisMode attribute must be used together with [textOverflow](#textoverflow) set to TextOverflow.Ellipsis and [maxLines](#maxlines). Setting the ellipsisMode attribute alone does not take effect. If this API is not called, the default ellipsis position is EllipsisMode.END.
 
-EllipsisMode.START and EllipsisMode.CENTER take effect only when [maxLines](#maxlines-1) is set to 1.
+EllipsisMode.START and EllipsisMode.CENTER take effect only when [maxLines](#maxlines) is set to 1.
 
 **Since:** 18
 
@@ -335,7 +336,7 @@ EllipsisMode.START and EllipsisMode.CENTER take effect only when [maxLines](#max
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| mode | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[EllipsisMode](../arkts-apis/arkts-arkui-ellipsismode-e.md)&gt; | Yes | Ellipsis position. It must be used together with [textOverflow](#textoverflow) set to TextOverflow.Ellipsis and [maxLines](#maxlines-1). Setting it alone does not take effect. <br>EllipsisMode.START and EllipsisMode.CENTER take effect only when maxLines is set to 1. |
+| mode | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[EllipsisMode](../arkts-apis/arkts-arkui-ellipsismode-e.md)&gt; | Yes | Ellipsis position. It must be used together with [textOverflow](#textoverflow) set to TextOverflow.Ellipsis and [maxLines](#maxlines). Setting it alone does not take effect. <br>EllipsisMode.START and EllipsisMode.CENTER take effect only when maxLines is set to 1. |
 
 ## enableAutoFill
 
@@ -695,6 +696,7 @@ Sets the font weight of the text. If the value is too large, the text may be tru
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; string | Yes | Font weight of the text. <br>For the number type, the value ranges from 100 to 900 at an interval of 100. A larger value indicates a heavier font weight. For the string type, only the string form of the number type value is supported, for example, "400", as well as "bold", "bolder", "lighter", "regular", and "medium", which correspond to the respective enum values in FontWeight. If the value is too large, the text may be truncated under certain fonts. If the value is out of the valid range or does not meet the interval requirement, 400 is used. <br>Since API version 20, the Resource type is supported.<br>**Since:** 7 - 19 |
 | value | number &#124; [FontWeight](../arkts-apis/arkts-arkui-fontweight-e.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Font weight of the text. <br>For the number type, the value ranges from 100 to 900 at an interval of 100. A larger value indicates a heavier font weight. For the string type, only the string form of the number type value is supported, for example, "400", as well as "bold", "bolder", "lighter", "regular", and "medium", which correspond to the respective enum values in FontWeight. If the value is too large, the text may be truncated under certain fonts. If the value is out of the valid range or does not meet the interval requirement, 400 is used. <br>Since API version 20, the Resource type is supported.<br>**Since:** 20 |
 
 ## halfLeading
@@ -729,7 +731,7 @@ heightAdaptivePolicy(value: TextHeightAdaptivePolicy)
 
 Sets how the text height is adapted. If this API is not called, the text height is adapted by default in the manner of TextHeightAdaptivePolicy.MAX_LINES_FIRST.
 
-When this parameter is set to TextHeightAdaptivePolicy.MAX_LINES_FIRST, the [maxLines](#maxlines-1) attribute is preferentially used to adjust the text height. If the layout size obtained by using the maxLines attribute exceeds the layout constraint, the font size is reduced within the range of [minFontSize](#minfontsize) and [maxFontSize](#maxfontsize) to display more text.
+When this parameter is set to TextHeightAdaptivePolicy.MAX_LINES_FIRST, the [maxLines](#maxlines) attribute is preferentially used to adjust the text height. If the layout size obtained by using the maxLines attribute exceeds the layout constraint, the font size is reduced within the range of [minFontSize](#minfontsize) and [maxFontSize](#maxfontsize) to display more text.
 
 When the component is set to the inline input style, the font size in the editing state may differ from that in the non-editing state.
 
@@ -956,7 +958,7 @@ Sets the line spacing of the text. If the value is not greater than 0, the defau
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Line spacing of the text. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Line spacing of the text. |
 
 ## lineSpacing
 
@@ -980,7 +982,7 @@ Sets the line spacing of the text. When LineSpacingOptions is not configured, li
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Line spacing of the text. If the value is not greater than 0, the default value 0 is used. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Line spacing of the text. If the value is not greater than 0, the default value 0 is used. |
 | options | [LineSpacingOptions](../arkts-apis/arkts-arkui-linespacingoptions-i.md) | No | Line spacing configuration options. |
 
 ## maxFontScale
@@ -1005,7 +1007,7 @@ Sets the maximum font scale factor of the text.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| scale | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Maximum font scale factor of the text. The undefined type is supported. <br>Value range: [1, +∞) <br>**Note:** <br>If the value is less than 1, it is processed as 1. Abnormal values do not take effect by default. <br>Before using this API, configure the configuration.json file and app.json5 file in the project. For details, see [Example 17: Setting the Minimum and Maximum Font Scale Factors](../../../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md#example-17-setting-the-minimum-and-maximum-font-scale-factors). |
+| scale | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;number &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md)&gt; | Yes | Maximum font scale factor of the text. The undefined type is supported. <br>Value range: [1, +∞) <br>**Note:** <br>If the value is less than 1, it is processed as 1. Abnormal values do not take effect by default. <br>Before using this API, configure the configuration.json file and app.json5 file in the project. For details, see [Example 17: Setting the Minimum and Maximum Font Scale Factors](../../../reference/apis-arkui/arkui-ts/ts-basic-components-textarea.md#example-17-setting-the-minimum-and-maximum-font-scale-factors). @returns { TextAreaAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform<br>**Since:** 20 |
 
 ## maxFontSize
 
@@ -1015,7 +1017,7 @@ maxFontSize(value: number | string | Resource)
 
 Sets the maximum font size for text display. The string type supports the string form of the value that the number type accepts, and can carry a unit, for example, "10" or "10fp".
 
-It must be used together with [minFontSize](#minfontsize) and [maxLines](#maxlines-1) or a layout size limit. Setting it alone does not take effect.
+It must be used together with [minFontSize](#minfontsize) and [maxLines](#maxlines) or a layout size limit. Setting it alone does not take effect.
 
 When adaptive font size takes effect, the fontSize setting does not take effect.
 
@@ -1170,7 +1172,7 @@ minFontSize(value: number | string | Resource)
 
 Sets the minimum font size for the text. The string type supports the string form of the value of the number type, and can carry a unit, for example, "10" or "10fp".
 
-This attribute must be used together with [maxFontSize](#maxfontsize) and [maxLines](#maxlines-1) or a layout size limit. Setting it alone does not take effect.
+This attribute must be used together with [maxFontSize](#maxfontsize) and [maxLines](#maxlines) or a layout size limit. Setting it alone does not take effect.
 
 When the adaptive font size takes effect, the fontSize setting does not take effect.
 
@@ -1248,6 +1250,7 @@ In this callback, if a cursor operation is performed, the developer needs to adj
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the current input text content changes.<br>**Since:** 7 - 11 |
 | callback | [EditableTextOnChangeCallback](../arkts-apis/arkts-arkui-editabletextonchangecallback-t.md) | Yes | Callback invoked when the current input text content changes.<br>**Since:** 12 |
 
 ## onContentScroll
@@ -1372,7 +1375,7 @@ Triggered when the deletion is complete.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md)&gt; | Yes | Callback invoked when the deletion is complete. <br>Tapping the clear button does not trigger the onDidDelete callback. <br>Only supported in the scenario where the system input method is used for input. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md)&gt; | Yes | Callback invoked when the deletion is complete. <br>Tapping the clear button does not trigger the onDidDelete callback. <br>Only supported in the scenario where the system input method is used for input. |
 
 ## onDidInsert
 
@@ -1406,7 +1409,7 @@ Triggered when input is completed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md)&gt; | Yes | Callback invoked when input is completed. <br>Only supported for input from the system input method. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md)&gt; | Yes | Callback invoked when input is completed. <br>Only supported for input from the system input method. |
 
 ## onEditChange
 
@@ -1556,7 +1559,7 @@ IMEClient is valid only during the execution of onWillAttachIME and cannot be ca
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; &#124; undefined | Yes | Triggered before the input box is about to attach the input method. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[IMEClient](../arkts-apis/arkts-arkui-imeclient-i.md)&gt; &#124; undefined | Yes | Triggered before the input box is about to attach the input method. |
 
 ## onWillChange
 
@@ -1592,7 +1595,7 @@ Triggered when the text content is about to change.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[EditableTextChangeValue](../arkts-apis/arkts-arkui-editabletextchangevalue-i.md), boolean&gt; | Yes | Callback invoked when the text content is about to change. <br>If true is returned, the change is applied normally. If false is returned, the current trigger is intercepted. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[EditableTextChangeValue](../arkts-apis/arkts-arkui-editabletextchangevalue-i.md), boolean&gt; | Yes | Callback invoked when the text content is about to change. <br>If true is returned, the change is applied normally. If false is returned, the current trigger is intercepted. |
 
 ## onWillCopy
 
@@ -1626,7 +1629,7 @@ Triggered before a copy operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string, boolean&gt; | Yes | Callback invoked before the copy operation. The callback parameter is the text content to be copied (string type). The callback returns a boolean value: true indicates that the text is allowed to be copied, and false indicates that the text is not allowed to be copied. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string, boolean&gt; | Yes | Callback invoked before the copy operation. The callback parameter is the text content to be copied (string type). The callback returns a boolean value: true indicates that the text is allowed to be copied, and false indicates that the text is not allowed to be copied. |
 
 ## onWillCut
 
@@ -1660,7 +1663,7 @@ Triggered before a cut operation is performed.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;string, boolean&gt; | Yes | Callback invoked before the cut operation. The callback parameter is the text content to be cut (string type). The callback returns a boolean value: true indicates that the text is allowed to be cut, and false indicates that the text is not allowed to be cut. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;string, boolean&gt; | Yes | Callback invoked before the cut operation. The callback parameter is the text content to be cut (string type). The callback returns a boolean value: true indicates that the text is allowed to be cut, and false indicates that the text is not allowed to be cut. |
 
 ## onWillDelete
 
@@ -1698,7 +1701,7 @@ Tapping the clear button does not trigger the onWillDelete callback.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md), boolean&gt; | Yes | Callback invoked when a deletion is about to occur. <br>Returning true indicates a normal deletion, and returning false indicates that the deletion is not performed. <br>This callback is not triggered during preview and candidate word operations. Tapping the clear button does not trigger the onDidDelete callback. <br>Only supported in the scenario where the system input method is used. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[DeleteValue](../arkts-apis/arkts-arkui-deletevalue-i.md), boolean&gt; | Yes | Callback invoked when a deletion is about to occur. <br>Returning true indicates a normal deletion, and returning false indicates that the deletion is not performed. <br>This callback is not triggered during preview and candidate word operations. Tapping the clear button does not trigger the onDidDelete callback. <br>Only supported in the scenario where the system input method is used. |
 
 ## onWillInsert
 
@@ -1732,7 +1735,7 @@ Triggers this callback when text is about to be inserted.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md), boolean&gt; | Yes | Callback invoked when text is about to be inserted. <br>Returning true indicates normal insertion, and returning false indicates no insertion. <br>This callback is not triggered during preview and candidate word operations. <br>It is supported only in the scenario of input through the system input method. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[InsertValue](../arkts-apis/arkts-arkui-insertvalue-i.md), boolean&gt; | Yes | Callback invoked when text is about to be inserted. <br>Returning true indicates normal insertion, and returning false indicates no insertion. <br>This callback is not triggered during preview and candidate word operations. <br>It is supported only in the scenario of input through the system input method. |
 
 ## orphanCharOptimization
 
@@ -1852,7 +1855,7 @@ Sets the color of the scrollbar. If this API is not called, the default scrollba
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| thumbColor | ColorMetrics &#124; undefined | Yes | Color of the scrollbar. |
+| thumbColor | [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md) &#124; undefined | Yes | Color of the scrollbar. |
 
 ## selectedBackgroundColor
 
@@ -2082,7 +2085,7 @@ Sets the width of the text stroke. When both the strokeWidth attribute and [shad
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | Yes | Width of the text stroke. When the unit attribute of the LengthMetrics object is LengthUnit.PERCENT, this setting does not take effect and the default value is used. <br>If the value is less than 0, solid text is displayed; if the value is greater than 0, hollow text is displayed. |
+| width | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | Yes | Width of the text stroke. <br>If the value is less than 0, solid text is displayed; if the value is greater than 0, hollow text is displayed. |
 
 ## style
 
@@ -2196,11 +2199,11 @@ textOverflow(value: TextOverflow)
 
 Sets how the text is displayed when it is too long. If this API is not called, the default display mode for overlong text is TextOverflow.Clip.
 
-In inline mode, the truncation effect of [maxLines](#maxlines-1) takes effect only when textOverflow is actively configured. If it is not configured, the text is not truncated by default.
+In inline mode, the truncation effect of [maxLines](#maxlines) takes effect only when textOverflow is actively configured. If it is not configured, the text is not truncated by default.
 
 Text is truncated by character. For example, English text is truncated by word as the minimum unit. To truncate by letter, set [wordBreak](../arkts-apis/arkts-arkui-wordbreak-e.md) to WordBreak.BREAK_ALL.
 
-When textOverflow is set to TextOverflow.None, TextOverflow.Clip, or TextOverflow.Ellipsis, it must be used together with [maxLines](#maxlines-1); setting it alone does not take effect. Setting TextOverflow.None has the same effect as TextOverflow.Clip.
+When textOverflow is set to TextOverflow.None, TextOverflow.Clip, or TextOverflow.Ellipsis, it must be used together with [maxLines](#maxlines); setting it alone does not take effect. Setting TextOverflow.None has the same effect as TextOverflow.Clip.
 
 > **NOTE:** 
 > 

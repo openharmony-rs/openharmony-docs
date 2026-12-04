@@ -34,7 +34,7 @@ AnimatedDrawableDescriptor的构造函数。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
-<!--Device-AnimatedDrawableDescriptor-constructor(pixelMaps: Array&lt;image.PixelMap&gt;, options?: AnimationOptions)--><!--Device-AnimatedDrawableDescriptor-constructor(pixelMaps: Array&lt;image.PixelMap&gt;, options?: AnimationOptions)-End-->
+<!--Device-AnimatedDrawableDescriptor-constructor(pixelMaps: Array<image.PixelMap>, options?: AnimationOptions)--><!--Device-AnimatedDrawableDescriptor-constructor(pixelMaps: Array<image.PixelMap>, options?: AnimationOptions)-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -44,38 +44,6 @@ AnimatedDrawableDescriptor的构造函数。
 | --- | --- | --- | --- |
 | pixelMaps | Array&lt;[image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)&gt; | 是 | PixelMap 数组类型参数，存储 PixelMap 图片数据。 |
 | options | [AnimationOptions](arkts-arkui-arkui-drawabledescriptor-animationoptions-i.md) | 否 | 动画控制选项。 |
-
-**示例**
-
-```TypeScript
-import { AnimationOptions, AnimatedDrawableDescriptor } from '@kit.ArkUI';
-import { fileUri } from '@kit.CoreFileKit';
-
-@Entry
-@Component
-struct Example {
-  options: AnimationOptions = { duration: 1000, iterations: -1, autoPlay: false };
-  // 支持传入file://xx沙箱路径和应用资源Resource。
-  @State animated1: AnimatedDrawableDescriptor = new AnimatedDrawableDescriptor($r('app.media.gif'), this.options);
-  @State animated2: AnimatedDrawableDescriptor | undefined = undefined;
-
-  aboutToAppear() {
-    let files = this.getUIContext().getHostContext()?.filesDir
-    let originPath = files + "/flower.gif"
-    let resultPath = fileUri.getUriFromPath(originPath)
-    this.animated2 = new AnimatedDrawableDescriptor(resultPath, { iterations: -1 })
-  }
-
-  build() {
-    Column() {
-      Row() {
-        Image(this.animated1).width(100).height(100)
-        Image(this.animated2).width(100).height(100)
-      }
-    }
-  }
-}
-```
 
 ## constructor
 
@@ -91,7 +59,7 @@ AnimatedDrawableDescriptor的构造函数。
 
 **原子化服务API：** 从API版本21开始，该接口支持在原子化服务中使用。
 
-<!--Device-AnimatedDrawableDescriptor-constructor(src: ResourceStr | Array&lt;image.PixelMap&gt;, options?: AnimationOptions)--><!--Device-AnimatedDrawableDescriptor-constructor(src: ResourceStr | Array&lt;image.PixelMap&gt;, options?: AnimationOptions)-End-->
+<!--Device-AnimatedDrawableDescriptor-constructor(src: ResourceStr | Array<image.PixelMap>, options?: AnimationOptions)--><!--Device-AnimatedDrawableDescriptor-constructor(src: ResourceStr | Array<image.PixelMap>, options?: AnimationOptions)-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -99,7 +67,7 @@ AnimatedDrawableDescriptor的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| src | [ResourceStr](arkts-arkui-resourcestr-t.md) &#124; Array&lt;[image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)&gt; | 是 | 动图资源地址或者[PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)对象构成的数组。<br> ResourceStr当前支持的范围：应用资源Resource，沙箱路径（file://&lt;bundleName&gt;/&lt;sandboxPath&gt;），BASE64字符串。 |
+| src | [ResourceStr](arkts-arkui-resourcestr-t.md) &#124; Array&lt;[image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)&gt; | 是 | 动图资源地址或者[PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md)对象构成的数组。<br> ResourceStr当前支持的范围：应用资源Resource，沙箱路径（file://<bundleName>/<sandboxPath>），BASE64字符串。 |
 | options | [AnimationOptions](arkts-arkui-arkui-drawabledescriptor-animationoptions-i.md) | 否 | 动画控制参数。 |
 
 **示例**
@@ -166,7 +134,7 @@ getAnimationController(id?: string): AnimationController | undefined
 
 **示例**
 
-Image组件与AnimatedDrawableDescriptor保持1比1持有关系，示例代码如下。
+[Image](../arkui-ts/ts-basic-components-image.md)组件与AnimatedDrawableDescriptor保持1比1持有关系，示例代码如下。
 
 ```TypeScript
 import { AnimationOptions, AnimatedDrawableDescriptor, AnimationController } from '@kit.ArkUI';
@@ -200,7 +168,7 @@ struct Example {
 }
 ```
 
-Image组件与AnimatedDrawableDescriptor保持1比N持有关系，示例代码如下。
+[Image](../arkui-ts/ts-basic-components-image.md)组件与AnimatedDrawableDescriptor保持1比N持有关系，示例代码如下。
 
 ```TypeScript
 import { AnimationOptions, AnimatedDrawableDescriptor, AnimationController } from '@kit.ArkUI';

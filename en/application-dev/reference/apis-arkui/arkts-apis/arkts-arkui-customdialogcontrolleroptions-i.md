@@ -31,24 +31,6 @@ Defines the style of the custom dialog box.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## cancel
-
-```TypeScript
-cancel?: () => void
-```
-
-Callback invoked when the dialog box is closed after the Back button or mask is touched or the Esc key is pressed.
-
-**Since:** 7
-
-**Model restriction:** This API can be used in both the stage model and FA model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-CustomDialogControllerOptions-cancel?: () => void--><!--Device-CustomDialogControllerOptions-cancel?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## adaptToHandedness
 
 ```TypeScript
@@ -57,7 +39,7 @@ adaptToHandedness?: HandednessFollowMode
 
 Whether and how the dialog adapts to the handedness. FOLLOW_ANCHOR: the dialog is offset towards the position of the component that triggers it (the last interacted component); falls back to the current layout when no trigger component exists. FOLLOW_GRIP_HAND: the dialog is offset towards the grip hand (the hand holding the device, distinguished from the operating hand) reported by the awareness platform; falls back to the current layout when unavailable.
 
-**Type:** HandednessFollowMode
+**Type:** [HandednessFollowMode](arkts-arkui-arkui-dialog-handednessfollowmode-e.md)
 
 **Default:** HandednessFollowMode.NONE
 
@@ -223,7 +205,7 @@ Default value: **Color.Black**
 
 **borderColor** must be used with **borderWidth** in pairs.
 
-**Type:** [ResourceColor](arkts-arkui-resourcecolor-t.md) &#124; EdgeColors
+**Type:** [ResourceColor](arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](arkts-arkui-edgecolors-t.md)
 
 **Since:** 12
 
@@ -247,7 +229,7 @@ Default value: **BorderStyle.Solid**
 
 **borderStyle** must be used with **borderWidth** in pairs.
 
-**Type:** [BorderStyle](arkts-arkui-borderstyle-e.md) &#124; EdgeStyles
+**Type:** [BorderStyle](arkts-arkui-borderstyle-e.md) &#124; [EdgeStyles](arkts-arkui-edgestyles-t.md)
 
 **Since:** 12
 
@@ -275,7 +257,7 @@ When set to a percentage, the value defines the border width as a percentage of 
 
 If the left and right borders are greater than its width, or the top and bottom borders are greater than its height, the dialog box may not display as expected.
 
-**Type:** [Dimension](arkts-arkui-dimension-t.md) &#124; EdgeWidths
+**Type:** [Dimension](arkts-arkui-dimension-t.md) &#124; [EdgeWidths](arkts-arkui-edgewidths-t.md)
 
 **Since:** 12
 
@@ -313,6 +295,26 @@ To listen for data changes in the builder, use the @Link or @Consume decorator; 
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## cancel
+
+```TypeScript
+cancel?: () => void
+```
+
+Callback invoked when the dialog box is closed after the Back button or mask is touched or the Esc key is pressed.
+
+**Type:** () =&gt; void
+
+**Since:** 7
+
+**Model restriction:** This API can be used in both the stage model and FA model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-CustomDialogControllerOptions-cancel?: () => void--><!--Device-CustomDialogControllerOptions-cancel?: () => void-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## closeAnimation
 
 ```TypeScript
@@ -343,6 +345,26 @@ For page transition, you are advised to use the default close animation.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect?: ColorFilter
+```
+
+Adds a color filter effect to the dialog content. The color filter transforms pixels through a 4x5 color matrix, which can be used to implement visual effects such as eye-care mode and color temperature adjustment. The value is a [ColorFilter] object.
+
+**Type:** [ColorFilter](arkts-arkui-colorfilter-c.md)
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-CustomDialogControllerOptions-colorFilterEffect?: ColorFilter--><!--Device-CustomDialogControllerOptions-colorFilterEffect?: ColorFilter-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## cornerRadius
 
 ```TypeScript
@@ -357,7 +379,7 @@ Default value: **{ topLeft: '32vp', topRight: '32vp', bottomLeft: '32vp', bottom
 
 Note: The default corner radius of the background is 32 vp. This attribute must be used together with the [borderRadius](../arkts-components/arkts-arkui-common-comp-commonmethod-c.md#borderradius-1) attribute.
 
-**Type:** [Dimension](arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](arkts-arkui-borderradiuses-t.md)
+**Type:** [Dimension](arkts-arkui-dimension-t.md) &#124; BorderRadiuses
 
 **Since:** 10
 
@@ -653,7 +675,7 @@ How the dialog box avoids the soft keyboard when it is brought up.
 
 Default value: **KeyboardAvoidMode.DEFAULT**
 
-**Type:** KeyboardAvoidMode
+**Type:** [KeyboardAvoidMode](arkts-arkui-arkui-uicontext-keyboardavoidmode-e.md)
 
 **Default:** KeyboardAvoidMode.DEFAULT
 
@@ -805,7 +827,7 @@ Offset of the dialog box relative to the alignment position.
 
 Default value: **{dx: 0, dy: 0}**
 
-**Type:** [Offset](arkts-arkui-offset-t.md)
+**Type:** Offset
 
 **Since:** 7
 
@@ -835,7 +857,7 @@ The settings take effect next time the dialog box appears.
 4. If the dialog box is dismissed before its entrance animation is finished, the animation will be interrupted,
 and **onDidAppear** will not be triggered.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 19
 
@@ -859,7 +881,7 @@ Event callback after the dialog box disappears.
 
 1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; onWillDisappear &gt; onDidDisappear.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 19
 
@@ -884,7 +906,7 @@ Event callback when the dialog box is about to appear.
 1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; onWillDisappear &gt; onDidDisappear.
 2. You can set the callback event for changing the dialog box display effect in **onWillAppear**. The settings take effect next time the dialog box appears.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 19
 
@@ -908,7 +930,7 @@ Event callback when the dialog box is about to disappear.
 
 1. The normal timing sequence is as follows: onWillAppear &gt; onDidAppear &gt; onWillDisappear &gt; onDidDisappear.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 19
 
@@ -934,7 +956,7 @@ Callback for interactive closure of the dialog box.
 the user touches the mask or the Back button, presses the Esc key, or swipes left or right on the screen. The **reason** parameter in the callback is used to determine whether the dialog box can be closed. The reason returned by the component does not support the value **CLOSE_BUTTON**.
 2. In the **onWillDismiss** callback, another **onWillDismiss** callback is not allowed.
 
-**Type:** Callback&lt;[DismissDialogAction](arkts-arkui-dismissdialogaction-i.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[DismissDialogAction](arkts-arkui-customdialog-comp-dismissdialogaction-i.md)&gt;
 
 **Since:** 12
 

@@ -64,6 +64,7 @@ import { window } from '@kit.ArkUI';
 | [minimizeAll](arkts-arkui-window-minimizeall-f-sys.md#minimizeall-1) | 最小化指定ID的屏幕中的所有主窗口。 |
 | [minimizeAll](arkts-arkui-window-minimizeall-f-sys.md#minimizeall-2) | 最小化指定ID的屏幕中的所有主窗口，使用Promise异步回调。 |
 | [minimizeAllWithExclusion](arkts-arkui-window-minimizeallwithexclusion-f-sys.md#minimizeallwithexclusion-1) | 最小化指定ID的屏幕中除指定窗口之外的所有主窗口，使用Promise异步回调。 |
+| [moveById](arkts-arkui-window-movebyid-f-sys.md#movebyid-1) | 移动指定窗口到目标位置。使用Promise异步回调。 |
 | [moveMainWindowToTargetDisplay](arkts-arkui-window-movemainwindowtotargetdisplay-f-sys.md#movemainwindowtotargetdisplay-1) | 将指定的主窗口迁移到指定的屏幕上。使用Promise异步回调。 |
 | [notifyScreenshotEvent](arkts-arkui-window-notifyscreenshotevent-f-sys.md#notifyscreenshotevent-1) | 通知屏幕截屏的事件类型，使用Promise异步回调。 |
 | [off('systemBarTintChange')](arkts-arkui-window-off-f-sys.md#offsystembartintchange) | 关闭状态栏、导航栏属性变化的监听。 |
@@ -72,6 +73,7 @@ import { window } from '@kit.ArkUI';
 | [on('systemBarTintChange')](arkts-arkui-window-on-f-sys.md#onsystembartintchange) | 开启状态栏、导航栏属性变化的监听。 |
 | [on('gestureNavigationEnabledChange')](arkts-arkui-window-on-f-sys.md#ongesturenavigationenabledchange) | 添加手势导航启用状态变化的监听。 |
 | [on('waterMarkFlagChange')](arkts-arkui-window-on-f-sys.md#onwatermarkflagchange) | 添加水印启用状态变化的监听。 |
+| [resizeById](arkts-arkui-window-resizebyid-f-sys.md#resizebyid-1) | 基于窗口左上角顶点改变指定窗口大小。使用Promise异步回调。 |
 | [setGestureNavigationEnabled](arkts-arkui-window-setgesturenavigationenabled-f-sys.md#setgesturenavigationenabled-1) | 设置手势导航启用状态。使用callback异步回调。系统出于安全的考虑，不会干预手势的禁用和恢复。应用调用本接口禁用手势后异常退出的情况下，如果想要恢复手势，需自行实现自动拉起机制并再次调用本接口恢复手势。 |
 | [setGestureNavigationEnabled](arkts-arkui-window-setgesturenavigationenabled-f-sys.md#setgesturenavigationenabled-2) | 设置手势导航启用状态。使用Promise异步回调。系统出于安全的考虑，不会干预手势的禁用和恢复。应用调用本接口禁用手势后异常退出的情况下，如果想要恢复手势，需自行实现自动拉起机制并再次调用本接口恢复手势。 |
 | [setSpecificSystemWindowZIndex](arkts-arkui-window-setspecificsystemwindowzindex-f-sys.md#setspecificsystemwindowzindex-1) | 设置系统窗口的窗口层级。使用Promise异步回调。 |
@@ -89,6 +91,7 @@ import { window } from '@kit.ArkUI';
 | 名称 | 说明 |
 | --- | --- |
 | [AvoidArea](arkts-arkui-window-avoidarea-i.md) | 窗口内容的避让区域。 |
+| [AvoidAreaInsets](arkts-arkui-window-avoidareainsets-i.md) | 窗口的避让区边衬。 |
 | [AvoidAreaOptions](arkts-arkui-window-avoidareaoptions-i.md) | 系统避让区变化后返回当前避让区域以及避让区域类型。 |
 | [Configuration](arkts-arkui-window-configuration-i.md) | 创建子窗口或系统窗口时的参数。 |
 | [DecorButtonStyle](arkts-arkui-window-decorbuttonstyle-i.md) | 系统装饰栏按钮样式。 |

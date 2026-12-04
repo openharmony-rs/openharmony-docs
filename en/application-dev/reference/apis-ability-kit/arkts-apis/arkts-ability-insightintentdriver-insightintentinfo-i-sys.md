@@ -40,6 +40,34 @@ Bundle name of the application.
 
 **System API:** This is a system API.
 
+## cancellable
+
+```TypeScript
+readonly cancellable?: boolean
+```
+
+Whether the intent declares the cancellable capability, that is, the **cancellable** field in the intent definition (the **cancellable** field of the [insight_intent.json configuration file] (../../../application-models/insight-intent-config-development.md#description-of-the-insight_intentjson-file) for a configuration-file intent, or the decorator information for a decorator intent). Only intents that declare this capability are brought into the cancellation chain: their execution can be cancelled by the caller (through [ExecuteParam.cancellationSignal](arkts-ability-insightintentdriver-executeparam-i-sys.md#cancellationsignal)) and by the system (timeout and resource constraints). The caller can query this field before passing a cancellation signal to [execute](arkts-ability-insightintentdriver-execute-f-sys.md): passing a signal for an intent that does not declare the capability is synchronously rejected with 401 at the call site, and the execution is not dispatched to the implementer.
+
+The default value is **false**. Adding this field to an existing intent definition is backward compatible: intents that do not declare this field (or declare it as **false**) behave exactly the same as before, and existing configurations remain valid without migration.
+
+**Type:** boolean
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-InsightIntentInfo-readonly cancellable?: boolean--><!--Device-InsightIntentInfo-readonly cancellable?: boolean-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**System API:** This is a system API.
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
+
 ## developType
 
 ```TypeScript

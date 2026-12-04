@@ -35,7 +35,7 @@ function getAllPluginInfo(hostBundleName: string, userId?: number): Promise<Arra
 
 | 类型 | 说明 |
 | --- | --- |
-| Promise&lt;Array&lt;PluginBundleInfo&gt;&gt; | Promise对象，返回Array<PluginBundleInfo>。 |
+| Promise&lt;Array&lt;[PluginBundleInfo](arkts-ability-pluginbundleinfo-i.md)&gt;&gt; | Promise对象，返回Array<PluginBundleInfo>。 |
 
 **错误码：**
 

@@ -42,6 +42,7 @@ import { bundleManager } from '@kit.MDMKit';
 | [getInstalledBundleList](arkts-mdm-bundlemanager-getinstalledbundlelist-f.md#getinstalledbundlelist-2) | Obtains the list of applications installed by a specified user based on the specified **bundleInfoGetFlag**. This API uses a promise to return the result. |
 | [getInstalledBundleStorageStats](arkts-mdm-bundlemanager-getinstalledbundlestoragestats-f.md#getinstalledbundlestoragestats-1) | Obtains the storage usage of installed applications of a specified user on a device. This API uses a promise to return the result. |
 | [install](arkts-mdm-bundlemanager-install-f.md#install-3) | Installs specified applications. This API uses a promise to return the result. |
+| [installExistedApp](arkts-mdm-bundlemanager-installexistedapp-f.md#installexistedapp-1) | Install an existing app for a specified user. |
 | [installForResult](arkts-mdm-bundlemanager-installforresult-f.md#installforresult-1) | Installs the application bundle in the specified path and returns the installation result. This API uses a promise to return the result. |
 | [installMarketApps](arkts-mdm-bundlemanager-installmarketapps-f.md#installmarketapps-1) | Downloads and installs an application from AppGallery. |
 | [removeAllowedInstallBundlesSync](arkts-mdm-bundlemanager-removeallowedinstallbundlessync-f.md#removeallowedinstallbundlessync-1) | Removes the applications that can be installed by the current or specified user. |

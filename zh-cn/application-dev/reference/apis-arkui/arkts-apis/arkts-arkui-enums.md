@@ -34,7 +34,7 @@
 | [CopyOptions](arkts-arkui-copyoptions-e.md) | 剪贴板复制范围。 |
 | [CrownAction](arkts-arkui-crownaction-e.md) | 旋转表冠动作。 |
 | [CrownSensitivity](arkts-arkui-crownsensitivity-e.md) | 旋转表冠灵敏度。 |
-| [Curve](arkts-arkui-curve-e.md) | 插值曲线，动效请参考<!--RP1-->贝塞尔曲线<!--RP1End-->。 |
+| [Curve](arkts-arkui-curve-e.md) | 插值曲线，动效请参考<!--RP1-->[贝塞尔曲线](../../../../design/ux-design/animation-attributes.md)<!--RP1End-->。 |
 | [DialogButtonStyle](arkts-arkui-dialogbuttonstyle-e.md) | 弹窗按钮的样式。 |
 | [DialogDisplayMode](arkts-arkui-dialogdisplaymode-e.md) | 弹窗在子窗口中的显示模式。 |
 | [Direction](arkts-arkui-direction-e.md) | 定义元素水平布局的方向。 |
@@ -110,6 +110,7 @@
 | [TextSelectableMode](arkts-arkui-textselectablemode-e.md) | 文本可选择、可获焦状态。 |
 | [TipsAnchorType](arkts-arkui-tipsanchortype-e.md) | 指定Tips跟随类型。 |
 | [TitleHeight](arkts-arkui-titleheight-e.md) | 设置标题栏的推荐高度。 |
+| [TouchPadEventPhase](arkts-arkui-touchpadeventphase-e.md) | 定义触控板事件的阶段。 |
 | [TouchType](arkts-arkui-touchtype-e.md) | 定义触摸操作的触发状态类型。 |
 | [TransitionType](arkts-arkui-transitiontype-e.md) | 指定该转场样式生效的场景。 |
 | [VerticalAlign](arkts-arkui-verticalalign-e.md) | 定义子组件在垂直方向上的对齐格式。 |
@@ -128,4 +129,5 @@
 | [ColorSpace](arkts-arkui-colorspace-e-sys.md) | 定义了颜色空间的类型，用于指定颜色显示的模式。 |
 | [EdgeLightPosition](arkts-arkui-edgelightposition-e-sys.md) | 边缘流光位置。 |
 | [IlluminatedType](arkts-arkui-illuminatedtype-e-sys.md) | 定义光照类型，用于指定组件是否可以被光源照亮以及被照亮的类型。 |
+| [VibrancyMode](arkts-arkui-vibrancymode-e-sys.md) | 定义提亮压暗模式，指定是否对内容使用提亮或压暗效果，以提升通透材质背景下的可读性。 |
 <!--DelEnd-->

@@ -32,11 +32,5 @@ function steps(count: number, end: boolean): string
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| count | number | 是 | 阶梯的数量，需要为正整数。<br>取值范围：[1, +∞) <br>**说明：** <br>设置小于1的值时，按值为1处理。 |
-| end | boolean | 是 | 在每个间隔的起点或终点发生阶跃变化。<br>-true：在终点发生阶跃变化。<br>-false：在起点发生阶跃变化。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| string | 返回阶梯曲线对象。 |
+| count | number | 是 | 阶梯的数量，需要为正整数。<br>取值范围：[1, +∞) <br>**说明：** <br>设置小于1的值时，按值为1处理。 @param { boolean } end - 在每个间隔的起点或终点发生阶跃变化。<br>-true：在终点发生阶跃变化。<br>-false：在起点发生阶跃变化。 @returns { string } 返回阶梯曲线对象。 @syscap SystemCapability.ArkUI.ArkUI.Full @since 7 dynamiconly @deprecated since 9 @useinstead stepsCurve |
+| end | boolean | 是 |  |

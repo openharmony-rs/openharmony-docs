@@ -4,7 +4,7 @@
 export declare class ToolBarV2StyleConfigs
 ```
 
-定义工具栏的样式配置。
+Defines the style configuration for the toolbar.
 
 **Since:** 26.1.0
 
@@ -17,7 +17,7 @@ export declare class ToolBarV2StyleConfigs
 ## Modules to Import
 
 ```TypeScript
-import { ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions, ToolBarV2ItemIconType, ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions, ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item, AdvancedToolBarV2ItemOptions, AdvancedToolBarV2Modifier, BarBackgroundVisibility, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions, ToolBarV2ItemPlacement, ToolBarV2OverflowMenuStyle, ToolBarV2PaddingOptions, ToolBarV2StyleConfigs, ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle } from '@kit.ArkUI';
+import { ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, ToolBarV2ItemText, ToolBarV2ItemTextOptions, ToolBarV2ItemIconType, ToolBarV2ItemImage, ToolBarV2ItemImageOptions, ToolBarV2, ToolBarV2Item, ToolBarV2ItemOptions, AdvancedToolBarV2ItemParams, ToolBarV2ResizeConfigsOptions, ToolBarV2ResizeConfigs, ToolBarV2ResizeMode, ToolBarV2Modifier, ToolBarV2ItemAction, AdvancedToolBarV2Item, AdvancedToolBarV2ItemOptions, AdvancedToolBarV2Modifier, BarBackgroundVisibility, ToolBarV2ItemGroupStyle, ToolBarV2ItemGroupStyleOptions, ToolBarV2ItemPlacement, ToolBarV2OverflowMenuStyle, ToolBarV2PaddingOptions, ToolBarV2StyleConfigs, ToolBarV2StyleOptions, ToolBarV2TitleConfigs, ToolBarV2TitleOptions, ToolBarV2TitleStyle, ToolBarV2TitleStyleOptions, ToolBarV2MaterialStyle } from '@kit.ArkUI';
 ```
 
 ## constructor
@@ -26,7 +26,7 @@ import { ToolBarV2ItemState, ToolBarV2SymbolGlyph, ToolBarV2SymbolGlyphOptions, 
 constructor(options?: ToolBarV2StyleOptions)
 ```
 
-构造ToolBarV2StyleConfigs实例。
+Constructs a ToolBarV2StyleConfigs instance.
 
 **Since:** 26.1.0
 
@@ -42,7 +42,7 @@ constructor(options?: ToolBarV2StyleOptions)
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| options | [ToolBarV2StyleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleoptions-i.md) | No | 构造函数选项。 |
+| options | [ToolBarV2StyleOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2styleoptions-i.md) | No | Constructor options. |
 
 ## backgroundBlurStyle
 
@@ -50,7 +50,7 @@ constructor(options?: ToolBarV2StyleOptions)
 backgroundBlurStyle?: BlurStyle
 ```
 
-工具栏背景模糊样式。默认值：undefined。值为undefined或不设置时，无模糊效果。
+Background blur style of the toolbar. Default value: undefined.
 
 **Type:** [BlurStyle](../arkts-components/arkts-arkui-common-comp-blurstyle-e.md)
 
@@ -72,7 +72,7 @@ backgroundBlurStyle?: BlurStyle
 backgroundColor?: ColorMetrics
 ```
 
-工具栏背景颜色。默认值：undefined。值为undefined或不设置时，默认为$r('sys.color.comp_background_primary')。
+Background color of the toolbar. Default value: $r('sys.color.comp_background_primary').
 
 **Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
@@ -94,7 +94,7 @@ backgroundColor?: ColorMetrics
 borderColor?: ColorMetrics
 ```
 
-工具栏的边框颜色。默认值：undefined。值为undefined或不设置时，无颜色。
+Border color of the toolbar. Default value: undefined.
 
 **Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
@@ -116,7 +116,7 @@ borderColor?: ColorMetrics
 borderRadius?: LengthMetrics
 ```
 
-工具栏的边框圆角半径。默认值：undefined。值为undefined或不设置时，圆角半径为工具栏交叉轴长度的一半。
+Border radius of the toolbar. Default value: undefined.
 
 **Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
@@ -138,7 +138,7 @@ borderRadius?: LengthMetrics
 borderWidth?: LengthMetrics
 ```
 
-工具栏的边框宽度。默认值：undefined。值为undefined或不设置时，无宽度。
+Border width of the toolbar. Default value: undefined.
 
 **Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
@@ -160,7 +160,7 @@ borderWidth?: LengthMetrics
 fontSize?: LengthMetrics
 ```
 
-工具栏项里的文本的默认字体大小。默认值：undefined。值为undefined或不设置时，字体大小为$r('sys.float.ohos_id_text_size_caption')。
+Font size of the toolbar item text. Default value: $r('sys.float.ohos_id_text_size_caption').
 
 **Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
@@ -182,7 +182,7 @@ fontSize?: LengthMetrics
 groupSpace?: LengthMetrics
 ```
 
-工具栏的组间距。工具栏分组与分组之间、分组与独立项之间的间距。默认值: undefined。值为undefined或不设置时,默认间距为12vp，取值范围在[8vp, 20vp]。
+Spacing between item groups. Default value: 12vp, value range [8vp, 20vp], clamped to the boundary when out of range.
 
 **Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
@@ -204,7 +204,7 @@ groupSpace?: LengthMetrics
 itemSize?: Size
 ```
 
-工具栏的项的大小。默认值：undefined。值为undefined或不设置时，主轴长56vp，交叉轴长48vp。
+Item size of the toolbar items. Default value: mainAxis 56vp x crossAxis 48vp. When horizontal: 56vp(width) x 48vp(height). When vertical: 48vp(width) x 56vp(height).
 
 **Type:** Size
 
@@ -226,7 +226,7 @@ itemSize?: Size
 padding?: ToolBarV2PaddingOptions
 ```
 
-工具栏内边距。
+Toolbar padding. Each edge can be set independently. Default value: undefined.
 
 **Type:** [ToolBarV2PaddingOptions](arkts-arkui-arkui-advanced-toolbarv2-toolbarv2paddingoptions-i.md)
 
@@ -248,7 +248,7 @@ padding?: ToolBarV2PaddingOptions
 stateEffect?: boolean
 ```
 
-是否使能按压效果。默认值：true。
+Whether to enable the pressed-state effect. Default value: true.
 
 **Type:** boolean
 

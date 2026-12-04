@@ -82,7 +82,7 @@ adId: string
 
 Ad slot ID.
 
-Note: The getAdRequestBody API can omit this parameter.
+Note: The [getAdRequestBody](arkts-ads-advertising-getadrequestbody-f.md) API can omit this parameter.
 
 **Type:** string
 

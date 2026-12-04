@@ -339,10 +339,6 @@ Creates a **PhotoOutput** instance. This API returns the result synchronously.
 | --- | --- |
 | [7400101](../errorcode-camera.md#7400101-invalid-parameter) | Parameter missing or parameter type incorrect. |
 
-**Examples**
-
-See [createPhotoOutput](#createphotooutput)
-
 ## createPreviewOutput
 
 ```TypeScript

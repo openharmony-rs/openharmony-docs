@@ -51,6 +51,14 @@ AbilityComponent(value: { want: import('../api/@ohos.app.ability.Want').default 
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [AbilityComponentAttribute](arkts-arkui-abilitycomponent-comp-attribute.md#abilitycomponentattribute系统接口) | 定义AbilityComponent的属性函数。 |
+<!--DelEnd-->
+
+<!--Del-->
 ## 示例
 
 ```TypeScript

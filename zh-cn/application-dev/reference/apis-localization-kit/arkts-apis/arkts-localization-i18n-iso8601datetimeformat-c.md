@@ -42,16 +42,6 @@ public constructor(options?: ISO8601DateTimeFormatOptions)
 | --- | --- | --- | --- |
 | options | [ISO8601DateTimeFormatOptions](arkts-localization-i18n-iso8601datetimeformatoptions-i.md) | 否 | 符合ISO 8601标准的日期格式化对象创建时的配置项。默认值：所有属性都取默认值时的配置项。 |
 
-**示例**
-
-```TypeScript
-let formatter = new i18n.ISO8601DateTimeFormat({
-  dateFormat: 'calendar',
-  timePrecision: 'minutes',
-  separatorStyle: 'extended'
-});
-```
-
 ## format
 
 ```TypeScript
@@ -81,14 +71,3 @@ public format(date: Date): string
 | 类型 | 说明 |
 | --- | --- |
 | string | 符合ISO8601标准的时间日期字符串。 |
-
-**示例**
-
-```TypeScript
-let formatter = new i18n.ISO8601DateTimeFormat({
-  dateFormat: 'calendar',
-  timePrecision: 'minutes',
-  separatorStyle: 'extended'
-});
-let result = formatter.format(new Date(2026, 2, 15, 12, 0, 0));
-```

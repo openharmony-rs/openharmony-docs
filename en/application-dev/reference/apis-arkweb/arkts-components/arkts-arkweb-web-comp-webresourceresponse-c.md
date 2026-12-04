@@ -294,6 +294,7 @@ Sets the response data.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| data | string &#124; number &#124; Resource | Yes | The response data. string type indicates strings in HTML format. number type indicates file handle. Resource type indicates $rawfile resource.<br>**Since:** 9 - 10 |
 | data | string &#124; number &#124; Resource &#124; ArrayBuffer | Yes | The response data. string type indicates strings in HTML format. number type indicates file handle. Resource type indicates $rawfile resource. ArrayBuffer type indicates binary data.<br>**Since:** 11 |
 
 ## setResponseEncoding

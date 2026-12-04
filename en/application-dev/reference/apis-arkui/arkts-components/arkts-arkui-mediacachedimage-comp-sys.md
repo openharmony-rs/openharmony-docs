@@ -24,9 +24,17 @@ Image resource to be obtained.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| src | [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; DrawableDescriptor &#124; [ASTCResource](arkts-arkui-mediacachedimage-comp-astcresource-i-sys.md) | Yes |  |
+| src | [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [DrawableDescriptor](../arkts-apis/arkts-arkui-arkui-drawabledescriptor-drawabledescriptor-c.md) &#124; [ASTCResource](arkts-arkui-mediacachedimage-comp-astcresource-i-sys.md) | Yes |  |
 
 ## Summary
+
+<!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [MediaCachedImageAttribute](arkts-arkui-mediacachedimage-comp-attribute.md#mediacachedimageattribute-system-api) | Attributes of MediaCachedImage inherited from ImageAttribute. |
+<!--DelEnd-->
 
 <!--Del-->
 ### Interfaces(System API)

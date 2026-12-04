@@ -27,7 +27,7 @@ backButtonIcon(value: string | PixelMap | Resource | SymbolGlyphModifier)
 > 不支持通过[SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)对象的
 > [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize)属性修改图标大小、
 > [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy)属性修改动效、
-> [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect-1)属性修改动效类型。
+> [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect)属性修改动效类型。
 
 **起始版本：** 9
 
@@ -41,6 +41,7 @@ backButtonIcon(value: string | PixelMap | Resource | SymbolGlyphModifier)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | 是 | Icon of the back button in the title bar.<br>**适用版本：** 9 - 11 |
 | value | string &#124; [PixelMap](arkts-arkui-common-comp-pixelmap-t.md) &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) &#124; [SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md) | 是 | 标题栏中返回键图标。<br>**适用版本：** 9 - 11 |
 
 ## backButtonIcon
@@ -58,7 +59,7 @@ backButtonIcon(icon: string | PixelMap | Resource | SymbolGlyphModifier, accessi
 > 不支持通过[SymbolGlyphModifier](arkts-arkui-common-comp-symbolglyphmodifier-t.md)对象的
 > [fontSize](arkts-arkui-symbolglyph-comp-attribute.md#fontsize)属性修改图标大小、
 > [effectStrategy](arkts-arkui-symbolglyph-comp-attribute.md#effectstrategy)属性修改动效、
-> [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect-1)属性修改动效类型。
+> [symbolEffect](arkts-arkui-symbolglyph-comp-attribute.md#symboleffect)属性修改动效类型。
 
 **起始版本：** 19
 
@@ -208,7 +209,7 @@ enableModeChangeAnimation(isEnabled: Optional<boolean>)
 enableToolBarAdaptation(enable: Optional<boolean>)
 ```
 
-设置是否启用Navigation和NavDestination的工具栏[toolbarConfiguration](#toolbarconfiguration)自适应能力。关闭此能力后，底部工具栏[toolbarConfiguration](#toolbarconfiguration)将不会再移动至页面右上角的菜单中。该接口不适配于自定义菜单，使用该接口需采用[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)接口来定义[菜单](#menus-1)。
+设置是否启用Navigation和NavDestination的工具栏[toolbarConfiguration](#toolbarconfiguration)自适应能力。关闭此能力后，底部工具栏[toolbarConfiguration](#toolbarconfiguration)将不会再移动至页面右上角的菜单中。该接口不适配于自定义菜单，使用该接口需采用[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)接口来定义[菜单](#menus)。
 
 **起始版本：** 19
 
@@ -328,7 +329,7 @@ hideTitleBar(value: boolean)
 hideTitleBar(hide: boolean, animated: boolean)
 ```
 
-设置是否隐藏标题栏。与[hideTitleBar](#hidetitlebar-1)相比，新增标题栏显隐时是否使用动画。
+设置是否隐藏标题栏。与[hideTitleBar](#hidetitlebar)相比，新增标题栏显隐时是否使用动画。
 
 **起始版本：** 13
 
@@ -375,7 +376,7 @@ hideToolBar(value: boolean)
 hideToolBar(hide: boolean, animated: boolean)
 ```
 
-设置是否隐藏工具栏。与[hideToolBar](#hidetoolbar-1)相比，新增工具栏显隐时是否使用动画。
+设置是否隐藏工具栏。与[hideToolBar](#hidetoolbar)相比，新增工具栏显隐时是否使用动画。
 
 **起始版本：** 13
 
@@ -457,7 +458,7 @@ menus(value: Array<NavigationMenuItem> | CustomBuilder)
 menus(items: Array<NavigationMenuItem> | CustomBuilder, options?: NavigationMenuOptions)
 ```
 
-设置页面右上角菜单。不设置时不显示菜单项。与[menus](#menus-1)相比，新增菜单选项。使用Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt; 写法时，竖屏最多支持显示3个图标，横屏最多支持显示5个图标，多余的图标会被放入自动生成的更多图标。
+设置页面右上角菜单。不设置时不显示菜单项。与[menus](#menus)相比，新增菜单选项。使用Array&lt;[NavigationMenuItem](arkts-arkui-navigation-comp-navigationmenuitem-i.md)&gt; 写法时，竖屏最多支持显示3个图标，横屏最多支持显示5个图标，多余的图标会被放入自动生成的更多图标。
 
 > **说明：** 
 > 
@@ -650,7 +651,8 @@ onNavBarStateChange(callback: (isVisible: boolean) => void)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | (isVisible: boolean) =&gt; void | 是 | isVisible为true时表示显示，为false时表示隐藏。<br>**适用版本：** 10 |
+| callback | (isVisible: boolean) =&gt; void | 是 | Whether the navigation bar is visible. The value **true** means that the navigation bar is visible, and **false** means the opposite.<br>**适用版本：** 9 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | isVisible为true时表示显示，为false时表示隐藏。<br>**适用版本：** 10 |
 
 ## onNavigationModeChange
 
@@ -696,7 +698,8 @@ onTitleModeChange(callback: (titleMode: NavigationTitleMode) => void)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | (titleMode: NavigationTitleMode) =&gt; void | 是 | 标题模式。<br>**适用版本：** 10 |
+| callback | (titleMode: NavigationTitleMode) =&gt; void | 是 | Title mode.<br>**适用版本：** 8 - 9 |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 标题模式。<br>**适用版本：** 10 |
 
 ## recoverable
 
@@ -714,7 +717,7 @@ recoverable(recoverable: Optional<boolean>)
 > 
 > 3. 恢复的过程中不可序列化的信息，例如不可序列化的参数与用户设置的onPop等，会被丢弃，无法恢复。
 > 
-> 4. 当应用退到后台，因系统资源不足等原因被系统终止后，如果某页面已配置为可恢复，当应用再次被唤醒至前台时，系统将自动恢复该页面。详细说明请参考[UIAbility备份恢复](../../../application-models/ability-recover-guideline.md)，详细使用请参考[示例18](arkts-arkui-navigation-comp.md#示例18设置navigation可恢复)。
+> 4. 当应用退到后台，因系统资源不足等原因被系统终止后，如果某页面已配置为可恢复，当应用再次被唤醒至前台时，系统将自动恢复该页面。详细说明请参考[UIAbility备份恢复](../../../application-models/ability-recover-guideline.md)，详细使用请参考[示例18](../../../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md#示例18设置navigation可恢复)。
 
 **起始版本：** 14
 
@@ -729,6 +732,29 @@ recoverable(recoverable: Optional<boolean>)
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | recoverable | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | 是 | Navigation是否可恢复，默认为不可恢复。<br>true：路由栈可恢复；false：路由栈不可恢复。<br>传入参数非法时，按false处理。 |
+
+## recoverable
+
+```TypeScript
+recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean)
+```
+
+配置Navigation是否可恢复。若配置为可恢复，当应用进程异常退出并重新冷启动时，可自动创建该Navigation，并恢复至异常退出时的路由栈。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-NavigationAttribute-recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean): NavigationAttribute--><!--Device-NavigationAttribute-recoverable(recoverable: Optional<boolean>, navDestinationRecoverable?: boolean): NavigationAttribute-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| recoverable | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;boolean&gt; | 是 | Navigation是否可恢复，默认为不可恢复。<br>true：路由栈可恢复；false：路由栈不可恢复；undefined：路由栈不可恢复。 |
+| navDestinationRecoverable | boolean | 否 | NavDestination的[recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable)属性的默认值。默认不指定NavDestination的[recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable)属性的默认值。<br>true：NavDestination的[recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable)属性的默认值为true。<br>false：NavDestination的[recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable)属性的默认值为false。<br>undefined：不指定NavDestination的[recoverable](arkts-arkui-navdestination-comp-attribute.md#recoverable)属性的默认值。 |
 
 ## splitPlaceholder
 
@@ -752,7 +778,7 @@ Navigation双栏模式下，支持设置右侧页面显示默认占位页，占�
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| placeholder | ComponentContent | 是 | 设置Navigation双栏模式下右侧的默认占位页。 |
+| placeholder | [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md) | 是 | 设置Navigation双栏模式下右侧的默认占位页。 |
 
 ## systemBarStyle
 
@@ -826,6 +852,8 @@ title(value: ResourceStr | CustomBuilder | NavigationCommonTitle | NavigationCus
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) | 是 | Page title. When the NavigationCustomTitle type is used to set the height, [titleMode](#titlemode) does not take effect.<br>When the title string is too long:<br>- If no subtitle is set, the string is scaled down, wrapped in two lines, and then clipped.<br> - If a subtitle is set, the subtitle is scaled down and then clipped.<br>**适用版本：** 8 |
+| value | string &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavigationCommonTitle](arkts-arkui-navigation-comp-navigationcommontitle-i.md) &#124; [NavigationCustomTitle](arkts-arkui-navigation-comp-navigationcustomtitle-i.md) | 是 | Page title. When the NavigationCustomTitle type is used to set the height, [titleMode](#titlemode) does not take effect.<br>When the title string is too long:<br>- If no subtitle is set, the string is scaled down, wrapped in two lines, and then clipped.<br> - If a subtitle is set, the subtitle is scaled down and then clipped.<br>**适用版本：** 9 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [CustomBuilder](arkts-arkui-common-comp-custombuilder-t.md) &#124; [NavigationCommonTitle](arkts-arkui-navigation-comp-navigationcommontitle-i.md) &#124; [NavigationCustomTitle](arkts-arkui-navigation-comp-navigationcustomtitle-i.md) | 是 | 页面标题，使用NavigationCustomTitle类型设置height高度时，[titleMode](#titlemode)属性不会生效。<br>字符串超长时，如果不设置副标题，先缩小再换行（2行）最后截断。如果设置副标题，先缩小最后截断。<br>**适用版本：** 10 |
 | options | [NavigationTitleOptions](arkts-arkui-navigation-comp-navigationtitleoptions-i.md) | 否 | 标题栏选项。 包含标题栏背景颜色、标题栏背景模糊样式及模糊选项、标题栏背景属性、标题栏布局方式、标题栏起始端内间距、标题栏结束端内间距、主标题属性修改器、子标题属性修改器、是否响应悬停态。<br>**适用版本：** 11 |
 

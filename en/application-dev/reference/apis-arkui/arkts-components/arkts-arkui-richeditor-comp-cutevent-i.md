@@ -22,7 +22,7 @@ Whether to prevent the system default cut event.
 
 If omitted, the system default cut behavior is performed.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 

@@ -48,7 +48,7 @@ rating: number
 
 取值范围： [0, stars]
 
-小于0取0，大于[stars](arkts-arkui-rating-comp-attribute.md#stars-1)取最大值stars。
+小于0取0，大于[stars](arkts-arkui-rating-comp-attribute.md#stars)取最大值stars。
 
 该参数支持[$$](../../../ui/state-management/arkts-two-way-sync.md)双向绑定变量。
 
@@ -118,7 +118,7 @@ triggerChange: Callback<number>
 
 触发评分变化的回调，参数为新的评分值。
 
-**类型：** Callback&lt;number&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt;
 
 **起始版本：** 12
 

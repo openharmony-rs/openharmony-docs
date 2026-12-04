@@ -82,6 +82,7 @@ Creates a **Locale** object.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | locale | string | Yes | Locale information, which consists of the language, script, and country/region. |
+| options | [LocaleOptions](arkts-localization-intl-localeoptions-i.md) | No | Options for creating the **Locale** object.<br>**Since:** 6 - 11 |
 | options | [LocaleOptions](arkts-localization-intl-localeoptions-i.md) | No | Options for creating the **Locale** object.<br>**Since:** 12 |
 
 **Examples**

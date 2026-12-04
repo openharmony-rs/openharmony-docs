@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## getPinComplexityPolicy
 
 ```TypeScript
-function getPinComplexityPolicy(userId: number): PinComplexityPolicy | undefined
+function getPinComplexityPolicy(userId?: number): PinComplexityPolicy | undefined
 ```
 
-Gets PIN complexity check policy and description.
+Obtains the PIN complexity check policy and description. If the individual configuration of the specified user exists, the individual configuration is returned. Otherwise, the global configuration is returned.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Gets PIN complexity check policy and description.
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function getPinComplexityPolicy(userId: int): PinComplexityPolicy | undefined--><!--Device-pinAuth-function getPinComplexityPolicy(userId: int): PinComplexityPolicy | undefined-End-->
+<!--Device-pinAuth-function getPinComplexityPolicy(userId?: int): PinComplexityPolicy | undefined--><!--Device-pinAuth-function getPinComplexityPolicy(userId?: int): PinComplexityPolicy | undefined-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,13 +30,13 @@ Gets PIN complexity check policy and description.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. <br>The value should be an integer. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is queried. Otherwise, query the individual configuration of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| [PinComplexityPolicy](arkts-userauthentication-pinauth-pincomplexitypolicy-i-sys.md) &#124; undefined | PIN complexity check policy and description. Returns undefined if no complexity policy has been set for the specified user or if both an empty regular expression and an empty regular expression description are set for the specified user. |
+| [PinComplexityPolicy](arkts-userauthentication-pinauth-pincomplexitypolicy-i-sys.md) &#124; undefined | PIN complexity check policy and description. If neither the individual configuration nor the global configuration is set, undefined is returned. |
 
 **Error codes:**
 

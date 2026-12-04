@@ -45,19 +45,6 @@ A constructor used to create a SymbolNumberFormat object.
 | locale | [Intl.Locale](arkts-localization-intl-locale-c.md) | No | Locale object used for formatting the date time value. The default value is the current system locale. <br>Default value:The default is the current system locale. <br>Default Value: System Locale. <br>Region object. |
 | options | [SymbolNumberFormatOptions](arkts-localization-i18n-symbolnumberformatoptions-i.md) | No | Indicates the symbols used to replace. Such as zero, nan, positiveInfinity, etc. <br>Symbol Number Formatting Options. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-```
-
 ## format
 
 ```TypeScript
@@ -87,20 +74,6 @@ Formats a number with give locale and SymbolNumberFormatOptions.
 | Type | Description |
 | --- | --- |
 | string | Formatted number. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.format(10); // result = '1(0) days'
-```
 
 ## formatRange
 
@@ -133,20 +106,6 @@ Formats a number range.
 | --- | --- |
 | string | Formatted number range. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.formatRange(10, 20); // result = '1(0)-2(0) days'
-```
-
 ## formatRangeToParts
 
 ```TypeScript
@@ -178,20 +137,6 @@ Formats a number range into parts.
 | --- | --- |
 | [Intl.NumberFormatPart](../../apis-default/arkts-apis/arkts-intl-numberformatpart-i.md)[] | Locale formatted NumberFormatPart array. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.formatRangeToParts(10, 20); // result[0].type = 'integer'
-```
-
 ## formatToParts
 
 ```TypeScript
@@ -221,20 +166,6 @@ Formats a number into parts.
 | Type | Description |
 | --- | --- |
 | [Intl.NumberFormatPart](../../apis-default/arkts-apis/arkts-intl-numberformatpart-i.md)[] | Locale formatted NumberFormatPart array. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.formatToParts(10); // result[0].type = 'integer'
-```
 
 ## parse
 
@@ -273,16 +204,6 @@ Parse a localized string to number object. For example, "123,456" will parse to 
 | --- | --- |
 | [8900001](../errorcode-i18n.md#8900001-parameter-verification-error) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale);
-let result = formatter.parse ('125 meters', false); // result = 125
-```
-
 ## resolvedOptions
 
 ```TypeScript
@@ -306,17 +227,3 @@ Represents optional element for the ResolvedSymbolDateTimeFormatOptions object. 
 | Type | Description |
 | --- | --- |
 | [ResolvedSymbolNumberFormatOptions](arkts-localization-i18n-resolvedsymbolnumberformatoptions-i.md) | Symbol options for SymbolNumberFormat. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.resolvedOptions(); // result.style = 'unit', result.unit = 'day', result.zero = '(0)'
-```

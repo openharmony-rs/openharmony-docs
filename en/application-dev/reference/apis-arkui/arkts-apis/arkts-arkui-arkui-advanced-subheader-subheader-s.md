@@ -26,28 +26,6 @@ The **SubHeader** component is used at the top of list items or content items to
 import { OperationOption, OperationType, SelectOptions, SubHeader, SymbolOptions } from '@kit.ArkUI';
 ```
 
-## titleBuilder
-
-```TypeScript
-titleBuilder?: () => void
-```
-
-Custom title area content. When **titleBuilder** is used, title parameters such as **primaryTitle**, **secondaryTitle**, and icon do not take effect.
-
-Default value: **undefined**, indicating that no custom title is used.
-
-**Since:** 12
-
-**Decorator:** @BuilderParam
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-SubHeader-titleBuilder?: () => void--><!--Device-SubHeader-titleBuilder?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## contentMargin
 
 ```TypeScript
@@ -409,6 +387,30 @@ Default value: **undefined**, indicating that no custom reading content is set, 
 **Atomic service API:** This API can be used in atomic services since API version 23.
 
 <!--Device-SubHeader-titleAccessibilityText?: ResourceStr--><!--Device-SubHeader-titleAccessibilityText?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## titleBuilder
+
+```TypeScript
+titleBuilder?: () => void
+```
+
+Custom title area content. When **titleBuilder** is used, title parameters such as **primaryTitle**, **secondaryTitle**, and icon do not take effect.
+
+Default value: **undefined**, indicating that no custom title is used.
+
+**Type:** () =&gt; void
+
+**Since:** 12
+
+**Decorator:** @BuilderParam
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-SubHeader-titleBuilder?: () => void--><!--Device-SubHeader-titleBuilder?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

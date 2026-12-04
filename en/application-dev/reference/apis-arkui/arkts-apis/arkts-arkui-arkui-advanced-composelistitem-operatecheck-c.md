@@ -18,34 +18,6 @@ Defines the type where the element on the right of the **ComposeListItem** compo
 import { ComposeListItem, ContentItem, IconType, OperateButton, OperateCheck, OperateIcon, OperateItem } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: (value: boolean) => void
-```
-
-Callback invoked when the selected state of the switch, check box, or radio button on the right is changed.
-
-**true**: from not selected to selected.
-
-**false**: from selected to not selected.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-OperateCheck-onChange?: (value: boolean) => void--><!--Device-OperateCheck-onChange?: (value: boolean) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | boolean | Yes |  |
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -147,5 +119,29 @@ Default value: **false**.
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-OperateCheck-isCheck?: boolean--><!--Device-OperateCheck-isCheck?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: boolean) => void
+```
+
+Callback invoked when the selected state of the switch, check box, or radio button on the right is changed.
+
+**true**: from not selected to selected.
+
+**false**: from selected to not selected.
+
+**Type:** (value: boolean) =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-OperateCheck-onChange?: (value: boolean) => void--><!--Device-OperateCheck-onChange?: (value: boolean) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

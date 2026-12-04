@@ -46,28 +46,3 @@ function getInsightIntentInfoByBundleName(bundleName: string, intentFlags: numbe
 | [201](../../errorcode-universal.md#201-api权限校验失败) | Permission denied. |
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Not system application. |
 | [16000050](../errorcode-ability.md#16000050-内部错误) | Internal error. Possible causes: 1. Failed to connect to the system service;         2. The system service fails to communicate with the dependency module. |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-import { insightIntentDriver } from '@kit.AbilityKit';
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { hilog } from '@kit.PerformanceAnalysisKit';
-
-  async function getInfosByBundleName() {
-    try {
-      let bundleName = "com.example.intent"; // 开发者需自行修改为实际包名
-      insightIntentDriver.getInsightIntentInfoByBundleName(bundleName, insightIntentDriver.GetInsightIntentFlag.GET_FULL_INSIGHT_INTENT | insightIntentDriver.GetInsightIntentFlag.GET_ENTITY_INFO).then((data) => {
-        hilog.info(0x0000, 'testTag', 'getInsightIntentInfoByBundleName return %{public}s', JSON.stringify(data));
-      }).catch((err: BusinessError) => {
-        hilog.error(0x0000, 'testTag', 'getInsightIntentInfoByBundleName errCode: %{public}d', err.code);
-        hilog.error(0x0000, 'testTag', 'getInsightIntentInfoByBundleName errMessage: %{public}s', err.message);
-      });
-    } catch (error) {
-      hilog.error(0x0000, 'testTag', 'getInsightIntentInfoByBundleName error caught %{public}s', JSON.stringify(error));
-    }
-  }
-```
-
-<!--DelEnd-->

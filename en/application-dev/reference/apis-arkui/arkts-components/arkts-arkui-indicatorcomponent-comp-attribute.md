@@ -40,7 +40,7 @@ When the **Indicator** component is bound to a **Swiper** component, the count i
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| totalCount | number | Yes | Total number of navigation dots. The value range is [2, +∞). <br>Default value: 2.<br>If 0, 1, or a negative number is passed in, the default value 2 is used. |
+| totalCount | number | Yes | Total number of navigation dots. The value range is [2, +∞). <br>Default value: 2.<br>If 0, 1, or a negative number is passed in, the default value 2 is used. @returns { IndicatorComponentAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 15 dynamic |
 
 ## initialIndex
 
@@ -122,7 +122,7 @@ Triggered when the currently selected navigation index changes. The callback pro
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;number&gt; | Yes | Callback invoked when the index of the currently displayed selected indicator changes. The callback parameter is the index value of the currently selected indicator. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;number&gt; | Yes | Callback invoked when the index of the currently displayed selected indicator changes. The callback parameter is the index value of the currently selected indicator. |
 
 ## style
 

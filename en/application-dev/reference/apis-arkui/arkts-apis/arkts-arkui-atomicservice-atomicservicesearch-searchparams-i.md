@@ -18,70 +18,6 @@ Provides optional attributes for the search area.
 import { AtomicServiceSearch, InputFilterParams, SearchButtonParams, MenuAlignParams, SearchParams, SelectParams, OperationParams, } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: EditableTextOnChangeCallback
-```
-
-Callback triggered when the content in the text box changes. Default value: **undefined**.
-
-**Since:** 18
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-SearchParams-onChange?: EditableTextOnChangeCallback--><!--Device-SearchParams-onChange?: EditableTextOnChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onContentScroll
-
-```TypeScript
-onContentScroll?: OnContentScrollCallback
-```
-
-Callback triggered when the text content is scrolled. Default value: **undefined**.
-
-**Since:** 18
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-SearchParams-onContentScroll?: OnContentScrollCallback--><!--Device-SearchParams-onContentScroll?: OnContentScrollCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onPaste
-
-```TypeScript
-onPaste?: OnPasteCallback
-```
-
-Callback triggered when a paste operation is performed. Default value: **undefined**.
-
-**Since:** 18
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-SearchParams-onPaste?: OnPasteCallback--><!--Device-SearchParams-onPaste?: OnPasteCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onTextSelectionChange
-
-```TypeScript
-onTextSelectionChange?: OnTextSelectionChangeCallback
-```
-
-Callback triggered when the position of the text selection changes or when the cursor position changes during the editing state. Default value: **undefined**.
-
-**Since:** 18
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-SearchParams-onTextSelectionChange?: OnTextSelectionChangeCallback--><!--Device-SearchParams-onTextSelectionChange?: OnTextSelectionChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## cancelIcon
 
 ```TypeScript
@@ -92,7 +28,7 @@ Style of the cancel button on the right. Default value: **{style: CancelButtonSt
 
 When style is set to **CancelButtonStyle.CONSTANT**, the cancel button is displayed in a default style.
 
-**Type:** IconOptions
+**Type:** [IconOptions](arkts-arkui-arkui-advanced-chipgroup-iconoptions-i.md)
 
 **Since:** 18
 
@@ -423,6 +359,42 @@ Minimum font size. For the setting to take effect, this attribute must be used t
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## onChange
+
+```TypeScript
+onChange?: EditableTextOnChangeCallback
+```
+
+Callback triggered when the content in the text box changes. Default value: **undefined**.
+
+**Type:** [EditableTextOnChangeCallback](arkts-arkui-editabletextonchangecallback-t.md)
+
+**Since:** 18
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-SearchParams-onChange?: EditableTextOnChangeCallback--><!--Device-SearchParams-onChange?: EditableTextOnChangeCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onContentScroll
+
+```TypeScript
+onContentScroll?: OnContentScrollCallback
+```
+
+Callback triggered when the text content is scrolled. Default value: **undefined**.
+
+**Type:** [OnContentScrollCallback](arkts-arkui-oncontentscrollcallback-t.md)
+
+**Since:** 18
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-SearchParams-onContentScroll?: OnContentScrollCallback--><!--Device-SearchParams-onContentScroll?: OnContentScrollCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## onCopy
 
 ```TypeScript
@@ -431,7 +403,7 @@ onCopy?: Callback<string>
 
 Callback triggered when a copy operation is performed. Default value: **undefined**.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;string&gt;
 
 **Since:** 18
 
@@ -449,7 +421,7 @@ onCut?: Callback<string>
 
 Callback triggered when a cut operation is performed. Default value: **undefined**.
 
-**Type:** Callback&lt;string&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;string&gt;
 
 **Since:** 18
 
@@ -467,7 +439,7 @@ onDidDelete?: Callback<DeleteValue>
 
 Callback triggered when text is deleted. Default value: **undefined**.
 
-**Type:** Callback&lt;[DeleteValue](arkts-arkui-deletevalue-i.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[DeleteValue](arkts-arkui-deletevalue-i.md)&gt;
 
 **Since:** 18
 
@@ -485,7 +457,7 @@ onDidInsert?: Callback<InsertValue>
 
 Callback triggered when text is inserted. Default value: **undefined**.
 
-**Type:** Callback&lt;[InsertValue](arkts-arkui-insertvalue-i.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[InsertValue](arkts-arkui-insertvalue-i.md)&gt;
 
 **Since:** 18
 
@@ -503,13 +475,31 @@ onEditChange?: Callback<boolean>
 
 Callback triggered when the input status changes. If a cursor is displayed, that is, the value of **isEditing** is **true**, the text box is in the editing state. Default value: **undefined**.
 
-**Type:** Callback&lt;boolean&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;boolean&gt;
 
 **Since:** 18
 
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-SearchParams-onEditChange?: Callback<boolean>--><!--Device-SearchParams-onEditChange?: Callback<boolean>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onPaste
+
+```TypeScript
+onPaste?: OnPasteCallback
+```
+
+Callback triggered when a paste operation is performed. Default value: **undefined**.
+
+**Type:** [OnPasteCallback](arkts-arkui-onpastecallback-t.md)
+
+**Since:** 18
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-SearchParams-onPaste?: OnPasteCallback--><!--Device-SearchParams-onPaste?: OnPasteCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -521,13 +511,31 @@ onSubmit?: Callback<string> | SearchSubmitCallback
 
 Callback triggered when users click the search icon or the search button, or touch the search button on a soft keyboard. Default value: **undefined**.
 
-**Type:** Callback&lt;string&gt; &#124; [SearchSubmitCallback](../arkts-components/arkts-arkui-search-comp-searchsubmitcallback-t.md)
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;string&gt; &#124; [SearchSubmitCallback](../arkts-components/arkts-arkui-search-comp-searchsubmitcallback-t.md)
 
 **Since:** 18
 
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-SearchParams-onSubmit?: Callback<string> | SearchSubmitCallback--><!--Device-SearchParams-onSubmit?: Callback<string> | SearchSubmitCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onTextSelectionChange
+
+```TypeScript
+onTextSelectionChange?: OnTextSelectionChangeCallback
+```
+
+Callback triggered when the position of the text selection changes or when the cursor position changes during the editing state. Default value: **undefined**.
+
+**Type:** [OnTextSelectionChangeCallback](arkts-arkui-ontextselectionchangecallback-t.md)
+
+**Since:** 18
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-SearchParams-onTextSelectionChange?: OnTextSelectionChangeCallback--><!--Device-SearchParams-onTextSelectionChange?: OnTextSelectionChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -539,7 +547,7 @@ onWillDelete?: Callback<DeleteValue, boolean>
 
 Callback triggered when text is about to be deleted. **true**: Delete the text. **false**: Do not delete the text. Default value: **undefined**.
 
-**Type:** Callback&lt;[DeleteValue](arkts-arkui-deletevalue-i.md), boolean&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[DeleteValue](arkts-arkui-deletevalue-i.md), boolean&gt;
 
 **Since:** 18
 
@@ -557,7 +565,7 @@ onWillInsert?: Callback<InsertValue, boolean>
 
 Callback triggered when text is about to be inserted. **true**: Insert the input content into the result string. **false**: Do not insert the input content into the result string. Default value: **undefined**.
 
-**Type:** Callback&lt;[InsertValue](arkts-arkui-insertvalue-i.md), boolean&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[InsertValue](arkts-arkui-insertvalue-i.md), boolean&gt;
 
 **Since:** 18
 
@@ -654,7 +662,7 @@ Default value in light mode: **{size: '16vp', color: '#99182431', src:' '}**.
 
 Default value in dark mode: **{size: '16vp', color: '#99ffffff', src:' '}**.
 
-**Type:** IconOptions &#124; [SymbolGlyphModifier](../arkts-components/arkts-arkui-common-comp-symbolglyphmodifier-t.md)
+**Type:** [IconOptions](arkts-arkui-arkui-advanced-chipgroup-iconoptions-i.md) &#124; [SymbolGlyphModifier](../arkts-components/arkts-arkui-common-comp-symbolglyphmodifier-t.md)
 
 **Since:** 18
 

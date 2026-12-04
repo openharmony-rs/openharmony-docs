@@ -29,18 +29,18 @@ function setUnlockPolicy(policy: UnlockPolicy, accountId: number): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | policy | [UnlockPolicy](arkts-mdm-securitymanager-unlockpolicy-e.md) | 是 | 解锁策略。 |
-| accountId | number | 是 | 系统账号ID。<br>取值范围:[0, +∞) |
+| accountId | number | 是 | 系统账号ID。<br>取值范围:[0, +∞) @throws { BusinessError } 201 - Permission verification failed. The application does not have the permission required to call the API. @throws { BusinessError } 801 - Capability not supported. Failed to call the API due to limited device capabilities. @throws { BusinessError } 9200001 - The application is not an administrator application of the device. @throws { BusinessError } 9200002 - The administrator application does not have permission to manage the device. @throws { BusinessError } 9200012 - Parameter verification failed. @throws { BusinessError } 9200016 - Service timeout. @syscap SystemCapability.Customization.EnterpriseDeviceManager @stagemodelonly @since 26.0.1 |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
-| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) | Capability not supported. Failed to call the API due to limited device capabilities. |
-| [9200001](../errorcode-enterpriseDeviceManager.md#9200001-应用没有激活成设备管理器) | The application is not an administrator application of the device. |
-| [9200002](../errorcode-enterpriseDeviceManager.md#9200002-设备管理器权限不够) | The administrator application does not have permission to manage the device. |
-| [9200012](../errorcode-enterpriseDeviceManager.md#9200012-参数校验失败) | Parameter verification failed. |
-| [9200016](../errorcode-enterpriseDeviceManager.md#9200016-服务超时) | Service timeout. |
+| [201](../../errorcode-universal.md#201-api权限校验失败) |  |
+| [801](../../errorcode-universal.md#801-api功能在部分设备不支持) |  |
+| [9200001](../errorcode-enterpriseDeviceManager.md#9200001-应用没有激活成设备管理器) |  |
+| [9200002](../errorcode-enterpriseDeviceManager.md#9200002-设备管理器权限不够) |  |
+| [9200012](../errorcode-enterpriseDeviceManager.md#9200012-参数校验失败) |  |
+| [9200016](../errorcode-enterpriseDeviceManager.md#9200016-服务超时) |  |
 
 **示例**
 

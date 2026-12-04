@@ -31,25 +31,19 @@ function getSmsShortCodeType(slotId: number, destAddr: string): Promise<SmsShort
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | slotId | number | 是 | Indicates the ID of the slot holding the SIM card for sending SMS messages. The value `0` indicates card slot 1, and the value `1` indicates card slot 2. |
-| destAddr | string | 是 | Indicates the destination address of the sending SMS. <br>取值范围:[0,+∞) |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| Promise&lt;[SmsShortCodeType](arkts-telephony-sms-smsshortcodetype-e-sys.md)&gt; | 返回发送目标地址的短信短码类型 |
+| destAddr | string | 是 | Indicates the destination address of the sending SMS. <br>取值范围:[0,+∞) @returns { Promise<SmsShortCodeType> } 返回发送目标地址的短信短码类型 @throws { BusinessError } 201 - Permission denied. @throws { BusinessError } 202 - Nonsystem applications use system APIs. @throws { BusinessError } 8300001 - Invalid parameter value. @throws { BusinessError } 8300002 - Operation failed. Cannot connect to service. @throws { BusinessError } 8300003 - System internal error. @throws { BusinessError } 8300004 - Do not have sim card. @throws { BusinessError } 8300999 - Unknown error code. @syscap SystemCapability.Telephony.SmsMms @systemapi Hide this for inner system use. @FaAndStageModel @since 23 dynamic&static |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission denied. |
-| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Nonsystem applications use system APIs. |
-| [8300001](../errorcode-telephony.md#8300001-输入参数不在处理范围内) | Invalid parameter value. |
-| [8300002](../errorcode-telephony.md#8300002-服务连接失败) | Operation failed. Cannot connect to service. |
-| [8300003](../errorcode-telephony.md#8300003-系统内部错误) | System internal error. |
-| [8300004](../errorcode-telephony.md#8300004-未识别sim卡) | Do not have sim card. |
-| [8300999](../errorcode-telephony.md#8300999-内部错误) | Unknown error code. |
+| [201](../../errorcode-universal.md#201-api权限校验失败) |  |
+| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) |  |
+| [8300001](../errorcode-telephony.md#8300001-输入参数不在处理范围内) |  |
+| [8300002](../errorcode-telephony.md#8300002-服务连接失败) |  |
+| [8300003](../errorcode-telephony.md#8300003-系统内部错误) |  |
+| [8300004](../errorcode-telephony.md#8300004-未识别sim卡) |  |
+| [8300999](../errorcode-telephony.md#8300999-内部错误) |  |
 
 <!--Del-->
 **示例**

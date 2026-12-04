@@ -22,7 +22,7 @@ operationType?: abilityWantAgent.OperationType
 
 Type of the action that will be executed, used to specify the trigger mode of the WantAgent (for example, starting an ability or sending an event). For details about the values, see the OperationType enum description.
 
-**Type:** [abilityWantAgent.OperationType](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-wantagent.md)
+**Type:** [abilityWantAgent.OperationType](arkts-ability-wantagent-operationtype-e.md)
 
 **Since:** 20
 

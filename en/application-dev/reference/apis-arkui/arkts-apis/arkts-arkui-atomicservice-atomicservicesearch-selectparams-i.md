@@ -18,22 +18,6 @@ Provides optional attributes for the selection area.
 import { AtomicServiceSearch, InputFilterParams, SearchButtonParams, MenuAlignParams, SearchParams, SelectParams, OperationParams, } from '@kit.ArkUI';
 ```
 
-## onSelect
-
-```TypeScript
-onSelect?: OnSelectCallback
-```
-
-Callback when the select is selected.
-
-**Since:** 18
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-SelectParams-onSelect?: OnSelectCallback--><!--Device-SelectParams-onSelect?: OnSelectCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## arrowPosition
 
 ```TypeScript
@@ -175,6 +159,24 @@ Register a ContentModifier for each menu item.
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-SelectParams-menuItemContentModifier?: ContentModifier<MenuItemConfiguration>--><!--Device-SelectParams-menuItemContentModifier?: ContentModifier<MenuItemConfiguration>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onSelect
+
+```TypeScript
+onSelect?: OnSelectCallback
+```
+
+Callback when the select is selected.
+
+**Type:** [OnSelectCallback](arkts-arkui-onselectcallback-t.md)
+
+**Since:** 18
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-SelectParams-onSelect?: OnSelectCallback--><!--Device-SelectParams-onSelect?: OnSelectCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

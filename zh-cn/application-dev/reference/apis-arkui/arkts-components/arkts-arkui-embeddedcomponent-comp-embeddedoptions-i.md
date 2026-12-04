@@ -22,7 +22,7 @@ areaChangePlaceholder?: Record<string, ComponentContent>
 
 默认值：null，表示不设置尺寸变化占位符。
 
-**类型：** Record&lt;string, ComponentContent&gt;
+**类型：** Record&lt;string, [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)&gt;
 
 **起始版本：** 26.0.0
 
@@ -68,7 +68,7 @@ placeholder?: ComponentContent
 
 默认值：null，表示不显示占位符。
 
-**类型：** ComponentContent
+**类型：** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **起始版本：** 26.0.0
 

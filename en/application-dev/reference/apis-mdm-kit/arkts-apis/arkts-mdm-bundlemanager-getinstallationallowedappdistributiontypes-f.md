@@ -44,25 +44,6 @@ Obtains the distribution type of the signing certificate used by applications th
 | [9200002](../errorcode-enterpriseDeviceManager.md#9200002-permission-denied) | The administrator application does not have permission to manage the device. |
 | [201](../../errorcode-universal.md#201-permission-denied) | Permission verification failed. The application does not have the permission required to call the API. |
 
-**Examples**
-
-```TypeScript
-import { Want } from '@kit.AbilityKit';
-import { bundleManager } from '@kit.MDMKit';
-
-let wantTemp: Want = {
-  // Replace with actual values.
-  bundleName: 'com.example.edmtest',
-  abilityName: 'EnterpriseAdminAbility'
-};
-try {
-  let result: Array<bundleManager.AppDistributionType> = bundleManager.getInstallationAllowedAppDistributionTypes(wantTemp);
-  console.info(`Succeeded in getting allowed appDistributionTypes. Result: ${JSON.stringify(result)}`);
-} catch (err) {
-  console.error(`Failed to get allowed appDistributionTypes. Code: ${err.code}, message: ${err.message}`);
-}
-```
-
 
 ## getInstallationAllowedAppDistributionTypes
 
@@ -104,4 +85,19 @@ Obtains the distribution type of the signing certificate used by applications th
 
 **Examples**
 
-See [getInstallationAllowedAppDistributionTypes](#getinstallationallowedappdistributiontypes)
+```TypeScript
+import { Want } from '@kit.AbilityKit';
+import { bundleManager } from '@kit.MDMKit';
+
+let wantTemp: Want = {
+  // Replace with actual values.
+  bundleName: 'com.example.edmtest',
+  abilityName: 'EnterpriseAdminAbility'
+};
+try {
+  let result: Array<bundleManager.AppDistributionType> = bundleManager.getInstallationAllowedAppDistributionTypes(wantTemp);
+  console.info(`Succeeded in getting allowed appDistributionTypes. Result: ${JSON.stringify(result)}`);
+} catch (err) {
+  console.error(`Failed to get allowed appDistributionTypes. Code: ${err.code}, message: ${err.message}`);
+}
+```

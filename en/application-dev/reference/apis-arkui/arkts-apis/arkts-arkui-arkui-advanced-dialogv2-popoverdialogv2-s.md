@@ -28,6 +28,8 @@ $visible?: PopoverDialogV2OnVisibleChange
 
 Sets the callback when visibility changed.
 
+**Type:** [PopoverDialogV2OnVisibleChange](arkts-arkui-popoverdialogv2onvisiblechange-t.md)
+
 **Since:** 18
 
 **Decorator:** @Event

@@ -84,8 +84,8 @@ Returns to the specified page.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| index | number | Yes | Index of the target page to navigate to. <br>Value range: [0, +∞). |
-| params | Object | No | Parameters carried when returning to the page. |
+| index | number | Yes | Index of the target page to navigate to. <br>Value range: [0, +∞). @param { Object } [params] - Parameters carried when returning to the page. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
+| params | Object | No |  |
 
 **Examples**
 
@@ -286,13 +286,7 @@ Obtains the status information about a page by its index.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| index | number | Yes | Index of the target page. <br>Value range: [1, +∞). |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| [router.RouterState](arkts-arkui-router-routerstate-i.md) &#124; undefined | State information about the target page. **undefined** if the specified index does not exist. |
+| index | number | Yes | Index of the target page. <br>Value range: [1, +∞). @returns { router.RouterState &#124; undefined } State information about the target page. **undefined** if the specified index does not exist. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 12 dynamic |
 
 **Examples**
 

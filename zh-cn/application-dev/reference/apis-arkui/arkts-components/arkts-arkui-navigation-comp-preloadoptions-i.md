@@ -20,7 +20,7 @@ onDestroy?: Callback<void>
 
 预加载页面被系统销毁时的回调。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **起始版本：** 26.0.1
 

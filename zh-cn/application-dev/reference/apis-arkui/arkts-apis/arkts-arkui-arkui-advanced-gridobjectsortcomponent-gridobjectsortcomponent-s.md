@@ -38,6 +38,26 @@ GridObjectSortComponent的构建函数。
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## dataList
+
+```TypeScript
+dataList: Array<GridObjectSortComponentItem>
+```
+
+传入的数据，最大长度为50，数据长度超过50，只会取前50条数据。
+
+**类型：** Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt;
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>--><!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## onCancel
 
 ```TypeScript
@@ -45,6 +65,8 @@ onCancel: () => void
 ```
 
 取消保存数据的回调。
+
+**类型：** () =&gt; void
 
 **起始版本：** 11
 
@@ -64,6 +86,8 @@ onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectS
 
 保存编辑排序的回调函数，select为编辑后的选中数据，unselect为编辑后的未选中数据。
 
+**类型：** (select: Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt;, unselect: Array&lt;GridObjectSortComponentItem&gt;) =&gt; void
+
 **起始版本：** 11
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -71,33 +95,6 @@ onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectS
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-GridObjectSortComponent-onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectSortComponentItem>) => void--><!--Device-GridObjectSortComponent-onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectSortComponentItem>) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| select | Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt; | 是 |  |
-| unselect | Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt; | 是 |  |
-
-## dataList
-
-```TypeScript
-dataList: Array<GridObjectSortComponentItem>
-```
-
-传入的数据，最大长度为50，数据长度超过50，只会取前50条数据。
-
-**类型：** Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt;
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>--><!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

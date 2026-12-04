@@ -50,6 +50,33 @@ constructor(settings?: RenderingContextSettings)
 | --- | --- | --- | --- |
 | settings | [RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md) | 否 | 用来配置CanvasRenderingContext2D对象的参数，见[RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md)。<br>异常值undefined和null按[RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md)的默认值处理。 |
 
+## constructor
+
+```TypeScript
+constructor(settings?: RenderingContextSettings, unit?: LengthMetricsUnit)
+```
+
+构造Canvas画布对象，支持配置CanvasRenderingContext2D对象的参数和单位模式。
+
+**起始版本：** 12
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+**卡片能力：** 从API版本12开始，该接口支持在ArkTS卡片中使用。
+
+<!--Device-CanvasRenderingContext2D-constructor(settings?: RenderingContextSettings, unit?: LengthMetricsUnit)--><!--Device-CanvasRenderingContext2D-constructor(settings?: RenderingContextSettings, unit?: LengthMetricsUnit)-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| settings | [RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md) | 否 | 用来配置CanvasRenderingContext2D对象的参数，见[RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md)。<br>异常值undefined和null按[RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md)的默认值处理。 |
+| unit | [LengthMetricsUnit](../arkts-apis/arkts-arkui-graphics-lengthmetricsunit-e.md) | 否 | 用来配置CanvasRenderingContext2D对象的单位模式，配置后无法更改。<br>异常值undefined、NaN和Infinity按默认值处理。<br>默认值：DEFAULT。 |
+
 **示例**
 
 以下示例展示了配置CanvasRenderingContext2D对象的单位模式，默认单位模式为LengthMetricsUnit.DEFAULT，对应默认单位vp，配置后无法动态更改。详细说明见LengthMetricsUnit。
@@ -92,37 +119,6 @@ struct LengthMetricsUnitDemo {
 }
 ```
 
-## constructor
-
-```TypeScript
-constructor(settings?: RenderingContextSettings, unit?: LengthMetricsUnit)
-```
-
-构造Canvas画布对象，支持配置CanvasRenderingContext2D对象的参数和单位模式。
-
-**起始版本：** 12
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-**卡片能力：** 从API版本12开始，该接口支持在ArkTS卡片中使用。
-
-<!--Device-CanvasRenderingContext2D-constructor(settings?: RenderingContextSettings, unit?: LengthMetricsUnit)--><!--Device-CanvasRenderingContext2D-constructor(settings?: RenderingContextSettings, unit?: LengthMetricsUnit)-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| settings | [RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md) | 否 | 用来配置CanvasRenderingContext2D对象的参数，见[RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md)。<br>异常值undefined和null按[RenderingContextSettings](arkts-arkui-canvas-comp-renderingcontextsettings-c.md)的默认值处理。 |
-| unit | LengthMetricsUnit | 否 | 用来配置CanvasRenderingContext2D对象的单位模式，配置后无法更改。<br>异常值undefined、NaN和Infinity按默认值处理。<br>默认值：DEFAULT。 |
-
-**示例**
-
-参见 [constructor](#constructor)
-
 ## getContext2DFromDrawingContext
 
 ```TypeScript
@@ -133,7 +129,7 @@ static getContext2DFromDrawingContext(drawingContext: DrawingRenderingContext, o
 
 > **说明：** 
 > 
-> - 从该接口获取的CanvasRenderingContext2D对象不允许作为参数创建Canvas组件，否则会导致应用崩溃。
+> - 从该接口获取的CanvasRenderingContext2D对象不允许作为参数创建[Canvas](arkts-arkui-canvas-comp.md#canvas)组件，否则会导致应用崩溃。
 > 
 > - 当入参的DrawingRenderingContext对象未绑定Canvas组件时，将返回错误码。
 
@@ -217,7 +213,7 @@ off(type: 'onAttach', callback?: Callback<void>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'onAttach' | 是 | 取消订阅CanvasRenderingContext2D与Canvas组件发生绑定的回调。<br>异常值undefined或null按无效值处理。 |
-| callback | Callback&lt;void&gt; | 否 | 为空表示取消所有订阅CanvasRenderingContext2D与Canvas组件发生绑定后触发的回调。非空则取消订阅发生绑定对应的回调。<br>异常值undefined或null按无效值处理。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 否 | 为空表示取消所有订阅CanvasRenderingContext2D与Canvas组件发生绑定后触发的回调。非空则取消订阅发生绑定对应的回调。<br>异常值undefined或null按无效值处理。 |
 
 **错误码：**
 
@@ -248,7 +244,7 @@ off(type: 'onDetach', callback?: Callback<void>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'onDetach' | 是 | 取消订阅CanvasRenderingContext2D与Canvas组件解除绑定的回调。<br>异常值undefined或null按无效值处理。 |
-| callback | Callback&lt;void&gt; | 否 | 为空代表取消所有订阅CanvasRenderingContext2D与Canvas组件解除绑定后触发的回调。非空代表取消订阅解除绑定对应的回调。<br>异常值undefined或null按无效值处理。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 否 | 为空代表取消所有订阅CanvasRenderingContext2D与Canvas组件解除绑定后触发的回调。非空代表取消订阅解除绑定对应的回调。<br>异常值undefined或null按无效值处理。 |
 
 **错误码：**
 
@@ -384,7 +380,7 @@ on(type: 'onAttach', callback: Callback<void>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'onAttach' | 是 | 订阅CanvasRenderingContext2D与Canvas组件发生绑定的回调。<br>异常值undefined或null按无效值处理。 |
-| callback | Callback&lt;void&gt; | 是 | 订阅CanvasRenderingContext2D与Canvas组件发生绑定后触发的回调。<br>异常值undefined或null按无效值处理。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 订阅CanvasRenderingContext2D与Canvas组件发生绑定后触发的回调。<br>异常值undefined或null按无效值处理。 |
 
 **错误码：**
 
@@ -423,7 +419,7 @@ on(type: 'onDetach', callback: Callback<void>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'onDetach' | 是 | 订阅CanvasRenderingContext2D与Canvas组件解除绑定的回调。<br>异常值undefined或null按无效值处理。 |
-| callback | Callback&lt;void&gt; | 是 | 订阅CanvasRenderingContext2D与Canvas组件解除绑定后触发的回调。<br>异常值undefined或null按无效值处理。 |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | 是 | 订阅CanvasRenderingContext2D与Canvas组件解除绑定后触发的回调。<br>异常值undefined或null按无效值处理。 |
 
 **错误码：**
 
@@ -477,9 +473,9 @@ startImageAnalyzer(config: ImageAnalyzerConfig): Promise<void>
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| 110001 | Image analysis feature is unsupported. |
-| 110002 | Image analysis is currently being executed. |
-| 110003 | Image analysis is stopped. |
+| [110001](../arkui-ts/errorcode-image-analyzer.md#110001-ai图像分析功能不支持) | Image analysis feature is unsupported. |
+| [110002](../arkui-ts/errorcode-image-analyzer.md#110002-ai图像分析正在进行中) | Image analysis is currently being executed. |
+| [110003](../arkui-ts/errorcode-image-analyzer.md#110003-ai图像分析已停止) | Image analysis is stopped. |
 
 ## stopImageAnalyzer
 

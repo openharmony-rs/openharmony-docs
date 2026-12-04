@@ -17,7 +17,7 @@ This API inherits from [CommonShapeMethod](arkts-arkui-arkui-shape-commonshapeme
 ## Modules to Import
 
 ```TypeScript
-import { RectShape, CircleShape, EllipseShape, PathShape } from '@kit.ArkUI';
+import { RectShape, AnimatableRectShape, CircleShape, EllipseShape, PathShape } from '@kit.ArkUI';
 ```
 
 ## height
@@ -84,13 +84,7 @@ Sets the size of a shape, including both the width and height.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| size | [SizeOptions](arkts-arkui-sizeoptions-i.md) | Yes | Size of the shape. <br>When the type of **width** and **height** is number, the value range is [0, +∞). When the type is string, the value is specified by [Length](arkts-arkui-length-t.md). <br>Unit: vp <br>If the value is invalid, 0 vp is used. |
-
-**Return value:**
-
-| Type | Description |
-| --- | --- |
-| T | Current object, used for chained calls. |
+| size | [SizeOptions](arkts-arkui-sizeoptions-i.md) | Yes | Size of the shape. <br>When the type of **width** and **height** is number, the value range is [0, +∞). When the type is string, the value is specified by [Length](arkts-arkui-length-t.md). <br>Unit: vp <br>If the value is invalid, 0 vp is used. @returns { T } Current object, used for chained calls. @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @form @atomicservice @since 12 dynamic |
 
 ## width
 

@@ -84,7 +84,7 @@ Obtains the two-finger pinch zoom ratio from the axis event.
 
 | Type | Description |
 | --- | --- |
-| number | Two-finger pinch zoom ratio. <br> Note: This ratio is calculated as the current distance between two fingers during a touchpad pinch event divided by the initial distance when the fingers first made contact. If the current axis event does not contain the pinch axis, the default value **0** is used. <br>Default value: **0**. <br>Value range: [0, +∞). <br> |
+| number | Two-finger pinch zoom ratio. <br> Note: This ratio is calculated as the current distance between two fingers during a touchpad pinch event divided by the initial distance when the fingers first made contact. If the current axis event does not contain the pinch axis, the default value **0** is used. <br>Default value: **0**. <br>Value range: [0, +∞). <br> @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @atomicservice @since 21 dynamic |
 
 ## getVerticalAxisValue
 
@@ -212,11 +212,11 @@ eventHandleId?: number
 
 Unique identifier for event processing.
 
-Value range: 0, +∞)
+Value range: [0, +∞)
 
 **NOTE:** 
 
-This field is used when dispatching events using the [postInputEventWithStrategy API. Each time an event is dispatched, this field is increased by 100000.
+This field is used when dispatching events using the postInputEventWithStrategy API. Each time an event is dispatched, this field is increased by 100000.
 
 Using the same **eventHandleId** for multiple event dispatches will cause abnormal event responses. This field only needs to be assigned when constructing an event; developers do not need to handle it in other cases.
 

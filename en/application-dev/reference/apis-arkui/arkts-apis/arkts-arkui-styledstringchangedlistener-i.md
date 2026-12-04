@@ -20,6 +20,8 @@ onDidChange?: OnDidChangeCallback
 
 Callback invoked when text is changed.
 
+**Type:** [OnDidChangeCallback](arkts-arkui-ondidchangecallback-t.md)
+
 **Since:** 12
 
 **Model restriction:** This API can be used only in the stage model.
@@ -38,7 +40,7 @@ onWillChange?: Callback<StyledStringChangeValue, boolean>
 
 Callback invoked when text is about to change.
 
-**Type:** Callback&lt;[StyledStringChangeValue](arkts-arkui-styledstringchangevalue-i.md), boolean&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[StyledStringChangeValue](arkts-arkui-styledstringchangevalue-i.md), boolean&gt;
 
 **Since:** 12
 

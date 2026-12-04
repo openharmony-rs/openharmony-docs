@@ -136,7 +136,7 @@ static readonly WINDOW_SIZE_PX: ReadonlySystemEnvKey<window.Size>
 
 System environment windowsize key that is used to obtain the size of the window, measured in px.
 
-**Type:** [ReadonlySystemEnvKey](arkts-arkui-common-comp-readonlysystemenvkey-c.md)&lt;window.Size&gt;
+**Type:** [ReadonlySystemEnvKey](arkts-arkui-common-comp-readonlysystemenvkey-c.md)&lt;[window.Size](arkts-arkui-canvas-comp-size-i.md)&gt;
 
 **Since:** 26.0.0
 

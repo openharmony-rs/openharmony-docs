@@ -12,24 +12,6 @@ declare interface KeyframeState
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## event
-
-```TypeScript
-event: () => void
-```
-
-设置该关键帧时刻目标状态的闭包函数，在该闭包中定义组件属性要达到的目标值。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-KeyframeState-event: () => void--><!--Device-KeyframeState-event: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## curve
 
 ```TypeScript
@@ -87,5 +69,25 @@ duration: number
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-KeyframeState-duration: number--><!--Device-KeyframeState-duration: number-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## event
+
+```TypeScript
+event: () => void
+```
+
+设置该关键帧时刻目标状态的闭包函数，在该闭包中定义组件属性要达到的目标值。
+
+**类型：** () =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-KeyframeState-event: () => void--><!--Device-KeyframeState-event: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

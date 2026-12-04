@@ -28,6 +28,8 @@ onEvent: (info: SysEventInfo) => void
 
 Callback for event subscription: (info: [SysEventInfo](arkts-performanceanalysis-hisysevent-syseventinfo-i-sys.md)) =&gt; void
 
+**Type:** (info: SysEventInfo) =&gt; void
+
 **Since:** 9
 
 <!--Device-Watcher-onEvent: (info: SysEventInfo) => void--><!--Device-Watcher-onEvent: (info: SysEventInfo) => void-End-->
@@ -36,12 +38,6 @@ Callback for event subscription: (info: [SysEventInfo](arkts-performanceanalysis
 
 **System API:** This is a system API.
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| info | [SysEventInfo](arkts-performanceanalysis-hisysevent-syseventinfo-i-sys.md) | Yes |  |
-
 ## onServiceDied
 
 ```TypeScript
@@ -49,6 +45,8 @@ onServiceDied: () => void
 ```
 
 Callback for disabling of event subscription: () =&gt; void
+
+**Type:** () =&gt; void
 
 **Since:** 9
 

@@ -20,50 +20,6 @@ Declare Filter.The Filter is used in scenarios where multi-dimensional filtering
 import { Filter, FilterParams, FilterResult, FilterType } from '@kit.ArkUI';
 ```
 
-## container
-
-```TypeScript
-container: () => void
-```
-
-Custom content of the filtering result display area, which is passed in a trailing closure.
-
-**Since:** 10
-
-**Decorator:** @BuilderParam
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-Filter-container: () => void--><!--Device-Filter-container: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onFilterChanged
-
-```TypeScript
-onFilterChanged: (filterResults: Array<FilterResult>) => void
-```
-
-Callback invoked when the filter criteria are changed. The input parameter is the list of selected filter criteria.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void--><!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| filterResults | Array&lt;[FilterResult](arkts-arkui-arkui-advanced-filter-filterresult-c.md)&gt; | Yes |  |
-
 ## additionFilters
 
 ```TypeScript
@@ -83,6 +39,28 @@ Additional quick filter criteria. If this parameter is not specified, the additi
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-Filter-additionFilters?: FilterParams--><!--Device-Filter-additionFilters?: FilterParams-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## container
+
+```TypeScript
+container: () => void
+```
+
+Custom content of the filtering result display area, which is passed in a trailing closure.
+
+**Type:** () =&gt; void
+
+**Since:** 10
+
+**Decorator:** @BuilderParam
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-Filter-container: () => void--><!--Device-Filter-container: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -129,5 +107,25 @@ List of filter criteria.
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-Filter-multiFilters: Array<FilterParams>--><!--Device-Filter-multiFilters: Array<FilterParams>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onFilterChanged
+
+```TypeScript
+onFilterChanged: (filterResults: Array<FilterResult>) => void
+```
+
+Callback invoked when the filter criteria are changed. The input parameter is the list of selected filter criteria.
+
+**Type:** (filterResults: Array&lt;[FilterResult](arkts-arkui-arkui-advanced-filter-filterresult-c.md)&gt;) =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void--><!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

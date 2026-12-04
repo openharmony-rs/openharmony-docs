@@ -187,7 +187,7 @@ Checks for the target subpackage and, if it is not present, initiates a download
 | moduleName | string | Yes | Module name of the package where the [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md) page is located. |
 | name | string | Yes | Name of the [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md) page. |
 | param | Object | Yes | Settings of the [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md) page. |
-| onPop | Callback&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | Yes | Callback used to handle the result returned when the page is popped out of the stack. |
+| onPop | [Callback](arkts-arkui-window-callback-i.md)&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | Yes | Callback used to handle the result returned when the page is popped out of the stack. |
 | animated | boolean | No | Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. |
 
 **Return value:**
@@ -341,7 +341,7 @@ Checks for the target subpackage and, if it is not present, initiates a download
 | moduleName | string | Yes | Module name of the package where the [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md) page is located. |
 | name | string | Yes | Name of the [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md) page. |
 | param | Object | Yes | Settings of the [NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md) page. |
-| onPop | Callback&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | Yes | Callback used to receive the result. |
+| onPop | [Callback](arkts-arkui-window-callback-i.md)&lt;[PopInfo](../arkts-components/arkts-arkui-navigation-comp-popinfo-i.md)&gt; | Yes | Callback used to receive the result. |
 | animated | boolean | No | Whether to support the transition animation. <br>Default value: **true**. <br>**true**: The transition animation is supported. <br>**false**: The transition animation is not supported. |
 
 **Return value:**

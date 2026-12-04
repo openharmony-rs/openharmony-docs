@@ -44,7 +44,7 @@ A constructor used to create an **AtomicServiceMenuBar** object.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| uiContext | UIContext | Yes | Context information of the current atomic service. |
+| uiContext | [UIContext](arkts-arkui-arkui-uicontext-uicontext-c.md) | Yes | Context information of the current atomic service. |
 
 ## setVisible
 

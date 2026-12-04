@@ -4,7 +4,7 @@
 interface ImageProcessor
 ```
 
-提供ImageProcessor类型，包括图像处理功能。@typedef ImageProcessor
+提供ImageProcessor类型，包括图像处理功能。 @typedef ImageProcessor
 
 **起始版本：** 18
 

@@ -32,6 +32,8 @@ Default value: no suffix icon event is set.
 
 When the value is **undefined**, the default value is used.
 
+**Type:** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **Since:** 26.0.0
 
 **Model restriction:** This API can be used only in the stage model.

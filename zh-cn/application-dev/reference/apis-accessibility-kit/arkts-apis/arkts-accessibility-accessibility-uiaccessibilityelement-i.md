@@ -4,7 +4,7 @@
 export declare interface UIAccessibilityElement
 ```
 
-无障碍节点元素。
+无障碍聚焦节点元素信息。
 
 通过[accessibility.getFocusedUIAccessibilityElement](arkts-accessibility-accessibility-getfocuseduiaccessibilityelement-f.md)获取UIAccessibilityElement实例。
 
@@ -177,7 +177,7 @@ readonly accessibilityScrollable?: boolean
 
 true表示元素可滚动，false表示元素不可滚动。
 
-默认值：false。
+默认值：true。
 
 **类型：** boolean
 
@@ -309,7 +309,7 @@ readonly componentId?: number
 
 元素所属组件的ID。
 
-默认值：-1。
+默认值为-1。-1表示的是一个非法的组件ID。
 
 **类型：** number
 
@@ -517,7 +517,7 @@ readonly isEnabled?: boolean
 readonly isFocused?: boolean
 ```
 
-表示元素是否聚焦。true表示元素处于聚焦状态，false表示元素不处于聚焦状态。
+表示元素是否处于聚焦状态。true表示元素处于聚焦状态，false表示元素不处于聚焦状态，默认值为false。
 
 默认值：false。
 
@@ -601,7 +601,7 @@ readonly pageId?: number
 
 页面ID。
 
-默认值：-1。
+默认值为-1。-1表示非法的页面ID。
 
 **类型：** number
 
@@ -619,7 +619,7 @@ readonly pageId?: number
 readonly parentId?: number
 ```
 
-组件的父元素ID。默认值：-1。
+组件的父元素ID。-1表示当前组件没有父元素。默认值为-1。
 
 **类型：** number
 
@@ -713,7 +713,7 @@ readonly text?: string
 readonly textLengthLimit?: number
 ```
 
-元素的最大文本长度。默认值：0。
+元素的最大文本长度。默认值为0，单位为字节（Byte）。
 
 **类型：** number
 

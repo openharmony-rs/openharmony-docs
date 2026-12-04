@@ -20,26 +20,6 @@ Displays an image-attached confirmation dialog box.
 import { AlertDialogV2, AdvancedDialogV2Button, AdvancedDialogV2ButtonOptions, AdvancedDialogV2ButtonAction, AdvancedDialogV2OnCheckedChange, ConfirmDialogV2, LoadingDialogV2, SelectDialogV2, TipsDialogV2, CustomContentDialogV2, PopoverDialogV2, PopoverDialogV2OnVisibleChange, PopoverDialogV2Options } from '@kit.ArkUI';
 ```
 
-## onCheckedChange
-
-```TypeScript
-onCheckedChange?: AdvancedDialogV2OnCheckedChange
-```
-
-Event triggered when the selected status of the check box changes.
-
-By default, there is no event.
-
-**Since:** 18
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-TipsDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange--><!--Device-TipsDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## checked
 
 ```TypeScript
@@ -118,7 +98,7 @@ Stroke color of the image.
 
 Default value: **Color.Black**.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 18
 
@@ -140,7 +120,7 @@ Stroke width of the image.
 
 By default, there is no stroke effect.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Since:** 18
 
@@ -193,6 +173,28 @@ Default value: **64*64vp**.
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-TipsDialogV2-imageSize?: SizeOptions--><!--Device-TipsDialogV2-imageSize?: SizeOptions-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onCheckedChange
+
+```TypeScript
+onCheckedChange?: AdvancedDialogV2OnCheckedChange
+```
+
+Event triggered when the selected status of the check box changes.
+
+By default, there is no event.
+
+**Type:** [AdvancedDialogV2OnCheckedChange](arkts-arkui-advanceddialogv2oncheckedchange-t.md)
+
+**Since:** 18
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-TipsDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange--><!--Device-TipsDialogV2-onCheckedChange?: AdvancedDialogV2OnCheckedChange-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

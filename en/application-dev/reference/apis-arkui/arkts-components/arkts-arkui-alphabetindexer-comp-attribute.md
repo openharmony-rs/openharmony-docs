@@ -211,6 +211,7 @@ Triggered when a secondary index item in the pop-up window is selected. The call
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used to process the secondary index selection event of the pop-up window. You need to set [usingPopup](#usingpopup) to **true** first.<br>**Since:** 8 - 17 |
 | callback | [OnAlphabetIndexerPopupSelectCallback](arkts-arkui-alphabetindexer-comp-onalphabetindexerpopupselectcallback-t.md) | Yes | Callback used to process the secondary index selection event of the pop-up window. You need to set [usingPopup](#usingpopup) to **true** first.<br>**Since:** 18 |
 
 ## onRequestPopupData
@@ -233,6 +234,7 @@ Triggered for a secondary index item content event in the pop-up window. The cal
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used to provide the content of the secondary index item in the pop-up window. You need to set [usingPopup](#usingpopup) to **true** first.<br>**Since:** 8 - 17 |
 | callback | [OnAlphabetIndexerRequestPopupDataCallback](arkts-arkui-alphabetindexer-comp-onalphabetindexerrequestpopupdatacallback-t.md) | Yes | Callback used to provide the content of the secondary index item in the pop-up window. You need to set [usingPopup](#usingpopup) to **true** first.<br>**Since:** 18 |
 
 ## onSelect
@@ -255,6 +257,7 @@ Triggered when an index item is selected, with the callback parameter being the 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| callback | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback used to process the index item selection event.<br>**Since:** 8 - 17 |
 | callback | [OnAlphabetIndexerSelectCallback](arkts-arkui-alphabetindexer-comp-onalphabetindexerselectcallback-t.md) | Yes | Callback used to process the index item selection event.<br>**Since:** 18 |
 
 ## popupBackground

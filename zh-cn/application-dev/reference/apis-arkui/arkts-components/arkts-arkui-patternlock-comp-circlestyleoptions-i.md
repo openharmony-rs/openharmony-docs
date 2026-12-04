@@ -94,7 +94,7 @@ radius?: LengthMetrics
 
 取值范围：大于0。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 12
 

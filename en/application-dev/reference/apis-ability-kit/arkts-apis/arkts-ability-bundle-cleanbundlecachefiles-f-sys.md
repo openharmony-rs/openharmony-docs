@@ -35,38 +35,6 @@ Clears the cache data of an application. This API uses an asynchronous callback 
 | bundleName | string | Yes | Bundle name. |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;void&gt; | Yes | Callback used to return the result. |
 
-<!--Del-->
-**Examples**
-
-```TypeScript
-import bundle from '@ohos.bundle';
-
-let bundleName: string = "com.example.myapplication";
-
-bundle.cleanBundleCacheFiles(bundleName, err => {
-  if (err) {
-    console.error('cleanBundleCacheFiles failed.');
-  } else {
-    console.info('cleanBundleCacheFiles successfully.');
-  }
-});
-```
-
-```TypeScript
-import bundle from '@ohos.bundle';
-import { BusinessError } from '@ohos.base';
-
-let bundleName: string = "com.example.myapplication";
-
-bundle.cleanBundleCacheFiles(bundleName).then(() => {
-  console.info('cleanBundleCacheFiles successfully.');
-}).catch((error: BusinessError) => {
-  console.error('cleanBundleCacheFiles failed.');
-});
-```
-
-<!--DelEnd-->
-
 
 ## cleanBundleCacheFiles
 
@@ -101,10 +69,3 @@ Clears the cache data of an application. This API uses a promise to return the r
 | Type | Description |
 | --- | --- |
 | Promise&lt;void&gt; | Promise that returns no value. |
-
-<!--Del-->
-**Examples**
-
-See [cleanBundleCacheFiles](#cleanbundlecachefiles)
-
-<!--DelEnd-->

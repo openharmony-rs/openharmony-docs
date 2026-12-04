@@ -21,30 +21,6 @@ import { SwiperContentInfo, SwiperItemInfo } from '@kit.ArkUI';
 import { BackPressActionProposal, BaseGestureHandlingProposal, ClickActionProposal, GestureHandlingResolution, NoneActionProposal, PageSwitchActionProposal, ScrollActionProposal, SelectActionProposal, SmartGestureController, TargetedGestureProposal } from '@kit.ArkUI';
 ```
 
-## onBackPress
-
-```TypeScript
-onBackPress?: OnOverlayBackPressCallback
-```
-
-Callback for intercepting the overlay swipe-back event.
-
-**NOTE:** 
-1. When this callback is registered and **enableBackPressedEvent** is set to **true**,
-the swipe-back event does not automatically close the overlay. Instead, this callback is invoked to determine whether the event is passed to lower-level components.
-2. The value **true** indicates that the event is intercepted (consumed and not passed to
-lower-level components), and **false** indicates that the event is not intercepted and will be passed through to lower-level components.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-OverlayManagerOptions-onBackPress?: OnOverlayBackPressCallback--><!--Device-OverlayManagerOptions-onBackPress?: OnOverlayBackPressCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## enableBackPressedEvent
 
 ```TypeScript
@@ -64,6 +40,32 @@ Whether to support closing the **ComponentContent** under **OverlayManager** thr
 **Atomic service API:** This API can be used in atomic services since API version 19.
 
 <!--Device-OverlayManagerOptions-enableBackPressedEvent?: boolean--><!--Device-OverlayManagerOptions-enableBackPressedEvent?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onBackPress
+
+```TypeScript
+onBackPress?: OnOverlayBackPressCallback
+```
+
+Callback for intercepting the overlay swipe-back event.
+
+**NOTE:** 
+1. When this callback is registered and **enableBackPressedEvent** is set to **true**,
+the swipe-back event does not automatically close the overlay. Instead, this callback is invoked to determine whether the event is passed to lower-level components.
+2. The value **true** indicates that the event is intercepted (consumed and not passed to
+lower-level components), and **false** indicates that the event is not intercepted and will be passed through to lower-level components.
+
+**Type:** [OnOverlayBackPressCallback](arkts-arkui-onoverlaybackpresscallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-OverlayManagerOptions-onBackPress?: OnOverlayBackPressCallback--><!--Device-OverlayManagerOptions-onBackPress?: OnOverlayBackPressCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

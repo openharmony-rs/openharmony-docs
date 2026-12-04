@@ -43,28 +43,6 @@ Defines the style and specific style parameters of the **Chip** component.
 import { Chip, ChipOptions, ChipSize, IconCommonOptions, LabelMarginOptions, LabelOptions, PrefixIconOptions, SuffixIconOptions, ChipSymbolGlyphOptions, AccessibilitySelectedType, AccessibilityOptions, CloseOptions, ChipSuffixSymbolGlyphOptions } from '@kit.ArkUI';
 ```
 
-## onClose
-
-```TypeScript
-onClose?: () => void
-```
-
-Default close icon tap event callback. It has no parameters or return value. This callback is triggered when the user taps the default close icon.
-
-If the value is **undefined**, the close icon tap event is not triggered.
-
-**Note:** This takes effect only when the close icon is displayed, that is, when neither **suffixSymbol** nor **suffixIcon** has a value passed in and **allowClose** is **true**.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-ChipOptions-onClose?: () => void--><!--Device-ChipOptions-onClose?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -531,7 +509,7 @@ Tap event callback of the **Chip** component. It has no parameters or return val
 
 If the value is **undefined**, the **Chip** cannot be tapped.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 
@@ -540,6 +518,30 @@ If the value is **undefined**, the **Chip** cannot be tapped.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-ChipOptions-onClicked?: Callback<void>--><!--Device-ChipOptions-onClicked?: Callback<void>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onClose
+
+```TypeScript
+onClose?: () => void
+```
+
+Default close icon tap event callback. It has no parameters or return value. This callback is triggered when the user taps the default close icon.
+
+If the value is **undefined**, the close icon tap event is not triggered.
+
+**Note:** This takes effect only when the close icon is displayed, that is, when neither **suffixSymbol** nor **suffixIcon** has a value passed in and **allowClose** is **true**.
+
+**Type:** () =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-ChipOptions-onClose?: () => void--><!--Device-ChipOptions-onClose?: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

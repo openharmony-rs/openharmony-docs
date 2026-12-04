@@ -12,58 +12,6 @@ declare interface NavigationAnimatedTransition
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## onTransitionEnd
-
-```TypeScript
-onTransitionEnd?: (success: boolean) => void
-```
-
-转场完成回调。
-
-success：转场是否成功。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void--><!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| success | boolean | 是 |  |
-
-## transition
-
-```TypeScript
-transition: (transitionProxy: NavigationTransitionProxy) => void
-```
-
-自定义转场动画执行回调。
-
-transitionProxy：自定义转场动画代理对象。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void--><!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| transitionProxy | [NavigationTransitionProxy](arkts-arkui-navigation-comp-navigationtransitionproxy-i.md) | 是 |  |
-
 ## isInteractive
 
 ```TypeScript
@@ -90,6 +38,28 @@ true：本次转场动画是可交互转场；false：本次转场动画不是�
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+## onTransitionEnd
+
+```TypeScript
+onTransitionEnd?: (success: boolean) => void
+```
+
+转场完成回调。
+
+success：转场是否成功。
+
+**类型：** (success: boolean) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void--><!--Device-NavigationAnimatedTransition-onTransitionEnd?: (success: boolean) => void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
 ## timeout
 
 ```TypeScript
@@ -113,5 +83,27 @@ timeout?: number
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-NavigationAnimatedTransition-timeout?: number--><!--Device-NavigationAnimatedTransition-timeout?: number-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## transition
+
+```TypeScript
+transition: (transitionProxy: NavigationTransitionProxy) => void
+```
+
+自定义转场动画执行回调。
+
+transitionProxy：自定义转场动画代理对象。
+
+**类型：** (transitionProxy: NavigationTransitionProxy) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void--><!--Device-NavigationAnimatedTransition-transition: (transitionProxy: NavigationTransitionProxy) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

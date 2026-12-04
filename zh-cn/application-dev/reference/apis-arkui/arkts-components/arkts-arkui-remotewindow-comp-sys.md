@@ -31,6 +31,14 @@ RemoteWindow(target: WindowAnimationTarget)
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [RemoteWindowAttribute](arkts-arkui-remotewindow-comp-attribute.md#remotewindowattribute系统接口) | 支持通用属性。 |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |

@@ -171,102 +171,6 @@ workerInstance.once("alert", () => {
 })
 ```
 
-## onerror
-
-```TypeScript
-onerror?: (err: ErrorEvent) => void
-```
-
-回调函数。表示Worker在执行过程中发生异常被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中err类型为ErrorEvent，表示收到的异常数据。默认值为undefined。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onerror](arkts-arkts-worker-threadworker-c.md#onerror)
-
-<!--Device-Worker-onerror?: (err: ErrorEvent) => void--><!--Device-Worker-onerror?: (err: ErrorEvent) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| err | [ErrorEvent](arkts-arkts-worker-errorevent-i.md) | 是 |  |
-
-## onexit
-
-```TypeScript
-onexit?: (code: number) => void
-```
-
-回调函数。表示Worker销毁时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中code类型为number，异常退出为1，正常退出为0。默认值为undefined。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onexit](arkts-arkts-worker-threadworker-c.md#onexit)
-
-<!--Device-Worker-onexit?: (code: number) => void--><!--Device-Worker-onexit?: (code: number) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| code | number | 是 |  |
-
-## onmessage
-
-```TypeScript
-onmessage?: (event: MessageEvent) => void
-```
-
-回调函数。表示宿主线程接收到来自其创建的Worker通过workerPort.postMessage接口发送的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onmessage](arkts-arkts-worker-threadworker-c.md#onmessage)
-
-<!--Device-Worker-onmessage?: (event: MessageEvent) => void--><!--Device-Worker-onmessage?: (event: MessageEvent) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | 是 |  |
-
-## onmessageerror
-
-```TypeScript
-onmessageerror?: (event: MessageEvent) => void
-```
-
-回调函数。表示当Worker对象接收到一条无法被序列化的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
-
-**起始版本：** 7
-
-**废弃版本：** 9
-
-**替代接口：** [onmessageerror](arkts-arkts-worker-threadworker-c.md#onmessageerror)
-
-<!--Device-Worker-onmessageerror?: (event: MessageEvent) => void--><!--Device-Worker-onmessageerror?: (event: MessageEvent) => void-End-->
-
-**系统能力：** SystemCapability.Utils.Lang
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| event | [MessageEvent](arkts-arkts-worker-messageevent-i.md) | 是 |  |
-
 ## postMessage
 
 ```TypeScript
@@ -370,3 +274,83 @@ import { worker } from '@kit.ArkTS';
 const workerInstance = new worker.Worker("entry/ets/workers/worker.ets");
 workerInstance.terminate();
 ```
+
+## onerror
+
+```TypeScript
+onerror?: (err: ErrorEvent) => void
+```
+
+回调函数。表示Worker在执行过程中发生异常被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中err类型为ErrorEvent，表示收到的异常数据。默认值为undefined。
+
+**类型：** (err: ErrorEvent) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onerror](arkts-arkts-worker-threadworker-c.md#onerror)
+
+<!--Device-Worker-onerror?: (err: ErrorEvent) => void--><!--Device-Worker-onerror?: (err: ErrorEvent) => void-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## onexit
+
+```TypeScript
+onexit?: (code: number) => void
+```
+
+回调函数。表示Worker销毁时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中code类型为number，异常退出为1，正常退出为0。默认值为undefined。
+
+**类型：** (code: number) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onexit](arkts-arkts-worker-threadworker-c.md#onexit)
+
+<!--Device-Worker-onexit?: (code: number) => void--><!--Device-Worker-onexit?: (code: number) => void-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## onmessage
+
+```TypeScript
+onmessage?: (event: MessageEvent) => void
+```
+
+回调函数。表示宿主线程接收到来自其创建的Worker通过workerPort.postMessage接口发送的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
+
+**类型：** (event: MessageEvent) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onmessage](arkts-arkts-worker-threadworker-c.md#onmessage)
+
+<!--Device-Worker-onmessage?: (event: MessageEvent) => void--><!--Device-Worker-onmessage?: (event: MessageEvent) => void-End-->
+
+**系统能力：** SystemCapability.Utils.Lang
+
+## onmessageerror
+
+```TypeScript
+onmessageerror?: (event: MessageEvent) => void
+```
+
+回调函数。表示当Worker对象接收到一条无法被序列化的消息时被调用的事件处理程序，处理程序在宿主线程中执行。其中回调函数中event类型为MessageEvent，表示收到的Worker消息数据。默认值为undefined。
+
+**类型：** (event: MessageEvent) =&gt; void
+
+**起始版本：** 7
+
+**废弃版本：** 9
+
+**替代接口：** [onmessageerror](arkts-arkts-worker-threadworker-c.md#onmessageerror)
+
+<!--Device-Worker-onmessageerror?: (event: MessageEvent) => void--><!--Device-Worker-onmessageerror?: (event: MessageEvent) => void-End-->
+
+**系统能力：** SystemCapability.Utils.Lang

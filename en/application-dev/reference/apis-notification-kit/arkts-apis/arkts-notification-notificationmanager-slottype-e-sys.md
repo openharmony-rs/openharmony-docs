@@ -24,6 +24,8 @@ Emergency event.
 
 **Since:** 12
 
+**Deprecated since:** 26.1.0
+
 <!--Device-SlotType-EMERGENCY_INFORMATION = 10--><!--Device-SlotType-EMERGENCY_INFORMATION = 10-End-->
 
 **System capability:** SystemCapability.Notification.Notification

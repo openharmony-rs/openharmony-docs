@@ -25,6 +25,24 @@ export interface CheckPackageHasInstalledOptions
 import { Package, CheckPackageHasInstalledOptions, CheckPackageHasInstalledResponse } from '@kit.AbilityKit';
 ```
 
+## bundleName
+
+```TypeScript
+bundleName: string
+```
+
+应用Bundle名称。
+
+**类型：** string
+
+**起始版本：** 3
+
+**废弃版本：** 9
+
+<!--Device-CheckPackageHasInstalledOptions-bundleName: string--><!--Device-CheckPackageHasInstalledOptions-bundleName: string-End-->
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework
+
 ## complete
 
 ```TypeScript
@@ -32,6 +50,8 @@ complete?: () => void
 ```
 
 接口调用结束的回调函数。
+
+**类型：** () =&gt; void
 
 **起始版本：** 3
 
@@ -49,6 +69,8 @@ fail?: (data: any, code: number) => void
 
 接口调用失败的回调函数。
 
+**类型：** (data: any, code: number) =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 9
@@ -56,13 +78,6 @@ fail?: (data: any, code: number) => void
 <!--Device-CheckPackageHasInstalledOptions-fail?: (data: any, code: number) => void--><!--Device-CheckPackageHasInstalledOptions-fail?: (data: any, code: number) => void-End-->
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | any | 是 |  |
-| code | number | 是 |  |
 
 ## success
 
@@ -72,34 +87,12 @@ success?: (data: CheckPackageHasInstalledResponse) => void
 
 接口调用成功的回调函数。
 
+**类型：** (data: CheckPackageHasInstalledResponse) =&gt; void
+
 **起始版本：** 3
 
 **废弃版本：** 9
 
 <!--Device-CheckPackageHasInstalledOptions-success?: (data: CheckPackageHasInstalledResponse) => void--><!--Device-CheckPackageHasInstalledOptions-success?: (data: CheckPackageHasInstalledResponse) => void-End-->
-
-**系统能力：** SystemCapability.BundleManager.BundleFramework
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [CheckPackageHasInstalledResponse](arkts-ability-system-package-checkpackagehasinstalledresponse-i.md) | 是 |  |
-
-## bundleName
-
-```TypeScript
-bundleName: string
-```
-
-应用Bundle名称。
-
-**类型：** string
-
-**起始版本：** 3
-
-**废弃版本：** 9
-
-<!--Device-CheckPackageHasInstalledOptions-bundleName: string--><!--Device-CheckPackageHasInstalledOptions-bundleName: string-End-->
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework

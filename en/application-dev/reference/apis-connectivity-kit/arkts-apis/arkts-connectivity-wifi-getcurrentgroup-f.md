@@ -32,24 +32,6 @@ Obtains the current P2P group information. This API uses a promise to return the
 | --- | --- |
 | Promise&lt;[WifiP2pGroupInfo](arkts-connectivity-wifi-wifip2pgroupinfo-i.md)&gt; | Promise used to return the P2P group information obtained. |
 
-**Examples**
-
-```TypeScript
-import wifi from '@ohos.wifi';
-
-wifi.getCurrentGroup((err, data:wifi.WifiP2pGroupInfo) => {
-   if (err) {
-       console.error("get current P2P group error");
-       return;
-   }
-  console.info("get current P2P group: " + JSON.stringify(data));
-});
-
-wifi.getCurrentGroup().then(data => {
-  console.info("get current P2P group: " + JSON.stringify(data));
-});
-```
-
 
 ## getCurrentGroup
 
@@ -79,4 +61,18 @@ Obtains the current P2P group information. This API uses an asynchronous callbac
 
 **Examples**
 
-See [getCurrentGroup](#getcurrentgroup)
+```TypeScript
+import wifi from '@ohos.wifi';
+
+wifi.getCurrentGroup((err, data:wifi.WifiP2pGroupInfo) => {
+   if (err) {
+       console.error("get current P2P group error");
+       return;
+   }
+  console.info("get current P2P group: " + JSON.stringify(data));
+});
+
+wifi.getCurrentGroup().then(data => {
+  console.info("get current P2P group: " + JSON.stringify(data));
+});
+```

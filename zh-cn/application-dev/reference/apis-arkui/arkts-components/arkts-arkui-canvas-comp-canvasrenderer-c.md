@@ -661,7 +661,7 @@ getTransform(): Matrix2D
 
 | 类型 | 说明 |
 | --- | --- |
-| Matrix2D | 当前被应用到上下文的转换矩阵。 |
+| [Matrix2D](../arkts-apis/arkts-arkui-matrix2d-c.md) | 当前被应用到上下文的转换矩阵。 |
 
 ## measureText
 
@@ -1045,7 +1045,7 @@ setTransform(transform?: Matrix2D): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| transform | Matrix2D | 否 | 变换矩阵。<br>异常值undefined或null按无效值处理。<br>默认值：null |
+| transform | [Matrix2D](../arkts-apis/arkts-arkui-matrix2d-c.md) | 否 | 变换矩阵。<br>异常值undefined或null按无效值处理。<br>默认值：null |
 
 ## stroke
 
@@ -1313,7 +1313,7 @@ fillStyle: string | number | CanvasGradient | CanvasPattern
 
 - 类型为CanvasGradient时，表示渐变对象，使用createLinearGradient方法创建。
 
-- 类型为[CanvasPattern](../arkts-apis/arkts-arkui-canvaspattern.md)时，使用createPattern方法创建。
+- 类型为CanvasPattern时，使用createPattern方法创建。
 
 默认值：'#000000'（黑色）
 
@@ -1382,7 +1382,7 @@ font: string
 
 语法：ctx.font&nbsp;=&nbsp;'font-style&nbsp;font-weight&nbsp;font-size&nbsp;font-family'<br>-&nbsp;font-style(可选)，用于指定字体样式，支持如下几种样式：'normal','italic'。<br>-&nbsp;font-weight(可选)，用于指定字体的粗细，支持如下几种类型：'normal',&nbsp;'bold', &nbsp;'bolder',&nbsp;'lighter',&nbsp;100,&nbsp;200,&nbsp;300,&nbsp;400,&nbsp;500,&nbsp;600, &nbsp;700,&nbsp;800,&nbsp;900。<br>-&nbsp;font-size(可选)，指定字号和行高，单位支持px、vp。使用时需要添加单位。<br>-&nbsp;font-family(可选)，指定字体系列，支持如下几种类型：'sans-serif',&nbsp;'serif', &nbsp;'monospace'。
 
-从API version 20开始，支持通过该接口设置注册过的自定义字体（DevEco Studio的预览器不支持显示自定义字体）。自定义字体注册有以下两种方式。一种是通过ArkUI的异步接口this.uiContext.getFont().[registerFont](../arkts-apis/arkts-arkui-arkui-uicontext-font-c.md#registerfont)注册，调用后立即绘制可能会导致自定义字体不生效。另一种是直接调用字体引擎的fontCollection.[loadFontSync](../../apis-arkgraphics2d/arkts-apis/arkts-arkgraphics2d-graphics-text.md)接口来注册自定义字体到字体引擎。在直接调用字体引擎接口注册自定义字体时，fontCollection的实例需要是text.FontCollection.getGlobalInstance()，因为组件默认会从该实例加载字体。如果使用其他实例，可能会导致自定义字体不生效。
+从API version 20开始，支持通过该接口设置注册过的自定义字体（DevEco Studio的预览器不支持显示自定义字体）。自定义字体注册有以下两种方式。一种是通过ArkUI的异步接口this.uiContext.getFont().[registerFont](../arkts-apis/arkts-arkui-arkui-uicontext-font-c.md#registerfont)注册，调用后立即绘制可能会导致自定义字体不生效。另一种是直接调用字体引擎的fontCollection.[loadFontSync](../../../reference/apis-arkgraphics2d/js-apis-graphics-text.md#loadfontsync)接口来注册自定义字体到字体引擎。在直接调用字体引擎接口注册自定义字体时，fontCollection的实例需要是text.FontCollection.getGlobalInstance()，因为组件默认会从该实例加载字体。如果使用其他实例，可能会导致自定义字体不生效。
 
 **类型：** string
 
@@ -1558,7 +1558,7 @@ letterSpacing: LengthMetrics | string
 > 
 > 推荐使用LengthMetrics，性能更好。
 
-**类型：** LengthMetrics &#124; string
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; string
 
 **默认值：** 0vp
 
@@ -1846,7 +1846,7 @@ strokeStyle: string | number | CanvasGradient | CanvasPattern
 
 - 类型为CanvasGradient时，表示渐变对象，使用createLinearGradient方法创建。
 
-- 类型为[CanvasPattern](../arkts-apis/arkts-arkui-canvaspattern.md)时，使用createPattern方法创建。
+- 类型为CanvasPattern时，使用createPattern方法创建。
 
 默认值：'#000000'（黑色）
 

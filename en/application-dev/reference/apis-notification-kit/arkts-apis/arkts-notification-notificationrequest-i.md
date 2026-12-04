@@ -283,6 +283,8 @@ groupName?: string
 
 Group to which the notification belongs. When different notifications have the same **groupName**, these notifications will be displayed as a group.
 
+It is recommended that this attribute be used only for social communication and service reminder channel notifications.
+
 The size does not exceed 202 bytes, and the excess part will be truncated. The value is empty by default.
 
 **Type:** string
@@ -409,22 +411,6 @@ Whether to display the stopwatch. Not supported currently.
 
 **System capability:** SystemCapability.Notification.Notification
 
-## isUnremovable
-
-```TypeScript
-isUnremovable?: boolean
-```
-
-Not supported currently.
-
-**Type:** boolean
-
-**Since:** 7
-
-<!--Device-NotificationRequest-isUnremovable?: boolean--><!--Device-NotificationRequest-isUnremovable?: boolean-End-->
-
-**System capability:** SystemCapability.Notification.Notification
-
 ## label
 
 ```TypeScript
@@ -546,7 +532,7 @@ Behavior intent of an application, which is triggered when a notification is rem
 
 Currently, redirection to UIAbility is not supported. Only common events can be published (that is, the **actionType** field of [WantAgentInfo](../../apis-ability-kit/arkts-apis/arkts-ability-wantagentinfo-i.md) is set to **4**).
 
-**Type:** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-t.md)
+**Type:** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-wantagent-t.md)
 
 **Since:** 9
 
@@ -675,11 +661,29 @@ wantAgent?: WantAgent
 
 Behavior intent of an application, which is triggered when a notification is clicked. This parameter is left empty by default.
 
-**Type:** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-t.md)
+**Type:** [WantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent-depr-wantagent-t.md)
 
 **Since:** 7
 
 <!--Device-NotificationRequest-wantAgent?: WantAgent--><!--Device-NotificationRequest-wantAgent?: WantAgent-End-->
+
+**System capability:** SystemCapability.Notification.Notification
+
+## isUnremovable
+
+```TypeScript
+isUnremovable?: boolean
+```
+
+Not supported currently.
+
+**Type:** boolean
+
+**Since:** 7
+
+**Deprecated since:** 26.1.0
+
+<!--Device-NotificationRequest-isUnremovable?: boolean--><!--Device-NotificationRequest-isUnremovable?: boolean-End-->
 
 **System capability:** SystemCapability.Notification.Notification
 
@@ -691,7 +695,7 @@ slotType?: notification.SlotType
 
 Notification slot type. The default value is **OTHER_TYPES**.
 
-**Type:** [notification.SlotType](arkts-notification-notification-slottype-depr-e.md)
+**Type:** [notification.SlotType](arkts-notification-notification-depr-slottype-e.md)
 
 **Since:** 7
 

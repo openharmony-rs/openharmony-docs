@@ -33,7 +33,7 @@ Saves the information to an existing contact through UI interaction.. This API u
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;number&gt; | Promise used to return the result, which is the contact ID. |
+| Promise&lt;number&gt; | Promise used to return the ID of the saved contact. |
 
 **Error codes:**
 

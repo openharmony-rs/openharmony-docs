@@ -18,6 +18,30 @@ The module provides the intent execution context. It is used as a property in bo
 import { InsightIntentContext } from '@kit.AbilityKit';
 ```
 
+## isExecutionCancelled
+
+```TypeScript
+isExecutionCancelled(): boolean
+```
+
+Checks whether the current intent execution has been cancelled. This is available only when the intent declares the cancellable capability: for an execution that does not declare the capability, this method always returns **false**. The implementer can poll this method in cleanup paths where the cancellation listener registered through [setOnCancelListener](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#setoncancellistener) cannot be delivered in time (for example, a synchronous loop within the execution entry).
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-InsightIntentContext-isExecutionCancelled(): boolean--><!--Device-InsightIntentContext-isExecutionCancelled(): boolean-End-->
+
+**System capability:** SystemCapability.Ability.AbilityRuntime.Core
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| boolean | True if the current intent execution has been cancelled or a cancellation request has been received. |
+
 ## setReturnModeForUIAbilityForeground
 
 ```TypeScript

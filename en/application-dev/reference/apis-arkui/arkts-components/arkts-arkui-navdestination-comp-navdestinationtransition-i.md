@@ -86,7 +86,7 @@ event: Callback<void>
 
 Closure function specifying the transition animation. The system generates the corresponding transition animation based on the modifications to the component's UI state within the closure. For details, see **event** in [animateTo](../../../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#animateto).
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 15
 
@@ -106,7 +106,7 @@ onTransitionEnd?: Callback<void>
 
 Callback triggered when the transition animation ends.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 15
 

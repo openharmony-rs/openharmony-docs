@@ -48,7 +48,7 @@ effectiveDistance?: LengthMetrics
 
 默认值：8vp
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 26.1.0
 
@@ -94,7 +94,7 @@ maskExtraHeight?: LengthMetrics
 
 当取值为0vp时，模糊效果层下边沿与标题栏等高。
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 26.1.0
 

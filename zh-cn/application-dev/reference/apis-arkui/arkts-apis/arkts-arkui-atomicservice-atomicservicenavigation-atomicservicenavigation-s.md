@@ -26,24 +26,6 @@ export declare struct AtomicServiceNavigation
 import { AtomicServiceNavigation, NavDestinationBuilder, MixMode, GradientAlpha, BackgroundTheme, TitleBarType, SideBarOptions, TitleOptions, GradientBackground } from '@kit.ArkUI';
 ```
 
-## navDestinationBuilder
-
-```TypeScript
-navDestinationBuilder?: NavDestinationBuilder
-```
-
-创建NavDestination组件所需要的Builder数据。默认值为空，即无内容展示。
-
-**起始版本：** 12
-
-**装饰器类型：** @BuilderParam
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder--><!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## gradientBackground
 
 ```TypeScript
@@ -202,6 +184,26 @@ navBarWidthRange?: [
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-AtomicServiceNavigation-navBarWidthRange?: [    Dimension,    Dimension  ]--><!--Device-AtomicServiceNavigation-navBarWidthRange?: [    Dimension,    Dimension  ]-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## navDestinationBuilder
+
+```TypeScript
+navDestinationBuilder?: NavDestinationBuilder
+```
+
+创建NavDestination组件所需要的Builder数据。默认值为空，即无内容展示。
+
+**类型：** [NavDestinationBuilder](arkts-arkui-navdestinationbuilder-t.md)
+
+**起始版本：** 12
+
+**装饰器类型：** @BuilderParam
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder--><!--Device-AtomicServiceNavigation-navDestinationBuilder?: NavDestinationBuilder-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

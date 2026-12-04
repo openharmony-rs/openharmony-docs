@@ -112,7 +112,7 @@ Callback for the tap event on the trailing icon. It is triggered when the user t
 
 When it is **undefined**, this callback is not triggered.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 12
 

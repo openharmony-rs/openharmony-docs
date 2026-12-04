@@ -22,55 +22,6 @@ export interface SubscribeLocationOption
 import { Geolocation, GeolocationResponse, GetLocationOption, GetLocationTypeOption, GetLocationTypeResponse, SubscribeLocationOption } from '@kit.LocationKit';
 ```
 
-## fail
-
-```TypeScript
-fail?: (data: string, code: number) => void
-```
-
-Called when the listening fails.
-
-**Since:** 3
-
-**Deprecated since:** 9
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void--><!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void-End-->
-
-**System capability:** SystemCapability.Location.Location.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success: (data: GeolocationResponse) => void
-```
-
-Called whenever the geographical location changes.
-
-**Since:** 3
-
-**Deprecated since:** 9
-
-**Model restriction:** This API can be used only in the FA model.
-
-<!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void--><!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void-End-->
-
-**System capability:** SystemCapability.Location.Location.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [GeolocationResponse](arkts-location-system-geolocation-geolocationresponse-i.md) | Yes |  |
-
 ## coordType
 
 ```TypeScript
@@ -88,5 +39,45 @@ Coordinate system type. Available types can be obtained using getSupportedCoordT
 **Model restriction:** This API can be used only in the FA model.
 
 <!--Device-SubscribeLocationOption-coordType?: string--><!--Device-SubscribeLocationOption-coordType?: string-End-->
+
+**System capability:** SystemCapability.Location.Location.Lite
+
+## fail
+
+```TypeScript
+fail?: (data: string, code: number) => void
+```
+
+Called when the listening fails.
+
+**Type:** (data: string, code: number) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 9
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void--><!--Device-SubscribeLocationOption-fail?: (data: string, code: number) => void-End-->
+
+**System capability:** SystemCapability.Location.Location.Lite
+
+## success
+
+```TypeScript
+success: (data: GeolocationResponse) => void
+```
+
+Called whenever the geographical location changes.
+
+**Type:** (data: GeolocationResponse) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 9
+
+**Model restriction:** This API can be used only in the FA model.
+
+<!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void--><!--Device-SubscribeLocationOption-success: (data: GeolocationResponse) => void-End-->
 
 **System capability:** SystemCapability.Location.Location.Lite

@@ -38,7 +38,7 @@ Deletes the fixed-length text after the cursor. This API uses a promise to retur
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| length | number | Yes | Text length, which cannot be less than 0. <br> The vale should be an integer |
+| length | number | Yes | Text length, which cannot be less than 0. <br>The value should be an integer. |
 
 **Return value:**
 
@@ -73,7 +73,7 @@ Deletes the fixed-length text before the cursor. This API uses a promise to retu
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| length | number | Yes | Text length, which cannot be less than 0. <br> The vale should be an integer |
+| length | number | Yes | Text length, which cannot be less than 0. <br>The value should be an integer. |
 
 **Return value:**
 
@@ -108,7 +108,7 @@ Obtains the specific-length text after the cursor. This API uses a promise to re
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| length | number | Yes | Text length, which cannot be less than 0. <br> The vale should be an integer |
+| length | number | Yes | Text length, which cannot be less than 0. <br>The value should be an integer. |
 
 **Return value:**
 
@@ -171,7 +171,7 @@ Obtains the specific-length text before the cursor. This API uses a promise to r
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| length | number | Yes | Text length, which cannot be less than 0. <br> The vale should be an integer |
+| length | number | Yes | Text length, which cannot be less than 0. <br>The value should be an integer. |
 
 **Return value:**
 
@@ -271,6 +271,12 @@ Moves the cursor. This API uses a promise to return the result.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | direction | [Direction](arkts-ime-inputmethodengine-direction-e.md) | Yes | Direction in which the cursor moves. |
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| Promise&lt;void&gt; | Promise that returns no value. |
 
 **Error codes:**
 

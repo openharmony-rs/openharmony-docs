@@ -70,6 +70,12 @@ Column(options?: ColumnOptions | ColumnOptionsV2)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [ColumnAttribute](arkts-arkui-column-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)。 |
+
 ### 接口
 
 | 名称 | 说明 |
@@ -82,110 +88,3 @@ Column(options?: ColumnOptions | ColumnOptionsV2)
 | 名称 | 说明 |
 | --- | --- |
 | [SpaceType](arkts-arkui-column-comp-spacetype-t.md) | Column组件构造函数中space支持的数据类型，取值类型为下表类型中的并集。 |
-
-## 示例
-
-### 示例1（设置Column组件的布局属性）
-
-本示例展示设置Column组件的布局属性，如间距、对齐方式等属性后的效果。
-
-```TypeScript
-// resources/base/element/string.json
-{
-  "string": [
-    {
-      "name": "stringSpace",
-      "value": "5"
-    }
-  ]
-}
-```
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct ColumnExample {
-  build() {
-    Scroll() {
-      Column({ space: 5 }) {
-        // 设置子元素垂直方向间距为5
-        Text('space').width('90%')
-        Column({ space: 5 }) {
-          Column().width('100%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('100%').height(30).backgroundColor(0x00FFFF)
-        }.width('90%').height(100).border({ width: 1 })
-
-        // 通过资源引用方式设置子元素垂直方向间距
-        Text('Resource space').width('90%')
-        Column({ space: $r('app.string.stringSpace') }) {
-          Column().width('100%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('100%').height(30).backgroundColor(0x00FFFF)
-        }.width('90%').height(100).border({ width: 1 })
-
-        // 设置子元素水平方向对齐方式
-        Text('alignItems(Start)').width('90%')
-        Column() {
-          Column().width('50%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('50%').height(30).backgroundColor(0x00FFFF)
-        }.alignItems(HorizontalAlign.Start).width('90%').border({ width: 1 })
-
-        Text('alignItems(End)').width('90%')
-        Column() {
-          Column().width('50%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('50%').height(30).backgroundColor(0x00FFFF)
-        }.alignItems(HorizontalAlign.End).width('90%').border({ width: 1 })
-
-        Text('alignItems(Center)').width('90%')
-        Column() {
-          Column().width('50%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('50%').height(30).backgroundColor(0x00FFFF)
-        }.alignItems(HorizontalAlign.Center).width('90%').border({ width: 1 })
-
-        // 设置子元素垂直方向的对齐方式
-        Text('justifyContent(Center)').width('90%')
-        Column() {
-          Column().width('90%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('90%').height(30).backgroundColor(0x00FFFF)
-        }.height(100).border({ width: 1 }).justifyContent(FlexAlign.Center)
-
-        Text('justifyContent(End)').width('90%')
-        Column() {
-          Column().width('90%').height(30).backgroundColor(0xAFEEEE)
-          Column().width('90%').height(30).backgroundColor(0x00FFFF)
-        }.height(100).border({ width: 1 }).justifyContent(FlexAlign.End)
-      }.width('100%').padding({ top: 5 })
-    }.width('100%').height('100%')
-  }
-}
-```
-
-### 示例2（设置反转属性）
-
-本示例展示设置Column组件的reverse属性后的效果。
-
-```TypeScript
-@Entry
-@Component
-struct ColumnReverseSample {
-  build() {
-    Column() {
-      Text("1")
-        .width(50)
-        .height(100)
-        .backgroundColor(0xAFEEEE)
-
-      Text("2")
-        .width(50)
-        .height(100)
-        .backgroundColor(0x00FFFF)
-    }
-    .height(300)
-    .width(100)
-    .border({ width: 1 })
-    .reverse(true)
-  }
-}
-```

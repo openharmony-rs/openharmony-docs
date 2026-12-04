@@ -34,7 +34,7 @@ For example, **'1fr 1fr 2fr'** means that the parent component is divided into 3
 
 **repeat**, **auto-fit**, **auto-fill**, and **auto-stretch** are keywords. **track-size** indicates the column width, in units of px, vp, %, or any valid numeric value. The default unit is vp. **track-size** must include at least one valid column width.
 
-The **auto-fit** and **auto-stretch** modes support only one valid column width value for **track-size**, and **track-size** in **auto-stretch** mode supports only px, vp, and valid numeric values, not %. The **auto-fill** mode supports one or more valid column widths, for example, **columnsTemplate('repeat(auto-fill, 20)')** and **columnsTemplate('repeat(auto-fill, 20 80px)')**.
+The **auto-fit** and **auto-stretch** modes support only one valid column width value for **track-size**, and **track-size** in **auto-stretch** mode supports only px, vp, and valid numeric values, not %. The **auto-fill** mode supports one or more valid column widths, for example, **columnsTemplate('repeat(auto-fill, 20)')** and **columnsTemplate('repeat(auto-fill, 20 80px)')**. In a template string that is not in repeat format, each item can only be in the following formats: Number+fr, Number+px, and Number+%. Vp(for example, columnsTemplate('100vp 100vp')) is not supported. When you need to automatically calculate the number of columns based on a fixed vp size, use repeat(auto-fill, track-size).
 
 For usage effects, see Example 3.
 
@@ -64,7 +64,7 @@ columnsTemplate(template: string | ItemFillPolicy)
 
 Number of columns in the current grid layout. If this attribute is not set, one column will be used.
 
-When template is of the string type, refer to [columnsTemplate(value: string)](#columnstemplate-1) for the usage.
+When template is of the string type, refer to [columnsTemplate(value: string)](#columnstemplate) for the usage.
 
 When template is of the **ItemFillPolicy** type, the number of columns is determined based on the [breakpoint type](../../../ui/arkts-layout-development-grid-layout.md#breakpoints) corresponding to the width of the **LazyVGridLayout** component.
 

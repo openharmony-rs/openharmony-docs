@@ -12,7 +12,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 function queryBundleActiveStates(begin: number, end: number, callback: AsyncCallback<Array<BundleActiveState>>): void
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+Queries events of all applications based on the specified start time and end time. This API uses an asynchronous callback to return the result.
 
 **Since:** 7
 
@@ -30,9 +30,9 @@ Queries state data of all bundles within a specified period identified by the st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Yes | the state data of all bundles. |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Yes | Callback used to return the events obtained. |
 
 <!--Del-->
 **Examples**
@@ -63,7 +63,7 @@ bundleState.queryBundleActiveStates(0, 20000000000000, (err: BusinessError, res:
 function queryBundleActiveStates(begin: number, end: number): Promise<Array<BundleActiveState>>
 ```
 
-Queries state data of all bundles within a specified period identified by the start and end time.
+Queries events of all applications based on the specified start time and end time. This API uses a promise to return the result.
 
 **Since:** 7
 
@@ -81,14 +81,14 @@ Queries state data of all bundles within a specified period identified by the st
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | the state data of all bundles. |
+| Promise&lt;Array&lt;[BundleActiveState](arkts-backgroundtasks-bundlestate-bundleactivestate-i.md)&gt;&gt; | Promise used to return the result. return the events obtained. |
 
 <!--Del-->
 **Examples**

@@ -186,7 +186,7 @@ labelName?: string
 neighborhood?: string
 ```
 
-联系人的邻居。
+联系人所在的街区或社区。
 
 **类型：** string
 

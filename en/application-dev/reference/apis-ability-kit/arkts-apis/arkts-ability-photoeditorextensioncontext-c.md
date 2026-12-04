@@ -52,48 +52,6 @@ Save image data by image pixelMap.
 | [29600002](../errorcode-ability.md#29600002-image-input-error) | Image input error. |
 | [29600003](../errorcode-ability.md#29600003-image-too-large) | Image too big. |
 
-**Examples**
-
-```TypeScript
-import { common, UIExtensionContentSession, Want } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { image } from '@kit.ImageKit';
-
-const TAG = '[ExamplePhotoEditorAbility]';
-
-@Entry
-@Component
-struct Index {
-  // Original image
-  @State originalImage: PixelMap | null = null;
-
-  build() {
-    Row() {
-      Column() {
-        Button('RotateAndSaveImg').onClick(event => {
-          hilog.info(0x0000, TAG, `Start to edit image and save.`);
-
-          this.originalImage?.rotate(90).then(() => {
-            let packOpts: image.PackingOption = { format: 'image/jpeg', quality: 98 };
-            try {
-              let context = this.getUIContext().getHostContext() as common.PhotoEditorExtensionContext;
-              context.saveEditedContentWithImage(this.originalImage as image.PixelMap,
-                packOpts).then(data => {
-                  hilog.info(0x0000, TAG,
-                    `saveContentEditingWithImage result: ${JSON.stringify(data)}`);
-                });
-            } catch (e) {
-              hilog.error(0x0000, TAG, `saveContentEditingWithImage failed:${e}`);
-              return;
-            }
-          })
-        }).margin({ top: 10 })
-      }
-    }
-  }
-}
-```
-
 ## saveEditedContentWithUri
 
 ```TypeScript

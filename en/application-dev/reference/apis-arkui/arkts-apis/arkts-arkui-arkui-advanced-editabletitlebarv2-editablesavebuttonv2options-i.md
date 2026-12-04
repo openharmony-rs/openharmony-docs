@@ -18,24 +18,6 @@ Defines the save button configuration options.
 import { EditableLeftIconTypeV2, EditableTitleBarV2, EditableLeftIconV2, EditableLeftIconV2Options, EditableTitleV2, EditableTitleV2Options, EditableTitleBarItemV2, EditableTitleBarItemV2Options, EditableTitleBarMenuItemV2, EditableTitleBarMenuItemV2Options, EditableSaveButtonV2, EditableSaveButtonV2Options, EditableTitleBarStyleV2, EditableTitleBarStyleV2Options } from '@kit.ArkUI';
 ```
 
-## onAction
-
-```TypeScript
-onAction?: OnActionCallback
-```
-
-Callback triggered when the save button is tapped. If not set, no response occurs when the button is tapped.
-
-**Since:** 26.0.0
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-EditableSaveButtonV2Options-onAction?: OnActionCallback--><!--Device-EditableSaveButtonV2Options-onAction?: OnActionCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## defaultFocus
 
 ```TypeScript
@@ -89,5 +71,25 @@ Default value: **true**.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-EditableSaveButtonV2Options-isRequired?: boolean--><!--Device-EditableSaveButtonV2Options-isRequired?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onAction
+
+```TypeScript
+onAction?: OnActionCallback
+```
+
+Callback triggered when the save button is tapped. If not set, no response occurs when the button is tapped.
+
+**Type:** [OnActionCallback](arkts-arkui-editabletitlebarv2-onactioncallback-t.md)
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-EditableSaveButtonV2Options-onAction?: OnActionCallback--><!--Device-EditableSaveButtonV2Options-onAction?: OnActionCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

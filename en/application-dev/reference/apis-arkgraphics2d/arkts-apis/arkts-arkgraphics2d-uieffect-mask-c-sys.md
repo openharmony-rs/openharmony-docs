@@ -366,31 +366,6 @@ Creates an elliptical mask Mask instance by inputting the center position of the
 | --- | --- |
 | [202](../../errorcode-universal.md#202-permission-verification-failed-for-calling-a-system-api) | Permission verification failed. A non-system application calls a system API. |
 
-<!--Del-->
-**Examples**
-
-```TypeScript
-import { uiEffect } from '@kit.ArkGraphics2D';
-// values: [[1.0, 0.5], [1.0, 1.0]] => color0: 1.0; color1: 1.0; position0: 0.5; position1: 1.0
-let mask = uiEffect.Mask.createRadialGradientMask({x: 0.0, y: 0.0}, 0.5, 0.5, [[1.0, 0.5], [1.0, 1.0]]);
-@Entry
-@Component
-struct RadialGradientMaskExample {
-  build() {
-    Stack() {
-      Image($rawfile('test.jpg'))
-      Column()
-        .width('100%')
-        .height('100%')
-        // Use the mask as the input parameter of the filter to implement the corresponding effect. The mask is a quarter circle ring in the upper left corner of the screen.
-        .backgroundFilter(uiEffect.createFilter().edgeLight(1.0, null, mask))
-    }
-  }
-}
-```
-
-<!--DelEnd-->
-
 ## createRippleMask
 
 ```TypeScript

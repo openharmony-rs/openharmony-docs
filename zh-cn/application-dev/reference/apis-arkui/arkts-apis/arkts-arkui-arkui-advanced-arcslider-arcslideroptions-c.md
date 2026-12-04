@@ -42,72 +42,6 @@ ArcSliderOptions的构造函数。
 | --- | --- | --- | --- |
 | options | [ArcSliderOptionsConstructorOptions](arkts-arkui-arkui-advanced-arcslider-arcslideroptionsconstructoroptions-i.md) | 否 | ArcSliderOptions的构造信息。不传入时，ArcSliderOptions的各项子属性均取其默认值。 |
 
-## onChange
-
-```TypeScript
-onChange?: ArcSliderChangeHandler
-```
-
-弧形Slider的进度值发生变化时触发回调。
-
-默认值：不传入的情况，无回调。
-
-@Trace
-
-**起始版本：** 18
-
-**装饰器类型：** @Trace
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler--><!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Circle
-
-## onEnlarge
-
-```TypeScript
-onEnlarge?: ArcSliderEnlargeHandler
-```
-
-弧形Slider放大或缩小时触发回调。
-
-默认值：不传入的情况，无回调。
-
-@Trace
-
-**起始版本：** 18
-
-**装饰器类型：** @Trace
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler--><!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Circle
-
-## onTouch
-
-```TypeScript
-onTouch?: ArcSliderTouchHandler
-```
-
-弧形Slider被触摸时触发回调。
-
-默认值：不传入的情况，无回调。
-
-@Trace
-
-**起始版本：** 18
-
-**装饰器类型：** @Trace
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler--><!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Circle
-
 ## digitalCrownSensitivity
 
 ```TypeScript
@@ -153,6 +87,78 @@ layoutOptions?: ArcSliderLayoutOptions
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-ArcSliderOptions-layoutOptions?: ArcSliderLayoutOptions--><!--Device-ArcSliderOptions-layoutOptions?: ArcSliderLayoutOptions-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Circle
+
+## onChange
+
+```TypeScript
+onChange?: ArcSliderChangeHandler
+```
+
+弧形Slider的进度值发生变化时触发回调。
+
+默认值：不传入的情况，无回调。
+
+@Trace
+
+**类型：** [ArcSliderChangeHandler](arkts-arkui-arcsliderchangehandler-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @Trace
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler--><!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Circle
+
+## onEnlarge
+
+```TypeScript
+onEnlarge?: ArcSliderEnlargeHandler
+```
+
+弧形Slider放大或缩小时触发回调。
+
+默认值：不传入的情况，无回调。
+
+@Trace
+
+**类型：** [ArcSliderEnlargeHandler](arkts-arkui-arcsliderenlargehandler-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @Trace
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler--><!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Circle
+
+## onTouch
+
+```TypeScript
+onTouch?: ArcSliderTouchHandler
+```
+
+弧形Slider被触摸时触发回调。
+
+默认值：不传入的情况，无回调。
+
+@Trace
+
+**类型：** [ArcSliderTouchHandler](arkts-arkui-arcslidertouchhandler-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @Trace
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler--><!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Circle
 

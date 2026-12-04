@@ -26,7 +26,7 @@ header?: ComponentContent
 
 Header component of **ArcList**, used to display a title or custom content at the top of the list. If not set, no header component is displayed.
 
-**Type:** ComponentContent
+**Type:** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **Since:** 18
 

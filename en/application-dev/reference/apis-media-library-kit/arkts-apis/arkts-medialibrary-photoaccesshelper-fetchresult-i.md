@@ -794,7 +794,7 @@ Obtains the file asset array corresponding to the specified index set in the res
 
 | Error Code ID | Error Message |
 | --- | --- |
-| [23800151](../errorcode-medialibrary.md#23800151-failed-to-verify-scene-parameters) | Invalid parameter. Possible causes: <br>1.The index is out of range, must be within [0, count); <br>2.The FetchResType is not supported, must be a valid FetchResType enum value. |
+| [23800151](../errorcode-medialibrary.md#23800151-failed-to-verify-scene-parameters) | Invalid parameter. Possible causes: <br>1.The index is out of range, must be within [0, count); <br>2.The FetchResType is not supported, must be a valid FetchResType enum value. @syscap SystemCapability.FileManagement.PhotoAccessHelper.Core @stagemodelonly @atomicservice @since 23 dynamic&static |
 
 **Examples**
 

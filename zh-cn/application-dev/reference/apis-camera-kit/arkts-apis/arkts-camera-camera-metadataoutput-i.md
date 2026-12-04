@@ -40,7 +40,7 @@ addMetadataObjectTypes(types: Array<MetadataObjectType>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| types | Array&lt;[MetadataObjectType](arkts-camera-camera-metadataobjecttype-e.md)&gt; | 是 | metadata流类型信息，通过[getSupportedOutputCapability](arkts-camera-camera-cameramanager-i.md)接口获取。 |
+| types | Array&lt;[MetadataObjectType](arkts-camera-camera-metadataobjecttype-e.md)&gt; | 是 | metadata流类型信息，通过[getSupportedOutputCapability](arkts-camera-camera-cameramanager-i.md#getsupportedoutputcapability-2)接口获取。 |
 
 **错误码：**
 
@@ -343,7 +343,7 @@ removeMetadataObjectTypes(types: Array<MetadataObjectType>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| types | Array&lt;[MetadataObjectType](arkts-camera-camera-metadataobjecttype-e.md)&gt; | 是 | metadata流类型信息，通过[getSupportedOutputCapability](arkts-camera-camera-cameramanager-i.md)接口获取。 |
+| types | Array&lt;[MetadataObjectType](arkts-camera-camera-metadataobjecttype-e.md)&gt; | 是 | metadata流类型信息，通过[getSupportedOutputCapability](arkts-camera-camera-cameramanager-i.md#getsupportedoutputcapability-2)接口获取。 |
 
 **错误码：**
 

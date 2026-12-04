@@ -42,6 +42,7 @@ Callback to be called to verify PIN of the provider handle.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | handle | string | Yes | handle indicates the handle opened by onOpenResource. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -49,25 +50,6 @@ Callback to be called to verify PIN of the provider handle.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. 34800006 - The UKey PIN is not correct. Please check the PIN you entered. 34800007 - The UKey PIN is locked because the maximum allowed number of attempts has been exceeded. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onAuthUkeyPin(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    // Perform PIN authentication and maintain the PIN authentication state of the application.
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      authState: 1
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onClearUkeyPinAuthState
 
@@ -89,6 +71,7 @@ Callback to clear the PIN auth state of the provider handle.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | handle | string | Yes | handle indicates the handle opened by onOpenResource. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | Yes | params indicates the properties of the operation<br>**Since:** 22 -24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -96,23 +79,6 @@ Callback to clear the PIN auth state of the provider handle.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onClearUkeyPinAuthState(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onCloseResource
 
@@ -134,6 +100,7 @@ Callback to be called to close the resource handle.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | handle | string | Yes | handle indicates the handle opened by onOpenResource. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -141,24 +108,6 @@ Callback to be called to close the resource handle.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onCloseResource(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    // Close the handle. If the underlying handle needs to be closed, close it.
-    const result: HuksCryptoExtensionResult = {
-        resultCode: 0,
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onEnumCertificates
 
@@ -179,6 +128,7 @@ Callback to list all certificates of the provider.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | No | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | No | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -186,26 +136,6 @@ Callback to list all certificates of the provider.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800001 - The UKey does not exist. Possible causes:         1. The UKey has been removed.         2. The crypto extension maintained an error UKey state. 34800002 - Failed to call the UKey driver interface. Please check the UKey's connection and driver status. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult,
-  HuksCryptoExtensionCertInfo } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onEnumCertificates(params?: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    const certInfoSetArray: Array<HuksCryptoExtensionCertInfo> = []
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      certs: certInfoSetArray
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onExportCertificate
 
@@ -227,6 +157,7 @@ Callback to export certificates specified by the resource id.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | resourceId | string | Yes | resourceId indicates the resource id of the extension. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | No | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | No | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -234,26 +165,6 @@ Callback to export certificates specified by the resource id.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800001 - The UKey does not exist. Possible causes:         1. The UKey has been removed.         2. The crypto extension maintained an error UKey state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800004 - The resourceId does not exist. This indicates that the resourceId has an incorrect device name, application name, or container name. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult,
-  HuksCryptoExtensionCertInfo } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onExportCertificate(resourceId: string, params?: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    const certInfoSetArray: Array<HuksCryptoExtensionCertInfo> = []
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      certs: certInfoSetArray
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onExportKeyItem
 
@@ -284,34 +195,6 @@ Callback to export the public key specified by the resource handle.
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. If the function execution fails, the extension needs to set the detailed error information in HuksCryptoExtensionResult.errInfo. HuksCryptoExtensionResult.resultCode may have the following values. 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - Failed to call the UKey driver interface. Please check the UKey's connection and driver status. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
 
-**Examples**
-
-```TypeScript
-import { huks, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onExportKeyItem(handle: string, params: huks.HuksParam[]): Promise<HuksCryptoExtensionResult> {
-    // Parse the optional parameters. It is recommended that the key purpose be passed.
-    let purpose: huks.HuksKeyPurpose | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_PURPOSE)?.value as huks.HuksKeyPurpose;
-
-    // If the purpose parameter is not passed, set the default value. (The default signing purpose is recommended.)
-    if (purpose === undefined) {
-      purpose = huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN;
-    }
-
-    let pubKey: Uint8Array = new Uint8Array(1024);
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      outData: pubKey
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
-
 ## onFinishSession
 
 ```TypeScript
@@ -332,6 +215,7 @@ Callback to do the finish operation.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | initHandle | string | Yes | initHandle indicates the handle returned by onInitSession. |
+| params | [huks.HuksOptions](arkts-universalkeystore-huks-huksoptions-i.md) | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | [huks.HuksOptions](arkts-universalkeystore-huks-huksoptions-i.md) &#124; [HuksCryptoExtensionParams](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparams-i.md) | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -339,25 +223,6 @@ Callback to do the finish operation.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800003 - The UKey PIN is not authenticated. Please verify the UKey PIN first. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. 34800007 - The UKey PIN is locked because the maximum allowed number of attempts has been exceeded. |
-
-**Examples**
-
-```TypeScript
-import { huks, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onFinishSession(initHandle: string, params: huks.HuksOptions): Promise<HuksCryptoExtensionResult> {
-    let outBuffer: Uint8Array = new Uint8Array(1024);
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      outData: outBuffer
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onGenerateKeyItem
 
@@ -388,42 +253,6 @@ Callback to generate a key pair specified by the resource handle.
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - Failed to call the UKey driver interface. Please check the UKey's connection and driver status. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
 
-**Examples**
-
-```TypeScript
-import { huks, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onGenerateKeyItem(handle: string, params: huks.HuksParam[]): Promise<HuksCryptoExtensionResult> {
-    // Parse optional parameters.
-    let algorithm: huks.HuksKeyAlg | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_ALGORITHM)?.value as huks.HuksKeyAlg;
-    let keySize: huks.HuksKeySize | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_KEY_SIZE)?.value as huks.HuksKeySize;
-    let purpose: huks.HuksKeyPurpose | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_PURPOSE)?.value as huks.HuksKeyPurpose;
-
-    // If there is no input parameter, set the default value.
-    if (algorithm === undefined) {
-      algorithm = huks.HuksKeyAlg.HUKS_ALG_RSA; // RSA is used by default.
-    }
-    if (keySize === undefined) {
-      keySize = huks.HuksKeySize.HUKS_RSA_KEY_SIZE_2048; // The default value is 2048 bits.
-    }
-    if (purpose === undefined) {
-      purpose = huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_SIGN; // The default purpose is signing.
-    }
-
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
-
 ## onGetProperty
 
 ```TypeScript
@@ -445,6 +274,7 @@ Callback to be called to do general get operations of the provider.
 | --- | --- | --- | --- |
 | handle | string | Yes | handle indicates the handle opened by onOpenResource. |
 | propertyId | string | Yes | propertyId indicates the name of the property function to be operated as defined in GMT 0016-2023. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -452,26 +282,6 @@ Callback to be called to do general get operations of the provider.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800003 - The UKey PIN is not authenticated. Please verify the UKey PIN first. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. 34800007 - The UKey PIN is locked because the maximum allowed number of attempts has been exceeded. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onGetProperty(handle: string, propertyId: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    // Execute the related function based on propertyId. The function parameters are obtained from params. The output data is encapsulated in the property field of the return value and carried by HUKS_EXT_CRYPTO_TAG_EXTRA_DATA.
-    const emptyArray: Array<huksExternalCrypto.HuksExternalCryptoParam> = [];
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      property: emptyArray
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onGetResourceId
 
@@ -501,24 +311,6 @@ Callback to get the resource ID of the crypto extension.
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. If the function execution fails, the extension needs to set the detailed error information in HuksCryptoExtensionResult.errInfo. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. |
 
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onGetResourceId(params: huksExternalCrypto.HuksExternalCryptoParam[]): Promise<HuksCryptoExtensionResult> {
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      resourceId: "test resourceId"
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
-
 ## onGetUkeyPinAuthState
 
 ```TypeScript
@@ -539,6 +331,7 @@ Callback to get the PIN auth state of the provider handle.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | handle | string | Yes | handle indicates the handle opened by onOpenResource. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -546,25 +339,6 @@ Callback to get the PIN auth state of the provider handle.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onGetUkeyPinAuthState(handle: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    // Query the PIN authentication state.
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      authState: 1
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onImportCertificate
 
@@ -596,25 +370,6 @@ Callback to import a certificate specified by the resource handle.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. If the function execution fails, the extension needs to set the detailed error information in HuksCryptoExtensionResult.errInfo. HuksCryptoExtensionResult.resultCode may have the following values. 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - Failed to call the UKey driver interface. Please check the UKey's connection and driver status. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult,
-  HuksCryptoExtensionCertInfo } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onImportCertificate(handle: string, params: huksExternalCrypto.HuksExternalCryptoParam[],
-      certInfo: HuksCryptoExtensionCertInfo): Promise<HuksCryptoExtensionResult> {
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onImportWrappedKeyItem
 
@@ -648,43 +403,6 @@ Callback to import the wrapped key pair specified by the resource handle.
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. If the function execution fails, the extension needs to set the detailed error information in HuksCryptoExtensionResult.errInfo. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - Failed to call the UKey driver interface. Please check the UKey's connection and driver status. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of HUKS service and crypto extension are inconsistent. Due to an exception, the handle held by HUKS service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. |
 
-**Examples**
-
-```TypeScript
-import { huks, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onImportWrappedKeyItem(handle: string, wrappedHandle: string, params: huks.HuksParam[],
-      wrappedKey: Uint8Array): Promise<HuksCryptoExtensionResult> {
-    // Parse optional parameters.
-    let algorithm: huks.HuksKeyAlg | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_ALGORITHM)?.value as huks.HuksKeyAlg;
-    let keySize: huks.HuksKeySize | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_KEY_SIZE)?.value as huks.HuksKeySize;
-    let purpose: huks.HuksKeyPurpose | undefined = params.find(
-      param => param.tag === huks.HuksTag.HUKS_TAG_PURPOSE)?.value as huks.HuksKeyPurpose;
-
-    // If there is no input parameter, set the default value.
-    if (algorithm === undefined) {
-      algorithm = huks.HuksKeyAlg.HUKS_ALG_RSA;
-    }
-    if (keySize === undefined) {
-      keySize = huks.HuksKeySize.HUKS_RSA_KEY_SIZE_2048;
-    }
-    if (purpose === undefined) {
-      purpose = huks.HuksKeyPurpose.HUKS_KEY_PURPOSE_ENCRYPT;
-    }
-
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
-
 ## onInitSession
 
 ```TypeScript
@@ -705,6 +423,7 @@ Callback to do the initialize operation.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | handle | string | Yes | handle indicates the handle opened by onOpenResource. |
+| params | [huks.HuksOptions](arkts-universalkeystore-huks-huksoptions-i.md) | Yes | params indicates the properties of the operation<br>**Since:** 22 -24 |
 | params | [huks.HuksOptions](arkts-universalkeystore-huks-huksoptions-i.md) &#124; [HuksCryptoExtensionParams](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparams-i.md) | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -712,24 +431,6 @@ Callback to do the initialize operation.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800003 - The UKey PIN is not authenticated. Please verify the UKey PIN first. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. 34800007 - The UKey PIN is locked because the maximum allowed number of attempts has been exceeded. |
-
-**Examples**
-
-```TypeScript
-import { huks, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onInitSession(handle: string, params: huks.HuksOptions): Promise<HuksCryptoExtensionResult> {
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      handle: "test handle"
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onOpenResource
 
@@ -751,6 +452,7 @@ Callback to be called to open the resource handle before crypto operations. NOTE
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | resourceId | string | Yes | resourceId indicates the resource id of the provider. |
+| params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | Array&lt;[huksExternalCrypto.HuksExternalCryptoParam](arkts-universalkeystore-huksexternalcrypto-huksexternalcryptoparam-i.md)&gt; &#124; [HuksCryptoExtensionParam](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparam-i.md)[] | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -758,25 +460,6 @@ Callback to be called to open the resource handle before crypto operations. NOTE
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800001 - The UKey does not exist. Possible causes:         1. The UKey has been removed.         2. The crypto extension maintained an error UKey state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800004 - The resourceId does not exist. This indicates that the resourceId has an incorrect device name, application name, or container name. |
-
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onOpenResource(resourceId: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    // Parse resourceId, open the underlying handle, and map it to a new handle for return.
-    let result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      handle: "test handle"
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## onSetProperty
 
@@ -809,24 +492,6 @@ Callback to perform set operations of the provider.
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful. 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - Failed to call the UKey driver interface. Please check the UKey connection and driver status. 34800003 - The UKey PIN is not authenticated. Please verify the UKey PIN first. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of HUKS service and crypto extension are inconsistent. Due to an exception, the handle held by HUKS service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. 34800007 - The UKey PIN is locked because the maximum allowed number of attempts has been exceeded. |
 
-**Examples**
-
-```TypeScript
-import { huksExternalCrypto, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onSetProperty(handle: string, propertyId: string, params: Array<huksExternalCrypto.HuksExternalCryptoParam>): Promise<HuksCryptoExtensionResult> {
-    // Perform related setting operations based on propertyId. The operation parameters are obtained from params.
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
-
 ## onUpdateSession
 
 ```TypeScript
@@ -847,6 +512,7 @@ Callback to do update operation.
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | initHandle | string | Yes | initHandle indicates the handle returned by onInitSession. |
+| params | [huks.HuksOptions](arkts-universalkeystore-huks-huksoptions-i.md) | Yes | params indicates the properties of the operation<br>**Since:** 22 - 24 |
 | params | [huks.HuksOptions](arkts-universalkeystore-huks-huksoptions-i.md) &#124; [HuksCryptoExtensionParams](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionparams-i.md) | Yes | params indicates the properties of the operation<br>**Since:** 26.0.0 |
 
 **Return value:**
@@ -854,25 +520,6 @@ Callback to do update operation.
 | Type | Description |
 | --- | --- |
 | Promise&lt;[HuksCryptoExtensionResult](arkts-universalkeystore-security-cryptoextensionability-hukscryptoextensionresult-i.md)&gt; | Promise used to return HuksCryptoExtensionResult. HuksCryptoExtensionResult.resultCode may have the following values: 0 - The operation is successful 34800000 - An error occurred in the crypto extension. Possible causes:         1. The input parameter is invalid.         2. The crypto extension encountered an unresolvable error state. 34800002 - The UKey driver error. This means an unknown error has occurred in the UKey driver. 34800003 - The UKey PIN is not authenticated. Please verify the UKey PIN first. 34800004 - The handle does not exist. Possible causes:         1. The handle you entered is invalid.         2. The states of huks service and crypto extension are inconsistent. Due to an exception, the handle held by huks service was not released. 34800005 - The handle is unavailable, possibly due to an inconsistent state between the crypto extension and the UKey. 34800007 - The UKey PIN is locked because the maximum allowed number of attempts has been exceeded. |
-
-**Examples**
-
-```TypeScript
-import { huks, CryptoExtensionAbility, HuksCryptoExtensionResult } from '@kit.UniversalKeystoreKit';
-
-export default class CryptoExtension extends CryptoExtensionAbility {
-  onUpdateSession(initHandle: string, params: huks.HuksOptions): Promise<HuksCryptoExtensionResult> {
-    let outBuffer: Uint8Array = new Uint8Array(1024);
-    const result: HuksCryptoExtensionResult = {
-      resultCode: 0,
-      outData: outBuffer
-    };
-
-    // ...
-    return Promise.resolve(result);
-  }
-}
-```
 
 ## Appendix
 
@@ -886,13 +533,13 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Ads Kit | [@ohos.advertising](../../apis-ads-kit/arkts-apis/arkts-ads-advertising.md) |
 | Basic Services Kit | [@ohos.ai.intelligentVoice](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-ai-intelligentvoice.md) |
 | MindSpore Lite Kit | [@ohos.ai.mindSporeLite](../../apis-mind-spore-lite-kit/arkts-apis/arkts-mindsporelite-ai-mindsporelite.md) |
-| Form Kit | @ohos.app.form.formAgent |
+| Form Kit | [@ohos.app.form.formAgent](../../apis-form-kit/arkts-apis/arkts-form-app-form-formagent.md) |
 | Form Kit | [@ohos.app.form.formBindingData](../../apis-form-kit/arkts-apis/arkts-form-app-form-formbindingdata.md) |
 | Form Kit | [@ohos.app.form.FormEditExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-formeditextensionability.md) |
 | Form Kit | [@ohos.app.form.FormExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-formextensionability.md) |
-| Form Kit | @ohos.app.form.formHost |
+| Form Kit | [@ohos.app.form.formHost](../../apis-form-kit/arkts-apis/arkts-form-app-form-formhost.md) |
 | Form Kit | [@ohos.app.form.formInfo](../../apis-form-kit/arkts-apis/arkts-form-app-form-forminfo.md) |
-| Form Kit | @ohos.app.form.formObserver |
+| Form Kit | [@ohos.app.form.formObserver](../../apis-form-kit/arkts-apis/arkts-form-app-form-formobserver.md) |
 | Form Kit | [@ohos.app.form.formProvider](../../apis-form-kit/arkts-apis/arkts-form-app-form-formprovider.md) |
 | Form Kit | [@ohos.app.form.LiveFormExtensionAbility](../../apis-form-kit/arkts-apis/arkts-form-app-form-liveformextensionability.md) |
 | ArkUI | [@ohos.atomicservice.AtomicServiceNavigation](../../apis-arkui/arkts-apis/arkts-arkui-atomicservice-atomicservicenavigation.md) |
@@ -918,16 +565,16 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Connectivity Kit | [@ohos.bluetooth.pan](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-pan.md) |
 | Connectivity Kit | [@ohos.bluetooth.pbap](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-pbap.md) |
 | Connectivity Kit | [@ohos.bluetooth.socket](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-socket.md) |
-| Connectivity Kit | @ohos.bluetooth.wearDetection |
+| Connectivity Kit | [@ohos.bluetooth.wearDetection](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-bluetooth-weardetection.md) |
 | Calendar Kit | [@ohos.calendarManager](../../apis-calendar-kit/arkts-apis/arkts-calendar-calendarmanager.md) |
 | Connectivity Kit | [@ohos.connectedTag](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-connectedtag.md) |
 | Contacts Kit | [@ohos.contact](../../apis-contacts-kit/arkts-apis/arkts-contacts-contact.md) |
-| Ability Kit | @ohos.distributedBundle |
+| Ability Kit | [@ohos.distributedBundle](../../apis-ability-kit/arkts-apis/arkts-ability-distributedbundle.md) |
 | Distributed Service Kit | [@ohos.distributedDeviceManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributeddevicemanager.md) |
 | Distributed Service Kit | [@ohos.distributedHardware.deviceManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedhardware-devicemanager.md) |
-| Distributed Service Kit | @ohos.distributedHardware.hardwareManager |
+| Distributed Service Kit | [@ohos.distributedHardware.hardwareManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedhardware-hardwaremanager.md) |
 | Mechanic Kit | [@ohos.distributedHardware.mechanicManager](../../apis-mechanic-kit/arkts-apis/arkts-mechanic-distributedhardware-mechanicmanager.md) |
-| Ability Kit | @ohos.distributedMissionManager |
+| Ability Kit | [@ohos.distributedMissionManager](../../apis-ability-kit/arkts-apis/arkts-ability-distributedmissionmanager.md) |
 | Distributed Service Kit | [@ohos.distributedsched.abilityConnectionManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedsched-abilityconnectionmanager.md) |
 | Distributed Service Kit | [@ohos.distributedsched.linkEnhance](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedsched-linkenhance.md) |
 | Distributed Service Kit | [@ohos.distributedsched.proxyChannelManager](../../apis-distributed-service-kit/arkts-apis/arkts-distributedservice-distributedsched-proxychannelmanager.md) |
@@ -939,7 +586,7 @@ CryptoExtensionAbility does not support referencing the following modules.
 | MDM Kit | [@ohos.enterprise.browser](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-browser.md) |
 | MDM Kit | [@ohos.enterprise.bundleManager](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-bundlemanager.md) |
 | MDM Kit | [@ohos.enterprise.common](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-common.md) |
-| MDM Kit | @ohos.enterprise.dateTimeManager |
+| MDM Kit | [@ohos.enterprise.dateTimeManager](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-datetimemanager.md) |
 | MDM Kit | [@ohos.enterprise.deviceControl](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-devicecontrol.md) |
 | MDM Kit | [@ohos.enterprise.deviceInfo](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-deviceinfo.md) |
 | MDM Kit | [@ohos.enterprise.deviceSettings](../../apis-mdm-kit/arkts-apis/arkts-mdm-enterprise-devicesettings.md) |
@@ -975,19 +622,19 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Image Kit | [@ohos.multimedia.sendableImage](../../apis-image-kit/arkts-apis/arkts-image-multimedia-sendableimage.md) |
 | Audio Kit | [@ohos.multimedia.systemSoundManager](../../apis-audio-kit/arkts-apis/arkts-audio-multimedia-systemsoundmanager.md) |
 | Image Kit | [@ohos.multimedia.videoProcessingEngine](../../apis-image-kit/arkts-apis/arkts-image-multimedia-videoprocessingengine.md) |
-| Network Kit | @ohos.net.connection |
-| Network Kit | @ohos.net.eap |
-| Network Kit | @ohos.net.ethernet |
-| Network Kit | @ohos.net.http |
-| Network Kit | @ohos.net.mdns |
-| Network Kit | @ohos.net.netFirewall |
-| Network Kit | @ohos.net.networkSecurity |
-| Network Kit | @ohos.net.policy |
-| Network Kit | @ohos.net.sharing |
-| Network Kit | @ohos.net.statistics |
-| Network Kit | @ohos.net.vpn |
-| Network Kit | @ohos.net.vpnExtension |
-| Network Kit | @ohos.net.webSocket |
+| Network Kit | [@ohos.net.connection](../../apis-network-kit/arkts-apis/arkts-network-net-connection.md) |
+| Network Kit | [@ohos.net.eap](../../apis-network-kit/arkts-apis/arkts-network-net-eap.md) |
+| Network Kit | [@ohos.net.ethernet](../../apis-network-kit/arkts-apis/arkts-network-net-ethernet.md) |
+| Network Kit | [@ohos.net.http](../../apis-network-kit/arkts-apis/arkts-network-net-http.md) |
+| Network Kit | [@ohos.net.mdns](../../apis-network-kit/arkts-apis/arkts-network-net-mdns.md) |
+| Network Kit | [@ohos.net.netFirewall](../../apis-network-kit/arkts-apis/arkts-network-net-netfirewall.md) |
+| Network Kit | [@ohos.net.networkSecurity](../../apis-network-kit/arkts-apis/arkts-network-net-networksecurity.md) |
+| Network Kit | [@ohos.net.policy](../../apis-network-kit/arkts-apis/arkts-network-net-policy.md) |
+| Network Kit | [@ohos.net.sharing](../../apis-network-kit/arkts-apis/arkts-network-net-sharing.md) |
+| Network Kit | [@ohos.net.statistics](../../apis-network-kit/arkts-apis/arkts-network-net-statistics.md) |
+| Network Kit | [@ohos.net.vpn](../../apis-network-kit/arkts-apis/arkts-network-net-vpn.md) |
+| Network Kit | [@ohos.net.vpnExtension](../../apis-network-kit/arkts-apis/arkts-network-net-vpnextension.md) |
+| Network Kit | [@ohos.net.webSocket](../../apis-network-kit/arkts-apis/arkts-network-net-websocket.md) |
 | Connectivity Kit | [@ohos.nfc.cardEmulation](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-nfc-cardemulation.md) |
 | Connectivity Kit | [@ohos.nfc.controller](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-nfc-controller.md) |
 | Connectivity Kit | [@ohos.nfc.tag](../../apis-connectivity-kit/arkts-apis/arkts-connectivity-nfc-tag.md) |
@@ -1007,7 +654,7 @@ CryptoExtensionAbility does not support referencing the following modules.
 | Telephony Kit | [@ohos.telephony.vcard](../../apis-telephony-kit/arkts-apis/arkts-telephony-telephony-vcard.md) |
 | ArkTS | [@ohos.transfer](../../apis-arkts/arkts-apis/arkts-arkts-transfer.md) |
 | Basic Services Kit | [@ohos.wallpaper](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-wallpaper.md) |
-| Basic Services Kit | @ohos.WallpaperExtensionAbility |
+| Basic Services Kit | [@ohos.WallpaperExtensionAbility](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-wallpaperextensionability.md) |
 | Ability Kit | [@ohos.wantAgent](../../apis-ability-kit/arkts-apis/arkts-ability-wantagent.md) |
 | ArkWeb | [@ohos.web.netErrorList](../../apis-arkweb/arkts-apis/arkts-arkweb-web-neterrorlist.md) |
 | arkweb | [web.netErrorList.static](../../apis-arkweb/arkts-apis/arkts-web-neterrorlist-static.md) |

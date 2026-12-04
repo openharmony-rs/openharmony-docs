@@ -22,6 +22,8 @@ onBadgeChanged?:(data: BadgeNumberCallbackData) => void
 
 Callback used to return the application badge number changes.
 
+**Type:** (data: BadgeNumberCallbackData) =&gt; void
+
 **Since:** 10
 
 <!--Device-NotificationSubscriber-onBadgeChanged?:(data: BadgeNumberCallbackData) => void--><!--Device-NotificationSubscriber-onBadgeChanged?:(data: BadgeNumberCallbackData) => void-End-->
@@ -29,12 +31,6 @@ Callback used to return the application badge number changes.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [BadgeNumberCallbackData](arkts-notification-notificationsubscriber-badgenumbercallbackdata-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -59,6 +55,24 @@ notificationSubscribe.subscribeNotification(subscriber).then(() => {
 
 <!--DelEnd-->
 
+## onBadgeEnabledChanged
+
+```TypeScript
+onBadgeEnabledChanged?: BadgeEnabledChangedCallback
+```
+
+Returns the enabled state change of the application badge.
+
+**Type:** [BadgeEnabledChangedCallback](arkts-notification-notificationsubscriber-badgeenabledchangedcallback-i-sys.md)
+
+**Since:** 12
+
+<!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback--><!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback-End-->
+
+**System capability:** SystemCapability.Notification.Notification
+
+**System API:** This is a system API.
+
 ## onBatchCancel
 
 ```TypeScript
@@ -67,6 +81,8 @@ onBatchCancel?: (data: Array<SubscribeCallbackData>) => void
 
 Notification information of batch deletion.
 
+**Type:** (data: Array&lt;[SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md)&gt;) =&gt; void
+
 **Since:** 11
 
 <!--Device-NotificationSubscriber-onBatchCancel?: (data: Array<SubscribeCallbackData>) => void--><!--Device-NotificationSubscriber-onBatchCancel?: (data: Array<SubscribeCallbackData>) => void-End-->
@@ -74,12 +90,6 @@ Notification information of batch deletion.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | Array&lt;[SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md)&gt; | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -114,6 +124,8 @@ onCancel?:(data: SubscribeCallbackData) => void
 
 Information about the notification to cancel.
 
+**Type:** (data: SubscribeCallbackData) =&gt; void
+
 **Since:** 7
 
 <!--Device-NotificationSubscriber-onCancel?:(data: SubscribeCallbackData) => void--><!--Device-NotificationSubscriber-onCancel?:(data: SubscribeCallbackData) => void-End-->
@@ -121,12 +133,6 @@ Information about the notification to cancel.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -160,6 +166,8 @@ onConnect?:() => void
 ```
 
 Callback invoked when subscription is complete.
+
+**Type:** () =&gt; void
 
 **Since:** 7
 
@@ -200,6 +208,8 @@ onConsume?:(data: SubscribeCallbackData) => void
 
 Information about the notification received.
 
+**Type:** (data: SubscribeCallbackData) =&gt; void
+
 **Since:** 7
 
 <!--Device-NotificationSubscriber-onConsume?:(data: SubscribeCallbackData) => void--><!--Device-NotificationSubscriber-onConsume?:(data: SubscribeCallbackData) => void-End-->
@@ -207,12 +217,6 @@ Information about the notification received.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -246,6 +250,8 @@ onDestroy?:() => void
 ```
 
 Callback to be invoked when the service is disconnected.
+
+**Type:** () =&gt; void
 
 **Since:** 7
 
@@ -285,6 +291,8 @@ onDisconnect?:() => void
 ```
 
 Callback invoked when unsubscription is complete.
+
+**Type:** () =&gt; void
 
 **Since:** 7
 
@@ -340,6 +348,8 @@ onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void
 
 Callback that returns the change of the DND time settings.
 
+**Type:** (mode: notificationManager.DoNotDisturbDate) =&gt; void
+
 **Since:** 11
 
 <!--Device-NotificationSubscriber-onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void--><!--Device-NotificationSubscriber-onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void-End-->
@@ -347,12 +357,6 @@ Callback that returns the change of the DND time settings.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| mode | [notificationManager.DoNotDisturbDate](arkts-notification-notificationmanager-donotdisturbdate-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -386,6 +390,8 @@ onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) =>
 
 Callback used to return the subscribed application information.
 
+**Type:** (callbackData: EnabledNotificationCallbackData) =&gt; void
+
 **Since:** 8
 
 <!--Device-NotificationSubscriber-onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) => void--><!--Device-NotificationSubscriber-onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) => void-End-->
@@ -393,12 +399,6 @@ Callback used to return the subscribed application information.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| callbackData | [EnabledNotificationCallbackData](arkts-notification-notificationsubscriber-enablednotificationcallbackdata-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -433,6 +433,8 @@ onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByB
 
 Callback used to return the result.
 
+**Type:** (callbackData: EnabledPriorityNotificationByBundleCallbackData) =&gt; void
+
 **Since:** 23
 
 <!--Device-NotificationSubscriber-onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByBundleCallbackData) => void--><!--Device-NotificationSubscriber-onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByBundleCallbackData) => void-End-->
@@ -440,12 +442,6 @@ Callback used to return the result.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| callbackData | [EnabledPriorityNotificationByBundleCallbackData](arkts-notification-notificationsubscriber-enabledprioritynotificationbybundlecallbackdata-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -475,6 +471,8 @@ onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackDat
 
 Callback used to return the result.
 
+**Type:** (callbackData: EnabledPriorityNotificationCallbackData) =&gt; void
+
 **Since:** 23
 
 <!--Device-NotificationSubscriber-onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackData) => void--><!--Device-NotificationSubscriber-onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackData) => void-End-->
@@ -482,12 +480,6 @@ Callback used to return the result.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| callbackData | [EnabledPriorityNotificationCallbackData](arkts-notification-notificationsubscriber-enabledprioritynotificationcallbackdata-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -517,6 +509,8 @@ onEnabledSilentReminderChanged?: EnabledSilentReminderChangedCallback
 
 Returns the enabled state change of the application notification silent reminder.
 
+**Type:** [EnabledSilentReminderChangedCallback](arkts-notification-enabledsilentreminderchangedcallback-t-sys.md)
+
 **Since:** 24
 
 **Model restriction:** This API can be used only in the stage model.
@@ -534,6 +528,8 @@ onNotificationSwitchChanged?: NotificationSwitchChangedCallback
 ```
 
 Returns the changes of the notification switch status set by [notificationManager.setNotificationSwitch](arkts-notification-notificationmanager-setnotificationswitch-f-sys.md).
+
+**Type:** [NotificationSwitchChangedCallback](arkts-notification-notificationswitchchangedcallback-t-sys.md)
 
 **Since:** 26.0.0
 
@@ -553,6 +549,8 @@ onSystemUpdate?: SystemUpdateCallback
 
 Returns notification information carrying system property values.
 
+**Type:** [SystemUpdateCallback](arkts-notification-systemupdatecallback-t-sys.md)
+
 **Since:** 23
 
 **Model restriction:** This API can be used only in the stage model.
@@ -571,6 +569,8 @@ onUpdate?:(data: NotificationSortingMap) => void
 
 Latest notification sorting list.
 
+**Type:** (data: NotificationSortingMap) =&gt; void
+
 **Since:** 7
 
 <!--Device-NotificationSubscriber-onUpdate?:(data: NotificationSortingMap) => void--><!--Device-NotificationSubscriber-onUpdate?:(data: NotificationSortingMap) => void-End-->
@@ -578,12 +578,6 @@ Latest notification sorting list.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [NotificationSortingMap](arkts-notification-notificationsortingmap-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -614,6 +608,8 @@ onDoNotDisturbDateChange?: (mode: notification.DoNotDisturbDate) => void
 
 Callback that returns the change of the DND time settings.
 
+**Type:** (mode: notification.DoNotDisturbDate) =&gt; void
+
 **Since:** 8
 
 **Deprecated since:** 11
@@ -625,12 +621,6 @@ Callback that returns the change of the DND time settings.
 **System capability:** SystemCapability.Notification.Notification
 
 **System API:** This is a system API.
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| mode | [notification.DoNotDisturbDate](arkts-notification-notification-donotdisturbdate-depr-i-sys.md) | Yes |  |
 
 <!--Del-->
 **Examples**
@@ -659,21 +649,3 @@ notificationSubscribe.subscribe(subscriber, subscribeCallback);
 ```
 
 <!--DelEnd-->
-
-## onBadgeEnabledChanged
-
-```TypeScript
-onBadgeEnabledChanged?: BadgeEnabledChangedCallback
-```
-
-Returns the enabled state change of the application badge.
-
-**Type:** [BadgeEnabledChangedCallback](arkts-notification-notificationsubscriber-badgeenabledchangedcallback-i-sys.md)
-
-**Since:** 12
-
-<!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback--><!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback-End-->
-
-**System capability:** SystemCapability.Notification.Notification
-
-**System API:** This is a system API.

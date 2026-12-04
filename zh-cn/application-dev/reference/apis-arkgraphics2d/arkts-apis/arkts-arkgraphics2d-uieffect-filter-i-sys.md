@@ -342,21 +342,15 @@ directionLight(direction: common2D.Point3d, color: Color, intensity: number, mas
 | --- | --- | --- | --- |
 | direction | [common2D.Point3d](arkts-arkgraphics2d-common2d-point3d-i.md) | 是 | 入射光的方向，通过三维坐标表示光线的入射方向。 |
 | color | Color | 是 | 光照颜色。 |
-| intensity | number | 是 | 光照强度，取值范围为[0, +∞)，数值越大光源亮度越大。 |
-| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | 否 | 置换贴图，用于描述二维图像表面的三维细节。可通过Mask类的创建方法（如createRippleMask、createRadialGradientMask等）创建Mask实例。当需要增强局部细节和光照反射效果（如浮雕、凹凸纹理）时传入此参数。通过法线或高度图实现，若输入为高度图需与factor参数配合使用。不设置时默认为空，表现为全局无细节的平面光照效果。 |
-| factor | number | 否 | 采样缩放系数。当使用高度图作为mask且需要控制高度缩放时传入此参数。不设置时mask作为法线图采样直接使用；设置了值时mask作为高度图采样，实际高度值为mask采样值与factor的乘积。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-uieffect-filter-i.md) | 返回挂载了由置换贴图控制的光照效果的Filter。 |
+| intensity | number | 是 | 光照强度，取值范围为[0, +∞)，数值越大光源亮度越大。 @param { Mask } [mask] - 置换贴图，用于描述二维图像表面的三维细节。可通过Mask类的创建方法（如createRippleMask、createRadialGradientMask等）创建Mask实例。当需要增强局部细节和光照反射效果（如浮雕、凹凸纹理）时传入此参数。通过法线或高度图实现，若输入为高度图需与factor参数配合使用。不设置时默认为空，表现为全局无细节的平面光照效果。 @param { double } [factor] - 采样缩放系数。当使用高度图作为mask且需要控制高度缩放时传入此参数。不设置时mask作为法线图采样直接使用；设置了值时mask作为高度图采样，实际高度值为mask采样值与factor的乘积。 @returns { Filter } - 返回挂载了由置换贴图控制的光照效果的Filter。 @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. @syscap SystemCapability.Graphics.Drawing @systemapi @since 20 dynamic @since 23 static |
+| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | 否 |  |
+| factor | number | 否 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed. A non-system application calls a system API. |
+| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) |  |
 
 <!--Del-->
 **示例**
@@ -526,21 +520,15 @@ edgeLight(alpha: number, color?: Color, mask?: Mask, bloom?: boolean): Filter
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | alpha | number | 是 | 指定描边高光透明度，越大描边越明显。取值范围为[0, 1]。设置为0时无描边；设置小于0的值时，按值为0处理；设置大于1的值时，按值为1处理。 |
-| color | Color | 否 | 指定描边高光颜色，RGB各分量取值范围为[0, +∞)。当需要自定义描边高光颜色（如强调特定颜色效果）时传入此参数。不设置时，默认使用组件内容的原始颜色。设置了color参数时，Color中的alpha不发挥作用，仅使用rgb。 |
-| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | 否 | 指定描边高光强度遮罩。可通过Mask类的创建方法（如createRippleMask、createRadialGradientMask等）创建Mask实例。当需要控制描边高光效果的作用区域（如局部高光而非全局高光）时传入此参数。不设置时，默认组件内容全部有描边高光效果。 |
-| bloom | boolean | 否 | 指定描边是否发光。当需要增强视觉效果时设置为true；当需要简洁描边效果时设置为false。不设置时默认为true（带发光效果）。小于16*16的图片默认只有描边效果，无发光效果，此参数失去作用。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-uieffect-filter-i.md) | 返回挂载了描边高光效果的Filter。 |
+| color | Color | 否 | 指定描边高光颜色，RGB各分量取值范围为[0, +∞)。当需要自定义描边高光颜色（如强调特定颜色效果）时传入此参数。不设置时，默认使用组件内容的原始颜色。设置了color参数时，Color中的alpha不发挥作用，仅使用rgb。 @param { Mask } [mask] - 指定描边高光强度遮罩。可通过Mask类的创建方法（如createRippleMask、createRadialGradientMask等）创建Mask实例。当需要控制描边高光效果的作用区域（如局部高光而非全局高光）时传入此参数。不设置时，默认组件内容全部有描边高光效果。 @param { boolean } [bloom] - 指定描边是否发光。当需要增强视觉效果时设置为true；当需要简洁描边效果时设置为false。不设置时默认为true（带发光效果）。小于16*16的图片默认只有描边效果，无发光效果，此参数失去作用。 @returns { Filter } - 返回挂载了描边高光效果的Filter。 @throws { BusinessError } 202 - Permission verification failed. A non-system application calls a system API. @syscap SystemCapability.Graphics.Drawing @systemapi @since 20 dynamic @since 23 static |
+| mask | [Mask](arkts-arkgraphics2d-uieffect-mask-c-sys.md) | 否 |  |
+| bloom | boolean | 否 |  |
 
 **错误码：**
 
 | 错误码ID | 错误信息 |
 | --- | --- |
-| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed. A non-system application calls a system API. |
+| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) |  |
 
 <!--Del-->
 **示例**
@@ -569,6 +557,42 @@ struct EdgeLightExample {
 ```
 
 <!--DelEnd-->
+
+## emboss
+
+```TypeScript
+emboss(picture: image.PixelMap, outlineWidth: number, embossParam: EmbossParam): Filter
+```
+
+为组件内容添加浮雕效果。该效果提取内容中非透明区域的轮廓生成透明描边以呈现浮雕反光，并模拟折射、边缘光照、压暗、点光源和方向光等多重光效。支持调整描边宽度以及多重光效参数。
+
+> **说明：** 
+> 
+> 建议作为材质滤镜或背景滤镜使用。
+> 
+> 输入内容应为仅包含单个主体、轮廓清晰的抠图图像，主体部分完全不透明，背景区域完全透明，
+> 不符合该标准的输入内容可能产生异常效果。
+> 
+> 输入PixelMap的像素格式应为RGBA_8888、BGRA_8888、RGBA_F16或RGBA_1010102，
+> 不符合该标准的像素格式会导致输出异常。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-Filter-emboss(picture: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter--><!--Device-Filter-emboss(picture: image.PixelMap, outlineWidth: double, embossParam: EmbossParam): Filter-End-->
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| picture | [image.PixelMap](../../apis-image-kit/arkts-apis/arkts-image-image-pixelmap-i.md) | 是 | 用于确定效果施加范围的图片，图片中主体区域不透明，其余区域透明。 |
+| outlineWidth | number | 是 | 描边宽度，单位为px。主体向外扩展出宽度为outlineWidth的透明描边，超过作用图像范围自动截断。取值范围为[0.0, +∞)。 @param { EmbossParam } embossParam - 浮雕多重光效参数，包括折射、边缘光照、压暗、点光源和方向光等。 @returns { Filter } - 返回挂载了浮雕效果的Filter。 @syscap SystemCapability.Graphics.Drawing @systemapi @stagemodelonly @since 26.1.0 dynamic&static |
+| embossParam | [EmbossParam](arkts-arkgraphics2d-uieffect-embossparam-i-sys.md) | 是 |  |
 
 ## flyInFlyOutEffect
 
@@ -642,15 +666,9 @@ haloBloom(tintColor: Color, bloomFactor: number, glowExposure: number): Filter
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| tintColor | Color | 是 | 指定应用于光晕泛光的颜色色调。该值无限制，推荐范围为 [0, 1)。Alpha 通道无效。小于 0 或大于等于 1 的值无实际效果。当红、绿、蓝三个分量均设为 0 时，不应用色调，光晕泛光保留原始颜色。 |
-| bloomFactor | number | 是 | 控制光晕泛光的亮度。该值无限制，推荐范围为 [0, 10]。设为 0 时，光晕泛光无可见效果。 |
-| glowExposure | number | 是 | 控制光晕泛光的扩散范围。该值无限制，推荐范围为 [0, 10]。设为 0 时，光晕泛光无可见效果。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-uieffect-filter-i.md) | 返回附加了光晕泛光效果的 Filter。 |
+| tintColor | Color | 是 | 指定应用于光晕泛光的颜色色调。该值无限制，推荐范围为 [0, 1)。Alpha 通道无效。小于 0 或大于等于 1 的值无实际效果。当红、绿、蓝三个分量均设为 0 时，不应用色调，光晕泛光保留原始颜色。 @param { double } bloomFactor - 控制光晕泛光的亮度。该值无限制，推荐范围为 [0, 10]。设为 0 时，光晕泛光无可见效果。 @param { double } glowExposure - 控制光晕泛光的扩散范围。该值无限制，推荐范围为 [0, 10]。设为 0 时，光晕泛光无可见效果。 @returns { Filter } - 返回附加了光晕泛光效果的 Filter。 @syscap SystemCapability.Graphics.Drawing @systemapi @stagemodelonly @since 26.0.1 dynamic&static |
+| bloomFactor | number | 是 |  |
+| glowExposure | number | 是 |  |
 
 <!--Del-->
 **示例**

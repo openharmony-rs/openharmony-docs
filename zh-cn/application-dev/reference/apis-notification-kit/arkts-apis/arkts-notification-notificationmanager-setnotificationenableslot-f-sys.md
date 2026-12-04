@@ -124,29 +124,6 @@ function setNotificationEnableSlot(
 | [1600012](../errorcode-notification.md#1600012-内存空间不足) | No memory space. |
 | [17700001](../../apis-ability-kit/errorcode-bundle.md#17700001-指定的bundlename不存在) | The specified bundle name was not found. |
 
-<!--Del-->
-**示例**
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-// setNotificationEnableSlot
-let setNotificationEnableSlotCallback = (err: BusinessError): void => {
-    if (err) {
-        console.error(`setNotificationEnableSlot failed, code is ${err.code}, message is ${err.message}`);
-    } else {
-        console.info('setNotificationEnableSlot success');
-    }
-};
-notificationManager.setNotificationEnableSlot(
-    { bundle: 'ohos.samples.notification', },
-    notificationManager.SlotType.SOCIAL_COMMUNICATION,
-    true,
-    setNotificationEnableSlotCallback);
-```
-
-<!--DelEnd-->
-
 
 ## setNotificationEnableSlot
 

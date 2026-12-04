@@ -4,7 +4,7 @@
 export interface RotationAxesStateChangeInfo
 ```
 
-旋转轴状态变更信息@typedef RotationAxesStateChangeInfo
+旋转轴状态变更信息 @typedef RotationAxesStateChangeInfo
 
 **起始版本：** 20
 
@@ -44,7 +44,7 @@ mechId: number
 status: RotationAxesStatus
 ```
 
-Rotate axis status.
+旋转轴状态
 
 **类型：** [RotationAxesStatus](arkts-mechanic-mechanicmanager-rotationaxesstatus-i-sys.md)
 

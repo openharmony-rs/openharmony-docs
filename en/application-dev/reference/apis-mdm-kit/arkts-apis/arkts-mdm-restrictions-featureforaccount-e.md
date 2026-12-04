@@ -12,6 +12,54 @@ Enumerates the features that can be disabled or enabled for a specified user.
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## APP_LOCK
+
+```TypeScript
+APP_LOCK = 16
+```
+
+App lock.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-APP_LOCK = 16--><!--Device-FeatureForAccount-APP_LOCK = 16-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## CAMERA
+
+```TypeScript
+CAMERA = 19
+```
+
+Camera capability. After this capability is disabled, the camera cannot be used by the specified user, including the system camera, third-party camera apps, built-in cameras, external cameras, and camera capabilities of other services. A policy conflict occurs when you enable this capability while the device camera capability ([FeatureForDevice.CAMERA](arkts-mdm-restrictions-featurefordevice-e.md)) is disabled, or while this capability has been disabled for the same user by another administrator.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-CAMERA = 19--><!--Device-FeatureForAccount-CAMERA = 19-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## COLLABORATION_REMOTE_SHARE
+
+```TypeScript
+COLLABORATION_REMOTE_SHARE = 12
+```
+
+Remote sharing.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-COLLABORATION_REMOTE_SHARE = 12--><!--Device-FeatureForAccount-COLLABORATION_REMOTE_SHARE = 12-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## DISK_RECOVERY_KEY
 
 ```TypeScript
@@ -97,6 +145,22 @@ Free window mode is an interaction method that supports users in performing mult
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## INSTALL_DEVICE_CERTIFICATE
+
+```TypeScript
+INSTALL_DEVICE_CERTIFICATE = 15
+```
+
+Device-level certificate.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-INSTALL_DEVICE_CERTIFICATE = 15--><!--Device-FeatureForAccount-INSTALL_DEVICE_CERTIFICATE = 15-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## MTP_CLIENT
 
 ```TypeScript
@@ -161,6 +225,38 @@ Device printing capability. If the device printing capability is disabled for a 
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 
+## SCREEN_RECORD
+
+```TypeScript
+SCREEN_RECORD = 18
+```
+
+Screen recording capability. After this capability is disabled, screen recording cannot be performed.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-SCREEN_RECORD = 18--><!--Device-FeatureForAccount-SCREEN_RECORD = 18-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SCREEN_SHOT
+
+```TypeScript
+SCREEN_SHOT = 17
+```
+
+Screenshot capability. After this capability is disabled, screenshots cannot be taken.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-SCREEN_SHOT = 17--><!--Device-FeatureForAccount-SCREEN_SHOT = 17-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
 ## SUDO
 
 ```TypeScript
@@ -190,6 +286,22 @@ SuperHub. Currently, this feature is available only on phones and tablets. Once 
 **Model restriction:** This API can be used only in the stage model.
 
 <!--Device-FeatureForAccount-SUPER_HUB = 2--><!--Device-FeatureForAccount-SUPER_HUB = 2-End-->
+
+**System capability:** SystemCapability.Customization.EnterpriseDeviceManager
+
+## SYSTEM_SHARING_PANEL
+
+```TypeScript
+SYSTEM_SHARING_PANEL = 11
+```
+
+System sharing panel.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-FeatureForAccount-SYSTEM_SHARING_PANEL = 11--><!--Device-FeatureForAccount-SYSTEM_SHARING_PANEL = 11-End-->
 
 **System capability:** SystemCapability.Customization.EnterpriseDeviceManager
 

@@ -138,6 +138,24 @@ Indicates the key specifying the form rendering mode, which is represented as wa
 
 **System capability:** SystemCapability.Ability.Form
 
+## HAS_REMINDER_AGENT_REFRESH_DATA_KEY
+
+```TypeScript
+HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'
+```
+
+Indicates that the agent reminds you to refresh the data when the card is refreshed. The value of this parameter is want: {"parameters":{HAS_REMINDER_AGENT_REFRESH_DATA_KEY: true}}.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+<!--Device-FormParam-HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'--><!--Device-FormParam-HAS_REMINDER_AGENT_REFRESH_DATA_KEY = 'ohos.extra.param.key.has_reminder_agent_refresh_data'-End-->
+
+**System capability:** SystemCapability.Ability.Form
+
 ## HEIGHT_KEY
 
 ```TypeScript

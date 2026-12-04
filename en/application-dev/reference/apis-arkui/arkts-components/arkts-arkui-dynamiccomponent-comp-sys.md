@@ -35,6 +35,14 @@ Creates a **DynamicComponent** component to display the .abc UI running in the w
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [DynamicComponentAttribute](arkts-arkui-dynamiccomponent-comp-attribute.md#dynamiccomponentattribute-system-api) | The [universal attributes](arkts-arkui-common-comp.md) are supported. |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

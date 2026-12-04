@@ -18,26 +18,6 @@ PopupOptions定义Popup的具体样式参数。
 import { Popup, PopupButtonOptions, PopupIconOptions, PopupOptions, PopupTextOptions } from '@kit.ArkUI';
 ```
 
-## onClose
-
-```TypeScript
-onClose?: () => void
-```
-
-设置Popup关闭按钮回调函数。
-
-默认不设置关闭按钮回调函数。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-PopupOptions-onClose?: () => void--><!--Device-PopupOptions-onClose?: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## buttons
 
 ```TypeScript
@@ -159,6 +139,28 @@ message不支持设置fontWeight。
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-PopupOptions-message: PopupTextOptions--><!--Device-PopupOptions-message: PopupTextOptions-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onClose
+
+```TypeScript
+onClose?: () => void
+```
+
+设置Popup关闭按钮回调函数。
+
+默认不设置关闭按钮回调函数。
+
+**类型：** () =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-PopupOptions-onClose?: () => void--><!--Device-PopupOptions-onClose?: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 

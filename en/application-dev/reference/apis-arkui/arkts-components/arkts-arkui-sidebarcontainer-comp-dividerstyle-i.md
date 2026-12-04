@@ -18,9 +18,9 @@ Sets the divider style.
 > When the [showSideBar](arkts-arkui-sidebarcontainer-comp-attribute.md#showsidebar) attribute is not set, the sidebar is displayed
 > automatically based on the component size:
 > 
-> - Smaller than [minSideBarWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#minsidebarwidth-1) +[minContentWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#mincontentwidth): the sidebar is not displayed by default.
+> - Smaller than [minSideBarWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#minsidebarwidth) +[minContentWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#mincontentwidth): the sidebar is not displayed by default.
 > 
-> - Greater than or equal to [minSideBarWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#minsidebarwidth-1) +[minContentWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#mincontentwidth): the sidebar is displayed by default.
+> - Greater than or equal to [minSideBarWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#minsidebarwidth) +[minContentWidth](arkts-arkui-sidebarcontainer-comp-attribute.md#mincontentwidth): the sidebar is displayed by default.
 
 **Since:** 10
 

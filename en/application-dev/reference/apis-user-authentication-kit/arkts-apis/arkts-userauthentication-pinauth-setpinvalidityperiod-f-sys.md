@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## setPinValidityPeriod
 
 ```TypeScript
-function setPinValidityPeriod(userId: number, validityPeriod: number): void
+function setPinValidityPeriod(validityPeriod: number, userId?: number): void
 ```
 
-Sets PIN validity period. After the policy is set, when PIN is expired, a security prompt will be displayed asking the user to reset the PIN.
+Set the validity period of the PIN. After the policy is set, when the PIN expires, a security message is displayed, asking the user to reset the PIN.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Sets PIN validity period. After the policy is set, when PIN is expired, a securi
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function setPinValidityPeriod(userId: int, validityPeriod: long): void--><!--Device-pinAuth-function setPinValidityPeriod(userId: int, validityPeriod: long): void-End-->
+<!--Device-pinAuth-function setPinValidityPeriod(validityPeriod: long, userId?: int): void--><!--Device-pinAuth-function setPinValidityPeriod(validityPeriod: long, userId?: int): void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,8 +30,8 @@ Sets PIN validity period. After the policy is set, when PIN is expired, a securi
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. If the value is 0, the policy takes effect for all users; otherwise, the policy takes effect for the specified user. <br>The value should be an integer. |
-| validityPeriod | number | Yes | PIN validity period, in milliseconds. Valid values must be greater than or equal to 0 and less than 2^50. <br>Unit: milliseconds. |
+| validityPeriod | number | Yes | Validity period of a PIN. Valid values are greater than 0 and less than 2 to the 50th power. <br>Unit: ms. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is used. Otherwise, it is configured for the individual of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Error codes:**
 

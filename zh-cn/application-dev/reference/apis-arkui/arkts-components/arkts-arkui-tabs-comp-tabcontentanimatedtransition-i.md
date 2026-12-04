@@ -50,7 +50,7 @@ transition: Callback<TabContentTransitionProxy>
 
 自定义切换动画具体内容。
 
-**类型：** Callback&lt;[TabContentTransitionProxy](arkts-arkui-tabs-comp-tabcontenttransitionproxy-i.md)&gt;
+**类型：** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[TabContentTransitionProxy](arkts-arkui-tabs-comp-tabcontenttransitionproxy-i.md)&gt;
 
 **起始版本：** 11
 

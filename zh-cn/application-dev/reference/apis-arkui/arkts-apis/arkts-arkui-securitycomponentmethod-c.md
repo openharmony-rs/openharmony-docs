@@ -5,7 +5,7 @@ declare class SecurityComponentMethod<T>
 ```
 
 安全控件通用属性模块，提供安全控件的布局、尺寸、文字、图标、颜色、边框和交互等通用属性的统一配置能力。  
-- 为PasteButton、SaveButton等安全控件统一设置布局、尺寸、文字、图标、颜色、边框和交互相关属性。  
+- 为[PasteButton](../arkts-components/arkts-arkui-pastebutton-comp.md#pastebutton)、[SaveButton](../arkts-components/arkts-arkui-savebutton-comp.md#savebutton)等安全控件统一设置布局、尺寸、文字、图标、颜色、边框和交互相关属性。  
 - 在满足安全控件规范的前提下，调整安全控件显示效果和交互体验。具体约束请参见[约束与限制](../../../security/AccessToken/security-component-overview.md#约束与限制)。  
 - 通过链式调用方式复用安全控件通用属性能力。
 
@@ -184,7 +184,7 @@ align(alignType: Alignment): T
 alignRules(alignRule: AlignRuleOption): T
 ```
 
-设置在相对容器中子组件的对齐规则，仅当父容器为RelativeContainer时生效。
+设置在相对容器中子组件的对齐规则，仅当父容器为[RelativeContainer](../arkts-components/arkts-arkui-relativecontainer-comp.md#relativecontainer)时生效。
 
 **起始版本：** 15
 
@@ -200,7 +200,7 @@ alignRules(alignRule: AlignRuleOption): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| alignRule | [AlignRuleOption](../arkts-components/arkts-arkui-common-comp-alignruleoption-i.md) | 是 | 对齐规则配置对象，包含top、bottom、left、right、center等锚点对齐配置，用于指定安全控件在RelativeContainer中的对齐位置和方式。 |
+| alignRule | [AlignRuleOption](../arkts-components/arkts-arkui-common-comp-alignruleoption-i.md) | 是 | 对齐规则配置对象，包含top、bottom、left、right、center等锚点对齐配置，用于指定安全控件在[RelativeContainer](../arkts-components/arkts-arkui-relativecontainer-comp.md#relativecontainer)中的对齐位置和方式。 |
 
 **返回值：**
 
@@ -214,7 +214,7 @@ alignRules(alignRule: AlignRuleOption): T
 alignRules(alignRule: LocalizedAlignRuleOptions): T
 ```
 
-设置在相对容器中子组件的对齐规则，仅当父容器为RelativeContainer时生效。该方法水平方向上以start和end分别替代上述[alignRules](#alignrules)的left和right，以便在RTL模式下能镜像显示，建议优先使用该方法。
+设置在相对容器中子组件的对齐规则，仅当父容器为[RelativeContainer](../arkts-components/arkts-arkui-relativecontainer-comp.md#relativecontainer)时生效。该方法水平方向上以start和end分别替代上述[alignRules](#alignrules)的left和right，以便在RTL模式下能镜像显示，建议优先使用该方法。
 
 **起始版本：** 15
 
@@ -230,7 +230,7 @@ alignRules(alignRule: LocalizedAlignRuleOptions): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| alignRule | [LocalizedAlignRuleOptions](../arkts-components/arkts-arkui-common-comp-localizedalignruleoptions-i.md) | 是 | 对齐规则配置对象，使用start和end替代left和right以支持RTL布局镜像。包含top、bottom、start、end、center等锚点对齐配置，用于指定安全控件在RelativeContainer中的对齐位置和方式。 |
+| alignRule | [LocalizedAlignRuleOptions](../arkts-components/arkts-arkui-common-comp-localizedalignruleoptions-i.md) | 是 | 对齐规则配置对象，使用start和end替代left和right以支持RTL布局镜像。包含top、bottom、start、end、center等锚点对齐配置，用于指定安全控件在[RelativeContainer](../arkts-components/arkts-arkui-relativecontainer-comp.md#relativecontainer)中的对齐位置和方式。 |
 
 **返回值：**
 
@@ -354,7 +354,7 @@ borderRadius的设置效果受ButtonType影响。当按钮类型为Capsule或Cir
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| radius | [Dimension](arkts-arkui-dimension-t.md) &#124; [BorderRadiuses](arkts-arkui-borderradiuses-t.md) | 是 | 安全控件的边框圆角半径。<br>默认值：**0vp**。<br>未显式指定单位时，单位为vp。<br>Dimension类型不支持设置百分比字符串。圆角半径受组件尺寸限制，最小值为0，最大值为宽高中较小值的一半。设置异常值时该属性不生效。 |
+| radius | [Dimension](arkts-arkui-dimension-t.md) &#124; BorderRadiuses | 是 | 安全控件的边框圆角半径。<br>默认值：**0vp**。<br>未显式指定单位时，单位为vp。<br>Dimension类型不支持设置百分比字符串。圆角半径受组件尺寸限制，最小值为0，最大值为宽高中较小值的一半。设置异常值时该属性不生效。 |
 
 **返回值：**
 
@@ -428,7 +428,7 @@ borderWidth(value: Dimension): T
 chainMode(direction: Axis, style: ChainStyle): T
 ```
 
-设置以该组件为链头所构成的链式布局的参数（包括链的方向和样式），仅当父容器为RelativeContainer时生效。
+设置以该组件为链头所构成的链式布局的参数（包括链的方向和样式），仅当父容器为[RelativeContainer](../arkts-components/arkts-arkui-relativecontainer-comp.md#relativecontainer)时生效。
 
 **起始版本：** 15
 
@@ -444,7 +444,7 @@ chainMode(direction: Axis, style: ChainStyle): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| direction | [Axis](arkts-arkui-axis-e.md) | 是 | 链式布局的方向，用于指定以该组件为链头的链在RelativeContainer中的排列方向。 |
+| direction | [Axis](arkts-arkui-axis-e.md) | 是 | 链式布局的方向，用于指定以该组件为链头的链在[RelativeContainer](../arkts-components/arkts-arkui-relativecontainer-comp.md#relativecontainer)中的排列方向。 |
 | style | [ChainStyle](../arkts-components/arkts-arkui-common-comp-chainstyle-e.md) | 是 | 链式布局的样式，用于控制链内子组件的分布方式，如均匀分布、两端对齐或紧凑排列等，具体取值及效果请参考[ChainStyle](../arkts-components/arkts-arkui-common-comp-chainstyle-e.md)。 |
 
 **返回值：**
@@ -717,6 +717,7 @@ fontWeight(value: number | FontWeight | string | Resource): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; [FontWeight](arkts-arkui-fontweight-e.md) &#124; string | 是 | 安全控件上文字粗细。<br>number类型取值[100, 900]，取值间隔为100，取值越大，字体越粗。<br>string类型支持使用数字字符串（如'400'），以及FontWeight中的枚举值对应的字符串（如'bold'、'bolder'、'lighter'、'regular'、'medium'）。<br>从API version 20开始，支持Resource类型。Resource类型仅支持'integer'和'string'。类型为'integer'时，取值参考前述number类型；类型为'string'时，取值参考前述string类型。<br>如果控件未设置fontWeight，文字粗细将默认设置为FontWeight.Medium。value入参为undefined、null，或number类型不在[100, 900]范围内，或string类型不符合FontWeight枚举值对应的字符串格式时，文字粗细将被设置为FontWeight.Normal。<br>**适用版本：** 10 - 19 |
 | value | number &#124; [FontWeight](arkts-arkui-fontweight-e.md) &#124; string &#124; [Resource](arkts-arkui-resource-t.md) | 是 | 安全控件上文字粗细。<br>number类型取值[100, 900]，取值间隔为100，取值越大，字体越粗。<br>string类型支持使用数字字符串（如'400'），以及FontWeight中的枚举值对应的字符串（如'bold'、'bolder'、'lighter'、'regular'、'medium'）。<br>从API version 20开始，支持Resource类型。Resource类型仅支持'integer'和'string'。类型为'integer'时，取值参考前述number类型；类型为'string'时，取值参考前述string类型。<br>如果控件未设置fontWeight，文字粗细将默认设置为FontWeight.Medium。value入参为undefined、null，或number类型不在[100, 900]范围内，或string类型不符合FontWeight枚举值对应的字符串格式时，文字粗细将被设置为FontWeight.Normal。<br>**适用版本：** 20 |
 
 **返回值：**
@@ -937,7 +938,7 @@ markAnchor(value: Position): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Position | 是 | 安全控件在位置定位时的锚点，以控件左上角作为基准点进行偏移。通常与position()、offset()配合使用，用于更精细地设置控件展示位置。<br>未显式指定单位时，单位为vp。<br>无默认值。<br>传入异常值时该属性不生效。 |
+| value | [Position](arkts-arkui-position-i.md) | 是 | 安全控件在位置定位时的锚点，以控件左上角作为基准点进行偏移。通常与position()、offset()配合使用，用于更精细地设置控件展示位置。<br>未显式指定单位时，单位为vp。<br>无默认值。<br>传入异常值时该属性不生效。 |
 
 **返回值：**
 
@@ -1035,13 +1036,7 @@ maxLines(line: number | Resource): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| line | number &#124; [Resource](arkts-arkui-resource-t.md) | 是 | 文本的最大行数。<br>number类型入参的取值范围： [1, +∞)。从API version 20开始，支持Resource类型。Resource类型仅支持'integer'，取值范围为[1, +∞)。**说明：** <br>设置的值小于1时，按默认值1000000处理。<br>**适用版本：** 20 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| T | 安全控件的属性。 |
+| line | number &#124; [Resource](arkts-arkui-resource-t.md) | 是 | 文本的最大行数。<br>number类型入参的取值范围： [1, +∞)。从API version 20开始，支持Resource类型。Resource类型仅支持'integer'，取值范围为[1, +∞)。**说明：** <br>设置的值小于1时，按默认值1000000处理。<br>**适用版本：** 18 - 19 |
 
 ## minFontScale
 
@@ -1134,7 +1129,8 @@ offset(value: Position | Edges | LocalizedEdges): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Position &#124; [Edges](arkts-arkui-edges-i.md) &#124; [LocalizedEdges](arkts-arkui-localizededges-i.md) | 是 | 安全控件相对于自身布局位置的坐标偏移。设置后不会影响父容器布局，仅在绘制阶段调整控件显示位置。<br>未显式指定单位时，单位为vp。<br>无默认值。<br>当入参异常时，该属性不生效。<br>**适用版本：** 12 |
+| value | [Position](arkts-arkui-position-i.md) | 是 | 安全控件相对于自身布局位置的坐标偏移。设置后不会影响父容器布局，仅在绘制阶段调整控件显示位置。<br>未显式指定单位时，单位为vp。<br>无默认值。<br>当入参异常时，该属性不生效。<br>**适用版本：** 10 - 11 |
+| value | [Position](arkts-arkui-position-i.md) &#124; [Edges](arkts-arkui-edges-i.md) &#124; [LocalizedEdges](arkts-arkui-localizededges-i.md) | 是 | 安全控件相对于自身布局位置的坐标偏移。设置后不会影响父容器布局，仅在绘制阶段调整控件显示位置。<br>未显式指定单位时，单位为vp。<br>无默认值。<br>当入参异常时，该属性不生效。<br>**适用版本：** 12 |
 
 **返回值：**
 
@@ -1164,7 +1160,7 @@ padding(value: Padding | Dimension): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Padding &#124; [Dimension](arkts-arkui-dimension-t.md) | 是 | 安全控件的内边距。<br>默认值：上下8vp，左右16vp。<br>未显式指定单位时，单位为vp。<br>**说明：** 本参数不支持设置百分比字符串数据类型。若设置百分比字符串，则对应内边距显示为0。 |
+| value | [Padding](arkts-arkui-padding-t.md) &#124; [Dimension](arkts-arkui-dimension-t.md) | 是 | 安全控件的内边距。<br>默认值：上下8vp，左右16vp。<br>未显式指定单位时，单位为vp。<br>**说明：** 本参数不支持设置百分比字符串数据类型。若设置百分比字符串，则对应内边距显示为0。 |
 
 **返回值：**
 
@@ -1194,7 +1190,7 @@ position(value: Position): T
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Position | 是 | 安全控件左上角相对于父容器左上角的偏移位置。适用于通过绝对定位将安全控件放置到页面固定区域的场景。<br>未显式指定单位时，单位为vp。<br>x和y建议均传入数值型坐标。<br>若参数为undefined、null，或x、y为非数字类型时，该属性不生效，异常坐标会按0处理。 |
+| value | [Position](arkts-arkui-position-i.md) | 是 | 安全控件左上角相对于父容器左上角的偏移位置。适用于通过绝对定位将安全控件放置到页面固定区域的场景。<br>未显式指定单位时，单位为vp。<br>x和y建议均传入数值型坐标。<br>若参数为undefined、null，或x、y为非数字类型时，该属性不生效，异常坐标会按0处理。 |
 
 **返回值：**
 

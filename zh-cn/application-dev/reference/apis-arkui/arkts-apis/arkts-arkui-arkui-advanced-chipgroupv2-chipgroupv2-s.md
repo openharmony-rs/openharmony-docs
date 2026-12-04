@@ -48,7 +48,7 @@ ChipV2项的双向绑定回调方法，当需要监听或修改ChipV2项列表�
 
 默认值：undefined，不触发回调。
 
-**类型：** Callback&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
 
 **起始版本：** 26.0.0
 
@@ -72,7 +72,7 @@ $selectedIndexes?: Callback<Array<number>>
 
 默认值：undefined，不触发回调。
 
-**类型：** Callback&lt;Array&lt;number&gt;&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;Array&lt;number&gt;&gt;
 
 **起始版本：** 26.0.0
 
@@ -228,7 +228,7 @@ ChipV2状态改变时的回调方法，用于响应ChipV2选中状态变化。�
 
 默认值：undefined，不触发事件。
 
-**类型：** Callback&lt;Array&lt;number&gt;&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;Array&lt;number&gt;&gt;
 
 **起始版本：** 26.0.0
 
@@ -250,7 +250,7 @@ onItemsChange?: Callback<ChipGroupV2Items>
 
 ChipGroupV2Items变更回调方法。
 
-**类型：** Callback&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;[ChipGroupV2Items](arkts-arkui-arkui-advanced-chipgroupv2-chipgroupv2items-c.md)&gt;
 
 **起始版本：** 26.1.0
 
@@ -304,7 +304,7 @@ suffix?: Callback<void>
 
 默认值：undefined，不在最右侧显示自定义内容。
 
-**类型：** Callback&lt;void&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **起始版本：** 26.0.0
 

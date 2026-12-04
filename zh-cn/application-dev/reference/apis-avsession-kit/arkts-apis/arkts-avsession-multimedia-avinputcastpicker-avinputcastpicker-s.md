@@ -22,22 +22,6 @@ export declare struct AVInputCastPicker
 import { AVInputCastPicker } from '@kit.AVSessionKit';
 ```
 
-## onStateChange
-
-```TypeScript
-onStateChange?: OnPickerStateCallback
-```
-
-设备列表状态变更回调。
-
-**起始版本：** 20
-
-**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
-
-<!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback--><!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback-End-->
-
-**系统能力：** SystemCapability.Multimedia.AVSession.AVInputCast
-
 ## customPicker
 
 ```TypeScript
@@ -55,5 +39,23 @@ customPicker?: CustomBuilder
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
 <!--Device-AVInputCastPicker-customPicker?: CustomBuilder--><!--Device-AVInputCastPicker-customPicker?: CustomBuilder-End-->
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVInputCast
+
+## onStateChange
+
+```TypeScript
+onStateChange?: OnPickerStateCallback
+```
+
+设备列表状态变更回调。
+
+**类型：** [OnPickerStateCallback](arkts-avsession-onpickerstatecallback-t.md)
+
+**起始版本：** 20
+
+**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
+
+<!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback--><!--Device-AVInputCastPicker-onStateChange?: OnPickerStateCallback-End-->
 
 **系统能力：** SystemCapability.Multimedia.AVSession.AVInputCast

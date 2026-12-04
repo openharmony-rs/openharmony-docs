@@ -166,7 +166,7 @@ spacing?: LengthMetrics
 
 默认值：48.0vp
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **起始版本：** 23
 

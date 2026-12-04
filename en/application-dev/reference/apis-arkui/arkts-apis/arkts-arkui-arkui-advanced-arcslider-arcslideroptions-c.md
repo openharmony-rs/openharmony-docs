@@ -42,72 +42,6 @@ A constructor used to create an **ArcSliderOptions** instance.
 | --- | --- | --- | --- |
 | options | [ArcSliderOptionsConstructorOptions](arkts-arkui-arkui-advanced-arcslider-arcslideroptionsconstructoroptions-i.md) | No | Construction information of **ArcSliderOptions**. When not passed in, all sub-attributes of **ArcSliderOptions** take their default values. |
 
-## onChange
-
-```TypeScript
-onChange?: ArcSliderChangeHandler
-```
-
-Callback triggered when the progress value of the arc slider changes.
-
-Default value: no callback when not passed in.
-
-**Decorator**: @Trace
-
-**Since:** 18
-
-**Decorator:** @Trace
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler--><!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Circle
-
-## onEnlarge
-
-```TypeScript
-onEnlarge?: ArcSliderEnlargeHandler
-```
-
-Callback triggered when the arc slider is enlarged or shrunk.
-
-Default value: no callback when not passed in.
-
-**Decorator**: @Trace
-
-**Since:** 18
-
-**Decorator:** @Trace
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler--><!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Circle
-
-## onTouch
-
-```TypeScript
-onTouch?: ArcSliderTouchHandler
-```
-
-Callback triggered when the arc slider is touched.
-
-Default value: no callback when not passed in.
-
-**Decorator**: @Trace
-
-**Since:** 18
-
-**Decorator:** @Trace
-
-**Atomic service API:** This API can be used in atomic services since API version 18.
-
-<!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler--><!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Circle
-
 ## digitalCrownSensitivity
 
 ```TypeScript
@@ -153,6 +87,78 @@ Default value: default values of all properties of [ArcSliderLayoutOptions](arkt
 **Atomic service API:** This API can be used in atomic services since API version 18.
 
 <!--Device-ArcSliderOptions-layoutOptions?: ArcSliderLayoutOptions--><!--Device-ArcSliderOptions-layoutOptions?: ArcSliderLayoutOptions-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Circle
+
+## onChange
+
+```TypeScript
+onChange?: ArcSliderChangeHandler
+```
+
+Callback triggered when the progress value of the arc slider changes.
+
+Default value: no callback when not passed in.
+
+**Decorator**: @Trace
+
+**Type:** [ArcSliderChangeHandler](arkts-arkui-arcsliderchangehandler-t.md)
+
+**Since:** 18
+
+**Decorator:** @Trace
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler--><!--Device-ArcSliderOptions-onChange?: ArcSliderChangeHandler-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Circle
+
+## onEnlarge
+
+```TypeScript
+onEnlarge?: ArcSliderEnlargeHandler
+```
+
+Callback triggered when the arc slider is enlarged or shrunk.
+
+Default value: no callback when not passed in.
+
+**Decorator**: @Trace
+
+**Type:** [ArcSliderEnlargeHandler](arkts-arkui-arcsliderenlargehandler-t.md)
+
+**Since:** 18
+
+**Decorator:** @Trace
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler--><!--Device-ArcSliderOptions-onEnlarge?: ArcSliderEnlargeHandler-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Circle
+
+## onTouch
+
+```TypeScript
+onTouch?: ArcSliderTouchHandler
+```
+
+Callback triggered when the arc slider is touched.
+
+Default value: no callback when not passed in.
+
+**Decorator**: @Trace
+
+**Type:** [ArcSliderTouchHandler](arkts-arkui-arcslidertouchhandler-t.md)
+
+**Since:** 18
+
+**Decorator:** @Trace
+
+**Atomic service API:** This API can be used in atomic services since API version 18.
+
+<!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler--><!--Device-ArcSliderOptions-onTouch?: ArcSliderTouchHandler-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Circle
 

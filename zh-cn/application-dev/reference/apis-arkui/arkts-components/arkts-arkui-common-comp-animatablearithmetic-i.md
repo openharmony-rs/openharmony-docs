@@ -64,13 +64,7 @@ multiply(scale: number): AnimatableArithmetic<T>
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| scale | number | 是 | 乘法运算的系数，取值范围为[0, +∞)，动画插值时典型取值范围为[0, 1]。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [AnimatableArithmetic](arkts-arkui-common-comp-animatablearithmetic-i.md)&lt;T&gt; | 乘法运算的结果，用于动画插值过程中按系数缩放数据以计算中间帧数据。 |
+| scale | number | 是 | 乘法运算的系数，取值范围为[0, +∞)，动画插值时典型取值范围为[0, 1]。 @returns { AnimatableArithmetic<T> } 乘法运算的结果，用于动画插值过程中按系数缩放数据以计算中间帧数据。 @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice<br>**适用版本：** 11 |
 
 ## plus
 

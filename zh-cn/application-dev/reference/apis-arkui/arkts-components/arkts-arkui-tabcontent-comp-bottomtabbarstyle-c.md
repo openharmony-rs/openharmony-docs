@@ -32,6 +32,7 @@ BottomTabBarStyle的构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| icon | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | Image for the tab.<br>**适用版本：** 9 - 11 |
 | icon | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [TabBarSymbol](arkts-arkui-tabcontent-comp-tabbarsymbol-c.md) | 是 | 页签内的图片内容。当图标资源加载失败或不存在时，显示灰色图块。如果icon采用svg格式图源，需删除其内置的宽高属性。否则，icon大小将使用svg图源内置的宽高属性值。<br>**适用版本：** 9 - 11 |
 | text | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | 页签内的文字内容。 |
 
@@ -177,6 +178,7 @@ BottomTabBarStyle的静态构造函数。
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| icon | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | Image for the tab.<br>**适用版本：** 10 - 11 |
 | icon | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) &#124; [TabBarSymbol](arkts-arkui-tabcontent-comp-tabbarsymbol-c.md) | 是 | 页签内的图片内容。当图标资源加载失败或不存在时，显示灰色图块。如果icon采用svg格式图源，需删除其内置的宽高属性。否则，icon大小将使用svg图源内置的宽高属性值。<br>**适用版本：** 10 - 11 |
 | text | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | 是 | 页签内的文字内容。 |
 
@@ -208,7 +210,8 @@ padding(value: Padding | Dimension | LocalizedPadding): BottomTabBarStyle
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| value | Padding &#124; [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [LocalizedPadding](../arkts-apis/arkts-arkui-localizedpadding-i.md) | 是 | 底部页签的内边距，用于设置页签内容与边界的距离（不支持百分比设置）。当需要调整页签内部空间分布、优化视觉效果时传入自定义值。<br>取值范围：[0, +∞]<br>默认值：{left:4.0vp,right:4.0vp,top:0.0vp,bottom: 0.0vp}<br>使用LocalizedPadding时，支持镜像能力。<br>默认值：{start:LengthMetrics.vp(4),end:LengthMetrics.vp(4),<br>top: LengthMetrics.vp(0),bottom:LengthMetrics.vp(0)}<br>**适用版本：** 10 - 11 |
+| value | [Padding](../arkts-apis/arkts-arkui-padding-t.md) &#124; [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) | 是 | Padding of the bottom tab.<br>Value range: [0, +∞]<br>Default value: **{left:4.0vp,right:4.0vp,top:0.0vp,bottom:0.0vp}**<br>If of the LocalizedPadding type, this attribute supports the mirroring capability.<br>Default value: **{start:LengthMetrics.vp(4),end:LengthMetrics.vp(4),**<br> **top:LengthMetrics.vp(0),bottom:LengthMetrics.vp(0)}**<br>**适用版本：** 10 - 11 |
+| value | [Padding](../arkts-apis/arkts-arkui-padding-t.md) &#124; [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [LocalizedPadding](../arkts-apis/arkts-arkui-localizedpadding-i.md) | 是 | 底部页签的内边距，用于设置页签内容与边界的距离（不支持百分比设置）。当需要调整页签内部空间分布、优化视觉效果时传入自定义值。<br>取值范围：[0, +∞]<br>默认值：{left:4.0vp,right:4.0vp,top:0.0vp,bottom: 0.0vp}<br>使用LocalizedPadding时，支持镜像能力。<br>默认值：{start:LengthMetrics.vp(4),end:LengthMetrics.vp(4),<br>top: LengthMetrics.vp(0),bottom:LengthMetrics.vp(0)}<br>**适用版本：** 10 - 11 |
 
 **返回值：**
 

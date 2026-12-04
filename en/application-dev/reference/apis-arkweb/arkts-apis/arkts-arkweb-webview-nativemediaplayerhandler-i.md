@@ -64,7 +64,7 @@ Called to notify the ArkWeb engine of the total duration of the media.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| duration | number | Yes | Total duration of the media. <br>Unit: second. Value range: [0, +∞). If a negative number is passed in, the ArkWeb kernel will not execute. |
+| duration | number | Yes | Total duration of the media. <br>Unit: second. Value range: [0, +∞). If a negative number is passed in, the ArkWeb kernel will not execute. @syscap SystemCapability.Web.Webview.Core @atomicservice @since 12 dynamic |
 
 **Examples**
 
@@ -215,7 +215,7 @@ When the playback rate of the player changes, this method is called to notify th
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| playbackRate | number | Yes | Playback rate. The value range is [0, +∞). If a negative number is passed in, the ArkWeb kernel will not execute it. |
+| playbackRate | number | Yes | Playback rate. The value range is [0, +∞). If a negative number is passed in, the ArkWeb kernel will not execute it. @syscap SystemCapability.Web.Webview.Core @atomicservice @since 12 dynamic |
 
 **Examples**
 
@@ -359,8 +359,8 @@ When the player parses the video dimensions, this method is called to notify the
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| width | number | Yes | Width of the video, in pixels. Value range: [0, +∞). If a negative number is passed in, the ArkWeb kernel ignores this value. |
-| height | number | Yes | Height of the video, in pixels. Value range: [0, +∞). If a negative number is passed in, the ArkWeb kernel ignores this value. |
+| width | number | Yes | Width of the video, in pixels. Value range: [0, +∞). If a negative number is passed in, the ArkWeb kernel ignores this value. @param { number } height - Height of the video, in pixels. Value range: [0, +∞). If a negative number is passed in, the ArkWeb kernel ignores this value. @syscap SystemCapability.Web.Webview.Core @atomicservice @since 12 dynamic |
+| height | number | Yes |  |
 
 **Examples**
 

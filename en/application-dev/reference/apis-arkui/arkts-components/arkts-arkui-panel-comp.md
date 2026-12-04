@@ -30,6 +30,12 @@ Called when the panel slidable panel pops up.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [PanelAttribute](arkts-arkui-panel-comp-attribute.md#panelattribute) | Pane Attribute. |
+
 ### Enums
 
 | Name | Description |

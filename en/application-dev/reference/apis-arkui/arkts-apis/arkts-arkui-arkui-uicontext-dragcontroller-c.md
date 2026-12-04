@@ -348,6 +348,7 @@ Initiates a drag action, with the object to be dragged and the drag information 
 | --- | --- | --- | --- |
 | custom | [CustomBuilder](../arkts-components/arkts-arkui-common-comp-custombuilder-t.md) &#124; [DragItemInfo](../arkts-components/arkts-arkui-common-comp-dragiteminfo-i.md) | Yes | Object to be dragged.<br> **NOTE:** <br>The global builder is not supported. If the Image component is used in the builder, enable synchronous loading, that is, set the [syncLoad](../arkts-components/arkts-arkui-image-comp-attribute.md#syncload) attribute of the component to **true**. The builder is used only to generate the image displayed during the current dragging. If the root component of the builder has zero width or height, it will cause failure in drag image generation, which in turn breaks the entire drag operation. Changes to the builder, if any, apply to the next dragging, but not to the current dragging. |
 | dragInfo | [dragController.DragInfo](arkts-arkui-dragcontroller-draginfo-i.md) | Yes | Drag information object, used to specify drag configuration such as the touch point that initiates the drag, data carried during the drag, and extra information. |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;{ event: DragEvent, extraParams: string }&gt; | Yes | Callback used to return the result.<br>           - **event**: drag event information that includes only the drag result.<br>- **extraParams**: extra   information about the drag event.<br>**Since:** 11 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[dragController.DragEventParam](arkts-arkui-dragcontroller-drageventparam-i.md)&gt; | Yes | Callback used to return the drag result. The callback parameters include **err** and **data**. **err** indicates the error information, and **data** indicates the drag event result. **data.event** provides the drag event information, which includes only the drag result. **data.extraParams** provides additional information about the drag event.<br>**Since:** 12 |
 
 **Error codes:**
@@ -568,7 +569,7 @@ Obtains the **DragPreview** object, which represents the preview displayed durin
 
 **Examples**
 
-See the example for animate.
+See the example for [animate](arkts-arkui-dragcontroller-dragpreview-c.md#animate).
 
 ## notifyDragStartRequest
 

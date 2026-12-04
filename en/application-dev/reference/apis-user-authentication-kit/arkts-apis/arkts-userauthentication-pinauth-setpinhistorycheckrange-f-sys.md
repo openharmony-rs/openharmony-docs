@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## setPinHistoryCheckRange
 
 ```TypeScript
-function setPinHistoryCheckRange(userId: number, historyRange: number): void
+function setPinHistoryCheckRange(historyRange: number, userId?: number): void
 ```
 
-Sets the number of recent historical PINs to check when the PIN is changed. After the policy is set, the user cannot reuse any of the specified number of most recent historical PINs when changing the PIN.
+Sets the number of recent history PINs to check when changing PINs. After the policy is set, users cannot reuse the specified number of recent history PINs when changing PINs.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Sets the number of recent historical PINs to check when the PIN is changed. Afte
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function setPinHistoryCheckRange(userId: int, historyRange: int): void--><!--Device-pinAuth-function setPinHistoryCheckRange(userId: int, historyRange: int): void-End-->
+<!--Device-pinAuth-function setPinHistoryCheckRange(historyRange: int, userId?: int): void--><!--Device-pinAuth-function setPinHistoryCheckRange(historyRange: int, userId?: int): void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,8 +30,8 @@ Sets the number of recent historical PINs to check when the PIN is changed. Afte
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. If the value is 0, the policy takes effect for all users; otherwise, the policy takes effect for the specified user. <br>The value should be an integer. |
-| historyRange | number | Yes | The number of recent historical PINs to check. The value ranges from 1 to 5. <br>The value should be an integer. |
+| historyRange | number | Yes | The number of recent history PINs to check. The value ranges from 1 to 5. <br>The value must be an integer. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is used. Otherwise, the configuration is for the individual of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Error codes:**
 

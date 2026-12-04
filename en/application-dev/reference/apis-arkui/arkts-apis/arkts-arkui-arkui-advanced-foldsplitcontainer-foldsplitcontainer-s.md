@@ -20,24 +20,6 @@ Implements region control for the two-panel split-screen layout (primary area + 
 import { ExtraRegionPosition, ExpandedRegionLayoutOptions, HoverModeRegionLayoutOptions, FoldedRegionLayoutOptions, PresetSplitRatio, FoldSplitContainer, HoverModeStatus, OnHoverStatusChangeHandler, } from '@kit.ArkUI';
 ```
 
-## onHoverStatusChange
-
-```TypeScript
-onHoverStatusChange?: OnHoverStatusChangeHandler
-```
-
-Callback function triggered when the foldable screen enters or exits hover mode. When not passed, no callback is made for hover state changes.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler--><!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## animationOptions
 
 ```TypeScript
@@ -147,6 +129,26 @@ Hover state layout information, used to control whether the expanded area is dis
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-FoldSplitContainer-hoverModeLayoutOptions: HoverModeRegionLayoutOptions--><!--Device-FoldSplitContainer-hoverModeLayoutOptions: HoverModeRegionLayoutOptions-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onHoverStatusChange
+
+```TypeScript
+onHoverStatusChange?: OnHoverStatusChangeHandler
+```
+
+Callback function triggered when the foldable screen enters or exits hover mode. When not passed, no callback is made for hover state changes.
+
+**Type:** [OnHoverStatusChangeHandler](arkts-arkui-onhoverstatuschangehandler-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler--><!--Device-FoldSplitContainer-onHoverStatusChange?: OnHoverStatusChangeHandler-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

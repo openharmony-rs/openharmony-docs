@@ -55,9 +55,15 @@
   <!--Del-->
   - [FaceAuthManager（系统接口）](arkts-userauthentication-faceauth-faceauthmanager-c-sys.md)<!--DelEnd-->
 <!--Del-->
-- [@ohos.userIAM.pinAuth（PIN Authentication）](arkts-userauthentication-useriam-pinauth.md)<!--DelEnd-->
+- [@ohos.userIAM.pinAuth（PIN码认证）](arkts-userauthentication-useriam-pinauth.md)<!--DelEnd-->
+  <!--Del-->
+  - [clearPinComplexityPolicy（系统接口）](arkts-userauthentication-pinauth-clearpincomplexitypolicy-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [clearPinDeletionDisabledState（系统接口）](arkts-userauthentication-pinauth-clearpindeletiondisabledstate-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [clearPinHistoryCheckRange（系统接口）](arkts-userauthentication-pinauth-clearpinhistorycheckrange-f-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [clearPinValidityPeriod（系统接口）](arkts-userauthentication-pinauth-clearpinvalidityperiod-f-sys.md)<!--DelEnd-->
   <!--Del-->
   - [getPinComplexityPolicy（系统接口）](arkts-userauthentication-pinauth-getpincomplexitypolicy-f-sys.md)<!--DelEnd-->
   <!--Del-->

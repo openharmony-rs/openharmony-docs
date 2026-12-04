@@ -7,9 +7,17 @@
   - [ColorPicker](arkts-arkgraphics2d-effectkit-colorpicker-i.md)
   <!--Del-->
   - [ColorPicker(system api)](arkts-arkgraphics2d-effectkit-colorpicker-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [EmbossParam(system api)](arkts-arkgraphics2d-effectkit-embossparam-i-sys.md)<!--DelEnd-->
   - [Filter](arkts-arkgraphics2d-effectkit-filter-i.md)
   <!--Del-->
   - [Filter(system api)](arkts-arkgraphics2d-effectkit-filter-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [HalftoneParam(system api)](arkts-arkgraphics2d-effectkit-halftoneparam-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [IridescenceParam(system api)](arkts-arkgraphics2d-effectkit-iridescenceparam-i-sys.md)<!--DelEnd-->
+  <!--Del-->
+  - [ShadowOptions(system api)](arkts-arkgraphics2d-effectkit-shadowoptions-i-sys.md)<!--DelEnd-->
   <!--Del-->
   - [EllipticalMaskCenter(system api)](arkts-arkgraphics2d-effectkit-ellipticalmaskcenter-t-sys.md)<!--DelEnd-->
   <!--Del-->
@@ -177,6 +185,8 @@
     <!--Del-->
     - [createHdrDarkenBlender(system api)](arkts-arkgraphics2d-uieffect-createhdrdarkenblender-f-sys.md)<!--DelEnd-->
     <!--Del-->
+    - [BlenderBase(system api)](arkts-arkgraphics2d-uieffect-blenderbase-c-sys.md)<!--DelEnd-->
+    <!--Del-->
     - [Mask(system api)](arkts-arkgraphics2d-uieffect-mask-c-sys.md)<!--DelEnd-->
     <!--Del-->
     - [BlurBubblesRiseEffectParam(system api)](arkts-arkgraphics2d-uieffect-blurbubblesriseeffectparam-i-sys.md)<!--DelEnd-->
@@ -190,6 +200,8 @@
     - [ColorfulBrightnessBlender(system api)](arkts-arkgraphics2d-uieffect-colorfulbrightnessblender-i-sys.md)<!--DelEnd-->
     <!--Del-->
     - [ColorfulBrightnessBlenderOptions(system api)](arkts-arkgraphics2d-uieffect-colorfulbrightnessblenderoptions-i-sys.md)<!--DelEnd-->
+    <!--Del-->
+    - [EmbossParam(system api)](arkts-arkgraphics2d-uieffect-embossparam-i-sys.md)<!--DelEnd-->
     - [Filter](arkts-arkgraphics2d-uieffect-filter-i.md)
     <!--Del-->
     - [Filter(system api)](arkts-arkgraphics2d-uieffect-filter-i-sys.md)<!--DelEnd-->
@@ -206,7 +218,11 @@
     <!--Del-->
     - [HeatDistortionEffectParam(system api)](arkts-arkgraphics2d-uieffect-heatdistortioneffectparam-i-sys.md)<!--DelEnd-->
     <!--Del-->
+    - [IridescenceParam(system api)](arkts-arkgraphics2d-uieffect-iridescenceparam-i-sys.md)<!--DelEnd-->
+    <!--Del-->
     - [LiquidMaterialEffectParam(system api)](arkts-arkgraphics2d-uieffect-liquidmaterialeffectparam-i-sys.md)<!--DelEnd-->
+    <!--Del-->
+    - [ShadowOptions(system api)](arkts-arkgraphics2d-uieffect-shadowoptions-i-sys.md)<!--DelEnd-->
     <!--Del-->
     - [SweepRefractionMaskOptions(system api)](arkts-arkgraphics2d-uieffect-sweeprefractionmaskoptions-i-sys.md)<!--DelEnd-->
     <!--Del-->
@@ -227,48 +243,3 @@
     - [WaterRippleMode(system api)](arkts-arkgraphics2d-uieffect-waterripplemode-e-sys.md)<!--DelEnd-->
   <!--Del-->
   - [BrightnessBlenderParam(system api)](arkts-arkgraphics2d-graphics-uieffect-brightnessblenderparam-i-sys.md)<!--DelEnd-->
-- common<!--arkts-arkgraphics2d-common-->
-  - [webgl](arkts-arkgraphics2d-webgl.md)
-    - [WebGLActiveInfo](arkts-arkgraphics2d-webgl-webglactiveinfo-i.md)
-    - [WebGLBuffer](arkts-arkgraphics2d-webgl-webglbuffer-i.md)
-    - [WebGLContextAttributes](arkts-arkgraphics2d-webgl-webglcontextattributes-i.md)
-    - [WebGLFramebuffer](arkts-arkgraphics2d-webgl-webglframebuffer-i.md)
-    - [WebGLProgram](arkts-arkgraphics2d-webgl-webglprogram-i.md)
-    - [WebGLRenderbuffer](arkts-arkgraphics2d-webgl-webglrenderbuffer-i.md)
-    - [WebGLRenderingContext](arkts-arkgraphics2d-webgl-webglrenderingcontext-i.md)
-    - [WebGLRenderingContextBase](arkts-arkgraphics2d-webgl-webglrenderingcontextbase-i.md)
-    - [WebGLRenderingContextOverloads](arkts-arkgraphics2d-webgl-webglrenderingcontextoverloads-i.md)
-    - [WebGLShader](arkts-arkgraphics2d-webgl-webglshader-i.md)
-    - [WebGLShaderPrecisionFormat](arkts-arkgraphics2d-webgl-webglshaderprecisionformat-i.md)
-    - [WebGLTexture](arkts-arkgraphics2d-webgl-webgltexture-i.md)
-    - [WebGLUniformLocation](arkts-arkgraphics2d-webgl-webgluniformlocation-i.md)
-    - [Float32List](arkts-arkgraphics2d-float32list-t.md)
-    - [GLbitfield](arkts-arkgraphics2d-glbitfield-t.md)
-    - [GLboolean](arkts-arkgraphics2d-glboolean-t.md)
-    - [GLbyte](arkts-arkgraphics2d-glbyte-t.md)
-    - [GLclampf](arkts-arkgraphics2d-glclampf-t.md)
-    - [GLenum](arkts-arkgraphics2d-glenum-t.md)
-    - [GLfloat](arkts-arkgraphics2d-glfloat-t.md)
-    - [GLint](arkts-arkgraphics2d-glint-t.md)
-    - [GLintptr](arkts-arkgraphics2d-glintptr-t.md)
-    - [GLshort](arkts-arkgraphics2d-glshort-t.md)
-    - [GLsizei](arkts-arkgraphics2d-glsizei-t.md)
-    - [GLsizeiptr](arkts-arkgraphics2d-glsizeiptr-t.md)
-    - [GLubyte](arkts-arkgraphics2d-glubyte-t.md)
-    - [GLuint](arkts-arkgraphics2d-gluint-t.md)
-    - [GLushort](arkts-arkgraphics2d-glushort-t.md)
-    - [Int32List](arkts-arkgraphics2d-int32list-t.md)
-    - [TexImageSource](arkts-arkgraphics2d-teximagesource-t.md)
-    - [WebGLPowerPreference](arkts-arkgraphics2d-webglpowerpreference-t.md)
-  - [webgl2](arkts-arkgraphics2d-webgl2.md)
-    - [WebGL2RenderingContext](arkts-arkgraphics2d-webgl2-webgl2renderingcontext-i.md)
-    - [WebGL2RenderingContextBase](arkts-arkgraphics2d-webgl2-webgl2renderingcontextbase-i.md)
-    - [WebGL2RenderingContextOverloads](arkts-arkgraphics2d-webgl2-webgl2renderingcontextoverloads-i.md)
-    - [WebGLQuery](arkts-arkgraphics2d-webgl2-webglquery-i.md)
-    - [WebGLSampler](arkts-arkgraphics2d-webgl2-webglsampler-i.md)
-    - [WebGLSync](arkts-arkgraphics2d-webgl2-webglsync-i.md)
-    - [WebGLTransformFeedback](arkts-arkgraphics2d-webgl2-webgltransformfeedback-i.md)
-    - [WebGLVertexArrayObject](arkts-arkgraphics2d-webgl2-webglvertexarrayobject-i.md)
-    - [GLint64](arkts-arkgraphics2d-glint64-t.md)
-    - [GLuint64](arkts-arkgraphics2d-gluint64-t.md)
-    - [Uint32List](arkts-arkgraphics2d-uint32list-t.md)

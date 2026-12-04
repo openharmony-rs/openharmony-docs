@@ -12,7 +12,7 @@ Set value.
 
 **Since:** 8
 
-**Atomic service API:** This API can be used in atomic services since API version 11 - 11.
+**Atomic service API:** This API can be used in atomic services only in API version 11.
 
 <!--Device-RichTextInterface-(content: string | Resource): RichTextAttribute--><!--Device-RichTextInterface-(content: string | Resource): RichTextAttribute-End-->
 
@@ -25,6 +25,12 @@ Set value.
 | content | string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes |  |
 
 ## Summary
+
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [RichTextAttribute](arkts-arkui-richtext-comp-attribute.md#richtextattribute) | Defines the RichText attribute functions. |
 
 ## Examples
 

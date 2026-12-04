@@ -35,7 +35,7 @@ Circle(value?: CircleOptions)
 ## Circle
 
 ```TypeScript
-Circle(value?: CircleOptions)
+new Circle(value?: CircleOptions)
 ```
 
 用于绘制圆形的构造函数。调用后创建一个Circle对象，可设置宽高属性。
@@ -60,98 +60,14 @@ Circle(value?: CircleOptions)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [CircleAttribute](arkts-arkui-circle-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)以及[图形绘制通用属性](../../../reference/apis-arkui/arkui-ts/ts-drawing-components-common.md)。 |
+
 ### 接口
 
 | 名称 | 说明 |
 | --- | --- |
 | [CircleOptions](arkts-arkui-circle-comp-circleoptions-i.md) | 用于描述Circle组件绘制属性。 |
-
-## 示例
-
-### 示例1（组件属性绘制）
-
-通过fillOpacity、stroke、strokeDashArray属性可分别设置圆的透明度、边框颜色和边框间隙样式。
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct CircleExample {
-  build() {
-    Column({ space: 10 }) {
-      // 绘制一个直径为150的圆
-      Circle({ width: 150, height: 150 })
-      // 绘制一个直径为150、线条为红色虚线的圆环（宽高设置不一致时以短边为直径）
-      Circle()
-        .width(150)
-        .height(200)
-        .fillOpacity(0)
-        .strokeWidth(3)
-        .stroke(Color.Red)
-        .strokeDashArray([1, 2])
-    }.width('100%')
-  }
-}
-```
-
-### 示例2（宽和高使用不同参数类型绘制圆）
-
-width、height属性分别使用不同的长度类型绘制圆。
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct CircleTypeExample {
-  build() {
-    Column({ space: 10 }) {
-      // 绘制一个直径为50的圆
-      Circle({ width: '50', height: '50' }) // 使用string类型
-      // 绘制一个直径为100的圆
-      Circle({ width: 100, height: 100 }) // 使用number类型
-      // 绘制一个直径为150的圆
-      Circle({ width: $r('app.string.CircleWidth'), height: $r('app.string.CircleHeight') }) // 使用Resource类型，需用户自定义
-    }.width('100%')
-  }
-}
-```
-
-### 示例3（使用attributeModifier动态设置Circle组件的属性）
-
-以下示例展示了如何使用attributeModifier动态设置Circle组件的fill、fillOpacity、stroke、strokeDashArray、strokeDashOffset、strokeLineCap、strokeOpacity、strokeWidth和antiAlias属性。
-
-```TypeScript
-// xxx.ets
-class MyCircleModifier implements AttributeModifier<CircleAttribute> {
-  applyNormalAttribute(instance: CircleAttribute): void {
-    // 填充颜色#707070，填充透明度0.5，边框颜色#2787D9，虚线样式[20]，起点偏移量15，端点样式为圆头，边框透明度0.5，边框宽度10，抗锯齿开启
-    instance.fill("#707070")
-    instance.fillOpacity(0.5)
-    instance.stroke("#2787D9")
-    instance.strokeDashArray([20])
-    instance.strokeDashOffset("15")
-    instance.strokeLineCap(LineCapStyle.Round)
-    instance.strokeOpacity(0.5)
-    instance.strokeWidth(10)
-    instance.antiAlias(true)
-  }
-}
-
-@Entry
-@Component
-struct CircleModifierDemo {
-  @State modifier: MyCircleModifier = new MyCircleModifier()
-
-  build() {
-    Column() {
-      Circle({ width: 150, height: 150 })
-        .attributeModifier(this.modifier)
-        .offset({ x: 20, y: 20 })
-    }
-  }
-}
-```

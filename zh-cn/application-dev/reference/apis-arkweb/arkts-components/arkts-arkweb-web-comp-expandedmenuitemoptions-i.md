@@ -24,6 +24,8 @@ action: (selectedText: {plainText: string}) => void
 
 回调函数，用于接收用户选择菜单扩展项后的操作。回调参数selectedText包含plainText字段，表示用户选中的文本内容。
 
+**类型：** (selectedText: {plainText: string}) =&gt; void
+
 **起始版本：** 12
 
 **废弃版本：** 20
@@ -35,12 +37,6 @@ action: (selectedText: {plainText: string}) => void
 <!--Device-ExpandedMenuItemOptions-action: (selectedText: {plainText: string}) => void--><!--Device-ExpandedMenuItemOptions-action: (selectedText: {plainText: string}) => void-End-->
 
 **系统能力：** SystemCapability.Web.Webview.Core
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| selectedText | {plainText: string} | 是 |  |
 
 ## content
 

@@ -196,6 +196,38 @@ Index of the image to decode. The default value is **0**, indicating the first i
 
 **System capability:** SystemCapability.Multimedia.Image.ImageSource
 
+## purgeableMode
+
+```TypeScript
+purgeableMode?: PurgeableMode
+```
+
+Requests purgeable memory for the decoded PixelMap. The default value is [NONE](arkts-image-image-purgeablemode-e.md#none). `PurgeableMode.REBUILD` attempts association under the following conditions:
+1. Association is attempted only when decoding creates a new PixelMap without requesting an existing PixelMap
+as its output. PixelMaps decoded from an ImageSource created for incremental decoding are not associated, even after all input data has been supplied.
+
+2. The decoded PixelMap must use shared memory or a DMA buffer. This option does not change how the decoder
+selects the pixel memory type.
+
+3. The size of the encoded input (the data before decoding, such as PNG or JPEG data) does not exceed 50% of
+the memory actually allocated for the PixelMap.
+
+If the association conditions are not met, purgeable support is disabled, backup creation fails, or memory association fails, the PixelMap cannot be associated with purgeable memory; decoding still succeeds and returns a PixelMap not associated with purgeable memory. Use [isPurgeable](arkts-image-image-pixelmap-i.md#ispurgeable) to check the actual result.
+
+Allowed values refer to [PurgeableMode](arkts-image-image-purgeablemode-e.md).
+
+After successful association, the purgeable memory starts with a pin count of 1. After the first use, call [unpinPurgeableMemory](arkts-image-image-pixelmap-i.md#unpinpurgeablememory) once to release this count. The system retains the encoded input and decoding options, but not later edits to the PixelMap content.
+
+**Type:** [PurgeableMode](arkts-image-image-purgeablemode-e.md)
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-DecodingOptions-purgeableMode?: PurgeableMode--><!--Device-DecodingOptions-purgeableMode?: PurgeableMode-End-->
+
+**System capability:** SystemCapability.Multimedia.Image.ImageSource
+
 ## rotate
 
 ```TypeScript

@@ -16,7 +16,7 @@ function queryNotificationEventStats(
   ): void
 ```
 
-Queries app notification number within a specified period identified by the start and end time.
+Queries the number of notifications from all applications based on the specified start time and end time. This API uses an asynchronous callback to return the result.
 
 **Since:** 9
 
@@ -32,9 +32,9 @@ Queries app notification number within a specified period identified by the star
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
-| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[DeviceEventStats](arkts-backgroundtasks-usagestatistics-deviceeventstats-i-sys.md)&gt;&gt; | Yes | Callback used to return the result. If the query is successful, **err** is **undefined**, and data is the [DeviceEventStats](arkts-backgroundtasks-usagestatistics-deviceeventstats-i-sys.md) object Array containing the event states data. Otherwise, **err** is an error object. |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
+| callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;Array&lt;[DeviceEventStats](arkts-backgroundtasks-usagestatistics-deviceeventstats-i-sys.md)&gt;&gt; | Yes | Callback used to return the number of notifications. |
 
 **Error codes:**
 
@@ -77,7 +77,7 @@ usageStatistics.queryNotificationEventStats(0, 20000000000000, (err: BusinessErr
 function queryNotificationEventStats(begin: number, end: number): Promise<Array<DeviceEventStats>>
 ```
 
-Queries app notification number within a specified period identified by the start and end time.
+Queries the number of notifications from all applications based on the specified start time and end time. This API uses a promise to return the result.
 
 **Since:** 9
 
@@ -93,14 +93,14 @@ Queries app notification number within a specified period identified by the star
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| begin | number | Yes | Indicates the start time of the query period, in milliseconds. <br> Unit:ms |
-| end | number | Yes | Indicates the end time of the query period, in milliseconds. <br> Unit:ms |
+| begin | number | Yes | Start time, in milliseconds. <br> Unit:ms |
+| end | number | Yes | End time, in milliseconds. <br> Unit:ms |
 
 **Return value:**
 
 | Type | Description |
 | --- | --- |
-| Promise&lt;Array&lt;[DeviceEventStats](arkts-backgroundtasks-usagestatistics-deviceeventstats-i-sys.md)&gt;&gt; | the promise returned by queryNotificationEventStats. the [DeviceEventStats](arkts-backgroundtasks-usagestatistics-deviceeventstats-i-sys.md) object Array containing the event states data. |
+| Promise&lt;Array&lt;[DeviceEventStats](arkts-backgroundtasks-usagestatistics-deviceeventstats-i-sys.md)&gt;&gt; | Promise used to return the number of notifications. |
 
 **Error codes:**
 

@@ -1720,6 +1720,7 @@ Obtains the asset analysis progress. This API uses a promise to return the resul
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| analysisType | [AnalysisType](arkts-medialibrary-photoaccesshelper-analysistype-e-sys.md) | No | Analysis type. The default value is null. <br>This parameter is mandatory in API versions 12 to 21 and optional from API version 22 onwards.<br>**Since:** 12 - 22 |
 | analysisType | [AnalysisType](arkts-medialibrary-photoaccesshelper-analysistype-e-sys.md) | No | Analysis type. The default value is null. <br>This parameter is mandatory in API versions 12 to 21 and optional from API version 22 onwards.<br>**Since:** 23 |
 
 **Return value:**

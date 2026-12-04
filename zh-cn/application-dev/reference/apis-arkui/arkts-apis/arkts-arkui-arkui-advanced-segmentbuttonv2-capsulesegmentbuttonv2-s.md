@@ -20,28 +20,6 @@ export declare struct CapsuleSegmentButtonV2
 import { SegmentButtonV2ItemOptions, OnSelectedIndexChange, OnSelectedIndexesChange, SegmentButtonV2Item, SegmentButtonV2Items, TabSegmentButtonV2, CapsuleSegmentButtonV2, SegmentButtonV2InteractionMode, MultiCapsuleSegmentButtonV2 } from '@kit.ArkUI';
 ```
 
-## $selectedIndex
-
-```TypeScript
-$selectedIndex?: OnSelectedIndexChange
-```
-
-配置分段按钮选中项变更时触发的回调函数。
-
-默认值：undefined，未设置时不触发回调。
-
-**起始版本：** 18
-
-**装饰器类型：** @Event
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
-
-<!--Device-CapsuleSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange--><!--Device-CapsuleSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
 ## build
 
 ```TypeScript
@@ -57,6 +35,30 @@ build(): void
 **原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
 
 <!--Device-CapsuleSegmentButtonV2-build(): void--><!--Device-CapsuleSegmentButtonV2-build(): void-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## $selectedIndex
+
+```TypeScript
+$selectedIndex?: OnSelectedIndexChange
+```
+
+配置分段按钮选中项变更时触发的回调函数。
+
+默认值：undefined，未设置时不触发回调。
+
+**类型：** [OnSelectedIndexChange](arkts-arkui-onselectedindexchange-t.md)
+
+**起始版本：** 18
+
+**装饰器类型：** @Event
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本18开始，该接口支持在原子化服务中使用。
+
+<!--Device-CapsuleSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange--><!--Device-CapsuleSegmentButtonV2-$selectedIndex?: OnSelectedIndexChange-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -982,7 +984,7 @@ onItemClicked?: Callback<number>
 
 默认值：undefined，未设置时不触发回调。
 
-**类型：** Callback&lt;number&gt;
+**类型：** [Callback](arkts-arkui-window-callback-i.md)&lt;number&gt;
 
 **起始版本：** 18
 

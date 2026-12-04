@@ -73,6 +73,7 @@ function constructTLSSocketInstance(tcpSocket: TCPSocket): TLSSocket
 | [2300002](../errorcode-net-socket.md#2300002-系统内部错误) | System internal error. |
 | [2303601](../errorcode-net-socket.md#2303601-socket文件描述符无效) | Invalid socket FD. |
 | [2303602](../errorcode-net-socket.md#2303602-套接字未连接) | Socket is not connected. |
+| [2303603](../errorcode-net-socket.md#2303603-主机名校验错误) | SSL server hostname verification failed.<br>**适用版本：** 26.1.0+ |
 
 **示例**
 

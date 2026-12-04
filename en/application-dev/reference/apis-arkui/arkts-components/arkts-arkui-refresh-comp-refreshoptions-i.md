@@ -88,7 +88,7 @@ refreshingContent?: ComponentContent
 
 Custom content in the refreshing area. NOTE If this parameter and the **builder** parameter are set at the same time, the **builder** parameter does not take effect. When this parameter is used to customize the refresh area display content, **promptText** is not displayed. When a custom component is set with a fixed height, it will be displayed below the refreshing area at that fixed height; when the custom component does not have a height set, its height will adapt to the height of the refreshing area, which may result in the height of the custom component changing to 0 along with the refreshing area. To maintain the intended layout, configure a minimum height constraint for a custom component, which ensures that the component's height does not fall below a certain threshold. For details about how to apply this constraint, see [Example 4](../../../reference/apis-arkui/arkui-ts/ts-container-refresh.md#example-4-customizing-the- refreshing-area-content-with-refreshingcontent).
 
-**Type:** ComponentContent
+**Type:** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **Since:** 12
 

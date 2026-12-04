@@ -24,6 +24,8 @@ action: VoidCallback
 
 Button选中时的回调。
 
+**类型：** [VoidCallback](arkts-arkui-voidcallback-t.md)
+
 **起始版本：** 10
 
 **模型约束：** 此接口仅可在Stage模型下使用。

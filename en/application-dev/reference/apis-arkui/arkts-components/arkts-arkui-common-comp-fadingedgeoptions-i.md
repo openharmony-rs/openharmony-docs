@@ -20,7 +20,7 @@ fadingEdgeLength?: LengthMetrics
 
 The length of FadingEdge.
 
-**Type:** LengthMetrics
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **Default:** 32vp
 

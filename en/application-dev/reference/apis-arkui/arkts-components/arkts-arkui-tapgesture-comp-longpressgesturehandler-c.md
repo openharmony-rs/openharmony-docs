@@ -60,7 +60,7 @@ Sets the callback for successful long press gesture recognition.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback invoked upon successful long press gesture recognition. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback invoked upon successful long press gesture recognition. |
 
 **Return value:**
 
@@ -90,7 +90,7 @@ Sets the callback for long press gesture cancellation. This callback is triggere
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;void&gt; | Yes | Callback invoked when the long press gesture is cancelled. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt; | Yes | Callback invoked when the long press gesture is cancelled. |
 
 **Return value:**
 
@@ -120,7 +120,7 @@ Sets the callback for long press gesture cancellation. This callback is triggere
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback invoked when the long press gesture is cancelled. This callback returns gesture event information. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback invoked when the long press gesture is cancelled. This callback returns gesture event information. |
 
 **Return value:**
 
@@ -150,7 +150,7 @@ Sets the callback for long press gesture recognition completion. This callback i
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| event | Callback&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback invoked when long press gesture recognition completes. |
+| event | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[GestureEvent](arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt; | Yes | Callback invoked when long press gesture recognition completes. |
 
 **Return value:**
 

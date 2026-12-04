@@ -56,6 +56,28 @@ audioVolumeManager.getAppVolumePercentage().then((value: number) => {
 });
 ```
 
+## getAppVolumePercentageSetByUser
+
+```TypeScript
+getAppVolumePercentageSetByUser(): number
+```
+
+Obtains the volume percentage set by the system for the current application. The value ranges from 0 to 100. [getAppVolumePercentage](#getappvolumepercentage) returns the volume set by the application itself, while this API returns the volume set for the application via the system volume bar.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-AudioVolumeManager-getAppVolumePercentageSetByUser(): int--><!--Device-AudioVolumeManager-getAppVolumePercentageSetByUser(): int-End-->
+
+**System capability:** SystemCapability.Multimedia.Audio.Volume
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| number | Volume percentage set by the system for the application. The value ranges from 0 to 100. |
+
 ## getMaxVolumeByStream
 
 ```TypeScript

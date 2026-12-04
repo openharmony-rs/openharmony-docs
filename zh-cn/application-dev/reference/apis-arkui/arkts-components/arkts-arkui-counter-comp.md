@@ -30,6 +30,12 @@ Counter()
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [CounterAttribute](arkts-arkui-counter-comp-attribute.md) | 除支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)外，还支持以下属性。 |
+
 ## 示例
 
 该示例展示了Counter组件的基本使用方法。点击+、-按钮可以修改计数器的数值。

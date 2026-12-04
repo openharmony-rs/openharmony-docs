@@ -1363,6 +1363,38 @@ function cropSync(pixelMap: image.PixelMap) {
 }
 ```
 
+## disablePurgeable
+
+```TypeScript
+disablePurgeable(): void
+```
+
+Disables the PixelMap's purgeable association, converts the PixelMap memory to non-purgeable memory, and releases the resources used for rebuilding. PixelMap content is restored as needed. After successful disabling, [isPurgeable](#ispurgeable) returns false, this PixelMap cannot be re-associated with purgeable memory, and Pin or Unpin throws error code 7600201.
+
+The caller does not need to Pin first or reduce the pin count to zero, and no Unpin is needed after success. This operation does not release the PixelMap object or its memory; the PixelMap must still be released through [release](#release) when no longer needed. Calling this API on a PixelMap not associated with purgeable memory succeeds without further action.
+
+This synchronous operation can block the UI thread during restoration.
+
+Calling this API on the PixelMap being rebuilt from its rebuild callback on the same thread throws error code 7600201. If the system Pin operation or PixelMap content restoration fails, error code 7600307 is thrown; the purgeable association and rebuilding resources are retained, allowing the caller to retry.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-PixelMap-disablePurgeable(): void--><!--Device-PixelMap-disablePurgeable(): void-End-->
+
+**System capability:** SystemCapability.Multimedia.Image.Core
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap-object-has-been-released) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap-has-been-passed-to-another-thread) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| [7600201](../errorcode-image.md#7600201-unsupported-operation) | Unsupported operation. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600307 | Failed to pin purgeable PixelMap memory. |
+
 ## extractAlphaPixelMap
 
 ```TypeScript
@@ -1981,6 +2013,37 @@ function getUniqueId(pixelMap: image.PixelMap) {
 }
 ```
 
+## isPurgeable
+
+```TypeScript
+isPurgeable(): boolean
+```
+
+Queries whether this PixelMap is associated with purgeable memory. Returns true while the PixelMap is associated with purgeable memory or being rebuilt, regardless of the pin count or whether the PixelMap content has been reclaimed; returns false when it is not associated. This query does not acquire a pin, rebuild content, or report whether reclamation has occurred. The result only describes the association at the time of the query and does not replace a Pin call.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-PixelMap-isPurgeable(): boolean--><!--Device-PixelMap-isPurgeable(): boolean-End-->
+
+**System capability:** SystemCapability.Multimedia.Image.Core
+
+**Return value:**
+
+| Type | Description |
+| --- | --- |
+| boolean | True if associated; false if the PixelMap is not associated with purgeable memory, or if the feature is disabled. |
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap-object-has-been-released) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap-has-been-passed-to-another-thread) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| 7600309 | Failed to query the purgeable association status of the PixelMap. |
+
 ## isReleased
 
 ```TypeScript
@@ -2239,6 +2302,40 @@ function opacitySync(pixelMap: image.PixelMap) {
   }
 }
 ```
+
+## pinPurgeableMemory
+
+```TypeScript
+pinPurgeableMemory(): void
+```
+
+Pins the PixelMap's purgeable memory so that the PixelMap content cannot be reclaimed by the system until the pin count drops to zero. If the PixelMap content has already been reclaimed, it is rebuilt synchronously first; on success the PixelMap content can be accessed normally. For decoding-time association conditions, see [purgeableMode](arkts-image-image-decodingoptions-i.md#purgeablemode).
+
+Each successful call increases the pin count by one; after use, call [unpinPurgeableMemory](#unpinpurgeablememory) once to release the pin reference added by this call. Pin/Unpin do not provide an exclusive PixelMap access lock and do not replace [release](#release).
+
+This synchronous operation can block the UI thread during rebuilding.
+
+Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+
+If content protection or rebuilding fails, error code 7600307 is thrown; do not access the unprotected PixelMap content in that case.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-PixelMap-pinPurgeableMemory(): void--><!--Device-PixelMap-pinPurgeableMemory(): void-End-->
+
+**System capability:** SystemCapability.Multimedia.Image.Core
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap-object-has-been-released) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap-has-been-passed-to-another-thread) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| [7600201](../errorcode-image.md#7600201-unsupported-operation) | Unsupported operation. Possible causes: <br>1. The PixelMap is not associated with purgeable memory. <br>2. Purgeable support is disabled. <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600307 | Failed to pin purgeable PixelMap memory. |
 
 ## readAllPixelsToBuffer
 
@@ -3973,6 +4070,38 @@ async function unmarshal() {
 }
 ```
 
+## unpinPurgeableMemory
+
+```TypeScript
+unpinPurgeableMemory(): void
+```
+
+Unpins the PixelMap's purgeable memory by decreasing the pin count by one. When the pin count reaches zero, the system can reclaim the PixelMap memory under memory pressure; this does not mean that the memory will be reclaimed immediately.
+
+Call this API after the caller stops reading or writing the PixelMap content. The first Unpin after decoding can release the initial reference without a preceding explicit Pin. This operation does not release the PixelMap object; do not read or write unprotected PixelMap content once the count has dropped to zero.
+
+This operation is synchronous.
+
+If the pin count is already zero, error code 7600308 is thrown and the count is not decremented. Calling this API throws error code 7600201 if the PixelMap is not associated with purgeable memory, if purgeable support is disabled, or if it is called on the PixelMap being rebuilt from its rebuild callback on the same thread.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+<!--Device-PixelMap-unpinPurgeableMemory(): void--><!--Device-PixelMap-unpinPurgeableMemory(): void-End-->
+
+**System capability:** SystemCapability.Multimedia.Image.Core
+
+**Error codes:**
+
+| Error Code ID | Error Message |
+| --- | --- |
+| [7600105](../errorcode-image.md#7600105-pixelmap-object-has-been-released) | PixelMap has been released. |
+| [7600106](../errorcode-image.md#7600106-pixelmap-has-been-passed-to-another-thread) | PixelMap has been passed to another thread. |
+| 7600107 | PixelMap NAPI operation failed. |
+| [7600201](../errorcode-image.md#7600201-unsupported-operation) | Unsupported operation. Possible causes: <br>1. The PixelMap is not associated with purgeable memory. <br>2. Purgeable support is disabled. <br>3. The API is called on the PixelMap being rebuilt from its rebuild callback on the same thread. |
+| 7600308 | Failed to unpin purgeable PixelMap memory. |
+
 ## writeAllPixelsFromBuffer
 
 ```TypeScript
@@ -4085,10 +4214,6 @@ Source rows must be tightly packed without row padding. The minimum required buf
 | [7600206](../errorcode-image.md#7600206-invalid-parameter) | Invalid parameter. Possible causes: 1. The source buffer is too small. 2. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-memory-copy-failure) | Failed to copy or convert the pixel data. |
 
-**Examples**
-
-See [writeAllPixelsFromBuffer](#writeallpixelsfrombuffer)
-
 ## writeAllPixelsFromBufferSync
 
 ```TypeScript
@@ -4188,10 +4313,6 @@ Source rows must be tightly packed without row padding. The minimum required buf
 | [7600203](../errorcode-image.md#7600203-unsupported-conversion) | Unsupported conversion. Possible cause: Conversion between the source pixel format and the PixelMap pixel format is not supported. |
 | [7600206](../errorcode-image.md#7600206-invalid-parameter) | Invalid parameter. Possible causes: 1. The source buffer is too small. 2. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-memory-copy-failure) | Failed to copy or convert the pixel data. |
-
-**Examples**
-
-See [writeAllPixelsFromBufferSync](#writeallpixelsfrombuffersync)
 
 ## writeBufferToPixels
 
@@ -4641,10 +4762,6 @@ The value of PositionArea.stride must be greater than or equal to PositionArea.r
 | [7600206](../errorcode-image.md#7600206-invalid-parameter) | Invalid parameter. Possible causes: 1. PositionArea.pixels is too small. 2. PositionArea.region is out of range.         3. PositionArea.offset or PositionArea.stride is invalid. 4. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-memory-copy-failure) | Failed to copy or convert the pixel data. |
 
-**Examples**
-
-See [writePixelsFromArea](#writepixelsfromarea)
-
 ## writePixelsFromAreaSync
 
 ```TypeScript
@@ -4782,10 +4899,6 @@ The value of PositionArea.stride must be greater than or equal to PositionArea.r
 | [7600203](../errorcode-image.md#7600203-unsupported-conversion) | Unsupported conversion. Possible cause: Conversion between the source pixel format and the PixelMap pixel format is not supported. |
 | [7600206](../errorcode-image.md#7600206-invalid-parameter) | Invalid parameter. Possible causes: 1. PositionArea.pixels is too small. 2. PositionArea.region is out of range.         3. PositionArea.offset or PositionArea.stride is invalid. 4. sourcePixelFormat is not supported. |
 | [7600302](../errorcode-image.md#7600302-memory-copy-failure) | Failed to copy or convert the pixel data. |
-
-**Examples**
-
-See [writePixelsFromAreaSync](#writepixelsfromareasync)
 
 ## writePixelsSync
 

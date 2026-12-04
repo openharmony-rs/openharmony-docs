@@ -9,24 +9,6 @@ interface TypedPropertyDescriptor<T>
 ```TypeScript
 ```
 
-## get
-
-```TypeScript
-get?: () => T
-```
-
-## set
-
-```TypeScript
-set?: (value: T) => void
-```
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | T | Yes |  |
-
 ## configurable
 
 ```TypeScript
@@ -42,6 +24,22 @@ enumerable?: boolean
 ```
 
 **Type:** boolean
+
+## get
+
+```TypeScript
+get?: () => T
+```
+
+**Type:** () =&gt; T
+
+## set
+
+```TypeScript
+set?: (value: T) => void
+```
+
+**Type:** (value: T) =&gt; void
 
 ## value
 

@@ -22,36 +22,6 @@ Inherits from [CommonOptions](arkts-arkui-arkui-advanced-counter-commonoptions-c
 import { CounterComponent, CounterOptions, CounterType, DateData } from '@kit.ArkUI';
 ```
 
-## onDateChange
-
-```TypeScript
-onDateChange?: (date: DateData) => void
-```
-
-Callback invoked when the date changes to return the current date. Use case: Pass in this callback when you need to perform custom operations (such as updating associated UI, logging, saving state, etc.) upon date changes.
-
-**date**: currently displayed date value.
-
-Default value: no callback is triggered.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-DateStyleOptions-onDateChange?: (date: DateData) => void--><!--Device-DateStyleOptions-onDateChange?: (date: DateData) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| date | [DateData](arkts-arkui-arkui-advanced-counter-datedata-c.md) | Yes |  |
-
 ## day
 
 ```TypeScript
@@ -111,6 +81,32 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-DateStyleOptions-month?: number--><!--Device-DateStyleOptions-month?: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDateChange
+
+```TypeScript
+onDateChange?: (date: DateData) => void
+```
+
+Callback invoked when the date changes to return the current date. Use case: Pass in this callback when you need to perform custom operations (such as updating associated UI, logging, saving state, etc.) upon date changes.
+
+**date**: currently displayed date value.
+
+Default value: no callback is triggered.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** (date: DateData) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-DateStyleOptions-onDateChange?: (date: DateData) => void--><!--Device-DateStyleOptions-onDateChange?: (date: DateData) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

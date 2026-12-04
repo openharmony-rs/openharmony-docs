@@ -22,7 +22,7 @@ areaChangePlaceholder?: Record<string, ComponentContent>
 
 Placeholder displayed when the size of **UIExtensionComponent** changes and the internal rendering of **UIExtensionAbility** is not complete. The key supports only "FOLD_TO_EXPAND" (fold-to-expand size change) and"UNDEFINED" (default size change). Other key values do not take effect. If this parameter is not set, no size-change placeholder content is displayed by default.
 
-**Type:** Record&lt;string, ComponentContent&gt;
+**Type:** Record&lt;string, [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)&gt;
 
 **Since:** 14
 
@@ -86,7 +86,7 @@ placeholder?: ComponentContent
 
 Placeholder displayed before the connection between **UIExtensionComponent** and **UIExtensionAbility** is established. Pass this parameter when a loading state or prompt content needs to be displayed to users before the connection is established. If this parameter is not set, no placeholder content is displayed by default.
 
-**Type:** ComponentContent
+**Type:** [ComponentContent](../arkts-apis/arkts-arkui-componentcontent-c.md)
 
 **Since:** 12
 

@@ -36,6 +36,12 @@ Init FormLink component with options.
 
 ## Summary
 
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [FormLinkAttribute](arkts-arkui-formlink-comp-attribute.md#formlinkattribute) | The universal attributes are supported. |
+
 ### Interfaces
 
 | Name | Description |

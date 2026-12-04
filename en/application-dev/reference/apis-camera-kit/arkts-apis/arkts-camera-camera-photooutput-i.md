@@ -478,6 +478,7 @@ natural orientation. For example, the rear camera sensor of a bar-type phone is 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| deviceDegree | number | No | Device rotation angle, measured in degrees, within the range of [0, 360]. <br>If the input value goes beyond this range, the system uses the remainder of the input value divided by 360. <br>Since API version 23, the input parameter **deviceDegree** is optional. If no parameter is passed, the system obtains the **deviceDegree** value to calculate the photo rotation angle.<br>**Since:** 12 - 22 |
 | deviceDegree | number | No | Device rotation angle, measured in degrees, within the range of [0, 360]. <br>If the input value goes beyond this range, the system uses the remainder of the input value divided by 360. <br>Since API version 23, the input parameter **deviceDegree** is optional. If no parameter is passed, the system obtains the **deviceDegree** value to calculate the photo rotation angle.<br>**Since:** 23 |
 
 **Return value:**

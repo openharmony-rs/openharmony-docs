@@ -52,6 +52,14 @@ Construct the ability component. Called when the ability component is used.
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [AbilityComponentAttribute](arkts-arkui-abilitycomponent-comp-attribute.md#abilitycomponentattribute-system-api) | Define the attribute functions of ability component. |
+<!--DelEnd-->
+
+<!--Del-->
 ## Examples
 
 ```TypeScript

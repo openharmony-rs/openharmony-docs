@@ -38,6 +38,26 @@ Build function of GridObjectSortComponent.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
+## dataList
+
+```TypeScript
+dataList: Array<GridObjectSortComponentItem>
+```
+
+Data to pass. The maximum number of data entries is 50. If the number of data entries exceeds 50, only the first 50 entries are used.
+
+**Type:** Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt;
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>--><!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## onCancel
 
 ```TypeScript
@@ -45,6 +65,8 @@ onCancel: () => void
 ```
 
 Callback invoked when changes are canceled.
+
+**Type:** () =&gt; void
 
 **Since:** 11
 
@@ -64,6 +86,8 @@ onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectS
 
 Callback invoked when changes are saved. **select** indicates the selected data after editing, and **unselect** indicates the unselected data after editing.
 
+**Type:** (select: Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt;, unselect: Array&lt;GridObjectSortComponentItem&gt;) =&gt; void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.
@@ -71,33 +95,6 @@ Callback invoked when changes are saved. **select** indicates the selected data 
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-GridObjectSortComponent-onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectSortComponentItem>) => void--><!--Device-GridObjectSortComponent-onSave: (select: Array<GridObjectSortComponentItem>, unselect: Array<GridObjectSortComponentItem>) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| select | Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt; | Yes |  |
-| unselect | Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt; | Yes |  |
-
-## dataList
-
-```TypeScript
-dataList: Array<GridObjectSortComponentItem>
-```
-
-Data to pass. The maximum number of data entries is 50. If the number of data entries exceeds 50, only the first 50 entries are used.
-
-**Type:** Array&lt;[GridObjectSortComponentItem](arkts-arkui-arkui-advanced-gridobjectsortcomponent-gridobjectsortcomponentitem-i.md)&gt;
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>--><!--Device-GridObjectSortComponent-dataList: Array<GridObjectSortComponentItem>-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

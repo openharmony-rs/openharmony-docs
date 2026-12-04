@@ -64,7 +64,7 @@ color(color: Optional<ColorMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | 是 | 文字颜色。<br>默认值：0xFFFFFF，显示为白色。 |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | 是 | 文字颜色。<br>默认值：0xFFFFFF，显示为白色。 |
 
 ## font
 
@@ -108,7 +108,7 @@ itemSize(size: Optional<LengthMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| size | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;LengthMetrics&gt; | 是 | 弧形索引条索引项区域大小，索引项区域为圆形，即圆形直径。不支持设置为百分比。<br>默认值：24.0 <br>单位：vp |
+| size | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)&gt; | 是 | 弧形索引条索引项区域大小，索引项区域为圆形，即圆形直径。不支持设置为百分比。<br>默认值：24.0 <br>单位：vp |
 
 ## onSelect
 
@@ -152,7 +152,7 @@ popupBackground(color: Optional<ColorMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | 是 | 提示弹窗背景色。<br>默认值：0xD8404040，显示为微透明的深灰色。 |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | 是 | 提示弹窗背景色。<br>默认值：0xD8404040，显示为微透明的深灰色。 |
 
 ## popupBackgroundBlurStyle
 
@@ -201,7 +201,7 @@ popupColor(color: Optional<ColorMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | 是 | 提示弹窗文字颜色。<br>默认值：0xFFFFFF，显示为白色。 |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | 是 | 提示弹窗文字颜色。<br>默认值：0xFFFFFF，显示为白色。 |
 
 ## popupFont
 
@@ -267,7 +267,7 @@ selectedBackgroundColor(color: Optional<ColorMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | 是 | 选中项背景颜色。<br>默认值：0x1F71FF，显示为深蓝色。 |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | 是 | 选中项背景颜色。<br>默认值：0x1F71FF，显示为深蓝色。 |
 
 ## selectedColor
 
@@ -289,7 +289,7 @@ selectedColor(color: Optional<ColorMetrics>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;ColorMetrics&gt; | 是 | 选中项文字颜色。<br>默认值：0xFFFFFF，显示为白色。 |
+| color | [Optional](arkts-arkui-common-comp-optional-t.md)&lt;[ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)&gt; | 是 | 选中项文字颜色。<br>默认值：0xFFFFFF，显示为白色。 |
 
 ## selectedFont
 

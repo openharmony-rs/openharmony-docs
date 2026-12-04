@@ -53,7 +53,7 @@ onBackPress?: OnOverlayBackPressCallback
 1. 注册该回调且enableBackPressedEvent设置为true时，侧滑返回事件不会自动关闭Overlay，而是调用该回调决定事件是否向下层组件传递。
 2. 返回true表示拦截该事件（事件被消费，不会向下层传递）；返回false表示不拦截，事件将向下层组件透传。
 
-**类型：** OnOverlayBackPressCallback
+**类型：** [OnOverlayBackPressCallback](arkts-arkui-onoverlaybackpresscallback-t.md)
 
 **起始版本：** 26.0.0
 

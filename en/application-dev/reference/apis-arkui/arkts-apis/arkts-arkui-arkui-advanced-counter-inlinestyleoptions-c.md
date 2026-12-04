@@ -26,36 +26,6 @@ Inherits from [CommonOptions](arkts-arkui-arkui-advanced-counter-commonoptions-c
 import { CounterComponent, CounterOptions, CounterType, DateData } from '@kit.ArkUI';
 ```
 
-## onChange
-
-```TypeScript
-onChange?: (value: number) => void
-```
-
-Callback invoked when the value changes, returning the current value. Use case: pass in this callback when you need to perform custom operations upon value changes (such as updating associated UI, logging, saving state, etc.).
-
-**value**: current displayed value.
-
-Default value: the callback is not triggered when the value changes.
-
-If the value is **undefined**, the default value is used.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-InlineStyleOptions-onChange?: (value: number) => void--><!--Device-InlineStyleOptions-onChange?: (value: number) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| value | number | Yes |  |
-
 ## max
 
 ```TypeScript
@@ -113,6 +83,32 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-InlineStyleOptions-min?: number--><!--Device-InlineStyleOptions-min?: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+onChange?: (value: number) => void
+```
+
+Callback invoked when the value changes, returning the current value. Use case: pass in this callback when you need to perform custom operations upon value changes (such as updating associated UI, logging, saving state, etc.).
+
+**value**: current displayed value.
+
+Default value: the callback is not triggered when the value changes.
+
+If the value is **undefined**, the default value is used.
+
+**Type:** (value: number) =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-InlineStyleOptions-onChange?: (value: number) => void--><!--Device-InlineStyleOptions-onChange?: (value: number) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

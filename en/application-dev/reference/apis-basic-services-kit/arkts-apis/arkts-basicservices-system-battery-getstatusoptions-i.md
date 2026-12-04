@@ -28,6 +28,8 @@ complete?: () => void
 
 Called when an API call is complete.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 6
@@ -46,6 +48,8 @@ fail?: (data: string, code: number) => void
 
 Called when an API call has failed. **data** indicates the error information, and **code** indicates the error code.
 
+**Type:** (data: string, code: number) =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 6
@@ -56,13 +60,6 @@ Called when an API call has failed. **data** indicates the error information, an
 
 **System capability:** SystemCapability.PowerManager.BatteryManager.Lite
 
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | string | Yes |  |
-| code | number | Yes |  |
-
 ## success
 
 ```TypeScript
@@ -70,6 +67,8 @@ success?: (data: BatteryResponse) => void
 ```
 
 Called when an API call is successful. **data** is a return value of the [BatteryResponse](arkts-basicservices-system-battery-batteryresponse-i.md) type.
+
+**Type:** (data: BatteryResponse) =&gt; void
 
 **Since:** 3
 
@@ -80,9 +79,3 @@ Called when an API call is successful. **data** is a return value of the [Batter
 <!--Device-GetStatusOptions-success?: (data: BatteryResponse) => void--><!--Device-GetStatusOptions-success?: (data: BatteryResponse) => void-End-->
 
 **System capability:** SystemCapability.PowerManager.BatteryManager.Lite
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [BatteryResponse](arkts-basicservices-system-battery-batteryresponse-i.md) | Yes |  |

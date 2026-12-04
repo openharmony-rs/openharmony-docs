@@ -30,6 +30,8 @@ $visible?: PopoverDialogV2OnVisibleChange
 
 默认无事件。
 
+**类型：** [PopoverDialogV2OnVisibleChange](arkts-arkui-popoverdialogv2onvisiblechange-t.md)
+
 **起始版本：** 18
 
 **装饰器类型：** @Event

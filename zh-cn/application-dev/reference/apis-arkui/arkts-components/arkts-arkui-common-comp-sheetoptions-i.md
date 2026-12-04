@@ -16,44 +16,6 @@ declare interface SheetOptions extends BindOptions
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
-## shouldDismiss
-
-```TypeScript
-shouldDismiss?: (sheetDismiss: SheetDismiss) => void
-```
-
-半模态页面交互式关闭回调函数。
-
-**说明：** 
-
-当用户执行下拉关闭、侧拉关闭、点击遮罩层关闭、点击关闭按钮的交互操作时，如果已注册回调函数，模态窗口将不会立即关闭。要关闭半模态，需在回调函数中调用shouldDismiss.dismiss()方法来实现。
-
-如果不注册该回调函数，则用户执行下拉关闭、侧拉关闭、点击遮罩层关闭、点击关闭按钮的交互操作时，正常关闭半模态，无其他行为。
-
-侧拉关闭又包含侧滑（左滑/右滑）、三键back、键盘ESC关闭。
-
-同时注册onWillSpringBackWhenDismiss回调时，下拉关闭的回弹行为由onWillSpringBackWhenDismiss控制。
-
-shouldDismiss与[onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md)同为半模态交互式关闭回调函数，不建议同时注册两者。若需获取关闭操作类型并自主决定是否关闭，建议使用[onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md)替代shouldDismiss。
-
-建议在[二次确认](../../../ui/arkts-sheet-page.md#二次确认能力)场景使用。
-
-**起始版本：** 11
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
-
-<!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void--><!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| sheetDismiss | [SheetDismiss](arkts-arkui-common-comp-sheetdismiss-i.md) | 是 |  |
-
 ## adaptToHandedness
 
 ```TypeScript
@@ -68,7 +30,7 @@ adaptToHandedness?: HandednessFollowMode
 
 该属性仅在preferType设置为SheetType.CENTER（居中弹窗）时生效，其他弹窗样式下该属性不生效。
 
-**类型：** [HandednessFollowMode](../arkts-apis/arkts-arkui-arkui-dialog-handednessfollowmode-e.md)
+**类型：** [HandednessFollowMode](arkts-arkui-common-comp-handednessfollowmode-t.md)
 
 **起始版本：** 26.1.0
 
@@ -118,7 +80,7 @@ borderColor?: ResourceColor | EdgeColors | LocalizedEdgeColors
 
 底部弹窗时，底部边框颜色设置无效。设置systemMaterial属性时，该属性效果可能被覆盖，不建议与systemMaterial一起使用。
 
-**类型：** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; EdgeColors &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md)
+**类型：** [ResourceColor](../arkts-apis/arkts-arkui-resourcecolor-t.md) &#124; [EdgeColors](../arkts-apis/arkts-arkui-edgecolors-t.md) &#124; [LocalizedEdgeColors](../arkts-apis/arkts-arkui-localizededgecolors-i.md)
 
 **起始版本：** 12
 
@@ -146,7 +108,7 @@ borderStyle?: BorderStyle | EdgeStyles
 
 底部弹窗时，底部边框样式设置无效。
 
-**类型：** [BorderStyle](../arkts-apis/arkts-arkui-borderstyle-e.md) &#124; EdgeStyles
+**类型：** [BorderStyle](../arkts-apis/arkts-arkui-borderstyle-e.md) &#124; [EdgeStyles](../arkts-apis/arkts-arkui-edgestyles-t.md)
 
 **起始版本：** 12
 
@@ -178,7 +140,7 @@ borderWidth?: Dimension | EdgeWidths | LocalizedEdgeWidths
 
 底部弹窗时，底部边框宽度设置无效。设置systemMaterial属性时，该属性效果可能被覆盖，不建议与systemMaterial一起使用。取值范围为非负数，传入负值时设置无效。
 
-**类型：** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; EdgeWidths &#124; [LocalizedEdgeWidths](../arkts-apis/arkts-arkui-localizededgewidths-i.md)
+**类型：** [Dimension](../arkts-apis/arkts-arkui-dimension-t.md) &#124; [EdgeWidths](../arkts-apis/arkts-arkui-edgewidths-t.md) &#124; [LocalizedEdgeWidths](../arkts-apis/arkts-arkui-localizededgewidths-i.md)
 
 **起始版本：** 12
 
@@ -187,6 +149,26 @@ borderWidth?: Dimension | EdgeWidths | LocalizedEdgeWidths
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-SheetOptions-borderWidth?: Dimension | EdgeWidths | LocalizedEdgeWidths--><!--Device-SheetOptions-borderWidth?: Dimension | EdgeWidths | LocalizedEdgeWidths-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## colorFilterEffect
+
+```TypeScript
+colorFilterEffect?: ColorFilter
+```
+
+为组件添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。参数类型为ColorFilter对象。
+
+**类型：** [ColorFilter](../arkts-apis/arkts-arkui-colorfilter-c.md)
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+<!--Device-SheetOptions-colorFilterEffect?: ColorFilter--><!--Device-SheetOptions-colorFilterEffect?: ColorFilter-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -849,7 +831,7 @@ radius?: LengthMetrics | BorderRadiuses | LocalizedBorderRadiuses
 4. 当圆角的半径大于半模态页面宽度一半时，圆角的半径取值为半模态页面宽度的一半。
 5. 当半模态页面高度过小且圆角半径设置过大时，可能导致显示异常。
 
-**类型：** LengthMetrics &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; BorderRadiuses &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
 
 **起始版本：** 15
 
@@ -956,6 +938,40 @@ shadow?: ShadowOptions | ShadowStyle
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
 <!--Device-SheetOptions-shadow?: ShadowOptions | ShadowStyle--><!--Device-SheetOptions-shadow?: ShadowOptions | ShadowStyle-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## shouldDismiss
+
+```TypeScript
+shouldDismiss?: (sheetDismiss: SheetDismiss) => void
+```
+
+半模态页面交互式关闭回调函数。
+
+**说明：** 
+
+当用户执行下拉关闭、侧拉关闭、点击遮罩层关闭、点击关闭按钮的交互操作时，如果已注册回调函数，模态窗口将不会立即关闭。要关闭半模态，需在回调函数中调用shouldDismiss.dismiss()方法来实现。
+
+如果不注册该回调函数，则用户执行下拉关闭、侧拉关闭、点击遮罩层关闭、点击关闭按钮的交互操作时，正常关闭半模态，无其他行为。
+
+侧拉关闭又包含侧滑（左滑/右滑）、三键back、键盘ESC关闭。
+
+同时注册onWillSpringBackWhenDismiss回调时，下拉关闭的回弹行为由onWillSpringBackWhenDismiss控制。
+
+shouldDismiss与[onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md)同为半模态交互式关闭回调函数，不建议同时注册两者。若需获取关闭操作类型并自主决定是否关闭，建议使用[onWillDismiss](arkts-arkui-common-comp-sheetoptions-i.md)替代shouldDismiss。
+
+建议在[二次确认](../../../ui/arkts-sheet-page.md#二次确认能力)场景使用。
+
+**类型：** (sheetDismiss: SheetDismiss) =&gt; void
+
+**起始版本：** 11
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
+
+<!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void--><!--Device-SheetOptions-shouldDismiss?: (sheetDismiss: SheetDismiss) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -1087,7 +1103,7 @@ titleBarHoverMode?: SheetTitleBarHoverMode
 - STANDARD：标题栏与内容上下排布，无重叠。  
 - STACK：标题栏悬浮于内容之上。开发者需要在内容顶部添加padding以避免遮挡。  
 - SAFE_AREA_PADDING：标题栏放置在安全区域padding区域。内容扩展到安全区域，  
-滚动内容裁剪到安全区域。默认值为**SheetTitleBarHoverMode.STANDARD**。通过applyDefaultImmersiveStrategy成功设置[BIND_SHEET_EXPAND_SAFE_AREA](../arkts-apis/arkts-arkui-immersivestrategy-e.md#bind_sheet_expand_safe_area)后，默认值为**SheetTitleBarHoverMode.SAFE_AREA_PADDING**。
+滚动内容裁剪到安全区域。默认值为**SheetTitleBarHoverMode.STANDARD**。通过[applyDefaultImmersiveStrategy](../arkts-apis/arkts-arkui-arkui-uicontext-uicontext-c.md#applydefaultimmersivestrategy)成功设置[BIND_SHEET_EXPAND_SAFE_AREA](../arkts-apis/arkts-arkui-immersivestrategy-e.md#bind_sheet_expand_safe_area)后，默认值为**SheetTitleBarHoverMode.SAFE_AREA_PADDING**。
 
 **类型：** [SheetTitleBarHoverMode](arkts-arkui-common-comp-sheettitlebarhovermode-e.md)
 

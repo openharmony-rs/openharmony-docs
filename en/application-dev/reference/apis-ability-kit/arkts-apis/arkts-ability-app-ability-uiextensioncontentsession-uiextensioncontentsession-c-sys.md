@@ -120,6 +120,7 @@ Sends data to the UIExtensionComponent.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| data | object | Yes | Data to send.<br>**Since:** 10 |
 | data | Record&lt;string, Object&gt; | Yes | Data to send.<br>**Since:** 11 |
 
 **Error codes:**

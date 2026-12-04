@@ -183,6 +183,7 @@ static createFromColorFilter(colorFilter: ColorFilter, imageFilter?: ImageFilter
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | colorFilter | [ColorFilter](arkts-arkgraphics2d-drawing-colorfilter-c.md) | 是 | 表示颜色滤波器。 |
+| imageFilter | [ImageFilter](arkts-arkgraphics2d-drawing-imagefilter-c.md) &#124; null | 否 | 要与当前图像滤波器叠加的输入滤波器，默认为null，表示直接将当前图像滤波器作用于原始图像。<br>**适用版本：** 12 - 19 |
 | imageFilter | [ImageFilter](arkts-arkgraphics2d-drawing-imagefilter-c.md) &#124; null | 否 | 要与当前图像滤波器叠加的输入滤波器，默认为null，表示直接将当前图像滤波器作用于原始图像。<br>**适用版本：** 20 |
 
 **返回值：**

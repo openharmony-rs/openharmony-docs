@@ -44,17 +44,3 @@ function getRadioTechSync(slotId: number): NetworkRadioTech
 | [8300002](../errorcode-telephony.md#8300002-服务连接失败) | Operation failed. Cannot connect to service. |
 | [8300003](../errorcode-telephony.md#8300003-系统内部错误) | System internal error. |
 | [8300999](../errorcode-telephony.md#8300999-内部错误) | Unknown error code. |
-
-**示例**
-
-```TypeScript
-// 指定卡槽ID，0表示卡槽1
-let slotId: number = 0;
-try {
-    // 同步获取当前接入的CS域和PS域无线接入技术
-    let networkRadioTech: radio.NetworkRadioTech = radio.getRadioTechSync(slotId);
-    console.info(`getRadioTechSync success, NetworkRadioTech->${JSON.stringify(networkRadioTech)}`);
-} catch (err) {
-    console.error(`getRadioTechSync failed, err->${JSON.stringify(err)}`);
-}
-```

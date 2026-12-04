@@ -661,7 +661,7 @@ Obtains the transform matrix currently applied to the context.
 
 | Type | Description |
 | --- | --- |
-| Matrix2D | The transformation matrix currently applied to the context. |
+| [Matrix2D](../arkts-apis/arkts-arkui-matrix2d-c.md) | The transformation matrix currently applied to the context. |
 
 ## measureText
 
@@ -1056,7 +1056,7 @@ Resets the existing transform matrix and creates a new one with the **Matrix2D**
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| transform | Matrix2D | No | Transformation matrix.<br>Exception values **undefined** and **null** are treated as invalid values.<br>Default value: **null** |
+| transform | [Matrix2D](../arkts-apis/arkts-arkui-matrix2d-c.md) | No | Transformation matrix.<br>Exception values **undefined** and **null** are treated as invalid values.<br>Default value: **null** |
 
 ## stroke
 
@@ -1606,7 +1606,7 @@ Default value: **0** (when an invalid value is input, the letter spacing is set 
 > 
 > **LengthMetrics** is recommended for better performance.
 
-**Type:** LengthMetrics &#124; string
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; string
 
 **Default:** 0vp
 

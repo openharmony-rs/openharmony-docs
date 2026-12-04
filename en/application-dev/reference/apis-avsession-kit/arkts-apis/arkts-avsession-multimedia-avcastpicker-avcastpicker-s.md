@@ -20,28 +20,6 @@ A picker view to show available streaming device list.
 import { AVCastPicker } from '@kit.AVSessionKit';
 ```
 
-## onStateChange
-
-```TypeScript
-onStateChange?: (state: AVCastPickerState) => void
-```
-
-Picker state change callback.
-
-**Since:** 11
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void--><!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void-End-->
-
-**System capability:** SystemCapability.Multimedia.AVSession.AVCast
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| state | [AVCastPickerState](arkts-avsession-multimedia-avcastpickerparam-avcastpickerstate-e.md) | Yes |  |
-
 ## activeColor
 
 ```TypeScript
@@ -141,6 +119,24 @@ Assigns the color of picker component at normal state .
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-AVCastPicker-normalColor?: Color | number | string--><!--Device-AVCastPicker-normalColor?: Color | number | string-End-->
+
+**System capability:** SystemCapability.Multimedia.AVSession.AVCast
+
+## onStateChange
+
+```TypeScript
+onStateChange?: (state: AVCastPickerState) => void
+```
+
+Picker state change callback.
+
+**Type:** (state: AVCastPickerState) =&gt; void
+
+**Since:** 11
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void--><!--Device-AVCastPicker-onStateChange?: (state: AVCastPickerState) => void-End-->
 
 **System capability:** SystemCapability.Multimedia.AVSession.AVCast
 

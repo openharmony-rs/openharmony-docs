@@ -4,6 +4,8 @@
 interface BundleActiveState
 ```
 
+提供应用事件的具体信息。
+
 **起始版本：** 7
 
 **废弃版本：** 9
@@ -24,7 +26,7 @@ import { bundleState } from '@kit.BackgroundTasksKit';
 appUsagePriorityGroup?: number
 ```
 
-The usage priority group of the application.
+应用程序的使用优先级组。
 
 **类型：** number
 
@@ -42,7 +44,7 @@ The usage priority group of the application.
 bundleName?: string
 ```
 
-The bundle name.
+应用包名。
 
 **类型：** string
 
@@ -60,7 +62,7 @@ The bundle name.
 indexOfLink?: string
 ```
 
-The shortcut ID.
+快捷方式id。
 
 **类型：** string
 
@@ -78,7 +80,7 @@ The shortcut ID.
 nameOfClass?: string
 ```
 
-The class name.
+类名。
 
 **类型：** string
 
@@ -96,7 +98,7 @@ The class name.
 stateOccurredTime?: number
 ```
 
-The time when this state occurred, in milliseconds. <br> Unit:ms
+应用事件发生的时间戳，单位：ms。
 
 **类型：** number
 
@@ -114,7 +116,7 @@ The time when this state occurred, in milliseconds. <br> Unit:ms
 stateType?: number
 ```
 
-The state type.
+应用事件类型。
 
 **类型：** number
 

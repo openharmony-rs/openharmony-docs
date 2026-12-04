@@ -36,4 +36,5 @@ Sets the command string that complies with the [SVG Path Syntax](arkts-arkui-pat
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| value | string | Yes | Command string for path drawing. It must comply with the [SVG Path Syntax](arkts-arkui-path-comp.md), in px. <br>Default value: empty string <br>Abnormal values **undefined** and **null** are processed as the default value.<br>**Since:** 7 - 19 |
 | value | [ResourceStr](../arkts-apis/arkts-arkui-resourcestr-t.md) | Yes | Command string for path drawing. It must comply with the [SVG Path Syntax](arkts-arkui-path-comp.md), in px. <br>Default value: empty string <br>Abnormal values **undefined** and **null** are processed as the default value.<br>**Since:** 20 |

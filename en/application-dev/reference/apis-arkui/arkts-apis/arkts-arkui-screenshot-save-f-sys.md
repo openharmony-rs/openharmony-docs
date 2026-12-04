@@ -160,6 +160,7 @@ Obtains a screenshot. This API uses a promise to return the result.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| options | [ScreenshotOptions](arkts-arkui-screenshot-screenshotoptions-i-sys.md) | No | Information about the snapshot. If the screen to capture is a virtual screen, the snapshot is a white screen.<br>**Since:** 7 - 21 |
 | options | [ScreenshotOptions](arkts-arkui-screenshot-screenshotoptions-i-sys.md) | No | Information about the snapshot. If the screen to capture is a virtual screen, the snapshot is a white screen.<br>**Since:** 22 |
 
 **Return value:**

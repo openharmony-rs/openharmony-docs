@@ -4,7 +4,7 @@
 declare class RectAttribute extends CommonShapeMethod<RectAttribute>
 ```
 
-支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)以及图形绘制通用属性。
+支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)以及[图形绘制通用属性](../../../reference/apis-arkui/arkui-ts/ts-drawing-components-common.md)。
 
 **继承/实现关系：** RectAttribute extends CommonShapeMethod&lt;RectAttribute&gt;
 
@@ -38,6 +38,7 @@ radius(value: Length | Array<any>)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string &#124; Array&lt;any&gt; | 是 | 圆角半径大小。<br>默认值：0 <br>默认单位：vp <br>异常值undefined、null、NaN和Infinity按照[[0, 0], [0, 0], [0, 0], [0, 0]]处理。<br>**适用版本：** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) &#124; Array&lt;any&gt; | 是 | 圆角半径大小。<br>默认值：0 <br>默认单位：vp <br>异常值undefined、null、NaN和Infinity按照[[0, 0], [0, 0], [0, 0], [0, 0]]处理。<br>**适用版本：** 20 |
 
 ## radiusHeight
@@ -64,6 +65,7 @@ radiusHeight(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string | 是 | 圆角的高度，取值范围≥0。<br>默认值：0 <br>默认单位：vp。<br>异常值undefined、null、NaN和Infinity按照默认值处理。<br>**适用版本：** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 圆角的高度，取值范围≥0。<br>默认值：0 <br>默认单位：vp。<br>异常值undefined、null、NaN和Infinity按照默认值处理。<br>**适用版本：** 20 |
 
 ## radiusWidth
@@ -90,4 +92,5 @@ radiusWidth(value: Length)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | number &#124; string | 是 | 圆角的宽度，取值范围≥0。<br>默认值：0 <br>默认单位：vp。<br>异常值undefined、null、NaN和Infinity按照默认值处理。<br>**适用版本：** 7 - 19 |
 | value | [Length](../arkts-apis/arkts-arkui-length-t.md) | 是 | 圆角的宽度，取值范围≥0。<br>默认值：0 <br>默认单位：vp。<br>异常值undefined、null、NaN和Infinity按照默认值处理。<br>**适用版本：** 20 |

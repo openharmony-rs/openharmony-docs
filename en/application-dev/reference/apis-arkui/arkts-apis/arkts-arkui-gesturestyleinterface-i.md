@@ -20,7 +20,7 @@ onClick?: Callback<ClickEvent>
 
 Click event.
 
-**Type:** Callback&lt;[ClickEvent](../arkts-components/arkts-arkui-common-comp-clickevent-i.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[ClickEvent](../arkts-components/arkts-arkui-common-comp-clickevent-i.md)&gt;
 
 **Since:** 12
 
@@ -40,7 +40,7 @@ onLongPress?: Callback<GestureEvent>
 
 Long press event.
 
-**Type:** Callback&lt;[GestureEvent](../arkts-components/arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[GestureEvent](../arkts-components/arkts-arkui-tapgesture-comp-gestureevent-i.md)&gt;
 
 **Since:** 12
 
@@ -60,7 +60,7 @@ onTouch?: Callback<TouchEvent>
 
 Touch event.
 
-**Type:** Callback&lt;[TouchEvent](../arkts-components/arkts-arkui-common-comp-touchevent-i.md)&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;[TouchEvent](../arkts-components/arkts-arkui-common-comp-touchevent-i.md)&gt;
 
 **Since:** 20
 

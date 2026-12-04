@@ -120,6 +120,7 @@ sendData(data: Record<string, Object>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| data | object | 是 | 发送给UIExtensionComponent控件的数据参数。<br>**适用版本：** 10 |
 | data | Record&lt;string, Object&gt; | 是 | 发送给UIExtensionComponent控件的数据参数。<br>**适用版本：** 11 |
 
 **错误码：**

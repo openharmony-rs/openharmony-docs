@@ -380,16 +380,6 @@ This API is basically the same as [link](#link), except that it does not require
 | --- | --- |
 | [AbstractProperty](arkts-arkui-abstractproperty-i.md)&lt;T&gt; &#124; undefined | Reference to the property corresponding to **propName** in LocalStorage. If the corresponding **propName** does not exist in LocalStorage, **undefined** is returned. |
 
-**Examples**
-
-```TypeScript
-let initialData: Record<string, number> = { 'PropA': 47 };
-let storage: LocalStorage = new LocalStorage(initialData);
-let refToPropA1: AbstractProperty<number> | undefined = storage.ref('PropA');
-let refToPropA2: AbstractProperty<number> | undefined = storage.ref('PropA'); // refToPropA2.get() == 47
-refToPropA1?.set(48); // refToPropA1.get() == refToPropA2.get() == 48
-```
-
 ## set
 
 ```TypeScript
@@ -545,15 +535,6 @@ This API is basically the same as [setAndLink](#setandlink), except that it does
 | Type | Description |
 | --- | --- |
 | [AbstractProperty](arkts-arkui-abstractproperty-i.md)&lt;T&gt; | Instance of **AbstractProperty<T>**, which is a reference to the property corresponding to **propName** in LocalStorage. |
-
-**Examples**
-
-```TypeScript
-let initialData: Record<string, number> = { 'PropA': 47 };
-let storage: LocalStorage = new LocalStorage(initialData);
-let ref1: AbstractProperty<number> = storage.setAndRef('PropB', 49); // Create PropB with the default value 49.
-let ref2: AbstractProperty<number> = storage.setAndRef('PropA', 50); // PropA already exists with the value 47.
-```
 
 ## setOrCreate
 

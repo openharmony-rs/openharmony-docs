@@ -31,6 +31,14 @@ Creates a **PluginComponent** to display the UI provided by an external applicat
 ## Summary
 
 <!--Del-->
+### Classes(System API)
+
+| Name | Description |
+| --- | --- |
+| [PluginComponentAttribute](arkts-arkui-plugincomponent-comp-attribute.md#plugincomponentattribute-system-api) | The component width and height must be explicitly set to valid non-zero values; otherwise, the component cannot be displayed properly. |
+<!--DelEnd-->
+
+<!--Del-->
 ### Interfaces(System API)
 
 | Name | Description |

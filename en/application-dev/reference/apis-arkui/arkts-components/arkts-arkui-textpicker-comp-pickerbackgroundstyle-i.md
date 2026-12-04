@@ -28,11 +28,11 @@ Unit: vp by default. The unit can be specified through the LengthMetrics or Loca
 
 1. The value parameter of the LengthMetrics type applies to the
 radius of all four corners, and the unit parameter is used to set the unit.
-2. The [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) type can set four different corner radii, with all units fixed to vp.
+2. The BorderRadiuses type can set four different corner radii, with all units fixed to vp.
 3. The [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md) type can set four different corner radii, and the
 unit of each corner can be set separately.
 
-**Type:** LengthMetrics &#124; [BorderRadiuses](../arkts-apis/arkts-arkui-borderradiuses-t.md) &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
+**Type:** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; BorderRadiuses &#124; [LocalizedBorderRadiuses](../arkts-apis/arkts-arkui-localizedborderradiuses-i.md)
 
 **Default:** { value:24, unit:LengthUnit.VP }
 

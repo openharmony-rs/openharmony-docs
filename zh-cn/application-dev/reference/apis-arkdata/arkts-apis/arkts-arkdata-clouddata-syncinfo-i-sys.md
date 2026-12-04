@@ -56,6 +56,26 @@ finishTime: Date
 
 **系统接口：** 此接口为系统接口。
 
+## message
+
+```TypeScript
+message?: string
+```
+
+表示发生错误时的详细错误信息，仅当code为**错误码**（即为除**ProgressCode.SUCCESS**之外的其他值）时才有具体信息，否则为空字符串。默认值为""。
+
+**类型：** string
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-SyncInfo-message?: string--><!--Device-SyncInfo-message?: string-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.CloudSync.Config
+
+**系统接口：** 此接口为系统接口。
+
 ## startTime
 
 ```TypeScript

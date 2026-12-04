@@ -38,6 +38,12 @@ Panel(show: boolean)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [PanelAttribute](arkts-arkui-panel-comp-attribute.md) | 除支持[通用属性](arkts-arkui-common-comp.md)外，还支持以下属性： |
+
 ### 枚举
 
 | 名称 | 说明 |

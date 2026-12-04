@@ -66,7 +66,7 @@ After caching is set, **cachedCount** grid rows/columns are preloaded on both si
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Number of grid items to be cached (preloaded). <br>Default value: the number of rows visible on the screen for vertical scrolling, or the number of columns visible on the screen for horizontal scrolling. The maximum value is 16. <br>Value range: [0, +∞). <br>Values less than 0 are treated as **1**. <br>When **value** is updated using a state variable, the **Grid** component does not trigger a layout update. The number of cached nodes is updated only during the next layout. |
+| value | number | Yes | Number of grid items to be cached (preloaded). <br>Default value: the number of rows visible on the screen for vertical scrolling, or the number of columns visible on the screen for horizontal scrolling. The maximum value is 16. <br>Value range: [0, +∞). <br>Values less than 0 are treated as **1**. <br>When **value** is updated using a state variable, the **Grid** component does not trigger a layout update. The number of cached nodes is updated only during the next layout. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## cachedCount
 
@@ -92,8 +92,8 @@ After caching is set, **cachedCount** grid rows/columns are preloaded on both si
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| count | number | Yes | Number of grid items to be cached (preloaded). <br>Default value: the number of rows visible on the screen for vertical scrolling, or the number of columns visible on the screen for horizontal scrolling. The maximum value is 16. <br>Value range: [0, +∞). <br>Values less than 0 are treated as **1**. <br>When the count value is updated using the state variable, the **Grid** component does not trigger a layout update. The number of cached nodes is updated only during the next layout. |
-| show | boolean | Yes | Whether to display the preloaded nodes. If this parameter is set to **true**, the preloaded **GridItem** is displayed. If this parameter is set to **false**, the preloaded **GridItem** is not displayed. <br> Default value: **false** |
+| count | number | Yes | Number of grid items to be cached (preloaded). <br>Default value: the number of rows visible on the screen for vertical scrolling, or the number of columns visible on the screen for horizontal scrolling. The maximum value is 16. <br>Value range: [0, +∞). <br>Values less than 0 are treated as **1**. <br>When the count value is updated using the state variable, the **Grid** component does not trigger a layout update. The number of cached nodes is updated only during the next layout. @param { boolean } show - Whether to display the preloaded nodes. If this parameter is set to **true**, the preloaded **GridItem** is displayed. If this parameter is set to **false**, the preloaded **GridItem** is not displayed. <br> Default value: **false** @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 14 dynamic |
+| show | boolean | Yes |  |
 
 ## cellLength
 
@@ -149,7 +149,7 @@ Sets the gap between columns. A value less than 0 evaluates to the default value
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Gap between columns.<br>Default value: **0**<br>Value range: [0, +∞). If a value less than 0 is set, the default value 0 is used. |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Gap between columns.<br>Default value: **0**<br>Value range: [0, +∞). If a value less than 0 is set, the default value 0 is used. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## columnsTemplate
 
@@ -169,7 +169,7 @@ For example, **&nbsp;'1fr&nbsp;1fr&nbsp;2fr'&nbsp;** indicates three columns, wi
 
 **repeat**, **auto-fit**, **auto-fill**, and **auto-stretch** are keywords. **track-size** indicates the column width, in the unit of px, vp (default), %, or any valid digit. The value must be greater than or equal to one valid column width.
 
-In auto-fit and auto-stretch modes, only a valid column width value is supported for **track-size**. Additionally, in auto-stretch mode, **track-size** only supports units such as px, vp, and valid numbers, but does not support percentage (%). The auto-fill mode supports one or more valid column widths, for example, columnsTemplate('repeat(auto-fill, 20)') or columnsTemplate('repeat(auto-fill, 20 80px)').
+In auto-fit and auto-stretch modes, only a valid column width value is supported for **track-size**. Additionally, in auto-stretch mode, **track-size** only supports units such as px, vp, and valid numbers, but does not support percentage (%). The auto-fill mode supports one or more valid column widths, for example, columnsTemplate('repeat(auto-fill, 20)') or columnsTemplate('repeat(auto-fill, 20 80px)'). Each item in a non-repeat template string canonly be in the following formats: number+fr, number+px, and number+%. Vp is not supported, for example, columnsTemplate('100vp 100vp'). When you need to automatically calculate the number of columns based on a fixed vp size, use repeat(auto-fill, track-size).
 
 For details about the effect, see [Example 8](arkts-arkui-grid-comp.md).
 
@@ -199,7 +199,7 @@ columnsTemplate(value: string | ItemFillPolicy)
 
 Number of columns in the current grid layout. If this attribute is not set, one column will be used.
 
-When the value is of the string type, refer to [columnsTemplate(value: string)](#columnstemplate-1) for the usage.
+When the value is of the string type, refer to [columnsTemplate(value: string)](#columnstemplate) for the usage.
 
 When the value is of the **ItemFillPolicy** type, the number of columns is determined based on the [breakpoint type](../../../ui/arkts-layout-development-grid-layout.md#breakpoints) corresponding to the width of the **Grid** component.
 
@@ -458,7 +458,7 @@ If the value of **maxCount** is smaller than that of **minCount**, the default v
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Maximum number of rows or columns that can be displayed.<br>Default value: **Infinity**<br>Value range: [1, +∞). If the value is set to less than 1, the default value **Infinity** is used. |
+| value | number | Yes | Maximum number of rows or columns that can be displayed.<br>Default value: **Infinity**<br>Value range: [1, +∞). If the value is set to less than 1, the default value **Infinity** is used. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## minCount
 
@@ -492,7 +492,7 @@ If the value of **minCount** is greater than that of **maxCount**, both **minCou
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number | Yes | Minimum number of rows or columns that can be displayed.<br>Default value: **1**<br> Value range: [1, +∞). If a value less than 1 is set, the default value **1** is used. |
+| value | number | Yes | Minimum number of rows or columns that can be displayed.<br>Default value: **1**<br> Value range: [1, +∞). If a value less than 1 is set, the default value **1** is used. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## multiSelectable
 
@@ -564,7 +564,7 @@ Triggered when the edit mode state of [enableEditMode](#enableeditmode) changes.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| callback | Callback&lt;boolean&gt; &#124; undefined | Yes | Callback invoked when the edit mode state changes. The callback parameter is of the boolean type. The value **true** indicates entering the edit mode, and **false** indicates exiting the edit mode. <br>If **undefined** is passed in, the callback is canceled. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;boolean&gt; &#124; undefined | Yes | Callback invoked when the edit mode state changes. The callback parameter is of the boolean type. The value **true** indicates entering the edit mode, and **false** indicates exiting the edit mode. <br>If **undefined** is passed in, the callback is canceled. |
 
 ## onItemDragEnter
 
@@ -668,6 +668,7 @@ Automatic scrolling when dragging to the edge of the **Grid** is not supported. 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when the drag of a **GridItem** starts. <br>In API version 22 and earlier versions, the type of this parameter is **(event: ItemDragInfo, itemIndex: number) =&gt; (() =&gt; any) &#124; void**. For the meanings of the **event** and **itemIndex** parameters, see [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md).<br>**Since:** 8 - 22 |
 | event | [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md) | Yes | Callback triggered when the drag of a **GridItem** starts. <br>In API version 22 and earlier versions, the type of this parameter is **(event: ItemDragInfo, itemIndex: number) =&gt; (() =&gt; any) &#124; void**. For the meanings of the **event** and **itemIndex** parameters, see [OnItemDragStartCallback](arkts-arkui-common-comp-onitemdragstartcallback-t.md).<br>**Since:** 23 |
 
 ## onItemDrop
@@ -810,6 +811,7 @@ This event is not triggered in the following scenarios:
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback triggered when each frame scrolling starts.<br>**Since:** 10 - 19 |
 | event | [OnScrollFrameBeginCallback](arkts-arkui-scroll-comp-onscrollframebegincallback-t.md) | Yes | Callback triggered when each frame scrolling starts.<br>**Since:** 20 |
 
 ## onScrollIndex
@@ -906,7 +908,7 @@ Sets the gap between rows. A value less than 0 evaluates to the default value.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Gap between rows.<br>Default value: 0<br>Value range: [0, +∞). If a value less than 0 is set, the default value 0 is used. |
+| value | [Length](../arkts-apis/arkts-arkui-length-t.md) | Yes | Gap between rows.<br>Default value: 0<br>Value range: [0, +∞). If a value less than 0 is set, the default value 0 is used. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## rowsTemplate
 
@@ -926,7 +928,7 @@ For example, **'1fr 1fr 2fr'** indicates three rows, with the first row taking u
 
 **repeat**, **auto-fit**, **auto-fill**, and **auto-stretch** are keywords. **track-size** indicates the row height, in the unit of px, vp (default), %, or any valid digit. The value must be greater than or equal to one valid row height.
 
-In auto-fit and auto-stretch modes, only a valid row height value is supported for **track-size**. Additionally, in auto-stretch mode, **track-size** only supports units such as px, vp, and valid numbers, but does not support percentage (%). The auto-fill mode supports one or more valid row heights, for example, rowsTemplate('repeat(auto- fill, 20)') or rowsTemplate('repeat(auto-fill, 20 80px)').
+In auto-fit and auto-stretch modes, only a valid row height value is supported for **track-size**. Additionally, in auto-stretch mode, **track-size** only supports units such as px, vp, and valid numbers, but does not support percentage (%). The auto-fill mode supports one or more valid row heights, for example, rowsTemplate('repeat(auto- fill, 20)') or rowsTemplate('repeat(auto-fill, 20 80px)'). Each item in a non-repeat template string can only bein the following formats: Number+fr, Number+px, and Number+%. Vp is not supported, for example, rowsTemplate('100vp 100vp'). When you need to automatically calculate the number of rows based on a fixed vp size, use repeat(auto-fill, track-size).
 
 If this attribute is set to **'0fr'**, the row height is 0, and grid item in the row is not displayed. If this attribute is set to any other invalid value, the grid item is displayed as one row.
 
@@ -1000,7 +1002,7 @@ Sets the scrollbar color.
 scrollBarColor(color: Color | number | string | Resource)
 ```
 
-Sets the scrollbar color. Compared with [scrollBarColor](#scrollbarcolor-1), the parameter name is changed to **color** and the Resource type is supported.
+Sets the scrollbar color. Compared with [scrollBarColor](#scrollbarcolor), the parameter name is changed to **color** and the Resource type is supported.
 
 **Since:** 22
 
@@ -1040,7 +1042,7 @@ Sets the width of the scrollbar. Percentage values are not supported. After the 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; string | Yes | Width of the scrollbar.<br>Default value: **4**<br>Unit: vp<br>Value range: [0, +∞). If the value is less than 0, the default value is used. If the value is 0, the scrollbar is not displayed. |
+| value | number &#124; string | Yes | Width of the scrollbar.<br>Default value: **4**<br>Unit: vp<br>Value range: [0, +∞). If the value is less than 0, the default value is used. If the value is 0, the scrollbar is not displayed. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @FaAndStageModel @crossplatform<br>**Since:** 10 |
 
 ## scrollBarWidth
 
@@ -1066,7 +1068,7 @@ If this attribute is not set, the scrollbar width is 4 vp.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Scrollbar width. <br>Unit: vp <br>The value range is [0, +∞). If this parameter is set to a value less than 0, **4vp** is used. The value **0** means not to show the scrollbar. |
+| value | number &#124; string &#124; [Resource](../arkts-apis/arkts-arkui-resource-t.md) | Yes | Scrollbar width. <br>Unit: vp <br>The value range is [0, +∞). If this parameter is set to a value less than 0, **4vp** is used. The value **0** means not to show the scrollbar. @returns { GridAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 26.0.0 dynamic |
 
 ## scrollPlaceholder
 
@@ -1108,9 +1110,9 @@ GridItem and replaces the placeholder, keeping the scroll anchor.
 scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider)
 ```
 
-Sets the two-stage scroll snap strategy of the Grid.
+Sets how the Grid aligns an item or snaps to a custom position when scrolling ends.
 
-START, CENTER, and END align items with the start, center, and end of the viewport along the scrolling axis. A custom provider calculates the approach distance and final target through its two callbacks. NONE or undefined clears the strategy and restores the default scrolling behavior. Snapping is disabled for unsupported layouts. Targets are constrained to the legal scroll range.
+START, CENTER, and END align items with the start, center, and end of the viewport along the scrolling axis. A custom provider uses calculateApproachOffset to set the fling distance and calculateSnapOffset to set the final snap position. If the strategy is omitted, ScrollSnapAlign.NONE, or undefined, the Grid coasts to a stop without snapping. Layouts with GridItems that span multiple columns do not support snapping. When snapping is enabled, ending a drag or a mouse box selection also triggers snapping. The final snap position stays within the scrollable range.
 
 **Since:** 26.1.0
 

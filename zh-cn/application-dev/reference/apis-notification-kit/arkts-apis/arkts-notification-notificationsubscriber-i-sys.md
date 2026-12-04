@@ -22,6 +22,8 @@ onBadgeChanged?:(data: BadgeNumberCallbackData) => void
 
 回调返回监听到的应用角标数量变化。
 
+**类型：** (data: BadgeNumberCallbackData) =&gt; void
+
 **起始版本：** 10
 
 <!--Device-NotificationSubscriber-onBadgeChanged?:(data: BadgeNumberCallbackData) => void--><!--Device-NotificationSubscriber-onBadgeChanged?:(data: BadgeNumberCallbackData) => void-End-->
@@ -29,12 +31,6 @@ onBadgeChanged?:(data: BadgeNumberCallbackData) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [BadgeNumberCallbackData](arkts-notification-notificationsubscriber-badgenumbercallbackdata-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -59,6 +55,24 @@ notificationSubscribe.subscribeNotification(subscriber).then(() => {
 
 <!--DelEnd-->
 
+## onBadgeEnabledChanged
+
+```TypeScript
+onBadgeEnabledChanged?: BadgeEnabledChangedCallback
+```
+
+返回应用角标的使能状态变化。
+
+**类型：** [BadgeEnabledChangedCallback](arkts-notification-notificationsubscriber-badgeenabledchangedcallback-i-sys.md)
+
+**起始版本：** 12
+
+<!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback--><!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback-End-->
+
+**系统能力：** SystemCapability.Notification.Notification
+
+**系统接口：** 此接口为系统接口。
+
 ## onBatchCancel
 
 ```TypeScript
@@ -67,6 +81,8 @@ onBatchCancel?: (data: Array<SubscribeCallbackData>) => void
 
 批量删除的通知信息。
 
+**类型：** (data: Array&lt;[SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md)&gt;) =&gt; void
+
 **起始版本：** 11
 
 <!--Device-NotificationSubscriber-onBatchCancel?: (data: Array<SubscribeCallbackData>) => void--><!--Device-NotificationSubscriber-onBatchCancel?: (data: Array<SubscribeCallbackData>) => void-End-->
@@ -74,12 +90,6 @@ onBatchCancel?: (data: Array<SubscribeCallbackData>) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | Array&lt;[SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md)&gt; | 是 |  |
 
 <!--Del-->
 **示例**
@@ -114,6 +124,8 @@ onCancel?:(data: SubscribeCallbackData) => void
 
 需要取消的通知信息。
 
+**类型：** (data: SubscribeCallbackData) =&gt; void
+
 **起始版本：** 7
 
 <!--Device-NotificationSubscriber-onCancel?:(data: SubscribeCallbackData) => void--><!--Device-NotificationSubscriber-onCancel?:(data: SubscribeCallbackData) => void-End-->
@@ -121,12 +133,6 @@ onCancel?:(data: SubscribeCallbackData) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -160,6 +166,8 @@ onConnect?:() => void
 ```
 
 订阅完成的回调。
+
+**类型：** () =&gt; void
 
 **起始版本：** 7
 
@@ -200,6 +208,8 @@ onConsume?:(data: SubscribeCallbackData) => void
 
 新接收到的通知信息。
 
+**类型：** (data: SubscribeCallbackData) =&gt; void
+
 **起始版本：** 7
 
 <!--Device-NotificationSubscriber-onConsume?:(data: SubscribeCallbackData) => void--><!--Device-NotificationSubscriber-onConsume?:(data: SubscribeCallbackData) => void-End-->
@@ -207,12 +217,6 @@ onConsume?:(data: SubscribeCallbackData) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [SubscribeCallbackData](arkts-notification-notificationsubscriber-subscribecallbackdata-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -246,6 +250,8 @@ onDestroy?:() => void
 ```
 
 服务失联的回调。
+
+**类型：** () =&gt; void
 
 **起始版本：** 7
 
@@ -285,6 +291,8 @@ onDisconnect?:() => void
 ```
 
 取消订阅的回调。
+
+**类型：** () =&gt; void
 
 **起始版本：** 7
 
@@ -340,6 +348,8 @@ onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void
 
 回调返回免打扰时间选项变更。
 
+**类型：** (mode: notificationManager.DoNotDisturbDate) =&gt; void
+
 **起始版本：** 11
 
 <!--Device-NotificationSubscriber-onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void--><!--Device-NotificationSubscriber-onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void-End-->
@@ -347,12 +357,6 @@ onDoNotDisturbChanged?: (mode: notificationManager.DoNotDisturbDate) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| mode | [notificationManager.DoNotDisturbDate](arkts-notification-notificationmanager-donotdisturbdate-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -386,6 +390,8 @@ onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) =>
 
 回调返回监听到的应用信息。
 
+**类型：** (callbackData: EnabledNotificationCallbackData) =&gt; void
+
 **起始版本：** 8
 
 <!--Device-NotificationSubscriber-onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) => void--><!--Device-NotificationSubscriber-onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) => void-End-->
@@ -393,12 +399,6 @@ onEnabledNotificationChanged?:(callbackData: EnabledNotificationCallbackData) =>
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| callbackData | [EnabledNotificationCallbackData](arkts-notification-notificationsubscriber-enablednotificationcallbackdata-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -433,6 +433,8 @@ onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByB
 
 返回应用通知优先级开关状态。
 
+**类型：** (callbackData: EnabledPriorityNotificationByBundleCallbackData) =&gt; void
+
 **起始版本：** 23
 
 <!--Device-NotificationSubscriber-onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByBundleCallbackData) => void--><!--Device-NotificationSubscriber-onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByBundleCallbackData) => void-End-->
@@ -440,12 +442,6 @@ onEnabledPriorityByBundleChanged?: (callbackData: EnabledPriorityNotificationByB
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| callbackData | [EnabledPriorityNotificationByBundleCallbackData](arkts-notification-notificationsubscriber-enabledprioritynotificationbybundlecallbackdata-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -475,6 +471,8 @@ onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackDat
 
 返回通知优先级总开关状态。
 
+**类型：** (callbackData: EnabledPriorityNotificationCallbackData) =&gt; void
+
 **起始版本：** 23
 
 <!--Device-NotificationSubscriber-onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackData) => void--><!--Device-NotificationSubscriber-onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackData) => void-End-->
@@ -482,12 +480,6 @@ onEnabledPriorityChanged?: (callbackData: EnabledPriorityNotificationCallbackDat
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| callbackData | [EnabledPriorityNotificationCallbackData](arkts-notification-notificationsubscriber-enabledprioritynotificationcallbackdata-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -517,6 +509,8 @@ onEnabledSilentReminderChanged?: EnabledSilentReminderChangedCallback
 
 返回应用通知静默提醒的使能状态变化。
 
+**类型：** [EnabledSilentReminderChangedCallback](arkts-notification-enabledsilentreminderchangedcallback-t-sys.md)
+
 **起始版本：** 24
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -534,6 +528,8 @@ onNotificationSwitchChanged?: NotificationSwitchChangedCallback
 ```
 
 返回由[notificationManager.setNotificationSwitch](arkts-notification-notificationmanager-setnotificationswitch-f-sys.md)接口设置的通知开关状态变化。
+
+**类型：** [NotificationSwitchChangedCallback](arkts-notification-notificationswitchchangedcallback-t-sys.md)
 
 **起始版本：** 26.0.0
 
@@ -553,6 +549,8 @@ onSystemUpdate?: SystemUpdateCallback
 
 返回携带系统属性值的通知信息。
 
+**类型：** [SystemUpdateCallback](arkts-notification-systemupdatecallback-t-sys.md)
+
 **起始版本：** 23
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -571,6 +569,8 @@ onUpdate?:(data: NotificationSortingMap) => void
 
 最新的通知排序列表。
 
+**类型：** (data: NotificationSortingMap) =&gt; void
+
 **起始版本：** 7
 
 <!--Device-NotificationSubscriber-onUpdate?:(data: NotificationSortingMap) => void--><!--Device-NotificationSubscriber-onUpdate?:(data: NotificationSortingMap) => void-End-->
@@ -578,12 +578,6 @@ onUpdate?:(data: NotificationSortingMap) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| data | [NotificationSortingMap](arkts-notification-notificationsortingmap-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -614,6 +608,8 @@ onDoNotDisturbDateChange?: (mode: notification.DoNotDisturbDate) => void
 
 回调返回免打扰时间选项变更。
 
+**类型：** (mode: notification.DoNotDisturbDate) =&gt; void
+
 **起始版本：** 8
 
 **废弃版本：** 11
@@ -625,12 +621,6 @@ onDoNotDisturbDateChange?: (mode: notification.DoNotDisturbDate) => void
 **系统能力：** SystemCapability.Notification.Notification
 
 **系统接口：** 此接口为系统接口。
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| mode | [notification.DoNotDisturbDate](arkts-notification-notification-donotdisturbdate-depr-i-sys.md) | 是 |  |
 
 <!--Del-->
 **示例**
@@ -659,21 +649,3 @@ notificationSubscribe.subscribe(subscriber, subscribeCallback);
 ```
 
 <!--DelEnd-->
-
-## onBadgeEnabledChanged
-
-```TypeScript
-onBadgeEnabledChanged?: BadgeEnabledChangedCallback
-```
-
-返回应用角标的使能状态变化。
-
-**类型：** [BadgeEnabledChangedCallback](arkts-notification-notificationsubscriber-badgeenabledchangedcallback-i-sys.md)
-
-**起始版本：** 12
-
-<!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback--><!--Device-NotificationSubscriber-onBadgeEnabledChanged?: BadgeEnabledChangedCallback-End-->
-
-**系统能力：** SystemCapability.Notification.Notification
-
-**系统接口：** 此接口为系统接口。

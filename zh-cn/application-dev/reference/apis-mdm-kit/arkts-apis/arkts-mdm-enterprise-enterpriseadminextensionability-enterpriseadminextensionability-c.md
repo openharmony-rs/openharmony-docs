@@ -202,10 +202,6 @@ onAccountSwitched(fromAccountId: number, toAccountId: number): void
 | fromAccountId | number | 是 | 切换前的用户ID，即切出的账号ID。 |
 | toAccountId | number | 是 | 切换后的用户ID，即切入的账号ID。 |
 
-**示例**
-
-参见 [onAccountSwitched](#onaccountswitched)
-
 ## onAdminDisabled
 
 ```TypeScript
@@ -1079,6 +1075,28 @@ export default class EnterpriseAdminAbility extends EnterpriseAdminExtensionAbil
   }
 }
 ```
+
+## onNotificationReceived
+
+```TypeScript
+onNotificationReceived(notificationInfo: common.NotificationInfo): void
+```
+
+通知接收事件回调。当系统发出通知时触发此回调；实况窗通知每次内容更新时会再次触发此回调。需要通过接口[adminManager.subscribeNotificationEvent](arkts-mdm-adminmanager-subscribenotificationevent-f.md)订阅此事件。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-EnterpriseAdminExtensionAbility-onNotificationReceived(notificationInfo: common.NotificationInfo): void--><!--Device-EnterpriseAdminExtensionAbility-onNotificationReceived(notificationInfo: common.NotificationInfo): void-End-->
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| notificationInfo | [common.NotificationInfo](arkts-mdm-common-notificationinfo-i.md) | 是 | 通知信息，包含通知的唯一标识符、归属应用包名、应用索引、应用名称与通知类型。 |
 
 ## onPasswordFailed
 

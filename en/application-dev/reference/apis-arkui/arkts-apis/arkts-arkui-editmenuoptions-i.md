@@ -85,6 +85,8 @@ Similar to [onCreateMenu](#oncreatemenu) but with a different trigger timing: on
 
 **Atomic service API:** This API supports use in atomic services since API version 20.
 
+**Type:** [OnPrepareMenuCallback](arkts-arkui-onpreparemenucallback-t.md)
+
 **Since:** 20
 
 **Model restriction:** This API can be used only in the stage model.

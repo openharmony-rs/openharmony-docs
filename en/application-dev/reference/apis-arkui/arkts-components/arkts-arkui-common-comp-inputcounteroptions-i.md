@@ -20,7 +20,7 @@ counterTextColor?: ColorMetrics
 
 Sets the text color of the character counter in the component. When the number of characters entered by the user is greater than the maximum number of characters multiplied by the percentage value, the counter displays the current number of entered characters, and the text color of the counter is the color specified by counterTextColor. If counterTextColor is not set, the text color of the counter is the default color, which is gray.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 22
 
@@ -44,7 +44,7 @@ Sets the text color of the character counter in the component when it overflows.
 
 When the highlightBorder attribute of [InputCounterOptions](arkts-arkui-common-comp-inputcounteroptions-i.md) is set, the border color is changed synchronously.
 
-**Type:** ColorMetrics
+**Type:** [ColorMetrics](../arkts-apis/arkts-arkui-graphics-colormetrics-c.md)
 
 **Since:** 22
 

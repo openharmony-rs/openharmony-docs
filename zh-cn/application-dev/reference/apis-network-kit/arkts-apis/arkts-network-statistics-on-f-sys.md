@@ -29,6 +29,7 @@ function on(type: 'netStatsChange', callback: Callback<NetStatsChangeInfo>): voi
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'netStatsChange' | 是 | 订阅事件，固定为'netStatsChange'。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ iface: string, uid?: number }&gt; | 是 | Callback invoked when the traffic changes.<br>**适用版本：** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetStatsChangeInfo](arkts-network-statistics-netstatschangeinfo-i-sys.md)&gt; | 是 | 当流量有改变时触发回调函数。<br>**适用版本：** 11 |
 
 **错误码：**

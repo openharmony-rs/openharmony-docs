@@ -48,6 +48,12 @@ PasteButton(options: PasteButtonOptions)
 
 ## 汇总
 
+### 类
+
+| 名称 | 说明 |
+| --- | --- |
+| [PasteButtonAttribute](arkts-arkui-pastebutton-comp-attribute.md) | 不支持通用属性，仅继承[安全控件通用属性](../arkts-apis/arkts-arkui-securitycomponentmethod-c.md)。 |
+
 ### 接口
 
 | 名称 | 说明 |

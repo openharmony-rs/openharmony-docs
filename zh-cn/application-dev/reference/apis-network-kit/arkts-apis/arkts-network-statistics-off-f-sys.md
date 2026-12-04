@@ -29,6 +29,7 @@ function off(type: 'netStatsChange', callback?: Callback<NetStatsChangeInfo>): v
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'netStatsChange' | 是 | 取消订阅事件，固定为'netStatsChange'。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;{ iface: string, uid?: number }&gt; | 否 | Callback invoked when the traffic changes.<br>**适用版本：** 10 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[NetStatsChangeInfo](arkts-network-statistics-netstatschangeinfo-i-sys.md)&gt; | 否 | 取消订阅的回调，先通过on('netStatsChange')注册。<br>**适用版本：** 11 |
 
 **错误码：**

@@ -35,67 +35,12 @@ Blank(min?: number | string)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| min | number &#124; string | 否 | 空白填充组件在容器主轴上的最小大小。<br>默认值：0，number类型单位为vp，取值范围为[0, +∞)；string类型可以显式指定像素单位，如'10px'。不指定像素单位时，默认单位vp，如'10'，等同于10vp。<br>非法值：按默认值处理。<br>**说明：** <br>不支持设置百分比。负值使用默认值。当最小值大于容器可用空间时，使用最小值作为自身大小并超出容器。 |
+| min | number &#124; string | 否 | 空白填充组件在容器主轴上的最小大小。<br>默认值：0，number类型单位为vp，取值范围为[0, +∞)；string类型可以显式指定像素单位，如'10px'。不指定像素单位时，默认单位vp，如'10'，等同于10vp。<br>非法值：按默认值处理。<br>**说明：** <br>不支持设置百分比。负值使用默认值。当最小值大于容器可用空间时，使用最小值作为自身大小并超出容器。 @returns { BlankAttribute } @syscap SystemCapability.ArkUI.ArkUI.Full @crossplatform |
 
 ## 汇总
 
-## 示例
+### 类
 
-### 示例1（占满空余空间）
-
-Blank组件在横竖屏占满空余空间效果。
-
-竖屏状态
-
-![blank2](../arkui-ts/figures/blank2.gif)
-
-横屏状态
-
-
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct BlankExample {
-  build() {
-    Column() {
-      Row() {
-        Text('Bluetooth').fontSize(18)
-        Blank()
-        Toggle({ type: ToggleType.Switch }).margin({ top: 14, bottom: 14, left: 6, right: 6 })
-      }.width('100%').backgroundColor(0xFFFFFF).borderRadius(15).padding({ left: 12 })
-    }.backgroundColor(0xEFEFEF).padding(20)
-  }
-}
-```
-
-### 示例2（填充固定宽度）
-
-Blank组件的父组件未设置宽度时，min参数的使用效果。
-
-```TypeScript
-// xxx.ets
-@Entry
-@Component
-struct BlankExample {
-  build() {
-    Column({ space: 20 }) {
-      // Blank父组件不设置宽度时，Blank失效，可以通过设置min最小宽度填充固定宽度
-      Row() {
-        Text('Bluetooth').fontSize(18)
-        Blank().color(Color.Yellow)
-        Toggle({ type: ToggleType.Switch }).margin({ top: 14, bottom: 14, left: 6, right: 6 })
-      }.backgroundColor(0xFFFFFF).borderRadius(15).padding({ left: 12 })
-
-      Row() {
-        Text('Bluetooth').fontSize(18)
-        // 设置最小宽度为160
-        Blank('160').color(Color.Yellow)
-        Toggle({ type: ToggleType.Switch }).margin({ top: 14, bottom: 14, left: 6, right: 6 })
-      }.backgroundColor(0xFFFFFF).borderRadius(15).padding({ left: 12 })
-
-    }.backgroundColor(0xEFEFEF).padding(20).width('100%')
-  }
-}
-```
+| 名称 | 说明 |
+| --- | --- |
+| [BlankAttribute](arkts-arkui-blank-comp-attribute.md) | 支持[通用属性](arkts-arkui-common-comp-commonmethod-c.md)。 |

@@ -1864,7 +1864,7 @@ getSubjectName(encodingType?: EncodingType): DataBlob
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| encodingType | [EncodingType](arkts-devicecertificate-cert-encodingtype-e.md) | 否 | 表示编码类型。设置该参数时，获取UTF-8格式的主体名称；不设置时，默认获取ASCII编码格式的主体名称。<br>该参数从API version 12开始可用。<br>**适用版本：** 12 |
+| encodingType | [EncodingType](arkts-devicecertificate-cert-encodingtype-e.md) | 否 | 表示编码类型。设置该参数时，获取UTF-8格式的主体名称；不设置时，默认获取ASCII编码格式的主体名称。<br>该参数从API版本12开始可用。<br>**适用版本：** 12 |
 
 **返回值：**
 
@@ -2653,7 +2653,7 @@ getSerialNumber(): number
 
 > **说明：** 
 > 
-> 从API version 9开始支持，从API version 10开始废弃，建议使用
+> 从API版本9开始支持，从API版本10开始废弃，建议使用
 > [X509Cert.getCertSerialNumber()](#getcertserialnumber)替代。
 
 **起始版本：** 9

@@ -22,7 +22,7 @@ Prevents the system default paste event.
 
 When omitted, the system default paste behavior is executed.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;void&gt;
 
 **Since:** 11
 

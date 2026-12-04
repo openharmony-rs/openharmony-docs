@@ -32,7 +32,7 @@ height?: LengthMetrics | string
 
 默认值：LengthMetrics.percent(1)
 
-**类型：** LengthMetrics &#124; string
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; string
 
 **默认值：** LengthMetrics.percent(1)
 
@@ -80,7 +80,7 @@ width?: LengthMetrics | string
 
 默认值：LengthMetrics.percent(1)
 
-**类型：** LengthMetrics &#124; string
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) &#124; string
 
 **默认值：** LengthMetrics.percent(1)
 
@@ -104,7 +104,7 @@ x?: LengthMetrics
 
 默认值：LengthMetrics.vp(0)
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **默认值：** LengthMetrics.vp(0)
 
@@ -128,7 +128,7 @@ y?: LengthMetrics
 
 默认值：LengthMetrics.vp(0)
 
-**类型：** LengthMetrics
+**类型：** [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md)
 
 **默认值：** LengthMetrics.vp(0)
 

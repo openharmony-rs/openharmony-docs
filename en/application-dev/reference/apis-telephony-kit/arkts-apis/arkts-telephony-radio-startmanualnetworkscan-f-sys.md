@@ -43,18 +43,3 @@ start ManualNetworkScan , Real-time report.
 | [8300002](../errorcode-telephony.md#8300002-service-connection-error) | Service connection failed. |
 | [8300003](../errorcode-telephony.md#8300003-system-internal-error) | System internal error. |
 | [8300999](../errorcode-telephony.md#8300999-internal-error) | Unknown error. |
-
-<!--Del-->
-**Examples**
-
-```TypeScript
-radio.startManualNetworkScan(0, (err: BusinessError, data: radio.NetworkSearchRealTimeResult) => {
-    if (err) {
-        console.error(`startManualNetworkScan failed, callback: err->${JSON.stringify(err)}`);
-        return;
-    }
-    console.info(`startManualNetworkScan success, callback: data->${JSON.stringify(data)}`);
-});
-```
-
-<!--DelEnd-->

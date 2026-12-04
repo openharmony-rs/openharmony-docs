@@ -574,6 +574,39 @@ try {
 
 <!--DelEnd-->
 
+## restoreLocalizationSettings
+
+```TypeScript
+static restoreLocalizationSettings(): boolean
+```
+
+将系统语言、地区、24 小时制等本地化设置恢复为出厂默认值。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.UPDATE_CONFIGURATION
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-System-static restoreLocalizationSettings(): boolean--><!--Device-System-static restoreLocalizationSettings(): boolean-End-->
+
+**系统能力：** SystemCapability.Global.I18n
+
+**系统接口：** 此接口为系统接口。
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| boolean | true - 本地化设置恢复成功，系统语言、地区、24 小时制等设置已恢复为出厂默认值。false - 恢复请求执行失败。常见原因包括：系统当前处于不允许恢复本地化设置的状态（例如正在执行配置升级或迁移）。处理请求时发生内部错误。 |
+
+**错误码：**
+
+| 错误码ID | 错误信息 |
+| --- | --- |
+| [201](../../errorcode-universal.md#201-api权限校验失败) | Permission verification failed. The application does not have the permission required to call the API. |
+| [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission verification failed. A non-system application calls a system API. |
+
 ## set24HourClock
 
 ```TypeScript

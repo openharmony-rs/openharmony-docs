@@ -1,4 +1,4 @@
-# @ohos.multimedia.avsession
+# @ohos.multimedia.avsession(AVSession Management)
 
 **Since:** 9
 
@@ -92,6 +92,7 @@ import { avSession } from '@kit.AVSessionKit';
 | [startCastDeviceDiscovery](arkts-avsession-avsession-startcastdevicediscovery-f-sys.md#startcastdevicediscovery-3) | Start device discovery. |
 | [startCasting](arkts-avsession-avsession-startcasting-f-sys.md#startcasting-1) | Cast resource to remote device. |
 | [startCasting](arkts-avsession-avsession-startcasting-f-sys.md#startcasting-2) | Cast resource to remote device. |
+| [startCasting](arkts-avsession-avsession-startcasting-f-sys.md#startcasting-3) | Cast resource to remote device. This interface is used to carry some extended information required by the playback service during playback. |
 | [startDeviceLogging](arkts-avsession-avsession-startdevicelogging-f-sys.md#startdevicelogging-1) | Begin to write device logs into a file descriptor for the purpose of problem locating. If the logs exceed max file size, no logs will be written and DEVICE_LOG_FULL event will be omitted. |
 | [stopCastDeviceDiscovery](arkts-avsession-avsession-stopcastdevicediscovery-f-sys.md#stopcastdevicediscovery-1) | Stop device discovery. |
 | [stopCastDeviceDiscovery](arkts-avsession-avsession-stopcastdevicediscovery-f-sys.md#stopcastdevicediscovery-2) | Stop device discovery. |

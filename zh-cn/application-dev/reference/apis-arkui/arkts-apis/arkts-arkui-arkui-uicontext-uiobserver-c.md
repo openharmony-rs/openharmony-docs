@@ -257,7 +257,7 @@ off(type: 'navDestinationUpdate', options: { navigationId: ResourceStr }, callba
 | --- | --- | --- | --- |
 | type | 'navDestinationUpdate' | 是 | 监听事件，固定为'navDestinationUpdate'，即NavDestination组件的状态变化。 |
 | options | { navigationId: ResourceStr } | 是 | 指定监听的Navigation的id。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要取消的监听回调。不指定具体的回调函数时，取消options指定的Navigation上所有NavDestination组件状态变化的监听回调。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 否 | 需要取消的监听回调。不指定具体的回调函数时，取消options指定的Navigation上所有NavDestination组件状态变化的监听回调。 |
 
 **示例**
 
@@ -286,7 +286,7 @@ off(type: 'navDestinationUpdate', callback?: Callback<observer.NavDestinationInf
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'navDestinationUpdate' | 是 | 监听事件，固定为'navDestinationUpdate'，即NavDestination组件的状态变化。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要取消的监听回调，不传参数时，取消所有NavDestination组件状态变化的监听回调。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 否 | 需要取消的监听回调，不传参数时，取消所有NavDestination组件状态变化的监听回调。 |
 
 **示例**
 
@@ -316,7 +316,7 @@ off(type: 'navDestinationUpdateByUniqueId', navigationUniqueId: number, callback
 | --- | --- | --- | --- |
 | type | 'navDestinationUpdateByUniqueId' | 是 | 监听事件，固定为'navDestinationUpdateByUniqueId'，即NavDestination组件的状态变化。 |
 | navigationUniqueId | number | 是 | 指定监听的Navigation的uniqueId，可以通过queryNavigationInfo获取。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要取消的监听回调，不传参数时，取消该Navigation上所有的监听回调。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 否 | 需要取消的监听回调，不传参数时，取消该Navigation上所有的监听回调。 |
 
 **示例**
 
@@ -404,7 +404,7 @@ off(type: 'routerPageUpdate', callback?: Callback<observer.RouterPageInfo>): voi
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'routerPageUpdate' | 是 | 监听事件，固定为'routerPageUpdate'，即router中page页面的状态变化。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要被注销的回调函数。不传参数时，取消所有router中page页面状态变化的监听回调。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](arkts-arkui-uiobserver-routerpageinfo-c.md)&gt; | 否 | 需要被注销的回调函数。不传参数时，取消所有router中page页面状态变化的监听回调。 |
 
 **示例**
 
@@ -569,7 +569,7 @@ off(
 off(type: 'willClick', callback?: ClickEventListenerCallback): void
 ```
 
-Removes a callback function to be called before clickEvent is called.
+取消监听on('willClick')中的点击事件指令下发情况。从API version 20开始，支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -585,8 +585,8 @@ Removes a callback function to be called before clickEvent is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'willClick' | 是 | The type of event to remove the listener for. |
-| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 否 | The callback function to remove. If not provided, all callbacks for the given event type will be removed. |
+| type | 'willClick' | 是 | 监听事件，固定为'willClick'，即点击事件指令下发情况。 |
+| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 否 | 需要被注销的回调函数。不传参数时，取消所有的点击事件指令下发监听回调。 |
 
 **示例**
 
@@ -598,7 +598,7 @@ Removes a callback function to be called before clickEvent is called.
 off(type: 'didClick', callback?: ClickEventListenerCallback): void
 ```
 
-Removes a callback function to be called after clickEvent is called.
+取消监听on('didClick')中的点击事件指令下发情况。从API version 20开始，支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -614,8 +614,8 @@ Removes a callback function to be called after clickEvent is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'didClick' | 是 | The type of event to remove the listener for. |
-| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 否 | The callback function to remove. If not provided, all callbacks for the given event type will be removed. |
+| type | 'didClick' | 是 | 监听事件，固定为'didClick'，即点击事件指令下发情况。 |
+| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 否 | 需要被注销的回调函数。不传参数时，取消所有的点击事件指令下发监听回调。 |
 
 **示例**
 
@@ -627,7 +627,7 @@ Removes a callback function to be called after clickEvent is called.
 off(type: 'willClick', callback?: GestureEventListenerCallback): void
 ```
 
-Removes a callback function to be called before tapGesture is called.
+取消监听on('willClick')中的点击事件指令下发情况。从API version 20开始，支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -643,8 +643,8 @@ Removes a callback function to be called before tapGesture is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'willClick' | 是 | The type of event to remove the listener for. |
-| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 否 | The callback function to remove. If not provided, all callbacks for the given event type will be removed. |
+| type | 'willClick' | 是 | 监听事件，固定为'willClick'，即点击事件指令下发情况。 |
+| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 否 | 需要被注销的回调函数。不传参数时，取消所有的点击事件指令下发监听回调。 |
 
 **示例**
 
@@ -656,7 +656,7 @@ Removes a callback function to be called before tapGesture is called.
 off(type: 'didClick', callback?: GestureEventListenerCallback): void
 ```
 
-Removes a callback function to be called after tapGesture is called.
+取消监听on('didClick')中的点击事件指令下发情况。从API version 20开始，支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -672,8 +672,8 @@ Removes a callback function to be called after tapGesture is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'didClick' | 是 | The type of event to remove the listener for. |
-| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 否 | The callback function to remove. If not provided, all callbacks for the given event type will be removed. |
+| type | 'didClick' | 是 | 监听事件，固定为'didClick'，即点击事件指令下发情况。 |
+| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 否 | 需要被注销的回调函数。不传参数时，取消所有的点击事件指令下发监听回调。 |
 
 **示例**
 
@@ -1053,7 +1053,7 @@ offNavDestinationSizeChange(callback?: Callback<observer.NavDestinationInfo>): v
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要被移除的回调函数。不传参数时，移除所有回调函数。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 否 | 需要被移除的回调函数。不传参数时，移除所有回调函数。 |
 
 **示例**
 
@@ -1082,7 +1082,7 @@ offNavDestinationSizeChangeByUniqueId(navigationUniqueId: number, callback?: Cal
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | navigationUniqueId | number | 是 | 希望监听的NavDestination所属的Navigation的唯一ID，可以通过 [queryNavigationInfo](../arkts-components/arkts-arkui-common-comp-basecustomcomponent-c.md#querynavigationinfo)获取。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要被移除的回调函数。不传参数时，移除所有指定了相同navigationUniqueId的回调函数。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 否 | 需要被移除的回调函数。不传参数时，移除所有指定了相同navigationUniqueId的回调函数。 |
 
 **示例**
 
@@ -1135,7 +1135,7 @@ offRouterPageSizeChange(callback?: Callback<observer.RouterPageInfo>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 否 | 需要被移除的回调函数。不传参数时，移除所有回调函数。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](arkts-arkui-uiobserver-routerpageinfo-c.md)&gt; | 否 | 需要被移除的回调函数。不传参数时，移除所有回调函数。 |
 
 **示例**
 
@@ -1222,7 +1222,7 @@ on(type: 'navDestinationUpdate', options: { navigationId: ResourceStr }, callbac
 | --- | --- | --- | --- |
 | type | 'navDestinationUpdate' | 是 | 监听事件，固定为'navDestinationUpdate'，即NavDestination组件的状态变化。 |
 | options | { navigationId: ResourceStr } | 是 | 指定监听的Navigation的id。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | 回调函数。返回当前的NavDestination组件状态。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 是 | 回调函数。返回当前的NavDestination组件状态。 |
 
 **示例**
 
@@ -1303,7 +1303,7 @@ on(type: 'navDestinationUpdate', callback: Callback<observer.NavDestinationInfo>
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'navDestinationUpdate' | 是 | 监听事件，固定为'navDestinationUpdate'，即NavDestination组件的状态变化。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | 回调函数。返回当前的NavDestination组件状态。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 是 | 回调函数。返回当前的NavDestination组件状态。 |
 
 **示例**
 
@@ -1384,11 +1384,11 @@ on(type: 'navDestinationUpdateByUniqueId', navigationUniqueId: number, callback:
 | --- | --- | --- | --- |
 | type | 'navDestinationUpdateByUniqueId' | 是 | 监听事件，固定为'navDestinationUpdateByUniqueId'，即NavDestination组件的状态变化。 |
 | navigationUniqueId | number | 是 | 指定监听的Navigation的uniqueId，可以通过queryNavigationInfo获取。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | 回调函数。返回当前的NavDestination组件状态。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 是 | 回调函数。返回当前的NavDestination组件状态。 |
 
 **示例**
 
-通过[Navigation](../arkts-components/arkts-arkui-navigation-comp.md)的uniqueId，可以监听[NavDestination](../arkts-components/arkts-arkui-navdestination-comp.md)组件的状态变化。
+通过[Navigation](../arkui-ts/ts-basic-components-navigation.md)的uniqueId，可以监听[NavDestination](../arkui-ts/ts-basic-components-navdestination.md)组件的状态变化。
 
 ```TypeScript
 // Index.ets
@@ -1608,7 +1608,7 @@ on(type: 'routerPageUpdate', callback: Callback<observer.RouterPageInfo>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | type | 'routerPageUpdate' | 是 | 监听事件，固定为'routerPageUpdate'，即router中page页面的状态变化。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | 回调函数。携带RouterPageInfo，返回当前的page页面状态。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](arkts-arkui-uiobserver-routerpageinfo-c.md)&gt; | 是 | 回调函数。携带RouterPageInfo，返回当前的page页面状态。 |
 
 **示例**
 
@@ -2033,7 +2033,7 @@ struct Index {
 on(type: 'willClick', callback: ClickEventListenerCallback): void
 ```
 
-Registers a callback function to be called before clickEvent is called.
+监听点击事件指令下发情况，所注册回调将于点击事件触发前触发。回调类型为[ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md)。从API version 20开始支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -2049,8 +2049,8 @@ Registers a callback function to be called before clickEvent is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'willClick' | 是 | The type of event to listen for. |
-| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 是 | The callback function to be called when the clickEvent will be trigger or after. |
+| type | 'willClick' | 是 | 监听事件，固定为'willClick'，用于监听点击事件指令下发情况，所注册回调将于点击事件触发前触发。 |
+| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 是 | 回调函数。可以获得点击事件的[ClickEvent](../arkts-components/arkts-arkui-common-comp-clickevent-i.md)和组件的[FrameNode](arkts-arkui-framenode-c.md)。 |
 
 **示例**
 
@@ -2062,7 +2062,7 @@ Registers a callback function to be called before clickEvent is called.
 on(type: 'didClick', callback: ClickEventListenerCallback): void
 ```
 
-Registers a callback function to be called after clickEvent is called.
+监听点击事件指令下发情况，所注册回调将于点击事件触发后触发。回调类型为[ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md)。从API version 20开始支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -2078,8 +2078,8 @@ Registers a callback function to be called after clickEvent is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'didClick' | 是 | The type of event to listen for. |
-| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 是 | The callback function to be called when the clickEvent will be trigger or after. |
+| type | 'didClick' | 是 | 监听事件，固定为'didClick'，用于监听点击事件指令下发情况，所注册回调将于点击事件触发后触发。 |
+| callback | [ClickEventListenerCallback](arkts-arkui-clickeventlistenercallback-t.md) | 是 | 回调函数。可以获得点击事件的[ClickEvent](../arkts-components/arkts-arkui-common-comp-clickevent-i.md)和组件的[FrameNode](arkts-arkui-framenode-c.md)。 |
 
 **示例**
 
@@ -2091,7 +2091,7 @@ Registers a callback function to be called after clickEvent is called.
 on(type: 'willClick', callback: GestureEventListenerCallback): void
 ```
 
-Registers a callback function to be called before tapGesture is called.
+监听点击事件指令下发情况，所注册回调将于点击事件触发前触发。回调类型为[GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md)。从API version 20开始支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -2107,8 +2107,8 @@ Registers a callback function to be called before tapGesture is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'willClick' | 是 | The type of event to listen for. |
-| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 是 | The callback function to be called when the clickEvent will be trigger or after. |
+| type | 'willClick' | 是 | 监听事件，固定为'willClick'，用于监听点击事件指令下发情况，所注册回调将于点击事件触发前触发。 |
+| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 是 | 回调函数。可以获得点击事件的[GestureEvent](../arkts-components/arkts-arkui-tapgesture-comp-gestureevent-i.md)和组件的[FrameNode](arkts-arkui-framenode-c.md)。 |
 
 **示例**
 
@@ -2204,7 +2204,7 @@ struct ClickExample {
 on(type: 'didClick', callback: GestureEventListenerCallback): void
 ```
 
-Registers a callback function to be called after tapGesture is called.
+监听点击事件指令下发情况，所注册回调将于点击事件触发后触发。回调类型为[GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md)。从API version 20开始支持屏幕朗读触控模式。
 
 **起始版本：** 12
 
@@ -2220,8 +2220,8 @@ Registers a callback function to be called after tapGesture is called.
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| type | 'didClick' | 是 | The type of event to listen for. |
-| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 是 | The callback function to be called when the clickEvent will be trigger or after. |
+| type | 'didClick' | 是 | 监听事件，固定为'didClick'，用于监听点击事件指令下发情况，所注册回调将于点击事件触发后触发。 |
+| callback | [GestureEventListenerCallback](arkts-arkui-gestureeventlistenercallback-t.md) | 是 | 回调函数。可以获得点击事件的[GestureEvent](../arkts-components/arkts-arkui-tapgesture-comp-gestureevent-i.md)和组件的[FrameNode](arkts-arkui-framenode-c.md)。 |
 
 **示例**
 
@@ -2915,7 +2915,7 @@ on(type: 'nodeRenderState', nodeIdentity: NodeIdentity, callback: NodeRenderStat
 
 注意节点数量的限制。出于性能考虑，在单个UI实例中，注册节点太多，将会抛出异常。
 
-通常，当组件被移动到屏幕外时，会收到RENDER_OUT的通知。但在某些情况下，即使组件移动到屏幕外也不会触发RENDER_OUT通知。例如，具有缓存功能的组件[Swiper](../arkts-components/arkts-arkui-swiper-comp.md)，即使[cachedCount](../arkts-components/arkts-arkui-swiper-comp-attribute.md#cachedcount-2)属性中的参数isShown配置为true，也不会触发RENDER_OUT通知。
+通常，当组件被移动到屏幕外时，会收到RENDER_OUT的通知。但在某些情况下，即使组件移动到屏幕外也不会触发RENDER_OUT通知。例如，具有缓存功能的组件[Swiper](../arkts-components/arkts-arkui-swiper-comp.md)，即使[cachedCount](../arkts-components/arkts-arkui-swiper-comp-attribute.md#cachedcount-1)属性中的参数isShown配置为true，也不会触发RENDER_OUT通知。
 
 **起始版本：** 20
 
@@ -3220,7 +3220,7 @@ onNavDestinationSizeChange(callback: Callback<observer.NavDestinationInfo>): voi
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | 回调函数。携带NavDestinationInfo，返回NavDestination的信息。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 是 | 回调函数。携带NavDestinationInfo，返回NavDestination的信息。 |
 
 **示例**
 
@@ -3313,7 +3313,7 @@ onNavDestinationSizeChangeByUniqueId(navigationUniqueId: number, callback: Callb
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | navigationUniqueId | number | 是 | 希望监听NavDestination所属的Navigation的唯一ID，可以通过[queryNavigationInfo](../arkts-components/arkts-arkui-common-comp-basecustomcomponent-c.md#querynavigationinfo)获取。 |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | Callback to be removed. If no parameter is passed, all callbacks with the same **navigationUniqueId** setting are removed. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.NavDestinationInfo](arkts-arkui-uiobserver-navdestinationinfo-i.md)&gt; | 是 | Callback to be removed. If no parameter is passed, all callbacks with the same **navigationUniqueId** setting are removed. |
 
 **示例**
 
@@ -3442,7 +3442,7 @@ onRouterPageSizeChange(callback: Callback<observer.RouterPageInfo>): void
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](../../apis-arkui/arkts-apis/arkts-arkui-arkui-observer.md)&gt; | 是 | 回调函数。携带RouterPageInfo，返回Router页面的信息。 |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;[observer.RouterPageInfo](arkts-arkui-uiobserver-routerpageinfo-c.md)&gt; | 是 | 回调函数。携带RouterPageInfo，返回Router页面的信息。 |
 
 **示例**
 

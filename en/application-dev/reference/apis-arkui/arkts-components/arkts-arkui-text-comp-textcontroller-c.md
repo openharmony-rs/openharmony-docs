@@ -129,6 +129,6 @@ Sets the text selection area, which will be highlighted.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| selectionStart | number &#124; undefined | Yes | Start position of the text selection range. <br>Value range: [0, +∞). Negative values and **undefined** are treated as **0**. |
-| selectionEnd | number &#124; undefined | Yes | End position of the text selection range. <br>Value range: [0, +∞). Negative values and **undefined** are treated as **0**. |
-| options | [SelectionOptions](arkts-arkui-common-comp-selectionoptions-i.md) | No | Configuration options for text selection. <br>Default value: **MenuPolicy.DEFAULT** in **SelectionOptions** |
+| selectionStart | number &#124; undefined | Yes | Start position of the text selection range. <br>Value range: [0, +∞). Negative values and **undefined** are treated as **0**. @param { number &#124; undefined } selectionEnd - End position of the text selection range. <br>Value range: [0, +∞). Negative values and **undefined** are treated as **0**. @param { SelectionOptions } [options] - Configuration options for text selection. <br>Default value: **MenuPolicy.DEFAULT** in **SelectionOptions** @syscap SystemCapability.ArkUI.ArkUI.Full @stagemodelonly @crossplatform @atomicservice @since 23 dynamic |
+| selectionEnd | number &#124; undefined | Yes |  |
+| options | [SelectionOptions](arkts-arkui-common-comp-selectionoptions-i.md) | No |  |

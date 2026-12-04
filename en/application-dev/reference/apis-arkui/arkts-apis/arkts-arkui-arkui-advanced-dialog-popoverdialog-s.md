@@ -50,7 +50,7 @@ targetBuilder: Callback<void>
 
 Builder function of the target component on which the follow-hand dialog box is based, used to define the reference position component for displaying the dialog box.
 
-**Type:** Callback&lt;void&gt;
+**Type:** [Callback](arkts-arkui-window-callback-i.md)&lt;void&gt;
 
 **Since:** 14
 

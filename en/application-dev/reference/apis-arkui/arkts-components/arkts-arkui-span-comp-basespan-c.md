@@ -36,7 +36,7 @@ Sets the baseline offset of the Span. This is applicable to scenarios such as su
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| value | LengthMetrics | Yes | Sets the baseline offset of the Span. If this value is set to a percentage, the default value is used. <br>A positive value shifts the content upward, and a negative value shifts it downward. <br>In ImageSpan, when this value is set to a non-zero value, [verticalAlign](arkts-arkui-imagespan-comp-attribute.md#verticalalign) is fixed to ImageSpanAlignment.BASELINE. When this value is set to 0, to make the baseline alignment policy take effect, you must also set [verticalAlign](arkts-arkui-imagespan-comp-attribute.md#verticalalign) to ImageSpanAlignment.BASELINE. |
+| value | [LengthMetrics](../arkts-apis/arkts-arkui-graphics-lengthmetrics-c.md) | Yes | Sets the baseline offset of the Span. If this value is set to a percentage, the default value is used. <br>A positive value shifts the content upward, and a negative value shifts it downward. <br>In ImageSpan, when this value is set to a non-zero value, [verticalAlign](arkts-arkui-imagespan-comp-attribute.md#verticalalign) is fixed to ImageSpanAlignment.BASELINE. When this value is set to 0, to make the baseline alignment policy take effect, you must also set [verticalAlign](arkts-arkui-imagespan-comp-attribute.md#verticalalign) to ImageSpanAlignment.BASELINE. |
 
 **Return value:**
 

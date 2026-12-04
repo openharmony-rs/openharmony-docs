@@ -37,7 +37,7 @@ Unsubscribes from the callback triggered when the launched **Ability** performs 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'asyncReceiverRegister' | Yes | Fixed value **'asyncReceiverRegister'**, used to unsubscribe from the callback triggered when the launched **Ability** performs asynchronous registration. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback function. If this parameter is left empty, all callbacks for asynchronous registration are unsubscribed. If it is not empty, the specified callback for asynchronous registration is unsubscribed. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback function. If this parameter is left empty, all callbacks for asynchronous registration are unsubscribed. If it is not empty, the specified callback for asynchronous registration is unsubscribed. |
 
 ## off('syncReceiverRegister')
 
@@ -62,7 +62,7 @@ Unsubscribes from the callback triggered when the launched **Ability** performs 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'syncReceiverRegister' | Yes | Fixed value **'syncReceiverRegister'**, used to unsubscribe from the callback triggered when the launched **Ability** performs synchronous registration. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback function. If it is empty, unsubscribes from all synchronously registered callbacks. If it is not empty, unsubscribes from the specified synchronously registered callback. |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | No | Callback function. If it is empty, unsubscribes from all synchronously registered callbacks. If it is not empty, unsubscribes from the specified synchronously registered callback. |
 
 ## on('asyncReceiverRegister')
 
@@ -87,7 +87,7 @@ After a successful connection is established, subscribes to the callback trigger
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'asyncReceiverRegister' | Yes | Fixed value **'asyncReceiverRegister'**, which indicates the callback triggered when the launched **Ability** performs asynchronous registration. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback triggered after the launched **Ability** registers [setReceiveDataCallback](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-uiextensioncontentsession-uiextensioncontentsession-c-sys.md#setreceivedatacallback). |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback triggered after the launched **Ability** registers [setReceiveDataCallback](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-uiextensioncontentsession-uiextensioncontentsession-c-sys.md#setreceivedatacallback). |
 
 ## on('syncReceiverRegister')
 
@@ -112,7 +112,7 @@ After a successful connection is established, subscribes to the callback trigger
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'syncReceiverRegister' | Yes | Fixed value **'syncReceiverRegister'**, which indicates the callback triggered when the launched **Ability** performs synchronous registration. |
-| callback | Callback&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback function. Callback triggered after the launched **Ability** registers [setReceiveDataForResultCallback](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-uiextensioncontentsession-uiextensioncontentsession-c-sys.md#setreceivedataforresultcallback). |
+| callback | [Callback](arkts-arkui-common-comp-callback-i.md)&lt;[UIExtensionProxy](arkts-arkui-uiextensioncomponent-comp-uiextensionproxy-i-sys.md)&gt; | Yes | Callback function. Callback triggered after the launched **Ability** registers [setReceiveDataForResultCallback](../../apis-ability-kit/arkts-apis/arkts-ability-app-ability-uiextensioncontentsession-uiextensioncontentsession-c-sys.md#setreceivedataforresultcallback). |
 
 ## send
 

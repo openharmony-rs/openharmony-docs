@@ -84,6 +84,7 @@ Invoked when the value decreases.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the value of the Counter decreases.<br>**Since:** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | Yes | Callback invoked when the value of the Counter decreases.<br>**Since:** 18 |
 
 ## onInc
@@ -108,4 +109,5 @@ Invoked when the value increases.
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | Yes | Callback invoked when the counter value increases.<br>**Since:** 7 - 17 |
 | event | [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md) | Yes | Callback invoked when the counter value increases.<br>**Since:** 18 |

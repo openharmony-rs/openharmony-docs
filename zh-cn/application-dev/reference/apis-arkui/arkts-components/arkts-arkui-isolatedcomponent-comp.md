@@ -13,6 +13,14 @@ IsolatedComponent用于支持在本页面内嵌入显示独立Abc（方舟字节
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [IsolatedComponentAttribute](arkts-arkui-isolatedcomponent-comp-attribute.md#isolatedcomponentattribute系统接口) | 仅支持[width](arkts-arkui-common-comp-commonmethod-c.md#width-1)、[height](arkts-arkui-common-comp-commonmethod-c.md#height-1)和[backgroundColor](arkts-arkui-common-comp-commonmethod-c.md#backgroundcolor-1)通用属性。 |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |
@@ -26,6 +34,7 @@ IsolatedComponent用于支持在本页面内嵌入显示独立Abc（方舟字节
 | 名称 | 说明 |
 | --- | --- |
 | [ErrorCallback](arkts-arkui-isolatedcomponent-comp-errorcallback-t-sys.md) | 错误回调类型，用于接收异常信息。 |
+| [IsolatedComponentInterface](arkts-arkui-isolatedcomponent-comp-isolatedcomponentinterface-t-sys.md) | 创建IsolatedComponent组件，用于显示受限Worker运行的Abc。 |
 | [RestrictedWorker](arkts-arkui-isolatedcomponent-comp-restrictedworker-t-sys.md) | 用于运行Abc的受限Worker。 |
 | [Want](arkts-arkui-isolatedcomponent-comp-want-t-sys.md) | 表示Want。 |
 <!--DelEnd-->

@@ -20,48 +20,6 @@ export declare struct Filter
 import { Filter, FilterParams, FilterResult, FilterType } from '@kit.ArkUI';
 ```
 
-## container
-
-```TypeScript
-container: () => void
-```
-
-筛选结果展示区域自定义内容，通过尾随闭包形式传入。
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-Filter-container: () => void--><!--Device-Filter-container: () => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-## onFilterChanged
-
-```TypeScript
-onFilterChanged: (filterResults: Array<FilterResult>) => void
-```
-
-用户点击后的回调事件。回调函数的参数为选中的筛选项结果列表。
-
-**起始版本：** 10
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
-
-<!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void--><!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void-End-->
-
-**系统能力：** SystemCapability.ArkUI.ArkUI.Full
-
-**参数：**
-
-| 参数名 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| filterResults | Array&lt;[FilterResult](arkts-arkui-arkui-advanced-filter-filterresult-c.md)&gt; | 是 |  |
-
 ## additionFilters
 
 ```TypeScript
@@ -79,6 +37,26 @@ additionFilters?: FilterParams
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-Filter-additionFilters?: FilterParams--><!--Device-Filter-additionFilters?: FilterParams-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## container
+
+```TypeScript
+container: () => void
+```
+
+筛选结果展示区域自定义内容，通过尾随闭包形式传入。
+
+**类型：** () =&gt; void
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-Filter-container: () => void--><!--Device-Filter-container: () => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
@@ -121,5 +99,25 @@ multiFilters: Array<FilterParams>
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
 <!--Device-Filter-multiFilters: Array<FilterParams>--><!--Device-Filter-multiFilters: Array<FilterParams>-End-->
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+## onFilterChanged
+
+```TypeScript
+onFilterChanged: (filterResults: Array<FilterResult>) => void
+```
+
+用户点击后的回调事件。回调函数的参数为选中的筛选项结果列表。
+
+**类型：** (filterResults: Array&lt;[FilterResult](arkts-arkui-arkui-advanced-filter-filterresult-c.md)&gt;) =&gt; void
+
+**起始版本：** 10
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
+
+<!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void--><!--Device-Filter-onFilterChanged: (filterResults: Array<FilterResult>) => void-End-->
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full

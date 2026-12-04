@@ -18,31 +18,6 @@ Declare type SelectOption.
 import { OperationOption, OperationType, SelectOptions, SubHeader, SymbolOptions } from '@kit.ArkUI';
 ```
 
-## onSelect
-
-```TypeScript
-onSelect?: (index: number, value?: string) => void
-```
-
-Callback for when an item is selected in the dropdown menu.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-SelectOptions-onSelect?: (index: number, value?: string) => void--><!--Device-SelectOptions-onSelect?: (index: number, value?: string) => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| index | number | Yes |  index of the selected item. |
-| value | string | No |  value of the selected item. |
-
 ## defaultFocus
 
 ```TypeScript
@@ -88,6 +63,26 @@ Dropdown button ID. Set this parameter when an ID needs to be set for the dropdo
 **Atomic service API:** This API can be used in atomic services since API version 24.
 
 <!--Device-SelectOptions-id?: string--><!--Device-SelectOptions-id?: string-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onSelect
+
+```TypeScript
+onSelect?: (index: number, value?: string) => void
+```
+
+Callback for when an item is selected in the dropdown menu.
+
+**Type:** (index: number, value?: string) =&gt; void
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-SelectOptions-onSelect?: (index: number, value?: string) => void--><!--Device-SelectOptions-onSelect?: (index: number, value?: string) => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

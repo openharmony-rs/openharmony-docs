@@ -9,10 +9,10 @@ import { pinAuth } from '@kit.UserAuthenticationKit';
 ## setPinComplexityPolicy
 
 ```TypeScript
-function setPinComplexityPolicy(userId: number, policy: PinComplexityPolicy): void
+function setPinComplexityPolicy(policy: PinComplexityPolicy, userId?: number): void
 ```
 
-Set the PIN complexity check policy and description. After setting this policy, users must create or change their lock screen PIN to match the specified complexity regular expression.
+Set the PIN complexity check policy and description. After the policy is set, the new registered and modified PINs must match the specified complexity regular expression.
 
 **Since:** 26.1.0
 
@@ -20,7 +20,7 @@ Set the PIN complexity check policy and description. After setting this policy, 
 
 **Model restriction:** This API can be used only in the stage model.
 
-<!--Device-pinAuth-function setPinComplexityPolicy(userId: int, policy: PinComplexityPolicy): void--><!--Device-pinAuth-function setPinComplexityPolicy(userId: int, policy: PinComplexityPolicy): void-End-->
+<!--Device-pinAuth-function setPinComplexityPolicy(policy: PinComplexityPolicy, userId?: int): void--><!--Device-pinAuth-function setPinComplexityPolicy(policy: PinComplexityPolicy, userId?: int): void-End-->
 
 **System capability:** SystemCapability.UserIAM.UserAuth.Core
 
@@ -30,8 +30,8 @@ Set the PIN complexity check policy and description. After setting this policy, 
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| userId | number | Yes | User ID. If the value is 0, the policy takes effect for all users; otherwise, the policy takes effect for the specified user. <br>The value should be an integer. |
-| policy | [PinComplexityPolicy](arkts-userauthentication-pinauth-pincomplexitypolicy-i-sys.md) | Yes | PIN complexity check policy and description. |
+| policy | [PinComplexityPolicy](arkts-userauthentication-pinauth-pincomplexitypolicy-i-sys.md) | Yes | PIN complexity check policy and description. ComplexityReg and policyDescription in policy cannot be empty. |
+| userId | number | No | User ID. If this parameter is not specified, the global configuration is used. Otherwise, it is configured for the individual of the specified user. Individual configuration takes precedence over global configuration; If no individual configuration exists, the global configuration is used. <br>The value must be an integer. |
 
 **Error codes:**
 

@@ -20,24 +20,6 @@ interface GetDataParams
 import { unifiedDataChannel } from '@kit.ArkData';
 ```
 
-## dataProgressListener
-
-```TypeScript
-dataProgressListener: DataProgressListener
-```
-
-表示获取统一数据时的进度和数据监听器。
-
-**起始版本：** 15
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
-
-<!--Device-GetDataParams-dataProgressListener: DataProgressListener--><!--Device-GetDataParams-dataProgressListener: DataProgressListener-End-->
-
-**系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
-
 ## acceptableInfo
 
 ```TypeScript
@@ -55,6 +37,26 @@ acceptableInfo?: DataLoadInfo
 **原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。
 
 <!--Device-GetDataParams-acceptableInfo?: DataLoadInfo--><!--Device-GetDataParams-acceptableInfo?: DataLoadInfo-End-->
+
+**系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
+
+## dataProgressListener
+
+```TypeScript
+dataProgressListener: DataProgressListener
+```
+
+表示获取统一数据时的进度和数据监听器。
+
+**类型：** [DataProgressListener](arkts-arkdata-unifieddatachannel-dataprogresslistener-t.md)
+
+**起始版本：** 15
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本15开始，该接口支持在原子化服务中使用。
+
+<!--Device-GetDataParams-dataProgressListener: DataProgressListener--><!--Device-GetDataParams-dataProgressListener: DataProgressListener-End-->
 
 **系统能力：** SystemCapability.DistributedDataManager.UDMF.Core
 

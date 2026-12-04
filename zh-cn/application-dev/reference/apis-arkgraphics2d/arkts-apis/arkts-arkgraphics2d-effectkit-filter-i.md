@@ -44,13 +44,7 @@ blur(radius: number): Filter
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| radius | number | 是 | 模糊半径，单位为px，取值范围为[0, +∞)。模糊半径值越大，模糊效果越明显。传入负数时无效果。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-effectkit-filter-i.md) | 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。 |
+| radius | number | 是 | 模糊半径，单位为px，取值范围为[0, +∞)。模糊半径值越大，模糊效果越明显。传入负数时无效果。 @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。 @syscap SystemCapability.Multimedia.Image.Core @crossplatform<br>**适用版本：** 14 |
 
 **示例**
 
@@ -152,14 +146,8 @@ blur(radius: number, tileMode: TileMode): Filter
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| radius | number | 是 | 模糊半径，单位为px，取值范围为[0, +∞)。模糊半径值越大，模糊效果越明显。传入负数时无效果。 |
-| tileMode | [TileMode](arkts-arkgraphics2d-effectkit-tilemode-e.md) | 是 | 着色器效果平铺模式。影响图像边缘的模糊效果。 |
-
-**返回值：**
-
-| 类型 | 说明 |
-| --- | --- |
-| [Filter](arkts-arkgraphics2d-effectkit-filter-i.md) | 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。 |
+| radius | number | 是 | 模糊半径，单位为px，取值范围为[0, +∞)。模糊半径值越大，模糊效果越明显。传入负数时无效果。 @param { TileMode } tileMode - 着色器效果平铺模式。影响图像边缘的模糊效果。 @returns { Filter } 返回已添加效果的Filter实例，用于继续添加效果或获取处理后的图像。 @syscap SystemCapability.Multimedia.Image.Core @since 14 dynamic @since 23 static |
+| tileMode | [TileMode](arkts-arkgraphics2d-effectkit-tilemode-e.md) | 是 |  |
 
 **示例**
 
@@ -353,11 +341,11 @@ struct Index {
 getEffectPixelMap(): Promise<image.PixelMap>
 ```
 
-获取已添加链表效果的源图像的image.PixelMap，默认使用CPU渲染，使用Promise异步回调。如需指定渲染模式，可使用getEffectPixelMap接口。常用于图片处理后需要保存或显示结果的场景。
+获取已添加链表效果的源图像的image.PixelMap，默认使用CPU渲染，使用Promise异步回调。如需指定渲染模式，可使用[getEffectPixelMap](#geteffectpixelmap-2)接口。常用于图片处理后需要保存或显示结果的场景。
 
 > **说明：** 
 > 
-> 该方法默认使用CPU渲染，着色器平铺模式仅支持DECAL，其他模式（CLAMP、REPEAT、MIRROR）暂不支持。 如需使用GPU渲染或了解渲染模式对TileMode的影响，请参见[TileMode](arkts-arkgraphics2d-effectkit-tilemode-e.md)和getEffectPixelMap。
+> 该方法默认使用CPU渲染，着色器平铺模式仅支持DECAL，其他模式（CLAMP、REPEAT、MIRROR）暂不支持。 如需使用GPU渲染或了解渲染模式对TileMode的影响，请参见[TileMode](arkts-arkgraphics2d-effectkit-tilemode-e.md)和[getEffectPixelMap](#geteffectpixelmap-2)。
 
 **起始版本：** 11
 

@@ -61,6 +61,14 @@ EffectComponent(options?: EffectComponentOptions)
 ## 汇总
 
 <!--Del-->
+### 类（系统接口）
+
+| 名称 | 说明 |
+| --- | --- |
+| [EffectComponentAttribute](arkts-arkui-effectcomponent-comp-attribute.md#effectcomponentattribute系统接口) | 支持通用属性，目前仅支持对backgroundBlurStyle属性做绘制合并优化。 |
+<!--DelEnd-->
+
+<!--Del-->
 ### 接口（系统接口）
 
 | 名称 | 说明 |
@@ -74,105 +82,4 @@ EffectComponent(options?: EffectComponentOptions)
 | 名称 | 说明 |
 | --- | --- |
 | [EffectLayer](arkts-arkui-effectcomponent-comp-effectlayer-e-sys.md) | EffectComponent的渲染层级。 |
-<!--DelEnd-->
-
-<!--Del-->
-## 示例
-
-### 示例1（使用特效绘制合并能力）
-
-该示例主要演示如何使用特效绘制合并组件。
-
-
-
-```TypeScript
-//Index.ets
-@Entry
-@Component
-struct Index {
-  build() {
-    Stack() {
-      Image($r("app.media.example"))
-        .autoResize(true)
-      EffectComponent() {
-        Column({ space: 20 }) {
-          // 使用backgroundBlurStyle进行模糊绘制
-          Text("Normal text with backgroundBlurStyle")
-            .textAlign(TextAlign.Center)
-            .fontSize(16)
-            .fontWeight(FontWeight.Medium)
-            .backgroundBlurStyle(BlurStyle.Thick)
-            .borderRadius(16)
-            .width('90%')
-            .height('48')
-
-          // 不进行模糊绘制
-          Text("Normal text without blur effect")
-            .textAlign(TextAlign.Center)
-            .fontSize(16)
-            .fontWeight(FontWeight.Medium)
-            .border({ width: 1 })
-            .borderRadius(16)
-            .width('90%')
-            .height('48')
-
-          // 使用useEffect进行模糊合并绘制，继承EffectComponent的模糊参数
-          Text("Normal text with useEffect blur 1")
-            .textAlign(TextAlign.Center)
-            .useEffect(true)
-            .fontSize(16)
-            .fontWeight(FontWeight.Medium)
-            .borderRadius(16)
-            .width('90%')
-            .height('48')
-
-          // 使用useEffect进行模糊合并绘制，继承EffectComponent的模糊参数
-          Text("Normal text with useEffect blur 2")
-            .textAlign(TextAlign.Center)
-            .useEffect(true)
-            .fontSize(16)
-            .fontWeight(FontWeight.Medium)
-            .borderRadius(16)
-            .width('90%')
-            .height('48')
-        }
-        .width('100%')
-      }
-      .backgroundBlurStyle(BlurStyle.Thin)
-    }
-    .backgroundColor(Color.Black)
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
-### 示例2（独立渲染图层）
-
-该示例主要演示如何渲染充电文字层。
-
-```TypeScript
-@Entry
-@Component
-struct Index {
-  build() {
-    Stack() {
-      Image($r("app.media.startIcon"))
-        .autoResize(true)
-      EffectComponent({effectLayer: EffectLayer.CHARGE_TEXT}) {
-        Text('CHARGE_TEXT')
-          .height('50%')
-          .width('100%')
-          .fontSize(50)
-          .textAlign(TextAlign.Center);
-      }
-      .backgroundBlurStyle(BlurStyle.Thin)
-    }
-    .backgroundColor(Color.Black)
-    .width('100%')
-    .height('100%')
-  }
-}
-```
-
 <!--DelEnd-->

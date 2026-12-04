@@ -69,14 +69,14 @@ import { image } from '@kit.ImageKit';
 | [createImageCreator](arkts-image-image-createimagecreator-f.md#createimagecreator-2) | 通过图片大小、图片格式、容量创建ImageCreator实例。 |
 | [createImagePacker](arkts-image-image-createimagepacker-f.md#createimagepacker-1) | 创建ImagePacker实例。 |
 | [createImageReceiver](arkts-image-image-createimagereceiver-f.md#createimagereceiver-2) | 通过图片大小、图片格式、容量创建ImageReceiver实例。ImageReceiver作为图片的接收方、消费者，它的参数属性实际上不会对接收到的图片产生影响。图片属性的配置应在发送方、生产者进行，如相机预览流[createPreviewOutput](../../apis-camera-kit/arkts-apis/arkts-camera-camera-cameramanager-i.md#createpreviewoutput-1)。 |
-| [createImageReceiver](arkts-image-image-createimagereceiver-f.md) | 通过ImageReceiverOptions创建ImageReceiver实例。ImageReceiver作为图片的接收方、消费者，其参数属性实际上不会对接收到的图片产生影响。图片属性的配置应在发送方、生产者进行，如相机预览流[createPreviewOutput](../../apis-camera-kit/arkts-apis/arkts-camera-camera-cameramanager-i.md#createpreviewoutput-1)。 |
+| [createImageReceiver](arkts-image-image-createimagereceiver-f.md#createimagereceiver-4) | 通过ImageReceiverOptions创建ImageReceiver实例。ImageReceiver作为图片的接收方、消费者，其参数属性实际上不会对接收到的图片产生影响。图片属性的配置应在发送方、生产者进行，如相机预览流[createPreviewOutput](../../apis-camera-kit/arkts-apis/arkts-camera-camera-cameramanager-i.md#createpreviewoutput-1)。 |
 | [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-1) | 通过传入的uri创建ImageSource实例。 |
 | [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-3) | 通过传入的uri创建ImageSource实例。 |
 | [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-5) | 通过传入文件描述符来创建ImageSource实例。 |
 | [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-7) | 通过传入文件描述符来创建ImageSource实例。 |
-| [createImageSource](arkts-image-image-createimagesource-f.md) | 通过缓冲区创建ImageSource实例。buf数据是未解码的数据，不可以传入类似于RBGA，YUV的像素buffer数据，如果想通过像素buffer数据创建pixelMap，可以调用[image.createPixelMapSync](arkts-image-image-createpixelmapsync-f.md)这一类接口。 |
-| [createImageSource](arkts-image-image-createimagesource-f.md) | 通过缓冲区创建ImageSource实例。buf数据是未解码的数据，不可以传入类似于RBGA，YUV的像素buffer数据，如果想通过像素buffer数据创建pixelMap，可以调用[image.createPixelMapSync](arkts-image-image-createpixelmapsync-f.md)这一类接口。 |
-| [createImageSource](arkts-image-image-createimagesource-f.md) | 通过图像资源文件的RawFileDescriptor创建ImageSource实例。 |
+| [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-9) | 通过缓冲区创建ImageSource实例。buf数据是未解码的数据，不可以传入类似于RBGA，YUV的像素buffer数据，如果想通过像素buffer数据创建pixelMap，可以调用[image.createPixelMapSync](arkts-image-image-createpixelmapsync-f.md)这一类接口。 |
+| [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-11) | 通过缓冲区创建ImageSource实例。buf数据是未解码的数据，不可以传入类似于RBGA，YUV的像素buffer数据，如果想通过像素buffer数据创建pixelMap，可以调用[image.createPixelMapSync](arkts-image-image-createpixelmapsync-f.md)这一类接口。 |
+| [createImageSource](arkts-image-image-createimagesource-f.md#createimagesource-13) | 通过图像资源文件的RawFileDescriptor创建ImageSource实例。 |
 | [CreateIncrementalSource](arkts-image-image-createincrementalsource-f.md#createincrementalsource-1) | 通过缓冲区以增量的方式创建ImageSource实例，IncrementalSource不支持读写Exif信息。 |
 | [CreateIncrementalSource](arkts-image-image-createincrementalsource-f.md#createincrementalsource-2) | 通过缓冲区以增量的方式创建ImageSource实例，IncrementalSource不支持读写Exif信息。 |
 | [createPicture](arkts-image-image-createpicture-f.md#createpicture-1) | 通过主图的PixelMap创建一个Picture对象。 |
@@ -167,7 +167,7 @@ import { image } from '@kit.ImageKit';
 | [Picture](arkts-image-image-picture-i.md) | Picture类，一些包含特殊信息的图片可以解码为Picture（也可以称为多图对象）。多图对象一般包含主图、辅助图和元数据。其中主图包含图像的大部分信息，主要用于显示图像内容；辅助图用于存储与主图相关但不同的数据，展示图像更丰富的信息；元数据一般用来存储关于图像文件的信息。多图对象类用于读取或写入多图对象。在调用Picture的方法前，需要先通过[image.createPicture](arkts-image-image-createpicture-f.md)创建一个Picture实例。 |
 | [PixelMap](arkts-image-image-pixelmap-i.md) | 图像像素类，用于读取或写入图像数据以及获取图像信息，同时支持图像变换（缩放、平移、旋转、翻转、裁剪）、设置不透明度、提取Alpha通道、色彩空间设置等操作，适用于图像处理、图像编辑、图像显示等需要进行像素级数据操作的场景。在调用PixelMap的方法前，需要先通过[image.createPixelMapFromPixels](arkts-image-image-createpixelmapfrompixels-f.md)或[image.createPixelMapUsingAllocator](arkts-image-image-createpixelmapusingallocator-f.md)系列接口传入像素数据创建一个PixelMap对象，也可以通过[ImageSource](arkts-image-image-imagesource-i.md)进行图片解码创建PixelMap对象。目前PixelMap序列化大小最大为128MiB，超过会渲染失败。PixelMap大小的计算方式为：宽 \* 高 \* 每像素占用字节数（详情请参考[PixelMapFormat](arkts-image-image-pixelmapformat-e.md)）。 |
 | [PositionArea](arkts-image-image-positionarea-i.md) | 表示图片指定区域内的数据。 |
-| [Region](arkts-image-image-region-i.md) | 表示区域信息。 |
+| [Region](arkts-image-image-region-i.md) | 表示区域信息。区域坐标以图像左上角像素为原点（即(0, 0)），X轴正方向向右，Y轴正方向向下。 |
 | [Size](arkts-image-image-size-i.md) | 表示图像尺寸。 |
 | [SourceOptions](arkts-image-image-sourceoptions-i.md) | ImageSource的初始化选项。 |
 | [XMPEnumerateOptions](arkts-image-image-xmpenumerateoptions-i.md) | 表示XMP枚举选项。 |
@@ -221,6 +221,7 @@ import { image } from '@kit.ImageKit';
 | [PixelMapFormat](arkts-image-image-pixelmapformat-e.md) | 表示图片像素格式的枚举，包含像素数据的颜色通道排列和位深信息。 |
 | [PngPropertyKey](arkts-image-image-pngpropertykey-e.md) | 表示PNG图片信息的枚举。 |
 | [PropertyKey](arkts-image-image-propertykey-e.md) | 表示Exif（Exchangeable image file format）图像信息的枚举。 |
+| [PurgeableMode](arkts-image-image-purgeablemode-e.md) | 解码创建PixelMap时请求的可丢弃内存（purgeable memory）模式。 |
 | [ScaleMode](arkts-image-image-scalemode-e.md) | 表示图像的缩放模式的枚举。 |
 | [TiffPropertyKey](arkts-image-image-tiffpropertykey-e.md) | 表示TIFF图片信息的枚举。 |
 | [WebPPropertyKey](arkts-image-image-webppropertykey-e.md) | 表示WebP图片信息的枚举。 |
@@ -261,41 +262,3 @@ import { image } from '@kit.ImageKit';
 | [XMAGE_WATERMARK_MODE_BORDER](arkts-image-image-con.md#xmage_watermark_mode_border) | XMAGE水印模式：水印位于图像边缘，取值为10。 |
 | [XMP_BASIC](arkts-image-image-con.md#xmp_basic) | XMP基础命名空间。Namespace uri: 'http://ns.adobe.com/xap/1.0/', prefix: 'xmp' |
 | [XMP_RIGHTS](arkts-image-image-con.md#xmp_rights) | XMP版权与权限命名空间。Namespace uri: 'http://ns.adobe.com/xap/1.0/rights/', prefix: 'xmpRights' |
-
-## 示例
-
-### XMAGE水印模式
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-async function SetXmageWatermarkMode(imageSourceObj : image.ImageSource) {
-  let makerNoteHuaweiMetadata = image.MakerNoteHuaweiMetadata.createInstance();
-  // 设置XMAGE水印模式为底部中央。
-  makerNoteHuaweiMetadata.xmageWatermarkMode = image.XMAGE_WATERMARK_MODE_AT_THE_BOTTOM;
-  console.info(`Succeeded in setting the XMAGE watermark mode. Mode: ${makerNoteHuaweiMetadata.xmageWatermarkMode}.`);
-  await imageSourceObj.writeImageMetadata({ makerNoteHuaweiMetadata: makerNoteHuaweiMetadata }).then(() => {
-    console.info(`Succeeded in writing image metadata.`);
-  }).catch((error: BusinessError) => {
-    console.error(`Failed to write image metadata. Code: ${error.code}, message: ${error.message}.`);
-  });
-}
-```
-
-### 拍摄模式
-
-```TypeScript
-import { BusinessError } from '@kit.BasicServicesKit';
-
-async function SetCaptureMode(imageSourceObj : image.ImageSource) {
-  let makerNoteHuaweiMetadata = image.MakerNoteHuaweiMetadata.createInstance();
-  // 设置拍摄模式为专业模式。
-  makerNoteHuaweiMetadata.captureMode = image.CAPTURE_MODE_PROFESSIONAL;
-  console.info(`Succeeded in setting the capture mode. Mode: ${makerNoteHuaweiMetadata.captureMode}.`);
-  await imageSourceObj.writeImageMetadata({ makerNoteHuaweiMetadata: makerNoteHuaweiMetadata }).then(() => {
-    console.info(`Succeeded in writing image metadata.`);
-  }).catch((error: BusinessError) => {
-    console.error(`Failed to write image metadata. Code: ${error.code}, message: ${error.message}.`);
-  });
-}
-```

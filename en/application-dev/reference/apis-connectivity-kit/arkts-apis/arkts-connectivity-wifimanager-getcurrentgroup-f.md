@@ -38,24 +38,6 @@ Obtain information about the current p2p group.
 | [801](../../errorcode-universal.md#801-api-not-supported) | Capability not supported. |
 | [2801000](../errorcode-wifi.md#2801000-p2p-module-error) | Operation failed. |
 
-**Examples**
-
-```TypeScript
-import { wifiManager } from '@kit.ConnectivityKit';
-  // The current group information can be obtained only after the P2P group is created or the connection is successful.
-  wifiManager.getCurrentGroup((err, data:wifiManager.WifiP2pGroupInfo) => {
-    if (err) {
-        console.error("get current P2P group error");
-        return;
-    }
-    console.info("get current P2P group: " + JSON.stringify(data));
-  });
-
-  wifiManager.getCurrentGroup().then(data => {
-    console.info("get current P2P group: " + JSON.stringify(data));
-  });
-```
-
 
 ## getCurrentGroup
 
@@ -91,4 +73,18 @@ Obtain information about the current p2p group.
 
 **Examples**
 
-See [getCurrentGroup](#getcurrentgroup)
+```TypeScript
+import { wifiManager } from '@kit.ConnectivityKit';
+  // The current group information can be obtained only after the P2P group is created or the connection is successful.
+  wifiManager.getCurrentGroup((err, data:wifiManager.WifiP2pGroupInfo) => {
+    if (err) {
+        console.error("get current P2P group error");
+        return;
+    }
+    console.info("get current P2P group: " + JSON.stringify(data));
+  });
+
+  wifiManager.getCurrentGroup().then(data => {
+    console.info("get current P2P group: " + JSON.stringify(data));
+  });
+```

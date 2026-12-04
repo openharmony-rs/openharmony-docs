@@ -64,9 +64,9 @@ The automatic complementary color adaptation capability takes effect only when s
 
 [fontColor](../arkts-components/arkts-arkui-button-comp-attribute.md#fontcolor) of the **Button** component;
 
-[fontColor](../arkts-components/arkts-arkui-symbolglyph-comp-attribute.md#fontcolor-1) of the **SymbolGlyph** component;
+[fontColor](../arkts-components/arkts-arkui-symbolglyph-comp-attribute.md#fontcolor) of the **SymbolGlyph** component;
 
-[fillColor](../arkts-components/arkts-arkui-image-comp-attribute.md#fillcolor-1) of the **Image** component;
+[fillColor](../arkts-components/arkts-arkui-image-comp-attribute.md#fillcolor) of the **Image** component;
 
 [placeholderColor](../arkts-components/arkts-arkui-search-comp-attribute.md#placeholdercolor), [fontColor](../arkts-components/arkts-arkui-search-comp-attribute.md#fontcolor), icon color in [searchIcon](../arkts-components/arkts-arkui-search-comp-attribute.md#searchicon), icon color in [cancelButton](../arkts-components/arkts-arkui-search-comp-attribute.md#cancelbutton), caret color in [caretStyle](../arkts-components/arkts-arkui-search-comp-attribute.md#caretstyle), and button color in [searchButton](../arkts-components/arkts-arkui-search-comp-attribute.md#searchbutton) under the **Search** component;
 

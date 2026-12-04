@@ -115,27 +115,6 @@ Compresses the source buffer into the destination buffer. This API uses a promis
 | [17800004](../errorcode-zlib.md#17800004-compressed-or-decompressed-flow-error) | Compression or decompression stream error, which may be caused by an initialization error in the zlib stream structure or a modified structure. |
 | [17800007](../errorcode-zlib.md#17800007-incorrect-input-buffer) | The input buffer is incorrect, and the output buffer is too small to accommodate the compressed or decompressed data. |
 
-**Examples**
-
-```TypeScript
-import { util } from '@kit.ArkTS';
-import { zlib, BusinessError } from '@kit.BasicServicesKit';
-
-let str = 'hello world! Hello, world!';
-const enc = util.TextEncoder.create('utf-8');
-const u8 = enc.encodeInto(str);
-const arrayBufferIn = u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
-
-let arrayBufferOut = new ArrayBuffer(100);
-let zip = zlib.createZipSync();
-
-zip.compress2(arrayBufferOut, arrayBufferIn, zlib.CompressLevel.COMPRESS_LEVEL_BEST_SPEED).then((data) => {
-  console.info('compress2 success');
-}).catch((errData: BusinessError) => {
-  console.error(`errData is errCode:${errData.code}  message:${errData.message}`);
-})
-```
-
 ## compressBound
 
 ```TypeScript
@@ -2266,7 +2245,7 @@ Resets the status of the specified decompression stream and updates the window s
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | strm | [ZStream](arkts-basicservices-zlib-zstream-i.md) | Yes | For details, see [ZStream<sup>12+</sup>](arkts-basicservices-zlib-zstream-i.md). |
-| windowBits | number | Yes | Memory window size. The value is restricted in certain range based on the data formats. The options are as follows:<br>Zlib: [1, 15]<br>Gzip: (15, +∞)<br>Raw Deflate: [-15, -1] |
+| windowBits | number | Yes | Memory window size. The value is restricted in certain range based on the data formats. The options are as follows:<br>Zlib: [8, 15]<br>Gzip: [24, 31]<br>Raw Deflate: [-15, -8] |
 
 **Return value:**
 
@@ -2719,7 +2698,7 @@ Decompresses the compressed data into the raw data. This API uses a promise to r
 | --- | --- | --- | --- |
 | dest | ArrayBuffer | Yes | Destination buffer. |
 | source | ArrayBuffer | Yes | Source buffer. |
-| sourceLen | number | No | Length of the source data. The default value is **0**. |
+| sourceLen | number | No | Length of the source data, in bytes. Defaults to source.byteLength. |
 
 **Return value:**
 

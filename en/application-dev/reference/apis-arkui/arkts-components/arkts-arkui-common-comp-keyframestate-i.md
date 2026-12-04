@@ -12,24 +12,6 @@ Provides keyframe configuration options.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## event
-
-```TypeScript
-event: () => void
-```
-
-Closure function of the state at the time of the keyframe, that is, the state to be reached at the time of the keyframe.
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-KeyframeState-event: () => void--><!--Device-KeyframeState-event: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## curve
 
 ```TypeScript
@@ -86,5 +68,25 @@ Value range: [0, +∞)
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-KeyframeState-duration: number--><!--Device-KeyframeState-duration: number-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## event
+
+```TypeScript
+event: () => void
+```
+
+Closure function of the state at the time of the keyframe, that is, the state to be reached at the time of the keyframe.
+
+**Type:** () =&gt; void
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-KeyframeState-event: () => void--><!--Device-KeyframeState-event: () => void-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

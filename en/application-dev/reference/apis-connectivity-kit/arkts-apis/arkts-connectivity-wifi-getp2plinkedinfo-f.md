@@ -32,24 +32,6 @@ Obtains P2P connection information. This API uses a promise to return the result
 | --- | --- |
 | Promise&lt;[WifiP2pLinkedInfo](arkts-connectivity-wifi-wifip2plinkedinfo-i.md)&gt; | Promise used to return the P2P link information. |
 
-**Examples**
-
-```TypeScript
-import wifi from '@ohos.wifi';
-
-wifi.getP2pLinkedInfo((err, data:wifi.WifiP2pLinkedInfo) => {
-   if (err) {
-       console.error("get p2p linked info error");
-       return;
-   }
-  console.info("get wifi p2p linked info: " + JSON.stringify(data));
-});
-
-wifi.getP2pLinkedInfo().then(data => {
-  console.info("get wifi p2p linked info: " + JSON.stringify(data));
-});
-```
-
 
 ## getP2pLinkedInfo
 
@@ -79,4 +61,18 @@ Obtains P2P connection information. This API uses an asynchronous callback to re
 
 **Examples**
 
-See [getP2pLinkedInfo](#getp2plinkedinfo)
+```TypeScript
+import wifi from '@ohos.wifi';
+
+wifi.getP2pLinkedInfo((err, data:wifi.WifiP2pLinkedInfo) => {
+   if (err) {
+       console.error("get p2p linked info error");
+       return;
+   }
+  console.info("get wifi p2p linked info: " + JSON.stringify(data));
+});
+
+wifi.getP2pLinkedInfo().then(data => {
+  console.info("get wifi p2p linked info: " + JSON.stringify(data));
+});
+```

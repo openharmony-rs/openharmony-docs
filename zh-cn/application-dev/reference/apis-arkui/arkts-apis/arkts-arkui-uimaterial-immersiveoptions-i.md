@@ -64,9 +64,9 @@ Text组件的[fontColor](../arkts-components/arkts-arkui-text-comp-attribute.md#
 
 Button组件的[fontColor](../arkts-components/arkts-arkui-button-comp-attribute.md#fontcolor)，
 
-SymbolGlyph组件的[fontColor](../arkts-components/arkts-arkui-symbolglyph-comp-attribute.md#fontcolor-1)，
+SymbolGlyph组件的[fontColor](../arkts-components/arkts-arkui-symbolglyph-comp-attribute.md#fontcolor)，
 
-Image组件的[fillColor](../arkts-components/arkts-arkui-image-comp-attribute.md#fillcolor-1)，
+Image组件的[fillColor](../arkts-components/arkts-arkui-image-comp-attribute.md#fillcolor)，
 
 Search组件的[placeholderColor](../arkts-components/arkts-arkui-search-comp-attribute.md#placeholdercolor)、[fontColor](../arkts-components/arkts-arkui-search-comp-attribute.md#fontcolor)，[searchIcon](../arkts-components/arkts-arkui-search-comp-attribute.md#searchicon)中的图标颜色、[cancelButton](../arkts-components/arkts-arkui-search-comp-attribute.md#cancelbutton)中的图标颜色、[caretStyle](../arkts-components/arkts-arkui-search-comp-attribute.md#caretstyle)中的光标颜色，[searchButton](../arkts-components/arkts-arkui-search-comp-attribute.md#searchbutton) 中的按钮颜色，
 

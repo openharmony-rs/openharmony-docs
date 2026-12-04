@@ -44,38 +44,3 @@ function getAllDesktopShortcutInfo(userId: number): Promise<Array<ShortcutInfo>>
 | [202](../../errorcode-universal.md#202-非系统应用调用系统-api) | Permission denied, non-system app called system api. |
 | [401](../../errorcode-universal.md#401-函数参数数量或参数类型不匹配) | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
 | [17700004](../errorcode-bundle.md#17700004-指定的用户不存在) | The specified user ID is not found. |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-import { shortcutManager } from '@kit.AbilityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct ShortcutExample {
-  build() {
-    Column({ space: 20 }) {
-      Row({ space: 20 }) {
-        Button('getall').onClick(() => {
-          try {
-            shortcutManager.getAllDesktopShortcutInfo(100)
-              .then((data: shortcutManager.ShortcutInfo[]) => {
-                console.info("Shortcut data is " + JSON.stringify(data));
-              }).catch((err: BusinessError) => {
-              console.error(`getAllDesktopShortcutInfo errData is errCode:${err.code}  message:${err.message}`);
-            });
-          } catch (error) {
-            let code = (error as BusinessError).code;
-            let message = (error as BusinessError).message;
-            console.error(`getAllDesktopShortcutInfo error is errCode:${code}  message:${message}`);
-          }
-        })
-      }
-    }
-  }
-}
-```
-
-<!--DelEnd-->

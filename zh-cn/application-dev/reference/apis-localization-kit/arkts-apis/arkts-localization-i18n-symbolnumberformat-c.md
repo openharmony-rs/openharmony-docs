@@ -45,19 +45,6 @@ public constructor(locale?: Intl.Locale, options?: SymbolNumberFormatOptions)
 | locale | [Intl.Locale](arkts-localization-intl-locale-c.md) | 否 | 区域对象。默认值：系统区域对象。 |
 | options | [SymbolNumberFormatOptions](arkts-localization-i18n-symbolnumberformatoptions-i.md) | 否 | 自定义数字格式化符号的配置项。默认值：区域默认的符号。 |
 
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-```
-
 ## format
 
 ```TypeScript
@@ -87,20 +74,6 @@ public format(value: number | bigint): string
 | 类型 | 说明 |
 | --- | --- |
 | string | 使用自定义符号的数字字符串。 |
-
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.format(10); // result = '1(0)天'
-```
 
 ## formatRange
 
@@ -133,20 +106,6 @@ public formatRange(startRange: number, endRange: number): string
 | --- | --- |
 | string | 使用自定义符号的数字范围字符串。 |
 
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.formatRange(10, 20); // result = '1(0)-2(0)天'
-```
-
 ## formatRangeToParts
 
 ```TypeScript
@@ -178,20 +137,6 @@ public formatRangeToParts(startRange: number, endRange: number): Intl.NumberForm
 | --- | --- |
 | Intl.NumberFormatPart[] | 使用自定义符号的数字元素数组。 |
 
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.formatRangeToParts(10, 20); // result[0].type = 'integer'
-```
-
 ## formatToParts
 
 ```TypeScript
@@ -221,20 +166,6 @@ public formatToParts(value?: number | bigint): Intl.NumberFormatPart[]
 | 类型 | 说明 |
 | --- | --- |
 | Intl.NumberFormatPart[] | 使用自定义符号的数字元素数组。 |
-
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.formatToParts(10); // result[0].type = 'integer'
-```
 
 ## parse
 
@@ -273,16 +204,6 @@ public parse(text: string, lenientMode: boolean): number
 | --- | --- |
 | [8900001](../errorcode-i18n.md#8900001-参数校验错误) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale);
-let result = formatter.parse('125 米', false); // result = 125
-```
-
 ## resolvedOptions
 
 ```TypeScript
@@ -306,17 +227,3 @@ public resolvedOptions(): ResolvedSymbolNumberFormatOptions
 | 类型 | 说明 |
 | --- | --- |
 | [ResolvedSymbolNumberFormatOptions](arkts-localization-i18n-resolvedsymbolnumberformatoptions-i.md) | 自定义符号数字格式化对象配置项的解析结果。 |
-
-**示例**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolNumberFormat(locale, {
-  style: 'unit',
-  unit: 'day',
-  zero: '(0)'
-});
-let result = formatter.resolvedOptions(); // result.style = 'unit', result.unit = 'day', result.zero = '(0)'
-```

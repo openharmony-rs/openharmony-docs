@@ -22,147 +22,6 @@ Inherits from [CalendarOptions](arkts-arkui-calendarpicker-comp-calendaroptions-
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
-## onCancel
-
-```TypeScript
-onCancel?: VoidCallback
-```
-
-Callback invoked when the **Cancel** button in the dialog box is tapped.
-
-**Since:** 10
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 11.
-
-<!--Device-CalendarDialogOptions-onCancel?: VoidCallback--><!--Device-CalendarDialogOptions-onCancel?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidAppear
-
-```TypeScript
-onDidAppear?: VoidCallback
-```
-
-Event callback after the dialog box is shown.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;
-> (onAccept/onCancel/onChange) &gt;>
-**onWillDisappear** &gt;  
-> **onDidDisappear**.
-2. Callback events that change the display effect set in **onDidAppear** take effect when **show** is called
-again.
-3. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may
-take effect before **onDidAppear**.
-4. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
-
-**Selection guidance:**
-
-- **onWillAppear**: suitable for preparing data and resetting the state before the dialog box is displayed.  
-- **onDidAppear**: suitable for performing animations, initiating network requests, and setting focus after the  
-dialog box is fully displayed, that is, operations that require the dialog box to be visible.  
-- **onWillDisappear**: suitable for saving data, cleaning up resources, and canceling network requests before the  
-dialog box disappears.  
-- **onDidDisappear**: suitable for performing cleanup, resetting the state, and restoring other UI after the dialog  
-box fully disappears.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onDidDisappear
-
-```TypeScript
-onDidDisappear?: VoidCallback
-```
-
-Event callback after the dialog box disappears.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;
-> (onAccept/onCancel/onChange) &gt;>
-**onWillDisappear** &gt;  
-> **onDidDisappear**.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillAppear
-
-```TypeScript
-onWillAppear?: VoidCallback
-```
-
-Event callback before the dialog box display animation.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;
-> (onAccept/onCancel/onChange) &gt;>
-**onWillDisappear** &gt;  
-> **onDidDisappear**.
-2. Callback events that change the dialog box display effect set in **onWillAppear** take effect when the
-dialog box is shown again.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## onWillDisappear
-
-```TypeScript
-onWillDisappear?: VoidCallback
-```
-
-Event callback before the dialog box exit animation.
-
-**NOTE:** 
-
-1. The normal timing sequence is: **onWillAppear** &gt;  
-> **onDidAppear** &gt;>
-(**onAccept**\/**onCancel**\/**onChange**) &gt;  
-> **onWillDisappear** &gt;
-> **onDidDisappear**.
-2. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may
-take effect before **onDidAppear**.
-
-**Since:** 12
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## acceptButtonStyle
 
 ```TypeScript
@@ -198,7 +57,7 @@ adaptToHandedness?: HandednessFollowMode
 
 Whether and how the dialog adapts to the handedness. FOLLOW_ANCHOR: the dialog is offset towards the position of the component that triggers it (the last interacted component); falls back to the current layout when no trigger component exists. FOLLOW_GRIP_HAND: the dialog is offset towards the grip hand (the hand holding the device, distinguished from the operating hand) reported by the awareness platform; falls back to the current layout when unavailable.
 
-**Type:** HandednessFollowMode
+**Type:** [HandednessFollowMode](../arkts-apis/arkts-arkui-arkui-dialog-handednessfollowmode-e.md)
 
 **Default:** HandednessFollowMode.NONE
 
@@ -457,7 +316,7 @@ Callback invoked when the **OK** button in the dialog box is tapped.
 
 The parameter of the callback indicates the selected date.
 
-**Type:** Callback&lt;Date&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **Since:** 10
 
@@ -466,6 +325,26 @@ The parameter of the callback indicates the selected date.
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-CalendarDialogOptions-onAccept?: Callback<Date>--><!--Device-CalendarDialogOptions-onAccept?: Callback<Date>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onCancel
+
+```TypeScript
+onCancel?: VoidCallback
+```
+
+Callback invoked when the **Cancel** button in the dialog box is tapped.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 10
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 11.
+
+<!--Device-CalendarDialogOptions-onCancel?: VoidCallback--><!--Device-CalendarDialogOptions-onCancel?: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -479,7 +358,7 @@ Callback invoked when the selected date in the dialog box changes.
 
 The parameter of the callback indicates the selected date.
 
-**Type:** Callback&lt;Date&gt;
+**Type:** [Callback](arkts-arkui-common-comp-callback-i.md)&lt;Date&gt;
 
 **Since:** 10
 
@@ -488,6 +367,137 @@ The parameter of the callback indicates the selected date.
 **Atomic service API:** This API can be used in atomic services since API version 11.
 
 <!--Device-CalendarDialogOptions-onChange?: Callback<Date>--><!--Device-CalendarDialogOptions-onChange?: Callback<Date>-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidAppear
+
+```TypeScript
+onDidAppear?: VoidCallback
+```
+
+Event callback after the dialog box is shown.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;
+> (onAccept/onCancel/onChange) &gt;>
+**onWillDisappear** &gt;  
+> **onDidDisappear**.
+2. Callback events that change the display effect set in **onDidAppear** take effect when **show** is called
+again.
+3. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may
+take effect before **onDidAppear**.
+4. When the dialog box is closed before its entrance animation is complete, this callback is not triggered.
+
+**Selection guidance:**
+
+- **onWillAppear**: suitable for preparing data and resetting the state before the dialog box is displayed.  
+- **onDidAppear**: suitable for performing animations, initiating network requests, and setting focus after the  
+dialog box is fully displayed, that is, operations that require the dialog box to be visible.  
+- **onWillDisappear**: suitable for saving data, cleaning up resources, and canceling network requests before the  
+dialog box disappears.  
+- **onDidDisappear**: suitable for performing cleanup, resetting the state, and restoring other UI after the dialog  
+box fully disappears.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidAppear?: VoidCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onDidDisappear
+
+```TypeScript
+onDidDisappear?: VoidCallback
+```
+
+Event callback after the dialog box disappears.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;
+> (onAccept/onCancel/onChange) &gt;>
+**onWillDisappear** &gt;  
+> **onDidDisappear**.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onDidDisappear?: VoidCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillAppear
+
+```TypeScript
+onWillAppear?: VoidCallback
+```
+
+Event callback before the dialog box display animation.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;
+> (onAccept/onCancel/onChange) &gt;>
+**onWillDisappear** &gt;  
+> **onDidDisappear**.
+2. Callback events that change the dialog box display effect set in **onWillAppear** take effect when the
+dialog box is shown again.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillAppear?: VoidCallback-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onWillDisappear
+
+```TypeScript
+onWillDisappear?: VoidCallback
+```
+
+Event callback before the dialog box exit animation.
+
+**NOTE:** 
+
+1. The normal timing sequence is: **onWillAppear** &gt;  
+> **onDidAppear** &gt;>
+(**onAccept**\/**onCancel**\/**onChange**) &gt;  
+> **onWillDisappear** &gt;
+> **onDidDisappear**.
+2. When the dialog box is rapidly and consecutively triggered to pop up and close, **onWillDisappear** may
+take effect before **onDidAppear**.
+
+**Type:** [VoidCallback](../arkts-apis/arkts-arkui-voidcallback-t.md)
+
+**Since:** 12
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback--><!--Device-CalendarDialogOptions-onWillDisappear?: VoidCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 

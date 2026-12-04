@@ -42,4 +42,5 @@ onClick(event: PasteButtonCallback)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| event | [function](../../apis-arkts/arkts-apis/arkts-arkts-taskpool-task-c.md) | 是 | 点击事件的回调函数，用于处理粘贴控件点击后的授权结果。<br>从API version 10-17时, 参数类型为 (event: [ClickEvent](arkts-arkui-common-comp-clickevent-i.md), result: [PasteButtonOnClickResult](arkts-arkui-pastebutton-comp-pastebuttononclickresult-e.md)) =&gt; void.<br>**适用版本：** 10 - 17 |
 | event | [PasteButtonCallback](arkts-arkui-pastebutton-comp-pastebuttoncallback-t.md) | 是 | 点击事件的回调函数，用于处理粘贴控件点击后的授权结果。<br>从API version 18开始，统一使用[PasteButtonCallback](arkts-arkui-pastebutton-comp-pastebuttoncallback-t.md)，可额外获取error信息。<br>**适用版本：** 18 |

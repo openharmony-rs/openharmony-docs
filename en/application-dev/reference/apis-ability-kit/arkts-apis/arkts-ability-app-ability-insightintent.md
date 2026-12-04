@@ -49,10 +49,17 @@ import { insightIntent } from '@kit.AbilityKit';
 | [InteractionUI](arkts-ability-insightintent-interactionui-i-sys.md) | Defines the base information of the interaction UI to be displayed after the current intent execution completes. This is a base class. Use its subclasses such as [InteractionModalUIExtension](arkts-ability-insightintent-interactionmodaluiextension-i-sys.md) in practice. |
 <!--DelEnd-->
 
+### Types
+
+| Name | Description |
+| --- | --- |
+| [CancelListenerCallback](arkts-ability-insightintent-cancellistenercallback-t.md) | Defines the cancellation listener callback for intent execution. It is registered through [setOnCancelListener](arkts-ability-app-ability-insightintentexecutor-insightintentcancellationsignal-c.md#setoncancellistener). |
+
 ### Enums
 
 | Name | Description |
 | --- | --- |
+| [CancelReason](arkts-ability-insightintent-cancelreason-e.md) | Enumerates the reasons for intent execution cancellation. The reasons are shared by both the caller and the implementer: the implementer receives the reason through the cancellation listener of the cancellation signal passed to the [InsightIntentExecutor](arkts-ability-app-ability-insightintentexecutor-insightintentexecutor-c.md) execution entry. |
 | [ExecuteMode](arkts-ability-insightintent-executemode-e.md) | Intent execution mode. Indicates the mode passed when a system entry triggers intent execution. The execution modes supported by each intent are defined during intent development. |
 | [QueryType](arkts-ability-insightintent-querytype-e.md) | Enum for query entity mode. |
 | [ReturnMode](arkts-ability-insightintent-returnmode-e.md) | Enumerates the modes that define how the execution result of an intent is returned to the intent initiator. |

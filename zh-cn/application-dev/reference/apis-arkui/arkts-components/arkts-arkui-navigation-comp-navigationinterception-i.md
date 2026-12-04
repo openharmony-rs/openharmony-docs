@@ -75,6 +75,8 @@ didShow?: InterceptionShowCallback
 
 页面跳转后回调。在该回调中操作栈在下一次跳转中刷新。
 
+**类型：** [InterceptionShowCallback](arkts-arkui-navigation-comp-interceptionshowcallback-t.md)
+
 **起始版本：** 12
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -92,6 +94,8 @@ interception?: InterceptionCallback
 ```
 
 页面跳转前的回调，允许操作栈，在当前跳转中生效。拦截的页面不会被创建。
+
+**类型：** [InterceptionCallback](arkts-arkui-navigation-comp-interceptioncallback-t.md)
 
 **起始版本：** 22
 
@@ -111,6 +115,8 @@ modeChange?: InterceptionModeCallback
 
 Navigation单双栏显示状态发生变更时触发该回调。
 
+**类型：** [InterceptionModeCallback](arkts-arkui-navigation-comp-interceptionmodecallback-t.md)
+
 **起始版本：** 12
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -128,6 +134,8 @@ willShow?: InterceptionShowCallback
 ```
 
 页面跳转前的回调，允许操作栈，在当前跳转中生效。拦截的页面会被创建。
+
+**类型：** [InterceptionShowCallback](arkts-arkui-navigation-comp-interceptionshowcallback-t.md)
 
 **起始版本：** 12
 

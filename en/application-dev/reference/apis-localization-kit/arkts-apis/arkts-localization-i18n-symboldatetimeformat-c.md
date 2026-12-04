@@ -51,18 +51,6 @@ A constructor used to create a SymbolDateTimeFormat object.
 | --- | --- |
 | [8900001](../errorcode-i18n.md#8900001-parameter-verification-error) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  timeStyle: 'short',
-  amPMSymbol: ['AM', 'PM']
-});
-```
-
 ## format
 
 ```TypeScript
@@ -92,19 +80,6 @@ Formats the date and time.
 | Type | Description |
 | --- | --- |
 | string | The formatted date and time string. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  timeStyle: 'short',
-  amPMSymbol: ['AM', 'PM']
-});
-let result = formatter.format(new Date(2026, 3, 26, 14, 20, 0)); // result = '2:20 AM'
-```
 
 ## formatRange
 
@@ -136,21 +111,6 @@ Formats date and time ranges.
 | Type | Description |
 | --- | --- |
 | string | A date string formatted based on the specified locale. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  timeStyle: 'short',
-  amPMSymbol: ['AM', 'PM']
-});
-let startDate = new Date(2026, 3, 27, 14, 20, 0);
-let endDate = new Date(2026, 3, 27, 18, 20, 0);
-let result = formatter.formatRange(startDate, endDate); // result = '2:20 PM–6:20 PM'
-```
 
 ## formatRangeToParts
 
@@ -184,21 +144,6 @@ Formats a date time range to Parts.
 | --- | --- |
 | [Intl.DateTimeRangeFormatPart](../../apis-default/arkts-apis/arkts-intl-datetimerangeformatpart-i.md)[] | Locale formatted DateTimeRangeFormatPart array. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  timeStyle: 'short',
-  amPMSymbol: ['AM', 'PM']
-});
-let startDate = new Date(2026, 3, 27, 14, 20, 0);
-let endDate = new Date(2026, 3, 27, 18, 20, 0);
-let parts = formatter.formatRangeToParts(startDate, endDate); // parts[0].type = 'dayPeriod'
-```
-
 ## formatToParts
 
 ```TypeScript
@@ -228,19 +173,6 @@ Formats a date to parts.
 | Type | Description |
 | --- | --- |
 | [Intl.DateTimeFormatPart](../../apis-default/arkts-apis/arkts-intl-datetimeformatpart-i.md)[] | Locale formatted DateTimeFormatPart array. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  timeStyle: 'short',
-  amPMSymbol: ['AM', 'PM']
-});
-let parts = formatter.formatToParts(new Date(2026, 3, 26, 14, 20, 0)); // parts[0].type = 'dayPeriod'
-```
 
 ## parse
 
@@ -279,18 +211,6 @@ Parse a date time localized string to Unix timestamp. Unix timestamp, indicating
 | --- | --- |
 | [8900001](../errorcode-i18n.md#8900001-parameter-verification-error) | Invalid parameter. Possible causes: Parameter verification failed. |
 
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  dateStyle: 'full'
-});
-let result = formatter.parse ('Sunday, May 10, 2026', false); // result = 1778342400000
-```
-
 ## resolvedOptions
 
 ```TypeScript
@@ -314,16 +234,3 @@ Obtains the options for creating a SymbolDateTimeFormat object. This will allow 
 | Type | Description |
 | --- | --- |
 | [ResolvedSymbolDateTimeFormatOptions](arkts-localization-i18n-resolvedsymboldatetimeformatoptions-i.md) | Symbol options for SymbolDateTimeFormat. |
-
-**Examples**
-
-```TypeScript
-import { i18n } from '@kit.LocalizationKit';
-
-let locale = new Intl.Locale('zh-Hans-CN');
-let formatter = new i18n.SymbolDateTimeFormat(locale, {
-  timeStyle: 'short',
-  amPMSymbol: ['AM', 'PM']
-});
-let options = formatter.resolvedOptions(); // options.timeStyle = 'short', options.amPMSymbol = ['AM', 'PM']
-```

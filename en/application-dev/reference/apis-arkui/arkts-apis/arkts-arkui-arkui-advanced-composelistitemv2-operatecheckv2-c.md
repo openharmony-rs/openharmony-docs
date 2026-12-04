@@ -44,32 +44,6 @@ A constructor used to create an **OperateCheckV2** object.
 | --- | --- | --- | --- |
 | options | [OperateCheckV2Options](arkts-arkui-arkui-advanced-composelistitemv2-operatecheckv2options-i.md) | No | Attribute configuration for the right element of the list item, which can be Switch, CheckBox, or Radio.<br>If this parameter is not set or is set to **undefined**, an object is created based on the default effect of each attribute. |
 
-## onChange
-
-```TypeScript
-public onChange?: OnChangeCallback
-```
-
-Callback triggered when the selection state of the right element Switch, CheckBox, or Radio of the list item changes.
-
-The value **true** indicates that the state changes from not selected to selected.
-
-The value **false** indicates that the state changes from selected to not selected.
-
-If this attribute is not set or is set to **undefined**, the callback is not triggered when the state changes.
-
-**Since:** 26.0.0
-
-**Decorator:** @Trace
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
-
-<!--Device-OperateCheckV2-public onChange?: OnChangeCallback--><!--Device-OperateCheckV2-public onChange?: OnChangeCallback-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
 ## accessibilityDescription
 
 ```TypeScript
@@ -179,5 +153,33 @@ The value **false** indicates not selected.
 **Atomic service API:** This API can be used in atomic services since API version 26.0.0.
 
 <!--Device-OperateCheckV2-public isCheck?: boolean--><!--Device-OperateCheckV2-public isCheck?: boolean-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
+## onChange
+
+```TypeScript
+public onChange?: OnChangeCallback
+```
+
+Callback triggered when the selection state of the right element Switch, CheckBox, or Radio of the list item changes.
+
+The value **true** indicates that the state changes from not selected to selected.
+
+The value **false** indicates that the state changes from selected to not selected.
+
+If this attribute is not set or is set to **undefined**, the callback is not triggered when the state changes.
+
+**Type:** [OnChangeCallback](arkts-arkui-onchangecallback-t.md)
+
+**Since:** 26.0.0
+
+**Decorator:** @Trace
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+<!--Device-OperateCheckV2-public onChange?: OnChangeCallback--><!--Device-OperateCheckV2-public onChange?: OnChangeCallback-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

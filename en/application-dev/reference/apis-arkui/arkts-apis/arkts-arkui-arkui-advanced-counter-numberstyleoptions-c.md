@@ -22,6 +22,32 @@ Inherits from [InlineStyleOptions](arkts-arkui-arkui-advanced-counter-inlinestyl
 import { CounterComponent, CounterOptions, CounterType, DateData } from '@kit.ArkUI';
 ```
 
+## label
+
+```TypeScript
+label?: ResourceStr
+```
+
+Label text of the Counter.
+
+Usage scenario: pass this parameter when you need to display descriptive text (such as 'Price', 'Quantity', etc.) next to the Counter.
+
+Default value: ''
+
+If the value is **undefined**, the default value is used.
+
+**Type:** [ResourceStr](arkts-arkui-resourcestr-t.md)
+
+**Since:** 11
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 12.
+
+<!--Device-NumberStyleOptions-label?: ResourceStr--><!--Device-NumberStyleOptions-label?: ResourceStr-End-->
+
+**System capability:** SystemCapability.ArkUI.ArkUI.Full
+
 ## onBlurDecrease
 
 ```TypeScript
@@ -35,6 +61,8 @@ Usage scenario: pass this callback when you need to perform custom operations (s
 Default value: the callback is not triggered when the decrease button loses focus.
 
 If the value is **undefined**, the default value is used.
+
+**Type:** () =&gt; void
 
 **Since:** 11
 
@@ -60,6 +88,8 @@ Default value: the callback is not triggered when the increase button loses focu
 
 If the value is **undefined**, the default value is used.
 
+**Type:** () =&gt; void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.
@@ -83,6 +113,8 @@ Usage scenario: pass this callback when you need to perform custom operations (s
 Default value: the callback is not triggered when the decrease button gains focus.
 
 If the value is **undefined**, the default value is used.
+
+**Type:** () =&gt; void
 
 **Since:** 11
 
@@ -108,6 +140,8 @@ Default value: the callback is not triggered when the increase button gains focu
 
 If the value is **undefined**, the default value is used.
 
+**Type:** () =&gt; void
+
 **Since:** 11
 
 **Model restriction:** This API can be used only in the stage model.
@@ -115,31 +149,5 @@ If the value is **undefined**, the default value is used.
 **Atomic service API:** This API can be used in atomic services since API version 12.
 
 <!--Device-NumberStyleOptions-onFocusIncrease?: () => void--><!--Device-NumberStyleOptions-onFocusIncrease?: () => void-End-->
-
-**System capability:** SystemCapability.ArkUI.ArkUI.Full
-
-## label
-
-```TypeScript
-label?: ResourceStr
-```
-
-Label text of the Counter.
-
-Usage scenario: pass this parameter when you need to display descriptive text (such as 'Price', 'Quantity', etc.) next to the Counter.
-
-Default value: ''
-
-If the value is **undefined**, the default value is used.
-
-**Type:** [ResourceStr](arkts-arkui-resourcestr-t.md)
-
-**Since:** 11
-
-**Model restriction:** This API can be used only in the stage model.
-
-**Atomic service API:** This API can be used in atomic services since API version 12.
-
-<!--Device-NumberStyleOptions-label?: ResourceStr--><!--Device-NumberStyleOptions-label?: ResourceStr-End-->
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full

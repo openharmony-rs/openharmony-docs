@@ -30,37 +30,3 @@ function request(param: RequestParameterForStage, callback: AsyncCallback<Reques
 | --- | --- | --- | --- |
 | param | [RequestParameterForStage](arkts-arkui-plugincomponentmanager-requestparameterforstage-i-sys.md) | 是 | 组件模板的详细请求信息。 |
 | callback | [AsyncCallback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-asynccallback-i.md)&lt;[RequestCallbackParameters](arkts-arkui-plugincomponentmanager-requestcallbackparameters-i.md)&gt; | 是 | 此次请求的异步回调，通过回调接口的参数返回请求响应的数据。 |
-
-<!--Del-->
-**示例**
-
-```TypeScript
-import { pluginComponentManager } from '@kit.ArkUI';
-
-pluginComponentManager.request(
-  {
-    want: {
-      bundleName: "com.example.provider",
-      abilityName: "com.example.provider.MainAbility",
-    },
-    name: "plugintemplate",
-    data: {
-      "key_1": "plugin component test",
-      "key_2": 1111111,
-    },
-    jsonPath: "",
-  },
-  (err, data) => {
-    if (err) {
-      console.error(`request_callback: err.code = ${err.code}, err.message = ${err.message}`);
-      return;
-    }
-    console.info("request_callback: componentTemplate.ability=" + data.componentTemplate.ability);
-    console.info("request_callback: componentTemplate.source=" + data.componentTemplate.source);
-    console.info("request_callback: data=" + JSON.stringify(data.data));
-    console.info("request_callback: extraData=" + JSON.stringify(data.extraData));
-  }
-)
-```
-
-<!--DelEnd-->

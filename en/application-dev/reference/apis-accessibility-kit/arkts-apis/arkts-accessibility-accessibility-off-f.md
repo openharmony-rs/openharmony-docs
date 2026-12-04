@@ -30,6 +30,7 @@ Unsubscribes from the state changes of the accessibility application. This API u
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | type | 'accessibilityStateChange' | Yes | Event type, which is set to **'accessibilityStateChange'** in this API. |
+| callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;boolean&gt; | No | Callback used to unregister. It must be consistent with the callback used in [accessibility.on('accessibilityStateChange')](arkts-accessibility-accessibility-on-f.md#onaccessibilitystatechange). If this parameter is not specified, listening will be disabled for all callbacks corresponding to the specified type.<br>**Since:** 7 - 19 |
 | callback | [Callback](../../apis-basic-services-kit/arkts-apis/arkts-basicservices-base-callback-i.md)&lt;boolean&gt; | No | Callback used to unregister. It must be consistent with the callback used in [accessibility.on('accessibilityStateChange')](arkts-accessibility-accessibility-on-f.md#onaccessibilitystatechange). If this parameter is not specified, listening will be disabled for all callbacks corresponding to the specified type.<br>**Since:** 20 |
 
 **Error codes:**

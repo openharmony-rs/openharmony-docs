@@ -44,7 +44,7 @@ curve?: Curve | ICurve
 
 Scrolling curve.
 
-**Type:** Curve &#124; ICurve
+**Type:** Curve &#124; [ICurve](arkts-arkui-common-comp-icurve-i.md)
 
 **Default:** Curve.Ease
 

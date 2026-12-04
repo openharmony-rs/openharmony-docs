@@ -384,7 +384,7 @@ Telex phone, the default value is **15**.
 static readonly NUM_TTY_TDD: 16
 ```
 
-Teletypewriter (TTY) or Test Driven Development (TDD) phone, the default value is **16**.
+Teletypewriter (TTY) or Telecommunications Device for the Deaf (TDD) phone, the default value is **16**.
 
 **Type:** 16
 

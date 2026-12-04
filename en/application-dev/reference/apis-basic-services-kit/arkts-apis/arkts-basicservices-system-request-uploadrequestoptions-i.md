@@ -34,6 +34,8 @@ complete?: () => void
 
 Called when the execution is completed.
 
+**Type:** () =&gt; void
+
 **Since:** 3
 
 **Deprecated since:** 9
@@ -43,55 +45,6 @@ Called when the execution is completed.
 <!--Device-UploadRequestOptions-complete?: () => void--><!--Device-UploadRequestOptions-complete?: () => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Upload
-
-## fail
-
-```TypeScript
-fail?: (data: any, code: number) => void
-```
-
-Called when uploading fails.
-
-**Since:** 3
-
-**Deprecated since:** 9
-
-**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
-
-<!--Device-UploadRequestOptions-fail?: (data: any, code: number) => void--><!--Device-UploadRequestOptions-fail?: (data: any, code: number) => void-End-->
-
-**System capability:** SystemCapability.MiscServices.Upload
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | any | Yes |  |
-| code | number | Yes |  |
-
-## success
-
-```TypeScript
-success?: (data: UploadResponse) => void
-```
-
-Called when the files are uploaded successfully.
-
-**Since:** 3
-
-**Deprecated since:** 9
-
-**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
-
-<!--Device-UploadRequestOptions-success?: (data: UploadResponse) => void--><!--Device-UploadRequestOptions-success?: (data: UploadResponse) => void-End-->
-
-**System capability:** SystemCapability.MiscServices.Upload
-
-**Parameters:**
-
-| Name | Type | Mandatory | Description |
-| --- | --- | --- | --- |
-| data | [UploadResponse](arkts-basicservices-system-request-uploadresponse-i.md) | Yes |  |
 
 ## data
 
@@ -110,6 +63,26 @@ Form data in the request body.
 **Substitutes:** [data](arkts-basicservices-agent-config-i.md#data)
 
 <!--Device-UploadRequestOptions-data?: Array<RequestData>--><!--Device-UploadRequestOptions-data?: Array<RequestData>-End-->
+
+**System capability:** SystemCapability.MiscServices.Upload
+
+## fail
+
+```TypeScript
+fail?: (data: any, code: number) => void
+```
+
+Called when uploading fails.
+
+**Type:** (data: any, code: number) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 9
+
+**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
+
+<!--Device-UploadRequestOptions-fail?: (data: any, code: number) => void--><!--Device-UploadRequestOptions-fail?: (data: any, code: number) => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Upload
 
@@ -170,6 +143,26 @@ Request methods available: POST and PUT. The default value is POST.
 **Substitutes:** [method](arkts-basicservices-agent-config-i.md#method)
 
 <!--Device-UploadRequestOptions-method?: string--><!--Device-UploadRequestOptions-method?: string-End-->
+
+**System capability:** SystemCapability.MiscServices.Upload
+
+## success
+
+```TypeScript
+success?: (data: UploadResponse) => void
+```
+
+Called when the files are uploaded successfully.
+
+**Type:** (data: UploadResponse) =&gt; void
+
+**Since:** 3
+
+**Deprecated since:** 9
+
+**Substitutes:** [on](arkts-basicservices-agent-task-i.md#on)
+
+<!--Device-UploadRequestOptions-success?: (data: UploadResponse) => void--><!--Device-UploadRequestOptions-success?: (data: UploadResponse) => void-End-->
 
 **System capability:** SystemCapability.MiscServices.Upload
 

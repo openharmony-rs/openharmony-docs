@@ -26,7 +26,7 @@ import { MarginType, PromptOptions, ExceptionPrompt } from '@kit.ArkUI';
 build(): void
 ```
 
-The build function is a member function that must return an ArkTS component type (Element) to represent the component to be rendered as a user interface.
+build函数是一个成员函数，必须返回一个ArkTS组件类型（Element），用于表示将要渲染为用户界面的组件。
 
 **起始版本：** 11
 
@@ -46,6 +46,8 @@ onActionTextClick?: () => void
 
 点击右侧图标按钮的回调函数。缺省时不执行任何操作。
 
+**类型：** () =&gt; void
+
 **起始版本：** 11
 
 **模型约束：** 此接口仅可在Stage模型下使用。
@@ -63,6 +65,8 @@ onTipClick?: () => void
 ```
 
 点击左侧提示文本的回调函数，缺省时不执行任何操作。
+
+**类型：** () =&gt; void
 
 **起始版本：** 11
 

@@ -37,3 +37,9 @@ This API must be used together with a container component, and the components re
 | keyGenerator | (item: any, index: number) =&gt; string | No | Key generation function. <br>- Generates a unique and stable key value for each data item in the data source `arr`. Developers can customize the key generation rule through this function. For example, when a data item contains a unique identifier, the identifier can be used as the key value to improve rendering performance. When data items may be added, deleted, or reordered, a custom stable key value ensures correct component reuse. If the key value is not unique or persistent, component reuse errors or rendering exceptions may occur. <br>- `item` parameter (optional): data item in the `arr` array. It is recommended that the data type of `item` be consistent with that of `arr`. Otherwise, if the `keyGenerator` contains operations strongly related to the data type, the child component may fail to render properly or even crash at runtime. <br>- `index` parameter (optional): index of the data item in the `arr` array. <br>**Note:** <br>- If this function is omitted, the default key generation function of the framework is `(item: any, index: number) =&gt; { return index + '__' + JSON.stringify(item); }` <br>- The key generation function must not change any component state. |
 
 ## Summary
+
+### Classes
+
+| Name | Description |
+| --- | --- |
+| [ForEachAttribute](arkts-arkui-foreach-comp-attribute.md#foreachattribute) | The [drag-and-drop sorting](arkts-arkui-common-comp-commonmethod-c.md) attribute is supported. |

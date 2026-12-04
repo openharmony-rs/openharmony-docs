@@ -70,4 +70,5 @@ ListItem设置[多态样式](arkts-arkui-common-comp-commonmethod-c.md)时，被
 
 | 参数名 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
+| value | {strokeWidth: Length; color?: ResourceColor; startMargin?: Length; endMargin?: Length;} &#124; null | 是 | <br>**适用版本：** 9 - 17 |
 | value | [ListDividerOptions](arkts-arkui-list-comp-listdivideroptions-i.md) &#124; null | 是 | ListItem分割线样式。<br> 默认值：null<br>**适用版本：** 18 |

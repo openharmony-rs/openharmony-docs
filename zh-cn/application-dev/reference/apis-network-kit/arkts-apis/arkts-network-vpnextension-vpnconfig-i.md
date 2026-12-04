@@ -136,6 +136,28 @@ isIPv6Accepted?: boolean
 
 **系统能力：** SystemCapability.Communication.NetManager.Vpn
 
+## isLocalNetworkRouted
+
+```TypeScript
+isLocalNetworkRouted?: boolean
+```
+
+是否将局域网流量路由到VPN。true表示允许局域网流量通过VPN转发，false表示局域网流量绕过VPN并直接通过物理网卡发送。
+
+> **说明：** 
+> 设置为true时，VPN应用需要在routes中配置覆盖局域网网段（例如10.0.0.0/8、
+> 172.16.0.0/12、192.168.0.0/16、fc00::/7）的路由，否则局域网流量仍会通过物理网络发送。 默认值：false。
+
+**类型：** boolean
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+<!--Device-VpnConfig-isLocalNetworkRouted?: boolean--><!--Device-VpnConfig-isLocalNetworkRouted?: boolean-End-->
+
+**系统能力：** SystemCapability.Communication.NetManager.Vpn
+
 ## mtu
 
 ```TypeScript
