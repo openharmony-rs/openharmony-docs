@@ -7,7 +7,7 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API版本20开始，支持该算法。
+从API版本20开始，支持RSA私钥编码解码。
 
 ## 在CMake脚本中链接相关动态库
 ```txt

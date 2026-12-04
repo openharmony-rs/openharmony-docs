@@ -7,7 +7,7 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API版本20开始，支持该算法。
+从API版本20开始，支持使用DH进行密钥协商。
 
 对应的算法规格请查看[密钥协商算法规格：DH](crypto-key-agreement-overview.md#dh)。
 
