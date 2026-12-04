@@ -25,6 +25,7 @@
 | [InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodProxy *inputMethodProxy)](#oh_inputmethodcontroller_detach) | 将应用从输入法服务解除绑定，关闭交互通道。OH_InputMethodController_Detach后，inputMethodProxy不再有效，不可继续使用 任何通过inputMethodProxy调用的函数（如ShowKeyboard、HideKeyboard、NotifyCursorUpdate等），否则会导致未定义行为或崩溃。 <br> <br>前置条件： <br>- 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext成功绑定输入法，并获得 有效的inputMethodProxy。 <br> <br>调用顺序： <br>- 必须先调用OH_InputMethodController_Attach或OH_InputMethodController_AttachWithUIContext绑定输入法。 <br>- 调用OH_InputMethodController_Detach完成输入法使用后，不能再使用inputMethodProxy。 <br>- OH_InputMethodController_Detach完成后，可安全销毁TextEditorProxy（通过OH_TextEditorProxy_Destroy）。 <br> <br>错误处理： <br>- inputMethodProxy为NULL时返回IME_ERR_NULL_POINTER；无已绑定客户端时返回IME_ERR_DETACHED； inputMethodProxy与当前代理不匹配时返回IME_ERR_PARAMCHECK。客户端内部错误返回IME_ERR_IMCLIENT。 <br>- 重复调用OH_InputMethodController_Detach使用同一个inputMethodProxy可能导致未定义行为，应避免。 <br>- OH_InputMethodController_Detach失败后不应继续使用inputMethodProxy。 <br> <br>生命周期管理： <br>- OH_InputMethodController_Detach后，inputMethodProxy指向的内存由框架释放，调用者不可再使用此指针。 <br>- OH_InputMethodController_Detach后，应用可安全销毁TextEditorProxy，因为输入法不再会通过回调访问TextEditorProxy。 <br>- 建议OH_InputMethodController_Detach成功后立即调用OH_TextEditorProxy_Destroy和OH_AttachOptions_Destroy释放所有 创建的对象。 <br> <br>线程安全：非线程安全，建议在主线程调用。 <br>原生会话任务准入失败或等待超时时，返回IME_ERR_IMCLIENT，且不会执行该任务。 |
 | [InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(char **bundleName, uint32_t *bundleNameLength, char **abilityName, uint32_t *abilityNameLength)](#oh_inputmethod_inputmethodcontroller_getcurrentinputmethod) | 获取当前输入法。 |
 | [InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttext) | 向当前获焦、与输入法应用绑定且处于编辑状态的编辑框发送文本。 |
+| [InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttextwithwindowid) | 向指定窗口所属应用进程的当前获焦、与输入法应用绑定且处于编辑状态的编辑框发送文本。 <br> <br> > **注意**<br><br> <br> > 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已于输入法绑定，仍可成功注入。 |
 
 ## 函数说明
 
@@ -78,7 +79,7 @@ InputMethod_ErrorCode OH_InputMethodController_AttachWithUIContext(ArkUI_Context
 
 | 参数项 | 描述 |
 | -- | -- |
-| ArkUI_ContextHandle context | [in] 输入指针，表示指向ArkUI_Context实例的指针。 <br>**含义/功能：** 指定输入法绑定到哪个UI上下文（页面/窗口），使输入法服务能精确关联到当前活跃的页面。 <br>**使用场景：** 在多窗口或多页面应用中，需要将输入法绑定到特定UI上下文时使用。 <br>**使用后效果：** 输入法事件将发送到与此上下文关联的页面。 <br>**前置条件：** 必须通过ArkUI模块获取有效的ArkUI_ContextHandle。 <br>**NULL指针处理：** 不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。 <br>**生命周期管理：** 需在绑定期间保持ArkUI_Context有效，OH_InputMethodController_Detach前不可销毁对应的UI上下文。 |
+| ArkUI_ContextHandle context | [in] 输入指针，表示指向[ArkUI_Context](../apis-arkui/capi-arkui-nativemodule-arkui-context.md)实例的指针。 <br>**含义/功能：** 指定输入法绑定到哪个UI上下文（页面/窗口），使输入法服务能精确关联到当前活跃的页面。 <br>**使用场景：** 在多窗口或多页面应用中，需要将输入法绑定到特定UI上下文时使用。 <br>**使用后效果：** 输入法事件将发送到与此上下文关联的页面。 <br>**前置条件：** 必须通过ArkUI模块获取有效的ArkUI_ContextHandle。 <br>**NULL指针处理：** 不可为NULL，传入NULL将返回IME_ERR_NULL_POINTER。 <br>**生命周期管理：** 需在绑定期间保持ArkUI_Context有效，OH_InputMethodController_Detach前不可销毁对应的UI上下文。 |
 | [InputMethod_TextEditorProxy](capi-inputmethod-inputmethod-texteditorproxy.md) *textEditorProxy | [in] 输入指针，表示指向InputMethod_TextEditorProxy实例的指针。 <br>**含义/功能：** 与OH_InputMethodController_Attach中的textEditorProxy参数相同，作为应用接收输入法回调通知的通道载 体。使用场景、前置条件、NULL指针处理、 生命周期管理均与OH_InputMethodController_Attach中textEditorProxy参数一致。 |
 | [InputMethod_AttachOptions](capi-inputmethod-inputmethod-attachoptions.md) *options | [in] 输入指针，表示指向InputMethod_AttachOptions实例的指针。含义/功能：与OH_InputMethodController_Attach中的 options参数相同， 用于指定绑定时的行为配置。使用场景、前置条件、NULL指针处理、生命周期管理均与OH_InputMethodController_Attach中options参数 一致。 options必须是有效的AttachOptions句柄；未注册或已失效的值对象句柄返回IME_ERR_PARAMCHECK。 |
 | [InputMethod_InputMethodProxy](capi-inputmethod-inputmethod-inputmethodproxy.md) **inputMethodProxy | [out] 输出双指针，表示指向InputMethod_InputMethodProxy指针的指针。含义/功能、使用场景、双指针说明、NULL 指针处理、内存管理、 相关参数制约均与OH_InputMethodController_Attach中的inputMethodProxy参数一致。 |
@@ -178,5 +179,37 @@ InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint
 | 类型 | 说明 |
 | -- | -- |
 | InputMethod_ErrorCode | 返回一个特定的错误码。<ul> <li>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。请求发送成功，不确认编辑完成。</li> <li>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 参数错误，text为空指针或textLen不合法。</li> <li>[OH_INPUTMETHOD_ERR_PERMISSION_DENIED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 权限验证失败。缺少注入文本所需权限时返回此错误，请申请相应权限后再试。</li> <li>[OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示设备不支持。</li> <li>[IME_ERR_IMCLIENT](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法客户端错误。可能是无合法获焦且绑定的目标，或目标失效。</li> <li>OH_INPUTMETHOD_ERR_EDITABLE - 表示输入法客户端不可编辑。可能是不可编辑的目标客户端。</li> <li>[IME_ERR_IMMS](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法服务错误。可能是服务端异常。</li> </ul> |
+
+### OH_InputMethodController_InjectTextWithWindowId()
+
+```c
+InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)
+```
+
+**描述：**
+
+向指定窗口所属应用进程的当前获焦、与输入法应用绑定且处于编辑状态的编辑框发送文本。 <br> <br> > **注意**<br><br> <br> > 当目标窗口所在应用进程存在多个窗口时，若目标窗口为焦点窗口且该应用已于输入法绑定，仍可成功注入。
+
+<!--Device-InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)--><!--Device-InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)-End-->
+
+**系统能力：** SystemCapability.MiscServices.InputMethodFramework
+
+**需要权限：** ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+
+**起始版本：** 26.1.0
+
+**参数：**
+
+| 参数项 | 描述 |
+| -- | -- |
+| int32_t windowId | [in] 被注入文本的目标窗口id。取值范围为大于等于0的整数。 <br>窗口ID不合法时，返回错误码IME_ERR_PARAMCHECK. <br>窗口ID合法但窗口不存在时，返回错误码OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST. <br>窗口ID合法且存在，但所在应用进程存在多个窗口时，返回错误码OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION. |
+| const char *text | [in] 指向被注入文本字符串的指针，要求为以NULL结尾的UTF-8编码字符串，不可为nullptr，至少有textLen字节可读。 缓冲区由调用方管理，须至少保持有效至函数返回，返回后可释放。 |
+| uint32_t textLen | [in] 注入文本字符串长度（单位：字节），取值范围为[0, 512]，不含末尾终止符。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -- | -- |
+| InputMethod_ErrorCode | 返回一个特定的错误码。<ul> <li>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示成功。请求发送成功，不确认编辑完成。</li> <li>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 参数错误，text为空指针或textLen不合法。</li> <li>[OH_INPUTMETHOD_ERR_PERMISSION_DENIED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 权限验证失败。缺少注入文本所需权限时返回此错误，请申请相应权限后再试。</li> <li>[OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示设备不支持。</li> <li>[IME_ERR_IMCLIENT](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法客户端错误。可能是无合法获焦且绑定的目标，或目标失效。</li> <li>OH_INPUTMETHOD_ERR_EDITABLE - 表示输入法客户端不可编辑。可能是不可编辑的目标客户端。</li> <li>[IME_ERR_IMMS](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 表示输入法服务错误。可能是服务端异常。</li> <li>[OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 指定窗口不存在。 请检查传入的窗口ID是否正确。</li> <li>[OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - 指定窗口不支持此操作。可能原因：同一应用进程内存在多个窗口。</li> </ul> |
 
 

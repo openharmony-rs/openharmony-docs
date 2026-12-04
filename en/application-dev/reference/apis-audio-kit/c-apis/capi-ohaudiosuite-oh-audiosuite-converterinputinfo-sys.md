@@ -6,7 +6,7 @@ typedef struct OH_AudioSuite_ConverterInputInfo {...} OH_AudioSuite_ConverterInp
 
 ## Overview
 
-Defines the input data structure of the audio converter.
+Defines the input data struct of the audio converter.
 
 <!--Device-struct OH_AudioSuite_ConverterInputInfo {...}--><!--Device-struct OH_AudioSuite_ConverterInputInfo {...}-End-->
 
@@ -26,7 +26,7 @@ Defines the input data structure of the audio converter.
 
 | Name | Description |
 | -- | -- |
-| const void *data | Pointer to the input audio data buffer, which points to the original audio data and is allocated by the caller. The specific data type is determined by the sampling format [OH_Audio_SampleFormat](capi-native-audio-suite-base-h.md#oh_audio_sampleformat). Must remain valid during a call to [OH_AudioSuite_ConverterDirectProcess](capi-native-audio-converter-h.md#oh_audiosuite_converterdirectprocess). The value cannot be NULL.<br>**Since**: 26.1.0<br><!--Device-const void *data--><!--Device-const void *data-End--> |
-| uint32_t size | Indicates the size of the input buffer, in bytes. Must be greater than 0.<br>**Since**: 26.1.0<br><!--Device-uint32_t size--><!--Device-uint32_t size-End--> |
+| const void *data | Pointer to the input audio data buffer, pointing to the original audio data. The buffer is allocated by the caller. The data type is specified by [OH_Audio_SampleFormat](capi-native-audio-suite-base-h.md#oh_audio_sampleformat). This pointer must remain valid when [OH_AudioSuite_ConverterDirectProcess](capi-native-audio-converter-h.md#oh_audiosuite_converterdirectprocess) is called. The value cannot be null.<br>**Since**: 26.1.0<br><!--Device-const void *data--><!--Device-const void *data-End--> |
+| uint32_t size | Capacity of the input buffer, in bytes. The value must be greater than 0.<br>**Since**: 26.1.0<br><!--Device-uint32_t size--><!--Device-uint32_t size-End--> |
 
 

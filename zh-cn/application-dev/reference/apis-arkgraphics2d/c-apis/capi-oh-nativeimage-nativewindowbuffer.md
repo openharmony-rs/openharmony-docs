@@ -1,4 +1,4 @@
-# NativeWindowBuffer（oh-nativeimage）
+# NativeWindowBuffer
 
 ```c
 typedef struct NativeWindowBuffer OHNativeWindowBuffer

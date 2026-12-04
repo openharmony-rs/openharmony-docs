@@ -1,4 +1,4 @@
-# MediaKeySession（videodecoder）
+# MediaKeySession
 
 ```c
 typedef struct MediaKeySession MediaKeySession

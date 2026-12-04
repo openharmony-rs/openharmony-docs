@@ -138,6 +138,9 @@ The enum of optional features that can be used in specific codec seenarios.
 | VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8 | Feature for codec supports decoding sequence output. It is only used in video decoder.<br>**Since**: 26.0.0<br><!--Device-VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8--><!--Device-VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8-End--> |
 | VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9 | Feature for codec supports downsampling preprocessing. It is only used in video encoder.<br>**Since**: 26.0.0<br><!--Device-VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9--><!--Device-VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9-End--> |
 | VIDEO_ENCODER_PREPROC_CROP = 10 | Feature for codec supports Crop preprocessing. It is only used in video encoder.<br>**Since**: 26.0.0<br><!--Device-VIDEO_ENCODER_PREPROC_CROP = 10--><!--Device-VIDEO_ENCODER_PREPROC_CROP = 10-End--> |
+| VIDEO_ENCODER_OPEN_GOP = 11 | The codec supports open GOP encoding. which is available only for video encoders.<br>**Since**: 26.1.0<br><!--Device-VIDEO_ENCODER_OPEN_GOP = 11--><!--Device-VIDEO_ENCODER_OPEN_GOP = 11-End--> |
+| VIDEO_DECODER_ONLY_I_FRAME = 12 | The decoder can decode only I frames which is available only for video decoders.<br>**Since**: 26.1.0<br><!--Device-VIDEO_DECODER_ONLY_I_FRAME = 12--><!--Device-VIDEO_DECODER_ONLY_I_FRAME = 12-End--> |
+| VIDEO_ENCODER_ROI = 13 | Queries whether a video encoder supports ROI encoding.<br>**Since**: 26.1.0<br><!--Device-VIDEO_ENCODER_ROI = 13--><!--Device-VIDEO_ENCODER_ROI = 13-End--> |
 
 
 ## Function description

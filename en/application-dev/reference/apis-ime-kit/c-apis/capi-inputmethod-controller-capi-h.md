@@ -25,6 +25,7 @@ Provides methods for binding and unbinding input methods.
 | [InputMethod_ErrorCode OH_InputMethodController_Detach(InputMethod_InputMethodProxy *inputMethodProxy)](#oh_inputmethodcontroller_detach) | Unbinds an application from the input method service. |
 | [InputMethod_ErrorCode OH_InputMethod_InputMethodController_GetCurrentInputMethod(char **bundleName, uint32_t *bundleNameLength, char **abilityName, uint32_t *abilityNameLength)](#oh_inputmethod_inputmethodcontroller_getcurrentinputmethod) | Obtains the current input method. |
 | [InputMethod_ErrorCode OH_InputMethodController_InjectText(const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttext) | Sends text to the edit box that is currently in focus, bound to the input application, and in editing state. |
+| [InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)](#oh_inputmethodcontroller_injecttextwithwindowid) | Sends text to the edit box that is currently in focus, bound to the input method application, and in editing state of the application process to which the specified window belongs. <br> <br> > **Note * *<br><br> > <br> > If the application process where the target window is located has multiple windows, the injection can still be successful if the target window is the focus window and the application has been bound to the input method.<br> * |
 
 ## Function description
 
@@ -178,5 +179,37 @@ Sends text to the edit box that is currently in focus, bound to the input applic
 | Type | Description |
 | -- | -- |
 | InputMethod_ErrorCode | Returns a specific error code. <ul> <li>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - indicates success. The request is sent successfully. Do not confirm that the editing is complete. </li> <li>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Parameter error. The text pointer is null or the textLen is invalid. </li> <li>[OH_INPUTMETHOD_ERR_PERMISSION_DENIED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Permission verification failed. This error code is returned when the permission required for text injection is missing. Apply for the permission and try again. </li> <li>[OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Indicates that the device does not support this function. </li> <li>[IME_ERR_IMCLIENT](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Indicates that the input method client is incorrect. There may be no valid focus and bound target, or the target is invalid. </li> <li>[OH_INPUTMETHOD_ERR_EDITABLE](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - indicates that the input method is not editable on the client. It may be a non-editable target client. </li> <li>[IME_ERR_IMMS](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Indicates that the input method service is incorrect. The server may be abnormal. </li> </ul> |
+
+### OH_InputMethodController_InjectTextWithWindowId()
+
+```c
+InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)
+```
+
+**Description**
+
+Sends text to the edit box that is currently in focus, bound to the input method application, and in editing state of the application process to which the specified window belongs. <br> <br> > **Note * *<br><br> > <br> > If the application process where the target window is located has multiple windows, the injection can still be successful if the target window is the focus window and the application has been bound to the input method.<br> *
+
+<!--Device-InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)--><!--Device-InputMethod_ErrorCode OH_InputMethodController_InjectTextWithWindowId(int32_t windowId, const char *text, uint32_t textLen)-End-->
+
+**System capability**: SystemCapability.MiscServices.InputMethodFramework
+
+**Required permission**: ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION or ohos.permission.CONTROL_DEVICE
+
+**Since**: 26.1.0
+
+**Parameters**:
+
+| Parameter | Description |
+| -- | -- |
+| int32_t windowId | [in] ID of the target window to which text is injected. The value is an integer greater than or equal to 0. <br>If the window ID is invalid, the error code IME_ERR_PARAMCHECK is returned. <br>If the window ID is valid but the window does not exist, the error code OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST is returned. <br>If the window ID is valid and exists, but the application process has multiple windows, the error code OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION is returned. |
+| const char *text | [in] Pointer to the injected text string. The value must be a NULL-terminated UTF-8 encoded string. The value cannot be nullptr. At least textLen bytes can be read. The buffer is managed by the caller and must remain valid at least until the function returns, after which it can be released. |
+| uint32_t textLen | [in] Length of the injected text string, in bytes. The value range is [0, 512], excluding the end terminator. |
+
+**Returns**:
+
+| Type | Description |
+| -- | -- |
+| InputMethod_ErrorCode | Returns a specific error code. <ul> <li>[IME_ERR_OK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - indicates success. The request is sent successfully. Do not confirm that the editing is complete. </li> <li>[IME_ERR_PARAMCHECK](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - The parameter is incorrect. The text pointer is null or the textLen is invalid. </li> <li>[OH_INPUTMETHOD_ERR_PERMISSION_DENIED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Permission verification failed. This error code is returned when the permission required for ingesting text is missing. Apply for the permission and try again. </li> <li>[OH_INPUTMETHOD_ERR_DEVICE_NOT_SUPPORTED](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Indicates that the device does not support this function. </li> <li>[IME_ERR_IMCLIENT](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Indicates an error on the input method client. There may be no valid focus and bound target, or the target is invalid. </li> <li>[OH_INPUTMETHOD_ERR_EDITABLE](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Indicates that the input method is not editable on the client. It may be a non-editable target client. </li> <li>[IME_ERR_IMMS](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - indicates that the input method service is incorrect. The server may be abnormal. </li> <li>[OH_INPUTMETHOD_ERR_WINDOW_NOT_EXIST](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - The specified window does not exist. Verify that the input window ID is correct. </li> <li>[OH_INPUTMETHOD_ERR_WINDOW_NOT_SUPPORT_OPERATION](capi-inputmethod-types-capi-h.md#inputmethod_errorcode) - Specified window does not support this operation. Possible cause: Multiple windows exist in the same application process. </li> </ul> |
 
 

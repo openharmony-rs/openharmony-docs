@@ -1,4 +1,4 @@
-# OH_PixelmapNative（arkui-nativemodule）
+# OH_PixelmapNative
 
 ```c
 struct OH_PixelmapNative

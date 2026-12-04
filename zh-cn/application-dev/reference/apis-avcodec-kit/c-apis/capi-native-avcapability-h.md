@@ -140,6 +140,9 @@ enum OH_AVCapabilityFeature
 | VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8 | 解码器支持按解码顺序输出帧特性，只用于视频解码场景。<br>**起始版本：** 26.0.0<br><!--Device-VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8--><!--Device-VIDEO_DECODER_OUTPUT_IN_DECODING_ORDER = 8-End--> |
 | VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9 | 编码器支持视频编码前处理降采样特性，该能力仅适用于视频编码器。<br>**起始版本：** 26.0.0<br><!--Device-VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9--><!--Device-VIDEO_ENCODER_PREPROC_DOWNSAMPLING = 9-End--> |
 | VIDEO_ENCODER_PREPROC_CROP = 10 | 编码器支持视频编码前处理裁剪特性，该特性仅适用于视频编码器。<br>**起始版本：** 26.0.0<br><!--Device-VIDEO_ENCODER_PREPROC_CROP = 10--><!--Device-VIDEO_ENCODER_PREPROC_CROP = 10-End--> |
+| VIDEO_ENCODER_OPEN_GOP = 11 | 编解码器支持 open GOP 编码的特性。仅用于视频编码器。<br>**起始版本：** 26.1.0<br><!--Device-VIDEO_ENCODER_OPEN_GOP = 11--><!--Device-VIDEO_ENCODER_OPEN_GOP = 11-End--> |
+| VIDEO_DECODER_ONLY_I_FRAME = 12 | 解码器支持只解码I帧，仅用于视频解码器<br>**起始版本：** 26.1.0<br><!--Device-VIDEO_DECODER_ONLY_I_FRAME = 12--><!--Device-VIDEO_DECODER_ONLY_I_FRAME = 12-End--> |
+| VIDEO_ENCODER_ROI = 13 | 用于查询视频编码器是否支持ROI编码的特性。<br>**起始版本：** 26.1.0<br><!--Device-VIDEO_ENCODER_ROI = 13--><!--Device-VIDEO_ENCODER_ROI = 13-End--> |
 
 
 ## 函数说明

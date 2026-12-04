@@ -12,7 +12,7 @@ Defines the C2PA signature configuration.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Related module**: [OH_Camera](capi-camera-kit-oh-camera.md)
 

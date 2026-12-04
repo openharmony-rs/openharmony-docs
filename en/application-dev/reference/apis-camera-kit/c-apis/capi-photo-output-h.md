@@ -1517,7 +1517,7 @@ Checks whether C2PA signature is supported.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Parameters**:
 
@@ -1546,7 +1546,7 @@ Creates an [OH_Camera_C2PASignatureConfig](capi-oh-camera-oh-camera-c2pasignatur
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Resource release**: OH_Camera_C2PASignatureConfig_Destroy {return};
 
@@ -1570,7 +1570,7 @@ Destroys an [OH_Camera_C2PASignatureConfig](capi-oh-camera-oh-camera-c2pasignatu
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Parameters**:
 
@@ -1592,7 +1592,7 @@ Sets the author name for the C2PA signature configuration.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Parameters**:
 
@@ -1621,7 +1621,7 @@ Sets the author ID for the C2PA signature configuration.
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Parameters**:
 
@@ -1650,7 +1650,7 @@ Configures the C2PA signature settings. This function enables or disables C2PA s
 
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
-**Since**: 26.0.1
+**Since**: 26.1.0
 
 **Parameters**:
 

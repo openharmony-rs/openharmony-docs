@@ -55,5 +55,6 @@ enum OH_AVCodecBufferFlags
 | AVCODEC_BUFFER_FLAGS_CODEC_DATA = 1 << 3 | 表示缓冲区包含编解码特定数据。<br>**起始版本：** 9<br><!--Device-AVCODEC_BUFFER_FLAGS_CODEC_DATA = 1 << 3--><!--Device-AVCODEC_BUFFER_FLAGS_CODEC_DATA = 1 << 3-End--> |
 | AVCODEC_BUFFER_FLAGS_DISCARD = 1 << 4 | 表示缓冲区被解码器依赖，解码之后的数据可丢弃。<br>**起始版本：** 12<br><!--Device-AVCODEC_BUFFER_FLAGS_DISCARD = 1 << 4--><!--Device-AVCODEC_BUFFER_FLAGS_DISCARD = 1 << 4-End--> |
 | AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5 | 表示缓冲区不被参考可直接丢弃。<br>**起始版本：** 12<br><!--Device-AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5--><!--Device-AVCODEC_BUFFER_FLAGS_DISPOSABLE = 1 << 5-End--> |
+| AVCODEC_BUFFER_FLAGS_FRAME_DROPPED = 1 << 6 | 表示帧被丢弃，只在{@OH_MD_KEY_VIDEO_DECODER_ONLY_I_FRAME}使能的时候生效。<br>**起始版本：** 26.1.0<br><!--Device-AVCODEC_BUFFER_FLAGS_FRAME_DROPPED = 1 << 6--><!--Device-AVCODEC_BUFFER_FLAGS_FRAME_DROPPED = 1 << 6-End--> |
 
 

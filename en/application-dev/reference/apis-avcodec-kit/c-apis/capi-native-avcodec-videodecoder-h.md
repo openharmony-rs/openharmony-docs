@@ -179,7 +179,7 @@ Sets an asynchronous callback so that your application can respond to events gen
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_RegisterCallback()
 
@@ -209,7 +209,7 @@ Registers an asynchronous callback so that your application can respond to event
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_SetSurface()
 
@@ -238,7 +238,7 @@ Sets an output surface for a video decoder.<br> In the initialization phase, thi
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The function is called in the buffer mode. It can be called only in the surface mode. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The value of **window** is nullptr. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The function is called in the buffer mode. It can be called only in the surface mode. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The value of **window** is nullptr. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_Configure()
 
@@ -278,7 +278,7 @@ Configures a video decoder. It is typically necessary to provide the information
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode):<br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The format is not supported. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): The function is not called prior to [OH_VideoDecoder_Prepare](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_prepare). <br>[AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION](capi-native-averrors-h.md#oh_averrcode): Color Space Conversion is not supported. <br>[AV_ERR_UNSUPPORT](capi-native-averrors-h.md#oh_averrcode): The pixel format is not supported. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode):<br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The format is not supported. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): The function is not called prior to [OH_VideoDecoder_Prepare](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_prepare). <br>[AV_ERR_VIDEO_UNSUPPORTED_COLOR_SPACE_CONVERSION](capi-native-averrors-h.md#oh_averrcode): Color Space Conversion is not supported. <br>[AV_ERR_UNSUPPORT](capi-native-averrors-h.md#oh_averrcode): The pixel format is not supported. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_Prepare()
 
@@ -306,7 +306,7 @@ Prepares internal resources for a video decoder. This function must be called af
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode):<br>1. The operation is not allowed. <br>2. Color Space Conversion is configured, but the decoder is in buffer mode. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode):<br>1. The operation is not allowed. <br>2. Color Space Conversion is configured, but the decoder is in buffer mode. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_Start()
 
@@ -334,7 +334,7 @@ Starts a video decoder. This function should be called after a successful call o
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode):<br>1. The operation is not allowed. <br>2. Color Space Conversion is configured, but [OH_VideoDecoder_Prepare](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_prepare) is not called. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode):<br>1. The operation is not allowed. <br>2. Color Space Conversion is configured, but [OH_VideoDecoder_Prepare](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_prepare) is not called. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_Stop()
 
@@ -362,7 +362,7 @@ Stops a video decoder and releases the input and output buffers. After the video
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_Flush()
 
@@ -390,7 +390,7 @@ Clears the input and output data and parameters, for example, H.264 PPS/SPS, cac
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_Reset()
 
@@ -418,7 +418,7 @@ Resets a video decoder. The decoder returns to the initial state. To continue de
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_GetOutputDescription()
 
@@ -475,7 +475,7 @@ Sets dynamic parameters for a video decoder.<br> This function can be called onl
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode):<br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The format is not supported. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode):<br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The format is not supported. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_PushInputData()
 
@@ -509,7 +509,7 @@ Pushes the input buffer filled with data to a video decoder.<br> The input callb
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_RenderOutputData()
 
@@ -542,7 +542,7 @@ Returns the processed output buffer to a video decoder and instructs the decoder
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_FreeOutputData()
 
@@ -575,7 +575,7 @@ Frees an output buffer of a video decoder.
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_PushInputBuffer()
 
@@ -604,7 +604,7 @@ Notifies a video decoder that the buffer corresponding to the index has been fil
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_DRM_DECRYPT_FAILED](capi-native-averrors-h.md#oh_averrcode): The DRM-protected video buffer fails to be decrypted. You are advised to view logs. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_DRM_DECRYPT_FAILED](capi-native-averrors-h.md#oh_averrcode): The DRM-protected video buffer fails to be decrypted. You are advised to view logs. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_RenderOutputBuffer()
 
@@ -633,7 +633,7 @@ Returns the output buffer corresponding to the index to a video decoder. The buf
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_RenderOutputBufferAtTime()
 
@@ -667,7 +667,7 @@ Returns the output buffer corresponding to the index to a video decoder. The buf
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_FreeOutputBuffer()
 
@@ -696,7 +696,7 @@ Frees an output buffer of a video decoder. You need to call this function to rel
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): <br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The index is invalid. This error does not affect the subsequent decoding process. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): The operation is not allowed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_QueryInputBuffer()
 
@@ -726,7 +726,7 @@ Obtains the index of the next available input buffer.<br> After calling this fun
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): This function is called in asynchronous mode. <br>[AV_ERR_TRY_AGAIN_LATER](capi-native-averrors-h.md#oh_averrcode): The query fails. Try again after a short interval. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): This function is called in asynchronous mode. <br>[AV_ERR_TRY_AGAIN_LATER](capi-native-averrors-h.md#oh_averrcode): The query fails. Try again after a short interval. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_GetInputBuffer()
 
@@ -788,7 +788,7 @@ Obtains the index of the next available output buffer.<br> You can perform the f
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): This function is called in asynchronous mode. <br>[AV_ERR_STREAM_CHANGED](capi-native-averrors-h.md#oh_averrcode): The stream format has changed. You can call [OH_VideoDecoder_GetOutputDescription](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getoutputdescription) to obtain the new stream information. <br>[AV_ERR_TRY_AGAIN_LATER](capi-native-averrors-h.md#oh_averrcode): The query fails. Try again after a short interval. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode): The value of **codec** is nullptr or does not point to a decoder instance. <br>[AV_ERR_UNKNOWN](capi-native-averrors-h.md#oh_averrcode): An unknown error occurs. <br>[AV_ERR_INVALID_STATE](capi-native-averrors-h.md#oh_averrcode): This API cannot be called in the current decoder state. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode): This function is called in asynchronous mode. <br>[AV_ERR_STREAM_CHANGED](capi-native-averrors-h.md#oh_averrcode): The stream format has changed. You can call [OH_VideoDecoder_GetOutputDescription](capi-native-avcodec-videodecoder-h.md#oh_videodecoder_getoutputdescription) to obtain the new stream information. <br>[AV_ERR_TRY_AGAIN_LATER](capi-native-averrors-h.md#oh_averrcode): The query fails. Try again after a short interval. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_VideoDecoder_GetOutputBuffer()
 
@@ -876,7 +876,7 @@ Sets the decryption configuration. This function can be called prior to [OH_Vide
 
 | Type | Description |
 | -- | -- |
-| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode):<br>1. The operation is not allowed. <br>2. The decoding service process is abnormal.<br>3.The media key session service is in an error state. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode):<br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The valueof **mediaKeySession** is nullptr or invalid. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. |
+| OH_AVErrCode | [AV_ERR_OK](capi-native-averrors-h.md#oh_averrcode): The operation is successful. <br>[AV_ERR_OPERATE_NOT_PERMIT](capi-native-averrors-h.md#oh_averrcode):<br>1. The operation is not allowed. <br>2. The decoding service process is abnormal.<br>3.The media key session service is in an error state. <br>[AV_ERR_INVALID_VAL](capi-native-averrors-h.md#oh_averrcode):<br>1. The value of **codec** is nullptr or does not point to a decoder instance. <br>2. The valueof **mediaKeySession** is nullptr or invalid. <br>[AV_ERR_NO_MEMORY](capi-native-averrors-h.md#oh_averrcode): The decoder instance has been destroyed. <br>[AV_ERR_RECLAIM](capi-native-averrors-h.md#oh_averrcode): The instance has been reclaimed by the system. |
 
 ### OH_AVCodecOnReclaim()
 

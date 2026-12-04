@@ -4,7 +4,7 @@
 
 提供NativeModule公共的类型定义。
 
-**引用文件：** &lt;arkui/native_type.h&gt;
+**引用文件：** <arkui/native_type.h>
 
 **库：** libace_ndk.z.so
 
@@ -46,7 +46,7 @@
 
 | 名称 | typedef关键字 | 描述 |
 | -- | -- | -- |
-| [ArkUI_XComponentType](#arkui_xcomponenttype) | ArkUI_XComponentType | Enumerates the types of the <b>&lt;XComponent&gt;</b> component. |
+| [ArkUI_XComponentType](#arkui_xcomponenttype) | ArkUI_XComponentType | Enumerates the types of the <b><XComponent></b> component. |
 | [ArkUI_CopyOptions](#arkui_copyoptions) | ArkUI_CopyOptions | 定义文本复制粘贴模式枚举值。 |
 | [ArkUI_ShadowType](#arkui_shadowtype) | ArkUI_ShadowType | Enumerates the shadow types. |
 | [ArkUI_FocusWrapMode](#arkui_focuswrapmode) | ArkUI_FocusWrapMode | 组件走焦换行规则。Grid、List组件默认值为ARKUI_FOCUS_WRAP_MODE_DEFAULT。 |
@@ -57,7 +57,7 @@
 | [ArkUI_SwiperArrow](#arkui_swiperarrow) | ArkUI_SwiperArrow | Enumerates arrow styles of the navigation point indicator. |
 | [ArkUI_SwiperNestedScrollMode](#arkui_swipernestedscrollmode) | ArkUI_SwiperNestedScrollMode | Nested scrolling mode for Swiper components and parent components. |
 | [ArkUI_PageFlipMode](#arkui_pageflipmode) | ArkUI_PageFlipMode | Enumerates the page flipping modes using the mouse wheel for the <b>Swiper</b> component. |
-| [ArkUI_SwiperAnimationMode](#arkui_swiperanimationmode) | ArkUI_SwiperAnimationMode | Enumerates the animation modes for [NODE_SWIPER_INDEX](capi-native-node-h.md). |
+| [ArkUI_SwiperAnimationMode](#arkui_swiperanimationmode) | ArkUI_SwiperAnimationMode | Enumerates the animation modes for [NODE_SWIPER_INDEX](capi-native-node-h.md#arkui_nodeattributetype). |
 | [ArkUI_AccessibilityMode](#arkui_accessibilitymode) | ArkUI_AccessibilityMode | 定义无障碍辅助服务模式。 |
 | [ArkUI_AnimationPlayMode](#arkui_animationplaymode) | ArkUI_AnimationPlayMode | Enumerates the animation playback modes. |
 | [ArkUI_AdaptiveColor](#arkui_adaptivecolor) | ArkUI_AdaptiveColor | 定义取色模式。 |
@@ -398,7 +398,7 @@ enum ArkUI_XComponentType
 
 **描述：**
 
-Enumerates the types of the <b>&lt;XComponent&gt;</b> component.
+Enumerates the types of the <b><XComponent></b> component.
 
 <!--Device-enum ArkUI_XComponentType--><!--Device-enum ArkUI_XComponentType-End-->
 
@@ -650,7 +650,7 @@ enum ArkUI_SwiperAnimationMode
 
 **描述：**
 
-Enumerates the animation modes for [NODE_SWIPER_INDEX](capi-native-node-h.md).
+Enumerates the animation modes for [NODE_SWIPER_INDEX](capi-native-node-h.md#arkui_nodeattributetype).
 
 <!--Device-enum ArkUI_SwiperAnimationMode--><!--Device-enum ArkUI_SwiperAnimationMode-End-->
 
@@ -1284,6 +1284,8 @@ enum ArkUI_NavDestinationState
 | ARKUI_NAV_DESTINATION_STATE_ON_WILL_DISAPPEAR = 7 | NavDestination从组件树上卸载之前。<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_WILL_DISAPPEAR = 7--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_WILL_DISAPPEAR = 7-End--> |
 | ARKUI_NAV_DESTINATION_STATE_ON_ACTIVE = 8 | NavDestination组件处于激活态。<br>**起始版本：** 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_ACTIVE = 8--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_ACTIVE = 8-End--> |
 | ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9 | NavDestination组件处于非激活态。<br>**起始版本：** 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9-End--> |
+| ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10 | NavDestination组件处于即将出现的状态。<br>**起始版本：** 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10--><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10-End--> |
+| ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11 | NavDestination组件处于即将消失的状态。<br>**起始版本：** 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11--><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11-End--> |
 | ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100 | NavDestination组件接收到返回操作时触发，例如用户点击返回键或调用返回导航接口。<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100-End--> |
 
 ### ArkUI_RouterPageState

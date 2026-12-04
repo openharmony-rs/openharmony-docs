@@ -10,7 +10,7 @@ Provides C APIs for the Ethernet NIC module.
 
 **Since**: 26.0.0
 
-**Related module**: [NetEthernet](capi-network-kit-netethernet.md)
+**Related module**: [netmanager_ext](capi-network-kit-netmanager-ext.md)
 
 ## Summary
 
@@ -51,7 +51,7 @@ Obtains the MAC address list of Ethernet NICs.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. <br>**2200001**: Parameter error. **2200002**: Service connection failure. <br>**2201005**: Device information does not exist. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**2200001**: Parameter error.</li> <li>**2200002**: Service connection failure.</li> <li>**2201005**: Device information does not exist.</li></ul> |
 
 ### OH_Ethernet_GetNetAddress()
 
@@ -81,6 +81,6 @@ Obtains the IP address list of Ethernet NICs.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. <br>**2200001**: Parameter error. **2200002**: Service connection failure. <br>**2201005**: Device information does not exist. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**2200001**: Parameter error.</li> <li>**2200002**: Service connection failure.</li> <li>**2201005**: Device information does not exist.</li></ul> |
 
 

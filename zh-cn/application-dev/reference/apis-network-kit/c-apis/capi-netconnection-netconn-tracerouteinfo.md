@@ -26,6 +26,6 @@ typedef struct NetConn_TraceRouteInfo {...} NetConn_TraceRouteInfo
 | -- | -- |
 | uint8_t jumpNo | 跳数。<br><!--Device-uint8_t jumpNo--><!--Device-uint8_t jumpNo-End--> |
 | char address[NETCONN_MAX_STR_LEN] | 主机名或地址。<br><!--Device-char address[NETCONN_MAX_STR_LEN]--><!--Device-char address[NETCONN_MAX_STR_LEN]-End--> |
-| uint32_t rtt[NETCONN_MAX_RTT_NUM] | 往返时间RTT，单位微秒，包含最小值/平均值/最大值/标准差。<br><!--Device-uint32_t rtt[NETCONN_MAX_RTT_NUM]--><!--Device-uint32_t rtt[NETCONN_MAX_RTT_NUM]-End--> |
+| uint32_t rtt[NETCONN_MAX_RTT_NUM] | 往返时间（单位：毫秒），包含最大、最小、平均、标准差。<br><!--Device-uint32_t rtt[NETCONN_MAX_RTT_NUM]--><!--Device-uint32_t rtt[NETCONN_MAX_RTT_NUM]-End--> |
 
 

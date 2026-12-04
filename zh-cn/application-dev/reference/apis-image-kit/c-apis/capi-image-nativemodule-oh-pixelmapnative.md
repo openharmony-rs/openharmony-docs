@@ -1,4 +1,4 @@
-# OH_PixelmapNative（image-nativemodule）
+# OH_PixelmapNative
 
 ```c
 struct OH_PixelmapNative

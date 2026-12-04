@@ -29,21 +29,21 @@ Provide C interface for the data network connection module of network management
 | [int32_t OH_NetConn_GetAllNets(NetConn_NetHandleList *netHandleList)](#oh_netconn_getallnets) | Obtains all activated data networks. |
 | [int32_t OHOS_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#ohos_netconn_registerdnsresolver) | Registers a custom DNS resolver.(Deprecated) |
 | [int32_t OHOS_NetConn_UnregisterDnsResolver(void)](#ohos_netconn_unregisterdnsresolver) | Unregisters a custom DNS resolver.(Deprecated) |
-| [int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registerdnsresolver) | Registers a custom DNS resolver.(Deprecated) |
+| [int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registerdnsresolver) | Registers a custom DNS resolver. When the custom DNS resolver is no longer needed, call [OH_NetConn_UnregisterDnsResolver](capi-net-connection-h.md#oh_netconn_unregisterdnsresolver) to unregister it.<br> It is recommended to use the [OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver) API for registration. When using [OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver), you need to use the [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) API to unregister the resolver.(Deprecated) |
 | [int32_t OH_NetConn_UnregisterDnsResolver(void)](#oh_netconn_unregisterdnsresolver) | Unregisters a custom DNS resolver.(Deprecated) |
-| [int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registercustomdnsresolver) | Registers a custom DNS resolver to intercept and override DNS queries. Falls back to system DNS if no result is specified. Only a single resolver is allowed. You must unregister the existing one before registering a new one. |
+| [int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolver)](#oh_netconn_registercustomdnsresolver) | Registers a custom DNS resolver. After registration, system DNS resolution requests will preferentially call back this resolver, allowing you to return custom resolution results as needed. If no custom result is returned, the system default DNS resolution rules will continue to be used. Only one custom DNS resolver can be active globally at a time. To change the resolver, call [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) to unregister the existing resolver first, and then register a new one. Scope: Applicable to system DNS queries and DNS queries initiated by applications through the system network library. Not applicable to resolution requests through non-system DNS channels, such as HTTPDNS resolution or encrypted DNS resolution (e.g., DoH/DoT) implemented by the application itself. When the custom DNS resolver is no longer needed, call [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) to unregister it. |
 | [int32_t OH_NetConn_UnregisterCustomDnsResolver(void)](#oh_netconn_unregistercustomdnsresolver) | Unregisters the custom DNS resolver. |
 | [int32_t OH_NetConn_BindSocket(int32_t socketFd, NetConn_NetHandle *netHandle)](#oh_netconn_bindsocket) | Binds a socket to the specified network. |
 | [int32_t OH_NetConn_SetAppHttpProxy(NetConn_HttpProxy *httpProxy)](#oh_netconn_setapphttpproxy) | Sets an HTTP proxy for the current application. |
 | [int32_t OH_NetConn_RegisterAppHttpProxyCallback(OH_NetConn_AppHttpProxyChange appHttpProxyChange, uint32_t *callbackId)](#oh_netconn_registerapphttpproxycallback) | Registers a callback for HTTP proxy changes of the application. |
 | [void OH_NetConn_UnregisterAppHttpProxyCallback(uint32_t callbackId)](#oh_netconn_unregisterapphttpproxycallback) | Unregisters the callback for HTTP proxy changes of the application. |
-| [int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void *userContext)](#oh_netconn_refreshglobalhttpproxywithcallback) | Requests global HTTP proxy re-authentication and reports the result through a one-shot callback.<br> This function submits an asynchronous re-authentication request. A return value of 0 indicates that the request has been accepted. It does not indicate that re-authentication has succeeded. The final result is reported through the callback.<br><br> If this function returns 0, the callback will be invoked at most once. After the callback is invoked, it is automatically released by the system.<br><br> If this function returns a non-zero value, the callback will not be invoked.<br><br> The callback may be invoked on a system worker thread. The caller must ensure that the callback implementation is thread-safe and returns quickly.<br><br> The caller must ensure that the callback function and userData remain valid until the callback is invoked. |
+| [int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void *userContext)](#oh_netconn_refreshglobalhttpproxywithcallback) | Requests re-authentication of the global HTTP proxy. Calling this API triggers an asynchronous re-authentication request. After the authentication is complete, a callback is triggered once to notify the authentication result.<br>A return value of 0 indicates that the request has been accepted, not that the re-authentication has succeeded. The final authentication result is notified through the callback. If a non-zero value is returned, the callback will not be triggered.<br> |
 | [int32_t OH_NetConn_RegisterNetConnCallback(NetConn_NetSpecifier *specifier, NetConn_NetConnCallback *netConnCallback, uint32_t timeout, uint32_t *callbackId)](#oh_netconn_registernetconncallback) | Registers a callback for network status changes. |
 | [int32_t OH_NetConn_RegisterDefaultNetConnCallback(NetConn_NetConnCallback *netConnCallback, uint32_t *callbackId)](#oh_netconn_registerdefaultnetconncallback) | Registers a callback for status changes of the default network. |
 | [int32_t OH_NetConn_UnregisterNetConnCallback(uint32_t callBackId)](#oh_netconn_unregisternetconncallback) | Unregisters the callback for network status changes. |
-| [NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)](#oh_netconn_setpacurl) | Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/ PacProxyScript.pac**. You can obtain the proxy information by parsing the URL. |
+| [NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)](#oh_netconn_setpacurl) | Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/PacProxyScript.pac**. You can obtain the proxy information by parsing the URL. |
 | [NetConn_ErrorCode OH_NetConn_GetPacUrl(char *pacUrl)](#oh_netconn_getpacurl) | Obtains the URL of the system-level PAC script. |
-| [int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn_ProbeResultInfo *probeResultInfo)](#oh_netconn_queryproberesult) | Queries network probe results. If an exception (for example, network disconnection) occurs and the request fails to be sent, the API immediately returns the result without performing subsequent detection. This API involves network operations. Do not call it in the main process. Otherwise, the UI may freeze. |
+| [int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn_ProbeResultInfo *probeResultInfo)](#oh_netconn_queryproberesult) | Queries network probe results. If an exception (for example, network disconnection) occurs and the request fails to be sent, the API immediately returns the result without performing subsequent probe. This API involves network operations. Do not call it in the main process. Otherwise, the UI may freeze. |
 | [int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *option, NetConn_TraceRouteInfo *traceRouteInfo)](#oh_netconn_querytraceroute) | Queries network trace route information. |
 
 ## Function description
@@ -76,7 +76,7 @@ Checks whether a default activated data network is available.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_GetDefaultNet()
 
@@ -106,7 +106,7 @@ Obtains the default activated data network.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_IsDefaultNetMetered()
 
@@ -136,7 +136,7 @@ Checks whether metering is enabled for the default data network.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_GetConnectionProperties()
 
@@ -167,7 +167,7 @@ Obtains the link information of a data network.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_GetNetCapabilities()
 
@@ -198,7 +198,7 @@ Obtains the capabilities of a data network.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_GetDefaultHttpProxy()
 
@@ -226,7 +226,7 @@ Obtains the default network proxy.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_GetAddrInfo()
 
@@ -254,13 +254,13 @@ Obtains the DNS result based on the specified **netId**.
 | char *serv | Service name. |
 | struct addrinfo *hint | Pointer to the addrinfo structure. |
 | struct addrinfo **res | DNS query result, which is in the format of linked lists. |
-| int32_t netId | If **netId** is set to **0**, the default **netid** is used for query. |
+| int32_t netId | When **netId** is **0** for DNS query, the default **netId** is used for the query. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_FreeDnsResult()
 
@@ -290,7 +290,7 @@ Releases the DNS query result.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_GetAllNets()
 
@@ -320,7 +320,7 @@ Obtains all activated data networks.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **201**: Missing permissions. <br>**401**: Parameter error. **2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OHOS_NetConn_RegisterDnsResolver()
 
@@ -352,7 +352,7 @@ Registers a custom DNS resolver.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. **401**: Parameter error. <br>**2100002**: Service connection failure.  **2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OHOS_NetConn_UnregisterDnsResolver()
 
@@ -378,7 +378,7 @@ Unregisters a custom DNS resolver.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_RegisterDnsResolver()
 
@@ -388,7 +388,7 @@ int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)
 
 **Description**
 
-Registers a custom DNS resolver.
+Registers a custom DNS resolver. When the custom DNS resolver is no longer needed, call [OH_NetConn_UnregisterDnsResolver](capi-net-connection-h.md#oh_netconn_unregisterdnsresolver) to unregister it.<br> It is recommended to use the [OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver) API for registration. When using [OH_NetConn_RegisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_registercustomdnsresolver), you need to use the [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) API to unregister the resolver.
 
 <!--Device-int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)--><!--Device-int32_t OH_NetConn_RegisterDnsResolver(OH_NetConn_CustomDnsResolver resolver)-End-->
 
@@ -410,7 +410,7 @@ Registers a custom DNS resolver.
 
 | Type | Description |
 | -- | -- |
-| int32_t | Result code. <br>**NETMANAGER_EXT_SUCCESS**: Operation success. <br>**NETMANAGER_ERR_PARAMETER_ERROR**: Parameter error. Enter a correct parameter. |
+| int32_t | Result code. <ul><li>**NETMANAGER_EXT_SUCCESS**: Operation success.</li> <li>**NETMANAGER_ERR_PARAMETER_ERROR**: Parameter error. Enter a correct parameter.</li></ul> |
 
 ### OH_NetConn_UnregisterDnsResolver()
 
@@ -436,7 +436,7 @@ Unregisters a custom DNS resolver.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_RegisterCustomDnsResolver()
 
@@ -446,7 +446,7 @@ int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolv
 
 **Description**
 
-Registers a custom DNS resolver to intercept and override DNS queries. Falls back to system DNS if no result is specified. Only a single resolver is allowed. You must unregister the existing one before registering a new one.
+Registers a custom DNS resolver. After registration, system DNS resolution requests will preferentially call back this resolver, allowing you to return custom resolution results as needed. If no custom result is returned, the system default DNS resolution rules will continue to be used. Only one custom DNS resolver can be active globally at a time. To change the resolver, call [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) to unregister the existing resolver first, and then register a new one. Scope: Applicable to system DNS queries and DNS queries initiated by applications through the system network library. Not applicable to resolution requests through non-system DNS channels, such as HTTPDNS resolution or encrypted DNS resolution (e.g., DoH/DoT) implemented by the application itself. When the custom DNS resolver is no longer needed, call [OH_NetConn_UnregisterCustomDnsResolver](capi-net-connection-h.md#oh_netconn_unregistercustomdnsresolver) to unregister it.
 
 <!--Device-int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolver)--><!--Device-int32_t OH_NetConn_RegisterCustomDnsResolver(OH_NetConn_CustomDnsResolver resolver)-End-->
 
@@ -458,13 +458,13 @@ Registers a custom DNS resolver to intercept and override DNS queries. Falls bac
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NetConn_CustomDnsResolver](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver | Pointer to the custom DNS resolver. If the resolver returns 0, skip system DNS; otherwise, fallback to system DNS. |
+| [OH_NetConn_CustomDnsResolver](capi-net-connection-type-h.md#oh_netconn_customdnsresolver) resolver | Pointer to the custom DNS resolver. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | 0 - Success. 401 - Parameter error. Please enter a correct parameter. 2101008 - Resolver already exists. use OH_NetConn_UnregisterCustomDnsResolver before registering a new one. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**401**: Invalid parameter.</li> <li>**2101008**: Resolver already exists.</li></ul> |
 
 ### OH_NetConn_UnregisterCustomDnsResolver()
 
@@ -486,7 +486,7 @@ Unregisters the custom DNS resolver.
 
 | Type | Description |
 | -- | -- |
-| int32_t | 0 - Success. 2100003 - Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_BindSocket()
 
@@ -515,7 +515,7 @@ Binds a socket to the specified network.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**401**: Parameter error. <br>**2100002**: Service connection failure. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_SetAppHttpProxy()
 
@@ -543,7 +543,7 @@ Sets an HTTP proxy for the current application.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**401**: Parameter error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**401**: Invalid parameter.</li></ul> |
 
 ### OH_NetConn_RegisterAppHttpProxyCallback()
 
@@ -566,13 +566,13 @@ Registers a callback for HTTP proxy changes of the application.
 | Parameter | Description |
 | -- | -- |
 | [OH_NetConn_AppHttpProxyChange](capi-net-connection-type-h.md#oh_netconn_apphttpproxychange) appHttpProxyChange | Callback to register. |
-| uint32_t *callbackId | ID of the registered callback. |
+| uint32_t *callbackId | ID generated after callback registration, associated with the registered callback. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**401**: Parameter error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**401**: Invalid parameter.</li></ul> |
 
 ### OH_NetConn_UnregisterAppHttpProxyCallback()
 
@@ -604,7 +604,7 @@ int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxy
 
 **Description**
 
-Requests global HTTP proxy re-authentication and reports the result through a one-shot callback.<br> This function submits an asynchronous re-authentication request. A return value of 0 indicates that the request has been accepted. It does not indicate that re-authentication has succeeded. The final result is reported through the callback.<br><br> If this function returns 0, the callback will be invoked at most once. After the callback is invoked, it is automatically released by the system.<br><br> If this function returns a non-zero value, the callback will not be invoked.<br><br> The callback may be invoked on a system worker thread. The caller must ensure that the callback implementation is thread-safe and returns quickly.<br><br> The caller must ensure that the callback function and userData remain valid until the callback is invoked.
+Requests re-authentication of the global HTTP proxy. Calling this API triggers an asynchronous re-authentication request. After the authentication is complete, a callback is triggered once to notify the authentication result.<br>A return value of 0 indicates that the request has been accepted, not that the re-authentication has succeeded. The final authentication result is notified through the callback. If a non-zero value is returned, the callback will not be triggered.<br>
 
 <!--Device-int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void *userContext)--><!--Device-int32_t OH_NetConn_RefreshGlobalHttpProxyWithCallback(OH_NetConn_GlobalHttpProxyRefreshCallback callback, void *userContext)-End-->
 
@@ -618,14 +618,14 @@ Requests global HTTP proxy re-authentication and reports the result through a on
 
 | Parameter | Description |
 | -- | -- |
-| [OH_NetConn_GlobalHttpProxyRefreshCallback](capi-net-connection-type-h.md#oh_netconn_globalhttpproxyrefreshcallback) callback | The one-shot callback used to receive the re-authentication result. It must not be NULL. |
-| void *userContext | The user-defined data passed to the callback. It can be NULL. The system does not access, copy, or release it. |
+| [OH_NetConn_GlobalHttpProxyRefreshCallback](capi-net-connection-type-h.md#oh_netconn_globalhttpproxyrefreshcallback) callback | Callback invoked to return the re-authentication result. If this parameter is NULL, the API returns 401. |
+| void *userContext | User-defined data, which is returned to the caller through the callback. The system does not access, copy, or release this data. It can be set to NULL. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | <ul><li>0 - Success.</li> <li>201 - Permission denied.</li> <li>401 - Parameter error.</li></ul> |
+| int32_t | Result code. <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li></ul> |
 
 ### OH_NetConn_RegisterNetConnCallback()
 
@@ -649,8 +649,8 @@ Registers a callback for network status changes.
 
 | Parameter | Description |
 | -- | -- |
-| netSpecifier | Network feature set. |
-| callback | Registered callbacks. |
+| [NetConn_NetSpecifier](capi-netconnection-netconn-netspecifier.md) *specifier | Network specifier. |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | Registered callback function set. |
 | uint32_t timeout | Timeout duration, in milliseconds. The value **0** indicates infinite waiting. |
 | uint32_t *callbackId | Callback IDs. |
 
@@ -658,7 +658,7 @@ Registers a callback for network status changes.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. <br>**401**: Parameter error. <br>**2100002**: Service connection failure. <br>**2100003**: Internal error. <br>**2101008**: Callback already registered. <br>**2101022**: Maximum number of requests exceeded. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li> <li>**2101008**: Callback already registered.</li> <li>**2101022**: Maximum number of requests exceeded.</li></ul> |
 
 ### OH_NetConn_RegisterDefaultNetConnCallback()
 
@@ -682,14 +682,14 @@ Registers a callback for status changes of the default network.
 
 | Parameter | Description |
 | -- | -- |
-| callback | Registered callbacks. |
+| [NetConn_NetConnCallback](capi-netconnection-netconn-netconncallback.md) *netConnCallback | Set of registered callback functions. |
 | uint32_t *callbackId | Callback IDs. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. <br>**401**: Parameter error. <br>**2100002**: Service connection failure. <br>**2100003**: Internal error. <br>**2101008**: Callback already registered. <br>**2101022**: Maximum number of requests exceeded. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li> <li>**2101008**: Callback already registered.</li> <li>**2101022**: Maximum number of requests exceeded.</li></ul> |
 
 ### OH_NetConn_UnregisterNetConnCallback()
 
@@ -713,13 +713,13 @@ Unregisters the callback for network status changes.
 
 | Parameter | Description |
 | -- | -- |
-| uint32_t callBackId | ID of the callback to unregister. |
+| uint32_t callBackId | ID of the callback to be unregistered. |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. <br>**401**: Parameter error. <br>**2100002**: Service connection failure. <br>**2100003**: Internal error. <br>**2101007**: Callback not exist. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100002**: Service connection failure.</li> <li>**2100003**: Internal error.</li> <li>**2101007**: Callback not exist.</li></ul> |
 
 ### OH_NetConn_SetPacUrl()
 
@@ -729,7 +729,7 @@ NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)
 
 **Description**
 
-Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/ PacProxyScript.pac**. You can obtain the proxy information by parsing the URL.
+Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **http://127.0.0.1:21998/PacProxyScript.pac**. You can obtain the proxy information by parsing the URL.
 
 <!--Device-NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)--><!--Device-NetConn_ErrorCode OH_NetConn_SetPacUrl(const char *pacUrl)-End-->
 
@@ -749,7 +749,7 @@ Sets the URL of the system-level Proxy Auto Config (PAC) script, for example, **
 
 | Type | Description |
 | -- | -- |
-| [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode) | Result code defined in [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode). <br>[NETCONN_SUCCESS](capi-net-connection-type-h.md#netconn_errorcode): success. <br>[NETCONN_PERMISSION_DENIED](capi-net-connection-type-h.md#netconn_errorcode): permission denied. <br>[NETCONN_PARAMETER_ERROR](capi-net-connection-type-h.md#netconn_errorcode): parameter error. <br>[NETCONN_OPERATION_FAILED](capi-net-connection-type-h.md#netconn_errorcode): unable to connect to the service. <br>[NETCONN_INTERNAL_ERROR](capi-net-connection-type-h.md#netconn_errorcode): internal error. |
+| [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode) | Result code defined in [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode). <ul><li>[NETCONN_SUCCESS](capi-net-connection-type-h.md#netconn_errorcode): success.</li> <li>[NETCONN_PERMISSION_DENIED](capi-net-connection-type-h.md#netconn_errorcode): Permission denied.</li> <li>[NETCONN_PARAMETER_ERROR](capi-net-connection-type-h.md#netconn_errorcode): parameter error.</li> <li>[NETCONN_OPERATION_FAILED](capi-net-connection-type-h.md#netconn_errorcode): unable to connect to the service.</li> <li>[NETCONN_INTERNAL_ERROR](capi-net-connection-type-h.md#netconn_errorcode): internal error.</li></ul> |
 
 ### OH_NetConn_GetPacUrl()
 
@@ -777,7 +777,7 @@ Obtains the URL of the system-level PAC script.
 
 | Type | Description |
 | -- | -- |
-| [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode) | Result code defined in [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode). <br>[NETCONN_SUCCESS](capi-net-connection-type-h.md#netconn_errorcode): success. <br>[NETCONN_PARAMETER_ERROR](capi-net-connection-type-h.md#netconn_errorcode): parameter error. <br>[NETCONN_OPERATION_FAILED](capi-net-connection-type-h.md#netconn_errorcode): unable to connect to the service. <br>[NETCONN_INTERNAL_ERROR](capi-net-connection-type-h.md#netconn_errorcode): internal error. |
+| [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode) | Result code defined in [NetConn_ErrorCode](capi-net-connection-type-h.md#netconn_errorcode). <ul><li>[NETCONN_SUCCESS](capi-net-connection-type-h.md#netconn_errorcode): success.</li> <li>[NETCONN_PARAMETER_ERROR](capi-net-connection-type-h.md#netconn_errorcode): parameter error.</li> <li>[NETCONN_OPERATION_FAILED](capi-net-connection-type-h.md#netconn_errorcode): unable to connect to the service.</li> <li>[NETCONN_INTERNAL_ERROR](capi-net-connection-type-h.md#netconn_errorcode): internal error.</li></ul> |
 
 ### OH_NetConn_QueryProbeResult()
 
@@ -787,7 +787,7 @@ int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn
 
 **Description**
 
-Queries network probe results. If an exception (for example, network disconnection) occurs and the request fails to be sent, the API immediately returns the result without performing subsequent detection. This API involves network operations. Do not call it in the main process. Otherwise, the UI may freeze.
+Queries network probe results. If an exception (for example, network disconnection) occurs and the request fails to be sent, the API immediately returns the result without performing subsequent probe. This API involves network operations. Do not call it in the main process. Otherwise, the UI may freeze.
 
 <!--Device-int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn_ProbeResultInfo *probeResultInfo)--><!--Device-int32_t OH_NetConn_QueryProbeResult(char *destination, int32_t duration, NetConn_ProbeResultInfo *probeResultInfo)-End-->
 
@@ -801,15 +801,15 @@ Queries network probe results. If an exception (for example, network disconnecti
 
 | Parameter | Description |
 | -- | -- |
-| char *destination | Target domain name or IP address to be detected. For a domain name, the domain name is resolved to the target IP address before the detection, and then the detection is initiated. The domain name resolution time is not included in the probe duration indicated by duration. |
-| int32_t duration | Probe duration. in seconds. The detection interval is 1 second. Therefore, you can use this field to control the number of detections. |
+| char *destination | Target domain name or IP address to be detected. For a domain name, the domain name is resolved to the target IP address before the probe, and then the probe is initiated. The domain name resolution time is not included in the probe duration indicated by duration. |
+| int32_t duration | Probe duration. in seconds. The probe interval is 1 second. Therefore, you can use this field to control the number of probes. |
 | [NetConn_ProbeResultInfo](capi-netconnection-netconn-proberesultinfo.md) *probeResultInfo | Packet loss rate and round-trip time (RTT). |
 
 **Returns**:
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. <br>**401**: Parameter error. <br>**2100003**: Internal error. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li> <li>**401**: Invalid parameter.</li> <li>**2100003**: Internal error.</li></ul> |
 
 ### OH_NetConn_QueryTraceRoute()
 
@@ -820,6 +820,10 @@ int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *
 **Description**
 
 Queries network trace route information.
+
+> **Note**:
+>
+> To call this API, the app needs to apply for the precise location permission. <!--RP1-->According to [Applying for Location Permissions (ArkTS)](../../device/location/location-permission-guidelines.md)<!--RP1End-->, the caller needs to apply for both ohos.permission.APPROXIMATELY_LOCATION and ohos.permission.LOCATION.
 
 <!--Device-int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *option, NetConn_TraceRouteInfo *traceRouteInfo)--><!--Device-int32_t OH_NetConn_QueryTraceRoute(char *destination, NetConn_TraceRouteOption *option, NetConn_TraceRouteInfo *traceRouteInfo)-End-->
 
@@ -841,6 +845,6 @@ Queries network trace route information.
 
 | Type | Description |
 | -- | -- |
-| int32_t | **0**: Success. <br>**201**: Missing permissions. |
+| int32_t | <ul><li>**0**: Success.</li> <li>**201**: Permission denied.</li></ul> |
 
 

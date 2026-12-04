@@ -51,6 +51,8 @@ Enumerates the states of the **NavDestination** component, used to describe the 
 | ARKUI_NAV_DESTINATION_STATE_ON_WILL_DISAPPEAR = 7 | Before the NavDestination removed from the component tree.<br>**Since**: 12<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_WILL_DISAPPEAR = 7--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_WILL_DISAPPEAR = 7-End--> |
 | ARKUI_NAV_DESTINATION_STATE_ON_ACTIVE = 8 | The NavDestination component is active.<br>**Since**: 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_ACTIVE = 8--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_ACTIVE = 8-End--> |
 | ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9 | The NavDestination component is inactive.<br>**Since**: 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_INACTIVE = 9-End--> |
+| ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10 | The **NavDestination** component is about to appear.<br>**Since**: 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10--><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_APPEAR = 10-End--> |
+| ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11 | The **NavDestination** component is about to disappear.<br>**Since**: 26.1.0<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11--><!--Device-ARKUI_NAV_DESTINATION_STATE_ABOUT_TO_DISAPPEAR = 11-End--> |
 | ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100 | The NavDestination returns from the component.<br>**Since**: 12<br><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100--><!--Device-ARKUI_NAV_DESTINATION_STATE_ON_BACK_PRESS = 100-End--> |
 
 ### ArkUI_RouterPageState

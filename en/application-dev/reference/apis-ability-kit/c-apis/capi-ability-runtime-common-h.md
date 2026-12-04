@@ -4,6 +4,8 @@
 
 The file declares the error codes of the AbilityRuntime module.
 
+**File to Include**: <AbilityKit/ability_runtime/ability_runtime_common.h>
+
 **Library**: libability_runtime.so
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
@@ -77,5 +79,7 @@ Enumerates the error codes of the AbilityRuntime module.
 | ABILITY_RUNTIME_ERROR_CODE_METADATA_INVALID = 16000178 | The type library metadata is invalid, for example, missing or duplicate main interface.<br>**Since**: 26.0.0<br><!--Device-ABILITY_RUNTIME_ERROR_CODE_METADATA_INVALID = 16000178--><!--Device-ABILITY_RUNTIME_ERROR_CODE_METADATA_INVALID = 16000178-End--> |
 | ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179 | The buffer is too small.<br>**Since**: 26.0.1<br><!--Device-ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179--><!--Device-ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179-End--> |
 | ABILITY_RUNTIME_ERROR_CODE_CHILD_PROCESS_NOT_EXIST = 16000206 | The child process does not exist or is not created by the caller.<br>**Since**: 26.1.0<br><!--Device-ABILITY_RUNTIME_ERROR_CODE_CHILD_PROCESS_NOT_EXIST = 16000206--><!--Device-ABILITY_RUNTIME_ERROR_CODE_CHILD_PROCESS_NOT_EXIST = 16000206-End--> |
+| ABILITY_RUNTIME_ERROR_CODE_ALREADY_PUBLISHED = 16000217 | The specified service has already been published.<br>**Since**: 26.1.0<br><!--Device-ABILITY_RUNTIME_ERROR_CODE_ALREADY_PUBLISHED = 16000217--><!--Device-ABILITY_RUNTIME_ERROR_CODE_ALREADY_PUBLISHED = 16000217-End--> |
+| ABILITY_RUNTIME_ERROR_CODE_INVALID_SERVICE = 16000218 | The specified service is invalid.<br>**Since**: 26.1.0<br><!--Device-ABILITY_RUNTIME_ERROR_CODE_INVALID_SERVICE = 16000218--><!--Device-ABILITY_RUNTIME_ERROR_CODE_INVALID_SERVICE = 16000218-End--> |
 
 

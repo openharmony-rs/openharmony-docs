@@ -4,6 +4,8 @@
 
 Defines the names of all the configuration items of the event logging configuration function.<br> If you want to configure the event logging function, you can directly use the configuration item constants.<br> Sample code: <pre> bool res = OH_HiAppEvent_Configure(MAX_STORAGE, "100M"); </pre>
 
+**File to Include**: <hiappevent/hiappevent_cfg.h>
+
 **Library**: libhiappevent_ndk.z.so
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
