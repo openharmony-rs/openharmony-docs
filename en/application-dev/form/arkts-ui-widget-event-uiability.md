@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=09db3a327ae2b42f2b846b17e9d7cd60367abbed translatedAt=2026-08-26T04:48:53.533Z pushedAt=2026-08-28T08:45:12.212Z -->
+<!-- md-trans-meta sourceCommit=24e966e0135644ca5642e1892821f829b6569688 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 With the router event, a touch on the widget can start the associated application's UIAbility in the foreground and trigger a widget update. With the call event, a touch on the widget can start the associated application's UIAbility in the background and trigger a widget update. On the widget page, the [postCardAction](../reference/apis-arkui/js-apis-postCardAction.md#postcardaction-1) API can be used to trigger a router or call event to start a UIAbility, which then updates the widget content. The following is an example of this widget update mode.
 
@@ -78,8 +78,8 @@ With the router event, a touch on the widget can start the associated applicatio
 
 - In the **onCreate** or **onNewWant** lifecycle callback of the UIAbility, use the input parameter **want** to obtain the ID (**formID**) and other information of the widget, and then call the [updateForm](../reference/apis-form-kit/js-apis-app-form-formProvider.md#formproviderupdateform) API to update the widget.
 
-    <!-- @[widget_event_router_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/widgetevententryability/WidgetEventRouterEntryAbility.ts) --> 
-
+    <!-- @[widget_event_router_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/widgetevententryability/WidgetEventRouterEntryAbility.ts) -->
+    
     ``` TypeScript
     // entry/src/main/ets/widgetevententryability/WidgetEventRouterEntryAbility.ts
     import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -99,19 +99,23 @@ With the router event, a touch on the widget can start the associated applicatio
       handleFormRouterEvent(want: Want, source: string): void {
         hilog.info(DOMAIN_NUMBER, TAG, `handleFormRouterEvent ${source}, Want: ${want.parameters?.params as string}`);
         if (want.parameters && want.parameters[formInfo.FormParam.IDENTITY_KEY] !== undefined) {
-          let curFormId = want.parameters[formInfo.FormParam.IDENTITY_KEY].toString();
-          // want.parameters.params corresponds to params in postCardAction().
-          let message: string = (JSON.parse(want.parameters?.params as string))?.routerDetail;
-          hilog.info(DOMAIN_NUMBER, TAG, `UpdateForm formId: ${curFormId}, message: ${message}`);
-          let formData: Record<string, string> = {
-            'routerDetail': message + ' ' + source + ' UIAbility', // It matches the widget layout.
-          };
-          let formMsg = formBindingData.createFormBindingData(formData);
-          formProvider.updateForm(curFormId, formMsg).then(() => {
-            hilog.info(DOMAIN_NUMBER, TAG, 'updateForm success.');
-          }).catch((error: BusinessError) => {
-            hilog.error(DOMAIN_NUMBER, TAG, `updateForm failed, error code: ${error.code}, error message: ${error.message}`);
-          });
+          try {
+            let curFormId = want.parameters[formInfo.FormParam.IDENTITY_KEY].toString();
+            // want.parameters.params corresponds to params in postCardAction().
+            let message: string = (JSON.parse(want.parameters?.params as string))?.routerDetail;
+            hilog.info(DOMAIN_NUMBER, TAG, `UpdateForm formId: ${curFormId}, message: ${message}`);
+            let formData: Record<string, string> = {
+              'routerDetail': message + ' ' + source + ' UIAbility', // It matches the widget layout.
+            };
+            let formMsg = formBindingData.createFormBindingData(formData);
+            formProvider.updateForm(curFormId, formMsg).then(() => {
+              hilog.info(DOMAIN_NUMBER, TAG, 'updateForm success.');
+            }).catch((err: BusinessError) => {
+              hilog.error(DOMAIN_NUMBER, TAG, `updateForm failed, error code: ${err.code}, error message: ${err.message}`);
+            });
+          } catch (err) {
+            hilog.error(DOMAIN_NUMBER, TAG, `handleFormRouterEvent catch error, code: ${err.code}, message: ${err.message}`);
+          }
         }
       }
     
@@ -202,8 +206,8 @@ With the router event, a touch on the widget can start the associated applicatio
 
 - Listen for the method required by the call event in the **onCreate** callback of the UIAbility, and then call the [updateForm](../reference/apis-form-kit/js-apis-app-form-formProvider.md#formproviderupdateform) API in the corresponding method to update the widget.
 
-    <!-- @[widget_callee_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/widgetcalleeentryability/WidgetCalleeEntryAbility.ts) -->
-
+    <!-- @[widget_callee_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/widgetcalleeentryability/WidgetCalleeEntryAbility.ts) --> 
+    
     ``` TypeScript
     // entry/src/main/ets/widgetcalleeentryability/WidgetCalleeEntryAbility.ts
     import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -242,21 +246,25 @@ With the router event, a touch on the widget can start the associated applicatio
     
     // After the call event is received, the method listened for by the callee is triggered.
     let funACall = (data: rpc.MessageSequence): MyParcelable => {
-      // Obtain all parameters transferred in the call event.
-      let params: Record<string, string> = JSON.parse(data.readString());
-      if (params.formId !== undefined) {
-        let curFormId: string = params.formId;
-        let message: string = params.calleeDetail;
-        hilog.info(DOMAIN_NUMBER, TAG, `UpdateForm formId: ${curFormId}, message: ${message}`);
-        let formData: Record<string, string> = {
-          'calleeDetail': message
-        };
-        let formMsg: formBindingData.FormBindingData = formBindingData.createFormBindingData(formData);
-        formProvider.updateForm(curFormId, formMsg).then(() => {
-          hilog.info(DOMAIN_NUMBER, TAG, `updateForm success.`);
-        }).catch((error: BusinessError) => {
-          hilog.error(DOMAIN_NUMBER, TAG, `updateForm failed, error code: ${error.code}, error message: ${error.message}`);
-        });
+      try {
+        // Obtain all parameters transferred in the call event.
+        let params: Record<string, string> = JSON.parse(data.readString());
+        if (params.formId !== undefined) {
+          let curFormId: string = params.formId;
+          let message: string = params.calleeDetail;
+          hilog.info(DOMAIN_NUMBER, TAG, `UpdateForm formId: ${curFormId}, message: ${message}`);
+          let formData: Record<string, string> = {
+            'calleeDetail': message
+          };
+          let formMsg: formBindingData.FormBindingData = formBindingData.createFormBindingData(formData);
+          formProvider.updateForm(curFormId, formMsg).then(() => {
+            hilog.info(DOMAIN_NUMBER, TAG, `updateForm success.`);
+          }).catch((err: BusinessError) => {
+            hilog.error(DOMAIN_NUMBER, TAG, `updateForm failed, error code: ${err.code}, error message: ${err.message}`);
+          });
+        }
+      } catch (err) {
+        hilog.error(DOMAIN_NUMBER, TAG, `funACall catch error, code: ${err.code}, message: ${err.message}`);
       }
       return new MyParcelable(CONST_NUMBER_1, 'aaa');
     };
@@ -266,8 +274,8 @@ With the router event, a touch on the widget can start the associated applicatio
         try {
           // Listen for the method required by the call event.
           this.callee.on(MSG_SEND_METHOD, funACall);
-        } catch (error) {
-          hilog.error(DOMAIN_NUMBER, TAG, `${MSG_SEND_METHOD} register failed, error code: ${error.code}, error message: ${error.message}`);
+        } catch (err) {
+          hilog.error(DOMAIN_NUMBER, TAG, `${MSG_SEND_METHOD} register failed, error code: ${err.code}, error message: ${err.message}`);
         }
       }
     

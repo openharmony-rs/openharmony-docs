@@ -5,7 +5,7 @@
 <!--Designer: @KejiePeng-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=499607b183577046cfc080dda4acf9899b5cc384 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+<!-- md-trans-meta sourceCommit=37785d753b3f7bcb0db02c3174343c890cb811c5 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
 
 
 Simple text can be drawn and displayed with appropriate fonts, sizes, and colors selected. Additionally, complex text drawing is supported by setting other styles, languages, paragraphs, etc.
@@ -38,8 +38,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    let canvas = context.canvas;
    ```
 
-   <!-- -->
-
 2. Initialize the text style.
 
    <!-- @[arkts_multi_language_text_drawing_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -58,8 +56,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    };
    ```
 
-   <!-- -->
-
 3. Initialize the paragraph style.
 
    <!-- @[arkts_multi_language_text_drawing_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -69,8 +65,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
      textStyle: myTextStyle,
    };
    ```
-
-   <!-- -->
 
 4. Initialize the paragraph object and add text.
 
@@ -85,8 +79,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    paragraphBuilder.addText('你好，世界');
    ```
 
-   <!-- -->
-
 5. Layout the paragraph and draw the text.
 
    <!-- @[arkts_multi_language_text_drawing_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multilanguage/MultilanguageText.ets) -->
@@ -99,8 +91,6 @@ When multi-language text is used, you can specify the **locale** field in [TextS
    // Draw the text.
    paragraph.paint(canvas, 10, 0);
    ```
-
-   <!-- -->
 
 
 
@@ -130,8 +120,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    let canvas = context.canvas;
    ```
 
-   <!-- -->
-
 2. Initialize the text style.
 
    <!-- @[arkts_multi_line_text_drawing_step2](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -150,8 +138,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    };
    ```
 
-   <!-- -->
-
 3. Initialize the paragraph style.
 
    <!-- @[arkts_multi_line_text_drawing_step3](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -168,8 +154,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    };
    ```
 
-   <!-- -->
-
 4. Initialize the paragraph object and add text.
 
    <!-- @[arkts_multi_line_text_drawing_step4](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -185,8 +169,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
      'Hello World Hello World Hello World Hello World Hello World ');
    ```
 
-   <!-- -->
-
 5. Layout the paragraph and draw the text.
 
    <!-- @[arkts_multi_line_text_drawing_step5](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/ComplexTextDrawing/entry/src/main/ets/pages/multiline/MultilineText.ets) -->
@@ -199,8 +181,6 @@ Multi-line text is more complex than single-line text. Generally, text typograph
    // Draw the text.
    paragraph.paint(canvas, 10, 0);
    ```
-
-   <!-- -->
 
 
 

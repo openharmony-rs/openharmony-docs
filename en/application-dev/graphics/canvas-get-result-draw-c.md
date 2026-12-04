@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to create window canvases and CPU- or GPU-backed offscreen canvases, and display drawing results through XComponent."
+keywords: [Canvas, CPU-backed Canvas, GPU-backed Canvas, Bitmap, offscreen drawing]
+doctype: guide
+status: active
+---
+
 # Obtaining a Canvas and Displaying Drawing Results (C/C++)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=e9822af7ec3a94c23ad1d8c8d885b05d29e1f7ba translatedAt=2026-10-19T01:15:19.645Z pushedAt=2026-10-19T03:37:09.575Z -->
+<!-- md-trans-meta sourceCommit=9b4e590d3e95c1c1fd73165d9973ce7c328fa59d translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

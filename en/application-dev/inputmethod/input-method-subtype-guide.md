@@ -1,11 +1,11 @@
-# Setting Input Method Subtypes
+# Developing Input Method Subtypes
 <!--Kit: IME Kit-->
 <!--Subsystem: MiscServices-->
 <!--Owner: @codexu62-->
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=47c7709ba7e841213519ba94d84d1b77015d82aa translatedAt=2026-11-03T08:26:27.517Z pushedAt=2026-11-03T08:26:27.517Z nl=1 -->
+<!-- md-trans-meta sourceCommit=03c0ba5c0a50842d81f4c1a61c06098e4ef8467e translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
 
 The input method subtypes allow the input method to switch to a specific mode or language, for example, the Chinese or English keyboard.
 
