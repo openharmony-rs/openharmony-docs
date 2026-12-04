@@ -7,7 +7,7 @@
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
 
-从API版本20开始，支持该算法。
+从API版本20开始，支持使用RSA非对称密钥加解密。
 
 ## 在CMake脚本中链接相关动态库
 ```txt
