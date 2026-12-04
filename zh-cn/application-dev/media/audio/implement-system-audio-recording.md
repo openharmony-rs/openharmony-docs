@@ -72,14 +72,14 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    | -------- | -------- |
    | `MODE_DEFAULT` | 默认模式，录制大部分音频流，不包括提示音流和隐私流。 |
    | `MODE_MEDIA` | 媒体模式，录制媒体、语音消息和未知类型的音频流。 |
-   | `MODE_EXCLUDING_SELF` | 排除自身模式。录制大部分允许被采集的音频流，但不录制发起内录的进程播放的音频，同一应用的其他进程播放的音频可以被录制。 |
+   | `MODE_EXCLUDING_SELF` | 排除自身模式。不录制发起内录的进程播放的音频。 |
    | `MODE_MEDIA \| MODE_EXCLUDING_SELF` | 仅录制媒体类音频，不录制发起内录的进程播放的音频。 |
 
    > **说明：**
    >
    > 内录启动时还会进行用户授权检查，部分设备会展示系统授权或隐私提示弹窗，授权结果通过`requestPlaybackCaptureStart()`回调返回。
 
-   <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) -->
+   <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
    ``` TypeScript
    let audioStreamInfo: audio.AudioStreamInfo = {
      samplingRate: audio.AudioSamplingRate.SAMPLE_RATE_48000,
@@ -117,7 +117,7 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    let playbackCaptureStartState: audio.PlaybackCaptureStartState | undefined = undefined;
    ```
 
-   <!-- @[PlaybackCaptureReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) -->
+   <!-- @[PlaybackCaptureReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
    ``` TypeScript
      private readDataCallback: Callback<ArrayBuffer> = (buffer: ArrayBuffer): void => {
        readBytes += buffer.byteLength;
@@ -141,7 +141,7 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    >
    > 内录采集器不能通过`start()`接口启动。调用`requestPlaybackCaptureStart()`后，只有收到`STATE_SUCCESS`时，应用才应认为内录已启动成功。
 
-   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) -->
+   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
    ``` TypeScript
    if (audioCapturer === undefined) {
      return;
@@ -202,7 +202,7 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
 
    内录启动接口为异步接口，需要在启动函数返回后继续保存`OH_AudioCapturer`实例，确保在启动结果回调中处理失败场景，并在业务结束时停止和释放实例。互斥锁（Mutual Exclusion Lock）用于保护全局采集器指针，避免启动结果回调、重复启动和主动停止同时访问该指针。
 
-   <!-- @[header_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
+   <!-- @[header_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
    ``` C++
    #include <ohaudio/native_audiocapturer.h>
    #include <ohaudio/native_audiostreambuilder.h>
@@ -283,12 +283,10 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    | -------- | -------- |
    | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_DEFAULT` | 默认模式，录制大部分音频流，不包括提示音流和隐私流。 |
    | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA` | 媒体模式，录制媒体、语音消息和未知类型的音频流。 |
-   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 排除自身模式。录制大部分允许被采集的音频流，但不录制发起内录的进程播放的音频，同一应用的其他进程播放的音频可以被录制。 |
+   | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 排除自身模式。不录制发起内录的进程播放的音频。 |
    | `AUDIOSTREAM_PLAYBACKCAPTURE_MODE_MEDIA \| AUDIOSTREAM_PLAYBACKCAPTURE_MODE_EXCLUDING_SELF` | 仅录制媒体类音频，不录制发起内录的进程播放的音频。 |
 
-   单独使用排除自身模式时，录制大部分允许被采集的音频流；与媒体模式组合时，仅录制媒体类音频。两种配置均不录制发起内录的进程播放的音频。
-
-   <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
+   <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
    ``` C++
    bool ConfigurePlaybackCaptureBuilder(OH_AudioStreamBuilder* builder)
    {
@@ -337,7 +335,7 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
        return true;
    }
 
-   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
+   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
    bool RequestPlaybackCaptureStart(OH_AudioCapturer* audioCapturer)
    {
        OH_AudioStream_Result result = OH_AudioCapturer_RequestPlaybackCaptureStart(
