@@ -434,11 +434,11 @@ audioLoopback {
 
 | 信息分类 | 包含字段 | 说明 |
 | :--- | :--- | :--- |
-| 策略信息 | concurrencyMode | 会话并发策略。 |
+| 策略信息 | strategy | 会话并发策略。 |
 | 场景信息 | audioSessionScene、defaultDeviceType | 会话场景和默认设备。 |
 | 状态信息 | state、fakeFocusState | 会话状态。 |
 | 进程信息 | pid、uid | 所属进程信息。 |
-| 关联流信息 | streamInfos（streamId、focusState、streamType） | 会话关联的音频流列表。 |
+| 关联流信息 | streams（streamId、focusState、streamType） | 会话关联的音频流列表。 |
 
 > **说明：**
 >
