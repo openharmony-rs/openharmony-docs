@@ -38,3 +38,4 @@
 | Node-API类型使用 | [NodeAPIPromise](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIPromise) | ArkTS/C++ | 使用Node-API接口处理异步操作（Promise）。 |
 | Node-API类型使用 | [NodeAPIProperty](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIProperty) | ArkTS/C++ | 使用Node-API接口获取和设置ArkTS对象的属性。 |
 | Node-API类型使用 | [NodeAPIString](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkTS/NodeAPI/NodeAPIUse/NodeAPIString) | ArkTS/C++ | Node-API关于string的八个接口：实现Node-API模块与ArkTS字符串的交互。 |
+| 应用信息获取 | [NativeBundleGuidelines](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/bmsSample/NativeBundleGuidelines) | ArkTS、C/C++ | 使用Native Bundle接口获取应用信息，演示在C/C++层读取appId、appIdentifier与设备类型。 |
