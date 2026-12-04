@@ -2212,7 +2212,7 @@ createExactTimer(config: ExactTimerConfig): Promise&lt;number&gt;
 >
 > 1. 该接口需与[systemManager.destroyExactTimer](#systemmanagerdestroyexacttimer)接口配合使用，否则会导致内存泄漏。
 >
-> 2. 当设备管理应用被取消激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
+> 2. 当设备管理应用被解除激活或进程终止时，EDM服务会自动销毁该设备管理应用创建的所有定时器。
 >
 > 3. 若创建的定时器名称与已存在的定时器名称相同，则先前的同名定时器将被自动停止并销毁，新创建的定时器将被分配新的定时器ID，与被销毁的定时器ID不同。
 >
