@@ -42,6 +42,7 @@ HiDumper命令行工具使用常见问题汇总在[常见问题](#常见问题)�
 | [--net [pid]](#查询网络信息) | 获取网络信息，包含网络流量、网络接口统计、IP信息等。如果指定了进程的pid，则只输出该进程的网络流量使用信息。 |
 | [--storage [pid]](#查询存储信息) | 获取存储信息，包含磁盘统计、磁盘使用量、文件句柄等信息。如果指定了进程的pid，则只显示该进程的io信息。 |
 | [-p [pid]](#查询进程信息) | 获取进程信息，包括进程和线程的列表和信息。 |
+| [-p pid --fd/--thread [-v]](#查询fd及线程信息) | 获取指定进程的文件句柄或线程信息。 <br>指定-v时，打印详细信息。<br>**说明**：从API版本26.0.0开始，支持该参数。|
 | [--cpuusage [pid]](#查询进程cpu使用率) | 获取CPU使用率，取值范围(0, CPU核数]，按进程和类别分类；如果指定pid，则获取指定pid的CPU使用率。 |
 | [--cpufreq](#查询cpu频率) | 获取CPU每个核的真实频率，单位：kHz。 |
 | [--mem [--prune]](#查询整机内存) | 获取总内存使用情况。如果指定--prune，只导出精简的内存使用情况。<br />**说明**：从API version 20开始，支持--prune参数。 |
@@ -1104,6 +1105,119 @@ root             2     4     0  127 10:46:59 ?     00:00:00 [call_ebr]
 ...
 ```
 
+## 查询fd及线程信息
+
+从API版本26.0.0开始，可使用-p pid --fd/--thread [-v]命令获取指定进程的文件句柄或线程的摘要信息，其中-v选项为获取指定进程的文件句柄或线程的详细信息。
+
+
+> **注意：**
+>
+> 可使用-p pid --fd/--thread [-v]命令调试的进程应为“使用调试证书签名的应用”。
+>
+> 确认命令指定的应用是否为可调试应用：参考[查询进程内存](#查询进程内存)中的注意事项。
+
+打印效果为：
+
+```shell
+$ hidumper -p 2121 --fd
+fd num: 83
+Summary:
+Leaked fd:ashmem
+
+Leaked fd Top 10:
+23      ashmem
+10      /data/storage/el1/database/phone_launcher/rdb/Launcher.db
+8       socket
+7       eventfd
+6       eventpoll
+5       /data/storage/el1/database/phone_launcher/rdb/Launcher.db-dwr
+4       pipe
+3       /dev/null
+2       /proc/204/sched_rtg_ctrl
+2       dmabuf
+Top Dir 10:
+2       /proc/
+02      /proc/204/sched_rtg_ctrl
+2       anon_inode:malitl_
+01      anon_inode:malitl_2121_0xebd3d8a0
+01      anon_inode:malitl_2121_0xec5d6c70
+1       /dev/mali
+01      /dev/mali0
+
+$ hidumper -p 2121 --fd -v
+fd num: 83
+Summary:
+Leaked fd:ashmem
+
+Leaked fd Top 10:
+23      ashmem
+10      /data/storage/el1/database/phone_launcher/rdb/Launcher.db
+8       socket
+7       eventfd
+6       eventpoll
+5       /data/storage/el1/database/phone_launcher/rdb/Launcher.db-dwr
+4       pipe
+3       /dev/null
+2       /proc/204/sched_rtg_ctrl
+2       dmabuf
+Top Dir 10:
+2       /proc/
+02      /proc/204/sched_rtg_ctrl
+2       anon_inode:malitl_
+01      anon_inode:malitl_2121_0xebd3d8a0
+01      anon_inode:malitl_2121_0xec5d6c70
+1       /dev/mali
+01      /dev/mali0
+Fd link counts:
+anon_inode:malitl_2121_0xec5d6c70:1
+/system/app/com.ohos.contacts/Contacts.hap:1
+/dev/mali0:1
+/system/app/com.ohos.photos/Photos.hap:1
+...
+
+$ hidumper -p 2121 --thread
+Thread num: 43
+Top 10 Thread Names:
+4       mali-utility-wo
+4       OS_GC_Thread
+2       RSRenderThread
+1       OS_FFRT_2_0
+1       OS_FFRT_2_1
+1       OS_FFRT_2_2
+1       OS_FFRT_2_3
+1       OS_FFRT_3_0
+1       OS_FFRT_3_1
+1       OS_FFRT_3_2
+
+$ hidumper -p 2121 --thread -v
+Thread num: 43
+Top 10 Thread Names:
+4       mali-utility-wo
+4       OS_GC_Thread
+2       RSRenderThread
+1       OS_FFRT_2_0
+1       OS_FFRT_2_1
+1       OS_FFRT_2_2
+1       OS_FFRT_2_3
+1       OS_FFRT_3_0
+1       OS_FFRT_3_1
+1       OS_FFRT_3_2
+tid     thread_name     start_time
+2121    m.ohos.launcher 5033
+3047    OS_IPC_0_3047   24094
+3048    OS_DfxWatchdog  24095
+3049    OS_IPC_1_3049   24095
+3051    OS_IPC_2_3051   24098
+3052    OS_IPC_3_3052   24098
+3053    OS_FFRT_5_0     24099
+...
+```
+其中--fd和--thread不能一起使用：
+
+```shell
+$ hidumper -p 2121 --fd --thread
+hidumper: invalid arg: --fd and --thread cannot be used together
+```
 
 ## 查询网络信息
 
