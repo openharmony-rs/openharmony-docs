@@ -82,5 +82,7 @@ AbilityRuntime模块的错误码的枚举。
 | ABILITY_RUNTIME_ERROR_CODE_METADATA_INVALID = 16000178 | 类型库元数据无效。<br>**起始版本：** 26.0.0 |
 | ABILITY_RUNTIME_ERROR_CODE_BUFFER_TOO_SMALL = 16000179 | 缓冲区过小。<br>**起始版本：** 26.0.1 |
 | ABILITY_RUNTIME_ERROR_CODE_CHILD_PROCESS_NOT_EXIST = 16000206 | 子进程不存在，或非当前应用创建的子进程，或当前接口在子进程中调用。<br>**起始版本：** 26.1.0 |
+| ABILITY_RUNTIME_ERROR_CODE_ALREADY_PUBLISHED = 16000217 |  指定的服务已发布。<br>**起始版本：** 26.1.0 |
+| ABILITY_RUNTIME_ERROR_CODE_INVALID_SERVICE = 16000218 |  指定的服务无效。<br>**起始版本：** 26.1.0 |
 
 
