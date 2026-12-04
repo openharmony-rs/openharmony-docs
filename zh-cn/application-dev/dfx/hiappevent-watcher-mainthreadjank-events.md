@@ -169,7 +169,8 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
       let policy: hiAppEvent.EventPolicy = {
         'mainThreadJankPolicy' : {
           'logType': 0, // 采集日志类型
-          'autoStopSampling': true // 超时结束，停止采集堆栈
+          'autoStopSampling': true, // 超时结束，停止采集堆栈
+          'enableEventHandlerDump': true // 从API版本26.1.0开始支持，使能采集EventHandler任务队列信息
         }
       };
       hiAppEvent.configEventPolicy(policy).then(() => {
@@ -191,7 +192,8 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
           'ignoreStartupTime': 11, // 应用启动期间忽略主线程超时检测的时间
           'sampleCount': 20, // 主线程超时采样次数
           'reportTimesPerApp': 3, // 主线程超时采样上报次数
-          'autoStopSampling': true // 超时结束，停止采集堆栈
+          'autoStopSampling': true, // 超时结束，停止采集堆栈
+          'enableEventHandlerDump': true // 从API版本26.1.0开始支持，使能采集EventHandler任务队列信息
         }
       };
       hiAppEvent.configEventPolicy(policy).then(() => {
@@ -402,6 +404,7 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
       HiAppEvent_Config* config = OH_HiAppEvent_CreateConfig();
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_LOG_TYPE, "0");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING, "true");
+      OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP, "true"); // 从API版本26.1.0开始支持
       int ret = OH_HiAppEvent_SetEventConfig(EVENT_MAIN_THREAD_JANK_V2, config);
       if (ret == HIAPPEVENT_SUCCESS) {
           OH_LOG_INFO(LogType::LOG_APP, "Setting default value successfully.");
@@ -423,7 +426,8 @@ setEventConfig接口不提供主线程超时结束自动停止采样栈的功能
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_SAMPLE_COUNT, "21");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_REPORT_TIMES_PER_APP, "3");
       OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_AUTO_STOP_SAMPLING, "true");
-
+      OH_HiAppEvent_SetConfigItem(config, MAIN_THREAD_JANK_PARAM_ENABLE_EVENT_HANDLER_DUMP, "true"); // 从API版本26.1.0开始支持
+      
       int ret = OH_HiAppEvent_SetEventConfig(EVENT_MAIN_THREAD_JANK_V2, config);
       if (ret == HIAPPEVENT_SUCCESS) {
           OH_LOG_INFO(LogType::LOG_APP, "Successfully set sampling stack parameters.");
