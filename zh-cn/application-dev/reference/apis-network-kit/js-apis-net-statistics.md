@@ -1014,8 +1014,9 @@ statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
   let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
   let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
   console.info(`getUidRxBytesByBearType succ, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
-}).catch((err: BusinessError) => {
-  console.error(`getUidRxBytesByBearType error, code: ${err.code}, message: ${err.message}`);
+}).catch((err) => {
+  let error: BusinessError = err as BusinessError;
+  console.error(`getUidRxBytesByBearType error, code: ${error.code}, message: ${error.message}`);
 });
 ```
 
@@ -1030,8 +1031,9 @@ statistics.getUidRxBytesByBearType(uid).then((stats: statistics.NetBytesByBearTy
   let cellularBytes = statsMap[`${connection.NetBearType.BEARER_CELLULAR}`];
   let wifiBytes = statsMap[`${connection.NetBearType.BEARER_WIFI}`];
   console.info(`getUidRxBytesByBearType succ, cellular rx: ${cellularBytes}, wifi rx: ${wifiBytes}`);
-}).catch((err: BusinessError) => {
-  console.error(`getUidRxBytesByBearType error, code: ${err.code}, message: ${err.message}`);
+}).catch((err) => {
+  let error: BusinessError = err as BusinessError;
+  console.error(`getUidRxBytesByBearType error, code: ${error.code}, message: ${error.message}`);
 });
 ```
  
