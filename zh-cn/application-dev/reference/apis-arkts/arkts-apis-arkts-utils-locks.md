@@ -298,7 +298,7 @@ let p1 = lock.lockAsync<void>(() => {
 
 lockAsync\<T, U>(callback: AsyncLockCallback\<T>, mode: AsyncLockMode, options: AsyncLockOptions\<U>): Promise\<T | U>
 
-在获取的锁下执行操作。该方法首先获取锁，然后调用回调，最后释放锁。回调在调用[lockAsync](#lockasync)的同一线程中以异步方式执行。在[AsyncLockOptions](#asynclockoptions)中可以提供一个可选的超时值。在这种情况下，如果超时前未能获取锁，lockAsync将返回被拒绝的Promise并带上一个BusinessError实例。这种情况下，错误信息将包含持有的锁和等待的锁的信息以及可能的死锁警告。
+在获取的锁下执行操作。该方法首先获取锁，然后调用回调，最后释放锁。回调在调用[lockAsync](#lockasync)的同一线程中以异步方式执行。在[AsyncLockOptions](#asynclockoptions)中可以提供一个可选的超时值。在这种情况下，如果超时前未能获取锁，lockAsync将返回被拒绝的Promise并带上一个BusinessError实例。这种情况下，错误信息将包含持有的锁和等待的锁的信息以及可能的死锁警告。当[AsyncLockOptions](#asynclockoptions)中的isAvailable为true且设置了超时值时，被拒绝的Promise带上的将是自定义错误信息，而非上述BusinessError实例。
 
 **原子化服务API**：从API version 12 开始，该接口支持在原子化服务中使用。
 
@@ -568,7 +568,7 @@ waitFor(timeout: number): Promise\<void>
 
 | 名称 | 类型   | 必填 | 说明       |
 | -------- | -------- | ---- | ---------- |
-| timeout | number | 是   | 等待时间，单位为毫秒，正整数。 |
+| timeout | number | 是   | 等待时间，单位为毫秒，正整数。取值范围为[1, 2147483647]（即int32最大值），溢出时会被转换为0，可能导致预期以外的结果。 |
 
 **返回值：**
 
