@@ -914,7 +914,7 @@ arc(x: number, y: number, radius: number, startAngle: number, endAngle: number, 
 | radius           | number  | 是   | 弧线的圆半径。<br>API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br>默认单位：vp |
 | startAngle       | number  | 是   | 弧线的起始弧度。<br>API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br>默认单位：弧度 |
 | endAngle         | number  | 是   | 弧线的终止弧度。<br>API版本18之前，设置NaN或Infinity时，整条路径不显示；设置null或undefined时，当前接口不生效。API版本18及以后，设置NaN、Infinity、null或undefined时当前接口不生效，其他传入有效参数的路径方法正常绘制。<br>默认单位：弧度 |
-| counterclockwise | boolean | 否   | 是否逆时针绘制圆弧。<br/>true：逆时针绘制圆弧；false：顺时针绘制圆弧。<br>默认值：false，设置null或undefined按默认值处理。 |
+| counterclockwise | boolean | 否   | 是否逆时针绘制弧线。<br/>true：逆时针绘制弧线；false：顺时针绘制弧线。<br>默认值：false，设置null或undefined按默认值处理。 |
 
  **示例：**
 
@@ -1596,7 +1596,7 @@ saveLayer(): void
 
 restoreLayer(): void
 
-恢复图像变换和裁剪状态至saveLayer前的状态，并将图层绘制在canvas上。restoreLayer示例同saveLayer。
+恢复图像变换和剪切状态至saveLayer前的状态，并将图层绘制在Canvas上。restoreLayer示例同saveLayer。
 
 **原子化服务API：** 从API版本12开始，该接口支持在原子化服务中使用。
 
@@ -1708,7 +1708,7 @@ rotate(angle: number): void
 
 scale(x: number, y: number): void
 
-设置canvas画布的缩放变换属性，后续的绘制操作将按照缩放比例进行缩放。
+设置Canvas画布的缩放变换属性，后续的绘制操作将按照缩放比例进行缩放。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1971,7 +1971,7 @@ setTransform(transform?: Matrix2D): void
 
 getTransform(): Matrix2D
 
-获取当前被应用到上下文的转换矩阵。
+获取当前被应用到上下文的变换矩阵。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1983,7 +1983,7 @@ getTransform(): Matrix2D
 
 | 类型                                       | 说明    |
 | ---------------------------------------- | ----- |
-| [Matrix2D](ts-components-canvas-matrix2d.md) | 当前被应用到上下文的转换矩阵。 |
+| [Matrix2D](ts-components-canvas-matrix2d.md) | 当前被应用到上下文的变换矩阵。 |
 
 **示例：**
 
@@ -2215,7 +2215,7 @@ drawImage(image: ImageBitmap | PixelMap, dx: number, dy: number, dw: number, dh:
 
 drawImage(image: ImageBitmap | PixelMap, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number): void
 
-将图像裁剪后拉伸或压缩绘制。
+将图像裁切后拉伸或压缩绘制。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用，卡片中不支持PixelMap对象。
 
@@ -2279,7 +2279,7 @@ drawImage(image: ImageBitmap | PixelMap, sx: number, sy: number, sw: number, sh:
 
 createImageData(sw: number, sh: number): ImageData
 
-根据当前ImageData对象重新创建一个宽、高相同的ImageData对象，请参考[ImageData](ts-components-canvas-imagedata.md)，该接口存在内存拷贝行为，高耗时，应避免频繁使用。createImageData示例同putImageData。
+根据指定的宽和高创建新的ImageData对象，请参考[ImageData](ts-components-canvas-imagedata.md)，该接口存在内存拷贝行为，高耗时，应避免频繁使用。createImageData示例同putImageData。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -2328,7 +2328,7 @@ createImageData(imageData: ImageData): ImageData
 
 getPixelMap(sx: number, sy: number, sw: number, sh: number): PixelMap
 
-以当前canvas指定区域内的像素创建[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
+以当前Canvas指定区域内的像素创建[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
 
 **原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。
 
@@ -2413,7 +2413,7 @@ setPixelMap(value?: PixelMap): void
 
 getImageData(sx: number, sy: number, sw: number, sh: number): ImageData
 
-以当前canvas指定区域内的像素创建[ImageData](ts-components-canvas-imagedata.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
+以当前Canvas指定区域内的像素创建[ImageData](ts-components-canvas-imagedata.md)对象，该接口存在内存拷贝行为，高耗时，应避免频繁使用。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -2541,7 +2541,7 @@ putImageData(imageData: ImageData, dx: number | string, dy: number | string): vo
 
 putImageData(imageData: ImageData, dx: number | string, dy: number | string, dirtyX: number | string, dirtyY: number | string, dirtyWidth: number | string, dirtyHeight: number | string): void
 
-使用[ImageData](ts-components-canvas-imagedata.md)数据裁剪后填充至新的矩形区域。
+使用[ImageData](ts-components-canvas-imagedata.md)数据裁切后填充至新的矩形区域。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
