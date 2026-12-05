@@ -123,13 +123,8 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    > 内录采集器不能通过`start()`接口启动。调用`requestPlaybackCaptureStart()`后，只有收到`STATE_SUCCESS`时，应用才应认为内录已启动成功。
 
    <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
+   
    ``` TypeScript
-   if (audioCapturer === undefined) {
-     return;
-   }
-   // 为每次异步启动请求分配唯一ID，避免旧请求回调修改当前状态。
-   const requestId: number = ++playbackCaptureRequestId;
-   const capturer: audio.AudioCapturer = audioCapturer;
    capturer.requestPlaybackCaptureStart((state: audio.PlaybackCaptureStartState): void => {
      if (audioCapturer !== capturer || playbackCaptureRequestId !== requestId) {
        return;
