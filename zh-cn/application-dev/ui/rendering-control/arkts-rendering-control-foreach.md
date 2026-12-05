@@ -445,9 +445,9 @@ struct ArticleListChangeView {
     new ArticleChangeChild('001', 'Article 0', 'Abstract', false, 100),
     new ArticleChangeChild('002', 'Article 1', 'Abstract', false, 100),
     new ArticleChangeChild('003', 'Article 2', 'Abstract', false, 100),
-    new ArticleChangeChild('004', 'Article 4', 'Abstract', false, 100),
-    new ArticleChangeChild('005', 'Article 5', 'Abstract', false, 100),
-    new ArticleChangeChild('006', 'Article 6', 'Abstract', false, 100),
+    new ArticleChangeChild('004', 'Article 3', 'Abstract', false, 100),
+    new ArticleChangeChild('005', 'Article 4', 'Abstract', false, 100),
+    new ArticleChangeChild('006', 'Article 5', 'Abstract', false, 100),
   ];
 
   build() {
@@ -772,9 +772,9 @@ struct ArticleListChangeData {
     new ArticleChangeData('001', 'Article 0', 'Abstract', false, 100),
     new ArticleChangeData('002', 'Article 1', 'Abstract', false, 100),
     new ArticleChangeData('003', 'Article 2', 'Abstract', false, 100),
-    new ArticleChangeData('004', 'Article 4', 'Abstract', false, 100),
-    new ArticleChangeData('005', 'Article 5', 'Abstract', false, 100),
-    new ArticleChangeData('006', 'Article 6', 'Abstract', false, 100),
+    new ArticleChangeData('004', 'Article 3', 'Abstract', false, 100),
+    new ArticleChangeData('005', 'Article 4', 'Abstract', false, 100),
+    new ArticleChangeData('006', 'Article 5', 'Abstract', false, 100),
   ];
 
   build() {
