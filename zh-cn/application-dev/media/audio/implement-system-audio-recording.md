@@ -80,28 +80,10 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    > 内录启动时还会进行用户授权检查，部分设备会展示系统授权或隐私提示弹窗，授权结果通过`requestPlaybackCaptureStart()`回调返回。
 
    <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
+   
    ``` TypeScript
-   let audioStreamInfo: audio.AudioStreamInfo = {
-     samplingRate: audio.AudioSamplingRate.SAMPLE_RATE_48000,
-     channels: audio.AudioChannel.CHANNEL_2,
-     sampleFormat: audio.AudioSampleFormat.SAMPLE_FORMAT_S16LE,
-     encodingType: audio.AudioEncodingType.ENCODING_TYPE_RAW
-   };
-
-   let audioCapturerInfo: audio.AudioCapturerInfo = {
-     source: audio.SourceType.SOURCE_TYPE_MIC,
-     capturerFlags: 0
-   };
-
-   let audioCapturerOptions: audio.AudioCapturerOptions = {
-     streamInfo: audioStreamInfo,
-     capturerInfo: audioCapturerInfo,
-     playbackCaptureMode: audio.AudioPlaybackCaptureMode.MODE_MEDIA |
-       audio.AudioPlaybackCaptureMode.MODE_EXCLUDING_SELF
-   };
-
-   let audioCapturer: audio.AudioCapturer | undefined =
-     await audio.createAudioCapturer(audioCapturerOptions);
+   playbackCaptureMode: audio.AudioPlaybackCaptureMode.MODE_MEDIA |
+     audio.AudioPlaybackCaptureMode.MODE_EXCLUDING_SELF
    ```
 
 3. 调用[on('readData')](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#onreaddata11)订阅音频数据读入回调。
