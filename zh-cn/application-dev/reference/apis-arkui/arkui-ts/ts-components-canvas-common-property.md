@@ -26,7 +26,7 @@
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---------- | -------------- | ---------------------------------------- |
-| fillStyle | string&nbsp;\|&nbsp;number<sup>10+</sup>&nbsp;\|&nbsp;[CanvasGradient](ts-components-canvas-canvasgradient.md)&nbsp;\|&nbsp;[CanvasPattern](ts-components-canvas-canvaspattern.md) | 否 | 否 | <br/>-&nbsp;类型为string时，表示设置填充区域的颜色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中string类型说明。<br/>- 类型为number时，表示设置填充区域的颜色，不支持设置全透明色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中number类型说明。<br/>-&nbsp;类型为CanvasGradient时，表示渐变对象，使用[createLinearGradient](ts-components-canvas-common-method.md#createlineargradient)方法创建。<br/>-&nbsp;类型为CanvasPattern时，使用[createPattern](ts-components-canvas-common-method.md#createpattern)方法创建。<br/>默认值：'#000000'（黑色）<br/>异常值设置无效。<br/> |
+| fillStyle | string&nbsp;\|&nbsp;number<sup>10+</sup>&nbsp;\|&nbsp;[CanvasGradient](ts-components-canvas-canvasgradient.md)&nbsp;\|&nbsp;[CanvasPattern](ts-components-canvas-canvaspattern.md) | 否 | 否 | <br/>-&nbsp;类型为string时，表示设置填充区域的颜色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中string类型说明。<br/>- 类型为number时，表示设置填充区域的颜色，不支持设置全透明色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中number类型说明。<br/>-&nbsp;类型为CanvasGradient时，表示渐变对象，使用[createLinearGradient](ts-components-canvas-common-method.md#createlineargradient)方法创建。<br/>-&nbsp;类型为CanvasPattern时，表示图案对象，使用[createPattern](ts-components-canvas-common-method.md#createpattern)方法创建。<br/>默认值：'#000000'（黑色）<br/>异常值设置无效。<br/> |
 
 **示例：**
 
@@ -104,7 +104,7 @@ struct FillStyleExample {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---------- | -------------- | ---------------------------------------- |
-| lineWidth | number | 否 | 否 | 绘制线条的宽度。<br/>默认值：1（px）<br/>默认单位：vp<br/>lineWidth取值不支持0和负数，0、负数和NaN按默认值处理，Infinity会导致和lineWidth属性相关的接口无法绘制。 |
+| lineWidth | number | 否 | 否 | 绘制线条的宽度。<br/>默认值：1（vp）<br/>默认单位：vp<br/>lineWidth取值不支持0和负数，0、负数和NaN按默认值处理，Infinity会导致和lineWidth属性相关的接口无法绘制。 |
 
 **示例：**
 
@@ -152,7 +152,7 @@ struct LineWidthExample {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---------- | -------------- | ---------------------------------------- |
-| strokeStyle | string&nbsp;\|&nbsp;number<sup>10+</sup>&nbsp;\|&nbsp;[CanvasGradient](ts-components-canvas-canvasgradient.md)&nbsp;\|&nbsp;[CanvasPattern](ts-components-canvas-canvaspattern.md) | 否 | 否 | <br/>-&nbsp;类型为string时，表示设置线条使用的颜色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中string类型说明。<br/>- 类型为number时，表示设置线条使用的颜色，不支持设置全透明色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中number类型说明。<br/>-&nbsp;类型为CanvasGradient时，表示渐变对象，使用[createLinearGradient](./ts-components-canvas-common-method.md#createlineargradient)方法创建。<br/>-&nbsp;类型为CanvasPattern时，使用[createPattern](./ts-components-canvas-common-method.md#createpattern)方法创建。<br/>默认值：'#000000'（黑色）<br/>异常值设置无效。<br/> |
+| strokeStyle | string&nbsp;\|&nbsp;number<sup>10+</sup>&nbsp;\|&nbsp;[CanvasGradient](ts-components-canvas-canvasgradient.md)&nbsp;\|&nbsp;[CanvasPattern](ts-components-canvas-canvaspattern.md) | 否 | 否 | <br/>-&nbsp;类型为string时，表示设置线条使用的颜色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中string类型说明。<br/>- 类型为number时，表示设置线条使用的颜色，不支持设置全透明色，颜色格式参考[ResourceColor](ts-types.md#resourcecolor)中number类型说明。<br/>-&nbsp;类型为CanvasGradient时，表示渐变对象，使用[createLinearGradient](./ts-components-canvas-common-method.md#createlineargradient)方法创建。<br/>-&nbsp;类型为CanvasPattern时，表示图案对象，使用[createPattern](./ts-components-canvas-common-method.md#createpattern)方法创建。<br/>默认值：'#000000'（黑色）<br/>异常值设置无效。<br/> |
 
 **示例：**
 
@@ -222,7 +222,7 @@ struct StrokeStyleExample {
 
 ## lineCap
 
-指定线端点的样式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+指定线段端点的样式，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -232,7 +232,7 @@ struct StrokeStyleExample {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---------- | -------------- | ---------------------------------------- |
-| lineCap | [CanvasLineCap](#canvaslinecap) | 否 | 否 | 线端点的样式。<br/>默认值：'butt' |
+| lineCap | [CanvasLineCap](#canvaslinecap) | 否 | 否 | 线段端点的样式。<br/>默认值：'butt' |
 
 **示例：**
 
@@ -1151,15 +1151,13 @@ imageSmoothingEnabled为true时，用于设置图像平滑度，此属性为只�
   @Component
   struct ImageSmoothingQualityDemoOff {
     private settings: RenderingContextSettings = new RenderingContextSettings(true);
-    private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.
-settings);
+    private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
     private offCanvas: OffscreenCanvas = new OffscreenCanvas(600, 600);
     // "common/images/example.jpg"需要替换为开发者所需的图像资源文件
     private img:ImageBitmap = new ImageBitmap("common/images/example.jpg");
 
     build() {
-      Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, 
-justifyContent: FlexAlign.Center }) {
+      Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
         Canvas(this.context)
           .width('100%')
           .height('100%')
@@ -1186,7 +1184,7 @@ justifyContent: FlexAlign.Center }) {
 
 ## direction
 
-用于设置绘制文字时使用的文字方向，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
+用于设置绘制文本时使用的文本方向，此属性为只写属性，可通过赋值语句设置其值，但无法通过读取操作获取其当前值，若尝试读取将返回undefined。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
@@ -1196,7 +1194,7 @@ justifyContent: FlexAlign.Center }) {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ------ | ------ | ---------- | -------------- | ---------------------------------------- |
-| direction | [CanvasDirection](#canvasdirection) | 否 | 否 | 绘制文字时使用的文字方向。<br/>默认值："inherit" |
+| direction | [CanvasDirection](#canvasdirection) | 否 | 否 | 绘制文本时使用的文本方向。<br/>默认值："inherit" |
 
 **示例：**
 
@@ -1206,13 +1204,11 @@ justifyContent: FlexAlign.Center }) {
   @Component
   struct DirectionDemoOff {
     private settings: RenderingContextSettings = new RenderingContextSettings(true);
-    private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.
-settings);
+    private context: CanvasRenderingContext2D = new CanvasRenderingContext2D(this.settings);
     private offCanvas: OffscreenCanvas = new OffscreenCanvas(600, 600);
 
     build() {
-      Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, 
-justifyContent: FlexAlign.Center }) {
+      Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center }) {
         Canvas(this.context)
           .width('100%')
           .height('100%')
@@ -1463,7 +1459,7 @@ type CanvasDirection = "inherit" | "ltr" | "rtl"
 
 | 类型      | 说明                  |
 | ------- | ------------------- |
-| "inherit" | 继承canvas组件通用属性已设定的文本方向，若canvas组件未设置direction属性，则跟随系统文字方向。 |
+| "inherit" | 继承canvas组件通用属性已设定的文本方向，若canvas组件未设置direction属性，则跟随系统文本方向。 |
 | "ltr"     | 从左往右。               |
 | "rtl"     | 从右往左。               |
 
@@ -1501,7 +1497,7 @@ type CanvasLineJoin = "bevel" | "miter" | "round"
 | ----- | ---------------------------------------- |
 | "bevel" | 在线段相连处使用三角形为底填充， 每个部分矩形拐角独立。             |
 | "miter" | 在相连部分的外边缘处进行延伸，使其相交于一点，形成一个菱形区域，该属性可以通过设置miterLimit属性展现效果。 |
-| "round" | 在线段相连处绘制一个扇形，扇形的圆角半径是线段的宽度。              |
+| "round" | 在线段相连处绘制一个扇形，扇形的圆角半径是线段宽度的一半。         |
 
 ## CanvasTextAlign
 
@@ -1540,7 +1536,7 @@ type CanvasTextBaseline = "alphabetic" | "bottom" | "hanging" | "ideographic" | 
 | "alphabetic"  | 文本基线是标准的字母基线。                            |
 | "bottom"      | 文本基线在文本块的底部。 与ideographic基线的区别在于ideographic基线不需要考虑下行字母。 |
 | "hanging"     | 文本基线是悬挂基线。                               |
-| "ideographic" | 文字基线是表意字基线；如果字符本身超出了alphabetic基线，那么ideographic基线位置在字符本身的底部。 |
+| "ideographic" | 文本基线是表意字基线；如果字符本身超出了alphabetic基线，那么ideographic基线位置在字符本身的底部。 |
 | "middle"      | 文本基线在文本块的中间。                             |
 | "top"         | 文本基线在文本块的顶部。                             |
 
@@ -1548,7 +1544,7 @@ type CanvasTextBaseline = "alphabetic" | "bottom" | "hanging" | "ideographic" | 
 
 type ImageSmoothingQuality = "high" | "low" | "medium"
 
-定义图片平滑度类型。取值类型为下表类型中的并集。
+定义图像平滑度类型。取值类型为下表类型中的并集。
 
 **卡片能力：** 从API版本9开始，该接口支持在ArkTS卡片中使用。
 
