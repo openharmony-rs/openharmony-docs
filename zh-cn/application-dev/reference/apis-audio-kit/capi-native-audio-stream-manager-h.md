@@ -315,7 +315,7 @@ OH_AudioCommon_Result OH_AudioStreamManager_IsUltraFastRecordingSupported(
  
 **描述**
  
-查询当前设备在特定音频流信息和使用场景下是否支持超低时延录制。
+查询当前设备在指定音频流信息和使用场景下是否支持超低时延录制。
  
 **起始版本：** 26.1.0
  
