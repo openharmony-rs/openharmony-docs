@@ -123,13 +123,9 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    private readDataCallback: Callback<ArrayBuffer> = (buffer: ArrayBuffer): void => {
      readBytes += buffer.byteLength;
      this.bytes = readBytes;
-   };
-   ```
-     return;
-   }
-   // 为每次异步启动请求分配唯一ID，避免旧请求回调修改当前状态。
-   const requestId: number = ++playbackCaptureRequestId;
-   const capturer: audio.AudioCapturer = audioCapturer;
+   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
+   
+   ``` TypeScript
    capturer.requestPlaybackCaptureStart((state: audio.PlaybackCaptureStartState): void => {
      if (audioCapturer !== capturer || playbackCaptureRequestId !== requestId) {
        return;
@@ -147,7 +143,6 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
      });
    });
    ```
-
    启动结果请参考[PlaybackCaptureStartState](../../reference/apis-audio-kit/arkts-apis-audio-e.md#playbackcapturestartstate)。如果启动结果不是`STATE_SUCCESS`，应用应根据业务提示用户，并及时释放已创建的AudioCapturer实例。应用主动停止内录流后，还应忽略旧请求返回的异步回调。
 
 5. 调用[stop](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#stop8)停止采集，并调用[release](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#release8)释放AudioCapturer资源。
