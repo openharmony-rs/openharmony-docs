@@ -100,13 +100,12 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    ```
 
    <!-- @[PlaybackCaptureReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/PlaybackCapture.ets) --> 
+   
    ``` TypeScript
-     private readDataCallback: Callback<ArrayBuffer> = (buffer: ArrayBuffer): void => {
-       readBytes += buffer.byteLength;
-       this.bytes = readBytes;
-     };
-
-   audioCapturer.on('readData', this.readDataCallback);
+   private readDataCallback: Callback<ArrayBuffer> = (buffer: ArrayBuffer): void => {
+     readBytes += buffer.byteLength;
+     this.bytes = readBytes;
+   };
    ```
 
    > **注意：**
