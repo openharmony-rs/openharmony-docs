@@ -1162,8 +1162,8 @@ type SetPreviewTextWithStyleCallback = (text: string, range: Range, style: Previ
 | 名称 | 值 |说明 |
 | -------- | -------- |-------- |
 | DISABLED   | 0 |未启用。<br/>使用场景：输入法已被禁用，不能作为当前输入法使用。 |
-| BASIC_MODE  | 1 |基础模式。<br/>使用场景：输入法已启用但处于基础模式，仅具备基础输入能力，不支持高级功能（如自定义通信）。 |
-| FULL_EXPERIENCE_MODE  | 2 |完整体验模式。<br/>使用场景：输入法已启用且处于完整体验模式，支持所有功能（包括自定义通信、预上屏等）。 |
+| BASIC_MODE  | 1 |基础访问模式。<br/>使用场景：输入法已启用但处于基础访问模式，仅具备基础输入能力，不支持高级功能（如自定义通信）。 |
+| FULL_EXPERIENCE_MODE  | 2 |完整访问模式。<br/>使用场景：输入法已启用且处于完整访问模式模式，支持所有功能（包括自定义通信、预上屏等）。 |
 
 ## RequestKeyboardReason<sup>15+</sup>
 
@@ -2677,7 +2677,7 @@ sendMessage(msgId: string, msgParam?: ArrayBuffer): Promise&lt;void&gt;
 
 > **说明：**
 >
-> 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整体验模式时才能调用。
+> 该接口需要编辑框与输入法绑定并进入编辑状态，且输入法应用处于完整访问模式时才能调用。
 >
 > msgId最大限制256B，msgParam最大限制128KB。
 
@@ -4566,7 +4566,7 @@ getInputMethodState(): Promise&lt;EnabledState&gt;
 
 | 类型                                    | 说明                                                         |
 | --------------------------------------- | ------------------------------------------------------------ |
-| Promise&lt;[EnabledState](#enabledstate15)&gt; | Promise对象，返回EnabledState.DISABLED表示未启用； 返回EnabledState.BASIC_MODE表示基础模式；返回EnabledState.FULL_EXPERIENCE_MODE表示完整体验模式。|
+| Promise&lt;[EnabledState](#enabledstate15)&gt; | Promise对象，返回EnabledState.DISABLED表示未启用； 返回EnabledState.BASIC_MODE表示基础访问模式；返回EnabledState.FULL_EXPERIENCE_MODE表示完整访问模式。|
 
 **错误码：**
 
