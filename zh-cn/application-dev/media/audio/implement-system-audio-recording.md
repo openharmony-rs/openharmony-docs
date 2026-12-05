@@ -206,7 +206,8 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
 
    音频数据回调返回内录PCM数据，不建议在回调中执行耗时任务。内录启动失败或用户未授权时，及时释放已创建的采集器。
 
-   <!-- @[PlaybackCaptureReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) -->
+   <!-- @[PlaybackCaptureReadDataCallback](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
+   
    ``` C++
    void MyOnPlaybackCaptureReadData(
        OH_AudioCapturer* capturer,
@@ -267,101 +268,10 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    与媒体模式组合后，录制范围由大部分允许被采集的音频流收窄为媒体类音频，对发起内录进程的排除规则不变。
 
    <!-- @[SetPlaybackCaptureMode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
-   ``` C++
-   bool ConfigurePlaybackCaptureBuilder(OH_AudioStreamBuilder* builder)
-   {
-       OH_AudioStreamBuilder_SetSamplingRate(builder, PLAYBACK_CAPTURE_SAMPLE_RATE);
-       OH_AudioStreamBuilder_SetChannelCount(builder, PLAYBACK_CAPTURE_CHANNEL_COUNT);
-       OH_AudioStreamBuilder_SetSampleFormat(builder, AUDIOSTREAM_SAMPLE_S16LE);
-       OH_AudioStreamBuilder_SetEncodingType(builder, AUDIOSTREAM_ENCODING_TYPE_RAW);
-       OH_AudioStreamBuilder_SetCapturerReadDataCallback(builder, MyOnPlaybackCaptureReadData, nullptr);
-
-       OH_AudioStream_Result result =
-           OH_AudioStreamBuilder_SetPlaybackCaptureMode(builder, PLAYBACK_CAPTURE_MODE);
-       return result == AUDIOSTREAM_SUCCESS;
-   }
-
-   OH_AudioCapturer* CreatePlaybackCapture()
-   {
-       OH_AudioStreamBuilder* builder = nullptr;
-       OH_AudioStream_Result result =
-           OH_AudioStreamBuilder_Create(&builder, AUDIOSTREAM_TYPE_CAPTURER);
-       if (result != AUDIOSTREAM_SUCCESS || builder == nullptr) {
-           return nullptr;
-       }
-       if (!ConfigurePlaybackCaptureBuilder(builder)) {
-           OH_AudioStreamBuilder_Destroy(builder);
-           return nullptr;
-       }
-
-       OH_AudioCapturer* audioCapturer = nullptr;
-       result = OH_AudioStreamBuilder_GenerateCapturer(builder, &audioCapturer);
-       OH_AudioStreamBuilder_Destroy(builder);
-       if (result != AUDIOSTREAM_SUCCESS || audioCapturer == nullptr) {
-           return nullptr;
-       }
-       return audioCapturer;
-   }
-
-   bool StorePlaybackCapture(OH_AudioCapturer* audioCapturer)
-   {
-       std::lock_guard<std::mutex> lock(g_playbackCaptureMutex);
-       if (g_playbackCaptureCapturer != nullptr) {
-           return false;
-       }
-       g_playbackCaptureCapturer = audioCapturer;
-       g_playbackCaptureStartState.store(-1);
-       g_playbackCaptureReadBytes.store(0);
-       return true;
-   }
-
-   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
    
    ``` C++
-   OH_AudioStream_Result result = OH_AudioCapturer_RequestPlaybackCaptureStart(
-       audioCapturer, MyOnPlaybackCaptureStart, nullptr);
-   ```
-   bool RequestPlaybackCaptureStart(OH_AudioCapturer* audioCapturer)
-   {
-       OH_AudioStream_Result result = OH_AudioCapturer_RequestPlaybackCaptureStart(
-           audioCapturer, MyOnPlaybackCaptureStart, nullptr);
-       if (result == AUDIOSTREAM_SUCCESS) {
-           return true;
-       }
-
-       bool shouldRelease = false;
-       {
-           std::lock_guard<std::mutex> lock(g_playbackCaptureMutex);
-           if (g_playbackCaptureCapturer == audioCapturer) {
-               g_playbackCaptureCapturer = nullptr;
-               shouldRelease = true;
-           }
-       }
-       if (shouldRelease) {
-           OH_AudioCapturer_Release(audioCapturer);
-       }
-       return false;
-   }
-
-   void StartPlaybackCapture()
-   {
-       {
-           std::lock_guard<std::mutex> lock(g_playbackCaptureMutex);
-           if (g_playbackCaptureCapturer != nullptr) {
-               return;
-           }
-       }
-
-       OH_AudioCapturer* audioCapturer = CreatePlaybackCapture();
-       if (audioCapturer == nullptr) {
-           return;
-       }
-       if (!StorePlaybackCapture(audioCapturer)) {
-           OH_AudioCapturer_Release(audioCapturer);
-           return;
-       }
-       RequestPlaybackCaptureStart(audioCapturer);
-   }
+   OH_AudioStream_Result playbackCaptureModeResult =
+       OH_AudioStreamBuilder_SetPlaybackCaptureMode(builder, PLAYBACK_CAPTURE_MODE);
    ```
 
    生成`OH_AudioCapturer`后，构造器不再使用，需要立即调用`OH_AudioStreamBuilder_Destroy()`释放构造器资源。设置内录模式失败时也需要销毁构造器。
@@ -370,8 +280,19 @@ C/C++开发建议搭配[OH_AudioStreamBuilderStruct](../../reference/apis-audio-
    >
    > - `OH_AudioCapturer_RequestPlaybackCaptureStart()`返回`AUDIOSTREAM_SUCCESS`仅表示启动请求提交成功。只有异步回调返回`AUDIOSTREAM_PLAYBACKCAPTURE_START_STATE_SUCCESS`时，才表示内录启动成功。
    > - 用户拒绝授权或系统未能拉起授权弹框时，回调返回`AUDIOSTREAM_PLAYBACKCAPTURE_START_STATE_NOT_AUTHORIZED`。
+   
+4. 调用[OH_AudioCapturer_RequestPlaybackCaptureStart()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_requestplaybackcapturestart)请求启动内录。
 
-4. 停止并释放内录采集器。
+   启动请求提交后，通过`MyOnPlaybackCaptureStart`回调接收启动结果。
+
+   <!-- @[RequestPlaybackCaptureStart](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCapturerSampleC/entry/src/main/cpp/AudioCapture.cpp) --> 
+   
+   ``` C++
+   OH_AudioStream_Result result = OH_AudioCapturer_RequestPlaybackCaptureStart(
+       audioCapturer, MyOnPlaybackCaptureStart, nullptr);
+   ```
+
+5. 停止并释放内录采集器。
 
    业务结束后，通过[OH_AudioCapturer_Stop()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_stop)停止采集，并通过[OH_AudioCapturer_Release()](../../reference/apis-audio-kit/capi-native-audiocapturer-h.md#oh_audiocapturer_release)释放资源。
 
