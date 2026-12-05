@@ -1,10 +1,10 @@
 # 跨设备唤醒与消息传输开发指南（仅对系统应用开放）
 <!--Kit: Distributed Service Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @wangrui7-->
-<!--Designer: @yangyang2-->
+<!--Owner: @michael4096-->
+<!--Designer: @songzhengteng-->
 <!--Tester: @Ytt-test-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 ## 简介
 
