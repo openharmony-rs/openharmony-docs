@@ -43,7 +43,7 @@ data is  1
 
 **产生的副作用**
 
-即使只需要data，console.info("Module loaded!") 仍会运行，导致开发者可能预期只输出data的值，但却额外输出了“Module loaded!”，**影响输出内容**。
+即使只需要data，console.info('Module loaded!') 仍会运行，导致开发者可能预期只输出data的值，但却额外输出了"Module loaded!"，**影响输出内容**。
 
 **优化方式**
 
@@ -498,7 +498,7 @@ export const One: string = '1';
 console.info('expandPathHar NumberString.ets execute.');
 ```
 
-1. 如果Index.ets只需要依赖expandPathHar中的NumberString模块，import xxx from "expandPathHar"的写法会导致expandPathHar整条链路上的模块被解析、执行，**导致模块解析及执行耗时增加**。上述例子中的expandPathHar/Index、OtherModule1、OtherModule2、Utils、OtherModule3、OtherModule4、NumberString模块均会被解析、执行。
+1. 如果Index.ets只需要依赖expandPathHar中的NumberString模块，import xxx from 'expandPathHar'的写法会导致expandPathHar整条链路上的模块被解析、执行，**导致模块解析及执行耗时增加**。上述例子中的expandPathHar/Index、OtherModule1、OtherModule2、Utils、OtherModule3、OtherModule4、NumberString模块均会被解析、执行。
 
 2. 在模块解析阶段会通过深度优先遍历的方式建立变量的绑定关系，Index.ets中使用的har.One变量是由expandPathHar/src/main/ets/NumberString.ets导出的，由于使用了export *的写法，建立变量的绑定关系时需要递归去进行变量名的匹配，从而**导致模块解析耗时增加**。
 
@@ -615,7 +615,7 @@ ServiceManager is not inited.
 
 **产生的副作用**
 
-由于serviceManagerHar/Index模块中存在顶层代码进行ServiceManager的初始化，如果在Index模块中进行import路径展开，将不会执行serviceManagerHar/Index模块，从而导致ServiceManager未初始化，可能引起业务异常。
+由于servicemanagerhar/Index模块中存在顶层代码进行ServiceManager的初始化，如果在Index模块中进行import路径展开，将不会执行servicemanagerhar/Index模块，从而导致ServiceManager未初始化，可能引起业务异常。
 
 **优化方式**
 
