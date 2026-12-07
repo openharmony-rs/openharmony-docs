@@ -58,7 +58,7 @@ Supported.
 
 >  **NOTE**
 >
-> The absolute positioning does not support a percentage. Therefore, **margin** cannot be set for the child components of the **\\<stack>** component.
+> The absolute positioning does not support a percentage. Therefore, **margin** cannot be set for the child components of the **stack** component.
 
 
 ## Example
