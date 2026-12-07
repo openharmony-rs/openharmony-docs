@@ -43,8 +43,8 @@ import { formInfo } from '@kit.FormKit';
 | scheduledUpdateTime        | string               | 否    | 否     | 卡片更新时间。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | formConfigAbility | string               | 否    | 否     | 卡片配置Ability。指定长按卡片弹出的选择框内，编辑选项所对应的Ability。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | updateDuration        | number       | 否    | 否     | 卡片更新周期。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**说明：** 数值为[0, 336]的整数。超出范围时抛出异常。 |
-| defaultDimension  | number | 否    | 否     | 卡片规格。具体可选规格参考[FormDimension](#formdimension)。  <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**说明：** 数值为[1, 9]的整数，数值5从API version 9开始支持，从API version 20开始废弃。超出范围时抛出异常。 |
-| supportDimensions    | Array&lt;number&gt;      | 否    | 否     | 卡片支持的规格。具体可选规格参考[FormDimension](#formdimension)。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。<br>**说明：** 最大长度为9，数值取值范围[1, 9]的整数的数组，数值5从API version 9开始支持，从API version 20开始废弃。超出范围时抛出异常。 |
+| defaultDimension  | number | 否    | 否     | 卡片规格。具体可选规格参考[FormDimension](#formdimension)。  <br>**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。<br>**说明：** 数值为[1, 11]的整数，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。超出范围时抛出异常。 |
+| supportDimensions    | Array&lt;number&gt;      | 否    | 否     | 卡片支持的规格。具体可选规格参考[FormDimension](#formdimension)。 <br>**原子化服务API：** 从API版本11开始，该接口支持在原子化服务中使用。<br>**说明：** 最大长度为11，数值取值范围[1, 11]的整数的数组，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。超出范围时抛出异常。 |
 | customizeData    | Record&lt;string, string&gt;      | 否    | 否     | 卡片用户数据。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | isDynamic<sup>10+</sup>      | boolean               | 否    | 否     | 卡片是否为动态卡片。<br/>仅ArkTS卡片区分动静态卡片，JS卡片均为动态卡片。<br/>-&nbsp;true：为动态卡片。<br/>-&nbsp;false：为静态卡片。 <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | transparencyEnabled<sup>11+</sup>      | boolean               | 否    | 否     | 卡片是否支持设置背景透明度。<br/>ArkTS卡片由用户配置决定是否支持，JS卡片均不支持。<br/>-&nbsp;true：表示是透明卡片。<br/>-&nbsp;false：表示不是透明卡片。  <br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
@@ -155,6 +155,8 @@ import { formInfo } from '@kit.FormKit';
 | DIMENSION_6_4<sup>12+</sup>      | 7   | 6 x 4 form。<br>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。|
 | DIMENSION_2_3<sup>18+</sup>      | 8   | 2 x 3 form。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**设备行为差异：** 该字段仅在Wearable上生效，在其他设备类型中无效果。|
 | DIMENSION_3_3<sup>18+</sup>      | 9   | 3 x 3 form。<br>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**设备行为差异：** 该字段仅在Wearable上生效，在其他设备类型中无效果。|
+| DIMENSION_2_1      | 10   | 2 x 1 form。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| DIMENSION_4_2      | 11   | 4 x 2 form。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## FormShape<sup>12+</sup> 
 
@@ -280,6 +282,6 @@ import { formInfo } from '@kit.FormKit';
 | moduleName  | string               | 是    | 否     | 卡片所属模块的名称，用于定位卡片提供方的具体模块。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                     |
 | abilityName | string               | 是    | 否     | 卡片所属的Ability名称，用于定位卡片提供方的具体Ability组件。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                      |
 | formName        | string               | 是    | 否     | 卡片名称，用于标识和区分同一模块中的不同卡片。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。                                 |
-| dimension | number               | 是    | 否     | 卡片尺寸，用于标识卡片的大小规格。取值及其对应含义请参考[FormDimension](#formdimension)。<br>**说明：** 取值范围[1, 9]的整数，数值5从API version 9开始支持，从API version 20开始废弃。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。   |
+| dimension | number               | 是    | 否     | 卡片尺寸，用于标识卡片的大小规格。取值及其对应含义请参考[FormDimension](#formdimension)。<br>**说明：** 取值范围[1, 11]的整数，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。<br>**原子化服务API：** 从API版本20开始，该接口支持在原子化服务中使用。   |
 | formLocation | [FormLocation](#formlocation20)| 是    | 否     | 卡片位置信息，用于标识卡片当前所在的位置（如桌面、卡片中心等）。<br>**原子化服务API：** 从API version 20开始，该接口支持在原子化服务中使用。   |
 | isColorModeRefreshEnabled | boolean  | 是    | 是     | 表示卡片是否使能深浅色模式切换触发刷新，默认值为false。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br/>**起始版本：** 26.1.0 |
