@@ -8699,7 +8699,21 @@
 **支持设备**：Car
 
 **起始版本**：26.0.0
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+允许应用调用跨OS互通相关API。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**支持设备**：Phone | Tablet
+ 
+**起始版本**：26.0.0
 
+**变更信息**：从API版本26.0.1 开始，增加支持在平板上申请。
+ 
 ## ohos.permission.TV_ACCESSORY_MANAGE
 
 允许系统应用查询与设置智慧屏配件信息。
