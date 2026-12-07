@@ -221,7 +221,7 @@ H5示例:
 
 ## 常见问题
 
-### H5设置的拖拽事件未触发的原因
+### H5拖拽事件未触发的原因
 请检查相关CSS资源是否正常设置，因为有些网页UA做了判断，针对特定设备的UA才会进行CSS样式设置。可以考虑在Web组件设置自定义UA解决这种问题，例如：
 
 <!-- @[SetUAPage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebDragInteraction/entry/src/main/ets/pages/SetUAPage.ets) -->  
@@ -248,7 +248,7 @@ struct Index {
 }
 ```
 
-### 如何禁用Web组件拖拽能力
+### 禁用Web组件拖拽能力的方法
 在未进行特殊配置的情况下，Web组件默认支持拖拽功能。如果不需要拖拽功能，可以参考以下示例禁用拖拽。
 
 禁用拖拽方式主要分为两类：
