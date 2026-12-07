@@ -1,10 +1,3 @@
----
-kits: ["Connectivity Kit / 短距通信服务"]
-description: "介绍NFC标签前台读写、后台读写与NDEF标签定制的实现方式，涵盖技术类型声明、权限配置、标签对象获取及数据读写流程。"
-keywords: [NFC标签, 标签读写, 前台读写, 后台读写, NDEF, IsoDep, 碰一碰, Airtouch]
-doctype: guide
-status: active
----
 # NFC标签读写开发指南
 
 <!--Kit: Connectivity Kit-->
