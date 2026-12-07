@@ -2340,7 +2340,7 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
 
-具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-component-async-load.md)。
+具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-components-async-load.md)。
 
 **起始版本：** 26.1.0
 
@@ -2360,7 +2360,6 @@ enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
 
 以下示例在\@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
@@ -2401,7 +2400,6 @@ struct HeavyComponent {
 
 以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
 
-<!--code_no_check-->
 ```ts
 import { UIUtils, ComponentInit } from '@kit.ArkUI';
 
