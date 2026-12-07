@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to create a PixelMap and edit its pixels, and use Canvas to draw an image at a specified position."
+keywords: [PixelMap, bitmap, pixel editing, Canvas, drawImage, sampling option, image decoding]
+doctype: guide
+status: active
+---
+
 # Drawing Images (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=3c9498a5af1cedc12000d743f1689bf266862723 translatedAt=2026-10-19T01:30:14.580Z pushedAt=2026-10-19T10:19:15.501Z -->
+<!-- md-trans-meta sourceCommit=a1046c0416d3d48c8e7a9a4b4496db536d4bda06 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 A pixel map is a data structure used to store and represent images in memory. It is an uncompressed collection of pixels. Images in formats such as JPEG or PNG are compressed, which are different from pixel maps. If you need to draw JPEG or PNG images on the screen, decode them into the pixel map format first. For details about image decoding, see [Introduction to Image Kit](../media/image/image-overview.md).
 
@@ -96,6 +104,10 @@ Drawing pixel maps using the **Drawing** APIs (ArkTS) depends on the **PixelMap*
    Use the **Canvas** APIs to draw the pixel map. The following uses **drawImage()** as an example. For details about other ways and APIs, see [drawing.Canvas](../reference/apis-arkgraphics2d/arkts-apis-graphics-drawing-Canvas.md).
 
    The **drawImage()** function takes four parameters: (1) **PixelMap** created; (2) X coordinate of the upper left corner of the drawn image; (3) Y coordinate of the upper left corner; (4) sampling option object. By default, the original sampling option object is constructed without any parameter.
+
+   > **NOTE**
+   >
+   > When drawing a PixelMap using Canvas APIs, only PixelMaps in the following pixel formats are supported: **RGB_565**, **RGBA_8888**, **BGRA_8888**, **ALPHA_8**, and **RGBA_F16**.
 
    <!-- @[arkts_graphics_draw_image_pixel_map](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/PixelMapDrawing.ets) -->
    

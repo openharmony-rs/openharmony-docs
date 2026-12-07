@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Configure brushes and pens on a canvas to customize fill and stroke colors, anti-aliasing, line width, cap styles, and join styles."
+keywords: [brush, pen, fill color, stroke color, anti-aliasing, line width, cap style, join style]
+doctype: guide
+status: active
+---
+
 # Basic Drawing Effects (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7439d3babf47266895594fc2897be69b794cd762 translatedAt=2026-10-19T01:15:23.211Z pushedAt=2026-10-19T02:56:22.439Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 
@@ -28,7 +36,7 @@ The following table describes the commonly used APIs for setting drawing effects
 | -------- | -------- |
 | attachBrush(brush: Brush): void | Attaches a brush to a canvas so that the canvas can use the style and color of the brush to fill in a shape.|
 | setColor(alpha: number, red: number, green: number, blue: number): void | Sets the color for a brush, which is used to fill in a shape.|
-| setAntiAlias(aa: boolean) : void | Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels around the shape edges semi-transparent, delivering a smoother effect.|
+| setAntiAlias(aa: boolean): void | Enables or disables anti-aliasing for a brush. Anti-aliasing makes the pixels around the shape edges semi-transparent, delivering a smoother effect.|
 | detachBrush(): void | Removes the brush from the canvas. After the execution, the canvas does not use the previously set brush and restores to the default fill effect.|
 
 

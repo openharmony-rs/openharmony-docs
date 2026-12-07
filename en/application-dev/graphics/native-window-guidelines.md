@@ -13,7 +13,7 @@ status: active
 <!--Designer: @conan13234-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=f6a29bb7b5e04ec485b4b13e6a2eda953b1edd57 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+<!-- md-trans-meta sourceCommit=b94041a65a2d2e9a7b35063d112c6d2f23b90de2 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
 
 
 ## Overview
@@ -229,10 +229,3 @@ libnative_window.so
         return;
     }
     ```
-
-
-## Samples
-
-The following samples are provided to help you better understand how to use the NativeWindow module for development:
-
-- [NativeWindow (API12)](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkGraphics2D/NdkNativeWindow)

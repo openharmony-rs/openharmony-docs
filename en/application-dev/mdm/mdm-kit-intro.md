@@ -5,7 +5,7 @@
 <!--Designer: @hp_guo-->
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=188ff5fef3d90fc0078e4760b9813c31639f710c translatedAt=2026-10-30T03:21:54.378Z pushedAt=2026-10-30T03:21:54.378Z nl=1 -->
+<!-- md-trans-meta sourceCommit=2f23378047e7e16220f27e1a23362dbc83885774 translatedAt=2026-12-03T08:02:41.002Z nl=1 -->
 
 ## Introduction
 
@@ -24,6 +24,8 @@ The framework layer and system ability (SA) layer use the enterprise_device_mana
 ![intro_arch.png](./figures/intro_arch.png)
 
 ## Constraints
+
+### Specifications
 
 - The SDK version must be 5.0.0 (API version 12) or later.
 

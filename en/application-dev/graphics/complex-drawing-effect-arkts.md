@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Configure blend modes, dashed lines, gradient shaders, and filters for brushes or pens to create compositing, gradient, and blur effects."
+keywords: [blend mode, dash effect, linear gradient, radial gradient, sweep gradient, color filter, image filter, mask filter]
+doctype: guide
+status: active
+---
+
 # Complex Drawing Effects (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=3c9498a5af1cedc12000d743f1689bf266862723 translatedAt=2026-10-19T01:17:21.564Z pushedAt=2026-10-19T06:17:52.933Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 You can use a brush or a pen to implement complex drawing effects in addition to the basic fill color, stroke color, and style settings. For example:
 

@@ -5,7 +5,7 @@
 <!--Designer: @wudejun2025-->
 <!--Tester: @fei_0805-->
 <!--Adviser: @yuwenliang0514-->
-<!-- md-trans-meta sourceCommit=651ce9a015ccb0a7fedbe7ff38277a5e01ee88b9 translatedAt=2026-11-03T08:12:16.817Z pushedAt=2026-11-03T08:12:16.817Z -->
+<!-- md-trans-meta sourceCommit=90d6acfc056b18f9c485ba64d897fff25f5a2905 translatedAt=2026-12-03T02:13:22.218Z nl=2 -->
 
 > **NOTE**<br>
 > You need to develop [device online/offline status monitoring](game-controller-monitor-device.md) before registering listeners for gamepad axis and button events.
@@ -13,7 +13,7 @@
 
 ## When to Use
 
-Game Controller Kit provides the capability of listening for gamepad axis and button events. After you register a listener for these events, callback notifications can be obtained when players operate the gamepad's buttons and joysticks.
+Starting from API version 6.0.1(21), Game Controller Kit provides the capability of listening for gamepad axis and button events. After you register a listener for these events, callback notifications can be obtained when players operate the gamepad's buttons and joysticks.
 
 
 ## Buttons

@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=a9fbc8e9fecd5493e04193c7c9f5ef47766301a9 translatedAt=2026-11-03T08:26:27.517Z pushedAt=2026-11-03T08:26:27.517Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e0c9a146b318c668146bbd31b50156788fa460c3 translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
 
 [InputMethodExtensionAbility](../reference/apis-ime-kit/js-apis-inputmethod-extension-ability.md) provides the **onCreate()** and **onDestroy()** callbacks, as described below. Override them as required. InputMethodExtensionAbility lifecycle:
 
@@ -245,8 +245,8 @@ To implement an input method application, manually create an InputMethodExtensio
        }
      }
    ```
-   
- 
+
+
    <!-- @[input_case_input_KeyboardController507](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/InputMethodExtensionAbility/model/KeyboardController.ets) -->
    
    ``` TypeScript
@@ -332,7 +332,7 @@ To implement an input method application, manually create an InputMethodExtensio
      }
    }
    ```
- 
+
 
    <!-- @[input_case_input_KeyboardController587](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/KikaInputMethod/entry/src/main/ets/InputMethodExtensionAbility/model/KeyboardController.ets) -->
    
@@ -485,7 +485,6 @@ To implement an input method application, manually create an InputMethodExtensio
    ```
 
 
- 
 3. **KeyboardKeyData.ets** file.
 
    In this file you can define the content displayed on the soft keyboard.

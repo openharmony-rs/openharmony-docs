@@ -1009,6 +1009,40 @@ MDM应用的详细介绍，请参考[MDM Kit简介](../../mdm/mdm-kit-intro.md)�
  
 **起始版本**：26.1.0
 
+## ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+允许设备管理应用管控通知。
+
+<!--RP1--><!--RP1End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+<!--Del-->
+**是否支持证书授权**：true<!--DelEnd-->
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
+## ohos.permission.ENTERPRISE_MANAGE_VIRTUAL
+
+允许设备管理应用管控虚拟机服务。
+
+<!--RP1--><!--RP1End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+<!--Del-->
+**是否支持证书授权**：true<!--DelEnd-->
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
+**起始版本**：26.1.0
+
 ## ohos.permission.ENTERPRISE_REGISTER_DAEMON_SERVICE
  
 允许MDM应用注册、取消注册daemon服务。
@@ -1058,6 +1092,23 @@ MDM应用的详细介绍，请参考[MDM Kit简介](../../mdm/mdm-kit-intro.md)�
  
 **支持设备**：Phone | PC/2in1 | Tablet
  
+**起始版本**：26.1.0
+
+## ohos.permission.ENTERPRISE_READ_CALL_LOG
+
+允许设备管理应用读取通话记录。
+
+<!--RP1--><!--RP1End-->
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+<!--Del-->
+**是否支持证书授权**：true<!--DelEnd-->
+
+**支持设备**：Phone | PC/2in1 | Tablet
+
 **起始版本**：26.1.0
 
 ## ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED

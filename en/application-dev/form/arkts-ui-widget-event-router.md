@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=1198f004dfbfac08d188806a33a9d748975e73e3 translatedAt=2026-08-26T04:48:43.512Z pushedAt=2026-08-28T08:44:07.036Z -->
+<!-- md-trans-meta sourceCommit=ce7c0521aa69dfa218c7016dea17e32a4b48ecbd translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 The **router** capability of the [postCardAction](../reference/apis-arkui/js-apis-postCardAction.md#postcardaction-1) API can be used in a dynamic widget to quickly start a specific UIAbility of the widget provider. By leveraging this capability, an application can provide different navigation buttons in the widget, each targeting a specific UIAbility. For example, a camera widget can provide buttons that redirect the user to different UIAbilities, such as one for taking a photo and another for recording a video.
 
@@ -90,8 +90,8 @@ The **router** capability of the [postCardAction](../reference/apis-arkui/js-api
 
 3. Handle the router event. The UIAbility receives the router event and obtains parameters. It then starts the page specified by **params**.
 
-   <!-- @[entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/entryability/EntryAbility.ts) --> 
-
+   <!-- @[entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ApplicationModels/StageServiceWidgetCards/entry/src/main/ets/entryability/EntryAbility.ts) -->
+   
    ``` TypeScript
    // src/main/ets/entryability/EntryAbility.ts
    import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -109,10 +109,14 @@ The **router** capability of the [postCardAction](../reference/apis-arkui/js-api
        // Obtain the targetPage parameter passed in the router event.
        hilog.info(DOMAIN_NUMBER, TAG, `Ability onCreate, Want params: ${(want?.parameters?.params as string)}`);
        if (want?.parameters?.params) {
-         // want.parameters.params corresponds to params in postCardAction().
-         let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
-         this.selectPage = params.targetPage as string;
-         hilog.info(DOMAIN_NUMBER, TAG, `onCreate selectPage: ${this.selectPage}`);
+         try {
+           // want.parameters.params corresponds to params in postCardAction().
+           let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
+           this.selectPage = params.targetPage as string;
+           hilog.info(DOMAIN_NUMBER, TAG, `onCreate selectPage: ${this.selectPage}`);
+         } catch (err) {
+           hilog.error(DOMAIN_NUMBER, TAG, `onCreate catch error, code: ${err.code}, message: ${err.message}`);
+         }
        }
      }
    
@@ -120,10 +124,14 @@ The **router** capability of the [postCardAction](../reference/apis-arkui/js-api
      onNewWant(want: Want, launchParam: AbilityConstant.LaunchParam): void {
        hilog.info(DOMAIN_NUMBER, TAG, `Ability onNewWant, Want params: ${(want?.parameters?.params as string)}`);
        if (want?.parameters?.params) {
-         // want.parameters.params corresponds to params in postCardAction().
-         let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
-         this.selectPage = params.targetPage as string;
-         hilog.info(DOMAIN_NUMBER, TAG, `onNewWant selectPage: ${this.selectPage}`);
+         try {
+           // want.parameters.params corresponds to params in postCardAction().
+           let params: Record<string, Object> = JSON.parse(want.parameters.params as string);
+           this.selectPage = params.targetPage as string;
+           hilog.info(DOMAIN_NUMBER, TAG, `onNewWant selectPage: ${this.selectPage}`);
+         } catch (err) {
+           hilog.error(DOMAIN_NUMBER, TAG, `onNewWant catch error, code: ${err.code}, message: ${err.message}`);
+         }
        }
        if (this.currentWindowStage !== null) {
          this.onWindowStageCreate(this.currentWindowStage);
