@@ -11,7 +11,7 @@
 
 >  **NOTE**
 >
->  This component is since API version 8. Updates will be marked with a superscript to indicate their earliest API version.
+>  This component is supported since API version 8. Updates will be marked with a superscript to indicate their earliest API version.
 
 
 ## APIs

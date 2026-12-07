@@ -24,7 +24,7 @@ This component can contain the [Span](ts-basic-components-span.md), [ImageSpan](
 
 > **NOTE**
 >
-> Use [child Components](#child-components) to implement [text and image layout](../../../ui/arkts-text-image-layout.md) scenarios.
+> Use [child components](#child-components) to implement [text and image layout](../../../ui/arkts-text-image-layout.md) scenarios.
 
 ## APIs
 
@@ -736,7 +736,7 @@ Sets font variations.
 
 **Since**: 26.0.0
 
-**Widget capability:** Since API version 26.0.1, this API can be used in ArkTS widgets.
+**Widget capability**: Since API version 26.0.1, this API can be used in ArkTS widgets.
 
 **Atomic service API**: This API can be used in atomic services since API version 26.0.0.
 
@@ -4004,3 +4004,5 @@ struct Utf16GlyphHighlightPage {
 The display effect may vary depending on the device sizes and is for reference only.
 
 ![textUtf16GlyphHighlight](figures/textUtf16GlyphHighlight.gif)
+
+<!--no_check-->

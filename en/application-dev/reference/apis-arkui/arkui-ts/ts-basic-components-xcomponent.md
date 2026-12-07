@@ -656,7 +656,7 @@ Obtains a canvas object for drawing content on the **XComponent** component. For
 **Return value**
 | Type                                | Description                                 |
 | ------------------------------------ | ------------------------------------- |
-| [DrawingCanvas](ts-drawingrenderingcontext.md#drawingcanvas) \| null | Canvas object that can be used to render on the XComponent component. If the canvas object cannot be obtained (for example, the surface has not been created or the canvas is occupied and not released), **null** is returned.|
+| DrawingCanvas \| null | Canvas object that can be used to render on the XComponent component. If the canvas object cannot be obtained (for example, the surface has not been created or the canvas is occupied and not released), **null** is returned.|
 
 > **NOTE**
 >
@@ -687,7 +687,7 @@ Submits the drawn content from a canvas object to the display area of the **XCom
 **Parameters**
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| canvas | [DrawingCanvas](ts-drawingrenderingcontext.md#drawingcanvas)| Yes| Canvas object previously obtained using **lockCanvas()**.|
+| canvas | DrawingCanvas| Yes| Canvas object previously obtained using **lockCanvas()**.|
 
 > **NOTE**
 >

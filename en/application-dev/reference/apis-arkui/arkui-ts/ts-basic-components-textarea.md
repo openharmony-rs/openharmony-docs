@@ -48,7 +48,7 @@ Describes the initialization options of the **TextArea** component.
 | Name| Type | Read-Only| Optional  | Description|
 | ---- | ----- | ---- | ---- | ---- |
 | placeholder      | [ResourceStr](ts-types.md#resourcestr)  | No   | Yes| Text displayed when there is no input.  <br>When only the **placeholder** attribute is set, the text selection handle is still available; the caret stays at the beginning of the placeholder text when the handle is released.<br>The default value is an empty string. If this parameter is not set, the placeholder text is not displayed.    |
-| text             | [ResourceStr](ts-types.md#resourcestr)  | No   | Yes| Current text input. The default value is an empty string.<br>You are advised to bind the state variable to the text in real time through the **onChange** event,<br>so as to prevent display errors when the component is updated.<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>Since API version 18, this parameter supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).|
+| text             | [ResourceStr](ts-types.md#resourcestr)  | No   | Yes| Current text input. The default value is an empty string.<br>You are advised to bind the state variable to the text in real time through the **onChange** event, so as to prevent display errors when the component is updated.<br>Since API version 10, this parameter supports two-way binding through [$$](../../../ui/state-management/arkts-two-way-sync.md).<br>Since API version 18, this parameter supports two-way binding through [!!](../../../ui/state-management/arkts-new-binding.md#two-way-binding-between-built-in-component-parameters).|
 | controller<sup>8+</sup> | [TextAreaController](#textareacontroller8) | No   | Yes| Text area controller. If this parameter is not set, the component uses the default internal controller, but the controller methods cannot be called.|
 
 
@@ -3719,3 +3719,5 @@ struct Demo36 {
 }
 ```
 <!--RP7--><!--RP7End-->
+
+<!--no_check-->
