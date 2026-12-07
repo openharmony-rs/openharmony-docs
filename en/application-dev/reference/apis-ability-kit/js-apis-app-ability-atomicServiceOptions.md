@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @littlejerry1; @wendel; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=0c4ec497e48010f470ef4c0dd58c28b64bf87824 translatedAt=2026-12-07T03:03:31.326Z pushedAt=2026-12-07T03:27:07.672Z nl=1 -->
 
 **AtomicServiceOptions** is used as an input parameter of [openAtomicService()](js-apis-inner-application-uiAbilityContext.md#openatomicservice12) to carry arguments. It inherits from [StartOptions](js-apis-app-ability-startOptions.md).
 
@@ -32,7 +33,7 @@ import { AtomicServiceOptions } from '@kit.AbilityKit';
 | -------- | -------- | -------- | -------- | -------- |
 | [flags](js-apis-app-ability-wantConstant.md#flags) | number | No|  Yes| Mode in which the system processes the startup.<br>For example, **wantConstant.Flags.FLAG_INSTALL_ON_DEMAND** indicates that the installation-free capability is used.|
 | parameters | Record\<string, Object> | No|  Yes| Additional parameters. For details, see the **parameters** field in [Want](js-apis-app-ability-want.md).|
-| completionHandlerForAtomicService<sup>20+</sup> | [CompletionHandlerForAtomicService](./js-apis-app-ability-CompletionHandlerForAtomicService.md) | No|  Yes| Operation class for receiving the result of opening an atomic service.<br>**Atomic service API**: This API can be used in atomic services since API version 20.|
+| completionHandlerForAtomicService<sup>20+</sup> | [CompletionHandlerForAtomicService](js-apis-app-ability-CompletionHandlerForAtomicService.md) | No | Yes | Operation class for the result of opening an atomic service, used to receive the result of opening an atomic service.<br/>**Atomic service API**: This API is supported in atomic services since API version 20. |
 
 **Example**
 
@@ -48,7 +49,7 @@ export default class EntryAbility extends UIAbility {
         hilog.info(0x0000, 'testTag', `appId:${appId}`);
       },
       onAtomicServiceRequestFailure(appId: string, failureCode: FailureCode, failureMessage: string) {
-        hilog.info(0x0000, 'testTag', `appId:${appId}, failureCode:${failureCode}, failureMessage:${failureMessage}`);
+        hilog.error(0x0000, 'testTag', `appId:${appId}, failureCode:${failureCode}, failureMessage:${failureMessage}`);
       }
     };
 

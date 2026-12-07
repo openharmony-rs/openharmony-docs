@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=e614db0ed9ef9e65ff9f340640f4a0fd5317e78d translatedAt=2026-12-07T02:21:40.240Z pushedAt=2026-12-07T03:20:05.983Z nl=1 -->
 
 ## Overview
 
@@ -269,3 +270,5 @@ Obtains the size of a single [OH_NativeBundle_AbilityResourceInfo](capi-native-b
 | Type| Description|
 | -- | -- |
 | int | Size of a single [OH_NativeBundle_AbilityResourceInfo](capi-native-bundle-oh-nativebundle-abilityresourceinfo.md) struct.|
+
+

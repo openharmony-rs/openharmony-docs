@@ -3,15 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
-
-<!--Kit: Ability Kit-->
-<!--Subsystem: Ability-->
-<!--Owner: @zexin_c-->
-<!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=3eb7d58aa53b6fa741fb6f554967ffe195cc4992 translatedAt=2026-12-07T04:27:36.347Z pushedAt=2026-12-07T07:48:39.704Z nl=1 -->
 
 The module describes the callback invoked to return the UIExtensionAbility startup result.
 
@@ -54,7 +48,7 @@ Called when the UIExtensionAbility fails to start.
 | Name      | Type                    | Mandatory  | Description           |
 | -------- | ---------------------- | ---- | ------------- |
 | code | number | Yes   | Result code returned when the UIExtensionAbility fails to start.|
-| name | string | Yes   | Name returned when the UIExtensionAbility fails to start.|
+| name | string | Yes | Error name returned when the UIExtensionAbility fails to be started, used to identify the error type. |
 | message | string | Yes   | Error information returned when the UIExtensionAbility fails to start.|
 
 **Example**
@@ -70,7 +64,7 @@ export default class EntryAbility extends UIAbility {
     };
     let abilityStartCallback: common.AbilityStartCallback = {
       onError: (code: number, name: string, message: string) => {
-        console.info(`code: ${code}, name: ${name}, message: ${message}`);
+        console.error(`code: ${code}, name: ${name}, message: ${message}`);
       },
       onResult: (abilityResult: common.AbilityResult) => {
         console.info(`resultCode: ${abilityResult.resultCode}, bundleName: ${abilityResult.want?.bundleName}`);

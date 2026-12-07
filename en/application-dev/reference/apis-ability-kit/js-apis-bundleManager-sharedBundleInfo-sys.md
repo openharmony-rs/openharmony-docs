@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5b5c8c53025a3325cca30785dd91b54558d445fc translatedAt=2026-12-07T04:09:29.495Z pushedAt=2026-12-07T07:21:54.442Z nl=1 -->
 
 The module provides information about the shared bundle. The information can be obtained by calling [bundleManager.getSharedBundleInfo](js-apis-bundleManager-sys.md#bundlemanagergetsharedbundleinfo10).
 
@@ -22,7 +23,7 @@ import { bundleManager } from '@kit.AbilityKit';
 
 ## SharedBundleInfo
 
-Defines the shared bundle information.
+ Defines the shared bundle information.
 
 **System API**: This is a system API.
 
@@ -38,7 +39,7 @@ Defines the shared bundle information.
 
 Defines the shared module information.
 
-**System API**: This is a system API.
+ **System API**: This is a system API.
 
 **System capability**: SystemCapability.BundleManager.BundleFramework.Core
 

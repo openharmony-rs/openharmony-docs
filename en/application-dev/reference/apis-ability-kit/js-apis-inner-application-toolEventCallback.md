@@ -5,7 +5,7 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=68b9ec517c0acca7c3a7332b60df25cb83394ab9 translatedAt=2026-11-04T09:55:47.847Z pushedAt=2026-11-04T10:00:14.243Z nl=1 -->
+<!-- md-trans-meta sourceCommit=771b32129c9a4b19e93757147d02453872990879 translatedAt=2026-12-07T04:37:28.411Z pushedAt=2026-12-07T08:18:09.916Z nl=1 -->
 
 ToolEventCallback is used to receive session events generated during the running of a CLI tool process.
 
@@ -32,6 +32,8 @@ Type of the callback for the CLI tool session event.
 **System capability**: SystemCapability.Ability.AgentRuntime.Core
 
 **Model restriction:** This API can be used only in the stage model.
+
+**Parameters**
 
 | Name | Type | Mandatory | Description |
 | -------- | -------- | -------- | -------- |

@@ -1,10 +1,11 @@
 # ExtensionContext
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
-<!--Owner: @yewei0794-->
+<!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=78b37dc80cedb621e1e10520010742ca19e07207 translatedAt=2026-12-07T04:32:33.886Z pushedAt=2026-12-07T08:13:26.692Z nl=1 -->
 
 ExtensionContext provides the context environment for an [ExtensionAbility](js-apis-app-ability-extensionAbility.md). It inherits from [Context](js-apis-inner-application-context.md#context).
 
@@ -34,11 +35,11 @@ import { common } from '@kit.AbilityKit';
 | extensionAbilityInfo | [ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md) | No| No| [ExtensionAbility](js-apis-app-ability-extensionAbility.md) information.|
 
 ## When to Use
-ExtensionContext provides information about an ExtensionAbility, module, and HAP file. You can use the information based on service requirements.
+ExtensionContext is mainly used to query the information of the ExtensionAbility it belongs to, the configuration information of the module, and the information of the HAP module. Developers can use the corresponding information based on their own business requirements.
 
 **Example**
 
-Obtain the context of a [FormExtensionAbility](../apis-form-kit/js-apis-app-form-formExtensionAbility.md) and query information such as its HAP file.
+Obtain the context in the extended [FormExtensionAbility](../apis-form-kit/js-apis-app-form-formExtensionAbility.md), and query the information such as the HAP module to which the FormExtensionAbility of the extension belongs.
 
 ```ts
 import { FormExtensionAbility, formBindingData } from '@kit.FormKit';

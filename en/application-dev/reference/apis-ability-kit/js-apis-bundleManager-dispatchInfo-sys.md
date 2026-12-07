@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5b5c8c53025a3325cca30785dd91b54558d445fc translatedAt=2026-12-07T04:04:46.258Z pushedAt=2026-12-07T07:20:10.898Z nl=1 -->
 
 The module provides version information about the dispatchInfo struct and dispatch API. The information can be obtained through [freeInstall.getDispatchInfo](js-apis-freeInstall-sys.md#getdispatchinfo).
 
@@ -28,5 +29,5 @@ import { freeInstall } from '@kit.AbilityKit';
 
 | Name       | Type  | Read-Only| Optional| Description                    |
 | ----------- | ------ | ---- | ---- | ------------------------ |
-| version     | string | Yes  | No  | Version of the dispatchInfo struct.|
+| version     | string | Yes   | No   | Version information of the DispatchInfo struct. |
 | dispatchAPIVersion | string | Yes  | No  | Version of the dispatch API.    |

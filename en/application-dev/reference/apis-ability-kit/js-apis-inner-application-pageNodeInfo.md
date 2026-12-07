@@ -6,11 +6,17 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=dea48deb47f1cd9cbdd53d7140c1e6495638a26c translatedAt=2026-08-13T13:22:24.664Z pushedAt=2026-08-17T07:16:06.015Z -->
+<!-- md-trans-meta sourceCommit=27415df324fbfef3fba7ae1b59fc2bc2dafaaa17 translatedAt=2026-12-07T04:35:16.094Z pushedAt=2026-12-07T08:15:25.435Z nl=1 -->
 
 Page node information used for auto-fill.
 
 **Since**: 26.0.0
+
+## Modules to Import
+
+```ts
+import { autoFillManager } from '@kit.AbilityKit';
+```
 
 ## PageNodeInfo
 

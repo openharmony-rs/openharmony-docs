@@ -3,16 +3,17 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5b5c8c53025a3325cca30785dd91b54558d445fc translatedAt=2026-12-07T03:57:58.217Z pushedAt=2026-12-07T06:40:12.987Z nl=1 -->
 
 The ModuleInfo module provides module information of an application.
 
 > **NOTE**
 > 
-> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with the superscript to indicate their earliest API version.
 >
-> The APIs of this module have been deprecated since API version 9. You are advised to use [bundleManager-HapModuleInfo](js-apis-bundleManager-hapModuleInfo.md) instead.
+> This module is no longer maintained since API version 9. You are advised to use [bundleManager-HapModuleInfo](js-apis-bundleManager-hapModuleInfo.md) instead.
 
 ## ModuleInfo<sup>(deprecated)</sup>
 
@@ -24,4 +25,4 @@ The ModuleInfo module provides module information of an application.
 | Name           | Type  | Read-Only| Optional| Description    |
 | --------------- | ------ | ---- | ---- | -------- |
 | moduleName      | string | Yes  | No  | Module name.|
-| moduleSourceDir | string | Yes  | No  | Installation directory. Do not access resource files using concatenated paths. Use [@ohos.resourceManager](../apis-localization-kit/js-apis-resource-manager.md) instead.|
+| moduleSourceDir | string | Yes | No | Installation directory. Do not concatenate paths to access resource files. Use [@ohos.resourceManager (Resource Management)](../apis-localization-kit/js-apis-resource-manager.md) to access resources. |

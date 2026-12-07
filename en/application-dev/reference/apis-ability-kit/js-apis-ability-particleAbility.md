@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=78b37dc80cedb621e1e10520010742ca19e07207 translatedAt=2026-12-07T02:50:14.653Z pushedAt=2026-12-07T03:26:40.656Z nl=1 -->
 
 The particleAbility module provides APIs for operating a DataAbility and ServiceAbility. You can use the APIs to start and terminate a ParticleAbility, obtain a dataAbilityHelper object, and connect to or disconnect from a ServiceAbility.
 
@@ -196,7 +197,7 @@ Obtains a dataAbilityHelper object.
 
 | Name| Type  | Mandatory| Description                    |
 | :--- | ------ | ---- | ------------------------ |
-| uri  | string | Yes  | URI of the file to open.|
+| uri  | string | Yes   | URI of the DataAbility to access. |
 
 **Return value**
 

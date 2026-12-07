@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5b5c8c53025a3325cca30785dd91b54558d445fc translatedAt=2026-12-07T03:58:25.758Z pushedAt=2026-12-07T06:40:20.604Z nl=1 -->
 
 The module provides permission details defined in the configuration file.
 
@@ -12,15 +13,15 @@ The module provides permission details defined in the configuration file.
 >
 > The initial APIs of this module are supported since API version 8. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 > 
-> The APIs of this module have been deprecated since API version 9. You are advised to use [bundleManager-PermissionDef](js-apis-bundleManager-permissionDef-sys.md) instead.
+> Since API version 9, this module is no longer maintained. You are advised to use [PermissionDef](js-apis-bundleManager-permissionDef-sys.md) instead.
 >
-> The APIs provided by this module are system APIs.
+> This module is a system API.
 
 ## **PermissionDef**<sup>(deprecated)<sup>
 
 > **NOTE**
 >
-> This API has been supported since API version 8 and deprecated since API version 9. You are advised to use [bundleManager-PermissionDef](js-apis-bundleManager-permissionDef-sys.md#permissiondef) instead.
+> Supported since API version 8 and deprecated since API version 9. You are advised to use [PermissionDef](js-apis-bundleManager-permissionDef-sys.md#permissiondef) instead.
 
  **System capability**: SystemCapability.BundleManager.BundleFramework
 

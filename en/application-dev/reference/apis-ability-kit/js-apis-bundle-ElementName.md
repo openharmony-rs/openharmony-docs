@@ -3,16 +3,17 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5b5c8c53025a3325cca30785dd91b54558d445fc translatedAt=2026-12-07T03:56:35.420Z pushedAt=2026-12-07T06:39:14.561Z nl=1 -->
 
-The module provides element name information, which can be obtained through [Context.getElementName](js-apis-inner-app-context.md).
+ElementName information, which can be obtained through [Context.getElementName](js-apis-inner-app-context.md#contextgetelementname7).
 
 > **NOTE**
 > 
 > The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
-> The APIs of this module have been deprecated since API version 9. You are advised to use [bundleManager-ElementName](js-apis-bundleManager-elementName.md) instead.
+> Since API version 9, this module is no longer maintained. It is recommended to use [bundleManager-ElementName](js-apis-bundleManager-elementName.md) instead.
 
 ## ElementName<sup>(deprecated)</sup>
 
@@ -20,7 +21,7 @@ The module provides element name information, which can be obtained through [Con
 >
 > This API has been supported since API version 7 and deprecated since API version 9. You are advised to use [bundleManager-ElementName](js-apis-bundleManager-elementName.md#elementname-1) instead.
 
-Describes the element name information, which identifies the basic information about an ability and is obtained through [Context.getElementName](js-apis-inner-app-context.md).
+ElementName information, which identifies the basic information of an ability and can be obtained through [Context.getElementName](js-apis-inner-app-context.md#contextgetelementname7).
 
 **System capability**: SystemCapability.BundleManager.BundleFramework
 

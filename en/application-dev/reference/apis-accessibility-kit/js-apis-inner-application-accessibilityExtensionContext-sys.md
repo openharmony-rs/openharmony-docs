@@ -6,7 +6,7 @@
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=92df38f3a31366837b7210ae985e19aeaf39b4fa translatedAt=2026-11-16T04:09:45.843Z pushedAt=2026-11-16T06:31:14.028Z nl=1 -->
+<!-- md-trans-meta sourceCommit=34a1279991050573e39a5a250f72090b78a9f78c translatedAt=2026-12-07T05:12:19.896Z pushedAt=2026-12-07T09:25:01.922Z nl=1 -->
 
 The **AccessibilityExtensionContext** module, inherited from **ExtensionContext**, provides context for **AccessibilityExtensionAbility**.
 
@@ -1252,14 +1252,14 @@ Before calling the APIs of AccessibilityElement, call [AccessibilityExtensionCon
 | editable<sup>20+</sup> | boolean | No | Yes | Whether the element is editable. The value **true** indicates that the element is editable, and **false** indicates the opposite.<br>Default value: **false**.|
 | endIndex<sup>20+</sup> | number                                                             | No  | Yes  | Index of the last list item displayed on the screen.<br>Default value: **0**.|
 | error<sup>20+</sup> | string                                                             | No  | Yes  | Error state of the element.|
-| focusable<sup>20+</sup> | boolean | No | Yes | Whether the element can gain focus (here it refers to accessibility focus, which is different from input focus). The value **true** indicates that the element can gain focus, and **false** indicates the opposite.<br>Default value: **false**.|
+| focusable<sup>20+</sup> | boolean | No | Yes | Whether the element is focusable. The value **true** indicates that the element is focusable, and **false** indicates the opposite.<br>Default value: **false**. |
 | hintText<sup>20+</sup> | string                                                             | No  | Yes  | Hint text.|
 | inputType<sup>20+</sup> | number                                                             | No  | Yes  | Type of the input text. Different values correspond to different input modes: **0** indicates no specific type; **1** indicates text; **2** indicates email; **3** indicates date; **4** indicates time; **5** indicates number; **6** indicates password; **7** indicates phone number; **8** indicates username; **9** indicates new password.<br>Default value: **0**.|
 | inspectorKey<sup>20+</sup> | string                                                             | No  | Yes  | Inspector key.|
 | isActive<sup>20+</sup> | boolean | No | Yes | Whether the element is active. The value **true** indicates that the element is active, and **false** indicates the opposite.<br>Default value: **true**.|
 | isEnable<sup>20+</sup> | boolean | No | Yes | Whether the element is enabled. The value **true** indicates that the element is enabled, and **false** indicates the opposite.<br>Default value: **false**.|
 | isHint<sup>20+</sup> | boolean | No | Yes | Whether the element is a hint. The value **true** indicates that the element is a hint, and **false** indicates the opposite.<br>Default value: **false**.|
-| isFocused<sup>20+</sup> | boolean | No | Yes | Whether the element has gained focus (here it refers to accessibility focus, which is different from input focus). The value **true** indicates that the element has gained focus, and **false** indicates the opposite.<br>Default value: **false**.|
+| isFocused<sup>20+</sup> | boolean | No | Yes | Whether the element is focused. The value **true** indicates that the element is focused, and **false** indicates the opposite.<br>Default value: **false**. |
 | isPassword<sup>20+</sup> | boolean                                                            | No  | Yes  | Whether the element is a password. The value **true** indicates that the element is a password, and **false** indicates the opposite.<br>Default value: **false**.|
 | isVisible<sup>20+</sup> | boolean | No | Yes | Whether the element is visible. The value **true** indicates that the element is visible, and **false** indicates the opposite.<br>Default value: **false**.|
 | itemCount<sup>20+</sup> | number                                                             | No  | Yes  | Total number of items.<br>Default value: **0**.|
@@ -2356,7 +2356,7 @@ build() {
 
 // AccessibilityExtAbility.ets
 
-import { AccessibilityElement, FocusRuleType } from '@kit.AccessibilityKit';
+import { AccessibilityElement, FocusRuleType, FocusMoveResult } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 axContext.getAccessibilityFocusedElement().then((focus: AccessibilityElement) => {

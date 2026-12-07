@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=74dbad5c7db60e1e7acbdd97ecfcb9536c7d7b13 translatedAt=2026-12-07T04:08:51.637Z pushedAt=2026-12-07T07:21:48.064Z nl=1 -->
 
 The module provides information about a remote ability, which can be obtained through [distributedBundle.getRemoteAbilityInfo](js-apis-distributedBundleManager-sys.md#distributedbundlemanagergetremoteabilityinfo).
 
@@ -24,4 +25,4 @@ The module provides information about a remote ability, which can be obtained th
 | ----------- | -------------------------------------------- | ---- | ---- | ----------------------- |
 | elementName | [ElementName](js-apis-bundleManager-elementName.md) | Yes  | No  | Element name information of the remote ability.      |
 | label       | string                                       | Yes  | No  | Label of the remote ability.  |
-| icon        | string                                       | Yes  | No  | Icon of the remote ability.|
+| icon        | string                                       | Yes   | No   | Icon information of the remote ability. |

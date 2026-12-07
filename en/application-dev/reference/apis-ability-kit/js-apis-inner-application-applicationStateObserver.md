@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @SKY2001-->
 <!--Designer: @yzkp-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=9fbb6f000cdf98bc6110a34b35e1bfbedc6bbbd7 translatedAt=2026-12-07T04:27:53.515Z pushedAt=2026-12-07T07:49:10.707Z nl=1 -->
 
 The module defines an observer to listen for application state changes. It can be used as an input parameter in [on('applicationState')](js-apis-app-ability-appManager.md#appmanageronapplicationstate14) to listen for lifecycle changes of the application.
 
@@ -78,7 +79,7 @@ Called when a process is destroyed.
 
 onProcessStateChanged(processData: ProcessData): void
 
-Called when the process state is changed.
+Called when the process state changes.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
@@ -126,7 +127,7 @@ Defines the process data.
 
 | Type| Description|
 | --- | --- |
-| [_ProcessData.default](js-apis-inner-application-processData.md) | Process data.|
+| _[ProcessData](js-apis-inner-application-processData.md).default | Process data. |
 
 **Example**
 ```ts

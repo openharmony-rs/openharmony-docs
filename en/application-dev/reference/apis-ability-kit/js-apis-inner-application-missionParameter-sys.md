@@ -5,8 +5,9 @@
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=0497207d7b71549760d29800f6f838e9f57796b7 translatedAt=2026-12-07T04:34:52.619Z pushedAt=2026-12-07T08:14:49.055Z nl=1 -->
 
-The module defines the parameters required for mission synchronization. It can be used an input parameter in [startSyncRemoteMissions](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerstartsyncremotemissions).
+Serves as an input parameter of [startSyncRemoteMissions](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerstartsyncremotemissions), representing the interface of the parameters required for sync.
 
 > **NOTE**
 >
@@ -22,6 +23,8 @@ import { distributedMissionManager } from '@kit.AbilityKit';
 
 ## MissionParameter
 
+**Device behavior difference:** This API does not take effect on Wearable devices that do not support distributed services.
+
 **System API**: This is a system API.
 
 **Required permissions**: ohos.permission.MANAGE_MISSIONS
@@ -32,6 +35,6 @@ import { distributedMissionManager } from '@kit.AbilityKit';
 
 | Name         | Type   | Read-Only  | Optional  | Description         |
 | ----------- | ------- | ---- | ---- | ----------- |
-| deviceId    | string  | No   | No   | Device ID.    |
-| fixConflict | boolean | No   | No   | Whether a version conflict exists. **true** if yes, **false** otherwise.|
-| tag         | number  | No   | No   | Tag of the mission. The value **0** means the default tag.   |
+| deviceId    | string  | No    | No    | ID of the target device for sync.     |
+| fixConflict | boolean | No    | No    | Whether to handle version conflicts. The value true means to handle conflicts, and false means not to handle conflicts. |
+| tag         | number  | No    | No    | Tag of the mission, which is a non-negative integer. The value 0 indicates the default tag, used to identify and distinguish different sync missions.    |

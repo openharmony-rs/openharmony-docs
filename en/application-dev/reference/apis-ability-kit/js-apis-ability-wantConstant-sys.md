@@ -4,10 +4,11 @@
 <!--Subsystem: Ability-->
 <!--Owner: @linjunjie6-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=e01350d88b673bbd3dab4c76e0fbd0aea5a52870 translatedAt=2026-12-07T02:50:40.171Z pushedAt=2026-12-07T03:26:44.051Z nl=1 -->
 
-The wantConstant module provides the actions, entities, and flags used in Want objects.
+The wantConstant module provides the methods for operating Want constants and describes the meanings of the Flags.
 
 > **NOTE**
 > 
@@ -23,7 +24,7 @@ import wantConstant from '@ohos.ability.wantConstant';
 
 ## Flags
 
- Enumerates the flags that specify how the Want will be handled.
+Enumerates the flags that specify how the Want will be handled.
 
 **System capability**: SystemCapability.Ability.AbilityBase
 

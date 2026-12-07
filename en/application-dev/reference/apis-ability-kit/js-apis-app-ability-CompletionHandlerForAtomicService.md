@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @littlejerry1; @wendel; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=0c4ec497e48010f470ef4c0dd58c28b64bf87824 translatedAt=2026-12-07T03:10:37.292Z pushedAt=2026-12-07T06:18:23.698Z nl=1 -->
 
 **CompletionHandlerForAtomicService** is an optional parameter of [AtomicServiceOptions](js-apis-app-ability-atomicServiceOptions.md) and is used to handle the result of an atomic service launch request.
 
@@ -95,7 +96,7 @@ export default class EntryAbility extends UIAbility {
         hilog.info(0x0000, 'testTag', `appId:${appId}`);
       },
       onAtomicServiceRequestFailure(appId: string, failureCode: FailureCode, failureMessage: string) {
-        hilog.info(0x0000, 'testTag', `appId:${appId}, failureCode:${failureCode}, failureMessage:${failureMessage}`);
+        hilog.error(0x0000, 'testTag', `appId:${appId}, failureCode:${failureCode}, failureMessage:${failureMessage}`);
       }
     };
     let options: AtomicServiceOptions = {

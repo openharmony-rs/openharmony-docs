@@ -1,12 +1,11 @@
 # @ohos.app.ability.appMemoryOptimizer (Application Memory Optimizer)
-
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @yzkp-->
 <!--Designer: @yzkp-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=38a6a9e75eb8342b6ea8020426180dd0c5d97cb3 translatedAt=2026-08-13T13:17:19.678Z pushedAt=2026-08-14T08:39:14.803Z -->
+<!-- md-trans-meta sourceCommit=512101d1fad14c8d3375b4a5da81970bd6b91dda translatedAt=2026-12-07T03:03:02.219Z pushedAt=2026-12-07T03:26:55.994Z nl=1 -->
 
 appMemoryOptimizer provides application memory optimization capabilities, including releasing the file page cache of a specified file and releasing the file page cache of a specified module. For example, when an app enters the background or the device memory is tight, calling evictFilePages to release the file page cache of loaded files can reduce the app's own memory usage.
 
@@ -130,6 +129,6 @@ try {
       console.error(`EvictModuleFilePages failed, error code: ${err.code}, error msg: ${err.message}.`);
     });
 } catch (error) {
-  console.error('EvictFilePages failed, error: ' + JSON.stringify(error));
+  console.error('EvictModuleFilePages failed, error: ' + JSON.stringify(error));
 }
 ```

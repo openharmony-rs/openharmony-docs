@@ -1,11 +1,12 @@
-# @ohos.app.ability.UIExtensionContentSession (UIExtensionAbility UI Operation Class)
+# @ohos.app.ability.UIExtensionContentSession (UI Operation Class with UI Extension Capability)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c; @xuzhihao666-->
 <!--Designer: @xhz-sz-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=823ae774da87844191c86fd8eca23a01d2d9d00e translatedAt=2026-12-07T03:30:30.748Z pushedAt=2026-12-07T03:33:04.440Z nl=1 -->
 
 UIExtensionContentSession is the UI operation class for the [UIExtensionAbility](js-apis-app-ability-uiExtensionAbility.md). It provides control over page loading and allows configuration of the window privacy mode of the host application (application that starts the UIExtensionAbility). When the host application starts a specific UIExtensionAbility, the system creates a UIExtensionContentSession object and passes it back via the [onSessionCreate](js-apis-app-ability-uiExtensionAbility.md#onsessioncreate) callback. Each UIExtensionAbility corresponds to one UIExtensionContentSession object, and these objects operate independently without interfering with each other.
 
@@ -539,8 +540,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
+| 201 | The application does not have permission to call the interface. <br>Applicable version: 11 |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 16000001 | The specified ability does not exist. <br>Applicable version: 11 |
+| 16000002 | Incorrect ability type. <br>Applicable version: 11 |
+| 16000004 | Cannot start an invisible component. <br>Applicable version: 11 |
 | 16000050 | Internal error. |
+| 16200001 | The caller has been released. <br>Applicable version: 11 |
 
 **Example**
 
@@ -606,8 +612,13 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message|
 | -------- | -------- |
+| 201 | The application does not have permission to call the interface. <br>Applicable version: 11 |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
+| 16000001 | The specified ability does not exist. <br>Applicable version: 11 |
+| 16000002 | Incorrect ability type. <br>Applicable version: 11 |
+| 16000004 | Cannot start an invisible component. <br>Applicable version: 11 |
 | 16000050 | Internal error. |
+| 16200001 | The caller has been released. <br>Applicable version: 11 |
 
 **Example**
 

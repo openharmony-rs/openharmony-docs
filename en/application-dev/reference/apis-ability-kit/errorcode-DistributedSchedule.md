@@ -4,7 +4,8 @@
 <!--Owner: @hobbycao-->
 <!--Designer: @gsxiaowen-->
 <!--Tester: @hanjiawei-->
-<!--Adviser: @w_Machine_cc-->
+<!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=c2c8e45a3dace8f341bfcf47c6f4bc4dd6f05f00 translatedAt=2026-12-07T02:39:58.105Z pushedAt=2026-12-07T03:37:24.751Z nl=1 -->
 
 > **NOTE**
 >
@@ -267,7 +268,7 @@ This error code is reported when the **continuationManager.on** API is called wi
 
 **Possible Causes**
 
-The specified callback has been registered.
+This error code is reported because the specified callback has already been registered.
 
 **Solution**
 

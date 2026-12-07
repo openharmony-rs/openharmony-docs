@@ -4,7 +4,8 @@
 <!--Owner: @hw-xpc-->
 <!--Designer: @xuchuanqi87-->
 <!--Tester: @sl_sunshineGirl-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=1cb536a9bc1863c0764e777858cb687387682e01 translatedAt=2026-12-07T02:29:38.320Z pushedAt=2026-12-07T03:26:29.585Z nl=1 -->
 
 > **NOTE**
 >
