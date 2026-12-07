@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "列举Image Kit接口的典型错误用法案例，分析异步操作资源提前释放、PixelMap生命周期管理等导致的崩溃问题，帮助开发者提升应用稳定性。"
+keywords: [崩溃报错, 异步操作, PixelMap释放, 资源生命周期管理, await, packToData, packToFile, createPixelMap, 编码崩溃]
+doctype: faq
+status: active
+---
+
 # Image Kit常见崩溃报错问题
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

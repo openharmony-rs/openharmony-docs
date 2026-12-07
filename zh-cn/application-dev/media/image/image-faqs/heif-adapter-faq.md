@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍HEIF图片格式特性及编解码支持情况，解答HEIF图片上传、显示、转码等常见适配问题，提供PhotoViewPicker获取HEIF原图的配置方法。"
+keywords: [HEIF图片, HEVC编码, 图片格式适配, 图片转码, PhotoViewPicker, JPEG兼容, 图片上传, 图片显示]
+doctype: faq
+status: active
+---
+
 # 如何处理HEIF图片
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API创建ImageReceiver获取SurfaceId并接收相机预览流图片数据，适用于Native层相机预览二次处理等实时图片消费场景。"
+keywords: [Image_NativeModule, C API图片接收, ImageReceiverNative, SurfaceId, 相机预览流, 预览二次处理, 图像消费]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成图片接收
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
