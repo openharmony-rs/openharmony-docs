@@ -2334,10 +2334,10 @@ int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const
 
 | 参数项 | 描述 |
 | -- | -- |
-| [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)* component | [入参] 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针，不能为NULL。 |
-| const char* path | [入参] 表示组件节点路径字符串，不能为NULL或空字符串。 |
+| [OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)* component | [in] 表示指向[OH_NativeXComponent](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent.md)实例的指针，不能为NULL。 |
+| const char* path | [in] 表示组件节点路径字符串，不能为NULL或空字符串。 |
 
-**返回：**
+**返回值：**
 
 | 类型 | 说明 |
 | -- | -- |
