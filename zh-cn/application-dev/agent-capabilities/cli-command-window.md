@@ -251,25 +251,25 @@ ohos-window list-windows --displayId 0 --type layout --type meta
 ```
 
 ## screenshot
- 
+
 对指定的窗口或屏幕进行截图。屏幕截图支持全屏截图、矩形区域截图、全屏截图时排除指定窗口。
- 
+
 ### 约束限制
- 
+
 - 需要权限：[ohos.permission.CUSTOM_SCREEN_CAPTURE](../security/AccessToken/permissions-for-all-user.md#ohospermissioncustom_screen_capture)。
- 
+
 ### 命令格式
- 
+
 ```bash
 ohos-window screenshot [options]
 ```
- 
+
 > **说明：**
 >
 > options不填时，截取的是默认屏。
- 
+
 ### 参数说明
- 
+
 | 参数名 | 说明 |
 |------|------|
 | `--help` | 查看帮助信息，可选，指定本参数时会忽略其他参数。|
@@ -279,9 +279,9 @@ ohos-window screenshot [options]
 | `--rect <x,y,width,height>` | 指定屏幕截取矩形区域，可选，其中x和y表示矩形的左上角相对屏幕左上角顶点的坐标，width和height表示矩形的宽和高，单位均为px，均需为整数。<br/>不可与`--excludeWindowIds`/`--windowId`同时使用。<br/>以下任一情况下，均返回ERR_INVALID_INPUT错误：<br/>- 未同时指定x、y、width和height；<br/>- x、y、width和height不全为整数；<br/>- 矩形超出屏幕范围。|
 | `--excludeWindowIds <id1,id2,...>` | 指定屏幕截图时需要排除的窗口的ID，可选，需为正整数。多个ID以英文逗号分隔，最多支持64个。<br/>不可与`--rect`/`--windowId`同时使用。<br/>以下任一情况下，均返回ERR_INVALID_INPUT错误：<br/>- ID值小于等于0；<br/>- ID值为非整数；<br/>- ID对应的窗口不存在；<br/>- 窗口ID数量超过64个。|
 | `--format <jpeg\|png>` | 指定截图的图片格式，可选，支持jpeg和png格式，默认为jpeg格式。<br/>当指定不支持的格式时，会返回ERR_INVALID_INPUT错误。|
- 
+
 ### 错误码
- 
+
 | 错误码 | 说明 | 处理建议 |
 |--------|------|------|
 | ERR_INVALID_INPUT | 无效的输入参数。 | 检查参数是否符合参数说明。 |
@@ -291,27 +291,27 @@ ohos-window screenshot [options]
 | ERR_INTERNAL_ERROR | 内部错误。 | 请重试。 |
 | ERR_INVALID_OPERATION | 当前状态不允许该操作。 | 请在设备解锁后使用该命令。 |
 | ERR_CODE_EMPTY | 未识别的底层错误。 | 请重试。 |
- 
+
 ### 示例代码
- 
+
 **命令示例：**
- 
+
 ```bash
 # 截取默认屏
 ohos-window screenshot
- 
+
 # 对指定窗口截图，图片格式为jpeg，保存到自定义路径
 ohos-window screenshot --windowId 100 --format jpeg --outputPath /app/data/
- 
+
 # 截取指定矩形区域（x=100,y=200,width=300,height=400）
 ohos-window screenshot --rect 100,200,300,400
- 
+
 # 截取主屏幕，排除窗口100和200
 ohos-window screenshot --displayId 0 --excludeWindowIds 100,200
 ```
- 
+
 **输出示例：**
- 
+
 ```json
 {
     "type": "result",
