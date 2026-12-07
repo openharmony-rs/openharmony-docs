@@ -5,6 +5,7 @@
 <!--Designer: @weixin_52725220-->
 <!--Tester: @xiong0104-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=283b3e9b73539c5e233a0e04cf1ddde271f24877 translatedAt=2026-12-01T09:47:34.513Z pushedAt=2026-12-04T08:55:28.500Z nl=1 -->
 
 Scalable Vector Graphics (SVG) is an XML-based vector image format for describing two-dimensional graphics. The [Image](./ts-basic-components-image.md) component supports a subset of the SVG 1.1 specification. The following tags and attributes are supported.
 
@@ -20,10 +21,10 @@ Basic shape elements include the following: \<rect\>, \<circle\>, \<ellipse\>, \
 
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
-| \<rect\> | Rectangle| **x**: x-axis offset.<br>**y**: y-axis offset.<br>**width**: width.<br>**height**: height.<br>**rx**: corner radius on the x-axis.<br>**ry**: corner radius on the y-axis.|
-| \<circle\> | Circle| **cx**: X coordinate of the circle center.<br> **cy**: Y coordinate of the circle center.<br> **r**: radius of the circle.|
-| \<ellipse\> | Ellipse| **cx**: X coordinate.<br> **cy**: Y coordinate.<br> **rx**: x-axis radius.<br> **ry**: y-axis radius.|
-| \<line\> | Line| **x1**: X coordinate of the start point.<br> **y1**: Y coordinate of the start point.<br> **x2**: X coordinate of the end point.<br> **y2**: Y coordinate of the end point.|
+| \<rect\> | Rectangle | **x**: x-axis coordinate of the upper left corner of the rectangle. <br>**y**: y-axis coordinate of the upper left corner of the rectangle.<br>**width**: width. <br>**height**: height.<br>**rx**: corner radius on the x-axis. <br>**ry**: corner radius on the y-axis.|
+| \<circle\> | Circle| **cx**: x-axis coordinate of the circle center.<br> **cy**: y-axis coordinate of the circle center.<br> **r**: radius of the circle.|
+| \<ellipse\> | Ellipse | **cx**: x-axis coordinate of the ellipse center.<br> **cy**: y-axis coordinate of the ellipse center.<br> **rx**: x-axis radius.<br> **ry**: y-axis radius. |
+| \<line\> | Line| **x1**: x-axis coordinate of the start point.<br> **y1**: y-axis coordinate of the start point.<br> **x2**: x-axis coordinate of the end point.<br> **y2**: y-axis coordinate of the end point.|
 | \<polyline\> | Polyline| **points**: vertex coordinates.|
 | \<polygon\> | Polygon| **points**: vertex coordinates.|
 | \<path\> | Path| **d**: path.|
@@ -132,12 +133,12 @@ Filter elements include the following: \<filter\>, \<feOffset\>, \<feGaussianBlu
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
 | \<filter\> | Defines the filter area.| **x**: x-axis offset of the filter area, with the default value of **0**.<br>**y**: y-axis offset of the filter area, with the default value of **0**.<br>**width**: width of the filter area.<br>**height**: height of the filter area.<br>Note: Starting from API version 21, when the **Image** component's [supportSvg2](./ts-basic-components-image.md#supportsvg221) attribute is set to **true**, the default values follow the behavior described in [Default Filter Behavior for Invalid Parameters](ts-image-svg2-capabilities.md#default-filter-behavior-for-invalid-parameters).|
-| \<feOffset\> | Defines the offset distance along x-axis and y-axis.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: filter output, which can be used as input for the next filter. The value can include **dx** and **dy**.|
-| \<feGaussianBlur\> | Defines the Gaussian blur effect.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: filter output, which can be used as input for the next filter. The value can include **edgemode** and **stddeviation**.|
-| \<feBlend\> | Defines the blending mode for two input images.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: output after filter processing, which can be used as input for the next filter.<br>**in2**: second image source, which can be SourceGraphic, SourceAlpha, or result from other filter effects; mode|
-| \<feComposite\> | Defines composition of two input images.<br>Algorithm: result = k1 * in * in2 + k2 * in + k3 * in2 + k4| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br>**in2**: second image source, which can be SourceGraphic, SourceAlpha, or result from other filter effects; operator( over \| in \| out \| atop \| xor \| lighter \| arithmetic ), k1, k2, k3, k4.|
-| \<feColorMatrix\> | Transforms colors based on a transformation matrix.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: output after filter processing, which can be used as input for the next filter.<br>type ( matrix \| saturate \| hueRotate), values.|
-| \<feFlood\> | Defines the fill color and opacity.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: filter output, which can be used as input for the next filter. The value can include **flood-color** and **flood-opacity**.|
+| \<feOffset\> | Defines the offset distance along x-axis and y-axis. | **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: output after filter processing, which can be used as the input for the next filter.<br>**dx**: offset distance along the x-axis.<br>**dy**: offset distance along the y-axis. |
+| \<feGaussianBlur\> | Defines the Gaussian blur effect. | **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: output after filter processing, which can be used as the input for the next filter.<br>**edgemode**: edge mode.<br>**stddeviation**: standard deviation, which controls the blur degree. The value must be greater than or equal to 0. |
+| \<feBlend\> | Defines the blending mode for two input images. | **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: output after filter processing, which can be used as the input for the next filter.<br>**in2**: second image source, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br>**mode**: blending mode, which specifies how the two images are blended (the value can be **normal**, **multiply**, **screen**, **darken**, and **lighten**). |
+| \<feComposite\> | Defines composition of two input images. When **operator** is set to **arithmetic**, the composition algorithm is as follows: result = k1 x in x in2 + k2 x in + k3 x in2 + k4. When **operator** is set to other values, the corresponding enumerated value of [BlendMode](./ts-universal-attributes-image-effect.md#blendmode11) is used. | **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br>**in2**: second image source, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br>**operator( over \| in \| out \| atop \| xor \| lighter \| arithmetic )**: composition of two input images. If the value is not arithmetic, the enumerated value of [BlendMode](./ts-universal-attributes-image-effect.md#blendmode11) is used.<br>**k1**: coefficient of the product of **in** and **in2** in the **arithmetic** composition algorithm.<br>**k2**: coefficient of **in** in the **arithmetic** composition algorithm.<br>**k3**: coefficient of **in2** in the **arithmetic** composition algorithm.<br>**k4**: constant offset in the **arithmetic** composition algorithm. |
+| \<feColorMatrix\> | Transforms colors based on a transformation matrix.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: output after filter processing, which can be used as the input for the next filter.<br>type ( matrix \| saturate \| hueRotate), values.|
+| \<feFlood\> | Defines the fill color and opacity.| **in**: filter input, which can be SourceGraphic, SourceAlpha, or result from other filter effects.<br> **result**: filter output, which can be used as the input for the next filter. The value can include **flood-color** and **flood-opacity**.|
 
 ### Masks
 
@@ -158,7 +159,7 @@ Clipping elements include the following: \<clippath\>.
 Pattern elements include the following: \<pattern\>
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
-| \<pattern\> | Defines a fill pattern.| **x**: x-axis offset of the fill area.<br>**y**: y-axis offset of the fill area.<br>**width**: width of the fill area.<br>**height**: height of the fill area.|
+| \<pattern\> | Defines a fill pattern. | **x**: x-axis offset of the fill area. The default value is **0**. <br>**y**: y-axis offset of the fill area. The default value is **0**. <br>**width**: width of the fill area. The default value is **0**. <br>**height**: height of the fill area. The default value is **0**. |
 
 ### Gradients
 
@@ -175,32 +176,33 @@ Gradient elements include the following: \<linearGradient\>, \<radialGradient\>,
 The image elements include the following: \<image\>.
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
-| \<image\> | Displays an image.| **x**: x-axis offset of the image.<br> **y**: y-axis offset of the image.<br> **width**: width of the image.<br> **height**: height of the image.<br> **href**: target image, which can be in JPG, JPEG, PNG, BMP, WEBP, HEIC, or base64 format (SVG is not supported).|
+| \<image\> | Displays an image. | **x**: x-axis offset of the image.<br> **y**: y-axis offset of the image.<br> **width**: width of the image.<br> **height**: height of the image.<br> **href**: target image, which can be in JPG, JPEG, PNG, BMP, WEBP, HEIC, or base64 format (SVG is not supported). |
 
 ## Animation
 
 Animation elements include the following: \<animate\> and \<animateTransform\>.
 
->**NOTE**
+>**NOTE** 
 >
 > Currently, only single-element attribute or transformation animations are supported. Nested animations between elements are unavailable.
 
 | Element| Description| Unique Attribute|
 | :-------- | :-------- | :-------- |
-| \<animate\> | Defines a property animation.| **attributeName**: animation property; values: (cx\| cy \| r \| fill \| stroke \| fill-opacity \| stroke-opacity \| stroke-miterlimit)<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: end state of the animation.<br> **calcMode**: interpolation.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the key frame animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is value1;value2;value3.<br> **keySplines**: a set of Bezier control points corresponding to **keyTimes** values. It defines the easing curves between keyframes, with each curve separated by semicolons (;). Each curve is specified using four values: x1 y1 x2 y2 representing the two control points of the cubic Bezier curve. Example: **0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1**.|
-| \<animateTransform\> | Defines a transformation animation.| **attributeName**: animation property, which is set to **transform**<br>**type**: transformation type; values: (translate \| scale \| rotate \| skewX \| skewY);<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: end state of the animation.<br> **calcMode**: interpolation.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the key frame animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is value1;value2;value3.<br> **keySplines**: a set of Bezier control points corresponding to **keyTimes** values. It defines the easing curves between keyframes, with each curve separated by semicolons (;). Each curve is specified using four values: x1 y1 x2 y2 representing the two control points of the cubic Bezier curve. Example: **0.5 0 0.5 1; 0.5 0 0.5 1; 0.5 0 0.5 1**.|
+| \<animate\> | Defines a property animation. | **attributeName**: animation attribute. Currently, the following attributes are supported (including but not limited to): **cx**, **cy**, **r**, **fill**, **stroke**, **fill-opacity**, **stroke-opacity**, and **stroke-miterlimit**. The specific animation attributes depend on the target element. For example, **rect** supports **width**, **height**, **x**, **y**, **rx**, and **ry**, while **line** supports **x1**, **y1**, **x2**, and **y2**.<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: animation end state. The default value is **remove** (value range: freeze \| remove).<br> **calcMode**: interpolation. The default value is **linear**.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the keyframe animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is *value1;value2;value3*.<br> **keySplines**: set of Bezier control points corresponding to **keyTimes** values. It defines the Bezier curves between keyframes, with each curve separated by semicolons (;). The format of the two control points on each Bezier curve is *x1 y1 x2 y2* (coordinates are separated by spaces). For example, **0.5 0 0.5 1; 0.5 0 0.5 1;0.5 0 0.5 1**.|
+| \<animateTransform\> | Defines a transformation animation. | **attributeName**: animation attribute, which is set to **transform**.<br/>**type**: transform type. Value range: ( translate \| scale \| rotate \| skewX \| skewY ).<br>**begin**: animation start time.<br> **dur**: animation duration.<br>**from**: start value.<br>**to**: end value.<br>**fill**: animation end state. The default value is **remove** (value range: freeze \| remove).<br> **calcMode**: interpolation. The default value is **linear**.<br>**keyTimes**: start time of the keyframe animation. The value is a semicolon-separated list of values ranging from 0 to 1, for example, **0;0.3;0.8;1**. **keyTimes**, **keySplines**, and **values** are combined to set the key frame animation. The number of values defined for **keyTimes** is the same as that for **values**. The number of values defined for **keySplines** is the number of values defined for **keyTimes** minus 1.<br> **values**: change value of a group of animations. The format is *value1;value2;value3*.<br> **keySplines**: set of Bezier control points corresponding to keyTimes values. It defines the Bezier curves between keyframes, with each curve separated by semicolons (;). The format of the two control points on each Bezier curve is *x1 y1 x2 y2* (coordinates are separated by spaces). For example, **0.5 0 0.5 1;0.5 0 0.5 1;0.5 0 0.5 1**.|
 
 ## Other Elements
 
 In addition to the tags that identify graphics and images, the following tags are supported: \<svg\>, \<g\>, \<use\>, and \<defs\>.
 
->**NOTE** 
+>**NOTE**  
 > 
 > Supported color formats include: **#rgb**, **#rrggbb**, **rgb()**, **rgba()**, and common color keywords (red, black, blue, and more).
 
 | Element| Description| Unique Attribute| Universal Attribute|
 | :-------- | :-------- | :-------- | :-------- |
-| \<svg\> | Defines an SVG segment.| **x**: x-axis offset.<br> **y**: y-axis offset.<br> **width**: width.<br>**height**: height.<br> **viewBox**: viewport.| fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
-| \<g\> | Groups elements.| **x**: x-axis offset.<br> **y**: y-axis offset.<br> **width**: width.<br> **height**: height.| fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
+| \<svg\> | Container, which defines an SVG fragment. | **x**: x-axis offset. <br> **y**: y-axis offset. <br> **width**: width. <br>**height**: height. <br> **viewBox**: viewport. | fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform |
+| \<g\> | Groups elements. | **width**: width. <br> **height**: height.<br>The x-axis and y-axis offsets can be implemented through **translate(x, y)** of the transform attribute. For details, see [Enhanced SVG Tag Parsing](ts-image-svg2-capabilities.md). | fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform |
 | \<use\> | Reuses existing elements.| **x**: x-axis offset.<br> **y**: y-axis offset.<br> **href**: target element.| fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
 | \<defs\> | Defines reusable objects.|No specific attribute.|fill, fill-rule, fill-opacity, stroke, stroke-dasharray, stroke-dashoffset, stroke-opacity, stroke-width, stroke-linecap, stroke-linejoin, stroke-miterlimit, transform|
+
