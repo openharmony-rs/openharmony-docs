@@ -19,7 +19,7 @@
 
 | 接口名称 | 功能描述 | 
 | ------- | ------- |
-| AuthParam | 用户认证相关参数，包括挑战值、认证类型列表、认证等级等。<br/>可通过skipLockedBiometricAuth参数控制是否跳过禁用的生物认证。<br/>true表示生物认证冻结时自动跳过倒计时界面直接切换到其他方式的认证。<br/>false表示不跳过；默认为false。 |
+| AuthParam | 用户认证相关参数，包括挑战值、认证类型列表、认证等级等。<br/>可通过skipLockedBiometricAuth参数控制是否跳过已冻结的生物认证。<br/>true表示生物认证冻结时自动跳过倒计时界面直接切换到其他方式的认证。<br/>false表示不跳过；默认为false。 |
 | on(type: 'authTip', callback: AuthTipCallback): void | 订阅身份认证过程中的提示信息。 | 
 | off(type: 'authTip', callback?: AuthTipCallback): void | 取消订阅认证过程中的提示信息。 | 
 
@@ -35,7 +35,7 @@
 
 5. 认证成功后，调用[UserAuthInstance.off('authTip')](../../reference/apis-user-authentication-kit/js-apis-useriam-userauth.md#offauthtip20)接口取消订阅认证过程中的提示信息。
 
-以跳过禁用的生物认证，订阅认证信息为例：
+以跳过已冻结的生物认证，订阅认证信息为例：
 
 <!-- @[perceive-adjust-authentication-process](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/UserAuthentication/entry/src/main/ets/pages/Index.ets) --> 
 
