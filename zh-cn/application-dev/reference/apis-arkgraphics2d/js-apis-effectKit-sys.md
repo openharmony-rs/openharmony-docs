@@ -798,9 +798,9 @@ function imageHalftone(imageBuffer: ArrayBuffer): Promise<image.PixelMap> {
       // 配置阴影参数
       let shadowOptions: effectKit.ShadowOptions = {
         radius: 16,
-        lightDirection: [0, 1],
+        lightDirection: { x: 0, y: 1 },
         shadowDistance: 9,
-        color: [0, 0, 0, 26]
+        color: { red: 0, green: 0, blue: 0, alpha: 26 }
       };
       // 创建Filter实例
       let headFilter = effectKit.createEffect(pixelMap);
@@ -915,9 +915,9 @@ function imageOutline(imageBuffer: ArrayBuffer): Promise<image.PixelMap> {
       // 配置阴影参数
       let shadowOptions: effectKit.ShadowOptions = {
         radius: 16,
-        lightDirection: [0, 1],
+        lightDirection: { x: 0, y: 1 },
         shadowDistance: 9,
-        color: [0, 0, 0, 26]
+        color: { red: 0, green: 0, blue: 0, alpha: 26 }
       };
       // 创建Filter实例
       let headFilter = effectKit.createEffect(pixelMap);
