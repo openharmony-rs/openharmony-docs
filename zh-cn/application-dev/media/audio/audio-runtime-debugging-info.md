@@ -631,5 +631,3 @@ Pipeline [ID: 1]                         // 管线唯一标识符。
 
 - [播放无声定位指导](audio-playback-no-sound-troubleshooting.md)
 - [播放卡顿、杂音定位指导](audio-playback-performance-troubleshooting.md)
-- [提升音频性能体验](audio-performance.md)
-

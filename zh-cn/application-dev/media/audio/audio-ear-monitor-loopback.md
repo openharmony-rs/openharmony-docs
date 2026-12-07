@@ -525,6 +525,3 @@ async function disable(updateCallback?: (msg: string, isError: boolean) => void)
 ## 相关资源
 
 - [实现自定义耳返](audio-ear-monitor.md)
-- [低时延音频播放(C/C++)](audio-fast-playback.md)
-- [低时延音频录制(C/C++)](audio-fast-recording.md)
-- [音频时延管理](audio-latency.md)

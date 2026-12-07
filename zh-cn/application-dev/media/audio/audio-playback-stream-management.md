@@ -128,4 +128,4 @@ status: active
 
 ## 相关资源
 
-- [音频播放开发概述](audio-playback-overview.md)
+- [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)

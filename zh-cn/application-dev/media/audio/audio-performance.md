@@ -156,4 +156,3 @@ HiSmartPerf工具完整的介绍可参考指南：[HiSmartPerf](https://develope
 
 - [音频工作组管理](audio-workgroup.md)
 - [播放卡顿、杂音定位指导](audio-playback-performance-troubleshooting.md)
-- [音频时延管理](audio-latency.md)

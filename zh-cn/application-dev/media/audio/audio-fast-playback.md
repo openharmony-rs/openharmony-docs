@@ -230,6 +230,5 @@ static OH_AudioData_Callback_Result MyOnWriteData_New(
 
 ## 相关资源
 
-- [音频时延管理](audio-latency.md)
 - [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
 - [低时延音频录制(C/C++)](audio-fast-recording.md)
