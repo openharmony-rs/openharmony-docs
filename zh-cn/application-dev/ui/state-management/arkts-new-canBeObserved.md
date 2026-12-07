@@ -29,7 +29,7 @@ import { UIUtils } from '@kit.ArkUI';
 canBeObserved仅支持非空的对象类型传参。如果传入`undefined`或`null`，`isObserved`返回`false`。如果传入非Object类型，则会编译报错。
 
 ``` ts
-import { UIUtils } from '@kit.ArkUI';
+import { UIUtils, ObservedResult } from '@kit.ArkUI';
 
 let res1 = UIUtils.canBeObserved(2); // 非法类型入参，错误用法，编译报错
 let res2 = UIUtils.canBeObserved(undefined); // 非法类型入参，错误用法，isObserved返回false
