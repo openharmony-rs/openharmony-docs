@@ -26506,9 +26506,9 @@
 				"file_name":"openharmony/applications_app_samples/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/DialogProject/entry/src/main/ets/pages/Menu/globalmenusindependentofuicomponents/GlobalOpenMenu.ets",
 				"functions":[
 					{
-						"end_line":137,
+						"end_line":94,
 						"name":"open_menu",
-						"start_line":126
+						"start_line":83
 					},
 					{
 						"end_line":117,
@@ -26516,9 +26516,9 @@
 						"start_line":114
 					},
 					{
-						"end_line":106,
+						"end_line":63,
 						"name":"build_text",
-						"start_line":57
+						"start_line":50
 					},
 					{
 						"end_line":177,
