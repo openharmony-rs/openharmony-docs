@@ -210,9 +210,10 @@ interface Rect {
      import { hilog } from '@kit.PerformanceAnalysisKit';
      import { window } from '@kit.ArkUI';
      
-     const DOMAIN = 0x0000;
+     const DOMAIN = 0xF811;
      
      export default class EntryAbility extends UIAbility {
+       private mainWindow?: window.Window;
        // ...
      
        private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
@@ -221,68 +222,24 @@ interface Rect {
            AppStorage.setOrCreate('mainWindow', this.mainWindow);
            await this.mainWindow.setWindowLayoutFullScreen(true);
            this.initSafeArea(this.mainWindow);
+           // 只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
            this.mainWindow.on('avoidAreaChange', (option) => {
-             switch (option.type) {
-               // 监听状态栏避让区域
-               case window.AvoidAreaType.TYPE_SYSTEM: {
-                 const topHeight = Math.max(option.area.topRect.height, AppStorage.get<number>('topAvoidHeight') ?? 0);
-                 AppStorage.setOrCreate('topAvoidHeight', topHeight);
-                 break;
-               }
-               // 监听挖孔区避让区域
-               case window.AvoidAreaType.TYPE_CUTOUT: {
-                 this.handleCutoutAvoidArea(option.area);
-                 break;
-               }
-               // 监听底部导航区避让区域
-               case window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR: {
-                 const bottomHeight = Math.max(option.area.bottomRect.height, AppStorage.get<number>('bottomAvoidHeight') ?? 0);
-                 AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-                 break;
-               }
-               default: {
-                 break;
-               }
+             if (option.type === window.AvoidAreaType.TYPE_CUTOUT) {
+               AppStorage.setOrCreate('cutoutAvoidArea', option.area);
              }
            });
          } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to initialize avoid area listener. Cause: %{public}s', JSON.stringify(err));
+           hilog.error(DOMAIN, '[Sample_ImmersiveLayout]',
+             'Failed to initialize avoid area listener. Code: %{public}d, message: %{public}s', err.code, err.message);
          }
        }
      
        private initSafeArea(win: window.Window): void {
          try {
-           // 获取状态栏避让区域
-           const systemAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_SYSTEM);
-           // 获取底部导航区避让区域
-           const navigationAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_NAVIGATION_INDICATOR);
-           // 获取挖孔区避让区域
-           const cutoutAvoidArea = win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT);
-     
-           AppStorage.setOrCreate('topAvoidHeight', systemAvoidArea.topRect.height);
-           AppStorage.setOrCreate('bottomAvoidHeight', navigationAvoidArea.bottomRect.height);
-           AppStorage.setOrCreate('leftAvoidWidth', 0);
-           AppStorage.setOrCreate('rightAvoidWidth', 0);
-           this.handleCutoutAvoidArea(cutoutAvoidArea);
+           // 只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
+           AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
          } catch (err) {
-           hilog.error(DOMAIN, 'testTag', 'Failed to init safe area. Cause: %{public}s', JSON.stringify(err));
-         }
-       }
-     
-       private handleCutoutAvoidArea(cutoutAvoidArea: window.AvoidArea): void {
-         if (cutoutAvoidArea.topRect.height > 0) {
-           const topHeight = Math.max(AppStorage.get<number>('topAvoidHeight') ?? 0, cutoutAvoidArea.topRect.height);
-           AppStorage.setOrCreate('topAvoidHeight', topHeight);
-         }
-         if (cutoutAvoidArea.bottomRect.height > 0) {
-           const bottomHeight = Math.max(AppStorage.get<number>('bottomAvoidHeight') ?? 0, cutoutAvoidArea.bottomRect.height);
-           AppStorage.setOrCreate('bottomAvoidHeight', bottomHeight);
-         }
-         if (cutoutAvoidArea.leftRect.width > 0) {
-           AppStorage.setOrCreate('leftAvoidWidth', cutoutAvoidArea.leftRect.width);
-         }
-         if (cutoutAvoidArea.rightRect.width > 0) {
-           AppStorage.setOrCreate('rightAvoidWidth', cutoutAvoidArea.rightRect.width);
+           hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Code: %{public}d, message: %{public}s', err.code, err.message);
          }
        }
      }
@@ -300,7 +257,7 @@ interface Rect {
      import { window } from '@kit.ArkUI';
      import { hilog } from '@kit.PerformanceAnalysisKit';
      
-     const DOMAIN = 0x0000;
+     const DOMAIN = 0xF811;
      
      @Entry
      @Component
@@ -317,6 +274,49 @@ interface Rect {
        @StorageLink('mainWindow')
        mainWindow: window.Window | undefined = undefined;
        // ...
+     
+       build() {
+         Column() {
+           Row() {
+             Text($r('app.string.top_container'))
+               .fontSize(40)
+               .textAlign(TextAlign.Center)
+               .width('100%')
+           }
+           .backgroundColor($r('app.color.top_container_background'))
+           .padding({
+             top: this.avoidAreasVp.statusBar.topRect.height,
+             bottom: 0,
+             left: this.avoidAreasVp.cutout.leftRect.width,
+             right: this.avoidAreasVp.cutout.rightRect.width
+           })
+     
+           // ...
+     
+           Row() {
+             Text($r('app.string.bottom_container'))
+               .fontSize(40)
+               .textAlign(TextAlign.Center)
+               .width('100%')
+           }
+           .backgroundColor($r('app.color.bottom_container_background'))
+           .padding({
+             top: 0,
+             bottom: this.avoidAreasVp.navigationIndicator.bottomRect.height,
+             left: this.avoidAreasVp.cutout.leftRect.width,
+             right: this.avoidAreasVp.cutout.rightRect.width
+           })
+         }
+         .width('100%')
+         .height('100%')
+         .padding({
+           left: this.avoidAreasVp.cutout.leftRect.width,
+           right: this.avoidAreasVp.cutout.rightRect.width
+         })
+         .alignItems(HorizontalAlign.Center)
+         .backgroundColor($r('app.color.page_background'))
+         .justifyContent(FlexAlign.SpaceBetween)
+       }
      }
      ```
 
