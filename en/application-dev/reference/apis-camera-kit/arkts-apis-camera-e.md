@@ -1,12 +1,11 @@
 # Enums
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3ab60fe000eb4bad70440a3e7f30019a2671f9 translatedAt=2026-08-20T09:34:14.406Z pushedAt=2026-08-21T02:05:07.698Z -->
+<!-- md-trans-meta sourceCommit=095151cc125ca60421ef86a187c918bab90c7f31 translatedAt=2026-12-03T11:05:15.378Z pushedAt=2026-12-04T06:56:37.400Z nl=1 -->
 
 > **NOTE**
 >
@@ -61,15 +60,14 @@ Enumerates the camera connection types.
 
 Enumerates the remote camera types.
 
-**Atomic service API**: This API can be used in atomic services since API version 19.
-
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
 | Name                         | Value      | Description     |
 | ---------------------------- | ----     |---------|
-| UNKNOWN_TYPE                 | 0        | Unknown type.|
-| PHONE                        | 0x0E     | Mobile phone.  |
-| TABLET                       | 0x11     | Tablet.  |
+| UNKNOWN_TYPE                 | 0        | Unknown device type.<br>**Atomic service API**: This API can be used in atomic services since API version 19. |
+| PHONE                        | 0x0E     | Phone.<br>**Atomic service API**: This API can be used in atomic services since API version 19.   |
+| TABLET                       | 0x11     | Tablet.<br>**Atomic service API**: This API can be used in atomic services since API version 19. |
+| GLASSES                      | 0xA31    | Glasses.<br>**Since:** 26.0.1<br> **Model restriction:** This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.1. |
 
 ## CameraStatus
 
@@ -134,6 +132,8 @@ which are returned when an API call is incorrect or the **on()** API is used to 
 | DEVICE_DISABLED            | 7400108    | The camera is disabled for security reasons.<br> **Atomic service API**: This API can be used in atomic services since API version 19.|
 | DEVICE_PREEMPTED           | 7400109    | The camera is preempted.<br> **Atomic service API**: This API can be used in atomic services since API version 19. |
 | UNRESOLVED_CONFLICTS_WITH_CURRENT_CONFIGURATIONS<sup>12+</sup> | 7400110   | The configuration conflicts with the current configuration.<br> **Atomic service API**: This API can be used in atomic services since API version 19.|
+| UNSUPPORTED_MULTI_CAMERA_COMBINATION | 7400113 | Unsupported multi-camera combination.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.1. |
+| PARAM_OUT_OF_RANGE | 7400115 | Parameter out of range.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model.<br> **Atomic service API:** This API can be used in atomic services since API version 26.0.1. |
 | SERVICE_FATAL_ERROR        | 7400201    | The camera service is abnormal.<br> **Atomic service API**: This API can be used in atomic services since API version 19.   |
 
 ## TorchMode<sup>11+</sup>
@@ -428,21 +428,20 @@ Enumerates the effect types supported by the camera controller.
 |-----------|---|---------|
 | BEAUTY    | 0 | Beauty effect.<br> **Atomic service API**: This API can be used in atomic services since API version 20.  |
 | PORTRAIT  | 1 | Portrait blur effect.<br> **Atomic service API**: This API can be used in atomic services since API version 20.|
-| AUTO_FRAMING<sup>24+</sup> | 2 | Auto focus.<br> **Atomic service API**: This API can be used in atomic services since API version 24.|
+| AUTO_FRAMING<sup>24+</sup> | 2 | Auto framing.<br> **Atomic service API**: This API can be used in atomic services since API version 24. |
 | COLOR_EFFECT | 3 | Color effect<br>**Since**: 26.0.0<br> **Model restriction**: This API can be used only in the stage model.<br> **Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
 
 ## PhotoQualityPrioritization<sup>21+</sup>
 
 Enumerates the photo quality prioritization strategies.
 
-**Atomic service API**: This API can be used in atomic services since API version 21.
-
 **System capability**: SystemCapability.Multimedia.Camera.Core
 
 | Name        | Value    | Description   |
 |--------------|-------|---------|
-| HIGH_QUALITY | 0     | Focuses on image quality, which may increase the time required for capturing photos to ensure high-quality output.|
-| SPEED        | 1     | Focuses on performance, trading off image quality for faster capture times.|
+| HIGH_QUALITY | 0     | Quality priority. Photo capture takes a longer time to output high-quality images.<br>**Atomic service API:** Since API version 21, this API can be used in atomic services. |
+| SPEED        | 1     | Performance priority. Image quality is reduced to improve the photo capture speed.<br>**Atomic service API:** Since API version 21, this API can be used in atomic services. |
+| LOW_QUALITY  | 2     | Focuses on low overhead and prioritizes the shortest capture time while reducing image quality.<br>**Since:** 26.1.0<br> **Model restriction:** This API can only be used in the stage model.<br> **Atomic service API:** Since API version 26.1.0, this API can be used in atomic services. |
 
 ## SensorColorFilterArrangement<sup>24+</sup>
 
@@ -568,3 +567,20 @@ Enumerates the camera positions on a car.
 | AUTOMOTIVE_CAMERA_POSITION_INTERIOR_ROW_3_LEFT  | 12    | Left camera in the third row inside the car.     |
 | AUTOMOTIVE_CAMERA_POSITION_INTERIOR_ROW_3_CENTER  | 13    | Central camera in the third row inside the car.     |
 | AUTOMOTIVE_CAMERA_POSITION_INTERIOR_ROW_3_RIGHT  | 14    | Right camera in the third row inside the car.     |
+
+## CameraAuxiliaryPhotoType
+
+Enumerates the auxiliary photo types.
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+| Name                       | Value  | Description       |
+| ------------------------- | ---- | ------------    |
+| OXYGEN                    | 0    | Blood oxygen image.     |
+| PIGMENTATION              | 1    | Pigmentation image.     |

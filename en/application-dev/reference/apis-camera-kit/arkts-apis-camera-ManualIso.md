@@ -5,6 +5,7 @@
 <!--Designer: @leoqsl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=e4c9e80c217af10a171415a8ab7e6913b7cf1df0 translatedAt=2026-12-03T11:08:40.040Z pushedAt=2026-12-04T04:49:51.173Z nl=1 -->
 
 **ManualIso** inherits from [ManualIsoQuery](arkts-apis-camera-ManualIsoQuery.md).
 
@@ -98,6 +99,11 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 import { BusinessError } from '@kit.BasicServicesKit';
 
 function setIso(photoSession: camera.PhotoSession, iso: number): void {
+  let isoArray = photoSession.getSupportedIsoRange();
+  if (!isoArray.includes(iso)) {
+    console.error(`invalid iso.`);
+    return;
+  }
   try {
     photoSession.setIso(iso);
   } catch (error) {

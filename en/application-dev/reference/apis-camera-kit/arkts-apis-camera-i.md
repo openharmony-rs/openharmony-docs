@@ -1,12 +1,11 @@
 # Interfaces (Others)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9884c11e07b730764c848043431a12325c5de509 translatedAt=2026-08-20T09:34:57.905Z pushedAt=2026-08-21T02:05:01.858Z -->
+<!-- md-trans-meta sourceCommit=dc7afc9d502e546adfd3b369672aebfa1b39ed38 translatedAt=2026-12-03T11:08:01.095Z pushedAt=2026-12-04T07:02:03.934Z nl=1 -->
 
 > **NOTE**
 >
@@ -28,7 +27,7 @@ Describes the camera device information.
 | hostDeviceName<sup>15+</sup>    | string                              | Yes  | No | Remote device name. If no remote device is available, an empty value is returned.<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
 | hostDeviceType<sup>15+</sup>    | [HostDeviceType](arkts-apis-camera-e.md#hostdevicetype15) | Yes  | No | Remote device type.<br>**Atomic service API**: This API can be used in atomic services since API version 19.|
 | lensEquivalentFocalLength<sup>24+</sup> | Array\<number\> | Yes| Yes| Equivalent focal length of the camera lens.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
-| isLogicalCamera<sup>24+</sup> | boolean | Yes| Yes| Whether a camera is a logical camera (consisting of multiple physical cameras). **true** if the camera is a logical camera, **false** otherwise.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
+| isLogicalCamera<sup>24+</sup> | boolean | Yes | Yes | Whether the camera is a logical camera (composed of multiple physical cameras). The value **true** indicates a logical camera, and **false** indicates a physical camera.<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API:** This API can be used in atomic services since API version 24. |
 | constituentCameraDevices<sup>24+</sup> | Array\<[CameraDevice](arkts-apis-camera-i.md#cameradevice)\> | Yes| Yes| List of physical cameras that form the logical camera.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
 | lensFocalLength<sup>24+</sup> | number | Yes| Yes| Actual focal length of the lens.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
 | minimumFocusDistance<sup>24+</sup> | number | Yes| Yes| Minimum focus distance of the camera.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
@@ -521,3 +520,20 @@ Describes the equivalent focal length information.
 | -------- | ---------- | -------- |-----| ---------- |
 | zoomRatio |   number   |   Yes    | No  | Zoom ratio.|
 | equivalentFocalLength |   number   |   Yes    | No  | Equivalent focal length corresponding to the current focal length ratio.|
+
+## C2PASignatureConfig
+
+Describes the Coalition for Content Provenance and Authenticity (C2PA) signature information, including the author name and author ID.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+| Name     | Type        | Read-Only | Optional | Description                                       |
+| -------- | ---------- |----|----|------------------------------------------|
+| authorID |   string   | No  | Yes  | Author ID of the C2PA signature. This field is optional. If it is not set, the author ID will not be included in the C2PA signature. |
+| authorName |   string   | No  | Yes  | Author name of the C2PA signature. This field is optional. If it is not set, the author name will not be included in the C2PA signature. |

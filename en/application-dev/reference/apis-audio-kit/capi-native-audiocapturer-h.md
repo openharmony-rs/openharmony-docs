@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4f94e2f5fb91570f200ee7dc91d72ef40b2559ce translatedAt=2026-11-30T12:41:36.241Z pushedAt=2026-12-03T07:45:14.600Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a74403fdd5f4513130cafbc46cc102d2b9292e7c translatedAt=2026-12-07T02:24:51.671Z pushedAt=2026-12-07T02:45:57.353Z nl=1 -->
 
 ## Overview
 
@@ -73,7 +73,7 @@ Releases an audio capturer.
 
 **Required permissions**: 
 
-- API version 26.0.1+: N/A
+- API version 26.1.0+: N/A
 - API versions 10-26.0.1: ohos.permission.MICROPHONE
 
 **Since**: 10
@@ -130,7 +130,7 @@ Pauses the input audio stream. If you need to resume recording after pausing, it
 
 **Required permissions**: 
 
-- API version 26.0.1+: N/A
+- API version 26.1.0+: N/A
 - API versions 10-26.0.1: ohos.permission.MICROPHONE
 
 **Since**: 10
@@ -160,7 +160,7 @@ Stops the audio capturer. If you need to completely end recording, it is recomme
 
 **Required permissions**: 
 
-- API version 26.0.1+: N/A
+- API version 26.1.0+: N/A
 - API versions 10-26.0.1: ohos.permission.MICROPHONE
 
 **Since**: 10

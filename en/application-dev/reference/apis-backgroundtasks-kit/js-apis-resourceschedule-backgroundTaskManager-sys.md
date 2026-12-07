@@ -6,6 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=74c9ce35a1f153381ce06fedaca6b832de64e111 translatedAt=2026-12-03T10:54:55.197Z pushedAt=2026-12-03T12:20:05.238Z nl=1 -->
 
 The **backgroundTaskManager** module provides APIs to request background tasks. You can use the APIs to request transient tasks, continuous tasks, or efficiency resources to prevent the application process from being terminated or suspended when your application is switched to the background.
 
@@ -44,8 +45,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
@@ -92,9 +93,9 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
-| 401 | Parameter error. Possible causes: 1. Parameter verification failed. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
 | 9800001 | Memory operation failed. |
 | 9800002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9800003 | Internal transaction failed. |
@@ -136,7 +137,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 202 | Not System App. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 18700001 | Caller information verification failed for an energy resource request. |
 | 18700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 18700004 | System service operation failed. |
@@ -184,8 +185,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -242,8 +243,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID | Error Message            |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -293,8 +294,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 | --------- | ------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9800004 | System service operation failed. |
 
 **Example**
@@ -341,8 +342,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 |---------| ------- |
-| 201     | Permission denied. |
-| 202     | Not System App. |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 
@@ -398,8 +399,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message|
 |---------| ------- |
-| 201     | Permission denied. |
-| 202     | Not System App. |
+| 201     | Permission verification failed. The application does not have the permission required to call the API. |
+| 202     | Permission verification failed. A non-system application calls a system API. |
 | 9800004 | System service operation failed. |
 | 9800005 | Continuous task verification failed. |
 

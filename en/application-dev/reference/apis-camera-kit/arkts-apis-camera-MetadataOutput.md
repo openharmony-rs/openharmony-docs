@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=ab379483f7b319f5501992a3331d72d41f294b31 translatedAt=2026-12-03T11:10:05.311Z pushedAt=2026-12-04T07:06:22.367Z nl=1 -->
 
 MetadataOutput implements metadata streams. It inherits from [CameraOutput](arkts-apis-camera-CameraOutput.md).
 
@@ -284,7 +285,7 @@ function unregisterMetadataOutputError(metadataOutput: camera.MetadataOutput): v
 }
 ```
 
-## addMetadataObjectTypes<sup>23+</sup> 
+## addMetadataObjectTypes<sup>23+</sup>
 
 addMetadataObjectTypes(types: Array\<MetadataObjectType\>): void
 
@@ -298,7 +299,7 @@ Adds the types of metadata objects to be detected.
 
 | Name                 | Type                                              | Mandatory| Description                         |
 | -------------------- | -------------------------------------------------- | --- | ---------------------------- |
-| types  | Array\<[MetadataObjectType](arkts-apis-camera-e.md#metadataobjecttype)\>  | Yes | Metadata object types, which are obtained through **getSupportedOutputCapability**.|
+| types  | Array\<[MetadataObjectType](arkts-apis-camera-e.md#metadataobjecttype)\>  | Yes  | Metadata stream type, which is obtained using [getSupportedOutputCapability](./arkts-apis-camera-CameraManager.md#getsupportedoutputcapability11). |
 
 **Error codes**
 
@@ -315,9 +316,16 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function addMetadataObjectTypes(metadataOutput: camera.MetadataOutput, types: Array<camera.MetadataObjectType>): void {
+function addMetadataObjectTypes(metadataOutput: camera.MetadataOutput, cameraManager: camera.CameraManager,
+  cameraDevice: camera.CameraDevice, metadataObjectTypes: Array<camera.MetadataObjectType>): void {
+  let cameraOutputCapability = cameraManager.getSupportedOutputCapability(cameraDevice, camera.SceneMode.NORMAL_PHOTO);
+  let types: Array<camera.MetadataObjectType> = cameraOutputCapability.supportedMetadataObjectTypes;
+  if (!metadataObjectTypes.every(type => types.includes(type))) {
+    console.error(`invalid metadataObjectTypes.`);
+    return;
+  }
   try {
-    metadataOutput.addMetadataObjectTypes(types);
+    metadataOutput.addMetadataObjectTypes(metadataObjectTypes);
   } catch (error) {
     // If the operation fails, error.code is returned and processed.
     let err = error as BusinessError;
@@ -326,7 +334,7 @@ function addMetadataObjectTypes(metadataOutput: camera.MetadataOutput, types: Ar
 }
 ```
 
-## removeMetadataObjectTypes<sup>23+</sup> 
+## removeMetadataObjectTypes<sup>23+</sup>
 
 removeMetadataObjectTypes(types: Array\<MetadataObjectType\>): void
 
@@ -357,9 +365,16 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function removeMetadataObjectTypes(metadataOutput: camera.MetadataOutput, types: Array<camera.MetadataObjectType>): void {
+function removeMetadataObjectTypes(metadataOutput: camera.MetadataOutput, cameraManager: camera.CameraManager,
+  cameraDevice: camera.CameraDevice, metadataObjectTypes: Array<camera.MetadataObjectType>): void {
+  let cameraOutputCapability = cameraManager.getSupportedOutputCapability(cameraDevice, camera.SceneMode.NORMAL_PHOTO);
+  let types: Array<camera.MetadataObjectType> = cameraOutputCapability.supportedMetadataObjectTypes;
+  if (!metadataObjectTypes.every(type => types.includes(type))) {
+    console.error(`invalid metadataObjectTypes.`);
+    return;
+  }
   try {
-    metadataOutput.removeMetadataObjectTypes(types);
+    metadataOutput.removeMetadataObjectTypes(metadataObjectTypes);
   } catch (error) {
     // If the operation fails, error.code is returned and processed.
     let err = error as BusinessError;
@@ -481,5 +496,83 @@ function unlockMetadata(metadataOutput: camera.MetadataOutput): void {
     let err = error as BusinessError;
     console.error(`unlockMetadataObjectTracking error. error code: ${err.code}`);
   }
+}
+```
+
+## setInFrameMetadataForEncoderEnabled
+
+setInFrameMetadataForEncoderEnabled(enable: boolean): void
+
+Enables or disables the delivery of in-frame metadata to the encoder. When enabled, the camera module delivers the in-frame metadata to the encoder for use during encoding.
+
+> **NOTE**
+>
+> Before calling this method, call [isInFrameMetadataForEncoderSupported](#isinframemetadataforencodersupported) to check whether the camera supports delivering in-frame metadata to the encoder. If the device does not support this capability, calling this API throws error code 801. For details about the content and parsing of in-frame metadata, see [ROI Encoding for a Clearer Specified Region](../../media/avcodec/video-encoding-ROI.md).
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| --- | --- | --- | --- |
+| enable | boolean | Yes | Whether to enable the delivery of in-frame metadata to the encoder. The value **true** indicates enabling, and **false** indicates disabling. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Camera Error Codes](errorcode-camera.md).
+
+| ID | Error Message |
+| --- | --- |
+| 801 | Capability not supported. Check if the camera device supports the required in frame metadata delivery for encoder by using capability query APIs. |
+| 7400201 | Camera service fatal error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function setInFrameMetadataForEncoderEnabled(metadataOutput: camera.MetadataOutput, enable: boolean): void {
+  // Before the API call, call isInFrameMetadataForEncoderSupported to check the device supports this capability.
+  try {
+    metadataOutput.setInFrameMetadataForEncoderEnabled(enable);
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`setInFrameMetadataForEncoderEnabled error. error code: ${err.code}`);
+  }
+}
+```
+
+## isInFrameMetadataForEncoderSupported
+
+isInFrameMetadataForEncoderSupported(): boolean
+
+Checks whether the camera supports in-frame metadata for the encoder.
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Return value**
+
+| Type | Description |
+| --- | --- |
+| boolean | Whether the camera supports in-frame metadata for the encoder. The value **true** indicates this function is supported; **false** indicates the opposite. |
+
+**Example**
+
+```ts
+function checkInFrameMetadataForEncoderSupported(metadataOutput: camera.MetadataOutput): void {
+  let isSupported: boolean = metadataOutput.isInFrameMetadataForEncoderSupported();
+  console.info(`In frame metadata for encoder supported: ${isSupported}`);
 }
 ```

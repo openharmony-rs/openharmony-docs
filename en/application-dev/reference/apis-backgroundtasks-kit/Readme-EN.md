@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=298e4d5de4139f6963e24584b03fa18002046fd4 translatedAt=2026-09-22T01:19:22.629Z pushedAt=2026-09-22T08:29:46.698Z -->
+<!-- md-trans-meta sourceCommit=7725ae5e09bcfccb012f8172fa5a38f67598a051 translatedAt=2026-12-03T10:56:06.908Z pushedAt=2026-12-04T06:53:44.126Z nl=1 -->
 
 - ArkTS APIs<!--background-tasks-arkts-->
   - [@ohos.reminderAgentManager (Agent-powered Reminder)](js-apis-reminderAgentManager.md)
@@ -22,6 +22,7 @@
   - [@ohos.resourceschedule.usageStatistics (Device Usage Statistics) (System API)](js-apis-resourceschedule-deviceUsageStatistics-sys.md)
   - [@ohos.resourceschedule.workScheduler (Deferred Task Scheduling) (System API)](js-apis-resourceschedule-workScheduler-sys.md)
   - [@ohos.resourceschedule.backgroundProcessManager (Background Child Process Management) (System API)](js-apis-backgroundProcessManager-sys.md)
+  - [@ohos.resourceschedule.suspendManager (Suspension Management Module) (System API)](js-apis-resourceschedule-suspendManager-sys.md)
   <!--DelEnd-->
   - Application<!--background-tasks-arkts-application-->
     - [WorkSchedulerExtensionContext (Work Scheduler Callback Context)](js-apis-WorkSchedulerExtensionContext.md)
@@ -52,7 +53,9 @@
   - [backgroundProcessManager Error Codes](errorcode-backgroundProcessManager.md)
   <!--Del-->
   - [DeviceUsageStatistics Error Codes](errorcode-DeviceUsageStatistics.md)
+  - [suspendManager Error Codes](errorcode-suspendManager.md)
   <!--DelEnd-->
   - [reminderAgentManager Error Codes](errorcode-reminderAgentManager.md)
   - [workScheduler Error Codes](errorcode-workScheduler.md)
-<!--no_check-->
+- Appendix<!--background-tasks-appendix-->
+  - [Main Type and Subtype Mapping of Continuous Tasks](js-apis-resourceschedule-backgroundTaskManager-continuousTaskTypeMapping.md)

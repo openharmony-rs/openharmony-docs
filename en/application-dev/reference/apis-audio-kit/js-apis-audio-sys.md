@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=45cbb3423e7827c6e5d5e07c4ff7566e992f8ce4 translatedAt=2026-11-30T12:52:02.062Z pushedAt=2026-12-03T08:24:04.864Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cd2c8403e95f3dbcd829079db6f58a4c923d3237 translatedAt=2026-12-07T02:27:15.878Z pushedAt=2026-12-07T03:43:46.831Z nl=1 -->
 
 The module provides basic audio management capabilities, including audio volume and audio device management, and audio data collection and rendering.
 
@@ -1998,6 +1998,50 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 ```ts
 audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
   audioVolumeManager.confirmVolumeLimitExceeded(event.volumeType, true);
+});
+```
+
+### factoryResetVolumeParameters
+
+factoryResetVolumeParameters(): Promise&lt;void&gt;
+
+Restores all volume settings to the factory default values. This API uses a Promise to return the result.
+
+**Required permissions:** ohos.permission.MANAGE_AUDIO_CONFIG
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Return value**
+
+| Type                | Description                          |
+| ------------------- | ----------------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 6800301 | Crash or blocking occurs in system process. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+audioVolumeManager.factoryResetVolumeParameters().then(() => {
+  console.info('Succeeded in resetting volume parameters.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to reset volume parameters Code: ${err.code}, message: ${err.message}`);
 });
 ```
 

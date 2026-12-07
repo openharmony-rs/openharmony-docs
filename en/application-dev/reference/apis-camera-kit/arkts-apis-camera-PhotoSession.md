@@ -1,18 +1,19 @@
 # Interface (PhotoSession)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3ab60fe000eb4bad70440a3e7f30019a2671f9 translatedAt=2026-08-20T09:34:54.418Z pushedAt=2026-08-21T02:04:57.896Z -->
+<!-- md-trans-meta sourceCommit=22f58f104d98bb6b9528d8f4da83cd1a02ce46ab translatedAt=2026-12-03T11:10:35.079Z pushedAt=2026-12-04T07:29:28.552Z nl=1 -->
 
 **PhotoSession** inherits from [Session](arkts-apis-camera-Session.md), [Flash](arkts-apis-camera-Flash.md), [AutoExposure](arkts-apis-camera-AutoExposure.md), [WhiteBalance](arkts-apis-camera-WhiteBalance.md), [Focus](arkts-apis-camera-Focus.md), [Zoom](arkts-apis-camera-Zoom.md), [ColorManagement](arkts-apis-camera-ColorManagement.md), [AutoDeviceSwitch](arkts-apis-camera-AutoDeviceSwitch.md), [Macro](arkts-apis-camera-Macro.md), [ManualExposure](arkts-apis-camera-ManualExposure.md), [ManualFocus](arkts-apis-camera-ManualFocus.md), [ManualIso](arkts-apis-camera-ManualIso.md), [OIS](arkts-apis-camera-OIS.md), and [Aperture](arkts-apis-camera-Aperture.md).
 
 It implements a photo session, which provides operations on the flash, exposure, white balance, focus, zoom, color space, macro mode, manual exposure, manual focus, manual ISO setting, optical image stabilization (OIS), and aperture.
 
 **PhotoSession** is provided for the default photo mode. It is used to take standard photos. It supports multiple photo formats and resolutions, which are suitable for most daily photo capture scenarios.
+
+Before creating a photo mode session, use [getSupportedSceneModes](./arkts-apis-camera-CameraManager.md#getsupportedscenemodes11) to obtain the modes supported by the camera to determine whether a photo mode session is supported.
 
 > **NOTE**
 >
@@ -309,6 +310,8 @@ on(type: 'autoDeviceSwitchStatusChange', callback: AsyncCallback\<AutoDeviceSwit
 
 Subscribes to automatic camera switch status change events. This API uses an asynchronous callback to return the result.
 
+You can first use [isAutoDeviceSwitchSupported](arkts-apis-camera-AutoDeviceSwitchQuery.md#isautodeviceswitchsupported13) to check whether the device supports automatic camera switch.
+
 > **NOTE**
 >
 > Currently, you cannot use **off()** to unregister the callback in the callback method of **on()**.
@@ -338,7 +341,9 @@ function callback(err: BusinessError, autoDeviceSwitchStatus: camera.AutoDeviceS
 }
 
 function registerAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void {
-  photoSession.on('autoDeviceSwitchStatusChange', callback);
+  if (photoSession.isAutoDeviceSwitchSupported()) {
+    photoSession.on('autoDeviceSwitchStatusChange', callback);
+  }
 }
 ```
 
@@ -347,6 +352,8 @@ function registerAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void
 off(type: 'autoDeviceSwitchStatusChange', callback?: AsyncCallback\<AutoDeviceSwitchStatus\>): void
 
 Unsubscribes from automatic camera switch status change events.
+
+You can first use [isAutoDeviceSwitchSupported](arkts-apis-camera-AutoDeviceSwitchQuery.md#isautodeviceswitchsupported13) to check whether the device supports automatic camera switch.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
@@ -362,8 +369,10 @@ Unsubscribes from automatic camera switch status change events.
 **Example**
 
 ```ts
-function unregisterSmoothZoomInfo(photoSession: camera.PhotoSession): void {
-  photoSession.off('autoDeviceSwitchStatusChange');
+function unregisterAutoDeviceSwitchStatus(photoSession: camera.PhotoSession): void {
+  if (photoSession.isAutoDeviceSwitchSupported()) {
+    photoSession.off('autoDeviceSwitchStatusChange');
+  }
 }
 ```
 
@@ -421,7 +430,7 @@ Unsubscribes from system pressure level change events.
 | Name   | Type                          | Mandatory   | Description                                                            |
 |----------|--------------------------------|---------|------------------------------------------------------------------|
 | type     | string                         | Yes     | Event type. The value is fixed at **'systemPressureLevelChange'**. The event can be listened for when a session is created.|
-| callback | AsyncCallback\<[SystemPressureLevel](arkts-apis-camera-e.md#systempressurelevel20)\> | No| Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled.|
+| callback | AsyncCallback\<[SystemPressureLevel](arkts-apis-camera-e.md#systempressurelevel20)\> | No | Callback used to return the result. If this parameter is specified, the callback specified by this parameter is unregistered. (The callback object cannot be an anonymous function.) Otherwise, the parameter is left empty by default, in which case, all callbacks are unregistered. |
 
 **Example**
 
@@ -436,6 +445,8 @@ function unregisterSystemPressureLevelChangeCallback(photoSession: camera.PhotoS
 on(type: 'macroStatusChanged', callback: AsyncCallback\<boolean\>): void
 
 Subscribes to macro state change events. This API uses an asynchronous callback to return the result.
+
+Before calling this API, you can use [isMacroSupported](arkts-apis-camera-MacroQuery.md#ismacrosupported19) to check whether the macro capability is supported.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -462,7 +473,9 @@ function callback(err: BusinessError, macroStatus: boolean): void {
 }
 
 function registerMacroStatusChanged(photoSession: camera.PhotoSession): void {
-  photoSession.on('macroStatusChanged', callback);
+  if (photoSession.isMacroSupported()) {
+    photoSession.on('macroStatusChanged', callback);
+  }
 }
 ```
 
@@ -471,6 +484,8 @@ function registerMacroStatusChanged(photoSession: camera.PhotoSession): void {
 off(type: 'macroStatusChanged', callback?: AsyncCallback\<boolean\>): void
 
 Unsubscribes from macro state change events.
+
+You can use [isMacroSupported](arkts-apis-camera-MacroQuery.md#ismacrosupported19) to check whether the macro capability is supported.
 
 **Atomic service API**: This API can be used in atomic services since API version 20.
 
@@ -487,7 +502,9 @@ Unsubscribes from macro state change events.
 
 ```ts
 function unregisterMacroStatusChanged(photoSession: camera.PhotoSession): void {
-  photoSession.off('macroStatusChanged');
+  if (photoSession.isMacroSupported()) {
+    photoSession.off('macroStatusChanged');
+  }
 }
 ```
 
@@ -596,5 +613,63 @@ Unsubscribes from exposure information change events. If you have subscribed to 
 ```ts
 function offExposureInfoChange(photoSession: camera.PhotoSession): void {
   photoSession.offExposureInfoChange();
+}
+```
+
+## onCameraSwitchRequest
+
+onCameraSwitchRequest(callback: Callback\<CameraDevice\>): void
+
+Subscribes to the camera switch request event.
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name     | Type            | Mandatory | Description       |
+| -------- | -----------------| ---- | --------- |
+| callback | Callback\<[CameraDevice](arkts-apis-camera-i.md#cameradevice)\> | Yes   | Callback used to return the target camera device. |
+
+**Example**
+
+```ts
+function onCameraSwitchRequest(photoSession: camera.PhotoSession): void {
+  photoSession.onCameraSwitchRequest((cameraDevice: camera.CameraDevice) => {
+    console.info(`Camera switch request to cameraId: ${cameraDevice.cameraId}`);
+  });
+}
+```
+
+## offCameraSwitchRequest
+
+offCameraSwitchRequest(callback?: Callback\<CameraDevice\>): void
+
+Unsubscribes from the camera switch request event.
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name     | Type            | Mandatory | Description       |
+| -------- | -----------------| ---- | --------- |
+| callback | Callback\<[CameraDevice](arkts-apis-camera-i.md#cameradevice)\> | No   | Callback used to return the result. If this parameter is specified, the callback specified by this parameter is unregistered. (The callback object cannot be an anonymous function.) Otherwise, the parameter is left empty by default, in which case, all callbacks are unregistered. |
+
+**Example**
+
+```ts
+function offCameraSwitchRequest(photoSession: camera.PhotoSession): void {
+  photoSession.offCameraSwitchRequest();
 }
 ```

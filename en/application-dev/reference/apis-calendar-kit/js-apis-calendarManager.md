@@ -6,7 +6,7 @@
 <!--Designer: @qq_42718467-->
 <!--Tester: @z30055209-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=f36b4e8cb35a2d2a28fc01411ef7ab32e9446ebb translatedAt=2026-11-03T03:39:18.442Z pushedAt=2026-11-03T07:43:57.171Z nl=1 -->
+<!-- md-trans-meta sourceCommit=89d9d9d5bb9891669f7923701643d834000cdf62 translatedAt=2026-12-03T10:59:19.519Z pushedAt=2026-12-03T12:25:47.268Z nl=1 -->
 
 The **calendarManager** module provides APIs for calendar and event management, including those for creating, deleting, modifying, and querying calendars and events.
 
@@ -261,6 +261,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission denied.  |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.  |
 | 801      | Capability not supported.  |
+| 23900003 | The specified account was not found.<br>Applicable version: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -332,6 +333,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | 201      | Permission denied.  |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.  |
 | 801      | Capability not supported.  |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -723,6 +725,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -791,6 +794,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -852,6 +856,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -927,6 +933,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -984,6 +992,14 @@ Deletes an event with the specified ID. This API uses an asynchronous callback t
 | -------- | -------------------- | ---- |---------------------------------------|
 | id       | number               | Yes  | Event ID, which is the unique identifier of an event. If the input event ID is an integer, the event is created.|
 | callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If an event is deleted successfully, **err** is **undefined**. Otherwise, **err** is an error object. |
+
+**Error codes**
+
+For details about the error codes, see [Calendar Error Codes](errorcode-calendarManager.md).
+
+| ID    | Error Message                        |
+|----------| ------------------------------ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 
 **Example**
 
@@ -1047,6 +1063,14 @@ Deletes an event with the specified ID. This API uses a promise to return the re
 | -------------- | ------------------------- |
 | Promise\<void> | Promise that returns no value.|
 
+**Error codes**
+
+For details about the error codes, see [Calendar Error Codes](errorcode-calendarManager.md).
+
+| ID    | Error Message                        |
+|----------| ------------------------------ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
+
 **Example**
 
 ```typescript
@@ -1103,6 +1127,15 @@ Deletes a batch of events with the specified IDs. This API uses an asynchronous 
 | -------- | -------------------- | ---- |--------------------------------------------------|
 | ids      | number[]             | Yes  | Array of event IDs.                                         |
 | callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If multiple events are deleted successfully, **err** is **undefined**. Otherwise, **err** is an error object.|
+
+**Error codes**
+
+For details about the error codes, see [Calendar Error Codes](errorcode-calendarManager.md).
+
+| ID    | Error Message                        |
+|----------| ------------------------------ |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 
 **Example**
 
@@ -1179,6 +1212,15 @@ Deletes a batch of events with the specified IDs. This API uses a promise to ret
 | -------------- | ------------------------- |
 | Promise\<void> | Promise that returns no value.|
 
+**Error codes**
+
+For details about the error codes, see [Calendar Error Codes](errorcode-calendarManager.md).
+
+| ID    | Error Message                        |
+|----------| ------------------------------ |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
+
 **Example**
 
 ```typescript
@@ -1247,6 +1289,14 @@ Updates an event. The ID of the updated event must be specified in [Event](#even
 | event    | [Event](#event)      | Yes  | **Event** object.                                      |
 | callback | AsyncCallback\<void> | Yes  | Callback used to return the result. If an event is updated successfully, **err** is **undefined**. Otherwise, **err** is an error object.|
 
+**Error codes**
+
+For details about the error codes, see [Calendar Error Codes](errorcode-calendarManager.md).
+
+| ID    | Error Message                        |
+|----------| ------------------------------ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
+
 **Example**
 
 ```typescript
@@ -1310,6 +1360,14 @@ Updates an event, with the ID of the updated event specified in [Event](#event).
 | Type          | Description                     |
 | -------------- | ------------------------- |
 | Promise\<void> | Promise that returns no value.|
+
+**Error codes**
+
+For details about the error codes, see [Calendar Error Codes](errorcode-calendarManager.md).
+
+| ID    | Error Message                        |
+|----------| ------------------------------ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 
 **Example**
 
@@ -1381,6 +1439,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -1438,6 +1497,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -1533,6 +1594,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -1634,6 +1697,7 @@ For details about the error codes, see [Calendar Error Codes](errorcode-calendar
 | ID   | Error Message                  |
 |----------|------------------------|
 | 23900001 | Parameter value error.<br>Applicable versions: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 
 **Example**
 
@@ -1694,6 +1758,7 @@ For details about the error codes, see [Calendar Error Codes](errorcode-calendar
 | ID   | Error Message                  |
 |----------|------------------------|
 | 23900001 | Parameter value error.<br>Applicable versions: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 
 **Example**
 
@@ -1798,6 +1863,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 201      | Permission denied.<br>Applicable versions: 23+  |
+| 23900001 | Parameter value error.<br>Applicable version: 23+ |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900004 | Internal program errors. Possible causes: 1. dataShare database execution error; 2. null pointer error; 3. Data parsing error.<br>Applicable versions: 23+ |
 
 **Example**
@@ -1875,6 +1942,7 @@ For details about the error codes, see [Calendar Error Codes](errorcode-calendar
 | ID   | Error Message                       |
 |----------| ------------------------------ |
 | 23900001 | Parameter value error. |
+| 23900003 | The specified account was not found.<br>Applicable versions: 26.0.1+  |
 | 23900005 | This event cannot be edited. |
 
 **Example**
@@ -1951,7 +2019,7 @@ Describes the calendar configuration information.
 | Name          | Type    | Read-Only   | Optional| Description                                                        |
 | -------------- |--------|-------|----| ------------------------------------------------------------ |
 | enableReminder | boolean | No    | Yes | Whether to enable the reminder for events in the calendar. The value **true** means to enable the reminder for events in the calendar, and **false** means the opposite. The default value is **true**.|
-| color          | number \| string | No  | Yes | Calendar color. If the value is a number, the value ranges from 0x000001 to 0xFFFFFF or from 0x00000001 to 0xFFFFFFFF. If the value is out of the range, the color value does not match the color. If the value is a string, the value contains 7 or 9 characters, for example, **#FFFFFF** or **#FFFFFFFF**. If this parameter is not set, the default value **0xFF0A59F7** is used. If this parameter is set to **0** or **'#000000'**, the calendar theme color is displayed, which is red. If **undefined** or an incorrect value is input, an exception is thrown.|
+| color          | number \| string | No   | Yes  | Calendar color. When the value is a number, the value range is 0x000001 to 0xFFFFFF or 0x00000001 to 0xFFFFFFFF. If the value is out of range, the color value may not to match the color. When the value is a string, the length is 7 or 9, for example, '#FFFFFF' and '#FFFFFFFF'.<br>If **0** or **'#000000'** is passed in, the calendar theme color vermilion is displayed. When **undefined** or an invalid value is passed in, an exception is thrown.<br>For devices running OpenHarmony versions earlier than 5.1.0, the default color is black.<br>For devices running <!--RP3-->OpenHarmony 7.0<!--RP3End--> (exclusive) to OpenHarmony 5.1.0, the default color is red.<br>For devices running <!--RP3-->OpenHarmony 7.0<!--RP3End--> and later, the default color value is **0xFF0A59F7**. |
 
 ## Event
 

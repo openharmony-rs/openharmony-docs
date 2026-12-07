@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=2974411111293c1b9305b6df370742288c188888 translatedAt=2026-09-02T07:39:48.417Z pushedAt=2026-09-06T07:09:29.659Z -->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:23:19.649Z pushedAt=2026-12-07T01:13:48.429Z nl=1 -->
 
 The **@system.vibrator** module provides the capability of controlling the vibration of a device. You can use this module to trigger the device to perform long or short vibration effects, providing tactile feedback for users. It is mainly used in interaction scenarios that require tactile feedback, such as alarm clock, power-off vibration, and incoming call vibration. It helps apps attract users' attention through vibration when key events occur.
 
@@ -16,7 +16,7 @@ Compared with the [@ohos.vibrator](js-apis-vibrator.md) module, this module prov
 > **NOTE**
 >
 > - Module maintenance policy:
- >   - For lite wearables, this module is constantly maintained and available.
+ >   - For lite wearables, this module is constantly maintained and available. 
  >   - For other device types, this module is no longer maintained since API version 8, and you are advised to use the new [@ohos.vibrator (Vibrator)](js-apis-vibrator.md) module.
 > - The initial APIs of this module are supported since API version 3. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 > - This module requires hardware support and can only be debugged on real devices. You can check whether the device supports the vibration function by querying the system device information or using related APIs.

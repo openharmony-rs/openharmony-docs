@@ -6,7 +6,7 @@
 <!--Designer: @zhanglu161-->
 <!--Tester: @lotsof-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=1bd5d6cdd22374b2fc7c67ab365167018faf622f translatedAt=2026-07-20T02:05:47.256Z pushedAt=2026-07-20T03:01:48.882Z -->
+<!-- md-trans-meta sourceCommit=d15494bdeec2546d4ff02bd3050be81ef56e89a6 translatedAt=2026-12-03T12:08:06.315Z pushedAt=2026-12-07T02:05:57.743Z nl=1 -->
 
 ## Overview
 
@@ -28,7 +28,7 @@ This file declares the common types.
 
 | Name | typedef Keyword| Description                    |
 |-----|------------|------------------------|
-| int | ffrt_qos_t | QoS type, used to set the QoS level of a task. |
+| int | ffrt_qos_t | QoS type, which is used to set the QoS level of a task. |
 | int | ffrt_timer_t | Timer handle, used to identify a created timer. |
 | using qos = int | - | QoS type.<br>**Since**: 10|
 
@@ -136,7 +136,6 @@ Enumerates the storage sizes of multiple struct types, in bytes.
 | ffrt_queue_attr_storage_size = 128 | Queue attribute storage size, in bytes. |
 | ffrt_rwlock_storage_size = 64 | Read-write lock storage size, in bytes.<br>**Since:** 18 |
 | ffrt_fiber_storage_size| Fiber storage size, in bytes. This constant defines the fiber storage size. The actual value depends on the target architecture: AArch64: 22 bytes; Arm: 64 bytes; x86_64: 8 bytes; other platforms: not supported.<br>**Since:** 20  |
-
 ### ffrt_function_kind_t
 
 ```c
@@ -162,7 +161,7 @@ enum ffrt_dependence_type_t
 
 **Description**
 
-Enumerates the dependency types, which are used to specify inter-task dependency relationships (data ready or task completion). 
+Enumerates the dependency types, which are used to specify inter-task dependency relationships (data ready or task completion).
 
 **Since**: 10
 
@@ -233,6 +232,7 @@ Enumerates the task QoS types. Each enumeration value is equivalent to the corre
 | qos_user_interactive = ffrt_qos_user_interactive | User interaction task.<br>It is applicable to operations that require immediate interaction with the user, such as UI responses.<br>**Since:** 23 |
 | qos_max = ffrt_qos_user_interactive | Highest QoS level.<br>It is equivalent to ffrt_qos_user_interactive.<br>**Since:** 23 |
 
+
 ## Function Description
 
 ### ffrt_function_t()
@@ -255,7 +255,7 @@ typedef void (*ffrt_poller_cb)(void* data, uint32_t event)
 
 **Description**
 
-Poller callback function type. It is called when the poller detects a registered event. The `data` pointer carries the user data passed at registration, and the `event` value indicates the type of the triggered event. 
+Poller callback function type. It is called when the poller detects a registered event. The `data` pointer carries the user data passed at registration, and the `event` value indicates the type of the triggered event.
 
 **Since**: 12
 
@@ -283,3 +283,5 @@ Timer callback function type. It is called when the timer expires. The `data` po
 | Parameter Item | Description |
 | -- | -- |
 | void\* data | Pointer to the user data passed at timer registration. |
+
+

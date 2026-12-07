@@ -5,6 +5,7 @@
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=f1667dc35c11730d26b8d208f83a66cfc58c22cc translatedAt=2026-12-03T11:12:51.434Z pushedAt=2026-12-04T04:50:56.351Z nl=1 -->
 
 PreviewOutput implements preview output. It inherits from [CameraOutput](arkts-apis-camera-CameraOutput.md).
 
@@ -34,10 +35,10 @@ Subscribes to preview frame start events. This API uses an asynchronous callback
 
 **Parameters**
 
-| Name     | Type                 | Mandatory| Description                                    |
+| Name      | Type                  | Mandatory | Description                                     |
 | -------- | -------------------- | ---- | --------------------------------------- |
-| type     | string               | Yes  | Event type. The value is fixed at **'frameStart'**. The event can be listened for when a previewOutput instance is created. This event is triggered and returned when the bottom layer starts exposure for the first time.|
-| callback | AsyncCallback\<void\> | Yes  | Callback used to return the result. The preview starts as long as this event is returned.                   |
+| type     | string               | Yes   | Event type. The value is fixed at **'frameStart'**. The event can be listened for when a previewOutput instance is created. This event is triggered and returned when the bottom layer starts exposure for the first time. |
+| callback | AsyncCallback\<void\> | Yes   | Callback used to return the result. The preview starts as long as this event is returned.                    |
 
 **Example**
 
@@ -69,10 +70,10 @@ Unsubscribes from preview frame start events.
 
 **Parameters**
 
-| Name     | Type                 | Mandatory| Description                                    |
+| Name      | Type                  | Mandatory | Description                                     |
 | -------- | -------------------- | ---- | --------------------------------------- |
-| type     | string               | Yes  | Event type. The value is fixed at **'frameStart'**. The event can be listened for when a previewOutput instance is created.|
-| callback | AsyncCallback\<void\> | No  | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled.|
+| type     | string               | Yes   | Event type. The value is fixed at **'frameStart'**. The event can be listened for when a previewOutput instance is created. |
+| callback | AsyncCallback\<void\> | No   | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled. |
 
 **Example**
 
@@ -98,10 +99,10 @@ Subscribes to preview frame end events. This API uses an asynchronous callback t
 
 **Parameters**
 
-| Name     | Type                 | Mandatory| Description                                 |
+| Name      | Type                  | Mandatory | Description                                  |
 | -------- | -------------------- | ---- | ------------------------------------- |
-| type     | string               | Yes  | Event type. The value is fixed at **'frameEnd'**. The event can be listened for when a previewOutput instance is created. This event is triggered and returned when the last frame of preview ends.|
-| callback | AsyncCallback\<void\> | Yes  | Callback used to return the result. The preview ends as long as this event is returned.               |
+| type     | string               | Yes   | Event type. The value is fixed at **'frameEnd'**. The event can be listened for when a previewOutput instance is created. This event is triggered and returned when the last frame of preview ends. |
+| callback | AsyncCallback\<void\> | Yes   | Callback used to return the result. The preview ends as long as this event is returned.                |
 
 **Example**
 
@@ -133,10 +134,10 @@ Unsubscribes from preview frame end events.
 
 **Parameters**
 
-| Name     | Type                 | Mandatory| Description                                 |
+| Name      | Type                  | Mandatory | Description                                  |
 | -------- | -------------------- | ---- | ------------------------------------- |
-| type     | string               | Yes  | Event type. The value is fixed at **'frameEnd'**. The event can be listened for when a previewOutput instance is created.|
-| callback | AsyncCallback\<void\> | No  | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled.|
+| type     | string               | Yes   | Event type. The value is fixed at **'frameEnd'**. The event can be listened for when a previewOutput instance is created. |
+| callback | AsyncCallback\<void\> | No   | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled. |
 
 **Example**
 
@@ -162,10 +163,10 @@ Subscribes to PreviewOutput error events. This API uses an asynchronous callback
 
 **Parameters**
 
-| Name    | Type        | Mandatory| Description                      |
+| Name     | Type         | Mandatory | Description                       |
 | -------- | --------------| ---- | ------------------------ |
-| type     | string        | Yes  | Event type. The value is fixed at **'error'**. The event can be listened for when a previewOutput instance is created. This event is triggered and the corresponding error message is returned when an error occurs during the use of a preview-related API such as [Session.start](arkts-apis-camera-Session.md#start11-1) or [CameraOutput.release](arkts-apis-camera-CameraOutput.md#release-1).|
-| callback | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | Yes  | Callback used to return an error code defined in [CameraErrorCode](arkts-apis-camera-e.md#cameraerrorcode). |
+| type     | string        | Yes   | Event type. The value is fixed at **'error'**. The event can be listened for when a previewOutput instance is created. This event is triggered and the corresponding error message is returned when an error occurs during the use of a preview-related API such as [Session.start](arkts-apis-camera-Session.md#start11-1) or [CameraOutput.release](arkts-apis-camera-CameraOutput.md#release-1). |
+| callback | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | Yes   | Callback used to return an error code defined in [CameraErrorCode](arkts-apis-camera-e.md#cameraerrorcode).  |
 
 **Example**
 
@@ -193,10 +194,10 @@ Unsubscribes from PreviewOutput error events.
 
 **Parameters**
 
-| Name    | Type        | Mandatory| Description                      |
+| Name     | Type         | Mandatory | Description                       |
 | -------- | --------------| ---- | ------------------------ |
-| type     | string        | Yes  | Event type. The value is fixed at **'error'**. The event can be listened for when a previewOutput instance is created.|
-| callback | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | No  | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled.|
+| type     | string        | Yes   | Event type. The value is fixed at **'error'**. The event can be listened for when a previewOutput instance is created. |
+| callback | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | No   | Callback used to return the result. If this parameter is specified, the subscription to the specified event with the specified callback is canceled. (The callback object cannot be an anonymous function.) Otherwise, the subscriptions to the specified event with all the callbacks are canceled. |
 
 **Example**
 
@@ -218,9 +219,9 @@ Obtains the supported frame rates.
 
 **Return value**
 
-|      Type     |     Description    |
+|      Type      |     Description     |
 | -------------  | ------------ |
-| Array<[FrameRateRange](arkts-apis-camera-i.md#frameraterange)> | Array of supported frame rates. If the API call fails, undefined is returned.|
+| Array<[FrameRateRange](arkts-apis-camera-i.md#frameraterange)> | Array of supported frame rates. If the API call fails, undefined is returned. |
 
 **Example**
 
@@ -248,16 +249,16 @@ which can be obtained by calling [getSupportedFrameRates](#getsupportedframerate
 
 **Parameters**
 
-| Name    | Type        | Mandatory| Description                      |
+| Name     | Type         | Mandatory | Description                       |
 | -------- | --------------| ---- | ------------------------ |
-| minFps   | number        | Yes  | Minimum frame rate, in fps. When the maximum value is less than the minimum value, the API does not take effect.|
-| maxFps   | number        | Yes  | Maximum frame rate, in fps. When the minimum value is greater than the maximum value, the API does not take effect.|
+| minFps   | number        | Yes   | Minimum frame rate, in fps. When the maximum value is less than the minimum value, the API does not take effect. |
+| maxFps   | number        | Yes   | Maximum frame rate, in fps. When the minimum value is greater than the maximum value, the API does not take effect.|
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID       | Error Message       |
+| ID        | Error Message        |
 | --------------- | --------------- |
 | 7400101                |  Parameter missing or parameter type incorrect.        |
 | 7400110                |  Unresolved conflicts with current configurations.     |
@@ -284,9 +285,9 @@ This API is valid only after [setFrameRate](#setframerate12) is called to set a 
 
 **Return value**
 
-|      Type     |     Description    |
+|      Type      |     Description     |
 | -------------  | ------------ |
-| [FrameRateRange](arkts-apis-camera-i.md#frameraterange) | Frame rate range.|
+| [FrameRateRange](arkts-apis-camera-i.md#frameraterange) | Frame rate range. |
 
 **Example**
 
@@ -309,15 +310,15 @@ Obtains the profile that takes effect currently.
 
 **Return value**
 
-|      Type     | Description       |
+|      Type      | Description        |
 | -------------  |-----------|
-| [Profile](arkts-apis-camera-i.md#profile) | Profile obtained.|
+| [Profile](arkts-apis-camera-i.md#profile) | Profile obtained. |
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID  | Error Message                        |
+| ID   | Error Message                         |
 |---------|------------------------------|
 | 7400201 | Camera service fatal error.  |
 
@@ -331,7 +332,7 @@ function testGetActiveProfile(previewOutput: camera.PreviewOutput): camera.Profi
   try {
     activeProfile = previewOutput.getActiveProfile();
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`The previewOutput.getActiveProfile call failed. error code: ${err.code}`);
   }
@@ -349,7 +350,7 @@ Obtains the preview rotation angle.
 - Camera lens angle: equivalent to the angle at which the camera is rotated clockwise to match the device's natural orientation. For example, the rear camera sensor of a bar-type phone is installed in landscape mode. Therefore, it needs to be rotated by 90 degrees clockwise to match the device's natural orientation.
 - [Screen Rotation](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-multi-device-window-direction): indicates the clockwise rotation angle of the device screen.
 
-**Model restriction**: This API can be used only in the stage model.
+**Model restriction:** This API can be used only in the stage model.
 
 **Atomic service API**: This API can be used in atomic services since API version 19.
 
@@ -357,23 +358,23 @@ Obtains the preview rotation angle.
 
 **Parameters**
 
-| Name    | Type        | Mandatory| Description                      |
+| Name     | Type         | Mandatory | Description                       |
 | -------- | --------------| ---- | ------------------------ |
-| displayRotation | number  | No  | Screen rotation angle of the display. It is obtained by calling [display.getDefaultDisplaySync](../apis-arkui/js-apis-display.md#displaygetdefaultdisplaysync9).<br> Since API version 23, the input parameter **displayRotation** is optional. If no parameter is passed, the system obtains the **displayRotation** value to calculate rotation angle of a video.<br> The value ranges from 0 to 360, in degrees.|
+| displayRotation | number  | No   | Screen rotation angle of the display. It is obtained by calling [display.getDefaultDisplaySync](../apis-arkui/js-apis-display.md#displaygetdefaultdisplaysync9).<br> Since API version 23, the input parameter **displayRotation** is optional. If no parameter is passed, the system obtains the **displayRotation** value to calculate rotation angle of a video.<br> The value ranges from 0 to 360, in degrees. |
 
 **Return value**
 
-|      Type     | Description       |
+|      Type      | Description        |
 | -------------  |-----------|
-| [ImageRotation](arkts-apis-camera-e.md#imagerotation) | The preview rotation angle obtained. If the API call fails, undefined is returned.|
+| [ImageRotation](arkts-apis-camera-e.md#imagerotation) | The preview rotation angle obtained. If the API call fails, undefined is returned. |
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID  | Error Message                        |
+| ID   | Error Message                         |
 |---------|------------------------------|
-| 7400101 | Parameter missing or parameter type incorrect.<br>Applicable versions: 12-22 |
+| 7400101 | Parameter missing or parameter type incorrect.<br>Applicable versions: 12-22  |
 | 7400201 | Camera service fatal error.  |
 
 **Example**
@@ -381,13 +382,13 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-function testGetPreviewRotation(previewOutput: camera.PreviewOutput, imageRotation : camera.ImageRotation): camera.ImageRotation {
+function testGetPreviewRotation(previewOutput: camera.PreviewOutput, displayRotation: number): camera.ImageRotation {
   let previewRotation: camera.ImageRotation = camera.ImageRotation.ROTATION_0;
   try {
-    previewRotation = previewOutput.getPreviewRotation(imageRotation);
+    previewRotation = previewOutput.getPreviewRotation(displayRotation);
     console.info(`Preview rotation is: ${previewRotation}`);
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`The previewOutput.getPreviewRotation call failed. error code: ${err.code}`);
   }
@@ -400,9 +401,9 @@ function testGetPreviewRotationWithOutParam(previewOutput: camera.PreviewOutput)
     previewRotation = previewOutput.getPreviewRotation();
     console.info(`Preview rotation is: ${previewRotation}`);
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
-    console.error(`The previewOutput.testGetPreviewRotationWithOutParam call failed. error code: ${err.code}`);
+    console.error(`The previewOutput.getPreviewRotation call failed. error code: ${err.code}`);
   }
   return previewRotation;
 }
@@ -420,16 +421,16 @@ Sets the preview rotation angle.
 
 **Parameters**
 
-| Name    | Type        | Mandatory| Description                      |
+| Name     | Type         | Mandatory | Description                       |
 | -------- | --------------| ---- | ------------------------ |
-| previewRotation | [ImageRotation](arkts-apis-camera-e.md#imagerotation)  | Yes  | Preview rotation angle.|
-| isDisplayLocked | boolean  | No  | Whether the orientation of the surface is locked when the screen rotates. If this parameter is not set, the default value **false** is used, indicating that the orientation is not locked. **true** if locked, **false** otherwise. For details, see [SurfaceRotationOptions](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#surfacerotationoptions12).|
+| previewRotation | [ImageRotation](arkts-apis-camera-e.md#imagerotation)  | Yes   | Preview rotation angle. |
+| isDisplayLocked | boolean  | No   | Whether the orientation of the surface is locked when the screen rotates. If this parameter is not set, the default value **false** is used, indicating that the orientation is not locked. **true** if locked, **false** otherwise. For details, see [SurfaceRotationOptions](../../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md#surfacerotationoptions12).|
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID  | Error Message                        |
+| ID   | Error Message                         |
 |---------|------------------------------|
 | 7400101 | Parameter missing or parameter type incorrect.  |
 | 7400201 | Camera service fatal error.  |
@@ -443,7 +444,7 @@ function testSetPreviewRotation(previewOutput: camera.PreviewOutput, previewRota
   try {
     previewOutput.setPreviewRotation(previewRotation, isDisplayLocked);
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`The previewOutput.setPreviewRotation call failed. error code: ${err.code}`);
   }
@@ -465,15 +466,15 @@ Starts to output preview streams. This API uses an asynchronous callback to retu
 
 **Parameters**
 
-| Name     | Type                 | Mandatory| Description                |
+| Name      | Type                  | Mandatory | Description                 |
 | -------- | -------------------- | ---- | -------------------- |
-| callback | AsyncCallback\<void\> | Yes  | Callback used to return the result. If the preview stream output starts successfully, **err** is **undefined**; otherwise, **err** is an error object with an error code defined in [CameraErrorCode](arkts-apis-camera-e.md#cameraerrorcode).|
+| callback | AsyncCallback\<void\> | Yes   | Callback used to return the result. If the preview stream output starts successfully, **err** is **undefined**; otherwise, **err** is an error object with an error code defined in [CameraErrorCode](arkts-apis-camera-e.md#cameraerrorcode). |
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID        | Error Message       |
+| ID         | Error Message        |
 | --------------- | --------------- |
 | 7400103                |  Session not config.                                   |
 
@@ -506,15 +507,15 @@ Starts to output preview streams. This API uses a promise to return the result.
 
 **Return value**
 
-| Type           | Description               |
+| Type            | Description                |
 | -------------- |-------------------|
-| Promise\<void\> | Promise that returns no value. |
+| Promise\<void\> | Promise that returns no value.  |
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID        | Error Message       |
+| ID         | Error Message        |
 | --------------- | --------------- |
 | 7400103                |  Session not config.                                   |
 
@@ -545,9 +546,9 @@ Stops outputting preview streams. This API uses an asynchronous callback to retu
 
 **Parameters**
 
-| Name     | Type                 | Mandatory| Description                |
+| Name      | Type                  | Mandatory | Description                 |
 | -------- | -------------------- | ---- | -------------------- |
-| callback | AsyncCallback\<void\> | Yes  | Callback used to return the result. If the preview stream output stops successfully, **err** is **undefined**; otherwise, **err** is an error object.|
+| callback | AsyncCallback\<void\> | Yes   | Callback used to return the result. If the preview stream output stops successfully, **err** is **undefined**; otherwise, **err** is an error object. |
 
 **Example**
 
@@ -578,9 +579,9 @@ Stops outputting preview streams. This API uses a promise to return the result.
 
 **Return value**
 
-| Type           | Description                    |
+| Type            | Description                     |
 | -------------- | ------------------------ |
-| Promise\<void\> | Promise that returns no value.|
+| Promise\<void\> | Promise that returns no value. |
 
 **Example**
 
@@ -608,9 +609,9 @@ Checks whether preview bandwidth compression is supported. This involves reducin
 
 **Return value**
 
-| Type           | Description                    |
+| Type            | Description                     |
 | -------------- | ----------------------- |
-| boolean | Check result for the support of preview bandwidth compression. **true** if supported, **false** otherwise.|
+| boolean | Check result for the support of preview bandwidth compression. **true** if supported, **false** otherwise. |
 
 **Example**
 
@@ -622,7 +623,7 @@ function isBandwidthCompressionSupported(previewOutput: camera.PreviewOutput): b
   try {
     supported = previewOutput.isBandwidthCompressionSupported();
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`The previewOutput.isBandwidthCompressionSupported call failed. error code: ${err.code}`);
   }
@@ -647,15 +648,15 @@ Before enabling this feature, you can call [isBandwidthCompressionSupported](#is
 
 **Parameters**
 
-| Name     | Type                   | Mandatory| Description                                      |
+| Name      | Type                    | Mandatory | Description                                       |
 | -------- | ---------------------- | ---- | ------------------------------------------ |
-| enabled  | boolean | Yes | Whether to enable preview bandwidth compression. **true** to enable, **false** otherwise.|
+| enabled  | boolean | Yes  | Whether to enable preview bandwidth compression. **true** to enable, **false** otherwise. |
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID   | Error Message                                          |
+| ID    | Error Message                                           |
 | -------- |----------------------------------------------- |
 | 7400102  | Operation not allowed. |
 | 7400103  | Session not config. |
@@ -670,7 +671,7 @@ function enableBandwidthCompression(previewOutput: camera.PreviewOutput, enabled
   try {
     previewOutput.enableBandwidthCompression(enabled);
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`The previewOutput.enableBandwidthCompression call failed. error code: ${err.code}`);
   }
@@ -688,15 +689,15 @@ Adds a surface for delayed preview. This API can run after [commitConfig](arkts-
 
 **Parameters**
 
-| Name    | Type        | Mandatory| Description                      |
+| Name     | Type         | Mandatory | Description                       |
 | -------- | --------------| ---- | ------------------------ |
-| surfaceId | string | Yes| Surface ID, which is obtained from [XComponent](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md).|
+| surfaceId | string | Yes | Surface ID, which is obtained from [XComponent](../apis-arkui/arkui-ts/ts-basic-components-xcomponent.md).|
 
 **Error codes**
 
 For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
 
-| ID        | Error Message       |
+| ID         | Error Message        |
 | --------------- | --------------- |
 | 7400101                |  Parameter missing or parameter type incorrect.        |
 
@@ -718,10 +719,103 @@ async function preview(cameraManager: camera.CameraManager, cameraInfo: camera.C
   try {
     await session.start();
   } catch (error) {
-    // If the operation fails, error.code is returned and processed.
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
     let err = error as BusinessError;
     console.error(`start session failed. error code: ${err.code}`);
   }
   previewOutput.addDeferredSurface(previewSurfaceId);
+}
+```
+
+## isLogViewAssistSupported
+
+isLogViewAssistSupported(): boolean
+
+Checks whether view assist is supported for LOG videos. After view assist is enabled, the preview image is restored to the original color gamut, and the recorded video is still in the LOG format.
+
+> **NOTE**
+>
+> View assist is supported for a resolution of 1080p or lower only.
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Return value**
+
+| Type            | Description                     |
+| -------------- | ----------------------- |
+| boolean | Whether view assist is supported. The value **true** indicates it is supported, and **false** indicates otherwise. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function isLogViewAssistSupported(previewOutput: camera.PreviewOutput): boolean {
+  let supported: boolean = false;
+  try {
+      supported = previewOutput.isLogViewAssistSupported();
+  } catch (error) {
+      // If the operation fails, an error code is returned. Obtain error.code and process it.
+      let err = error as BusinessError;
+      console.error(`The previewOutput.isLogViewAssistSupported call failed. error code: ${err.code}`);
+  }
+  return supported;
+}
+```
+
+## setLogViewAssistEnable
+
+setLogViewAssistEnable(enable: boolean): void
+
+Before enabling view assist for LOG videos, you can call [isLogViewAssistSupported](#islogviewassistsupported) to check whether the device supports view assist for preview.
+
+> **NOTE**
+> 
+> - This API can be called only after [Session.commitConfig](arkts-apis-camera-Session.md#commitconfig11) is called.
+> - View assist for preview is supported for a resolution of 1080p or lower only.
+
+**Since:** 26.0.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name      | Type                    | Mandatory | Description                                       |
+| -------- | ---------------------- | ---- | ------------------------------------------ |
+| enable  | boolean | Yes  | Whether to enable view assist. The value **true** indicates that view assist is enabled, and the value **false** indicates otherwise. |
+
+**Error codes**
+
+For details about the error codes, see [Camera Error Codes](errorcode-camera.md) and [Universal Error Codes](../errorcode-universal.md).
+
+| ID    | Error Message                                           |
+| -------- |----------------------------------------------- |
+| 801  | Capability not supported. |
+| 7400103  | Session not config. |
+| 7400201  | Camera service fatal error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+function setLogViewAssistEnable(previewOutput: camera.PreviewOutput, enable: boolean): void {
+  try {
+      previewOutput.setLogViewAssistEnable(enable);
+  } catch (error) {
+      // If the operation fails, an error code is returned. Obtain error.code and process it.
+      let err = error as BusinessError;
+      console.error(`The previewOutput.setLogViewAssistEnable call failed. error code: ${err.code}`);
+  }
 }
 ```

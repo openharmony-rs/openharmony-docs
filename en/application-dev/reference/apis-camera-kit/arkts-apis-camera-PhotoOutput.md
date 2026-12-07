@@ -1,12 +1,11 @@
 # Interface (PhotoOutput)
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9884c11e07b730764c848043431a12325c5de509 translatedAt=2026-08-20T09:34:50.600Z pushedAt=2026-08-21T02:04:59.873Z -->
+<!-- md-trans-meta sourceCommit=dc7afc9d502e546adfd3b369672aebfa1b39ed38 translatedAt=2026-12-03T11:10:27.548Z pushedAt=2026-12-04T07:17:54.685Z nl=1 -->
 
 PhotoOutput implements output information used in a photo session. It inherits from [CameraOutput](arkts-apis-camera-CameraOutput.md).
 
@@ -541,7 +540,7 @@ import { photoAccessHelper } from '@kit.MediaLibraryKit';
 
 function photoAssetAvailableCallback(err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset): void {
   if (err) {
-    console.info(`photoAssetAvailable error: ${JSON.stringify(err)}.`);
+    console.error(`photoAssetAvailable error code: ${err.code}.`);
     return;
   }
   console.info('photoOutPutCallBack photoAssetAvailable');
@@ -630,6 +629,7 @@ For details about the error codes, see [Camera Error Codes](errorcode-camera.md)
 | 7400101  | Parameter missing or parameter type incorrect. |
 | 7400103  | Session not config.                    |
 | 7400201  | Camera service fatal error.            |
+
 
 **Example**
 
@@ -1141,7 +1141,6 @@ getPhotoRotation(deviceDegree?: number): ImageRotation
 Obtains the photo rotation angle.
 
 - Device's natural orientation: the default orientation for using a device. For example, the default orientation of the bar-type phone is in portrait mode, with the charging port facing downward.
-
 - Camera lens angle: equivalent to the angle at which the camera is rotated clockwise to match the device's natural orientation. For example, the rear camera sensor of a bar-type phone is installed in landscape mode. Therefore, it needs to be rotated by 90 degrees clockwise to match the device's natural orientation.
 
 **Model restriction**: This API can be used only in the stage model.
@@ -1197,7 +1196,7 @@ function testGetPhotoRotationWithOutParam(photoOutput: camera.PhotoOutput): came
   } catch (error) {
     // If the operation fails, error.code is returned and processed.
     let err = error as BusinessError;
-    console.error(`The photoOutput.testGetPhotoRotationWithOutParam call failed. error code: ${err.code}`);
+    console.error(`The photoOutput.getPhotoRotation call failed. error code: ${err.code}`);
   }
   return photoRotation;
 }
@@ -1446,6 +1445,197 @@ function enableAutoExtendedGainmapDelivery(photoOutput: camera.PhotoOutput): voi
     // If the operation fails, error.code is returned and processed.
     let err = error as BusinessError;
     console.error(`The enableAutoExtendedGainmapDelivery call failed. error code: ${err.code}`);
+  }
+}
+```
+
+## isAutoAuxiliaryPhotoDeliverySupported
+
+isAutoAuxiliaryPhotoDeliverySupported(auxPhotoType: CameraAuxiliaryPhotoType): boolean
+
+Checks whether the device supports taking and outputting the specified type of auxiliary images.
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name      | Type                    | Mandatory | Description                                       |
+| -------- | ---------------------- | ---- | ------------------------------------------ |
+| auxPhotoType  | [CameraAuxiliaryPhotoType](arkts-apis-camera-e.md#cameraauxiliaryphototype)                | Yes   | Target auxiliary photo type to be returned for photo capture.     |
+
+**Return value**
+
+| Type            | Description                     |
+| -------------- | ----------------------- |
+| boolean | Whether the device supports returning the specified type of auxiliary images. The value **true** indicates it is supported; **false** indicates otherwise. |
+
+**Error codes**
+
+For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
+
+| ID    | Error Message                                           |
+| -------- |------------------------------------------------|
+| 7400115  | Parameter out of the range. The auxPhotoType value is invalid. Check the CameraAuxiliaryPhotoType enum for valid values. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { camera } from '@kit.CameraKit';
+
+function isAutoAuxiliaryPhotoDeliverySupported(photoOutput: camera.PhotoOutput): boolean {
+  let isSupported: boolean = false;
+  try {
+    isSupported = photoOutput.isAutoAuxiliaryPhotoDeliverySupported(camera.CameraAuxiliaryPhotoType.OXYGEN);
+  } catch (error) {
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
+    let err = error as BusinessError;
+    console.error(`The isAutoAuxiliaryPhotoDeliverySupported call failed. error code: ${err.code}`);
+  }
+  return isSupported;
+}
+```
+
+## setAutoAuxiliaryPhotosDeliveryEnabled
+
+setAutoAuxiliaryPhotosDeliveryEnabled(auxPhotoTypes: CameraAuxiliaryPhotoType[], enable: boolean): void
+
+Enables or disables automatic photo return of the specified type of auxiliary images.
+
+**Since:** 26.0.1
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name      | Type                    | Mandatory | Description                                       |
+| -------- | ---------------------- | ---- | ------------------------------------------ |
+| auxPhotoTypes  | [CameraAuxiliaryPhotoType](arkts-apis-camera-e.md#cameraauxiliaryphototype)[]                | Yes   | Target auxiliary photo type.     |
+| enable  | boolean                | Yes   | Whether to enable automatic photo return of the specified type of auxiliary images. The value **true** indicates the function should be enabled, and **false** indicates the opposite.     |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Camera Error Codes](errorcode-camera.md).
+
+| ID    | Error Message                                           |
+| -------- |------------------------------------------------|
+| 801      | Capability not supported. Check if the camera device supports the required auxiliary photo types by using capability query APIs. |
+| 7400115  | Parameter out of the range. The auxPhotoType value is invalid. Check the CameraAuxiliaryPhotoType enum for valid values. |
+| 7400201  | Camera service fatal error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { camera } from '@kit.CameraKit';
+
+function setAutoAuxiliaryPhotosDeliveryEnabled(photoOutput: camera.PhotoOutput): void {
+  try {
+    photoOutput.setAutoAuxiliaryPhotosDeliveryEnabled(
+      [camera.CameraAuxiliaryPhotoType.OXYGEN, camera.CameraAuxiliaryPhotoType.PIGMENTATION], true);
+  } catch (error) {
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
+    let err = error as BusinessError;
+    console.error(`The setAutoAuxiliaryPhotosDeliveryEnabled call failed. error code: ${err.code}`);
+  }
+}
+```
+
+## isC2PASignatureSupported
+
+isC2PASignatureSupported(): boolean
+
+Checks whether the device supports the Coalition for Content Provenance and Authenticity (C2PA) signature function.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Return value**
+
+| Type      | Description                                         |
+|---------|----------------------------------------------|
+| boolean | Whether the C2PA signature function is supported. Returns **true** if supported, and **false** if not. If the API call fails, **undefined** is returned.|
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { camera } from '@kit.CameraKit';
+
+function isC2PASignatureSupported(photoOutput: camera.PhotoOutput): boolean {
+  let isSupported: boolean = false;
+  try {
+    isSupported = photoOutput.isC2PASignatureSupported();
+  } catch (error) {
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
+    let err = error as BusinessError;
+    console.error(`The isC2PASignatureSupported call failed. error code: ${err.code}`);
+  }
+  return isSupported;
+}
+```
+
+## configureC2PASignature
+
+configureC2PASignature(enableC2PA: boolean, config?: C2PASignatureConfig): void
+
+Enables or disables the C2PA signature function and passes in signature-related data.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Atomic service API**: This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.Multimedia.Camera.Core
+
+**Parameters**
+
+| Name      | Type                                                                | Mandatory | Description                                      |
+| -------- |-------------------------------------------------------------------|---|-----------------------------------------|
+| enableC2PA | boolean                                                           | Yes | Whether to enable the C2PA signature function. The value **true** indicates the function should be enabled, and **false** indicates the opposite.       |
+| config | [C2PASignatureConfig](arkts-apis-camera-i.md#c2pasignatureconfig) | No | Name and ID used when enabling C2PA signature. If related information is not required during signing, this parameter can be not passed. |
+
+**Error codes**
+
+For details about the error codes, see [Camera Error Codes](errorcode-camera.md).
+
+| ID    | Error Message                                                   |
+| -------- |--------------------------------------------------------|
+| 7400201  | Camera service fatal error.                            |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { camera } from '@kit.CameraKit';
+
+function configureC2PASignature(photoOutput: camera.PhotoOutput): void {
+  try {
+    let signature: camera.C2PASignatureConfig = {
+      authorName: 'wang',
+      authorID: '9527'
+    };
+    photoOutput.configureC2PASignature(true, signature);
+  } catch (error) {
+    // If the operation fails, an error code is returned. Obtain error.code and process it.
+    let err = error as BusinessError;
+    console.error(`The configureC2PASignature call failed. error code: ${err.code}`);
   }
 }
 ```
