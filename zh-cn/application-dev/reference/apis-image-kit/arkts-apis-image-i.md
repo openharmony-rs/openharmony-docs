@@ -240,6 +240,8 @@ PixelMap的初始化选项。
 | tiffPackingOptions | [PackingOptionsForTiff](#packingoptionsfortiff) | 否 | 是 | TIFF图像编码选项。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | sizeLimit | PackingSizeLimit | 否   | 是   | 用于指定编码输出图像的最大尺寸限制。<br>当原图宽度或高度超过最大尺寸maxSize的限制时，保持宽高比不变进行等比例缩小，确保输出图像尺寸不超过指定边界。缩放过程由level参数控制采用的缩放算法。<br>若未指定此参数，或根据最大尺寸计算的输出图宽/高为0，则按原图尺寸编码。<br>单位：像素（px）。<br>参数规则：<br>- maxSize = {0, 0}：不限制最大编码尺寸，按原图尺寸编码<br>- maxSize.width > 0而maxSize.height <= 0：限制最大宽度，高度不限（使用原图高度）<br>- maxSize.width <= 0而maxSize.height > 0：限制最大高度，宽度不限（使用原图宽度）<br>- maxSize.width > 0且maxSize.height > 0：宽高同时限制，选择较小的缩放比例<br>默认值：{maxSize: {width: 0, height: 0}, level: AntiAliasingLevel.NONE}<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | needsPackGPS | boolean | 否   | 是   | 是否在编码过程中保留GPS隐私信息。<br>true表示保留GPS信息，不进行隐私处理。false表示移除GPS信息（仅在源图像包含EXIF且needsPackProperties设置为true时生效）。默认值为true。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| needsPackXMP | boolean | 否   | 是   | 是否封装XMP元数据。<br>true表示封装，false表示不封装。默认值为false。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| auxiliaryPictureQualityMap | Map\<[AuxiliaryPictureType](arkts-apis-image-e.md#auxiliarypicturetype13), number> | 否   | 是   | 为指定的辅助图类型设置独立的编码质量参数，以Map<Key, Value>的数据结构传入。Map的Key为辅助图类型，Value为对应辅助图的编码质量。<br>质量参数取值范围：[0, 100]。0表示质量最低，100表示质量最高。仅对JPEG和HEIF格式图片有效。<br>对于任何辅助图类型，如果没有指定独立的编码质量，则对应的辅助图编码时使用的质量为[PackingOption.quality](#packingoption)。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## PackingOptionsForSequence<sup>18+</sup>
 
