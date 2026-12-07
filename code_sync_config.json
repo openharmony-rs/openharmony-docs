@@ -3523,14 +3523,14 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
 				"functions":[
 					{
-						"end_line":48,
+						"end_line":54,
 						"name":"kv_store1",
-						"start_line":29
+						"start_line":35
 					},
 					{
-						"end_line":104,
+						"end_line":111,
 						"name":"kv_store3",
-						"start_line":50
+						"start_line":57
 					}
 				]
 			},
@@ -3553,39 +3553,39 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
 				"functions":[
 					{
-						"end_line":48,
+						"end_line":54,
 						"name":"kv_store1",
-						"start_line":29
+						"start_line":35
 					},
 					{
-						"end_line":104,
+						"end_line":111,
 						"name":"kv_store3",
-						"start_line":50
+						"start_line":57
 					},
 					{
-						"end_line":129,
+						"end_line":136,
 						"name":"kv_store4",
-						"start_line":106
+						"start_line":113
 					},
 					{
-						"end_line":198,
+						"end_line":205,
 						"name":"kv_store7",
-						"start_line":177
+						"start_line":184
 					},
 					{
-						"end_line":175,
+						"end_line":182,
 						"name":"kv_store6",
-						"start_line":154
+						"start_line":161
 					},
 					{
-						"end_line":221,
+						"end_line":228,
 						"name":"kv_store8",
-						"start_line":200
+						"start_line":207
 					},
 					{
-						"end_line":245,
+						"end_line":252,
 						"name":"kv_store9",
-						"start_line":223
+						"start_line":230
 					}
 				]
 			},
@@ -3637,39 +3637,39 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
 				"functions":[
 					{
-						"end_line":104,
+						"end_line":111,
 						"name":"kv_store3",
-						"start_line":50
+						"start_line":57
 					},
 					{
-						"end_line":311,
+						"end_line":318,
 						"name":"kv_store12",
-						"start_line":295
+						"start_line":302
 					},
 					{
-						"end_line":129,
+						"end_line":136,
 						"name":"kv_store4",
-						"start_line":106
+						"start_line":113
 					},
 					{
-						"end_line":152,
+						"end_line":159,
 						"name":"kv_store5",
-						"start_line":131
+						"start_line":138
 					},
 					{
-						"end_line":175,
+						"end_line":182,
 						"name":"kv_store6",
-						"start_line":154
+						"start_line":161
 					},
 					{
-						"end_line":269,
+						"end_line":276,
 						"name":"kv_store10",
-						"start_line":247
+						"start_line":254
 					},
 					{
-						"end_line":293,
+						"end_line":300,
 						"name":"kv_store11",
-						"start_line":271
+						"start_line":278
 					},
 					{
 						"end_line":55,
@@ -3942,14 +3942,14 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
 				"functions":[
 					{
-						"end_line":48,
+						"end_line":54,
 						"name":"kv_store1",
-						"start_line":29
+						"start_line":35
 					},
 					{
-						"end_line":104,
+						"end_line":111,
 						"name":"kv_store3",
-						"start_line":50
+						"start_line":57
 					}
 				]
 			},
@@ -3986,34 +3986,34 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/ArkData/KvStore/KvStoreSamples/entry/src/main/ets/pages/KvStoreInterface.ets",
 				"functions":[
 					{
-						"end_line":48,
+						"end_line":54,
 						"name":"kv_store1",
-						"start_line":29
+						"start_line":35
 					},
 					{
-						"end_line":104,
+						"end_line":111,
 						"name":"kv_store3",
-						"start_line":50
+						"start_line":57
 					},
 					{
-						"end_line":311,
+						"end_line":318,
 						"name":"kv_store12",
-						"start_line":295
+						"start_line":302
 					},
 					{
-						"end_line":129,
+						"end_line":136,
 						"name":"kv_store4",
-						"start_line":106
+						"start_line":113
 					},
 					{
-						"end_line":152,
+						"end_line":159,
 						"name":"kv_store5",
-						"start_line":131
+						"start_line":138
 					},
 					{
-						"end_line":348,
+						"end_line":355,
 						"name":"kv_store13",
-						"start_line":313
+						"start_line":320
 					},
 					{
 						"end_line":30,
