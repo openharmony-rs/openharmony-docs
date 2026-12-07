@@ -8856,7 +8856,7 @@ struct Index {
 
 ## trimMemoryByPressureLevel<sup>14+</sup>
 
-trimMemoryByPressureLevel(level: PressureLevel): void
+static trimMemoryByPressureLevel(level: PressureLevel): void
 
 根据指定的内存压力等级，主动清理Web组件占用的缓存。
 
