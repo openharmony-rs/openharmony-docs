@@ -25,11 +25,6 @@ Extensible Authentication Protocol。用于网络认证的框架协议，支持�
 ### EMLSR；增强型多链路单射频
 Enhanced Multi-link Single Radio。[MLO](#mlo多链路操作)技术中的一种连接类型，相比MLSR提供更好的频段切换协调和更低的时延。
 
-## G
-
-### GroupOwnerBand；群组频段
-P2P连接中群组所使用的工作频段，取值包括自动模式（GO_BAND_AUTO）、2.4GHz频段（GO_BAND_2GHZ）和5GHz频段（GO_BAND_5GHZ）三种取值。
-
 ## M
 
 ### MLO；多链路操作
