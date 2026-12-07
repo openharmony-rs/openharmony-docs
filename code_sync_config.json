@@ -44337,6 +44337,11 @@
 						"end_line":151,
 						"name":"passing_parameters",
 						"start_line":142
+					},
+					{
+						"end_line":25,
+						"name":"obtaining_the_type",
+						"start_line":19
 					}
 				]
 			},
