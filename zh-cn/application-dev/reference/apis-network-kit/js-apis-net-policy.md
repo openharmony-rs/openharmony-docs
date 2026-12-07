@@ -304,7 +304,7 @@ try {
   policy.offAppNetAccessPolicyChange(callback); // 注销指定的回调
   policy.offAppNetAccessPolicyChange(); // 注销所有已注册的回调
 } catch (err) {
-  console.error(`offAppNetAccessPolicyChange fail. error info: ${JSON.stringify(err as BusinessError)}`);
+  console.error(`offAppNetAccessPolicyChange fail. error info: : ${error.code} -  ${error.message}`);
 }
 ```
 
