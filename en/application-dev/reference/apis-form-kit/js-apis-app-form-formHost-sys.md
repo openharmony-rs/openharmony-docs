@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=ecaccbf249e6a7771624e675ca80e1f5142e1256 translatedAt=2026-11-03T06:53:19.542Z pushedAt=2026-11-04T03:11:19.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=da22e74e72ca7d4ec9dd803b8515d667bf202b62 translatedAt=2026-12-03T12:09:47.807Z pushedAt=2026-12-07T02:28:43.247Z nl=1 -->
 
 The formHost module provides the capabilities of form host related APIs, including deleting, releasing, requesting updates, obtaining card information, and querying status of forms installed under the same user of the form host.
 
@@ -2856,7 +2856,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID | Error Message                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permissions denied.                                          |
-| 202      | caller is not a system app.                 |
+| 202      | Permission verification failed. A non-system application calls a system API. |
 | 16500050 | IPC connection error.                            |
 | 16500060 | Service connection error. |
 | 16501000 | An internal functional error occurred.                       |
@@ -4005,7 +4005,7 @@ try {
 
 onGetVisibleFormRect(callback: formInfo.GetFormRectInfoCallback): void
 
-Subscribes to the event of requesting the position and size of a visible form. This API uses an asynchronous callback to return the result.
+Subscribes to the request visible form location and size event.
 
 **Since:** 26.0.1
 
@@ -4065,7 +4065,7 @@ try {
 
 offGetVisibleFormRect(callback?: formInfo.GetFormRectInfoCallback): void
 
-Unsubscribes from the event of requesting the position and size of a visible form. This API uses an asynchronous callback to return the result.
+Unsubscribes from the event of requesting the visible form location and size.
 
 **Since:** 26.0.1
 
@@ -4103,6 +4103,70 @@ import { BusinessError } from '@kit.BasicServicesKit';
 try {
   formHost.offGetVisibleFormRect();
   console.info(`formHost offGetVisibleFormRect success`);
+} catch (error) {
+  console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
+}
+```
+
+## formHost.updateFormsColorInfo
+
+updateFormsColorInfo(formIds: Array&lt;string&gt;, colorInfo?: Array&lt;formInfo.FormColorInfo&gt;): Promise&lt;number&gt;
+
+Updates the color information of specified forms in batches. This API uses a promise to return the result.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**Required permissions**: ohos.permission.REQUIRE_FORM
+
+**System capability**: SystemCapability.Ability.Form
+
+**System API:** This is a system API.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| formIds | Array&lt;string&gt; | Yes | List of form IDs to update. A maximum of 80 card IDs can be updated in a single call. |
+| colorInfo | Array&lt;[formInfo.FormColorInfo](js-apis-app-form-formInfo-sys.md#formcolorinfo)&gt; | No | Form color information. If this parameter is left empty or the array length is 0, form coloring is canceled. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| Promise&lt;number&gt; | Promise used to return the number of cards that are successfully colored. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Widget Error Codes](errorcode-form.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 16500050 | IPC connection error. |
+| 16500060 | Service connection error. |
+
+**Example**
+
+```ts
+import { formHost, formInfo } from '@kit.FormKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let formIds: Array<string> = ['12400633174999288'];
+let colorInfo: Array<formInfo.FormColorInfo> = [
+  { color: '#FFFFFFFF', position: 0 },
+  { color: '#FFFF6B6B', position: 0.5 },
+  { color: '#FF000000', position: 1 }
+];
+
+try {
+  formHost.updateFormsColorInfo(formIds, colorInfo).then((successCount: number) => {
+    console.info(`updateFormsColorInfo success, count: ${successCount}`);
+  }).catch((error: BusinessError) => {
+    console.error(`promise error, code: ${error.code}, message: ${error.message}`);
+  });
 } catch (error) {
   console.error(`catch error, code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}`);
 }

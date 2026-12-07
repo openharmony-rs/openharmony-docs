@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=45a5049551067222101a4acfecf32f9f811fa364 translatedAt=2026-11-03T06:52:07.592Z pushedAt=2026-11-04T03:11:19.931Z nl=1 -->
+<!-- md-trans-meta sourceCommit=75b6e55ef5524364e48f34aec537bb85578856e9 translatedAt=2026-12-03T12:10:31.749Z pushedAt=2026-12-07T02:36:23.649Z nl=1 -->
 
 The **formInfo** module provides types and enumerations related to widget information and status, which are used for obtaining widget configuration, status information, parameter enums and other information. This module is suitable for scenarios where you need to query widget attributes, manage widget states, or handle widget parameters, helping you quickly access and manipulate widget-related information.
 
@@ -50,7 +50,7 @@ Defines the widget information.
 | isDynamic<sup>10+</sup>      | boolean               | No   | No    | Whether the widget is a dynamic widget.<br>ArkTS widgets are classified into dynamic and static widgets. JS widgets are all dynamic widgets.<br>- **true**: The widget is a dynamic widget.<br>- **false**: The widget is a static widget.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | transparencyEnabled<sup>11+</sup>      | boolean               | No   | No    | Whether the widget supports the setting of the background transparency.<br>For ArkTS widgets, the support for the background transparency setting depends on user configurations. For JS widgets, the background transparency setting is not supported.<br>- **true**: The widget is transparent.<br>- **false**: The widget is not transparent.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | supportedShapes<sup>12+</sup>    | Array&lt;number&gt;      | No   | No    | Shapes supported by the widget. For details about the available shapes, see [FormShape<sup>12+</sup>](#formshape12).<br>**Atomic service API**: This API can be used in atomic services since API version 12.<br>**Note:** The value **1** indicates a square, and the value **2** indicates a circle.|
-| isColorModeRefreshEnabled | boolean  | Yes    | Yes     | Whether the card enables refresh triggered by switching between light and dark color modes. The default value is false.<br/>-&nbsp;true: enabled.<br/>-&nbsp;false: disabled.<br>**Model restriction:** This API can be used only under the Stage model.<br/>**Since:** 26.1.0 |
+| isColorModeRefreshEnabled | boolean  | Yes    | Yes     | Whether the form is refreshed when the dark/light color mode is switched. The default value is **false**.<br/>-&nbsp;**true**: enabled.<br/>-&nbsp;**false**: disabled.<br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0.<br>**Model restriction:** This API can be used only in the stage model.<br/>**Since:** 26.1.0 |
 
 ## FormType
 
@@ -137,6 +137,7 @@ Enumerates the widget parameters.
 | ORIGINAL_FORM_KEY<sup>20+</sup> | 'ohos.extra.param.key.original_form_id' | Original widget ID. When a group of widgets associated by **groupId** is resized, new-sized widgets are created before old-sized widgets are deleted. When a new-sized widget is created, the old-sized widget ID is passed through this key in the **want** parameter.<br>**Atomic service API**: This API can be used in atomic services since API version 20.|
 | EDIT_FORM_KEY<sup>22+</sup> | 'ohos.extra.param.key.edit_form_id' | ID of the edited widget. In the widget editing of the semi-modal page, this key is passed through the **onAddForm** callback to indicate the ID of the edited widget, ensuring that the preview widget and the edited widget are synchronized. If the **onAddForm** callback of the widget carries this key, the widget is a preview widget in the semi-modal page, and the content of the preview widget needs to be filtered based on the edited widget.<br>**Atomic service API**: This API can be used in atomic services since API version 22.|
 | UPDATE_FORM_REASON_KEY<sup>24+</sup> | 'ohos.extra.param.key.update_form_reason' | Widget update reason. For details, see [FormUpdateReason](#formupdatereason24).<br>**Atomic service API**: This API can be used in atomic services since API version 24.<br>**Model restriction**: This API can be used only in the stage model.|
+| HAS_REMINDER_AGENT_REFRESH_DATA_KEY | 'ohos.extra.param.key.has_reminder_agent_refresh_data' | Agent reminder refresh data is available for form update.<br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0.<br>**Model restriction:** This API can be used only in the stage model.<br/>**Since:** 26.1.0 |
 
 ## FormDimension
 
@@ -271,17 +272,15 @@ Enumerates the widget locations.
 
 Information about the widget that has been added to the home screen.
 
-**Atomic service API**: This API can be used in atomic services since API version 20.
-
 **System capability**: SystemCapability.Ability.Form
 
 | Name       | Type                | Read-Only   | Optional   | Description                                                        |
 | ----------- | -------- | -------- | -------------------- | ------------------------------------------------------------ |
-| formId  | string               | Yes   | No    | Unique ID of a widget, which is used to identify and manage the widget instance that has been added to the home screen.                  |
-| bundleName  | string               | Yes   | No    | Name of the bundle to which the widget provider belongs, which is used to locate the widget provider application.                  |
-| moduleName  | string               | Yes   | No    | Name of the module to which the widget belongs, which is used to locate the specific module of the widget provider.                     |
-| abilityName | string               | Yes   | No    | Name of the ability to which the widget belongs, which is used to locate the specific ability component of the widget provider.                      |
-| formName        | string               | Yes   | No    | Name of the widget, which is used to identify and distinguish different widgets in the same module.                                |
-| dimension | number               | Yes   | No    | Widget dimension, used to identify the size specification of the widget. For the values and their corresponding meanings, see [FormDimension](#formdimension).<br>**Note:** The value is an integer ranging from 1 to 9. The value **5** is supported since API version 9 and deprecated since API version 20.  |
-| formLocation | [FormLocation](#formlocation20)| Yes   | No    | Widget position information, which is used to identify the current position of the widget (for example, home screen or widget center).  |
-| isColorModeRefreshEnabled | boolean  | Yes    | Yes     | Indicates whether the card enables refresh triggered by switching between light and dark color modes. The default value is **false**.<br/>-&nbsp;**true**: enabled.<br/>-&nbsp;**false**: disabled.<br>**Model restriction:** This API can be used only under the Stage model.<br/>**Since:** 26.1.0 |
+| formId  | string               | Yes    | No     | Unique identifier of the form, which is used to identify and manage the form instance added to the home screen.<br>**Atomic service API:** This API can be used in atomic services since API version 20.                   |
+| bundleName  | string               | Yes    | No     | Bundle name of the package to which the form provider belongs, which is used to locate the form provider application.<br>**Atomic service API:** This API can be used in atomic services since API version 20.                   |
+| moduleName  | string               | Yes    | No     | Name of the module to which the form belongs, which is used to locate the specific module of the form provider.<br>**Atomic service API:** This API can be used in atomic services since API version 20.                     |
+| abilityName | string               | Yes    | No     | Name of the ability to which the form belongs, which is used to locate the specific ability component of the form provider.<br>**Atomic service API:** This API can be used in atomic services since API version 20.                      |
+| formName        | string               | Yes    | No     | Form name, which is used to identify and distinguish different forms in the same module.<br>**Atomic service API:** This API can be used in atomic services since API version 20.                                 |
+| dimension | number               | Yes    | No     | Form size, used to identify the size specification of the form. For the values and their corresponding meanings, see [FormDimension](#formdimension).<br>**Note:** The value is an integer in the range [1, 9]. The value **5** is supported since API version 9 and deprecated since API version 20.<br>**Atomic service API:** This API can be used in atomic services since API version 20.   |
+| formLocation | [FormLocation](#formlocation20)| Yes    | No     | Form position information, which is used to identify the current position of the form (for example, the home screen or form center).<br>**Atomic service API:** This API can be used in atomic services since API version 20.   |
+| isColorModeRefreshEnabled | boolean  | Yes    | Yes     | Whether the form is refreshed when the dark/light color mode is switched. The default value is **false**.<br/>-&nbsp;**true**: enabled.<br/>-&nbsp;**false**: disabled.<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API:** This API can be used in atomic services since API version 26.1.0.<br/>**Since:** 26.1.0 |

@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=632412f4225506a7a166a97b0ef799fa2f61532f translatedAt=2026-11-03T03:42:33.351Z pushedAt=2026-11-04T03:11:46.933Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5828c1dfb1af11e4ad3b4b26fd8e98638b6fd598 translatedAt=2026-12-07T02:24:19.364Z pushedAt=2026-12-07T02:45:36.183Z nl=1 -->
 
 > **NOTE**
 >
@@ -45,6 +45,7 @@ Describes audio renderer configurations.
 | streamInfo   | [AudioStreamInfo](#audiostreaminfo8)     | No| No| Audio stream information.<br>**System capability**: SystemCapability.Multimedia.Audio.Renderer|
 | rendererInfo | [AudioRendererInfo](#audiorendererinfo8) | No| No| Audio renderer information.<br>**System capability**: SystemCapability.Multimedia.Audio.Renderer|
 | privacyType<sup>10+</sup> | [AudioPrivacyType](arkts-apis-audio-e.md#audioprivacytype10) | No| Yes| Whether the audio stream can be recorded by other applications. The default value is **0**.<br>**System capability**: SystemCapability.Multimedia.Audio.PlaybackCapture|
+| keepActiveOnSilence | boolean | No | Yes | Whether to keep the audio path running during mute playback. The value **true** means to keep it running, and **false** means not to keep it running. The default value is **false**. By default, when mute data is played, including data with volume 0 and mute input data, the system stops the audio path and hardware after detecting it to save power. When non-mute data is resumed, the system resumes immediately. However, resumption takes a short time. If an application needs to keep the path running while playing mute data to ensure a fixed data output time, it can disable this feature using this API. This feature is disabled only during the running of the audio playback stream.<br/>**Since:** 26.1.0<br/>**Model restriction:** This API can be used only in the stage model.<br/>**System capability:** SystemCapability.Multimedia.Audio.Renderer |
 
 ## InterruptEvent<sup>9+</sup>
 

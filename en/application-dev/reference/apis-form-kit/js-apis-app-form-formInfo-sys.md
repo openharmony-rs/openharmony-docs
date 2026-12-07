@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-03T06:51:40.004Z pushedAt=2026-11-04T03:11:19.929Z nl=1 -->
+<!-- md-trans-meta sourceCommit=da22e74e72ca7d4ec9dd803b8515d667bf202b62 translatedAt=2026-12-03T12:09:34.881Z pushedAt=2026-12-07T02:30:30.857Z nl=1 -->
 
 The **formInfo** module provides types and enums related to the widget information and state.
 
@@ -40,6 +40,7 @@ Defines the widget information.
 | isStandbyAdapted<sup>23+</sup> | boolean  | Yes   | Yes    | Whether a widget has been adapted to the landscape standby mode.<br>- **true**: The widget has been adapted to the landscape standby mode.<br>- **false**: The widget has not been adapted to the landscape standby mode.<br>**Model restriction**: This API can be used only in the stage model.|
 | isPrivacySensitive<sup>23+</sup> | boolean  | Yes   | Yes    | Whether a widget is privacy-sensitive.<br>- **true**: The widget is privacy-sensitive.<br>- **false**: The widget is not privacy-sensitive.<br>**Model restriction**: This API can be used only in the stage model.|
 | isFontScaleFollowSystem | boolean  | No   | Yes    | Whether the widget font scales with the system settings. The default value is **true**.<br>-&nbsp;**true**: yes<br>-&nbsp;**false**: no<br>**Model restriction**: This API can be used only in the stage model.<br>**Since**: 26.0.0|
+| enableTint | boolean  | Yes    | Yes     | Whether the card enables coloring.<br/>-&nbsp;**true**: enabled.<br/>-&nbsp;**false**: not enabled.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Since:** 26.1.0 |
 
 ##  FormParam
 
@@ -195,7 +196,7 @@ Defines the request for interactive widget animations.
 |-----|-----|----|----|-----|
 | formId       | string  | No | No | Widget ID.|
 | isOverflow   | boolean | No | No | Animation request type. The value **true** indicates the interactive widget requests to trigger the animation; the value **false** indicates the interactive widget requests to cancel the animation.|
-| overflowInfo | [formInfo.OverflowInfo](js-apis-app-form-formInfo.md#overflowinfo20) | No| Yes| Animation request parameters, including the animation duration (unit: ms) and animation area (the upper left corner of the widget is used as the origin of the animation area, in vp). The default value is empty.|
+| overflowInfo | [OverflowInfo](js-apis-app-form-formInfo.md#overflowinfo20) | No | Yes | Animation request parameters, including the animation duration (unit: ms) and animation area (the upper left corner of the widget is used as the origin of the animation area, in vp). The default value is null. |
 
 ## ChangeSceneAnimationStateRequest<sup>20+</sup>
 
@@ -306,7 +307,7 @@ Describes the actual template widget information.
 | moduleName | string | No| No | Name of the module to which the widget belongs.|
 | abilityName | string | No| No | Name of the ability to which the widget belongs.|
 | formName | string | No| No | Widget name.|
-| dimension | [formInfo.FormDimension](js-apis-app-form-formInfo.md#formdimension) | No| No | Widget dimensions.|
+| dimension | [FormDimension](js-apis-app-form-formInfo.md#formdimension) | No | No  | Form dimensions. |
 | detailId | string | No| No | Widget information ID.|
 | displayName | string | No| No | Widget display name.|
 | description | string | No| No | Widget description.|
@@ -635,3 +636,20 @@ Result of cross-device widget publishing.
 | Name| Type| Read-Only| Optional| Description|
 |-----|-----|------|----|------|
 | formId | string | No| No| ID of the widget published to the remote widget host service.|
+
+## FormColorInfo
+
+Describes the form color information.
+
+**Since:** 26.1.0
+
+**Model restriction:** This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Ability.Form
+
+**System API:** This is a system API.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| color | string | No | No | Color value used for form coloring, in the format of '#RRGGBB' or '#AARRGGBB', for example, '#FF0000'. |
+| position | number | No | No | Position of the color value in the gradient, with a value range of [0, 1]. |

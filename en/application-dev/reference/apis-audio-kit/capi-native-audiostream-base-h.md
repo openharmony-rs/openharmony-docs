@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=17e174502c598422c01a3c341642fded9a75c0a2 translatedAt=2026-11-30T12:43:46.956Z pushedAt=2026-12-03T07:51:54.570Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-07T02:24:38.704Z pushedAt=2026-12-07T02:47:57.770Z nl=1 -->
 
 ## Overview
 
@@ -55,7 +55,7 @@ The file declares the basic data structure of OHAudio.
 | [OH_AudioStream_AudioEffectMode](#oh_audiostream_audioeffectmode) | OH_AudioStream_AudioEffectMode | Enumerates the audio effect modes.|
 | [OH_AudioStream_FastStatus](#oh_audiostream_faststatus) | OH_AudioStream_FastStatus | Enumerates the low-latency statuses.|
 | [OH_AudioStream_DeviceChangeReason](#oh_audiostream_devicechangereason) | OH_AudioStream_DeviceChangeReason | Enumerates the reasons for audio stream device changes.|
-| [OH_AudioStream_PrivacyType](#oh_audiostream_privacytype) | OH_AudioStream_PrivacyType | Enumerates the privacy types of an audio stream. The privacy type specifies whether the audio stream can be recorded by other applications.|
+| [OH_AudioStream_PrivacyType](#oh_audiostream_privacytype) | OH_AudioStream_PrivacyType | Indicates whether the corresponding playback audio stream is allowed to be recorded by other applications and whether screen projection is allowed. |
 | [OH_AudioData_Callback_Result](#oh_audiodata_callback_result) | OH_AudioData_Callback_Result | Enumerates the audio data callback results.|
 | [OH_AudioStream_LatencyType](#oh_audiostream_latencytype) | OH_AudioStream_LatencyType | Enumerates the audio latency types.|
 | [OH_AudioStream_PlaybackCaptureMode](#oh_audiostream_playbackcapturemode) | OH_AudioStream_PlaybackCaptureMode | Indicates the filter type of playback capture (recording the sound of applications inside the device). Each filter type can record different playback stream types. This API is initially available only to specific system applications. Since API version 26.0.0, it supports use by any application. |
@@ -420,15 +420,15 @@ enum OH_AudioStream_PrivacyType
 
 **Description**
 
-Enumerates the privacy types of an audio stream. The privacy type specifies whether the audio stream can be recorded by other applications.
+Indicates whether the playback audio stream is allowed to be recorded by other applications and whether screen projection is allowed.
 
 **Since**: 12
 
 | Enum Item| Description|
 | -- | -- |
-| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | The audio stream can be recorded or screen-projected by other applications and is not privacy-related.|
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | The audio stream can be recorded by other applications or screen-projected. It does not include streams of the privacy type and is the default value. Media audio (such as [AUDIOSTREAM_USAGE_MUSIC](#oh_audiostream_usage), [AUDIOSTREAM_USAGE_MOVIE](#oh_audiostream_usage), [AUDIOSTREAM_USAGE_GAME](#oh_audiostream_usage), and [AUDIOSTREAM_USAGE_AUDIOBOOK](#oh_audiostream_usage)) can be recorded by other applications and screen-projected. For privacy and security considerations, applications are currently not allowed to record VoIP audio streams of other applications (such as [AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage) and [AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)). These VoIP audio streams will not be screen-projected. |
 | AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | The audio stream cannot be recorded or screen-projected by other applications.|
-| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | The audio stream can be screen-projected and is privacy-related.<br>     For example, if the privacy policy is **PRIVACY_TYPE_PUBLIC**, the [AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage) audio stream cannot be screen-projected. However, if the privacy policy is **PRIVACY_TYPE_SHARED**, these audio streams can be screen-projected.<br>**Since:** 21 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED<sup>21+</sup> = 2 | The audio stream can be screen-projected and contains streams of the privacy type. It takes effect only in the game live streaming scenario of screen projection. Media audio can be recorded by other applications and screen-projected. VoIP audio (such as [AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage) and [AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)) can be screen-projected, but cannot be recorded by other applications. |
 
 ### OH_AudioData_Callback_Result
 
