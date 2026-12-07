@@ -599,7 +599,7 @@ napi_status napi_queue_async_work_with_qos(napi_env env,
                                            napi_qos_t qos);
 ```
 
-用法同napi_queue_async_work，但可以指定QoS等级。napi_queue_async_work_with_qos使用方法可参考指定异步任务调度优先级。QoS详细介绍可参考[QoS 开发指导](../kernel-enhance/qos-guidelines.md)。
+用法同napi_queue_async_work，但可以指定QoS等级。napi_queue_async_work_with_qos使用方法可参考[指定异步任务调度优先级](../performance/develop-Native-modules-using-NAPI-safely-and-efficiently.md#指定异步任务调度优先级)。QoS详细介绍可参考[QoS 开发指导](../kernel-enhance/qos-guidelines.md)。
 
 **napi_run_script_path**
 
@@ -856,13 +856,13 @@ napi_status napi_create_strong_reference(napi_env env, napi_value value, napi_st
 **napi_delete_strong_reference**
 
 ```c
-napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref)
+napi_status napi_delete_strong_reference(napi_env env, napi_strong_ref ref);
 ```
 
 **napi_get_strong_reference_value**
 
 ```c
-napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result)
+napi_status napi_get_strong_reference_value(napi_env env, napi_strong_ref ref, napi_value* result);
 ```
 
 **napi_create_external_string_utf16**
