@@ -35,7 +35,7 @@
  
  ``` TypeScript
  this.getUIContext().getPromptAction()
-   .openMenu(this.contentNode, { id: targetId }, {
+   .openMenu(this.contentNode, { id: 'button' }, {
      enableArrow: true
    })
    .then(() => {
