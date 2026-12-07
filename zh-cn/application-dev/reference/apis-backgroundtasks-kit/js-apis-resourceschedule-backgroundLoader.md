@@ -70,7 +70,7 @@ registerTask(taskInfo: TaskInfo): void
 
 > **说明：**
 >
-> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#Code)。
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
@@ -156,7 +156,7 @@ unregisterTask(taskInfo: TaskInfo): void
 
 > **说明：**
 >
-> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#Code)。
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
@@ -242,7 +242,7 @@ getTaskInfo(taskId: number): Promise\<TaskInfo>
 
 > **说明：**
 >
-> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#Code)。
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -294,7 +294,7 @@ finishTask(taskInfo: TaskInfo): void
 
 > **说明：**
 >
-> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#Code)。
+> 以下示例为骨架代码，仅示意接口调用方式；完整可编译版本请参见[完整示例代码](#完整示例代码)。
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
@@ -376,7 +376,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 | EXECUTE_ERROR  | 4    | 表示任务执行异常。  |
 
 
-<a id="Code">完整示例代码</a>
+## 完整示例代码
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
