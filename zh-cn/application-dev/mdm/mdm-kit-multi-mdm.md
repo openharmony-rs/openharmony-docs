@@ -16,9 +16,7 @@ Admin组件可以通过不同的方式激活，不同的激活方式，成为的
 
 1. 通过[adminManager.enableDeviceAdmin](../reference/apis-mdm-kit/js-apis-enterprise-adminManager.md#adminmanagerenabledeviceadmin23)接口，激活后成为[DA角色](./mdm-kit-term.md#device-admin-da普通设备管理员)。当MDM应用仅需对设备进行管控，无需管理其他DA应用时，可选择被激活为DA。
 
-2. 通过[adminManager.startAdminProvision](../reference/apis-mdm-kit/js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)接口，激活后成为[BDA角色](./mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)。当MDM应用需要对员工使用的个人设备在特殊场景进行有限管控（如禁用拍照、录音等）时，可选择被激活为BDA。
-
-<!--Del-->
+2. 通过[adminManager.startAdminProvision](../reference/apis-mdm-kit/js-apis-enterprise-adminManager.md#adminmanagerstartadminprovision15)接口，激活后成为[BDA角色](./mdm-kit-term.md#byod-device-admin-bdabyod设备管理员)。当MDM应用需要对员工使用的个人设备在特殊场景进行有限管控（如禁用拍照、录音等）时，可选择被激活为BDA。<!--Del-->
 3. 通过[adminManager.enableAdmin](../reference/apis-mdm-kit/js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin)接口，第三个参数[AdminType](../reference/apis-mdm-kit/js-apis-enterprise-adminManager-sys.md#admintype)传入ADMIN_TYPE_SUPER，激活后成为[SDA角色](./mdm-kit-term.md#super-device-admin-sda超级设备管理员)。当MDM应用需要管理多个其他DA应用时，可选择被激活为SDA。
 
 4. 通过[adminManager.enableAdmin](../reference/apis-mdm-kit/js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin)接口，第三个参数[AdminType](../reference/apis-mdm-kit/js-apis-enterprise-adminManager-sys.md#admintype)传入ADMIN_TYPE_NORMAL，激活后成为[DA角色](./mdm-kit-term.md#device-admin-da普通设备管理员)。<!--DelEnd-->
@@ -41,15 +39,15 @@ MDM B：不禁用摄像头。<br/>
 最终结果：摄像头被禁用。<br/>
 
 - Admin组件激活状态变更：<br/>
-设备上存在多个MDM应用：Admin组件被取消激活或MDM应用被卸载时，剩余MDM应用下发的策略基于从严管控策略生效逻辑重新计算最终状态。只要任一MDM应用仍要求禁用，禁用即保持。<br/>
-设备上仅有一个MDM应用：Admin组件被取消激活或MDM应用被卸载时，相关策略被完全移除。
+设备上存在多个MDM应用：Admin组件被解除激活或MDM应用被卸载时，剩余MDM应用下发的策略基于从严管控策略生效逻辑重新计算最终状态。只要任一MDM应用仍要求禁用，禁用即保持。<br/>
+设备上仅有一个MDM应用：Admin组件被解除激活或MDM应用被卸载时，相关策略被完全移除。
 
 ### 规则2：独占
 - 设计原则：设备上的某些能力可能需要设置完全相反的管控策略，并且这些策略在其各自的使用场景均合理，系统无法识别哪种策略具有更高优先级，如果允许MDM应用随意变更策略则会使策略管控变得混乱，因此设计了独占规则。比如强制开启地理位置定位能力与禁用地理位置定位能力是完全相反的管控策略。
 - 策略生效逻辑：首个成功下发策略的MDM应用获得独占权，不允许后续其他MDM应用尝试下发同类策略，系统将报策略冲突。
 - 示例1：若MDM A先通过[setLocationPolicy](../reference/apis-mdm-kit/js-apis-enterprise-locationManager.md#locationmanagersetlocationpolicy)接口设置了位置策略-强制开启位置服务策略，则MDM B尝试再设置位置策略-禁用位置服务策略将报策略冲突。<br/>
 - 示例2：若MDM A先通过[setLocationPolicy](../reference/apis-mdm-kit/js-apis-enterprise-locationManager.md#locationmanagersetlocationpolicy)接口设置了位置策略-禁用位置服务策略，则MDM B尝试再设置位置策略-强制开启位置服务策略将报策略冲突。<br/>
-- Admin组件激活状态变更：Admin组件被取消激活或MDM应用被卸载时，无论设备上是否还有其他MDM应用，该策略立即失效，相关设备设置恢复至系统默认状态，其他MDM应用即可重新配置该策略。
+- Admin组件激活状态变更：Admin组件被解除激活或MDM应用被卸载时，无论设备上是否还有其他MDM应用，该策略立即失效，相关设备设置恢复至系统默认状态，其他MDM应用即可重新配置该策略。
 
 ### 规则3：配置
 - 设计原则：MDM Kit提供了简化企业IT管理员管理设备的能力，一般用于代替用户手动输入或适应动态变化的环境和需求的场景。企业IT管理员可以后台批量配置企业设备信息，提升管理效率，这类能力一般通过配置规则来处理策略冲突。
@@ -59,11 +57,11 @@ MDM A：设置NTP服务器为ntp.a.com。<br/>
 MDM B：设置NTP服务器为ntp.b.com。<br/>
 最终结果：NTP服务器为ntp.b.com（最新的配置生效）。
 - 示例2：<br/>
-MDM A：配置Wi-Fi1，使设备连接到Wi-Fi1网络<br/>
+MDM A：配置Wi-Fi1，使设备连接到Wi-Fi1网络。<br/>
 MDM B：配置Wi-Fi2，使设备连接到Wi-Fi2网络。<br/>
 最终结果：Wi-Fi1与Wi-Fi2数据都会保留，但设备当前连接的是Wi-Fi2网络。
 
-- Admin组件激活状态变更：Admin组件被取消激活或MDM应用被卸载时，无论设备上是否还有其他MDM应用，已生效的配置均被保留，不受卸载影响。
+- Admin组件激活状态变更：Admin组件被解除激活或MDM应用被卸载时，无论设备上是否还有其他MDM应用，已生效的配置均被保留，不受卸载影响。
 
 ### 规则4：合并
 - 设计原则：对于很多管控策略本身就具有合集属性，允许一个MDM应用多次修改添加，对于这类管控策略冲突设计合并规则。允许多个MDM应用对于同一策略进行追加设置，多个应用设置的策略都能生效。
@@ -76,5 +74,5 @@ MDM应用B：移除[应用2, 应用3]。<br/>
 最终名单：[应用1, 应用2]。<br/>
 
 - Admin组件激活状态变更：<br/>
-设备存在多个MDM应用：Admin组件被取消激活或MDM应用被卸载时，基于剩余MDM应用的列表数据重新计算并集。<br/>
-设备仅此一个MDM应用：Admin组件被取消激活或MDM应用被卸载时，相关策略被完全移除，对应名单清空。<br/>
+设备存在多个MDM应用：Admin组件被解除激活或MDM应用被卸载时，基于剩余MDM应用的列表数据重新计算并集。<br/>
+设备仅此一个MDM应用：Admin组件被解除激活或MDM应用被卸载时，相关策略被完全移除，对应名单清空。<br/>

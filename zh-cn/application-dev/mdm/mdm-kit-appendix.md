@@ -74,7 +74,7 @@
 |[updateApn](../reference/apis-mdm-kit/js-apis-enterprise-networkManager.md#networkmanagerupdateapn20)|{"apnInfo":{"apn":"CTENT","apnName":"CTENT","mcc":"460","mnc":"11"},"apnId":"1"}|
 |[setPreferredApn](../reference/apis-mdm-kit/js-apis-enterprise-networkManager.md#networkmanagersetpreferredapn20)|{"apnId":"3","apnName":"CTENT"}|
 |[setEthernetConfig](../reference/apis-mdm-kit/js-apis-enterprise-networkManager.md#networkmanagersetethernetconfig23)|{"networkInterface":"eth0"}|
-|[setPasswordPolicy](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)|{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8},$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}|
+|[setPasswordPolicy](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagersetpasswordpolicy)|{"policy":{"complexityRegex":"^(?=.\*[a-zA-Z])(?=.\*\\\\d).{8,}$","validityPeriod":1808309786000,"additionalDescription":"至少8个字符，且包含数字和字母。"}}|
 |[uninstallEnterpriseReSignatureCertificate](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanageruninstallenterpriseresignaturecertificate24)|{"certificateAlias":"test.cer","accountId":100}|
 |[installEnterpriseReSignatureCertificate](../reference/apis-mdm-kit/js-apis-enterprise-securityManager.md#securitymanagerinstallenterpriseresignaturecertificate24)|{"certificateAlias":"test.cer","accountId":100}|
 |[setNTPServer](../reference/apis-mdm-kit/js-apis-enterprise-systemManager.md#systemmanagersetntpserver)|{"server":"ntpserver.com"}|
