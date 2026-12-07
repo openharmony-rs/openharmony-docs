@@ -15,7 +15,7 @@ status: active
 <!--Tester: @xdlinc-->
 <!--Adviser: @zzs911-->
 
-屏幕录制功能支持开发者获取屏幕数据，适用于屏幕录制、会议共享、直播等场景。开发者可通过调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API，采集设备内外的音视频数据源。该模块需与窗口管理（Window）、图形处理（Graphic）等模块协同工作，以完成完整的视频采集流程。
+屏幕录制功能支持开发者获取屏幕数据，适用于屏幕录制、会议共享、直播等场景。开发者可通过调用[AVScreenCapture](media-kit-intro.md#avscreencapture)模块的C API，采集设备内外的音视频数据源。该模块需与窗口管理（ArkUI）、图形处理（ArkGraphics 2D）等模块协同工作，以完成完整的视频采集流程。
 
 从API version 22开始，在PC/2in1设备上录屏时新增如下能力：
 - 支持在熄屏但不锁屏的情况下保持录制：需要申请权限**ohos.permission.TIMEOUT_SCREENOFF_DISABLE_LOCK**。配置方式请参见[声明权限](../../security/AccessToken/declare-permissions.md)。
@@ -65,7 +65,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 ### 实现原理
 
-当点击“录制”按钮时，关键过程如下：
+当开始录制时，关键过程如下：
 
 1. 创建AVScreenCapture实例对象（[OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)）。
 2. 配置录屏参数，包括音视频采集参数、录制文件参数（recorderInfo）和数据类型（dataType = OH_CAPTURE_FILE），并设置状态回调和错误回调。
@@ -73,7 +73,7 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 4. 调用[OH_AVScreenCapture_StartScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording)开始屏幕录制，系统内部完成编码封装并写入文件。
 5. 录制完成后，通过recorderInfo中配置的文件路径获取录屏文件。
 
-当点击“停止”按钮时，调用[OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording)停止录制，随后调用[OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放资源。
+当停止录制时，调用[OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording)停止录制，随后调用[OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放资源。
 
 ### 依赖导入
 
