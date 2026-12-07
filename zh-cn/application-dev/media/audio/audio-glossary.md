@@ -186,9 +186,3 @@ HAL向上层提供的标准化接口。音频服务通过调用音频HDI与不�
 ### VoIP (Voice over IP)；网络语音通话
 
 通过互联网协议传输语音数据，实现语音通话的技术，是一种典型的音频使用场景。系统会通过音频流场景信息识别此场景，对音频数据实施降噪、增强人声等效果优化处理。
-
-## 相关资源
-
-- [Audio Kit简介](audio-kit-intro.md)
-- [音频播放开发概述](audio-playback-overview.md)
-- [音频录制开发概述](audio-recording-overview.md)

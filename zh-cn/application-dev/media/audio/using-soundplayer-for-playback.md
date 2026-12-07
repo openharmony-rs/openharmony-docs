@@ -119,8 +119,3 @@ SoundPlayer提供系统音效播放功能，适用于拍照或录像提示音，
      console.error(`Failed to call the release method. Code: ${err.code}, message: ${err.message}`);
    });
    ```
-
-## 相关资源
-
-- [音频播放开发概述](audio-playback-overview.md)
-- [选择合适的播放流类型](using-right-streamusage-for-playback.md)

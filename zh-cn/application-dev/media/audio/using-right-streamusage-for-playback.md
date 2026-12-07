@@ -104,4 +104,3 @@ status: active
 
 - [使用AudioRenderer开发音频播放功能(ArkTS)](using-audiorenderer-for-playback.md)
 - [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
-- [音频播放开发概述](audio-playback-overview.md)

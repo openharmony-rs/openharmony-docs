@@ -476,4 +476,3 @@ async function release(context: common.UIAbilityContext) {
 
 - [推荐使用OHAudio开发音频播放功能(C/C++)](using-ohaudio-for-playback.md)
 - [选择合适的播放流类型](using-right-streamusage-for-playback.md)
-- [音频播放流管理](audio-playback-stream-management.md)
