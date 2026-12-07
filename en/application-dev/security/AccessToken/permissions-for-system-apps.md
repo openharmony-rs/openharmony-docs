@@ -8519,7 +8519,21 @@ With this permission, the system application can obtain and delete all credentia
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Valid since**: 20
-
+ 
+## ohos.permission.CROSS_OS_INTERCONNECT
+ 
+Allows an application to call APIs related to cross-OS interconnection.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: phones | tablets
+ 
+**Since**: 26.0.0
+ 
 ## ohos.permission.QUERY_SPACE_OPTIMIZATION
 
 Allows an application to query the space optimization effect.
