@@ -55,7 +55,7 @@
 
 2. 导入模块。
 
-   ```ts
+   ``` TypeScript
    import { backgroundLoader } from '@kit.BackgroundTasksKit';
    import { BusinessError } from '@kit.BasicServicesKit';
    ```
@@ -64,7 +64,7 @@
 
    <!-- @[backgroundLoader_register_callee](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/entryability/EntryAbility.ets) -->
    
-   ```ts
+   ``` TypeScript
    try {
      // 注册ON_START回调，当后台加载任务启动时触发funCallBack
      this.callee.on(backgroundLoader.ON_START, funCallBack);
@@ -83,7 +83,7 @@
 
    <!-- @[backgroundLoader_registerTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ```ts
+   ``` TypeScript
    const taskInfo: backgroundLoader.TaskInfo = {
      abilityName: abilityName,
      taskId: taskId
@@ -103,7 +103,7 @@
 
    <!-- @[backgroundLoader_unregisterTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ```ts
+   ``` TypeScript
    const taskInfo: backgroundLoader.TaskInfo = {
      abilityName: abilityName,
      taskId: taskId
@@ -123,7 +123,7 @@
 
    <!-- @[backgroundLoader_getTaskInfo](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ```ts
+   ``` TypeScript
    try {
      const taskInfoData = await backgroundLoader.getTaskInfo(taskId);
      const result = `taskId=${taskInfoData.taskId}, abilityName=${taskInfoData.abilityName}`;
@@ -142,7 +142,7 @@
 
    <!-- @[backgroundLoader_finishTask](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets) -->
    
-   ```ts
+   ``` TypeScript
    const taskInfo: backgroundLoader.TaskInfo = {
      abilityName: abilityName,
      taskId: taskId
