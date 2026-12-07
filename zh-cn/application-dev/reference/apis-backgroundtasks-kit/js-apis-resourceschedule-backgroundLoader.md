@@ -18,7 +18,7 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 ```
 ## 常量
 
-本模块提供的常量用于标识后台加载后台加载任务的回调方法类型，应用通过这些常量将回调方法注册给系统。
+本模块提供的常量用于标识后台加载任务的回调方法类型，应用通过这些常量将回调方法注册给系统。
 
 **起始版本：** 26.1.0
 
@@ -376,7 +376,7 @@ export default class TestAppMainUIAbility extends UIAbility {
 | EXECUTE_ERROR  | 4    | 表示任务执行异常。  |
 
 
-<a name="完整示例代码">完整示例代码</a>
+<a id="完整示例代码">完整示例代码</a>
 
 ```ts
 import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
