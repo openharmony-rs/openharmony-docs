@@ -8533,6 +8533,8 @@ Allows an application to call APIs related to cross-OS interconnection.
 **Supported devices**: phones | tablets
  
 **Since**: 26.0.0
+
+**Changelog**: Since API version 26.0.1, this permission is also available on tablets.
  
 ## ohos.permission.QUERY_SPACE_OPTIMIZATION
 
