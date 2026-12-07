@@ -808,7 +808,7 @@ function globalBuilder() {
 struct CustomBuilderDemo {
   build() {
     Column() {
-      // 由于未对@Require装饰的变量ChildBuilder进行赋值，会出现编译和编辑报错。
+      // 由于未对@Require装饰的变量childBuilder进行赋值，会出现编译和编辑报错。
       ChildPage()
     }
   }
@@ -816,11 +816,11 @@ struct CustomBuilderDemo {
 
 @Component
 struct ChildPage {
-  @Require @BuilderParam ChildBuilder: () => void = globalBuilder;
+  @Require @BuilderParam childBuilder: () => void = globalBuilder;
 
   build() {
     Column() {
-      this.ChildBuilder()
+      this.childBuilder()
     }
   }
 }
