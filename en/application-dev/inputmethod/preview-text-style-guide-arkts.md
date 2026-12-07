@@ -21,7 +21,7 @@ Since API version 26.1.0, an ArkTS custom edit box can receive preview text and 
 
 First integrate the input method framework as described in [Using the Input Method in a Custom Edit Box (ArkTS)](use-inputmethod-in-custom-edit-box.md).
 
-The custom edit box stores the text, range, and style, and draws underlines on the UI. Use the RGB value of `underlineColor` only when it is provided. Otherwise, the edit box determines the color, which defaults to the cursor color. If you subscribe to both [on('setPreviewText')](../reference/apis-ime-kit/js-apis-inputmethod.md#onsetpreviewtext17) and [onSetPreviewTextWithStyle](../reference/apis-ime-kit/js-apis-inputmethod.md#onsetpreviewtextwithstyle), both callbacks are triggered. Avoid processing the preview text content twice.
+The custom edit box stores the text, range, and style, and draws underlines on the UI. Use the RGB value of `underlineColor` only when it is provided. Otherwise, the edit box determines the color, which defaults to the cursor color. If you subscribe to both [on('setPreviewText')](../reference/apis-ime-kit/js-apis-inputmethod.md#onsetpreviewtext17) and onSetPreviewTextWithStyle, both callbacks are triggered. Avoid processing the preview text content twice.
 
 `styledCallback` stores the text, range, and underline style, and updates the UI state through `runScopedTask`. `legacyCallback` handles the `setPreviewText` event and compares the text and range to prevent the same request from inserting text twice or overwriting a style that has already been received.
 
@@ -63,7 +63,7 @@ private legacyCallback: inputMethod.SetPreviewTextCallback = (text: string, rang
 };
 ```
 
-Call [onSetPreviewTextWithStyle](../reference/apis-ime-kit/js-apis-inputmethod.md#onsetpreviewtextwithstyle) before [attach](../reference/apis-ime-kit/js-apis-inputmethod.md#attach10) to register the style callback. When detaching the input method or destroying the page, call [offSetPreviewTextWithStyle](../reference/apis-ime-kit/js-apis-inputmethod.md#offsetpreviewtextwithstyle) with the same callback object used for registration to unsubscribe.
+Call onSetPreviewTextWithStyle before [attach](../reference/apis-ime-kit/js-apis-inputmethod.md#attach10) to register the style callback. When detaching the input method or destroying the page, call offSetPreviewTextWithStyle with the same callback object used for registration to unsubscribe.
 
 `listening` records whether the style event has been subscribed to, preventing duplicate registrations. Pass the saved `styledCallback` when unsubscribing.
 

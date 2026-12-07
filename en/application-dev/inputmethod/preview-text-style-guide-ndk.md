@@ -21,7 +21,7 @@ The C page in the PreviewTextStyleJS sample project contains a custom edit box a
 >
 > The input method framework manages the style object passed to the callback. The custom edit box can read this object only within the callback and must not modify or destroy it.
 
-The following function reads the style object passed by the framework. This sample uses the `g_textMutex` mutex to protect updates to the shared text and style state, which the page then reads and renders. The style object is borrowed: do not store its pointer or call [OH_InputMethod_PreviewTextStyle_Destroy](../reference/apis-ime-kit/capi-inputmethod-preview-text-style-capi-h.md#oh_inputmethod_previewtextstyle_destroy). This minimal example displays the current preview text each time, with the cursor fixed at the end. In your custom edit box, update the corresponding text segment based on the `start` and `end` range.
+The following function reads the style object passed by the framework. This sample uses the `g_textMutex` mutex to protect updates to the shared text and style state, which the page then reads and renders. The style object is borrowed: do not store its pointer or call OH_InputMethod_PreviewTextStyle_Destroy. This minimal example displays the current preview text each time, with the cursor fixed at the end. In your custom edit box, update the corresponding text segment based on the `start` and `end` range.
 
 The function first checks the pointers, then reads the underline style and color and checks whether a color has been set. If any step fails, it returns the corresponding result. On success, it copies the text and style values to the shared display state in this sample.
 
@@ -85,7 +85,7 @@ if (registered != SetPreviewTextWithStyleFunc) {
 return OH_TextEditorProxy_SetFinishTextPreviewFunc(textEditorProxy, FinishTextPreviewFunc);
 ```
 
-[OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_inputmethod_texteditorproxy_getsetpreviewtextwithstylefunc) returns the registered function pointer. It does not send preview text or indicate that rendering is complete. [OH_TextEditorProxy_FinishTextPreviewFunc](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_finishtextpreviewfunc) clears the preview text display state. When detaching the input method or leaving the page, call `ReleaseCEditor` to release the input connection and application-owned objects.
+OH_InputMethod_TextEditorProxy_GetSetPreviewTextWithStyleFunc returns the registered function pointer. It does not send preview text or indicate that rendering is complete. [OH_TextEditorProxy_FinishTextPreviewFunc](../reference/apis-ime-kit/capi-inputmethod-text-editor-proxy-capi-h.md#oh_texteditorproxy_finishtextpreviewfunc) clears the preview text display state. When detaching the input method or leaving the page, call `ReleaseCEditor` to release the input connection and application-owned objects.
 
 The following shows the C edit box running in the same sample.
 

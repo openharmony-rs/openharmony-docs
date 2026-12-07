@@ -55,9 +55,9 @@ Before sending preview text, enable the input method and ensure that the current
    }
    ```
 
-3. Click **Send Preview Text** and call [setPreviewTextWithStyle](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setpreviewtextwithstyle) to display a red wavy underline in the current preview text range.
+3. Click **Send Preview Text** and call setPreviewTextWithStyle to display a red wavy underline in the current preview text range.
 
-   `underlineStyle` in [PreviewTextStyle](../reference/apis-ime-kit/js-apis-inputmethodengine.md#previewtextstyle) specifies the underline style. `underlineColor` is an optional color value in 0xRRGGBB format. The alpha channel has no effect and is ignored by the edit box. If omitted, the color defaults to the cursor color. Explicitly passing 0 specifies black.
+   `underlineStyle` in PreviewTextStyle specifies the underline style. `underlineColor` is an optional color value in 0xRRGGBB format. The alpha channel has no effect and is ignored by the edit box. If omitted, the color defaults to the cursor color. Explicitly passing 0 specifies black.
 
    The method first checks the input connection and sending state, then constructs the range and style and sends them asynchronously. During sending, `busy` prevents duplicate operations and is reset in `finally`. An error code is displayed if the call fails.
 
@@ -89,7 +89,7 @@ Before sending preview text, enable the input method and ensure that the current
    }
    ```
 
-4. To send synchronously, call [setPreviewTextWithStyleSync](../reference/apis-ime-kit/js-apis-inputmethodengine.md#setpreviewtextwithstylesync) to set the preview text and style.
+4. To send synchronously, call setPreviewTextWithStyleSync to set the preview text and style.
 
    The synchronous method uses the same range and style and handles call failures through try/catch. This method demonstrates the synchronous API call; the sample page still uses the preceding asynchronous method.
 
