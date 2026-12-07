@@ -226,7 +226,7 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
 > **注意：**
 >
-> 接口返回的同步根数组及其内部字符串由SDK分配，使用完毕后需自行释放：先逐元素释放`path.value`与`displayNameInfo.customAlias`（delete[]），再释放数组本身（delete[]）；count为0时同样需要释放返回的数组指针。
+> 接口返回的同步根数组及其内部字符串由网盘服务分配，使用完毕后需自行释放：先逐元素释放`path.value`与`displayNameInfo.customAlias`（delete[]），再释放数组本身（delete[]）；count为0时同样需要释放返回的数组指针。
 
 <!-- @[get_sync_folders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -244,7 +244,7 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     }
     if (ret != CLOUD_DISK_OK || count == 0) {
         // 无同步根时返回空数组，避免JS侧判空逻辑复杂化
-        // （count为0时SDK同样分配了数组内存，仍需释放）
+        // （count为0时网盘服务同样分配了数组内存，仍需释放）
         delete[] syncFolders;
         napi_value emptyArray;
         napi_create_array_with_length(env, 0, &emptyArray);
@@ -259,7 +259,7 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
         napi_set_element(env, jsArray, i, syncFolderValue);
     }
 
-    // 使用完毕后释放SDK分配的内存：先释放每个元素内部的字符串，再释放数组本身
+    // 使用完毕后释放网盘服务分配的内存：先释放每个元素内部的字符串，再释放数组本身
     for (size_t i = 0; i < count; i++) {
         delete[] syncFolders[i].path.value;
         delete[] syncFolders[i].displayNameInfo.customAlias;
@@ -331,7 +331,7 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
 
 > **注意：**
 >
-> 回调数据（`syncFolderPath.value`、`changeDatas`数组及其内部字符串）由SDK分配且回调返回后不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。与[按需水合与脱水开发指导](#按需水合与脱水开发指导)中回调表机制的`reqHead`/`reqContext`不同：后者为借用指针，回调返回后即失效，不需要也不应释放。
+> 回调数据（`syncFolderPath.value`、`changeDatas`数组及其内部字符串）由网盘服务分配且回调返回后不再回收，需在回调函数内使用完毕后自行释放（字符串与数组使用delete[]）。与[按需水合与脱水开发指导](#按需水合与脱水开发指导)中回调表机制的`reqHead`/`reqContext`不同：后者为借用指针，回调返回后即失效，不需要也不应释放。
 
 1. OnChangeDataCallback()监听回调函数。
 
@@ -355,7 +355,7 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
            napi_call_threadsafe_function(g_tsFn, new std::string(msg), napi_tsfn_blocking);
        }
 
-       // 回调数据由SDK分配且回调返回后SDK不再回收，需在回调内用完即释放：
+       // 回调数据由网盘服务分配且回调返回后不再回收，需在回调内用完即释放：
        // 1) 释放每条变更内部的字符串；2) 释放变更数据数组；3) 释放同步根路径字符串
        // （数组形参带const修饰，释放时需去除const；delete[]空指针是安全的）
        for (size_t i = 0; i < length; ++i) {
@@ -367,7 +367,7 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
        delete[] syncFolderPath.value;
    }
    ```
- 2. OH_CloudDisk_RegisterSyncFolderChanges()注册同步根变化监听。
+2. OH_CloudDisk_RegisterSyncFolderChanges()注册同步根变化监听。
 
    <!-- @[register_sync_folder_changes](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
    
@@ -485,7 +485,7 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
     // 把C结构体转换为JS对象（ChangesResult）返回
     napi_value jsResult = ParseNapiChangesResult(env, changesResult);
 
-    // 使用完毕后释放SDK分配的内存：先释放每条变更内部的字符串（new[]分配），
+    // 使用完毕后释放网盘服务分配的内存：先释放每条变更内部的字符串（new[]分配），
     // 再释放CloudDisk_ChangesResult本体（malloc分配，需用free）
     for (size_t i = 0; i < changesResult->bufferLength; ++i) {
         delete[] changesResult->changeDatas[i].fileId.value;
@@ -505,7 +505,7 @@ static napi_value GetSyncFolderChanges(napi_env env, napi_callback_info info)
 >
 > 单次最大允许传入100个文件路径。
 >
-> 接口返回的failedLists数组及其内部路径字符串由SDK分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；设置失败数量为0时返回nullptr，无需释放。
+> 接口返回的failedLists数组及其内部路径字符串由网盘服务分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；设置失败数量为0时返回nullptr，无需释放。
 
 <!-- @[set_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -568,7 +568,7 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
         }
         free(fileSyncStates);
     }
-    // 释放SDK返回的失败列表：先释放每个元素内部的路径字符串，再释放数组本身
+    // 释放网盘服务返回的失败列表：先释放每个元素内部的路径字符串，再释放数组本身
     if (failedLists) {
         for (size_t i = 0; i < failedCount; i++) {
             delete[] failedLists[i].pathInfo.value;
@@ -591,7 +591,7 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 >
 > 单次最大允许查询100个文件。
 >
-> 接口返回的resultLists数组及其内部路径字符串由SDK分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；查询结果数量为0时返回nullptr，无需释放。
+> 接口返回的resultLists数组及其内部路径字符串由网盘服务分配：使用完毕后需先逐元素delete[]释放`pathInfo.value`，再delete[]释放数组本身；查询结果数量为0时返回nullptr，无需释放。
 
 <!-- @[get_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -654,7 +654,7 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         napi_set_element(env, jsArray, i, resultValue);
     }
 
-    // 释放SDK返回的查询结果：先释放每个元素内部的路径字符串，再释放数组本身
+    // 释放网盘服务返回的查询结果：先释放每个元素内部的路径字符串，再释放数组本身
     if (resultLists) {
         for (size_t i = 0; i < resultCount; i++) {
             delete[] resultLists[i].pathInfo.value;
