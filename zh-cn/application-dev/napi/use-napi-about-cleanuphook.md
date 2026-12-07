@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍使用Node-API接口注册和取消环境清理钩子，在环境退出时自动执行资源清理任务，确保内存、文件句柄等系统资源正确释放，避免资源泄漏。"
+keywords: [Node-API, 清理钩子, cleanup hook, 资源管理, napi_add_env_cleanup_hook, 环境退出, 资源释放]
+doctype: guide
+status: active
+---
+
 # 使用Node-API接口注册和使用环境清理钩子
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -74,7 +82,7 @@ void ExternalFinalize(napi_env env, void *finalizeData, void *finalizeHint)
 static void Cleanup(void *arg)
 {
     // 执行清理操作
-    OH_LOG_INFO(LOG_APP, "Node-API napi_add_env_cleanup_hook cleanuped: %{public}d", *(int *)(arg));
+    OH_LOG_INFO(LOG_APP, "Node-API napi_add_env_cleanup_hook cleaned up: %{public}d", *(int *)(arg));
 }
 
 // 创建外部缓冲区并注册环境清理钩子函数

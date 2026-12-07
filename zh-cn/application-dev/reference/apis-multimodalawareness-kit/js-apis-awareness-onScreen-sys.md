@@ -2,9 +2,9 @@
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
-<!--Designer: @wyxpku-->
+<!--Designer: @saga2025-->
 <!--Tester: @judan-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供对屏上内容的感知能力，支持获取页面内容、链接、截屏等信息，识别阅读场景、短视频场景等应用场景，提供文章标题、正文等实体信息，以及点击、滚动等交互信息。
 
@@ -139,7 +139,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                     |
 | ---- | ------ | ---- | ---- | ---------------------------------------- |
@@ -165,6 +167,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |UiTree|获取页面内JSON树信息。<br> **起始版本：** 26.0.0|
     |InjectEvent|注入事件。<br> **起始版本：** 26.0.0|
     |CollectStrategy|获取屏幕采集策略。<br> **起始版本：** 26.0.0|
+    |PrivacyWindow|监听是否有隐私窗口。<br> **起始版本：** 26.1.0|
+    |ModalDialog|监听是否有系统模态弹窗。<br> **起始版本：** 26.1.0|
+    |SystemNotification|监听是否有系统通知。<br> **起始版本：** 26.1.0|
 
   * groupId支持能力列表<br>
     按业务场景预设的一组能力集合。可统一订阅业务场景，如下：
@@ -175,6 +180,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
     |SmartEdge|Todo|获取待办场景的感知信息。|
     |SmartEdge|Activity|获取基础服务的感知信息。|
     |CeliaMemory|Article|获取阅读场景的感知信息。|
+    |StateAwareness|PrivacyWindow|监听是否有隐私窗口。|
+    |StateAwareness|ModalDialog|监听是否有系统模态弹窗。|
+    |StateAwareness|SystemNotification|监听是否有系统通知。|
 
 ## OnscreenAwarenessOptions<sup>23+</sup>
 
@@ -182,7 +190,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                     |
 | ---- | ------ | ---- | ---- | ---------------------------------------- |
@@ -194,7 +204,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称                | 值   | 说明                   |
 | ------------------- | ---- | ---------------------- |
@@ -218,7 +230,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                     |
 | ---- | ------ | ---- | ---- | ---------------------------------------- |
@@ -230,7 +244,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                     |
 | ---- | ------ | ---- | ---- | ---------------------------------------- |
@@ -243,7 +259,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                     |
 | ---- | ------ | ---- | ---- | ---------------------------------------- |
@@ -271,7 +289,9 @@ import { onScreen } from '@kit.MultimodalAwarenessKit';
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                     |
 | ---- | ------ | ---- | ---- | ---------------------------------------- |
@@ -300,6 +320,12 @@ getPageContent(options?: [ContentOptions](#contentoptions)): Promise&lt;[PageCon
 | 参数名   | 类型                             | 必填 | 说明                                                         |
 | -------- | -------------------------------- | ---- | ----------------------------------------------------------- |
 | options | [ContentOptions](#contentoptions)   | 否   | 获取屏上内容的选项，默认为不指定window ID，且其余选项均为false。 |
+
+**返回值**：
+ 
+| 类型                                        | 说明                             |
+| ------------------------------------------ | -------------------------------- |
+| Promise&lt;[PageContent](#pagecontent)&gt; | 表示携带获取页面内容的Promise对象。 |
 
 **错误码**：
 
@@ -460,14 +486,16 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
 
 **需要权限**：
 
-- API版本26+：ohos.permission.ONSCREEN_AWARENESS.
+- API版本26+：ohos.permission.GET_SCREEN_CONTENT或ohos.permission.ONSCREEN_AWARENESS.
 - API版本23-24：ohos.permission.GET_SCREEN_CONTENT.
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
 **设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -483,7 +511,7 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.ONSCREEN_AWARENESS or ohos.permission.GET_SCREEN_CONTENT. |
+| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS. |
 | 202      | Permission check failed. A non-system application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
@@ -492,7 +520,7 @@ subscribe(capability: OnscreenAwarenessCap, callback: Callback&lt;OnscreenAwaren
 **示例**：
 
    ```ts
-   import onScreen from "@ohos.multimodalAwareness.onScreen";
+   import { onScreen } from '@kit.MultimodalAwarenessKit';
    let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
       groupId: 'SmartEdge',
    }
@@ -521,7 +549,7 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 
 **需要权限**：
 
-- API版本26+：ohos.permission.ONSCREEN_AWARENESS.
+- API版本26+：ohos.permission.GET_SCREEN_CONTENT或ohos.permission.ONSCREEN_AWARENESS.
 - API版本23-24：ohos.permission.GET_SCREEN_CONTENT.
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
@@ -529,6 +557,8 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 **设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -543,7 +573,7 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.ONSCREEN_AWARENESS or ohos.permission.GET_SCREEN_CONTENT. |
+| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS. |
 | 202      | Permission check failed. A non-system application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
@@ -551,7 +581,7 @@ unsubscribe(capability: OnscreenAwarenessCap, callback?: Callback&lt;OnscreenAwa
 **示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
    groupId: 'SmartEdge'
 }
@@ -573,7 +603,7 @@ trigger(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): P
 
 **需要权限**：
 
-- API版本26+：ohos.permission.ONSCREEN_AWARENESS.
+- API版本26+：ohos.permission.GET_SCREEN_CONTENT或ohos.permission.ONSCREEN_AWARENESS.
 - API版本23-24：ohos.permission.GET_SCREEN_CONTENT.
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
@@ -581,6 +611,8 @@ trigger(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): P
 **设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -601,7 +633,7 @@ trigger(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): P
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.ONSCREEN_AWARENESS or ohos.permission.GET_SCREEN_CONTENT. |
+| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS. |
 | 202      | Permission check failed. A non-system application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
@@ -610,7 +642,7 @@ trigger(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): P
 **示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   capList: [
     'UiImage'
@@ -639,14 +671,16 @@ capture(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): P
 
 **需要权限**：
 
-- API版本26+：ohos.permission.ONSCREEN_AWARENESS.
+- API版本26+：ohos.permission.GET_SCREEN_CONTENT或ohos.permission.ONSCREEN_AWARENESS.
 - API版本23-24：ohos.permission.GET_SCREEN_CONTENT.
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口仅支持 Phone、Tablet 以及 Car 设备（Car 设备下需满足 capList 为 UiTree），在其余设备类型中调用将返回801错误码。
+**设备行为差异**：该接口仅支持Phone、Tablet、2in1以及Car设备（2in1、Car设备下需满足capList为UiTree），在其余设备类型中调用将返回801错误码。
 
 **系统接口**：此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -674,7 +708,7 @@ capture接口支持的capList能力列表，如下：
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.ONSCREEN_AWARENESS or ohos.permission.GET_SCREEN_CONTENT. |
+| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS. |
 | 202      | Permission check failed. A non-system application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
@@ -683,7 +717,7 @@ capture接口支持的capList能力列表，如下：
 **UiImage 示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   capList: [
     'UiImage',
@@ -700,14 +734,22 @@ try {
 **UiTree 示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   capList: [
     'UiTree',
   ]
 }
+let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
+  parameters: {
+    "UiTree" : {
+      "windowId": -1,    // （可选）窗口ID：-1表示前台的全屏窗口。
+      "displayId": -1,   // （可选）显示设备ID：-1表示使用默认显示设备。
+    }
+  }
+}
 try {
-  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.capture(onscreenAwarenessCap);
+  let info: onScreen.OnscreenAwarenessInfo[] = await onScreen.capture(onscreenAwarenessCap, onscreenAwarenessOptions);
   console.info(`capture resultCode: ${info[0].resultCode}`);
 } catch (err) {
   console.error(`capture failed, Code: ${err.code}, message: ${err.message}`);
@@ -722,14 +764,16 @@ interact(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions): 
 
 **需要权限**：
 
-- API版本26+：ohos.permission.ONSCREEN_AWARENESS.
+- API版本26+：ohos.permission.GET_SCREEN_CONTENT或ohos.permission.ONSCREEN_AWARENESS.
 - API版本23-24：ohos.permission.GET_SCREEN_CONTENT.
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
 
-**设备行为差异**：该接口仅支持Phone、Tablet以及Car设备（Car 设备下需满足 capList 为 InjectEvent），在其余设备类型中调用将返回801错误码。
+**设备行为差异**：该接口仅支持Phone、Tablet、2in1以及Car设备（2in1、Car 设备下需满足 capList 为 InjectEvent），在其余设备类型中调用将返回801错误码。
 
 **系统接口**：此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -757,7 +801,7 @@ interact接口支持的capList能力列表，如下：
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.ONSCREEN_AWARENESS or ohos.permission.GET_SCREEN_CONTENT. |
+| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS. |
 | 202      | Permission check failed. A non-system application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
@@ -766,7 +810,7 @@ interact接口支持的capList能力列表，如下：
 **JumpContext 示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   capList: [
     'JumpContext',
@@ -794,7 +838,7 @@ try {
 **InjectEvent 示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   capList: [
     'InjectEvent',    // （必填字段）注入事件能力：表示当前业务需要使用事件注入（如按键、点击、返回等系统事件注入）。
@@ -807,8 +851,8 @@ let onscreenAwarenessOptions: onScreen.OnscreenAwarenessOptions = {
     "InjectEvent": {
        // （injectEvent必填，其他可选）注入事件的具体内容：JSON字符串格式，包含组件类型、执行动作、参数。
       "injectEvent": '{"componentType":"","action":"back","params":{}}',
-      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID。
-      "windowId": 0,      // （可选）窗口ID：指定注入事件的目标窗口，0表示当前激活窗口。
+      "compId": ["0"],    // （可选）目标组件ID数组：指定要注入事件的组件ID，窗口级事件注入该数值为-1。
+      "windowId": 1,      // （可选）窗口ID：指定注入事件的目标窗口，必须大于等于1。
       "displayId": -1     // （可选）显示设备ID：-1表示使用默认显示设备。
     }
   }
@@ -830,7 +874,7 @@ apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions)
 
 **需要权限**：
 
-- API版本26+：ohos.permission.ONSCREEN_AWARENESS.
+- API版本26+：ohos.permission.GET_SCREEN_CONTENT或ohos.permission.ONSCREEN_AWARENESS.
 - API版本23-24：ohos.permission.GET_SCREEN_CONTENT.
 
 **系统能力**：SystemCapability.MultimodalAwareness.OnScreenAwareness
@@ -838,6 +882,8 @@ apperceive(capability: OnscreenAwarenessCap, options?: OnscreenAwarenessOptions)
 **设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
 
 **系统接口**：此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -867,7 +913,7 @@ apperceive接口支持的groupId能力列表，如下：
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.ONSCREEN_AWARENESS or ohos.permission.GET_SCREEN_CONTENT. |
+| 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT or ohos.permission.ONSCREEN_AWARENESS. |
 | 202      | Permission check failed. A non-system application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
@@ -876,7 +922,7 @@ apperceive接口支持的groupId能力列表，如下：
 **示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 let onscreenAwarenessCap: onScreen.OnscreenAwarenessCap = {
   groupId: 'SmartEdge'
 }
@@ -900,7 +946,9 @@ onReadingScreenPermissionListener(callback: Callback&lt;ReadingScreenPermissionS
 
 **设备行为差异**：该接口在Phone和Tablet中可正常调用，在其他设备类型中返回801错误码。
 
-**系统接口**：此接口为系统接口
+**系统接口**：此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 **参数**：
 
@@ -922,7 +970,7 @@ onReadingScreenPermissionListener(callback: Callback&lt;ReadingScreenPermissionS
 **示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 try {
    onScreen.onReadingScreenPermissionListener((info: onScreen.ReadingScreenPermissionStatus) => {
       console.info(`onReadingScreenPermissionListener succeeded, readingState: ${info.readingState}`);
@@ -946,6 +994,8 @@ offReadingScreenPermissionListener(callback?: Callback&lt;ReadingScreenPermissio
 
 **系统接口**：此接口为系统接口。
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **参数**：
 
 | 参数名   | 类型                             | 必填 | 说明               |
@@ -959,14 +1009,14 @@ offReadingScreenPermissionListener(callback?: Callback&lt;ReadingScreenPermissio
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
 | 201      | Permission denied. An attempt was made to get page content forbidden by permission: ohos.permission.GET_SCREEN_CONTENT. |
-| 202      | Permission check failed. A non-system application uses the system API. |
+| 202      | Permission check failed. A nonsystem application uses the system API. |
 | 801      | Capability not supported. Function can not work correctly due to limited device capabilities.|
 | 34000001 | Service exception. |
 
 **示例**：
 
 ```ts
-import onScreen from "@ohos.multimodalAwareness.onScreen";
+import { onScreen } from '@kit.MultimodalAwarenessKit';
 try {
   onScreen.offReadingScreenPermissionListener();
   console.info(`offReadingScreenPermissionListener succeeded.`);
@@ -974,3 +1024,4 @@ try {
   console.error(`offReadingScreenPermissionListener failed, Code: ${err.code}, message: ${err.message}`);
 }
 ```
+

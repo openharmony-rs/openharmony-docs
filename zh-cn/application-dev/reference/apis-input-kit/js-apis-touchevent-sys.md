@@ -29,7 +29,7 @@ import { FixedMode, Touch, TouchEvent } from '@kit.InputKit';
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Core
 
-**系统API**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：9
 
@@ -44,23 +44,23 @@ import { FixedMode, Touch, TouchEvent } from '@kit.InputKit';
 
 触屏点信息。
 
-**系统能力：** SystemCapability.MultimodalInput.Input.Core
+**系统能力**：SystemCapability.MultimodalInput.Input.Core
 
-**系统API**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 | 名称          | 类型   | 只读   | 可选   | 说明                                  |
 | ----------- | ------ | ---- | ---- | ----------------------------------- |
 | fixedDisplayX | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 否    | 是    | 适配单手模式下screenX坐标的修正值，单位为像素（px）。默认值为0。 <br>**ArkTS-Dyn起始版本**: 9 <br>**ArkTS-Sta起始版本**：23  |
 | fixedDisplayY | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 否    | 是    | 适配单手模式下screenY坐标的修正值，单位为像素（px）。默认值为0。 <br>**ArkTS-Dyn起始版本**: 9 <br>**ArkTS-Sta起始版本**：23  |
-| blobId | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 否    | 是    | 触摸点属性标识。当前仅支持单指触摸：左手触摸为1，右手触摸为2。默认值为系统自动识别。默认情况下不设置此属性。 <br>**ArkTS-Dyn起始版本**: 24 <br>**ArkTS-Sta起始版本**：24|
+| blobId | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 否    | 是    | 触摸点属性标识。当前仅支持单指触摸：左手触摸为1，右手触摸为2。默认值为系统自动识别。默认情况下不设置此属性。 <br>**ArkTS-Dyn起始版本**: 24 <br>**ArkTS-Sta起始版本**：24<br/>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## TouchEvent
 
 触屏输入事件。
 
-**系统能力：** SystemCapability.MultimodalInput.Input.Core
+**系统能力**：SystemCapability.MultimodalInput.Input.Core
 
-**系统API**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：9
 

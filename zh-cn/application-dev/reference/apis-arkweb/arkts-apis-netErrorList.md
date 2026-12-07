@@ -2,7 +2,7 @@
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @aohui-->
-<!--Designer: @yaomingliu-->
+<!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
@@ -38,14 +38,14 @@ ArkWeb的网络协议栈错误列表
 |ERR_ABORTED | -3 | 操作已被中止。|
 |ERR_INVALID_ARGUMENT | -4 | 参数无效。 |
 |ERR_INVALID_HANDLE | -5 | 文件描述符的句柄是无效的。|
-|ERR_FILE_NOT_FOUND | -6 | 文件未找到。 |
+|ERR_FILE_NOT_FOUND | -6 | 文件或目录无法找到。 |
 |ERR_TIMED_OUT | -7 | 操作超时。|
 |ERR_FILE_TOO_LARGE | -8 | 文件过大。|
 |ERR_UNEXPECTED | -9 | 遇到了未被预期或未被特定处理的问题。 |
 |ERR_ACCESS_DENIED | -10 | 访问除了网络以外的资源被拒绝。 |
 |ERR_NOT_IMPLEMENTED | -11 | 功能未实现，导致操作失败。 |
 |ERR_INSUFFICIENT_RESOURCES | -12 | 系统或程序执行所需的资源不足。|
-|ERR_OUT_OF_MEMORY | -13 | 内存溢出。|
+|ERR_OUT_OF_MEMORY | -13 | 内存分配失败。|
 |ERR_UPLOAD_FILE_CHANGED | -14 | 上传文件失败，因为文件的修改时间不符合预期。 |
 |ERR_SOCKET_NOT_CONNECTED | -15 | 长连接断开。 |
 |ERR_FILE_EXISTS | -16 | 文件已存在。|
@@ -98,7 +98,7 @@ ArkWeb的网络协议栈错误列表
 |ERR_PROXY_CERTIFICATE_INVALID | -136 | HTTPS 代理提供的证书无效。 |
 |ERR_NAME_RESOLUTION_FAILED | -137 | 域名解析时出错（DNS）。|
 |ERR_NETWORK_ACCESS_DENIED | -138 | 网络被禁用。 |
-|ERR_TEMPORARILY_THROTTLED | -139 | 因节流而取消了此请求以避免DDOS。|
+|ERR_TEMPORARILY_THROTTLED | -139 | 因节流而取消了此请求以避免DDoS。|
 |ERR_HTTPS_PROXY_TUNNEL_RESPONSE_REDIRECT | -140 | 通过HTTPS代理创建SSL隧道连接的请求收到302（响应正文可能包括请求失败原因的描述）。|
 |ERR_SSL_CLIENT_AUTH_SIGNATURE_FAILED | -141 | 无法使用客户端证书的私钥对SSL客户端身份验证握手的CertificateVerify数据进行签名。|
 |ERR_MSG_TOO_BIG | -142 | 消息太大，无法传输。（例如，超过大小阈值的UDP消息）。|
@@ -133,15 +133,15 @@ ArkWeb的网络协议栈错误列表
 |ERR_TLS13_DOWNGRADE_DETECTED | -180 | TLS 1.3已启用，但已协商更低的版本，服务器返回一个值，表示它支持TLS 1.3。这是TLS 1.3中安全检查的一部分，但也可能表明用户使用了一个有问题的TLS-terminating代理。|
 |ERR_SSL_KEY_USAGE_INCOMPATIBLE | -181 | 服务器的证书具有与协商的TLS密钥交换方法不兼容的keyUsage扩展。 |
 |ERR_INVALID_ECH_CONFIG_LIST | -182 | 无法解析通过DNS获取的ECHConfigList。|
-|ERR_ECH_NOT_NEGOTIATED | -183 | ECH已启用，但服务器无法解密加密的ClientHello。|
+|ERR_ECH_NOT_NEGOTIATED | -183 | ECH（Encrypted Client Hello，加密客户端Hello）已启用，但服务器无法解密加密的ClientHello。|
 |ERR_ECH_FALLBACK_CERTIFICATE_INVALID | -184 | ECH已启用，服务器无法解密加密的ClientHello，并且没有提供对公用名称有效的证书。|
 |ERR_CERT_COMMON_NAME_INVALID | -200 | 服务器响应时使用的证书的公用名称与主机名不匹配。这可能意味着：1.攻击者已将本端的流量重定向到他们的服务器，并提供了他们知道私钥的证书。2.服务器配置错误，使用错误的证书进行响应。3.用户在无线网络上，并被重定向到网络的登录页面。4.操作系统使用了DNS搜索后缀，服务器在地址栏中没有缩写名称的证书。|
 |ERR_CERT_DATE_INVALID | -201 | 证书已过期。这可能意味着：1.攻击者正在出示一个旧证书，他们已设法获得该证书的私钥。2.服务器配置错误，没有提供有效的证书。3.设备的时钟错了。 |
 |ERR_CERT_AUTHORITY_INVALID | -202 | 未信任的证书签发机构。这可能意味着：1.攻击者已将真实的证书替换为包含其公钥并由其同伙签名的证书。2.服务器操作员拥有来自本端不知道但应该信任的CA的合法证书。3.服务器提供了一个自签名证书，无法抵御主动攻击者。 |
 |ERR_CERT_CONTAINS_ERRORS | -203 | 证书中包含错误。 |
-|ERR_CERT_NO_REVOCATION_MECHANISM | -204 |证书无撤销机制，实际上，此证书不能被吊销。|
+|ERR_CERT_NO_REVOCATION_MECHANISM | -204 |证书无吊销机制，实际上，此证书不能被吊销。|
 |ERR_CERT_UNABLE_TO_CHECK_REVOCATION | -205 | 此网站的安全证书的吊销信息不可用。这可能意味着：1.一个攻击者破坏了证书中的私钥，并阻止了本端发现证书已被吊销的尝试。2.证书未被吊销，但吊销服务器正忙或不可用。|
-|ERR_CERT_REVOKED | -206 | 证书已撤销。本端有能力忽略这个错误，但这可能不是本端应该做的事情。|
+|ERR_CERT_REVOKED | -206 | 证书已吊销。本端有能力忽略这个错误，但这可能不是本端应该做的事情。|
 |ERR_CERT_INVALID | -207 | 证书无效。 |
 |ERR_CERT_WEAK_SIGNATURE_ALGORITHM | -208 | 服务器使用弱签名算法签名的证书作为响应。|
 |ERR_CERT_NON_UNIQUE_NAME | -210 | 证书中指定的域名不是唯一的。|
@@ -160,11 +160,11 @@ ArkWeb的网络协议栈错误列表
 |ERR_TOO_MANY_REDIRECTS | -310 | 重定向过多。 |
 |ERR_UNSAFE_REDIRECT | -311 | 不安全的重定向。|
 |ERR_UNSAFE_PORT | -312 | 不安全的端口。 |
-|ERR_INVALID_RESPONSE | -320 | 非法返回。 |
+|ERR_INVALID_RESPONSE | -320 | 非法响应。 |
 |ERR_INVALID_CHUNKED_ENCODING | -321 | 分块传输编码错误。|
 |ERR_METHOD_UNSUPPORTED | -322 | 方法不支持。 |
 |ERR_UNEXPECTED_PROXY_AUTH | -323 | 意外的代理身份验证。 |
-|ERR_EMPTY_RESPONSE | -324 | 空返回错误。 |
+|ERR_EMPTY_RESPONSE | -324 | 空响应错误。 |
 |ERR_RESPONSE_HEADERS_TOO_BIG | -325 | HTTP响应标头过大。 |
 |ERR_PAC_SCRIPT_FAILED | -327 | PAC 脚本错误。 |
 |ERR_REQUEST_RANGE_NOT_SATISFIABLE | -328 | 请求范围不可满足。 |
@@ -263,7 +263,7 @@ ArkWeb的网络协议栈错误列表
 |ERR_CERT_VERIFIER_CHANGED | -716 | 证书验证配置已发生某种更改。|
 |ERR_DNS_MALFORMED_RESPONSE | -800 | DNS解析程序收到格式错误的响应。|
 |ERR_DNS_SERVER_REQUIRES_TCP | -801 | DNS服务器需要TCP。|
-|ERR_DNS_SERVER_FAILED | -802 | DNS服务器失败。对于以下所有错误情况，都会返回此错误。1-格式错误-名称服务器无法解释查询。2-服务器故障-名称服务器由于自身问题无法处理这个查询。3-未实现-名称服务器不支持请求的查询类型。4-拒绝-名称服务器出于策略原因拒绝执行指定的操作。|
+|ERR_DNS_SERVER_FAILED | -802 | DNS服务器失败。对于以下所有错误情况，都会返回此错误。1-格式错误-名称服务器无法解释查询。2-服务器故障-名称服务器由于自身问题无法处理这个查询。4-未实现-名称服务器不支持请求的查询类型。5-拒绝-名称服务器出于策略原因拒绝执行指定的操作。|
 |ERR_DNS_TIMED_OUT | -803 | DNS事务超时。|
 |ERR_DNS_CACHE_MISS | -804 | 对于只查询本地源的查找，在缓存或其他本地源中未找到该条目。|
 |ERR_DNS_SEARCH_EMPTY | -805 | 后缀搜索列表规则阻止了给定主机名的解析。|

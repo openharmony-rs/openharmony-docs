@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍通过RenderNode获取画布和基于PixelMap创建离屏画布的方法，以及如何将绘制结果显示到屏幕上。"
+keywords: [Canvas, 画布创建, 离屏绘制, 上屏显示, 自定义绘制]
+doctype: guide
+status: active
+---
+
 # 画布的获取与绘制结果的显示（ArkTS）
 
 <!--Kit: ArkGraphics 2D-->
@@ -31,6 +39,11 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
    
    ``` TypeScript
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
+   ```
+   
+   <!-- @[arkts_graphics_draw_import_graphics2d](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/ArkTSGraphicsDraw/entry/src/main/ets/drawing/pages/CanvasGetResult.ets) -->
+   
+   ``` TypeScript
    import { drawing } from '@kit.ArkGraphics2D';
    ```
    ArkTS-Sta示例：
@@ -67,6 +80,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
          brush.setColor({red: 255, blue: 0, green: 0, alpha: 255});
          canvas.attachBrush(brush);
          canvas.drawRect({left: 0, right: 300, top: 0, bottom: 300});
+         canvas.detachBrush();
        }
      }
    }
@@ -142,7 +156,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
    }
    ```
 
-4. 重写自定义RenderNode的[draw()](../reference//apis-arkui/js-apis-arkui-renderNode.md#draw)函数，获取Canvas进行自定义的绘制操作，即本章下文中的内容。
+4. 重写自定义RenderNode的[draw()](../reference/apis-arkui/js-apis-arkui-renderNode.md#draw)函数，获取Canvas进行自定义的绘制操作，即本章下文中的内容。
    
    ArkTS-Dyn示例：
 
@@ -164,6 +178,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
        brush.setColor({red: 255, blue: 0, green: 0, alpha: 255});
        canvas.attachBrush(brush);
        canvas.drawRect({left: 0, right: 300, top: 0, bottom: 300});
+       canvas.detachBrush();
      }
    }
    ```
@@ -269,6 +284,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
    import { image } from '@kit.ImageKit';
    import { taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { drawing } from '@kit.ArkGraphics2D';
    ```
    ArkTS-Sta示例：
@@ -287,7 +303,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
 
 4. 在MyNodeController的aboutToAppear()函数中创建PixelMap。
 
-5. 重写自定义RenderNode的[draw()](../reference//apis-arkui/js-apis-arkui-renderNode.md#draw)函数，在其中获取离屏Canvas进行绘制：
+5. 重写自定义RenderNode的[draw()](../reference/apis-arkui/js-apis-arkui-renderNode.md#draw)函数，在其中获取离屏Canvas进行绘制：
 
    1. 利用4中创建的PixelMap构造离屏Canvas。
    2. 对离屏Canvas进行自定义的绘制操作。
@@ -316,6 +332,7 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
          brush.setColor({ alpha: 255, red: 0, green: 0, blue: 255 });
          canvas_.attachBrush(brush);
          canvas_.drawRect({ left: 150, right: 575, top: 0, bottom: 600 });
+         canvas_.detachBrush();
    
          // 5.3 将离屏Canvas的绘制结果交给RenderNode
          canvas.drawImage(this.pixelMap, 0, 0);
@@ -343,6 +360,8 @@ Canvas是图形绘制的核心，本章中提到的所有绘制操作（包括�
        taskpool.execute(task).then((pixel:Object)=>{
          this.myRenderNode.setPixelMap(pixel as image.PixelMap);
          this.myRenderNode.invalidate();
+       }).catch((err:BusinessError)=>{
+         console.error(`Failed to create pixelMap. Code is ${err.code}, message is ${err.message}`);
        })
      }
    

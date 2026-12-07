@@ -46,11 +46,11 @@ startWork(work: WorkInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 | 9700005 | Calling startWork failed. |
 
 **示例：**
@@ -129,7 +129,7 @@ stopWork(work: WorkInfo, needCancel?: boolean): void
 | 参数名        | 类型                    | 必填   | 说明         |
 | ---------- | --------------------- | ---- | ---------- |
 | work       | [WorkInfo](#workinfo) | 是    | 要停止或移除的延迟任务。 |
-| needCancel | boolean               | 否    | 是否需要移除任务。<br>true表示停止并移除，false表示只停止不移除。默认为false。|
+| needCancel | boolean               | 否    | 是否移除任务，默认为false。设为true时将停止并移除任务，彻底释放系统资源，适用于后续不再使用的任务；设为false时仅停止任务而不移除，适用于未来可能需要重新触发的场景。|
 
 **错误码：**
 
@@ -137,11 +137,11 @@ stopWork(work: WorkInfo, needCancel?: boolean): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types; 3. Parameter verification failed. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 
 **示例：**
 
@@ -230,11 +230,11 @@ ArkTS-Sta: getWorkStatus(workId: int, callback : AsyncCallback\<WorkInfo>): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 
 **示例：**
 
@@ -300,11 +300,11 @@ ArkTS-Sta: getWorkStatus(workId: int): Promise\<WorkInfo>
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 
 **示例：**
 
@@ -363,7 +363,7 @@ obtainAllWorks(callback: AsyncCallback\<void>) : Array\<WorkInfo>
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
@@ -392,7 +392,7 @@ obtainAllWorks(callback: AsyncCallback&lt;Array&lt;WorkInfo&gt;&gt;): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
@@ -453,7 +453,7 @@ obtainAllWorks(): Promise\<Array\<WorkInfo>>
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
@@ -503,7 +503,7 @@ stopAndClearWorks(): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameters types. |
+| 401 | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
@@ -537,7 +537,7 @@ isLastWorkTimeOut(workId: number, callback : AsyncCallback\<void>): boolean
 | 参数名      | 类型                   | 必填   | 说明                                       |
 | -------- | -------------------- | ---- | ---------------------------------------- |
 | workId   | number               | 是    | 延迟任务ID。指定延迟任务的唯一标识符，用于检查延迟任务的最后一次执行是否超时。|
-| callback | AsyncCallback\<void> | 是    | 回调函数。 |
+| callback | AsyncCallback\<void> | 是    | 检查延迟任务最后一次执行是否超时的回调函数。检查成功时error为undefined，失败时返回对应的错误对象。 |
 
 **返回值：**
 
@@ -551,11 +551,11 @@ isLastWorkTimeOut(workId: number, callback : AsyncCallback\<void>): boolean
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 
 ## workScheduler.isLastWorkTimeOut<sup>10+</sup>
 
@@ -584,11 +584,11 @@ ArkTS-Sta: isLastWorkTimeOut(workId: int, callback: AsyncCallback\<boolean>): vo
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 
 **示例：**
 
@@ -654,11 +654,11 @@ ArkTS-Sta: isLastWorkTimeOut(workId: int): Promise\<boolean>
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 401 | Parameter error. Possible causes: Parameter verification failed. |
+| 401 | [Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 | 9700001 | Memory operation failed. |
 | 9700002 | Failed to write data into parcel. Possible reasons: 1. Invalid parameters; 2. Failed to apply for memory. |
 | 9700003 | System service operation failed. |
-| 9700004 | Check on workInfo failed. |
+| 9700004 | Input param failed. |
 
 **示例：**
 
@@ -726,6 +726,7 @@ workScheduler.isLastWorkTimeOut(500)
 | idleWaitTime    | ArkTS-Dyn: number <br> ArkTS-Sta: int                            | 否    | 是    |空闲等待时间，单位：ms。<br> **ArkTS-Dyn起始版本：** 9 <br> **ArkTS-Sta起始版本：** 23            |
 | parameters      | ArkTS-Dyn: Record<string, number \| string \| boolean> <br> ArkTS-Sta: Record<string, int \| double \| string \| boolean>| 否    | 是    |携带参数信息。<br> **ArkTS-Dyn起始版本：** 9 <br> **ArkTS-Sta起始版本：** 23  |
 | earliestStartTime<sup>22+</sup> | ArkTS-Dyn: number <br> ArkTS-Sta: int | 否    | 是    |任务首次执行时间距离任务申请时间的间隔，单位：ms，默认为0，范围大于等于0。 <br> **ArkTS-Dyn起始版本：** 22 <br> **ArkTS-Sta起始版本：** 23 |
+| isPerformanceSensitive    | boolean                 | 否    | 是    |是否为性能敏感任务。系统对性能敏感任务的运行时长、运行频率以及整机总运行时长有严格限制。<br> - true表示是性能敏感任务，当设置为true时，isCharging与isDeepIdle必须同时为true，且周期性任务的repeatCycleTime必须大于等于24小时。<br> - false表示不是性能敏感任务。<br>默认值：false<br>**ArkTS-Dyn起始版本：** 26.1.0 <br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## NetworkType
 
@@ -759,7 +760,7 @@ workScheduler.isLastWorkTimeOut(500)
 | 名称                        | 值  | 说明                   |
 | ------------------------- | ---- | -------------------- |
 | CHARGING_PLUGGED_ANY      | 0    | 表示这个触发条件是任何类型的充电器连接。 |
-| CHARGING_PLUGGED_AC       | 1    | 表示这个触发条件是直流充电器连接。    |
+| CHARGING_PLUGGED_AC       | 1    | 表示这个触发条件是交流充电器连接。    |
 | CHARGING_PLUGGED_USB      | 2    | 表示这个触发条件是USB充电连接。     |
 | CHARGING_PLUGGED_WIRELESS | 3    | 表示这个触发条件是无线充电器连接。    |
 

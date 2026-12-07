@@ -57,7 +57,7 @@ DataPanel(options: DataPanelOptions)
 | 名称            | 类型   | 只读 | 可选 | 说明 |
 | ----------------- | -------- | ----- | -------- | -------- |
 | values            | ArkTS-Dyn: number[] <br> ArkTS-Sta: double[]   | 否   | 否  | 数据值列表，数组长度范围[0, 9]，大于9个数据则取前9个数据。若数据值小于0则置为0。<br>**ArkTS-Dyn起始版本：** 7 <br> **ArkTS-Sta起始版本：** 23 |
-| max               | ArkTS-Dyn: number <br> ArkTS-Sta: double     | 否   | 是   |   - max大于0时，表示数据的最大值。<br>- max小于等于0时，max等于values数据值列表各项的和，按比例显示。<br>不传入时默认值：100。<br>**ArkTS-Dyn起始版本：** 7 <br> **ArkTS-Sta起始版本：** 23 |
+| max               | ArkTS-Dyn: number <br> ArkTS-Sta: double     | 否   | 是   |   - max大于0时，表示数据的最大值。<br>- max小于等于0时，max等于values数据值列表各项的和，按比例显示。<br>默认值：100。<br>**ArkTS-Dyn起始版本：** 7 <br> **ArkTS-Sta起始版本：** 23 |
 | type<sup>8+</sup> | [DataPanelType](#datapaneltype8枚举说明) | 否 | 是 | 数据面板的类型（不支持动态修改）。<br>可选值：DataPanelType.Line（线性数据面板，适合在有限空间内展示多段数据对比）、DataPanelType.Circle（环形数据面板，适合直观展示数据占比关系）。<br>不传入时默认值为DataPanelType.Circle。<br>默认值：DataPanelType.Circle。<br>**ArkTS-Dyn起始版本：** 8 <br> **ArkTS-Sta起始版本：** 23|
 
 ## DataPanelType<sup>8+</sup>枚举说明
@@ -265,7 +265,7 @@ DataPanelShadowOptions继承自[MultiShadowOptions](ts-information-display-commo
 
 | 名称          | 类型 | 只读 | 可选 | 说明 |
 | ------------- | ------- | ---- | -------- | -------- |
-| colors | Array<[ResourceColor](ts-types.md#resourcecolor) \| [LinearGradient](#lineargradient10)> | 否 | 是 | 各数据段投影的颜色。 <br>默认值：与valueColors值相同 <br>**说明：** <br>若设置的投影颜色的个数少于数据段个数时，则显示的投影颜色的个数和设置的投影颜色个数一致。<br>若设置的投影颜色的个数多于数据段个数时，则显示的投影颜色的个数和数据段个数一致。|
+| colors | Array<[ResourceColor](ts-types.md#resourcecolor) \| [LinearGradient](#lineargradient10)> | 否 | 是 | 各数据段投影的颜色。 <br>默认值：与valueColors值相同 <br>**说明：** <br>若设置的投影颜色的个数少于数据段个数时，则显示的投影颜色个数等于设置的投影颜色个数。<br>若设置的投影颜色的个数多于数据段个数时，则显示的投影颜色个数等于数据段个数。|
 
 ## LinearGradient<sup>10+</sup>
 
@@ -274,6 +274,8 @@ DataPanelShadowOptions继承自[MultiShadowOptions](ts-information-display-commo
 constructor(colorStops: ColorStop[])
 
 线性渐变颜色描述。
+
+**卡片能力（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -295,6 +297,8 @@ constructor(colorStops: ColorStop[])
 ## ColorStop<sup>10+</sup>
 
 颜色断点类型，用于描述渐变色颜色断点。
+
+**卡片能力（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在ArkTS卡片中使用。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -416,9 +420,6 @@ struct LinearGradientDataPanelExample {
   @State color4: string = '#20FF0000';
   @State colorArray: Array<LinearGradient | ResourceColor> = [this.color1, this.color2, this.color3, this.color4];
   @State bgColor: string = '#08182431';
-  @State offsetX: number = 15;
-  @State offsetY: number = 15;
-  @State radius: number = 5;
 
   build() {
     Column({ space: 5 }) {

@@ -2,7 +2,7 @@
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @aohui-->
-<!--Designer: @yaomingliu-->
+<!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
@@ -78,7 +78,7 @@ arkweb_scheme_handler.h是ArkWeb中用于拦截和自定义网络请求的完整
 | [void OH_ArkWebResourceRequest_GetReferrer(const ArkWeb_ResourceRequest* resourceRequest, char** referrer)](#oh_arkwebresourcerequest_getreferrer) | - | 获取请求的Referrer。 |
 | [void OH_ArkWebResourceRequest_GetRequestHeaders(const ArkWeb_ResourceRequest* resourceRequest,ArkWeb_RequestHeaderList** requestHeaderList)](#oh_arkwebresourcerequest_getrequestheaders) | - | 获取请求的请求头列表ArkWeb_RequestHeaderList。 |
 | [bool OH_ArkWebResourceRequest_IsRedirect(const ArkWeb_ResourceRequest* resourceRequest)](#oh_arkwebresourcerequest_isredirect) | - | 判断这是否是一个重定向请求。 |
-| [bool OH_ArkWebResourceRequest_IsMainFrame(const ArkWeb_ResourceRequest* resourceRequest)](#oh_arkwebresourcerequest_ismainframe) | - | 判断这是否是主框架文档资源的请求。 |
+| [bool OH_ArkWebResourceRequest_IsMainFrame(const ArkWeb_ResourceRequest* resourceRequest)](#oh_arkwebresourcerequest_ismainframe) | - | 判断这是否是主frame文档资源的请求。 |
 | [bool OH_ArkWebResourceRequest_HasGesture(const ArkWeb_ResourceRequest* resourceRequest)](#oh_arkwebresourcerequest_hasgesture) | - | 判断这是否是一个由用户手势触发的请求。 |
 | [int32_t OH_ArkWeb_RegisterCustomSchemes(const char* scheme, int32_t option)](#oh_arkweb_registercustomschemes) | - | 将custom scheme注册到ArkWeb。对于内置的HTTP、HTTPS、FILE、FTP、ABOUT和DATA协议，不应调用此函数。<br>此函数应在主线程上调用并且需要在内核初始化之前调用。 |
 | [bool OH_ArkWebServiceWorker_SetSchemeHandler(const char* scheme, ArkWeb_SchemeHandler* schemeHandler)](#oh_arkwebserviceworker_setschemehandler) | - | 为指定scheme设置一个ArkWeb_SchemeHandler以拦截ServiceWorker触发的该scheme类型的请求。应该在创建BrowserContext之后设置SchemeHandler。<br>可以使用WebviewController.initializeWebEngine来初始化BrowserContext而无需创建ArkWeb。 |
@@ -371,7 +371,7 @@ void OH_ArkWebRequestHeaderList_GetHeader(const ArkWeb_RequestHeaderList* reques
 | 参数项 | 描述 |
 | -- | -- |
 | const ArkWeb_RequestHeaderList* requestHeaderList | 请求头列表。 |
-| int32_t index | 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。 |
+| int32_t index | 请求头的索引。取值范围为[0, size-1]，其中size是请求头列表的大小。超出范围时行为未定义。 |
 | char** key | 请求头的键（key）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。 |
 | char** value | 请求头的值（value）。调用者必须使用OH_ArkWeb_ReleaseString函数来释放这个字符串。 |
 
@@ -726,7 +726,7 @@ void OH_ArkWebHttpBodyStream_Read(const ArkWeb_HttpBodyStream* httpBodyStream, u
 | 参数项 | 描述 |
 | -- | -- |
 | const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。 |
-| uint8_t* buffer | 接收数据的buffer。 |
+| uint8_t* buffer | 接收数据的buffer。buffer的大小必须大于或等于bufLen。 |
 | int bufLen | 要读取的字节数。取值范围必须为正整数，传入负数时行为未定义。 |
 
 ### OH_ArkWebHttpBodyStream_AsyncRead()
@@ -749,7 +749,7 @@ void OH_ArkWebHttpBodyStream_AsyncRead(const ArkWeb_HttpBodyStream* httpBodyStre
 | 参数项 | 描述 |
 | -- | -- |
 | const [ArkWeb_HttpBodyStream](capi-web-arkweb-httpbodystream.md)* httpBodyStream | ArkWeb_HttpBodyStream。 |
-| uint8_t* buffer | 接收数据的缓冲区。 |
+| uint8_t* buffer | 接收数据的缓冲区。buffer的大小必须大于或等于bufLen。 |
 | int bufLen | 要读取的字节数。 |
 
 ### OH_ArkWebHttpBodyStream_GetSize()
@@ -993,7 +993,7 @@ bool OH_ArkWebResourceRequest_IsMainFrame(const ArkWeb_ResourceRequest* resource
 
 **描述：**
 
-判断这是否是主框架文档资源的请求。
+判断这是否是主frame文档资源的请求。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1010,7 +1010,7 @@ bool OH_ArkWebResourceRequest_IsMainFrame(const ArkWeb_ResourceRequest* resource
 
 | 类型 | 说明 |
 | -- | -- |
-| bool | 如果这是来自主框架，则返回true；如果不是来自主框架，则返回false。 |
+| bool | 如果这是来自主frame，则返回true；如果不是来自主frame，则返回false。 |
 
 ### OH_ArkWebResourceRequest_HasGesture()
 
@@ -1092,7 +1092,7 @@ bool OH_ArkWebServiceWorker_SetSchemeHandler(const char* scheme, ArkWeb_SchemeHa
 
 | 参数项 | 描述 |
 | -- | -- |
-| const char* scheme | 需要被拦截的scheme。 |
+| const char* scheme | 需要被拦截的scheme，需符合RFC 3986规范。 |
 | [ArkWeb_SchemeHandler](capi-web-arkweb-schemehandler.md)* schemeHandler | 该scheme的拦截器ArkWeb_SchemeHandler。只有通过ServiceWorker触发的请求才会通过这个schemeHandler进行通知。 |
 
 **返回：**

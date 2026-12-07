@@ -13,7 +13,8 @@
 <!--DelEnd-->
 <!--RP1-->
 <!--RP1End-->
-- 开发基础知识<!--development-fundamentals-->
+- 应用程序包<!--development-fundamentals-->
+  - [应用程序包指南配套示例代码](ability-kit-samples.md)
   - 应用程序包基础知识<!--application-package-fundamentals-->
     - [应用程序包概述](application-package-overview.md)
     - [应用程序包结构](application-package-structure-stage.md)
@@ -33,6 +34,7 @@
     - [创建应用分身](app-clone.md)
     - [创建应用多实例](multiInstance.md)
     - [配置应用图标和名称](layered-image.md)
+    - [配置应用右键扩展菜单（PC/2in1）](right-click-menu.md)
     - [HAR转HSP指导](har-to-hsp.md)
     - [HSP转HAR指导](hsp-to-har.md)
     - [HAP转HAR指导](hap-to-har.md)
@@ -44,25 +46,21 @@
   - [初识ArkTS语言](arkts-get-started.md)
   - ArkTS语法<!--arkts-language-guide-->
     - [基础知识](arkts-language-guide-basics.md)
-    - [基本操作符](arkts-language-guide-basic-operators.md)
+    - [基本运算符](arkts-language-guide-basic-operators.md)
+    - [高级运算符](arkts-language-guide-advanced-operators.md)
     - [字符串](arkts-language-guide-strings.md)
-    - [集合类型](arkts-language-guide-collection-types.md)
     - [控制语句](arkts-language-guide-control-statements.md)
     - [函数](arkts-language-guide-functions.md)
+    - [类型系统](arkts-language-guide-types.md)
+    - [集合](arkts-language-guide-collection-types.md)
     - [枚举](arkts-language-guide-enums.md)
     - [类](arkts-language-guide-classes.md)
-    - [属性](arkts-language-guide-properties.md)
-    - [方法](arkts-language-guide-methods.md)
-    - [初始化](arkts-language-guide-initialization.md)
-    - [继承](arkts-language-guide-inheritance.md)
     - [接口](arkts-language-guide-interfaces.md)
-    - [错误处理](arkts-language-guide-error-handling.md)
-    - [类型转换](arkts-language-guide-type-conversion.md)
     - [泛型](arkts-language-guide-generics.md)
-    - [异步并发](arkts-language-guide-async-concurrency.md)
-    - [高级运算符](arkts-language-guide-advanced-operators.md)
-    - [模块系统](arkts-language-guide-module-system.md)
+    - [错误处理](arkts-language-guide-error-handling.md)
+    - [并发编程](arkts-language-guide-async-concurrency.md)
     - [注解](arkts-language-guide-annotations.md)
+    - [模块系统](arkts-language-guide-module-system.md)
   - [ArkTS编程规范](arkts-coding-style-guide.md)
   - 从TypeScript到ArkTS的适配指导<!--typescript-to-arkts-migration-->
     - [ArkTS语法适配背景](arkts-migration-background.md)
@@ -103,6 +101,7 @@
     - [ArkTS-Sta互操作场景](arkts-interop-more.md)
     - [ArkTS-Sta互操作特性规范](arkts-interop-spec.md)
     - [ArkTS动静态类型易用互操作规格指南](arkts-sta-interop-spec.md)
+    - [interop-config.json5配置文件](arkts-sta-interop-configuration.md)
     - [ArkTS动静态类型互操作声明文件生成工具Declgen规格指南](arkts-sta-declgen-spec.md)
     - [ArkTS动静态类型互操作显式接口使用指南](./arkts-sta-interop-interface.md)
     - [ArkTS-Sta与ArkTS-Dyn互操作迁移规则](arkts-dyn-to-sta-interop-rules.md)

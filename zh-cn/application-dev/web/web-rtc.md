@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍在Web组件中基于WebRTC打开摄像头和麦克风的完整流程，涵盖module.json5权限声明、系统侧与应用侧授权处理及示例代码。"
+keywords: [WebRTC, 摄像头, 麦克风, onPermissionRequest, getUserMedia, requestPermissionsFromUser, ohos.permission.CAMERA, ohos.permission.MICROPHONE, MediaStream]
+doctype: guide
+status: active
+---
+
 # 在Web中打开摄像头和麦克风
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -58,7 +66,7 @@ Web组件可以通过W3C标准协议接口访问摄像头和麦克风，通过[o
 通过在JavaScript中调用W3C标准协议接口navigator.mediaDevices.getUserMedia()，该接口用于打开摄像头和麦克风。constraints参数是一个包含了video和audio两个成员的MediaStreamConstraints对象，用于说明请求的媒体类型。
 
 ### 系统侧授权
-参考[完整示例代码](../web/web-rtc.md#完整示例代码)中，调用requestPermissionsFromUser，使得进入应用后会弹出是否允许该应用访问摄像头和麦克风的授权框，需点击"始终允许"或"每次使用时询问"按钮，授权应用访问摄像头和麦克风。
+参考[完整示例代码](../web/web-rtc.md#完整示例代码)中，调用requestPermissionsFromUser()，使得进入应用后会弹出是否允许该应用访问摄像头和麦克风的授权框，需点击"始终允许"或"每次使用时询问"按钮，授权应用访问摄像头和麦克风。
 
 ### 应用侧授权
 参考[完整示例代码](../web/web-rtc.md#完整示例代码)中，点击前端界面中的"开启摄像头"按钮后会通过onPermissionRequest触发权限请求，在弹出的对话框中单击"onConfirm"按钮后，打开摄像头和麦克风。
@@ -66,69 +74,71 @@ Web组件可以通过W3C标准协议接口访问摄像头和麦克风，通过[o
 ## 完整示例代码
 
 ArkTS-Dyn示例：
-  
-  ``` TypeScript
-  import { webview } from '@kit.ArkWeb';
-  import { BusinessError } from '@kit.BasicServicesKit';
-  import { abilityAccessCtrl } from '@kit.AbilityKit';
-  
-  @Entry
-  @Component
-  struct WebComponent {
-    controller: webview.WebviewController = new webview.WebviewController();
-    uiContext: UIContext = this.getUIContext();
-  
-    aboutToAppear() {
-      // 配置Web开启调试模式
-      webview.WebviewController.setWebDebuggingAccess(true);
-      // 获取摄像头和麦克风权限，在组件创建时主动申请权限。
-      let atManager = abilityAccessCtrl.createAtManager();
-      atManager.requestPermissionsFromUser(this.uiContext.getHostContext(), ['ohos.permission.CAMERA', 'ohos.permission.MICROPHONE'])
-        .then((data) => {
-          console.info('data:' + JSON.stringify(data));
-          console.info('data permissions:' + data.permissions);
-          console.info('data authResults:' + data.authResults);
-        }).catch((error: BusinessError) => {
-        console.error(`Failed to request permissions from user. Code is ${error.code}, message is ${error.message}`);
-      })
-    }
-  
-    build() {
-      Column() {
-        Web({ src: $rawfile('index.html'), controller: this.controller })
-          .onPermissionRequest((event) => {
-            if (event) {
-              this.uiContext.showAlertDialog({
-                title: 'title',
-                message: 'text',
-                primaryButton: {
-                  value: 'deny',
-                  action: () => {
-                    event.request.deny();
-                  }
-                },
-                secondaryButton: {
-                  value: 'onConfirm',
-                  action: () => {
-                    event.request.grant(event.request.getAccessibleResource());
-                  }
-                },
-                cancel: () => {
-                  event.request.deny();
-                }
-              })
-            }
-          })
-      }
-    }
-  }
-  ```
+   <!-- @[click_button_to_turn_on_camera_microphone](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb/UsingWebMultimedia/entry/src/main/ets/pages/Index.ets) -->
+   
+   ``` TypeScript
+   import { webview } from '@kit.ArkWeb';
+   import { BusinessError } from '@kit.BasicServicesKit';
+   import { abilityAccessCtrl } from '@kit.AbilityKit';
+   
+   @Entry
+   @Component
+   struct WebComponent {
+     controller: webview.WebviewController = new webview.WebviewController();
+     uiContext: UIContext = this.getUIContext();
+   
+     aboutToAppear() {
+       // 配置Web开启调试模式
+       webview.WebviewController.setWebDebuggingAccess(true);
+       // 获取摄像头和麦克风权限，在组件创建时主动申请权限。
+       let atManager = abilityAccessCtrl.createAtManager();
+       atManager.requestPermissionsFromUser(this.uiContext.getHostContext(), ['ohos.permission.CAMERA', 'ohos.permission.MICROPHONE'])
+         .then((data) => {
+           console.info('data:' + JSON.stringify(data));
+           console.info('data permissions:' + data.permissions);
+           console.info('data authResults:' + data.authResults);
+         }).catch((error: BusinessError) => {
+         console.error(`Failed to request permissions from user. Code is ${error.code}, message is ${error.message}`);
+       })
+     }
+   
+     build() {
+       Column() {
+         Web({ src: $rawfile('index.html'), controller: this.controller })
+           .onPermissionRequest((event) => {
+             if (event) {
+               this.uiContext.showAlertDialog({
+                 title: 'title',
+                 message: 'text',
+                 primaryButton: {
+                   value: 'deny',
+                   action: () => {
+                     event.request.deny();
+                   }
+                 },
+                 secondaryButton: {
+                   value: 'onConfirm',
+                   action: () => {
+                     let resources = event.request.getAccessibleResource();
+                     console.info('Granting permissions for resources: ' + JSON.stringify(resources));
+                     event.request.grant(resources);
+                   }
+                 },
+                 cancel: () => {
+                   event.request.deny();
+                 }
+               })
+             }
+           })
+       }
+     }
+   }
+   ```
 
 ArkTS-Sta示例：
   <!-- @[click_button_to_turn_on_camera_microphone](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/WebRTC/entry/src/main/ets/pages/Index.ets) -->
   
   ``` TypeScript
-  'use static'
 
   // xxx.ets
   import { $rawfile, Web, Column, Component, Entry, Button, OnPermissionRequestEvent, Context } from '@kit.ArkUI';
@@ -175,7 +185,9 @@ ArkTS-Sta示例：
                 secondaryButton: {
                   value: 'onConfirm',
                   action: () => {
-                    event.request.grant(event.request.getAccessibleResource());
+                    let resources = event.request.getAccessibleResource();
+                    console.info('Granting permissions for resources: ' + JSON.stringify(resources));
+                    event.request.grant(resources);
                   },
                 } as AlertDialogButtonBaseOptions,
                 cancel: () => {
@@ -220,7 +232,7 @@ ArkTS-Sta示例：
         video.srcObject = MediaStream;
         video.play();
       }).catch(function(err) {
-          console.info(err.name + ": " + err.message);
+          console.error(err.name + ": " + err.message);
       });
     }
   </script>

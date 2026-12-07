@@ -1,4 +1,4 @@
-# @ohos.multimodalInput.pointer (鼠标光标)(系统接口)
+# @ohos.multimodalInput.pointer (鼠标光标和光标类的外设)(系统接口)
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->
@@ -7,7 +7,7 @@
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
 
-鼠标光标管理模块，用于查询和设置鼠标光标相关属性。
+本模块提供鼠标光标和光标类型外设的管理功能，用于查询和设置鼠标光标和光标类型外设的相关属性。
 
 > **说明**：
 >
@@ -15,7 +15,7 @@
 >
 > - 本模块首批接口从API version 9开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 >
-> - 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.multimodalInput.pointer (鼠标光标)](js-apis-pointer.md)。
+> - 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.multimodalInput.pointer (鼠标光标和光标类的外设)](js-apis-pointer.md)。
 
 ## 导入模块
 
@@ -34,7 +34,7 @@ ArkTS-Sta: setPointerSpeed(speed: int, callback: AsyncCallback&lt;void&gt;): voi
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：9
 
@@ -133,7 +133,7 @@ ArkTS-Sta: setPointerSpeed(speed: int): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：9
 
@@ -231,7 +231,7 @@ ArkTS-Sta: setPointerSpeedSync(speed: int): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -241,7 +241,7 @@ ArkTS-Sta: setPointerSpeedSync(speed: int): void
 
 | 参数名    | 类型     | 必填   | 说明                                  |
 | ----- | ------ | ---- | ----------------------------------- |
-| speed | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是    | 鼠标移动速度，范围1-20，默认为10。 |
+| speed | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是    | 鼠标移动速度，取值范围[1, 20]，默认为10。 |
 
 **错误码**：
 
@@ -315,7 +315,7 @@ ArkTS-Sta: getPointerSpeed(callback: AsyncCallback&lt;int&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：9
 
@@ -413,7 +413,7 @@ ArkTS-Sta: getPointerSpeed(): Promise&lt;int&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：9
 
@@ -503,7 +503,7 @@ ArkTS-Sta: getPointerSpeedSync(): int
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -513,7 +513,7 @@ ArkTS-Sta: getPointerSpeedSync(): int
 
 | 类型                    | 说明                  |
 | --------------------- | ------------------- |
-| ArkTS-Dyn: number<br/>ArkTS-Sta: int | 返回鼠标移动速度，范围1-20。  |
+| ArkTS-Dyn: number<br/>ArkTS-Sta: int | 返回鼠标移动速度，取值范围[1, 20]。  |
 
 **错误码**：
 
@@ -585,7 +585,7 @@ setHoverScrollState(state: boolean, callback: AsyncCallback&lt;void&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -681,7 +681,7 @@ setHoverScrollState(state: boolean): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -775,7 +775,7 @@ getHoverScrollState(callback: AsyncCallback&lt;boolean&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -865,7 +865,7 @@ getHoverScrollState(): Promise&lt;boolean&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -953,7 +953,7 @@ setMousePrimaryButton(primary: PrimaryButton, callback: AsyncCallback&lt;void&gt
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1048,7 +1048,7 @@ setMousePrimaryButton(primary: PrimaryButton): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1142,7 +1142,7 @@ getMousePrimaryButton(callback: AsyncCallback&lt;PrimaryButton&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1236,7 +1236,7 @@ getMousePrimaryButton(): Promise&lt;PrimaryButton&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1324,7 +1324,7 @@ setMouseScrollRows(rows: number, callback: AsyncCallback&lt;void&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1334,7 +1334,7 @@ setMouseScrollRows(rows: number, callback: AsyncCallback&lt;void&gt;): void
 
 | 参数名       | 类型                        | 必填   | 说明                                    |
 | -------- | ------------------------- | ---- | ------------------------------------- |
-| rows     | ArkTS-Dyn: number<br/>ArkTS-Sta: int                    | 是    | 鼠标滚动行数，范围1-100，默认为3。   |
+| rows     | ArkTS-Dyn: number<br/>ArkTS-Sta: int                    | 是    | 鼠标滚动行数，取值范围[1, 100]，默认为3。   |
 | callback | AsyncCallback&lt;void&gt; | 是    | 回调函数。当设置鼠标滚动行数成功，err为undefined，否则为错误对象。 |
 
 **错误码**：
@@ -1422,7 +1422,7 @@ ArkTS-Sta: setMouseScrollRows(rows: int): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1432,7 +1432,7 @@ ArkTS-Sta: setMouseScrollRows(rows: int): Promise&lt;void&gt;
 
 | 参数名    | 类型     | 必填   | 说明                                  |
 | ----- | ------ | ---- | ----------------------------------- |
-| rows  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是    | 鼠标滚动行数，范围1-100，默认为3。 |
+| rows  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是    | 鼠标滚动行数，取值范围[1, 100]，默认为3。 |
 
 **返回值**：
 
@@ -1518,7 +1518,7 @@ ArkTS-Sta: getMouseScrollRows(callback: AsyncCallback&lt;int&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1615,7 +1615,7 @@ ArkTS-Sta: getMouseScrollRows(): Promise&lt;int&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1703,7 +1703,7 @@ setTouchpadScrollSwitch(state: boolean, callback: AsyncCallback\<void>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1799,7 +1799,7 @@ setTouchpadScrollSwitch(state: boolean): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1887,13 +1887,13 @@ struct Index {
 
 ## pointer.getTouchpadScrollSwitch<sup>10+</sup>
 
-getTouchpadScrollSwitch(callback:  AsyncCallback\<boolean>): void
+getTouchpadScrollSwitch(callback: AsyncCallback\<boolean>): void
 
 获取触控板滚轴能力开启状态，使用callback异步回调。
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -1983,7 +1983,7 @@ getTouchpadScrollSwitch(): Promise\<boolean>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2071,7 +2071,7 @@ setTouchpadScrollDirection(state: boolean, callback: AsyncCallback\<void>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2167,7 +2167,7 @@ setTouchpadScrollDirection(state: boolean): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2253,184 +2253,6 @@ struct Index {
 }
 ```
 
-## pointer.getTouchpadScrollDirection<sup>10+</sup>
-
-getTouchpadScrollDirection(callback:  AsyncCallback\<boolean>): void
-
-获取触控板滚轴方向，使用callback异步回调。
-
-**系统能力**：SystemCapability.MultimodalInput.Input.Pointer
-
-**系统接口**: 此接口为系统接口。
-
-**ArkTS-Dyn起始版本**：10
-
-**ArkTS-Sta起始版本**：23
-
-**参数**：
-
-| 参数名       | 类型                          | 必填   | 说明             |
-| -------- | --------------------------- | ---- | -------------- |
-| callback | AsyncCallback\<boolean> | 是    | 回调函数。当获取触控板滚轴方向成功，err为undefined，state是true与手指滑动的方向一致；否则为错误对象。 |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID  | 错误信息             |
-| ---- | --------------------- |
-| 202  | SystemAPI permission error.  |
-| 401  | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-
-**示例**：
-
-ArkTS-Dyn示例:
-
-```js
-import { pointer } from '@kit.InputKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  build() {
-    RelativeContainer() {
-      Text()
-        .onClick(() => {
-          try {
-            // 获取触控板滚动方向
-            pointer.getTouchpadScrollDirection((error: BusinessError, state: boolean) => {
-              if (error) {
-                console.error(`Failed to get touchpad scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-                return;
-              }
-              console.info(`Succeeded in getting touchpad scroll direction, state: ${JSON.stringify(state)}.`);
-            });
-          } catch (error) {
-            console.error(`Failed to get touchpad scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-          }
-        })
-    }
-  }
-}
-```
-
-ArkTS-Sta示例:
-
-```ts
-import { Entry, Text, RelativeContainer, Component } from '@kit.ArkUI';
-import { pointer } from '@kit.InputKit';
-import { BusinessError, AsyncCallback } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  build() {
-    RelativeContainer() {
-      Text()
-        .onClick(() => {
-          try {
-            // 获取触摸板滚动方向
-            pointer.getTouchpadScrollDirection((error: BusinessError | null, state: boolean | undefined) => {
-              console.info(`Succeeded in getting touchpad scroll direction, state: ${JSON.stringify(state)}.`);
-            });
-          } catch (error) {
-            console.error(`Failed to get touchpad scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-          }
-        })
-    }
-  }
-}
-```
-
-## pointer.getTouchpadScrollDirection<sup>10+</sup>
-
-getTouchpadScrollDirection(): Promise\<boolean>
-
-获取触控板滚轴方向，使用Promise异步回调。
-
-**系统能力**：SystemCapability.MultimodalInput.Input.Pointer
-
-**系统接口**: 此接口为系统接口。
-
-**ArkTS-Dyn起始版本**：10
-
-**ArkTS-Sta起始版本**：23
-
-**返回值**：
-
-| 类型                    | 说明                  |
-| --------------------- | ------------------- |
-| Promise\<boolean> | Promise对象。返回true表示触控板滚轴方向与手指滑动的方向一致；返回false表示触控板滚轴方向与手指滑动的方向相反。默认为true。 |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID  | 错误信息             |
-| ---- | --------------------- |
-| 202  | SystemAPI permission error.  |
-| 401  | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-
-**示例**：
-
-ArkTS-Dyn示例：
-
-```js
-import { pointer } from '@kit.InputKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  build() {
-    RelativeContainer() {
-      Text()
-        .onClick(() => {
-          try {
-            // 获取触摸板滚动方向
-            pointer.getTouchpadScrollDirection().then((state: boolean) => {
-              console.info(`Succeeded in getting touchpad scroll direction, state: ${JSON.stringify(state)}.`);
-            }).catch((error: BusinessError) => {
-              console.error(`Failed to get touchpad scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-            })
-          } catch (error) {
-            console.error(`Failed to get touchpad scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-          }
-        })
-    }
-  }
-}
-```
-
-ArkTS-Sta示例：
-
-```ts
-import { Entry, Text, RelativeContainer, Component } from '@kit.ArkUI';
-import { pointer } from '@kit.InputKit';
-import { BusinessError, AsyncCallback } from '@kit.BasicServicesKit';
-
-@Entry
-@Component
-struct Index {
-  build() {
-    RelativeContainer() {
-      Text()
-        .onClick(() => {
-          try {
-            // 获取触摸板滚动方向
-            pointer.getTouchpadScrollDirection().then((state: boolean) => {
-              console.info(`Succeeded in getting touchpad scroll direction, state: ${JSON.stringify(state)}.`);
-            });
-          } catch (error) {
-            console.error(`Failed to get touchpad scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
-          }
-        })
-    }
-  }
-}
-```
-
 ## pointer.setTouchpadTapSwitch<sup>10+</sup>
 
 setTouchpadTapSwitch(state: boolean, callback: AsyncCallback\<void>): void
@@ -2439,7 +2261,7 @@ setTouchpadTapSwitch(state: boolean, callback: AsyncCallback\<void>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2535,7 +2357,7 @@ setTouchpadTapSwitch(state: boolean): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2623,13 +2445,13 @@ struct Index {
 
 ## pointer.getTouchpadTapSwitch<sup>10+</sup>
 
-getTouchpadTapSwitch(callback:  AsyncCallback\<boolean>): void
+getTouchpadTapSwitch(callback: AsyncCallback\<boolean>): void
 
 获取触控板轻触能力开启状态，使用callback异步回调。
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2718,7 +2540,7 @@ getTouchpadTapSwitch(): Promise\<boolean>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2808,7 +2630,7 @@ ArkTS-Sta: setTouchpadPointerSpeed(speed: int, callback: AsyncCallback\<void>): 
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -2906,7 +2728,7 @@ ArkTS-Sta: setTouchpadPointerSpeed(speed: int): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3002,7 +2824,7 @@ ArkTS-Sta: getTouchpadPointerSpeed(callback: AsyncCallback\<int>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3099,7 +2921,7 @@ ArkTS-Sta: getTouchpadPointerSpeed(): Promise\<int>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3187,7 +3009,7 @@ setTouchpadPinchSwitch(state: boolean, callback: AsyncCallback\<void>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3283,7 +3105,7 @@ setTouchpadPinchSwitch(state: boolean): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3371,13 +3193,13 @@ struct Index {
 
 ## pointer.getTouchpadPinchSwitch<sup>10+</sup>
 
-getTouchpadPinchSwitch(callback:  AsyncCallback\<boolean>): void
+getTouchpadPinchSwitch(callback: AsyncCallback\<boolean>): void
 
 获取触控板双指捏合功能开启状态，使用callback异步回调。
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3467,7 +3289,7 @@ getTouchpadPinchSwitch(): Promise\<boolean>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3555,7 +3377,7 @@ setTouchpadSwipeSwitch(state: boolean, callback: AsyncCallback\<void>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3651,7 +3473,7 @@ setTouchpadSwipeSwitch(state: boolean): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3739,13 +3561,13 @@ struct Index {
 
 ## pointer.getTouchpadSwipeSwitch<sup>10+</sup>
 
-getTouchpadSwipeSwitch(callback:  AsyncCallback\<boolean>): void
+getTouchpadSwipeSwitch(callback: AsyncCallback\<boolean>): void
 
 获取触控板多指滑动功能开启状态，使用callback异步回调。
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3835,7 +3657,7 @@ getTouchpadSwipeSwitch(): Promise\<boolean>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -3923,7 +3745,7 @@ setTouchpadRightClickType(type: RightClickType, callback: AsyncCallback\<void>):
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4019,7 +3841,7 @@ setTouchpadRightClickType(type: RightClickType): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4113,7 +3935,7 @@ getTouchpadRightClickType(callback: AsyncCallback\<RightClickType>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4207,7 +4029,7 @@ getTouchpadRightClickType(): Promise\<RightClickType>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4297,7 +4119,7 @@ ArkTS-Sta: setPointerSize(size: int, callback: AsyncCallback&lt;void&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4395,7 +4217,7 @@ ArkTS-Sta: setPointerSize(size: int): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4491,7 +4313,7 @@ ArkTS-Sta: setPointerSizeSync(size: int): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4577,7 +4399,7 @@ ArkTS-Sta: getPointerSize(callback: AsyncCallback&lt;int&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4674,7 +4496,7 @@ ArkTS-Sta: getPointerSize(): Promise&lt;int&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4764,7 +4586,7 @@ ArkTS-Sta: getPointerSizeSync(): int
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4852,7 +4674,7 @@ ArkTS-Sta: setPointerColor(color: int, callback: AsyncCallback&lt;void&gt;): voi
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -4954,7 +4776,7 @@ ArkTS-Sta: setPointerColor(color: int): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -5054,7 +4876,7 @@ ArkTS-Sta: setPointerColorSync(color: int): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -5140,7 +4962,7 @@ ArkTS-Sta: getPointerColor(callback: AsyncCallback&lt;int&gt;): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -5237,7 +5059,7 @@ ArkTS-Sta: getPointerColor(): Promise&lt;int&gt;
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -5327,7 +5149,7 @@ ArkTS-Sta: getPointerColorSync(): int
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：10
 
@@ -5409,7 +5231,7 @@ setTouchpadDoubleTapAndDragState(isOpen: boolean, callback: AsyncCallback\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：14
 
@@ -5504,7 +5326,7 @@ setTouchpadDoubleTapAndDragState(isOpen: boolean): Promise\<void>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：14
 
@@ -5598,7 +5420,7 @@ getTouchpadDoubleTapAndDragState(callback: AsyncCallback\<boolean>): void
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：14
 
@@ -5692,7 +5514,7 @@ getTouchpadDoubleTapAndDragState(): Promise\<boolean>
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统接口**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：14
 
@@ -5777,11 +5599,11 @@ setMouseScrollDirection(inverted: boolean): Promise\<void>
 
 设置鼠标滚轮滚动的方向，使用Promise异步回调。
 
-**需要权限**: ohos.permission.INPUT_DEVICE_CONTROLLER
+**需要权限**：ohos.permission.INPUT_DEVICE_CONTROLLER
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统API**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：24
 
@@ -5874,11 +5696,11 @@ getMouseScrollDirection(): Promise\<boolean>
 
 获取鼠标滚轮滚动方向，使用Promise异步回调。
 
-**需要权限**: ohos.permission.INPUT_DEVICE_CONTROLLER
+**需要权限**：ohos.permission.INPUT_DEVICE_CONTROLLER
 
 **系统能力**：SystemCapability.MultimodalInput.Input.Pointer
 
-**系统API**: 此接口为系统接口。
+**系统接口**：此接口为系统接口。
 
 **ArkTS-Dyn起始版本**：24
 
@@ -5952,6 +5774,246 @@ struct Index {
             });
           } catch (error) {
             console.error(`Failed to get mouse scroll direction, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+          }
+        })
+    }
+  }
+}
+```
+
+## pointer.setGlobalPriorityCursor
+
+setGlobalPriorityCursor(cursor: CustomCursor): Promise\<void>
+
+设置全局高优先级光标。设置成功后，当光标可见时光标样式将被锁定和限制，不受其他样式的影响，直到它被清除或被新的全局高优先级光标覆盖。使用Promise异步回调。
+
+**需要权限**：ohos.permission.MANAGE_CURSOR_STYLE
+
+**系统能力**：SystemCapability.MultimodalInput.Input.Pointer
+
+**系统接口**：此接口为系统接口。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.1.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数**：
+
+| 参数名 | 类型    | 必填 | 说明     |
+| ------ | ------- | ---- | -------- |
+| cursor  | [CustomCursor](js-apis-pointer.md#customcursor15) | 是   | 光标资源信息。 |
+
+**返回值**：
+
+| 类型           | 说明                       |
+| -------------- | -------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[鼠标光标错误码](./errorcode-pointer.md)
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 3800001 | Input service exception. Possible causes: 1. Memory allocation failure. 2. Thread busy. 3. Service terminated abnormally. 4. Other unexpected errors. Try again later. |
+
+**示例**：
+
+ArkTS-Dyn示例：
+
+```js
+import { pointer } from '@kit.InputKit';
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct Index {
+  @State pixelMap: image.PixelMap | undefined = undefined;
+
+  build() {
+    RelativeContainer() {
+      Button('setGlobalPriorityCursor')
+        .onClick(() => {
+          // app_icon为示例资源，请开发者根据实际需求配置资源文件。
+          this.getUIContext()?.getHostContext()?.resourceManager.getMediaContent(
+            $r('app.media.app_icon').id, (error: BusinessError, svgFileData: Uint8Array) => {
+            const svgBuffer: ArrayBuffer = svgFileData.buffer.slice(0);
+            let svgImageSource: image.ImageSource = image.createImageSource(svgBuffer);
+            let svgDecodingOptions: image.DecodingOptions = { desiredSize: { width: 50, height: 50 } };
+            // 创建PixelMap
+            svgImageSource.createPixelMap(svgDecodingOptions).then((pixelMap) => {
+              // 图像源使用完毕后及时释放
+              svgImageSource.release();
+              this.pixelMap = pixelMap;
+              try {
+                // 设置全局高优先级光标
+                pointer.setGlobalPriorityCursor({ pixelMap: pixelMap, focusX: 25, focusY: 25 }).then(() => {
+                  console.info(`Succeeded in setting global priority cursor.`);
+                }).catch((error: BusinessError) => {
+                  console.error(`Failed to set global priority cursor, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+                })
+              } catch (error) {
+                console.error(`Failed to set global priority cursor, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+              }
+            }).catch((error: BusinessError) => {
+              console.error(`Failed to create pixel map promise, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+            });
+          });
+        })
+    }
+  }
+
+  aboutToDisappear(): void {
+    // 组件销毁时清除全局高优先级光标并释放PixelMap资源
+    pointer.unsetGlobalPriorityCursor().catch((error: BusinessError) => {
+      console.error(`Failed to unset global priority cursor, Code: ${error.code}, message: ${error.message}.`);
+    });
+    if (this.pixelMap) {
+      this.pixelMap.release();
+      this.pixelMap = undefined;
+    }
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+import { Entry, Text, RelativeContainer, Component } from '@kit.ArkUI';
+import { pointer } from '@kit.InputKit';
+import { image } from '@kit.ImageKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct Index {
+  build() {
+    RelativeContainer() {
+      Text()
+        .onClick(() => {
+          let width: int = 64;
+          let height: int = 64;
+          const buffer = new ArrayBuffer(width * height * 4); // RGBA_8888
+          const pixelView = new Uint8Array(buffer);
+          for (let i = 0; i < pixelView.length; i += 4) {
+            pixelView[i] = 0xFF;  // Set the RGBA channel values
+            pixelView[i+1] = 0x00;
+            pixelView[i+2] = 0x00;
+            pixelView[i+3] = 0xFF; // opaque
+          }
+          const opts: image.InitializationOptions = {
+            editable: true,
+            pixelFormat: image.PixelMapFormat.RGBA_8888,
+            size: { width: width, height: height }
+          };
+          let pixelMap = image.createPixelMapSync(buffer, opts);
+          let customCursor: pointer.CustomCursor = {pixelMap: pixelMap, focusX: 25, focusY: 25};
+          try {
+            // 设置全局高优先级光标
+            pointer.setGlobalPriorityCursor(customCursor).then(() => {
+              console.info(`Succeeded in setting global priority cursor.`);
+            });
+          } catch (error) {
+            console.error(`Failed to set global priority cursor, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+          }
+        })
+    }
+  }
+}
+```
+
+## pointer.unsetGlobalPriorityCursor
+
+unsetGlobalPriorityCursor(): Promise\<void>
+
+清除全局高优先级光标。只有调用者设置的全局高优先级光标才能被清除。
+
+**需要权限**：ohos.permission.MANAGE_CURSOR_STYLE
+
+**系统能力**：SystemCapability.MultimodalInput.Input.Pointer
+
+**系统接口**：此接口为系统接口。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.1.0
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**返回值**：
+
+| 类型           | 说明                       |
+| -------------- | -------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[鼠标光标错误码](./errorcode-pointer.md)
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 3800001 | Input service exception. Possible causes: 1. Memory allocation failure. 2. Thread busy. 3. Service terminated abnormally. 4. Other unexpected errors. Try again later. |
+| 26500002 | The global high-priority cursor was not set by the caller and cannot be cleared. |
+
+**示例**：
+
+ArkTS-Dyn示例：
+
+```js
+import { pointer } from '@kit.InputKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct Index {
+  build() {
+    RelativeContainer() {
+      Button('unsetGlobalPriorityCursor')
+        .onClick(() => {
+          try {
+            // 清除全局高优先级光标
+            pointer.unsetGlobalPriorityCursor().then(() => {
+              console.info(`Succeeded in unsetting global priority cursor.`);
+            }).catch((error: BusinessError) => {
+              console.error(`Failed to unset global priority cursor, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+            })
+          } catch (error) {
+            console.error(`Failed to unset global priority cursor, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
+          }
+        })
+    }
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+import { Entry, Text, RelativeContainer, Component } from '@kit.ArkUI';
+import { pointer } from '@kit.InputKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+@Entry
+@Component
+struct Index {
+  build() {
+    RelativeContainer() {
+      Text()
+        .onClick(() => {
+          try {
+            // 清除全局高优先级光标
+            pointer.unsetGlobalPriorityCursor().then(() => {
+              console.info(`Succeeded in unsetting global priority cursor.`);
+            });
+          } catch (error) {
+            console.error(`Failed to unset global priority cursor, Code: ${(error as BusinessError).code}, message: ${(error as BusinessError).message}.`);
           }
         })
     }

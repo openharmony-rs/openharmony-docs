@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API创建ImageReceiver获取SurfaceId并接收相机预览流图片数据，适用于Native层相机预览二次处理等实时图片消费场景。"
+keywords: [Image_NativeModule, C API图片接收, ImageReceiverNative, SurfaceId, 相机预览流, 预览二次处理, 图像消费]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成图片接收
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -52,7 +60,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
    #include "ohcamera/camera_manager.h"
    
    #include <mutex>
-   #include <shared_mutex> // C++17以上使用
+   #include <shared_mutex> // C++17以上使用。
    #include <condition_variable>
    ```
 
@@ -199,7 +207,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
      {
          OH_LOG_INFO(LOG_APP, "ImageReceiverNativeCTest buffer available.");
      
-         // 共享锁（读）
+         // 共享锁（读）。
          std::shared_lock<std::shared_mutex> lock(shared_receiver_mutex);
          OH_ImageNative* image = nullptr;
          Image_ErrorCode errCode = OH_ImageReceiverNative_ReadNextImage(receiver, &image);
@@ -709,7 +717,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libohimage.so libimage_rece
            OH_LOG_ERROR(LOG_APP, "ImageReceiverNativeCTest image receiver off failed, errCode: %{public}d.", errCode);
        }
    
-       // 独占锁（写）
+       // 独占锁（写）。
        std::unique_lock<std::shared_mutex> lock(shared_receiver_mutex);
        errCode = OH_ImageReceiverNative_Release(g_receiver);
        if (errCode != IMAGE_SUCCESS) {

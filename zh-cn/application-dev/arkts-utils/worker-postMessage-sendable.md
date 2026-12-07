@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍多级Worker间的高性能消息通信：结合postMessageWithSharedSendable与Sendable对象实现引用传递避免克隆开销，以父Worker向子Worker分发数据克隆任务为例，并说明多级Worker生命周期管理要点。"
+keywords: [多级Worker, postMessageWithSharedSendable, Sendable对象, 高性能通信, 数据克隆, 父子Worker, 生命周期管理]
+doctype: guide
+status: active
+---
+
 # 多级Worker间高性能消息通信
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
@@ -35,8 +43,8 @@
    
    ``` TypeScript
    // ParentWorker.ets
-   import { ErrorEvent, MessageEvents, ThreadWorkerGlobalScope, worker, collections, ArkTSUtils } from '@kit.ArkTS'
-   import { CopyEntry } from '../Sendable/CopyEntry'
+   import { ErrorEvent, MessageEvents, ThreadWorkerGlobalScope, worker, collections, ArkTSUtils } from '@kit.ArkTS';
+   import { CopyEntry } from '../Sendable/CopyEntry';
    
    const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
    
@@ -67,7 +75,7 @@
          copyWorker2.postMessageWithSharedSendable(entry);
        }
      }
-   }
+   };
    
    copyWorker1.onmessage = async (e: MessageEvents) => {
      console.info('copyWorker1 onmessage:' + e.data);
@@ -83,7 +91,7 @@
          // 如果所有任务全部完成，则关闭父Worker
          workerPort.close();
        }
-     })
+     });
    }
    
    copyWorker2.onmessage = async (e: MessageEvents) => {
@@ -100,7 +108,7 @@
          // 如果所有任务全部完成，则关闭父Worker
          workerPort.close();
        }
-     })
+     });
    }
    
    workerPort.onmessageerror = (e: MessageEvents) => {
@@ -116,8 +124,8 @@
    
    ``` TypeScript
    // ChildWorker.ets
-   import { ErrorEvent, MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS'
-   import { CopyEntry } from '../Sendable/CopyEntry'
+   import { ErrorEvent, MessageEvents, ThreadWorkerGlobalScope, worker } from '@kit.ArkTS';
+   import { CopyEntry } from '../Sendable/CopyEntry';
    
    const workerPort: ThreadWorkerGlobalScope = worker.workerPort;
    
@@ -126,15 +134,15 @@
      // 中间copy操作省略
      console.info(data.filePath);
      workerPort.postMessageWithSharedSendable('done');
-   }
+   };
    
    workerPort.onmessageerror = (e: MessageEvents) => {
      console.error('onmessageerror:' + e.data);
-   }
+   };
    
    workerPort.onerror = (e: ErrorEvent) => {
      console.error('onerror:' + e.message);
-   }
+   };
    ```
 
 3. 在UI主线程页面，创建父Worker并准备克隆任务所需的数据，准备完成后将数据发送给父Worker。
@@ -142,9 +150,8 @@
    <!-- @[multi_worker_high_performance_communication](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/ArkTsConcurrent/ConcurrentThreadCommunication/InterThreadCommunicationScenario/entry/src/main/ets/managers/WorkerPostMessageSendable.ets) -->   
    
    ``` TypeScript
-   // Index.ets
    import { worker, collections } from '@kit.ArkTS';
-   import { CopyEntry } from '../Sendable/CopyEntry'
+   import { CopyEntry } from '../Sendable/CopyEntry';
    
    function promiseCase() {
      let p: Promise<void> = new Promise<void>((resolve: Function, reject: Function) => {
@@ -160,7 +167,7 @@
      let isTerminate = false;
      ss.onexit = () => {
        isTerminate = true;
-     }
+     };
      let array = new collections.Array<CopyEntry>();
      // 准备数据
      for (let i = 0; i < 4; i++) {
@@ -182,6 +189,7 @@
    @Component
    struct Index {
      @State message: string = 'Hello World';
+   
      build() {
        Row() {
          Column() {

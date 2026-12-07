@@ -36,6 +36,7 @@
   - [微距能力设置(ArkTS)](camera-macro.md)
   - [多摄同开(ArkTS)](camera-concurrent-open.md)
   - [YUV拍照(ArkTS)](camera-yuv-shooting.md)<!--RP1--><!--RP1End-->
+  - [拍摄成片内容证真溯源设置(ArkTS)](camera-c2pa.md)
   <!--Del-->
   - [高性能拍照(仅对系统应用开放)(ArkTS)](camera-deferred-photo-sys.md)
   - [高性能拍照实践(仅对系统应用开放)(ArkTS)](camera-deferred-photo-case-sys.md)
@@ -68,4 +69,7 @@
   - [相机预览画面旋转异常问题](camera-rotation-faq.md)
   - [白平衡相关问题](camera-whitebalance-faq.md)
   - [色彩空间配置异常问题](camera-colorspace-faq.md)
+  - [相机切后台黑屏问题](camera-background-faq.md)
+  - [帧率设置不生效问题](camera-framerate-faq.md)
+  - [双路预览图像数据处理问题](camera-dual-preview-faq.md)
 - [Camera Kit术语](camera-glossary.md)

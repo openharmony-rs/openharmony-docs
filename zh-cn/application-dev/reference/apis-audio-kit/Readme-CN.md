@@ -118,6 +118,7 @@
     - [OH_AudioSuite_DownloadStatusInfo（系统接口）](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfo-sys.md)
     - [OH_AudioSuite_DownloadStatusInfoArray（系统接口）](capi-ohaudiosuite-oh-audiosuite-downloadstatusinfoarray-sys.md)
     - [OH_AudioSuite_DownloadManagerStruct（系统接口）](capi-ohaudiosuite-oh-audiosuite-downloadmanagerstruct-sys.md)
+    - [OH_AudioSuite_FeatureVersionInfo（系统接口）](capi-ohaudiosuite-oh-audiosuite-featureversioninfo-sys.md)
     <!--DelEnd-->
     - [OH_AudioSuite_SpaceRenderPositionParams](capi-ohaudiosuite-oh-audiosuite-spacerenderpositionparams.md)
     - [OH_AudioSuite_PureVoiceChangeOption](capi-ohaudiosuite-oh-audiosuite-purevoicechangeoption.md)
@@ -125,6 +126,11 @@
     - [OH_AudioSuite_SpaceRenderRotationParams](capi-ohaudiosuite-oh-audiosuite-spacerenderrotationparams.md)
     - [OH_AudioConverter_Format](capi-audioconverter-oh-audioconverter-format.md)
     - [OH_AudioConverterStruct](capi-audioconverter-oh-audioconverterstruct.md)
+    <!--Del-->
+    - [OH_AudioSuite_ConverterFormatEx](capi-ohaudiosuite-oh-audiosuite-converterformatex-sys.md)
+    - [OH_AudioSuite_ConverterInputInfo](capi-ohaudiosuite-oh-audiosuite-converterinputinfo-sys.md)
+    - [OH_AudioSuite_ConverterOutputInfo](capi-ohaudiosuite-oh-audiosuite-converteroutputinfo-sys.md)
+    <!--DelEnd-->
     - [OH_MIDIEvent](capi-ohmidi-oh-midievent.md)
     - [OH_MIDIDeviceInformation](capi-ohmidi-oh-midideviceinformation.md)
     - [OH_MIDIPortInformation](capi-ohmidi-oh-midiportinformation.md)

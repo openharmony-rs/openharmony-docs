@@ -424,7 +424,7 @@ Text组件支持创建自定义文本样式，以下为修改文本样式的主�
     .lineHeight(20)
   ```
 
-  ![radio-default](figures/radio-default.png)
+  ![text-line-height](figures/text-line-height.png)
 
 - 通过[decoration](../reference/apis-arkui/arkui-ts/ts-basic-components-text.md#decoration)属性设置文本装饰线样式、颜色及其粗细。目前仅ArkTS-Dyn支持粗细设置。
 
@@ -2193,7 +2193,7 @@ Text组件需要设置[copyOption](../reference/apis-arkui/arkui-ts/ts-basic-com
       }
       // 处理自定义菜单项，return true，点击自定义菜单项后菜单不会关闭
       if (menuItemId.equals(TextMenuItemId.of(CustomAndBlockMenus.PREPARE_MENU_ITEM_ID))) {
-        let msg = '拦截 id: prepare1 start:' + textRange.start + '; end:+' + textRange.end;
+        let msg = '拦截 id: prepare1 start:' + textRange.start + '; end:' + textRange.end;
         this.blockCallbackText = msg;
         return true;
       }

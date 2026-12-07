@@ -499,6 +499,34 @@ ArkTS-Sta: barOverlap(value: boolean | undefined)
 | ------ | ------- | ---- | ------------------------------------------------------------ |
 | value  | ArkTS-Dyn: boolean <br > ArkTS-Sta: boolean \| undefined | 是   | TabBar是否背后变模糊并叠加在TabContent之上。当barOverlap设置为true时，TabBar背后变模糊并叠加在TabContent之上，并且TabBar默认模糊材质的[BlurStyle](ts-universal-attributes-background.md#blurstyle9)值修改为'BlurStyle.COMPONENT_THICK'。当barOverlap设置为false时，无模糊和叠加效果。<br/>默认值：false<br/>true：背后变模糊并叠加；false：无模糊和叠加效果。<br/>取值为undefined时，按默认值处理。 |
 
+### barOverlap
+
+ArkTS-Dyn: barOverlap(value: BarOverlapMode | boolean)
+
+ArkTS-Sta: barOverlap(value: BarOverlapMode | undefined)
+
+设置TabBar与TabContent的重叠模式。未通过该接口设置时，默认为false。
+
+> **说明：**
+>
+> 当设置为BarOverlapMode.SAFE_AREA_PADDING模式时，TabContent上已设置的[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)和[expandSafeArea](ts-universal-attributes-expand-safe-area.md#expandsafearea)属性会被组件设置的值覆盖。当切换为其他模式时，先前设置的[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)和[expandSafeArea](ts-universal-attributes-expand-safe-area.md#expandsafearea)属性值将会还原。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型    | 必填 | 说明                                                         |
+| ------ | ------- | ---- | ------------------------------------------------------------ |
+| value  | ArkTS-Dyn: [BarOverlapMode](#baroverlapmode) \| boolean <br > ArkTS-Sta: [BarOverlapMode](#baroverlapmode) \| undefined | 是   | TabBar与TabContent的重叠模式。取值为true对应BarOverlapMode.STACK，false对应BarOverlapMode.STANDARD。<br/>取值为undefined时，按默认值处理。 |
+
 ### barBackgroundColor<sup>10+</sup>
 
 ArkTS-Dyn: barBackgroundColor(value: ResourceColor)
@@ -857,6 +885,26 @@ TabBar布局模式枚举。
 | ALWAYS_AVERAGE_SPLIT | 1 | 当页签内容超过TabBar宽度时，TabBar可滚动。<br/>当页签内容不超过TabBar宽度时，TabBar不可滚动，且所有页签平均分配TabBar宽度。|
 | SPACE_BETWEEN_OR_CENTER      | 2 | 当页签内容超过TabBar宽度时，TabBar可滚动。<br/>当页签内容不超过TabBar宽度但超过TabBar宽度一半时，TabBar不可滚动，页签紧凑居中。<br/>当页签内容不超过TabBar宽度一半时，TabBar不可滚动，页签居中排列，页签之间的间距相等，所有页签的总宽度占用TabBar宽度的一半。|
 
+## BarOverlapMode
+
+TabBar与TabContent的重叠模式枚举。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称 | 值 | 说明 |
+| ------ | ---- | ---------- |
+| STANDARD | 0 | TabBar不与TabContent重叠，TabContent高度等于Tabs高度减去TabBar高度。等价于[barOverlap](#baroverlap)(false)。 |
+| STACK | 1 | TabBar叠加在TabContent之上，TabContent占满全部空间。等价于[barOverlap](#baroverlap)(true)。 |
+| SAFE_AREA_PADDING | 2 | TabBar区域成为TabContent的安全区内边距（[safeAreaPadding](ts-universal-attributes-size.md#safeareapadding14)），TabContent可延伸到TabBar区域，同时TabBar背后变模糊。 |
+
 ## CommonModifier<sup>15+</sup>
 
 type CommonModifier = import('../api/arkui/CommonModifier').CommonModifier
@@ -929,13 +977,13 @@ Tab页签切换后触发的事件。
 
 满足以下任一条件，即可触发该事件：
 
-1、滑动页面进行页面切换时，组件滑动动画结束后触发。
+1. 滑动页面进行页面切换时，组件滑动动画结束后触发。
 
-2、通过[控制器](#tabscontroller)调用[changeIndex](#changeindex)接口，Tab页签切换后触发。
+2. 通过[控制器](#tabscontroller)调用[changeIndex](#changeindex)接口，Tab页签切换后触发。
 
-3、动态修改[状态变量](../../../ui/state-management/arkts-state.md)构造的index属性值，Tab页签切换后触发。
+3. 动态修改[状态变量](../../../ui/state-management/arkts-state.md)构造的index属性值，Tab页签切换后触发。
 
-4、点击TabBar页签，Tab页签切换后触发。
+4. 点击TabBar页签，Tab页签切换后触发。
 
 >  **说明：**
 >
@@ -1101,15 +1149,15 @@ ArkTS-Sta: onContentWillChange(handler: OnTabsContentWillChangeCallback | undefi
 
 满足以下任一条件，即可触发该事件：
 
-1、滑动TabContent切换新页面时触发。
+1. 滑动TabContent切换新页面时触发。
 
-2、通过TabsController.[changeIndex](#changeindex)接口切换新页面时触发。
+2. 通过TabsController.[changeIndex](#changeindex)接口切换新页面时触发。
 
-3、通过动态修改index属性值切换新页面时触发。
+3. 通过动态修改index属性值切换新页面时触发。
 
-4、通过点击TabBar页签切换新页面时触发。
+4. 通过点击TabBar页签切换新页面时触发。
 
-5、TabBar页签获焦后，通过键盘左右方向键等切换新页面时触发。
+5. TabBar页签获焦后，通过键盘左右方向键等切换新页面时触发。
 
 >**说明：**
 >
@@ -1230,6 +1278,182 @@ onContentDidScroll(handler: OnTabsContentDidScrollCallback | undefined)
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | handler | [OnTabsContentDidScrollCallback](#ontabscontentdidscrollcallback23) \| undefined | 是 | Tabs滑动时触发的回调。<br/>取值为undefined时，不使用回调函数。 |
+
+### onShouldBuiltInRecognizerParallelWith
+
+ArkTS-Dyn: onShouldBuiltInRecognizerParallelWith(callback: Optional\<ShouldBuiltInRecognizerParallelWithCallback>)
+ 
+ArkTS-Sta: onShouldBuiltInRecognizerParallelWith(callback: ShouldBuiltInRecognizerParallelWithCallback | undefined)
+ 
+设置Tabs组件内置手势与响应链上其他手势的并行识别关系回调。行为与通用属性[shouldBuiltInRecognizerParallelWith](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwith)一致，仅针对Tabs内容区的内置[GestureType](ts-gesture-common.md#gesturetype11).PAN_GESTURE类型手势识别器生效。
+ 
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+ 
+**参数：**
+ 
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | ArkTS-Dyn: Optional\<[ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback)>  <br > ArkTS-Sta: [ShouldBuiltInRecognizerParallelWithCallback](ts-gesture-blocking-enhancement.md#shouldbuiltinrecognizerparallelwithcallback) \| undefined | 是 | 与Tabs内置滑动手势进行并行识别时触发的回调。回调接收当前内置识别器current和响应链上更高优先级的其他识别器列表others，返回需要与Tabs内置手势建立并行关系的识别器：返回others中的某个识别器，表示该识别器与内置滑动手势并行识别；返回undefined或返回的识别器不在current和others中时，不进行并行识别。将callback参数设置为undefined时清除已设置的回调。 |
+ 
+**示例：**
+ 
+本示例通过[onShouldBuiltInRecognizerParallelWith](#onshouldbuiltinrecognizerparallelwith)将Scroll的内置Pan手势识别器与Tabs内置滑动手势建立并行识别关系，同时禁用Scroll的滑动手势使其不响应滑动，实现滑动时仅Tabs内置滑动手势可响应PAN手势。
+
+ArkTS-Dyn示例：
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct TabsParallelExample {
+  private arr: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+ 
+  build() {
+    Tabs() {
+      TabContent() {
+        // 内部横向滚动容器
+        Scroll() {
+          Row() {
+            ForEach(this.arr, (item: number) => {
+              Text(`${item}`)
+                .width(150)
+                .height('100%')
+                .textAlign(TextAlign.Center)
+                .fontSize(20)
+                .backgroundColor(0xFFFFFF)
+                .borderRadius(12)
+                .margin({ left: 10 })
+            }, (item: number) => item.toString())
+          }
+          .height('100%')
+        }
+        .id('inner')
+        .width('100%')
+        .height('100%')
+        .scrollable(ScrollDirection.Horizontal)
+        .scrollBar(BarState.On)
+        .edgeEffect(EdgeEffect.None)
+      }
+      .tabBar('Tab1')
+ 
+      TabContent() {
+        Text('Tab2 Content')
+          .width('100%')
+          .height('100%')
+          .textAlign(TextAlign.Center)
+          .fontSize(20)
+      }
+      .tabBar('Tab2')
+    }
+    .barMode(BarMode.Fixed)
+    .onShouldBuiltInRecognizerParallelWith((current: GestureRecognizer, others: Array<GestureRecognizer>): GestureRecognizer | undefined => {
+      // 查找TabContent内Scroll组件的内置Pan手势识别器，与Tabs内置滑动手势建立并行识别
+      for (let i = 0; i < others.length; i++) {
+        let target = others[i].getEventTargetInfo();
+        if (target && target.getId() == 'inner' && others[i].isBuiltIn() &&
+          others[i].getType() == GestureControl.GestureType.PAN_GESTURE) {
+          others[i].setEnabled(false); // 禁用子组件Scroll的内置滑动手势，使其不响应滑动
+          return others[i]; // 返回Scroll的识别器，使其与Tabs内置滑动手势并行识别
+        }
+      }
+      return undefined; // 不需要并行时返回undefined
+    })
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+```ts
+// xxx.ets
+import {
+  Entry,
+  Component,
+  Text,
+  Tabs,
+  TabContent,
+  Scroll,
+  Row,
+  TextAlign,
+  ScrollDirection,
+  BarState,
+  EdgeEffect,
+  BarMode,
+  GestureRecognizer,
+  GestureControl,
+  ForEach,
+  State
+} from '@kit.ArkUI';
+
+// xxx.ets
+@Entry
+@Component
+struct TabsParallelExample {
+  private arr: number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+  build() {
+    Tabs() {
+      TabContent() {
+        // 内部横向滚动容器
+        Scroll() {
+          Row() {
+            ForEach(this.arr, (item: number) => {
+              Text(`${item}`)
+                .width(150)
+                .height('100%')
+                .textAlign(TextAlign.Center)
+                .fontSize(20)
+                .backgroundColor(0xFFFFFF)
+                .borderRadius(12)
+                .margin({ left: 10 })
+            }, (item: number) => item.toString())
+          }
+          .height('100%')
+        }
+        .id('inner')
+        .width('100%')
+        .height('100%')
+        .scrollable(ScrollDirection.Horizontal)
+        .scrollBar(BarState.On)
+        .edgeEffect(EdgeEffect.None)
+      }
+      .tabBar('Tab1')
+
+      TabContent() {
+        Text('Tab2 Content')
+          .width('100%')
+          .height('100%')
+          .textAlign(TextAlign.Center)
+          .fontSize(20)
+      }
+      .tabBar('Tab2')
+    }
+    .barMode(BarMode.Fixed)
+    .onShouldBuiltInRecognizerParallelWith(
+      (current: GestureRecognizer, others: Array<GestureRecognizer>): GestureRecognizer => {
+        // 查找TabContent内Scroll组件的内置Pan手势识别器，与Tabs内置滑动手势建立并行识别
+        for (let i = 0; i < others.length; i++) {
+          let target = others[i].getEventTargetInfo();
+          if (target && target.getId() == 'inner' && others[i].isBuiltIn() &&
+            others[i].getType() == GestureControl.GestureType.PAN_GESTURE) {
+            others[i].setEnabled(false); // 禁用子组件Scroll的内置滑动手势，使其不响应滑动
+            return others[i]; // 返回Scroll的识别器，使其与Tabs内置滑动手势并行识别
+          }
+        }
+        return current;
+      })
+  }
+}
+```
+
 
 ## OnTabsAnimationStartCallback<sup>18+</sup>
 
@@ -2898,9 +3122,11 @@ class MyDataSource implements IDataSource {
     return this.list[index];
   }
 
+  // 实现IDataSource接口须实现此接口
   registerDataChangeListener(listener: DataChangeListener): void {
   }
 
+  // 实现IDataSource接口须实现此接口
   unregisterDataChangeListener() {
   }
 }

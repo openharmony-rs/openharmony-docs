@@ -70,7 +70,7 @@ bm install [-h] [-p filePath] [-r] [-w waitingTime] [-s hspDirPath] [-u userId] 
 | -p | 可选参数，指定待安装的HAP/HSP路径，多HAP/HSP应用可指定多HAP/HSP所在文件夹路径。从API version 22开始，支持指定待安装的APP路径，也可指定只存在一个APP的文件夹路径。 |
 | -r | 可选参数，覆盖安装一个HAP/HSP。默认缺省，缺省时表示覆盖安装。 |
 | -s | 安装应用间HSP时为必选参数，其他场景为可选参数。用于指定待安装应用间HSP的路径。从API version 24开始，当指定目录时，路径目录下可以存在多个同包名、不同模块名的HSP。API version 23及之前版本，路径目录下只能存在一个HSP。<br>**说明：**<br> 应用间HSP不对三方应用开放，三方无法安装应用间HSP。 |
-| -w | 可选参数，安装HAP时指定bm工具等待时间，最小的等待时长为180s，最大的等待时长为600s,&nbsp;默认缺省为180s。 |
+| -w | 可选参数，安装HAP时指定bm工具等待时间，最小的等待时长为180s，最大的等待时长为600s，默认缺省为180s。 |
 | -u | 可选参数，指定[用户](#userid)，默认在当前活跃用户下安装应用。仅支持在当前活跃用户或0用户下安装。<br>**说明：**<br> 如果当前活跃用户是100，使用命令`bm install -p /data/local/tmp/ohos.app.hap -u 102`安装时，只会在当前活跃用户100下安装应用。 |
 | -d | 可选参数，允许应用降级安装，即设备已安装较高版本的应用，也可以覆盖安装较低版本的应用。仅支持签名证书分发类型为app_gallery或者签名证书类型为debug的三方应用降级安装。从API version 23开始支持。 |
 | -g | 可选参数，安装签名证书类型为debug的应用时自动授予[user_grant](../security/AccessToken/app-permission-mgmt-overview.md#user_grant用户授权)和[manual_settings](../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)权限。<br>仅对[开发者模式](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-developer-mode#section530763213432)下的签名证书类型为debug的应用生效。可以通过<!--RP5-->[Profile签名文件](../security/app-provision-structure.md)<!--RP5End-->中的type字段查看签名证书类型。<br>签名证书类型为debug的应用更新为签名证书类型为release的应用时取消已授予的[user_grant](../security/AccessToken/app-permission-mgmt-overview.md#user_grant用户授权)和[manual_settings](../security/AccessToken/app-permission-mgmt-overview.md#manual_settings手动设置授权)权限。从API version 24开始支持。 |
@@ -2920,6 +2920,8 @@ error: uninstall missing installed module.
 **处理步骤**
 
 使用[bm dump -n](#查询应用信息命令dump)命令查看应用配置，确认要卸载的模块已经安装。
+
+<!--Del-->
 ### 9568432 插件与应用之间的 pluginDistributionIDs 校验失败，导致安装失败
 **错误信息**
 
@@ -2962,6 +2964,7 @@ error: Failed to install the plugin because host application check permission fa
 1. 参考[权限申请指导](../security/AccessToken/declare-permissions.md)申请[ohos.permission.kernel.SUPPORT_PLUGIN权限](../security/AccessToken/restricted-permissions.md#ohospermissionkernelsupport_plugin)。<!--Del-->
 
 2. 该权限等级为system_basic，若[应用APL等级](../security/AccessToken/app-permission-mgmt-overview.md#权限机制中的基本概念)低于system_basic，请[申请受限权限](../security/AccessToken/declare-permissions-in-acl.md)。<!--DelEnd-->
+<!--DelEnd-->
 
 
 ### 9568333 模块名称为空
@@ -3265,6 +3268,7 @@ error: Failed to install the plugin because they have different configuration in
 
 检查多HSP之间的包信息是否一致，包括[app.json5配置文件](../quick-start/app-configuration-file.md#配置文件标签)中bundleName、bundleType、versionCode、apiReleaseType字段。
 
+<!--Del-->
 ### 9568437 插件的 pluginDistributionIDs 解析失败
 **错误信息**
 
@@ -3288,6 +3292,7 @@ error: Failed to install the plugin because the plugin id failed to be parsed.
     }
 }
 ```
+<!--DelEnd-->
 
 ### 9568438 插件包名不存在
 **错误信息**
@@ -3470,6 +3475,27 @@ error: Failed to install because the bundle must be debug type.
 **处理步骤**
 
 使用debug类型证书对应用重新签名。
+
+### 9568463 去重so链接失败导致安装失败
+**错误信息**
+
+error: install failed due to dedup so link failed.
+
+**错误描述**
+
+安装开启了[SDK清单so去重](./packing-tool.md#sdk清单so去重)的应用包时，需要为应用包中被移除so建立指向系统预置so的软链接，如果软链接创建失败，则应用安装失败。
+
+**可能原因**
+
+1. 设备侧去重配置不可用：设备系统版本不支持SDK清单so去重，或设备未预置对应的系统so。
+2. 应用包中dedupfiles.json文件记录的被移除的so，无法在设备侧匹配到对应的系统预置so，或匹配到的系统预置so与被移除so的SHA-256值不一致，即版本不匹配。
+3. 系统内部错误，例如so解压路径无效、链接创建失败、installd服务异常等。
+
+**处理步骤**
+
+1. 确认设备系统版本支持SDK清单so去重，且已预置对应的系统so。
+2. 重新[打包应用](./packing-tool.md#app打包指令)：不设置--deduplist-sdk-path参数以保留包内so文件，或使用与设备系统版本匹配的deduplist_sdk.json开启[SDK清单so去重](./packing-tool.md#sdk清单so去重)，然后重新安装。
+3. 重启手机后再次尝试安装应用。
 
 <!--Del-->
 ## 常见问题

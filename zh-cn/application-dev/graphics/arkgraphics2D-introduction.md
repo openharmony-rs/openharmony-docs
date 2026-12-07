@@ -1,10 +1,18 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍ArkGraphics 2D的能力范围与使用场景，涵盖图像处理、色彩管理、可变帧率、自绘制、HDR及Native图形绘制等核心能力。"
+keywords: [ArkGraphics 2D, 图形绘制, 图像处理, 色彩管理, 可变帧率, 自绘制, HDR]
+doctype: guide
+status: active
+---
+
 # ArkGraphics 2D简介
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @oh_wangxk; @goumiao; @hangmengxin-->
-<!--Designer: @liumingxiang; @wanyanglan-->
-<!--Tester: @yhl0101; @nobuggers-->
+<!--Owner: @oh_wangxk; @hangmengxin-->
+<!--Designer: @KejiePeng; @wanyanglan-->
+<!--Tester: @LiTongguan2026; @nobuggers-->
 <!--Adviser: @ge-yafang-->
 
 ArkGraphics 2D（方舟2D图形服务 ）主要提供图形绘制与显示相关的能力。开发者可以基于一套统一的图形接口进行应用开发，使应用开发更简单、高效。
@@ -42,4 +50,6 @@ ArkGraphics 2D（方舟2D图形服务 ）主要提供图形绘制与显示相关
 - 支持录制回放机制，提升交互体验：支持录制命令的缓存，可对绘制指令进行回放，以提升UI绘制的跟手性。
   
 - 支持多种渲染后端：一次开发，支持多种渲染绘制后端，以降低多端适配成本，并满足应用的差异化需求。
-  
+
+<!--RP1-->
+<!--RP1End-->

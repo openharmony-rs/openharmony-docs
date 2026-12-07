@@ -20,7 +20,7 @@
 
 ## 子组件
 
-仅支持[GridItem](ts-container-griditem.md)子组件和自定义组件。自定义组件在Grid下使用时，建议使用GridItem作为自定义组件的顶层组件，不建议给自定义组件设置属性和事件方法。
+仅支持[GridItem](ts-container-griditem.md)子组件和[自定义组件](../../../ui/state-management/arkts-create-custom-components.md)。自定义组件在Grid下使用时，建议使用GridItem作为自定义组件的顶层组件，不建议给自定义组件设置属性和事件方法。
 
 支持通过渲染控制类型（[if/else](../../../ui/rendering-control/arkts-rendering-control-ifelse.md)、[ForEach](../../../ui/rendering-control/arkts-rendering-control-foreach.md)、[LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md)和[Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md)）动态生成子组件，更推荐使用LazyForEach或Repeat以优化性能。
 
@@ -71,7 +71,7 @@ Grid(scroller?: Scroller, layoutOptions?: GridLayoutOptions)
 
 Grid布局选项。其中，irregularIndexes和onGetIrregularSizeByIndex可对仅设置rowsTemplate或columnsTemplate的Grid使用，可以指定一个index数组，并为其中的index对应的GridItem设置其占据的行数与列数，使用方法参见[示例3](#示例3可滚动grid设置跨行跨列节点)；onGetRectByIndex可对同时设置rowsTemplate和columnsTemplate的Grid使用，为指定的index对应的GridItem设置位置和大小，使用方法参见[示例1](#示例1固定行列grid)。
 
-为提高Grid在跳转、列数变化等场景的性能，应该尽量使用GridLayoutOptions。即使Grid中没有任何特殊的跨行跨列节点，也可以通过使用'Grid(this.scroller, {regularSize: [1, 1]})'的方式提高跳转性能。参考<!--RP1-->[使用GridLayoutOptions提升Grid性能](../../../performance/grid_optimization.md#使用gridlayoutoptions提升grid性能)<!--RP1End-->。
+为提高Grid在跳转、列数变化等场景的性能，应该尽量使用GridLayoutOptions。即使Grid中没有任何特殊的跨行跨列节点，也可以通过使用'Grid(this.scroller, {regularSize: [1, 1]})'的方式提高跳转性能。参考<!--RP1-->[使用GridLayoutOptions提升Grid性能](../../../performance/grid-optimization.md#使用gridlayoutoptions提升grid性能)<!--RP1End-->。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -112,6 +112,8 @@ columnsTemplate('repeat(auto-stretch, track-size)')是设置固定列宽值为tr
 
 其中repeat、auto-fit、auto-fill、auto-stretch为关键字。track-size为列宽，支持的单位包括px、vp、%或有效数字，默认单位为vp，track-size至少包括一个有效列宽。<br/>
 auto-fit模式和auto-stretch模式只支持track-size为一个有效列宽值，并且auto-stretch模式中的track-size只支持px、vp和有效数字，不支持%。auto-fill模式支持一个或多个有效列宽，如columnsTemplate('repeat(auto-fill, 20)')、columnsTemplate('repeat(auto-fill, 20 80px)')。
+
+非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如columnsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算列数时，应使用repeat(auto-fill, track-size)。
 
 使用效果可以参考[示例8](#示例8设置自适应列数)。
 
@@ -182,6 +184,8 @@ rowsTemplate('repeat(auto-stretch, track-size)')是设置固定行高值为track
 其中repeat、auto-fit、auto-fill、auto-stretch为关键字。track-size为行高，支持的单位包括px、vp、%或有效数字，默认单位为vp，track-size至少包括一个有效行高。<br/>
 auto-fit模式和auto-stretch模式只支持track-size为一个有效行高值，并且auto-stretch模式中的track-size只支持px、vp和有效数字，不支持%。auto-fill模式支持一个或多个有效行高，如rowsTemplate('repeat(auto-fill, 20)')、rowsTemplate('repeat(auto-fill, 20 80px)')。
 
+非repeat形式的模板串中每项仅支持'数字+fr'、'数字+px'、'数字+%'三种格式，不支持vp（如rowsTemplate('100vp 100vp')）。需要按固定vp尺寸自动计算行数时，应使用repeat(auto-fill, track-size)。
+
 设置为'0fr'，则这一行的行高为0，这一行GridItem不显示。设置为其他非法值，按固定1行处理。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。
@@ -200,36 +204,36 @@ auto-fit模式和auto-stretch模式只支持track-size为一个有效行高值�
 | ------ | ------ | ---- | ---------------------------------- |
 | value  | ArkTS-Dyn: string  <br/>ArkTS-Sta: string  \| undefined | 是   | 当前网格布局行的数量或最小行高值。 |
 
->  **说明：**
+> **说明：**
 >
->  Grid组件根据rowsTemplate、columnsTemplate属性的设置情况，可分为以下三种布局模式：
+> Grid组件根据rowsTemplate、columnsTemplate属性的设置情况，可分为以下三种布局模式：
 >
->  1、rowsTemplate、columnsTemplate同时设置：
+> 1. rowsTemplate、columnsTemplate同时设置：
 >
->  - Grid只展示固定行列数的元素，其余元素不展示，且Grid不可滚动。
->  - 此模式下以下属性不生效：layoutDirection、maxCount、minCount、cellLength。
->  - Grid的宽高没有设置时，默认适应父组件尺寸。
->  - Grid网格列大小按照Grid自身内容区域大小减去所有行列Gap后按各个行列所占比重分配。
->  - GridItem默认填满网格大小。
+>    - Grid只展示固定行列数的元素，其余元素不展示，且Grid不可滚动。
+>    - 此模式下以下属性不生效：layoutDirection、maxCount、minCount、cellLength。
+>    - Grid的宽高没有设置时，默认适应父组件尺寸。
+>    - Grid网格列大小按照Grid自身内容区域大小减去所有行列Gap后按各个行列所占比重分配。
+>    - GridItem默认填满网格大小。
 >
->  2、rowsTemplate、columnsTemplate仅设置其中的一个：
+> 2. rowsTemplate、columnsTemplate仅设置其中的一个：
 >
->  - 元素按照设置的方向进行排布，超出Grid显示区域后，Grid可通过滚动的方式展示。
->  - 如果设置了columnsTemplate，Grid滚动方向为垂直方向，主轴方向为垂直方向，交叉轴方向为水平方向。
->  - 如果设置了rowsTemplate，Grid滚动方向为水平方向，主轴方向为水平方向，交叉轴方向为垂直方向。
->  - 此模式下以下属性不生效：layoutDirection、maxCount、minCount、cellLength。
->  - 网格交叉轴方向尺寸根据Grid自身内容区域交叉轴尺寸减去交叉轴方向所有Gap后按所占比重分配。
->  - 网格主轴方向尺寸取当前网格交叉轴方向所有GridItem主轴方向尺寸最大值。
->  - 此模式下GridItem交叉轴方向尺寸与网格一致，可以通过设置[constraintSize](./ts-universal-attributes-size.md#constraintsize)中的maxWidth或maxHeight限制GridItem交叉轴方向尺寸小于网格。
+>    - 元素按照设置的方向进行排布，超出Grid显示区域后，Grid可通过滚动的方式展示。
+>    - 如果设置了columnsTemplate，Grid滚动方向为垂直方向，主轴方向为垂直方向，交叉轴方向为水平方向。
+>    - 如果设置了rowsTemplate，Grid滚动方向为水平方向，主轴方向为水平方向，交叉轴方向为垂直方向。
+>    - 此模式下以下属性不生效：layoutDirection、maxCount、minCount、cellLength。
+>    - 网格交叉轴方向尺寸根据Grid自身内容区域交叉轴尺寸减去交叉轴方向所有Gap后按所占比重分配。
+>    - 网格主轴方向尺寸取当前网格交叉轴方向所有GridItem主轴方向尺寸最大值。
+>    - 此模式下GridItem交叉轴方向尺寸与网格一致，可以通过设置[constraintSize](./ts-universal-attributes-size.md#constraintsize)中的maxWidth或maxHeight限制GridItem交叉轴方向尺寸小于网格。
 >
->  3、rowsTemplate、columnsTemplate都不设置：
+> 3. rowsTemplate、columnsTemplate都不设置：
 >
->  - 元素在layoutDirection方向上排布，列数由Grid的宽度、首个元素的宽度、minCount、maxCount、columnsGap共同决定。
->  - 行数由Grid高度、首个元素高度、cellLength、rowsGap共同决定。超出行列容纳范围的元素不显示，也不能通过滚动进行展示。
->  - 此模式下仅生效以下属性：layoutDirection、maxCount、minCount、cellLength、editMode、columnsGap、rowsGap。
->  - 当前layoutDirection设置为Row时，先从左到右排列，排满一行再排下一行。剩余高度不足时不再布局，整体内容顶部居中。
->  - 当前layoutDirection设置为Column时，先从上到下排列，排满一列再排下一列，剩余宽度不足时不再布局。整体内容顶部居中。
->  - 当前Grid下面没有GridItem时，Grid的宽高为0。
+>    - 元素在layoutDirection方向上排布，列数由Grid的宽度、首个元素的宽度、minCount、maxCount、columnsGap共同决定。
+>    - 行数由Grid高度、首个元素高度、cellLength、rowsGap共同决定。超出行列容纳范围的元素不显示，也不能通过滚动进行展示。
+>    - 此模式下仅生效以下属性：layoutDirection、maxCount、minCount、cellLength、editMode、columnsGap、rowsGap。
+>    - 当前layoutDirection设置为Row时，先从左到右排列，排满一行再排下一行。剩余高度不足时不再布局，整体内容顶部居中。
+>    - 当前layoutDirection设置为Column时，先从上到下排列，排满一列再排下一列，剩余宽度不足时不再布局。整体内容顶部居中。
+>    - 当前Grid下面没有GridItem时，Grid的宽高为0。
 >
 
 ### columnsGap
@@ -453,7 +457,7 @@ ArkTS-Sta: cachedCount(count: int | undefined, show: boolean | undefined)
 | 参数名 | 类型   | 必填 | 说明                                   |
 | ------ | ------ | ---- | -------------------------------------- |
 | count  | ArkTS-Dyn: number<br/> ArkTS-Sta: int&nbsp;\|&nbsp;undefined | 是   | 预加载的GridItem的数量。<br/>默认值：垂直滚动时为一个屏幕内可显示的行数，水平滚动时为一个屏幕内可显示的列数，最大值为16。<br/>取值范围：[0, +∞)，设置为小于0的值时，按1处理。<br/>通过状态变量单独更新count值时，Grid组件不会触发布局更新，缓存节点数量仅会在下次布局时更新。<br/>取值为undefined时，按默认值处理。 |
-| show  | ArkTS-Dyn: boolean<br/> ArkTS-Sta: boolean&nbsp;\|&nbsp;undefined | 是   | 被预加载的GridItem是否需要显示。设置为true时显示预加载的GridItem，设置为false时不显示预加载的GridItem。 <br/> 默认值：false<br/>取值为undefined时，按默认值处理。 |
+| show  | ArkTS-Dyn: boolean<br/> ArkTS-Sta: boolean&nbsp;\|&nbsp;undefined | 是   | 被预加载的GridItem是否需要显示。设置为true时显示预加载的GridItem，设置为false时不显示预加载的GridItem。 <br/> 默认值：false<br/>取值为undefined时，按默认值处理。<br/>当show设置为true时，首行完全越过可视区域底部（即首行完全移出可视区域）后，Grid会在预加载数量的基础上额外多显示1行。 |
 
 
 ### editMode<sup>8+</sup>
@@ -887,6 +891,129 @@ ArkTS-Sta: enableEditMode(enabled: boolean | Bindable\<boolean\> | undefined)
 | ------ | ------ | ---- | ---------------------------------------- |
 | enabled  | ArkTS-Dyn: boolean&nbsp;\|&nbsp;undefined<br/>ArkTS-Sta: boolean&nbsp;\|&nbsp;Bindable\<boolean\>&nbsp;\|&nbsp;undefined | 是   | 是否启用编辑模式。设置为true时启用编辑模式，可以滑动多选，设置为false或undefined时关闭编辑模式，不可滑动多选。<br/>Bindable\<boolean\>时，支持双向绑定。 |
 
+### scrollSnapStrategy
+
+scrollSnapStrategy(strategy?: ScrollSnapAlign | ScrollSnapOffsetProvider)
+
+设置Grid的限位滚动策略，使Grid在滚动结束时按指定方式对齐item，或停在自定义的吸附位置。内置对齐方式参考[示例23](#示例23设置滚动吸附对齐)，自定义吸附位置参考[示例24](#示例24自定义滚动吸附位置)。
+
+包含跨列（不规则）GridItem的布局不支持本接口。
+
+> **说明：**
+>
+> - 最终吸附位置始终在合法滚动范围内。
+> - 启用限位滚动后，拖拽或鼠标框选操作结束时也会触发限位滚动。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                 |
+| ------ | ------ | ---- | ------------------------------------ |
+| strategy  | [ScrollSnapAlign](ts-container-list.md#scrollsnapalign10枚举说明) \| [ScrollSnapOffsetProvider](ts-container-scrollable-common.md#scrollsnapoffsetprovider) | 否   | 限位滚动策略。<br/>传入[ScrollSnapAlign](ts-container-list.md#scrollsnapalign10枚举说明)枚举时，使用内置对齐方式：START、CENTER、END分别将item对齐到视口沿滚动轴的起始、中央和末尾位置。<br/>传入实现[ScrollSnapOffsetProvider](ts-container-scrollable-common.md#scrollsnapoffsetprovider)接口的对象时，由开发者计算滚动距离和最终吸附位置：[calculateApproachOffset](ts-container-scrollable-common.md#calculateapproachoffset)确定惯性阶段的滚动距离，[calculateSnapOffset](ts-container-scrollable-common.md#calculatesnapoffset)确定最终吸附位置。<br/>不设置或传入ScrollSnapAlign.NONE、undefined时，不启用限位滚动，Grid不做吸附对齐，按惯性自然滑行至停止。 |
+
+### scrollPlaceholder
+
+scrollPlaceholder(provider?: PlaceholderProvider)
+
+设置Grid组件的滚动占位提供者。当框架预测在剩余帧预算内创建下一个网格项会导致超帧时，先为该项显示占位组件，真实网格项在UI线程分帧创建，以减少快速滚动时的丢帧。
+
+> **说明：**
+>
+> 真实网格项创建完成后会重新布局。布局遵循[GridItem](ts-container-griditem.md)的正常约束。替换占位组件时保持当前可见内容的位置不变。
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| provider | [PlaceholderProvider](#placeholderprovider) | 否   | 网格项的占位提供者，返回undefined表示该网格项不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。未设置此属性时，关闭滚动占位，Grid保持既有行为，并且不会影响[syncLoad](#syncload20)的行为。 |
+
+**示例：**
+
+<!--code_no_check-->
+```ts
+Grid() {
+  // 网格项内容。
+}
+.scrollPlaceholder((index: number): PlaceholderOptions | undefined => {
+  // id对应已注册的占位模板，size为占位的建议尺寸。
+  return { id: 'itemPlaceholder', size: { height: 100 } };
+})
+```
+
+### scrollPlaceholder
+
+scrollPlaceholder(provider: PlaceholderProvider | undefined)
+
+设置Grid组件的滚动占位提供者。当框架预测在剩余帧预算内创建下一个网格项会导致超帧时，先为该项显示占位组件，真实网格项在UI线程分帧创建，以减少快速滚动时的丢帧。
+
+> **说明：**
+>
+> 真实网格项创建完成后会重新布局。布局遵循[GridItem](ts-container-griditem.md)的正常约束。替换占位组件时保持当前可见内容的位置不变。
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Sta。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| provider | [PlaceholderProvider](#placeholderprovider) \| undefined | 是   | 网格项的占位提供者，返回undefined表示该网格项不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。未设置或设置为undefined时，关闭滚动占位，Grid保持既有行为，并且不会影响[syncLoad](#syncload20)的行为。 |
+
+**示例：**
+
+<!--code_no_check-->
+```ts
+Grid() {
+  // 网格项内容。
+}
+.scrollPlaceholder((index: int): PlaceholderOptions | undefined => {
+  // id对应已注册的占位模板，size为占位的建议尺寸。
+  return { id: 'itemPlaceholder', size: { height: 100 } };
+})
+```
+
+## PlaceholderProvider
+
+type PlaceholderProvider = import('../api/@ohos.arkui.placeholderRegister').PlaceholderProvider
+
+网格项占位信息的提供函数，供Grid的[scrollPlaceholder](#scrollplaceholder)属性使用。
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+| 类型 | 说明 |
+| ---- | ---- |
+| import('../api/@ohos.arkui.placeholderRegister').[PlaceholderProvider](../arkts-apis-placeholderregister.md#placeholderprovider) | 网格项占位信息的提供函数，供Grid的[scrollPlaceholder](#scrollplaceholder)属性使用。 |
+
 ## GridItemAlignment<sup>12+</sup>枚举说明
 
 GridItem的对齐方式枚举。
@@ -909,10 +1036,10 @@ GridItem的对齐方式枚举。
 
 > **说明：** 
 >
-> 1、只有可滚动的Grid中，设置STRETCH参数会生效，其他场景不生效。<br/>
-> 2、在Grid的一行中，如果每个GridItem都是大小规律的（只占一行一列），设置STRETCH参数会生效，存在跨行或跨列的GridItem的场景不生效。<br/>
-> 3、设置STRETCH后，只有不设置高度的GridItem才会以当前行中最高的GridItem作为自己的高度，设置过高度的GridItem高度不会变化。<br/>
-> 4、设置STRETCH后，Grid布局时会有额外的布局流程，可能会带来额外的性能开销。
+> 1. 只有可滚动的Grid中，设置STRETCH参数会生效，其他场景不生效。<br/>
+> 2. 在Grid的一行中，如果每个GridItem都是大小规律的（只占一行一列），设置STRETCH参数会生效，存在跨行或跨列的GridItem的场景不生效。<br/>
+> 3. 设置STRETCH后，只有不设置高度的GridItem才会以当前行中最高的GridItem作为自己的高度，设置过高度的GridItem高度不会变化。<br/>
+> 4. 设置STRETCH后，Grid布局时会有额外的布局流程，可能会带来额外的性能开销。
 
 ## GridDirection<sup>8+</sup>枚举说明
 
@@ -976,6 +1103,8 @@ ArkTS-Sta: onItemDragStart(event: OnItemDragStartCallback | undefined)
 拖拽浮起的GridItem可在应用窗口内移动，若需限制移动范围，可通过自定义手势实现，具体参考[示例16（实现GridItem自定义拖拽）](#示例16实现griditem自定义拖拽)。
 
 不支持拖动到Grid边缘时自动滚动，可使用通用拖拽实现，具体参考[示例17（通过拖拽事件实现GridItem拖拽）](#示例17通过拖拽事件实现griditem拖拽)。从API版本26.0.0开始，可以使用[ForEach](../../../ui/rendering-control/arkts-rendering-control-foreach.md)、[LazyForEach](../../../ui/rendering-control/arkts-rendering-control-lazyforeach.md)、[Repeat](../../../ui/rendering-control/arkts-new-rendering-control-repeat.md)的[onMove](./ts-universal-attributes-drag-sorting.md#onmove)接口实现该效果，参考[示例22（使用OnMove进行拖拽）](#示例22使用onmove进行拖拽)。它同时支持跨行跨列的GridItem的拖拽，但需注意Grid必须是可滚动的。
+
+使用onMove实现拖拽排序时，不建议在onMove回调中新增数据。onMove上报的起始索引号与目标索引号基于拖拽开始时的数据源，框架按同一批数据仅发生顺序变化的前提完成落位与布局推演；若在回调中增加数据条数，应用侧索引会与框架内部的拖拽顺序不一致，可能导致排序结果错位或落位动画异常。如确需新增数据，建议在拖拽流程结束、onMove回调执行完成后再进行。数据源修改的通用约束参考[onMove](./ts-universal-attributes-drag-sorting.md#onmove)。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -6315,3 +6444,229 @@ struct GridOnMoveExample {
 ```
 
 ![grid-onmove-drag](figures/grid-onmove-drag.gif)
+
+### 示例23（设置滚动吸附对齐）
+
+本示例通过[scrollSnapStrategy](#scrollsnapstrategy)接口设置ScrollSnapAlign.CENTER，使item在滚动结束时自动对齐到视口中央。
+
+从API版本26.1.0开始，新增scrollSnapStrategy接口。
+
+ArkTS-Dyn示例：
+
+GridDataSource说明及完整代码参考[示例2（可滚动Grid和滚动事件）](#示例2可滚动grid和滚动事件)。
+
+<!--code_no_check-->
+```ts
+// xxx.ets
+// 设置ScrollSnapAlign.CENTER，使item在滚动结束时自动对齐到视口中央
+import { GridDataSource } from './GridDataSource';
+
+@Entry
+@Component
+struct GridSnapExample {
+  numbers: GridDataSource = new GridDataSource([]);
+  scroller: Scroller = new Scroller();
+
+  aboutToAppear() {
+    let list: string[] = [];
+    for (let i = 0; i < 50; i++) {
+      list.push(i.toString());
+    }
+    this.numbers = new GridDataSource(list);
+  }
+
+  build() {
+    Column({ space: 5 }) {
+      Text('Grid').fontColor(0x000000).fontSize(16).width('90%')
+      Grid(this.scroller) {
+        LazyForEach(this.numbers, (item: string) => {
+          GridItem() {
+            Text(item)
+              .fontSize(20)
+              .backgroundColor(0xF9CF93)
+              .width('100%')
+              .height(150)
+              .textAlign(TextAlign.Center)
+          }
+        }, (index: number) => index.toString())
+      }
+      .columnsTemplate('1fr 1fr')
+      .columnsGap(10)
+      .rowsGap(20)
+      .height(400)
+      .scrollSnapStrategy(ScrollSnapAlign.CENTER)
+    }.width('100%').margin({ top: 5 })
+  }
+}
+```
+
+ArkTS-Sta示例：
+
+在同一页面目录创建以下两个文件。此示例使用独立的数据源实现，构造参数为子节点数量。
+
+```ts
+// GridDataSource.ets
+'use static';
+
+import { IDataSource, DataChangeListener } from '@ohos.arkui.component';
+
+// 此示例的数据固定不变，不需要发送数据变更通知。
+export class GridDataSource implements IDataSource<string> {
+  private items: string[] = [];
+  private listeners: DataChangeListener[] = [];
+
+  constructor(count: int) {
+    for (let index: int = 0; index < count; index++) {
+      this.items.push(index.toString());
+    }
+  }
+
+  totalCount(): int {
+    return this.items.length;
+  }
+
+  getData(index: int): string {
+    return this.items[index];
+  }
+
+  registerDataChangeListener(listener: DataChangeListener): void {
+    if (this.listeners.indexOf(listener) < 0) {
+      this.listeners.push(listener);
+    }
+  }
+
+  unregisterDataChangeListener(listener: DataChangeListener): void {
+    const index: int = this.listeners.indexOf(listener);
+    if (index >= 0) {
+      this.listeners.splice(index, 1);
+    }
+  }
+}
+```
+
+```ts
+// GridSnapExample.ets
+'use static';
+
+import {
+  Entry, Component, Column, ColumnOptions, Text, Grid, GridItem, LazyForEach,
+  Scroller, ScrollSnapAlign, TextAlign, Margin
+} from '@ohos.arkui.component';
+import { GridDataSource } from './GridDataSource';
+
+@Entry
+@Component
+struct GridSnapExample {
+  numbers: GridDataSource = new GridDataSource(50);
+  scroller: Scroller = new Scroller();
+
+  build() {
+    Column({ space: 5 } as ColumnOptions) {
+      Text('Grid').fontColor(0x000000).fontSize(16).width('90%')
+      Grid(this.scroller) {
+        LazyForEach(this.numbers, (item: string, index: int) => {
+          GridItem() {
+            Text(item)
+              .fontSize(20)
+              .backgroundColor(0xF9CF93)
+              .width('100%')
+              .height(150)
+              .textAlign(TextAlign.Center)
+          }
+        }, (item: string, index: int): string => item)
+      }
+      .columnsTemplate('1fr 1fr')
+      .columnsGap(10)
+      .rowsGap(20)
+      .height(400)
+      .scrollSnapStrategy(ScrollSnapAlign.CENTER)
+    }.width('100%').margin({ top: 5 } as Margin)
+  }
+}
+```
+
+![scrollSnapStrategy-grid](figures/scrollSnapStrategy-grid.gif)
+
+### 示例24（自定义滚动吸附位置）
+
+本示例通过实现[ScrollSnapOffsetProvider](ts-container-scrollable-common.md#scrollsnapoffsetprovider)接口，自定义Grid的吸附位置。每两行（240vp）一组，抛滑后沿原方向吸附。
+
+从API版本26.1.0开始，新增ScrollSnapOffsetProvider接口。
+
+ArkTS-Dyn示例：
+
+```ts
+// xxx.ets
+const ITEM_HEIGHT: number = 100;
+const ROW_GAP: number = 20;
+const SNAP_INTERVAL: number = 2 * (ITEM_HEIGHT + ROW_GAP);
+
+class GridSnapProvider implements ScrollSnapOffsetProvider {
+  private scroller: Scroller;
+
+  constructor(scroller: Scroller) {
+    this.scroller = scroller;
+  }
+
+  calculateApproachOffset(velocity: number, decayOffset: number): number {
+    // 返回距离大小，滚动方向由组件根据速度处理。
+    return velocity === 0 ? 0 : Math.min(decayOffset, SNAP_INTERVAL);
+  }
+
+  calculateSnapOffset(velocity: number): number {
+    const offset = this.scroller.currentOffset().yOffset;
+    const group = offset / SNAP_INTERVAL;
+    let targetGroup = Math.round(group);
+    if (velocity > 0) {
+      targetGroup = Math.ceil(group);
+    } else if (velocity < 0) {
+      targetGroup = Math.floor(group);
+    }
+    return Math.max(0, targetGroup * SNAP_INTERVAL);
+  }
+}
+
+@Entry
+@Component
+struct GridSnapProviderExample {
+  private scroller: Scroller = new Scroller();
+  private provider: ScrollSnapOffsetProvider = new GridSnapProvider(this.scroller);
+  private numbers: number[] = [];
+
+  aboutToAppear(): void {
+    for (let index = 0; index < 40; index++) {
+      this.numbers.push(index);
+    }
+  }
+
+  build() {
+    Column({ space: 8 }) {
+      Text('Grid').fontColor(0x000000).fontSize(16)
+      Grid(this.scroller) {
+        ForEach(this.numbers, (item: number) => {
+          GridItem() {
+            Text(item.toString())
+              .fontSize(20)
+              .width('100%')
+              .height('100%')
+              .textAlign(TextAlign.Center)
+          }
+          .height(ITEM_HEIGHT)
+          .backgroundColor(0xF9CF93)
+        }, (item: number) => item.toString())
+      }
+      .columnsTemplate('1fr 1fr')
+      .columnsGap(10)
+      .rowsGap(ROW_GAP)
+      .width('100%')
+      .height(400)
+      .backgroundColor(0xFAEEE0)
+      .scrollSnapStrategy(this.provider)
+    }
+    .width('100%')
+    .padding(16)
+  }
+}
+```
+
+![scrollSnapStrategy-provider-grid](figures/scrollSnapStrategy-provider-grid.gif)

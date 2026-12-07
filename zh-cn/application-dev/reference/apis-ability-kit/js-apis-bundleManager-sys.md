@@ -6,7 +6,7 @@
 <!--Tester: @memghaiyang-->
 <!--Adviser: @HelloCrease-->
 
-本模块提供应用信息查询能力，支持[BundleInfo](js-apis-bundleManager-bundleInfo.md)、[ApplicationInfo](js-apis-bundleManager-ApplicationInfo-sys.md)、[AbilityInfo](js-apis-bundleManager-abilityInfo.md)、[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)等信息的查询。
+本模块提供应用包管理能力，包括应用信息查询（支持[BundleInfo](js-apis-bundleManager-bundleInfo.md)、[ApplicationInfo](js-apis-bundleManager-ApplicationInfo-sys.md)、[AbilityInfo](js-apis-bundleManager-abilityInfo.md)、[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)等信息的查询）、应用与组件的启用和禁用状态管理、应用间共享HSP的备用模块使能状态设置与查询、缓存清理、动态图标管理、ABC文件校验与删除、数据迁移、备份数据恢复与删除等能力，适用于需要对应用包进行综合管理和运维的场景。
 
 > **说明：**
 >
@@ -24,18 +24,20 @@ import { bundleManager } from '@kit.AbilityKit';
 
 ## BundleFlag<sup>12+</sup>
 
-包信息标志，指示需要获取的包信息的内容，当前页面仅包含本模块的系统接口，其他公开类型参见[BundleFlag](./js-apis-bundleManager.md#bundleflag)。
+包信息标志，指示需要获取的包信息的内容，当前页面仅包含本模块的系统接口，其他公开类型参见[BundleFlag](js-apis-bundleManager.md#bundleflag)。
 
 **系统能力：** SystemCapability.BundleManager.BundleFramework.Core
 
+**系统接口：** 此接口为系统接口。
+
 | 名称                                         | 值         | 说明                                                         |
 | -------------------------------------------- | ---------- | ------------------------------------------------------------ |
-| GET_BUNDLE_INFO_ONLY_WITH_LAUNCHER_ABILITY   | 0x00001000 | 用于获取仅包含有桌面图标的应用的bundleInfo。它仅在[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口中生效。 <br/>**系统API：** 该标记仅支持在系统API中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
-| GET_BUNDLE_INFO_OF_ANY_USER                  | 0x00002000 | 用于获取任意用户安装的bundleInfo。它不能单独使用，需要与GET_BUNDLE_INFO_WITH_APPLICATION一起使用。它仅在[getBundleInfo](js-apis-bundleManager.md#bundlemanagergetbundleinfo14)、[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口生效。<br/>**系统API：** 该标记仅支持在系统API中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
-| GET_BUNDLE_INFO_EXCLUDE_CLONE                | 0x00004000 | 用于获取去除分身应用而仅包含主应用的bundleInfo。它仅在[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口中生效。 <br/>**系统API：** 该标记仅支持在系统API中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
-| GET_BUNDLE_INFO_WITH_CLOUD_KIT<sup>20+</sup> | 0x00008000 | 用于获取启用端云文件同步能力或者端云结构化数据同步能力的应用的bundleInfo。它仅在[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口中生效。 <br/>**系统API：** 该标记仅支持在系统API中使用。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
-| GET_BUNDLE_INFO_WITH_COMMON_CLONE  | 0x00080000 | 用于获取普通分身应用和主应用的bundleInfo。它仅在[getAllAppCloneBundleInfo](#bundlemanagergetallappclonebundleinfo12)接口中生效。 <br>**ArkTS-Dyn起始版本：** 26.0.0 <br>**ArkTS-Sta起始版本：** 26.0.0 <br/>**模型约束：** 该标记仅可在Stage模型下使用。<br/>**系统API：** 该标记仅支持在系统API中使用。|
-| GET_BUNDLE_INFO_WITH_SANDBOX_CLONE | 0x00100000 | 用于获取沙箱分身应用和主应用的bundleInfo。它仅在[getAllAppCloneBundleInfo](#bundlemanagergetallappclonebundleinfo12)接口中生效。 <br>**ArkTS-Dyn起始版本：** 26.0.0 <br>**ArkTS-Sta起始版本：** 26.0.0 <br/>**模型约束：** 该标记仅可在Stage模型下使用。<br/>**系统API：** 该标记仅支持在系统API中使用。|
+| GET_BUNDLE_INFO_OF_ANY_USER                  | 0x00002000 | 用于获取任意用户安装的bundleInfo。它不能单独使用，需要与GET_BUNDLE_INFO_WITH_APPLICATION一起使用。它仅在[getBundleInfo](js-apis-bundleManager.md#bundlemanagergetbundleinfo14)、[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口生效，并从API版本26.0.1开始在[getAllBundleInfoInstances](#bundlemanagergetallbundleinfoinstances)接口中生效。<br/>**系统接口：** 此接口为系统接口。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
+| GET_BUNDLE_INFO_EXCLUDE_CLONE                | 0x00004000 | 用于获取去除分身应用而仅包含主应用的bundleInfo。它仅在[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口中生效。 <br/>**系统接口：** 此接口为系统接口。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
+| GET_BUNDLE_INFO_WITH_CLOUD_KIT<sup>20+</sup> | 0x00008000 | 用于获取启用端云文件同步能力或者端云结构化数据同步能力的应用的bundleInfo。它仅在[getAllBundleInfo](#bundlemanagergetallbundleinfo)接口中生效。 <br/>**系统接口：** 此接口为系统接口。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
+| GET_BUNDLE_INFO_WITH_COMMON_CLONE  | 0x00080000 | 用于获取普通分身应用和主应用的bundleInfo。它仅在[getAllAppCloneBundleInfo](#bundlemanagergetallappclonebundleinfo12)接口中生效。 <br>**ArkTS-Dyn起始版本：** 26.0.0 <br>**ArkTS-Sta起始版本：** 26.0.0 <br/>**模型约束：** 该标记仅可在Stage模型下使用。<br/>**系统接口：** 此接口为系统接口。|
+| GET_BUNDLE_INFO_WITH_SANDBOX_CLONE | 0x00100000 | 用于获取沙箱分身应用和主应用的bundleInfo。它仅在[getAllAppCloneBundleInfo](#bundlemanagergetallappclonebundleinfo12)接口中生效。 <br>**ArkTS-Dyn起始版本：** 26.0.0 <br>**ArkTS-Sta起始版本：** 26.0.0 <br/>**模型约束：** 该标记仅可在Stage模型下使用。<br/>**系统接口：** 此接口为系统接口。|
+| GET_BUNDLE_INFO_OF_ALL_DEVICE_MODE | 0x00200000 | 用于获取任一设备模式下已安装的应用的bundleInfo。它仅在[getAllAppCloneBundleInfo](#bundlemanagergetallappclonebundleinfo12)、[getAllBundleInfo](#bundlemanagergetallbundleinfo)和[getAllBundleInfoInstances](#bundlemanagergetallbundleinfoinstances)接口中生效。<br/>**起始版本：** 26.0.1 <br/>**模型约束：** 该标记仅可在Stage模型下使用。<br/>**系统接口：** 此接口为系统接口。|
 
 ## ApplicationFlag
 
@@ -105,7 +107,7 @@ import { bundleManager } from '@kit.AbilityKit';
 | ENTERPRISE_NORMAL | 3    | 普通企业应用，只能通过企业MDM应用安装在企业设备上。    |
 | ENTERPRISE_MDM    | 4    | 企业MDM应用，只能安装在企业设备上。需要被激活[adminManager.enableAdmin](../apis-mdm-kit/js-apis-enterprise-adminManager-sys.md#adminmanagerenableadmin)后，才能安装普通企业应用。    |
 | OS_INTEGRATION    | 5    | 系统预置应用。    |
-| CROWDTESTING      | 6    | 众包测试应用，是由应用市场分发给部分用户，有一定的有效期的特定应用，系统检测到应用的有效期到期后，会通知用户到应用市场更新release版本的应用。    |
+| CROWDTESTING      | 6    | 众包测试应用，是由应用市场分发给部分用户的具有有效期的特定应用。系统检测到应用的有效期到期后，会通知用户到应用市场更新release版本的应用。    |
 | NONE              | 7    | 其他。           |
 
 ## ApplicationInfoFlag<sup>12+</sup>
@@ -142,6 +144,70 @@ import { bundleManager } from '@kit.AbilityKit';
 | MAIN_APP          | 1   | 默认使用主应用。 |
 | CLONE_APP         | 2   | 默认使用分身应用。 |
 
+## ApplicationReservedFlag
+ 
+应用保留标志位枚举，每一位标识相关的应用信息。
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+
+| 名称 | 值 | 说明 |
+| --------------- | --- | --- |
+| ENCRYPTED_APPLICATION | 0x00000001 | 表示该应用为加密应用。 |
+| ENCRYPTED_KEY_EXISTED | 0x00000002 | 表示该应用的加密密钥存在。 |
+
+## DeviceModeDistributionPolicy
+
+设备模式分发策略枚举，用于指定应用程序如何分发到设备上。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+
+| 名称 | 值 | 说明 |
+| --------------- | --- | --- |
+| UNSPECIFIED | 0 | 未指定设备模式分发策略。 |
+| MAIN_ONLY | 1 | 应用程序仅在主模式下可用。 |
+| SUB_ONLY | 2 | 应用程序仅在副模式下可用。 |
+| UNIVERSAL_IDENTICAL_PACKAGE | 3 | 应用程序在两种模式下都可用，具有相同的包体。 |
+| UNIVERSAL_DIFFERENT_PACKAGE | 4 | 应用程序在两种模式下都可用，具有不同的包体。 |
+| PARTIAL_COMPATIBLE_IDENTICAL_PACKAGE | 5 | 应用程序在不同模式之间部分兼容，具有相同的包体。 |
+| PARTIAL_COMPATIBLE_DIFFERENT_PACKAGE | 6 | 应用程序在不同模式之间部分兼容，具有不同的包体。 |
+| FULL_COMPATIBLE_IDENTICAL_PACKAGE | 7 | 应用程序在不同模式之间完全兼容，具有相同的包体。 |
+| FULL_COMPATIBLE_DIFFERENT_PACKAGE | 8 | 应用程序在不同模式之间完全兼容，具有不同的包体。 |
+
+## AppSandboxPolicy
+ 
+双模式（2in1/平板）场景下的应用沙箱策略。
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+
+| 名称 | 值 | 说明 |
+| --------------- | --- | --- |
+| SHARED_SANDBOX | 0 | 应用在不同模式中共享沙箱（默认）。 |
+| ISOLATED_SANDBOX | 1 | 应用在不同模式中隔离沙箱，各自有独立的沙箱。 |
+
 ## bundleManager.getApplicationInfo
 
 ArkTS-Dyn: getApplicationInfo(bundleName: string, appFlags: number, userId: number, callback: AsyncCallback\<ApplicationInfo>): void
@@ -168,7 +234,7 @@ ArkTS-Sta: getApplicationInfo(bundleName: string, appFlags: int, userId: int, ca
 | ---------- | ------ | ---- | ---------------------------- |
 | bundleName | string | 是   | 表示要查询的应用Bundle名称。 |
 | appFlags   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 指定返回的ApplicationInfo所包含的信息，具体取值及不同含义参考[ApplicationFlag](#applicationflag)。   |
-| userId     | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。  |
+| userId     | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。  |
 | callback | AsyncCallback\<[ApplicationInfo](js-apis-bundleManager-applicationInfo.md)> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的ApplicationInfo；否则为错误对象。 |
 
 **错误码：**
@@ -193,19 +259,21 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = 'com.example.myapplication';
 let appFlags = bundleManager.ApplicationFlag.GET_APPLICATION_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
   bundleManager.getApplicationInfo(bundleName, appFlags, userId, (err, data) => {
     if (err) {
-      hilog.error(0x0000, 'testTag', 'getApplicationInfo failed: %{public}s', err.message);
+      hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Code: %{public}d, message: %{public}s', err.code, err.message);
     } else {
       hilog.info(0x0000, 'testTag', 'getApplicationInfo successfully: %{public}s', JSON.stringify(data));
     }
   });
 } catch (err) {
+  let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'getApplicationInfo failed: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 
@@ -262,14 +330,15 @@ let appFlags = bundleManager.ApplicationFlag.GET_APPLICATION_INFO_WITH_PERMISSIO
 try {
   bundleManager.getApplicationInfo(bundleName, appFlags, (err, data) => {
     if (err) {
-      hilog.error(0x0000, 'testTag', 'getApplicationInfo failed: %{public}s', err.message);
+      hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Code: %{public}d, message: %{public}s', err.code, err.message);
     } else {
       hilog.info(0x0000, 'testTag', 'getApplicationInfo successfully: %{public}s', JSON.stringify(data));
     }
   });
 } catch (err) {
+  let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'getApplicationInfo failed: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 
@@ -305,7 +374,7 @@ ArkTS-Sta: getApplicationInfo(bundleName: string, appFlags: int, userId?: int): 
 
 | 类型                                                         | 说明                             |
 | ------------------------------------------------------------ | -------------------------------- |
-| Promise\<[ApplicationInfo](js-apis-bundleManager-applicationInfo.md)> | Promise对象。返回ApplicationInfo。 |
+| Promise\<[ApplicationInfo](js-apis-bundleManager-applicationInfo.md)> | Promise对象，返回查询到的应用信息。 |
 
 **错误码：**
 
@@ -330,17 +399,19 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = 'com.example.myapplication';
 let appFlags = bundleManager.ApplicationFlag.GET_APPLICATION_INFO_WITH_PERMISSION;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
   bundleManager.getApplicationInfo(bundleName, appFlags, userId).then((data) => {
     hilog.info(0x0000, 'testTag', 'getApplicationInfo successfully. Data: %{public}s', JSON.stringify(data));
   }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Cause: %{public}s', err.message);
+    hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Code: %{public}d, message: %{public}s', err.code, err.message);
   });
 } catch (err) {
+  let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Cause: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'getApplicationInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 ArkTS-Sta示例:
@@ -390,7 +461,7 @@ ArkTS-Sta: getAllBundleInfo(bundleFlags: int, userId: int, callback: AsyncCallba
 | 参数名     | 类型   | 必填 | 说明                                             |
 | ----------- | ------ | ---- | -------------------------------------------------- |
 | bundleFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 指定返回的BundleInfo所包含的信息，详情请参考[BundleFlag](js-apis-bundleManager.md#bundleflag)。 |
-| userId      | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。                      |
+| userId      | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。                      |
 | callback | AsyncCallback<Array\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)>> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的Array\<BundleInfo>；否则为错误对象。 |
 
 **错误码：**
@@ -412,6 +483,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleFlags = bundleManager.BundleFlag.GET_BUNDLE_INFO_WITH_REQUESTED_PERMISSION;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -515,7 +587,7 @@ ArkTS-Sta: getAllBundleInfo(bundleFlags: int, userId?: int): Promise<Array\<Bund
 
 | 类型                                                         | 说明                                |
 | ------------------------------------------------------------ | ----------------------------------- |
-| Promise<Array\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)>> | Promise对象。返回Array\<BundleInfo>。 |
+| Promise<Array\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)>> | Promise对象，返回查询到的应用包信息列表。 |
 
 **错误码：**
 
@@ -570,6 +642,75 @@ try {
 }
 ```
 
+## bundleManager.getAllBundleInfoInstances
+
+getAllBundleInfoInstances(bundleName: string, bundleFlags: number): Promise\<Array\<BundleInfo>>
+
+根据给定的bundleName和bundleFlags，获取系统中所有的BundleInfo。使用Promise异步回调。
+
+当bundleFlags中携带[GET_BUNDLE_INFO_OF_ALL_DEVICE_MODE](#bundleflag12)标记时，可获取应用在任一设备模式下的BundleInfo。
+
+**起始版本：** 26.0.1
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型   | 必填 | 说明                       |
+| ---------- | ------ | ---- | ---------------------------|
+| bundleName | string | 是   | 表示要查询的应用Bundle名称。 |
+| [bundleFlags](js-apis-bundleManager.md#bundleflag) | number | 是   | 表示用于指定要返回的BundleInfo对象中包含的信息的标志。 |
+
+**返回值：**
+
+| 类型                                                        | 说明                        |
+| ----------------------------------------------------------- | --------------------------- |
+| Promise<Array\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)>> | Promise对象。返回应用的全部BundleInfo列表。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息                            |
+| -------- | --------------------------------------|
+| 201 | Permission denied. |
+| 202 | Permission denied, non-system app called system api. |
+| 17700001 | The specified bundleName is not found. |
+
+**示例：**
+pengdongfa
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+let bundleName = 'com.example.myapplication';
+let bundleFlags = bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT |
+  bundleManager.BundleFlag.GET_BUNDLE_INFO_OF_ALL_DEVICE_MODE;
+
+try {
+  bundleManager.getAllBundleInfoInstances(bundleName, bundleFlags).then((res: Array<bundleManager.BundleInfo>) => {
+    let index = 0;
+    for (let item of res) {
+      hilog.info(0x0000, 'testTag', 'getAllBundleInfoInstances res: BundleInfo[%{public}d] = %{public}s', index++,
+        JSON.stringify(item));
+    }
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'getAllBundleInfoInstances failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getAllBundleInfoInstances failed. Cause: %{public}s', message);
+}
+```
+
 ## bundleManager.getAllApplicationInfo
 
 ArkTS-Dyn: getAllApplicationInfo(appFlags: number, userId: number, callback: AsyncCallback<Array\<ApplicationInfo>>): void
@@ -593,7 +734,7 @@ ArkTS-Sta: getAllApplicationInfo(appFlags: int, userId: int, callback: AsyncCall
 | 参数名  | 类型   | 必填 | 说明                                                      |
 | -------- | ------ | ---- | ----------------------------------------------------------- |
 | appFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 指定返回的ApplicationInfo所包含的信息，具体取值及不同含义参考[ApplicationFlag](#applicationflag)。                       |
-| userId   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。         |
+| userId   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。         |
 | callback | AsyncCallback<Array\<[ApplicationInfo](js-apis-bundleManager-applicationInfo.md)>> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的Array\<ApplicationInfo>；否则为错误对象。 |
 
 **错误码：**
@@ -615,6 +756,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let appFlags = bundleManager.ApplicationFlag.GET_APPLICATION_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -718,7 +860,7 @@ ArkTS-Sta: getAllApplicationInfo(appFlags: int, userId?: int): Promise<Array\<Ap
 
 | 类型                                                         | 说明                                     |
 | ------------------------------------------------------------ | ---------------------------------------- |
-| Promise<Array\<[ApplicationInfo](js-apis-bundleManager-applicationInfo.md)>> | Promise对象，返回Array\<ApplicationInfo>。 |
+| Promise<Array\<[ApplicationInfo](js-apis-bundleManager-applicationInfo.md)>> | Promise对象，返回查询到的所有应用信息列表。 |
 
 **错误码：**
 
@@ -799,7 +941,7 @@ ArkTS-Sta: queryAbilityInfo(want: Want, abilityFlags: int, userId: int, callback
 | ------------ | ------ | ---- | ------------------------------------------------------- |
 | want         | [Want](js-apis-app-ability-want.md)  | 是   | 表示包含要查询的应用Bundle名称的Want。                 |
 | abilityFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 指定返回的AbilityInfo所包含的信息，具体取值及不同含义参考[AbilityFlag](js-apis-bundleManager.md#abilityflag20)。                       |
-| userId       | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。                               |
+| userId       | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。                               |
 | callback | AsyncCallback<Array\<[AbilityInfo](js-apis-bundleManager-abilityInfo.md)>> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的Array\<AbilityInfo>；否则为错误对象。 |
 
 **错误码：**
@@ -820,15 +962,15 @@ ArkTS-Sta: queryAbilityInfo(want: Want, abilityFlags: int, userId: int, callback
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
-  bundleName: "com.example.myapplication",
+  bundleName: 'com.example.myapplication',
   abilityName: "EntryAbility"
 };
 
@@ -891,10 +1033,9 @@ ArkTS-Sta: queryAbilityInfo(want: Want, abilityFlags: int, callback: AsyncCallba
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -948,7 +1089,7 @@ ArkTS-Sta: queryAbilityInfo(want: Want, abilityFlags: int, userId?: int): Promis
 
 | 类型                                                         | 说明                                 |
 | ------------------------------------------------------------ | ------------------------------------ |
-| Promise<Array\<[AbilityInfo](js-apis-bundleManager-abilityInfo.md)>> | Promise对象，返回Array\<AbilityInfo>。 |
+| Promise<Array\<[AbilityInfo](js-apis-bundleManager-abilityInfo.md)>> | Promise对象，返回查询到的组件信息列表。 |
 
 **错误码：**
 
@@ -969,12 +1110,12 @@ ArkTS-Sta: queryAbilityInfo(want: Want, abilityFlags: int, userId?: int): Promis
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -994,10 +1135,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -1009,21 +1149,21 @@ try {
   bundleManager.queryAbilityInfo(want, abilityFlags).then((data) => {
     hilog.info(0x0000, 'testTag', 'queryAbilityInfo successfully. Data: %{public}s', JSON.stringify(data));
   }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Cause: %{public}s', err.message);
-  })
+    hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Code: %{public}d, message: %{public}s', err.code, err.message);
+  });
 } catch (err) {
+  let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Cause: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 代码中使用的bundleName、abilityName、useId需为应用实际的包名、Ability名称、用户ID。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -1047,10 +1187,9 @@ try {
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 代码中使用的bundleName、abilityName需为应用实际的包名、Ability名称。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -1122,12 +1261,12 @@ ArkTS-Sta: queryAbilityInfoSync(want: Want, abilityFlags: int, userId?: int): Ar
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -1145,10 +1284,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -1197,7 +1335,7 @@ ArkTS-Sta: queryAbilityInfo(wants: Array\<Want>, abilityFlags: int, userId?: int
 
 | 类型                                                         | 说明                                 |
 | ------------------------------------------------------------ | ------------------------------------ |
-| Promise<Array\<[AbilityInfo](js-apis-bundleManager-abilityInfo.md)>> | Promise对象，返回Array\<[AbilityInfo](js-apis-bundleManager-abilityInfo.md)>信息。 |
+| Promise<Array\<[AbilityInfo](js-apis-bundleManager-abilityInfo.md)>> | Promise对象，返回查询到的组件信息列表。 |
 
 **错误码：**
 
@@ -1218,12 +1356,12 @@ ArkTS-Sta: queryAbilityInfo(wants: Array\<Want>, abilityFlags: int, userId?: int
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication1",
@@ -1238,21 +1376,21 @@ try {
   bundleManager.queryAbilityInfo(wants, abilityFlags, userId).then((data) => {
     hilog.info(0x0000, 'testTag', 'queryAbilityInfo successfully. Data: %{public}s', JSON.stringify(data));
   }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Cause: %{public}s', err.message);
-  })
+    hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Code: %{public}d, message: %{public}s', err.code, err.message);
+  });
 } catch (err) {
+  let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Cause: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'queryAbilityInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 代码中使用的bundleName、abilityName、useId需为应用实际的包名、Ability名称、用户ID。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -1304,8 +1442,8 @@ ArkTS-Sta: queryExtensionAbilityInfo(want: Want, extensionAbilityType: Extension
 | want                  | [Want](js-apis-app-ability-want.md)                                                        | 是   | 表示包含要查询的应用Bundle名称的Want。                       |
 | extensionAbilityType  | [ExtensionAbilityType](js-apis-bundleManager.md#extensionabilitytype)                | 是   | 标识extensionAbility的类型。                                 |
 | extensionAbilityFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用于指定将返回的ExtensionAbilityInfo对象中包含的信息的标志，具体取值及不同含义参考[ExtensionAbilityFlag](#extensionabilityflag)。    |
-| userId                | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。                                                 |
-| callback              | AsyncCallback<Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)>> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到Array\<ExtensionAbilityInfo>；否则为错误对象。 |
+| userId                | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。                                                 |
+| callback              | AsyncCallback<Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)>> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的Array\<ExtensionAbilityInfo>；否则为错误对象。 |
 
 **错误码：**
 
@@ -1324,13 +1462,13 @@ ArkTS-Sta: queryExtensionAbilityInfo(want: Want, extensionAbilityType: Extension
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -1378,7 +1516,7 @@ ArkTS-Sta: queryExtensionAbilityInfo(want: Want, extensionAbilityType: Extension
 | want                  | [Want](js-apis-app-ability-want.md)                                                        | 是   | 表示包含要查询的应用Bundle名称的Want。                       |
 | extensionAbilityType  | [ExtensionAbilityType](js-apis-bundleManager.md#extensionabilitytype)                | 是   | 标识extensionAbility的类型。                                 |
 | extensionAbilityFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用于指定将返回的ExtensionAbilityInfo对象中包含的信息的标志，具体取值及不同含义参考[ExtensionAbilityFlag](#extensionabilityflag)。    |
-| callback              | AsyncCallback<Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)>> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到Array\<ExtensionAbilityInfo>；否则为错误对象。 |
+| callback              | AsyncCallback<Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)>> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的Array\<ExtensionAbilityInfo>；否则为错误对象。 |
 
 **错误码：**
 
@@ -1396,10 +1534,9 @@ ArkTS-Sta: queryExtensionAbilityInfo(want: Want, extensionAbilityType: Extension
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1455,7 +1592,7 @@ ArkTS-Sta: queryExtensionAbilityInfo(want: Want, extensionAbilityType: Extension
 
 | 类型                                                         | 说明                                          |
 | ------------------------------------------------------------ | --------------------------------------------- |
-| Promise<Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)>> | Promise对象，返回Array\<ExtensionAbilityInfo>。 |
+| Promise<Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)>> | Promise对象，返回查询到的扩展组件信息列表。 |
 
 **错误码：**
 
@@ -1475,13 +1612,13 @@ ArkTS-Sta: queryExtensionAbilityInfo(want: Want, extensionAbilityType: Extension
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -1501,10 +1638,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1517,21 +1653,21 @@ try {
   bundleManager.queryExtensionAbilityInfo(want, extensionAbilityType, extensionFlags).then((data) => {
     hilog.info(0x0000, 'testTag', 'queryExtensionAbilityInfo successfully. Data: %{public}s', JSON.stringify(data));
   }).catch((err: BusinessError) => {
-    hilog.error(0x0000, 'testTag', 'queryExtensionAbilityInfo failed. Cause: %{public}s', err.message);
-  })
+    hilog.error(0x0000, 'testTag', 'queryExtensionAbilityInfo failed. Code: %{public}d, message: %{public}s', err.code, err.message);
+  });
 } catch (err) {
+  let code = (err as BusinessError).code;
   let message = (err as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'queryExtensionAbilityInfo failed. Cause: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'queryExtensionAbilityInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 // 代码中使用的bundleName、abilityName、useId需为应用实际的包名、Ability名称、用户ID。
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
@@ -1558,10 +1694,9 @@ try {
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
 let want: Want = {
@@ -1615,7 +1750,7 @@ ArkTS-Sta: queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: Exten
 
 | 类型                                                         | 说明                                          |
 | ------------------------------------------------------------ | --------------------------------------------- |
-| Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)> | 返回查询到的ExtensionAbility信息列表。 |
+| Array\<[ExtensionAbilityInfo](js-apis-bundleManager-extensionAbilityInfo.md)> | 同步返回查询到的扩展组件信息列表。 |
 
 **错误码：**
 
@@ -1634,13 +1769,13 @@ ArkTS-Sta: queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: Exten
 **示例：**
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -1658,10 +1793,9 @@ try {
 ```
 
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let extensionAbilityType = bundleManager.ExtensionAbilityType.FORM;
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
@@ -1770,7 +1904,7 @@ ArkTS-Sta: getBundleArchiveInfo(hapFilePath: string,  bundleFlags: int): Promise
 
 | 类型                                                        | 说明                        |
 | ----------------------------------------------------------- | --------------------------- |
-| Promise\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)> | Promise对象，返回BundleInfo。 |
+| Promise\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)> | Promise对象，返回查询到的应用包信息。 |
 
 **错误码：**
 
@@ -1881,7 +2015,7 @@ let hapFilePath = "/data/xxx/test.hap";
 let bundleFlags = bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT;
 
 try {
-  let data = bundleManager.getBundleArchiveInfoSync(hapFilePath, bundleFlags)
+  let data = bundleManager.getBundleArchiveInfoSync(hapFilePath, bundleFlags);
   hilog.info(0x0000, 'testTag', 'getBundleArchiveInfoSync successfully. Data: %{public}s', JSON.stringify(data));
 } catch (err) {
   let message = (err as BusinessError).message;
@@ -2273,7 +2407,7 @@ try {
 
 setApplicationEnabled(bundleName: string, isEnabled: boolean, callback: AsyncCallback\<void>): void
 
-设置指定应用的禁用或使能状态。使用callback异步回调。
+设置指定应用的禁用或启用状态。使用callback异步回调。适用于企业设备管理中禁用不合规应用、家长控制中限制特定应用使用等场景。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2290,8 +2424,8 @@ setApplicationEnabled(bundleName: string, isEnabled: boolean, callback: AsyncCal
 | 参数名      | 类型    | 必填 | 说明                                  |
 | ---------- | ------- | ---- | ------------------------------------- |
 | bundleName | string  | 是   | 指定应用的bundleName。                |
-| isEnabled  | boolean | 是   | 值为true表示使能，值为false表示禁用。 |
-| callback | AsyncCallback\<void> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当设置应用禁用或使能状态成功时，err为undefined，否则为错误对象。 |
+| isEnabled  | boolean | 是   | 值为true表示启用，值为false表示禁用。 |
+| callback | AsyncCallback\<void> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当设置应用禁用或启用状态成功时，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -2331,7 +2465,7 @@ try {
 
 setApplicationEnabled(bundleName: string, isEnabled: boolean): Promise\<void>
 
-设置指定应用的禁用或使能状态。使用Promise异步回调。
+设置指定应用的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2348,7 +2482,7 @@ setApplicationEnabled(bundleName: string, isEnabled: boolean): Promise\<void>
 | 参数名      | 类型    | 必填 | 说明                                  |
 | ---------- | ------- | ---- | ------------------------------------- |
 | bundleName | string  | 是   | 表示应用程序的bundleName。            |
-| isEnabled  | boolean | 是   | 值为true表示使能，值为false表示禁用。 |
+| isEnabled  | boolean | 是   | 值为true表示启用，值为false表示禁用。 |
 
 **返回值：**
 
@@ -2416,7 +2550,7 @@ ArkTS-Dyn: setApplicationEnabled(bundleName: string, appIndex: number, isEnabled
 
 ArkTS-Sta: setApplicationEnabled(bundleName: string, appIndex: int, isEnabled: boolean): Promise\<void>
 
-设置指定应用或分身应用的禁用或使能状态。使用Promise异步回调。
+设置指定应用或分身应用的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2433,8 +2567,8 @@ ArkTS-Sta: setApplicationEnabled(bundleName: string, appIndex: int, isEnabled: b
 | 参数名      | 类型    | 必填 | 说明                                  |
 | ---------- | ------- | ---- | ------------------------------------- |
 | bundleName | string  | 是   | 表示应用程序的bundleName。            |
-| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。<br> appIndex为0时，表示设置主应用的禁用或使能状态。appIndex大于0时，表示设置指定分身应用的禁用或使能状态。              |
-| isEnabled  | boolean | 是   | 值为true表示使能，值为false表示禁用。 |
+| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。<br> appIndex为0时，表示设置主应用的禁用或启用状态。appIndex大于0时，表示设置指定分身应用的禁用或启用状态。              |
+| isEnabled  | boolean | 是   | 值为true表示启用，值为false表示禁用。 |
 
 **返回值：**
 
@@ -2500,7 +2634,7 @@ try {
 
 setApplicationEnabledSync(bundleName: string, isEnabled: boolean): void
 
-以同步方法设置指定应用的禁用或使能状态。
+以同步方法设置指定应用的禁用或启用状态。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2517,7 +2651,7 @@ setApplicationEnabledSync(bundleName: string, isEnabled: boolean): void
 | 参数名      | 类型    | 必填 | 说明                                  |
 | ---------- | ------- | ---- | ------------------------------------- |
 | bundleName | string  | 是   | 指定应用的bundleName。                |
-| isEnabled  | boolean | 是   | 值为true表示使能，值为false表示禁用。 |
+| isEnabled  | boolean | 是   | 值为true表示启用，值为false表示禁用。 |
 
 **错误码：**
 
@@ -2552,7 +2686,7 @@ try {
 
 setAbilityEnabled(info: AbilityInfo, isEnabled: boolean, callback: AsyncCallback\<void>): void
 
-设置指定组件的禁用或使能状态。使用callback异步回调。
+设置指定组件的禁用或启用状态。使用callback异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2569,8 +2703,8 @@ setAbilityEnabled(info: AbilityInfo, isEnabled: boolean, callback: AsyncCallback
 | 参数名    | 类型        | 必填 | 说明                                  |
 | -------- | ----------- | ---- | ------------------------------------- |
 | info     | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 需要被设置的组件。              |
-| isEnabled| boolean     | 是   | 值为true表示使能，值为false表示禁用。 |
-| callback | AsyncCallback\<void> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当设置组件禁用或使能状态成功时，err为undefined，否则为错误对象。 |
+| isEnabled| boolean     | 是   | 值为true表示启用，值为false表示禁用。 |
+| callback | AsyncCallback\<void> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当设置组件禁用或启用状态成功时，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -2588,12 +2722,12 @@ setAbilityEnabled(info: AbilityInfo, isEnabled: boolean, callback: AsyncCallback
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -2624,10 +2758,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 开发者需根据实际工程更新userId、bundleName和abilityName。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -2661,7 +2794,7 @@ try {
 
 setAbilityEnabled(info: AbilityInfo, isEnabled: boolean): Promise\<void>
 
-设置指定组件的禁用或使能状态。使用Promise异步回调。
+设置指定组件的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2678,7 +2811,7 @@ setAbilityEnabled(info: AbilityInfo, isEnabled: boolean): Promise\<void>
 | 参数名    | 类型        | 必填 | 说明                                  |
 | -------- | ----------- | ---- | ------------------------------------- |
 | info     | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 需要被设置的组件。                   |
-| isEnabled| boolean     | 是   | 值为true表示使能，值为false表示禁用。 |
+| isEnabled| boolean     | 是   | 值为true表示启用，值为false表示禁用。 |
 
 **返回值：**
 
@@ -2702,12 +2835,12 @@ setAbilityEnabled(info: AbilityInfo, isEnabled: boolean): Promise\<void>
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -2736,10 +2869,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 开发者需根据实际工程更新userId、bundleName和abilityName。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -2773,7 +2905,7 @@ ArkTS-Dyn: setAbilityEnabled(info: AbilityInfo, appIndex: number, isEnabled: boo
 
 ArkTS-Sta: setAbilityEnabled(info: AbilityInfo, appIndex: int, isEnabled: boolean): Promise\<void>
 
-设置指定应用或分身应用组件的禁用或使能状态。使用Promise异步回调。
+设置指定应用或分身应用组件的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2790,8 +2922,8 @@ ArkTS-Sta: setAbilityEnabled(info: AbilityInfo, appIndex: int, isEnabled: boolea
 | 参数名    | 类型        | 必填 | 说明                                  |
 | -------- | ----------- | ---- | ------------------------------------- |
 | info     | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 需要被设置的组件。                   |
-| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。<br> appIndex为0时，表示设置主应用组件的禁用或使能状态。appIndex大于0时，表示设置指定分身应用组件的禁用或使能状态。            |
-| isEnabled| boolean     | 是   | 值为true表示使能，值为false表示禁用。 |
+| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。<br> appIndex为0时，表示设置主应用组件的禁用或启用状态。appIndex大于0时，表示设置指定分身应用组件的禁用或启用状态。            |
+| isEnabled| boolean     | 是   | 值为true表示启用，值为false表示禁用。 |
 
 **返回值：**
 
@@ -2816,12 +2948,12 @@ ArkTS-Sta: setAbilityEnabled(info: AbilityInfo, appIndex: int, isEnabled: boolea
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -2850,10 +2982,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 代码中使用的bundleName、abilityName、useId需为应用实际的包名、Ability名称、用户ID。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -2885,7 +3016,7 @@ try {
 
 setAbilityEnabledSync(info: AbilityInfo, isEnabled: boolean): void
 
-以同步方法设置指定组件的禁用或使能状态。
+以同步方法设置指定组件的禁用或启用状态。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2902,7 +3033,7 @@ setAbilityEnabledSync(info: AbilityInfo, isEnabled: boolean): void
 | 参数名    | 类型        | 必填 | 说明                                  |
 | -------- | ----------- | ---- | ------------------------------------- |
 | info     | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 需要被设置的组件。              |
-| isEnabled| boolean     | 是   | 值为true表示使能，值为false表示禁用。 |
+| isEnabled| boolean     | 是   | 值为true表示启用，值为false表示禁用。 |
 
 **错误码：**
 
@@ -2920,12 +3051,12 @@ setAbilityEnabledSync(info: AbilityInfo, isEnabled: boolean): void
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -2956,10 +3087,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 开发者需根据实际工程更新userId、bundleName和abilityName。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -2993,7 +3123,7 @@ try {
 
 isApplicationEnabled(bundleName: string, callback: AsyncCallback\<boolean>): void
 
-获取指定应用的禁用或使能状态。使用callback异步回调。
+获取指定应用的禁用或启用状态。使用callback异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3008,7 +3138,7 @@ isApplicationEnabled(bundleName: string, callback: AsyncCallback\<boolean>): voi
 | 参数名      | 类型   | 必填 | 说明                       |
 | ---------- | ------ | ---- | -------------------------- |
 | bundleName | string | 是   | 表示应用程序的bundleName。 |
-| callback | AsyncCallback\<boolean> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，返回true表示当前应用为使能状态，返回false表示应用为禁用状态。 |
+| callback | AsyncCallback\<boolean> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，返回true表示当前应用为启用状态，返回false表示应用为禁用状态。 |
 
 **错误码：**
 
@@ -3047,7 +3177,7 @@ try {
 
 isApplicationEnabled(bundleName: string): Promise\<boolean>
 
-获取指定应用的禁用或使能状态。使用Promise异步回调。
+获取指定应用的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3067,7 +3197,7 @@ isApplicationEnabled(bundleName: string): Promise\<boolean>
 
 | 类型              | 说明                                                         |
 | ----------------- | ------------------------------------------------------------ |
-| Promise\<boolean> | Promise对象，返回true表示当前应用为使能状态，返回false表示当前应用为禁用状态。 |
+| Promise\<boolean> | Promise对象，返回true表示当前应用为启用状态，返回false表示当前应用为禁用状态。 |
 
 **错误码：**
 
@@ -3128,7 +3258,7 @@ ArkTS-Dyn: isApplicationEnabled(bundleName: string, appIndex: number): Promise\<
 
 ArkTS-Sta: isApplicationEnabled(bundleName: string, appIndex: int): Promise\<boolean>
 
-获取指定应用或分身应用的禁用或使能状态。使用Promise异步回调。
+获取指定应用或分身应用的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3143,13 +3273,13 @@ ArkTS-Sta: isApplicationEnabled(bundleName: string, appIndex: int): Promise\<boo
 | 参数名      | 类型   | 必填 | 说明                       |
 | ---------- | ------ | ---- | -------------------------- |
 | bundleName | string | 是   | 表示应用程序的bundleName。  |
-| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。<br> appIndex为0时，表示获取主应用的禁用或使能状态。appIndex大于0时，表示获取指定分身应用的禁用或使能状态。            |
+| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。<br> appIndex为0时，表示获取主应用的禁用或启用状态。appIndex大于0时，表示获取指定分身应用的禁用或启用状态。            |
 
 **返回值：**
 
 | 类型              | 说明                                                         |
 | ----------------- | ------------------------------------------------------------ |
-| Promise\<boolean> | Promise对象，返回true表示当前应用为使能状态，返回false表示当前应用为禁用状态。 |
+| Promise\<boolean> | Promise对象，返回true表示当前应用为启用状态，返回false表示当前应用为禁用状态。 |
 
 **错误码：**
 
@@ -3208,7 +3338,7 @@ try {
 
 isApplicationEnabledSync(bundleName: string): boolean
 
-以同步方法获取指定应用的禁用或使能状态。
+以同步方法获取指定应用的禁用或启用状态。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3228,7 +3358,7 @@ isApplicationEnabledSync(bundleName: string): boolean
 
 | 类型    | 说明                                                         |
 | ------- | ------------------------------------------------------------ |
-| boolean | 返回true表示当前应用为使能状态，返回false表示当前应用为禁用状态。 |
+| boolean | 返回true表示当前应用为启用状态，返回false表示当前应用为禁用状态。 |
 
 **错误码：**
 
@@ -3262,7 +3392,7 @@ try {
 
 isAbilityEnabled(info: AbilityInfo, callback: AsyncCallback\<boolean>): void
 
-获取指定组件的禁用或使能状态。使用callback异步回调。
+获取指定组件的禁用或启用状态。使用callback异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3276,8 +3406,8 @@ isAbilityEnabled(info: AbilityInfo, callback: AsyncCallback\<boolean>): void
 
 | 参数名 | 类型        | 必填 | 说明                        |
 | ---- | ----------- | ---- | --------------------------- |
-| info | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 表示关于检查ability的信息。 |
-| callback | AsyncCallback\<boolean> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，返回true表示当前应用组件为使能状态，返回false表示应用组件为禁用状态。 |
+| info | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 要查询的ability信息。 |
+| callback | AsyncCallback\<boolean> | 是 | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，返回true表示当前应用组件为启用状态，返回false表示应用组件为禁用状态。 |
 
 **错误码：**
 
@@ -3294,12 +3424,12 @@ isAbilityEnabled(info: AbilityInfo, callback: AsyncCallback\<boolean>): void
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -3330,10 +3460,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 开发者需根据实际工程更新userId、bundleName和abilityName。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -3367,7 +3496,7 @@ try {
 
 isAbilityEnabled(info: AbilityInfo): Promise\<boolean>
 
-获取指定组件的禁用或使能状态。使用Promise异步回调。
+获取指定组件的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3387,7 +3516,7 @@ isAbilityEnabled(info: AbilityInfo): Promise\<boolean>
 
 | 类型              | 说明                                                         |
 | ----------------- | ------------------------------------------------------------ |
-| Promise\<boolean> | Promise对象，返回true表示当前应用组件为使能状态，返回false表示当前应用组件为禁用状态。 |
+| Promise\<boolean> | Promise对象，返回true表示当前应用组件为启用状态，返回false表示当前应用组件为禁用状态。 |
 
 **错误码：**
 
@@ -3404,12 +3533,12 @@ isAbilityEnabled(info: AbilityInfo): Promise\<boolean>
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -3438,10 +3567,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 开发者需根据实际工程更新userId、bundleName和abilityName。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -3475,7 +3603,7 @@ ArkTS-Dyn: isAbilityEnabled(info: AbilityInfo, appIndex: number): Promise\<boole
 
 ArkTS-Sta: isAbilityEnabled(info: AbilityInfo, appIndex: int): Promise\<boolean>
 
-获取应用或指定分身应用组件的禁用或使能状态。使用Promise异步回调。
+获取应用或指定分身应用组件的禁用或启用状态。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3490,13 +3618,13 @@ ArkTS-Sta: isAbilityEnabled(info: AbilityInfo, appIndex: int): Promise\<boolean>
 | 参数名 | 类型        | 必填 | 说明                        |
 | ---- | ----------- | ---- | --------------------------- |
 | info | [AbilityInfo](js-apis-bundleManager-abilityInfo.md) | 是   | 表示关于检查ability的信息。 |
-| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。 <br> appIndex为0时，表示获取主应用组件的禁用或使能状态。appIndex大于0时，表示获取指定分身应用组件的禁用或使能状态。           |
+| appIndex   | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示分身应用的索引。 <br> appIndex为0时，表示获取主应用组件的禁用或启用状态。appIndex大于0时，表示获取指定分身应用组件的禁用或启用状态。           |
 
 **返回值：**
 
 | 类型              | 说明                                                         |
 | ----------------- | ------------------------------------------------------------ |
-| Promise\<boolean> | Promise对象，返回true表示当前应用组件为使能状态，返回false表示当前应用组件为禁用状态。 |
+| Promise\<boolean> | Promise对象，返回true表示当前应用组件为启用状态，返回false表示当前应用组件为禁用状态。 |
 
 **错误码：**
 
@@ -3514,12 +3642,12 @@ ArkTS-Sta: isAbilityEnabled(info: AbilityInfo, appIndex: int): Promise\<boolean>
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -3548,10 +3676,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 代码中使用的bundleName、abilityName、useId需为应用实际的包名、Ability名称、用户ID。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -3583,7 +3710,7 @@ try {
 
 isAbilityEnabledSync(info: AbilityInfo): boolean
 
-以同步方法获取指定组件的禁用或使能状态。
+以同步方法获取指定组件的禁用或启用状态。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3603,7 +3730,7 @@ isAbilityEnabledSync(info: AbilityInfo): boolean
 
 | 类型    | 说明                                                                 |
 | ------- | ------------------------------------------------------------------- |
-| boolean | 返回true表示当前应用组件为使能状态，返回false表示当前应用组件为禁用状态。 |
+| boolean | 返回true表示当前应用组件为启用状态，返回false表示当前应用组件为禁用状态。 |
 
 **错误码：**
 
@@ -3620,12 +3747,12 @@ isAbilityEnabledSync(info: AbilityInfo): boolean
 
 ArkTS-Dyn示例:
 ```ts
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName: "com.example.myapplication",
@@ -3656,10 +3783,9 @@ ArkTS-Sta示例:
 ```ts
 'use static'
 
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 // 开发者需根据实际工程更新userId、bundleName和abilityName。
 let abilityFlags = bundleManager.AbilityFlag.GET_ABILITY_INFO_DEFAULT;
 let userId = 100;
@@ -3695,7 +3821,7 @@ ArkTS-Dyn: getLaunchWantForBundle(bundleName: string, userId: number, callback: 
 
 ArkTS-Sta: getLaunchWantForBundle(bundleName: string, userId: int, callback: AsyncCallback\<Want>): void
 
-根据给定的bundleName和userId获取用于启动应用程序的Want参数。使用callback异步回调。
+根据给定的bundleName和userId获取用于启动应用程序的Want参数（该Want指向应用的主入口Ability）。使用callback异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -3712,7 +3838,7 @@ ArkTS-Sta: getLaunchWantForBundle(bundleName: string, userId: int, callback: Asy
 | 参数名     | 类型                 | 必填 | 说明                                                         |
 | ---------- | -------------------- | ---- | ------------------------------------------------------------ |
 | bundleName | string               | 是   | 表示应用程序的bundleName。                                     |
-| userId     | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。                                                   |
+| userId     | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。                                                   |
 | callback   | AsyncCallback\<Want> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的Want；否则为错误对象。 |
 
 **错误码：**
@@ -3736,6 +3862,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = 'com.example.myapplication';
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -3839,7 +3966,7 @@ ArkTS-Sta: getLaunchWantForBundle(bundleName: string, userId?: int): Promise\<Wa
 
 | 类型           | 说明                      |
 | -------------- | ------------------------- |
-| Promise\<Want> | Promise对象，返回Want对象。 |
+| Promise\<Want> | Promise对象，返回用于启动应用的Want参数。 |
 
 **错误码：**
 
@@ -3863,6 +3990,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = 'com.example.myapplication';
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -4060,7 +4188,7 @@ getPermissionDefSync(permissionName: string): PermissionDef;
 
 | 类型                                                         | 说明                                       |
 | ------------------------------------------------------------ | ------------------------------------------ |
-|[PermissionDef](js-apis-bundleManager-permissionDef-sys.md) | 返回查询到的权限定义结构体PermissionDef信息。 |
+|[PermissionDef](js-apis-bundleManager-permissionDef-sys.md) | 返回查询到的权限定义信息。 |
 
 **错误码：**
 
@@ -4347,7 +4475,7 @@ ArkTS-Sta: getApplicationInfoSync(bundleName: string, applicationFlags: int, use
 | ----------- | ------ | ---- | ----------------------------------------------------------|
 | bundleName  | string | 是   | 表示应用程序的bundleName。                                  |
 | applicationFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用于指定将返回的ApplicationInfo对象中包含的信息，具体取值及不同含义参考[ApplicationFlag](#applicationflag)。       |
-| userId      | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。                                         |
+| userId      | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。                                         |
 
 **返回值：**
 
@@ -4377,6 +4505,7 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = 'com.example.myapplication';
 let applicationFlags = bundleManager.ApplicationFlag.GET_APPLICATION_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -4602,6 +4731,193 @@ try {
 }
 ```
 
+## bundleManager.setAlternateModuleEnabled
+
+setAlternateModuleEnabled(bundleName: string, moduleName: string, versionCode: long, isEnabled: boolean): Promise\<void>
+
+启用或禁用备用模块。使用Promise异步回调。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.INSTALL_BUNDLE
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**并发能力：** 支持并发调用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ---- | ------ |
+| bundleName | string | 是 | 共享HSP提供方的包名，不能为空。 |
+| moduleName | string | 是 | 共享HSP模块名，不能为空。 |
+| versionCode | long | 是 | 已安装共享HSP的版本号，取值为0~2147483647的整数，可通过[getAllSharedBundleInfo](#bundlemanagergetallsharedbundleinfo10)获取。 |
+| isEnabled | boolean | 是 | 是否使能备用模块。true表示使能备用模块，false表示禁用备用模块。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------ | ------ |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息 |
+| ------ | ------ |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17700001 | The specified bundle is not found. |
+| 17700002 | The specified module is not existed. |
+| 17700096 | The specified version of the module is not found. |
+| 17700101 | Bundle manager service exception. |
+
+**示例：**
+
+示例中的包名、模块名和版本号需要替换为已安装且完成配对的共享HSP业务模块信息。
+
+ArkTS-Dyn示例:
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+try {
+    bundleManager.setAlternateModuleEnabled('com.example.sharedlibrary', 'library', 1, true).then(() => {
+    hilog.info(0x0000, 'testTag', 'setAlternateModuleEnabled successfully');
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'setAlternateModuleEnabled failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'setAlternateModuleEnabled failed. Cause: %{public}s', message);
+}
+
+```
+
+ArkTS-Sta示例:
+
+```ts
+'use static'
+
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+try {
+    bundleManager.setAlternateModuleEnabled('com.example.sharedlibrary', 'library', 1, true).then(() => {
+    hilog.info(0x0000, 'testTag', 'setAlternateModuleEnabled successfully');
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'setAlternateModuleEnabled failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'setAlternateModuleEnabled failed. Cause: %{public}s', message);
+}
+
+```
+
+## bundleManager.isAlternateModuleEnabled
+
+isAlternateModuleEnabled(bundleName: string, moduleName: string, versionCode: long): Promise\<boolean>
+
+查询备用模块使能状态。使用Promise异步回调。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**并发能力：** 支持并发调用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ---- | ------ |
+| bundleName | string | 是 | 共享HSP提供方的包名，不能为空。 |
+| moduleName | string | 是 | 共享HSP模块名，不能为空。 |
+| versionCode | long | 是 | 已安装共享HSP的版本号，取值为0~2147483647的整数，可通过[getAllSharedBundleInfo](#bundlemanagergetallsharedbundleinfo10)获取。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| ------ | ------ |
+| Promise\<boolean> | Promise对象。返回true表示备用模块已使能，返回false表示备用模块已禁用。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息 |
+| ------ | ------ |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17700001 | The specified bundle is not found. |
+| 17700002 | The specified module is not existed. |
+| 17700096 | The specified version of the module is not found. |
+| 17700101 | Bundle manager service exception. |
+
+**示例：**
+
+示例中的包名、模块名和版本号需要替换为实际查询的共享HSP业务模块信息。
+
+ArkTS-Dyn示例:
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+try {
+  bundleManager.isAlternateModuleEnabled('com.example.sharedlibrary', 'library', 1).then((data) => {
+    hilog.info(0x0000, 'testTag', 'isAlternateModuleEnabled %{public}d', data);
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'isAlternateModuleEnabled failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'isAlternateModuleEnabled failed. Cause: %{public}s', message);
+}
+
+```
+
+ArkTS-Sta示例:
+
+```ts
+'use static'
+
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+try {
+  bundleManager.isAlternateModuleEnabled('com.example.sharedlibrary', 'library', 1).then((data: boolean) => {
+    hilog.info(0x0000, 'testTag', 'isAlternateModuleEnabled %{public}d', data);
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'isAlternateModuleEnabled failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'isAlternateModuleEnabled failed. Cause: %{public}s', message);
+}
+
+```
+
 ## bundleManager.getAllSharedBundleInfo<sup>10+</sup>
 
 getAllSharedBundleInfo(callback: AsyncCallback\<Array\<SharedBundleInfo\>\>): void
@@ -4622,7 +4938,7 @@ getAllSharedBundleInfo(callback: AsyncCallback\<Array\<SharedBundleInfo\>\>): vo
 
 | 参数名   | 类型                                                         | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| callback | AsyncCallback\<Array\<[SharedBundleInfo](js-apis-bundleManager-sharedBundleInfo-sys.md)\>\> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取所有的共享包信息。 |
+| callback | AsyncCallback\<Array\<[SharedBundleInfo](js-apis-bundleManager-sharedBundleInfo-sys.md)\>\> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为获取到的所有的共享包信息。 |
 
 **错误码：**
 
@@ -4808,7 +5124,7 @@ ArkTS-Sta: getAppProvisionInfo(bundleName: string, userId: int, callback: AsyncC
 | 参数名   | 类型                                                         | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | bundleName | string | 是   | 指定应用的bundleName。 |
-| userId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 指定用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。 |
+| userId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 指定用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，取值范围：大于等于0的整数。 |
 | callback | AsyncCallback\<[AppProvisionInfo](js-apis-bundleManager-AppProvisionInfo-sys.md)\> | 是   | [AsyncCallback](../apis-basic-services-kit/js-apis-base.md#asynccallback)，当获取成功时，err为undefined，data为指定bundleName的provision配置文件信息。 |
 
 
@@ -4832,6 +5148,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = "com.ohos.myapplication";
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -4903,6 +5220,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = "com.ohos.myapplication";
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -5016,6 +5334,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let bundleName = "com.ohos.myapplication";
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -5032,6 +5351,100 @@ try {
 } catch (err) {
   let message = (err as BusinessError).message;
   hilog.error(0x0000, 'testTag', 'getAppProvisionInfoSync failed. Cause: %{public}s', message);
+}
+```
+
+## bundleManager.getAppProvisionInfoInDevice
+
+ArkTS-Dyn: getAppProvisionInfoInDevice(bundleName: string, userId: number): Promise\<Array\<AppProvisionInfo\>\>
+
+ArkTS-Sta: getAppProvisionInfoInDevice(bundleName: string, userId: int): Promise\<Array\<AppProvisionInfo\>\>
+ 
+根据bundleName和userId获取应用的[Provision](js-apis-bundleManager-AppProvisionInfo-sys.md)配置文件信息。使用Promise异步回调。
+ 
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED 或 (ohos.permission.GET_BUNDLE_INFO_PRIVILEGED 和 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS)。
+ 
+ - 获取当前用户下应用的provision配置文件信息时，需要申请权限ohos.permission.GET_BUNDLE_INFO_PRIVILEGED。
+ 
+ - 获取其他用户下应用的provision配置文件信息时，需要申请权限ohos.permission.GET_BUNDLE_INFO_PRIVILEGED和ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**参数：**
+ 
+| 参数名   | 类型         | 必填 | 说明          |
+| -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| bundleName | string | 是 | 指定的bundleName。 |
+| userId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。<br>取值范围：大于等于0。 |
+ 
+ 
+**返回值：**
+ 
+| 类型                                                         | 说明                                |
+| ------------------------------------------------------------ | ----------------------------------- |
+| Promise\<Array\<[AppProvisionInfo](js-apis-bundleManager-AppProvisionInfo-sys.md#appprovisioninfo)\>\> | Promise对象，返回应用的provision配置文件信息。 |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+ 
+| 错误码ID | 错误信息                               |
+| -------- | -------------------------------------- |
+| 201 | Permission denied. |
+| 202 | Permission denied, non-system app called system api. |
+| 17700001 | The specified bundleName is not found. |
+| 17700004 | The specified user ID is not found. |
+ 
+**示例：**
+
+ArkTS-Dyn示例:
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+ 
+let bundleName = "com.ohos.myapplication";
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
+let userId = 100;
+ 
+try {
+  bundleManager.getAppProvisionInfoInDevice(bundleName, userId).then((data) => {
+    hilog.info(0x0000, 'testTag', 'getAppProvisionInfoInDevice successfully. Data: %{public}s', JSON.stringify(data));
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'getAppProvisionInfoInDevice failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getAppProvisionInfoInDevice failed. Cause: %{public}s', message);
+}
+```
+
+ArkTS-Sta示例:
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+ 
+let bundleName = "com.example.myapplication";
+let userId = 100;
+
+try {
+  bundleManager.getAppProvisionInfoInDevice(bundleName, userId).then((data) => {
+    hilog.info(0x0000, 'testTag', 'getAppProvisionInfoInDevice successfully. Data: %{public}s', JSON.stringify(data));
+  }).catch((err: Error) => {
+    hilog.error(0x0000, 'testTag', 'getAppProvisionInfoInDevice failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getAppProvisionInfoInDevice failed. Cause: %{public}s', message);
 }
 ```
 
@@ -5088,6 +5501,7 @@ import { bundleManager } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -5142,6 +5556,94 @@ try {
 }
 ```
 
+## bundleManager.getAllAppProvisionInfoInDevice
+
+ArkTS-Dyn: getAllAppProvisionInfoInDevice(userId: number): Promise\<Array\<AppProvisionInfo\>\>
+
+ArkTS-Sta: getAllAppProvisionInfoInDevice(userId: int): Promise\<Array\<AppProvisionInfo\>\>
+ 
+根据userId获取指定用户下所有应用的[Provision](js-apis-bundleManager-AppProvisionInfo-sys.md)配置文件信息。使用Promise异步回调。
+ 
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**需要权限：** ohos.permission.GET_INSTALLED_BUNDLE_LIST 或 (ohos.permission.GET_INSTALLED_BUNDLE_LIST 和 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS)
+ 
+ - 获取当前用户下所有应用的provision配置文件信息时，需要申请权限ohos.permission.GET_INSTALLED_BUNDLE_LIST。
+ 
+ - 获取其他用户下所有应用的provision配置文件信息时，需要申请权限ohos.permission.GET_INSTALLED_BUNDLE_LIST和ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**参数：**
+ 
+| 参数名   | 类型         | 必填 | 说明          |
+| -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| userId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是 | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。<br>取值范围：大于等于0。 |
+ 
+ 
+**返回值：**
+ 
+| 类型                                                         | 说明                                |
+| ------------------------------------------------------------ | ----------------------------------- |
+| Promise\<Array\<[AppProvisionInfo](js-apis-bundleManager-AppProvisionInfo-sys.md#appprovisioninfo)\>\> | Promise对象，返回应用的provision配置文件信息。 |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+ 
+| 错误码ID | 错误信息                               |
+| -------- | -------------------------------------- |
+| 201 | Permission denied. |
+| 202 | Permission denied. A non-system application is not allowed to call a system API. |
+| 17700004 | The specified user ID is not found. |
+ 
+**示例：**
+
+ArkTS-Dyn示例: 
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
+let userId = 100;
+ 
+try {
+  bundleManager.getAllAppProvisionInfoInDevice(userId).then((data) => {
+    hilog.info(0x0000, 'testTag', 'getAllAppProvisionInfoInDevice successfully. Data: %{public}s', JSON.stringify(data));
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'getAllAppProvisionInfoInDevice failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getAllAppProvisionInfoInDevice failed. Cause: %{public}s', message);
+}
+```
+ArkTS-Sta示例:
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+ 
+let userId = 100;
+
+try {
+  bundleManager.getAllAppProvisionInfoInDevice(userId).then((data) => {
+    hilog.info(0x0000, 'testTag', 'getAllAppProvisionInfoInDevice successfully. Data: %{public}s', JSON.stringify(data));
+  }).catch((err: Error) => {
+    hilog.error(0x0000, 'testTag', 'getAllAppProvisionInfoInDevice failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getAllAppProvisionInfoInDevice failed. Cause: %{public}s', message);
+}
+```
+
 ## bundleManager.getAllBundleInstallInfo<sup>23+</sup>
 
 ArkTS-Dyn: getAllBundleInstallInfo(): Promise\<Array\<Record\<string, Object\>\>\>
@@ -5172,14 +5674,14 @@ ArkTS-Sta: getAllBundleInstallInfo(): Promise\<Array\<Record\<string, RecordData
 
 | 名称                      | 类型    | 说明                 |
 | ------------------------- | ------ | -------------------- |
-| compatibleVersion              | number | 应用所需要最低的SDK主版本。从API version 26.0.0开始，SDK版本由compatibleVersion、compatibleMinorVersion、compatiblePatchVersion拼接而成，版本形式为“主版本.次版本.补丁版本”，例如：26.0.0。API version 26.0.0之前的版本，仅用compatibleVersion表示，例如：15。 |
-| compatibleMinorVersion         | number | 应用所需要最低的SDK次版本。具体用法请参考compatibleVersion字段描述。从API version 26.0.0开始，支持该字段。 |
-| compatiblePatchVersion         | number | 应用所需要最低的SDK补丁版本。具体用法请参考compatibleVersion字段描述。从API version 26.0.0开始，支持该字段。 |
+| compatibleVersion              | number | 应用所需要最低的SDK主版本。从API版本26.0.0开始，SDK版本由compatibleVersion、compatibleMinorVersion、compatiblePatchVersion拼接而成，版本形式为“主版本.次版本.补丁版本”，例如：26.0.0。API version 26.0.0之前的版本，仅用compatibleVersion表示，例如：15。 |
+| compatibleMinorVersion         | number | 应用所需要最低的SDK次版本。具体用法请参考compatibleVersion字段描述。从API版本26.0.0开始，支持该字段。 |
+| compatiblePatchVersion         | number | 应用所需要最低的SDK补丁版本。具体用法请参考compatibleVersion字段描述。从API版本26.0.0开始，支持该字段。 |
 | crowdtestDeadline              | number | 众测活动的截止日期（毫秒级时间戳），-1表示无截止日期约束。 |
 | bundleName                     | string | 应用的包名。 |
 | specifiedDistributionType      | string | 应用安装时指定的[HarmonyAppProvision配置文件说明](../../security/app-provision-structure.md)，默认值为空，最大长度128字节。|
 | installSource      | string | 应用的安装来源。 |
-| additionalInfo      | string | 应用安装时的额外信息。 |
+| additionalInfo      | string | 应用安装时通过[InstallParam](js-apis-installer-sys.md#installparam)中additionalInfo字段传入的额外信息。 |
 | hashParam      | Array\<Record\<string, string\>\> | 应用模块对应的安装卸载哈希参数信息列表，其中hashParam[i].key表示应用模块的名称；hashParam[i].value表示应用模块对应的哈希值。i为模块索引编号。 |
 | hapPath      | Array\<string\> | 应用安装文件路径列表。 |
 | requiredDeviceFeatures      | Array\<Object\> | 应用模块对应所需设备能力特征列表，其中requiredDeviceFeatures[i].moduleName表示应用模块名称，requiredDeviceFeatures[i].requiredDeviceFeature表示模块对应的所需设备能力特征。 i为模块能力特征列表的索引编号。|
@@ -5236,7 +5738,7 @@ try {
 ## bundleManager.getSpecifiedDistributionType<sup>10+</sup>
 getSpecifiedDistributionType(bundleName: string): string
 
-以同步的方法查询指定bundleName的[HarmonyAppProvision配置文件说明](../../security/app-provision-structure.md)，该返回值是在调用install接口时传入的[InstallParam](./js-apis-installer-sys.md#installparam)中的specifiedDistributionType字段。
+以同步方法查询指定bundleName的[HarmonyAppProvision配置文件说明](../../security/app-provision-structure.md)，该返回值是在调用install接口时传入的[InstallParam](js-apis-installer-sys.md#installparam)中的specifiedDistributionType字段。
 
 获取调用方自身的信息时不需要权限。
 
@@ -5279,7 +5781,7 @@ import { bundleManager } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-let bundleName = "com.example.myapplication";
+let bundleName = 'com.example.myapplication';
 
 try {
   let type = bundleManager.getSpecifiedDistributionType(bundleName);
@@ -5295,7 +5797,7 @@ try {
 
 getAdditionalInfo(bundleName: string): string
 
-以同步接口查询指定bundleName的额外信息。该返回值是在调用install接口时传入的[InstallParam](./js-apis-installer-sys.md#installparam)中的additionalInfo字段。
+以同步方法查询指定bundleName在安装时通过InstallParam传入的扩展信息。该返回值是在调用install接口时传入的[InstallParam](js-apis-installer-sys.md#installparam)中的additionalInfo字段。
 
 **系统接口：** 此接口为系统接口。
 
@@ -5343,8 +5845,9 @@ try {
   let info = bundleManager.getAdditionalInfo(bundleName);
   hilog.info(0x0000, 'testTag', 'getAdditionalInfo successfully, additionInfo:%{public}s', info);
 } catch (error) {
+  let code = (error as BusinessError).code;
   let message = (error as BusinessError).message;
-  hilog.error(0x0000, 'testTag', 'getAdditionalInfo failed. Cause: %{public}s', message);
+  hilog.error(0x0000, 'testTag', 'getAdditionalInfo failed. Code: %{public}d, message: %{public}s', code, message);
 }
 ```
 
@@ -5373,7 +5876,7 @@ ArkTS-Sta: queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: strin
 | 参数名                | 类型                            | 必填 | 说明                                                      |
 | --------------------- | ------------------------------- | ---- | --------------------------------------------------------- |
 | want                  | [Want](js-apis-app-ability-want.md)      | 是   | 表示包含要查询的应用Bundle名称的Want。                    |
-| extensionAbilityType  | string                          | 是   | 表示自定义extensionAbility的类型。                        |
+| extensionAbilityType  | string                          | 是   | 表示自定义extensionAbility的类型，取值为module.json5中配置的自定义extensionAbility类型名称。                        |
 | extensionAbilityFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示返回的ExtensionAbilityInfo对象中需要包含的信息标志，具体取值及不同含义参考[ExtensionAbilityFlag](#extensionabilityflag)。 |
 | userId                | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，默认值：调用方所在用户，取值范围：大于等于0。 |
 
@@ -5401,13 +5904,13 @@ ArkTS-Sta: queryExtensionAbilityInfoSync(want: Want, extensionAbilityType: strin
 
 ```ts
 // 示例接口带userId参数查询
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let extensionAbilityType = "form";
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 let want: Want = {
   bundleName : "com.example.myapplication",
@@ -5415,7 +5918,7 @@ let want: Want = {
 };
 
 try {
-  let data = bundleManager.queryExtensionAbilityInfoSync(want, extensionAbilityType, extensionFlags, userId)
+  let data = bundleManager.queryExtensionAbilityInfoSync(want, extensionAbilityType, extensionFlags, userId);
   hilog.info(0x0000, 'testTag', 'queryExtensionAbilityInfoSync successfully. Data: %{public}s', JSON.stringify(data));
 } catch (err) {
   let message = (err as BusinessError).message;
@@ -5425,9 +5928,8 @@ try {
 
 ```ts
 // 示例接口不带userId参数查询
-import { bundleManager } from '@kit.AbilityKit';
+import { bundleManager, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { Want } from '@kit.AbilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let extensionAbilityType = "form";
@@ -5642,7 +6144,7 @@ try {
 
 setAdditionalInfo(bundleName: string, additionalInfo: string): void
 
-设置指定应用的额外信息。此接口仅供应用市场调用。
+设置指定应用的自定义扩展管理信息。该接口仅供应用市场调用，用于写入其业务运营所需的专有管理字段（如内部版本号等）。
 
 **系统接口：** 此接口为系统接口。
 
@@ -5659,7 +6161,7 @@ setAdditionalInfo(bundleName: string, additionalInfo: string): void
 | 参数名                | 类型                             | 必填 | 说明                                               |
 | --------------------- | ------------------------------- | ---- | -------------------------------------------------- |
 | bundleName            | string                          | 是   | 指定应用的包名。                                    |
-| additionalInfo        | string                          | 是   | 需要设置的应用的额外信息。                           |
+| additionalInfo        | string                          | 是   | 需要设置的应用的自定义扩展管理信息。 格式可参考示例中的key:value对形式，多个键值对之间以逗号分隔。                          |
 
 **错误码：**
 
@@ -5692,6 +6194,86 @@ try {
 }
 ```
 
+## bundleManager.setAdditionalInfoByIndex
+
+ArkTS-Dyn: setAdditionalInfoByIndex(bundleName: string, additionalInfo: string, appIndex: number): void
+
+ArkTS-Sta: setAdditionalInfoByIndex(bundleName: string, additionalInfo: string, appIndex: int): void
+ 
+设置指定应用的自定义扩展管理信息。该接口仅供应用市场调用，用于写入其业务运营所需的专有管理字段（如内部版本号等）。
+ 
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**参数：**
+ 
+| 参数名                | 类型                             | 必填 | 说明                                               |
+| --------------------- | ------------------------------- | ---- | -------------------------------------------------- |
+| bundleName            | string                          | 是   | 指定应用的包名。                                    |
+| additionalInfo        | string                          | 是   | 需要设置的应用的自定义扩展管理信息。                           |
+| appIndex              | ArkTS-Dyn: number<br>ArkTS-Sta: int  | 是   | 指定的应用分身索引。取值范围：0或10000。                  |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+ 
+| 错误码ID | 错误信息                                                    |
+| -------- | ---------------------------------------------------------- |
+| 201 | Permission denied. |
+| 202 | Permission denied, non-system app called system api. |
+| 17700001 | The specified bundleName is not found.                     |
+| 17700053 | The caller is not AppGallery.                                     |
+| 17700061 | AppIndex not in valid range.                                     |
+ 
+**示例：**
+
+ArkTS-Dyn示例:  
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+ 
+let bundleName = "com.example.myapplication";
+let additionalInfo = "xxxxxxxxx,formUpdateLevel:4";
+let appIndex = 0;
+ 
+try {
+  bundleManager.setAdditionalInfoByIndex(bundleName, additionalInfo, appIndex);
+  hilog.info(0x0000, 'testTag', 'setAdditionalInfoByIndex successfully.');
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'setAdditionalInfoByIndex failed. Cause: %{public}s', message);
+}
+```
+
+ArkTS-Sta示例:
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+ 
+let bundleName = "com.example.myapplication";
+let additionalInfo = "xxxxxxxxx,formUpdateLevel:4";
+let appIndex = 0;
+
+try {
+  bundleManager.setAdditionalInfoByIndex(bundleName, additionalInfo, appIndex);
+  hilog.info(0x0000, 'testTag', 'setAdditionalInfoByIndex successfully.');
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'setAdditionalInfoByIndex failed. Cause: %{public}s', message);
+}
+```
+
 ## bundleManager.getAllPreinstalledApplicationInfo<sup>12+</sup>
 
 getAllPreinstalledApplicationInfo(): Promise\<Array\<PreinstalledApplicationInfo\>\>
@@ -5712,7 +6294,7 @@ getAllPreinstalledApplicationInfo(): Promise\<Array\<PreinstalledApplicationInfo
 
 | 类型                                                         | 说明                                |
 | ------------------------------------------------------------ | ----------------------------------- |
-| Promise<Array\<[PreinstalledApplicationInfo](js-apis-bundleManager-ApplicationInfo-sys.md#preinstalledapplicationinfo)>> | Promise对象，返回Array\<PreinstalledApplicationInfo>。 |
+| Promise<Array\<[PreinstalledApplicationInfo](js-apis-bundleManager-ApplicationInfo-sys.md#preinstalledapplicationinfo)>> | Promise对象，返回查询到的所有预置应用信息。 |
 
 **错误码：**
 
@@ -5858,7 +6440,7 @@ ArkTS-Sta: queryExtensionAbilityInfoSync(extensionAbilityType: string, extension
 
 | 参数名                | 类型                            | 必填 | 说明                                                      |
 | --------------------- | ------------------------------- | ---- | --------------------------------------------------------- |
-| extensionAbilityType  | string                          | 是   | 表示自定义extensionAbility的类型。                        |
+| extensionAbilityType  | string                          | 是   | 表示自定义extensionAbility的类型，取值为module.json5中配置的自定义extensionAbility类型名称。                        |
 | extensionAbilityFlags | ArkTS-Dyn: number<br>ArkTS-Sta: int | 是   | 表示返回的ExtensionAbilityInfo对象中需要包含的信息标志，具体取值及不同含义参考[ExtensionAbilityFlag](#extensionabilityflag)。 |
 | userId                | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取，默认值：调用方所在用户ID。取值范围：大于等于0。 |
 
@@ -5890,10 +6472,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 let extensionAbilityType = "form";
 let extensionFlags = bundleManager.ExtensionAbilityFlag.GET_EXTENSION_ABILITY_INFO_DEFAULT;
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
-  let data = bundleManager.queryExtensionAbilityInfoSync(extensionAbilityType, extensionFlags, userId)
+  let data = bundleManager.queryExtensionAbilityInfoSync(extensionAbilityType, extensionFlags, userId);
   hilog.info(0x0000, 'testTag', 'queryExtensionAbilityInfoSync successfully. Data: %{public}s', JSON.stringify(data));
 } catch (err) {
   let message = (err as BusinessError).message;
@@ -5945,7 +6528,7 @@ getAllBundleInfoByDeveloperId(developerId: string): Array\<BundleInfo>
 
 | 类型                                                         | 说明                                   |
 | ------------------------------------------------------------ | -------------------------------------- |
-| Array\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)>    | 同步返回Array\<BundleInfo>。 |
+| Array\<[BundleInfo](js-apis-bundleManager-bundleInfo.md)>    | 同步返回查询到的应用包信息列表。 |
 
 **错误码：**
 
@@ -6004,7 +6587,7 @@ ArkTS-Sta: getDeveloperIds(appDistributionType?: int): Array\<string>
 
 | 类型                                                         | 说明                                   |
 | ------------------------------------------------------------ | -------------------------------------- |
-| Array\<string>    | 同步返回Array\<string>。 |
+| Array\<string>    | 同步返回查询到的开发者ID列表。 |
 
 **错误码：**
 
@@ -6038,7 +6621,7 @@ try {
 
 switchUninstallState(bundleName: string, state: boolean): void
 
-切换指定应用的可卸载状态，此接口与EDM应用拦截管控机制不互相影响。
+切换指定应用的可卸载状态，此接口与EDM应用拦截管控机制不互相影响。适用于企业设备管理中锁定必要业务应用、防止用户误卸载关键系统组件等场景。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6090,7 +6673,7 @@ ArkTS-Dyn: getAllPluginInfo(hostBundleName: string, userId?: number): Promise<Ar
 
 ArkTS-Sta: getAllPluginInfo(hostBundleName: string, userId?: int): Promise<Array\<PluginBundleInfo>>
 
-根据给定的hostBundleName和userId获取所有的PluginBundleInfo。使用Promise异步回调。接口调用失败时可能返回空数组，需校验返回值后使用。
+根据给定的hostBundleName和userId获取所有的PluginBundleInfo。使用Promise异步回调。接口调用失败时可能返回空数组，需校验返回值后使用。适用于宿主应用或系统管理工具查询已安装的插件列表、插件版本管理、动态插件加载前的信息检查等场景。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6113,7 +6696,7 @@ ArkTS-Sta: getAllPluginInfo(hostBundleName: string, userId?: int): Promise<Array
 
 | 类型                                                         | 说明                                   |
 | ------------------------------------------------------------ | -------------------------------------- |
-| Promise<Array\<[PluginBundleInfo](js-apis-bundleManager-pluginBundleInfo.md)>> | Promise对象，返回Array\<PluginBundleInfo>。 |
+| Promise<Array\<[PluginBundleInfo](js-apis-bundleManager-pluginBundleInfo.md)>> | Promise对象，返回查询到的所有插件信息列表。 |
 
 **错误码：**
 
@@ -6135,6 +6718,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 let hostBundleName = 'com.ohos.demo';
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
 let userId = 100;
 
 try {
@@ -6217,7 +6801,7 @@ try {
 
 getExtResource(bundleName: string): Promise\<Array\<string>>;
 
-根据给定的bundleName获得扩展资源对应的moduleNames。使用Promise异步回调。
+根据给定的bundleName获得扩展资源（即应用可动态加载的扩展模块）对应的moduleNames。使用Promise异步回调。适用于应用按需加载扩展资源包前，查询当前已安装的扩展资源模块列表，如多语言包管理、功能模块动态下载等场景。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6265,9 +6849,9 @@ let bundleName: string = 'com.ohos.demo';
 
 try {
   bundleManager.getExtResource(bundleName).then((modules: Array<string>) => {
-    for (let i = 0; i < modules.length; i++) {
-      hilog.info(0x0000, 'testTag', 'getExtResource item: %{public}s', modules[i]);
-    }
+    modules.forEach((item) => {
+      hilog.info(0x0000, 'testTag', 'getExtResource item: %{public}s', item);
+    });
   }).catch((err: BusinessError) => {
     hilog.error(0x0000, 'testTag', 'getExtResource failed. Cause: %{public}s', err.message);
   });
@@ -6304,7 +6888,7 @@ try {
 
 enableDynamicIcon(bundleName: string, moduleName: string): Promise\<void>;
 
-根据给定的bundleName、moduleName使能动态图标。使用Promise异步回调。
+根据给定的bundleName、moduleName启用动态图标。使用Promise异步回调。适用于应用在特定活动期间展示节日主题图标、品牌活动定制图标等场景，如电商大促期间更换桌面应用图标。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6320,8 +6904,8 @@ enableDynamicIcon(bundleName: string, moduleName: string): Promise\<void>;
 
 | 参数名     | 类型   | 必填 | 说明                       |
 | ----------- | ------ | ---- | ---------------------------- |
-| bundleName  | string | 是   | 要使能动态图标的应用名称。 |
-| moduleName  | string | 是   | 要使能动态图标的模块名称。 |
+| bundleName  | string | 是   | 要启用动态图标的应用包名。 |
+| moduleName  | string | 是   | 要启用动态图标的模块名称。 |
 
 **返回值：**
 
@@ -6337,7 +6921,6 @@ enableDynamicIcon(bundleName: string, moduleName: string): Promise\<void>;
 | -------- | --------------------------------------|
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types.|
 | 17700001 | The specified bundleName is not found. |
 | 17700002 | The specified moduleName is not found. |
 | 17700304 | Failed to enable the dynamic icon. |
@@ -6369,11 +6952,11 @@ try {
 
 enableDynamicIcon(bundleName: string, moduleName: string, option?: BundleOptions): Promise\<void>
 
-根据给定的bundleName、moduleName和option使能动态图标。使用Promise异步回调。
+根据给定的bundleName、moduleName和option启用动态图标。使用Promise异步回调。
 
-使能当前用户下的动态图标信息时需要申请权限ohos.permission.ACCESS_DYNAMIC_ICON。
+启用当前用户下的动态图标信息时需要申请权限ohos.permission.ACCESS_DYNAMIC_ICON。
 
-使能其他用户下的动态图标信息时需要申请权限ohos.permission.ACCESS_DYNAMIC_ICON 和 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
+启用其他用户下的动态图标信息时需要申请权限ohos.permission.ACCESS_DYNAMIC_ICON 和 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6390,9 +6973,9 @@ enableDynamicIcon(bundleName: string, moduleName: string, option?: BundleOptions
 
 | 参数名     | 类型   | 必填 | 说明                       |
 | ----------- | ------ | ---- | ---------------------------- |
-| bundleName  | string | 是   | 要使能动态图标的应用包名。 |
-| moduleName  | string | 是   | 要使能动态图标的模块名。 |
-| option  | [BundleOptions](js-apis-bundleManager-BundleInfo-sys.md#bundleoptions) | 否   | 指定需要使能动态图标的用户和分身索引。缺省时使能应用所有用户和所有分身的动态图标。 |
+| bundleName  | string | 是   | 要启用动态图标的应用包名。 |
+| moduleName  | string | 是   | 要启用动态图标的模块名。 |
+| option  | [BundleOptions](js-apis-bundleManager-BundleInfo-sys.md#bundleoptions) | 否   | 指定需要启用动态图标的用户和分身索引。缺省时启用应用所有用户和所有分身的动态图标。 |
 
 **返回值：**
 
@@ -6466,7 +7049,7 @@ try {
 
 disableDynamicIcon(bundleName: string): Promise\<void>;
 
-根据给定的bundleName禁用动态图标。使用Promise异步回调。
+根据给定的bundleName禁用动态图标。使用Promise异步回调。本方法与enableDynamicIcon互逆，后者用于启用动态图标。禁用生效后可通过getAllDynamicIconInfo查询到该动态图标的状态变化。
 
 **系统接口：** 此接口为系统接口。
 
@@ -6482,7 +7065,7 @@ disableDynamicIcon(bundleName: string): Promise\<void>;
 
 | 参数名     | 类型   | 必填 | 说明                       |
 | ----------- | ------ | ---- | ---------------------------- |
-| bundleName  | string | 是   | 要禁用动态图标的应用名称。 |
+| bundleName  | string | 是   | 要禁用动态图标的应用包名。 |
 
 **返回值：**
 
@@ -6634,7 +7217,7 @@ getDynamicIcon(bundleName: string): Promise\<string>;
 
 | 参数名     | 类型   | 必填 | 说明                       |
 | ----------- | ------ | ---- | ---------------------------- |
-| bundleName  | string | 是   | 要查询扩展资源的应用名称。 |
+| bundleName  | string | 是   | 要查询动态图标的应用包名。 |
 
 **返回值：**
 
@@ -7164,7 +7747,7 @@ try {
 
 verifyAbc(abcPaths: Array\<string>, deleteOriginalFiles: boolean, callback: AsyncCallback\<void>): void
 
-根据给定的abcPaths和deleteOriginalFiles校验.abc文件。使用callback异步回调。
+根据给定的abcPaths和deleteOriginalFiles校验.abc文件。使用callback异步回调。适用于动态加载代码前验证.abc文件的完整性和合法性，如热修复补丁加载、动态模块下发等场景。
 
 **系统接口：** 此接口为系统接口。
 
@@ -7222,7 +7805,7 @@ try {
 
 migrateData(sourcePaths: Array&lt;string&gt;, destinationPath: string): Promise&lt;void&gt;
 
-拷贝文件，将文件从源路径拷贝到目标路径。使用Promise异步回调。
+将文件从源路径拷贝到目标路径。使用Promise异步回调。适用于用户换机时将旧设备上的应用数据迁移到新设备，或应用跨用户数据迁移等场景。
 
 **系统接口：** 此接口为系统接口。
 
@@ -7284,7 +7867,7 @@ try {
     })
     .catch((err: BusinessError) => {
       hilog.error(0x0000, 'testTag', 'migrateData err: %{public}s', JSON.stringify(err));
-    })
+    });
 } catch (err) {
   hilog.error(0x0000, 'testTag', 'migrateData call err: %{public}s', JSON.stringify(err));
 }
@@ -7902,7 +8485,7 @@ ArkTS-Dyn: isApplicationDisableForbidden(bundleName: string, userId: number, app
 
 ArkTS-Sta: isApplicationDisableForbidden(bundleName: string, userId: int, appIndex: int): boolean
 
-以同步方法查询指定用户下指定应用或分身应用是否被设置禁止停用。
+以同步方法查询指定用户下指定应用或分身应用是否被设置禁止停用。适用于企业设备管理中，在禁用某个应用前检查该应用是否被标记为禁止停用，以防止误操作关键应用。
 
 **系统接口：** 此接口为系统接口。
 
@@ -8250,6 +8833,209 @@ try {
 }
 ```
 
+## bundleManager.filterBundleListByDeviceModeDistributionPolicies
+
+filterBundleListByDeviceModeDistributionPolicies(policies: Array\<DeviceModeDistributionPolicy>): Promise\<void>
+
+支持按设备模式分发策略过滤应用列表。使用Promise异步回调。
+
+**起始版本：** 26.0.1
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.SWITCH_MULTI_MODE_BUNDLE
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**设备行为差异：** 该接口在PC/2in1、Tablet设备中可正常调用，在其他设备中返回201错误码。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名     | 类型   | 必填 | 说明                       |
+| ---------- | ------ | ---- | ---------------------------|
+| policies | Array\<[DeviceModeDistributionPolicy](#devicemodedistributionpolicy)> | 是 | DeviceModeDistributionPolicy值的数组。入参不能为空，所有值必须在DeviceModeDistributionPolicy的枚举值范围内，且必须包含所有不同包体的策略（UNIVERSAL_DIFFERENT_PACKAGE、PARTIAL_COMPATIBLE_DIFFERENT_PACKAGE和FULL_COMPATIBLE_DIFFERENT_PACKAGE）。 |
+
+**返回值：**
+
+| 类型                                                        | 说明                        |
+| ----------------------------------------------------------- | --------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息                            |
+| -------- | --------------------------------------|
+| 201 | Permission denied. |
+| 202 | Permission denied. Non-system APP calling system API. |
+| 17700097 | The device does not support the dual mode. |
+| 17700098 | The input parameter is invalid. It is either outside the range of valid enum values or does not include the following required enum values: [DeviceModeDistributionPolicy.UNIVERSAL_DIFFERENT_PACKAGE, DeviceModeDistributionPolicy.PARTIAL_COMPATIBLE_DIFFERENT_PACKAGE, DeviceModeDistributionPolicy.FULL_COMPATIBLE_DIFFERENT_PACKAGE]. |
+| 17700099 | The device is installing or uninstalling an application, or a previous API call is still being processed. Please try again. |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+let policies: Array<bundleManager.DeviceModeDistributionPolicy> = [
+  bundleManager.DeviceModeDistributionPolicy.UNIVERSAL_DIFFERENT_PACKAGE,
+  bundleManager.DeviceModeDistributionPolicy.PARTIAL_COMPATIBLE_DIFFERENT_PACKAGE,
+  bundleManager.DeviceModeDistributionPolicy.FULL_COMPATIBLE_DIFFERENT_PACKAGE
+];
+
+try {
+  bundleManager.filterBundleListByDeviceModeDistributionPolicies(policies).then(() => {
+    hilog.info(0x0000, 'testTag', 'filterBundleListByDeviceModeDistributionPolicies successfully');
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'filterBundleListByDeviceModeDistributionPolicies failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'filterBundleListByDeviceModeDistributionPolicies failed. Cause: %{public}s', message);
+}
+```
+
+## bundleManager.getBundleExtensionPolicyInfo
+ 
+getBundleExtensionPolicyInfo(bundleName: string, userId: number): BundleExtensionPolicyInfo
+ 
+获取指定应用的包扩展策略信息。
+ 
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**ArkTS-Sta起始版本：** 26.0.1
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED，查询当前用户包扩展策略信息。 或 (ohos.permission.GET_BUNDLE_INFO_PRIVILEGED 和 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS，可以查跨用户包扩展策略信息。)
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**参数：**
+ 
+| 参数名     | 类型   | 必填 | 说明                       |
+| ---------- | ------ | ---- | ---------------------------|
+| bundleName | string | 是   | 表示要查询的应用Bundle名称。 |
+| userId | ArkTS-Dyn: number<br>ArkTS-Sta: int  | 是   | 表示用户ID，可以通过[getOsAccountLocalId](../apis-basic-services-kit/js-apis-osAccount.md#getosaccountlocalid9)获取。<br>ArkTS-Dyn: 该值应为整数。当传参为null、undefined，此时默认为当前用户。<br>ArkTS-Sta: 该值应为整数。 |
+ 
+**返回值：**
+ 
+| 类型                                                        | 说明                        |
+| ----------------------------------------------------------- | --------------------------- |
+| [BundleExtensionPolicyInfo](#bundleextensionpolicyinfo) | 应用的包扩展策略信息。 |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+ 
+| 错误码ID | 错误信息                            |
+| -------- | --------------------------------------|
+| 201 | Permission denied. |
+| 202 | Permission denied. Non-system APP calling system API. |
+| 17700001 | The specified bundleName is not found. |
+| 17700004 | The specified user ID is not found. |
+ 
+**示例：**
+
+ArkTS-Dyn示例:
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+ 
+// 请开发者替换为实际的包名、用户ID
+let bundleName = 'com.example.myapplication';
+// userId可通过osAccountManager的getOsAccountLocalId接口获取
+let userId = 100;
+ 
+try {
+  let info: bundleManager.BundleExtensionPolicyInfo = bundleManager.getBundleExtensionPolicyInfo(bundleName, userId);
+  hilog.info(0x0000, 'testTag', 'getBundleExtensionPolicyInfo successfully: %{public}s', JSON.stringify(info));
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getBundleExtensionPolicyInfo failed: %{public}s', message);
+}
+```
+
+ArkTS-Sta示例:
+```ts
+'use static'
+
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// 请开发者替换为实际的包名、用户ID
+let bundleName: string = 'com.example.myapplication';
+let userId: int = 100;
+
+try {
+  let info: bundleManager.BundleExtensionPolicyInfo = bundleManager.getBundleExtensionPolicyInfo(bundleName, userId);
+  hilog.info(0x0000, 'testTag', 'getBundleExtensionPolicyInfo successfully: %{public}s', JSON.stringify(info));
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getBundleExtensionPolicyInfo failed: %{public}s', message);
+}
+```
+
+## bundleManager.getThemeRefreshTime
+
+getThemeRefreshTime(): Promise\<string>
+
+获取当前主题的刷新时间。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.GET_BUNDLE_RESOURCES
+
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<string> | Promise对象，返回调用方所属用户的当前主题刷新时间戳（十进制字符串），单位为ms；无记录时返回空字符串。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[包管理子系统通用错误码](errorcode-bundle.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 17700101 | Bundle manager service exception. |
+
+**示例：**
+
+```ts
+import { bundleManager } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+try {
+  bundleManager.getThemeRefreshTime().then((data: string) => {
+    hilog.info(0x0000, 'testTag', 'getThemeRefreshTime successfully: %{public}s', data);
+  }).catch((err: BusinessError) => {
+    hilog.error(0x0000, 'testTag', 'getThemeRefreshTime failed. Cause: %{public}s', err.message);
+  });
+} catch (err) {
+  let message = (err as BusinessError).message;
+  hilog.error(0x0000, 'testTag', 'getThemeRefreshTime failed. Cause: %{public}s', message);
+}
+```
+
 ## PermissionDef
 
 type PermissionDef = _PermissionDef
@@ -8266,7 +9052,7 @@ type PermissionDef = _PermissionDef
 
 | 类型                                                         | 说明           |
 | ------------------------------------------------------------ | -------------- |
-| [_PermissionDef](./js-apis-bundleManager-permissionDef-sys.md#permissiondef) |配置文件中定义的权限详细信息。 |
+| [_PermissionDef](js-apis-bundleManager-permissionDef-sys.md#permissiondef) |配置文件中定义的权限详细信息。 |
 
 ## SharedBundleInfo<sup>10+</sup>
 
@@ -8458,3 +9244,24 @@ ArkTS-Sta: type AppClonePreference = _AppClonePreference
 | 类型                                                         | 说明           |
 | ------------------------------------------------------------ | -------------- |
 |  ArkTS-Dyn: [_BundleInfo.AppClonePreference](js-apis-bundleManager-BundleInfo-sys.md#appclonepreference)<br>ArkTS-Sta: [_AppClonePreference](js-apis-bundleManager-BundleInfo-sys.md#appclonepreference) |应用分身偏好设置，用于配置应用启动时主应用和分身应用的选择策略。通过[bundleManager.getAppClonePreference](#bundlemanagergetappclonepreference)查询当前偏好设置，通过[bundleManager.setAppClonePreference](#bundlemanagersetappclonepreference)设置新的偏好。其mode字段决定启动时的选择行为，appIndex字段在mode取值为CLONE_APP时用于指定具体的分身索引。|
+
+
+## BundleExtensionPolicyInfo
+
+ArkTS-Dyn: type BundleExtensionPolicyInfo = _BundleInfo.BundleExtensionPolicyInfo
+
+ArkTS-Sta: type BundleExtensionPolicyInfo = _BundleExtensionPolicyInfo 
+
+应用包扩展策略信息。
+ 
+**起始版本：** 26.0.1
+ 
+**系统接口：** 此接口为系统接口。
+ 
+**系统能力：** SystemCapability.BundleManager.BundleFramework.Core
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+| 类型                                                         | 说明           |
+| ------------------------------------------------------------ | -------------- |
+| ArkTS-Dyn: [_BundleInfo.BundleExtensionPolicyInfo](js-apis-bundleManager-BundleInfo-sys.md#bundleextensionpolicyinfo)<br> ArkTS-Sta: [_BundleExtensionPolicyInfo](js-apis-bundleManager-BundleInfo-sys.md#bundleextensionpolicyinfo)|应用包扩展策略信息，包含应用包名、应用分身索引、设备模式分发策略和应用沙箱策略。通过[bundleManager.getBundleExtensionPolicyInfo](#bundlemanagergetbundleextensionpolicyinfo)获取。|

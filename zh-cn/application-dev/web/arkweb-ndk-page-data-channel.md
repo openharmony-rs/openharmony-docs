@@ -1,8 +1,16 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍ArkWeb Native侧的PostWebMessage能力，在C++环境与前端页面间直接收发消息，避免ArkTS环境冗余切换与UI线程阻塞。"
+keywords: [ArkWeb NDK, Native PostWebMessage, OH_ArkWeb_GetNativeAPI, ArkWeb_WebMessagePortAPI, createWebMessagePorts, postWebMessage, setMessageEventHandler, 应用与前端页面通信]
+doctype: guide
+status: active
+---
+
 # 建立应用侧与前端页面数据通道(C/C++)
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @aohui-->
-<!--Designer: @yaomingliu-->
+<!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
@@ -60,9 +68,9 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
 
 ### 完整示例
 
-在调用API前建议通过[ARKWEB_MEMBER_MISSING](../reference/apis-arkweb/capi-arkweb-type-h.md#宏定义)校验该函数结构体是否有对应函数指针，避免SDK与设备ROM不匹配导致crash问题。[createWebMessagePorts](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#createwebmessageports)、[postWebMessage](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#postwebmessage)、[close](../reference/apis-arkweb/capi-web-arkweb-webmessageportapi.md#close)需运行在UI线程。
+在调用API前建议通过[ARKWEB_MEMBER_MISSING](../reference/apis-arkweb/capi-arkweb-type-h.md#宏定义)校验该函数结构体是否有对应函数指针，避免SDK与设备ROM不匹配导致crash问题。[createWebMessagePorts()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#createwebmessageports)、[postWebMessage()](../reference/apis-arkweb/capi-web-arkweb-controllerapi.md#postwebmessage)、[close()](../reference/apis-arkweb/capi-web-arkweb-webmessageportapi.md#close)需运行在UI线程。
 
-* 前端页面代码
+- 前端页面代码
 
   ```html
   <!-- entry/src/main/resources/rawfile/index.html -->
@@ -117,7 +125,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
       }
   })
   window.onerror = function(message, url, line, column, error) {
-    console.info("JavaScript Error: " + message + " on line " + line + " in " + url);
+    console.error("JavaScript Error: " + message + " on line " + line + " in " + url);
     document.getElementById("h1").innerHTML = "执行函数失败"
   };
 
@@ -192,9 +200,10 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   </html>
   ```
 
-* ArkTS侧代码
+- ArkTS侧代码
 
-  <!-- @[webview_and_native_modules_are_used_to_implement_complex_message_interaction_between_applications_and_h5_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/ets/pages/Index.ets) -->
+  ArkTS-Dyn示例：
+  <!-- @[webview_and_native_modules_are_used_to_implement_complex_message_interaction_between_applications_and_h5_pages](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/ets/pages/Index.ets) -->  
   
   ``` TypeScript
   import testNapi from 'libentry.so';
@@ -215,7 +224,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
     }
   
     aboutToDisappear() {
-      console.error('aboutToDisappear');
+      console.info('aboutToDisappear');
     }
   
     build() {
@@ -456,44 +465,289 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   }
   ```
 
-* Node-API侧暴露ArkTS接口
-
-  <!-- @[the_arkts_interface_is_exposed_on_the_node_api_side](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+  ArkTS-Sta示例：
+  <!-- @[webview_and_native_modules_are_used_to_implement_complex_message_interaction_between_applications_and_h5_pages](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/ArkWebJsBridge/entry/src/main/ets/pages/Index.ets) -->
   
   ``` TypeScript
-  // entry/src/main/cpp/types/libentry/index.d.ts
-  export const nativeWebInit: (webName: string) => void;
-  export const createWebMessagePorts: (webName: string) => void;
-  export const postMessage: (webName: string) => void;
-  export const postNoneMessage: (webName: string) => void;
-  export const setMessageEventHandler: (webName: string) => void;
-  export const closeMessagePort: (webName: string) => void;
-  export const destroyMessagePort: (webName: string) => void;
-  export const postBufferMessage: (webName: string) => void;
-  export const destroyNullMessagePort: (webName: string) => void;
-  export const setMessageEventHandlerThread: (webName: string) => void;
-  export const postMessageThread: (webName: string) => void;
+  import { $rawfile, Entry, Row, Scroll, ScrollDirection, State, Text, Web } from '@kit.ArkUI';
+  import { EdgeEffect, BarState, Button, Column, Component, TextArea } from '@kit.ArkUI';
+  import { webview } from '@kit.ArkWeb';
+  import { BusinessError } from '@kit.BasicServicesKit';
+  import testNapi from 'libentry.so';
+  
+  @Entry
+  @Component
+  struct Index {
+    @State webTag: string = 'postMessage';
+    controller: webview.WebviewController = new webview.WebviewController(this.webTag);
+    @State h5Log: string = 'Display received message send from HTML';
+  
+    aboutToAppear() {
+      webview.WebviewController.setWebDebuggingAccess(true);
+      // 初始化web Native Development Kit
+      testNapi.nativeWebInit(this.webTag);
+    }
+  
+    aboutToDisappear() {
+      console.error('aboutToDisappear');
+    }
+  
+    build() {
+      Scroll() {
+        Column() {
+          // 展示H5接收到的内容
+          Text('H5_Side_Message_Display_From_App')
+          TextArea({text: this.h5Log})
+            .id('log_area')
+            .width('100%')
+            .height(100)
+            .border({ width: 1 })
+          Text('App_Side_Button')
+          Row() {
+            Button('createNoControllerTagPort')
+              .id('create_no_tag_btn')
+              .onClick(() => {
+                try {
+                  testNapi.createWebMessagePorts('noTag');
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+            Button('createPort')
+              .id('create_port_btn')
+              .onClick(() => {
+                try {
+                  testNapi.createWebMessagePorts(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+          }
+  
+          Row() {
+            Button('setHandler')
+              .id('set_handler_btn')
+              .onClick(() => {
+                try {
+                  testNapi.setMessageEventHandler(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+  
+            Button('setHandlerThread')
+              .id('set_handler_thread_btn')
+              .onClick(() => {
+                try {
+                  testNapi.setMessageEventHandlerThread(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+          }
+  
+          Row() {
+            Button('SendString')
+              .id('send_string_btn')
+              .onClick(() => {
+                try {
+                  this.h5Log = ''
+                  testNapi.postMessage(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+            Button('SendStringThread')
+              .id('send_string_thread_btn')
+              .onClick(() => {
+                try {
+                  this.h5Log = ''
+                  testNapi.postMessageThread(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+          }
+  
+          Row() {
+            Button('SendBuffer')
+              .id('send_buffer_btn')
+              .onClick(() => {
+                try {
+                  this.h5Log = ''
+                  testNapi.postBufferMessage(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+            Button('SendNone')
+              .id('send_none_btn')
+              .onClick(() => {
+                try {
+                  this.h5Log = ''
+                  testNapi.postNoneMessage(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+          }
+  
+          Row() {
+            Button('closePort')
+              .id('close_port_btn')
+              .onClick(() => {
+                try {
+                  testNapi.closeMessagePort(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+            Button('destroyNullPort')
+              .id('destroy_null_btn')
+              .onClick(() => {
+                try {
+                  testNapi.destroyNullMessagePort(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+            Button('destroyPort')
+              .id('destroy_port_btn')
+              .onClick(() => {
+                try {
+                  testNapi.destroyMessagePort(this.webTag);
+                } catch (error) {
+                  console.error(
+                    `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                }
+              })
+          }
+          .width('100%')
+          .padding(10)
+          .border({ width: 1 })
+  
+          Column() {
+            Text('H5_Side_Send_Button')
+            Row() {
+              Button('H5String')
+                .id('h5_send_string_btn')
+                .onClick(() => {
+                  try {
+                    this.controller.runJavaScript('for(var i = 0; i < 2000; i++) postStringToApp()');
+                  } catch (error) {
+                    console.error(
+                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                  }
+                })
+              Button('H5Buffer')
+                .id('h5_send_buffer_btn')
+                .onClick(() => {
+                  try {
+                    this.controller.runJavaScript('postBufferToApp()');
+                  } catch (error) {
+                    console.error(
+                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                  }
+                })
+              Button('H5Number')
+                .id('h5_send_number_btn')
+                .onClick(() => {
+                  try {
+                    this.controller.runJavaScript('postNumberToApp()');
+                  } catch (error) {
+                    console.error(
+                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                  }
+                })
+            }
+  
+            Row() {
+              Button('H5Json')
+                .id('h5_send_json_btn')
+                .onClick(() => {
+                  try {
+                    this.controller.runJavaScript('postJsonToApp()');
+                  } catch (error) {
+                    console.error(
+                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                  }
+                })
+              Button('H5Array')
+                .id('h5_send_array_btn')
+                .onClick(() => {
+                  try {
+                    this.controller.runJavaScript('postArrayStringToApp()');
+                  } catch (error) {
+                    console.error(
+                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                  }
+                })
+              Button('H5Object')
+                .id('h5_send_object_btn')
+                .onClick(() => {
+                  try {
+                    this.controller.runJavaScript('postObjectToApp()');
+                  } catch (error) {
+                    console.error(
+                      `ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                  }
+                })
+            }
+          }
+          .width('100%')
+          .margin(10)
+          .padding(10)
+          .border({ width: 1 })
+  
+          Web({ src: $rawfile('index.html'), controller: this.controller })
+            .onConsole((event) => {
+              if (event) {
+                let msg = event.message.getMessage();
+                if (msg.startsWith('H5')) {
+                  this.h5Log = event.message.getMessage() + '\n' + this.h5Log;
+                }
+              }
+              return false;
+            })
+        }
+      }.height('100%')
+      .scrollable(ScrollDirection.Vertical)
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
+    }
+  }
   ```
 
-* Node-API侧编译配置
-
-  ```c++
+- Node-API侧编译配置
+  <!-- @[cmake_lists](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/CMakeLists.txt) -->
+  
+  ``` Text
   # entry/src/main/cpp/CMakeLists.txt
   # the minimum version of CMake.
-  cmake_minimum_required(VERSION 3.4.1)
+  cmake_minimum_required(VERSION 3.5.0)
   project(NDKPostMessage)
-
+  
   set(NATIVERENDER_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR})
-
+  
   if(DEFINED PACKAGE_FIND_FILE)
       include(${PACKAGE_FIND_FILE})
   endif()
-
+  
   include_directories(${NATIVERENDER_ROOT_PATH}
                       ${NATIVERENDER_ROOT_PATH}/include)
-
+  
   add_library(entry SHARED hello.cpp)
-
+  
   find_library(
       # Sets the name of the path variable.
       hilog-lib
@@ -501,12 +755,13 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
       # you want CMake to locate.
       hilog_ndk.z
   )
-
+  
   target_link_libraries(entry PUBLIC libace_napi.z.so ${hilog-lib} libohweb.so)
   ```
 
-* Node-API层代码
+- Node-API层代码
 
+  ArkTS-Dyn示例：
   <!-- @[the_node_api_layer_code_for_the_data_channel_between_the_application_side_and_the_frontend_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/hello.cpp) -->
   
   ``` C++
@@ -730,7 +985,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
       // 注册回调
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit SetMessageEventHandler begin");
+          "Native Development Kit setMessageEventHandlerThread begin");
       if (g_web_message_port_arr == nullptr) {
           OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "ArkWeb", "webMessagePort is nullptr");
           return nullptr;
@@ -740,7 +995,8 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
       webMessagePort->setMessageEventHandler(g_web_message_port_arr[1], webTagValue, WebMessagePortCallback, NULL);
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit SetMessageEventHandler end, web message port size:%{public}d", g_webMessagePortSize);
+          "Native Development Kit setMessageEventHandlerThread end, web message port size:%{public}d",
+          g_webMessagePortSize);
       delete[] webTagValue;
       return nullptr;
   }
@@ -863,14 +1119,14 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
           "Native Development Kit Refresh webTag:%{public}s", webTagValue);
   
       // 关闭端口，先调用close，再调用destroyWebMessagePorts
-      OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit SetMessageEventHandler begin");
+      OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit closeMessagePort begin");
       if (g_web_message_port_arr == nullptr) {
           OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "ArkWeb", "webMessagePort is nullptr");
           return nullptr;
       }
       webMessagePort->close(g_web_message_port_arr[0], webTagValue);
       OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit SetMessageEventHandler end, web message port size:%{public}d", g_webMessagePortSize);
+          "Native Development Kit closeMessagePort end, web message port size:%{public}d", g_webMessagePortSize);
       controller->refresh(webTagValue);
       delete[] webTagValue;
       return nullptr;
@@ -893,7 +1149,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
           "Native Development Kit Refresh webTag:%{public}s", webTagValue);
   
       // 释放内存，先调用close，再调用destroyWebMessagePorts
-      OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit SetMessageEventHandler begin");
+      OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit destroyMessagePort begin");
       if (g_web_message_port_arr == nullptr) {
           OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "ArkWeb", "webMessagePort is nullptr");
           return nullptr;
@@ -901,7 +1157,7 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
       controller->destroyWebMessagePorts(&g_web_message_port_arr, g_webMessagePortSize);
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit SetMessageEventHandler end, web message port size:%{public}d", g_webMessagePortSize);
+          "Native Development Kit destroyMessagePort end, web message port size:%{public}d", g_webMessagePortSize);
       delete[] webTagValue;
       return nullptr;
   }
@@ -923,13 +1179,13 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
           "Native Development Kit Refresh webTag:%{public}s", webTagValue);
   
       // 释放内存，先调用close，再调用destroyWebMessagePorts
-      OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit SetMessageEventHandler begin");
+      OH_LOG_Print(LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb", "Native Development Kit destroyNullMessagePort begin");
   
       controller->destroyWebMessagePorts(&g_web_message_port_arr, g_webMessagePortSize);
   
       OH_LOG_Print(
           LOG_APP, LOG_INFO, LOG_PRINT_DOMAIN, "ArkWeb",
-          "Native Development Kit SetMessageEventHandler end, web message port size:%{public}d", g_webMessagePortSize);
+          "Native Development Kit destroyNullMessagePort end, web message port size:%{public}d", g_webMessagePortSize);
       delete[] webTagValue;
       return nullptr;
   }
@@ -967,4 +1223,44 @@ ArkWeb Native侧需先获取API结构体，才能调用结构体里的Native API
   };
   
   extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&demoModule); }
+  ```
+
+- Node-API侧暴露ArkTS接口
+
+  ArkTS-Dyn示例：
+  <!-- @[the_arkts_interface_is_exposed_on_the_node_api_side](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebJsBridge/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+  
+  ``` TypeScript
+  // entry/src/main/cpp/types/libentry/index.d.ts
+  export const nativeWebInit: (webName: string) => void;
+  export const createWebMessagePorts: (webName: string) => void;
+  export const postMessage: (webName: string) => void;
+  export const postNoneMessage: (webName: string) => void;
+  export const setMessageEventHandler: (webName: string) => void;
+  export const closeMessagePort: (webName: string) => void;
+  export const destroyMessagePort: (webName: string) => void;
+  export const postBufferMessage: (webName: string) => void;
+  export const destroyNullMessagePort: (webName: string) => void;
+  export const setMessageEventHandlerThread: (webName: string) => void;
+  export const postMessageThread: (webName: string) => void;
+  ```
+
+  ArkTS-Sta示例：
+  <!-- @[the_arkts_interface_is_exposed_on_the_node_api_side](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/ArkWebJsBridge/entry/src/main/cpp/types/libentry/Index.d.ts) -->
+  
+  ``` TypeScript
+  declare namespace testNapi {
+    function nativeWebInit(webName: string): void;
+    function createWebMessagePorts(webName: string): void;
+    function postMessage(webName: string): void;
+    function postNoneMessage(webName: string): void;
+    function setMessageEventHandler(webName: string): void;
+    function closeMessagePort(webName: string): void;
+    function destroyMessagePort(webName: string): void;
+    function postBufferMessage(webName: string): void;
+    function destroyNullMessagePort(webName: string): void;
+    function setMessageEventHandlerThread(webName: string): void;
+    function postMessageThread(webName: string): void;
+  }
+  export default testNapi;
   ```

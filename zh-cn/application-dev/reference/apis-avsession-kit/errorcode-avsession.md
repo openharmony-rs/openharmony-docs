@@ -1,8 +1,8 @@
 # 媒体会话管理错误码
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -149,7 +149,7 @@ Too many commands or events.
 
 **错误信息**
 
-Device connection failed.
+Device connecting failed.
 
 **错误描述**
 
@@ -1216,3 +1216,21 @@ DRM密钥响应的处理过程出现了问题。
 **处理步骤**
 
 当前远端设备的DRM出现异常，更新DRM组件之后重新发起会话。
+ 
+## 6700101 会话服务未运行
+ 
+**错误信息**
+ 
+Session service is not running.
+ 
+**错误描述**
+ 
+会话服务未运行或者会话服务通信失败。
+ 
+**可能原因**
+ 
+会话重启过程中服务终止，或者会话服务通信异常。
+ 
+**处理步骤**
+ 
+定时重试，超过3s仍失败时，停止对该会话服务操作。

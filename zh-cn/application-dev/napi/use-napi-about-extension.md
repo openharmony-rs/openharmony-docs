@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍Node-API扩展能力接口，提供在Node-API模块中与ArkTS进行更灵活交互和定制的接口，支持创建自定义ArkTS对象等高级场景开发。"
+keywords: [Node-API, 扩展能力, 自定义对象, napi_create_object, ArkTS交互, 接口扩展, 高级开发]
+doctype: guide
+status: active
+---
+
 # 使用Node-API进行扩展能力功能开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -37,6 +45,7 @@ import { taskpool } from '@kit.ArkTS';
 | napi_load_module | 用于在Node-API模块中将abc文件作为模块加载，返回模块的命名空间，适用于需要在运行时动态加载模块或资源的应用程序，从而实现灵活的扩展和定制。 |
 | napi_load_module_with_info | 用于在Node-API中进行模块的加载，当模块加载出来之后，可以使用函数napi_get_property获取模块导出的变量，也可以使用napi_get_named_property获取模块导出的函数，该函数可以在[新创建的ArkTS基础运行时环境](use-napi-ark-runtime.md)中使用。 |
 | napi_module_register | 有些功能可能需要通过Node-API模块来实现以获得更好的性能，通过将这些功能实现为自定义模块并注册到ArkTS环境中，可以在一定程度上提高整体的性能。 |
+| napi_shared_module_register | 注册Sendable共享NAPI模块，init在进程内只执行一次，导出对象跨Worker共享。 |
 
 ### 使用示例
 
@@ -60,7 +69,7 @@ cpp部分代码
 // 模块加载
 static napi_value Add(napi_env env, napi_callback_info info)
 {
-    // 接受传入两个参数
+    // 接收传入两个参数
     size_t requireArgc = 2;
     size_t argc = 2;
     napi_value args[2] = {nullptr};
@@ -132,6 +141,10 @@ ArkTS侧示例代码
 hilog.info(0x0000, 'testTag', 'Test Node-API 2 + 3 = %{public}d', testNapi.add(2, 3));
 ```
 
+**napi_shared_module_register**
+
+[使用Node-API实现多Worker/TaskPool共享NAPI模块](use-napi-shared-module.md)
+
 
 ## ArkTS Object相关
 
@@ -171,6 +184,7 @@ static napi_value CreateObjectWithProperties(napi_env env, napi_callback_info in
     if (valueType == napi_object) {
         return object;
     }
+    return nullptr;
 }
 ```
 
@@ -542,7 +556,7 @@ napi_value AttachCallback(napi_env env, void* value, void* hint)
     // 将JS对象object和native对象value生命周期进行绑定
     napi_status status = napi_wrap(env, object, value, FinalizerCallback, nullptr, nullptr);
     if (status != napi_ok) {
-        OH_LOG_INFO(LOG_APP, "Node-API attachCallback is failed.");
+        OH_LOG_ERROR(LOG_APP, "Node-API attachCallback is failed.");
     }
     // JS对象携带native信息
     napi_coerce_to_native_binding_object(env, object, DetachCallback, AttachCallback, value, hint);
@@ -562,7 +576,7 @@ static napi_value Init(napi_env env, napi_value exports)
     auto object = Object::GetInstance();
     napi_status status = napi_wrap(env, exports, reinterpret_cast<void*>(object), FinalizerCallback, nullptr, nullptr);
     if (status != napi_ok) {
-        OH_LOG_INFO(LOG_APP, "Node-API napi_wrap is failed.");
+        OH_LOG_ERROR(LOG_APP, "Node-API napi_wrap is failed.");
     }
     napi_coerce_to_native_binding_object(env, exports, DetachCallback, AttachCallback, reinterpret_cast<void*>(object),
                                          nullptr);
@@ -1419,6 +1433,7 @@ target_link_libraries(entry PUBLIC libace_napi.z.so libhilog_ndk.z.so)
 cpp部分代码
 
 ```cpp
+#include <cstring>
 #include "napi/native_api.h"
 
 static napi_value TestNapiWrapEnhance(napi_env env, napi_callback_info info)
@@ -1437,7 +1452,7 @@ static napi_value TestNapiWrapEnhance(napi_env env, napi_callback_info info)
     napi_new_instance(env, testClass, 0, nullptr, &obj);
     const char* testStr = "test";
     napi_ref wrappedRef = nullptr;
-    napi_wrap_enhance(env, obj, (void*)testStr, [](napi_env env, void* data, void* hint) {}, false, nullptr, sizeof(testStr) + 1, &wrappedRef);
+    napi_wrap_enhance(env, obj, (void*)testStr, [](napi_env env, void* data, void* hint) {}, false, nullptr, strlen(testStr) + 1, &wrappedRef);
     return nullptr;
 }
 ```
@@ -1514,7 +1529,7 @@ testNapi.testNapiWrapEnhance();
 
 ### 使用示例
 
-**napi_create_strong_reference、napi_delete_strong_reference、napi_get_value_strong_reference**
+**napi_create_strong_reference、napi_delete_strong_reference、napi_get_strong_reference_value**
 
 [使用扩展的Node-API接口创建、销毁和使用强引用对象](use-napi-about-strong-reference.md)
 
@@ -1548,3 +1563,32 @@ testNapi.testNapiWrapEnhance();
 **napi_throw_business_error**
 
 [使用扩展的Node-API接口抛出ArkTS异常](use-napi-about-error.md)
+
+## napi支持获取global handle数量
+
+### 接口描述
+
+| 接口                        | 描述                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| napi_get_global_handle_count | 获取当前虚拟机环境中global handle数量，可用于根据global handle的实际数量来进一步处理业务，比如打印当前堆快照，分析当前的内存占用情况。注意：由于需要遍历，此接口可能耗时较长，在us级别。 |
+
+### 使用示例
+
+**napi_get_global_handle_count**
+
+[使用扩展的Node-API接口获取global handle数量](use-napi-life-cycle.md)
+
+## napi支持限制微任务的执行
+
+### 接口描述
+
+| 接口 | 描述 |
+| -------- | -------- |
+| napi_open_microtask_scope | 打开微任务作用域，限制微任务的执行。 |
+| napi_close_microtask_scope | 关闭微任务作用域，并同步执行作用域打开期间累积的微任务。 |
+
+### 使用示例
+
+**napi_open_microtask_scope、napi_close_microtask_scope**
+
+[使用扩展的Node-API接口限制微任务的执行](use-napi-about-microtask.md)

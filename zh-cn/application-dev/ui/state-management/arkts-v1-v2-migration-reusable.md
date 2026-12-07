@@ -172,7 +172,7 @@ struct Child {
 
   // 组件复用时回调，如无需对状态变量做额外修改可移除
   aboutToReuse() {
-    console.info('Recycle====Child==');
+    console.info('Reuse====Child==');
   }
 
   build() {
@@ -247,7 +247,6 @@ export struct CardViewV2 {
       // 显示当前列表项序号
       Text(`#${this.item}`)
         .fontSize(20)
-        .fontColor('#007dffa')
         .fontWeight(FontWeight.Bold)
 
       // 显示列表项内容
@@ -451,7 +450,7 @@ struct ListItemView {
 
   // 首次创建时回调
   aboutToAppear(): void {
-    // 点击update，首次进入，上下滑动，由于Repeat全量加载属性，无法复用
+    // 点击update，首次进入，上下滑动，由于Repeat全量加载模式，无法复用
     console.info('=====aboutToAppear=====ListItemView==创建了==');
   }
 
@@ -612,8 +611,6 @@ struct ReusableWaterFlowScene {
   @Local minSize: number = 50;
   // 流式布局子项最大尺寸
   @Local maxSize: number = 80;
-  @Local fontSize: number = 24;
-  @Local colors: number[] = [0xFFC0CB, 0xDA70D6, 0x6B8E23, 0x6A5ACD, 0x00FFFF, 0x00FF7F];
   // 瀑布流滚动控制器
   scroller: Scroller = new Scroller();
   // 瀑布流数据源
@@ -756,7 +753,6 @@ struct QuestionSwiperItem {
         })
       // 显示题目图片
       Image(this.itemData?.image)
-        .width('100%')
         .borderRadius(12)
         .objectFit(ImageFit.Contain)
         .margin({
@@ -818,7 +814,7 @@ struct ListItemGroupAndReusable {
     for (let i = 0; i < 10000; i++) { // 循环10000次
       let data = new DataSrc();
       for (let j = 0; j < 12; j++) { // 每组12条数据
-        data.dataScr1.push(`测试条目数据: ${i} - ${j}`);
+        data.dataSrc1.push(`测试条目数据: ${i} - ${j}`);
       }
       this.dataSource.push(data);
     }
@@ -833,7 +829,7 @@ struct ListItemGroupAndReusable {
           .each((ri) => {
             ListItemGroup({ header: this.itemHead(ri.index.toString()) }) {
               // 内层Repeat遍历每组中的子项数据
-              Repeat(ri.item.dataScr1)
+              Repeat(ri.item.dataSrc1)
                 .virtualScroll()
                 .each((ri) => {
                   ListItem() {
@@ -865,7 +861,7 @@ struct Inner {
 // 分组数据模型
 @ObservedV2
 class DataSrc {
-  @Trace public dataScr1: string[] = [];
+  @Trace public dataSrc1: string[] = [];
 }
 ```
 ![](figures/v1_v2_reusable_listitemgroup.gif)

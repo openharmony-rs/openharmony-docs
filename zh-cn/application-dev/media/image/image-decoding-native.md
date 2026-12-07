@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍基于依赖JS对象的Image C API完成图片解码的方法，支持将JPEG、PNG等格式解码为PixelMap。该接口不再增加新功能，推荐使用Image_NativeModule替代。"
+keywords: [图片解码, Image C API, PixelMap, JPEG, PNG, GIF, WebP, 依赖JS对象, image_source_mdk]
+doctype: guide
+status: not_recommended
+---
+
 # 图片解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

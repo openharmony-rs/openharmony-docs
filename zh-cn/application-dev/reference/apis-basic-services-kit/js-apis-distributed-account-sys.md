@@ -43,7 +43,11 @@ ArkTS-Sta: getOsAccountDistributedInfoByLocalId(localId: int, callback: AsyncCal
 
 **系统能力：** SystemCapability.Account.OsAccount
 
-**需要权限：** ohos.permission.MANAGE_DISTRIBUTED_ACCOUNTS或（ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS与ohos.permission.GET_DISTRIBUTED_ACCOUNTS）
+**需要权限：**
+
+- API版本20+：ohos.permission.MANAGE_DISTRIBUTED_ACCOUNTS或（ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS与ohos.permission.GET_DISTRIBUTED_ACCOUNTS）
+
+- API版本10-19：ohos.permission.MANAGE_DISTRIBUTED_ACCOUNTS或ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
 
 **ArkTS-Dyn起始版本：** 10
 
@@ -60,8 +64,8 @@ ArkTS-Sta: getOsAccountDistributedInfoByLocalId(localId: int, callback: AsyncCal
 
 | 错误码ID | 错误信息|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 | 12300003 | Account not found. |
 
@@ -122,7 +126,11 @@ ArkTS-Sta: getOsAccountDistributedInfoByLocalId(localId: int): Promise&lt;Distri
 
 **系统能力：** SystemCapability.Account.OsAccount
 
-**需要权限：** ohos.permission.MANAGE_DISTRIBUTED_ACCOUNTS或（ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS与ohos.permission.GET_DISTRIBUTED_ACCOUNTS）
+**需要权限：**
+
+- API版本20+：ohos.permission.MANAGE_DISTRIBUTED_ACCOUNTS或（ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS与ohos.permission.GET_DISTRIBUTED_ACCOUNTS）
+
+- API版本10-19：ohos.permission.MANAGE_DISTRIBUTED_ACCOUNTS或ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
 
 **ArkTS-Dyn起始版本：** 10
 
@@ -144,8 +152,8 @@ ArkTS-Sta: getOsAccountDistributedInfoByLocalId(localId: int): Promise&lt;Distri
 
 | 错误码ID | 错误信息|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 | 12300003 | Account not found. |
 
@@ -221,9 +229,8 @@ ArkTS-Sta: setOsAccountDistributedInfoByLocalId(localId: int, distributedInfo: D
 
 | 错误码ID | 错误信息|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid distributedInfo. |
 | 12300003 | Account identified by localId or by distributedInfo not found. |
@@ -312,9 +319,8 @@ ArkTS-Sta: setOsAccountDistributedInfoByLocalId(localId: int, distributedInfo: D
 
 | 错误码ID | 错误信息|
 | -------- | ------------------- |
-| 201 | Permission denied.|
-| 202 | Not system application.|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API.|
+| 202 | Permission verification failed. A non-system application calls a system API.|
 | 12300001 | System service exception. |
 | 12300002 | Invalid distributedInfo. |
 | 12300003 | Account identified by localId or by distributedInfo not found. |

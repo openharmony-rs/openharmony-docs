@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍使用Node-API扩展接口在当前线程中创建、切换和销毁上下文环境，支持模块化加载和上下文隔离，适用于需要独立globalThis对象的场景。"
+keywords: [Node-API, 上下文环境, napi_create_ark_context, napi_switch_ark_context, globalThis, 上下文隔离, 模块加载]
+doctype: guide
+status: active
+---
+
 # 使用扩展的Node-API接口在当前线程中创建、切换和销毁上下文环境
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -26,7 +34,7 @@
 
 当然部分的Node-API标准接口和扩展接口也进行上下文的适配，这意味着调用这些Node-API的接口，上下文环境会根据接口入参的napi_env来主动进行上下文的切换动作，开发者不需要主动调用napi_switch_ark_context来进行上下文环境的切换。
 
-需要注意的是从C++/C侧回到ArkTS侧时，要主动调用napi_switch_ark_context接口将上下文环境切回到对应的上下文环境，否则会造成ArkTS侧的代码执行在另外一个上下文环境导致不可预知的稳定性问题。
+需要注意的是从C/C++侧回到ArkTS侧时，要主动调用napi_switch_ark_context接口将上下文环境切回到对应的上下文环境，否则会造成ArkTS侧的代码执行在另外一个上下文环境导致不可预知的稳定性问题。
 
 ## 支持多运行时上下文环境调用的NAPI接口
 下列表格中的NAPI接口都支持在多上下文的环境中执行，其中部分NAPI接口会主动进行上下文的切换。
@@ -205,6 +213,10 @@
 |napi_create_strong_reference | 否 |
 |napi_delete_strong_reference | 否 |
 |napi_get_strong_reference_value | 否 |
+|napi_get_global_handle_count | 否 |
+|napi_open_microtask_scope | 否 |
+|napi_close_microtask_scope | 否 |
+|napi_shared_module_register | 否 |
 |napi_throw_business_error | 是 |
 
 ## 不支持多运行时上下文环境调用的NAPI接口
@@ -228,7 +240,7 @@
 |napi_delete_strong_sendable_reference | napi_invalid_arg |
 |napi_get_strong_sendable_reference_value | napi_invalid_arg |
 
-### 示例代码
+## 示例代码
 - 模块注册
     ```c++
     // napi_init.cpp
@@ -247,13 +259,13 @@
         napi_value plugin1 = nullptr;
         status = napi_load_module_with_info(env, "entry/src/main/ets/pages/plugin1", "com.example.myapplication/entry", &plugin1);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "load plugin1 failed");
+            OH_LOG_ERROR(LOG_APP, "load plugin1 failed");
         }
         // 获取模块plugin1中的方法GetLocation
         napi_value getLocation1 = nullptr;
         status = napi_get_named_property(env, plugin1, "GetLocation", &getLocation1);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "obtain GetLocation from plugin1 failed");
+            OH_LOG_ERROR(LOG_APP, "obtain GetLocation from plugin1 failed");
         }
         // 创建新的上下文环境newEnv2
         napi_env newEnv2 = nullptr;
@@ -264,20 +276,20 @@
         // 主动切换到新的上下文环境newEnv2
         status = napi_switch_ark_context(newEnv2);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "switch to newEnv2 failed");
+            OH_LOG_ERROR(LOG_APP, "switch to newEnv2 failed");
         }
         napi_value plugin2 = nullptr;
         // 在新的上下文环境中加载模块plugin2.ets
         status = napi_load_module_with_info(newEnv2, "entry/src/main/ets/pages/plugin2", "com.example.myapplication/entry",
                                             &plugin2);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "load plugin2 failed");
+            OH_LOG_ERROR(LOG_APP, "load plugin2 failed");
         }
 
         napi_value getLocation2 = nullptr;
         status = napi_get_named_property(newEnv2, plugin2, "GetLocation", &getLocation2);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "obtain GetLocation from plugin2 failed");
+            OH_LOG_ERROR(LOG_APP, "obtain GetLocation from plugin2 failed");
         }
     
         // 在新上下文环境中执行ArkTS侧的方法getLocation, 入参为模块plugin2中的方法GetLocation
@@ -287,12 +299,12 @@
 
         status = napi_call_function(newEnv2, nullptr, args[0], 1, args2, &result);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "call function of env failed");
+            OH_LOG_ERROR(LOG_APP, "call function of env failed");
         }
         int32_t ret = 0;
         status = napi_get_value_int32(newEnv2, result, &ret);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "napi_get_value_int32 of env failed");
+            OH_LOG_ERROR(LOG_APP, "napi_get_value_int32 of env failed");
         } else {
             // plugin2的上下文中globalThis.a为3000
             OH_LOG_INFO(LOG_APP, "ret is %{public}d", ret); // 3000
@@ -300,7 +312,7 @@
         // 主动切回原始上下文环境env
         status = napi_switch_ark_context(env);
         if (status != napi_ok) {
-            OH_LOG_INFO(LOG_APP, "switch to env failed");
+            OH_LOG_ERROR(LOG_APP, "switch to env failed");
         }
         args2[0] = getLocation1;
         status = napi_call_function(env, nullptr, args[0], 1, args2, &result);
@@ -354,7 +366,7 @@
 - 接口声明
     ```ts
     // index.d.ts
-    export const callFunctionInContext: (func: (func:()=>number)=>{}) => number;
+    export const callFunctionInContext: (func: (func:()=>number)=>number) => number;
     ```
 
 - 编译配置
@@ -420,6 +432,6 @@
     globalThis.a = 3000;
 
     export function GetLocation() : number {
-    return globalThis.a;
+        return globalThis.a;
     }
     ```

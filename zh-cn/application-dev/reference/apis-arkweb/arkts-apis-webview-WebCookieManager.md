@@ -2,7 +2,7 @@
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
 <!--Owner: @aohui-->
-<!--Designer: @yaomingliu-->
+<!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
@@ -20,7 +20,7 @@ WebCookieManager是Web组件的cookie管理器，提供对Web组件中cookie的�
 >
 > - 示例效果请以真机运行为准。
 >
-> - 静态方法必须在用户界面（UI）线程上使用。
+> - 默认情况下，静态方法必须在用户界面（UI）线程上使用。从API版本26.0.1开始，调用[setLazyInitializeWebEngine](#setlazyinitializewebengine22)设置为true后，静态方法支持在非用户界面（UI）线程使用。
 
 ## 导入模块
 
@@ -52,7 +52,7 @@ static fetchCookieSync(url: string, incognito?: boolean): string
 
 | 参数名 | 类型   | 必填 | 说明                      |
 | ------ | ------ | ---- | :------------------------ |
-| url    | string | 是   | 要获取cookies的URL，建议使用完整的URL。 |
+| url    | string | 是   | 要获取cookies所属的URL，建议使用完整的URL。 |
 | incognito    | boolean | 否   | true表示获取隐私模式下webview的内存cookies，false表示正常非隐私模式下的cookies。<br>默认值：false。<br>传入undefined或null会抛出异常错误码401。 |
 
 **返回值：**
@@ -91,7 +91,7 @@ struct WebComponent {
             let value = webview.WebCookieManager.fetchCookieSync('https://www.example.com');
             console.info("fetchCookieSync cookie = " + value);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -194,7 +194,7 @@ struct WebComponent {
             let value = webview.WebCookieManager.fetchCookieSync('https://www.example.com', false, true);
             console.info("fetchCookieSync cookie = " + value);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -249,7 +249,7 @@ static fetchCookie(url: string, callback: AsyncCallback\<string>): void
 
 | 参数名 | 类型   | 必填 | 说明                      |
 | ------ | ------ | ---- | :------------------------ |
-| url    | string | 是   | 要获取cookies的URL，建议使用完整的URL。 |
+| url    | string | 是   | 要获取cookies所属的URL，建议使用完整的URL。 |
 | callback | AsyncCallback\<string> | 是 | 回调函数，用于获取cookies。 |
 
 **错误码：**
@@ -281,7 +281,7 @@ struct WebComponent {
           try {
             webview.WebCookieManager.fetchCookie('https://www.example.com', (error, cookie) => {
               if (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
                 return;
               }
               if (cookie) {
@@ -289,7 +289,7 @@ struct WebComponent {
               }
             })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -350,13 +350,13 @@ static fetchCookie(url: string): Promise\<string>
 
 | 参数名 | 类型   | 必填 | 说明                      |
 | ------ | ------ | ---- | :------------------------ |
-| url    | string | 是   | 要获取cookies的URL，建议使用完整的URL。 |
+| url    | string | 是   | 要获取cookies所属的URL，建议使用完整的URL。 |
 
 **返回值：**
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<string> | Promise实例，用于获取指定URL对应的cookies。 |
+| Promise\<string> | Promise对象，用于获取指定URL对应的cookies。 |
 
 **错误码：**
 
@@ -393,7 +393,7 @@ struct WebComponent {
                 console.error(`ErrorCode: ${error.code},  Message: ${error.message}`);
               })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -452,14 +452,14 @@ static fetchCookie(url: string, incognito: boolean): Promise\<string>
 
 | 参数名 | 类型   | 必填 | 说明                      |
 | ------ | ------ | ---- | :------------------------ |
-| url    | string | 是   | 要获取cookies的URL，建议使用完整的URL。 |
+| url    | string | 是   | 要获取cookies所属的URL，建议使用完整的URL。 |
 | incognito    | boolean | 是   | true表示获取隐私模式下webview的内存cookies，false表示正常非隐私模式下的cookies。 |
 
 **返回值：**
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<string> | Promise实例，用于获取指定URL对应的cookies。 |
+| Promise\<string> | Promise对象，用于获取指定URL对应的cookies。 |
 
 **错误码：**
 
@@ -496,7 +496,7 @@ struct WebComponent {
                 console.error(`ErrorCode: ${error.code},  Message: ${error.message}`);
               })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -601,7 +601,7 @@ struct WebComponent {
                 console.error(`ErrorCode: ${error.code},  Message: ${error.message}`);
               })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -689,7 +689,7 @@ struct WebComponent {
           try {
             webview.WebCookieManager.configCookieSync('https://www.example.com', 'a=b');
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
 
@@ -818,7 +818,7 @@ struct WebComponent {
             // configCookieSync每次仅支持设置单个cookie值。
             webview.WebCookieManager.configCookieSync('https://www.example.com', 'a=b');
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -922,7 +922,7 @@ struct WebComponent {
             // 仅支持设置单个cookie值。
             webview.WebCookieManager.configCookieSync('https://www.example.com', 'a=b', false, false);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1026,11 +1026,11 @@ struct WebComponent {
           try {
             webview.WebCookieManager.configCookie('https://www.example.com', "a=b", (error) => {
               if (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
               }
             })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1110,7 +1110,7 @@ static configCookie(url: string, value: string): Promise\<void>
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<void> | Promise实例，用于获取指定URL设置单个cookie值是否成功。 |
+| Promise\<void> | Promise对象，用于获取指定URL设置单个cookie值是否成功。 |
 
 **错误码：**
 
@@ -1145,10 +1145,10 @@ struct WebComponent {
                 console.info('configCookie success!');
               })
               .catch((error: BusinessError) => {
-                console.info('error: ' + JSON.stringify(error));
+                console.error('error: ' + JSON.stringify(error));
               })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1179,7 +1179,7 @@ struct WebComponent {
                 console.info('configCookie success!');
               })
               .catch((error: Error) => {
-                console.info('error: ' + JSON.stringify(error));
+                console.error('error: ' + JSON.stringify(error));
               })
           } catch (error) {
             console.error(`ErrorCode: ${(error as Error).code},  Message: ${(error as Error).message}`);
@@ -1230,7 +1230,7 @@ static configCookie(url: string, value: string, incognito: boolean, includeHttpO
 
 | 类型   | 说明                      |
 | ------ | ------------------------- |
-| Promise\<void> | Promise实例，用于获取指定URL设置单个cookie值是否成功。 |
+| Promise\<void> | Promise对象，用于获取指定URL设置单个cookie值是否成功。 |
 
 **错误码：**
 
@@ -1265,10 +1265,10 @@ struct WebComponent {
                 console.info('configCookie success!');
               })
               .catch((error: BusinessError) => {
-                console.info('error: ' + JSON.stringify(error));
+                console.error('error: ' + JSON.stringify(error));
               })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1299,7 +1299,7 @@ struct WebComponent {
                 console.info('configCookie success!');
               })
               .catch((error: Error) => {
-                console.info('error: ' + JSON.stringify(error));
+                console.error('error: ' + JSON.stringify(error));
               })
           } catch (error) {
             console.error(`ErrorCode: ${(error as Error).code},  Message: ${(error as Error).message}`);
@@ -1317,17 +1317,17 @@ static saveCookieSync(): void
 
 将当前可通过fetchCookie获取到的所有需要持久化的cookies同步保存到磁盘中。
 
-**系统能力：** SystemCapability.Web.Webview.Core
-
-**ArkTS-Dyn起始版本：** 15
-
-**ArkTS-Sta起始版本：** 23
-
 > **说明：**
 >
 > - saveCookieSync用于强制将需要持久化的cookies写入磁盘。PC/2in1和Tablet设备不会持久化session cookies，即使调用saveCookieSync，也不会将session cookies写入磁盘。
 >
 > - saveCookieSync将阻塞调用者直到操作完成，期间可能会执行I/O操作。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**ArkTS-Dyn起始版本：** 15
+
+**ArkTS-Sta起始版本：** 23
 
 **示例：**
 
@@ -1349,7 +1349,7 @@ struct WebComponent {
           try {
             webview.WebCookieManager.saveCookieSync();
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1394,7 +1394,7 @@ static saveCookieAsync(callback: AsyncCallback\<void>): void
 
 > **说明：**
 >
-> - saveCookieAsync用于强制将需要持久化的cookies写入磁盘。PC/2in1和Tablet设备不会持久化session cookie，即使调用saveCookieAsync，也不会将session cookie写入磁盘。
+> - saveCookieAsync用于强制将需要持久化的cookies写入磁盘。PC/2in1和Tablet设备不会持久化session cookies，即使调用saveCookieAsync，也不会将session cookies写入磁盘。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1436,11 +1436,11 @@ struct WebComponent {
           try {
             webview.WebCookieManager.saveCookieAsync((error) => {
               if (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
               }
             })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1489,7 +1489,7 @@ static saveCookieAsync(): Promise\<void>
 
 > **说明：**
 >
-> - saveCookieAsync用于强制将需要持久化的cookies写入磁盘。PC/2in1和Tablet设备不会持久化session cookie，即使调用saveCookieAsync，也不会将session cookie写入磁盘。
+> - saveCookieAsync用于强制将需要持久化的cookies写入磁盘。PC/2in1和Tablet设备不会持久化session cookies，即使调用saveCookieAsync，也不会将session cookies写入磁盘。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -1501,7 +1501,7 @@ static saveCookieAsync(): Promise\<void>
 
 | 类型             | 说明                                      |
 | ---------------- | ----------------------------------------- |
-| Promise\<void> | Promise实例，用于获取cookies是否成功保存。 |
+| Promise\<void> | Promise对象，用于获取cookies是否成功保存。 |
 
 **错误码：**
 
@@ -1537,7 +1537,7 @@ struct WebComponent {
                 console.error("error: " + error);
               });
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1626,7 +1626,7 @@ struct WebComponent {
           try {
             webview.WebCookieManager.putAcceptCookieEnabled(false);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -1805,7 +1805,7 @@ struct WebComponent {
           try {
             webview.WebCookieManager.putAcceptThirdPartyCookieEnabled(false);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as Error).code},  Message: ${(error as Error).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -2068,11 +2068,11 @@ struct WebComponent {
           try {
             webview.WebCookieManager.clearAllCookies((error) => {
               if (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
               }
             })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -2129,7 +2129,7 @@ static clearAllCookies(): Promise\<void>
 
 | 类型             | 说明                                      |
 | ---------------- | ----------------------------------------- |
-| Promise\<void> | Promise实例，用于获取清除所有cookies是否成功。 |
+| Promise\<void> | Promise对象，用于获取清除所有cookies是否成功。 |
 
 **错误码：**
 
@@ -2306,11 +2306,11 @@ struct WebComponent {
           try {
             webview.WebCookieManager.clearSessionCookie((error) => {
               if (error) {
-                console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+                console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
               }
             })
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -2367,7 +2367,7 @@ static clearSessionCookie(): Promise\<void>
 
 | 类型             | 说明                                      |
 | ---------------- | ----------------------------------------- |
-| Promise\<void> | Promise实例，用于获取清除所有会话cookies是否成功。 |
+| Promise\<void> | Promise对象，用于获取清除所有会话cookies是否成功。 |
 
 **错误码：**
 
@@ -2403,7 +2403,7 @@ struct WebComponent {
                 console.error("error: " + error);
               });
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -2457,6 +2457,8 @@ static setLazyInitializeWebEngine(lazy: boolean): void
 > - 该接口是全局静态方法，须在使用ArkWeb组件和初始化ArkWeb内核前调用，否则该设置无效。
 > 
 > - 该接口仅适用于调用后会初始化CookieManager的接口，比如本类WebCookieManager的其他接口。调用本接口设置为true后，再调用适用的接口，会在初始化CookieManager时跳过初始化ArkWeb内核，后续需自行初始化ArkWeb内核。
+>
+> - 从API版本26.0.1开始，调用本接口设置为true后，WebCookieManager的接口支持在非UI线程使用。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2544,7 +2546,7 @@ static getCookie(url: string): string
 
 | 参数名 | 类型   | 必填 | 说明                      |
 | ------ | ------ | ---- | :------------------------ |
-| url    | string | 是   | 要获取cookies的URL，建议使用完整的URL。 |
+| url    | string | 是   | 要获取cookies所属的URL，建议使用完整的URL。 |
 
 **返回值：**
 
@@ -2581,7 +2583,7 @@ struct WebComponent {
             let value = webview.WebCookieManager.getCookie('https://www.example.com');
             console.info("value: " + value);
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })
@@ -2642,7 +2644,7 @@ struct WebComponent {
           try {
             webview.WebCookieManager.setCookie('https://www.example.com', 'a=b');
           } catch (error) {
-            console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+            console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
           }
         })
       Web({ src: 'www.example.com', controller: this.controller })

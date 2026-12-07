@@ -21,9 +21,9 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 ```
 ## 常量
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -40,9 +40,9 @@ registerTask(taskInfo: TaskInfo): void
 
 注册后台加载任务，成功后会将任务添加到后台加载任务队列，满足触发条件后由系统调度执行。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -61,7 +61,7 @@ registerTask(taskInfo: TaskInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskInfo failed. |
 
@@ -129,9 +129,9 @@ unregisterTask(taskInfo: TaskInfo): void
 
 取消注册后台加载任务。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -150,7 +150,7 @@ unregisterTask(taskInfo: TaskInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskInfo failed. |
 
@@ -171,7 +171,7 @@ ArkTS-Dyn示例：
           taskId: 1,
           abilityName: 'TestAppMainUIAbility'
         }
-        // 02.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+        // 02.取消注册后台加载任务，系统将删除注册记录
         backgroundLoader.unregisterTask(taskInfo);
         console.info('unregisterTask success');
       } catch (error) {
@@ -198,7 +198,7 @@ ArkTS-Sta示例：
                 taskId: 1,
                 abilityName: 'TestAppMainUIAbility'
             }
-            // 02.取消注册启动后台加载任务
+            // 02.取消注册后台加载任务，系统将删除注册记录
             backgroundLoader.unregisterTask(taskInfo);
             console.info('unregisterTask success');
         } catch (error) {
@@ -217,9 +217,9 @@ ArkTs-Sta: getTaskInfo(taskId: int): Promise\<TaskInfo>
 
 查询已经注册的后台加载任务，使用Promise形式返回。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -246,7 +246,7 @@ ArkTs-Sta: getTaskInfo(taskId: int): Promise\<TaskInfo>
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskId failed. |
 
@@ -291,9 +291,9 @@ finishTask(taskInfo: TaskInfo): void
 
 **超时时间限制**：应用需要确保后台加载任务在30秒内执行完成。 如果应用在执行后台加载任务时出现多次超时，系统将禁用后续的后台加载任务调度。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -312,7 +312,7 @@ finishTask(taskInfo: TaskInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskInfo failed. |
 
@@ -325,21 +325,21 @@ ArkTS-Dyn示例：
   import { backgroundLoader } from '@kit.BackgroundTasksKit';
   import { rpc } from '@kit.IPCKit';
   import { BusinessError } from '@kit.BasicServicesKit';
-     
+
   // 根据需要定义ReplyParcelable返回类型
   class ReplyParcelable implements rpc.Parcelable {
     marshalling(dataOut: rpc.MessageSequence): boolean {
       return true;
     }
-    marshalling(dataIn: rpc.MessageSequence): boolean {
-       return true;
+    unmarshalling(dataIn: rpc.MessageSequence): boolean {
+      return true;
     }
   }
   // 01.定义后台加载的onStart回调方法
-  function BackgroundLoaderOnStart(pdata: rpc.MessageSequence) {
-    let taskInfo =  backgroundLoader.TaskInfo = {
-      taskId: pdata.readInt(),
-      abilityName: pdata.readString()
+  function BackgroundLoaderOnStart(pData: rpc.MessageSequence): rpc.Parcelable {
+    let taskInfo:  backgroundLoader.TaskInfo = {
+      taskId: pData.readInt(),
+      abilityName: pData.readString()
     };
 
     console.info(`background loader Task OnStart, taskInfo ${taskInfo.taskId}`);
@@ -351,15 +351,13 @@ ArkTS-Dyn示例：
   }
     
   // 02.定义后台加载的onStop回调方法
-  function BackgroundPrefetchOnStop(pdata: rpc.MessageSequence) {
-    let taskStopInfo = backgroundLoader.TaskStopInfo() = {
-      taskId: pdata.readInt(),
-      abilityName: pdata.readString(),
-      stopCode: pdata.readInt(),
-      stopMessage: ''
-    };
+  function BackgroundLoaderOnStop(pData: rpc.MessageSequence): rpc.Parcelable {
+    let taskId:number = pData.readInt();
+    let abilityName:string = pData.readString();
+    let stopCode:number = pData.readInt();
+    let stopMessage:string = pData.readString();
 
-    console.info(`background loader Task OnStop, taskInfo `${taskInfo.taskId});
+    console.info(`background loader Task OnStop, taskId ${taskId}`);
     return new ReplyParcelable();
   }
     
@@ -368,15 +366,15 @@ ArkTS-Dyn示例：
       console.info('Callee onCreate is called');
       try {
         // 03.声明后台加载的回调方法，参数名使用后台加载定义好的回调方法
-        this.callee.on(backgroundLoader.ON_START, BackgroundPrefetchOnStart);
-        this.callee.on(backgroundLoader.ON_STOP, BackgroundPrefetchOnStop);
+        this.callee.on(backgroundLoader.ON_START, BackgroundLoaderOnStart);
+        this.callee.on(backgroundLoader.ON_STOP, BackgroundLoaderOnStop);
 
         let taskInfo: backgroundLoader.TaskInfo = {
           taskId: 1,
           abilityName: 'TestAppMainUIAbility'
         }
  
-        // 04.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+        // 04.取消注册后台加载任务，系统将删除注册记录
         backgroundLoader.unregisterTask(taskInfo);
         console.info('unregisterTask success');
       } catch (error) {
@@ -405,10 +403,10 @@ ArkTS-Sta示例：
     }
   }
   // 01.定义后台加载的onStart回调方法
-  function BackgroundLoaderOnStart(pdata: rpc.MessageSequence): rpc.Parcelable {
+  function BackgroundLoaderOnStart(pData: rpc.MessageSequence): rpc.Parcelable {
     let taskInfo: backgroundLoader.TaskInfo = {
-        taskId: pdata.readInt(),
-        abilityName: pdata.readString()
+        taskId: pData.readInt(),
+        abilityName: pData.readString()
     };
 
     console.info(`background loader Task OnStart, taskInfo ${taskInfo.taskId}`);
@@ -420,11 +418,11 @@ ArkTS-Sta示例：
   }
 
   // 02.定义后台加载的onStop回调方法
-  function BackgroundPrefetchOnStop(pdata: rpc.MessageSequence): rpc.Parcelable {
+  function BackgroundPrefetchOnStop(pData: rpc.MessageSequence): rpc.Parcelable {
     let taskStopInfo: backgroundLoader.TaskStopInfo() = {
-        taskId: pdata.readInt(),
-        abilityName: pdata.readString(),
-        stopCode: pdata.readInt(),
+        taskId: pData.readInt(),
+        abilityName: pData.readString(),
+        stopCode: pData.readInt(),
         stopMessage: ''
     };
 
@@ -445,7 +443,7 @@ ArkTS-Sta示例：
                 abilityName: 'TestAppMainUIAbility'
             }
 
-            // 04.注册启动后台加载任务，系统将任务记录持久化保存，用于后续调度
+            // 04.取消注册启动后台加载任务，系统将删除注册记录
             backgroundLoader.unregisterTask(taskInfo);
             console.info('unregisterTask success');
         } catch (error) {
@@ -459,9 +457,9 @@ ArkTS-Sta示例：
 
 应用定义和指定的后台加载任务信息。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -477,9 +475,9 @@ ArkTS-Sta示例：
 
 当系统回调应用的ON_STOP时，若应用需要处理具体的任务停止原因，则需要从参数进行反序列化获得结构TaskStopInfo。具体示例参考[finishTask](#backgroundloaderfinishtask)函数的完整实例。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -496,9 +494,9 @@ ArkTS-Sta示例：
 
 TaskStopInfo结构体中的错误码枚举定义。
 
-**ArkTs-Dyn起始版本：** 26.1.0
+**ArkTs-Dyn起始版本：** 26.0.1
 
-**ArkTs-Sta起始版本：** 26.1.0
+**ArkTs-Sta起始版本：** 26.0.1
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 

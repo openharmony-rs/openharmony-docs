@@ -68,9 +68,26 @@ import { insightIntent } from '@kit.AbilityKit';
 | -------- | -------- | -------- | -------- | -------- |
 | entityId | string | 否 | 否 | 意图实体的ID。<br/>**原子化服务API（仅ArkTS-Dyn）**：从API version 20开始，该接口支持在原子化服务中使用。 |
 
+## FileEntity
+
+定义文件实体的结构体。表示意图执行过程中涉及的关键文件对象，包括意图参数和执行结果。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| entityId | string | 否 | 否 | 文件实体标识。固定为'OHOS_FILE_ENTITY'。<br/>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| uris | Array&lt;string&gt; | 否 | 否 | 文件URI列表。<br/>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。<br/>**说明：**<br/>默认授予URI的FLAG_AUTH_READ_URI_PERMISSION权限。权限介绍见[Flags](js-apis-app-ability-wantConstant.md#flags)。 |
+
 ## IntentResult\<T><sup>20+</sup>
 
-意图执行的返回结果，支持[泛型类型](../../quick-start/arkts-language-guide-generics.md#泛型类)。
+意图执行的返回结果，支持[泛型类型](../../quick-start/arkts-language-guide-generics.md#泛型类和泛型接口)。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
@@ -93,6 +110,66 @@ import { insightIntent } from '@kit.AbilityKit';
 | -------- | -------- | -------- |
 | CALLBACK | 0 | 表示意图执行结果将由[意图执行基类](./js-apis-app-ability-insightIntentExecutor.md)中的[onExecuteInUIAbilityForegroundMode](./js-apis-app-ability-insightIntentExecutor.md#onexecuteinuiabilityforegroundmode)接口或[onExecuteInUIExtensionAbility](./js-apis-app-ability-insightIntentExecutor.md#onexecuteinuiextensionability)接口返回。<br>**原子化服务API（仅ArkTS-Dyn）**：从API version 23开始，该接口支持在原子化服务中使用。 |
 | FUNCTION | 1 | 表示意图执行结果会延迟返回，直到开发者主动调用[意图提供方管理能力](./js-apis-app-ability-insightIntentProvider.md)中的[sendExecuteResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendexecuteresult)接口或[sendIntentResult](./js-apis-app-ability-insightIntentProvider.md#insightintentprovidersendintentresult)接口返回意图执行结果。<br>**原子化服务API（仅ArkTS-Dyn）**：从API version 23开始，该接口支持在原子化服务中使用。 |
+
+## InsightIntentExecutionInfo
+
+表示意图执行信息。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| intentName | string | 否 | 否 | 表示意图名称。<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| callerBundleName | string | 否 | 否 | 表示意图调用方的应用包名。<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| callerTokenId | string | 否 | 否 | 表示调用方的Token ID。<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| callerUid | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 表示调用方的UID。该值应为整数。<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+
+## CancelReason
+
+意图执行取消原因的枚举，由调用方与实现方共享。实现方可通过意图执行基类执行入口传入的取消信号注册监听器，以接收具体的取消原因。
+
+**模型约束**：此枚举仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| USER_CANCELLED | 0 | 执行由用户取消，例如用户在系统入口UI上取消，或经调用方（如智能助手）代表用户取消。 |
+| SYSTEM | 1 | 系统取消执行，例如由于超时、资源或策略约束。 |
+
+## CancelListenerCallback
+
+type CancelListenerCallback = (reason: CancelReason) => void
+
+定义意图执行的取消监听器回调，通过[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)注册。
+
+**模型约束**：此类型仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| reason | [CancelReason](#cancelreason) | 是 | 取消执行的原因，用于差异化清理（如USER_CANCELLED回滚未完成的工作、SYSTEM释放占用的资源）。 |
 
 ## QueryType
 
@@ -134,7 +211,7 @@ import { insightIntent } from '@kit.AbilityKit';
 
 ## AppIntentEntity
 
-支持查询应用内数据的意图实体定义，继承自[IntentEntity](#intententity20)。用于定义应用需要开放的信息对象。
+支持查询应用内数据的意图实体定义，实现了[IntentEntity](#intententity20)接口。用于定义应用需要开放的信息对象。
 
 开发者通过继承该类来定义可查询的意图实体，继承类需使用[@InsightIntentEntity](./js-apis-app-ability-InsightIntentDecorator.md#insightintententity)装饰。
 

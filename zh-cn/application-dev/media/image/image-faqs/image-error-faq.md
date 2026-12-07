@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍Image Kit ArkTS和C接口的异常处理机制，说明BusinessError和错误码的捕获方式，帮助开发者合理处理参数错误、权限不足等异常场景。"
+keywords: [异常处理, 错误码, BusinessError, AsyncCallback, Promise, 参数错误, 401错误, 异常捕获]
+doctype: faq
+status: active
+---
+
 # Image Kit异常处理
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -111,7 +119,7 @@ C接口统一通过[Image错误码](../../../reference/apis-image-kit/errorcode-
        OH_Pixelmap_ImageInfo *imageInfo;
        Image_ErrorCode errCode = OH_PixelmapImageInfo_Create(&imageInfo);
        if (errCode != IMAGE_SUCCESS) {
-           OH_LOG_ERROR(LOG_APP, "OH_PixelmapNative_Create failed, errCode: %{public}d.", errCode);
+           OH_LOG_ERROR(LOG_APP, "OH_PixelmapImageInfo_Create failed, errCode: %{public}d.", errCode);
            return;
        }
        errCode = OH_PixelmapNative_GetImageInfo(pixelmap, imageInfo);

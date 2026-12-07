@@ -2,7 +2,7 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
 
@@ -351,14 +351,6 @@ constructor(record: UnifiedRecord)
 | ------ | ------------------------------- | ---- |-----------------------------------------|
 | record | [UnifiedRecord](#unifiedrecord) | 是   | 要添加到统一数据对象中的数据记录，该记录为UnifiedRecord或其子类对象。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                |
-| ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
-
 **示例：**
 
 ArkTS-Dyn示例：
@@ -407,14 +399,6 @@ addRecord(record: UnifiedRecord): void
 | 参数名 | 类型                            | 必填 | 说明                                          |
 | ------ | ------------------------------- | ---- |---------------------------------------------|
 | record | [UnifiedRecord](#unifiedrecord) | 是   | 要添加到统一数据对象中的数据记录，该记录为UnifiedRecord子类对象。|
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                |
-| ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -506,8 +490,7 @@ let link = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformDat
 unifiedData.addRecord(link);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let record = records[i];
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let types = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
     let plainText = record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as unifiedDataChannel.PlainText;
@@ -516,7 +499,7 @@ for (let i = 0; i < records.length; i++) {
     let hyperlink = record.getEntry(uniformTypeDescriptor.UniformDataType.HYPERLINK) as unifiedDataChannel.Hyperlink;
     console.info(`linkUrl: ${hyperlink.url}`);
   }
-}
+});
 ```
 
 ArkTS-Sta示例：
@@ -541,8 +524,7 @@ let link = new unifiedDataChannel.UnifiedRecord(uniformTypeDescriptor.UniformDat
 unifiedData.addRecord(link);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let record = records[i];
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let types = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
     let plainText = record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as unifiedDataChannel.PlainText;
@@ -551,7 +533,7 @@ for (let i = 0; i < records.length; i++) {
     let hyperlink = record.getEntry(uniformTypeDescriptor.UniformDataType.HYPERLINK) as unifiedDataChannel.Hyperlink;
     console.info(`linkUrl: ${hyperlink.url}`);
   }
-}
+});
 ```
 
 ### hasType<sup>12+</sup>
@@ -581,14 +563,6 @@ hasType(type: string): boolean
 | 类型                                     | 说明                      |
 | ---------------------------------------- |-------------------------|
 | boolean | 有指定的数据类型返回true，否则返回false。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                |
-| ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -723,6 +697,7 @@ let types = unifiedData.getTypes();
 | summary   | ArkTS-Dyn: Record<string, number> <br/>ArkTS-Sta: Record<string, long> | 否 | 否 | 是一个字典类型对象，key表示数据类型（见[UniformDataType](js-apis-data-uniformTypeDescriptor.md#uniformdatatype)），value为统一数据对象中该类型记录大小总和（单位：Byte）。 <br/>**ArkTS-Dyn起始版本：** 10<br/>**ArkTS-Sta起始版本：** 23<br/>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 | 
 | totalSize | ArkTS-Dyn: number <br/>ArkTS-Sta: long | 否 | 否 | 统一数据对象内记录总大小（单位：Byte）。<br/>**ArkTS-Dyn起始版本：** 10<br/>**ArkTS-Sta起始版本：** 23<br/>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。|
 | overview<sup>22+</sup>   | ArkTS-Dyn: Record<string, number> <br/>ArkTS-Sta: Record<string, long> | 是 | 否 | 统一数据对象中所有类型与该类型数据记录大小的映射关系，其中数据大小单位为Byte。当获取到的统一数据对象为空时，此overview属性值为空。<br/>**ArkTS-Dyn起始版本：** 22<br/>**ArkTS-Sta起始版本：** 23 <br/>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。|
+| filenameExtensions   | Array\<string> | 是 | 否 | 统一数据对象中文件记录的文件扩展名数组。扩展名是唯一的，包括前导句点，并使用小写ASCII字母。例如，文件myphoto.png的扩展名是'.png'。如果没有有效的文件扩展名，则返回空数组。<br/>**ArkTS-Dyn起始版本：** 26.1.0 <br/>**ArkTS-Sta起始版本：** 26.1.0 <br/>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 **示例：**
 
@@ -732,21 +707,22 @@ ArkTS-Dyn示例：
 function parseSummary(summary: unifiedDataChannel.Summary) {
   let summaryRecord = summary.summary as Record<string, number>;
   if (summaryRecord) {
-    for (let item of Object.entries(summaryRecord)) {
+    Object.entries(summaryRecord).forEach((item) => {
       if (item && item.length <= 1) {
-        continue;
+        return;
       }
       let summaryStr: string = String(item[1]);
       let info: string[] = summaryStr.split(",");
       if (info.length <= 1) {
-        continue;
+        return;
       }
       let key: string = info[0];
       let value: string = info[1];
-    }
+    });
   }
   let overviewRecord = summary.overview as Record<string, number>;
   let totalSize = summary.totalSize;
+  let filenameExtensions = summary.filenameExtensions;
 }
 ```
 
@@ -804,14 +780,6 @@ constructor(type: string, value: ValueType)
 | ------ | ------------------------------- | ---- |-----------------------------------------|
 | type | string | 是   | 要创建的数据记录的类型。 |
 | value | [ValueType](#valuetype12) | 是   | 要创建的数据记录的值。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                |
-| ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -1011,14 +979,6 @@ addEntry(type: string, value: ValueType): void
 | type | string | 是   | 要创建的数据类型，见[UniformDataType](js-apis-data-uniformTypeDescriptor.md#uniformdatatype)。 |
 | value | [ValueType](#valuetype12) | 是   | 要创建的数据的值。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                |
-| ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
-
 **示例：**
 
 ArkTS-Dyn示例：
@@ -1103,14 +1063,6 @@ getEntry(type: string): ValueType
 | ------ |------------------------------------------------------|
 | [ValueType](#valuetype12) | 当前数据记录对应的值。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                |
-| ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
-
 **示例：**
 
 ArkTS-Dyn示例：
@@ -1148,19 +1100,18 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let fileUriRead: uniformDataStruct.FileUri =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
   let formRead =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
   }
-}
+});
 ```
 
 ArkTS-Sta示例：
@@ -1198,19 +1149,18 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
   let fileUriRead =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.FILE_URI) as uniformDataStruct.FileUri;
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
   let formRead =
-    unifiedDataRecord.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
+    record.getEntry(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM) as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
   }
-}
+});
 ```
 
 ### getEntries<sup>15+</sup>
@@ -1270,9 +1220,8 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let entries : Record<string, unifiedDataChannel.ValueType> = unifiedDataRecord.getEntries();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let entries : Record<string, unifiedDataChannel.ValueType> = record.getEntries();
   let formRead : uniformDataStruct.Form = entries[uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM] as uniformDataStruct.Form;
   if (formRead != undefined) {
     console.info(`formName: ${formRead.formName}`);
@@ -1281,7 +1230,7 @@ for (let i = 0; i < records.length; i++) {
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
-}
+});
 ```
 
 ArkTS-Sta示例：
@@ -1319,9 +1268,8 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let entries: Record<string, unifiedDataChannel.ValueType> = unifiedDataRecord.getEntries();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let entries: Record<string, unifiedDataChannel.ValueType> = record.getEntries();
   let formRead: uniformDataStruct.Form =
     entries[uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM] as uniformDataStruct.Form;
   if (formRead != undefined) {
@@ -1332,7 +1280,7 @@ for (let i = 0; i < records.length; i++) {
   if (fileUriRead != undefined) {
     console.info(`oriUri: ${fileUriRead.oriUri}`);
   }
-}
+});
 ```
 
 ### getTypes<sup>15+</sup>
@@ -1392,13 +1340,12 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let types: Array<string> = unifiedDataRecord.getTypes();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let types: Array<string> = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM)) {
     console.info(`Types include: ${uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM}`);
   }
-}
+});
 ```
 
 ArkTS-Sta示例：
@@ -1436,13 +1383,12 @@ record.addEntry(uniformTypeDescriptor.UniformDataType.FILE_URI, fileUri);
 unifiedData.addRecord(record);
 
 let records = unifiedData.getRecords();
-for (let i = 0; i < records.length; i++) {
-  let unifiedDataRecord = records[i] as unifiedDataChannel.UnifiedRecord;
-  let types: Array<string> = unifiedDataRecord.getTypes();
+records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+  let types: Array<string> = record.getTypes();
   if (types.includes(uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM)) {
     console.info(`Types include: ${uniformTypeDescriptor.UniformDataType.OPENHARMONY_FORM}`);
   }
-}
+});
 ```
 
 ## Text
@@ -1952,9 +1898,9 @@ image.createPixelMap(color, opts, (error, pixelMap) => {
 
     // 从unifiedData中读取pixelMap类型的record
     let records = unifiedData.getRecords();
-    for (let i = 0; i < records.length; i++) {
-      if (records[i].getType() === uniformTypeDescriptor.UniformDataType.OPENHARMONY_PIXEL_MAP) {
-        let pixelMapRecord = records[i] as unifiedDataChannel.SystemDefinedPixelMap;
+    records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+      if (record.getType() === uniformTypeDescriptor.UniformDataType.OPENHARMONY_PIXEL_MAP) {
+        let pixelMapRecord = record as unifiedDataChannel.SystemDefinedPixelMap;
         let newArrayBuf = pixelMapRecord.rawData.buffer;
         pixelMap.writeBufferToPixels(newArrayBuf).then(() => {
           console.info('Succeeded in writing data from buffer to a pixelMap');
@@ -1962,7 +1908,7 @@ image.createPixelMap(color, opts, (error, pixelMap) => {
           console.error(`Failed to write data from a buffer to a PixelMap. code is ${error.code}, message is ${error.message}`);
         })
       }
-    }
+    });
   }
 })
 ```
@@ -2270,7 +2216,7 @@ insertData(options: Options, data: UnifiedData, callback: AsyncCallback&lt;strin
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2365,7 +2311,7 @@ insertData(options: Options, data: UnifiedData): Promise&lt;string&gt;
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2459,7 +2405,7 @@ updateData(options: Options, data: UnifiedData, callback: AsyncCallback&lt;void&
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2601,7 +2547,7 @@ updateData(options: Options, data: UnifiedData): Promise&lt;void&gt;
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2730,7 +2676,7 @@ queryData(options: Options, callback: AsyncCallback&lt;Array&lt;UnifiedData&gt;&
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2748,16 +2694,16 @@ try {
   unifiedDataChannel.queryData(options, (err, data) => {
     if (err === undefined) {
       console.info(`Succeeded in querying data. size = ${data.length}`);
-      for (let i = 0; i < data.length; i++) {
-        let records = data[i].getRecords();
-        for (let j = 0; j < records.length; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+        let records = dataItem.getRecords();
+        records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     } else {
       console.error(`Failed to query data. code is ${err.code}, message is ${err.message}`);
     }
@@ -2779,20 +2725,19 @@ let options1: unifiedDataChannel.Options = {
 };
 
 try {
-  unifiedDataChannel.queryData(options1, (err, ret) => {
-    if (ret !== undefined) {
-      let size = ret.length;
-      for (let i = 0; i < size; i++) {
-        let records = ret[i].getRecords();
-        let size = records.length;
-        for (let j = 0; j < size; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+  unifiedDataChannel.queryData(options1, (err, data) => {
+    if (data !== undefined) {
+      console.info(`Succeeded in querying data. size = ${data.length}`);
+      data.forEach((dataItem, index) => {
+        let records = dataItem.getRecords();
+        records.forEach((record) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     }
   });
 } catch (e) {
@@ -2833,7 +2778,7 @@ queryData(options: Options): Promise&lt;Array&lt;UnifiedData&gt;&gt;
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2850,16 +2795,16 @@ let options: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.queryData(options).then((data) => {
     console.info(`Succeeded in querying data. size = ${data.length}`);
-    for (let i = 0; i < data.length; i++) {
-      let records = data[i].getRecords();
-      for (let j = 0; j < records.length; j++) {
-        if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+    data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+      let records = dataItem.getRecords();
+      records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+        if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
           let text =
-            records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-          console.info(`${i + 1}.${text.textContent}`);
+            record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+          console.info(`${index + 1}.${text.textContent}`);
         }
-      }
-    }
+      });
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to query data. code is ${err.code}, message is ${err.message}`);
   });
@@ -2914,7 +2859,7 @@ deleteData(options: Options, callback: AsyncCallback&lt;Array&lt;UnifiedData&gt;
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -2932,16 +2877,16 @@ try {
   unifiedDataChannel.deleteData(options, (err, data) => {
     if (err === undefined) {
       console.info(`Succeeded in deleting data. size = ${data.length}`);
-      for (let i = 0; i < data.length; i++) {
-        let records = data[i].getRecords();
-        for (let j = 0; j < records.length; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+        let records = dataItem.getRecords();
+        records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     } else {
       console.error(`Failed to delete data. code is ${err.code}, message is ${err.message}`);
     }
@@ -2965,18 +2910,17 @@ let options1: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.deleteData(options1, (err, ret) => {
     if (ret !== undefined) {
-      let size = ret.length;
-      for (let i = 0; i < size; i++) {
-        let records = ret[i].getRecords();
-        let size = records.length;
-        for (let j = 0; j < size; j++) {
-          if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+      console.info(`Succeeded in deleting data. size = ${ret.length}`);
+      ret.forEach((dataItem, index) => {
+        let records = dataItem.getRecords();
+        records.forEach((record) => {
+          if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
             let text =
-              records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-            console.info(`${i + 1}.${text.textContent}`);
+              record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+            console.info(`${index + 1}.${text.textContent}`);
           }
-        }
-      }
+        });
+      });
     }
   });
 } catch (e) {
@@ -3017,7 +2961,7 @@ deleteData(options: Options): Promise&lt;Array&lt;UnifiedData&gt;&gt;
 
 | **错误码ID** | **错误信息**                                |
 | ------------ | ------------------------------------------- |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
+| 401          | [Sync/Async] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.  |
 
 **示例：**
 
@@ -3034,16 +2978,16 @@ let options: unifiedDataChannel.Options = {
 try {
   unifiedDataChannel.deleteData(options).then((data) => {
     console.info(`Succeeded in deleting data. size = ${data.length}`);
-    for (let i = 0; i < data.length; i++) {
-      let records = data[i].getRecords();
-      for (let j = 0; j < records.length; j++) {
-        if (records[j].getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
+    data.forEach((dataItem: unifiedDataChannel.UnifiedData, index: number) => {
+      let records = dataItem.getRecords();
+      records.forEach((record: unifiedDataChannel.UnifiedRecord) => {
+        if (record.getTypes().includes(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT)) {
           let text =
-            records[j].getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
-          console.info(`${i + 1}.${text.textContent}`);
+            record.getEntry(uniformTypeDescriptor.UniformDataType.PLAIN_TEXT) as uniformDataStruct.PlainText;
+          console.info(`${index + 1}.${text.textContent}`);
         }
-      }
-    }
+      });
+    });
   }).catch((err: BusinessError) => {
     console.error(`Failed to delete data. code is ${err.code}, message is ${err.message}`);
   });
@@ -3098,9 +3042,9 @@ setAppShareOptions(intention: Intention, shareOptions: ShareOptions): void
 
 | **错误码ID** | **错误信息**                                                 |
 | ------------ | ------------------------------------------------------------ |
-| 201          | Permission denied. Interface caller does not have permission "ohos.permission.MANAGE_UDMF_APP_SHARE_OPTION". |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
-| 20400001     | Settings already exist.       |
+| 201          | Permission verification failed. The application does not have the permission required to call the API. |
+| 401          | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 20400001     | Settings already exist. To reconfigure, remove the existing sharing options.        |
 
 **示例：**
 
@@ -3142,8 +3086,8 @@ removeAppShareOptions(intention: Intention): void
 
 | **错误码ID** | **错误信息**                                                 |
 | ------------ | ------------------------------------------------------------ |
-| 201          | Permission denied. Interface caller does not have permission "ohos.permission.MANAGE_UDMF_APP_SHARE_OPTION". |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
+| 201          | Permission verification failed. The application does not have the permission required to call the API. |
+| 401          | [Sync] Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 
@@ -3184,14 +3128,6 @@ convertRecordsToEntries(data: UnifiedData): void
 | 参数名    | 类型                    | 必填 | 说明                                                         |
 | --------- | ----------------------- | ---- | ------------------------------------------------------------ |
 | data    | [UnifiedData](#unifieddata) | 是  | 目标数据。           |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| **错误码ID** | **错误信息**                                                 |
-| ------------ | ------------------------------------------------------------ |
-| 401          | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 

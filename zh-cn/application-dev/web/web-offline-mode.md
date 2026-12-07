@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍基于NodeController的离线Web组件创建与挂载方法，涵盖预启动渲染进程、预渲染Web页面等优化手段、组件复用与释放策略及白屏排查。"
+keywords: [离线Web组件, 预渲染Web页面]
+doctype: guide
+status: active
+---
+
 # 使用离线Web组件
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -40,12 +48,12 @@ import { window } from '@kit.ArkUI';
   onWindowStageCreate(windowStage: window.WindowStage): void {
     windowStage.loadContent('pages/Index', (err, data) => {
       if (err && err.code) {
-        console.info('loadContent failed. errorCode: ' + err.code);
+        console.error('loadContent failed. errorCode: ' + err.code);
         return;
       }
-      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      let windowClass: window.Window = windowStage.getMainWindowSync();
       if (!windowClass) {
-        console.info('windowClass is null');
+        console.error('windowClass is null');
         return;
       }
       // 创建Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
@@ -83,7 +91,7 @@ let wrap = wrapBuilder<Data[]>(webBuilder);
 export class MyNodeController extends NodeController {
   private rootNode: BuilderNode<Data[]> | null = null;
 
-  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 必须要重写的方法，用于构建节点树、返回节点挂载在对应NodeContainer中
   // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
   makeNode(uiContext: UIContext): FrameNode | null {
     console.info('uiContext is undefined : ' + (uiContext === undefined));
@@ -125,7 +133,7 @@ export class MyNodeController extends NodeController {
 
 // 创建Map保存所需要的NodeController
 let nodeMap: Map<ResourceStr, MyNodeController | undefined> = new Map();
-// 创建Map保存所需要的WebViewController
+// 创建Map保存所需要的WebviewController
 let controllerMap: Map<ResourceStr, WebviewController | undefined> = new Map();
 
 // 初始化需要UIContext 需在Ability获取
@@ -168,34 +176,33 @@ struct Index {
   }
 }
 ```
-<!--  -->
 
 ArkTS-Sta示例：
-<!-- @[entry_create_offline_web_preload_offline_web_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/entryability/EntryAbility.ets) -->
+<!-- @[entry_create_offline_web_preload_offline_web_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/entryability/EntryAbility.ets) -->
 
 ``` TypeScript
 import { createNWeb } from '../pages/Common';
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
-
-onWindowStageCreate(windowStage: window.WindowStage): void {
-  windowStage.loadContent('pages/Index', (err, data) => {
-    if (err && err.code) {
-      console.info('loadContent failed. errorCode: ' + err.code);
-      return;
-    }
-    let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
-    if (!windowClass) {
-      console.info('windowClass is null');
-      return;
-    }
-    // 创建Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
-    createNWeb('www.example.com', windowClass.getUIContext());
-  });
-}
+// ...
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    windowStage.loadContent('pages/Index', (err, data) => {
+      if (err && err.code) {
+        console.error('loadContent failed. errorCode: ' + err.code);
+        return;
+      }
+      let windowClass: window.Window = windowStage.getMainWindowSync();
+      if (!windowClass) {
+        console.error('windowClass is null');
+        return;
+      }
+      // 创建Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
+      createNWeb('www.example.com', windowClass.getUIContext());
+    });
+  }
 ```
 
-<!-- @[entry_create_offline_web_custom_node_controller_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/pages/Common.ets) -->
+<!-- @[entry_create_offline_web_custom_node_controller_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/pages/Common.ets) -->
 
 ``` TypeScript
 // Common.ets
@@ -237,7 +244,7 @@ let wrap: WrappedBuilder<@Builder
 export class MyNodeController extends NodeController {
   private rootNode?: BuilderNode<Data>;
 
-  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 必须要重写的方法，用于构建节点树、返回节点挂载在对应NodeContainer中
   // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
   makeNode(uiContext: UIContext): FrameNode | null {
     console.info('uiContext is undefined : ' + (uiContext === undefined));
@@ -279,7 +286,7 @@ export class MyNodeController extends NodeController {
 
 // 创建Map保存所需要的NodeController
 let nodeMap: Map<ResourceStr, MyNodeController | undefined> = new Map<ResourceStr, MyNodeController | undefined>();
-// 创建Map保存所需要的WebViewController
+// 创建Map保存所需要的WebviewController
 let controllerMap: Map<ResourceStr, webview.WebviewController | undefined> =
   new Map<ResourceStr, webview.WebviewController | undefined>();
 
@@ -300,7 +307,7 @@ export function getNWeb(url: ResourceStr): MyNodeController | undefined {
 }
 ```
 
-<!-- @[entry_create_offline_web_index_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[entry_create_offline_web_index_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 import { Entry, Column, Row, Component, NodeContainer } from '@ohos.arkui.component'
@@ -349,12 +356,12 @@ import { createNWeb } from '../pages/Common';
   onWindowStageCreate(windowStage: window.WindowStage): void {
     windowStage.loadContent('pages/Index', (err, data) => {
       if (err && err.code) {
-        console.info('loadContent failed. errorCode: ' + err.code);
+        console.error('loadContent failed. errorCode: ' + err.code);
         return;
       }
-      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      let windowClass: window.Window = windowStage.getMainWindowSync();
       if (!windowClass) {
-        console.info('windowClass is null');
+        console.error('windowClass is null');
         return;
       }
       // 创建空的Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
@@ -362,6 +369,7 @@ import { createNWeb } from '../pages/Common';
     });
   }
 ```
+
 <!--  -->
 <!-- @[manage_dynamic_webview_components_in_harmonyos_app](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry/src/main/ets/pages/Common.ets) -->
 
@@ -392,7 +400,7 @@ let wrap = wrapBuilder<Data[]>(webBuilder);
 export class MyNodeController extends NodeController {
   private rootNode: BuilderNode<Data[]> | null = null;
 
-  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 必须要重写的方法，用于构建节点树、返回节点挂载在对应NodeContainer中
   // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
   makeNode(uiContext: UIContext): FrameNode | null {
     console.info('uiContext is undefined : ' + (uiContext === undefined));
@@ -434,7 +442,7 @@ export class MyNodeController extends NodeController {
 
 // 创建Map保存所需要的NodeController
 let nodeMap: Map<ResourceStr, MyNodeController | undefined> = new Map();
-// 创建Map保存所需要的WebViewController
+// 创建Map保存所需要的WebviewController
 let controllerMap: Map<ResourceStr, WebviewController | undefined> = new Map();
 
 // 初始化需要UIContext 需在Ability获取
@@ -504,37 +512,37 @@ struct Index2 {
   }
 }
 ```
+
 <!--  -->
 ArkTS-Sta示例：
 
-<!-- @[entry1_preload_render_entry_ability_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/entry1ability/Entry1Ability.ets) -->
+<!-- @[entry1_preload_render_entry_ability_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/entry1ability/Entry1Ability.ets) -->
 
 ``` TypeScript
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { createNWeb } from '../pages/Common';
-
-onWindowStageCreate(windowStage: window.WindowStage): void {
-  windowStage.loadContent('pages/Index', (err, data) => {
-    if (err && err.code) {
-      console.info('loadContent failed. errorCode: ' + err.code);
-      return;
-    }
-    let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
-    if (!windowClass) {
-      console.info('windowClass is null');
-      return;
-    }
-    // 创建空的Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
-    createNWeb('about:blank', windowClass.getUIContext());
-  });
-}
+// ...
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    windowStage.loadContent('pages/Index', (err, data) => {
+      if (err && err.code) {
+        console.error('loadContent failed. errorCode: ' + err.code);
+        return;
+      }
+      let windowClass: window.Window = windowStage.getMainWindowSync();
+      if (!windowClass) {
+        console.error('windowClass is null');
+        return;
+      }
+      // 创建空的Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
+      createNWeb('about:blank', windowClass.getUIContext());
+    });
+  }
 ```
 
-<!-- @[entry1_preload_render_custom_node_controller_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/pages/Common.ets) -->
+<!-- @[entry1_preload_render_custom_node_controller_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/pages/Common.ets) -->
 
 ``` TypeScript
-// 创建NodeController
 import {
   UIContext,
   NodeController,
@@ -573,7 +581,7 @@ let wrap: WrappedBuilder<@Builder
 export class MyNodeController extends NodeController {
   private rootNode?: BuilderNode<Data>;
 
-  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 必须要重写的方法，用于构建节点树、返回节点挂载在对应NodeContainer中
   // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
   makeNode(uiContext: UIContext): FrameNode | null {
     console.info('uiContext is undefined : ' + (uiContext === undefined));
@@ -615,7 +623,7 @@ export class MyNodeController extends NodeController {
 
 // 创建Map保存所需要的NodeController
 let nodeMap: Map<ResourceStr, MyNodeController | undefined> = new Map<ResourceStr, MyNodeController | undefined>();
-// 创建Map保存所需要的WebViewController
+// 创建Map保存所需要的WebviewController
 let controllerMap: Map<ResourceStr, webview.WebviewController | undefined> =
   new Map<ResourceStr, webview.WebviewController | undefined>();
 
@@ -636,7 +644,7 @@ export function getNWeb(url: ResourceStr): MyNodeController | undefined {
 }
 ```
 
-<!-- @[entry1_preload_render_index1_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/pages/Index.ets) -->
+<!-- @[entry1_preload_render_index1_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 // Index.ets
@@ -649,7 +657,7 @@ struct Index {
     Column() {
       Button('Jump to web page').onClick(() => {
         this.getUIContext().getRouter().pushUrl({ url: 'pages/Index2' }).catch((error) => {
-          console.error('testTag pushUrl error, ' + error);
+          console.error('pushUrl error, ' + error);
         })
       }).width('100%').height('100%')
     }
@@ -657,7 +665,7 @@ struct Index {
 }
 ```
 
-<!-- @[entry1_preload_render_index2_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/pages/Index2.ets) -->
+<!-- @[entry1_preload_render_index2_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry1/src/main/ets/pages/Index2.ets) -->
 
 ``` TypeScript
 // Index2.ets
@@ -706,12 +714,12 @@ import { window } from '@kit.ArkUI';
   onWindowStageCreate(windowStage: window.WindowStage): void {
     windowStage.loadContent('pages/Index', (err, data) => {
       if (err && err.code) {
-        console.info('loadContent failed. errorCode: ' + err.code);
+        console.error('loadContent failed. errorCode: ' + err.code);
         return;
       }
-      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      let windowClass: window.Window = windowStage.getMainWindowSync();
       if (!windowClass) {
-        console.info('windowClass is null');
+        console.error('windowClass is null');
         return;
       }
       // 创建Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
@@ -765,7 +773,7 @@ let wrap = wrapBuilder<Data[]>(webBuilder);
 export class MyNodeController extends NodeController {
   private rootNode: BuilderNode<Data[]> | null = null;
 
-  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 必须要重写的方法，用于构建节点树、返回节点挂载在对应NodeContainer中
   // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
   makeNode(uiContext: UIContext): FrameNode | null {
     console.info('uiContext is undefined : ' + (uiContext === undefined));
@@ -809,7 +817,7 @@ export class MyNodeController extends NodeController {
 
 // 创建Map保存所需要的NodeController
 let nodeMap: Map<string, MyNodeController | undefined> = new Map();
-// 创建Map保存所需要的WebViewController
+// 创建Map保存所需要的WebviewController
 let controllerMap: Map<string, WebviewController | undefined> = new Map();
 
 // 初始化需要UIContext 需在Ability获取
@@ -819,7 +827,7 @@ export const createNWeb = (url: string, uiContext: UIContext) => {
   let controller = new webview.WebviewController();
   // 初始化自定义Web组件
   baseNode.initWeb(url, uiContext, controller);
-  controllerMap.set(url, controller)
+  controllerMap.set(url, controller);
   nodeMap.set(url, baseNode);
 }
 
@@ -852,37 +860,35 @@ struct Index {
   }
 }
 ```
-<!--  -->
 ArkTS-Sta示例：
 
-<!-- @[entry2_prerender_web_page_entry_ability_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry2/src/main/ets/entry2ability/Entry2Ability.ets) -->
+<!-- @[entry2_prerender_web_page_entry_ability_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry2/src/main/ets/entry2ability/Entry2Ability.ets) -->
 
 ``` TypeScript
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { window } from '@kit.ArkUI';
 import { createNWeb } from '../pages/Common';
-
-onWindowStageCreate(windowStage: window.WindowStage): void {
-  windowStage.loadContent('pages/Index', (err, data) => {
-    if (err && err.code) {
-      console.info('loadContent failed. errorCode: ' + err.code);
-      return;
-    }
-    let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
-    if (!windowClass) {
-      console.info('windowClass is null');
-      return;
-    }
-    // 创建空的Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
-    createNWeb("www.example.com", windowClass.getUIContext());
-  });
-}
+// ...
+  onWindowStageCreate(windowStage: window.WindowStage): void {
+    windowStage.loadContent('pages/Index', (err, data) => {
+      if (err && err.code) {
+        console.info('loadContent failed. errorCode: ' + err.code);
+        return;
+      }
+      let windowClass: window.Window = windowStage.getMainWindowSync(); // Obtain the main window of the application.
+      if (!windowClass) {
+        console.info('windowClass is null');
+        return;
+      }
+      // 创建空的Web动态组件（需传入UIContext），loadContent之后的任意时机均可创建
+      createNWeb("www.example.com", windowClass.getUIContext());
+    });
+  }
 ```
 
-<!-- @[entry2_prerender_web_page_custom_node_controller_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry2/src/main/ets/pages/Common.ets) -->
+<!-- @[entry2_prerender_web_page_custom_node_controller_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry2/src/main/ets/pages/Common.ets) -->
 
 ``` TypeScript
-// 创建NodeController
 // Common.ets
 import {
   UIContext,
@@ -939,7 +945,7 @@ let wrap: WrappedBuilder<@Builder
 export class MyNodeController extends NodeController {
   private rootNode?: BuilderNode<Data>;
 
-  // 必须要重写的方法，用于构建节点数、返回节点挂载在对应NodeContainer中
+  // 必须要重写的方法，用于构建节点树、返回节点挂载在对应NodeContainer中
   // 在对应NodeContainer创建的时候调用、或者通过rebuild方法调用刷新
   makeNode(uiContext: UIContext): FrameNode | null {
     console.info('uiContext is undefined : ' + (uiContext === undefined));
@@ -983,7 +989,7 @@ export class MyNodeController extends NodeController {
 
 // 创建Map保存所需要的NodeController
 let nodeMap: Map<string, MyNodeController | undefined> = new Map<string, MyNodeController | undefined>();
-// 创建Map保存所需要的WebViewController
+// 创建Map保存所需要的WebviewController
 let controllerMap: Map<string, webview.WebviewController | undefined> =
   new Map<string, webview.WebviewController | undefined>();
 
@@ -994,7 +1000,7 @@ export function createNWeb(url: string, uiContext: UIContext): void {
   let controller = new webview.WebviewController(undefined);
   // 初始化自定义Web组件
   baseNode.initWeb(url, uiContext, controller);
-  controllerMap.set(url, controller)
+  controllerMap.set(url, controller);
   nodeMap.set(url, baseNode);
 }
 
@@ -1004,7 +1010,7 @@ export function getNWeb(url: string): MyNodeController | undefined {
 }
 ```
 
-<!-- @[entry_create_offline_web_index_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/pages/Index.ets) -->
+<!-- @[entry_create_offline_web_index_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry/src/main/ets/pages/Index.ets) -->
 
 ``` TypeScript
 import { Entry, Column, Row, Component, NodeContainer } from '@ohos.arkui.component'
@@ -1130,9 +1136,10 @@ export const restoreNWebs = (uiContext: UIContext | undefined = undefined) => {
 }
 ```
 <!--  -->
+
 ArkTS-Sta示例：
 
-<!-- @[entry3_release_offline_web_webview_components_core_functions_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry3/src/main/ets/pages/Common.ets) -->
+<!-- @[entry3_release_offline_web_webview_components_core_functions_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry3/src/main/ets/pages/Common.ets) -->
 
 ``` TypeScript
 // 创建Map保存所需要的NodeController
@@ -1146,7 +1153,6 @@ let recycledNWebs: Set<ResourceStr> = new Set<ResourceStr>();
 
 // 初始化需要UIContext 需在Ability获取
 export function createNWeb(url: ResourceStr, uiContext: UIContext): void {
-  // 创建NodeController
   console.info('createNWeb, url = ' + url);
   if (!globalUiContext) {
     globalUiContext = uiContext;
@@ -1156,6 +1162,7 @@ export function createNWeb(url: ResourceStr, uiContext: UIContext): void {
     return;
   }
 
+  // 创建NodeController
   let baseNode = new MyNodeController();
   // 初始化自定义Web组件
   baseNode.initWeb(url, uiContext);
@@ -1221,32 +1228,29 @@ ArkTS-Dyn示例：
 
 ``` TypeScript
 onForeground(): void {
-  // Ability has brought to foreground
   hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   restoreNWebs()
 }
 
 onBackground(): void {
-  // Ability has back to background
   hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
   recycleNWebs()
 }
 ```
 
 <!--  -->
+
 ArkTS-Sta示例：
 
-<!-- @[entry3_release_offline_web_recycle_and_restore_NWebs_static](https://gitcode.com/openharmony/applications_app_samples/tree/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry3/src/main/ets/entry3ability/Entry3Ability.ets) -->
+<!-- @[entry3_release_offline_web_recycle_and_restore_NWebs_static](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkWeb-Sta/UseOfflineWebComp/entry3/src/main/ets/entry3ability/Entry3Ability.ets) -->
 
 ``` TypeScript
 onForeground(): void {
-  // Ability has brought to foreground
   hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   restoreNWebs()
 }
 
 onBackground(): void {
-  // Ability has back to background
   hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
   recycleNWebs()
 }
@@ -1256,83 +1260,83 @@ onBackground(): void {
 
 示例包括Index页面、Home页面、Page1页面和Page2页面4个UI页面，其中每个UI页面的核心功能如下：
 
-* Index页面作为入口页面，演示页面跳转、离线Web组件的回收，恢复及统计信息展示。
-  * 用于跳转至Home页面的按钮；
-  * 回收离线Web组件按钮（仅回收没有被绑定的离线Web组件）。
-  * 强制回收离线Web组件按钮（演示强制回收所有离线Web组件，包括已绑定和未绑定的组件，会导致对应的NodeContainer白屏）。
-  * 恢复离线Web组件按钮。
-  * 显示离线Web组件的数量、状态及URL等详细信息。
-* Home页面为UI主页，演示离线Web组件的创建，预渲染的执行方法和时机：
-  * 页面在创建时会创建3个离线组件，其中一个加载指定网页并进行预渲染，另外两个为空白离线Web组件。
-  * 页面提供导航按钮用于跳转至Page1或Page2页面。
-* Page1页面同时显示了两个Web页面，每个页面使用了一个离线Web组件，加载并显示相同URL的内容。该页面用于演示预渲染与不预渲染的效果对比，以及如何复用离线组件。
-  * 第一个离线Web组件执行了预渲染，可以直接显示页面内容，比第二个离线Web组件更快。 
-  * 第二个离线Web组件是复用空闲的离线Web组件，其在UI页面的aboutToAppear的生命周期中动态加载这个url。
+- Index页面作为入口页面，演示页面跳转、离线Web组件的回收，恢复及统计信息展示。
+  - 用于跳转至Home页面的按钮；
+  - 回收离线Web组件按钮（仅回收没有被绑定的离线Web组件）。
+  - 强制回收离线Web组件按钮（演示强制回收所有离线Web组件，包括已绑定和未绑定的组件，会导致对应的NodeContainer白屏）。
+  - 恢复离线Web组件按钮。
+  - 显示离线Web组件的数量、状态及URL等详细信息。
+- Home页面为UI主页，演示离线Web组件的创建，预渲染的执行方法和时机：
+  - 页面在创建时会创建3个离线组件，其中一个加载指定网页并进行预渲染，另外两个为空白离线Web组件。
+  - 页面提供导航按钮用于跳转至Page1或Page2页面。
+- Page1页面同时显示了两个Web页面，每个页面使用了一个离线Web组件，加载并显示相同URL的内容。该页面用于演示预渲染与不预渲染的效果对比，以及如何复用离线组件。
+  - 第一个离线Web组件执行了预渲染，可以直接显示页面内容，比第二个离线Web组件更快。
+  - 第二个离线Web组件是复用空闲的离线Web组件，其在UI页面的aboutToAppear的生命周期中动态加载这个url。
 
   ![web-offline-preload-compare](figures/offline-nweb-preload-compare.gif)
 
-* Page2页面显示单个Web页面，使用复用空闲离线Web组件的方式加载指定url。
-  * Page2页面可以通过传入参数加载指定url，并允许用户在加载后跳转到其他url。
-  * Page2会在NavDestination的onWillHide回调中，让当前Web组件加载空白页并取消与当前UI的关联，为下次复用做准备。
-  * Page2页面支持嵌套，即使有多层UI页面嵌套，由于采用复用离线Web组件的方式，Web组件数量不会增加。
+- Page2页面显示单个Web页面，使用复用空闲离线Web组件的方式加载指定url。
+  - Page2页面可以通过传入参数加载指定url，并允许用户在加载后跳转到其他url。
+  - Page2会在NavDestination的onWillHide回调中，让当前Web组件加载空白页并取消与当前UI的关联，为下次复用做准备。
+  - Page2页面支持嵌套，即使有多层UI页面嵌套，由于采用复用离线Web组件的方式，Web组件数量不会增加。
 
-![web-offline-reuse-recycle-restore](figures/offline-nweb-reuse-recycle-restore.gif)
+![web-offline-recycle-restore](figures/offline-nweb-recycle-restore.gif)
 
 **完整示例**
 
 <!--RP1-->
-[复用和释放离线Web组件示例代码](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry3)
+[复用和释放离线Web组件示例代码](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry3)
 <!--RP1End-->
 
 ## 常见白屏问题排查
 
-1.排查应用上网权限配置。
+1. 排查应用上网权限配置。
 
-检查是否已在module.json5中添加网络权限，添加方法请参考[在配置文件中声明权限](../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
+   检查是否已在module.json5中添加网络权限，添加方法请参考[在配置文件中声明权限](../security/AccessToken/declare-permissions.md#在配置文件中声明权限)。
 
-<!-- @[add_network_permission](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry2/src/main/module.json5) -->
+   <!-- @[add_network_permission](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseOfflineWebComp/entry2/src/main/module.json5) -->
+   
+   ``` JSON5
+   "requestPermissions":[
+     {
+       "name" : "ohos.permission.INTERNET"
+     }
+   ],
+   ```
 
-``` JSON5
-"requestPermissions":[
-  {
-    "name" : "ohos.permission.INTERNET"
-  }
-],
-```
 
+2. 排查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的逻辑。
 
-2.排查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的逻辑。
+   检查节点是否已上组件树，建议在已有的Web组件上方加上Text（请参考以下例子），如果白屏的时候没有出现Text，建议检查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的情况。
 
-检查节点是否已上组件树，建议在已有的Web组件上方加上Text（请参考以下例子），如果白屏的时候没有出现Text，建议检查[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)与节点绑定的情况。
+   ArkTS-Dyn示例：
 
-ArkTS-Dyn示例：
+   ```ts
+   @Builder
+   function WebBuilder(data:Data) {
+     Column() {
+       Text('test')
+       Web({ src: data.url, controller: data.controller })
+         .width("100%")
+         .height("100%")
+     }
+   }
+   ```
 
-```ts
-@Builder
-function WebBuilder(data:Data) {
-  Column() {
-    Text('test')
-    Web({ src: data.url, controller: data.controller })
-      .width("100%")
-      .height("100%")
-  }
-}
-```
+   ArkTS-Sta示例：
 
-ArkTS-Sta示例：
+   ``` TypeScript
+   @Builder
+   function WebBuilder(data:Data) {
+     Column() {
+       Text('test')
+       Web({ src: data.url, controller: data.controller })
+         .width("100%")
+         .height("100%")
+     }
+   }
+   ```
 
-``` TypeScript
-@Builder
-function WebBuilder(data:Data) {
-  Column() {
-    Text('test')
-    Web({ src: data.url, controller: data.controller })
-      .width("100%")
-      .height("100%")
-  }
-}
-```
+3. 排查Web可见性状态。
 
-3.排查Web可见性状态。
-
-如果整个节点已上树，可通过日志[WebPattern::OnVisibleAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareachange)查看Web组件可见性状态是否正确，不可见的Web组件可能会造成白屏。
+   如果整个节点已上树，可通过日志[WebPattern::OnVisibleAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-visible-area-change-event.md#onvisibleareachange)查看Web组件可见性状态是否正确，不可见的Web组件可能会造成白屏。

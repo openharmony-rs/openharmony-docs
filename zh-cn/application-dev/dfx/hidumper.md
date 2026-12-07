@@ -10,7 +10,7 @@
 HiDumper是用于统一系统信息导出的命令行工具，支持分析CPU、内存、存储等系统资源使用情况，查询系统服务运行情况，定位资源使用异常、通信等相关问题。
 
 
-针对HiDumper所支撑的使用场景，本章节将介绍其查询内存信息、查询CPU使用情况、查询系统能力、查询进程信息、查询存储信息、查询系统信息等基础功能，以及系统故障日志获取，进程间通信记录导出，导出信息支持压缩转储等能力。
+针对HiDumper所支撑的使用场景，本章节将介绍其查询内存信息、查询CPU使用情况、查询系统服务、查询进程信息、查询网络信息、查询存储信息、查询系统信息等基础功能，以及系统故障日志获取，进程间通信记录导出，导出信息支持压缩转储等能力。
 
 
 HiDumper命令行工具使用常见问题汇总在[常见问题](#常见问题)章节。
@@ -32,7 +32,7 @@ HiDumper命令行工具使用常见问题汇总在[常见问题](#常见问题)�
 | [-ls](#查询系统服务列表) | 列出正在运行的系统能力。 |
 | [-c](#查询系统信息) | 获取系统全量信息簇详细信息，包含设备信息、内核信息和环境变量等。 |
 | [-c [base system]](#查询系统信息) | 获取指定信息簇详细信息，可选"base"或者"system"。 |
-| [-s](#获取系统服务详细信息) | 获取所有系统能力详细信息。 |
+| [-s](#获取系统服务详细信息) | 获取所有系统能力详细信息。<br/>从API版本26.1.0开始，-s及其组合命令支持使用grep命令过滤输出内容。 |
 | [-s [SA0 SA1]](#获取系统服务详细信息) | 获取一个或多个系统能力的详细信息。多个系统能力名称之间使用空格分隔。可通过 -ls 查询系统能力名称。 |
 | [-s [SA] -a ["option"]](#获取指定系统服务提供的能力) | 执行单个系统能力的特定选项。<br />SA：系统能力名称。<br />option：该系统能力支持的选项。可通过 -s [SA] -a ["-h"] 获取单个系统能力支持的所有选项。 |
 | [-e](#获取系统故障日志) | 获取记录的故障日志。输出日志的规格可参考：[CppCrash](cppcrash-guidelines.md#日志规格)、[JSCrash](jscrash-guidelines.md#日志规格)、[AppFreeze](appfreeze-guidelines.md#日志规格)。 |
@@ -42,16 +42,17 @@ HiDumper命令行工具使用常见问题汇总在[常见问题](#常见问题)�
 | [--net [pid]](#查询网络信息) | 获取网络信息，包含网络流量、网络接口统计、IP信息等。如果指定了进程的pid，则只输出该进程的网络流量使用信息。 |
 | [--storage [pid]](#查询存储信息) | 获取存储信息，包含磁盘统计、磁盘使用量、文件句柄等信息。如果指定了进程的pid，则只显示该进程的io信息。 |
 | [-p [pid]](#查询进程信息) | 获取进程信息，包括进程和线程的列表和信息。 |
+| [-p pid --fd/--thread [-v]](#查询fd及线程信息) | 获取指定进程的文件句柄或线程信息。 <br>指定-v时，打印详细信息。<br>**说明**：从API版本26.0.0开始，支持该参数。|
 | [--cpuusage [pid]](#查询进程cpu使用率) | 获取CPU使用率，取值范围(0, CPU核数]，按进程和类别分类；如果指定pid，则获取指定pid的CPU使用率。 |
 | [--cpufreq](#查询cpu频率) | 获取CPU每个核的真实频率，单位：kHz。 |
 | [--mem [--prune]](#查询整机内存) | 获取总内存使用情况。如果指定--prune，只导出精简的内存使用情况。<br />**说明**：从API version 20开始，支持--prune参数。 |
-| <!--RP11-->[--mem pid [--show-ashmem] [--show-dmabuf]](#查询进程内存) | 获取指定pid的进程内存使用情况。<br />指定--show-ashmem，则补充打印该进程的ashmem使用详细信息。<br />指定--show-dmabuf，则补充打印DMA内存使用详情信息。<br />**说明**：<br />从API version 20开始，支持--show-ashmem、应用进程的--show-dmabuf参数。<br/>从API version 23开始，支持系统服务进程的--show-dmabuf参数。<!--RP11End--> |
+| <!--RP11-->[--mem pid [--show-ashmem] [--show-dmabuf] [--show-arktsheap] [--show-leakthread]](#查询进程内存) | 获取指定pid的进程内存使用情况。<br />指定--show-ashmem，则补充打印该进程的ashmem使用详细信息。<br />指定--show-dmabuf，则补充打印DMA内存使用详情信息。<br />指定--show-arktsheap，则补充打印PID中主线程的arkts heap使用情况。<br />指定--show-leakthread，则补充打印该应用进程的线程栈泄漏信息。<br />**说明**：<br />从API version 20开始，支持--show-ashmem、应用进程的--show-dmabuf参数。<br/>从API version 23开始，支持系统服务进程的--show-dmabuf参数。<br/>从API版本26.0.1开始，支持系统服务进程的--show-arktsheap参数。<br/>从API版本26.1.0开始，支持应用进程的--show-leakthread参数。<!--RP11End--> |
 | [--zip](#导出信息压缩存储) | 保存命令输出到 /data/log/hidumper 下的压缩文件，压缩格式为 ZIP。 |
 | [--ipc [pid]/-a --start-stat/stat/--stop-stat](#获取进程间通信信息) | 统计一段时间进程IPC信息。如果使用-a，则统计所有进程IPC数据。使用--start-stat开始统计，使用--stat获取统计数据，使用--stop-stat结束统计。 |
 | [--mem-smaps pid [-v]](#查询进程内存) | 获取pid内存统计信息，数据来源于/proc/pid/smaps，使用-v指定更多详细信息。（仅支持导出[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)）<br />**说明**：从API version 20开始，支持该参数。 |
 | [--mem-jsheap pid [-T tid] [--gc] [--leakobj] [--raw] [--clean] [--single]](#查询虚拟机堆内存) | 必选参数pid。触发ArkTS应用JS线程的gc和堆内存快照导出。文件命名格式为：<!--RP1-->动态快照为jsheap-进程号-JS线程号-时间戳，静态快照为static_jsheap-进程号-时间戳，动静态混合快照为hybrid_jsheap-进程号-JS线程号-时间戳<!--RP1End-->，文件内容为JSON结构的JS堆快照。<br>指定线程tid时，仅触发该线程的gc和堆内存快照导出。<br>指定--gc时，仅触发gc，不导出快照。<br>指定--leakobj时，应用开启泄漏检测可获取泄漏对象列表。<br>指定--raw时，堆快照以rawheap格式导出。<br>指定--clean时，快照导出后触发清理nodeId节点信息。<br>指定--single时，按进程导出一份快照，只支持rawheap格式，需配合--raw命令使用。<br>**说明**：<br>使用该命令时，应用应处于前台亮屏状态。<br>从API version 19开始，支持--raw参数。<br>从API version 24开始，支持--clean参数。<br>从API版本26.0.0开始，支持--single参数。<br>从API版本26.0.0开始，[release版本应用](performance-analysis-kit-terminology.md#release版本应用)支持此命令，但需同时满足[profileable标签](../quick-start/app-configuration-file.md#配置文件标签)、enterprise类型的[appDistributionType](../reference/apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1)且开发者模式打开。 |
 | <!--DelRow-->[--mem-cjheap pid [--gc]](#查询虚拟机堆内存) | pid为必选参数。触发仓颉应用gc和堆内存快照导出。如果指定--gc，只触发gc不做快照导出。<br>**说明**：<br>使用该命令时，应用应处于前台亮屏状态。<br>从API version 20开始，支持该参数。 |
-| <!--RP13-->[--mem-heap pid ARG [--leakobj]](#查询虚拟机堆内存) | 导出指定类型的内存快照信息。ARG用于指定快照类型，当前支持--native和--kotlin类型。<br>指定--leakobj，只触发打印可疑内存泄漏点不做快照导出，仅配合--native参数使用。<br>**说明**：<br>使用该命令时，应用应处于前台亮屏状态。<br>从API版本26.0.0开始，支持--leakobj参数以及--kotlin类型的快照导出。<!--RP13End--> |
+| <!--RP13-->[--mem-heap pid ARG [--leakobj][--gc]](#查询虚拟机堆内存) | 导出指定类型的内存快照信息。ARG用于指定快照类型，当前支持--native和--kotlin类型。<br>指定--leakobj，只触发打印可疑内存泄漏点不做快照导出，仅配合--native类型使用。<br>指定--gc，只触发应用进程的GC不做快照导出，仅配合--kotlin类型使用。<br>**说明**：<br>使用该命令时，应用应处于前台亮屏状态。<br>从API版本26.0.0开始，支持--leakobj参数以及--kotlin类型的快照导出。<br>从API版本26.1.0开始，支持--kotlin类型的--gc参数功能，在OpenHarmony上仅支持64位开发板。<!--RP13End--> |
 
 ## 查询内存信息
 
@@ -313,12 +314,142 @@ Total Ashmem:144 kB
 <!--RP12-->
 <!--RP12End-->
 
+使用hidumper --mem pid --show-arktsheap命令可获取指定PID中主线程的arkts heap使用情况。
+
+使用样例：
+
+```shell
+$ hidumper --mem 1436 --show-arktsheap
+
+-------------------------------[memory]-------------------------------
+
+                             Pss         Shared         Shared        Private        Private           Swap        SwapPss           Heap           Heap           Heap
+                           Total          Clean          Dirty          Clean          Dirty          Total          Total           Size          Alloc           Free
+                          ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )
+                 ------------------------------------------------------------------------------------------------------------------------------------------------------
+               GL              0              0              0              0              0              0              0              0              0              0
+            Graph          11300              0              0              0          11300              0              0              0              0              0
+      ark ts heap          14978              0           7460              0          13916              0              0              0              0              0
+            guard              0              0              0              0              0              0              0              0              0              0
+      native heap          28362              0          23380              0          25168              0              0              0              0              0
+   AnonPage other           1242              4           3852              0            808              0              0              0              0              0
+            stack            880              0              0              0            880              0              0              0              0              0
+              .so          20661          94220          13996           1480           1368              0              0              0              0              0
+              dev           5988              0            252             32           5956              0              0              0              0              0
+             .ttf            188            468              0             24              0              0              0              0              0              0
+   FilePage other           2533           1776              4           2020              4              0              0              0              0              0
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+            Total          86163          96468          49172           3556          59400              0              0              0              0              0
+
+native heap:
+           heap:           686              0            184              0            660              0              0              0              0              0
+       brk heap:         25533              0          20980              0          22676              0              0              0              0              0
+      mmap heap:          2143              0           2216              0           1832              0              0              0              0              0
+
+Purgeable:
+        PurgSum:0 kB
+        PurgPin:0 kB
+
+DMA:
+            Dma:11300 kB
+
+arkts heap:
+tid               thread name                   arkts_heap(KB)
+1436              m.ohos.systemui               14848
+```
+字段说明：
+
+| 字段 | 说明 |
+| -------- | -------- |
+| tid | 指定PID中主线程ID。 |
+| thread name | 指定PID中主线程的名称。 |
+| arkts_heap(KB) | 指定PID中主线程的arkts heap大小。 |
+
+使用hidumper --mem pid --show-leakthread命令可获取指定应用进程的线程栈泄漏信息（仅支持[debug版本应用](performance-analysis-kit-terminology.md#debug版本应用)导出）。线程退出后其线程栈未被释放（如线程既未被join也未被detach），则判定为线程栈泄漏。
+
+使用样例：
+
+```shell
+$ hidumper --mem 14329 --show-leakthread
+
+-------------------------------[memory]-------------------------------
+
+                             Pss         Shared         Shared        Private        Private           Swap        SwapPss           Heap           Heap           Heap
+                           Total          Clean          Dirty          Clean          Dirty          Total          Total           Size          Alloc           Free
+                          ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )
+                 ------------------------------------------------------------------------------------------------------------------------------------------------------
+               GL              0              0              0              0              0              0              0              0              0              0
+            Graph          10800              0              0              0          10800              0              0              0              0              0
+      ark ts heap           3446              0           9276              0           1764              0              0              0              0              0
+arkts-static heap             37              0            232              0              0              0              0              0              0              0
+            guard              0              0              0              0              0              0              0              0              0              0
+      native heap          21887              0          25616              0          17632              0              0              0              0              0
+             .hap             48              8              0             44              0              0              0              0              0              0
+   AnonPage other            992              4           3844              0            500              0              0              0              0              0
+            stack            464              0              0              0            464              0              0              0              0              0
+              .so          21552          89344          14112           4232            516              0              0              0              0              0
+              dev             12              0            244             12              0              0              0              0              0              0
+             .ttf            429            244              0            348              0              0              0              0              0              0
+   FilePage other            426           1652              4              4              4              0              0              0              0              0
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+            Total          60093          91252          53328           4640          31680              0              0              0              0              0
+
+native heap:
+           heap:           524              0            464              0            404              0              0              0              0              0
+       brk heap:         19685              0          22892              0          15920              0              0              0              0              0
+      mmap heap:          1678              0           2260              0           1308              0              0              0              0              0
+
+Purgeable:
+        PurgSum:0 kB
+        PurgPin:0 kB
+
+DMA:
+            Dma:10800 kB
+
+leakthread:
+total thread count: 38, leak thread stack count: 1
+tid:11819
+#00 pc 000064d0 /data/storage/el1/bundle/libs/arm/libentry.so
+#01 pc 0007d218 /lib/ld-musl-arm.so.1
+#02 pc 0011687c /lib/ld-musl-arm.so.1
+#03 pc 0011697c /lib/ld-musl-arm.so.1
+#04 pc 00115378 /lib/ld-musl-arm.so.1
+#05 pc 0010c3ec /lib/ld-musl-arm.so.1
+#06 pc 000ffdc8 /lib/ld-musl-arm.so.1
+#07 pc 00100dd4 /lib/ld-musl-arm.so.1
+#08 pc 00103608 /lib/ld-musl-arm.so.1
+```
+字段说明：
+
+| 字段 | 说明 |
+| -------- | -------- |
+| total thread count | 指定PID进程中当前存活的线程总数。 |
+| leak thread stack count | 指定PID进程中泄漏的线程栈数量。 |
+| tid | 泄漏线程栈对应的线程ID，该线程已退出。 |
+
+> **说明：**
+>
+> 1. 仅支持检测[anon:stack:NNN]命名映射的线程栈，非该命名的线程栈无法检测。
+>
+> 2. 精度限制：
+>    1. pc值为启发式扫描结果：通过扫描栈内存中落在可执行内存映射的值来识别pc，可能存在误判（栈上存储的其他指针值恰好落在可执行区域）。
+>
+>    2. 栈内容可能被覆盖：线程退出后，若栈内存被重用或清零，无法提取有效pc。
+>
+>    3. 每个泄漏线程栈最多展示64帧：深层调用链（超过64帧）只能展示部分帧。
+>
+>    4. 最多输出10个泄漏线程栈：超过10个泄漏线程栈时，仅处理前10个。
+>
+>    5. 无函数参数信息：仅能解出返回地址（pc），无法获取函数参数。
+>
+>    6. 栈的层次关系不一定表示实际的函数调用关系。
+
 可使用hidumper --mem-smaps pid命令获取指定进程的详细内存使用情况，该命令会累加相同内存段的内存值。
 
 使用样例：
 
-```txt
-$ hidumper --mem-smaps 3456  # 3456 为目标可调试应用进程号
+```shell
+$ hidumper --mem-smaps 3456  -> 3456 为目标可调试应用进程号
 
 -------------------------------[memory]-------------------------------
 
@@ -341,11 +472,10 @@ Size        Rss         Pss         Clean       Dirty       Clean       Dirty   
 
 可使用hidumper --mem-smaps pid -v命令获取指定进程的详细内存使用情况，该命令会直接打印进程的所有内存信息，不会对相同内存信息做二次处理。
 
-
 使用样例：
 
-```txt
-$ hidumper --mem-smaps 3456 -v   # 3456 为目标可调试应用进程号
+```shell
+$ hidumper --mem-smaps 3456 -v  -> 3456 为目标可调试应用进程号
 
 -------------------------------[memory]-------------------------------
                                     Shared      Shared      Private     Private
@@ -675,6 +805,14 @@ hidumper --mem-jsheap命令会根据不同场景生成不同快照，不同场�
   ```
   <!--RP17End-->
 
+- 可使用hidumper --mem-heap pid --kotlin --gc命令触发指定应用的kotlin堆内存GC。该命令不会生成任何文件，执行成功不会有命令回显。
+ 
+  使用样例：
+ 
+  ```shell
+  $ hidumper --mem-heap 65097 --kotlin --gc  -> 65097 为目标应用进程号
+  ```
+
 <!--Del-->
 - 可使用hidumper --mem-cjheap pid命令获取指定仓颉进程的虚拟机堆内存，文件命名为：cjheap-进程号-时间戳。
 
@@ -967,6 +1105,119 @@ root             2     4     0  127 10:46:59 ?     00:00:00 [call_ebr]
 ...
 ```
 
+## 查询fd及线程信息
+
+从API版本26.0.0开始，可使用-p pid --fd/--thread [-v]命令获取指定进程的文件句柄或线程的摘要信息，其中-v选项为获取指定进程的文件句柄或线程的详细信息。
+
+
+> **注意：**
+>
+> 可使用-p pid --fd/--thread [-v]命令调试的进程应为“使用调试证书签名的应用”。
+>
+> 确认命令指定的应用是否为可调试应用：参考[查询进程内存](#查询进程内存)中的注意事项。
+
+打印效果为：
+
+```shell
+$ hidumper -p 2121 --fd
+fd num: 83
+Summary:
+Leaked fd:ashmem
+
+Leaked fd Top 10:
+23      ashmem
+10      /data/storage/el1/database/phone_launcher/rdb/Launcher.db
+8       socket
+7       eventfd
+6       eventpoll
+5       /data/storage/el1/database/phone_launcher/rdb/Launcher.db-dwr
+4       pipe
+3       /dev/null
+2       /proc/204/sched_rtg_ctrl
+2       dmabuf
+Top Dir 10:
+2       /proc/
+02      /proc/204/sched_rtg_ctrl
+2       anon_inode:malitl_
+01      anon_inode:malitl_2121_0xebd3d8a0
+01      anon_inode:malitl_2121_0xec5d6c70
+1       /dev/mali
+01      /dev/mali0
+
+$ hidumper -p 2121 --fd -v
+fd num: 83
+Summary:
+Leaked fd:ashmem
+
+Leaked fd Top 10:
+23      ashmem
+10      /data/storage/el1/database/phone_launcher/rdb/Launcher.db
+8       socket
+7       eventfd
+6       eventpoll
+5       /data/storage/el1/database/phone_launcher/rdb/Launcher.db-dwr
+4       pipe
+3       /dev/null
+2       /proc/204/sched_rtg_ctrl
+2       dmabuf
+Top Dir 10:
+2       /proc/
+02      /proc/204/sched_rtg_ctrl
+2       anon_inode:malitl_
+01      anon_inode:malitl_2121_0xebd3d8a0
+01      anon_inode:malitl_2121_0xec5d6c70
+1       /dev/mali
+01      /dev/mali0
+Fd link counts:
+anon_inode:malitl_2121_0xec5d6c70:1
+/system/app/com.ohos.contacts/Contacts.hap:1
+/dev/mali0:1
+/system/app/com.ohos.photos/Photos.hap:1
+...
+
+$ hidumper -p 2121 --thread
+Thread num: 43
+Top 10 Thread Names:
+4       mali-utility-wo
+4       OS_GC_Thread
+2       RSRenderThread
+1       OS_FFRT_2_0
+1       OS_FFRT_2_1
+1       OS_FFRT_2_2
+1       OS_FFRT_2_3
+1       OS_FFRT_3_0
+1       OS_FFRT_3_1
+1       OS_FFRT_3_2
+
+$ hidumper -p 2121 --thread -v
+Thread num: 43
+Top 10 Thread Names:
+4       mali-utility-wo
+4       OS_GC_Thread
+2       RSRenderThread
+1       OS_FFRT_2_0
+1       OS_FFRT_2_1
+1       OS_FFRT_2_2
+1       OS_FFRT_2_3
+1       OS_FFRT_3_0
+1       OS_FFRT_3_1
+1       OS_FFRT_3_2
+tid     thread_name     start_time
+2121    m.ohos.launcher 5033
+3047    OS_IPC_0_3047   24094
+3048    OS_DfxWatchdog  24095
+3049    OS_IPC_1_3049   24095
+3051    OS_IPC_2_3051   24098
+3052    OS_IPC_3_3052   24098
+3053    OS_FFRT_5_0     24099
+...
+```
+其中--fd和--thread不能一起使用：
+
+```shell
+$ hidumper -p 2121 --fd --thread
+hidumper: invalid arg: --fd and --thread cannot be used together
+```
 
 ## 查询网络信息
 
@@ -1280,30 +1531,9 @@ no records found.
 | -------- | -------- |
 | time | 异常退出发生的时间。 |
 | foreground | 异常退出发生时，进程是否在前台。True表示处于前台；False表示处于后台。 |
-| reason | 异常退出原因，原因范围详见[reason字段说明](#reason字段说明)。 |
+| reason | 异常退出原因。取值、各原因的产生场景、排查处理方法可参考[应用终止分析思路和分析步骤](appkilled-guidelines.md#分析思路和分析步骤)。 |
 | record_id | 异常退出记录ID。 |
 | process_name | 发生异常退出的进程名。 |
-
-### reason字段说明
-以下异常退出原因，可参考[应用终止分析思路和分析步骤](appkilled-guidelines.md#分析思路和分析步骤)进行问题排查处理。
-
-| 类型   | 说明                       |
-| ------- | ------------------------- |
-| IllegalAudioRendererBySuspend | 应用未申请合理的后台任务，但是后台有大量音频播放。 |
-| LowMemoryKill | 整机低内存。 |
-| OomKiller | 整机内存耗尽，无法继续分配。 |
-| PowerSaveClean | 整机切换到省电模式或应急模式。 |
-| ResourceLeak(AshmemLeak) | 应用Ashmem内存占用超标。 |
-| ResourceLeak(GpuLeak) | 应用GPU内存占用超标。 |
-| ResourceLeak(GpuRsLeak) | 应用在Render Service进程内的GPU内存占用超标。 |
-| ResourceLeak(IonLeak) | 应用的Ion内存占用超标。 |
-| RssThresholdKiller | 应用的RSS（Resident Set Size）占用超标。 |
-| SwapFull | 整机Swap空间耗尽。 |
-| ThreadBlock6S | 应用主进程阻塞，该类型支持根据record_id查看故障日志详情。 |
-| AppInputBlock | 输入事件无响应，该类型支持根据record_id查看故障日志详情。 |
-| LifecycleTimeout | 生命周期超时，该类型支持根据record_id查看故障日志详情。 |
-| JsError | JS崩溃，该类型支持根据record_id查看故障日志详情。 |
-| CppCrash | Native崩溃，该类型支持根据record_id查看故障日志详情。 |
 
 ## 获取异常退出故障日志
 
@@ -1651,49 +1881,129 @@ hdc shell "hidumper -s WindowManagerService -a '-w 5 -inspector'"
 | ID: 2100001
 | compid:
 | text:
+| accessibilityText:
+| accessibilityGroup: 0
+| accessibilityLevel: auto
+| accessibilityCustomRole:
 | top: 72.000000
 | left: 0.000000
 | width: 0.000000
 | height: 0.000000
 | visible: 1
+| debugLine:
 | clickable: 0
+| longclickable: 0
 | checkable: 0
+| scrollable: 0
+| checked: 0
+| hint:
+| childTree: -1
+| accessibilitySelected: 0
+| accessibilityRole:
 |-> Column childSize:1
 | ID: 128
 | compid:
 | text:
+| accessibilityText:
+| accessibilityGroup: 0
+| accessibilityLevel: auto
+| accessibilityCustomRole:
 | top: 72.000000
 | left: 0.000000
 | width: 720.000000
 | height: 1136.000000
 | visible: 1
+| debugLine:
 | clickable: 0
+| longclickable: 0
 | checkable: 0
+| scrollable: 0
+| checked: 0
+| hint:
+| childTree: -1
+| accessibilitySelected: 0
+| accessibilityRole:
 |-> GridContainer childSize:1
 | ID: 129
 | compid:
 | text:
+| accessibilityText:
+| accessibilityGroup: 0
+| accessibilityLevel: auto
+| accessibilityCustomRole:
 | top: 72.000000
 | left: 0.000000
 | width: 720.000000
 | height: 1136.000000
 | visible: 1
+| debugLine:
 | clickable: 0
+| longclickable: 0
 | checkable: 0
+| scrollable: 0
+| checked: 0
+| hint:
+| childTree: -1
+| accessibilitySelected: 0
+| accessibilityRole:
 |-> Column childSize:2
 | ID: 130
 | compid:
 | text:
+| accessibilityText:
+| accessibilityGroup: 1
+|     accessibilityOptions:
+|         accessibilityTextPreferred: 0
+|         stateControllerByType:
+|         stateControllerByInspector:
+|         actionControllerByType:
+|         actionControllerByInspector:
+| accessibilityLevel: yes
+| accessibilityCustomRole:
 | top: 72.000000
 | left: 0.000000
 | width: 720.000000
 | height: 180.000000
 | visible: 1
+| debugLine:
 | clickable: 0
+| longclickable: 0
 | checkable: 0
+| scrollable: 0
+| checked: 0
+| hint:
+| childTree: -1
+| accessibilitySelected: 0
+| accessibilityRole:
 
 ......
 ```
+
+上述样例中，各字段的含义如下：
+
+| 字段 | 说明 |
+| -------- | -------- |
+| ID | 节点的无障碍ID，由系统自动分配。 |
+| compid | 组件的唯一标识，为[id](../reference/apis-arkui/arkui-ts/ts-universal-attributes-component-id.md#id)属性设置的值，未设置时为空。 |
+| text | 组件的文本内容，字符串；启用无障碍分组时为按[accessibilityGroup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitygroup)规则拼接的合并文本，多项文本以", "分隔。 |
+| accessibilityText | 无障碍文本，对应[accessibilityText](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitytext)属性，未设置时为空。 |
+| accessibilityGroup | 是否启用无障碍分组，对应[accessibilityGroup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitygroup)属性。0表示未启用（默认），1表示启用。 |
+| accessibilityOptions | 无障碍分组配置选项，仅accessibilityGroup为1时输出，对应[AccessibilityOptions](../reference/apis-arkui/arkui-ts/ts-types.md#accessibilityoptions14对象说明)。其中accessibilityTextPreferred对应accessibilityPreferred，当accessibilityPreferred为false时为0，否则为1；stateControllerByType、actionControllerByType为角色字符串（如button），分别对应stateControllerRoleType、actionControllerRoleType；stateControllerByInspector、actionControllerByInspector为组件id字符串，分别对应stateControllerId、actionControllerId；未设置时为空。<br>**说明**：从API版本26.0.1开始，输出此字段。 |
+| accessibilityLevel | 无障碍重要性，对应[accessibilityLevel](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitylevel)属性。取值为auto（默认）、yes、no、no-hide-descendants。 |
+| accessibilityCustomRole | 无障碍组件类型（如button），为[accessibilityRole](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityrole18)属性设置的类型，未设置时为空。<br>**说明**：从API version 18开始，输出此字段。 |
+| top/left | 组件左上角的坐标位置，单位vp，由组件相对窗口的位置叠加窗口在屏幕上的偏移计算得到。 |
+| width/height | 组件的宽和高，单位vp。 |
+| visible | 组件是否可见。1表示可见，0表示不可见。 |
+| debugLine | 组件创建所在的代码行信息，同[getInspectorInfo](../reference/apis-arkui/js-apis-arkui-frameNode.md#getinspectorinfo12)的$debugLine，仅debug编译场景下有值，否则为空。<br>**说明**：从API版本26.0.0开始，输出此字段。 |
+| clickable | 组件是否可点击。1表示绑定了点击事件，0表示未绑定。 |
+| longclickable | 组件是否可长按。1表示绑定了长按事件，0表示未绑定。 |
+| checkable | 组件是否支持选中。1表示支持（如单选框、多选框、开关等），0表示不支持。 |
+| scrollable | 组件是否可滚动。1表示支持（如Scroll、List等滚动容器），0表示不支持。 |
+| checked | 组件是否被选中。1表示选中，0表示未选中，参见[accessibilityChecked](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilitychecked13)属性。 |
+| hint | 组件的提示文本，如输入框的placeholder文本，无为空。 |
+| childTree | 子无障碍树ID，Web、XComponent、卡片等内部使用独立无障碍树的组件为其树ID，无子树时为-1。 |
+| accessibilitySelected | 组件是否被单选选中。1表示选中，0表示未选中，对应[accessibilitySelected](../reference/apis-arkui/arkui-ts/ts-universal-attributes-accessibility.md#accessibilityselected13)属性。<br>**说明**：从API版本26.0.1开始，输出此字段。 |
+| accessibilityRole | 组件的无障碍角色，通过C API属性[NODE_ACCESSIBILITY_ROLE](../reference/apis-arkui/capi-native-node-h-nodeattributetype-accessibility.md#node_accessibility_role)设置，未设置时为空。<br>**说明**：从API版本26.0.1开始，输出此字段。 |
 
 ### 获取期望应用路由栈信息
 
@@ -1718,7 +2028,7 @@ hidumper -s WindowManagerService -a '-w 15 -navigation -c'
 ----------------------------------WindowManagerService--------------------------------
 WindowName: myapplication0
 DisplayId: 0
-WinId: 12
+WinId: 15
 Pid: 5908
 Type: 1
 Mode: 1

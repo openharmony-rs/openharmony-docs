@@ -1,9 +1,9 @@
 # @ohos.graphics.text (文本模块)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @gmiao522-->
-<!--Designer: @liumingxiang-->
-<!--Tester: @yhl0101-->
+<!--Owner: @oh_wangxk-->
+<!--Designer: @KejiePeng-->
+<!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
 本模块提供一系列用于文本布局和字体管理的编程接口。文本布局相关的接口旨在提供高质量的排版，包括字符到字形的转换、字距调整、换行、对齐、文本测量等。字体管理接口提供字体注册、字体描述符、字体集管理等功能。
 
@@ -471,19 +471,19 @@ struct GetFontDescriptorsFromPathTest {
       Button("get fontDescriptors")
         .onClick(() => {
           let promise = text.getFontDescriptorsFromPath("file:///system/fonts/NotoSansCJK-Regular.ttc")
-          promise.then((fontFullDescriptors) => {
-            for (let index = 0; index < fontFullDescriptors.length; index++) {
-              console.info("Path:" + fontFullDescriptors[index].path +
-                          "\npostScriptName:" + fontFullDescriptors[index].postScriptName +
-                          "\nfullName:" + fontFullDescriptors[index].fullName +
-                          "\nfamilyName:" + fontFullDescriptors[index].fontFamily +
-                          "\nfontSubName:" + fontFullDescriptors[index].fontSubfamily +
-                          "\nweight:" + fontFullDescriptors[index].weight +
-                          "\nwidth:" + fontFullDescriptors[index].width +
-                          "\nitalic:" + fontFullDescriptors[index].italic +
-                          "\nmonoSpace:" + fontFullDescriptors[index].monoSpace +
-                          "\nsymbolic:" + fontFullDescriptors[index].symbolic)
-            }
+          promise.then((fontDescriptors) => {
+            fontDescriptors.forEach((fontDescriptor) => {
+              console.info("Path:" + fontDescriptor.path +
+                          "\npostScriptName:" + fontDescriptor.postScriptName +
+                          "\nfullName:" + fontDescriptor.fullName +
+                          "\nfamilyName:" + fontDescriptor.fontFamily +
+                          "\nfontSubfamily:" + fontDescriptor.fontSubfamily +
+                          "\nweight:" + fontDescriptor.weight +
+                          "\nwidth:" + fontDescriptor.width +
+                          "\nitalic:" + fontDescriptor.italic +
+                          "\nmonoSpace:" + fontDescriptor.monoSpace +
+                          "\nsymbolic:" + fontDescriptor.symbolic)
+            })
           })
         })
     }.width("100%")
@@ -507,19 +507,19 @@ struct GetFontDescriptorsFromPathTest {
       Button("get fontDescriptors")
         .onClick((e: ClickEvent) => {
           let promise = text.getFontDescriptorsFromPath("file:///system/fonts/NotoSansCJK-Regular.ttc")
-          promise.then((fontFullDescriptors: Array<text.FontDescriptor>) => {
-            for (let index = 0; index < fontFullDescriptors.length; index++) {
-              console.info("Path:" + fontFullDescriptors[index].path +
-                          "\npostScriptName:" + fontFullDescriptors[index].postScriptName +
-                          "\nfullName:" + fontFullDescriptors[index].fullName +
-                          "\nfamilyName:" + fontFullDescriptors[index].fontFamily +
-                          "\nfontSubName:" + fontFullDescriptors[index].fontSubfamily +
-                          "\nweight:" + fontFullDescriptors[index].weight +
-                          "\nwidth:" + fontFullDescriptors[index].width +
-                          "\nitalic:" + fontFullDescriptors[index].italic +
-                          "\nmonoSpace:" + fontFullDescriptors[index].monoSpace +
-                          "\nsymbolic:" + fontFullDescriptors[index].symbolic)
-            }
+          promise.then((fontDescriptors: Array<text.FontDescriptor>) => {
+            fontDescriptors.forEach((fontDescriptor) => {
+              console.info("Path:" + fontDescriptor.path +
+                          "\npostScriptName:" + fontDescriptor.postScriptName +
+                          "\nfullName:" + fontDescriptor.fullName +
+                          "\nfamilyName:" + fontDescriptor.fontFamily +
+                          "\nfontSubfamily:" + fontDescriptor.fontSubfamily +
+                          "\nweight:" + fontDescriptor.weight +
+                          "\nwidth:" + fontDescriptor.width +
+                          "\nitalic:" + fontDescriptor.italic +
+                          "\nmonoSpace:" + fontDescriptor.monoSpace +
+                          "\nsymbolic:" + fontDescriptor.symbolic)
+            })
           })
         })
     }.width("100%")
@@ -574,10 +574,10 @@ struct GetFontUnicodeSetTest {
       Button("get fontUnicode")
         .onClick(() => {
           let promise = text.getFontUnicodeSet("file:///system/fonts/HMSymbolVF.ttf", 0)
-          promise.then((unicodeSet) => {
-            for (let index = 0; index < unicodeSet.length; index++) {
-              console.info(unicodeSet[index].toString())
-            }
+          promise.then((unicodeCodes) => {
+            unicodeCodes.forEach((unicode) => {
+              console.info(unicode.toString(16))
+            })
           })
         })
     }.width("100%")
@@ -599,10 +599,10 @@ struct GetFontUnicodeSetTest {
   build() {
     Column() {
       Button("get fontUnicode").onClick(() => {
-        text.getFontUnicodeSet("file:///system/fonts/HMSymbolVF.ttf", 0).then((unicodeSet:Array<int>) => {
-          for (let index = 0; index < unicodeSet.length; index++) {
-            console.info(unicodeSet[index].toString())
-          }
+        text.getFontUnicodeSet("file:///system/fonts/HMSymbolVF.ttf", 0).then((unicodeCodes:Array<int>) => {
+          unicodeCodes.forEach((unicode) => {
+            console.info(unicode.toString(16))
+          })
         }).catch((error: Error) => {
           console.error(`Failed to get font unicode, error: ${JSON.stringify(error)}`)
         });
@@ -732,9 +732,9 @@ struct GetFontPathsByTypeTest {
         .onClick(() => {
           let fontList = text.getFontPathsByType(text.SystemFontType.ALL)
           console.info("file count: " + fontList.length)
-          for (let index = 0; index < fontList.length; index++) {
-            console.info("file path: " + fontList[index])
-          }
+          fontList.forEach((fontPath) => {
+            console.info("file path: " + fontPath)
+          })
         })
     }.width("100%")
     .height("100%")
@@ -757,9 +757,9 @@ struct GetFontPathsByTypeTest {
         .onClick(() => {
           let fontList = text.getFontPathsByType(text.SystemFontType.ALL)
           console.info("file count: " + fontList.length)
-          for (let index = 0; index < fontList.length; index++) {
-            console.info("file path: " + fontList[index])
-          }
+          fontList.forEach((fontPath) => {
+            console.info("file path: " + fontPath)
+          })
         })
     }.width("100%")
     .height("100%")
@@ -1205,7 +1205,7 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 | ------------- | ---------------------------------------------------- | --  | ---  | --------------------------------- |
 | color         | [common2D.Color](js-apis-graphics-common2D.md#color) | 否  |  是   | 文本阴影的颜色，默认为黑色Color(255, 0, 0, 0)。        |
 | point         | [common2D.Point](js-apis-graphics-common2D.md#point12) | 否  |  是   | 文本阴影基于当前文本的偏移位置，横、纵坐标要大于等于零，单位为物理像素px，默认为common2D.Point(0, 0)。    |
-| blurRadius    | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  是   | 模糊半径，浮点数，默认为0.0px。       |
+| blurRadius    | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  是   | 模糊半径，浮点数，单位为物理像素px，默认为0.0。       |
 
 ## RectStyle
 
@@ -1222,10 +1222,12 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 | 名称               | 类型                                                 | 只读 | 可选 | 说明                                      |
 | -----------------  | ---------------------------------------------------- | --  | ---  | ---------------------------------------- |
 | color              | [common2D.Color](js-apis-graphics-common2D.md#color) | 否  |  否   | 矩形框的颜色。                 |
-| leftTopRadius      | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左上半径。       |
-| rightTopRadius     | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右上半径。       |
-| rightBottomRadius  | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右下半径。       |
-| leftBottomRadius   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左下半径。       |
+| leftTopRadius      | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左上半径，单位为物理像素px。       |
+| rightTopRadius     | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右上半径，单位为物理像素px。       |
+| rightBottomRadius  | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的右下半径，单位为物理像素px。       |
+| leftBottomRadius   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  否   | 矩形框的左下半径，单位为物理像素px。       |
+| borderColor        | [common2D.Color](js-apis-graphics-common2D.md#color) | 否  |  是   | 矩形边框的颜色，默认值为白色。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。               |
+| borderWidth        | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 否  |  是   | 矩形边框的宽度，单位为物理像素px，默认值为0。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## FontFeature
 
@@ -1247,6 +1249,8 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 ## FontVariation
 
 可变字体属性。
+
+**卡片能力（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在ArkTS卡片中使用。
 
 **系统能力：** SystemCapability.Graphics.Drawing
 
@@ -1296,37 +1300,36 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 
 **系统能力：** SystemCapability.Graphics.Drawing
 
-**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。
-
 | 名称                      | 类型                                     | 只读 | 可选 | 说明                                                   |
 | ------------- | ---------------------------------------------------- | -- | -- | --------------------------------------------------------- |
-| decoration    | [Decoration](#decoration)                            | 否 | 是 | 装饰线设置，默认不使用装饰线。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| color         | [common2D.Color](js-apis-graphics-common2D.md#color) | 否 | 是 | 文字颜色，默认为白色。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| fontWeight    | [FontWeight](#fontweight)                            | 否 | 是 | 字重，默认为W400。 在<!--RP1-->OpenHarmony 6.1<!--RP1End-->之前，仅系统字体中的可变字体支持字重调节；从<!--RP1-->OpenHarmony 6.1<!--RP1End-->开始，系统字体与三方注册字体中的可变字体均支持字重调节。非可变字体设置字重值小于semi-bold（即W600）时字体粗细无变化，设置字重值大于等于semi-bold（即W600）时可能会触发伪加粗效果。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| fontWidth<sup>21+</sup>     | [FontWidth](#fontwidth)                | 否 | 是 | 字体宽度，默认为NORMAL。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23|
-| fontStyle     | [FontStyle](#fontstyle)                              | 否 | 是 | 字体样式，默认为常规样式。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| baseline      | [TextBaseline](#textbaseline)                        | 否 | 是 | 文本基线类型，默认为ALPHABETIC。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| fontFamilies  | Array\<string>                                       | 否 | 是 | 字体家族名称列表，默认为空，匹配系统字体。使用自定义字体时，需将加载字体时指定的名称填入此列表中。当与fontTypefaces同时设置时，fontTypefaces优先级更高，fontFamilies不生效。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| decoration    | [Decoration](#decoration)                            | 否 | 是 | 装饰线设置，默认不使用装饰线。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| color         | [common2D.Color](js-apis-graphics-common2D.md#color) | 否 | 是 | 文字颜色，默认为白色。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| fontWeight    | [FontWeight](#fontweight)                            | 否 | 是 | 字重，默认为W400。 在<!--RP1-->OpenHarmony 6.1<!--RP1End-->之前，仅系统字体中的可变字体支持字重调节；从<!--RP1-->OpenHarmony 6.1<!--RP1End-->开始，系统字体与三方注册字体中的可变字体均支持字重调节。非可变字体设置字重值小于semi-bold（即W600）时字体粗细无变化，设置字重值大于等于semi-bold（即W600）时可能会触发伪加粗效果。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| fontWidth<sup>21+</sup>     | [FontWidth](#fontwidth)                | 否 | 是 | 字体宽度，默认为NORMAL。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23|
+| fontStyle     | [FontStyle](#fontstyle)                              | 否 | 是 | 字体样式，默认为常规样式。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| baseline      | [TextBaseline](#textbaseline)                        | 否 | 是 | 文本基线类型，默认为ALPHABETIC。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| fontFamilies  | Array\<string>                                       | 否 | 是 | 字体家族名称列表，默认为空，匹配系统字体。使用自定义字体时，需将加载字体时指定的名称填入此列表中。当与fontTypefaces同时设置时，fontTypefaces优先级更高，fontFamilies不生效。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
 | fontTypefaces | Array\<[drawing.Typeface](arkts-apis-graphics-drawing-Typeface.md)> | 否 | 是 | 指定排版字体对象数组，用于优先使用指定的字体对象进行文本塑形，跳过字体匹配流程。当数组中某个字体对象无法塑形部分文字时，未能塑形的文字将使用系统字体进行塑形。默认为空数组，表示不指定字体对象，使用默认字体匹配流程。<br/>当fontTypefaces与[TextStyle](#textstyle).fontFamilies同时设置时，fontTypefaces优先级更高。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本：** 26.0.0<br>**ArkTS-Sta起始版本：** 26.0.0 |
-| fontSize      | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 字体大小，浮点数，默认为14.0，单位为px。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| letterSpacing | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 字符间距，正数拉开字符距离，若是负数则拉近字符距离，浮点数，默认为0.0，单位为物理像素px。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| wordSpacing   | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 单词间距，浮点数，默认为0.0，单位为px。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23                 |
-| heightScale   | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 行高缩放倍数，浮点数，默认为1.0，heightOnly为true时生效。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23              |
-| heightOnly    | boolean                                              | 否 | 是 | true表示根据字体大小和heightScale设置文本框的高度，false表示根据行高和行距设置文本框高度，默认为false。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| halfLeading   | boolean                                              | 否 | 是 | true表示将行间距平分至行的顶部与底部，false则不平分，默认为false。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| ellipsis      | string                                               | 否 | 是 | 省略号文本，表示省略号生效后使用该字段值替换省略号部分，默认为空字符串，即使用系统默认省略号…（U+2026）。与ParagraphStyle的tab属性共同配置时，tab属性无效。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| ellipsisMode  | [EllipsisMode](#ellipsismode)                        | 否 | 是 | 省略号类型，默认为END，行尾省略号。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| locale        | string                                               | 否 | 是 | 语言类型，例如'en-Latn'代表英文(拉丁文字)，'zh-Hans'代表简体中文，'zh-Hant'代表繁体中文。支持language-script格式的两段式语言标签，language遵循ISO 639-1规范，script遵循ISO 15924规范。未指定locale或者设置为空字符串或为undefined时，默认locale为'zh-Hans'。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| baselineShift | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 文本基线的垂直偏移距离，浮点数，单位为物理像素px，默认为0.0。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| fontFeatures  | Array\<[FontFeature](#fontfeature)>                  | 否 | 是 | 文本字体特征数组。当需要启用或禁用特定字体特性（如连字、字距调整等）时传入。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| fontVariations| Array\<[FontVariation](#fontvariation)>              | 否 | 是 | 可变字体属性数组。当需要调整可变字体的可变轴参数（如字重轴、字宽轴等）时传入。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| textShadows   | Array\<[TextShadow](#textshadow)>                    | 否 | 是 | 文本阴影数组。当需要为文本添加阴影效果时传入。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| backgroundRect| [RectStyle](#rectstyle)                              | 否 | 是 | 文本矩形框样式。当需要为文本添加背景矩形框（如设置背景色、圆角等）时传入。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
-| badgeType<sup>20+</sup>   | [TextBadgeType](#textbadgetype20) | 否   | 是   | 设置文本排版时是否使能上标或下标。TEXT_SUPERSCRIPT表示使能上标，TEXT_SUBSCRIPT表示使能下标，默认值为TEXT_BADGE_NONE表示不使能。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23|
-| lineHeightMaximum<sup>21+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 是   | 行高上限。若同时应用行高缩放，行高上限在[TextStyle](#textstyle).heightScale大于0时生效。取值为正数浮点数，默认值为Number.MAX_VALUE。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23 |
-| lineHeightMinimum<sup>21+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 行高下限。若同时应用行高缩放，行高下限在[TextStyle](#textstyle).heightScale大于0时生效。取值范围为非负浮点数，默认值为0。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23 |
-| lineHeightStyle<sup>21+</sup> | [LineHeightStyle](#lineheightstyle21) | 否 | 是 | 行高缩放基数样式。默认为FONT_SIZE。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23 |
+| fontSize      | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 字体大小，浮点数，默认为14.0，单位为px。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| letterSpacing | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 字符间距，正数拉开字符距离，若是负数则拉近字符距离，浮点数，默认为0.0，单位为物理像素px。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| wordSpacing   | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 单词间距，浮点数，默认为0.0，单位为px。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23                 |
+| heightScale   | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 行高缩放倍数，浮点数，默认为1.0，heightOnly为true时生效。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23              |
+| heightOnly    | boolean                                              | 否 | 是 | true表示根据字体大小和heightScale设置文本框的高度，false表示根据行高和行距设置文本框高度，默认为false。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| halfLeading   | boolean                                              | 否 | 是 | true表示将行间距平分至行的顶部与底部，false则不平分，默认为false。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| ellipsis      | string                                               | 否 | 是 | 省略号文本，表示省略号生效后使用该字段值替换省略号部分，默认为空字符串，即使用系统默认省略号…（U+2026）。与ParagraphStyle的tab属性共同配置时，tab属性无效。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| ellipsisMode  | [EllipsisMode](#ellipsismode)                        | 否 | 是 | 省略号类型，默认为END，行尾省略号。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| locale        | string                                               | 否 | 是 | 语言类型，例如'en-Latn'代表英文(拉丁文字)，'zh-Hans'代表简体中文，'zh-Hant'代表繁体中文。支持language-script格式的两段式语言标签，language遵循ISO 639-1规范，script遵循ISO 15924规范。未指定locale或者设置为空字符串或为undefined时，默认locale为'zh-Hans'。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| baselineShift | ArkTS-Dyn: number<br>ArkTS-Sta: double               | 否 | 是 | 文本基线的垂直偏移距离，浮点数，单位为物理像素px，默认为0.0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| fontFeatures  | Array\<[FontFeature](#fontfeature)>                  | 否 | 是 | 文本字体特征数组。当需要启用或禁用特定字体特性（如连字、字距调整等）时传入。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| fontVariations| Array\<[FontVariation](#fontvariation)>              | 否 | 是 | 可变字体属性数组。当需要调整可变字体的可变轴参数（如字重轴、字宽轴等）时传入。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| textShadows   | Array\<[TextShadow](#textshadow)>                    | 否 | 是 | 文本阴影数组。当需要为文本添加阴影效果时传入。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| backgroundRect| [RectStyle](#rectstyle)                              | 否 | 是 | 文本矩形框样式。当需要为文本添加背景矩形框（如设置背景色、圆角等）时传入。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23|
+| badgeType<sup>20+</sup>   | [TextBadgeType](#textbadgetype20) | 否   | 是   | 设置文本排版时是否使能上标或下标。TEXT_SUPERSCRIPT表示使能上标，TEXT_SUBSCRIPT表示使能下标，默认值为TEXT_BADGE_NONE表示不使能。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23|
+| lineHeightMaximum<sup>21+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 是   | 行高上限。若同时应用行高缩放，行高上限在[TextStyle](#textstyle).heightScale大于0时生效。取值为正数浮点数，默认值为Number.MAX_VALUE。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23 |
+| lineHeightMinimum<sup>21+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 行高下限。若同时应用行高缩放，行高下限在[TextStyle](#textstyle).heightScale大于0时生效。取值范围为非负浮点数，默认值为0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23 |
+| lineHeightStyle<sup>21+</sup> | [LineHeightStyle](#lineheightstyle21) | 否 | 是 | 行高缩放基数样式。默认为FONT_SIZE。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 23 |
 | fontEdging<sup>24+</sup> | [drawing.FontEdging](arkts-apis-graphics-drawing-e.md#fontedging12) | 否 | 是 | 绘制文本的边缘处理方式，默认值为ANTI_ALIAS。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 24开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本：** 24<br>**ArkTS-Sta起始版本：** 24|
+
 
 ## StrutStyle
 
@@ -1368,7 +1371,7 @@ EllipsisMode.START和EllipsisMode.MIDDLE仅在单行超长文本生效。
 | fontFamily | string | 否 | 是 | 字体家族，可取任意字符串，默认为空字符串。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
 | fontSubfamily | string | 否 | 是 | 子字体家族，可取任意字符串，默认为空字符串。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
 | weight | [FontWeight](#fontweight) | 否 | 是 | 字体字重，默认值为0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
-| width | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 字体宽度，取值范围1-9整数，默认值为0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
+| width | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 字体宽度，取值范围1-9整数，默认值为0，0表示未指定字体宽度。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
 | italic | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 是否是斜体字体，0表示非斜体，1表示斜体，默认值为0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
 | monoSpace | boolean | 否 | 是 | 是否是等宽字体，true表示等宽，false表示非等宽，默认值为false。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
 | symbolic | boolean | 否 | 是 | 是否支持符号，true表示支持，false表示不支持，默认值为false。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
@@ -1449,7 +1452,7 @@ static getGlobalInstance(): FontCollection
 
 | 类型   | 说明                |
 | ------ | ------------------ |
-| [FontCollection](#fontcollection) | 应用全局FontCollection实例对象，可用于管理字体加载、卸载和排版等操作。|
+| [FontCollection](#fontcollection) | 应用全局FontCollection实例对象，可用于管理字体加载、卸载和排版等操作。 |
 
 **示例：**
 
@@ -1468,7 +1471,7 @@ struct Index {
   fun: Function = textFunc;
   build() {
     Column() {
-      Button("Click").onClick(() => {
+      Button().onClick(() => {
         this.fun();
       })
     }
@@ -1520,7 +1523,7 @@ static getLocalInstance(): FontCollection
 
 | 类型   | 说明                |
 | ------ | ------------------ |
-| [FontCollection](#fontcollection) | 本地FontCollection实例对象，推荐卡片场景使用，可用于管理字体加载、卸载和排版等操作。|
+| [FontCollection](#fontcollection) | 本地FontCollection实例对象，推荐卡片场景使用，可用于管理字体加载、卸载和排版等操作。 |
 
 **示例：**
 
@@ -1662,7 +1665,7 @@ loadFont(name: string, path: string | Resource): Promise\<void>
 
 | 错误码ID | 错误信息 |
 | ------- | --------------------------------------------|
-| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed.|
+| 401 | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types; 3. Parameter verification failed. |
 
 **示例：**
 
@@ -2271,7 +2274,10 @@ import { text } from '@kit.ArkGraphics2D'
 struct Index {
   build() {
     Column() {
-      Button('Click').onClick(() => {
+      Button('启用段落缓存').onClick(() => {
+        text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(true);
+      })
+      Button('禁用段落缓存').onClick(() => {
         text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(false);
       })
     }
@@ -2290,7 +2296,10 @@ import { text } from "@kit.ArkGraphics2D"
 struct Index {
   build() {
     Column() {
-      Button("Click").onClick((e: ClickEvent) => {
+      Button("启用段落缓存").onClick((e: ClickEvent) => {
+        text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(true);
+      })
+      Button("禁用段落缓存").onClick((e: ClickEvent) => {
         text.FontCollection.getGlobalInstance().setParagraphCachesEnabled(false);
       })
     }
@@ -2366,7 +2375,7 @@ struct Index {
 
 > **说明：**
 >
-> 示意图展示了后三种对齐方式，前三种对齐方式类似，比较位置是文本基线，即绿色线条部分。
+> 示意图展示了后三种对齐方式，前三种对齐方式在文本基线对齐方式上类似，比较位置是文本基线，即绿色线条部分。
 >
 >![Baseline.png](figures/Baseline.png)
 
@@ -2409,7 +2418,7 @@ struct Index {
 
 ## TextRectSize<sup>24+</sup>
 
-文本布局后的矩形尺寸。值为浮点数，单位为px。
+文本矩形尺寸，用于描述文本的矩形宽高属性。值为浮点数，单位为物理像素px。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
@@ -2423,8 +2432,8 @@ struct Index {
 
 | 名称    | 类型   | 只读 | 可选 | 说明                       |
 | ----- | ------ | ---- | --- | -------------------------- |
-| width  | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的宽度，浮点数，单位为px。|
-| height | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的高度，浮点数，单位为px。|
+| width  | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的宽度，浮点数，单位为物理像素px。|
+| height | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 文本矩形的高度，浮点数，单位为物理像素px。|
 
 ## TextLayoutResult<sup>24+</sup>
 
@@ -2442,7 +2451,7 @@ struct Index {
 
 | 名称        | 类型                      | 只读 | 可选 | 说明                                    |
 | ----------- | ------------------------- | ---- | --- | --------------------------------------- |
-| fitStrRange | Array\<[Range](#range)\>  | 否   | 否   | 布局后可以容纳的字符范围数组。       |
+| fitStrRange | Array\<[Range](#range)\>  | 否   | 否   | 文本布局计算完成后能够完整显示的字符范围数组。       |
 | correctRect  | [TextRectSize](#textrectsize24) | 否   | 否   | 布局后段落的矩形尺寸。 |
 
 ## Paragraph
@@ -2694,7 +2703,7 @@ layoutWithConstraints(size: TextRectSize): TextLayoutResult
 
 | 参数名 | 类型                                      | 必填 | 说明                       |
 | ----- | ----------------------------------------- | ---- | -------------------------- |
-| size  | [TextRectSize](#textrectsize24) | 是   | 约束的高度和宽度，单位为px。|
+| size  | [TextRectSize](#textrectsize24) | 是   | 约束的高度和宽度，单位为物理像素px。|
 
 **返回值：**
 
@@ -2708,9 +2717,9 @@ layoutWithConstraints(size: TextRectSize): TextLayoutResult
 let size: text.TextRectSize = { width: 200, height: 100 };
 let result = paragraph.layoutWithConstraints(size); // 功能增强的 layoutSync
 console.info('Width: ' + result.correctRect.width + ', Height: ' + result.correctRect.height);
-for (let i = 0; i < result.fitStrRange.length; ++i) {
-  console.info('fitRange: [' + result.fitStrRange[i].start + ', ' + result.fitStrRange[i].end + ']');
-}
+result.fitStrRange.forEach((range) => {
+  console.info('fitRange: [' + range.start + ', ' + range.end + ']');
+});
 ```
 
 ### paint
@@ -2734,8 +2743,8 @@ ArkTS-Sta: paint(canvas: drawing.Canvas, x: double, y: double): void
 | 参数名 | 类型                                                  | 必填 | 说明                    |
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标画布。         |
-|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数。|
-|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数。|
+|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数，单位为物理像素px。|
+|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -2769,8 +2778,8 @@ ArkTS-Sta: paintOnPath(canvas: drawing.Canvas, path: drawing.Path, hOffset: doub
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标画布。         |
 | path | [drawing.Path](arkts-apis-graphics-drawing-Path.md) | 是   | 确认文字位置的路径。         |
-|    hOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径方向偏置，从路径起点向前为正，向后为负。|
-|    vOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径垂直方向偏置，沿路径方向左侧为负，右侧为正。|
+|    hOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径方向偏置，从路径起点向前为正，向后为负，单位为物理像素px。|
+|    vOffset   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 沿路径垂直方向偏置，沿路径方向左侧为负，右侧为正，单位为物理像素px。|
 
 **示例：**
 
@@ -2958,7 +2967,7 @@ ArkTS-Dyn: getAlphabeticBaseline(): number
 
 ArkTS-Sta: getAlphabeticBaseline(): double
 
-获取拉丁字母基线位置。
+获取拉丁字母的基线位置。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
@@ -2972,7 +2981,7 @@ ArkTS-Sta: getAlphabeticBaseline(): double
 
 | 类型   | 说明                |
 | ------ | ------------------ |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 拉丁字母下的基线位置，浮点数，单位为物理像素px。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 拉丁字母的基线位置，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -2986,7 +2995,7 @@ ArkTS-Dyn: getIdeographicBaseline(): number
 
 ArkTS-Sta: getIdeographicBaseline(): double
 
-获取表意字（如CJK（中文，日文，韩文））下的基线位置。
+获取表意字（如CJK（中文，日文，韩文））的基线位置。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
@@ -3000,7 +3009,7 @@ ArkTS-Sta: getIdeographicBaseline(): double
 
 | 类型   | 说明                  |
 | ------ | -------------------- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 表意字下的基线位置，浮点数，单位为物理像素px。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 表意字的基线位置，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -3089,8 +3098,8 @@ ArkTS-Sta: getGlyphPositionAtCoordinate(x: double, y: double): PositionWithAffin
 
 | 参数名 | 类型   | 必填 | 说明   |
 | ----- | ------ | ---- | ------ |
-| x     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 横坐标，浮点数。|
-| y     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 纵坐标，浮点数。|
+| x     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 横坐标，浮点数，单位为物理像素px。|
+| y     | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是   | 纵坐标，浮点数，单位为物理像素px。|
 
 **返回值：**
 
@@ -3192,7 +3201,7 @@ ArkTS-Sta: getLineHeight(line: int): double
 
 | 类型   | 说明  |
 | ------ | ---- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行高。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行高，单位为物理像素px。|
 
 **示例：**
 
@@ -3226,7 +3235,7 @@ ArkTS-Sta: getLineWidth(line: int): double
 
 | 类型   | 说明  |
 | ------ | ---- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行宽。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 行宽，单位为物理像素px。|
 
 **示例：**
 
@@ -3442,7 +3451,7 @@ paragraph.updateDecoration({
 
 getVisibleTextRanges(): Array\<Range\>
 
-获取段落中可见文本的范围。
+获取段落中在屏幕上可见的文本范围。不包含因最大行数（[ParagraphStyle](#paragraphstyle)的maxLines属性）截断或省略号模式（[EllipsisMode](#ellipsismode)）替换而未显示的文本。
 
 **系统能力**：SystemCapability.Graphics.Drawing
 
@@ -3458,7 +3467,19 @@ getVisibleTextRanges(): Array\<Range\>
 
 | 类型 | 说明 |
 | - | - |
-| Array\<[Range](#range)\> | 可见文本范围数组。 |
+| Array\<[Range](#range)\> | 段落可见文本范围数组，范围为UTF-16编码单元索引。|
+
+返回的范围取决于段落的具体截断情况（如是否设置最大行数或省略号等）：
+
+| 场景 | 说明 |
+| - | - |
+| 文本未被截断 | 范围包含全部已排版文本 |
+| 仅设置maxLines截断（未设置省略号） | 范围为实际显示的文本，即第一行至第maxLines行末尾的文本。 |
+| 尾部省略（[EllipsisMode.END](#ellipsismode)） | 范围为省略号之前的文本。 |
+| 头部省略（[EllipsisMode.START](#ellipsismode)） | 范围为省略号之后的文本。 |
+| 中部省略（[EllipsisMode.MIDDLE](#ellipsismode)） | 第一个范围为省略号之前的文本，第二个范围为省略号之后的文本。 |
+| 多行头部省略（[EllipsisMode.MULTILINE_START](#ellipsismode)） | 同中部省略，返回省略号前后的文本范围。 |
+| 多行中部省略（[EllipsisMode.MULTILINE_MIDDLE](#ellipsismode)） | 同中部省略，返回省略号前后的文本范围。 |
 
 **示例：**
 
@@ -3582,7 +3603,7 @@ struct Index {
         .onClick(() => {
           let glyphRange: text.Range = { start: 0, end: 5 };
           let encoding: drawing.TextEncoding = drawing.TextEncoding.TEXT_ENCODING_UTF8;
-          let textData = "Heน้ำl👨‍👩‍👧lo1️⃣World";
+          let textData = "Heน้ำllo1️⃣World";
           let myTextStyle: text.TextStyle = {
             color: { alpha: 255, red: 255, green: 0, blue: 0 },
             fontSize: 33,
@@ -3618,7 +3639,7 @@ struct Index {
         .onClick(() => {
           let glyphRange: text.Range = { start: 0, end: 5 };
           let encoding: drawing.TextEncoding = drawing.TextEncoding.TEXT_ENCODING_UTF8;
-          let textData = "Heน้ำl👨‍👩‍👧lo1️⃣World";
+          let textData = "Heน้ำllo1️⃣World";
           let myTextStyle: text.TextStyle = {
             color: { alpha: 255, red: 255, green: 0, blue: 0 },
             fontSize: 33,
@@ -3692,7 +3713,7 @@ struct Index {
         .onClick(() => {
           let characterRange: text.Range = { start: 0, end: 5 };
           let encoding: drawing.TextEncoding = drawing.TextEncoding.TEXT_ENCODING_UTF8;
-          let textData = "Heน้ำl👨‍👩‍👧lo1️⃣World";
+          let textData = "Heน้ำllo1️⃣World";
           let myTextStyle: text.TextStyle = {
             color: { alpha: 255, red: 255, green: 0, blue: 0 },
             fontSize: 33,
@@ -3728,7 +3749,7 @@ struct Index {
         .onClick(() => {
           let characterRange: text.Range = { start: 0, end: 5 };
           let encoding: drawing.TextEncoding = drawing.TextEncoding.TEXT_ENCODING_UTF8;
-          let textData = "Heน้ำl👨‍👩‍👧lo1️⃣World";
+          let textData = "Heน้ำllo1️⃣World";
           let myTextStyle: text.TextStyle = {
             color: { alpha: 255, red: 255, green: 0, blue: 0 },
             fontSize: 33,
@@ -3802,7 +3823,7 @@ struct Index {
       Button("get character position")
         .onClick(() => {
           let encoding: drawing.TextEncoding = drawing.TextEncoding.TEXT_ENCODING_UTF8;
-          let textData = "Heน้ำl👨‍👩‍👧lo1️⃣World";
+          let textData = "Heน้ำllo1️⃣World";
           let myTextStyle: text.TextStyle = {
             color: { alpha: 255, red: 255, green: 0, blue: 0 },
             fontSize: 33,
@@ -3839,7 +3860,7 @@ struct Index {
       Button("get character position")
         .onClick(() => {
           let encoding: drawing.TextEncoding = drawing.TextEncoding.TEXT_ENCODING_UTF8;
-          let textData = "Heน้ำl👨‍👩‍👧lo1️⃣World";
+          let textData = "Heน้ำllo1️⃣World";
           let myTextStyle: text.TextStyle = {
             color: { alpha: 255, red: 255, green: 0, blue: 0 },
             fontSize: 33,
@@ -4169,7 +4190,7 @@ struct Index {
 
 forceReuseRasterResult(isForce: boolean): void
 
-设置是否强制复用光栅化结果。不调用此接口时，系统默认允许更新光栅化结果。true表示强制复用光栅化结果，false表示允许更新光栅化结果，默认值为false。
+设置是否强制复用光栅化结果。不调用此接口时，系统默认允许更新光栅化结果。
 
 适用于文本内容未发生变化但需要多次调用[paint](#paint)绘制的场景，通过复用光栅化结果可避免重复光栅化计算以提升绘制性能。设置后，在下次调用[paint](#paint)绘制时生效。
 
@@ -4434,7 +4455,7 @@ let line : text.TextLine = lineTypeset.createLine(startIndex, count);
 
 ## TextBox
 
-文本矩形区域。
+文本矩形区域，表示文本在布局时所占用的矩形空间。
 
 **系统能力：** SystemCapability.Graphics.Drawing
 
@@ -4446,7 +4467,7 @@ let line : text.TextLine = lineTypeset.createLine(startIndex, count);
 
 | 名称      | 类型                                                | 只读 | 可选 | 说明        |
 | --------- | -------------------------------------------------- | ---- | ---- | ----------- |
-| rect      | [common2D.Rect](js-apis-graphics-common2D.md#rect) | 否   | 否   | 矩形区域信息。|
+| rect      | [common2D.Rect](js-apis-graphics-common2D.md#rect) | 否   | 否   | 矩形区域信息，单位为物理像素px。|
 | direction | [TextDirection](#textdirection)                    | 否   | 否   | 文本方向。    |
 
 ## PositionWithAffinity
@@ -5263,7 +5284,7 @@ struct Index {
 
 >**说明：**
 >
->示意图展示了ascent、descent、leading、top、baseline、bottom、next line top的含义。width为文本行排版包括左右空格的宽度。ascent为文本行上升高度最高点，descent为文本行下降高度最低点，leading为文本行间距，top为文本行的最高点，baseline为字符基线，bottom为文本行的最低点，next line top为下一个文本行的最高点。
+>示意图展示文本行排版参数：width（包含左右空格的文本行宽度）、ascent（上升高度最高点）、descent（下降高度最低点）、leading（行间距）、top（当前行最高点）、baseline（字符基线）、bottom（当前行最低点）、next line top（下一行最高点）。
 >
 >![Typographic.png](figures/Typographic.png)
 >
@@ -5410,8 +5431,8 @@ ArkTS-Sta: paint(canvas: drawing.Canvas, x: double, y: double): void
 | 参数名 | 类型                                                  | 必填 | 说明                    |
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标canvas。      |
-|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数。|
-|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数。|
+|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数，单位为物理像素px。|
+|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -5519,7 +5540,7 @@ ArkTS-Sta: createTruncatedLine(width: double, ellipsisMode: EllipsisMode, ellips
 
 | 参数名 | 类型 | 必填 | 说明                            |
 | -| - | - |-------------------------------|
-| width | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 截断后的行宽度，浮点数。                  |
+| width | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 截断后的行宽度，浮点数，单位为物理像素px。                  |
 | ellipsisMode | [EllipsisMode](#ellipsismode) | 是 | 截断的类型，当前仅支持头部截断START和尾部截断END。 |
 | ellipsis | string | 是 | 截断的标记字符串。                     |
 
@@ -5684,7 +5705,7 @@ getImageBounds(): common2D.Rect
 
 | 类型         | 说明                         |
 | ------------ | --------------------------- |
-| [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 文本行的图像边界。|
+| [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 文本行的图像边界，单位为物理像素px。|
 
 **示例：**
 
@@ -5712,7 +5733,7 @@ ArkTS-Sta: getTrailingSpaceWidth(): double
 
 | 类型         | 说明                         |
 | ------------ | --------------------------- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 文本行尾部空白字符的宽度，浮点数。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 文本行尾部空白字符的宽度，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -5740,7 +5761,7 @@ ArkTS-Sta: getStringIndexForPosition(point: common2D.Point): int
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -| - | - | - |
-| point | [common2D.Point](js-apis-graphics-common2D.md#point12) | 是 | 要查找字符索引的坐标位置，坐标相对于文本行的左上角原点，单位为物理像素px。其中x为水平坐标，y为垂直坐标。|
+| point | [common2D.Point](js-apis-graphics-common2D.md#point12) | 是 | 要查找字符索引的坐标位置，坐标相对于文本行的左上角原点，单位为物理像素px。其中x为水平坐标，y为垂直坐标。 |
 
 **返回值：**
 
@@ -5782,7 +5803,7 @@ ArkTS-Sta: getOffsetForStringIndex(index: int): double
 
 | 类型         | 说明                         |
 | ------------ | --------------------------- |
-| ArkTS-Dyn: number<br>ArkTS-Sta: double | 给定字符串索引处的偏移量，浮点数。|
+| ArkTS-Dyn: number<br>ArkTS-Sta: double | 给定字符串索引处的偏移量，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -5851,7 +5872,7 @@ ArkTS-Sta: getAlignmentOffset(alignmentFactor: double, alignmentWidth: double): 
 | 参数名 | 类型 | 必填 | 说明 |
 | -| - | - | - |
 | alignmentFactor | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 对齐因子，即对齐的程度，浮点数。小于等于0.0表示左对齐，大于0.0小于0.5表示偏左对齐，0.5表示居中对齐，大于0.5小于1.0表示偏右对齐，大于等于1.0表示右对齐。|
-| alignmentWidth | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 对齐宽度，即文本行的宽度，浮点数。小于文本行的实际宽度时，返回0。|
+| alignmentWidth | ArkTS-Dyn: number<br>ArkTS-Sta: double | 是 | 对齐宽度，即文本行的宽度，浮点数，单位为物理像素px。小于文本行的实际宽度时，返回0。|
 
 **返回值：**
 
@@ -6229,8 +6250,8 @@ ArkTS-Sta: paint(canvas: drawing.Canvas, x: double, y: double): void
 | 参数名 | 类型                                                  | 必填 | 说明                    |
 | ------ | ---------------------------------------------------- | ---- | ---------------------- |
 | canvas | [drawing.Canvas](arkts-apis-graphics-drawing-Canvas.md) | 是   | 绘制的目标 canvas。      |
-|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数。|
-|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标。浮点数。|
+|    x   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的横坐标，浮点数，单位为物理像素px。|
+|    y   | ArkTS-Dyn: number<br>ArkTS-Sta: double                                               | 是   | 绘制的左上角位置的纵坐标，浮点数，单位为物理像素px。|
 
 **示例：**
 
@@ -6240,7 +6261,6 @@ ArkTS-Dyn示例：
 ```ts
 import { drawing } from '@kit.ArkGraphics2D'
 import { text } from '@kit.ArkGraphics2D'
-import { common2D } from '@kit.ArkGraphics2D'
 import { image } from '@kit.ImageKit'
 
 function textFunc(pixelmap: PixelMap) {
@@ -6483,7 +6503,7 @@ getImageBounds(): common2D.Rect
 
 | 类型                   | 说明           |
 | ---------------------- | -------------- |
-|   [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 该排版单元的图像边界。|
+|   [common2D.Rect](js-apis-graphics-common2D.md#rect)  | 该排版单元的图像边界，单位为物理像素px。|
 
 **示例：**
 
@@ -6495,7 +6515,7 @@ let bounds = runs[0].getImageBounds();
 
 getTypographicBounds(): TypographicBounds
 
-获取该排版单元的排版边界，排版边界与排版字体、排版字号有关，与字符本身无关，例如字符串为" a b "，'a'字符前面有1个空格，'b'字符后面有1个空格，排版边界就包括行首和末尾空格的边界。
+获取该排版单元的排版边界，排版边界与排版字体、排版字号有关，与字符本身无关，例如字符串为" a b "，'a'字符前面有1个空格，'b'字符后面有1个空格，排版边界就包括行首和末尾空格的边界。例如字符串为"j"或"E"，排版边界相同，即与字符本身无关。
 
 >**说明：**
 >
@@ -6647,19 +6667,17 @@ function textFunc() {
   let paragraph = paragraphBuilder.build();
   paragraph.layoutSync(50);
   let lines = paragraph.getTextLines();
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
+  lines.forEach((line, i) => {
     let runs = line.getGlyphRuns();
-    for (let j = 0; j < runs.length; j++) {
-      const run = runs[j];
+    runs.forEach((run, j) => {
       const runStyle = run.getTextStyle();
       console.info(`print line [${i}] run [${j}] textStyle: ${JSON.stringify(runStyle)}`);
       if (runStyle?.color != undefined && typeof runStyle?.color == 'number') {
         let textColor: common2D.Color = numberToRGBA(runStyle?.color);
         console.info(`Print text color ARGB: ${textColor.alpha}, ${textColor.red}, ${textColor.green}, ${textColor.blue}`);
       }
-    }
-  }
+    });
+  });
 }
 
 @Entry
@@ -6706,19 +6724,17 @@ function textFunc() {
   let paragraph = paragraphBuilder.build();
   paragraph.layoutSync(50);
   let lines = paragraph.getTextLines();
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
+  lines.forEach((line, i) => {
     let runs = line.getGlyphRuns();
-    for (let j = 0; j < runs.length; j++) {
-      const run = runs[j];
+    runs.forEach((run, j) => {
       const runStyle = run.getTextStyle();
       console.info(`print line [${i}] run [${j}] textStyle: ${JSON.stringify(runStyle)}`);
       let textColor = runStyle?.color;
       if (textColor != undefined) {
         console.info(`Print text color ARGB: ${textColor.alpha}, ${textColor.red}, ${textColor.green}, ${textColor.blue}`);
       }
-    }
-  }
+    });
+  });
 }
 
 @Entry

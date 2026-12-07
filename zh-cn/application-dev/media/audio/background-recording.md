@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "通过声明后台模式和申请录音类型长时任务，实现前台启动后持续后台录音，并处理打断与资源释放。"
+keywords: [后台录音, 录音长时任务, 后台录音模式, 麦克风权限, 前台启动录音, 静音打断模式, 退到后台继续录音]
+doctype: guide
+status: active
+---
+
 # 实现后台录音
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -24,7 +32,7 @@
 
 ## 开发步骤
 
-应用实现录音功能的具体内容请参考[使用AudioCapturer开发音频录制功能(ArkTs)](using-audiocapturer-for-recording.md)、[推荐使用OHAudio开发音频录制功能(C/C++)](using-ohaudio-for-recording.md)或[使用AVRecorder录制音频(ArkTS)](../media/using-avrecorder-for-recording.md)。当应用需要退至后台持续录音时，还需要申请录音类型的[长时任务(ArkTS)](../../task-management/continuous-task.md)。
+应用实现录音功能的具体内容请参考[使用AudioCapturer开发音频录制功能(ArkTS)](using-audiocapturer-for-recording.md)、[推荐使用OHAudio开发音频录制功能(C/C++)](using-ohaudio-for-recording.md)或[使用AVRecorder录制音频(ArkTS)](../media/using-avrecorder-for-recording.md)。当应用需要退至后台持续录音时，还需要申请录音类型的[长时任务(ArkTS)](../../task-management/continuous-task.md)。
 
 1. 声明后台录音模式。
 
@@ -58,12 +66,12 @@
 
    当录音需要退至后台持续运行时，应用需要申请`AUDIO_RECORDING`类型长时任务，使系统识别该后台任务与录音业务匹配。
 
-   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) --> 
+   <!-- @[background_task](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioVoIPCallSampleC/entry/src/main/ets/pages/AudioPlayer.ets) -->  
    
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { backgroundTaskManager } from '@kit.BackgroundTasksKit'
-   import { wantAgent, WantAgent } from '@kit.AbilityKit'
+   import { backgroundTaskManager } from '@kit.BackgroundTasksKit';
+   import { wantAgent, WantAgent } from '@kit.AbilityKit';
    // ...
    
      // 开启长时任务。
@@ -89,7 +97,7 @@
          // 通过wantAgent模块下getWantAgent方法获取WantAgent对象。
          wantAgent.getWantAgent(wantAgentInfo).then((wantAgentObj: WantAgent) => {
            try {
-             let list: string[] = ['audioPlayback'];
+             let list: string[] = ['audioPlayback', 'audioRecording'];
              backgroundTaskManager.startBackgroundRunning(context, list, wantAgentObj)
                .then(() => {
                  console.info('Operate startBackgroundRunning succeeded');

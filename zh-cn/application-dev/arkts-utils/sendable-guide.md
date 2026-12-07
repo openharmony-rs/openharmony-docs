@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍Sendable对象的典型使用场景：跨并发实例传输大数据时以引用传递避免序列化深拷贝开销，以及跨并发实例传递带方法的class实例对象，并提供可直接参考的开发示例。"
+keywords: [Sendable使用场景, 大数据传输, 引用传递, 带方法的实例对象, 深拷贝优化, 跨并发实例, 共享对象]
+doctype: guide
+status: active
+---
+
 # Sendable使用场景
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
@@ -66,8 +74,8 @@ struct Index {
           }).catch((e: BusinessError) => {
             // Process error
             this.listenerTask = 'failed';
-          })
-        })
+          });
+        });
       Text(this.dataProcessingTask)
         .id('Data processing task')
         .fontSize(50)
@@ -78,8 +86,8 @@ struct Index {
           }).catch((e: BusinessError) => {
             this.dataProcessingTask = 'failed';
             console.error('taskpool execute failed. Code: ' + e.code + ', message: ' + e.message);
-          })
-        })
+          });
+        });
     }
     .height('100%')
     .width('100%')
@@ -174,10 +182,10 @@ struct Index {
           center: { anchor: '__container__', align: VerticalAlign.Center },
           middle: { anchor: '__container__', align: HorizontalAlign.Center }
         })
-        .onClick(() => {
+        .onClick(async () => {
           await test();
           this.message = 'success';
-        })
+        });
     }
     .height('100%')
     .width('100%')
@@ -189,7 +197,7 @@ struct Index {
 
 ``` TypeScript
 // 定义模拟类Test，模仿开发过程中需传递带方法的class
-import { lang, collections } from '@kit.ArkTS'
+import { lang, collections } from '@kit.ArkTS';
 
 export type ISendable = lang.ISendable;
 

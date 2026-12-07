@@ -38,7 +38,7 @@ import { FormExtensionAbility } from '@kit.FormKit';
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
-**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务。
+**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。
 
 **系统能力：** SystemCapability.Ability.Form
 
@@ -131,7 +131,7 @@ export default class MyFormExtensionAbility extends FormExtensionAbility {
 
 onCastToNormalForm(formId: string): void
 
-卡片提供方收到卡片使用方将临时卡片转常态卡片的通知接口。临时卡片、常态卡片是卡片使用方的概念，其中：临时卡片是短期存在的，在特定事件或用户行为后显示，完成后自动消失。常态卡片具有持久性，在用户主动清除或更改前将一直保留；日常开发的功能卡片均归属此类。在当前版本，卡片使用方不使用临时卡片。
+卡片提供方收到卡片使用方将临时卡片转为常态卡片的通知接口。临时卡片、常态卡片是卡片使用方的概念，使用方会在需要时请求将临时卡片转换为常态卡片；提供方收到通知后，应将本地记录中该卡片由临时卡片数据更新为常态卡片数据，避免后续清理长时间未删除的临时卡片时误删已转换的卡片信息。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -432,7 +432,7 @@ export default class MyFormExtensionAbility extends FormExtensionAbility {
 
 onConfigurationUpdate(newConfig: Configuration): void
 
-当系统配置项变更时调用，仅当FormExtensionAbility存活时才会触发onConfigurationUpdate回调。<!--Del-->此外，从API version 20开始，对于系统应用，当系统语言发生变更时会拉起FormExtensionAbility再触发onConfigurationUpdate回调。<!--DelEnd-->
+当系统配置项变更时调用，仅当FormExtensionAbility存活时才会触发onConfigurationUpdate回调。<!--Del-->此外，从API version 20开始，对于系统应用，当系统语言发生变更时会拉起FormExtensionAbility再触发onConfigurationUpdate回调。<!--DelEnd-->从API版本26.1.0开始，对于启用了切换深浅色模式时自动刷新的卡片应用，当深浅色模式发生变化时，FormExtensionAbility中的onConfigurationUpdate回调将被触发。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -460,8 +460,6 @@ import { Configuration } from '@kit.AbilityKit';
 
 export default class MyFormExtensionAbility extends FormExtensionAbility {
   onConfigurationUpdate(newConfig: Configuration) {
-    // 仅当前formExtensionAbility存活时更新配置才会触发此生命周期。
-    // 需要注意：formExtensionAbility创建后10秒内无操作将会被清理。
     console.info(`onConfigurationUpdate, config: ${newConfig?.language}`);
   }
 }
@@ -477,8 +475,6 @@ import { Configuration } from '@kit.AbilityKit';
 
 export default class MyFormExtensionAbility extends FormExtensionAbility {
   onConfigurationUpdate(newConfig: Configuration) {
-    // 仅当前formExtensionAbility存活时更新配置才会触发此生命周期。
-    // 需要注意：formExtensionAbility创建后10秒内无操作将会被清理。
     console.info(`onConfigurationUpdate, config language: ${newConfig.language}`);
   }
 }

@@ -11,12 +11,14 @@
     - [@ohos.animator (动画)](js-apis-animator.md)
     - [@ohos.arkui.componentSnapshot (组件截图)](js-apis-arkui-componentSnapshot.md)
     - [@ohos.arkui.componentUtils (componentUtils)](js-apis-arkui-componentUtils.md)
+    - [@ohos.arkui.dialog (弹出框)](js-apis-dialog.md)
     - [@ohos.arkui.dragController (DragController)](js-apis-arkui-dragController.md)
     - [@ohos.arkui.drawableDescriptor (DrawableDescriptor)](js-apis-arkui-drawableDescriptor.md)
     - [@ohos.arkui.inspector (布局回调)](js-apis-arkui-inspector.md)
     - [@ohos.arkui.node (自定义节点)](js-apis-arkui-node.md)
     - [@ohos.arkui.observer (无感监听)](js-apis-arkui-observer.md)
-    - [@ohos.arkui.prefetcher (Prefetching)](js-apis-arkui-Prefetcher.md)
+    - [@ohos.arkui.placeholderRegister (滚动占位注册)](arkts-apis-placeholderregister.md)
+    - [@ohos.arkui.Prefetcher (内容预取)](js-apis-arkui-Prefetcher.md)
     - [@ohos.arkui.shape (形状)](js-apis-arkui-shape.md)
     - [@ohos.arkui.theme(主题换肤)](js-apis-arkui-theme.md)
     - @ohos.arkui.UIContext (UIContext)<!--js-apis-arkui-uicontext-->
@@ -28,6 +30,7 @@
       - [Class (ComponentUtils)](arkts-apis-uicontext-componentutils.md)
       - [Class (ContextMenuController)](arkts-apis-uicontext-contextmenucontroller.md)
       - [Class (CursorController)](arkts-apis-uicontext-cursorcontroller.md)
+      - [Class (DialogPresenter)](arkts-apis-uicontext-dialogpresenter.md)
       - [Class (DragController)](arkts-apis-uicontext-dragcontroller.md)
       - [Class (DynamicSyncScene)](arkts-apis-uicontext-dynamicsyncscene.md)
       - [Class (FocusController)](arkts-apis-uicontext-focuscontroller.md)
@@ -83,6 +86,7 @@
     - [@ohos.arkui.Parallelize (UI并行化创建)](js-apis-arkui-Parallelize.md)
     - [@ohos.arkui.uiMaterial (系统材质)](arkts-apis-uimaterial.md)
     <!--Del-->
+    - [@ohos.arkui.dialog (弹出框)(系统接口)](js-apis-dialog-sys.md)
     - [@ohos.arkui.drawableDescriptor (DrawableDescriptor)(系统接口)](js-apis-arkui-drawableDescriptor-sys.md)
     - [@ohos.arkui.performanceMonitor (性能监测)(系统接口)](js-apis-arkui-performancemonitor-sys.md)
     - [@ohos.arkui.uiExtension (uiExtension)(系统接口)](js-apis-arkui-uiExtension-sys.md)
@@ -159,7 +163,7 @@
       - [轴事件](arkui-ts/ts-universal-events-axis.md)
       - [按键事件](arkui-ts/ts-universal-events-key.md)
       - [表冠事件](arkui-ts/ts-universal-events-crown.md)
-      - [焦点轴事件](arkui-ts/ts-universal-events-focus_axis.md)
+      - [焦点轴事件](arkui-ts/ts-universal-events-focus-axis.md)
     - 交互响应事件<!--interaction-events-->
       - [点击事件](arkui-ts/ts-universal-events-click.md)
       - [拖拽事件](arkui-ts/ts-universal-events-drag-drop.md)
@@ -198,6 +202,9 @@
       - [布局约束](arkui-ts/ts-universal-attributes-layout-constraints.md)
       - [Flex布局](arkui-ts/ts-universal-attributes-flex-layout.md)
       - [安全区域](arkui-ts/ts-universal-attributes-expand-safe-area.md)
+      <!--Del-->
+      - [安全区域 (系统接口)](arkui-ts/ts-universal-attributes-expand-safe-area-sys.md)
+      <!--DelEnd-->
       - [组件级像素取整](arkui-ts/ts-universal-attributes-pixelRoundForComponent.md)
       - [页面级像素取整](arkui-ts/ts-universal-attributes-pixelRoundForPage.md)
       - [边框设置](arkui-ts/ts-universal-attributes-border.md)
@@ -231,6 +238,7 @@
       - [悬浮态效果](arkui-ts/ts-universal-attributes-hover-effect.md)
       - [点击音效](arkui-ts/ts-universal-attributes-click-sound.md)
       - [智慧手势响应](arkui-ts/ts-universal-attributes-smart-gesture-shortcut.md)
+      - [Agent输入管控](arkui-ts/ts-universal-attributes-agent-control-mode.md)
       - 触摸交互控制<!--touch-interactions-->
         - [触摸热区设置](arkui-ts/ts-universal-attributes-touch-target.md)
         - [触摸测试控制](arkui-ts/ts-universal-attributes-hit-test-behavior.md)
@@ -338,13 +346,25 @@
   - 导航与切换<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (系统接口)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
+    <!--Del-->
+    - [NavDestination (系统接口)](arkui-ts/ts-basic-components-navdestination-sys.md)
+    <!--DelEnd-->
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
     - [ToolBarItem](arkui-ts/ts-basic-components-toolbaritem.md)
+    <!--Del-->
+    - [Tabs (系统接口)](arkui-ts/ts-container-tabs-sys.md)
+    <!--DelEnd-->
   - 按钮与选择<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (系统接口)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [ExtendableButton (可扩展的Button)](arkui-ts/ts-basic-components-extendablebutton.md)
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [ExtendableToggle (可扩展的Toggle)](arkui-ts/ts-basic-components-extendabletoggle.md)
@@ -384,8 +404,10 @@
     - [文本组件公共接口](arkui-ts/ts-text-common.md)
     <!--Del-->
     - [文本组件公共接口 (系统接口)](arkui-ts/ts-text-common-sys.md)
+    - [Text (系统接口)](arkui-ts/ts-basic-components-text-sys.md)
     - [TextInput (系统接口)](arkui-ts/ts-basic-components-textinput-sys.md)
     - [TextArea (系统接口)](arkui-ts/ts-basic-components-textarea-sys.md)
+    - [SymbolGlyph (系统接口)](arkui-ts/ts-basic-components-symbolGlyph-sys.md)
     - [属性字符串 (系统接口)](arkui-ts/ts-universal-styled-string-sys.md)
     - [RichEditor (系统接口)](arkui-ts/ts-basic-components-richeditor-sys.md)
     <!--DelEnd-->
@@ -659,7 +681,7 @@
         - [@Provide](arkui-ts/ts-state-management-provide-static.md)
         - [@State](arkui-ts/ts-state-management-state-static.md)
         - [@StorageLink](arkui-ts/ts-state-management-storagelink-static.md)
-        - [@StoragePropref](arkui-ts/ts-state-management-storagepropref-static.md)
+        - [@StoragePropRef](arkui-ts/ts-state-management-storagepropref-static.md)
         - [@SyncMonitor](arkui-ts/ts-state-management-syncmonitor-static.md)
         - [@Track](arkui-ts/ts-state-management-track-static.md)
         - [@Watch](arkui-ts/ts-state-management-watch-static.md)
@@ -758,6 +780,7 @@
     - [native_node_napi.h](capi-native-node-napi-h.md)
     - [native_render.h](capi-native-render-h.md)
     - [native_type.h](capi-native-type-h.md)
+    - [native_type_visual.h](capi-native-type-visual-h.md)
     - [native_xcomponent_key_event.h](capi-native-xcomponent-key-event-h.md)
     - [styled_string.h](capi-styled-string-h.md)
     - [custom_span.h](capi-custom-span-h.md)
@@ -768,7 +791,9 @@
     - [text_common.h](capi-text-common-h.md)
     - [text_input.h](capi-text-input-h.md)
     - [text_area.h](capi-text-area-h.md)
+    - [ui_event_injection.h](capi-ui-event-injection-h.md)
     - [ui_input_event.h](capi-ui-input-event-h.md)
+    - [ui_json_wrapper.h](capi-ui-json-wrapper-h.md)
     - [oh_window.h](capi-oh-window-h.md)
     - [oh_window_comm.h](capi-oh-window-comm-h.md)
     - [oh_window_event_filter.h](capi-oh-window-event-filter-h.md)
@@ -801,6 +826,10 @@
     - [ArkUI_AnimatorEvent](capi-arkui-nativemodule-arkui-animatorevent.md)
     - [ArkUI_AnimatorOnFrameEvent](capi-arkui-nativemodule-arkui-animatoronframeevent.md)
     - [ArkUI_TransitionEffect](capi-arkui-nativemodule-arkui-transitioneffect.md)
+    - [OH_ArkUI_PropertyAnimation*](capi-arkui-nativemodule-arkui-propertyanimation8h.md)
+    - [OH_ArkUI_KeyframeAnimation*](capi-arkui-nativemodule-arkui-keyframeanimation8h.md)
+    - [OH_ArkUI_PathAnimation*](capi-arkui-nativemodule-arkui-pathanimation8h.md)
+    - [OH_ArkUI_AnimationGroup*](capi-arkui-nativemodule-arkui-animationgroup8h.md)
     - [ArkUI_NativeDialogAPI_1](capi-arkui-nativemodule-arkui-nativedialogapi-1.md)
     - [ArkUI_NativeDialogAPI_2](capi-arkui-nativemodule-arkui-nativedialogapi-2.md)
     - [ArkUI_NativeDialogAPI_3](capi-arkui-nativemodule-arkui-nativedialogapi-3.md)
@@ -843,7 +872,7 @@
     - [OH_NativeXComponent_ExtraMouseEventInfo](capi-oh-nativexcomponent-native-xcomponent-oh-nativexcomponent-extramouseeventinfo.md)
     - [OH_ArkUI_SurfaceHolder](capi-oh-nativexcomponent-native-xcomponent-oh-arkui-surfaceholder.md)
     - [OH_ArkUI_SurfaceCallback](capi-oh-nativexcomponent-native-xcomponent-oh-arkui-surfacecallback.md)
-    - [OHNativeWindow](capi-oh-nativexcomponent-native-xcomponent-nativewindow.md)
+    - [NativeWindow](capi-oh-nativexcomponent-native-xcomponent-nativewindow.md)
     - [ArkUI_XComponentSurfaceConfig](capi-oh-nativexcomponent-native-xcomponent-arkui-xcomponentsurfaceconfig.md)
     - [ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)
     - [ArkUI_NodeComponentEvent](capi-arkui-nativemodule-arkui-nodecomponentevent.md)
@@ -986,6 +1015,7 @@
     - [ArkUI_PickerIndicatorBackground](capi-arkui-nativemodule-arkui-pickerindicatorbackground.md)
     - [ArkUI_PickerIndicatorDivider](capi-arkui-nativemodule-arkui-pickerindicatordivider.md)
     - [ArkUI_PickerIndicatorStyle](capi-arkui-nativemodule-arkui-pickerindicatorstyle.md)
+    - [ArkUI_PickerComponentTextStyle](capi-arkui-nativemodule-arkui-pickercomponenttextstyle.md)
     - [OH_ArkUI_DecorationStyleOptions](capi-arkui-nativemodule-oh-arkui-decorationstyleoptions.md)
     - [OH_ArkUI_TextDataDetectorConfig](capi-arkui-nativemodule-oh-arkui-textdatadetectorconfig.md)
     - [OH_ArkUI_TextEditorSelectionMenuOptions](capi-arkui-nativemodule-oh-arkui-texteditorselectionmenuoptions.md)
@@ -993,6 +1023,7 @@
     - [OH_ArkUI_TextEditorStyledStringController](capi-arkui-nativemodule-oh-arkui-texteditorstyledstringcontroller.md)
     - [OH_ArkUI_TextEditorParagraphStyle](capi-arkui-nativemodule-oh-arkui-texteditorparagraphstyle.md)
     - [OH_ArkUI_ShadowOptions](capi-arkui-nativemodule-oh-arkui-shadowoptions.md)
+    - [OH_ArkUI_LinearGradientBlurOptions](capi-arkui-nativemodule-oh-arkui-lineargradientbluroptions.md)
     - [OH_ArkUI_TextEditorTextStyle](capi-arkui-nativemodule-oh-arkui-texteditortextstyle.md)
     - [OH_ArkUI_TextController](capi-arkui-nativemodule-oh-arkui-textcontroller.md)
     - [ArkUI_NativeGestureAPI_3](capi-arkui-nativemodule-arkui-nativegestureapi-3.md)
@@ -1029,8 +1060,9 @@
     - [DrawableDescriptor错误码](errorcode-drawable-descriptor.md)
     - [环境变量错误码](errorcode-env.md)
     - [反色能力错误码](errorcode-force-dark.md)
+    - [动视效错误码](errorcode-animation.md)
   - 图形图像<!--arkui-graphics-images-arkts-errcode-->
     - [屏幕错误码](errorcode-display.md)
     - [窗口错误码](errorcode-window.md)
   - UI编译<!--arkui-compile-arkts-errcode-->
-    - [编译错误码](_ark_ui_compile.md)
+    - [编译错误码](errorcode-arkui-compile.md)

@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "配置VoIP播放和采集流类型，使用系统3A算法改善通话音质，并申请麦克风权限。"
+keywords: [VoIP, AudioRenderer, AudioCapturer, STREAM_USAGE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_COMMUNICATION, 声学回声消除, 噪声抑制, 自动增益控制, 麦克风权限]
+doctype: guide
+status: active
+---
+
 # 开发音频通话功能
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -95,11 +103,11 @@ async function initArguments(context: common.UIAbilityContext) {
     try {
       let bufferLength = fs.readSync(file.fd, buffer, options);
       bufferSize += buffer.byteLength;
-      // 如果当前回调传入的数据不足一帧，空白区域需要使用静音数据填充,否则会导致播放出现杂音。
+      // 如果当前回调传入的数据不足一帧，空白区域需要使用静音数据填充，否则会导致播放出现杂音。
       if (bufferLength < buffer.byteLength) {
         let view = new DataView(buffer);
         for (let i = bufferLength; i < buffer.byteLength; i++) {
-          // 空白区域填充静音数据。当使用音频采样格式为SAMPLE_FORMAT_U8时0x7F为静音数据，使用其他采样格式时0为静音数据。
+          // 空白区域填充静音数据。当使用音频采样格式为SAMPLE_FORMAT_U8时0x80为静音数据，使用其他采样格式时0为静音数据。本示例采样格式为SAMPLE_FORMAT_S16LE，因此静音数据填充0。
           view.setUint8(i, 0);
         }
       }
@@ -135,7 +143,7 @@ async function init() {
         audioRenderer.on('writeData', writeDataCallback);
       }
     } else {
-      console.info(`${TAG}: creating AudioRenderer failed, error: ${err.message}`);
+      console.error(`${TAG}: creating AudioRenderer failed, error: ${err.message}`);
       // ...
     }
   });
@@ -168,7 +176,7 @@ async function pause() {
   if (audioRenderer !== undefined) {
     // 只有渲染器状态为running的时候才能暂停。
     if (audioRenderer.state.valueOf() !== audio.AudioState.STATE_RUNNING) {
-      console.info('Renderer is not running');
+      console.error('Renderer is not running');
       // ...
       return;
     }
@@ -191,7 +199,7 @@ async function stop() {
     // 只有渲染器状态为running或paused的时候才可以停止。
     if (audioRenderer.state.valueOf() !== audio.AudioState.STATE_RUNNING &&
       audioRenderer.state.valueOf() !== audio.AudioState.STATE_PAUSED) {
-      console.info('Renderer is not running or paused.');
+      console.error('Renderer is not running or paused.');
       // ...
       return;
     }
@@ -211,9 +219,9 @@ async function stop() {
 // 销毁实例，释放资源。
 async function release() {
   if (audioRenderer !== undefined) {
-    // 渲染器状态不是released状态,才能release。
+    // 渲染器状态不是released状态，才能release。
     if (audioRenderer.state.valueOf() === audio.AudioState.STATE_RELEASED) {
-      console.info('Renderer already released');
+      console.error('Renderer already released');
       // ...
       return;
     }
@@ -234,10 +242,10 @@ async function release() {
 
 ArkTS-Sta示例：
 
-<!-- @[all_VoIPDemoForAudioRenderer](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/VoipCallSampleJS-Sta/entry/src/main/ets/pages/VoIpDemoForAudioRenderer.ets) -->
+<!-- @[all_VoIPDemoForAudioRenderer](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/VoipCallSampleJS-Sta/entry/src/main/ets/pages/VoIpDemoForAudioRenderer.ets) -->    
 
 ``` TypeScript
-import { audio } from '@kit.AudioKit'; // 导入audio模块。
+import audio from '@ohos.multimedia.audio'; // 导入audio模块。
 import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit'; // 导入文件操作模块。
 import { common } from '@kit.AbilityKit'; // 导入UIAbilityContext。
 import {
@@ -251,8 +259,8 @@ import {
   Row,
   Scroll,
   Text
-} from '@kit.ArkUI';
-import { State } from '@kit.ArkUI';
+} from '@ohos.arkui.component';
+import { State } from '@ohos.arkui.stateManagement';
 
 // 与使用AudioRenderer开发音频播放功能过程相似，关键区别在于audioRendererInfo参数和音频数据来源。
 const TAG = 'VoIPDemoForAudioRenderer';
@@ -312,7 +320,7 @@ async function initArguments(context: common.UIAbilityContext) {
         let startIndex = bufferLength.toInt();
         let endIndex = buffer.byteLength.toInt();
         for (let i: int = startIndex; i < endIndex; i++) {
-          // 空白区域填充静音数据。当使用音频采样格式为SAMPLE_FORMAT_U8时，0x7F为静音数据；使用其他采样格式时，0为静音数据。
+          // 空白区域填充静音数据。当使用音频采样格式为SAMPLE_FORMAT_U8时0x80为静音数据，使用其他采样格式时0为静音数据。本示例采样格式为SAMPLE_FORMAT_S16LE，因此静音数据填充0。
           view.setUint8(i, 0);
         }
       }
@@ -337,7 +345,7 @@ async function init() {
     let renderer = await audio.createAudioRenderer(createAudioRendererOptions()); // 创建AudioRenderer实例。
     if (renderer === null) {
       const errorMsg = `${TAG}: creating AudioRenderer failed, renderer is null`;
-      console.info(errorMsg);
+      console.error(errorMsg);
       if (globalLogUpdate) {
         globalLogUpdate(errorMsg, true);
       }
@@ -348,7 +356,7 @@ async function init() {
     audioRenderer = renderer;
     renderer.onWriteData(writeDataCallback);
   } catch (error) {
-    console.info(`${TAG}: creating AudioRenderer failed, error: ${error}`);
+    console.error(`${TAG}: creating AudioRenderer failed, error: ${error}`);
     // ...
   }
 }
@@ -386,7 +394,7 @@ async function pause() {
   }
   // 只有渲染器状态为running的时候才能暂停。
   if (renderer.state !== audio.AudioState.STATE_RUNNING) {
-    console.info('Renderer is not running');
+    console.error('Renderer is not running');
     // ...
     return;
   }
@@ -408,10 +416,10 @@ async function stop() {
     return;
   }
   const state = renderer.state;
-  // 只有渲染器状态为running或paused的时候才可以停止。
+  // 只有渲染器状态为running或paused时才可以停止。
   if (state !== audio.AudioState.STATE_RUNNING &&
     state !== audio.AudioState.STATE_PAUSED) {
-    console.info('Renderer is not running or paused.');
+    console.error('Renderer is not running or paused.');
     // ...
     return;
   }
@@ -439,7 +447,7 @@ async function release() {
   }
   // 渲染器状态不是released状态，才能release。
   if (renderer.state === audio.AudioState.STATE_RELEASED) {
-    console.info('Renderer already released');
+    console.error('Renderer already released');
     // ...
     return;
   }
@@ -565,7 +573,7 @@ async function stop() {
     // 只有采集器状态为STATE_RUNNING或STATE_PAUSED的时候才可以停止。
     if (audioCapturer.state.valueOf() !== audio.AudioState.STATE_RUNNING &&
       audioCapturer.state.valueOf() !== audio.AudioState.STATE_PAUSED) {
-      console.info('Capturer is not running or paused');
+      console.error('Capturer is not running or paused');
       // ...
       return;
     }
@@ -587,10 +595,10 @@ async function stop() {
 // 销毁实例，释放资源。
 async function release() {
   if (audioCapturer !== undefined) {
-    // 采集器状态不是STATE_RELEASED或STATE_NEW状态,才能release。
+    // 采集器状态不是STATE_RELEASED或STATE_NEW状态，才能release。
     if (audioCapturer.state.valueOf() === audio.AudioState.STATE_RELEASED ||
       audioCapturer.state.valueOf() === audio.AudioState.STATE_NEW) {
-      console.info('Capturer already released');
+      console.error('Capturer already released');
       // ...
       return;
     }
@@ -611,10 +619,10 @@ async function release() {
 
 ArkTS-Sta示例：
 
-<!-- @[all_VoIPDemoForAudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/VoipCallSampleJS-Sta/entry/src/main/ets/pages/VoIpDemoForAudioCapturer.ets) -->
+<!-- @[all_VoIPDemoForAudioCapturer](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Media/Audio/VoipCallSampleJS-Sta/entry/src/main/ets/pages/VoIpDemoForAudioCapturer.ets) -->  
 
 ``` TypeScript
-import { audio } from '@kit.AudioKit'; // 导入audio模块。
+import audio from '@ohos.multimedia.audio'; // 导入audio模块。
 import { Callback } from '@kit.BasicServicesKit';
 import { fileIo as fs, WriteOptions } from '@kit.CoreFileKit'; // 导入文件操作模块。
 import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit'; // 导入UIAbilityContext。
@@ -629,8 +637,8 @@ import {
   Row,
   Scroll,
   Text
-} from '@kit.ArkUI';
-import { State } from '@kit.ArkUI';
+} from '@ohos.arkui.component';
+import { State } from '@ohos.arkui.stateManagement';
 // 与使用AudioCapturer开发音频录制功能过程相似，关键区别在于audioCapturerInfo参数和音频数据流向。
 const TAG = 'VoIPDemoForAudioCapturer';
 const SAMPLE_RATE_48000: int = 48000;
@@ -744,7 +752,7 @@ async function stop() {
   // 只有采集器状态为STATE_RUNNING或STATE_PAUSED时才可以停止。
   if (state !== audio.AudioState.STATE_RUNNING &&
     state !== audio.AudioState.STATE_PAUSED) {
-    console.info('Capturer is not running or paused');
+    console.error('Capturer is not running or paused');
     // ...
     return;
   }
@@ -775,7 +783,7 @@ async function release() {
   // 采集器状态不是STATE_RELEASED或STATE_NEW状态，才能release。
   if (state === audio.AudioState.STATE_RELEASED ||
     state === audio.AudioState.STATE_NEW) {
-    console.info('Capturer already released');
+    console.error('Capturer already released');
     // ...
     return;
   }

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API创建ImageSource并完成图片解码，获取PixelMap及图像宽高信息，支持JPEG、PNG、HEIF及专业相机格式，适用于Native层图片处理开发。"
+keywords: [Image_NativeModule, C API图片解码, ImageSourceNative, PixelMap, JPEG, PNG, HEIF, 专业相机格式, CR2]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成图片解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -24,7 +32,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
 
 具体接口说明请参考[Image_NativeModule](../../reference/apis-image-kit/capi-image-nativemodule.md)。
 
-在Deveco Studio新建Native C++应用，默认生成的项目中包含index.ets文件，在entry\src\main\cpp目录下会自动生成一个cpp文件（hello.cpp或napi_init.cpp，本示例以hello.cpp文件名为例）。在hello.cpp中实现C API接口调用逻辑，示例代码如下：
+在DevEco Studio新建Native C++应用，默认生成的项目中包含index.ets文件，在entry\src\main\cpp目录下会自动生成一个cpp文件（hello.cpp或napi_init.cpp，本示例以hello.cpp文件名为例）。在hello.cpp中实现C API接口调用逻辑，示例代码如下：
 
 **解码接口使用示例**
 
@@ -252,7 +260,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so libpixel
              OH_LOG_ERROR(LOG_APP, "GetImageProperty napi_get_cb_info failed!");
              return GetJsResult(env, IMAGE_BAD_PARAMETER);
          }
-         // 修改指定属性键的值。
+         // 获取指定属性键的值。
          char key[MAX_STRING_LENGTH] = {0};
          size_t keySize = 0;
          if (napi_get_value_string_utf8(env, argValue[0], key, sizeof(key), &keySize) != napi_ok) {

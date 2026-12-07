@@ -1,14 +1,22 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍ArkTS模块化加载副作用的问题场景及优化方式，涵盖顶层代码执行、全局状态变化、原型链修改等副作用分析，帮助开发者编写无副作用模块代码。"
+keywords: [ArkTS, 模块副作用, 模块加载, 顶层代码, 全局状态, 原型链, 副作用优化, 模块化]
+doctype: guide
+status: active
+---
+
 # 模块加载副作用及优化
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
-<!--Owner: @shilei123-->
-<!--Designer: @yao_dashuai-->
+<!--Owner: @shilei123; @li-jiangfeng-->
+<!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
 ## 概述
 
-当使用[ArkTS模块化](module-principle.md)时，模块的加载和执行可能会引发**副作用**。副作用是指在模块导入时除了导出功能或对象之外，额外的行为或状态变化，**这些行为可能影响程序的其他部分，并导致产生非预期的顶层代码执行、全局状态变化、原型链修改、导入内容未定义等问题**。
+当使用[ArkTS模块化](module-principle.md)时，模块的加载和执行可能会引发**副作用**。副作用是指在模块导入时除了导出功能或对象之外，额外的行为或状态变化，**这些行为可能影响程序的其他部分，并导致非预期的顶层代码执行、全局状态变化、原型链修改、导入内容未定义等问题**。
 
 ## ArkTS模块化导致副作用的场景及优化方式
 
@@ -43,7 +51,7 @@ data is  1
 
 **产生的副作用**
 
-即使只需要data，console.info("Module loaded!") 仍会运行，导致开发者可能预期只输出data的值，但却额外输出了“Module loaded!”，**影响输出内容**。
+即使只需要data，console.info('Module loaded!') 仍会运行，导致开发者可能预期只输出data的值，但却额外输出了"Module loaded!"，**影响输出内容**。
 
 **优化方式**
 
@@ -498,7 +506,7 @@ export const One: string = '1';
 console.info('expandPathHar NumberString.ets execute.');
 ```
 
-1. 如果Index.ets只需要依赖expandPathHar中的NumberString模块，import xxx from "expandPathHar"的写法会导致expandPathHar整条链路上的模块被解析、执行，**导致模块解析及执行耗时增加**。上述例子中的expandPathHar/Index、OtherModule1、OtherModule2、Utils、OtherModule3、OtherModule4、NumberString模块均会被解析、执行。
+1. 如果Index.ets只需要依赖expandPathHar中的NumberString模块，import xxx from 'expandPathHar'的写法会导致expandPathHar整条链路上的模块被解析、执行，**导致模块解析及执行耗时增加**。上述例子中的expandPathHar/Index、OtherModule1、OtherModule2、Utils、OtherModule3、OtherModule4、NumberString模块均会被解析、执行。
 
 2. 在模块解析阶段会通过深度优先遍历的方式建立变量的绑定关系，Index.ets中使用的har.One变量是由expandPathHar/src/main/ets/NumberString.ets导出的，由于使用了export *的写法，建立变量的绑定关系时需要递归去进行变量名的匹配，从而**导致模块解析耗时增加**。
 
@@ -615,7 +623,7 @@ ServiceManager is not inited.
 
 **产生的副作用**
 
-由于serviceManagerHar/Index模块中存在顶层代码进行ServiceManager的初始化，如果在Index模块中进行import路径展开，将不会执行serviceManagerHar/Index模块，从而导致ServiceManager未初始化，可能引起业务异常。
+由于servicemanagerhar/Index模块中存在顶层代码进行ServiceManager的初始化，如果在Index模块中进行import路径展开，将不会执行servicemanagerhar/Index模块，从而导致ServiceManager未初始化，可能引起业务异常。
 
 **优化方式**
 

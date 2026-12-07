@@ -48,13 +48,13 @@
 | [OH_AudioStream_State](#oh_audiostream_state) | OH_AudioStream_State | 定义音频流的状态。 |
 | [OH_AudioStream_SourceType](#oh_audiostream_sourcetype) | OH_AudioStream_SourceType | 定义音频流使用场景。<br> 通常用来描述音频输入流的使用场景。 |
 | [OH_AudioStream_Event](#oh_audiostream_event) | OH_AudioStream_Event | 定义音频事件。(API20废弃) |
-| [OH_AudioInterrupt_ForceType](#oh_audiointerrupt_forcetype) | OH_AudioInterrupt_ForceType | 定义音频中断类型。<br> 当用户监听到音频中断时，将获取此信息。<br> 此类型表示本次音频打断的操作是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)获取。 |
+| [OH_AudioInterrupt_ForceType](#oh_audiointerrupt_forcetype) | OH_AudioInterrupt_ForceType | 定义音频中断是否由系统强制执行。<br> 当用户监听到音频中断时，将获取此信息。<br> 此类型表示音频中断提示[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)对应的操作是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)获取。其中，AUDIOSTREAM_INTERRUPT_HINT_RESUME对应的[OH_AudioInterrupt_ForceType](capi-native-audiostream-base-h.md#oh_audiointerrupt_forcetype)一定为AUDIOSTREAM_INTERRUPT_SHARE，即恢复操作无法由系统强制执行，需应用自行触发。 |
 | [OH_AudioInterrupt_Hint](#oh_audiointerrupt_hint) | OH_AudioInterrupt_Hint | 定义音频中断提示类型。<br> 当用户监听到音频中断时，将获取此信息。<br> 此类型表示根据焦点策略，当前需要对音频流的具体操作（如暂停、调整音量等）。<br> 可以结合[OH_AudioInterrupt_ForceType](capi-native-audiostream-base-h.md#oh_audiointerrupt_forcetype)信息，判断该操作是否已由系统强制执行。 |
 | [OH_AudioInterrupt_Mode](#oh_audiointerrupt_mode) | OH_AudioInterrupt_Mode | 定义音频中断模式。 |
 | [OH_AudioStream_AudioEffectMode](#oh_audiostream_audioeffectmode) | OH_AudioStream_AudioEffectMode | 定义音效模式。 |
 | [OH_AudioStream_FastStatus](#oh_audiostream_faststatus) | OH_AudioStream_FastStatus | 定义低时延状态。 |
 | [OH_AudioStream_DeviceChangeReason](#oh_audiostream_devicechangereason) | OH_AudioStream_DeviceChangeReason | 流设备变更原因。 |
-| [OH_AudioStream_PrivacyType](#oh_audiostream_privacytype) | OH_AudioStream_PrivacyType | 用于标识对应播放音频流是否支持被其他应用录制。 |
+| [OH_AudioStream_PrivacyType](#oh_audiostream_privacytype) | OH_AudioStream_PrivacyType | 用于标识对应播放音频流是否允许被其他应用录制，以及是否允许通过屏幕投射。 |
 | [OH_AudioData_Callback_Result](#oh_audiodata_callback_result) | OH_AudioData_Callback_Result | 定义音频数据回调结果。 |
 | [OH_AudioStream_LatencyType](#oh_audiostream_latencytype) | OH_AudioStream_LatencyType | 定义音频时延类型。 |
 | [OH_AudioStream_PlaybackCaptureMode](#oh_audiostream_playbackcapturemode) | OH_AudioStream_PlaybackCaptureMode | 表示内录（录制设备内部应用的声音）的过滤类型，每种过滤类型可录制不同的播放流类型。该API最初仅对特定系统应用可用，从API版本26.0.0开始，支持任意应用使用。 |
@@ -90,6 +90,7 @@ enum OH_AudioStream_Result
 | AUDIOSTREAM_ERROR_ILLEGAL_STATE = 2 | 非法状态。 |
 | AUDIOSTREAM_ERROR_SYSTEM = 3 | 系统通用错误。 |
 | AUDIOSTREAM_ERROR_UNSUPPORTED_FORMAT = 4 | 不支持的音频格式，如不支持的编码类型、采样格式等。<br>**起始版本：** 19 |
+| AUDIOSTREAM_RESULT_ERROR_PERMISSION_DENIED = 201 | 权限被拒绝。<br>**起始版本：** 26.1.0 |
 | AUDIOSTREAM_ERROR_UNSUPPORTED_ABILITY = 6800104 | 不支持的音频流能力，例如功能或配置不支持。<br>**起始版本：** 26.0.0 |
 | AUDIOSTREAM_ERROR_SERVICE_DIED = 6800302 | 音频服务进程异常结束。<br>**起始版本：** 26.0.0 |
 
@@ -193,6 +194,7 @@ enum OH_AudioStream_LatencyMode
 | -- | -- |
 | AUDIOSTREAM_LATENCY_MODE_NORMAL = 0 | 该模式代表一个普通时延的音频流。 |
 | AUDIOSTREAM_LATENCY_MODE_FAST = 1 | 该模式代表一个低时延的音频流。 |
+| AUDIOSTREAM_LATENCY_MODE_ULTRA_FAST = 2 | 该模式代表一个超低时延的音频流。<br>**起始版本：** 26.1.0 |
 
 ### OH_AudioStream_DirectPlaybackMode
 
@@ -304,14 +306,14 @@ enum OH_AudioInterrupt_ForceType
 
 **描述**
 
-定义音频中断类型。<br> 当用户监听到音频中断时，将获取此信息。<br> 此类型表示本次音频打断的操作是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)获取。
+定义音频中断是否由系统强制执行。<br> 当用户监听到音频中断时，将获取此信息。<br> 此类型表示音频中断提示[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)对应的操作是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)获取。其中，AUDIOSTREAM_INTERRUPT_HINT_RESUME对应的[OH_AudioInterrupt_ForceType](capi-native-audiostream-base-h.md#oh_audiointerrupt_forcetype)一定为AUDIOSTREAM_INTERRUPT_SHARE，即恢复操作无法由系统强制执行，需应用自行触发。
 
 **起始版本：** 10
 
 | 枚举项 | 描述 |
 | -- | -- |
-| AUDIOSTREAM_INTERRUPT_FORCE = 0 | 强制打断类型，即具体操作已由系统强制执行。 |
-| AUDIOSTREAM_INTERRUPT_SHARE = 1 | 共享打断类型，即系统不执行具体操作，通过[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)提示并建议应用操作，应用可自行决策下一步处理方式。 |
+| AUDIOSTREAM_INTERRUPT_FORCE = 0 | 强制执行类型，即中断提示[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)对应的操作已由系统强制执行。 |
+| AUDIOSTREAM_INTERRUPT_SHARE = 1 | 非强制执行类型，即系统不执行对应操作，仅通过[OH_AudioInterrupt_Hint](capi-native-audiostream-base-h.md#oh_audiointerrupt_hint)提示应用操作，应用可自行决策下一步处理方式。 |
 
 ### OH_AudioInterrupt_Hint
 
@@ -386,6 +388,7 @@ enum OH_AudioStream_FastStatus
 | -- | -- |
 | AUDIOSTREAM_FASTSTATUS_NORMAL = 0 | 普通音频流状态。 |
 | AUDIOSTREAM_FASTSTATUS_FAST = 1 | 低时延音频流状态。 |
+| AUDIOSTREAM_FASTSTATUS_ULTRA_FAST = 2 | 超低时延音频流状态。<br>**起始版本：** 26.1.0 |
 
 ### OH_AudioStream_DeviceChangeReason
 
@@ -402,11 +405,11 @@ enum OH_AudioStream_DeviceChangeReason
 | 枚举项 | 描述 |
 | -- | -- |
 | REASON_UNKNOWN = 0 | 未知原因。 |
-| REASON_NEW_DEVICE_AVAILABLE = 1 | 新设备可用。 |
-| REASON_OLD_DEVICE_UNAVAILABLE = 2 | 旧设备不可用。当报告此原因时，应用程序应考虑暂停音频播放。 |
-| REASON_OVERRODE = 3 | 用户或系统强制选择切换。 |
-| REASON_SESSION_ACTIVATED = 4 | 音频会话激活触发的设备切换。<br>**起始版本：** 20 |
-| REASON_STREAM_PRIORITY_CHANGED = 5 | 更高优先级的音频流出现导致的系统设备切换。<br>**起始版本：** 20 |
+| REASON_NEW_DEVICE_AVAILABLE = 1 | 新设备可用。例如，音频播放过程中连接有线/蓝牙耳机。 |
+| REASON_OLD_DEVICE_UNAVAILABLE = 2 | 旧设备不可用。例如，音频播放过程中断开有线/蓝牙耳机。当报告此原因时，应用程序应考虑暂停音频播放。 |
+| REASON_OVERRODE = 3 | 用户或系统强制选择切换。例如，在播控中心强选设备。 |
+| REASON_SESSION_ACTIVATED = 4 | [音频会话管理(ArkTS)](../../media/audio/audio-session-management.md)中激活音频会话触发的设备切换。<br>**起始版本：** 20 |
+| REASON_STREAM_PRIORITY_CHANGED = 5 | 更高优先级的音频流出现导致的系统设备切换。例如，音乐播放过程中来电，通话流优先级更高导致音乐设备被切换。<br>**起始版本：** 20 |
 
 ### OH_AudioStream_PrivacyType
 
@@ -416,15 +419,15 @@ enum OH_AudioStream_PrivacyType
 
 **描述**
 
-用于标识对应播放音频流是否支持被其他应用录制。
+用于标识播放音频流是否允许被其他应用录制、是否允许通过屏幕投射。
 
 **起始版本：** 12
 
 | 枚举项 | 描述 |
 | -- | -- |
-| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC = 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流，为默认值。媒体类音频（如[AUDIOSTREAM_USAGE_MUSIC](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_MOVIE](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_GAME](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_AUDIOBOOK](#oh_audiostream_usage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)），这些VoIP类音频流也不会被屏幕投射。 |
 | AUDIO_STREAM_PRIVACY_TYPE_PRIVATE = 1 | 表示音频流不可以被其他应用录制或屏幕投射。 |
-| AUDIO_STREAM_PRIVACY_TYPE_SHARED = 2 | 表示音频流可以被其他应用录制或屏幕投射，包含隐私类型的流。<br>     例如，在PRIVACY_TYPE_PUBLIC策略下，[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](capi-native-audiostream-base-h.md#oh_audiostream_usage)类型音频流不会被其他应用录制或屏幕投射。然而，在PRIVACY_TYPE_SHARED策略下，这些音频流将会允许被其他应用录制或屏幕投射。<br>**起始版本：** 21 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED<sup>21+</sup> = 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[AUDIOSTREAM_USAGE_VOICE_COMMUNICATION](#oh_audiostream_usage)、[AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION](#oh_audiostream_usage)）可以被屏幕投射，但不可以被其他应用录制。 |
 
 ### OH_AudioData_Callback_Result
 
@@ -459,7 +462,7 @@ enum OH_AudioStream_LatencyType
 | -- | -- |
 | AUDIOSTREAM_LATENCY_TYPE_ALL = 0 | 获取包含软件与硬件在内的整体音频处理时延。 |
 | AUDIOSTREAM_LATENCY_TYPE_SOFTWARE = 1 | 获取软件部分的时延，包括软件侧音效处理。 |
-| AUDIOSTREAM_LATENCY_TYPE_HARDWARE = 2 | 获取硬件部分的时延，包括硬件抽象层（HAL） 、驱动与硬件侧音效处理。 |
+| AUDIOSTREAM_LATENCY_TYPE_HARDWARE = 2 | 获取硬件部分的时延，包括硬件抽象层（HAL）、驱动与硬件侧音效处理。 |
 
 ### OH_AudioStream_PlaybackCaptureMode
 

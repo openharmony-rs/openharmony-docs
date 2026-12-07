@@ -1,7 +1,7 @@
 # 鼠标事件
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -90,7 +90,7 @@ ArkTS-Dyn: getCurrentLocalPosition?(): Coordinate2D
  
 ArkTS-Sta: default getCurrentLocalPosition(): Coordinate2D
 
-获取鼠标位置相对于当前组件实时位置的左上角坐标。
+获取鼠标位置相对于当前组件实时位置的左上角坐标。在事件无法提供有效的实时组件坐标时，返回空值，使用前请进行判空处理。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
@@ -176,7 +176,7 @@ ArkTS-Sta: default getHistoricalPoints(): MouseHistoricalPoint[] | undefined
 
 ### 示例1（获取鼠标事件相关参数）
 
-该示例通过按钮设置了鼠标事件，通过鼠标点击按钮可以触发[onMouse](#onmouse)事件，获取鼠标事件相关参数。从API version 15开始，可以获取鼠标事件[MouseEvent](#mouseevent对象说明)的targetDisplayId、rawDeltaX、rawDeltaY、pressedButtons等参数。
+该示例通过按钮设置了鼠标事件，通过鼠标点击按钮可以触发[onMouse](#onmouse)事件，获取鼠标事件相关参数。从API version 15开始，可以获取鼠标事件[MouseEvent](#mouseevent对象说明)的rawDeltaX、rawDeltaY、pressedButtons等参数。
 
 鼠标滚轮的处理请参考[轴事件示例](ts-universal-events-axis.md#示例)。
 
@@ -253,11 +253,10 @@ struct MouseEventExample {
                 this.action = 'LEAVE_WINDOW';
                 break;
             }
-            // 拼接鼠标事件全量信息并展示
+            // 拼接鼠标事件相关信息并展示
             this.mouseText = 'onMouse:\nButton = ' + this.mouseBtn +
               '\nAction = ' + this.action + '\nXY=(' + event.x + ',' + event.y + ')' +
               '\nwindowXY=(' + event.windowX + ',' + event.windowY + ')' +
-              '\ntargetDisplayId = ' + event.targetDisplayId +
               '\nrawDeltaX = ' + event.rawDeltaX +
               '\nrawDeltaY = ' + event.rawDeltaY +
               '\nlength = ' + event.pressedButtons?.length;
@@ -277,7 +276,7 @@ struct MouseEventExample {
 
 ### 示例2（获取当前帧历史点）
 
-该示例通过调用[getHistoricalPoints](#gethistoricalpoints)接口，获取到触发重采样时的历史点，可以用来实现更平滑的绘制等操作。
+该示例通过调用[getHistoricalPoints](#gethistoricalpoints)接口，获取当前帧的历史点，可以用来实现更平滑的绘制等操作。
 
 从API版本26.0.0开始，新增getHistoricalPoints接口。
 

@@ -244,9 +244,11 @@ Supported events for hardware:
 
 > **注意：**
 >
-> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。  
-> 从API version 24开始，PC设备通过终端命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
-> 从API版本26.0.0开始，可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。
+>
+> 从API version 24开始，PC通过终端HiShell命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+>
+> 从API版本26.0.0开始，所有设备都可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
 
 **record命令参数说明**
 
@@ -321,9 +323,11 @@ $ hiperf record -p 267 -d 10 -s dwarf
 
 > **注意：**
 >
-> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。  
-> 从API version 24开始，PC设备通过终端命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
-> 从API版本26.0.0开始，可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+> 命令采集的进程应为[使用debug证书签名的应用](hiperf.md#hiperf采集没有debug证书签名的应用失败)。
+>
+> 从API version 24开始，PC通过终端HiShell命令行应用可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
+>
+> 从API版本26.0.0开始，所有设备都可以采集在[配置文件标签](../quick-start/app-configuration-file.md#配置文件标签)中开启了profileable属性的应用。
 
 **stat命令参数说明**
 
@@ -347,7 +351,7 @@ $ hiperf record -p 267 -d 10 -s dwarf
 | --verbose | 输出详细的信息。 | 
 | --dumpoptions | 展示当前列表里所有选项的详细信息。 | 
 | --control [command] | 采集操作启停控制参数。命令包括prepare/start/stop。该参数不能和-d一起使用。<br/>**说明**：从API version 20开始，支持该参数。 | 
-| -o | 设置输出文件路径，并允许用户自定义文件名称。<br>默认路径以设备上运行 hiperf stat -h/--help 时显示的 -o 参数说明为准。<br>该参数必须和--control prepare一起使用，不能和--control一起使用。<br/>**说明**：从API version 20开始，支持该参数。 | 
+| -o | 设置输出文件路径，并允许用户自定义文件名称。<br>默认路径以设备上运行 hiperf stat -h/--help 时显示的 -o 参数说明为准。<br>该参数必须和--control prepare一起使用。<br/>**说明**：从API version 20开始，支持该参数。 | 
 | -a | 统计整机的性能数据。 |
 <!--RP2End-->
 
@@ -360,7 +364,7 @@ hiperf stat [options] [command [command-args]]
 使用stat命令监听进程号为2349的进程在CPU 0上运行3秒的性能数据。
 
 ```shell
-$ hiperf stat -p 1745 -d 3 -c 0
+$ hiperf stat -p 2349 -d 3 -c 0
 ```
 
 
@@ -474,7 +478,7 @@ hdc shell "bm dump -n com.example.myapplication | grep appProvisionType"
 hdc shell "bm dump -n bundlename | grep profileable"
 ```
 
-如包名对应的应用是开启profileable标签属性的可调试应用，预期返回信息如下：
+如包名对应的应用是开启profileable标签属性的release证书签名的应用，预期返回信息如下：
 
 ```shell
 "profileable": true

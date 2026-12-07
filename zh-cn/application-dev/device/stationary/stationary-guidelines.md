@@ -2,7 +2,7 @@
 <!--Kit: Multimodal Awareness Kit-->
 <!--Subsystem: MultimodalAwareness-->
 <!--Owner: @dilligencer-->
-<!--Designer: @saga2025-->
+<!--Designer: @osmanthusblossom-->
 <!--Tester: @judan-->
 <!--Adviser: @hu-zhiqiong-->
 
@@ -47,7 +47,7 @@
 
 设备需要支持加速度传感器。
 
-目前只提供了算法框架，API接口测试框架的调用返回结果为:data={"type":3,"value":-1};
+目前只提供了算法框架，API接口测试框架的调用返回结果为：data={"type":3,"value":-1};
 
 如需相对静止和绝对静止能力，则具体算法需要开发者自己在device_status/libs/src/algorithm实现，可参考案例如下：
 
@@ -80,7 +80,7 @@
    
    ``` TypeScript
    import { stationary } from '@kit.MultimodalAwarenessKit';
-   import { BusinessError } from '@kit.BasicServicesKit';
+   import { BusinessError, Callback } from '@kit.BasicServicesKit';
    ```
 
 2. 订阅绝对静止的进入事件，1秒上报一次。
@@ -90,9 +90,7 @@
    ``` TypeScript
    let reportLatencyNs = 1000000000; // 单位：纳秒
    try {
-     stationary.on('still', stationary.ActivityEvent.ENTER, reportLatencyNs, (data) => {
-       console.info('data=' + JSON.stringify(data));
-     })
+     stationary.on('still', stationary.ActivityEvent.ENTER, reportLatencyNs, this.callback)
      // ...
    } catch (error) {
      let message = (error as BusinessError).message;
@@ -122,9 +120,7 @@
    
    ``` TypeScript
    try {
-     stationary.off('still', stationary.ActivityEvent.ENTER, (data) => {
-       console.info('data=' + JSON.stringify(data));
-     })
+     stationary.off('still', stationary.ActivityEvent.ENTER, this.callback)
      // ...
    } catch (error) {
      let message = (error as BusinessError).message;

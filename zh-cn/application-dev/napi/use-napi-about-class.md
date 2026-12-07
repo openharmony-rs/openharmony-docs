@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍使用Node-API接口进行class相关开发，包括定义类、构造实例、设置原型等操作，支持在Node-API模块中创建和操作ArkTS类对象。"
+keywords: [Node-API, class, 类开发, 构造函数, 原型, 实例化, napi_define_class, 继承]
+doctype: guide
+status: active
+---
+
 # 使用Node-API进行class相关开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -16,7 +24,7 @@
 
 - **类**：类是用于创建对象的模板。它提供了一种封装数据和行为的方式，以便于对数据进行处理和操作。类在ArkTS中是建立在原型（prototype）的基础上的，并且还引入了一些类独有的语法和语义。
 - **实例**：实例是通过类创建具体的对象。类定义了对象的结构和行为，而实例则是类的具体表现。通过实例化类，我们可以访问类中定义的属性和方法，并且每个实例都具有自己的属性值。
-- **原型**：ArkTS也采用Class的概念来实现类型之间的继承，早期EcmaScript规范定义了原型的概念，对象通过原型链的方式来实现继承的。原型的概念可以参考[EcmaScript的社区规范](https://262.ecma-international.org/#sec-terms-and-definitions-prototype)。
+- **原型**：ArkTS也采用Class的概念来实现类型之间的继承，早期ECMAScript规范定义了原型的概念，对象通过原型链的方式来实现继承的。原型的概念可以参考[ECMAScript的社区规范](https://262.ecma-international.org/#sec-terms-and-definitions-prototype)。
 
 ## 场景和功能介绍
 
@@ -40,7 +48,8 @@ Node-API接口开发流程参考[使用Node-API实现跨语言交互开发流程
 
 > **说明：**
 >
-> 参数constructor不是function类型则返回napi_function_expected。
+> - 参数constructor不是function类型则返回napi_function_expected。
+> - napi_new_instance执行后会触发微任务执行。
 
 cpp部分代码
 
@@ -117,6 +126,8 @@ hilog.info(0x0000, 'Node-API', 'napi_new_instance %{public}s', JSON.stringify(ob
 >
 > 参数js_object不为object类型或function类型时返回napi_object_expected。
 
+napi_wrap的使用示例与napi_unwrap、napi_remove_wrap合并在下方napi_remove_wrap小节中：三个接口作用于同一ArkTS对象，需先通过napi_wrap完成绑定，再调用napi_unwrap或napi_remove_wrap。
+
 ### napi_unwrap
 
 从一个被包装的对象中获取与之关联的数据指针。
@@ -124,6 +135,8 @@ hilog.info(0x0000, 'Node-API', 'napi_new_instance %{public}s', JSON.stringify(ob
 > **说明：**
 >
 > 参数js_object不为object类型或function类型时返回napi_object_expected。
+
+napi_unwrap的使用示例见下方napi_remove_wrap小节。
 
 ### napi_remove_wrap
 
@@ -133,6 +146,8 @@ hilog.info(0x0000, 'Node-API', 'napi_new_instance %{public}s', JSON.stringify(ob
 >
 > 参数js_object不为object类型或function类型时返回napi_object_expected。
 > 如果封装中关联有finalize回调，本接口将在移除封装前调用它。
+
+以下示例将napi_wrap、napi_unwrap、napi_remove_wrap组合使用：先通过napi_wrap将native对象绑定到ArkTS对象上，再通过napi_unwrap获取绑定的native对象，最后通过napi_remove_wrap获取并解除绑定。
 
 cpp部分代码
 

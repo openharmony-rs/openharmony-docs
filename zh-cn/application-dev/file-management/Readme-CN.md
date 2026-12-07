@@ -2,9 +2,9 @@
 
 <!--Kit: Core File Kit-->
 <!--Subsystem: FileManagement-->
-<!--Owner: @wangke25-->
-<!--Designer: @bubble_mao; @gzhuangzhuang; @gsl_1234-->
-<!--Tester: @liuhonggang123-->
+<!--Owner: @bao-yangyang; @maokelong95-->
+<!--Designer: @Hun_Dun-->
+<!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
 
 - [Core File Kit简介](core-file-kit-intro.md)
@@ -19,7 +19,7 @@
   - [向应用沙箱推送文件（仅对系统应用开放）](send-file-to-app-sandbox-sys.md)
   <!--DelEnd-->
   - [应用文件分享](share-app-file.md)
-  - [应用共享目录配置](share-app-file-configuration.md)
+  - [应用可授权沙箱目录范围配置](share-app-file-configuration.md)
   - 应用数据备份恢复<!--app-file-backup-restore-->
     - [应用数据备份恢复概述](app-file-backup-overview.md)
     - [应用接入数据备份恢复](app-file-backup-extension.md)<!--RP2--><!--RP2End-->
@@ -46,6 +46,9 @@
   - [设置分布式文件数据等级](set-security-label.md)
   - [跨设备文件共享和访问](file-access-across-devices.md)
   - [跨设备文件拷贝](file-copy-across-devices.md)<!--RP1--><!--RP1End-->
+- 网盘服务底座<!--clouddisk-foundation-->
+  - [网盘服务底座概述](clouddisk-overview.md)
+  - [网盘服务底座适配指导](clouddisk-guidelines.md)
 - 文件压缩解压缩<!--compression-->
   - [压缩解压缩概述](archive-overview.md)
   - [文件归档类压缩解压缩(C/C++)](archive-file-compression-guidelines.md)

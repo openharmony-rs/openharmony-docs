@@ -53,8 +53,8 @@ addAsUser(userId: number, attributes: AssetMap): Promise\<void>
 
 | 错误码ID | 错误信息                                                   |
 | -------- | ---------------------------------------------------------- |
-| 201      | The caller doesn't have the permission.                    |
-| 202      | Non-system applications use system APIs.                   |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                    |
+| 202      | Permission verification failed. A non-system application calls a system API.                   |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameter types. <br> 3. Parameter verification failed.           |
 | 24000001 | The ASSET service is unavailable.                          |
 | 24000003 | The asset already exists.                                  |
@@ -123,8 +123,8 @@ removeAsUser(userId: number, query: AssetMap): Promise\<void>
 
 | 错误码ID | 错误信息                                                   |
 | -------- | ---------------------------------------------------------- |
-| 201      | The caller doesn't have the permission.                    |
-| 202      | Non-system applications use system APIs.                   |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                    |
+| 202      | Permission verification failed. A non-system application calls a system API.                   |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameter types. <br> 3. Parameter verification failed. |
 | 24000001 | The ASSET service is unavailable.                          |
 | 24000002 | The asset is not found.                        |
@@ -188,8 +188,8 @@ updateAsUser(userId: number, query: AssetMap, attributesToUpdate: AssetMap): Pro
 
 | 错误码ID | 错误信息                                                   |
 | -------- | ---------------------------------------------------------- |
-| 201      | The caller doesn't have the permission.                    |
-| 202      | Non-system applications use system APIs.                   |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                    |
+| 202      | Permission verification failed. A non-system application calls a system API.                   |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameter types. <br> 3. Parameter verification failed.           |
 | 24000001 | The ASSET service is unavailable.                          |
 | 24000002 | The asset is not found.                        |
@@ -229,7 +229,7 @@ asset.updateAsUser(userId, query, attrsToUpdate).then(() => {
 
 preQueryAsUser(userId: number, query: AssetMap): Promise\<Uint8Array>
 
-在指定用户空间中查询的预处理，用于需要用户认证的关键资产。在用户认证成功后，应当随后调用[asset.queryAsUser](#assetqueryasuser)和[asset.postQueryAsUser](#assetpostqueryasuser)接口。使用Promise异步回调。
+在指定用户空间中查询的预处理，用于需要用户认证的关键资产。在用户认证成功后，应当随后调用[asset.queryAsUser()](#assetqueryasuser)和[asset.postQueryAsUser()](#assetpostqueryasuser)接口。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -256,11 +256,11 @@ preQueryAsUser(userId: number, query: AssetMap): Promise\<Uint8Array>
 
 | 错误码ID | 错误信息                                                     |
 | -------- | ------------------------------------------------------------ |
-| 201      | The caller doesn't have the permission.                      |
-| 202      | Non-system applications use system APIs.                     |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                    |
+| 202      | Permission verification failed. A non-system application calls a system API.                   |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameter types. <br> 3. Parameter verification failed. |
-| 24000001 | The ASSET service is unavailable.                            |
-| 24000002 | The asset is not found.                          |
+| 24000001 | The ASSET service is unavailable.                          |
+| 24000002 | The asset is not found.                        |
 | 24000005 | The screen lock status does not match.                           |
 | 24000006 | Insufficient memory.                                         |
 | 24000007 | The asset is corrupted.                                      |
@@ -296,7 +296,7 @@ asset.preQueryAsUser(userId, query).then((challenge: Uint8Array) => {
 
 queryAsUser(userId: number, query: AssetMap): Promise\<Array\<AssetMap>>
 
-在指定用户空间中查询一条或多条符合条件的关键资产。若查询需要用户认证的关键资产，则需要在本函数前调用[asset.preQueryAsUser](#assetprequeryasuser)接口，在本函数后调用[asset.postQueryAsUser](#assetpostqueryasuser)接口，开发步骤请参考[开发指导](../../security/AssetStoreKit/asset-js-query-auth.md)。使用Promise异步回调。
+在指定用户空间中查询一条或多条符合条件的关键资产。若查询需要用户认证的关键资产，则需要在本函数前调用[asset.preQueryAsUser()](#assetprequeryasuser)接口，在本函数后调用[asset.postQueryAsUser()](#assetpostqueryasuser)接口，开发步骤请参考[开发指导](../../security/AssetStoreKit/asset-js-query-auth.md)。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -323,8 +323,8 @@ queryAsUser(userId: number, query: AssetMap): Promise\<Array\<AssetMap>>
 
 | 错误码ID | 错误信息                                                   |
 | -------- | ---------------------------------------------------------- |
-| 201      | The caller doesn't have the permission.                    |
-| 202      | Non-system applications use system APIs.                   |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                    |
+| 202      | Permission verification failed. A non-system application calls a system API.                   |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameter types. <br> 3. Parameter verification failed. |
 | 24000001 | The ASSET service is unavailable.                          |
 | 24000002 | The asset is not found.                        |
@@ -368,7 +368,7 @@ asset.queryAsUser(userId, query).then((res: Array<asset.AssetMap>) => {
 
 postQueryAsUser(userId: number, handle: AssetMap): Promise\<void>
 
-在指定用户空间中查询的后置处理，用于需要用户认证的关键资产（与[asset.preQueryAsUser](#assetprequeryasuser)函数成对出现）。使用Promise异步回调。
+在指定用户空间中查询的后置处理，用于需要用户认证的关键资产（与[asset.preQueryAsUser()](#assetprequeryasuser)函数成对出现）。使用Promise异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -381,7 +381,7 @@ postQueryAsUser(userId: number, handle: AssetMap): Promise\<void>
 | 参数名 | 类型     | 必填 | 说明                                                         |
 | ------ | -------- | ---- | ------------------------------------------------------------ |
 | userId | number                                | 是   | 用户ID。取值范围大于等于100。                                      |
-| handle | [AssetMap](js-apis-asset.md#assetmap) | 是   | 待处理的查询句柄，当前包含[asset.preQueryAsUser](#assetprequeryasuser)执行成功返回的挑战值。 |
+| handle | [AssetMap](js-apis-asset.md#assetmap) | 是   | 待处理的查询句柄，当前包含[asset.preQueryAsUser()](#assetprequeryasuser)执行成功返回的挑战值。 |
 
 **返回值：**
 
@@ -395,8 +395,8 @@ postQueryAsUser(userId: number, handle: AssetMap): Promise\<void>
 
 | 错误码ID | 错误信息                                                   |
 | -------- | ---------------------------------------------------------- |
-| 201      | The caller doesn't have the permission.                    |
-| 202      | Non-system applications use system APIs.                   |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.                    |
+| 202      | Permission verification failed. A non-system application calls a system API.                   |
 | 401      | Parameter error. Possible causes: <br> 1. Mandatory parameters are left unspecified. <br> 2. Incorrect parameter types. <br> 3. Parameter verification failed.           |
 | 24000001 | The ASSET service is unavailable.                          |
 | 24000006 | Insufficient memory.                                       |

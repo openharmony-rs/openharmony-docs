@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "面向HAP、HAR、HSP三种包类型的共享与复用特点，分别提供源码混淆推荐功能及按包依赖关系配置保留白名单的建议，避免共享代码被误混淆。"
+keywords: [混淆, 源码混淆, 混淆建议, HAP, HAR, HSP, 包类型, 白名单, 共享包]
+doctype: guide
+status: active
+---
+
 # 不同包类型的源码混淆建议
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
@@ -64,7 +72,7 @@
 
 作为一个未发布的静态包，本地源码HAR包不会独立进行编译混淆，而是会跟随依赖它的主模块（如HAP）一同进行编译混淆，开发者需参阅[HAP包混淆建议](#hap包混淆建议)了解相关行为。
 
-由于本地源码HAR包会随着主模块一同进行混淆，多个HAP或HSP依赖相同本地源码HAR时，本地源码HAR在不同模块中的混淆结果可能不同。当开启`useNormalizedOHMUrl`（即在工程级`build-profile.json5`文件中，将`strictMode`属性的`useNormalizedOHMUrl`字段设置为true）时，运行时只会加载一份HAR，导致HAP和HSP无法找到对应的HAR，从而在调用HAR的方法时出现找不到的问题。
+由于本地源码HAR包会随着主模块一同进行混淆，多个HAP或HSP依赖相同本地源码HAR时，本地源码HAR在不同模块中的混淆结果可能不同。开启`useNormalizedOHMUrl`（即在工程级`build-profile.json5`中将`strictMode.useNormalizedOHMUrl`设为`true`）后，运行时仅会加载一份HAR，导致HAP或HSP无法找到对应的HAR，进而在调用HAR中的方法时报错。
 
 解决方案：
 
@@ -107,11 +115,11 @@
 
 ### 集成态HSP包
 
-1. 集成态HSP包要明确对外提供哪些接口及其相关属性，并将这些名称配置到obfuscation-rules.txt中。consumer-rules.txt文件中无需配置，因为编译产物中的tgz压缩包中包含har与hsp两个子压缩包，har包中的声明文件内定义的对外导出接口及其属性会被自动收集到白名单中。
+1. 集成态HSP包需明确对外提供哪些接口及其相关属性，并将这些名称配置到`obfuscation-rules.txt`中。`consumer-rules.txt`文件无需配置，因为编译产物中的tgz压缩包包含HAR与HSP两个子压缩包，HAR包中声明文件内定义的对外导出接口及其属性会被自动收集到白名单中。
 2. 对于集成态HSP包的内部混淆效果，开发者可以参阅[HAP包混淆建议](#hap包混淆建议)中的所有建议。
 3. 集成态HSP包在发布后会被各方依赖，需要充分验证使用方开启混淆时HSP包接口可以被正常调用。
 
-> **说明**
+> **说明**：
 >
 > HSP生成`obfuscation.txt`的规则仅来源于当前模块的`consumer-rules.txt`文件。不包括依赖模块的`consumer-rules.txt`文件或`obfuscation.txt`文件。
 >

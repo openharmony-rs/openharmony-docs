@@ -1,8 +1,8 @@
 # 事件
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
-<!--Owner: @yp99ustc; @aohui; @zourongchun-->
-<!--Designer: @LongLie; @yaomingliu; @zhufenghao-->
+<!--Owner: @hwt00888022; @aohui; @runlei-->
+<!--Designer: @dzichou; @yaomingliu; @shulssins-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
@@ -868,8 +868,8 @@ ArkTS-Dyn示例：
         Web({ src: 'www.example.com', controller: this.controller })
           .onErrorReceive((event) => {
             if (event) {
-              console.info('getErrorInfo:' + event.error.getErrorInfo());
-              console.info('getErrorCode:' + event.error.getErrorCode());
+              console.error('getErrorInfo:' + event.error.getErrorInfo());
+              console.error('getErrorCode:' + event.error.getErrorCode());
               console.info('url:' + event.request.getRequestUrl());
               console.info('isMainFrame:' + event.request.isMainFrame());
               console.info('isRedirect:' + event.request.isRedirect());
@@ -903,8 +903,8 @@ ArkTS-Sta示例：
         Web({ src: 'www.example.com', controller: this.controller })
           .onErrorReceive((event) => {
             if (event) {
-              console.info('getErrorInfo:' + event.error.getErrorInfo());
-              console.info('getErrorCode:' + event.error.getErrorCode());
+              console.error('getErrorInfo:' + event.error.getErrorInfo());
+              console.error('getErrorCode:' + event.error.getErrorCode());
               console.info('url:' + event.request.getRequestUrl());
               console.info('isMainFrame:' + event.request.isMainFrame());
               console.info('isRedirect:' + event.request.isRedirect());
@@ -2087,13 +2087,106 @@ ArkTS-Sta示例：
   }
   ```
 
+## onZoomChange
+
+ArkTS-Dyn: onZoomChange(callback: OnZoomChangeCallback)
+
+ArkTS-Sta: onZoomChange(callback: OnZoomChangeCallback | undefined)
+
+当网页的页面缩放倍率发生变化时触发该回调。
+
+> **说明：**
+>
+> - 通过[setZoomFactor](./arkts-apis-webview-WebviewController.md#setzoomfactor)设置，或[zoomControlAccess](./arkts-basic-components-web-attributes.md#zoomcontrolaccess22)为`true`时通过Ctrl+'-/+'或Ctrl+鼠标滚轮/触摸板缩放，均会触发该回调。
+>
+> - 在同一浏览数据上下文中，其他同Host Web组件改变页面缩放倍率后，如果当前Web组件的实际倍率随之变化，也会触发该回调。
+>
+> - 回调中的`oldZoomFactor`和`newZoomFactor`由内部浮点换算得到，可能与对应的预期倍率存在小于`0.001`的数值差异，不影响页面缩放效果。
+>
+> - 页面缩放会缩放文字、图片并重新布局页面；CSS `zoom`不会触发该回调，捏合缩放导致的页面显示比例变化由[onScaleChange](#onscalechange9)通知。
+>
+> - 当前Web组件导航至其他Host时，若实际倍率发生变化则触发回调；实际倍率不变时不会重复触发。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | ArkTS-Dyn: [OnZoomChangeCallback](./arkts-basic-components-web-t.md#onzoomchangecallback)<br>ArkTS-Sta: [OnZoomChangeCallback](./arkts-basic-components-web-t.md#onzoomchangecallback) \| undefined | 是 | 页面缩放倍率变化时触发的回调。 |
+
+**示例：**
+
+ArkTS-Dyn示例：
+```ts
+// xxx.ets
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  build() {
+    Column() {
+      Button('set zoom factor to 1.5')
+        .onClick(() => {
+          this.controller.setZoomFactor(1.5);
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .onZoomChange((event) => {
+          console.info(`zoom factor: ${event.oldZoomFactor} -> ${event.newZoomFactor}`);
+        })
+    }
+  }
+}
+```
+
+ArkTS-Sta示例：
+```ts
+// xxx.ets
+import { Web, Column, Component, Entry, Button, OnZoomChangeEvent } from '@kit.ArkUI';
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct WebComponent {
+  controller: webview.WebviewController = new webview.WebviewController(undefined);
+
+  build() {
+    Column() {
+      Button('set zoom factor to 1.5')
+        .onClick(() => {
+          this.controller.setZoomFactor(1.5);
+        })
+      Web({ src: 'https://www.example.com', controller: this.controller })
+        .onZoomChange((event: OnZoomChangeEvent): void => {
+          console.info(`zoom factor: ${event.oldZoomFactor} -> ${event.newZoomFactor}`);
+        })
+    }
+  }
+}
+```
+
 ## onInterceptRequest<sup>9+</sup>
 
 ArkTS-Dyn: onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse>)
 
 ArkTS-Sta: onInterceptRequest(callback: Callback<OnInterceptRequestEvent, WebResourceResponse | null> | undefined)
 
-当Web组件加载URL之前触发该回调，用于拦截URL并返回响应数据。`onInterceptRequest`可拦截所有跳转请求并返回响应数据，但无法访问POST请求体（Body）内容，且不支持分片缓冲（buffer）类型数据获取。此类场景需改用[WebSchemeHandler](./arkts-apis-webview-WebSchemeHandler.md)实现，依据具体业务需求进行判断。
+当Web组件加载URL之前触发该回调，用于拦截URL并返回响应数据。
+
+> **说明：**
+>
+> - 使用`onInterceptRequest`返回自定义响应时，必须通过[setResponseMimeType](./arkts-basic-components-web-WebResourceResponse.md#setresponsemimetype9)设置MIME类型。如果不希望设置MIME类型，可使用[WebSchemeHandler](./arkts-apis-webview-WebSchemeHandler.md)代替。
+>
+> - `onInterceptRequest`可拦截所有跳转请求并返回响应数据，但无法访问POST请求体（Body）内容，且不支持分片缓冲（buffer）类型数据获取。此类场景需改用[WebSchemeHandler](./arkts-apis-webview-WebSchemeHandler.md)实现，依据具体业务需求进行判断。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -2653,10 +2746,10 @@ ArkTS-Dyn示例：
         Web({ src: 'www.example.com', controller: this.controller })
           .onSslErrorEvent((event: SslErrorEvent) => {
             console.info("onSslErrorEvent url: " + event.url);
-            console.info("onSslErrorEvent error: " + event.error);
+            console.error("onSslErrorEvent error: " + event.error);
             console.info("onSslErrorEvent originalUrl: " + event.originalUrl);
             console.info("onSslErrorEvent referrer: " + event.referrer);
-            console.info("onSslErrorEvent isFatalError: " + event.isFatalError);
+            console.error("onSslErrorEvent isFatalError: " + event.isFatalError);
             console.info("onSslErrorEvent isMainFrame: " + event.isMainFrame);
             LogCertInfo(event.certChainData);
             this.uiContext.showAlertDialog({
@@ -2745,10 +2838,10 @@ struct WebComponent {
       Web({ src: 'www.example.com', controller: this.controller })
         .onSslErrorEvent((event: SslErrorEvent) => {
           console.info("onSslErrorEvent url: " + event.url);
-          console.info("onSslErrorEvent error: " + event.error);
+          console.error("onSslErrorEvent error: " + event.error);
           console.info("onSslErrorEvent originalUrl: " + event.originalUrl);
           console.info("onSslErrorEvent referrer: " + event.referrer);
-          console.info("onSslErrorEvent isFatalError: " + event.isFatalError);
+          console.error("onSslErrorEvent isFatalError: " + event.isFatalError);
           console.info("onSslErrorEvent isMainFrame: " + event.isMainFrame);
           LogCertInfo(event.certChainData  as Array<Uint8Array>);
           this.uiContext.showAlertDialog({
@@ -2861,7 +2954,7 @@ struct Index {
           event.handler.confirm(this.uri);
         })
         .onSslErrorEventReceive(e => {
-          console.info(`onSslErrorEventReceive->${e.error.toString()}`);
+          console.error(`onSslErrorEventReceive->${e.error.toString()}`);
         })
         .onErrorReceive((event) => {
           if (event) {
@@ -2869,8 +2962,8 @@ struct Index {
               message: `ErrorCode: ${event.error.getErrorCode()}, ErrorInfo: ${event.error.getErrorInfo()}`,
               alignment: Alignment.Center
             })
-            console.info('getErrorInfo:' + event.error.getErrorInfo());
-            console.info('getErrorCode:' + event.error.getErrorCode());
+            console.error('getErrorInfo:' + event.error.getErrorInfo());
+            console.error('getErrorCode:' + event.error.getErrorCode());
             console.info('url:' + event.request.getRequestUrl());
           }
         })
@@ -2939,14 +3032,14 @@ struct Index {
         try {
           const data = await bundleManager.getBundleInfoForSelf(bundleFlags)
             .catch((err: BusinessError) => {
-              console.error('getBundleInfoForSelf failed. Cause: %{public}s', err.message);
+              console.error(`getBundleInfoForSelf failed. Cause: ${err.message}`);
               return null;
             });
           this.appUid = data?.appInfo?.uid?.toString() ?? '';
-          console.info('getBundleInfoForSelf successfully. Data: %{public}s', JSON.stringify(data));
+          console.info(`getBundleInfoForSelf successfully. Data: ${JSON.stringify(data)}`);
         } catch (err) {
           let message = (err as BusinessError).message;
-          console.error('getBundleInfoForSelf failed: %{public}s', message);
+          console.error(`getBundleInfoForSelf failed: ${message}`);
         }
 
         // 注：需要在MainAbility.ts文件的onCreate函数里添加GlobalContext.getContext().setObject("AbilityContext", this.context)
@@ -3067,7 +3160,7 @@ struct Index {
               })
             })
             .onSslErrorEventReceive(e => {
-              console.info(`onSslErrorEventReceive->${e.error.toString()}`);
+              console.error(`onSslErrorEventReceive->${e.error.toString()}`);
             })
             .onErrorReceive((event) => {
               if (event) {
@@ -3075,8 +3168,8 @@ struct Index {
                   message: `ErrorCode: ${event.error.getErrorCode()}, ErrorInfo: ${event.error.getErrorInfo()}`,
                   alignment: Alignment.Center
                 })
-                console.info('getErrorInfo:' + event.error.getErrorInfo());
-                console.info('getErrorCode:' + event.error.getErrorCode());
+                console.error('getErrorInfo:' + event.error.getErrorInfo());
+                console.error('getErrorCode:' + event.error.getErrorCode());
                 console.info('url:' + event.request.getRequestUrl());
               }
             })
@@ -3108,7 +3201,7 @@ ArkTS-Sta: onVerifyPin(callback: OnVerifyPinCallback | undefined)
 | ------ | ------ | ---- | --------------------- |
 | callback  | ArkTS-Dyn: [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22)<br/>ArkTS-Sta: [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22) \| undefined | 是 | 当需要用户进行PIN码认证时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 ArkTS-Dyn示例：
 
@@ -3175,12 +3268,12 @@ struct Index {
               event.handler.confirm(PinVerifyResult.PIN_VERIFICATION_SUCCESS);
             }).catch((err: BusinessError) => {
             // 通知webPIN码认证失败
-            console.info(`onVerifyPin fail`);
+            console.error(`onVerifyPin fail`);
             event.handler.confirm(PinVerifyResult.PIN_VERIFICATION_FAILED);
           })
         })
         .onSslErrorEventReceive(e => {
-          console.info(`onSslErrorEventReceive->${e.error.toString()}`);
+          console.error(`onSslErrorEventReceive->${e.error.toString()}`);
         })
         .onErrorReceive((event) => {
           if (event) {
@@ -3188,8 +3281,8 @@ struct Index {
               message: `ErrorCode: ${event.error.getErrorCode()}, ErrorInfo: ${event.error.getErrorInfo()}`,
               alignment: Alignment.Center
             })
-            console.info('getErrorInfo:' + event.error.getErrorInfo());
-            console.info('getErrorCode:' + event.error.getErrorCode());
+            console.error('getErrorInfo:' + event.error.getErrorInfo());
+            console.error('getErrorCode:' + event.error.getErrorCode());
             console.info('url:' + event.request.getRequestUrl());
           }
         })
@@ -3288,8 +3381,8 @@ struct Index {
               message: `ErrorCode: ${event.error.getErrorCode()}, ErrorInfo: ${event.error.getErrorInfo()}`,
               alignment: Alignment.Center
             })
-            console.info('RM001 getErrorInfo:' + event.error.getErrorInfo());
-            console.info('RM001 getErrorCode:' + event.error.getErrorCode());
+            console.error('RM001 getErrorInfo:' + event.error.getErrorInfo());
+            console.error('RM001 getErrorCode:' + event.error.getErrorCode());
             console.info('RM001 url:' + event.request.getRequestUrl());
           }
         })
@@ -3890,6 +3983,420 @@ ArkTS-Sta示例：
       }
     }
   }
+  ```
+
+## onContextMenuUpdate
+
+onContextMenuUpdate(callback: OnContextMenuUpdateCallback)
+
+注册回调，在内核异步更新上下文菜单项状态时调用。内核完成异步处理后触发该回调，通知应用更新菜单项的显示状态。
+
+[shouldOfferLinkToText](./arkts-basic-components-web-WebContextMenuParam.md#shouldofferlinktotext)方法返回的是同步初始值，而此回调提供的是异步最终值，两者互为补充。
+
+在单次上下文菜单会话期间，此回调可能被多次调用，每个被内核异步更新状态的菜单项各触发一次。回调绑定于Web组件生命周期，组件销毁时自动释放。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名    | 类型   | 必填   | 说明                  |
+| ------ | ------ | ---- | --------------------- |
+| callback  | [OnContextMenuUpdateCallback](./arkts-basic-components-web-t.md#oncontextmenuupdatecallback) | 是 | 上下文菜单项状态更新时触发的回调函数，接收菜单项ID和选项信息。     |
+
+**示例：**
+
+  ArkTS-Dyn示例：
+  ```ts
+  // xxx.ets
+  import { webview } from '@kit.ArkWeb';
+ 
+  @Entry
+  @Component
+  struct WebComponent {
+    controller: webview.WebviewController = new webview.WebviewController();
+    controller_2: webview.WebviewController = new webview.WebviewController();
+    private result: WebContextMenuResult | undefined = undefined;
+    private param: WebContextMenuParam | undefined = undefined;
+    @State offsetX: number = 0;
+    @State offsetY: number = 0;
+    @State showMenu: boolean = false;
+    @State showNewMenu: boolean = false;
+    @State url: string = 'https://www.baidu.com';
+ 
+    @Builder
+    // 构建自定义菜单及触发功能接口
+    MenuBuilder() {
+    // 以垂直列表形式显示的菜单。
+        Menu() {
+          // 展示菜单Menu中具体的item菜单项。
+          MenuItem({
+            content: 'copyLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.copyLinkToTextMenu();
+            console.info("isOverTextFragment=" + this.param?.isOverTextFragment());
+            console.info("getTextFragmentGeneratedLink=" + this.param?.getTextFragmentGeneratedLink());
+            this.showMenu = false;
+          })
+ 
+          MenuItem({
+            content: 'removeLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+              this.result?.removeFragments();
+              console.info("shouldOfferLinkToText=" + this.param?.shouldOfferLinkToText());
+              this.showMenu = false;
+            })
+      }
+      .width(150)
+      .height(450)
+    }
+
+    @Builder
+    // 构建自定义菜单及触发功能接口
+    MenuNewBuilder() {
+    // 以垂直列表形式显示的菜单。
+        Menu() {
+          // 展示菜单Menu中具体的item菜单项。
+          MenuItem({
+            content: 'TBD',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.showNewMenu = false;
+          })
+
+          MenuItem({
+            content: 'copyLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.copyLinkToTextMenu();
+            console.info("new isOverTextFragment=" + this.param?.isOverTextFragment());
+            console.info("new getTextFragmentGeneratedLink=" + this.param?.getTextFragmentGeneratedLink());
+            this.showNewMenu = false;
+          })
+ 
+          MenuItem({
+            content: 'removeLink',
+          })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+              this.result?.removeFragments();
+              console.info("new shouldOfferLinkToText=" + this.param?.shouldOfferLinkToText());
+              this.showNewMenu = false;
+            })
+      }
+      .width(150)
+      .height(450)
+    }
+
+    build() {
+      Column() {
+        TextArea().onChange((val:string)=>{
+          this.url = val;
+          console.info("onChange url = " + this.url);
+        }).height("5%")
+        Web({ src: 'https://www.baidu.com', controller: this.controller })
+        // 触发自定义弹窗
+          .onContextMenuShow((event) => {
+            if (event) {
+              this.result = event.result
+              this.param = event.param;
+            }
+            this.showMenu = true;
+            this.offsetX = 0;
+            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            return true;
+          })
+          .onContextMenuUpdate((menuItemId, options) => {
+            if (menuItemId === WebContextMenuItemId.MENU_COPY_LINK) {
+              console.info("onContextMenuUpdate enable = " + options?.enable);
+            }
+          })
+          .bindPopup(this.showMenu,
+            {
+              builder: this.MenuBuilder,
+              enableArrow: false,
+              placement: Placement.LeftTop,
+              mask: false,
+              onStateChange: (e) => {
+                if (!e.isVisible) {
+                  this.showMenu = false;
+                  this.result!.closeContextMenu();
+                }
+              }
+            })
+          .height("70%")
+
+        Button("在下面的web loadUrl")
+          .onClick(() => {
+              try {
+                // 点击按钮时，通过loadUrl，跳转到url
+                console.info("loadUrl url = " + this.url);
+                this.controller_2.loadUrl(this.url);
+              } catch (error) {
+                console.error(`ErrorCode: ${error}`);
+              }
+            }).height("5%")
+        Web({ src: this.url, controller: this.controller_2 })
+        // 触发自定义弹窗
+          .onContextMenuShow((event) => {
+            if (event) {
+              this.result = event.result
+              this.param = event.param;
+            }
+
+            this.showNewMenu = true;
+            this.offsetX = 0;
+            this.offsetY = Math.max(px2vp(event?.param.y() ?? 0), 0);
+            return true;
+          })
+          .bindPopup(this.showNewMenu,
+            {
+              builder: this.MenuNewBuilder,
+              enableArrow: false,
+              placement: Placement.LeftTop,
+              mask: false,
+              onStateChange: (e) => {
+                if (!e.isVisible) {
+                  this.showNewMenu = false;
+                  this.result!.closeContextMenu();
+                }
+              }
+            })
+          .onContextMenuUpdate((menuItemId, options) => {
+            if (menuItemId === WebContextMenuItemId.MENU_COPY_LINK) {
+              console.info("new onContextMenuUpdate enable = " + options?.enable);
+            }
+          })
+          .height("40%")
+      }
+    }
+  }
+  ```
+ArkTS-Sta示例：
+  ```ts
+  // xxx.ets
+  'use static'
+  import { Web, Entry, Text, Component, Button, ClickEvent, Row, TextArea, Column } from '@ohos.arkui.component'
+  import { CustomPopupOptions, MenuItemOptions, PopupStateChangeParam, Placement, $rawfile } from '@ohos.arkui.component'
+  import { Builder, Menu, MenuItem, OnContextMenuShowEvent, WebContextMenuResult, WebContextMenuParam, WebContextMenuItemId, WebContextMenuOptions } from '@ohos.arkui.component'
+  import { State } from '@ohos.arkui.stateManagement'
+  import { webview } from '@kit.ArkWeb';
+  import { UIContext } from '@ohos.arkui.UIContext';
+
+  @Entry
+  @Component
+  struct WebComponent {
+    controller: webview.WebviewController = new webview.WebviewController(undefined);
+    controller_2: webview.WebviewController = new webview.WebviewController(undefined);
+    private result: WebContextMenuResult | undefined = undefined;
+    private param: WebContextMenuParam | undefined = undefined;
+    @State offsetX: number = 0;
+    @State offsetY: number = 0;
+    @State showMenu: boolean = false;
+    @State url:string = '';
+    @State url_2:string = '';
+    uiContext: UIContext = this.getUIContext();
+
+    private result_2: WebContextMenuResult | undefined = undefined;
+    private param_2: WebContextMenuParam | undefined = undefined;
+    @State offsetX_2: number = 0;
+    @State offsetY_2: number = 0;
+    @State showMenu_2: boolean = false;
+
+    @Builder
+    // 构建自定义菜单及触发功能接口
+    MenuBuilder() {
+      // 以垂直列表形式显示的菜单。
+      Menu() {
+        // 展示菜单Menu中具体的item菜单项。
+        MenuItem({
+          content: '粘贴',
+        })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.paste();
+            this.showMenu = false;
+          })
+        MenuItem({
+          content: 'copyLink',
+        })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.copyLinkToTextMenu();
+            console.info("isOverTextFragment=" + this.param?.isOverTextFragment());
+            console.info("getTextFragmentGeneratedLink=" + this.param?.getTextFragmentGeneratedLink());
+            this.showMenu = false;
+          })
+
+        MenuItem({
+          content: 'removeLink',
+        })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result?.removeFragments();
+            console.info("shouldOfferLinkToText=" + this.param?.shouldOfferLinkToText());
+            this.showMenu = false;
+          })
+      }
+      .width(150)
+      .height(450)
+    }
+
+    @Builder
+    // 构建自定义菜单及触发功能接口
+    MenuNewBuilder() {
+      // 以垂直列表形式显示的菜单。
+      Menu() {
+        // 展示菜单Menu中具体的item菜单项。
+        MenuItem({
+          content: 'TBD',
+        })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.showMenu_2 = false;
+          })
+        MenuItem({
+          content: 'copyLink',
+        })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result_2?.copyLinkToTextMenu();
+            console.info("new isOverTextFragment=" + this.param_2?.isOverTextFragment());
+            console.info("new getTextFragmentGeneratedLink=" + this.param_2?.getTextFragmentGeneratedLink());
+            this.showMenu_2 = false;
+          })
+
+        MenuItem({
+          content: 'removeLink',
+        })
+          .width(100)
+          .height(50)
+          .onClick(() => {
+            this.result_2?.removeFragments();
+            console.info("new shouldOfferLinkToText=" + this.param_2?.shouldOfferLinkToText());
+            this.showMenu_2 = false;
+          })
+      }
+      .width(150)
+      .height(450)
+    }
+
+    build() {
+      Column() {
+        TextArea().onChange((val:string)=>{
+          this.url = val;
+          console.info("onChange url = " + this.url);
+        }).height("5%")
+        Web({ src: 'https://www.baidu.com', controller: this.controller })
+        // 触发自定义弹窗
+          .onContextMenuShow((event) => {
+            if (event) {
+              this.result = event.result
+              this.param = event.param;
+            }
+            this.showMenu = true;
+            this.offsetX = 0;
+            this.offsetY = Math.max(Number(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0.0), Number(0.0));
+            return true;
+          })
+          .onContextMenuUpdate((menuItemId:WebContextMenuItemId, options?:WebContextMenuOptions) => {
+            if (menuItemId === WebContextMenuItemId.MENU_COPY_LINK) {
+              console.info("onContextMenuUpdate enable = " + options?.enable);
+            }
+          })
+          .bindPopup(this.showMenu,
+            {
+              builder: this.MenuBuilder,
+              enableArrow: false,
+              placement: Placement.LeftTop,
+              offset: { x: this.offsetX, y: this.offsetY },
+              mask: false,
+              onStateChange: (e: PopupStateChangeParam) => {
+                if (!e.isVisible) {
+                  this.showMenu = false;
+                  this.result!.closeContextMenu();
+                }
+              }
+            } as CustomPopupOptions)
+          .height("50%")
+        Button('在下面的web loadUrl')
+          .onClick(() => {
+            try {
+              // 点击按钮时，通过loadUrl，跳转url
+              this.url_2 = this.url;
+              this.controller_2.loadUrl(this.url_2);
+            } catch (error) {
+              console.error(`ErrorCode: ${error}`);
+            }
+          }).height("5%")
+        Web({ src: $rawfile('index.html'), controller: this.controller_2 })
+          // 触发自定义弹窗
+          .onContextMenuShow((event) => {
+            if (event) {
+              this.result_2 = event.result;
+              this.param_2 = event.param;
+            }
+            this.showMenu_2 = true;
+            this.offsetX_2 = 0;
+            this.offsetY_2 = Math.max(Number(this.uiContext!.px2vp(event?.param.y() ?? 0) - 0.0), Number(0.0));
+            return true;
+          })
+          .onContextMenuUpdate((menuItemId:WebContextMenuItemId, options?:WebContextMenuOptions) => {
+            if (menuItemId === WebContextMenuItemId.MENU_COPY_LINK) {
+              console.info("onContextMenuUpdate enable = " + options?.enable);
+            }
+          })
+          .bindPopup(this.showMenu_2,
+            {
+              builder: this.MenuNewBuilder,
+              enableArrow: false,
+              placement: Placement.LeftTop,
+              offset: { x: this.offsetX_2, y: this.offsetY_2 },
+              mask: false,
+              onStateChange: (e: PopupStateChangeParam) => {
+                if (!e.isVisible) {
+                  this.showMenu_2 = false;
+                  this.result_2!.closeContextMenu();
+                }
+              }
+            } as CustomPopupOptions)
+          .height("40%")
+      }
+    }
+  }
+  ```
+
+  加载的html文件
+  ```html
+  <!-- index.html -->
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <title>示例页面</title>
+  </head>
+  <body>
+      示例文本
+  </body>
+  </html>
   ```
 
 ## onScroll<sup>9+</sup>
@@ -5698,7 +6205,7 @@ ArkTS-Sta: onLoadIntercept(callback: Callback\<OnLoadInterceptEvent, boolean\> |
 >
 > - onLoadIntercept是在页面导航前同步触发的回调，回调返回前当前导航处于挂起状态。
 >
-> - 禁止在回调中直接调用会触发新导航的接口（如[refresh()](./arkts-apis-webview-WebviewController.md#refresh)、[loadurl()](./arkts-apis-webview-WebviewController.md#loadurl)、[setCustomUserAgent()](./arkts-apis-webview-WebviewController.md#setcustomuseragent10)等），否则会导致回调重入或导航状态混乱。
+> - 禁止在回调中直接调用会触发新导航的接口（如[refresh()](./arkts-apis-webview-WebviewController.md#refresh)、[loadUrl()](./arkts-apis-webview-WebviewController.md#loadurl)、[setCustomUserAgent()](./arkts-apis-webview-WebviewController.md#setcustomuseragent10)等），否则会导致回调重入或导航状态混乱。
 >
 > - 如需在拦截后重新加载页面，应在回调返回后通过[setTimeout()](../common/js-apis-timer.md#settimeout)等异步方法延迟调用。
 >
@@ -6279,8 +6786,9 @@ ArkTS-Dyn示例：
     build() {
       Column() {
         Web({ src: 'www.example.com', controller: this.controller })
-          .onSafeBrowsingCheckResult((threatType: ThreatType) => {
-            console.info("onSafeBrowsingCheckResult: [threatType]= " + threatType);
+          .onSafeBrowsingCheckResult((callback) => {
+            let json: ThreatType = JSON.parse(JSON.stringify(callback)).threatType;
+            console.info("onSafeBrowsingCheckFinish: [threatType]= " + json);
           })
       }
     }
@@ -8472,7 +8980,9 @@ ArkTS-Sta示例：
   }
   ```
 
-> **示例说明：** 示例中使用的`iframe_error.html`文件与[setErrorPageEnabled](./arkts-apis-webview-WebviewController.md#seterrorpageenabled)示例中相同，需放置在应用资源的`resources/rawfile/`目录下。
+> **说明：**
+>
+> 示例中使用的`iframe_error.html`文件与[setErrorPageEnabled](./arkts-apis-webview-WebviewController.md#seterrorpageenabled)示例中相同，需放置在应用资源的`resources/rawfile/`目录下。
 
 ## onSslErrorReceive<sup>(deprecated)</sup>
 
@@ -8793,6 +9303,53 @@ ArkTS-Sta示例：
             detectionTiming:[2,4,6,8],
             detectionMethods:[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN],
             contentfulNodesCountThreshold:17
+          })
+      }
+    }
+  }
+  ```
+
+## onMonitoredBlankScreen
+
+onMonitoredBlankScreen(callback: OnMonitorBlankScreenCallback)
+
+Web组件检测到白屏时会触发回调。
+
+> **说明：**
+>
+> - 需配合[enableBlankScreenMonitor](./arkts-basic-components-web-attributes.md#enableblankscreenmonitor)使用。未开启白屏检测时，不会触发本回调。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+**参数：**
+
+| 参数名        | 类型    | 必填   | 说明          |
+| ---------- | ------- | ---- | ------------- |
+| callback | [OnMonitorBlankScreenCallback](./arkts-basic-components-web-t.md#onmonitorblankscreencallback) | 是 | 检测到白屏时触发。事件对象包含页面URL、白屏根因、归因详情等诊断信息。 |
+
+**示例：**
+
+  ```ts
+  // onMonitoredBlankScreen.ets
+  import { webview } from '@kit.ArkWeb';
+
+  @Entry
+  @Component
+  struct WebComponent {
+    controller: webview.WebviewController = new webview.WebviewController();
+
+    build() {
+      Column() {
+        Web({ src: 'www.example.com', controller: this.controller })
+          .enableBlankScreenMonitor(true)
+          .onMonitoredBlankScreen((event: MonitoredBlankScreenEventInfo)=>{
+            console.info(`Monitored blank screen on ${event.url}.`);
+            console.info(`The blank screen reason is ${event.reason}.`);
+            console.info(`The extra message is ${event.extraMsg}.`);
           })
       }
     }

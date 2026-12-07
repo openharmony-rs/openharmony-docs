@@ -118,8 +118,8 @@
 | HDMI<sup>19+</sup>        | 27 | HDMI设备（例如HDMI、ARC、eARC等）。<br>**ArkTS-Dyn起始版本：** 19<br>**ArkTS-Sta起始版本：** 23           |
 | LINE_DIGITAL<sup>19+</sup>        | 28 | 有线数字设备（例如S/PDIF等）。<br>**ArkTS-Dyn起始版本：** 19<br>**ArkTS-Sta起始版本：** 23           |
 | REMOTE_DAUDIO<sup>18+</sup>        | 29 | 分布式设备。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 18开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 18<br>**ArkTS-Sta起始版本：** 23 |
-| HEARING_AID<sup>20+</sup>        | 30 | 助听器设备。<br>应用调用获取设备的相关接口时，该类型默认返回匿名类型。从API版本26.0.0开始，如需获取具体设备类型，可先调用[declareDeviceTypesCompatibility](./arkts-apis-audio-AudioRoutingManager.md#declaredevicetypescompatibility)进行设备类型兼容声明。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
-| NEARLINK<sup>20+</sup>        | 31 | 星闪设备。<br>应用调用获取设备的相关接口时，该类型默认返回匿名类型。从API版本26.0.0开始，如需获取具体设备类型，可先调用[declareDeviceTypesCompatibility](./arkts-apis-audio-AudioRoutingManager.md#declaredevicetypescompatibility)进行设备类型兼容声明。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
+| HEARING_AID<sup>20+</sup>        | 30 | 助听器设备。<br>该类型默认以`BLUETOOTH_SCO`作为匿名类型返回。从API版本26.0.0开始，如需获取真实设备类型，可先调用[declareDeviceTypesCompatibility](./arkts-apis-audio-AudioRoutingManager.md#declaredevicetypescompatibility)进行设备类型兼容声明。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
+| NEARLINK<sup>20+</sup>        | 31 | 星闪设备。<br>该类型默认以`BLUETOOTH_SCO`作为匿名类型返回。从API版本26.0.0开始，如需获取真实设备类型，可先调用[declareDeviceTypesCompatibility](./arkts-apis-audio-AudioRoutingManager.md#declaredevicetypescompatibility)进行设备类型兼容声明。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | SYSTEM_PRIVATE<sup>22+</sup> | 200 | 系统私有设备（由于该设备在系统中属于私有设备，因此应用程序可以忽略该设备）。<br>**ArkTS-Dyn起始版本：** 22<br>**ArkTS-Sta起始版本：** 23 |
 | DEFAULT<sup>9+</sup> | 1000   | 默认设备类型。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 9<br>**ArkTS-Sta起始版本：** 23 |
 
@@ -187,7 +187,7 @@
 | 名称                |  值    | 说明       |
 | ------------------- | ------ | ---------- |
 | RINGER_MODE_SILENT  | 0      | 静音模式。 |
-| RINGER_MODE_VIBRATE | 1      | 震动模式。 |
+| RINGER_MODE_VIBRATE | 1      | 振动模式。 |
 | RINGER_MODE_NORMAL  | 2      | 响铃模式。 |
 
 ## AudioSampleFormat<sup>8+</sup>
@@ -224,6 +224,9 @@
 | ERROR_TIMEOUT        | 6800105 | 处理超时。         |
 | ERROR_STREAM_LIMIT   | 6800201 | 音频流数量达到限制。|
 | ERROR_SYSTEM         | 6800301 | 系统处理异常。     |
+| ERROR_SERVICE_DIED   | 6800302 | 系统服务进程终止。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| ERROR_NETWORK_CONDITION_NOT_MET | 6800501 | 网络条件不满足。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| ERROR_STORAGE_NOT_ENOUGH        | 6800502 | 存储空间不足。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## AudioChannel<sup>8+</sup>
 
@@ -465,11 +468,12 @@
 
 ## InterruptForceType<sup>9+</sup>
 
-表示音频打断类型的枚举。
+表示音频中断提示对应的操作是否由系统强制执行的枚举。
 
-当用户监听到音频中断（即收到[InterruptEvent](arkts-apis-audio-i.md#interruptevent9)事件）时，获取此信息。
+当用户监听到音频中断事件（即收到[InterruptEvent](arkts-apis-audio-i.md#interruptevent9)事件）时，获取此信息。
 
-此类型表示音频打断是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[InterruptHint](#interrupthint)获取。关于音频打断策略的详细说明可参考文档[音频焦点介绍](../../media/audio/audio-playback-concurrency.md)。
+
+此类型表示音频中断提示[InterruptHint](#interrupthint)对应的操作是否已由系统强制执行，具体操作信息（如音频暂停、停止等）可通过[InterruptHint](#interrupthint)获取。其中，INTERRUPT_HINT_RESUME对应的[InterruptForceType](#interruptforcetype9)一定为INTERRUPT_SHARE，即恢复操作无法由系统强制执行，需应用自行触发。关于音频中断策略的详细说明可参考文档[音频焦点介绍](../../media/audio/audio-playback-concurrency.md)。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -481,8 +485,8 @@
 
 | 名称            |  值    | 说明                                 |
 | --------------- | ------ | ------------------------------------ |
-| INTERRUPT_FORCE | 0      | 强制打断类型，即具体操作已由系统强制执行。   |
-| INTERRUPT_SHARE | 1      | 共享打断类型，即系统不执行具体操作，通过[InterruptHint](#interrupthint)建议并提示应用操作，应用可自行决策下一步处理方式。 |
+| INTERRUPT_FORCE | 0      | 强制执行类型，即中断提示[InterruptHint](#interrupthint)对应的操作已由系统强制执行。   |
+| INTERRUPT_SHARE | 1      | 非强制执行类型，即系统不执行对应操作，仅通过[InterruptHint](#interrupthint)提示应用操作，应用可自行决策下一步处理方式。 |
 
 ## InterruptHint
 
@@ -524,15 +528,15 @@
 
 ## AudioPrivacyType<sup>10+</sup>
 
-表示对应播放音频流是否支持被其他应用录制的枚举。
+播放音频流的隐私类型枚举，用于表示音频流是否允许被其他应用录制、是否允许通过屏幕投射。
 
 **系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture
 
 | 名称                 | 值   | 说明                             |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC  | 0    | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23|
-| PRIVACY_TYPE_PRIVATE | 1    | 表示音频流不可以被其他应用录制或屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
-| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | 表示音频流可以被其他应用录制或屏幕投射，包含隐私类型的流。 <br> 例如，在PRIVACY_TYPE_PUBLIC策略下，[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)类型音频流不会被其他应用录制或屏幕投射。 <br> 然而，在PRIVACY_TYPE_SHARED策略下，这些音频流将会允许被其他应用录制或屏幕投射。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 24|
+| PRIVACY_TYPE_PUBLIC | 0 | 表示音频流可以被其他应用录制或屏幕投射，不包含隐私类型的流，为默认值。媒体类音频（如[STREAM_USAGE_MUSIC](#streamusage)、[STREAM_USAGE_MOVIE](#streamusage)、[STREAM_USAGE_GAME](#streamusage)、[STREAM_USAGE_AUDIOBOOK](#streamusage)）可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)），这些VoIP类音频流也不会被屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| PRIVACY_TYPE_PRIVATE | 1 | 表示音频流不可以被其他应用录制或屏幕投射。<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | 表示音频流可以被屏幕投射，包含隐私类型的流。仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频（如[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)、[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)）可以被屏幕投射，但不可以被其他应用录制。<br>**ArkTS-Dyn起始版本：** 21<br>**ArkTS-Sta起始版本：** 24 |
 
 ## ChannelBlendMode<sup>11+</sup>
 
@@ -623,7 +627,7 @@
 | SOURCE_TYPE_MIC                              | 0      | Mic音频源。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
 | SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup>   | 1      | 语音识别源。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 9<br>**ArkTS-Sta起始版本：** 23  |
 | SOURCE_TYPE_PLAYBACK_CAPTURE<sup>(deprecated)</sup>   | 2 | 播放音频流（内录）录制音频源。**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。<br>**系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture <br> 从API version 10开始支持，从API version 12开始废弃，建议使用[录屏接口AVScreenCapture](../apis-media-kit/capi-avscreencapture.md)替代。<br>**ArkTS-Dyn起始版本：** 10 |
-| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | 语音通话场景的音频源（单独启动录制不会开启3A算法，需同时使用[STREAM_USAGE_VOICE_COMMUNICATION](#streamusage)或[STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)类型的AudioRender起播才会触发开启3A算法）。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
+| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | 语音通话场景的音频源（在API版本23之前，单独启动录制不会开启3A算法，需同时使用[StreamUsage](#streamusage).STREAM_USAGE_VOICE_COMMUNICATION或[StreamUsage](#streamusage).STREAM_USAGE_VIDEO_COMMUNICATION类型播放才会触发开启3A算法。在API版本23及更高的版本中，单独启动此类型的录制，也会开启3A算法）。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
 | SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup>      | 10     | 短语音消息的音频源。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | 录像的音频源。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 13<br>**ArkTS-Sta起始版本：** 23 |
 | SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  麦克风纯净录音的音频源（系统不做任何算法处理）。<br>**系统能力：** SystemCapability.Multimedia.Audio.Core<br>**ArkTS-Dyn起始版本：** 14<br>**ArkTS-Sta起始版本：** 23 |
@@ -755,6 +759,7 @@
 | AUDIO_SESSION_SCENE_MEDIA | 0 | 媒体音频会话场景。     |
 | AUDIO_SESSION_SCENE_GAME | 1 | 游戏音频会话场景。     |
 | AUDIO_SESSION_SCENE_VOICE_COMMUNICATION  | 2 | VoIP语音通话音频会话场景。 |
+| AUDIO_SESSION_SCENE_VOICE_MESSAGE  | 3 | 语音消息音频会话场景。<br>**起始版本：** 26.0.1 <br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## AudioSessionStateChangeHint<sup>20+</sup>
 

@@ -74,6 +74,8 @@ ArkTS-Sta: SecurityUIExtensionComponent(want: Want, options?: SecurityUIExtensio
 
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
+**模型约束：** 此接口仅可在Stage模型下使用。
+
 **ArkTS-Dyn起始版本：** 26.0.0
 
 **ArkTS-Sta起始版本：** 26.0.0
@@ -82,6 +84,7 @@ ArkTS-Sta: SecurityUIExtensionComponent(want: Want, options?: SecurityUIExtensio
 | -------- | -------- | -------- |
 | FOLLOW_HOST_DPI | 0 | 表示分辨率跟随宿主。 |
 | FOLLOW_UI_EXTENSION_ABILITY_DPI | 1 | 表示分辨率跟随UIExtensionAbility。 |
+| FOLLOW_HOST_DPI_ALL | 2 | 表示UIExtensionAbility的UI和子窗分辨率均跟随宿主。<br/>**ArkTS-Dyn起始版本：** 26.1.0<br/>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## ReceiveCallback
 
@@ -103,7 +106,7 @@ type ReceiveCallback = Callback<Record<string, RecordData>>
 
 ## 属性
 
-支持[通用属性](ts-component-general-attributes.md)。
+仅支持[width](ts-universal-attributes-size.md#width)、[height](ts-universal-attributes-size.md#height)、[backgroundColor](ts-universal-attributes-background.md#backgroundcolor)。
 
 ## 事件
 
@@ -181,7 +184,7 @@ ArkTS-Dyn: onTerminated(callback: Callback\<TerminationInfo\>)
 
 ArkTS-Sta: onTerminated(callback: Callback\<TerminationInfo\> | undefined)
 
-被拉起的UIExtensionAbility通过调用[terminateSelfWithResult](../../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateselfwithresult)或[terminateSelf](../../apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#terminateself)正常退出时触发此回调。使用callback异步回调。
+被拉起的UIExtensionAbility通过调用[terminateSelfWithResult](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateselfwithresult)或[terminateSelf](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession.md#terminateself)正常退出时触发此回调。使用callback异步回调。
 
 **系统接口：** 此接口为系统接口。
 
@@ -213,7 +216,7 @@ ArkTS-Dyn: send(data: Record\<string, Object\>): void
 
 ArkTS-Sta: send(data: Record\<string, RecordData\>): void
 
-用于在双方建立连接成功后，向被拉起的Ability发送数据，提供异步发送能力。数据将被扩展Ability通过[setReceiveDataCallback](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession-sys.md#setreceivedatacallback)接收处理。
+用于在双方建立连接成功后，向被拉起的Ability发送数据，提供异步发送能力。数据将被拉起的Ability通过[setReceiveDataCallback](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession-sys.md#setreceivedatacallback)接收处理。
 
 **系统接口：** 此接口为系统接口。
 
@@ -285,7 +288,7 @@ on(type: 'asyncReceiverRegister', callback: Callback\<UIExtensionProxy\>): void
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
 | type | string | 是 | 固定填'asyncReceiverRegister'，代表订阅被拉起的Ability异步注册时触发的回调。 |
-| callback | [Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<[UIExtensionProxy](../../apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy)\> | 是 | 回调函数。订阅被拉起的Ability注册[setReceiveDataCallback](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession-sys.md#setreceivedatacallback)后触发的回调。 |
+| callback | [Callback](../../apis-basic-services-kit/js-apis-base.md#callback)\<[UIExtensionProxy](../../apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md#uiextensionproxy)\> | 是 | 回调函数。被拉起的Ability注册[setReceiveDataCallback](../../apis-ability-kit/js-apis-app-ability-uiExtensionContentSession-sys.md#setreceivedatacallback)后触发的回调。 |
 
 ### on('syncReceiverRegister')
 
@@ -312,7 +315,7 @@ on(type: 'syncReceiverRegister', callback: Callback\<UIExtensionProxy\>): void
 
 off(type: 'asyncReceiverRegister', callback?: Callback\<UIExtensionProxy\>): void
 
-取消订阅被拉起的Ability异步注册时触发的回调。使用callback异步回调。
+取消订阅被拉起的Ability异步注册时触发的回调。
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
 
@@ -333,7 +336,7 @@ off(type: 'asyncReceiverRegister', callback?: Callback\<UIExtensionProxy\>): voi
 
 off(type: 'syncReceiverRegister', callback?: Callback\<UIExtensionProxy\>): void
 
-取消订阅被拉起的Ability同步注册时触发的回调。使用callback异步回调。
+取消订阅被拉起的Ability同步注册时触发的回调。
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
 
@@ -708,14 +711,14 @@ function syncRegisterCallback(proxy: SecurityUIExtensionProxy) {
   import { UIExtensionContentSession } from '@kit.AbilityKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
   
-  let storage = LocalStorage.getShared();
   AppStorage.setOrCreate('message', 'UIExtensionAbility');
   
-  @Entry(storage)
+  @Entry
   @Component
   struct SecurityExtension {
     @StorageLink('message') storageLink: string = '';
-    private session: UIExtensionContentSession | undefined = storage.get<UIExtensionContentSession>('session');
+    storage = this.getUIContext().getSharedLocalStorage();
+    private session: UIExtensionContentSession | undefined = this.storage?.get<UIExtensionContentSession>('session');
   
     build() {
       Scroll() {
@@ -749,7 +752,7 @@ function syncRegisterCallback(proxy: SecurityUIExtensionProxy) {
               if (this.session != undefined) {
                 this.session.terminateSelf();
               }
-              storage.clear();
+              this.storage?.clear();
             })
 
           Button('terminate with result')
@@ -768,9 +771,9 @@ function syncRegisterCallback(proxy: SecurityUIExtensionProxy) {
                   }
                 });
               }
-              storage.clear();
+              this.storage?.clear();
             })
-
+  
           Button('setReceiveDataCallback')
             .fontSize(12)
             .width('80%')

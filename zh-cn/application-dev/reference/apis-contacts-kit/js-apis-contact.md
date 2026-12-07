@@ -45,7 +45,7 @@ addContact(context: Context, contact: Contact, callback: AsyncCallback&lt;number
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Failed to open contact portrait file. 3.Internal error. Invalid contact id. Failed to generate contact profile. 4.Internal error. Failed to save contact portrait.|
 
 **示例：**
@@ -105,9 +105,7 @@ addContact(contact: Contact, callback: AsyncCallback&lt;number&gt;): void
   import { common } from '@kit.AbilityKit';
   import { contact } from '@kit.ContactsKit';
   
-  // 请在组件内获取context。
-  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-  contact.addContact(context, {
+  contact.addContact({
     name: {
       fullName: 'xxx'
     },
@@ -154,7 +152,7 @@ addContact(context: Context, contact: Contact): Promise<number&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Failed to open contact portrait file. 3.Internal error. Invalid contact id. Failed to generate contact profile. 4.Internal error. Failed to save contact portrait. |
 
 **示例：**
@@ -250,7 +248,7 @@ deleteContact(context: Context, key: string, callback: AsyncCallback&lt;void&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified. |
 
 **示例：**
@@ -308,8 +306,6 @@ deleteContact(key: string, callback: AsyncCallback&lt;void&gt;): void
 
   // 通过selectContacts接口选择联系人。
   contact.selectContacts().then((data) => {
-    // 请在组件内获取context。
-    let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     // 第一个参数传入选择联系人的key
     contact.deleteContact(data[0].key, (err: BusinessError) => {
       if (err) {
@@ -348,7 +344,7 @@ deleteContact(context: Context,  key: string): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified. |
 
 **示例：**
@@ -438,7 +434,7 @@ updateContact(context: Context, contact: Contact, callback: AsyncCallback&lt;voi
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Failed to open contact portrait file. 3.Internal error. Invalid contact id. Failed to generate contact profile. 4.Internal error. Failed to save contact portrait. 5.Internal error. Invalid contact rawId.  |
 
 **示例：**
@@ -547,7 +543,7 @@ updateContact(context: Context,  contact: Contact, attrs: ContactAttributes, cal
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Failed to open contact portrait file. 3.Internal error. Invalid contact id. Failed to generate contact profile. 4.Internal error. Failed to save contact portrait. 5.Internal error. Invalid contact rawId. |
 
 **示例：**
@@ -666,7 +662,7 @@ updateContact(context: Context,  contact: Contact, attrs?: ContactAttributes): P
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Failed to open contact portrait file. 3.Internal error. Invalid contact id. Failed to generate contact profile. 4.Internal error. Failed to save contact portrait. 5.Internal error. Invalid contact rawId. |
 
 **示例：**
@@ -775,7 +771,7 @@ isLocalContact(context: Context,  id: number, callback: AsyncCallback&lt;boolean
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed. |
 
 **示例：**
@@ -866,7 +862,7 @@ isLocalContact(context: Context, id: number): Promise&lt;boolean&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed.  |
 
 **示例：**
@@ -949,7 +945,7 @@ isMyCard(context: Context,  id: number, callback: AsyncCallback&lt;boolean&gt;):
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed.  |
 
 **示例：**
@@ -1040,7 +1036,7 @@ isMyCard(context: Context, id: number): Promise&lt;boolean&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed.  |
 
 **示例：**
@@ -1122,7 +1118,7 @@ queryMyCard(context: Context,  callback: AsyncCallback&lt;Contact&gt;): void
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified. |
 
 **示例：**
@@ -1207,7 +1203,7 @@ queryMyCard(context: Context,  attrs: ContactAttributes, callback: AsyncCallback
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -1302,7 +1298,7 @@ queryMyCard(context: Context,  attrs?: ContactAttributes): Promise&lt;Contact&gt
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -1607,7 +1603,7 @@ queryContact(context: Context,  key: string,  callback: AsyncCallback&lt;Contact
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -1694,7 +1690,7 @@ queryContact(context: Context,  key: string, holder: Holder, callback: AsyncCall
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -1790,7 +1786,7 @@ queryContact(context: Context,  key: string,  attrs: ContactAttributes, callback
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -1883,7 +1879,7 @@ queryContact(context: Context,  key: string, holder: Holder, attrs: ContactAttri
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -1990,7 +1986,7 @@ queryContact(context: Context,  key: string, holder?: Holder, attrs?: ContactAtt
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -2086,7 +2082,7 @@ queryContacts(context: Context,  callback: AsyncCallback&lt;Array&lt;Contact&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -2171,7 +2167,7 @@ queryContacts(context: Context,  holder: Holder, callback: AsyncCallback&lt;Arra
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -2265,7 +2261,7 @@ queryContacts(context: Context,  attrs: ContactAttributes, callback: AsyncCallba
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -2356,7 +2352,7 @@ queryContacts(context: Context,  holder: Holder, attrs: ContactAttributes, callb
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -2461,7 +2457,7 @@ queryContacts(context: Context,  holder?: Holder, attrs?: ContactAttributes): Pr
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -2557,7 +2553,7 @@ queryContactsByPhoneNumber(context: Context,  phoneNumber: string, callback: Asy
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Internal error. The query resultSet is nullptr. 3.Internal error. The query resultSet is empty.  |
 
 **示例：**
@@ -2644,7 +2640,7 @@ queryContactsByPhoneNumber(context: Context,  phoneNumber: string, holder: Holde
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Internal error. The query resultSet is nullptr. 3.Internal error. The query resultSet is empty.   |
 
 **示例：**
@@ -2740,7 +2736,7 @@ queryContactsByPhoneNumber(context: Context,  phoneNumber: string, attrs: Contac
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Internal error. The query resultSet is nullptr. 3.Internal error. The query resultSet is empty.   |
 
 **示例：**
@@ -2832,7 +2828,7 @@ queryContactsByPhoneNumber(context: Context,  phoneNumber: string, holder: Holde
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Internal error. The query resultSet is nullptr. 3.Internal error. The query resultSet is empty.   |
 
 **示例：**
@@ -2938,7 +2934,7 @@ queryContactsByPhoneNumber(context: Context,  phoneNumber: string, holder?: Hold
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | 1.Parameter error. Possible causes: Mandatory parameters are left unspecified. 2.Internal error. The query resultSet is nullptr. 3.Internal error. The query resultSet is empty.   |
 
 **示例：**
@@ -3034,7 +3030,7 @@ queryContactsByEmail(context: Context,  email: string, callback: AsyncCallback&l
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3120,7 +3116,7 @@ queryContactsByEmail(context: Context,  email: string, holder: Holder, callback:
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3215,7 +3211,7 @@ queryContactsByEmail(context: Context,  email: string, attrs: ContactAttributes,
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3307,7 +3303,7 @@ queryContactsByEmail(context: Context,  email: string, holder: Holder, attrs: Co
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3413,7 +3409,7 @@ queryContactsByEmail(context: Context,  email: string, holder?: Holder, attrs?: 
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3505,7 +3501,7 @@ queryGroups(context: Context,  callback: AsyncCallback&lt;Array&lt;Group&gt;&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3561,7 +3557,7 @@ queryGroups(callback: AsyncCallback&lt;Array&lt;Group&gt;&gt;): void
       console.error(`Failed to query Groups. Code: ${err.code}, message: ${err.message}`);
       return;
     }
-    console.info(`Succeeded in querying Groups.. data->${JSON.stringify(data)}`);
+    console.info(`Succeeded in querying Groups. data->${JSON.stringify(data)}`);
   });
   ```
 
@@ -3589,7 +3585,7 @@ queryGroups(context: Context,  holder: Holder, callback: AsyncCallback&lt;Array&
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3687,7 +3683,7 @@ queryGroups(context: Context,  holder?: Holder): Promise&lt;Array&lt;Group&gt;&g
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3776,7 +3772,7 @@ queryHolders(context: Context, callback: AsyncCallback&lt;Array&lt;Holder&gt;&gt
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3864,7 +3860,7 @@ queryHolders(context: Context): Promise&lt;Array&lt;Holder&gt;&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: Mandatory parameters are left unspecified.  |
 
 **示例：**
@@ -3940,7 +3936,7 @@ queryKey(context: Context,  id: number, callback: AsyncCallback&lt;string&gt;): 
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed.  |
 
 **示例：**
@@ -4026,7 +4022,7 @@ queryKey(context: Context,  id: number, holder: Holder, callback: AsyncCallback&
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed.  |
 
 **示例：**
@@ -4126,7 +4122,7 @@ queryKey(context: Context,  id: number, holder?: Holder): Promise&lt;string&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 401      | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified. 2.Parameter verification failed.  |
 
 **示例：**
@@ -4223,7 +4219,7 @@ queryContactsCount(context: Context): Promise&lt;number&gt;
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 16700001      | General error. |
 
 **示例：**
@@ -4274,7 +4270,7 @@ addContactViaUI(context: Context, contact: Contact): Promise&lt;number&gt;
 | 错误码ID                 | 错误信息                                       |
 | --------------------- | ------------------------------------------ |
 | 401       | Parameter error. Possible causes: Mandatory parameters are left unspecified. |
-| 801       | The specified SystemCapability name was not found. |
+| 801       | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16700001       | General error. |
 | 16700102       | Failed to set value to contacts data. |
 | 16700103       | User cancel. |
@@ -4326,7 +4322,7 @@ saveToExistingContactViaUI(context: Context, contact: Contact): Promise&lt;numbe
 
 | 类型                  | 说明                                       |
 | --------------------- | ------------------------------------------ |
-| Promise&lt;number&gt; | Promise对象。返回添加的联系人id。 |
+| Promise&lt;number&gt; | Promise对象。返回保存的联系人id。 |
 
 **错误码：**
 
@@ -4335,7 +4331,7 @@ saveToExistingContactViaUI(context: Context, contact: Contact): Promise&lt;numbe
 | 错误码ID                 | 错误信息                                       |
 | --------------------- | ------------------------------------------ |
 | 401       | Parameter error. Possible causes: Mandatory parameters are left unspecified. |
-| 801       | The specified SystemCapability name was not found. |
+| 801       | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16700001       | General error. |
 | 16700101       | Failed to get value from contacts data. |
 | 16700102       | Failed to set value to contacts data. |
@@ -4399,7 +4395,7 @@ addContacts(context: Context, contacts: Array&lt;Contact&gt;): Promise&lt;Array&
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 16700001      | General error. |
 | 16700002      | Invalid parameter value. |
 
@@ -4464,7 +4460,7 @@ hasMatchedCallLog(context: Context, phoneNumber: string, minDuration: number, wi
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 16700001      | General error. |
 | 16700002      | Invalid parameter value. |
 
@@ -4525,7 +4521,7 @@ hasMatchedCallLog(context: Context, phoneNumber: string, minDuration: number): P
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 16700001      | General error. |
 | 16700002      | Invalid parameter value. |
 
@@ -4554,7 +4550,7 @@ contact.hasMatchedCallLog(context, phoneNumber, minDuration).then((hasMatch:bool
 
 syncContacts(context: Context, mode: ContactSyncMode, progress: ContactSyncProgress, contacts: Array&lt;Contact&gt;): Promise&lt;Array&lt;number&gt;&gt;
 
-批量同步多个联系人至联系人数据库。每次最多可批量同步400个联系人。调用方必须处于前台。
+批量同步多个联系人至联系人数据库。每次最多可批量同步400个联系人。调用方必须处于前台。使用Promise异步回调。
 
 **起始版本**：26.0.0
 
@@ -4587,7 +4583,7 @@ syncContacts(context: Context, mode: ContactSyncMode, progress: ContactSyncProgr
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 16700001      | General error. |
 | 16700002      | Invalid parameter value. |
 | 16700003      | Background usage is prohibited. |
@@ -4637,13 +4633,12 @@ for (let batch: number = 1; batch <= totalBatches; batch++) {
       currentBatch: batch,
       totalBatches: totalBatches
     };
-    console.info(`同步批次 ${batch}/${totalBatches}, 联系人数量: ${currentBatchSize}`);
     let result = await contact.syncContacts(context, mode, progress, contacts);
-    console.info(`批次 ${batch} 同步成功，result: `  + JSON.stringify(result));
+    console.info(`Succeeded in syncContacts. result->${JSON.stringify(result)}`);
   }
   catch (err) {
     const e = err as BusinessError;
-    console.error(`syncContacts 失败: code=${e.code}, message=${e.message}`);
+    console.error(`Failed to syncContacts. Code: ${e.code}, message: ${e.message}`);
   }
 }
 ```
@@ -4652,7 +4647,7 @@ for (let batch: number = 1; batch <= totalBatches; batch++) {
 
 queryContactSyncInfo(context: Context): Promise&lt;Array&lt;ContactSyncInfo&gt;&gt;
 
-查询当前应用的联系人信息同步状态。返回空值表示应用未发起同步或同步已完成。
+查询当前应用的联系人信息同步状态。如果返回的联系人同步信息为空，则调用方不进行联系人同步或联系人同步已完成。使用Promise异步回调。
 
 **起始版本**：26.0.0
 
@@ -4682,7 +4677,7 @@ queryContactSyncInfo(context: Context): Promise&lt;Array&lt;ContactSyncInfo&gt;&
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 201      | Permission denied. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 16700001      | General error. |
 
 **示例：**
@@ -4705,7 +4700,7 @@ console.info('queryContactSyncInfo syncInfoList '  + JSON.stringify(syncInfoList
 
 importContactsViaUI(context: Context, contacts: Array&lt;Contact&gt;): Promise&lt;Array&lt;number&gt;&gt;
 
-通过UI交互批量导入多个联系人。每次最多可导入100个联系人。不支持导入联系人的头像。
+通过UI交互批量导入多个联系人。每次最多可导入100个联系人。不支持导入联系人的头像。使用Promise异步回调。
 
 **起始版本**：26.0.0
 
@@ -4734,7 +4729,7 @@ importContactsViaUI(context: Context, contacts: Array&lt;Contact&gt;): Promise&l
 
 | 错误码ID | 错误信息           |
 | -------- | ------------------ |
-| 801       | The specified SystemCapability name was not found. |
+| 801       | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 | 16700001      | General error. |
 | 16700002      | Invalid parameter value. |
 | 16700004      | The number of contacts exceeds the limit. |
@@ -4835,7 +4830,7 @@ promise.then((data) => {
 |                名称               |                  类型                 |  只读  | 可选    |        说明      |
 | --------------------------------- | ------------------------------------- | ---- | ---- | ---------------- |
 | filterCondition         | [FilterCondition](#filtercondition15) | 否    |   否   | 过滤条件。     |
-| value        | string \| ValueType[] |  否    |   是   | 过滤值，默认为undefined。     |
+| value        | string \| [ValueType](../apis-arkdata/js-apis-data-valuesBucket.md#valuetype) [] |  否    |   是   | 过滤值，默认为undefined。     |
 
 ## FilterCondition<sup>15+</sup>
 
@@ -4897,7 +4892,7 @@ promise.then((data) => {
 | key               | string                                  | 是   | 是   | 联系人的key，由系统自动生成。               |
 | contactAttributes | [ContactAttributes](#contactattributes) | 否   | 是   | 联系人的属性列表，如果为空，则查询联系人的所有属性字段（包括姓名、电话、邮箱等）。                     |
 | emails            | [Email](#email)[]                       | 否   | 是   | 联系人的邮箱地址列表。                 |
-| events            | [Event](#event)[]                       | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。 |
+| events<sup>(deprecated)</sup>            | [Event](#eventdeprecated)[]                       | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 7 <br> **废弃版本：** 26.0.1 <br> **替代接口：** significantDates |
 | groups            | [Group](#group)[]                       | 否   | 是   | 联系人的群组列表。<br> **说明**： 添加或更新联系人时，仅支持关联到已有群组，不支持创建新群组。                     |
 | imAddresses       | [ImAddress](#imaddress)[]               | 否   | 是   | 联系人的即时消息地址列表。             |
 | phoneNumbers      | [PhoneNumber](#phonenumber)[]           | 否   | 是   | 联系人的电话号码列表。                 |
@@ -4910,6 +4905,7 @@ promise.then((data) => {
 | nickName          | [NickName](#nickname)                   | 否   | 是   | 联系人的昵称。                         |
 | note              | [Note](#note)                           | 否   | 是   | 联系人的备注。                         |
 | organization      | [Organization](#organization)           | 否   | 是   | 联系人的组织信息。                     |
+| significantDates      | [SignificantDate](#significantdate)[]           | 否   | 是   | 联系人的生日、周年纪念等重要日期列表。<br> **起始版本：** 26.0.1 <br> **原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。<br> **模型约束**：此接口仅可在Stage模型下使用。                 |
 
 **示例：**
 
@@ -5058,9 +5054,15 @@ let holder: contact.Holder = {
 };
 ```
 
-## Event
+## Event<sup>(deprecated)</sup>
 
 联系人事件类。
+
+**起始版本**：7
+
+**废弃版本**：26.0.1
+
+**替代接口**：[SignificantDate](#significantdate)
 
 **原子化服务API**：从API version 11 开始，该接口支持在原子化服务中使用。
 
@@ -5295,7 +5297,7 @@ let organization: contact.Organization = {
 | NUM_OTHER_FAX    |  number  | 是   | 否   | 其它传真类型，默认值是13。                                   |
 | NUM_RADIO        |  number  | 是   | 否   | 无线电话类型，默认值是14。                                   |
 | NUM_TELEX        |  number  | 是   | 否   | 电传电话类型，默认值是15。                                   |
-| NUM_TTY_TDD      |  number  | 是   | 否   | 电传打字机(TTY)或测试驱动开发(TDD)电话类型，默认值是16。 |
+| NUM_TTY_TDD      |  number  | 是   | 否   | 电传打字机(TTY)或听障人士电信设备(TDD)电话类型，默认值是16。 |
 | NUM_WORK_MOBILE  |  number  | 是   | 否   | 工作移动电话类型，默认值是17。                               |
 | NUM_WORK_PAGER   |  number  | 是   | 否   | 工作寻呼机电话类型，默认值是18。                             |
 | NUM_ASSISTANT    |  number  | 是   | 否   | 助理电话类型，默认值是19。                                   |
@@ -5382,7 +5384,7 @@ async function SetPortraitPixelMap(photo: image.PixelMap) {
 | city          | string   | 否   | 是   | 联系人所在的城市。         |
 | country       | string   | 否   | 是   | 联系人所在的国家。         |
 | labelName     | string   | 否   | 是   | 邮政地址类型名称。         |
-| neighborhood  | string   | 否   | 是   | 联系人的邻居。             |
+| neighborhood  | string   | 否   | 是   | 联系人所在的街区或社区。             |
 | pobox         | string   | 否   | 是   | 联系人的邮箱。             |
 | postalAddress | string   | 否   | 否   | 联系人的邮政地址。         |
 | postcode      | string   | 否   | 是   | 联系人所在区域的邮政编码。 |
@@ -5530,6 +5532,7 @@ let website: contact.Website = {
 };
 ```
 
+
 ## ContactSyncMode
 
 枚举，同步模式的类型。
@@ -5584,3 +5587,61 @@ let website: contact.Website = {
 | completedBatches        | Array&lt;number&gt; |  否  |  否    | 表示已成功同步的联系人批次标识符数组。取值范围为1到totalBatches。      |
 | totalBatches        | number |  否  |  否    | 表示要同步的联系人批次总数。     |
 | lastSyncTime        | number |  否  |  否    | 表示联系人同步的最新时间戳，单位为毫秒(ms)。|
+
+## SignificantDateType
+
+联系人重要日期类型枚举。
+
+**起始版本**：26.0.1
+
+**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Applications.ContactsData
+
+| 名称                  | 值 | 说明                               |
+| --------------------- | ---- | ---------------------------------- |
+| DATE_TYPE_OTHER    | 0 | 其他日期类型。 |
+| DATE_TYPE_BIRTHDAY            | 1 | 生日日期类型。                 |
+| DATE_TYPE_LUNAR_BIRTHDAY            | 2 | 农历生日日期类型。                 |
+| DATE_TYPE_ANNIVERSARY            | 3 | 周年纪念日期类型。                 |
+
+
+## SignificantDate
+
+联系人重要日期类。
+
+**起始版本**：26.0.1
+
+**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Applications.ContactsData
+
+|    名称   |   类型   | 只读 | 可选 | 说明           |
+| --------- | -------- | ---- | ---- | -------------- |
+| dateType      | [SignificantDateType](#significantdatetype)   | 否   | 否   | 重要日期类型。   |
+| dateValue | string   | 否   | 否   | 重要日期取值。 |
+| dateName       | string   | 否   | 是   | 重要日期类型名称。     |
+
+**示例：**
+
+  使用JSON格式创建数据。
+
+```js
+let significantDate: contact.SignificantDate = {
+    dateValue: '2000-01-01',
+    dateType: contact.SignificantDateType.DATE_TYPE_BIRTHDAY
+};
+```
+
+  或使用new一个SignificantDate对象的方式创建数据。
+
+```js
+let significantDate = new contact.SignificantDate();
+significantDate.dateValue = '2000-01-01';
+significantDate.dateType = contact.SignificantDateType.DATE_TYPE_BIRTHDAY;
+```
+

@@ -1,8 +1,8 @@
 # @ohos.multimedia.avsession (媒体会话管理)(系统接口)
 <!--Kit: AVSession Kit-->
 <!--Subsystem:Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester:@chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -132,6 +132,59 @@ avSession.getSessionDescriptors(avSession.SessionCategory.CATEGORY_ALL).then((de
     console.info(`Succeeded in getting session descriptor, type: ${descriptors[0].type}`);
     console.info(`Succeeded in getting session descriptor, sessionTag: ${descriptors[0].sessionTag}`);
   }
+});
+```
+
+## avSession.getSessionDescriptorsForAudioZone
+ 
+getSessionDescriptorsForAudioZone(userId: number): Promise\<Array\<Readonly\<AVSessionDescriptor>>> 
+ 
+获取userId用户所属音区的会话描述信息。使用Promise异步回调。<br> 音区指音频输出区域，不同音区可独立播放媒体。
+ 
+**起始版本：** 26.0.1
+ 
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+ 
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统接口：** 该接口为系统接口。 
+ 
+**参数：** 
+ 
+| 参数名        | 类型           | 必填 | 说明 |
+| ------------ | -------------- |------|------|
+| userId       | number            | 是   | 指定用户userId。 |
+ 
+**返回值：**
+ 
+| 类型                                                                        | 说明                                   |
+| --------------------------------------------------------------------------- | -------------------------------------- |
+| Promise\<Array\<Readonly\<[AVSessionDescriptor](arkts-apis-avsession-i.md#avsessiondescriptor23)\>\>\> | Promise对象。返回对应音区的会话描述的只读对象。 |
+ 
+**错误码：** 
+ 
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。 
+ 
+| 错误码ID | 错误信息 | 
+| -------- | ---------------------------------------- | 
+| 201 |  Permission verification failed. The application does not have the permission required to call the API.  | 
+| 202 |  Permission verification failed. A non-system application calls a system API.  |
+| 6700101  |  Session service is not running.  | 
+ 
+**示例：** 
+ 
+```ts
+avSession.getSessionDescriptorsForAudioZone(100).then((descriptors: avSession.AVSessionDescriptor[]) => {
+    console.info(`Succeeded in getting session descriptors for userId, length: ${descriptors.length}`);
+    if (descriptors.length > 0 ) {
+      console.info(`Succeeded in getting session descriptors for userId, isActive: ${descriptors[0].isActive}`);
+      console.info(`Succeeded in getting session descriptors for userId, type: ${descriptors[0].type}`);
+      console.info(`Succeeded in getting session descriptors for userId, sessionTag: ${descriptors[0].sessionTag}`);
+      console.info(`Succeeded in getting session descriptors for userId, sessionId: ${descriptors[0].sessionId}`);
+      console.info(`Succeeded in getting session descriptors for userId, bundleName: ${descriptors[0].elementName.bundleName}`);
+    }
 });
 ```
 
@@ -718,6 +771,59 @@ import { avSession } from '@kit.AVSessionKit';
 
 avSession.startAVPlayback("com.example.myapplication", "121278").then(() => {
   console.info('Succeeded in starting AV playback.');
+});
+```
+
+## avSession.startAVPlaybackForAudioZone
+ 
+startAVPlaybackForAudioZone(userId: number, bundleName: string, assetId: string, info?: CommandInfo, extraInfo?: ExtraInfo): Promise\<void\>
+ 
+启动指定用户的媒体播放应用程序。使用Promise异步回调。
+ 
+**起始版本：** 26.0.1
+ 
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+ 
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
+ 
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统接口：** 该接口为系统接口。
+ 
+**参数：**
+ 
+| 参数名        | 类型           | 必填 | 说明 |
+| ------------ | -------------- |------|------|
+| userId       | number            | 是   | 指定用户userId。 |
+| bundleName   | string         | 是   | 指定应用包名。   |
+| assetId      | string         | 是   | 指定媒体ID。    |
+| info         | [CommandInfo](arkts-apis-avsession-i.md#commandinfo22)    | 否   | 发送到会话的命令信息。 |
+| extraInfo |  [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18)    |  否  |  冷启动扩展信息。 |
+ 
+**返回值：**
+ 
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象。当播放成功，无返回结果，否则返回错误对象。 |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+ 
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 801 | Capability not supported. Possible causes:  1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
+| 6700101  | Session service is not running. |
+ 
+**示例：**
+ 
+```ts
+import { avSession } from '@kit.AVSessionKit';
+ 
+avSession.startAVPlaybackForAudioZone(100, "com.example.myapplication", "121278").then(() => {
+  console.info('Succeeded in starting AV playback for audio zone.');
 });
 ```
 
@@ -1353,7 +1459,7 @@ on(type: 'sessionServiceDie', callback: () => void): void
 | 参数名   | 类型                 | 必填 | 说明                                                         |
 | -------- | -------------------- | ---- | ------------------------------------------------------------ |
 | type     | string               | 是   | 事件回调类型，支持事件'sessionServiceDie'：会话服务死亡事件，检测到会话的服务死亡时触发。 |
-| callback | callback: () => void | 是   | 回调函数<br>，当会话服务死亡时触发回调。 |
+| callback | callback: () => void | 是   | 回调函数，当会话服务死亡时触发回调。 |
 
 **错误码：**
 
@@ -1490,8 +1596,6 @@ on(type: 'distributedSessionChange', distributedSessionType: DistributedSessionT
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
 
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
-
 **系统能力：** SystemCapability.Multimedia.AVSession.Manager
 
 **系统接口：** 该接口为系统接口。
@@ -1528,8 +1632,6 @@ avSession.on('distributedSessionChange', avSession.DistributedSessionType.TYPE_S
 onDistributedSessionChange(distributedSessionType: DistributedSessionType, callback: Callback<Array\<AVSessionController>>): void
 
 最新分布式远端会话变更的监听事件。使用callback异步回调。
-
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Sta。
 
@@ -1570,8 +1672,6 @@ off(type: 'distributedSessionChange', distributedSessionType: DistributedSession
 
 取消最新分布式远端会话变更的监听事件，取消后，不再进行该事件的监听。使用callback异步回调。
 
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
-
 **ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.Manager
@@ -1608,8 +1708,6 @@ avSession.off('distributedSessionChange', avSession.DistributedSessionType.TYPE_
 offDistributedSessionChange(distributedSessionType: DistributedSessionType, callback?: Callback<Array\<AVSessionController>>): void
 
 取消最新分布式远端会话变更的监听事件，取消后，不再进行该事件的监听。使用callback异步回调。
-
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Sta。
 
@@ -2162,7 +2260,7 @@ on(type: 'deviceAvailable', callback: (device: OutputDeviceInfo) => void): void
 | 参数名   | 类型                                                         | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | type     | string                                                       | 是   | 事件回调类型，支持事件'deviceAvailable'，有设备被发现时触发回调。 |
-| callback | (device: [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)) => void | 是   | 回调函数<br>ArkTS-Dyn：，参数device是可用设备信息。<br>ArkTS-Sta：当监听事件注册成功，err为null，否则返回错误对象。 |
+| callback | (device: [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)) => void | 是   | 回调函数。<br>ArkTS-Dyn：参数device是可用设备信息。<br>ArkTS-Sta：当监听事件注册成功，err为null，否则返回错误对象。 |
 
 **错误码：**
 
@@ -2412,8 +2510,6 @@ offDeviceOffline(callback?: Callback\<string>): void
 
 取消设备下线回调的监听。使用callback异步回调。
 
-**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
-
 **ArkTS模式：** 该接口仅适用于ArkTS-Sta。
 
 **系统能力：** SystemCapability.Multimedia.AVSession.AVCast
@@ -2476,8 +2572,8 @@ getAVCastController(sessionId: string, callback: AsyncCallback\<AVCastController
 | 201 | permission denied. |
 | 202 | Not System App. |
 | 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Parameter verification failed. |
-| 6600101  | Session service exception |
-| 6600102  | session does not exist |
+| 6600101  | Session service exception. |
+| 6600102  | The session does not exist. |
 
 **示例：**
 
@@ -2513,6 +2609,62 @@ struct Index {
     .height('100%')
   }
 }
+```
+
+## avSession.startCasting<sup>10+</sup>
+
+startCasting(session: SessionToken, device: OutputDeviceInfo, callback: AsyncCallback\<void>): void
+
+启动投播。使用callback异步回调。
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES，仅系统应用可用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**系统接口：** 该接口为系统接口。
+
+**ArkTS-Dyn起始版本：** 10
+
+**ArkTS-Sta起始版本：** 23
+
+**参数：**
+
+| 参数名   | 类型                                  | 必填 | 说明                                  |
+| -------- | ------------------------------------- | ---- | ------------------------------------- |
+| session      | [SessionToken](#sessiontoken) | 是   | 会话令牌。SessionToken表示单个token。 |
+| device | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)                        | 是   | 设备相关信息。 |
+| callback | AsyncCallback\<void>                  | 是   | 回调函数。<br>ArkTS-Dyn：当命令发送成功并启动投播，err为undefined，否则返回错误对象。<br>ArkTS-Sta：当命令发送成功并启动投播，err为null，否则返回错误对象。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. 3.Parameter verification failed. |
+| 6600101  | Session service exception. |
+| 6600108 | Device connecting failed.       |
+
+**示例：**
+
+```ts
+
+let sessionId = 'xxx'; // sessionId需要通过avSession.createAVSession创建会话后获取。
+let myToken: avSession.SessionToken = {
+  sessionId: sessionId,
+}
+let castDevice: avSession.OutputDeviceInfo | undefined = undefined;
+avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
+  castDevice = device;
+  console.info(`on deviceAvailable  : ${device} `);
+  if (castDevice !== undefined) {
+    avSession.startCasting(myToken, castDevice, () => {
+        console.info('Succeeded in starting casting.');
+    });
+  }
+});
 ```
 
 ## avSession.startCasting<sup>10+</sup>
@@ -2553,7 +2705,7 @@ startCasting(session: SessionToken, device: OutputDeviceInfo): Promise\<void>
 | 201 | permission denied. |
 | 401 |  parameter check failed. 1.Mandatory parameters are left unspecified. 2.Incorrect parameter types. 3.Parameter verification failed. |
 | 6600101  | Session service exception. |
-| 6600108 | Device connection failed.       |
+| 6600108 | Device connecting failed.       |
 
 **示例：**
 
@@ -2574,6 +2726,70 @@ avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
 });
 ```
 
+## avSession.startCasting
+ 
+startCasting(session: SessionToken, device: OutputDeviceInfo, extraInfo?: ExtraInfo): Promise\<void>
+ 
+启动投播，支持携带投播服务需要的部分扩展信息。使用Promise异步回调。
+ 
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+ 
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+ 
+**系统接口：** 该接口为系统接口。
+
+**ArkTS-Dyn起始版本：** 26
+
+**ArkTS-Sta起始版本：** 26
+
+ 
+**参数：**
+ 
+| 参数名   | 类型                                  | 必填 | 说明                                  |
+| -------- | ------------------------------------- | ---- | ------------------------------------- |
+| session      | [SessionToken](#sessiontoken) | 是   | 会话令牌。SessionToken表示单个token。 |
+| device | [OutputDeviceInfo](arkts-apis-avsession-i.md#outputdeviceinfo10)                        | 是   | 设备相关信息。 |
+| extraInfo | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 否   | 投播的扩展信息，传入空值时，不对本次投播事件做额外处理，仅进行基础投播。 |
+ 
+**返回值：**
+ 
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<void> | Promise对象，无返回结果。 |
+ 
+**错误码：**
+ 
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+ 
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 6600101  | Session service exception. |
+| 6600108 | Device connecting failed.       |
+ 
+**示例：**
+ 
+```ts
+ 
+let sessionId = 'xxx'; // sessionId需要通过avSession.createAVSession创建会话后获取。
+let myToken: avSession.SessionToken = {
+  sessionId: sessionId,
+}
+let myExtraInfo: avSession.ExtraInfo = {
+  key: 'xxx'
+}
+avSession.on('deviceAvailable', (device: avSession.OutputDeviceInfo) => {
+  let castDevice: avSession.OutputDeviceInfo = device;
+  console.info(`on deviceAvailable: ${device} `);
+  avSession.startCasting(myToken, castDevice, myExtraInfo).then(() => {
+    console.info('Succeeded in starting casting.');
+  });
+});
+```
+ 
 ## avSession.stopCasting<sup>10+</sup>
 
 stopCasting(session: SessionToken, callback: AsyncCallback\<void>): void
@@ -3158,6 +3374,151 @@ offVideoSizeChange(): void
 aVCastController.offVideoSizeChange();
 ```
 
+## avSession.sendSystemCommonCommand<sup>24+</sup>
+
+sendSystemCommonCommand(command: string, args: ExtraInfo): Promise\<string>
+
+发送通用事件命令。使用Promise异步回调。
+
+**ArkTS-Dyn起始版本：** 24
+
+**ArkTS-Sta起始版本：** 24
+
+**需要权限：** ohos.permission.MANAGE_MEDIA_RESOURCES
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Manager
+
+**系统接口：** 此接口为系统接口。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名  | 类型                                  | 必填 | 说明                                |
+| ------- | ------------------------------------- | ---- | ----------------------------------- |
+| command | string | 是   | 要发送的命令名称。 |
+| args | [ExtraInfo](arkts-apis-avsession-t.md#extrainfo18) | 是   |  命令的参数信息。 |
+
+**返回值：**
+
+| 类型           | 说明                          |
+| -------------- | ----------------------------- |
+| Promise\<string> | Promise对象，返回同步命令的回调信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 201 | permission denied. |
+| 202 | Not System App. |
+| 6600101  | Session service exception. |
+| 6600105  | Invalid session command. |
+| 6600107  | Too many commands or events. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+import { avSession } from '@kit.AVSessionKit';
+
+avSession.sendSystemCommonCommand('BYPASS_COMMAND', {
+  'command_type': 'BY_PASS_TO_CAST',
+  'command_body': {
+    'EVENT_TYPE': 'GET_BAND_TYPE_REQUEST',
+    'EVENT_BODY': ''
+  }
+}).then((info: string) => {
+  console.info(`SendSystemCommonCommand successfully, info: ${info}`);
+}).catch((err: BusinessError) => {
+  console.error(`SendSystemCommonCommand BusinessError: code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## avSession.onSystemCommonEvent<sup>24+</sup>
+
+onSystemCommonEvent(callback: EventProcess): void
+
+监听系统通用事件命令回调。
+
+**ArkTS-Dyn起始版本：** 24
+
+**ArkTS-Sta起始版本：** 24
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明                                                         |
+| -------- | --------------------| ---- | ------------------------------------------------------------ |
+| callback | [EventProcess](arkts-apis-avsession-t.md#eventprocess23) | 是   | 监听通用事件命令回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 202 |  Not System App. |
+| 6600101  | Session service exception. |
+
+**示例：**
+
+```ts
+import { avSession } from '@kit.AVSessionKit';
+
+avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
+  console.info(`Received event: ${event}`);
+});
+```
+
+## avSession.offSystemCommonEvent<sup>24+</sup>
+
+offSystemCommonEvent(callback?: EventProcess): void
+
+取消注册通用事件回调监听。
+
+**ArkTS-Dyn起始版本：** 24
+
+**ArkTS-Sta起始版本：** 24
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.Core
+
+**系统接口：** 此接口为系统接口。
+
+**参数：**
+
+| 参数名   | 类型                 | 必填 | 说明                                                         |
+| -------- | --------------------| ---- | ------------------------------------------------------------ |
+| callback | [EventProcess](arkts-apis-avsession-t.md#eventprocess23) | 否   | 回调函数，用于处理接收到通用命令时的事件回调。<br>该参数为可选参数，若不填写该参数，则认为取消所有已注册的回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[媒体会话管理错误码](errorcode-avsession.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------------------- |
+| 202 |  Not System App. |
+| 6600101  | Session service exception. |
+
+**示例：**
+
+```ts
+import { avSession } from '@kit.AVSessionKit';
+
+avSession.onSystemCommonEvent((event: string, args: Record<string, Object>) => {
+  console.info(`Received event: ${event}`);
+});
+avSession.offSystemCommonEvent();
+```
+
 ## AVMetadata<sup>10+</sup>
 
 媒体元数据的相关属性。
@@ -3198,10 +3559,12 @@ aVCastController.offVideoSizeChange();
 
 | 名称       | 类型           | 必填 | 说明                   |
 | ---------- | -------------- | ---- | ---------------------- |
-| ipAddress | string | 否   | 播放设备的IP地址。<br/>此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：10 <br>**ArkTS-Sta起始版本**：22    |
-| providerId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 播放设备提供商。<br/>此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：10 <br>**ArkTS-Sta起始版本**：22   |
-| authenticationStatus<sup>11+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 播放设备是否可信。默认为0。0代表设备不可信，1代表设备可信。<br/>此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：11 <br>**ArkTS-Sta起始版本**：22   |
-| networkId<sup>13+</sup> | string | 否   | 播放设备的网络ID。 <br/>此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：13 <br>**ArkTS-Sta起始版本**：22|
+| ipAddress | string | 否   | 播放设备的IP地址。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：10 <br>**ArkTS-Sta起始版本**：22    |
+| providerId | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 播放设备提供商。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：10 <br>**ArkTS-Sta起始版本**：22   |
+| authenticationStatus<sup>11+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 播放设备是否可信。默认为0。0代表设备不可信，1代表设备可信。<br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：11 <br>**ArkTS-Sta起始版本**：22   |
+| networkId<sup>13+</sup> | string | 否   | 播放设备的网络ID。 <br/>**系统接口：** 此接口为系统接口。<br> **系统能力：** SystemCapability.Multimedia.AVSession.AVCast <br>**ArkTS-Dyn起始版本**：13 <br>**ArkTS-Sta起始版本**：22|
+| hiPlayDeviceInfo | [HiPlayDeviceInfo](#hiplaydeviceinfo24) | 否 |  HiPlay设备类型定义。 <br/>**系统接口：** 此接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.AVSession.AVCast<br>**ArkTS-Dyn起始版本**：24  <br>**ArkTS-Sta起始版本**：24  |
+| brMacAddress | string | 否 | 分布式设备的蓝牙静态MAC地址。仅在分布式设备上报蓝牙MAC时可用。<br/>默认值为空。<br/>**需要权限：** `ohos.permission.USE_BLUETOOTH`<br>**系统接口：** 此接口为系统接口。<br> **系统能力：**  SystemCapability.Multimedia.AVSession.AVCast<br>**起始版本**： 26.1.0    |
 
 ## AVSessionDescriptor
 
@@ -3255,6 +3618,25 @@ aVCastController.offVideoSizeChange();
 | CATEGORY_ACTIVE     |  1   | 允许在系统控制入口显示的会话类别。 |
 | CATEGORY_NOT_ACTIVE |  2   | 禁止在系统控制入口显示的会话类别。 |
 | CATEGORY_ALL        |  3   | 所有会话类别。 |
+| CATEGORY_HIPLAY<sup>24+</sup> |  4   | 表示HiPlay投播的会话类别。<br/>**系统接口：** 该接口为系统接口。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br> **系统能力：** SystemCapability.Multimedia.AVSession.Manager |
+
+## HiPlayDeviceInfo<sup>24+</sup>
+
+HiPlay设备类型定义。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**原子化服务API：** 从API版本24开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.Multimedia.AVSession.AVCast
+
+| 名称      | 类型   | 只读 | 可选 | 说明         |
+| :-------- | :----- | :--- |:--- | :----------- |
+| supportCastMode  | number | 否 | 是   | 支持的Cast Mode，包含设备级和应用级投播。<br>1代表设备级投播，2代表应用级投播。  |
+| castMode  | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是   | HiPlay投播模式，设备级和应用级。<br>1代表设备级投播，2代表应用级投播。  |
+| castUid  | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是   | HiPlay当前投播uid。<br>取值限定为整数。  |
 
 ## ConnectionState
 

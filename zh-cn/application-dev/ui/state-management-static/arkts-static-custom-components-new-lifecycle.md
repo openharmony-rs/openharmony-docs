@@ -41,6 +41,8 @@
 
 3. 在首次渲染的时候，执行build函数渲染系统组件，如果子组件为自定义组件，则创建自定义组件的实例。在首次渲染的过程中，框架会记录状态变量和组件的映射关系，当状态变量改变时，驱动其相关的组件刷新。
 
+启用[自定义组件异步加载](arkts-static-custom-components-async-load.md)时，上述时序会发生变化：实际内容构建推迟至首帧之后的空闲时段执行，\@ComponentAppear等生命周期回调时序相应推迟，详见[约束与限制](arkts-static-custom-components-async-load.md#约束与限制)。
+
 ### 自定义组件的删除
 
 例如if组件的分支改变或ForEach循环渲染中数组的个数改变，组件将被移除：
@@ -379,7 +381,7 @@ struct GrandChild {
    GrandChild myBuilt
    ```
 
-- 点击Button按钮，更改showChild为false，回收Child组件和GrandChild组件，执行Child和GrandChild的myRecycle函数。
+- 点击Button按钮，更改switchReuse为false，回收Child组件和GrandChild组件，执行Child和GrandChild的myRecycle函数。
 
    ```text
    Child myRecycle
@@ -784,7 +786,7 @@ aboutToAppear是自定义组件build之前执行，aboutToDisappear是自定义�
 'use static'
 
 import { SwiperExample } from './SwiperPage';
-import { Entry, Component, State, RelativeContainer, Text, Button } from '@kit.ArkUI';
+import { Entry, Component, State, Column, Text, Button } from '@kit.ArkUI';
 
 @Entry
 @Component
@@ -794,7 +796,7 @@ struct Index {
   @State currentTabIndex: number = 0;
 
   build() {
-    RelativeContainer() {
+    Column() {
       Text('start')
         .fontSize(50)
         .fontColor('#000')
@@ -849,7 +851,7 @@ export struct SwiperPage {
     hilog.info(0x0000, 'testTag', 'SwiperPage myDisappear %{public}s', this.name);
   }
 
-  build() {
+  build(): void {
     Text(this.name.toString())
       .width('90%')
       .height(160)
@@ -861,7 +863,7 @@ export struct SwiperPage {
 }
 
 // 用于Swiper里数据迭代的数据源
-class MyDataSource implements IDataSource<string> {
+export class MyDataSource implements IDataSource<string> {
   list: string[] = [];
   constructor(list: string[]) {
     this.list = list;
@@ -890,7 +892,7 @@ export struct SwiperExample {
     this.data = new MyDataSource(this.list);
   }
 
-  build() {
+  build(): void {
     Column() {
       Swiper(this.swiperController) {
         ForEach(this.data.list, (item: string) => {

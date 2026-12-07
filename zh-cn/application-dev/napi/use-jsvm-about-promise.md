@@ -1,8 +1,16 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍如何使用JSVM-API创建和解析Promise以处理JS异步操作，涵盖延迟对象的兑现、拒绝与回调注册，适用于异步任务开发场景。"
+keywords: [OH_JSVM_CreatePromise, OH_JSVM_ResolveDeferred, OH_JSVM_RejectDeferred, OH_JSVM_IsPromise, OH_JSVM_PromiseRegisterHandler, 异步操作, Promise, 延迟对象, 异步任务]
+doctype: guide
+status: active
+---
+
 # 使用JSVM-API接口处理异步操作
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @yuanxiaogou-->
-<!--Designer: @knightaoko-->
+<!--Owner: @lijin1039-->
+<!--Designer: @lijin1039-->
 <!--Tester: @test_lzz-->
 <!--Adviser: @k1ngqaquuu-->
 
@@ -89,7 +97,7 @@ JSVM OH_JSVM_IsPromise success:0
 
 ### OH_JSVM_CreatePromise
 
-OH_JSVM_CreatePromise用于创建一个Promise对象。
+OH_JSVM_CreatePromise用于创建一个Promise对象。代码示例见[下一节](#oh_jsvm_resolvedeferred--oh_jsvm_rejectdeferred)。
 
 ### OH_JSVM_ResolveDeferred & OH_JSVM_RejectDeferred
 
@@ -183,7 +191,7 @@ OH_JSVM_RejectDeferred reject
 
 用于设置 Promise 解析或拒绝后的回调，等效于调用原生的 `Promise.then()` 或 `Promise.catch()`。
 
-以下仅对 cpp 部分代码进行展示，其余框架代码如 `TestJSVM` 函数参考 [使用JSVM-API接口进行任务队列相关开发](use-jsvm-execute_tasks.md) OH_JSVM_SetMicrotaskPolicy 段落中的实现。
+以下仅对 cpp 部分代码进行展示，其余框架代码如 `TestJSVM` 函数参考 [使用JSVM-API接口进行任务队列相关开发](use-jsvm-execute-tasks.md) OH_JSVM_SetMicrotaskPolicy 段落中的实现。
 
 ``` C++
 static int PromiseRegisterHandler(JSVM_VM vm, JSVM_Env env) {
@@ -268,7 +276,7 @@ static int PromiseRegisterHandler(JSVM_VM vm, JSVM_Env env) {
 
 static void RunDemo(JSVM_VM vm, JSVM_Env env) {
     if (PromiseRegisterHandler(vm, env) != 0) {
-        OH_LOG_INFO(LOG_APP, "Run PromiseRegisterHandler failed");
+        OH_LOG_ERROR(LOG_APP, "Run PromiseRegisterHandler failed");
     }
 }
 ```

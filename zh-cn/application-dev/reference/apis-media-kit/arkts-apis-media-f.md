@@ -663,7 +663,7 @@ ArkTS-Sta: createMediaSourceWithUrl(url: string, headers?: Record\<string, strin
 
 ```ts
 let headers: Record<string, string> = {"User-Agent" : "User-Agent-Value"};
-let mediaSource : media.MediaSource = media.createMediaSourceWithUrl("http://xxx",  headers);
+let mediaSource : media.MediaSource = media.createMediaSourceWithUrl("http://xxx", headers);
 ```
 
 **示例2：**
@@ -673,7 +673,6 @@ let mediaSource : media.MediaSource = media.createMediaSourceWithUrl("http://xxx
 import { media } from "@kit.MediaKit";
 
 async function test(context: Context){
-    // this.getUIContext().getHostContext();
     let mgr = context?.resourceManager;
     if (!mgr) {
         return;
@@ -761,9 +760,11 @@ createMediaSourceWithFd(fdSrc: AVFileDescriptor): MediaSource | undefined
 ```ts
 import { common } from '@kit.AbilityKit';
 
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let fdSrc = await context.resourceManager.getRawFd('xxx.mp4');
-let mediaSource : media.MediaSource | undefined = media.createMediaSourceWithFd(fdSrc);
+async test() {
+  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  let fdSrc = await context.resourceManager.getRawFd('xxx.mp4');
+  let mediaSource : media.MediaSource | undefined = media.createMediaSourceWithFd(fdSrc);
+}
 ```
 
 ## media.createMediaSourceWithDataSource
@@ -800,24 +801,26 @@ createMediaSourceWithDataSource(dataSrc: AVDataSrcDescriptor): MediaSource | und
 import { common } from '@kit.AbilityKit';
 import { fileIo as fs, ReadOptions } from '@kit.CoreFileKit';
 
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let fileDescriptor = await context.resourceManager.getRawFd('xxx.mp4');
-let file = fs.openSync("xxx.mp4");
-let dataSrc: media.AVDataSrcDescriptor = {
-  fileSize: fileDescriptor.length,
-  callback: (buf: ArrayBuffer, length: number, pos?: number) => {
-    let readLen = 0;
-    if (pos) {
-      let option: ReadOptions = {
-        offset: pos,
-        length: length,
-      };
-      readLen = fs.readSync(file.fd, buf, option);
+async test() {
+  let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+  let fileDescriptor = await context.resourceManager.getRawFd('xxx.mp4');
+  let file = fs.openSync("xxx.mp4");
+  let dataSrc: media.AVDataSrcDescriptor = {
+    fileSize: fileDescriptor.length,
+    callback: (buf: ArrayBuffer, length: number, pos?: number) => {
+      let readLen = 0;
+      if (pos) {
+        let option: ReadOptions = {
+          offset: pos,
+          length: length,
+        };
+        readLen = fs.readSync(file.fd, buf, option);
+      }
+      return readLen > 0 ? readLen : -1;
     }
-    return readLen > 0 ? readLen : -1;
   }
+  let mediaSource : media.MediaSource | undefined =  media.createMediaSourceWithDataSource(dataSrc);
 }
-let mediaSource : media.MediaSource | undefined = media.createMediaSourceWithDataSource(dataSrc);
 ```
 
 ## media.createAudioPlayer<sup>(deprecated)</sup>

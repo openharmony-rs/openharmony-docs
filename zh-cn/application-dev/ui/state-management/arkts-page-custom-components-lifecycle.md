@@ -73,17 +73,17 @@ struct Parent {
   @State showChild: boolean = true;
   @State btnColor: string = '#FF007DFF';
 
-  // 组件生命周期
+  // Parent即将出现时，回调该方法
   aboutToAppear() {
     hilog.info(0x0000, 'testTag', 'Parent aboutToAppear');
   }
 
-  // 组件生命周期
+  // Parent首次渲染触发的build函数执行完成之后，回调该方法
   onDidBuild() {
     hilog.info(0x0000, 'testTag', 'Parent onDidBuild');
   }
 
-  // 组件生命周期
+  // Parent销毁之前，回调该方法
   aboutToDisappear() {
     hilog.info(0x0000, 'testTag', 'Parent aboutToDisappear');
   }
@@ -112,17 +112,17 @@ struct Parent {
 struct Child {
   @State title: string = 'Hello World';
 
-  // 组件生命周期
+  // Child销毁之前，回调该方法
   aboutToDisappear() {
     hilog.info(0x0000, 'testTag', 'Child aboutToDisappear');
   }
 
-  // 组件生命周期
+  // Child首次渲染触发的build函数执行完成之后，回调该方法
   onDidBuild() {
     hilog.info(0x0000, 'testTag', 'Child onDidBuild');
   }
 
-  // 组件生命周期
+  // Child即将出现时，回调该方法
   aboutToAppear() {
     hilog.info(0x0000, 'testTag', 'Child aboutToAppear');
   }
@@ -140,7 +140,7 @@ struct Child {
 
 ![page-custom-components-lifecycle-0](figures/page-custom-components-lifecycle-0.gif)
 
-以上示例中，Index页面包含两个自定义组件，一个是Parent，一个是Child，Parent及其子组件Child分别声明了各自的自定义组件生命周期函数（aboutToAppear / onDidBuild / aboutToDisappear）。
+以上示例中，Parent作为页面入口组件，包含一个子组件Child，Parent及其子组件Child分别声明了各自的自定义组件生命周期函数（aboutToAppear / onDidBuild / aboutToDisappear）。
 
 - 应用冷启动的初始化流程为：Parent aboutToAppear --&gt; Parent build --&gt; Parent onDidBuild --&gt; Child aboutToAppear --&gt; Child build --&gt; Child onDidBuild。此处体现了自定义组件懒展开特性，即Parent执行完onDidBuild之后才会执行Child组件的aboutToAppear。日志输出信息如下：
 

@@ -8,6 +8,7 @@
 <!--Adviser: @w_Machine_cc-->
 
 - [AVCodec Kit简介](avcodec-kit-intro.md)
+- [AVCodec Kit指南配套示例代码](avcodec-kit-samples.md)
 - [AVCodec支持的格式](avcodec-support-formats.md)
 - 音视频编解码<!--audio-video-codec-->
   - [获取支持的编解码能力](obtain-supported-codecs.md)
@@ -37,4 +38,4 @@
 - AVCodec Kit常见问题<!--file-avcodec-kit-faq-->
   - [创建视频解码器和NativeWindow初始化并行](parallel-decoding-nativeWindow.md)
   - [视频编解码宽高、跨距与裁剪信息说明](video-dimension-guide.md)
-- [AVCodec Kit术语](glossary.md)
+- [AVCodec Kit术语](avcodec-glossary.md)

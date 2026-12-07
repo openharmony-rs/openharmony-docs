@@ -42,7 +42,7 @@ ImageSpan(value: ResourceStr | PixelMap)
 
 ## 属性
 
-属性继承自[BaseSpan](ts-basic-components-span.md#basespan)，通用属性方法支持[尺寸设置](ts-universal-attributes-size.md)、[背景设置](ts-universal-attributes-background.md)、[边框设置](ts-universal-attributes-border.md)。
+属性继承自[BaseSpan](ts-basic-components-span.md#basespan11)，通用属性方法支持[尺寸设置](ts-universal-attributes-size.md)、[背景设置](ts-universal-attributes-background.md)、[边框设置](ts-universal-attributes-border.md)。
 
 ### verticalAlign
 
@@ -108,7 +108,7 @@ ArkTS-Sta: alt(value:&nbsp;PixelMap | undefined)
 
 | 参数名 | 类型                                                     | 必填 | 说明                                                         |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| value  | ArkTS-Dyn: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)<br>ArkTS-Sta: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) \| undefined | 是   | 设置图片加载过程中显示的占位图，支持[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)类型。<br>设置undefined时按默认值处理。 |
+| value  | ArkTS-Dyn: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)<br>ArkTS-Sta: [PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md) \| undefined | 是   | 图片加载过程中显示的占位图，支持[PixelMap](../../apis-image-kit/arkts-apis-image-PixelMap.md)类型。<br>设置undefined时按默认值处理。 |
 
 ### attributeModifier<sup>23+</sup>
 
@@ -174,7 +174,33 @@ ImageSpan组件创建后，不支持动态修改该属性的值。
 
 | 参数名 | 类型                                                     | 必填 | 说明                                                         |
 | ------ | -------------------------------------------------------- | ---- | ------------------------------------------------------------ |
-| enable  | ArkTS-Dyn: [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean><br>ArkTS-Sta: boolean \| undefined | 是   | 控制是否开启[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)。<br>true：支持SVG解析新能力；false：保持原有SVG解析能力。<br>设置undefined时按默认值处理。|
+| enable  | ArkTS-Dyn: [Optional](ts-universal-attributes-custom-property.md#optionalt)\<boolean><br>ArkTS-Sta: boolean \| undefined | 是   | 是否开启[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)。<br>true：支持SVG解析新能力；false：保持原有SVG解析能力。<br>设置undefined时按默认值处理。|
+
+### resizable
+
+resizable(value: ResizableOptions)
+
+设置图片拉伸时的大小调整选项。拉伸对拖拽缩略图以及占位图有效。
+
+当设置`top + bottom`大于原图的高或者`left + right`大于原图的宽时[ResizableOptions](ts-basic-components-image.md#resizableoptions11)属性设置不生效。
+
+当组件的参数类型为动图、[AnimatedDrawableDescriptor](../js-apis-arkui-drawableDescriptor.md#animateddrawabledescriptor12)和SVG时设置该属性不生效。
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**参数：**
+
+| 参数名 | 类型                                    | 必填 | 说明                             |
+| ------ | --------------------------------------- | ---- | -------------------------------- |
+| value  | [ResizableOptions](ts-basic-components-image.md#resizableoptions11) | 是   | 图像拉伸时可调整大小的图像选项。 |
 
 ## 事件
 
@@ -538,3 +564,70 @@ struct Index {
 ```
 
 ![styledString_17](figures/styledString_17.png)
+
+### 示例7（设置图片拉伸）
+
+该示例分别通过[resizable](#resizable)属性的slice和lattice选项，对ImageSpan图片进行拉伸。
+
+从API版本26.0.1开始，新增resizable属性。
+
+```ts
+import { drawing } from '@kit.ArkGraphics2D';
+
+@Entry
+@Component
+struct ImageSpanResizablePage {
+  private xDivs: Array<number> = [1, 2, 200];
+  private yDivs: Array<number> = [1, 2, 200];
+  private fXCount: number = 3;
+  private fYCount: number = 3;
+  private drawingLattice: DrawingLattice =
+    drawing.Lattice.createImageLattice(this.xDivs, this.yDivs, this.fXCount, this.fYCount);
+
+  build() {
+    Column({ space: 20 }) {
+      Text('使用Text + ImageSpan，分别设置resizable的slice和lattice属性实现图片拉伸：')
+        .fontSize(18)
+        .fontColor('#666666')
+        .width('90%')
+ 
+      Text() {
+        Span('原图\n')
+          .fontSize(25)
+        ImageSpan($r('app.media.landscape'))
+          .width(200)
+          .height(200)
+        Span('\n设置slice后\n')
+          .fontSize(25)
+        ImageSpan($r('app.media.landscape'))
+          .width(200)
+          .height(200)
+          .resizable({
+            slice: {
+              left: '200px',
+              top: '200px',
+              right: '20px',
+              bottom: '20px'
+            }
+          })
+        Span('\n设置lattice后\n')
+          .fontSize(25)
+        ImageSpan($r('app.media.landscape'))
+          .width(200)
+          .height(200)
+          .resizable({
+            lattice: this.drawingLattice
+          })
+      }
+      .width('90%')
+      .textAlign(TextAlign.Center)
+    }
+    .width('100%')
+    .height('100%')
+    .padding(20)
+    .alignItems(HorizontalAlign.Center)
+  }
+}
+```
+
+![resizable](figures/imagespan-resizable.png)

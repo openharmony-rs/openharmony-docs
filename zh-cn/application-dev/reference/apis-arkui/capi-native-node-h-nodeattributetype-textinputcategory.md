@@ -526,7 +526,7 @@ NODE_TEXT_INPUT_PASSWORD_RULES = 7019
 NODE_TEXT_INPUT_SELECT_ALL = 7020
 ```
 
-设置当初始状态，是否全选文本。不支持内联模式。<br>
+设置初始状态时是否全选文本。不支持内联模式。<br>
 作为属性设置方法参数、属性获取方法返回值[ArkUI_AttributeItem](capi-arkui-nativemodule-arkui-attributeitem.md)格式如下。<br>
 
 **起始版本：** 12
@@ -1542,13 +1542,13 @@ NODE_TEXT_AREA_BLUR_ON_SUBMIT = 8010
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].i32 | 触发回车键后是否失焦。<br>0表示触发回车键后不失焦，1表示触发回车键后失焦。<br>默认值0。 |
+| .value[0].i32 | 触发回车键后是否失焦。<br>0表示不失焦，1表示失焦。<br>当[NODE_TEXT_AREA_ENTER_KEY_TYPE](#node_text_area_enter_key_type)为ARKUI_ENTER_KEY_TYPE_NEW_LINE时默认值0；其他回车键类型时默认值1。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| .value[0].i32 | 触发回车键后是否失焦。0表示触发回车键后不失焦，1表示触发回车键后失焦。 |
+| .value[0].i32 | 触发回车键后是否失焦。0表示不失焦，1表示失焦。 |
 
 ## NODE_TEXT_AREA_INPUT_FILTER
 
@@ -1614,7 +1614,7 @@ NODE_TEXT_AREA_ENTER_KEY_TYPE = 8013
 
 | 参数项 | 描述 |
 | -- | -- |
-| .value[0].i32 | 回车键类型，具体枚举值参考[ArkUI_EnterKeyType](capi-text-common-h.md#arkui_enterkeytype)。默认值ARKUI_ENTER_KEY_TYPE_DONE，显示为完成样式。 |
+| .value[0].i32 | 回车键类型，具体枚举值参考[ArkUI_EnterKeyType](capi-text-common-h.md#arkui_enterkeytype)。默认值ARKUI_ENTER_KEY_TYPE_NEW_LINE，显示为换行样式。 |
 
 **返回：**
 
@@ -2142,6 +2142,7 @@ NODE_TEXT_AREA_CUSTOM_KEYBOARD = 8036
 | -- | -- |
 | .object | 自定义键盘，参数类型[ArkUI_NodeHandle](capi-arkui-nativemodule-arkui-node8h.md)。 |
 | .value[0]?.i32 | 设置自定义键盘是否支持避让功能。<br>1表示支持避让，0表示不支持避让。<br>默认值：0。 |
+
 **返回：**
 
 | 类型 | 说明 |

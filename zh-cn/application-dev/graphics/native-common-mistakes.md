@@ -1,3 +1,10 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "汇总NativeWindow、NativeImage、NativeBuffer开发中引用计数不匹配导致的内存泄漏、崩溃与卡死等常见稳定性问题，结合典型错误代码给出修复方案，帮助C/C++图形应用开发者快速定位并规避风险。"
+keywords: [内存泄漏, 引用计数, 崩溃, 卡死, NativeWindow, NativeImage, NativeWindowBuffer, 生命周期管理, Buffer归还]
+doctype: faq
+status: active
+---
 # 图形缓冲区常见稳定性问题 (C/C++)
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
@@ -72,9 +79,9 @@ int32_t OH_NativeImage_ReleaseNativeWindowBuffer(OH_NativeImage* image,OHNativeW
 
 可能原因如下：
 
-1.错误地减少了一次NativeWindow引用计数，导致NativeWindow计数减为0释放后，其他地方调用或者再次减计数时崩溃。
+1. 错误地减少了一次NativeWindow引用计数，导致NativeWindow计数减为0释放后，其他地方调用或者再次减计数时崩溃。
 
-2.从XComponent组件获取的NativeWindow，抛向子线程使用，XComponent组件销毁时将NativeWindow引用计数减一，若减为0析构后，子线程仍在使用会导致崩溃。
+2. 从XComponent组件获取的NativeWindow，抛向子线程使用，XComponent组件销毁时将NativeWindow引用计数减一，若减为0析构后，子线程仍在使用会导致崩溃。
 
 ### 典型错误代码及解决方案
 

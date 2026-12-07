@@ -1,4 +1,4 @@
-# @ohos.net.netFirewall (网络防火墙)(系统接口)
+# @ohos.net.netFirewall (网络防火墙)（系统接口）
 
 <!--Kit: Network Kit-->
 <!--Subsystem: Communication-->
@@ -24,7 +24,7 @@ import { netFirewall } from '@kit.NetworkKit';
 
 getInterceptedRecords(userId: number, requestParam: RequestParam): Promise\<InterceptedRecordPage\>
 
-按userId获取截获的记录，需要指定分页查询参数。使用Promise异步回调。
+按userId获取拦截记录，需要指定分页查询参数。使用Promise异步回调。
 
 **系统接口**：此接口为系统接口。
 

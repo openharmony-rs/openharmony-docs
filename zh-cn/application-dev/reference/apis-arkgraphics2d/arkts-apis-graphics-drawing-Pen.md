@@ -2,7 +2,7 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
+<!--Owner: @dreamyhhh-->
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
@@ -79,7 +79,7 @@ import { common2D, drawing } from '@kit.ArkGraphics2D';
 const pen = new drawing.Pen();
 const penColor: common2D.Color = { alpha: 255, red: 0, green: 255, blue: 0 };
 pen.setColor(penColor);
-pen.setStrokeWidth(10.0);
+pen.setStrokeWidth(10);
 const newPen = new drawing.Pen(pen);
 ```
 
@@ -117,7 +117,7 @@ ArkTS-Sta: setMiterLimit(miter: double): void
 import { drawing } from '@kit.ArkGraphics2D';
 
 const pen = new drawing.Pen();
-pen.setMiterLimit(5.0);
+pen.setMiterLimit(5);
 ```
 
 ## getMiterLimit<sup>12+</sup>
@@ -219,7 +219,7 @@ ArkTS-Sta: getColorFilter(): ColorFilter | undefined
 
 | 类型                        | 说明               |
 | --------------------------- | ------------------ |
-| ArkTS-Dyn: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md)<br/>ArkTS-Sta: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md) \| undefined | 返回画笔当前设置的颜色滤波器，可用于查询当前画笔的颜色过滤效果。获取失败时返回undefined。 |
+| ArkTS-Dyn: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md)<br/>ArkTS-Sta: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md) \| undefined | 返回画笔当前设置的颜色滤波器，可用于查询当前画笔的颜色过滤效果。当前画笔未设置颜色滤波器时返回undefined。 |
 
 **示例：**
 
@@ -299,10 +299,10 @@ ArkTS-Sta: setColor(alpha: int, red: int, green: int, blue: int): void
 
 | 参数名 | 类型    | 必填 | 说明                                                |
 | ------ | ------ | ---- | -------------------------------------------------- |
-| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，该参数取值范围是[0, 255]，传入范围内的浮点数会向下取整，超出范围的值会被截断到0或255。 |
-| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，该参数取值范围是[0, 255]，传入范围内的浮点数会向下取整，超出范围的值会被截断到0或255。   |
-| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，该参数取值范围是[0, 255]，传入范围内的浮点数会向下取整，超出范围的值会被截断到0或255。   |
-| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，该参数取值范围是[0, 255]，传入范围内的浮点数会向下取整，超出范围的值会被截断到0或255。   |
+| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。 |
+| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。   |
+| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。   |
+| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，该参数取值范围是[0, 255]，传入浮点数会向下取整。   |
 
 **错误码：**
 
@@ -383,7 +383,7 @@ setColor4f(color4f: common2D.Color4f, colorSpace: colorSpaceManager.ColorSpaceMa
 **示例：**
 
 ```ts
-import { common2D, drawing, colorSpaceManager } from "@kit.ArkGraphics2D";
+import { common2D, drawing, colorSpaceManager } from '@kit.ArkGraphics2D';
 
 const pen = new drawing.Pen();
 let colorSpace = colorSpaceManager.create(colorSpaceManager.ColorSpace.BT2020_HLG);
@@ -440,12 +440,12 @@ ArkTS-Sta: getColor4f(): common2D.Color4f | undefined
 
 | 类型           | 说明            |
 | -------------- | -------------- |
-|ArkTS-Dyn: [common2D.Color4f](js-apis-graphics-common2D.md#color4f20)<br/>ArkTS-Sta:  [common2D.Color4f](js-apis-graphics-common2D.md#color4f20) \| undefined | 返回画笔当前设置的颜色，为ARGB格式的浮点数表示，每个颜色通道的取值范围为[0.0, 1.0]。获取失败时返回undefined。 |
+|ArkTS-Dyn: [common2D.Color4f](js-apis-graphics-common2D.md#color4f20)<br/>ArkTS-Sta: [common2D.Color4f](js-apis-graphics-common2D.md#color4f20) \| undefined | 返回画笔当前设置的颜色，为ARGB格式的浮点数表示，每个颜色通道的取值范围为[0.0, 1.0]。获取失败时返回undefined。 |
 
 **示例：**
 
 ```ts
-import { common2D, drawing, colorSpaceManager } from "@kit.ArkGraphics2D";
+import { common2D, drawing, colorSpaceManager } from '@kit.ArkGraphics2D';
 
 const pen = new drawing.Pen();
 let colorSpace = colorSpaceManager.create(colorSpaceManager.ColorSpace.BT2020_HLG);
@@ -520,7 +520,7 @@ ArkTS-Sta: setStrokeWidth(width: double) : void
 import { drawing } from '@kit.ArkGraphics2D';
 
 const pen = new drawing.Pen();
-pen.setStrokeWidth(5.0);
+pen.setStrokeWidth(5);
 ```
 
 ## getWidth<sup>12+</sup>
@@ -684,7 +684,7 @@ let alpha = pen.getAlpha();
 
 setColorFilter(filter: ColorFilter \| null) : void
 
-给画笔添加额外的颜色滤波器。
+设置画笔的颜色滤波器。
 
 **系统能力：** SystemCapability.Graphics.Drawing
 
@@ -733,7 +733,7 @@ pen.setColorFilter(null);
 
 setMaskFilter(filter: MaskFilter \| null): void
 
-给画笔添加额外的蒙版滤镜。
+设置画笔的蒙版滤镜。
 
 **系统能力：** SystemCapability.Graphics.Drawing
 

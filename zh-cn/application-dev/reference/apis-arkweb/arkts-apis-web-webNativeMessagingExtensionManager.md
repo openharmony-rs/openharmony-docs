@@ -67,6 +67,10 @@ Native Messaging的错误列表。
 
 ## WebExtensionConnectionCallback
 
+作为连接网络原生消息扩展时的输入参数，它用于接收连接期间的状态变化。
+
+**系统能力:** SystemCapability.Web.Webview.Core
+
 ### onConnect
 onConnect(connection: ConnectionNativeInfo): void
 
@@ -117,7 +121,7 @@ export default class EntryAbility extends UIAbility {
                 console.info('onDisconnect');
             },
             onFailed(code, errMsg) {
-                console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+                console.error(`onFailed, code:${code} errMsg:${errMsg}`);
             }
         };
 
@@ -154,7 +158,7 @@ class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtens
   }
 
   onFailed(code: webNativeMessagingExtensionManager.NmErrorCode, errMsg: string): void {
-    console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+    console.error(`onFailed, code:${code} errMsg:${errMsg}`);
   }
 }
 
@@ -233,7 +237,7 @@ export default class EntryAbility extends UIAbility {
                 console.info('onDisconnect');
             },
             onFailed(code, errMsg) {
-                console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+                console.error(`onFailed, code:${code} errMsg:${errMsg}`);
             }
         };
 
@@ -270,7 +274,7 @@ class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtens
   }
 
   onFailed(code: webNativeMessagingExtensionManager.NmErrorCode, errMsg: string): void {
-    console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+    console.error(`onFailed, code:${code} errMsg:${errMsg}`);
   }
 }
 
@@ -350,7 +354,7 @@ export default class EntryAbility extends UIAbility {
                 console.info('onDisconnect');
             },
             onFailed(code, errMsg) {
-                console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+                console.error(`onFailed, code:${code} errMsg:${errMsg}`);
             }
         };
 
@@ -387,7 +391,7 @@ class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtens
   }
 
   onFailed(code: webNativeMessagingExtensionManager.NmErrorCode, errMsg: string): void {
-    console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+    console.error(`onFailed, code:${code} errMsg:${errMsg}`);
   }
 }
 
@@ -487,7 +491,7 @@ export default class EntryAbility extends UIAbility {
                 console.info('onDisconnect');
             },
             onFailed(code, errMsg) {
-                console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+                console.error(`onFailed, code:${code} errMsg:${errMsg}`);
             }
         };
 
@@ -524,7 +528,7 @@ class ConnectionCallback implements webNativeMessagingExtensionManager.WebExtens
   }
 
   onFailed(code: webNativeMessagingExtensionManager.NmErrorCode, errMsg: string): void {
-    console.info(`onFailed, code:${code} errMsg:${errMsg}`);
+    console.error(`onFailed, code:${code} errMsg:${errMsg}`);
   }
 }
 

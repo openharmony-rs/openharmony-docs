@@ -155,7 +155,7 @@ export class ClassForLink {
 | 名称               | 类型            | 只读         | 可选 | 说明                                                         |
 | ------------------ | ----------------| ---------- | ---- | ------------------------------------------------------------ |
 | intentName         | string          | 否       | 否   | 表示意图名称，是意图的唯一标识。 |
-| domain             | string          | 否       | 否   | 表示意图垂域，用于将意图按垂直领域分类（例如：视频、音乐、游戏），取值范围参见[各垂域的智慧分发特性列表](https://developer.huawei.com/consumer/cn/doc/service/intents-ai-distribution-characteristic-0000001901922213#section2656133582215)中的垂域字段。    |
+| domain             | string          | 否       | 否   | 表示意图垂域，用于将意图按垂直领域分类（例如：视频、音乐、游戏），取值范围参见[各垂域的智慧分发特性列表](https://developer.huawei.com/consumer/cn/doc/doccenter-celia/intents-ai-distribution-characteristic-0000002733287140#section2656133582215)中的垂域字段。    |
 | intentVersion      | string          | 否       | 否   | 表示意图版本号。当意图能力演进时，可通过版本号进行区分和管理。                        |
 | displayName        | string          | 否       | 否   | 表示显示给用户的意图名称。                                       |
 | displayDescription | string         | 否        | 是   | 表示显示给用户的意图描述。                                       |
@@ -163,7 +163,7 @@ export class ClassForLink {
 | icon               | ResourceStr | 否   | 是   | 表示意图图标，用于在AI入口显示。<br>- 当取值为字符串类型时，表示图标读取网络资源。<br>- 当取值为[Resource](../../reference/apis-localization-kit/js-apis-resource-manager.md)时，表示图标读取本地资源。 |
 | llmDescription     | string      | 否           | 是   | 表示意图的功能描述，用于大型语言模型理解该意图。                  |
 | keywords           | string[]     | 否          | 是   | 表示意图的搜索关键字。                                       |
-| parameters         | Record\<string, Object\>| 否 | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/service/intents-schema-0000001901962713)。 |
+| parameters         | Record\<string, Object\>| 否 | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/doccenter-celia/intents-schema-0000002762846649)。 |
 | result           | Record\<string, Object\>     | 否          | 是   | 表示意图调用返回结果的数据格式声明，用于定义意图调用返回结果的数据格式。                                       |
 
 ## LinkIntentDecoratorInfo
@@ -252,7 +252,7 @@ LinkIntentParamMapping是[@InsightIntentLink](#insightintentlink)装饰器的意
 | displayName        | string   | 否   | 否   | 表示显示给用户的意图名称。                                   |
 | displayDescription | string   | 否   | 是   | 表示显示给用户的意图描述。                                   |
 | schema             | string   | 否   | 是   | 表示接入的标准意图的名称。开发者[接入标准意图](../../application-models/insight-intent-definition.md#接入标准意图)时，需要配置该字段，[创建自定义意图](../../application-models/insight-intent-definition.md#创建自定义意图)时，无需配置该字段。标准意图列表参见[附录：标准意图接入规范](../../application-models/insight-intent-access-specifications.md)。 |
-| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如'https://www.example.com/music/'。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
+| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如`https://www.example.com/music/`。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
 | llmDescription     | string   | 否   | 是   | 表示意图的功能，用于大型语言模型理解该意图。                 |
 | keywords           | string[] | 否   | 是   | 表示意图的搜索关键字。                                       |
 | parameters         | string   | 否   | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/service/intents-schema-0000001901962713)。与ArkTS-Dyn不同，ArkTS-Sta场景下的parameters字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
@@ -424,6 +424,7 @@ PageIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | pagePath           | string        | 否          | 否   | 表示与意图绑定的页面路径，该页面需要是一个实际存在的文件。 |
 | navigationId       | string        | 否        | 是   | 表示与意图绑定的[Navigation](../apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigation24)的id属性。 |
 | navDestinationName | string         | 否       | 是   | 表示与意图绑定[navDestination](../apis-arkui/arkui-ts/ts-basic-components-navigation.md#navdestination10)的名称。 |
+| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentPage
 
@@ -455,9 +456,10 @@ PageIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | displayName        | string   | 否   | 否   | 表示显示给用户的意图名称。                                   |
 | displayDescription | string   | 否   | 是   | 表示显示给用户的意图描述。                                   |
 | schema             | string   | 否   | 是   | 表示接入的标准意图的名称。开发者[接入标准意图](../../application-models/insight-intent-definition.md#接入标准意图)时，需要配置该字段，[创建自定义意图](../../application-models/insight-intent-definition.md#创建自定义意图)时，无需配置该字段。标准意图列表参见[附录：标准意图接入规范](../../application-models/insight-intent-access-specifications.md)。 |
-| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如'https://www.example.com/music/'。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
+| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如`https://www.example.com/music/`。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
 | llmDescription     | string   | 否   | 是   | 表示意图的功能，用于大型语言模型理解该意图。                 |
 | keywords           | string[] | 否   | 是   | 表示意图的搜索关键字。                                       |
+| permissions        | string[] | 否   | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Sta起始版本：** 26.1.0 |
 | parameters         | string   | 否   | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/service/intents-schema-0000001901962713)。与ArkTS-Dyn不同，ArkTS-Sta场景下的parameters字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
 | result             | string   | 否   | 是   | 表示意图调用返回结果的数据格式声明，用于定义意图调用返回结果的数据格式。与ArkTS-Dyn不同，ArkTS-Sta场景下的result字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
 | uiAbility          | string   | 否   | 是   | 表示与意图绑定的UIAbility名称。                              |
@@ -580,11 +582,16 @@ export class ClassForFuncDemo {
 
 ## FunctionIntentDecoratorInfo
 
-[@InsightIntentFunctionMethod](#insightintentfunctionmethod)装饰器的参数类型，当前全部属性均继承自[IntentDecoratorInfo](#intentdecoratorinfo)。
+[@InsightIntentFunctionMethod](#insightintentfunctionmethod)装饰器的参数类型，继承自[IntentDecoratorInfo](#intentdecoratorinfo)。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **原子化服务API（仅ArkTS-Dyn）**：从API version 20开始，该接口支持在原子化服务中使用。
+
+| 名称               | 类型         | 只读       | 可选 | 说明                                                         |
+| ------------------ | -------------| --------- | ---- | ------------------------------------------------------------ |
+| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| cancellable        | boolean        | 否       | 是   | 声明当前意图是否支持取消执行，默认值为false。设置为true时，意图接入系统取消机制，支持由调用方主动取消，或因超时、资源受限由系统触发取消。此时，若目标静态方法的最后一个参数为[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)类型，框架会自动将其识别为可取消感知方法：该尾参不纳入意图参数Schema，框架在每次执行时自动注入上下文实例，方法内可通过注册[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)或轮询[isCancelled](./js-apis-app-ability-insightIntentExecutor.md#iscancelled)获取取消状态。未设置或设置为false时，意图不支持取消，框架也不会注入上下文实例。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentFunction
 
@@ -634,9 +641,11 @@ export class ClassForFuncDemo {
 | displayName        | string   | 否   | 否   | 表示显示给用户的意图名称。                                   |
 | displayDescription | string   | 否   | 是   | 表示显示给用户的意图描述。                                   |
 | schema             | string   | 否   | 是   | 表示接入的标准意图的名称。开发者[接入标准意图](../../application-models/insight-intent-definition.md#接入标准意图)时，需要配置该字段，[创建自定义意图](../../application-models/insight-intent-definition.md#创建自定义意图)时，无需配置该字段。标准意图列表参见[附录：标准意图接入规范](../../application-models/insight-intent-access-specifications.md)。 |
-| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如'https://www.example.com/music/'。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
+| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如`https://www.example.com/music/`。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
 | llmDescription     | string   | 否   | 是   | 表示意图的功能，用于大型语言模型理解该意图。                 |
 | keywords           | string[] | 否   | 是   | 表示意图的搜索关键字。                                       |
+| permissions        | string[] | 否   | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Sta起始版本：** 26.1.0 |
+| cancellable        | boolean  | 否   | 是   | 声明当前意图是否支持取消执行。设置为**true**时，意图接入系统取消机制，支持由调用方（通过insightIntentDriver的CancellationSignal）或系统（如超时、资源受限）触发取消。根据方法签名不同，框架提供以下两种处理方式：**方法可感知取消**：如果静态方法的最后一个参数声明为[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)类型，工具链不会将其纳入意图参数schema，而是在每次执行时自动注入上下文实例。开发者可以通过该实例监听取消事件（注册[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)）或主动查询取消状态（轮询[isCancelled](./js-apis-app-ability-insightIntentExecutor.md#iscancelled)），从而及时中断业务。**方法不感知取消**：如果未声明上述上下文参数，外部取消请求依然有效（取消完成后，execute()返回Promise会以错误码16000139拒绝），但方法内部不会收到通知，仍会继续执行直至结束（与入口意图的无参onExecute回退行为一致）。设置为**false**（默认值）时，意图不支持取消，框架也不会注入上下文实例。<br>**ArkTS-Sta起始版本：** 26.1.0 |
 | parameters         | string   | 否   | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/service/intents-schema-0000001901962713)。与ArkTS-Dyn不同，ArkTS-Sta场景下的parameters字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
 | result             | string   | 否   | 是   | 表示意图调用返回结果的数据格式声明，用于定义意图调用返回结果的数据格式。与ArkTS-Dyn不同，ArkTS-Sta场景下的result字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
 
@@ -784,6 +793,8 @@ EntryIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | ------------------ | -------------| --------- | ---- | ------------------------------------------------------------ |
 | abilityName        | string       | 否        | 否   | 表示与意图绑定的Ability名称。                                  |
 | executeMode        | [insightIntent.ExecuteMode](./js-apis-app-ability-insightIntent.md#executemode)[]| 否        | 否   | 表示意图调用执行模式。即拉起绑定的Ability时支持的执行模式。 |
+| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| cancellable        | boolean        | 否       | 是   | 声明当前意图是否支持取消执行，默认值为false。设置为**true**时，意图接入系统取消机制，支持由调用方（通过CancellationSignal）或系统（如超时、资源受限）触发取消。框架在每次执行时，会调用子类带[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)参数的onExecute重载方法并传入上下文实例。未设置或设置为**false**时，意图不支持取消，框架直接调用无参的onExecute入口方法。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentEntry
 
@@ -817,9 +828,11 @@ EntryIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | displayName        | string                                                       | 否   | 否   | 表示显示给用户的意图名称。                                   |
 | displayDescription | string                                                       | 否   | 是   | 表示显示给用户的意图描述。                                   |
 | schema             | string                                                       | 否   | 是   | 表示接入的标准意图的名称。开发者[接入标准意图](../../application-models/insight-intent-definition.md#接入标准意图)时，需要配置该字段，[创建自定义意图](../../application-models/insight-intent-definition.md#创建自定义意图)时，无需配置该字段。标准意图列表参见[附录：标准意图接入规范](../../application-models/insight-intent-access-specifications.md)。 |
-| icon               | string                                                       | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如'https://www.example.com/music/'。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
+| icon               | string                                                       | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如`https://www.example.com/music/`。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
 | llmDescription     | string                                                       | 否   | 是   | 表示意图的功能，用于大型语言模型理解该意图。                 |
 | keywords           | string[]                                                     | 否   | 是   | 表示意图的搜索关键字。                                       |
+| permissions        | string[] | 否   | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Sta起始版本：** 26.1.0 |
+| cancellable        | boolean  | 否   | 是   | 声明当前意图是否支持取消执行。设置为**true**时，意图接入系统取消机制，支持由调用方（通过InsightIntentDriver的CancellationSignal）或系统（如超时、资源受限）触发取消。框架在每次执行时，会调用子类中带有[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)参数的onExecute重载方法，并传入执行上下文实例。设置为**false**（默认值）时，意图不支持取消，框架会直接调用无参的onExecute入口方法。<br>**ArkTS-Sta起始版本：** 26.1.0 |
 | parameters         | string                                                       | 否   | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/service/intents-schema-0000001901962713)。与ArkTS-Dyn不同，ArkTS-Sta场景下的parameters字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
 | result             | string                                                       | 否   | 是   | 表示意图调用返回结果的数据格式声明，用于定义意图调用返回结果的数据格式。与ArkTS-Dyn不同，ArkTS-Sta场景下的result字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
 | abilityName        | string                                                       | 否   | 否   | 表示与意图绑定的Ability名称。                                |
@@ -1022,7 +1035,7 @@ FormIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | displayName        | string   | 否   | 否   | 表示显示给用户的意图名称。                                   |
 | displayDescription | string   | 否   | 是   | 表示显示给用户的意图描述。                                   |
 | schema             | string   | 否   | 是   | 表示接入的标准意图的名称。开发者[接入标准意图](../../application-models/insight-intent-definition.md#接入标准意图)时，需要配置该字段，[创建自定义意图](../../application-models/insight-intent-definition.md#创建自定义意图)时，无需配置该字段。标准意图列表参见[附录：标准意图接入规范](../../application-models/insight-intent-access-specifications.md)。 |
-| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如'https://www.example.com/music/'。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
+| icon               | string   | 否   | 是   | 表示意图图标，用于在AI入口显示。ArkTS-Sta为字符串类型，所以与ArkTS-Dyn写法存在部分差异：<br/>- 当表示图标读取网络资源时，赋值无差异，例如`https://www.example.com/music/`。<br/>- 当表示图标读取本地资源时，ArkTS-Dyn写法为`$r("app.media.app_icon")`、ArkTS-Sta写法为`'$r("app.media.app_icon")'`。 |
 | llmDescription     | string   | 否   | 是   | 表示意图的功能，用于大型语言模型理解该意图。                 |
 | keywords           | string[] | 否   | 是   | 表示意图的搜索关键字。                                       |
 | parameters         | string   | 否   | 是   | 表示意图参数的数据格式声明，用于意图调用时定义入参的数据格式。取值参见[各垂域意图Schema](https://developer.huawei.com/consumer/cn/doc/service/intents-schema-0000001901962713)。与ArkTS-Dyn不同，ArkTS-Sta场景下的parameters字段为字符串类型，需赋值`Record<string, RecordData>`类型变量的名称。 |
@@ -1164,7 +1177,7 @@ export class ArtistClassDef implements insightIntent.IntentEntity {
 | 名称               | 类型         | 只读       | 可选 | 说明                                                         |
 | ------------------ | -------------| --------- | ---- | ------------------------------------------------------------ |
 | entityCategory        | string       | 否        | 否   | 表示意图实体类别，用于对意图实体进行归类。                   |
-| parameters        | Record<string, Object> | 否        | 是   | 表示意图实体的数据格式声明。用于定义意图实体的数据格式。 |
+| parameters        | Record\<string, Object> | 否        | 是   | 表示意图实体的数据格式声明。用于定义意图实体的数据格式。 |
 | supportedQueryProperties        | string[] | 否        | 是   | 表示意图实体支持查询的属性列表。列表中的属性名必须在parameters中定义。<br>**起始版本：** 26.0.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.0.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentEntity

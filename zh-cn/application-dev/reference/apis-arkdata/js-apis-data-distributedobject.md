@@ -251,7 +251,7 @@ type StatusObserver = (sessionId: string, networkId: string, status: string) => 
 | -------- | -------- | -------- | -------- |
 | sessionId | string | 是 | 标识变更对象的sessionId。长度不大于128字节，且只能包含字母、数字或下划线_。 |
 | networkId | string | 是 | 对端设备的网络标识。要求字符串非空且长度不超过255字节。 |
-| status    | string | 是 | 标识分布式数据对象的状态，可能的取值有'online'（上线）、'offline'（下线）和'restore'（恢复）。 |
+| status    | string | 是 | 标识分布式数据对象的状态，可能的取值有'online'（上线）、'offline'（下线）和'restored'（恢复）。 |
 
 ## ProgressObserver<sup>20+</sup>
 
@@ -277,6 +277,8 @@ ArkTS-Sta: type ProgressObserver = (sessionId: string, progress: int) => void
 ## DataObject<sup>9+</sup>
 
 表示一个分布式数据对象。在使用以下接口前，需调用[create()](#distributeddataobjectcreate9)获取DataObject对象。
+
+**系统能力：** SystemCapability.DistributedDataManager.DataObject.DistributedObject
 
 ### setSessionId<sup>9+</sup>
 
@@ -305,7 +307,7 @@ setSessionId(sessionId: string, callback: AsyncCallback&lt;void&gt;): void
 
   | 错误码ID | 错误信息                                                                                                                                                           |
   | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-  | 201      | Permission verification failed.                                                                                                                                    |
+  | 201      | Permission verification failed. The application does not have the permission required to call the API. |
   | 401      | Parameter error. Possible causes: 1. Incorrect parameter types; 2. The sessionId allows only letters, digits, and underscores(_), and cannot exceed 128 in length. |
   | 15400001 | Failed to create the in-memory database.                                                                                                                                               |
 
@@ -350,7 +352,7 @@ setSessionId(callback: AsyncCallback&lt;void&gt;): void
 
   | 错误码ID | 错误信息 |
   | -------- | -------- |
-  | 201      | Permission verification failed. <br> 适用版本：9-19|
+  | 201      | Permission verification failed. The application does not have the permission required to call the API. <br> 适用版本：9-19 |
   | 401      | Parameter error. Incorrect parameter types. |
   | 15400001 | Failed to create the in-memory database. |
 
@@ -399,7 +401,7 @@ setSessionId(sessionId?: string): Promise&lt;void&gt;
 
   | 错误码ID | 错误信息                                                                                                                                                           |
   | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-  | 201      | Permission verification failed.                                                                                                                                    |
+  | 201      | Permission verification failed. The application does not have the permission required to call the API. |
   | 401      | Parameter error. Possible causes: 1. Incorrect parameter types; 2. The sessionId allows only letters, digits, and underscores(_), and cannot exceed 128 in length. |
   | 15400001 | Failed to create the in-memory database.                                                                                                                                               |
 
@@ -890,7 +892,7 @@ save(deviceId: string, callback: AsyncCallback&lt;SaveSuccessResponse&gt;): void
   | 错误码ID | 错误信息 |
   | -------- | -------- |
   | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-  | 801      | Capability not supported. |
+  | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -965,7 +967,7 @@ save(deviceId: string): Promise&lt;SaveSuccessResponse&gt;
   | 错误码ID | 错误信息 |
   | -------- | -------- |
   | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-  | 801      | Capability not supported. |
+  | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -1026,7 +1028,7 @@ revokeSave(callback: AsyncCallback&lt;RevokeSaveSuccessResponse&gt;): void
   | 错误码ID | 错误信息 |
   | -------- | -------- |
   | 401      | Parameter error. Incorrect parameter types. |
-  | 801      | Capability not supported. |
+  | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -1110,7 +1112,7 @@ revokeSave(): Promise&lt;RevokeSaveSuccessResponse&gt;
 
   | 错误码ID | 错误信息 |
   | -------- | -------- |
-  | 801      | Capability not supported. |
+  | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -1188,7 +1190,7 @@ bindAssetStore(assetKey: string, bindInfo: BindInfo, callback: AsyncCallback&lt;
   | 错误码ID | 错误信息 |
   | -------- | -------- |
   | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-  | 801      | Capability not supported. |
+  | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 
@@ -1336,7 +1338,7 @@ bindAssetStore(assetKey: string, bindInfo: BindInfo): Promise&lt;void&gt;
   | 错误码ID | 错误信息 |
   | -------- | -------- |
   | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-  | 801      | Capability not supported. |
+  | 801      | Capability not supported. Possible causes: 1. The hardware does not support the capability; 2. The chip does not support the capability; 3. A dependent service feature is not supported. |
 
 **示例：**
 

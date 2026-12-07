@@ -46,13 +46,13 @@ static&nbsp;connect\<T extends object\>( </br >
 
 > **说明：**
 >
-> 1、若未指定key，使用第二个参数作为默认构造器；否则使用第三个参数（第二个参数非法也使用第三个参数作为默认构造器）。
+> 1. 若未指定key，使用第二个参数作为默认构造器；否则使用第三个参数（第二个参数非法也使用第三个参数作为默认构造器）。
 >
-> 2、确保数据已经存储在AppStorageV2中，可省略默认构造器，获取存储的数据；否则必须指定默认构造器，不指定将导致应用异常。
+> 2. 确保数据已经存储在AppStorageV2中，可省略默认构造器，获取存储的数据；否则必须指定默认构造器，不指定将导致应用异常。
 >
-> 3、同一个key，connect不同类型的数据会导致应用异常，应用需要确保类型匹配。
+> 3. 同一个key，connect不同类型的数据会导致应用异常，应用需要确保类型匹配。
 >
-> 4、key建议使用有意义的值，可由字母、数字、下划线组成，长度不超过255个字符，使用非法字符或空字符的行为是未定义的。
+> 4. key建议使用有意义的值，可由字母、数字、下划线组成，长度不超过255个字符，使用非法字符或空字符的行为是未定义的。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -170,23 +170,23 @@ static globalConnect\<T extends object\>(type: ConnectOptions\<T\>): T | undefin
 
 > **说明：**
 >
-> 1、若未指定key，使用默认构造器defaultCreator返回数据的类名作为key存入PersistenceV2中。
+> 1. 若未指定key，使用默认构造器defaultCreator返回数据的类名作为key存入PersistenceV2中。
 >
-> 2、确保数据已经存储在PersistenceV2中，可省略默认构造器，获取存储的数据；否则必须指定默认构造器，不指定将导致应用异常。
+> 2. 确保数据已经存储在PersistenceV2中，可省略默认构造器，获取存储的数据；否则必须指定默认构造器，不指定将导致应用异常。
 >
-> 3、同一个key，globalConnect不同类型的数据会导致应用异常，应用需要确保类型匹配。
+> 3. 同一个key，globalConnect不同类型的数据会导致应用异常，应用需要确保类型匹配。
 >
-> 4、key建议使用有意义的值，可由字母、数字、下划线组成，长度不超过255个字符，使用非法字符或空字符的行为是未定义的。
+> 4. key建议使用有意义的值，可由字母、数字、下划线组成，长度不超过255个字符，使用非法字符或空字符的行为是未定义的。
 >
-> 5、关联[\@Observed](../../ui/state-management/arkts-observed-and-objectlink.md)对象时，因为该类型的name属性未定义，需要指定key或者自定义name属性。
+> 5. 关联[\@Observed](../../ui/state-management/arkts-observed-and-objectlink.md)对象时，因为该类型的name属性未定义，需要指定key或者自定义name属性。
 >
-> 6、数据的存储路径为应用级别，不同module使用相同的key和相同的加密分区进行globalConnect，存储的数据副本应用仅有一份。
+> 6. 数据的存储路径为应用级别，不同module使用相同的key和相同的加密分区进行globalConnect，存储的数据副本应用仅有一份。
 >
-> 7、globalConnect使用同一个key但设置了不同的加密级别，数据为第一个使用globalConnect的加密级别，并且PersistenceV2中的数据也会存入最先使用key的加密级别。
+> 7. globalConnect使用同一个key但设置了不同的加密级别，数据为第一个使用globalConnect的加密级别，并且PersistenceV2中的数据也会存入最先使用key的加密级别。
 >
-> 8、connect和globalConnect不建议混用，因为数据副本路径不同，如果混用，则key不可以一样，否则会crash。
+> 8. connect和globalConnect不建议混用，因为数据副本路径不同，如果混用，则key不可以一样，否则会crash。
 >
-> 9、EL5加密要想生效，需要开发者在module.json中配置字段ohos.permission.PROTECT_SCREEN_LOCK_DATA，使用说明见[声明权限](../../security/AccessToken/declare-permissions.md)。
+> 9. EL5加密要想生效，需要开发者在module.json中配置字段ohos.permission.PROTECT_SCREEN_LOCK_DATA，使用说明见[声明权限](../../security/AccessToken/declare-permissions.md)。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 18开始，该接口支持在原子化服务中使用。
 
@@ -254,15 +254,15 @@ static globalConnect\<T extends CollectionType<S\>, S extends object\>( </br >
   &nbsp;&nbsp;&nbsp;&nbsp;type: ConnectOptionsCollections\<T, S\> | ConnectOptions\<T\> </br >
 ): T | undefined
 
-将键值对数据存储在应用磁盘中。支持集合类型[`Array`，`Map`，`Set`，`collections.Array`，`collections.Map`，`collections.Set`类型的持久化](../../ui/state-management/arkts-new-persistencev2.md#globalconnect支持集合的类型)。注意在持久化`Array<ClassA>`类型的数据时，需要调用[`makeObserved`](#makeobserved)使返回的对象被观察到。不支持多个嵌套集合，例如不支持`Array<Array<ClassA>>`的持久化。
+将键值对数据存储在应用磁盘中。支持[集合类型](../../ui/state-management/arkts-new-persistencev2.md#globalconnect支持的集合类型)（Array、Map、Set、collections.Array、collections.Map、collections.Set）和Date类型的持久化。注意在持久化`Array<ClassA>`类型的数据时，需要调用[`makeObserved`](#makeobserved)使返回的对象被观察到。不支持多个嵌套集合，例如不支持`Array<Array<ClassA>>`的持久化。
 
 > **说明：**
 >
-> 1、若未指定key，使用默认构造器defaultCreator返回数据的类名作为key存入PersistenceV2中。
+> 1. 若未指定key，使用默认构造器defaultCreator返回数据的类名作为key存入PersistenceV2中。
 >
-> 2、key建议使用有意义的值，可由字母、数字、下划线组成，长度不超过255，使用非法字符或空字符的行为是未定义的。
+> 2. key建议使用有意义的值，可由字母、数字、下划线组成，长度不超过255，使用非法字符或空字符的行为是未定义的。
 >
-> 3、connect和globalConnect不建议混用，因为数据副本路径不同，如果混用，则key不可以一样，否则会crash。
+> 3. connect和globalConnect不建议混用，因为数据副本路径不同，如果混用，则key不可以一样，否则会crash。
 >
 > 其他通用条件详见globalConnect<sup>18+</sup>的说明。
 
@@ -426,6 +426,7 @@ globalConnect参数类型。
 |key         | string   |否   |是   |传入的key，不传则使用type的名字作为key。             |
 |defaultCreator   | [StorageDefaultCreator\<T\>](#storagedefaultcreatort)   |否   |是   |默认数据的构造器，建议传递，如果globalConnect是第一次连接key，不传会报错。 |
 |areaMode      | [contextConstant.AreaMode](../apis-ability-kit/js-apis-app-ability-contextConstant.md#areamode)   |否   |是    |加密级别：EL1-EL5，对应数值：0-4，详见[加密级别](../../application-models/application-context-stage.md#获取和修改加密分区)。不传时默认为EL2，不同加密级别对应不同的加密分区，即不同的存储路径，传入的加密级别数值不在0-4会直接运行crash。同一个key使用不同的加密级别时，以第一次globalConnect的加密级别为准。 |
+|ignoreReadOnlyProperties      | boolean   |否   |是    |是否忽略只读属性。当值为false时，反序列化含有只读属性的类（例如被[@Computed](../../ui/state-management/arkts-new-computed.md)装饰的getter函数）时会抛出错误。当值为true时，将忽略只读属性，不会抛出错误。默认值为false。<br>**起始版本：** 26.1.0 <br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## ConnectOptionsCollections\<T, S\><sup>23+</sup>
 
@@ -722,8 +723,7 @@ static canBeObserved\<T extends object\>(source: T): ObservedResult
 **示例：**
 
 ``` ts
-import { UIUtils } from '@kit.ArkUI';
-import { DecoratorInfo, ElementInfo } from '@ohos.arkui.StateManagement';
+import { UIUtils, DecoratorInfo, ElementInfo } from '@kit.ArkUI';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
 const TAG = 'CanBeObserved';
@@ -1276,7 +1276,7 @@ class ObservedClass {
 
   constructor() {
     // 给当前ObservedClass的实例this添加对属性age的监听回调this.onChange
-    UIUtils.addMonitor(this, 'age', this.onChange);
+    UIUtils.addMonitor(this, 'age', this.onChange, { isSynchronous: true });
   }
 }
 
@@ -1718,7 +1718,6 @@ new(...args: any): T
 import { PersistenceV2 } from '@kit.ArkUI';
 
 @ObservedV2
-  // TypeConstructorWithArgs 指的是 SampleClass
 class SampleClass {
   @Trace id: number = 0;
   count: number = 1;
@@ -1730,6 +1729,7 @@ class FatherSampleClass {
 }
 
 // 将key为SampleClass、value为new SampleClass()对象的键值对持久化，并赋值给source
+// TypeConstructorWithArgs指的是FatherSampleClass
 const source: FatherSampleClass | undefined = PersistenceV2.connect(FatherSampleClass, () => new FatherSampleClass());
 
 @Entry
@@ -2174,7 +2174,7 @@ struct CompV2 {
 
 ## CustomComponentContext
 
-`CustomComponentContext`类提供对组件级服务的访问，包括复用池。通过[UIUtils.getCustomComponentContext](#getcustomcomponentcontext)获取实例。
+`CustomComponentContext`类提供对组件级服务的访问，包括复用池。通过[UIUtils.getCustomComponentContext](#getcustomcomponentcontext)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.0.0
 
@@ -2241,9 +2241,194 @@ struct PoolOwner {
 }
 ```
 
+### getDefaultReusePool
+
+getDefaultReusePool(): IDefaultReusePool | undefined
+
+返回该自定义组件拥有的默认复用池。与[getReusePool](#getreusepool)返回的全局复用池不同，默认复用池用于缓存该组件回收的直接子组件，无需开发者配置。当组件存在默认复用池时返回默认复用池，否则返回`undefined`。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| [IDefaultReusePool](#idefaultreusepool) \| undefined | 当前组件存在默认复用池时，返回默认复用池，否则返回`undefined`。 |
+
+**示例：**
+
+以下示例中，点击Recycle child按钮可将自定义组件回收进默认复用池，点击Clear按钮可释放默认复用池中的组件。
+
+```ts
+import { UIUtils } from '@kit.ArkUI';
+
+@ReusableV2
+@ComponentV2
+struct ReusableChild {
+  @Param label: string = '';
+  aboutToAppear() {
+    console.info(`ReusableChild [${this.label}] aboutToAppear`);
+  }
+  aboutToDisappear() {
+    console.info(`ReusableChild [${this.label}] aboutToDisappear`);
+  }
+  aboutToRecycle() {
+    console.info(`ReusableChild [${this.label}] aboutToRecycle`);
+  }
+  aboutToReuse() {
+    console.info(`ReusableChild [${this.label}] aboutToReuse`);
+  }
+
+  build() {
+    Text(`ReusableChild: ${this.label}`)
+  }
+}
+
+@Entry
+@ComponentV2
+struct Index {
+  @Local showChild: boolean = true;
+
+  clearDefaultPool() {
+    // 获取当前组件的默认复用池
+    const pool = UIUtils.getCustomComponentContext(this).getDefaultReusePool();
+    if (!pool) {
+      console.info('No default reuse pool available.');
+      return;
+    }
+    // 清理默认复用池中的全部组件
+    pool.clearCache();
+    // 也可以仅清理reuseId为'A'的组件
+    // pool.clearCache('A');
+  }
+
+  build() {
+    Column() {
+      if (this.showChild) {
+        ReusableChild({ label: 'A' })
+          .reuse({ reuseId: () => 'A' })
+      }
+      Button('Recycle child')
+        .onClick(() => {
+          // 切换if分支，触发子组件回收
+          this.showChild = false;
+        })
+      Button('Clear')
+        .onClick(() => {
+          // 主动清理复用池
+          this.clearDefaultPool();
+        })
+    }
+  }
+}
+```
+
+### enableAsyncLoad
+
+enableAsyncLoad(options?: CustomComponentAsyncLoadOptions): void
+
+将当前自定义组件置为异步加载。组件创建（实例化）仍为同步，其内容构建（[build](arkui-ts/ts-custom-component-lifecycle.md#build)函数执行）由框架推迟到异步任务中完成，不再阻塞当前帧的构建和渲染。
+
+调用成功后，该自定义组件进入由组件上下文管理的异步加载状态。
+
+加载未完成期间，显示已注册的占位组件（经[PlaceholderRegister](./arkts-apis-placeholderregister.md)注册的占位模板，已配置且可找到时）或不显示内容；加载完成后，占位组件自动替换为实际内容，并由框架自动触发渲染更新。
+
+具体使用方式和限制，详见[自定义组件异步加载](../../ui/state-management/arkts-custom-components-async-load.md)。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名  | 类型                                                                | 必填 | 说明                                                                                              |
+| ------- | ------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------- |
+| options | [CustomComponentAsyncLoadOptions](#customcomponentasyncloadoptions) | 否   | 异步加载配置。默认值`undefined`表示加载完成前不显示占位组件，并使用默认超时阈值（1000 ms）。 |
+
+**示例：**
+
+以下示例在\@ComponentInit装饰的函数内调用enableAsyncLoad，将当前组件置为异步加载：
+
+<!--code_no_check-->
+```ts
+import { UIUtils, ComponentInit } from '@kit.ArkUI';
+
+@ComponentV2
+struct HeavyComponent {
+  @ComponentInit
+  init() {
+    // 在组件构造期内调用，进入异步加载（timeout缺省1000 ms，加载完成前不显示占位）
+    UIUtils.getCustomComponentContext(this).enableAsyncLoad();
+  }
+
+  build() {
+    Text('实际内容')
+  }
+}
+```
+
+## CustomComponentAsyncLoadOptions
+
+描述自定义组件异步加载的配置选项，作为[enableAsyncLoad](#enableasyncload)的入参。
+
+### 属性
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称        | 类型                                                                         | 只读 | 可选 | 说明 |
+| ----------- | ---------------------------------------------------------------------------- | ---- | ---- | ---- |
+| placeholder | [PlaceholderOptions](./arkts-apis-placeholderregister.md#placeholderoptions) | 否   | 是   | 异步加载期间显示的占位组件。**id**指向经[getPlaceholderRegister()](./arkts-apis-uicontext-uicontext.md#getplaceholderregister)注册的模板，**size**为[SizeOptions](arkui-ts/ts-types.md#sizeoptions)类型的布局建议。若配置，该尺寸作为占位根节点的理想尺寸参与测量：数字单位为vp，带单位字符串保留其单位，Resource类型视为未设置。**size**未配置，或其中某一维未设置或非法时，占位组件按占位模板自身的设置布局。<br/>未配置**placeholder**，或其**id**为空或未注册时，异步加载完成前不显示占位组件。<br/>默认值：undefined |
+| timeout     | number                                                                       | 否   | 是   | 异步加载的超时阈值，单位ms，自异步加载生效起计算。<br/>取值可为任意数值：**NaN**按默认值处理，正/负无穷大按负值处理，正小数值向上取整到整毫秒。若组件在该阈值内未完成加载，框架会在后续帧中强制加载该组件，且单帧强制加载的组件数量不超过系统定义的上限。取值**0**表示不等待：组件在后续帧中被强制加载。取值为负数（含正/负无穷大）表示永不超时：组件持续等待直至异步加载完成。<br/>默认值：1000 |
+
+**示例：**
+
+以下示例配置占位组件与超时阈值。占位模板的注册方式与滚动占位注册一致，详见[\@ohos.arkui.placeholderRegister](./arkts-apis-placeholderregister.md)。
+
+<!--code_no_check-->
+```ts
+import { UIUtils, ComponentInit } from '@kit.ArkUI';
+
+@ComponentV2
+struct HeavyComponent {
+  @ComponentInit
+  init() {
+    UIUtils.getCustomComponentContext(this).enableAsyncLoad({
+      placeholder: {
+        // id指向经PlaceholderRegister注册的占位模板
+        id: 'heavyPlaceholder',
+        // 占位建议尺寸，数字单位为vp
+        size: { height: 120 }
+      },
+      // 3秒内未完成加载时，由框架在后续帧强制加载
+      timeout: 3000
+    });
+  }
+
+  build() {
+    Text('实际内容')
+  }
+}
+```
+
 ## IReusePool
 
-`IReusePool`接口提供自定义组件上的全局复用池的相关功能，包括查询回收组件的当前数量和上限信息、预渲染可复用组件到复用池中等，适用于开发者需要手动管理和优化组件复用效率的场景。
+`IReusePool`接口提供自定义组件上的全局复用池的相关功能，包括查询回收组件的当前数量和上限信息、预渲染可复用组件到复用池中等，适用于开发者需要手动管理和优化组件复用效率的场景。通过[CustomComponentContext.getReusePool](#getreusepool)获取实例，开发者请勿自行实现或重写该接口。
 
 **起始版本：** 26.0.0
 
@@ -2458,6 +2643,113 @@ struct CompA {
     if (this.showFullUI) {
       // 这将从池中复用预渲染的实例
       ReusableComponent()
+    }
+  }
+}
+```
+
+## IDefaultReusePool
+
+`IDefaultReusePool`接口提供自定义组件上的默认复用池的相关功能，包括清理复用池中的组件。通过[CustomComponentContext.getDefaultReusePool](#getdefaultreusepool)获取实例，开发者请勿自行实现或重写该接口。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+### clearCache
+
+clearCache(reuseId?: string): void
+
+清理复用池中的组件。指定`reuseId`时，仅清理该`reuseId`对应的可复用自定义组件；未指定时，清理复用池中的全部组件。
+
+> **说明：**
+>
+> 1. 已从复用池中取出、正参与复用的组件不受影响。
+> 2. 传入不存在或空字符串的`reuseId`时，本次调用不产生效果。
+
+**起始版本：** 26.1.0
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ------ | ---- | -------- |
+| reuseId | string | 否   | 需要清理的复用池中可复用自定义组件的复用标识ID。<br>默认值：undefined，即清理复用池中的全部组件。 |
+
+**示例：**
+
+以下示例中，点击Recycle A按钮或Recycle B按钮可将自定义组件回收进默认复用池，点击Clear All按钮可释放默认复用池中的所有组件，点击Clear A按钮可释放默认复用池中reuseId为A的组件。
+
+```ts
+import { UIUtils } from '@kit.ArkUI';
+
+@ReusableV2
+@ComponentV2
+struct ReusableChild {
+  @Param label: string = '';
+  aboutToAppear() {
+    console.info(`ReusableChild [${this.label}] aboutToAppear`);
+  }
+  aboutToDisappear() {
+    console.info(`ReusableChild [${this.label}] aboutToDisappear`);
+  }
+  aboutToRecycle() {
+    console.info(`ReusableChild [${this.label}] aboutToRecycle`);
+  }
+  aboutToReuse() {
+    console.info(`ReusableChild [${this.label}] aboutToReuse`);
+  }
+
+  build() {
+    Text(`ReusableChild: ${this.label}`)
+  }
+}
+
+@Entry
+@ComponentV2
+struct Index {
+  @Local showA: boolean = true;
+  @Local showB: boolean = true;
+
+  build() {
+    Column() {
+      if (this.showA) {
+        ReusableChild({ label: 'A' })
+          .reuse({ reuseId: () => 'A' })
+      }
+      if (this.showB) {
+        ReusableChild({ label: 'B' })
+          .reuse({ reuseId: () => 'B' })
+      }
+      Button('Recycle A')
+        .onClick(() => {
+          // 切换if分支，触发子组件回收
+          this.showA = false;
+        })
+      Button('Recycle B')
+        .onClick(() => {
+          // 切换if分支，触发子组件回收
+          this.showB = false;
+        })
+      Button('Clear All')
+        .onClick(() => {
+          // 清理默认复用池中的全部组件
+          UIUtils.getCustomComponentContext(this).getDefaultReusePool()?.clearCache();
+        })
+      Button('Clear A')
+        .onClick(() => {
+          // 仅清理reuseId为'A'的组件
+          UIUtils.getCustomComponentContext(this).getDefaultReusePool()?.clearCache('A');
+        })
     }
   }
 }

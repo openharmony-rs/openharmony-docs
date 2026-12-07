@@ -397,6 +397,71 @@ isModifiable(): boolean
 
 请参考[节点操作示例](#节点操作示例)。
 
+### dispatchInputEvent
+
+dispatchInputEvent(event: InputEventType, competitionStrategy?: CompetitionStrategy): boolean
+
+向当前FrameNode派发输入事件，并可指定竞争策略。支持[TouchEvent](arkui-ts/ts-universal-events-touch.md#touchevent对象说明)、[MouseEvent](arkui-ts/ts-universal-mouse-key.md#mouseevent对象说明)和[AxisEvent](arkui-ts/ts-universal-events-axis.md#axisevent)。KeyEvent请使用[dispatchKeyEvent](#dispatchkeyevent)派发。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | ---- | -------- |
+| event | [InputEventType](./js-apis-arkui-builderNode.md#inputeventtype20) | 是 | 需要派发的输入事件。|
+| competitionStrategy | [CompetitionStrategy](arkui-ts/ts-appendix-enums.md#competitionstrategy24) | 否 | 派发事件的手势竞争策略。CompetitionStrategy.DEFAULT表示非竞争模式（目标组件与当前组件的手势不竞争），适用于当前组件与目标组件各自独立处理手势、无需竞争同一事件的场景；CompetitionStrategy.COMPETITION表示竞争模式（目标组件与当前组件的手势参与竞争），适用于当前组件与目标组件需要竞争同一手势事件的场景。不传入时默认为CompetitionStrategy.DEFAULT（非竞争）。|
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| boolean | 是否成功派发事件。返回true表示成功派发事件；返回false表示未成功派发。|
+
+**示例：**
+
+请参考[节点操作示例](#节点操作示例)。
+
+### dispatchKeyEvent
+
+dispatchKeyEvent(event: KeyEvent): boolean
+
+向当前FrameNode派发按键事件。[onKeyPreIme](./arkui-ts/ts-universal-events-key.md#onkeypreime12)不会触发该事件。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | ---- | -------- |
+| event | [KeyEvent](./arkui-ts/ts-universal-events-key.md#keyevent对象说明) | 是 | 需要派发的按键事件。|
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| boolean | 按键事件是否被消费。返回true表示按键事件被消费，不再继续传递；返回false表示未被消费，可继续传递。|
+
+**示例：**
+
+请参考[节点操作示例](#节点操作示例)。
+
 ### appendChild<sup>12+</sup> 
 
 appendChild(node: FrameNode): void
@@ -3096,7 +3161,7 @@ ArkTS-Sta: addSupportedUIStates(uiStates: int, statesChangeHandler: UIStatesChan
 | -------- | ----------------------------- | ---- | ------------------------------------------------------------ |
 | uiStates    | number | 是   | 需要处理目标节点的UI状态。<br>可以通过位或计算同时指定多个状态，如：targetUIStates = UIState.PRESSED &nbsp;\|&nbsp; UIState.FOCUSED。                                       |
 | statesChangeHandler | [UIStatesChangeHandler](#uistateschangehandler20) | 是   | 状态变化时的回调函数。                                           |
-| excludeInner  | boolean | 否   | 禁止内部默认状态样式处理的标志，默认值为false。内部默认状态样式处理指组件自身内置的状态样式响应（如Button按下时的默认视觉反馈）。<br> true表示禁止内部默认状态样式处理，false不禁止内部默认状态样式处理。 |
+| excludeInner  | boolean | 否   | 禁止内部默认状态样式处理的标志，默认值为false。内部默认状态样式处理指组件自身内置的状态样式响应（如Button按下时的默认视觉反馈）。<br> true表示禁止内部默认状态样式处理，false表示不禁止内部默认状态样式处理。 |
 
 **示例：**
 
@@ -3746,7 +3811,7 @@ class MyNodeController extends NodeController {
   removeChild(index: number) {
     let childNode = this.rootNode!.getChild(index);
     if (childNode == null) {
-      console.info(`${TEST_TAG} getchild at index {${index}} : fail`);
+      console.error(`${TEST_TAG} getchild at index {${index}} : fail`);
       return;
     }
     this.rootNode!.removeChild(childNode);
@@ -3769,29 +3834,29 @@ class MyNodeController extends NodeController {
     if (this.rootNode!.getFirstChild() === this.frameNode) {
       console.info(`${TEST_TAG} getFirstChild result: success. The first child of the rootNode is equals to frameNode.`);
     } else {
-      console.info(`${TEST_TAG} getFirstChild result: fail. The first child of the rootNode is not equals to frameNode.`);
+      console.error(`${TEST_TAG} getFirstChild result: fail. The first child of the rootNode is not equals to frameNode.`);
     }
     if (this.frameNode!.getChild(5) === this.frameNode!.getChild(4)!.getNextSibling()) {
       console.info(`${TEST_TAG} getNextSibling result: success.`);
     } else {
-      console.info(`${TEST_TAG} getNextSibling result: fail.`);
+      console.error(`${TEST_TAG} getNextSibling result: fail.`);
     }
     if (this.frameNode!.getChild(3) === this.frameNode!.getChild(4)!.getPreviousSibling()) {
       console.info(`${TEST_TAG} getPreviousSibling result: success.`);
     } else {
-      console.info(`${TEST_TAG} getPreviousSibling result: fail.`);
+      console.error(`${TEST_TAG} getPreviousSibling result: fail.`);
     }
     if (this.rootNode!.getFirstChild() !== null && this.rootNode!.getFirstChild()!.getParent() === this.rootNode) {
       console.info(`${TEST_TAG} getParent result: success.`);
     } else {
-      console.info(`${TEST_TAG} getParent result: fail.`);
+      console.error(`${TEST_TAG} getParent result: fail.`);
     }
     if (this.rootNode!.getParent() !== null) {
       console.info(`${TEST_TAG} get ArkTsNode success.`)
       console.info(`${TEST_TAG} check rootNode whether is modifiable ${this.rootNode!.isModifiable()}`)
       console.info(`${TEST_TAG} check getParent whether is modifiable ${this.rootNode!.getParent()!.isModifiable()}`)
     } else {
-      console.info(`${TEST_TAG} get ArkTsNode fail.`);
+      console.error(`${TEST_TAG} get ArkTsNode fail.`);
     }
   }
 
@@ -3802,7 +3867,7 @@ class MyNodeController extends NodeController {
       if (this.rootNode!.getChild(0) === currentNode) {
         console.info(`${TEST_TAG} moveTo result: success.`);
       } else {
-        console.info(`${TEST_TAG} moveTo result: fail.`);
+        console.error(`${TEST_TAG} moveTo result: fail.`);
       }
     } catch (err) {
       console.error(`${TEST_TAG} ${(err as BusinessError).code} : ${(err as BusinessError).message}`);
@@ -4550,8 +4615,6 @@ TypedFrameNode继承自[FrameNode](#framenode-1)，用于声明具体类型的Fr
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。
 
-**模型约束：** 此接口仅可在Stage模型下使用。
-
 **系统能力：** SystemCapability.ArkUI.ArkUI.Full
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
@@ -4560,8 +4623,8 @@ TypedFrameNode继承自[FrameNode](#framenode-1)，用于声明具体类型的Fr
 
 | 名称       | 类型 | 只读 | 可选 | 说明                                                         |
 | ---------- | ---- | ---- | ---- | ------------------------------------------------------------ |
-| initialize | C    | 否   | 否   | 该接口用于传入对应组件的构造参数，以设置/更新组件的初始值。 |
-| attribute  | T    | 是   | 否   | 该接口用于获取对应组件的属性设置对象，以设置/更新组件的通用、私有属性。 |
+| initialize | C    | 否   | 否   | 该接口用于传入对应组件的构造参数，以设置/更新组件的初始值。<br/> **模型约束：** 此接口仅可在Stage模型下使用。|
+| attribute  | T    | 是   | 否   | 该接口用于获取对应组件的属性设置对象，以设置/更新组件的通用、私有属性。<br/> **模型约束：** 此接口仅可在Stage模型下使用。|
 
 > **说明：**
 >
@@ -5057,6 +5120,11 @@ isDisposed(): boolean
 请参考[检验NodeAdapter是否有效示例](#检验nodeadapter是否有效示例)。
 
 ## 节点操作示例
+
+该示例通过[dispatchInputEvent](#dispatchinputevent)接口向子节点派发触摸事件，通过[dispatchKeyEvent](#dispatchkeyevent)接口向子节点派发按键事件。
+
+从API版本26.1.0开始，新增[dispatchInputEvent](#dispatchinputevent)、[dispatchKeyEvent](#dispatchkeyevent)接口。
+
 ```ts
 import { NodeController, FrameNode, UIContext, typeNode } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -5130,7 +5198,7 @@ class MyNodeController extends NodeController {
   removeChild(index: number) {
     let childNode = this.rootNode!.getChild(index);
     if (childNode == null) {
-      console.info(`${TEST_TAG} getchild at index {${index}} : fail`);
+      console.error(`${TEST_TAG} getchild at index {${index}} : fail`);
       return;
     }
     this.rootNode!.removeChild(childNode);
@@ -5156,29 +5224,29 @@ class MyNodeController extends NodeController {
     if (this.rootNode!.getFirstChild() === this.frameNode) {
       console.info(`${TEST_TAG} getFirstChild result: success. The first child of the rootNode is equals to frameNode.`);
     } else {
-      console.info(`${TEST_TAG} getFirstChild result: fail. The first child of the rootNode is not equals to frameNode.`);
+      console.error(`${TEST_TAG} getFirstChild result: fail. The first child of the rootNode is not equals to frameNode.`);
     }
     if (this.frameNode!.getChild(5) === this.frameNode!.getChild(4)!.getNextSibling()) {
       console.info(`${TEST_TAG} getNextSibling result: success.`);
     } else {
-      console.info(`${TEST_TAG} getNextSibling result: fail.`);
+      console.error(`${TEST_TAG} getNextSibling result: fail.`);
     }
     if (this.frameNode!.getChild(3) === this.frameNode!.getChild(4)!.getPreviousSibling()) {
       console.info(`${TEST_TAG} getPreviousSibling result: success.`);
     } else {
-      console.info(`${TEST_TAG} getPreviousSibling result: fail.`);
+      console.error(`${TEST_TAG} getPreviousSibling result: fail.`);
     }
     if (this.rootNode!.getFirstChild() !== null && this.rootNode!.getFirstChild()!.getParent() === this.rootNode) {
       console.info(`${TEST_TAG} getParent result: success.`);
     } else {
-      console.info(`${TEST_TAG} getParent result: fail.`);
+      console.error(`${TEST_TAG} getParent result: fail.`);
     }
     if (this.rootNode!.getParent() !== null) {
       console.info(`${TEST_TAG} get ArkTsNode success.`)
       console.info(`${TEST_TAG} check rootNode whether is modifiable ${this.rootNode!.isModifiable()}`)
       console.info(`${TEST_TAG} check getParent whether is modifiable ${this.rootNode!.getParent()!.isModifiable()}`)
     } else {
-      console.info(`${TEST_TAG} get ArkTsNode fail.`);
+      console.error(`${TEST_TAG} get ArkTsNode fail.`);
     }
   }
 
@@ -5190,7 +5258,7 @@ class MyNodeController extends NodeController {
       if (this.rootNode!.getChild(0) === currentNode) {
         console.info(`${TEST_TAG} moveTo result: success.`);
       } else {
-        console.info(`${TEST_TAG} moveTo result: fail.`);
+        console.error(`${TEST_TAG} moveTo result: fail.`);
       }
     } catch (err) {
       console.error(`${TEST_TAG} ${(err as BusinessError).code} : ${(err as BusinessError).message}`);
@@ -5325,6 +5393,30 @@ class MyNodeController extends NodeController {
     console.info(`${TEST_TAG}${bindingInfo?.nativeEventRegistered}`);
     console.info(`${TEST_TAG}${bindingInfo?.builtInEventRegistered}`);
     console.info(`${TEST_TAG}${JSON.stringify(bindingInfo)}`);
+  }
+
+  // 向子节点派发触摸事件
+  dispatchInputEvent() {
+    this.frameNode!.commonEvent.setOnTouch((event: TouchEvent) => {
+      let childNode = this.frameNode!.getChild(0);
+      if (childNode) {
+        let result = childNode.dispatchInputEvent(event, CompetitionStrategy.DEFAULT);
+        console.info(`${TEST_TAG} dispatchInputEvent result: ${result}`);
+      }
+    })
+    console.info(`${TEST_TAG} dispatchInputEvent registered`);
+  }
+
+  // 向子节点派发按键事件
+  dispatchKeyEvent() {
+    this.frameNode!.commonEvent.setOnKeyEvent((event: KeyEvent) => {
+      let childNode = this.frameNode!.getChild(0);
+      if (childNode) {
+        let result = childNode.dispatchKeyEvent(event);
+        console.info(`${TEST_TAG} dispatchKeyEvent result: ${result}`);
+      }
+    })
+    console.info(`${TEST_TAG} dispatchKeyEvent registered`);
   }
 
   throwError() {
@@ -5570,6 +5662,16 @@ struct Index {
           .onClick(() => {
             this.myNodeController.getInteractionEventBindingInfo();
           })
+        Button('dispatchInputEvent')
+          .width(300)
+          .onClick(() => {
+            this.myNodeController.dispatchInputEvent();
+          })
+        Button('dispatchKeyEvent')
+          .width(300)
+          .onClick(() => {
+            this.myNodeController.dispatchKeyEvent();
+          })
         Button('throwError')
           .width(300)
           .onClick(() => {
@@ -5765,7 +5867,7 @@ class MyNodeController extends NodeController {
     if (childNode!.getId() === 'N9') {
       console.info(`${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND) result: success.`);
     } else {
-      console.info(`${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND) result: fail.`);
+      console.error(`${TEST_TAG} getChild(3, ExpandMode.NOT_EXPAND) result: fail.`);
     }
   }
 
@@ -5775,7 +5877,7 @@ class MyNodeController extends NodeController {
     if (childNode!.getId() === 'N3') {
       console.info(`${TEST_TAG} getChild(3, ExpandMode.EXPAND) result: success.`);
     } else {
-      console.info(`${TEST_TAG} getChild(3, ExpandMode.EXPAND) result: fail.`);
+      console.error(`${TEST_TAG} getChild(3, ExpandMode.EXPAND) result: fail.`);
     }
   }
 
@@ -5785,7 +5887,7 @@ class MyNodeController extends NodeController {
     if (childNode!.getId() === 'N3') {
       console.info(`${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND) result: success.`);
     } else {
-      console.info(`${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND) result: fail.`);
+      console.error(`${TEST_TAG} getChild(3, ExpandMode.LAZY_EXPAND) result: fail.`);
     }
   }
 }
@@ -5928,7 +6030,7 @@ struct Index {
     Column() {
       Button('add CommonEvent to Text')
         .onClick(() => {
-          this.myNodeController!.addCommonEvent(this.myNodeController!.rootNode!.getParent()!.getPreviousSibling() !)
+          this.myNodeController!.addCommonEvent(this.myNodeController!.rootNode!.getParent()!.getPreviousSibling()!)
         })
       Text('this is a Text')
         .fontSize(16)
@@ -6143,6 +6245,7 @@ export struct TrackNode {
   trackShadow: TrackShadow = new TrackShadow()
 
   @Builder defaultBuilder() {
+    // 空函数，仅演示使用方法。
   }
 
   build() {
@@ -6212,6 +6315,7 @@ export class Track {
   private trackId: number = 0
 
   constructor() {
+    // 空函数，仅演示使用方法。
   }
 
   tag(newTag: string): Track {

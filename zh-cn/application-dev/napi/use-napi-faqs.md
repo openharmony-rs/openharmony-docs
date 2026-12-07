@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "Node-API常见问题汇总入口，按稳定性、内存泄漏、常见基本功能三大类别整理高频问题，提供问题索引和快速跳转，帮助开发者快速定位典型问题。"
+keywords: [Node-API, 常见问题, 稳定性, 内存泄漏, 模块加载, 线程安全, 闪退, napi_ref泄漏, napi_env]
+doctype: faq
+status: active
+---
+
 # Node-API常见问题
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -12,6 +20,7 @@
 3. [napi_value非预期，napi_value创建时类型是napi_function，保存一段时间后napi_value类型发生变化](napi-faq-about-stability.md#napi_value内容产生变化)  
 4. [是否存在获取最新napi_env的方法？](napi-faq-about-stability.md#是否存在获取最新napi_env的方法)  
 5. [napi_add_env_cleanup_hook/napi_remove_env_cleanup_hook调用报错，该如何处理？](napi-faq-about-stability.md#napi_add_env_cleanup_hook调用报错该如何处理)  
+6. [napi_open_handle_scope与napi_close_handle_scope进行生命周期相关开发的典型错误场景](napi-faq-about-stability.md#napi_open_handle_scope与napi_close_handle_scope进行生命周期相关开发典型错误场景)  
 ## 内存泄漏  
 1. [napi_create_reference可以创建对js对象的引用，保持js对象不释放，正常来说使用完需要使用napi_delete_reference进行释放，但怕漏delete导致js对象内存泄漏，当前是否有机制来检查/测试是否有泄漏的napi_reference？](napi-faq-about-memory-leak.md#当前是否有机制来检查是否有泄漏的napi_ref)  
 2. [Node-API开发过程中，遇见内存泄漏问题，要怎么定位解决？](napi-faq-about-memory-leak.md#napi开发过程中遇见内存泄漏问题要怎么定位解决)  
@@ -21,7 +30,7 @@
 1. [模块加载失败，Error message: is not callable NativeModule调用报错？](napi-faq-about-common-basic.md)  
 2. [是否有保序的线程通信推荐写法？](napi-faq-about-common-basic.md#在大量需要调用arkts方法进行通信的场景中如何保证异步任务的有序性)  
 3. [是否存在便捷的NAPI回调ArkTS的方式？](napi-faq-about-common-basic.md#是否存在便捷的回调arkts的方式)  
-4. [如何在C++调用从ArkTS传递过来的function？](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ndk-26)  
+4. [如何在C++调用从ArkTS传递过来的function？](https://developer.huawei.com/consumer/cn/doc/doccenter-dev-faq/ndk-development-faq-0006)  
 5. [如何在遵循 Node-API 单一返回值约束的前提下，安全、高效地将多个返回值（包括结构化数据和指针信息）传递给 ArkTS 运行时环境，并确保数据类型的正确映射与内存管理的安全性？](napi-faq-about-common-basic.md#如何确保数据类型的正确映射与内存管理的安全性)  
 6. [Node-API调用三方so](https://developer.huawei.com/consumer/cn/doc/best-practices/bpta-dynamic-link-library)  
 7. [napi_get_uv_event_loop接口错误码说明](napi-faq-about-common-basic.md#napi_get_uv_event_loop接口错误码说明)  

@@ -45,6 +45,7 @@
 | streamInfo   | [AudioStreamInfo](#audiostreaminfo8)     | 否 | 否 | 音频流信息。<br>**系统能力：** SystemCapability.Multimedia.Audio.Renderer<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
 | rendererInfo | [AudioRendererInfo](#audiorendererinfo8) | 否 | 否 | 音频渲染器信息。<br>**系统能力：** SystemCapability.Multimedia.Audio.Renderer<br>**ArkTS-Dyn起始版本：** 8<br>**ArkTS-Sta起始版本：** 23 |
 | privacyType<sup>10+</sup> | [AudioPrivacyType](arkts-apis-audio-e.md#audioprivacytype10) | 否 | 是 | 表示音频流是否可以被其他应用录制，默认值为0。<br>**系统能力：** SystemCapability.Multimedia.Audio.PlaybackCapture<br>**ArkTS-Dyn起始版本：** 10<br>**ArkTS-Sta起始版本：** 23 |
+| keepActiveOnSilence | boolean | 否 | 是 | 表示是否在静音播放时保持音频通路运行，true表示保持，false表示不保持，默认值为false。在默认情况下，播放静音数据，包括音量为0和输入静音数据，系统会在检测到后停止音频通路和硬件，以达到节省功耗的效果。当恢复有声数据时，系统会立即恢复。但恢复存在短暂耗时，如果应用需要在播放静音数据时保持通路运行，以确保数据输出时间固定，可通过此接口设置关闭。关闭效果仅在音频播放流运行阶段有效。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**系统能力：** SystemCapability.Multimedia.Audio.Renderer<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## InterruptEvent<sup>9+</sup>
 
@@ -336,7 +337,13 @@
 
 > **说明：**
 >
-> 从API version 7开始支持，从API version 9开始废弃，无替代接口。
+> 从API version 7开始支持，从API version 9开始废弃。
+>
+> 申请音频焦点时，建议使用[AudioRendererOptions](arkts-apis-audio-i.md#audiorendereroptions8).rendererInfo替代，[StreamUsage](arkts-apis-audio-e.md#streamusage)决定音频流的焦点策略。
+>
+> 建议使用[on('audioInterrupt')](arkts-apis-audio-AudioRenderer.md#onaudiointerrupt9)接口监听音频焦点事件[InterruptEvent](arkts-apis-audio-i.md#interruptevent9)，替代音频中断事件。
+>
+> 使用已废弃的接口[on('interrupt')](arkts-apis-audio-AudioManager.md#oninterruptdeprecated)不会打断新机制的音频流，也不会收到焦点中断事件。
 
 **ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
 
@@ -346,9 +353,9 @@
 
 | 名称            | 类型                        | 只读 | 可选 | 说明                                                         |
 | --------------- | --------------------------- | ----|---| ------------------------------------------------------------ |
-| streamUsage     | [StreamUsage](arkts-apis-audio-e.md#streamusage) | 否 | 否 | 音频流使用类型。                                             |
-| contentType     | [ContentType](arkts-apis-audio-e.md#contenttypedeprecated) | 否 | 否 | 音频打断媒体类型。                                           |
-| pauseWhenDucked | boolean                     | 否 | 否 | 音频打断时是否可以暂停音频播放。true表示音频播放可以在音频打断期间暂停，false表示音频播放不可以在音频打断期间暂停。 |
+| streamUsage     | [StreamUsage](arkts-apis-audio-e.md#streamusage) | 否 | 否 | 音频流使用类型。<br> **说明：** 从API version 7开始支持，从API version 9开始废弃，建议使用[AudioRendererOptions](arkts-apis-audio-i.md#audiorendereroptions8).rendererInfo替代。 |
+| contentType     | [ContentType](arkts-apis-audio-e.md#contenttypedeprecated) | 否 | 否 | 音频打断媒体类型。<br> **说明：** 从API version 7开始支持，从API version 9开始废弃，建议使用[AudioRendererOptions](arkts-apis-audio-i.md#audiorendereroptions8).rendererInfo替代。 |
+| pauseWhenDucked | boolean                     | 否 | 否 | 音频打断时是否可以暂停音频播放。true表示音频播放可以在音频打断期间暂停，false表示音频播放不可以在音频打断期间暂停。<br> **说明：** 从API version 7开始支持，从API version 9开始废弃，建议使用[InterruptEvent](arkts-apis-audio-i.md#interruptevent9).hintType替代。 |
 
 ## CaptureFilterOptions<sup>(deprecated)</sup>
 

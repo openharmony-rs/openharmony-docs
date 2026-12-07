@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍C/C++下图片区域解码与下采样解码功能，通过cropRegion指定局部解码、desiredSize控制输出尺寸，降低Native层大图处理的内存占用和解码耗时。"
+keywords: [区域解码, 下采样解码, cropRegion, desiredSize, 大图预览, 局部解码, SetCropRegion, 内存优化]
+doctype: guide
+status: active
+---
+
 # 图片区域解码与下采样(C/C++)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -132,7 +140,7 @@
 | IMAGE_CROP_AND_SCALE_STRATEGY_SCALE_FIRST | 1 | 先缩放，再裁剪。 | - |
 | IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST | 2 | 先裁剪，再缩放。 | 推荐使用，可减少解码峰值内存。 |
 
-**推荐使用CROP_FIRST**：先裁剪再缩放可精确控制裁剪区域，保证不同格式解码效果一致。
+**推荐使用IMAGE_CROP_AND_SCALE_STRATEGY_CROP_FIRST**：先裁剪再缩放可精确控制裁剪区域，保证不同格式解码效果一致。
 
 参数详情请参考[Image_CropAndScaleStrategy](../../reference/apis-image-kit/capi-image-source-native-h.md#image_cropandscalestrategy)。
 

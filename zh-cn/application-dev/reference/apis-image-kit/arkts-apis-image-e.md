@@ -21,22 +21,22 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | 名称                   |   值   | 说明              |
 | ---------------------- | ------ | ----------------- |
 | UNKNOWN                | 0      | 未知格式。 <br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 7</br>**ArkTS-Sta起始版本：** 23        |
-| ARGB_8888<sup>18+</sup> | 1 | 颜色信息由透明度（Alpha）与R（Red）、G（Green）、B（Blue）四部分组成，每个部分占8位，总共占32位，按照从高位到低位的顺序存储。该格式当前仅支持PixelMap的接口。</br>**ArkTS-Dyn起始版本：** 18</br>**ArkTS-Sta起始版本：** 23|
-| RGB_565                | 2      | 颜色信息由R（Red）、G（Green）、B（Blue）三部分组成，R占5位，G占6位，B占5位，总共占16位，按照从高位到低位的顺序存储。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 7</br>**ArkTS-Sta起始版本：** 23     |
-| RGBA_8888              | 3      | 颜色信息由R（Red）、G（Green）、B（Blue）与透明度（Alpha）四部分组成，每个部分占8位，总共占32位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_RGBA_8888](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。 <br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 7</br>**ArkTS-Sta起始版本：** 23 |
-| BGRA_8888<sup>9+</sup> | 4      | 颜色信息由B（Blue）、G（Green）、R（Red）与透明度（Alpha）四部分组成，每个部分占8位，总共占32位，按照从高位到低位的顺序存储。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23 |
-| RGB_888<sup>9+</sup>   | 5      | 颜色信息由R（Red）、G（Green）、B（Blue）三部分组成，每个部分占8位，总共占24位，按照从高位到低位的顺序存储。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23   |
-| ALPHA_8<sup>9+</sup>   | 6      | 颜色信息仅包含透明度（Alpha），每个像素占8位，按照从高位到低位的顺序存储。一个或多个像素组成一行像素，每行像素数据按4字节对齐，如果一行像素所占的字节数不是4的整数倍，则在行末填充空白字节以满足对齐要求。 <br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23   |
-| RGBA_F16<sup>9+</sup>  | 7      | 颜色信息由R（Red）、G（Green）、B（Blue）与透明度（Alpha）四部分组成，每个部分占16位，总共占64位，按照从高位到低位的顺序以FP16半精度浮点数的形式存储。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23  |
-| NV21<sup>9+</sup>      | 8      | YVU像素排列，V分量在U分量之前。颜色信息由亮度分量Y和交错排列的色度分量V和U组成，其中Y分量占8位，UV分量因4:2:0采样平均占4位，总共平均占12位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_YUV_420_SP](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23      |
-| NV12<sup>9+</sup>      | 9      | YUV像素排列，U分量在V分量之前。颜色信息由亮度分量Y和交错排列的色度分量U和V组成，其中Y分量占8位，UV分量因4:2:0采样平均占4位，总共平均占12位，按照从高位到低位的顺序存储。 <br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23      |
-| RGBA_1010102<sup>12+</sup> | 10 | 颜色信息由R（Red）、G（Green）、B（Blue）与透明度（Alpha）四部分组成，其中R、G、B分别占10位，透明度占2位，总共占32位，按照从高位到低位的顺序存储。</br>**ArkTS-Dyn起始版本：** 12</br>**ArkTS-Sta起始版本：** 23 |
-| YCBCR_P010<sup>12+</sup> | 11 | 颜色信息由亮度分量Y和色度分量Cb与Cr组成，每个分量有效10位，实际存储时，Y平面每个像素占16位数据（10位有效），UV平面交错排列，每4个像素占32位数据（每色度分量10位有效），平均有效占15位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_YCBCR_P010](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。</br>**ArkTS-Dyn起始版本：** 12</br>**ArkTS-Sta起始版本：** 23  |
-| YCRCB_P010<sup>12+</sup> | 12 | 颜色信息由亮度分量Y和色度分量Cr与Cb组成，每个分量有效10位，实际存储时，Y平面每个像素占16位数据（10位有效），UV平面交错排列，每4个像素占32位数据（每色度分量10位有效），平均有效占15位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_YCRCB_P010](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。</br>**ArkTS-Dyn起始版本：** 12</br>**ArkTS-Sta起始版本：** 23  |
-| Y8 | 14 | 仅包含Y平面（亮度）的单通道灰度格式，每个像素占8位，按照从高位到低位的顺序存储。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。  |
-| ALPHA_U8 | 15 | 颜色信息仅包含透明度（Alpha），每个像素占8位，按照从高位到低位的顺序存储。所有像素紧密排列，不进行对齐。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**卡片能力（仅ArkTS-Dyn）：** 从API版本26.0.0开始，该接口支持在ArkTS卡片中使用。</br>**ArkTS-Dyn起始版本：** 26.0.0</br>**ArkTS-Sta起始版本：** 26.0.0|
-| ALPHA_F16 | 16 | 颜色信息仅包含透明度（Alpha），每个像素占16位，按照从高位到低位的顺序以FP16半精度浮点数的形式存储。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**卡片能力：** 从API版本26.0.0开始，该接口支持在ArkTS卡片中使用。  |
-| ASTC_4x4<sup>18+</sup> | 102 | 存储格式为ASTC 4x4格式，内存使用量仅为RGBA_8888的1/4。该格式仅用于直接显示场景，不支持像素访问或后期处理编辑，不支持仿射变换级联使用。</br>**ArkTS-Dyn起始版本：** 18</br>**ArkTS-Sta起始版本：** 23  |
+| ARGB_8888<sup>18+</sup> | 1 | 颜色信息由透明度（Alpha）与R（Red）、G（Green）、B（Blue）四部分组成，每个部分占8位，总共占32位，按照从高位到低位的顺序存储。该格式当前仅支持PixelMap的接口。<br>每像素占用4字节。</br>**ArkTS-Dyn起始版本：** 18</br>**ArkTS-Sta起始版本：** 23|
+| RGB_565                | 2      | 颜色信息由R（Red）、G（Green）、B（Blue）三部分组成，R占5位，G占6位，B占5位，总共占16位，按照从高位到低位的顺序存储。<br>每像素占用2字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 7</br>**ArkTS-Sta起始版本：** 23     |
+| RGBA_8888              | 3      | 颜色信息由R（Red）、G（Green）、B（Blue）与透明度（Alpha）四部分组成，每个部分占8位，总共占32位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_RGBA_8888](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。<br>每像素占用4字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 7</br>**ArkTS-Sta起始版本：** 23 |
+| BGRA_8888<sup>9+</sup> | 4      | 颜色信息由B（Blue）、G（Green）、R（Red）与透明度（Alpha）四部分组成，每个部分占8位，总共占32位，按照从高位到低位的顺序存储。<br>每像素占用4字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23 |
+| RGB_888<sup>9+</sup>   | 5      | 颜色信息由R（Red）、G（Green）、B（Blue）三部分组成，每个部分占8位，总共占24位，按照从高位到低位的顺序存储。<br>每像素占用3字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23   |
+| ALPHA_8<sup>9+</sup>   | 6      | 颜色信息仅包含透明度（Alpha），每个像素占8位，按照从高位到低位的顺序存储。一个或多个像素组成一行像素，每行像素数据按4字节对齐，如果一行像素所占的字节数不是4的整数倍，则在行末填充空白字节以满足对齐要求。<br>每像素占用1字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23   |
+| RGBA_F16<sup>9+</sup>  | 7      | 颜色信息由R（Red）、G（Green）、B（Blue）与透明度（Alpha）四部分组成，每个部分占16位，总共占64位，按照从高位到低位的顺序以FP16半精度浮点数的形式存储。<br>每像素占用8字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23  |
+| NV21<sup>9+</sup>      | 8      | YVU像素排列，V分量在U分量之前。颜色信息由亮度分量Y和交错排列的色度分量V和U组成，其中Y分量占8位，UV分量因4:2:0采样平均占4位，总共平均占12位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_YUV_420_SP](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。<br>每像素占用1.5字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 </br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23      |
+| NV12<sup>9+</sup>      | 9      | YUV像素排列，U分量在V分量之前。颜色信息由亮度分量Y和交错排列的色度分量U和V组成，其中Y分量占8位，UV分量因4:2:0采样平均占4位，总共平均占12位，按照从高位到低位的顺序存储。<br>每像素占用1.5字节。<br>**卡片能力（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在ArkTS卡片中使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。</br>**ArkTS-Dyn起始版本：** 9</br>**ArkTS-Sta起始版本：** 23      |
+| RGBA_1010102<sup>12+</sup> | 10 | 颜色信息由R（Red）、G（Green）、B（Blue）与透明度（Alpha）四部分组成，其中R、G、B分别占10位，透明度占2位，总共占32位，按照从高位到低位的顺序存储。<br>每像素占用4字节。</br>**ArkTS-Dyn起始版本：** 12</br>**ArkTS-Sta起始版本：** 23 |
+| YCBCR_P010<sup>12+</sup> | 11 | 颜色信息由亮度分量Y和色度分量Cb与Cr组成，每个分量有效10位，实际存储时，Y平面每个像素占16位数据（10位有效），UV平面交错排列，每4个像素占32位数据（每色度分量10位有效），平均有效占15位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_YCBCR_P010](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。<br>每像素占用3字节。</br>**ArkTS-Dyn起始版本：** 12</br>**ArkTS-Sta起始版本：** 23  |
+| YCRCB_P010<sup>12+</sup> | 12 | 颜色信息由亮度分量Y和色度分量Cr与Cb组成，每个分量有效10位，实际存储时，Y平面每个像素占16位数据（10位有效），UV平面交错排列，每4个像素占32位数据（每色度分量10位有效），平均有效占15位，按照从高位到低位的顺序存储。对应[相机服务CameraFormat中的CAMERA_FORMAT_YCRCB_P010](../apis-camera-kit/arkts-apis-camera-e.md#cameraformat)。<br>每像素占用3字节。</br>**ArkTS-Dyn起始版本：** 12</br>**ArkTS-Sta起始版本：** 23  |
+| Y8 | 14 | 仅包含Y平面（亮度）的单通道灰度格式，每个像素占8位，按照从高位到低位的顺序存储。<br>每像素占用1字节。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。  |
+| ALPHA_U8 | 15 | 颜色信息仅包含透明度（Alpha），每个像素占8位，按照从高位到低位的顺序存储。所有像素紧密排列，不进行对齐。<br>每像素占用1字节。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**卡片能力（仅ArkTS-Dyn）：** 从API版本26.0.0开始，该接口支持在ArkTS卡片中使用。</br>**ArkTS-Dyn起始版本：** 26.0.0</br>**ArkTS-Sta起始版本：** 26.0.0|
+| ALPHA_F16 | 16 | 颜色信息仅包含透明度（Alpha），每个像素占16位，按照从高位到低位的顺序以FP16半精度浮点数的形式存储。<br>每像素占用2字节。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**卡片能力：** 从API版本26.0.0开始，该接口支持在ArkTS卡片中使用。  |
+| ASTC_4x4<sup>18+</sup> | 102 | 存储格式为ASTC 4x4格式，内存使用量仅为RGBA_8888的1/4。该格式仅用于直接显示场景，不支持像素访问或后期处理编辑，不支持仿射变换级联使用。<br>每像素占用1字节。</br>**ArkTS-Dyn起始版本：** 18</br>**ArkTS-Sta起始版本：** 23  |
 
 ## AlphaType<sup>9+</sup>
 
@@ -81,8 +81,9 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | LINEAR_MAP    | 4    | 线性图（Linear Map）。<br>以线性方式记录光照、颜色或其他视觉要素，为图像处理提供补充信息。<br>可用于视觉效果增强与色彩后期处理。  |
 | FRAGMENT_MAP  | 5    | 水印裁剪图（Fragment Map）。<br>记录原图中被水印遮挡的区域，可能是从原图裁剪得到，也可能只是填充特定数值的像素数据作为占位符。<br>可用于水印移除、原图恢复等场景。 |
 | LHDR_GAINMAP  | 10    | 特殊增益图（LHDR Gain Map）。<br>**起始版本：** 26.0.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| OXY_MAP       | 11    | 血氧图（Oxygen Map）。<br>记录人脸区域像素的血氧饱和度。<br>可用于肤质分析，当前仅作为相机拍照流程的中间结果，不支持用于编解码。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。|
+| MEL_MAP       | 12    | 色斑图（Melanin Map）。<br>记录人脸区域的色斑分布。<br>可用于肤质分析，当前仅作为相机拍照流程的中间结果，不支持用于编解码。<br>**起始版本：** 26.0.1<br>**模型约束：** 此接口仅可在Stage模型下使用。|
 | DISPARITY_MAP | 13    | 视差图（Disparity Map）。<br>用于存储每个像素在双目/多视图图像间的水平位置偏移量（视差），其值与像素到摄像头的距离成反比，视差越大表示物体越近，视差越小表示越远，结合相机基线与焦距可转换为深度图。<br>可用于立体匹配、深度估计、3D重建、背景分离和场景理解等任务。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。|
-
 
 ## MetadataType<sup>13+</sup>
 
@@ -645,9 +646,9 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | 名称  |   值   | 说明        |
 | ----- | ------ | ----------- |
 | YUV_Y | 1      | 亮度信息。  |
-| YUV_U | 2      | 色度信息。  |
-| YUV_V | 3      | 色度信息。  |
-| JPEG  | 4      | JPEG 类型。 |
+| YUV_U | 2      | 蓝色色度分量信息。  |
+| YUV_V | 3      | 红色色度分量信息。  |
+| JPEG  | 4      | JPEG类型。 |
 
 ## DecodingDynamicRange<sup>12+</sup>
 
@@ -756,7 +757,7 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 ## AllocatorType<sup>15+</sup>
 
-表示用于图像解码的内存类型的枚举。开发者可根据场景选择合适的内存申请类型。
+表示用于解码后图像的内存分配类型的枚举。开发者可根据场景选择合适的内存分配类型。
 
 **系统能力：** SystemCapability.Multimedia.Image.Core
 
@@ -766,9 +767,9 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 
 | 名称         | 值   | 说明                               |
 | ------------ | ---- | ---------------------------------- |
-| AUTO         | 0    | 系统决定内存申请类型。     |
+| AUTO         | 0    | 系统决定内存分配类型。系统会根据图像类型、图像大小、平台能力等选择内存类型。 |
 | DMA          | 1    | 使用DMA（Direct Memory Access，直接内存访问）的内存类型，适用于对解码及渲染性能有较高要求的场景。根据设备硬件的差异可能会在每行像素的末尾产生用于内存对齐的空白填充字节。            |
-| SHARE_MEMORY | 2    | 使用共享内存（Share Memory）的内存类型。 |
+| SHARE_MEMORY | 2    | 使用共享内存（Shared Memory）的内存类型。 |
 
 ## Orientation<sup>23+</sup>
 
@@ -850,3 +851,21 @@ Image Kit提供的枚举类型集合，涵盖图片像素格式、图片格式�
 | ALTERNATE_ARRAY | 4    | 备选数组类型。序列化时，此类型在XMP元数据中的格式为\<rdf:Alt>。          |
 | ALTERNATE_TEXT  | 5    | 多语言文本类型。序列化时，此类型为XMP格式的xml:lang限定符组成的备选数组。 |
 | STRUCTURE       | 6    | 结构体类型。不同于数组元素，结构体字段可以属于不同的命名空间。            |
+
+## PurgeableMode
+
+解码创建PixelMap时请求的可回收内存（purgeable memory）模式。
+
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Multimedia.Image.ImageSource
+
+**ArkTS-Dyn起始版本：** 26.1.0
+ 
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称    | 值   | 说明 |
+| ------- | ---- | ---- |
+| NONE    | 0    | 不请求关联可回收内存（purgeable memory）。 |
+| REBUILD | 1    | 请求关联可回收内存。PixelMap内容被系统回收后，可通过重新解码恢复。关联失败不影响解码成功，仍返回未关联可回收内存的PixelMap。关联成功后，可回收内存的Pin计数初始值为1。首次使用结束后，应调用一次[unpinPurgeableMemory](arkts-apis-image-PixelMap.md#unpinpurgeablememory)释放该计数。关联条件和回退行为见[purgeableMode](arkts-apis-image-i.md#decodingoptions7)。 |

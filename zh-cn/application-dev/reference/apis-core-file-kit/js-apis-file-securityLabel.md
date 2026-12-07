@@ -1,9 +1,9 @@
 # @ohos.file.securityLabel (数据标签)
 <!--Kit: Core File Kit-->
 <!--Subsystem: FileManagement-->
-<!--Owner: @wangke25; @gsl_1234; @wuchengjun5-->
-<!--Designer: @gsl_1234; @wangke25-->
-<!--Tester: @liuhonggang123; @yue-ye2; @juxiaopang-->
+<!--Owner: @bao-yangyang; @maokelong95-->
+<!--Designer: @Hun_Dun-->
+<!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
 
 该模块提供文件数据安全等级的相关功能：向应用程序提供查询、设置文件数据安全等级的ArkTS接口。该功能可以帮助应用实现对不同安全等级文件的分级管理和访问控制，解决数据安全管控的需求，提升应用的数据安全合规性。
@@ -20,22 +20,7 @@ import { securityLabel } from '@kit.CoreFileKit';
 
 ## 使用说明
 
-使用该功能模块对文件/目录进行操作前，需要先获取其应用沙箱路径，获取方式及其接口用法请参考：
-
-
-  ```ts
-  import { UIAbility } from '@kit.AbilityKit';
-  import { window } from '@kit.ArkUI';
-
-  export default class EntryAbility extends UIAbility {
-    onWindowStageCreate(windowStage: window.WindowStage) {
-      let context = this.context;
-      let pathDir = context.filesDir;
-    }
-  }
-  ```
-
-使用该功能模块对文件/目录进行操作前，需要先获取其应用沙箱路径，获取方式及其接口用法请参考：[应用上下文Context-获取应用文件路径](../../application-models/application-context-stage.md#获取应用文件路径)。
+使用该功能模块对文件/目录进行操作前，需要先获取其应用沙箱路径pathDir，获取沙箱路径的方式及其接口用法可参考：[应用上下文Context-获取应用文件路径](../../application-models/application-context-stage.md#获取应用文件路径)。
 
 ## DataLevel
 
@@ -190,7 +175,11 @@ securityLabel.setSecurityLabelSync(filePath, "s0");
 
 getSecurityLabel(path:string):Promise&lt;string&gt;
 
-获取文件或目录的数据安全等级。若未设置过数据安全等级则默认返回“s3”。使用Promise异步回调。
+获取文件或目录的数据安全等级。若未设置过数据安全等级或指定的文件或目录不存在则默认返回“s3”。使用Promise异步回调。
+
+> **说明：**
+>
+> 指定路径的文件或目录不存在时，本接口不会抛出异常。建议在[fileIo.access](js-apis-file-fs.md#fileioaccess) /[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync)为真的条件语句内使用该函数。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -237,7 +226,11 @@ getSecurityLabel(path:string):Promise&lt;string&gt;
 
 getSecurityLabel(path:string, callback:AsyncCallback&lt;string&gt;): void
 
-获取文件或目录的数据安全等级。若未设置过数据安全等级则默认返回“s3”。使用callback异步回调。
+获取文件或目录的数据安全等级。若未设置过数据安全等级或指定的文件或目录不存在则默认返回“s3”。使用callback异步回调。
+
+> **说明：**
+>
+> 指定路径的文件或目录不存在时，本接口不会抛出异常。建议在[fileIo.access](js-apis-file-fs.md#fileioaccess) /[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync)为真的条件语句内使用该函数。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
@@ -246,7 +239,7 @@ getSecurityLabel(path:string, callback:AsyncCallback&lt;string&gt;): void
   | 参数名   | 类型                        | 必填 | 说明                       |
   | -------- | --------------------------- | ---- | -------------------------- |
   | path     | string                      | 是   | 文件或目录的应用沙箱路径。                  |
-  | callback | AsyncCallback&lt;string&gt; | 是   | 回调函数，返回数据安全等级。 |
+  | callback | AsyncCallback&lt;string&gt; | 是   | 回调函数。当获取文件或目录的数据安全等级，err为undefined，type为获取到的数据安全等级；否则为错误对象。 |
 
 **错误码：**
 
@@ -281,7 +274,11 @@ getSecurityLabel(path:string, callback:AsyncCallback&lt;string&gt;): void
 
 getSecurityLabelSync(path:string):string
 
-以同步方法获取文件或目录的数据安全等级。若未设置过数据安全等级则默认返回“s3”。
+以同步方法获取文件或目录的数据安全等级。若未设置过数据安全等级或指定的文件或目录不存在则默认返回“s3”。
+
+> **说明：**
+>
+> 指定路径的文件或目录不存在时，本接口不会抛出异常。建议在[fileIo.access](js-apis-file-fs.md#fileioaccess) /[fileIo.accessSync](js-apis-file-fs.md#fileioaccesssync)为真的条件语句内使用该函数。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 

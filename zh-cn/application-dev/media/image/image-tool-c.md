@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API读取和编辑图片Exif信息，包括拍摄时间、方向、焦距、地理位置等属性，适用于Native层图库、相机等获取或修正拍摄元数据的场景。"
+keywords: [Image_NativeModule, C API Exif信息, 图片元数据, 拍摄参数, GPS信息, 旋转方向, 焦距, OH_ImageSourceNative]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule读取和编辑图片Exif信息
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -28,7 +36,7 @@ Exif信息的读取与编辑相关C API如下，详细介绍请参考[image_sour
 
 | 接口 | 说明 |
 | -------- | -------- |
-| [OH_ImageSourceNative_GetImageProperty()](../../reference/apis-image-kit/capi-image-source-native-h.md#oh_imagesourcenative_getimageproperty) | 获取指定属性键的Exif信息。 |
+| [OH_ImageSourceNative_GetImagePropertyWithNull()](../../reference/apis-image-kit/capi-image-source-native-h.md#oh_imagesourcenative_getimagepropertywithnull) | 获取指定属性键的Exif信息。 |
 | [OH_ImageSourceNative_ModifyImageProperty()](../../reference/apis-image-kit/capi-image-source-native-h.md#oh_imagesourcenative_modifyimageproperty) | 修改指定属性键的Exif信息。 |
 
 ## 注意事项
@@ -140,7 +148,7 @@ target_link_libraries(entry PUBLIC libhilog_ndk.z.so libimage_source.so)
            OH_LOG_ERROR(LOG_APP, "GetImageProperty napi_get_cb_info failed!");
            return GetJsResult(env, IMAGE_BAD_PARAMETER);
        }
-       // 修改指定属性键的值。
+       // 获取指定属性键的值。
        char key[MAX_STRING_LENGTH] = {0};
        size_t keySize = 0;
        if (napi_get_value_string_utf8(env, argValue[0], key, sizeof(key), &keySize) != napi_ok) {

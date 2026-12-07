@@ -1,7 +1,7 @@
 # @ohos.arkui.componentUtils (componentUtils)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -27,7 +27,7 @@ import { componentUtils } from '@kit.ArkUI';
 
 getRectangleById(id: string): ComponentInfo
 
-根据组件ID获取组件实例对象，通过组件实例对象将获取的坐标位置和大小同步返回给开发者。
+根据组件ID获取组件的大小、位置及变换信息，并将结果同步返回给开发者。
 
 > **说明：**
 >
@@ -93,7 +93,7 @@ let modePosition:componentUtils.ComponentInfo = componentUtils.getRectangleById(
 | translate      | [TranslateResult](#translateresult)| 否       | 否     | 组件平移信息。                |
 | scale          | [ScaleResult](#scaleresult) | 否       | 否     | 组件缩放信息。                |
 | rotate         | [RotateResult](#rotateresult) | 否       | 否     | 组件旋转信息。                |
-| transform      | [Matrix4Result](#matrix4result) | 否       | 否     | 仿射矩阵信息，根据入参创建的四阶矩阵对象。  |
+| transform      | [Matrix4Result](#matrix4result) | 否       | 否     | 仿射矩阵信息，为长度为16的number数组。  |
 
 ### Size 
 
@@ -229,11 +229,11 @@ import { matrix4, componentUtils } from '@kit.ArkUI';
 @Entry
 @Component
 struct Utils {
-  @State x: number = 120;
-  @State y: number = 10;
-  @State z: number = 100;
+  @State translateX: number = 120;
+  @State translateY: number = 10;
+  @State translateZ: number = 100;
   @State value: string = '';
-  private matrix1 = matrix4.identity().translate({ x: this.x, y: this.y, z: this.z });
+  private matrix1 = matrix4.identity().translate({ x: this.translateX, y: this.translateY, z: this.translateZ });
 
   build() {
     Column() {
@@ -252,7 +252,7 @@ struct Utils {
         })
         .width(300)
         .height(100)
-        .key("image_01")
+        .id("image_01")
       Button('getRectangleById')
         .onClick(() => {
           this.value = JSON.stringify(this.getUIContext()

@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用XMPMetadata读取和编辑JPEG、PNG、GIF等格式图片的XMP元数据，支持通过XMP路径语法读写标签，适用于管理图片版权、作者等结构化元数据信息。"
+keywords: [XMP元数据, XMPMetadata, 可扩展元数据平台, JPEG, PNG, GIF, DNG, TIFF, 标签读写]
+doctype: guide
+status: active
+---
+
 # 读取和编辑图片XMP元数据
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -252,13 +260,13 @@ async createStructAndOperateMembers(xmpMetadata: image.XMPMetadata): Promise<voi
 ``` TypeScript
 async setAndGetQualifierValue(xmpMetadata: image.XMPMetadata): Promise<void> {
   try {
-    // 设置主标签 book:bookTitle
+    // 设置主标签 book:bookTitle。
     await xmpMetadata.setValue('book:bookTitle', image.XMPTagType.STRING, 'My Book Title');
-    // 为主标签添加限定符 book:lastUpdated
+    // 为主标签添加限定符 book:lastUpdated。
     await xmpMetadata.setValue('book:bookTitle/?book:lastUpdated', image.XMPTagType.STRING, '2024-01-15');
     console.info('Succeeded in setting tag and qualifier.');
 
-    // 获取限定符的值
+    // 获取限定符的值。
     let qualifierTag: image.XMPTag | null = await xmpMetadata.getTag('book:bookTitle/?book:lastUpdated');
     console.info(`book:bookTitle/?book:lastUpdated: ${qualifierTag?.value}`);
   } catch (error) {

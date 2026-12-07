@@ -229,7 +229,7 @@ java -jar app_unpacking_tool.jar --mode appqf --appqf-path <path> --out-path <pa
 | label                          | String  | 标识应用的label。  | NA          |
 | description                    | String  | 标识应用的描述信息。    | Stage模型新增。   |
 | minCompatibleVersionCode       | int     | 标识应用能够兼容的最低版本号。  | NA          |
-| distributedNotificationEnabled | boolean | 标记该应用是否开启分布式通知。true表示开启，false表示不开启。   | Stage模型新增。   |
+| distributedNotificationEnabled | boolean | 标识该应用是否开启分布式通知。true表示开启，false表示不开启。   | Stage模型新增。   |
 | bundleType                     | String  | 标识bundle的类型，取值：<br/>- app：应用。<br/>- atomicService：原子化服务。 <br/>- shared：应用间共享库。 | NA   |
 | compileSdkVersion              | String  | 标识编译该应用时使用的sdk版本。   | 仅限API10及以后的应用。   |
 | compileSdkType                 | String  | 标识编译该应用时使用的sdk类别。   | 仅限API10及以后的应用。   |
@@ -288,6 +288,8 @@ java -jar app_unpacking_tool.jar --mode appqf --appqf-path <path> --out-path <pa
 | originalSize         | long                        | 标识HAP包的原始大小，单位字节。         | NA             |
 | isModuleAbcCompressed  | boolean                   | 标识[modules.abc](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-compile-build)文件是否为压缩状态。true表示压缩状态，false表示非压缩状态。         | NA             |
 | skillProfiles    | List\<[SkillProfileInfo](#skillprofileinfo)\>  | 标识当前模块的技能配置信息列表，用于定义AI代理的技能能力。   | 从API版本26.0.0开始支持。  |
+| anyOfDeviceFeatures  | Map\<String, List\<String>> | 标识当前模块运行所需要的特定的设备特性，满足设备任一特性即可。 | 从API版本26.1.0开始支持。 |
+| alternateModule      | boolean                     | 标识当前模块是否为备用包。true表示是备用包，false表示不是备用包。 | 对应Stage模型中module结构体中的alternateModule字段。从API版本26.1.0开始支持。 |
 <!--RP1--><!--RP1End-->
 
 ### AbilityInfo结构体信息
@@ -491,9 +493,10 @@ java -jar app_unpacking_tool.jar --mode appqf --appqf-path <path> --out-path <pa
 | 字段                | 类型                     | 描述                                                         | 备注        |
 | ------------------- | -------------------------| ------------------------------------------------------------ |-----------|
 | name                | String                   | 标识forms的名称。                                              | NA        |
+| formManagerAnimatedImages | List\<String> | 标识卡片动态图片资源的解析结果列表，资源未命中时保留原始引用。 | 仅Stage模型支持。缺字段或空数组时返回空列表。从API版本26.1.0开始支持。|
 | type                | String                   | 标签标识卡片的类型。                                           | NA        |
 | updateEnabled       | boolean                  | 标识该卡片是否支持定时刷新。true表示支持，false表示不支持。                                   | NA        |
-| scheduledUpdateTime | String                   | 标签标识卡片顶点刷新的时间，采用24小时计数，精确到分钟。       | NA        |
+| scheduledUpdateTime | String                   | 标签标识卡片定时刷新的时间，采用24小时计数，精确到分钟。       | NA        |
 | updateDuration      | int                      | 标识卡片定时刷新的更新频率，单位为30分钟，取值为30的倍数值。   | NA        |
 | supportDimensions   | List\<String>            | 标识卡片外观规格，取值为”1 * 2“，”2 * 2“，”2 * 4“，”4 * 4“。   | NA        |
 | defaultDimension    | String                   | 标识卡片默认外观规格，取值必须在supportDimensions配置的列表中。 | NA        |

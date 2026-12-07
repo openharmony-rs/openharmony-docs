@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍使用Node-API接口进行Date相关开发，包括创建和获取ArkTS Date对象，实现Node-API模块与ArkTS之间的日期数据转换和处理。"
+keywords: [Node-API, Date, 日期, 时间, napi_create_date, napi_get_date_value, 日期转换, 毫秒数]
+doctype: guide
+status: active
+---
+
 # 使用Node-API接口进行Date相关开发
 <!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -146,7 +154,7 @@ cpp部分代码
 // napi_is_date
 static napi_value IsDate(napi_env env, napi_callback_info info)
 {
-    // 接受一个入参
+    // 接收一个入参
     size_t argc = 1;
     napi_value args[1] = {nullptr};
     napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);

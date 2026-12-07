@@ -48,6 +48,8 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
+**设备行为差异**：在PC/2in1设备上，该接口允许AppServiceExtensionAbility从后台启动UIAbility。从API版本26.1.0开始，在手机和平板设备上从后台调用该接口时，若未通过后台启动权限校验，则返回201错误码。
+
 **ArkTS-Dyn起始版本：** 20
 
 **ArkTS-Sta起始版本：** 23
@@ -71,7 +73,7 @@ startAbility(want: Want, options?: StartOptions): Promise&lt;void&gt;
 
 | 错误码ID | 错误信息 |
 | ------- | -------- |
-| 201 | The application does not have permission to call the interface. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
 | 16000001 | The specified ability does not exist. |
 | 16000002 | Incorrect ability type. |
 | 16000004 | Cannot start an invisible component. |
@@ -137,6 +139,10 @@ connectServiceExtensionAbility(want: Want, callback: ConnectOptions): number
 
 将当前AppServiceExtensionAbility连接到一个ServiceExtensionAbility（ServiceExtensionAbility仅支持由系统应用开发，三方应用可连接），通过ConnectOptions的onConnect回调返回的remote对象与ServiceExtensionAbility通信，以使用ServiceExtensionAbility对外提供的能力。可使用返回的connectionID调用disconnectServiceExtensionAbility()断开连接。
 
+> **说明：**
+>
+> 该接口不支持连接分身应用的ServiceExtensionAbility。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **ArkTS-Dyn起始版本：** 20
@@ -170,6 +176,7 @@ connectServiceExtensionAbility(want: Want, callback: ConnectOptions): number
 | 16000008 | The crowdtesting application expires. |
 | 16000011 | The context does not exist. |
 | 16000050 | Internal error. |
+| 16000073 | The app clone index is invalid. |
 
 **示例：**
 

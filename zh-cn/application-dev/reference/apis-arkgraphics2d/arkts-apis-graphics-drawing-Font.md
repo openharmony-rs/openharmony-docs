@@ -2,7 +2,7 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
+<!--Owner: @dreamyhhh-->
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
@@ -113,7 +113,7 @@ ArkTS-Sta: getSkewX(): double
 import { drawing } from '@kit.ArkGraphics2D';
 
 let font: drawing.Font = new drawing.Font();
-font.setSkewX(-1.0);
+font.setSkewX(-1);
 console.info("values=" + font.getSkewX());
 ```
 
@@ -175,7 +175,7 @@ ArkTS-Sta: getScaleX(): double
 import { drawing } from '@kit.ArkGraphics2D';
 
 let font: drawing.Font = new drawing.Font();
-font.setScaleX(2.0);
+font.setScaleX(2);
 console.info("values=" + font.getScaleX());
 ```
 
@@ -388,7 +388,7 @@ ArkTS-Sta: setSize(textSize: double): void
 import { drawing } from '@kit.ArkGraphics2D';
 
 let font = new drawing.Font();
-font.setSize(5.0);
+font.setSize(5);
 ```
 
 ## getSize
@@ -419,7 +419,7 @@ ArkTS-Sta: getSize(): double
 import { drawing } from '@kit.ArkGraphics2D';
 
 let font = new drawing.Font();
-font.setSize(5.0);
+font.setSize(5);
 let fontSize = font.getSize();
 ```
 
@@ -553,7 +553,7 @@ ArkTS-Sta: measureText(text: string, encoding: TextEncoding): double
 
 | 类型   | 说明             |
 | ------ | ---------------- |
-| ArkTS-Dyn: number<br/>ArkTS-Sta: double | 文本的宽度，浮点数。 |
+| ArkTS-Dyn: number<br/>ArkTS-Sta: double | 文本的宽度，浮点数。单位为物理像素px。 |
 
 **错误码：**
 
@@ -570,6 +570,42 @@ import { drawing } from '@kit.ArkGraphics2D';
 
 let font = new drawing.Font();
 font.measureText("drawing", drawing.TextEncoding.TEXT_ENCODING_UTF8);
+```
+
+## measureTextWithFallback
+
+measureTextWithFallback(text: string, encoding: TextEncoding): number
+
+测量文本的宽度，支持字体回退。若当前字型的字体不支持文本中的某些字符（无对应字形）时，会自动从系统字体中查找能支持该字符的回退字体，并使用回退字体测量该字符宽度；若未找到回退字体，则仍使用当前字型的字体进行测量。
+
+**ArkTS模式：** 此接口仅支持ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| text | string | 是 | 待测量的文本内容，将按encoding指定的编码方式进行解析。 |
+| encoding | [TextEncoding](arkts-apis-graphics-drawing-e.md#textencoding) | 是 | 指定文本的编码格式。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| number | 返回包含回退字体的文本宽度，浮点数。单位为物理像素px。 |
+
+**示例：**
+
+```ts
+import { drawing } from '@kit.ArkGraphics2D';
+
+let font = new drawing.Font();
+font.measureTextWithFallback("drawing", drawing.TextEncoding.TEXT_ENCODING_UTF8);
 ```
 
 ## measureSingleCharacter<sup>12+</sup>
@@ -598,7 +634,7 @@ ArkTS-Sta: measureSingleCharacter(text: string): double
 
 | 类型   | 说明             |
 | ------ | ---------------- |
-| ArkTS-Dyn: number<br/>ArkTS-Sta: double | 字符的宽度，浮点数。 |
+| ArkTS-Dyn: number<br/>ArkTS-Sta: double | 字符的宽度，浮点数。单位为物理像素px。 |
 
 **错误码：**
 
@@ -617,7 +653,6 @@ import { drawing } from '@kit.ArkGraphics2D';
 
 class DrawingRenderNode extends RenderNode {
   draw(context : DrawContext) {
-    const canvas = context.canvas;
     const font = new drawing.Font();
     font.setSize(20);
     let width = font.measureSingleCharacter("你");
@@ -667,7 +702,7 @@ ArkTS-Sta: measureSingleCharacterWithFeatures(text: string, features: Array\<Fon
 
 | 类型   | 说明             |
 | ------ | ---------------- |
-| ArkTS-Dyn: number<br/>ArkTS-Sta: double | 字符的宽度，浮点数，单位为px。 |
+| ArkTS-Dyn: number<br/>ArkTS-Sta: double | 字符的宽度，浮点数。单位为物理像素px。 |
 
 **错误码：**
 
@@ -688,7 +723,7 @@ class DrawingRenderNode extends RenderNode {
     const font = new drawing.Font();
     font.setSize(20);
     let fontFeatures : Array<drawing.FontFeature> = [];
-    fontFeatures.push({name: 'calt', value: 0.0});
+    fontFeatures.push({name: 'calt', value: 0});
     let width = font.measureSingleCharacterWithFeatures("你", fontFeatures);
   }
 }
@@ -747,7 +782,7 @@ class DrawingRenderNode extends RenderNode {
 }
 ```
 
-ArkTs-Sta示例：
+ArkTS-Sta示例：
 ```ts
 import { RenderNode, DrawContext } from '@kit.ArkUI';
 import { common2D, drawing } from '@kit.ArkGraphics2D';
@@ -1197,13 +1232,13 @@ ArkTS-Sta: getWidths(glyphs: Array\<int>): Array\<double> | undefined
 
 | 参数名   | 类型                  | 必填 | 说明   |
 | -------- | --------------------- | ---- | ------ |
-| glyphs | ArkTS-Dyn: Array\<number><br/>ArkTS-Sta: Array\<int> | 是   | 字形索引数组，可由[textToGlyphs](#texttoglyphs12)生成。 |
+| glyphs | ArkTS-Dyn: Array\<number><br/>ArkTS-Sta: Array\<int> | 是   | 字形索引数组，可由[textToGlyphs](#texttoglyphs12)生成。针对搭载<!--RP1-->OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。 |
 
 **返回值：**
 
 | 类型   | 说明             |
 | ------ | ---------------- |
-| ArkTS-Dyn: Array\<number><br/>ArkTS-Sta: Array\<double> \| undefined | 返回字形宽度数组，浮点数，单位为物理像素px。获取失败时返回undefined。 |
+| ArkTS-Dyn: Array\<number><br/>ArkTS-Sta: Array\<double> \| undefined | 返回字形宽度数组，浮点数。单位为物理像素px。获取失败时返回undefined。 |
 
 **错误码：**
 
@@ -1223,9 +1258,9 @@ let font: drawing.Font = new drawing.Font();
 let text: string = 'hello world';
 let glyphs: number[] = font.textToGlyphs(text);
 let fontWidths: Array<number> = font.getWidths(glyphs);
-for (let index = 0; index < fontWidths.length; index++) {
-  console.info("get fontWidths[", index, "]:", fontWidths[index]);
-}
+fontWidths.forEach((fontWidth, index) => {
+  console.info("get fontWidths[", index, "]:", fontWidth);
+});
 ```
 
 ArkTS-Sta示例：
@@ -1304,6 +1339,69 @@ if (glyphs != undefined) {
 }
 ```
 
+## textToGlyphsWithFallback
+
+textToGlyphsWithFallback(text: string, glyphCount?: number): Array\<TypefaceFallbackInfo>
+
+将文本转换为字形索引，支持字体回退。若当前字型的字体不支持文本中的某些字符（无对应字形）时，会自动从系统字体中查找能支持该字符的回退字体，并使用回退字体的字形索引；若未找到回退字体，则仍使用当前字型字体的notdef占位字形。
+
+**ArkTS模式：** 此接口仅支持ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Graphics.Drawing
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| text | string | 是 | 待转换为字形索引的文本字符串。 |
+| glyphCount | number | 否 | 文本表示的字符数量，该参数为整数。传入时必须与[countText](#counttext12)获取的值相等，不传入时默认为text表示的字符数量。传入浮点数，按照向下取整处理。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| --- | --- |
+| Array\<[TypefaceFallbackInfo](arkts-apis-graphics-drawing-i.md#typefacefallbackinfo)> | 返回字体回退信息数组。数组中的每个元素包含使用相同回退字体的字形索引数组。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[图形绘制与显示错误码](errorcode-drawing.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | --------------------------------------------|
+| 25900001 | Parameter error. Possible causes: Incorrect parameter range. |
+
+**示例：**
+
+```ts
+import { RenderNode, DrawContext } from '@kit.ArkUI';
+import { common2D, drawing } from '@kit.ArkGraphics2D';
+
+class DrawingRenderNode extends RenderNode {
+  draw(context : DrawContext) {
+    const canvas = context.canvas;
+    let font : drawing.Font = new drawing.Font();
+    let text : string = 'hello world';
+    let infos : Array<drawing.TypefaceFallbackInfo> = font.textToGlyphsWithFallback(text);
+    console.info("drawing textToGlyphsWithFallback infos length = " + infos.length );
+    let offset = 0;
+    infos.forEach((run) => {
+      font.setTypeface(run.typeface);
+      let positions: Array<common2D.Point> = [];
+      let glyphWidths = font.getWidths(run.glyphIds);
+      glyphWidths.forEach((glyphWidth) => {
+        positions.push({x: offset, y: 80});
+        offset += glyphWidth;
+      });
+      canvas.drawGlyphs(run.glyphIds, 0, positions, 0, run.glyphIds.length, font);
+    });
+  }
+}
+```
+
 ## getBounds<sup>18+</sup>
 
 ArkTS-Dyn: getBounds(glyphs: Array\<number>): Array\<common2D.Rect>
@@ -1324,7 +1422,7 @@ ArkTS-Sta: getBounds(glyphs: Array\<int>): Array\<common2D.Rect> | undefined
 
 | 参数名   | 类型                  | 必填 | 说明   |
 | -------- | --------------------- | ---- | ------ |
-| glyphs | ArkTS-Dyn: Array\<number><br/>ArkTS-Sta: Array\<int> | 是   | 字形索引数组，可由[textToGlyphs](#texttoglyphs12)生成。 |
+| glyphs | ArkTS-Dyn: Array\<number><br/>ArkTS-Sta: Array\<int> | 是   | 字形索引数组，可由[textToGlyphs](#texttoglyphs12)生成。针对搭载<!--RP1-->OpenHarmony7.1<!--RP1End-->及以上版本的设备，限制数组长度上限为9000000。 |
 
 **返回值：**
 
@@ -1342,10 +1440,10 @@ let font: drawing.Font = new drawing.Font();
 let text: string = 'hello world';
 let glyphs: number[] = font.textToGlyphs(text);
 let fontBounds: Array<common2D.Rect> = font.getBounds(glyphs);
-for (let index = 0; index < fontBounds.length; index++) {
-  console.info("get fontWidths[", index, "] left:", fontBounds[index].left, " top:", fontBounds[index].top,
-    " right:", fontBounds[index].right, " bottom:", fontBounds[index].bottom);
-}
+fontBounds.forEach((fontBound, index) => {
+  console.info("get fontBounds[", index, "] left:", fontBound.left, " top:", fontBound.top,
+    " right:", fontBound.right, " bottom:", fontBound.bottom);
+});
 ```
 
 ArkTS-Sta示例：
@@ -1532,7 +1630,7 @@ ArkTS-Sta: createPathForGlyph(index: int): Path | undefined
 
 ArkTS-Dyn示例：
 ```ts
-import { FrameNode, NodeController, RenderNode } from '@kit.ArkUI';
+import { RenderNode } from '@kit.ArkUI';
 import { drawing } from '@kit.ArkGraphics2D';
 
 class DrawingRenderNode extends RenderNode {
@@ -1542,10 +1640,10 @@ class DrawingRenderNode extends RenderNode {
     font.setSize(50);
     let text: string = '你好';
     let glyphs: number[] = font.textToGlyphs(text);
-    for (let index = 0; index < glyphs.length; index++) {
-      let path: drawing.Path = font.createPathForGlyph(glyphs[index]);
+    glyphs.forEach((glyph) => {
+      let path: drawing.Path = font.createPathForGlyph(glyph);
       canvas.drawPath(path);
-    }
+    });
   }
 }
 ```
@@ -1614,7 +1712,7 @@ font.setThemeFontFollowed(true);
 console.info("font is theme font followed: " + font.isThemeFontFollowed());
 ```
 
-## isThemeFontFollowed()<sup>15+</sup>
+## isThemeFontFollowed<sup>15+</sup>
 
 isThemeFontFollowed(): boolean
 

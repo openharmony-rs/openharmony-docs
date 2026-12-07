@@ -2,7 +2,7 @@
 
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphics-->
-<!--Owner: @hangmengxin-->
+<!--Owner: @dreamyhhh-->
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
@@ -100,7 +100,7 @@ setColor(color: common2D.Color) : void
 
 | 参数名 | 类型                                                 | 必填 | 说明             |
 | ------ | ---------------------------------------------------- | ---- | ---------------- |
-| color  | [common2D.Color](js-apis-graphics-common2D.md#color) | 是   | ARGB格式的颜色，每个颜色通道的取值范围为[0, 255]的整数，传入范围内的浮点数会向下取整。 |
+| color  | [common2D.Color](js-apis-graphics-common2D.md#color) | 是   | ARGB格式的颜色，每个颜色通道的取值范围为[0, 255]的整数，传入浮点数会向下取整。 |
 
 **错误码：**
 
@@ -138,10 +138,10 @@ ArkTS-Sta: setColor(alpha: int, red: int, green: int, blue: int): void
 
 | 参数名 | 类型    | 必填 | 说明                                               |
 | ------ | ------ | ---- | -------------------------------------------------- |
-| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，取值范围为[0, 255]的整数，传入范围内的浮点数会向下取整。 |
-| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，取值范围为[0, 255]的整数，传入范围内的浮点数会向下取整。   |
-| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，取值范围为[0, 255]的整数，传入范围内的浮点数会向下取整。   |
-| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，取值范围为[0, 255]的整数，传入范围内的浮点数会向下取整。   |
+| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的透明度通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。 |
+| red    | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的红色通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。   |
+| green  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的绿色通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。   |
+| blue   | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | ARGB格式颜色的蓝色通道值，取值范围为[0, 255]的整数，传入浮点数会向下取整。   |
 
 **错误码：**
 
@@ -411,7 +411,7 @@ ArkTS-Sta: setAlpha(alpha: int): void
 
 | 参数名 | 类型   | 必填 | 说明                                     |
 | ------ | ------ | ---- | ---------------------------------------- |
-| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | 用于表示透明度的取值范围为[0, 255]的整数，传入范围内的浮点数会向下取整。 |
+| alpha  | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 是   | 用于表示透明度的取值范围为[0, 255]的整数，传入浮点数会向下取整。 |
 
 **错误码：**
 
@@ -839,7 +839,7 @@ ArkTS-Sta: getColorFilter(): ColorFilter | undefined
 
 | 类型                        | 说明               |
 | --------------------------- | ------------------ |
-| ArkTS-Dyn: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md)<br/>ArkTS-Sta: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md) \| undefined | 返回颜色滤波器，用于对绘制内容进行颜色调整，如伽马校正、颜色矩阵变换等。获取颜色滤波器失败时返回undefined。 |
+| ArkTS-Dyn: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md)<br/>ArkTS-Sta: [ColorFilter](arkts-apis-graphics-drawing-ColorFilter.md) \| undefined | 返回画刷的颜色滤波器，用于对绘制内容进行颜色调整，如伽马校正、颜色矩阵变换等。当前画刷未设置颜色滤波器时返回undefined。 |
 
 **示例：**
 

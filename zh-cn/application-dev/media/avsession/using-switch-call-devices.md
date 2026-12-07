@@ -1,8 +1,16 @@
+---
+kits: ["AVSession Kit / 音视频播控服务"]
+description: "介绍通过AVCastPicker和AVInputCastPicker组件接入实现通话输出设备与输入设备切换功能的开发步骤，涵盖默认样式与自定义样式两种实现方式。"
+keywords: [通话设备切换, AVCastPicker, AVInputCastPicker, voice_call, 通话输出设备, 通话输入设备, 投播组件自定义样式, 默认样式, 设备切换监听]
+doctype: guide
+status: active
+---
+
 # 使用组件切换通话设备
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -83,7 +91,7 @@
 
    或者创建AVCastPickerHelper组件。
 
-   <!-- @[create_castPickerHelper](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/SwitchCallDevices/entry/src/main/ets/utils/AVCastPickerHelper.ets) -->   
+   <!-- @[create_castPickerHelper](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/SwitchCallDevices/entry/src/main/ets/utils/AVCastPickerHelper.ets) -->     
    
    ``` TypeScript
    import { common } from '@kit.AbilityKit';
@@ -105,7 +113,7 @@
        this.avCastPicker.select(avCastPickerOptions).then(() => {
          console.info('select successfully');
        }).catch((err: BusinessError) => {
-         console.error('AVCastPicker.select failed with err: ${err.code}, ${err.message}');
+         console.error(`AVCastPicker.select failed with err: ${err.code}, ${err.message}`);
        });
      }
    }
@@ -308,7 +316,7 @@
    }
    ```
 
-2. 如果应用要根据出声设备变化而改变自定义样式，必须监听设备切换，然后实时刷新自定义样式（对应默认样式实现步骤4）。
+2. 如果应用要根据发声设备变化而改变自定义样式，必须监听设备切换，然后实时刷新自定义样式（对应默认样式实现步骤4）。
 
    <!-- @[device_monitor](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/SwitchCallDevices/entry/src/main/ets/pages/SelfAVCastPicker.ets) -->    
    
@@ -454,3 +462,9 @@
    ```
 
 2. 实现通话功能，请参考[开发音频通话功能](../audio/audio-call-development.md)。
+
+## 相关主题推荐
+
+- [应用接入AVSession场景介绍](avsession-access-scene.md)
+- [AVSession Kit简介](avsession-overview.md)
+- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

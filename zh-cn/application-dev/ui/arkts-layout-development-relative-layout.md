@@ -139,7 +139,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
     right: { anchor: '__container__', align: HorizontalAlign.End }
   } as AlignRuleOption
   let marginLeft: Margin = { left: 20 }
-  let borderWidth: BorderOptions = { width: 2, color: '#6699FF' }
+  let bwc: BorderOptions = { width: 2, color: '#6699FF' }
   
   @Entry
   @Component
@@ -167,7 +167,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
         .id('row2')
       }.width(300).height(300)
       .margin(marginLeft)
-      .border(borderWidth)
+      .border(bwc)
     }
   }
   ```
@@ -252,7 +252,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
     left: { anchor: 'row1', align: HorizontalAlign.Start }
   } as AlignRuleOption
   let marginLeft001: Margin = { left: 20 }
-  let borderWidth001: BorderOptions = { width: 2, color: '#6699FF' } as BorderOptions
+  let bwc001: BorderOptions = { width: 2, color: '#6699FF' } as BorderOptions
   
   @Entry
   @Component
@@ -280,7 +280,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
         .id('row2')
       }.width(300).height(300)
       .margin(marginLeft001)
-      .border(borderWidth001)
+      .border(bwc001)
     }
   }
   ```
@@ -460,7 +460,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
 
 ### 子组件位置偏移
 
-子组件经过相对位置对齐后，可能尚未达到目标位置。开发者可根据需要设置额外偏移（offset）。当使用offset调整位置的组件作为锚点时，对齐位置为设置offset之前的位置。从API Version 11开始，新增了[Bias](../reference/apis-arkui/arkui-ts/ts-types.md#bias11对象说明)对象，建议API Version 11及以后的版本使用bias来设置额外偏移。使用bias的示例可以参考[示例4（设置偏移）](../reference/apis-arkui/arkui-ts/ts-container-relativecontainer.md#示例4设置偏移)。
+子组件经过相对位置对齐后，可能尚未达到目标位置。开发者可根据需要设置额外偏移（offset）。当使用offset调整位置的组件作为锚点时，对齐位置为设置offset之前的位置。从API version 11开始，新增了[Bias](../reference/apis-arkui/arkui-ts/ts-types.md#bias11对象说明)对象，建议API version 11及以后的版本使用bias来设置额外偏移。使用bias的示例可以参考[示例4（设置偏移）](../reference/apis-arkui/arkui-ts/ts-container-relativecontainer.md#示例4设置偏移)。
 
   ArkTS-Dyn示例：
 
@@ -893,7 +893,7 @@ RelativeContainer是一种采用相对布局的容器，支持容器内部的子
 
 ## 组件尺寸
 
-当同时存在前端页面设置的子组件尺寸和相对布局规则时，子组件的绘制尺寸依据约束规则确定。从API Version 11开始，此规则有所变化，子组件自身设置的尺寸优先级高于相对布局规则中的对齐锚点尺寸。因此，若要使子组件与锚点严格对齐，应仅使用alignRules，避免使用[尺寸设置](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md)。
+当同时存在前端页面设置的子组件尺寸和相对布局规则时，子组件的绘制尺寸依据约束规则确定。从API version 11开始，此规则有所变化，子组件自身设置的尺寸优先级高于相对布局规则中的对齐锚点尺寸。因此，若要使子组件与锚点严格对齐，应仅使用alignRules，避免使用[尺寸设置](../reference/apis-arkui/arkui-ts/ts-universal-attributes-size.md)。
 
 > **说明：**
 >
@@ -1527,7 +1527,7 @@ struct RelativeGuideLineExample {
 
 屏障（barrier）是容器的一种动态参考边界，它基于一组指定组件的实际位置，计算出它们在特定方向上的公共最远边界。当需要让某个组件参照多个组件的集体边界时使用，例如实现“位于这些组件右侧”或“不与其他任何组件重叠”等效果。
 
-屏障可以有上下左右四个方向。垂直方向（TOP，BOTTOM）的屏障仅能作为组件的水平方向锚点，用作垂直方向锚点时值为0；水平方向（LEFT，RIGHT）的屏障仅能作为组件的垂直方向锚点，用作水平方向锚点时值为0。
+屏障可以有上下左右四个方向。水平屏障线（TOP，BOTTOM）仅能作为组件的垂直方向锚点（top或bottom），用作水平方向锚点时位置视为0；垂直屏障线（LEFT，RIGHT）仅能作为组件的水平方向锚点（left或right），用作垂直方向锚点时位置视为0。
 
 与静态的guideline不同，barrier会随参照组件位置变化而自动更新，只需定义实际需要的方向即可。
 

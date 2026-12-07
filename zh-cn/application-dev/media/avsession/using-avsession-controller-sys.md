@@ -1,8 +1,16 @@
+---
+kits: ["AVSession Kit / 音视频播控服务"]
+description: "介绍系统应用作为媒体会话控制方与音视频应用交互的开发流程，涵盖获取会话描述符、创建控制器、监听会话状态及媒体信息变化、获取媒体数据并下发播控命令等。"
+keywords: [媒体会话控制方, 置顶会话, 按键事件响应, 历史会话, 会话状态监听, 媒体信息变化监听]
+doctype: guide
+status: active
+---
+
 # 媒体会话控制方（仅对系统应用开放）
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -36,6 +44,7 @@ OpenHarmony系统预置的播控中心，作为媒体会话控制方与音视频
 | sendSystemAVKeyEvent(event: KeyEvent, callback: AsyncCallback&lt;void&gt;): void | 向置顶会话发送按键命令。 |  
 | sendSystemControlCommand(command: AVControlCommand, callback: AsyncCallback&lt;void&gt;): void | 向置顶会话发送播控命令。 | 
 | getHistoricalSessionDescriptors(maxSize?: number): Promise&lt;Array&lt;Readonly&lt;AVSessionDescriptor&gt;&gt;&gt; | 获取历史会话的描述符（Promise形式）。 |
+| sendSystemCommonCommand(command: string, args: ExtraInfo): Promise&lt;string&gt; | 发送通用事件命令。 | 
 
 ### 通过AVSessionController对象调用的接口
 

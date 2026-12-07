@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "介绍ArkTS延迟加载（lazy import）特性，使文件在冷启动阶段不被加载而按需加载，缩短冷启动时间，适用于优化应用启动性能场景。"
+keywords: [ArkTS, lazy import, 延迟加载, 冷启动, 性能优化, 按需加载, 启动性能, 模块加载]
+doctype: guide
+status: active
+---
+
 # 延迟加载 (lazy import)
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
@@ -21,7 +29,7 @@
 
 ## 使用方式
 
-开发者可以参考[Launch模板基本操作](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-insight-session-launch)、[可延迟加载文件检测](#可延迟加载文件检测)、<!--Del-->[<!--DelEnd-->常用Trace使用指导<!--Del-->](../performance/common-trace-using-instructions.md)<!--DelEnd-->，利用工具或日志记录等手段，识别冷启动期间未被实际调用的文件<!--RP1-->，分析方法可参考[可延迟加载文件检测](#可延迟加载文件检测)<!--RP1End-->。通过对这些数据的分析，开发者可以精准定位启动阶段不必预先加载的文件列表，并在这些文件的调用点增加lazy标识。但需要注意，后续执行的加载是同步加载，可能阻塞任务执行（如单击任务，触发了延迟加载，那么运行时会去执行冷启动未加载的文件，从而增加耗时），因此是否使用lazy需要开发者自行评估。
+开发者可以参考[Launch模板基本操作](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-insight-session-launch)、[可延迟加载文件检测](#可延迟加载文件检测)、<!--Del-->[<!--DelEnd-->常用Trace使用指导<!--Del-->](../performance/common-trace-using-instructions.md)<!--DelEnd-->，利用工具或日志记录等手段，识别冷启动期间未被实际调用的文件。通过对这些数据的分析，开发者可以精准定位启动阶段不必预先加载的文件列表，并在这些文件的调用点增加lazy标识。但需要注意，后续执行的加载是同步加载，可能阻塞任务执行（如单击任务，触发了延迟加载，那么运行时会去执行冷启动未加载的文件，从而增加耗时），因此是否使用lazy需要开发者自行评估。
 
 > **说明：**
 >
@@ -39,15 +47,19 @@ import { c } from "./mod2";         // "mod2" 执行
 // ...
 
 console.info("main executed");
-while (false) {
+function useModules(): void{
     let xx = a;
     let yy = c;
 }
+```
 
+```typescript
 // mod1.ets
 export let a = "mod1 executed"
 console.info(a);
+```
 
+```typescript
 // mod2.ets
 export let c = "mod2 executed"
 console.info(c);
@@ -75,7 +87,7 @@ import { b } from './mod1'; // 'mod1' 执行
 
 ``` TypeScript
 console.info('main executed');
-while (false) {
+function useModules(): void{
   let xx = a;
   let yy = c;
   let zz = b;
@@ -186,11 +198,15 @@ import type lazy { obj } from "./mod";    // 不支持，编译器、应用编�
 export let a = "Variable A from mod1";
 export let b = "Variable B from mod1";
 console.info("mod1 executed");
+```
 
+```typescript
 // mod2.ets
 export let c = "Variable C from mod2";
 console.info("mod2 executed");
+```
 
+```typescript
 // main.ets
 import lazy { a } from "./mod1";    // 从"mod1"内获取a对象，标记为延迟加载
 import { c } from "./mod2";
@@ -501,6 +517,8 @@ export function func() {
     ``` TypeScript
     import('./1').then((ns:ESObject) => {
       console.info('import file 1 success');
+    }).catch((e: Error) => {
+      console.error('import file 1 failed: ' + e.message);
     });
     ```
 
@@ -565,7 +583,9 @@ export function func() {
 ```javascript
 // A.ets
 export let A = "A";
+```
 
+```javascript
 // Index.ets
 import { A } from "./A";
 
@@ -615,7 +635,9 @@ struct Index {
 ```javascript
 // A.ets
 export let A = "A";
+```
 
+```javascript
 // Index.ets
 import lazy { A } from "./A"; // 此处添加lazy关键字，标记该文件可延迟加载
 

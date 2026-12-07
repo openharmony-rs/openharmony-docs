@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource将JPEG、PNG、HEIF等格式图片解码为PixelMap，支持设置输出像素格式、尺寸等解码参数，适用于图片显示和处理场景。"
+keywords: [ImageSource, 图片解码, PixelMap, 解码像素格式, JPEG, PNG, HEIF, AVIF, 专业相机格式]
+doctype: guide
+status: active
+---
+
 # 使用ImageSource完成图片解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -156,7 +164,7 @@
    
 4. 创建ImageSource实例。
 
-   - 方法一：通过沙箱路径创建ImageSource。沙箱路径可以通过步骤2的方法一获取。
+   - 方法一：通过沙箱路径创建ImageSource。沙箱路径可以通过步骤3的方法一获取。
 
      <!-- @[createImageSource_filePath](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
      
@@ -165,7 +173,7 @@
      const imageSource : image.ImageSource = image.createImageSource(filePath);
      ```
 
-   - 方法二：通过文件描述符fd创建ImageSource。文件描述符可以通过步骤2的方法二获取。
+   - 方法二：通过文件描述符fd创建ImageSource。文件描述符可以通过步骤3的方法二获取。
 
      <!-- @[createImageSource_fd](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
      
@@ -174,7 +182,7 @@
      const imageSource: image.ImageSource = image.createImageSource(fd);
      ```
 
-   - 方法三：通过缓冲区数组创建ImageSource。缓冲区数组可以通过步骤2的方法三获取。
+   - 方法三：通过缓冲区数组创建ImageSource。缓冲区数组可以通过步骤3的方法三获取。
 
      <!-- @[createImageSource_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
      
@@ -182,7 +190,7 @@
      const imageSource: image.ImageSource = image.createImageSource(buffer);
      ```
 
-   - 方法四：通过资源文件的RawFileDescriptor创建ImageSource。RawFileDescriptor可以通过步骤2的方法四获取。
+   - 方法四：通过资源文件的RawFileDescriptor创建ImageSource。RawFileDescriptor可以通过步骤3的方法四获取。
 
      <!-- @[createImageSource_rawFd](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/CodecUtility.ets) -->   
      
@@ -211,7 +219,7 @@
      };
    
      try {
-       // 生成 pixelMap 并返回
+       // 生成 pixelMap 并返回。
        const pixelMap = await imageSource.createPixelMap(decodingOptions);
        if (pixelMap) {
          console.info('Create PixelMap successfully.');
@@ -220,7 +228,7 @@
          console.info(`Create PixelMap successfully with imageInfo.isHdr: ${imageInfo.isHdr}.`);
          return pixelMap;
        } else {
-         console.info('Create PixelMap failed.');
+         console.error('Create PixelMap failed.');
          return undefined;
        }
      } catch (error) {
@@ -258,9 +266,11 @@
    }
    ```
    
-   > **补充说明：**
+   > **说明：**
+   >
    > 1. 释放imageSource的合适时机：createPixelMap执行完成，成功获取pixelMap后，如果确定不再使用imageSource的其他方法，可以手动释放imageSource。由于解码得到的pixelMap是一个独立的实例，imageSource的释放不会导致pixelMap不可用。
-   > 2. 释放pixelMap的合适时机：如果使用系统的[Image组件](../../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)进行图片显示，无需手动释放，Image组件会自动管理传递给它的pixelMap；如果应用自行处理pixelMap，则推荐在页面切换、应用退后台等场景下手动释放老页面pixelMap；在内存资源紧张的场景，推荐释放除当前页面外其他不可见页面的PixelMap。
+   >
+   > 2. 释放pixelMap的合适时机：如果使用系统的[Image组件](../../reference/apis-arkui/arkui-ts/ts-basic-components-image.md)进行图片显示，无需手动释放，Image组件会自动管理传递给自己的pixelMap；如果应用自行处理pixelMap，则推荐在页面切换、应用退后台等场景下手动释放老页面pixelMap；在内存资源紧张的场景，推荐释放除当前页面外其他不可见页面的PixelMap。
 
 ## 进阶主题
 

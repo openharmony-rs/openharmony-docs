@@ -1,7 +1,7 @@
 # 轴事件
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -129,7 +129,7 @@ ArkTS-Dyn: getCurrentLocalPosition?(): Coordinate2D
  
 ArkTS-Sta: default getCurrentLocalPosition(): Coordinate2D
 
-获取鼠标光标位置相对于当前组件实时位置的左上角坐标。
+获取鼠标光标位置相对于当前组件实时位置的左上角坐标。在事件无法提供有效的实时组件坐标时，返回空值，使用前请进行判空处理。
 
 **原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。
 
@@ -252,7 +252,7 @@ struct GetCurrentLocalPositionExample {
 
   build() {
     Column() {
-      Button('获取滚轮位置相对于当前组件实时位置左上角的坐标').translate({ y: this.textOffsetY })
+      Button('获取鼠标光标位置相对于当前组件实时位置左上角的坐标').translate({ y: this.textOffsetY })
         .onAxisEvent((event?: AxisEvent) => {
           if (event) {
             this.textOffsetY = -200;

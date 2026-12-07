@@ -1,15 +1,15 @@
 # Interfaces（其他）
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
-<!--Owner: @yp99ustc; @aohui; @zourongchun-->
-<!--Designer: @LongLie; @yaomingliu; @zhufenghao-->
+<!--Owner: @hwt00888022; @aohui; @runlei-->
+<!--Designer: @dzichou; @yaomingliu; @shulssins-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 
 > **说明：**
 >
 > - 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
-
+>
 > - 该组件从API version 8开始支持。后续版本如有新增内容，则采用上角标单独标记该内容的起始版本。
 >
 > - 示例效果请以真机运行为准。
@@ -50,7 +50,7 @@
 | 名称         | 类型           | 只读 | 可选   | 说明           |
 | ----------- | -------------- | --- | ------|--------------- |
 | script      | string         | 否  |  否    | 需要注入、执行的JavaScript脚本。<br/>**ArkTS-Dyn起始版本：** 11 <br/>**ArkTS-Sta起始版本：** 23 |
-| scriptRules | Array\<string> | 否  |  否    | 一组允许来源的匹配规则。<br>1.如果需要允许所有来源的网址，使用通配符“\*”。<br>2.如果需要精确匹配，则描述网站地址，如"https:\//www\.example.com"。<br>3.如果模糊匹配网址，可以使用“ * ”通配符替代，如"https://*.example.com"。不允许使用"x. * .y.com"、" * foobar.com"等。<br>4.如果来源是ip地址，则使用规则2。<br>5.对于http/https以外的协议（自定义协议），不支持使用精确匹配和模糊匹配，且必须以`://`结尾，例如"resource://"。<br>6.一组scriptRule中，如果其中一条不满足以上规则，则整组scriptRule都不生效。<br/>**ArkTS-Dyn起始版本：** 11 <br/>**ArkTS-Sta起始版本：** 23 |
+| scriptRules | Array\<string> | 否  |  否    | 一组允许来源的匹配规则。<br>1.如果需要允许所有来源的网址，使用通配符“\*”。<br>2.如果需要精确匹配，则描述网站地址，如"https:\//www\.example.com"。<br>3.如果模糊匹配网址，可以使用“ * ”通配符替代，如"https://*.example.com"。不允许使用"x. * .y.com"、" * foobar.com"等。<br>4.如果来源是IP地址，则使用规则2。<br>5.对于http/https以外的协议（自定义协议），不支持使用精确匹配和模糊匹配，且必须以`://`结尾，例如"resource://"。<br>6.一组scriptRules中，如果其中一条不满足以上规则，则整组scriptRules都不生效。<br/>**ArkTS-Dyn起始版本：** 11 <br/>**ArkTS-Sta起始版本：** 23 |
 | urlRegexRules<sup>23+</sup>  | Array\<[UrlRegexRule](./arkts-basic-components-web-i.md#urlregexrule23)\> | 否  |  是    | 一组允许来源的正则匹配规则。 当scriptRules设置为[]时，才使用urlRegexRules进行匹配。<br> **模型约束：** 此接口仅可在Stage模型下使用。<br/>**ArkTS-Dyn起始版本：** 23 <br/>**ArkTS-Sta起始版本：** 23 |
 
 ## UrlRegexRule<sup>23+</sup>
@@ -67,7 +67,7 @@
 
 | 名称          | 类型  | 只读 | 可选 | 说明            |
 | ----------- | ------ | --- | -----|---------------- |
-| secondLevelDomain | string | 否  | 否    | 二级域名的精确匹配。例如，"https://www.example.com"的二级域名为example.com；"https://www.example.com.cn"二级域名为example.com.cn。网址没有二级域名则为空。 |
+| secondLevelDomain | string | 否  | 否    | 二级域名的精确匹配。例如，`https://www.example.com`的二级域名为example.com；`https://www.example.com.cn`二级域名为example.com.cn。网址没有二级域名则为空。 |
 | rule | string | 否  | 否    | url正则表达式。 在secondLevelDomain匹配成功后，才进行url正则匹配。 |
 
 ## NestedScrollOptionsExt<sup>14+</sup>
@@ -124,7 +124,7 @@
 
 ## AdsBlockedDetails<sup>12+</sup>
 
-发生广告拦截时，广告资源信息。
+发生广告过滤时，广告资源信息。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -177,6 +177,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------------- | ------- | ---- |  ---- |---------------------------------------- |
 | supportDefaultIntrinsicSize | boolean | 否    | 是 | 设置同层渲染元素是否支持固定大小 300 * 150。<br>当H5侧CSS设置了大小时，同层渲染元素大小为CSS大小，否则为固定大小。<br>为true时，固定大小为 300 * 150。<br>为false时，若H5侧CSS未设置大小，则同层渲染元素不渲染。<br>默认值：false<br>单位：px <br>**ArkTS-Dyn起始版本：** 16 <br> **ArkTS-Sta起始版本：** 23|
 | supportCssDisplayChange<sup>20+</sup> | boolean | 否    | 是 | 设置同层渲染可见性接口是否支持显示属性。 <br>同层渲染可见性接口默认支持同层标签相对于视口的可见状态。 <br>设置为true时，支持显示CSS属性，包括visibility、display和宽高。 <br>设置为false时，不支持显示CSS属性，仅支持同层标签相对于视口的可见性。 <br>**ArkTS-Dyn起始版本：** 20 <br> **ArkTS-Sta起始版本：** 23|
+| supportTransformRotateAndSkew | boolean | 否    | 是 | 设置同层渲染是否支持CSS transform中的rotate和skew属性。<br>CSS的rotate属性用于将元素围绕定点旋转，skew属性用于倾斜元素。<br>设置为true时，支持CSS transform中的rotate和skew属性。<br>设置为false时，不支持CSS transform中的rotate和skew属性。<br>默认值：false。<br>**起始版本：** 26.1.0 <br>**模型约束：** 此接口仅可在Stage模型下使用。|
 
 ## OnAlertEvent<sup>12+</sup>
 
@@ -316,7 +317,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## OnRenderExitedEvent<sup>12+</sup>
 
-定义渲染过程退出时触发。适用于需要监控渲染进程异常的场景，提升渲染稳定性和故障排查效率。
+定义渲染进程退出时触发。适用于需要监控渲染进程异常的场景，提升渲染稳定性和故障排查效率。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -371,6 +372,28 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | -------- | ------ | ---- | ---- | ------------------------ |
 | oldScale | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 变化前的显示比例百分比。 |
 | newScale | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 否   | 变化后的显示比例百分比。 |
+
+## OnZoomChangeEvent
+
+页面缩放倍率变化的详细信息。
+
+> **说明：**
+>
+> - `oldZoomFactor`和`newZoomFactor`均为无单位浮点数，可包含小数部分且不进行取整，取值范围为闭区间[0.25, 5]。`1`表示不缩放，小于`1`表示缩小，大于`1`表示放大。
+> - 回调参数由浏览器提供，无需开发者自行构造；修改回调参数中的字段不会改变页面实际生效的缩放倍率。可通过[WebviewController.getZoomFactor](./arkts-apis-webview-WebviewController.md#getzoomfactor)获取当前页面缩放倍率。该事件不会返回负值、NaN或Infinity。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| oldZoomFactor | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 否 | 变化前的页面缩放倍率。 |
+| newZoomFactor | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 否 | 变化后的页面缩放倍率。 |
 
 ## OnHttpAuthRequestEvent<sup>12+</sup>
 
@@ -478,14 +501,14 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## OnSslErrorEventReceiveEvent<sup>12+</sup>
 
-定义网页收到SSL错误时触发的回调信息，包括错误码和证书链。适用于需要处理SSL错误的场景，提升安全异常的监控和处理能力。
+定义网页收到SSL错误时触发的回调信息，包括错误原因和证书链。适用于需要处理SSL错误的场景，提升安全异常的监控和处理能力。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
 | 名称             | 类型      | 只读 | 可选   | 说明                                       |
 | -------------- | ---- | ---- | ------------|---------------------------- |
 | handler | [SslErrorHandler](./arkts-basic-components-web-SslErrorHandler.md) | 否 | 否 | 通知Web组件用户操作行为。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
-| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)           | 否 | 否 | 错误码。 <br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
+| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)           | 否 | 否 | 错误原因。 <br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
 | certChainData<sup>15+</sup>   | Array<Uint8Array\>           | 否 | 是 | 证书链数据。  <br>**ArkTS-Dyn起始版本：** 15 <br> **ArkTS-Sta起始版本：** 23|
 
 ## SslErrorEvent<sup>12+</sup>
@@ -497,12 +520,12 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 | 名称     | 类型                                 | 只读 | 可选   | 说明           |
 | ------- | ------------------------------------ | ---- | ------|------------- |
 | handler | [SslErrorHandler](./arkts-basic-components-web-SslErrorHandler.md) | 否 | 否    | 通知Web组件用户操作行为。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
-| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)            | 否 | 否   | 错误码。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
+| error   | [SslError](./arkts-basic-components-web-e.md#sslerror9)            | 否 | 否   | 错误原因。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
 | url   | string                                 | 否 | 否    | url地址。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
 | originalUrl   | string                         | 否 | 否    | 请求的原始url地址。 <br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
 | referrer   | string                            | 否 | 否    | referrer url地址。 <br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
 | isFatalError   | boolean                       | 否 | 否    | 是否是致命错误。致命错误会导致页面无法正常加载和渲染（如证书验证失败、协议错误），非致命错误只影响部分资源的加载（如图片加载失败）。<br>true表示致命错误，false表示非致命错误。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23|
-| isMainFrame   | boolean                        | 否 | 否    | 是否是主资源。<br>true表示主资源，false表示非主资源。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
+| isMainFrame   | boolean                        | 否 | 否    | 是否是主frame。<br>true表示主frame，false表示非主frame。<br>**ArkTS-Dyn起始版本：** 12 <br> **ArkTS-Sta起始版本：** 23 |
 | certChainData<sup>20+</sup>   | Array<Uint8Array\>         | 否 | 是 | 证书链数据。  <br>**ArkTS-Dyn起始版本：** 20 <br> **ArkTS-Sta起始版本：** 23|
 
 ## OnClientAuthenticationEvent<sup>12+</sup>
@@ -843,7 +866,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 ## LoadCommittedDetails<sup>11+</sup>
 
-提供已提交跳转的网页详细信息，包括是否主文档、导航类型等。适用于需要监控页面导航行为的场景，提升导航状态管理的准确性和用户体验。
+提供已提交跳转的网页详细信息，包括是否主frame、导航类型等。适用于需要监控页面导航行为的场景，提升导航状态管理的准确性和用户体验。
 
 **系统能力：** SystemCapability.Web.Webview.Core
 
@@ -853,7 +876,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 | 名称             | 类型                                  | 只读 | 可选   | 说明                    |
 | -----------     | ------------------------------------ | ---- | -------|-------------- |
-| isMainFrame     | boolean                              | 否 | 否   | 是否是主文档。<br>true表示主文档，false表示非主文档。 |
+| isMainFrame     | boolean                              | 否 | 否   | 是否是主frame。<br>true表示主frame，false表示非主frame。 |
 | isSameDocument  | boolean                              | 否 | 否    | 是否在不更改文档的情况下进行的网页跳转。<br>true表示在不更改文档的情况下进行的网页跳转，false表示在更改文档的情况下进行的网页跳转。<br>同文档跳转示例：1.参考片段跳转；2.pushState或replaceState触发的跳转；3.同一页面历史跳转。  |
 | didReplaceEntry | boolean                              | 否 | 否    | 是否提交的新节点替换了已有的节点。<br>true表示提交的新节点替换了已有的节点，false表示提交的新节点未替换已有的节点。<br>另外在一些子文档跳转的场景，虽然没有实际替换已有节点，但是有一些属性发生了变更。  |
 | navigationType  | [WebNavigationType](./arkts-basic-components-web-e.md#webnavigationtype11)  | 否 | 否   | 网页跳转的类型。       |
@@ -953,7 +976,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 | 名称                     | 类型   | 只读 | 可选 | 说明                                   |
 | ------------------------ | ------ | ---- | ---- | -------------------------------------- |
-| navigationStartTime      | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是  | 导航条加载时间，单位以微秒表示。       |
+| navigationStartTime      | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是  | 导航开始时间，单位以微秒表示。       |
 | firstMeaningfulPaintTime | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是   | 绘制页面主要内容时间，单位以毫秒表示。 |
 
 ## LargestContentfulPaint<sup>12+</sup>
@@ -968,7 +991,7 @@ Web同层渲染的配置。用于配置Web同层渲染选项，包括支持固�
 
 | 名称                      | 类型   | 只读 | 可选 | 说明                                     |
 | ------------------------- | ------ | ---- | ---- | ---------------------------------------- |
-| navigationStartTime       | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是   | 导航条加载时间，单位以微秒表示。         |
+| navigationStartTime       | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是   | 导航开始时间，单位以微秒表示。         |
 | largestImagePaintTime     | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是   | 最大图片加载的时间，单位是以毫秒表示。   |
 | largestTextPaintTime      | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是   | 最大文本加载时间，单位是以毫秒表示。     |
 | largestImageLoadStartTime | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 是   | 最大图片开始加载时间，单位是以毫秒表示。 |
@@ -1169,6 +1192,22 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 | detectionMethods | [BlankScreenDetectionMethod](./arkts-basic-components-web-e.md#blankscreendetectionmethod22)[] | 否 | 是 | 使用检测策略的方法，是一个数组。<br>注：<br>1.重复值会忽略。  <br/>默认值：[BlankScreenDetectionMethod.DETECTION_CONTENTFUL_NODES_SEVENTEEN]。  |
 | contentfulNodesCountThreshold | ArkTS-Dyn: number<br/>ArkTS-Sta: int | 否 | 是 | 在使用到检测有内容的节点检测策略时，才会生效。<br/>可以设置0-${检测策略最大节点}，如果小于等于阈值则会触发近似白屏。<br/>默认值：0。<br>注：检测策略最大节点依赖于所选择的检测策略。|
 
+## MonitoredBlankScreenEventInfo
+
+白屏检测归因信息，包括页面URL、白屏根因、归因详情。
+
+**起始版本：** 26.0.1
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+| 名称             | 类型      | 只读 | 可选   | 说明                                       |
+| -------------- | ---- | ---- | ---- | ---------------------------------------- |
+| url | string | 否 | 否 | 页面URL。    |
+| reason | [BlankScreenReason](./arkts-basic-components-web-e.md#blankscreenreason) | 否 | 否 | 白屏的具体原因。    |
+| extraMsg | string | 否 | 否 | 归因详情，JSON格式的字符串。 |
+
 ## CameraCaptureStateChangeInfo<sup>23+</sup>
 
 提供摄像头触发回调时的状态变化信息，包括改变前的状态和改变后的状态。适用于需要监控摄像头状态变化的场景，提升摄像头管理的可见性和用户体验。
@@ -1248,3 +1287,17 @@ Web组件返回的请求/响应头对象。适用于需要读取或修改HTTP头
 | onCreateAISession | [OnCreateAISession](./arkts-basic-components-web-t.md#oncreateaisession) | 否 | 否 | AI会话创建时触发的回调函数。返回`true`跳过系统默认行为，返回`false`继续执行系统默认逻辑。 |
 | onExecuteAIAction | [OnExecuteAIAction](./arkts-basic-components-web-t.md#onexecuteaiaction) | 否 | 否 | AI会话执行操作时触发的回调函数。 |
 | onDestroyAISession | [OnDestroyAISession](./arkts-basic-components-web-t.md#ondestroyaisession) | 否 | 否 | AI会话销毁时触发的回调函数，用于清理与自定义AI模型关联的资源。 |
+
+## WebContextMenuOptions
+
+定义上下文菜单项的选项。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.Web.Webview.Core
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| enable | boolean | 否 | 是 | 表示上下文菜单项是否启用。 |

@@ -60,10 +60,9 @@ requestToolPermissions(permissionQuery: PermissionQuery): Promise&lt;PermissionQ
 | -------- | -------- |
 | 201 | Permission denial. The interface caller does not have permission "ohos.permission.QUERY_TOOL_PERMISSIONS". |
 | 202 | The caller is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
 | 24010000 | Invalid parameter. OperationType and operationInfo do not match, specified callerTokenId does not exist, ticketExpireTime exceeds 24h, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 | 24010003 | The account is not logged in, network is unavailable, timeout, etc. |
 | 24010006 | The requested operation is not allowed to be executed while the device is locked. |
 
@@ -109,13 +108,13 @@ grantToolPermissionsByUser(userAuthResult: UserAuthResult[]): Promise&lt;TicketI
 
 | 参数名 | 类型 | 必填 | 说明 |
 | -------- | -------- | -------- | -------- |
-| userAuthResult | Array&lt;[UserAuthResult](#userauthresult)&gt; | 是 | 用户授权结果列表，包含权限信息和权限查询信息。 |
+| userAuthResult | [UserAuthResult](#userauthresult)[] | 是 | 用户授权结果列表，包含权限信息和权限查询信息。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | -------- | -------- |
-| Promise&lt;Array&lt;[TicketInfo](#ticketinfo)&gt;&gt; | Promise对象。返回授权成功后生成的ticket信息列表。 |
+| Promise&lt;[TicketInfo](#ticketinfo)[]&gt; | Promise对象。返回授权成功后生成的ticket信息列表。 |
 
 **错误码：**
 
@@ -125,10 +124,9 @@ grantToolPermissionsByUser(userAuthResult: UserAuthResult[]): Promise&lt;TicketI
 | -------- | -------- |
 | 201 | Permission denial. The interface caller does not have permission "ohos.permission.MANAGE_TOOL_RUNTIME_PERMISSIONS". |
 | 202 | The caller is not a system application. |
-| 401 | Parameter error. Possible causes: 1.Mandatory parameters are left unspecified; 2.Incorrect parameter types. |
-| 24010000 | Invalid parameter. OperationType and operationInfo do not match, specified callerTokenId does not exist, ticketExpireTime exceeds 24h, etc. |
+| 24010000 | Invalid parameter. PermissionName exceeds 256 characters, permissionStatus is invalid, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 | 24010003 | The account is not logged in, network is unavailable, timeout, etc. |
 | 24010004 | Invalid permission. A permission in permissionInfo does not exist. |
 | 24010005 | Grant permission failed. The application specified by the tokenID is not allowed to be granted with the specified permission, the specified permission cannot be granted by user, etc. |
@@ -166,7 +164,7 @@ generateControllerDevicePackage(remoteUserAuthResult: RemoteUserAuthResults[]): 
 
 在主控设备上，根据用户远程授权结果生成远程授权结果包。生成的包可以发送到被控设备上，完成完整性校验后，执行权限授权。使用Promise异步回调。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -196,7 +194,7 @@ generateControllerDevicePackage(remoteUserAuthResult: RemoteUserAuthResults[]): 
 | 202 | The caller is not a system application. |
 | 24010000 | Invalid parameter. OperationType and operationInfo do not match, specified callerTokenId does not exist, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 | 24010003 | The account is not logged in, network is unavailable, timeout, etc. |
 
 **示例：**
@@ -234,7 +232,7 @@ generateControlledDevicePackage(permissionQuery: PermissionQuery[]): Promise&lt;
 
 在被控设备上，根据权限查询列表生成远程授权请求包。生成的包可以发送到主控设备上，完成完整性校验后，发起用户授权确认。使用Promise异步回调。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -264,7 +262,7 @@ generateControlledDevicePackage(permissionQuery: PermissionQuery[]): Promise&lt;
 | 202 | The caller is not a system application. |
 | 24010000 | Invalid parameter. Permission exceeds 256 characters, specified tokenId is invalid, etc. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 | 24010003 | The account is not logged in, network is unavailable, timeout, etc. |
 
 **示例：**
@@ -301,7 +299,7 @@ verifyControllerDevicePackage(ticketInfo: RemoteAuthPackage[], remoteInfo: Remot
 
 验证主控设备发送的远程授权结果包，检查消息凭据和远程设备信息以确保授权结果合法。使用Promise异步回调。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -332,7 +330,7 @@ verifyControllerDevicePackage(ticketInfo: RemoteAuthPackage[], remoteInfo: Remot
 | 202 | The caller is not a system application. |
 | 24010000 | Invalid parameter. Format of ticketInfo or remoteInfo is invalid. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 | 24010003 | The account is not logged in, network is unavailable, timeout, etc. |
 
 **示例：**
@@ -364,7 +362,7 @@ verifyControlledDevicePackage(ticketInfo: RemoteAuthPackage[]): Promise&lt;boole
 
 验证被控设备发送的授权包，检查消息凭据以确保授权请求合法。使用Promise异步回调。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -394,7 +392,7 @@ verifyControlledDevicePackage(ticketInfo: RemoteAuthPackage[]): Promise&lt;boole
 | 202 | The caller is not a system application. |
 | 24010000 | Invalid parameter. Format of ticketInfo is invalid. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 | 24010003 | The account is not logged in, network is unavailable, timeout, etc. |
 
 **示例：**
@@ -421,7 +419,7 @@ getRemoteGrantStatus(): Promise&lt;RemoteGrantStatus&gt;
 
 查询远程授权开关的使能状态。启用时设备可以向远程设备发起远程授权，禁用时不允许远程授权。使用Promise异步回调。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -444,7 +442,7 @@ getRemoteGrantStatus(): Promise&lt;RemoteGrantStatus&gt;
 | 201 | Permission denial. The interface caller does not have permission "ohos.permission.QUERY_TOOL_PERMISSIONS". |
 | 202 | The caller is not a system application. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 
 **示例：**
 
@@ -465,7 +463,7 @@ updateRemoteGrantStatus(remoteGrantStatus: RemoteGrantStatus): Promise&lt;void&g
 
 修改远程授权状态，开启或关闭远程授权使能开关。启用时设备可以向远程设备发起远程授权，禁用时不允许远程授权。使用Promise异步回调。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -495,7 +493,7 @@ updateRemoteGrantStatus(remoteGrantStatus: RemoteGrantStatus): Promise&lt;void&g
 | 202 | The caller is not a system application. |
 | 24010000 | Invalid parameter. RemoteGrantStatus is invalid. |
 | 24010001 | Service is abnormal. Possible cause: IPC failed. |
-| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failed, etc. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
 
 **示例：**
 
@@ -510,11 +508,181 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 });
 ```
 
+## abilityToolAccessCtrl.generateTaskChallenge
+
+generateTaskChallenge(taskIdentityInfo: TaskIdentityInfo): Promise&lt;Uint8Array&gt;
+
+基于任务身份信息生成挑战值。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.QUERY_TOOL_PERMISSIONS
+
+**系统能力：** SystemCapability.Security.Asset
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| taskIdentityInfo | [TaskIdentityInfo](#taskidentityinfo) | 是 | 用于生成挑战值的任务身份信息。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;Uint8Array&gt; | Promise对象，返回Uint8Array格式的挑战值。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[工具访问控制错误码](errorcode-abilityToolAccessCtrl-sys.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 24010000 | Invalid parameter. TaskId is empty, etc. |
+| 24010001 | Service is abnormal. Possible cause: IPC failed. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
+
+**示例：**
+
+```ts
+import { abilityToolAccessCtrl } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let taskIdentityInfo: abilityToolAccessCtrl.TaskIdentityInfo = {
+  taskId: 'task-001',
+  taskExpireTime: 1735689600,
+  executeType: abilityToolAccessCtrl.ExecuteType.INSTANT,
+  allowScreenLockExecution: false,
+  authToken: new Uint8Array([1, 2, 3]),
+  allowableDuration: 3600000
+};
+abilityToolAccessCtrl.generateTaskChallenge(taskIdentityInfo).then((challenge: Uint8Array) => {
+  console.info('generateTaskChallenge success, challenge length: ' + challenge.length);
+}).catch((err: BusinessError): void => {
+  console.error(`generateTaskChallenge fail, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## abilityToolAccessCtrl.generateTaskIdentity
+
+generateTaskIdentity(taskIdentityInfo: TaskIdentityInfo): Promise&lt;TaskIdentity&gt;
+
+智能体命令生成任务标识。该函数根据调用者身份和基本任务属性（例如任务ID和任务过期时间）生成该标识。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.QUERY_TOOL_PERMISSIONS
+
+**系统能力：** SystemCapability.Security.Asset
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| taskIdentityInfo | [TaskIdentityInfo](#taskidentityinfo) | 是 | 要生成任务标识的任务信息。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;[TaskIdentity](#taskidentity)&gt; | Promise对象，返回生成的任务标识（TaskIdentity），包含任务属性、标识信息和挑战值。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[工具访问控制错误码](errorcode-abilityToolAccessCtrl-sys.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 24010000 | Invalid parameter. TaskId is empty, etc. |
+| 24010001 | Service is abnormal. Possible cause: IPC failed. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
+
+**示例：**
+
+```ts
+import { abilityToolAccessCtrl } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let taskIdentityInfoWithToken: abilityToolAccessCtrl.TaskIdentityInfo = {
+  taskId: 'task-003',
+  taskExpireTime: 1735689600,
+  executeType: abilityToolAccessCtrl.ExecuteType.INSTANT,
+  allowScreenLockExecution: false,
+  authToken: new Uint8Array([1, 2, 3]),
+  allowableDuration: 3600000
+};
+abilityToolAccessCtrl.generateTaskIdentity(taskIdentityInfoWithToken).then((data: abilityToolAccessCtrl.TaskIdentity) => {
+  console.info('generateTaskIdentity success, identity: ' + data.identity);
+}).catch((err: BusinessError): void => {
+  console.error(`generateTaskIdentity fail, code: ${err.code}, message: ${err.message}`);
+});
+```
+
+## abilityToolAccessCtrl.revokeTaskIdentity
+
+revokeTaskIdentity(taskId: string[]): Promise&lt;void&gt;
+
+批量撤销智能体命令的任务标识，并删除任务属性的本地缓存。使用Promise异步回调。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**需要权限：** ohos.permission.QUERY_TOOL_PERMISSIONS
+
+**系统能力：** SystemCapability.Security.Asset
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| taskId | string[] | 是 | 待撤销的任务ID列表。列表的最大长度为100。 |
+
+**返回值：**
+
+| 类型 | 说明 |
+| -------- | -------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[工具访问控制错误码](errorcode-abilityToolAccessCtrl-sys.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
+| 24010000 | Invalid parameter. Task ID is invalid, etc. |
+| 24010001 | Service is abnormal. Possible cause: IPC failed. |
+| 24010002 | Common internal error. Possible cause: dependent service unavailable, resource access failure, etc. |
+
+**示例：**
+
+```ts
+import { abilityToolAccessCtrl } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let taskId: string[] = ['task-001', 'task-002', 'task-003'];
+abilityToolAccessCtrl.revokeTaskIdentity(taskId).then(() => {
+  console.info('revokeTaskIdentity success');
+}).catch((err: BusinessError): void => {
+  console.error(`revokeTaskIdentity fail, code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## RemoteControlParams
 
 表示远程控制交互参数。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -522,7 +690,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| challenge | string | 否 | 是 | 防重放挑战值，用于防止重放攻击。合法的challenge由[generateControlledDevicePackage](#abilitytoolaccessctrlgeneratecontrolleddevicepackage)接口获取。<br>默认值：空字符串。 |
+| challenge | string | 否 | 是 | 防重放挑战值，用于防止重放攻击。合法的challenge由[generateControlledDevicePackage()](#abilitytoolaccessctrlgeneratecontrolleddevicepackage)接口获取。<br>默认值：空字符串。 |
 | remoteControlTicket | string | 否 | 是 | 可信设备的远程控制凭证，用于远程控制场景同账号下可信设备的身份验证。<br>默认值：空字符串。 |
 | controlledDeviceName | string | 否 | 是 | 被控设备的设备名称。<br>默认值：空字符串。 |
 | controllerDeviceName | string | 否 | 是 | 主控设备的设备名称。<br>默认值：空字符串。 |
@@ -555,18 +723,19 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| operationInfo | Array&lt;[OperationInfo](#operationinfo)&gt; | 否 | 否 | 操作信息列表，指定待查询的CLI命令或API接口。 |
+| operationInfo | [OperationInfo](#operationinfo)[] | 否 | 否 | 操作信息列表，指定待查询的CLI命令或API接口。 |
 | needTicket | boolean | 否 | 是 | 是否需要生成ticket用于本地或远程授权。true表示需要生成ticket，false表示不需要。当设置为true时，仅在本次查询结果通过的情况下才会返回ticket信息。<br>默认值：false |
-| ticketExpireTimeMs | number | 否 | 是 | ticket过期时间，单位为毫秒。取值范围：1~86400000（24小时），超过最大值将返回错误码24010000。需配合needTicket参数使用，仅当needTicket为true时本参数生效。默认值10000适用于常规授权场景，长时间远程授权场景可适当延长。<br>默认值：10000 |
-| remoteInfo | [RemoteInfo](#remoteinfo) | 否 | 是 | 远端设备信息。用于远程授权场景，包含设备角色、设备ID、华为账号ID等远程设备相关信息。<br>**起始版本：** 26.1.0 |
+| ticketExpireTimeMs | number | 否 | 是 | ticket过期时间，单位为毫秒。需配合needTicket参数使用，仅当needTicket为true时本参数生效。常规授权场景取值范围：1~60000（60秒），长时间远程授权场景取值范围：1~86400000（24小时），超过最大值将返回错误码24010000。<br>默认值：10000 |
+| remoteInfo | [RemoteInfo](#remoteinfo) | 否 | 是 | 远端设备信息。用于远程授权场景，包含设备角色、设备ID、华为账号ID等远程设备相关信息。<br>**起始版本：** 26.0.1 |
 | callerTokenId | number | 否 | 是 | 调用方进程的tokenId。当需要为其他进程查询或授权时，可指定目标进程的tokenId。<br>如果未传入该参数，默认获取调用方进程的tokenId。|
 | domainId | string | 否 | 是 | 域标识。<br>如果未传入该参数，则默认获取调用方当前的域标识。|
+| taskIdentity | [TaskIdentity](#taskidentity) | 否 | 是 | 任务标识，用于智能体命令的任务身份验证。可通过[generateTaskIdentity()](#abilitytoolaccessctrlgeneratetaskidentity)获取。<br>默认值：空。<br>**起始版本：** 26.1.0 |
 
 ## RemoteInfo
 
 表示远端设备信息。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -607,7 +776,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | permission | string | 否 | 否 | 权限名称，合法的权限名取值可在[应用权限列表](../../security/AccessToken/app-permissions.md)中查询。 |
-| permissionStatus | [PermissionStatus](js-apis-abilityAccessCtrl.md#permissionstatus20) | 否 | 否 | 权限状态。 |
+| permissionStatus | [abilityAccessCtrl.PermissionStatus](js-apis-abilityAccessCtrl.md#permissionstatus20) | 否 | 否 | 权限状态。 |
 | authStatusInfo | [AuthStatusInfo](#authstatusinfo) | 否 | 是 | 授权状态信息。<br>该项作为出参；当PermissionInfo作为入参时，该项无需传入，如果传入会被忽略。默认值为undefined。|
 
 ## AuthStatusInfo
@@ -638,7 +807,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | needDialog | boolean | 否 | 否 | 是否需要弹窗。true表示需要弹窗请求用户授权，false表示不需要弹窗。 |
-| permissionResults | Array&lt;[PermissionInfo](#permissioninfo)&gt; | 否 | 否 | 权限状态结果列表。 |
+| permissionResults | [PermissionInfo](#permissioninfo)[] | 否 | 否 | 权限状态结果列表。 |
 | ticket | [TicketInfo](#ticketinfo) | 否 | 是 | ticket信息。<br>当入参传入的[permissionQuery.needTicket](#permissionquery)为true，且本次查询结果通过时，返回ticket信息。 |
 
 ## TicketInfo
@@ -661,7 +830,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 表示远程授权包。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -685,14 +854,14 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| permissionInfo | Array&lt;[PermissionInfo](#permissioninfo)&gt; | 否 | 否 | 权限信息列表，包含权限名称和授权状态。 |
+| permissionInfo | [PermissionInfo](#permissioninfo)[] | 否 | 否 | 权限信息列表，包含权限名称和授权状态。 |
 | permissionQuery | [PermissionQuery](#permissionquery) | 否 | 否 | 对应的权限查询信息。 |
 
 ## RemoteUserAuthResults
 
 表示远程用户授权结果。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -707,7 +876,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 表示远程用户授权项。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -741,7 +910,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 表示设备角色枚举。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -772,7 +941,7 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 
 表示远程授权状态枚举。
 
-**起始版本：** 26.1.0
+**起始版本：** 26.0.1
 
 **系统接口：** 此接口为系统接口。
 
@@ -782,3 +951,53 @@ abilityToolAccessCtrl.updateRemoteGrantStatus(abilityToolAccessCtrl.RemoteGrantS
 | -------- | -------- | -------- |
 | ENABLE | 0x01 | 启用远程授权，允许设备向远程设备授予权限。 |
 | DISABLE | 0x02 | 禁用远程授权，不允许远程授权。 |
+
+## TaskIdentityInfo
+
+任务标识的输入参数，包含任务ID、过期时间、执行类型等信息，用于生成任务挑战值或任务标识。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Security.Asset
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| taskId | string | 否 | 否 | 任务ID。 |
+| taskExpireTime | number | 否 | 否 | 任务过期时间。单位为：秒。取值为-1或正整数。-1表示无过期时间。 |
+| executeType | [ExecuteType](#executetype) | 否 | 否 | 任务执行类别。 |
+| allowScreenLockExecution | boolean | 否 | 否 | 任务是否允许在锁屏下执行。true表示允许在锁屏下执行；false表示不允许在锁屏下执行。 |
+| authToken | Uint8Array | 否 | 是 | 可信持有物的认证凭据。长度不超过4096字节。<br>默认值：空。 |
+| allowableDuration | number | 否 | 是 | 可信持有物认证凭据的有效时长。单位为：毫秒。取值范围：(0, 86400000]。默认值：600000。 |
+
+## TaskIdentity
+
+任务标识。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Security.Asset
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | -------- | -------- | -------- |
+| taskAttributes | string | 否 | 否 | 任务属性。为JSON格式的字符串，包含taskId、taskExpireTime、executeType、allowScreenLockExecution、authToken、allowableDuration字段。 |
+| identity | string | 否 | 否 | 任务属性的标识信息。 |
+| challenge | string | 否 | 否 | 挑战值。 |
+
+## ExecuteType
+
+任务执行类别。
+
+**起始版本：** 26.1.0
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Security.Asset
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| INSTANT | 0x01 | 即时任务，任务立即执行。 |
+| DELAYED | 0x02 | 延时任务，任务在指定条件下延后执行。 |

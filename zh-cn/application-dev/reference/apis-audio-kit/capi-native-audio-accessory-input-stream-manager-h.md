@@ -1,8 +1,8 @@
 # native_audio_accessory_input_stream_manager.h
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @songshenke-->
-<!--Designer: @hao-liangfei; @zhanganxiang-->
+<!--Owner: @zyy0412-->
+<!--Designer: @weixin_41398971->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -73,6 +73,10 @@ typedef bool (*OH_AudioAccessory_OpenInputStreamCallback)(OH_AudioAccessory *acc
 | 类型 | 说明 |
 | -- | -- |
 | bool | true：流打开成功。<br>false：流打开失败。 |
+
+**参考：**
+ 
+[OH_AudioAccessoryInputStreamManager_RegisterStartCallback()](capi-native-audio-accessory-input-stream-manager-h.md#oh_audioaccessoryinputstreammanager_registerstartcallback)
 
 ### OH_AudioAccessoryInputStream_StartCallback()
 

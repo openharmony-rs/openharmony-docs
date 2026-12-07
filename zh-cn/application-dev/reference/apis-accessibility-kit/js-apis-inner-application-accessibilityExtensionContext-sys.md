@@ -5,7 +5,7 @@
 <!--Owner: @fanzexuan-->
 <!--Designer: @z7o-->
 <!--Tester: @A_qqq-->
-<!--Adviser: @wwwyyyhhhh-->
+<!--Adviser: @w_Machine_cc-->
 
 AccessibilityExtensionContext是AccessibilityExtensionAbility上下文环境，继承自ExtensionContext。
 
@@ -1642,14 +1642,14 @@ export default class AccessibilityManager {
 | editable<sup>20+</sup> | boolean | 否 | 是 | 元素是否可编辑。true表示可编辑，false表示不可编辑。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | endIndex<sup>20+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否  | 是  | 屏幕上显示的最后一个列表项的索引。<br>默认值：0。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | error<sup>20+</sup> | string                                                             | 否  | 是  | 元素的错误状态。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
-| focusable<sup>20+</sup> | boolean | 否 | 是 | 元素是否可获得焦点（此处指无障碍焦点，与输入焦点不同）。true表示可获得焦点，false表示不可获得焦点。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
+| focusable<sup>20+</sup> | boolean | 否 | 是 | 表示元素是否可聚焦。true表示元素可聚焦，false表示元素不可聚焦。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | hintText<sup>20+</sup> | string                                                             | 否  | 是  | 提示文本。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | inputType<sup>20+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否  | 是  | 输入文本的类型，不同数值对应不同的输入模式：0表示无特定类型；1表示文本；2表示邮箱；3表示日期；4表示时间；5表示数字；6表示密码；7表示电话号码；8表示用户名；9表示新密码。<br>默认值：0。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | inspectorKey<sup>20+</sup> | string                                                             | 否  | 是  | 检查器键。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | isActive<sup>20+</sup> | boolean | 否 | 是 | 元素是否处于活动状态。true表示活动状态，false表示非活动状态。<br>默认值：true。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | isEnable<sup>20+</sup> | boolean | 否 | 是 | 元素是否启用。true表示启用，false表示未启用。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | isHint<sup>20+</sup> | boolean | 否 | 是 | 元素是否为提示信息。true表示元素是提示信息，false表示非提示信息。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
-| isFocused<sup>20+</sup> | boolean | 否 | 是 | 表示元素是否已获得焦点（此处指无障碍焦点，与输入焦点不同）。true表示已获得焦点，false表示未获得焦点。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
+| isFocused<sup>20+</sup> | boolean | 否 | 是 | 表示元素是否处于聚焦状态。true表示元素处于聚焦状态，false表示元素不处于聚焦状态。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | isPassword<sup>20+</sup> | boolean                                                            | 否  | 是  | 元素是否为密码。true表示元素是密码，false表示不是密码。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | isVisible<sup>20+</sup> | boolean | 否 | 是 | 元素是否可见。true表示元素可见，false表示元素不可见。<br>默认值：false。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
 | itemCount<sup>20+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否  | 是  | 项目总数。<br>默认值：0。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 23 |
@@ -1699,6 +1699,8 @@ export default class AccessibilityManager {
 | childrenTreeId             | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 是   | 表示元素的子组件树ID。默认值为-1。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本：** 26.0.0<br>**ArkTS-Sta起始版本：** 26.0.0  |
 | customActions             | Array\<string>                                                             | 否  | 是  | 元素支持的自定义操作列表。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本：** 26.0.0<br>**ArkTS-Sta起始版本：** 26.0.0  |
 | sourceType             | [AccessibilitySourceType](./js-apis-accessibility-sys.md#accessibilitysourcetype) | 否  | 是  | 组件来源类型，用于区分默认组件和新增、修改的虚拟组件。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本**：26.0.0<br>**ArkTS-Sta起始版本**：26.0.0 |
+| windowScaleX             | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 是   | 窗口在X轴方向上的缩放比例。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本：** 26.0.1<br>**ArkTS-Sta起始版本：** 26.0.1 |
+| windowScaleY             | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否   | 是   | 窗口在Y轴方向上的缩放比例。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**ArkTS-Dyn起始版本：** 26.0.1<br>**ArkTS-Sta起始版本：** 26.0.1 |
 
 **示例：**
 
@@ -2429,13 +2431,19 @@ findElementByContent(condition: string): Promise\<Array\<AccessibilityElement>>
 
 ```ts
 // Page.ets
+@Entry
+@Component
+struct Page {
   build() {
     Text('Connect')
         .id('connect')
         .fontSize($r('app.float.page_text_font_size'))
         .fontWeight(FontWeight.Bold)
-// ...
+  }
+}
+```
 
+```ts
 // AccessibilityExtAbility.ets
 import { AccessibilityElement } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2460,7 +2468,7 @@ findElementByFocusDirection(condition: FocusDirection): Promise\<AccessibilityEl
 
 根据焦点方向查找元素。使用Promise异步回调。
 
-与[findElementsByCondition](#findelementsbycondition23)相比，本方法主要用于查找Web组件；findElementsByCondition主要用于查找UI组件。
+与[findElementsByCondition](#findelementsbycondition23)（从API版本23开始支持）相比，本方法用于查找Web组件；findElementsByCondition用于查找非Web组件。可通过组件的supportedActionNames属性是否包含'nextHtmlItem'或'previousHtmlItem'来判断组件是否为Web组件。
 
 **需要权限：** ohos.permission.ACCESSIBILITY_EXTENSION_ABILITY
 
@@ -2498,18 +2506,32 @@ findElementByFocusDirection(condition: FocusDirection): Promise\<AccessibilityEl
 
 ```ts
 // Page.ets
-// 点击TextInput使其成为无障碍焦点元素，向上方向的下一个焦点元素是Text#connect。
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct Page {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  // 点击“Link1”使其成为无障碍焦点元素，向上方向的下一个焦点元素是“Title1”。
   build() {
-    Text('Connect')
-        .id('connect')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
+    Column() {
+      Text('Connect')
+          .id('connect')
+          .fontSize($r('app.float.page_text_font_size'))
+          .fontWeight(FontWeight.Bold)
 
-    TextInput({ placeholder: 'please input...' })
-        .id('text_input')
-        .fontSize($r('app.float.page_text_font_size'))
-// ...
+      TextInput({ placeholder: 'please input...' })
+          .id('text_input')
+          .fontSize($r('app.float.page_text_font_size'))
 
+      Web({ src: $rawfile("index.html"), controller: this.controller })
+    }
+  }
+}
+```
+
+```ts
 // AccessibilityExtAbility.ets
 import { AccessibilityElement } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2526,11 +2548,32 @@ axContext.getAccessibilityFocusedElement().then((focus: AccessibilityElement) =>
 });
 ```
 
+```html
+// index.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<body>
+<h3>Title1</h3>
+<div class="base-elements">
+    <a href="#link1">Link1</a>
+    <h4>Title2</h4> <a href="#link2">Link2</a>
+    <p>说明文本text3</p>
+</div>
+</body>
+</html>
+```
+
 ### findElementByFocusDirection
 
 findElementByFocusDirection(condition: FocusDirection, type: FocusRuleType): Promise\<AccessibilityElement>
 
 根据焦点方向和聚焦类型查找元素。使用Promise异步回调。
+
+与[findElementsByCondition](#findelementsbycondition)相比，本方法用于查找Web组件；findElementsByCondition用于查找非Web组件。可通过组件的supportedActionNames属性是否包含'nextHtmlItem'或'previousHtmlItem'来判断组件是否为Web组件。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -2571,41 +2614,32 @@ findElementByFocusDirection(condition: FocusDirection, type: FocusRuleType): Pro
 
 ```ts
 // Page.ets
-// 点击“二级标题1”，使其成为无障碍焦点元素。下一个聚焦类型为标题焦点元素，是“二级标题2”。
+import { webview } from '@kit.ArkWeb';
+
+@Entry
+@Component
+struct Page {
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  // 点击“Title1”，使其成为无障碍焦点元素。下一个聚焦类型为标题的焦点元素是“Title2”。
   build() {
-    Text('Connect')
-        .id('connect')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
-        
-    SubHeader({
-      secondaryTitle: '二级标题1',
-      operationType: OperationType.BUTTON,
-      operationItem: [{
-        value: '操作',
-        action: () => {
-          Prompt.showToast({ message: 'demo' });
-        }
-      }]
-    })
+    Column() {
+      Text('Connect')
+          .id('connect')
+          .fontSize($r('app.float.page_text_font_size'))
+          .fontWeight(FontWeight.Bold)
 
-    TextInput({ placeholder: 'please input...' })
-        .id('text_input')
-        .fontSize($r('app.float.page_text_font_size'))
+      TextInput({ placeholder: 'please input...' })
+          .id('text_input')
+          .fontSize($r('app.float.page_text_font_size'))
 
-    SubHeader({
-      secondaryTitle: '二级标题2',
-      operationType: OperationType.BUTTON,
-      operationItem: [{
-        value: '操作',
-        action: () => {
-          Prompt.showToast({ message: 'demo' });
-        }
-      }]
-    })
+      Web({ src: $rawfile("index.html"), controller: this.controller })
+    }
   }
-// ...
+}
+```
 
+```ts
 // AccessibilityExtAbility.ets
 import { AccessibilityElement, FocusRuleType } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2619,6 +2653,25 @@ axContext.getAccessibilityFocusedElement().then((focus: AccessibilityElement) =>
 }).catch((err: BusinessError) => {
   console.error(`Failed to getAccessibilityFocusedElement. Code: ${err.code}, message: ${err.message}`);
 });
+```
+
+```html
+// index.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+</head>
+<body>
+<h3>Title1</h3>
+<div class="base-elements">
+    <a href="#link1">Link1</a>
+    <h4>Title2</h4> <a href="#link2">Link2</a>
+    <p>说明文本text3</p>
+</div>
+</body>
+</html>
 ```
 
 ### findElementsByAccessibilityHintText<sup>20+</sup>
@@ -2663,18 +2716,26 @@ findElementsByAccessibilityHintText(condition: string): Promise\<Array\<Accessib
 
 ```ts
 // Page.ets
+@Entry
+@Component
+struct Page {
   build() {
-    Text('Connect')
-        .id('connect')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
+    Column() {
+      Text('Connect')
+          .id('connect')
+          .fontSize($r('app.float.page_text_font_size'))
+          .fontWeight(FontWeight.Bold)
 
-    TextInput({ placeholder: 'please input...' })
-        .id('text_input')
-        .fontSize($r('app.float.page_text_font_size'))
-        .accessibilityTextHint('location')
-// ...
+      TextInput({ placeholder: 'please input...' })
+          .id('text_input')
+          .fontSize($r('app.float.page_text_font_size'))
+          .accessibilityTextHint('location')
+    }
+  }
+}
+```
 
+```ts
 // AccessibilityExtAbility.ets
 import { AccessibilityElement } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2739,18 +2800,26 @@ ArkTS-Sta: findElementById(condition: long): Promise\<AccessibilityElement>
 
 ```ts
 // Page.ets
-// 点击TextInput使其成为无障碍焦点元素。
+@Entry
+@Component
+struct Page {
+  // 点击TextInput使其成为无障碍焦点元素。
   build() {
-    Text('Connect')
-        .id('connect')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
+    Column() {
+      Text('Connect')
+          .id('connect')
+          .fontSize($r('app.float.page_text_font_size'))
+          .fontWeight(FontWeight.Bold)
 
-    TextInput({ placeholder: 'please input...' })
-        .id('text_input')
-        .fontSize($r('app.float.page_text_font_size'))
-// ...
+      TextInput({ placeholder: 'please input...' })
+          .id('text_input')
+          .fontSize($r('app.float.page_text_font_size'))
+    }
+  }
+}
+```
 
+```ts
 // AccessibilityExtAbility.ets
 import { AccessibilityElement } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
@@ -2773,7 +2842,7 @@ findElementsByCondition(rule: FocusRule, condition: FocusCondition): Promise\<Fo
 
 查询满足条件的可聚焦节点。使用Promise异步回调。
 
-与[findElementByFocusDirection](#findelementbyfocusdirection20)相比，本方法主要用于查找UI组件；findElementByFocusDirection主要用于查找Web组件。
+与[findElementByFocusDirection](#findelementbyfocusdirection20)（从API版本20开始支持）相比，本方法用于查找非Web组件；findElementByFocusDirection用于查找Web组件。可通过组件的supportedActionNames属性是否包含'nextHtmlItem'或'previousHtmlItem'来判断组件是否为Web组件。
 
 **系统接口：** 此接口为系统接口。
 
@@ -2810,7 +2879,28 @@ findElementsByCondition(rule: FocusRule, condition: FocusCondition): Promise\<Fo
 **示例：**
 
 ```ts
+// Page.ets
+@Entry
+@Component
+struct Page {
+  // 点击“Text#connect”使其成为无障碍焦点元素，下一个焦点元素是“TextInput”。
+  build() {
+    Column() {
+      Text('Connect')
+          .id('connect')
+          .fontSize($r('app.float.page_text_font_size'))
+          .fontWeight(FontWeight.Bold)
 
+      TextInput({ placeholder: 'please input...' })
+          .id('text_input')
+          .fontSize($r('app.float.page_text_font_size'))
+    }
+  }
+}
+```
+
+```ts
+// AccessibilityExtAbility.ets
 import { AccessibilityElement, FocusMoveResult } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
@@ -2831,6 +2921,8 @@ axContext.getAccessibilityFocusedElement().then((focus: AccessibilityElement) =>
 findElementsByCondition(rule: FocusRule, condition: FocusCondition, type: FocusRuleType): Promise\<FocusMoveResult>
 
 根据规则和查询条件查找目标类型的可聚焦节点。使用Promise异步回调。
+
+与[findElementByFocusDirection](#findelementbyfocusdirection)相比，本方法用于查找非Web组件；findElementByFocusDirection用于查找Web组件。可通过组件的supportedActionNames属性是否包含'nextHtmlItem'或'previousHtmlItem'来判断组件是否为Web组件。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -2871,43 +2963,53 @@ findElementsByCondition(rule: FocusRule, condition: FocusCondition, type: FocusR
 
 ```ts
 // Page.ets
+import { Prompt, OperationType, SubHeader } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct Page {
+  // 点击“二级标题1”，使其成为无障碍焦点元素。下一个聚焦类型为标题的焦点元素是“二级标题2”。
   build() {
-    Text('Connect')
-        .id('connect')
-        .fontSize($r('app.float.page_text_font_size'))
-        .fontWeight(FontWeight.Bold)
-        
-    SubHeader({
-      secondaryTitle: '二级标题1',
-      operationType: OperationType.BUTTON,
-      operationItem: [{
-        value: '操作',
-        action: () => {
-          Prompt.showToast({ message: 'demo' });
-        }
-      }]
-    })
+    Column() {
+      Text('Connect')
+          .id('connect')
+          .fontSize($r('app.float.page_text_font_size'))
+          .fontWeight(FontWeight.Bold)
 
-    TextInput({ placeholder: 'please input...' })
-        .id('text_input')
-        .fontSize($r('app.float.page_text_font_size'))
+      SubHeader({
+        secondaryTitle: '二级标题1',
+        operationType: OperationType.BUTTON,
+        operationItem: [{
+          value: '操作',
+          action: () => {
+            Prompt.showToast({ message: 'demo' });
+          }
+        }]
+      })
 
-    SubHeader({
-      secondaryTitle: '二级标题2',
-      operationType: OperationType.BUTTON,
-      operationItem: [{
-        value: '操作',
-        action: () => {
-          Prompt.showToast({ message: 'demo' });
-        }
-      }]
-    })
+      TextInput({ placeholder: 'please input...' })
+          .id('text_input')
+          .fontSize($r('app.float.page_text_font_size'))
+
+      SubHeader({
+        secondaryTitle: '二级标题2',
+        operationType: OperationType.BUTTON,
+        operationItem: [{
+          value: '操作',
+          action: () => {
+            Prompt.showToast({ message: 'demo' });
+          }
+        }]
+      })
+    }
   }
-// ...
+}
+```
 
+```ts
 // AccessibilityExtAbility.ets
 
-import { AccessibilityElement, FocusRuleType } from '@kit.AccessibilityKit';
+import { AccessibilityElement, FocusRuleType, FocusMoveResult } from '@kit.AccessibilityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 axContext.getAccessibilityFocusedElement().then((focus: AccessibilityElement) => {

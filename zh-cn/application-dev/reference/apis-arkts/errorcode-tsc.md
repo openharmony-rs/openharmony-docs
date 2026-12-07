@@ -10,7 +10,7 @@ TSC（TypeScript Compiler）的错误码以`105`开头，是TSC编译流程中�
 
 ## 10505001 TSC原生报错
 
-TSC原生报错：以`001`结尾，是TSC检查中已有的原生报错规则。在TSC的编译流程中，常见的TSC原生报错原因包括：关键字或符号的缺失、多个默认导出、赋值类型与接收类型不一致、js文件接口声明缺失等。这些问题通常是未按照[ArkTS语言规范](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/introduction-to-arkts)编写代码导致的，开发者可以根据报错描述修改代码。
+TSC原生报错：以`001`结尾，是TSC检查中已有的原生报错规则。在TSC的编译流程中，常见的TSC原生报错原因包括：关键字或符号的缺失、多个默认导出、赋值类型与接收类型不一致、js文件接口声明缺失等。这些问题通常是未按照[ArkTS语言规范](https://developer.huawei.com/consumer/cn/doc/doccenter-getting-started/arkts-language-guide)编写代码导致的，开发者可以根据报错描述修改代码。
 
 ### 关键字或符号的缺失
 
@@ -133,16 +133,16 @@ Cannot find module ${moduleName} or its corresponding type declarations.
 
 若HAR包中的js文件需要提供对外导出功能，开发者需要：
 
-1.在js文件同级目录中手动编写对应的.d.ts声明文件，并随HAR包一起编译发布，示例如下：
-```typescript
-// har1's src/main/ets/FileJs.d.ts
-export declare let fileJs: number;
-```
-2.在har1包顶层的Index.ets文件中增加export导出语句，示例如下：
-```typescript
-export { fileJs } from './src/main/ets/FileJs';
-```
-3.在har2包中引用har1包中该接口，示例如下：
-```typescript
-import { fileJs } from 'har1/src/main/ets/FileJs';
-```
+1. 在js文件同级目录中手动编写对应的.d.ts声明文件，并随HAR包一起编译发布，示例如下：
+    ```typescript
+    // har1's src/main/ets/FileJs.d.ts
+    export declare let fileJs: number;
+    ```
+2. 在har1包顶层的Index.ets文件中增加export导出语句，示例如下：
+    ```typescript
+    export { fileJs } from './src/main/ets/FileJs';
+    ```
+3. 在har2包中引用har1包中该接口，示例如下：
+    ```typescript
+    import { fileJs } from 'har1/src/main/ets/FileJs';
+    ```

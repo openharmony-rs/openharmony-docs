@@ -4,7 +4,7 @@
 <!--Owner: @hwzhangchuang-->
 <!--Designer: @hwzhangchuang-->
 <!--Tester: @zhaodengqi-->
-<!--Adviser: @hu-zhiqiong-->
+<!--Adviser: @hu-zhiqiang1-->
 
 本模块提供分布式设备管理能力。
 
@@ -138,7 +138,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 |  hardwareVersion | string |  否   | 否  |  硬件版本。          |
 |  softwareVersion | string |  否  | 否  |  软件版本。          |
 |  protocolType    | ArkTS-Dyn: number <br /> ArkTS-Sta: int |  否   | 否  |  协议类型。 |
-|  setupType       | ArkTS-Dyn: number <br /> ArkTS-Sta: int |  否   | 否  |  设备类型。 |
+|  setupType       | ArkTS-Dyn: number <br /> ArkTS-Sta: int |  否   | 否  |  设置类型。 |
 |  wiseDeviceId    | string |  否   | 否  |  已注册设备标识。        |
 |  wiseUserId      | string |  否   | 否  |  已注册用户标识。        |
 |  registerTime    | string |  否   | 否  |  注册时间。          |
@@ -169,7 +169,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 |  productId      | string  | 否 | 否   |  设备所属产品ID。          |
 |  subProductId   | string  | 否 | 是   |  设备所属产品子ID。默认为空。      |
 |  imageType      | string  | 否 | 否   |  图片类型。固定值为"ID"，表示产品实物图。 |
-|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br /> - lg：大图，尺寸为1016064px。<br /> - sm：小图，尺寸为65536px。         |
+|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br /> - lg：大图（尺寸：1008×1008像素）。<br /> - sm：小图（尺寸：256×256像素）。         |
 |  internalModel  | string  | 否 | 是   |  设备所属产品的内部型号。默认为空。        |
 
 ## DeviceIconInfo<sup>18+</sup>
@@ -191,7 +191,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 |  productId      | string  | 否 | 否   |  设备所属产品ID。          |
 |  subProductId   | string  | 否 | 是   |  设备所属产品子ID。默认为空字符。     |
 |  imageType      | string  | 否 | 否   |  图片类型。固定值为"ID"，表示产品实物图。        |
-|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br /> - lg：大图，尺寸为1016064px。<br /> - sm：小图，尺寸为65536px。         |
+|  specName       | string  | 否 | 否   |  图片规格名称。取值范围：<br /> - lg：大图（尺寸：1008×1008像素）。<br /> - sm：小图（尺寸：256×256像素）。         |
 |  url            | string  | 否 | 否   |  URL。          |
 |  icon           | ArrayBuffer | 否| 否 | 图标。         |
 |  internalModel  | string  | 否 | 是   |  设备所属产品的内部型号。默认为空。         |
@@ -219,8 +219,6 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 
 用于分布式设备识别的结构体。
 
-**需要权限**：ohos.permission.DISTRIBUTED_DATASYNC、ohos.permission.ACCESS_SERVICE_DM和ohos.permission.sec.ACCESS_UDID
-
 **系统能力**：SystemCapability.DistributedHardware.DeviceManager
 
 **设备行为差异**：该接口在不支持分布式业务的Wearable设备上调用会返回801错误码。
@@ -236,7 +234,7 @@ import { distributedDeviceManager } from '@kit.DistributedServiceKit';
 | 名称       | 类型  | 只读 | 可选              | 说明          |
 |----------| ---- | ------ | --------- |-------------|
 | deviceId | string  | 否 | 否   | 应用获取的匿名化设备ID。 |
-| udid     | string  | 否 | 否   | 设备唯一标识。     |
+| udid     | string  | 否 | 否   | 设备唯一标识。**需要权限**：ohos.permission.DISTRIBUTED_DATASYNC、ohos.permission.ACCESS_SERVICE_DM和ohos.permission.sec.ACCESS_UDID。     |
 
 ## DeviceManager
 
@@ -923,7 +921,7 @@ ArkTS-Sta: getLocalDisplayDeviceName(maxNameLength: int): Promise&lt;string&gt;
 
   | 类型                                                       | 说明                               |
   | ---------------------------------------------------------- | ---------------------------------- |
-  | Promise&lt;string&gt; | 指定名称长度最大字节数的本机设备显示名。 |
+  | Promise&lt;string&gt; | 本机设备显示名，长度不超过maxNameLength指定的字节数。 |
 
 **错误码：**
 
@@ -1249,7 +1247,7 @@ getIdentificationByDeviceIds(deviceIds: Array&lt;string&gt;): Array&lt;DeviceIde
 
 根据设备ID查询设备标识。
 
-**需要权限**：ohos.permission.ACCESS_SERVICE_DM，ohos.permission.DISTRIBUTED_DATASYNC，ohos.permission.sec.ACCESS_UDID
+**需要权限**：ohos.permission.ACCESS_SERVICE_DM、ohos.permission.DISTRIBUTED_DATASYNC和ohos.permission.sec.ACCESS_UDID
 
 **系统能力**：SystemCapability.DistributedHardware.DeviceManager
 
@@ -1267,7 +1265,7 @@ getIdentificationByDeviceIds(deviceIds: Array&lt;string&gt;): Array&lt;DeviceIde
 
   | 参数名       | 类型                  | 必填  | 说明               |
   | ------------- |---------------------| ---- |------------------|
-  |   deviceIds      | Array&lt;string&gt; |  是   | 应用程序可以获取的设备ID列表，最大列表长度为50。 |
+  |   deviceIds      | Array&lt;string&gt; |  是   | 应用程序可以获取的设备ID列表。<br>列表最大数量为50，且每个设备ID不能为空字符串，最大长度为96字符。 |
 
 **返回值：**
 
@@ -1281,8 +1279,8 @@ getIdentificationByDeviceIds(deviceIds: Array&lt;string&gt;): Array&lt;DeviceIde
 
 | 错误码ID    | 错误信息                                                                                                              |
 |----------|-------------------------------------------------------------------------------------------------------------------|
-| 201      | User permission verify failed.            |
-| 202      | The caller is not a system application.                                    |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.            |
+| 202      | Permission verification failed. A non-system application calls a system API.                                    |
 | 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types;3. Parameter verification failed; |
 | 11600101 | Failed to execute the function.                                                                        |
 
@@ -1390,7 +1388,7 @@ restoreLocalDeivceName(): void
   }
   ```
 
-### getOsTypeByNetworkId
+### getOsTypeByNetworkId<sup>26.0.1+</sup>
 
 ArkTS-Dyn: getOsTypeByNetworkId(networkId: string): number
 
@@ -1408,9 +1406,9 @@ ArkTS-Sta: getOsTypeByNetworkId(networkId: string): int
 
 **系统接口**：此接口为系统接口。
 
-**ArkTS-Dyn起始版本**：26.1.0
+**ArkTS-Dyn起始版本**：26.0.1
 
-**ArkTS-Sta起始版本**：26.1.0
+**ArkTS-Sta起始版本**：26.0.1
 
 **参数：**
 

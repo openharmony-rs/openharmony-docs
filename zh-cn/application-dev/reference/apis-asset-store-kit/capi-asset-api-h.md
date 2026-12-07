@@ -66,7 +66,7 @@ int32_t OH_Asset_Add(const Asset_Attr *attributes, uint32_t attrCnt)
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_PERMISSION_DENIED = 201：调用者没有权限。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。 可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_DUPLICATED = 24000003：关键资产已存在。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_FILE_OPERATION_ERROR = 24000014：文件操作失败。<br>     ASSET_GET_SYSTEM_TIME_ERROR = 24000015：获取系统时间失败。 |
+| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_PERMISSION_DENIED = 201：权限校验失败，应用无权限使用该API，需要申请权限。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_DUPLICATED = 24000003：关键资产已存在。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_FILE_OPERATION_ERROR = 24000014：文件操作失败。<br>     ASSET_GET_SYSTEM_TIME_ERROR = 24000015：获取系统时间失败。 |
 
 ### OH_Asset_Remove()
 
@@ -92,7 +92,7 @@ int32_t OH_Asset_Remove(const Asset_Attr *query, uint32_t queryCnt)
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。 可能原因：<br>         1. 参数类型错误。<br>         2. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_GET_SYSTEM_TIME_ERROR = 24000015：获取系统时间失败。 |
+| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_GET_SYSTEM_TIME_ERROR = 24000015：获取系统时间失败。 |
 
 ### OH_Asset_Update()
 
@@ -120,7 +120,7 @@ int32_t OH_Asset_Update(const Asset_Attr *query, uint32_t queryCnt, const Asset_
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。 可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_GET_SYSTEM_TIME_ERROR = 24000015：获取系统时间失败。 |
+| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_GET_SYSTEM_TIME_ERROR = 24000015：获取系统时间失败。 |
 
 ### OH_Asset_PreQuery()
 
@@ -141,13 +141,13 @@ int32_t OH_Asset_PreQuery(const Asset_Attr *query, uint32_t queryCnt, Asset_Blob
 | -- | -- |
 | const [Asset_Attr](capi-assettype-asset-attr.md) *query | 关键资产的查询条件。 |
 | uint32_t queryCnt | 关键资产查询条件的个数。 |
-| [Asset_Blob](capi-assettype-asset-blob.md) *challenge | 挑战值，在后续调用[OH_Asset_Query](#oh_asset_query)时使用。 |
+| [Asset_Blob](capi-assettype-asset-blob.md) *challenge | 挑战值，在后续调用[OH_Asset_Query()](#oh_asset_query)时使用。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。 可能原因：<br>         1. 参数类型错误。<br>         2. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_LIMIT_EXCEEDED = 24000016：缓存数量超限。<br>     ASSET_UNSUPPORTED = 24000017：该子功能不支持。 |
+| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_LIMIT_EXCEEDED = 24000016：缓存数量超限。<br>     ASSET_UNSUPPORTED = 24000017：该子功能不支持。 |
 
 ### OH_Asset_Query()
 
@@ -174,7 +174,7 @@ int32_t OH_Asset_Query(const Asset_Attr *query, uint32_t queryCnt, Asset_ResultS
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。 可能原因：<br>         1. 参数类型错误。<br>         2. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_ACCESS_DENIED = 24000004：访问被拒绝。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_UNSUPPORTED = 24000017：该子功能不支持。 |
+| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_NOT_FOUND = 24000002：未找到关键资产。<br>     ASSET_ACCESS_DENIED = 24000004：访问被拒绝。<br>     ASSET_STATUS_MISMATCH = 24000005：锁屏状态不匹配。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_DATA_CORRUPTED = 24000007：关键资产损坏。<br>     ASSET_DATABASE_ERROR = 24000008：数据库操作失败。<br>     ASSET_CRYPTO_ERROR = 24000009：算法库操作失败。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。<br>     ASSET_UNSUPPORTED = 24000017：该子功能不支持。 |
 
 ### OH_Asset_PostQuery()
 
@@ -193,14 +193,14 @@ int32_t OH_Asset_PostQuery(const Asset_Attr *handle, uint32_t handleCnt)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [Asset_Attr](capi-assettype-asset-attr.md) *handle | 待处理的查询句柄，当前包含[OH_Asset_PreQuery](#oh_asset_prequery)执行成功返回的挑战值。 |
+| const [Asset_Attr](capi-assettype-asset-attr.md) *handle | 待处理的查询句柄，当前包含[OH_Asset_PreQuery()](#oh_asset_prequery)执行成功返回的挑战值。 |
 | uint32_t handleCnt | 句柄属性集合中元素的个数。 |
 
 **返回：**
 
 | 类型 | 说明 |
 | -- | -- |
-| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。 可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。 |
+| int32_t | [Asset_ResultCode](capi-asset-type-h.md#asset_resultcode)：<br>     ASSET_SUCCESS = 0：操作成功。<br>     ASSET_INVALID_ARGUMENT = 401：参数错误。可能原因：<br>         1. 必选参数未指定。<br>         2. 参数类型错误。<br>         3. 参数校验失败。<br>     ASSET_SERVICE_UNAVAILABLE = 24000001：关键资产服务不可用。<br>     ASSET_OUT_OF_MEMORY = 24000006：系统内存不足。<br>     ASSET_IPC_ERROR = 24000010：进程通信错误。<br>     ASSET_BMS_ERROR = 24000011：包管理服务异常。<br>     ASSET_ACCOUNT_ERROR = 24000012：账号系统服务异常。<br>     ASSET_ACCESS_TOKEN_ERROR = 24000013：访问控制服务异常。 |
 
 ### OH_Asset_QuerySyncResult()
 
@@ -246,7 +246,7 @@ Asset_Attr *OH_Asset_ParseAttr(const Asset_Result *result, Asset_Tag tag)
 
 | 参数项 | 描述 |
 | -- | -- |
-| const [Asset_Result](capi-assettype-asset-result.md) *result | 从[OH_Asset_Query](#oh_asset_query)中获取的查询结果。 |
+| const [Asset_Result](capi-assettype-asset-result.md) *result | 从[OH_Asset_Query()](#oh_asset_query)中获取的查询结果。 |
 | [Asset_Tag](capi-asset-type-h.md#asset_tag) tag | 待获取的属性标签。 |
 
 **返回：**
@@ -272,7 +272,7 @@ void OH_Asset_FreeBlob(Asset_Blob *blob)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Asset_Blob](capi-assettype-asset-blob.md) *blob | 从[OH_Asset_PreQuery](#oh_asset_prequery)获取的挑战值。 |
+| [Asset_Blob](capi-assettype-asset-blob.md) *blob | 从[OH_Asset_PreQuery()](#oh_asset_prequery)获取的挑战值。 |
 
 ### OH_Asset_FreeResultSet()
 
@@ -291,6 +291,6 @@ void OH_Asset_FreeResultSet(Asset_ResultSet *resultSet)
 
 | 参数项 | 描述 |
 | -- | -- |
-| [Asset_ResultSet](capi-assettype-asset-resultset.md) *resultSet | 从[OH_Asset_Query](#oh_asset_query)得到的查询结果列表。 |
+| [Asset_ResultSet](capi-assettype-asset-resultset.md) *resultSet | 从[OH_Asset_Query()](#oh_asset_query)得到的查询结果列表。 |
 
 

@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍查看媒体图片时无法获取地理位置信息的原因与解决措施，说明Media Library Kit默认对图片EXIF敏感字段脱敏，需申请MEDIA_LOCATION权限后才能获取地理位置。"
+keywords: [图片地理位置, MEDIA_LOCATION权限, 图片敏感信息, GPS信息, 地理位置丢失, 脱敏处理, 图片隐私保护]
+doctype: faq
+status: active
+---
+
 # 查看的媒体图片未包含地理位置信息
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -87,11 +95,11 @@ async function example(phAccessHelper: photoAccessHelper.PhotoAccessHelper, cont
 
 地理位置信息字段说明，具体字段说明和使用方式请参考Image Kit中的[PropertyKey](../../../reference/apis-image-kit/arkts-apis-image-e.md#propertykey7)。
 
-| 名称  |  说明 |
-| ----- | ---- |
-| GPSLatitude | 图片纬度。 |
-| GPSLongitude | 图片经度。 |
-| GPSTimeStamp | GPS时间戳。 |
-| GPSDateStamp | GPS日期戳。 |
-| GPSAltitude | 基于GPSAltitudeRef的高度。 |
-| GPSVersionID | GPS信息版本号。 |
+|  名称  |  值   |  说明 |
+| ----- | ---- | ---- |
+| GPS_LATITUDE | GPSLatitude | 图片纬度。 |
+| GPS_LONGITUDE | GPSLongitude | 图片经度。 |
+| GPS_TIME_STAMP | GPSTimeStamp | GPS时间戳。 |
+| GPS_DATE_STAMP | GPSDateStamp | GPS日期戳。 |
+| GPS_ALTITUDE | GPSAltitude | 基于GPSAltitudeRef的高度。 |
+| GPS_VERSION_ID | GPSVersionID | GPS信息版本号。 |

@@ -1,3 +1,10 @@
+---
+kits: ["Drm Kit / 数字版权保护服务"]
+description: "DRM Kit数字版权保护服务的术语表，定义了CencInfo、内容保护级别、DRM证书、MediaKeySystem、MediaKeySession等核心概念。"
+keywords: [DRM, 术语, CencInfo, 内容保护级别, DRM证书, MediaKeySystem, MediaKeySession, 媒体密钥, PSSH]
+doctype: glossary
+status: active
+---
 # DRM Kit术语
 
 <!--Kit: Drm Kit-->
@@ -9,7 +16,7 @@
 
 ## C
 
-### Cencinfo；视音频数据帧加密信息
+### CencInfo；视音频数据帧加密信息
 
 视音频数据帧加密的描述信息，包括加密算法及模式、密钥标识（KeyId）、初始向量（IV）、子样本加密信息（subsample）等。在使用AVCodec Kit时，可将这些加密描述信息设置到AVBuffer的CencInfo中，在调用PushInputBuffer时，根据这些信息完成视音频数据帧的解密和解码。
 
@@ -61,11 +68,11 @@ DRM解决方案采用证书下载流程获取设备证书。不同DRM解决方�
 
 用于解密DRM保护内容的密钥。包括在线媒体密钥和离线媒体密钥两种类型：在线媒体密钥用于实时流媒体播放，离线媒体密钥支持持久化存储用于离线播放。
 
-### MediaKeySession
+### MediaKeySession；媒体密钥会话
 
 用于许可证管理及媒体节目解密的会话对象，生命周期由MediaKeySystem管理。支持许可证的请求、处理、更新和删除等操作，并可与Media Kit或AVCodec Kit配合实现DRM节目解密。
 
-### MediaKeySystem
+### MediaKeySystem；媒体密钥系统
 
 DRM Kit的核心对象，用于DRM证书管理及MediaKeySession管理。负责管理DRM解决方案的生命周期、证书下载流程和会话实例的创建。
 

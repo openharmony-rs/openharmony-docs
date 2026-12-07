@@ -137,7 +137,7 @@ function layerMask(): void {
 
 append(item: T): void
 
-追加一个对象到容器。如果追加的对象已存在于容器中，容器会先移除该对象再插入，因此数量不会增加。
+追加一个对象到容器。如果待追加的对象已存在于当前容器中，容器中对象数量与位置保持不变。如果待追加的对象已存在于同一场景中的其他父节点中，则会先从原父节点中移除，再插入到当前容器。待追加的对象与容器必须属于同一场景，否则该操作无效。
 
 **系统能力：** SystemCapability.ArkUi.Graphics3D
 
@@ -177,7 +177,7 @@ function append(): void {
 
 insertAfter(item: T, sibling: T | null): void
 
-在兄弟节点后面插入对象。如果插入的对象已存在于容器中，容器会先移除该对象再插入，因此数量不会增加。
+在兄弟节点后面插入对象。如果待插入的对象已存在于当前容器中，容器中对象数量与位置保持不变。如果待插入的对象已存在于同一场景中的其他父节点中，则会先从原父节点中移除，再插入到当前容器。待插入的对象与容器必须属于同一场景，否则该操作无效。
 
 **系统能力：** SystemCapability.ArkUi.Graphics3D
 
@@ -485,14 +485,12 @@ function printNodeTreeInRelativePath(node: Node | null): void {
 
 **系统能力：** SystemCapability.ArkUi.Graphics3D
 
-**ArkTS-Dyn起始版本：** 12
-
-**ArkTS-Sta起始版本：** 23
-
 | 名称 | 值 | 说明 |
 | ---- | ---- | ---- |
-| DIRECTIONAL | 1 | 平行光类型。 |
-| SPOT | 2 | 聚光灯类型。 |
+| DIRECTIONAL | 1 | 平行光类型。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
+| SPOT | 2 | 聚光灯类型。<br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
+| POINT | 3 | 点光源类型。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| RECT | 4 | 矩形面光源类型。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## Light
 
@@ -512,6 +510,10 @@ function printNodeTreeInRelativePath(node: Node | null): void {
 | shadowEnabled | boolean | 否 | 否 | 是否使能阴影。true表示添加阴影，false表示没有阴影效果。 |
 | enabled | boolean | 否 | 否 | 是否使能光源。true表示使用光源，false表示不使用。 |
 
+> **说明：**
+>
+> 在API版本26.1.0之前，单个场景中所有使能的光源数量上限为64；从API版本26.1.0开始，单个场景中所有使能的光源数量上限为8。超过该上限后添加的光源将被直接舍弃，不参与场景渲染。
+
 ## SpotLight
 
 聚光灯类型，继承自[Light](#light)。
@@ -526,12 +528,8 @@ function printNodeTreeInRelativePath(node: Node | null): void {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
-| innerAngle<sup>23+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 从聚光灯中心到开始衰减的角度，对应圆锥的半顶角，在这个圆锥体内光强不随角度衰减。单位为弧度（rad），默认值为0。设置的值必须大于等于0，小于等于outerAngle。 |
-| outerAngle<sup>23+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 从聚光灯中心到衰减结束的角度，对应圆锥的半顶角，在这个圆锥体外不再有光强度。单位为弧度（rad），默认值为PI/4。设置的值必须大于等于innerAngle，小于等于PI/2。 |
-
-> **注意：** 
-> 
-> 用户需要保证设置的innerAngle与outerAngle值是合理的。当outerAngle设置的值大于PI/2时，内部会强制其等于PI/2。当outerAngle设置的值小于innerAngle时，内部会强制其等于innerAngle。
+| innerAngle<sup>23+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 从聚光灯中心到开始衰减的角度，对应圆锥的半顶角，在这个圆锥体内光强不随角度衰减。单位为弧度（rad），默认值为0。有效取值范围为[0, outerAngle]。当设置值小于0时，生效值为0；当设置值大于outerAngle时，生效值为outerAngle。 |
+| outerAngle<sup>23+</sup> | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 从聚光灯中心到衰减结束的角度，对应圆锥的半顶角，在这个圆锥体外不再有光强度。单位为弧度（rad），默认值为PI/4。有效取值范围为[innerAngle, PI/2]。当设置值大于PI/2时，生效值为PI/2；当设置值小于innerAngle时，生效值为innerAngle。 |
 
 ## DirectionalLight
 
@@ -543,9 +541,62 @@ function printNodeTreeInRelativePath(node: Node | null): void {
 
 **ArkTS-Sta起始版本：** 23
 
+## PointLight
+
+点光源类型，继承自[Light](#light)。点光源不支持阴影投射，设置[Light](#light)的shadowEnabled属性不生效。
+
+点光源从空间中的单个点向所有方向均匀发射光，强度随着距离光源位置的增加而衰减。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUi.Graphics3D
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| range | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 点光源影响的最大距离，超过该范围光强为0。单位为世界坐标系下的场景单位（比如cm、m、km等），取值大于0。若未设置此参数或取值小于等于0，系统根据设置的intensity值计算一个经验值作为range。 |
+
+## RectLight
+
+矩形面光源类型，继承自[Light](#light)。矩形面光源不支持阴影投射，设置[Light](#light)的shadowEnabled属性不生效。
+
+矩形面光源从矩形面发射光，模拟柔和的区域照明效果，强度随着距离的增加而衰减。矩形面光源功耗较高、性能开销较大，建议优先使用[DirectionalLight](#directionallight)等其他光源类型近似想要的渲染效果。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUi.Graphics3D
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| ---- | ---- | ---- | ---- | ---- |
+| width | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 矩形面光源的宽度。单位为世界坐标系下的场景单位（比如cm、m、km等），取值大于0，若未设置，默认值为1。 |
+| height | ArkTS-Dyn: number<br>ArkTS-Sta: double | 否 | 是 | 矩形面光源的高度。单位为世界坐标系下的场景单位（比如cm、m、km等），取值大于0，若未设置，默认值为1。 |
+| twoSided | boolean | 否 | 是 | 矩形面光源是否从矩形面的两侧发光。true表示矩形面光源两侧发光，false表示矩形面光源单侧发光。默认值为false。 |
+
 ## Camera
 
 相机类型，Camera继承自[Node](#node)。
+
+场景中可包含多个相机，其中负责将场景渲染到屏幕（即Component3D控件）的相机称为主相机（main camera）。引擎在遍历场景中的相机时，会将第一个enabled属性为true的相机作为主相机。主相机的渲染结果直接呈现给用户，其余相机可用于离屏渲染等用途。
+
+引擎最多支持16个相机槽位，由场景中所有相机共享。各类相机的槽位占用规则如下：
+
+- 主相机：在屏渲染时固定占1个槽位。
+- 离屏渲染相机：每台相机各占1个槽位。
+- 阴影相机：每盏开启阴影的灯光占1个槽位，用于生成阴影贴图。
+- 透射材质预通道相机：场景含透射材质时，主相机和每台离屏相机各额外占1个槽位。
+
+当没有离屏渲染相机时，主相机、阴影相机及透射材质预通道相机总占用数超过16时，阴影相机优先级最低，会被最先丢弃，导致对应光源的阴影消失。
+
+当存在离屏渲染相机时，相机总占用数超过16时，系统直接抛出错误码25603001。
+
+建议合理控制场景中阴影光源及离屏渲染相机的数量，避免槽位耗尽。
 
 ### 属性
 

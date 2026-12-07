@@ -27,6 +27,7 @@ Device Certificate Kit的CA证书管理功能包含如下能力：
   系统CA证书包含了业界常用的商业CA证书，可以覆盖绝大部分互联网应用和网站的证书链校验需求。
 
   设备的用户和应用只能读取系统CA证书，不能进行安装和更新。
+  <!--RP3--><!--RP3End-->
 
 - 用户CA证书管理：归属于设备用户的CA证书，由用户或MDM应用进行管理。仅当签发应用服务器证书的CA证书未包含在系统CA证书内，才需要安装用户CA证书，例如企业内部服务器使用的证书由企业自建CA证书颁发。
 
@@ -67,7 +68,9 @@ Device Certificate Kit的CA证书管理功能包含如下能力：
 
 2. 导入相关模块。
 
-   ```ts
+   <!-- @[certificate_management_user_ca_import](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Security/DeviceCertificateKit/CertificateManagement/entry/src/main/ets/samples/CertManagerUserCASample.ets)  -->
+   
+   ``` TypeScript
    import { certificateManager, certificateManagerDialog } from '@kit.DeviceCertificateKit';
    import { util } from '@kit.ArkTS';
    import { common } from '@kit.AbilityKit';
@@ -102,7 +105,7 @@ Device Certificate Kit的CA证书管理功能包含如下能力：
 
 ## 样例代码
 
-<!-- @[certificate_management_user_ca](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Security/DeviceCertificateKit/CertificateManagement/entry/src/main/ets/samples/CertManagerUserCASample.ets)  -->
+<!-- @[certificate_management_user_ca](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/Security/DeviceCertificateKit/CertificateManagement/entry/src/main/ets/samples/CertManagerUserCASample.ets) -->
 
 ``` TypeScript
 import { certificateManager, certificateManagerDialog } from '@kit.DeviceCertificateKit';

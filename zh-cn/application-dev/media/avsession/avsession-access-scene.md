@@ -1,8 +1,16 @@
+---
+kits: ["AVSession Kit / 音视频播控服务"]
+description: "<!--RP3--><!--RP3End-->"
+keywords: [<!--RP4--><!--RP4End-->]
+doctype: guide
+status: active
+---
+
 # 应用接入AVSession场景介绍
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
@@ -786,7 +794,7 @@ struct Index {
   | fastForward    | 快进命令。 |
   | rewind    | 快退命令。 |
 
-  <!-- @[adaptingToBluetoothMethodOne](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AccessingAVSession/entry/src/main/ets/pages/AdaptingToBluetoothMethodOne.ets) -->
+  <!-- @[adaptingToBluetoothMethodOne](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVSession/LocalAVSession/AccessingAVSession/entry/src/main/ets/pages/AdaptingToBluetoothMethodOne.ets) -->  
   
   ``` TypeScript
   import { avSession as AVSessionManager } from '@kit.AVSessionKit';
@@ -829,13 +837,13 @@ struct Index {
                 console.info(`on play , do play task`);
                 // ...
                 // 如暂不支持该指令，请勿注册；或在注册后但暂不使用时，通过session.off('play')取消监听。
-                // 处理完毕后，请使用setAVPlayState上报播放状态。
+                // 处理完毕后，请使用setAVPlaybackState上报播放状态。
               });
               session.on('pause', () => {
                 console.info(`on pause , do pause task`);
                 // ...
                 // 如暂不支持该指令，请勿注册；或在注册后但暂不使用时，通过session.off('pause')取消监听。
-                // 处理完毕后，请使用setAVPlayState上报播放状态。
+                // 处理完毕后，请使用setAVPlaybackState上报播放状态。
               });
               // ...
             } catch (err) {
@@ -923,3 +931,10 @@ struct Index {
 > 2. 方式一与方式二，选择其一接入即可，无需同时接入，系统推荐按照方式一接入。
 
 <!--RP2--><!--RP2End-->
+
+## 相关主题推荐
+
+- [后台播放](avsession-background-scene.md)
+- [媒体会话提供方(ArkTS)](using-avsession-developer.md)
+- [应用接入歌词组件](avsession-desktop-lyrics.md)
+- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)

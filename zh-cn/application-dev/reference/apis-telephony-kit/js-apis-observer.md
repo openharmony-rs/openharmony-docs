@@ -180,9 +180,13 @@ on\(type: \'networkStateChange\', callback: Callback\<NetworkState\>\): void
 **示例：**
 
 ```ts
-observer.on('networkStateChange', (data: observer.NetworkState) => {
-    console.info("on networkStateChange, data:" + JSON.stringify(data));
-});
+try {
+    observer.on('networkStateChange', (data: observer.NetworkState) => {
+        console.info("on networkStateChange, data:" + JSON.stringify(data));
+    });
+} catch (err) {
+    console.error(`observer.on networkStateChange failed: ${JSON.stringify(err)}`);
+}
 ```
 
 ## observer.onNetworkStateChange<sup>23+</sup>
@@ -262,9 +266,11 @@ on\(type: \'networkStateChange\', options: ObserverOptions, callback: Callback\<
 **示例：**
 
 ```ts
+// 设置订阅参数，指定卡槽ID为0（卡槽1）
 let options: observer.ObserverOptions = {
     slotId: 0
 }
+// 订阅指定卡槽的网络状态变化事件
 observer.on('networkStateChange', options, (data: observer.NetworkState) => {
     console.info("on networkStateChange, data:" + JSON.stringify(data));
 });
@@ -1404,6 +1410,166 @@ observer.off('cellularDataConnectionStateChange', callback);
 observer.off('cellularDataConnectionStateChange');
 ```
 
+## observer.onVoIPStateChange
+
+onVoIPStateChange\(callback: Callback\<VoIPCallStateInfo\>\): void
+
+订阅VoIP通话状态变化事件，使用callback方式作为异步方法。
+
+**需要权限**：ohos.permission.MANAGE_CALL_FOR_DEVICES
+
+**系统能力**：SystemCapability.Telephony.StateRegistry
+
+**ArkTS-Dyn起始版本**： 26.0.1
+
+**ArkTS-Sta起始版本**： 26.0.1
+
+**参数：**
+
+|  参数名  |                              类型                         | 必填 |                            说明                                   |
+| -------- | --------------------------------------------------------- | ---- | ---------------------------------------------------------------- |
+| callback | Callback\<[VoIPCallStateInfo](#voipcallstateinfo)\> | 是   | 回调函数，返回VoIP通话状态信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[电话子系统错误码](errorcode-telephony.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 8800002  | Service connection failed.                   |
+| 8800003  | System internal error.                       |
+
+**示例：**
+
+```ts
+import { observer } from '@kit.TelephonyKit';
+
+let callback: (data: observer.VoIPCallStateInfo) => void = (data: observer.VoIPCallStateInfo) => {
+  console.info(`onVoIPStateChange, appName: ${data.appName}, contactName: ${data.contactName}, ` +
+    `callType: ${data.callType}, callState: ${data.callState} ` +
+    `isVoiceAnswerSupported: ${data.isVoiceAnswerSupported}`);
+}
+
+// 订阅三方VoIP通话状态变化
+try {
+  observer.onVoIPStateChange(callback);
+} catch (err) {
+  console.error(`observer.onVoIPStateChange failed: ${JSON.stringify(err)}`);
+}
+```
+
+## observer.offVoIPStateChange
+
+offVoIPStateChange\(callback?: Callback\<VoIPCallStateInfo\>\): void
+
+取消订阅VoIP通话状态变化事件，使用callback方式作为异步方法。
+
+**需要权限**：ohos.permission.MANAGE_CALL_FOR_DEVICES
+
+**系统能力**：SystemCapability.Telephony.StateRegistry
+
+**ArkTS-Dyn起始版本**： 26.0.1
+
+**ArkTS-Sta起始版本**： 26.0.1
+
+**参数：**
+
+|  参数名  |                              类型                         | 必填 |                            说明                                   |
+| -------- | --------------------------------------------------------- | ---- | ---------------------------------------------------------------- |
+| callback | Callback\<[VoIPCallStateInfo](#voipcallstateinfo)\> | 否   | 回调函数，返回VoIP通话状态信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[电话子系统错误码](errorcode-telephony.md)。
+
+| 错误码ID |                  错误信息                    |
+| -------- | -------------------------------------------- |
+| 201      | Permission denied.                           |
+| 8800002  | Service connection failed.                   |
+| 8800003  | System internal error.                       |
+
+**示例：**
+
+```ts
+import { observer } from '@kit.TelephonyKit';
+
+let callback: (data: observer.VoIPCallStateInfo) => void = (data: observer.VoIPCallStateInfo) => {
+  console.info(`onVoIPStateChange, appName: ${data.appName}, contactName: ${data.contactName}, ` +
+    `callType: ${data.callType}, callState: ${data.callState} ` +
+    `isVoiceAnswerSupported: ${data.isVoiceAnswerSupported}`);
+}
+
+// 取消订阅：指定回调取消单条订阅
+try {
+  observer.offVoIPStateChange(callback);
+} catch (err) {
+  console.error(`observer.offVoIPStateChange failed: ${JSON.stringify(err)}`);
+}
+
+// 取消订阅：不带参数取消全部订阅
+try {
+  observer.offVoIPStateChange();
+} catch (err) {
+  console.error(`observer.offVoIPStateChange failed: ${JSON.stringify(err)}`);
+}
+```
+
+## VoIPCallStateInfo
+
+VoIP呼叫状态信息。
+
+**系统能力：** SystemCapability.Telephony.StateRegistry
+
+**ArkTS-Dyn起始版本**： 26.0.1
+
+**ArkTS-Sta起始版本**： 26.0.1
+
+| 名称 | 类型                                   |  只读 | 可选 | 说明 |
+| ----- |--------------------------------------| ----- | ---- | -----|
+|  appName  | string |  否  |  否  | VoIP应用程序名称。 |
+| contactName | string  |  否  |  否  | VoIP呼叫的联系人姓名。 |
+| callType | [VoIPCallType](#voipcalltype)  |  否  |  否  | VoIP呼叫类型。 |
+| callState | [VoIPCallState](#voipcallstate)  |  否  |  否  | VoIP呼叫状态。 |
+| isVoiceAnswerSupported | boolean  |  否  |  否  | VoIP应用是否支持将当前呼叫作为语音呼叫接听。<br>- true：支持当前呼叫作为语音呼叫接听。<br>- false：不支持当前呼叫作为语音呼叫接听。 |
+
+## VoIPCallType
+
+VoIP呼叫类型的枚举。
+
+**系统能力：** SystemCapability.Telephony.StateRegistry
+
+**ArkTS-Dyn起始版本**： 26.0.1
+
+**ArkTS-Sta起始版本**： 26.0.1
+
+| 名称        | 值   | 说明              |
+| ----------- | ---- | ----------------- |
+| VOICE   | 0    | 语音通话。            |
+| VIDEO     | 1    | 视频通话。           |
+
+## VoIPCallState
+
+VoIP通话状态。  
+
+**系统能力：** SystemCapability.Telephony.StateRegistry
+
+**ArkTS-Dyn起始版本**： 26.0.1
+
+**ArkTS-Sta起始版本**： 26.0.1
+
+| 名称        | 值   | 说明              |
+| ----------- | ---- | ----------------- |
+| IDLE           | 0    | VoIP通话空闲。            |
+| INCOMING       | 1    | VoIP通话来电。           |
+| OUTGOING       | 2    | VoIP通话去电。       |
+| DIALING        | 3    | VoIP通话呼叫。       |
+| ANSWERED       | 4    | VoIP来电用户点击接听。       |
+| ACTIVE         | 5    | VoIP通话已接通。       |
+| HOLDING        | 6    | VoIP通话保持。       |
+| DISCONNECTING  | 7    | 正在结束VoIP通话。       |
+| DISCONNECTED   | 8    | VoIP通话已结束。       |
+
 ## observer.on('cellularDataFlowChange')<sup>7+</sup>
 
 on\(type: 'cellularDataFlowChange', callback: Callback\<DataFlowType\>\): void
@@ -1896,7 +2062,7 @@ ArkTS-Sta: onGetSimActiveState\(slotId: int, callback: Callback\<boolean\>\): vo
 
 | 参数名   | 类型                                                         | 必填 | 说明                                                         |
 | -------- | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| slotId   | ArkTS-Dyn:number<br />ArkTS-Sta:int            | 是    | 卡槽ID。<br>- 0：卡槽1。<br>- 1：卡槽2。    |
+| slotId   | ArkTS-Dyn:number<br>ArkTS-Sta:int            | 是    | 卡槽ID。<br>- 0：卡槽1。<br>- 1：卡槽2。    |
 |callback  | Callback&lt;boolean&gt;|是| 以callback形式返回结果。<br>- true：激活。<br>- false：未激活。|
 
 **错误码：**
@@ -1982,7 +2148,7 @@ onCCallStateChange\(callback: Callback\<CCallStateInfo\>, options?: ObserverOpti
 
 |     参数名            |         类型      | 必填 | 说明                                    |
 | ------------------- | ------------------| ---- | --------------------------------------- |
-| callback | Callback\<[CCallStateInfo](js-apis-observer.md#ccallstateinfo23)\> | 是   | 回调函数，返回通话状态信息对象。<br/>应用可获取到CCallStateInfo。<br/> |
+| callback | Callback\<[CCallStateInfo](js-apis-observer.md#ccallstateinfo23)\> | 是   | 回调函数，返回通话状态信息对象。<br>应用可获取到CCallStateInfo。<br> |
 | options  | [ObserverOptions](#observeroptions11)                  | 否 | 电话相关事件订阅参数可选项，指定事件订阅的卡槽ID，默认为当前默认数据卡槽ID。                |
 
 **错误码：**
@@ -2002,15 +2168,23 @@ onCCallStateChange\(callback: Callback\<CCallStateInfo\>, options?: ObserverOpti
 ```ts
 import { call, observer } from '@kit.TelephonyKit';
 
+// 定义运营商通话状态变化回调
 let callback: (data: observer.CCallStateInfo) => void = (data: observer.CCallStateInfo) => {
     console.info("onCCallStateChange, data:" + JSON.stringify(data));
 };
+// 设置订阅参数，指定卡槽ID
 let options: observer.ObserverOptions = {
     slotId: 0
 };
 
-observer.onCCallStateChange(callback, options);
-observer.onCCallStateChange(callback);
+try {
+    // 监听运营商通话状态（指定卡槽）
+    observer.onCCallStateChange(callback, options);
+    // 监听运营商通话状态（不指定卡槽）
+    observer.onCCallStateChange(callback);
+} catch (err) {
+    console.error(`observer.onCCallStateChange failed: ${JSON.stringify(err)}`);
+}
 ```
 
 ## observer.offCCallStateChange<sup>23+</sup>
@@ -2020,7 +2194,7 @@ offCCallStateChange\(callback?: Callback\<CCallStateInfo\>\): void
 取消订阅运营商通话状态变化事件并获取通话号码，使用callback方式作为异步方法。
 
 > **说明：**
-> 
+>
 > 可以指定传入on中的callback取消一个订阅，也可以不指定callback清空所有订阅。
 
 **系统能力**：SystemCapability.Telephony.StateRegistry
@@ -2035,7 +2209,7 @@ offCCallStateChange\(callback?: Callback\<CCallStateInfo\>\): void
 
 |     参数名            |         类型      | 必填 | 说明                                    |
 | ------------------- | ------------------| ---- | --------------------------------------- |
-| callback | Callback\<[CCallStateInfo](js-apis-observer.md#ccallstateinfo23)\> | 否   | 回调函数，返回通话状态信息对象。<br/>应用可获取到CCallStateInfo。<br/>不传入此参数时，取消所有运营商通话状态的监听。 |
+| callback | Callback\<[CCallStateInfo](js-apis-observer.md#ccallstateinfo23)\> | 否   | 回调函数，返回通话状态信息对象。<br>应用可获取到CCallStateInfo。<br>不传入此参数时，取消所有运营商通话状态的监听。 |
 
 **错误码：**
 
@@ -2097,20 +2271,27 @@ onCommunicationStateChange\(callback: Callback\<boolean\>, options?:ObserverOpti
 **示例：**
 
 ```ts
+// 设置订阅参数，指定卡槽ID
 let options: observer.ObserverOptions = {
     slotId: 0
 }
+// 定义5A网络状态变化回调
 let callback: Callback<boolean> = (isCommunicationStateOn: boolean) => {
     console.info(`communicationStateChanged ${JSON.stringify(isCommunicationStateOn)}`);
 }
-observer.onCommunicationStateChange(callback, options);
+try {
+    // 订阅5A网络状态变化事件
+    observer.onCommunicationStateChange(callback, options);
+} catch (err) {
+    console.error(`observer.onCommunicationStateChange failed: ${JSON.stringify(err)}`);
+}
 ```
 
 ## observer.offCommunicationStateChange
 
 offCommunicationStateChange\(callback: Callback\<boolean\>, options?:ObserverOptions\): void
 
-取消订阅5A网络状态变化事件，使用callback异步回调。
+取消订阅5A网络状态变化事件，使用callback方式作为异步方法。
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
@@ -2189,14 +2370,14 @@ SIM卡类型和状态。
 
 ## CallStateInfo<sup>11+</sup>
 
-通话状态相关信息。
+运营商通话状态及号码。
 
 **系统能力**：SystemCapability.Telephony.StateRegistry
 
 |     名称            |                 类型                    | 只读 | 可选 | 说明     |
 | ------------------- | -------------------------------------- | ---- | ---- | -------- |
-| state               | [CallState](js-apis-call.md#callstate) | 否   | 否   | 通话状态。 |
-| number              | string                                 | 否   | 否   | 电话号码。 |
+| state               | [CallState](js-apis-call.md#callstate) | 否   | 否   | 运营商通话状态。 |
+| number              | string                                 | 否   | 否   | 运营商通话电话号码。受系统权限管控，仅面向系统应用开放，三方应用无法获取。 |
 
 
 ## CCallStateInfo<sup>23+</sup>
@@ -2207,7 +2388,7 @@ SIM卡类型和状态。
 
 |     名称            |                 类型                    | 只读 | 可选 | 说明     |
 | ------------------- | -------------------------------------- | ---- | ---- | -------- |
-| state               | [CCallState](js-apis-call.md#ccallstate23) | 否   | 否   | 通话状态。 |
+| state               | [CCallState](js-apis-call.md#ccallstate23) | 否   | 否   | 通话类型。 |
 | teleNumber              | string                                 | 否   | 否   | 电话号码。 |
 
 

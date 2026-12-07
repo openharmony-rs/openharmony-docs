@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImagePacker将PixelMap编码为JPEG、WebP、PNG、HEIF等格式图片文件，支持设置编码质量、HDR编码及多帧GIF编码，适用于图片保存和传输场景。"
+keywords: [ImagePacker, 图片编码, JPEG, WebP, PNG, HEIF, GIF, HDR编码, PackingOption]
+doctype: guide
+status: active
+---
+
 # 使用ImagePacker完成图片编码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

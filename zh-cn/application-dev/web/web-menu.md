@@ -1,8 +1,16 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍Web组件文本选中菜单与上下文菜单的实现方法，涵盖增减默认菜单项、自定义上下文菜单与文本选中菜单及保存图片等场景。"
+keywords: [Web菜单, editMenuOptions, onContextMenuShow, bindSelectionMenu, 文本选中菜单, 上下文菜单, 自定义菜单]
+doctype: guide
+status: active
+---
+
 # 使用Web组件菜单处理网页内容
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
-<!--Owner: @zourongchun-->
-<!--Designer: @zhufenghao-->
+<!--Owner: @runlei-->
+<!--Designer: @shulssins-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
 菜单作为用户交互的关键组件，其作用是构建清晰的导航体系，通过结构化布局展示功能入口，使用户能够迅速找到目标内容或执行操作。作为人机交互的重要枢纽，它显著提升了Web组件的可访问性和用户体验，是应用设计中必不可少的部分。Web组件菜单类型包括[文本选中菜单](./web-menu.md#文本选中菜单)、[上下文菜单](./web-menu.md#上下文菜单)和[自定义菜单](./web-menu.md#自定义菜单)，应用可根据具体需求灵活选择。
@@ -15,7 +23,7 @@
 Web组件的文本选中菜单是一种通过自定义元素实现的上下文交互组件，当用户选中文本时会动态显示，提供复制、分享、标注等语义化操作，具备标准化功能与良好可扩展性，是移动端文本操作的核心功能之一。文本选中菜单在用户长按选中文本或编辑状态下长按出现单手柄时弹出，菜单项横向排列。系统提供默认的菜单实现。应用可通过[editMenuOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#editmenuoptions12)接口对文本选中菜单进行自定义操作。
 1. 通过onCreateMenu方法自定义菜单项，通过操作Array<[TextMenuItem](../reference/apis-arkui/arkui-ts/ts-text-common.md#textmenuitem12对象说明)>数组可对显示菜单项进行增减操作，在[TextMenuItem](../reference/apis-arkui/arkui-ts/ts-text-common.md#textmenuitem12对象说明)中定义菜单项名称、图标、ID等内容。
 2. 通过onMenuItemClick方法处理菜单项点击事件，当返回false时会执行系统默认逻辑。
-3. 创建一个[EditMenuOptions](../reference/apis-arkui/arkui-ts/ts-text-common.md#editmenuoptions)对象，包含onCreateMenu和onMenuItemClick两个方法，通过Web组件的[editMenuOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#editmenuoptions12)接口与Web组件绑定。
+3. 创建一个[EditMenuOptions](../reference/apis-arkui/arkui-ts/ts-text-common.md#editmenuoptions12)对象，包含onCreateMenu和onMenuItemClick两个方法，通过Web组件的[editMenuOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#editmenuoptions12)接口与Web组件绑定。
 
 ArkTS-Dyn示例：
 <!-- @[web_textMenuItem](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ArkWebMenu/entry/src/main/ets/pages/WebTextMenuItem.ets) -->
@@ -461,10 +469,18 @@ struct WebComponent {
 </html>
 ```
 ![onContextMenuShow](./figures/onContextMenuShow.gif)
+
+### 关闭上下文菜单
+
+`onContextMenuShow`触发后，应用需要结束本次菜单操作。上述示例在`onContextMenuShow`回调中通过`event.result`获取上下文菜单结果对象并保存至`this.result`，然后在`bindPopup`的`onStateChange`中监听弹窗关闭，调用`this.result!.closeContextMenu()`关闭Web上下文菜单。仅将弹窗状态设为不显示，不能替代调用[closeContextMenu](../reference/apis-arkweb/arkts-basic-components-web-WebContextMenuResult.md#closecontextmenu9)。若重复长按图片时回调只触发一次，先检查上一次菜单关闭时是否调用了该接口；若菜单已关闭，再检查网页是否拦截了`contextmenu`事件。
+
 ## 自定义菜单
 自定义菜单赋予开发者灵活控制菜单触发时机与视觉呈现的能力，使应用能够根据用户操作场景动态匹配功能入口，显著简化开发过程中的界面适配工作，同时让交互体验更贴近用户直觉。
 
 开发者可通过[bindSelectionMenu](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#bindselectionmenu13)接口实现自定义菜单功能。目前，已额外支持通过长按图片、链接和文本，触发自定义菜单及自定义文本菜单。
+
+图片处于选中态时，落在选区内的点击可能用于处理选区或菜单，页面的`click`事件可能不会触发。若应用需要在图片被选中时提供操作入口，可通过下方的`bindSelectionMenu`为图片配置菜单项；若需要响应页面的普通点击，应先退出选中态，再点击图片。
+
 1. 创建[Menu](../reference/apis-arkui/arkui-ts/ts-basic-components-menu.md)组件作为菜单弹窗。
 2. 通过Web组件的[bindSelectionMenu](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#bindselectionmenu13)方法绑定MenuBuilder菜单弹窗。将[WebElementType](../reference/apis-arkweb/arkts-basic-components-web-e.md#webelementtype13)设置为WebElementType.IMAGE，[responseType](../reference/apis-arkweb/arkts-basic-components-web-e.md#webresponsetype13)设置为WebResponseType.LONG_PRESS，表示长按图片时弹出菜单。在[options](../reference/apis-arkweb/arkts-basic-components-web-i.md#selectionmenuoptionsext13)中定义菜单显示回调onAppear、菜单消失回调onDisappear、预览窗口preview和菜单类型menuType。
 
@@ -1045,8 +1061,12 @@ html示例
 ![bindSelectionMenu_link](./figures/web-menu-bindselectionmenu-link.gif)
 
 ## Web菜单保存图片
+本节示例处理网页中的图片元素：通过`getLastHitTest().extra`取得图片地址，再将图片保存到图库。PDF内嵌图片不一定作为网页图片元素参与命中测试；长按PDF中的图片时，不能依赖`onContextMenuShow`或`getLastHitTest().extra`取得其地址。
+
+若应用需要保存PDF内嵌图片，应从PDF原始文件或提供PDF的服务获取图片数据，再执行保存。若应用在生成PDF前已有原图地址，可保留该地址，并参考下方示例的图片下载与保存流程；下方示例本身不能提取PDF中的图片。
+
 1. 创建MenuBuilder组件作为菜单弹窗，使用[SaveButton](../reference/apis-arkui/arkui-ts/ts-security-components-savebutton.md)组件实现图片保存，通过bindContextMenu将MenuBuilder与Web绑定。
-2. 在onContextMenuShow中获取图片url，通过copyLocalPicToDir或copyUrlPicToDir将图片保存至应用沙箱。
+2. 在onContextMenuShow回调中调用[getLastHitTest](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#getlasthittest18)获取图片URL并保存至`this.imgUrl`。用户点击保存按钮后，根据URL类型调用`copyLocalPicToDir`（本地图片）或`copyUrlPicToDir`（网络图片），将图片保存至应用沙箱。
 3. 通过photoAccessHelper将应用沙箱中的图片保存至图库。
 
 ArkTS-Dyn示例：

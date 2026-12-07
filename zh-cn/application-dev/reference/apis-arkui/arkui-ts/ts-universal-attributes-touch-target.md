@@ -1,7 +1,7 @@
 # 触摸热区设置
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
@@ -39,7 +39,7 @@ ArkTS-Sta: responseRegion(value: Array&lt;Rectangle&gt; | Rectangle | undefined)
 
 | 参数名 | 类型                                                         | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| value  | ArkTS-Dyn: Array&lt;[Rectangle](#rectangle对象说明)&gt;&nbsp;\|&nbsp;[Rectangle](#rectangle对象说明)<br/> ArkTS-Sta: Array&lt;[Rectangle](#rectangle对象说明)&gt;&nbsp;\|&nbsp;[Rectangle](#rectangle对象说明) \| undefined | 是   | 触摸热区，包括位置和大小。<br/>默认触摸热区为整个组件，默认值：<br/>{<br/>x：0,<br/>y：0,<br/>width：'100%',<br/>height：'100%'<br/>}<br/> |
+| value  | ArkTS-Dyn: Array&lt;[Rectangle](#rectangle对象说明)&gt;&nbsp;\|&nbsp;[Rectangle](#rectangle对象说明)<br/> ArkTS-Sta: Array&lt;[Rectangle](#rectangle对象说明)&gt;&nbsp;\|&nbsp;[Rectangle](#rectangle对象说明) \| undefined | 是   | 触摸热区，包括位置和大小。<br/>默认触摸热区为整个组件，默认值：<br/>{<br/>x：0,<br/>y：0,<br/>width：'100%',<br/>height：'100%'<br/>}<br/>异常值：参数为undefined或null时，按默认值处理。 |
 
 **返回值：**
 
@@ -101,7 +101,7 @@ ArkTS-Sta: responseRegionList(regions: Array&lt;ResponseRegion&gt; | undefined):
 
 | 参数名 | 类型                                                         | 必填 | 说明                                                         |
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
-| regions  | ArkTS-Dyn: Array&lt;[ResponseRegion](#responseregion22对象说明)&gt;&nbsp;<br/>ArkTS-Sta: Array&lt;[ResponseRegion](#responseregion22对象说明)&gt;&nbsp;\| undefined | 是   | 组件的触摸热区数组。<br/>每个触摸热区均包括输入工具类型、位置和大小。<br/>默认值：<br/>[{<br/>tool：ResponseRegionSupportedTool.ALL,<br/>x：LengthMetrics.vp(0),<br/>y：LengthMetrics.vp(0),<br/>width：LengthMetrics.percent(1),<br/>height：LengthMetrics.percent(1)<br/>}] |
+| regions  | ArkTS-Dyn: Array&lt;[ResponseRegion](#responseregion22对象说明)&gt;&nbsp;<br/>ArkTS-Sta: Array&lt;[ResponseRegion](#responseregion22对象说明)&gt;&nbsp;\| undefined | 是   | 组件的触摸热区数组。<br/>每个触摸热区均包括输入工具类型、位置和大小。<br/>默认值：<br/>[{<br/>tool：ResponseRegionSupportedTool.ALL,<br/>x：LengthMetrics.vp(0),<br/>y：LengthMetrics.vp(0),<br/>width：LengthMetrics.percent(1),<br/>height：LengthMetrics.percent(1)<br/>}]<br>异常值：参数为undefined或null时，按默认值处理。 |
 
 **返回值：**
 
@@ -132,7 +132,7 @@ ArkTS-Sta: responseRegionList(regions: Array&lt;ResponseRegion&gt; | undefined):
   >
   > - x和y可以设置正负值百分比。当x设置为'100%'时表示热区往右偏移组件本身宽度大小，当x设置为'-100%'时表示热区往左偏移组件本身宽度大小。当y设置为'100%'时表示热区往下偏移组件本身高度大小，当y设置为'-100%'时表示热区往上偏移组件本身高度大小。
   >
-  > - width和height设置百分比时，只能设置正值百分比。width：'100%'表示热区宽度设置为该组件本身的宽度。比如组件本身宽度是100vp，那么'100%'表示热区宽度也为100vp。height：'100%'表示热区高度设置为该组件本身的高度。
+  > - width和height设置百分比时，只能设置正值百分比。width：'100%'表示热区宽度设置为该组件本身的宽度。比如组件本身宽度是100vp，那么'100%'表示热区宽度也为100vp。height：'100%'表示热区高度设置为该组件本身的高度。设置为0或负值百分比时，采用默认值'100%'。
   >
   > - 百分比相对于组件自身宽高进行计算。
   >
@@ -250,7 +250,7 @@ struct TouchTargetExample {
 
 ```ts
 // xxx.ets
-import { LengthMetrics } from '@kit.ArkUI';
+import { LengthMetrics, ResponseRegionSupportedTool } from '@kit.ArkUI';
 
 @Entry
 @Component

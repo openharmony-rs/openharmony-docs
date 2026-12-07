@@ -446,6 +446,230 @@ connection.getDefaultHttpProxy().then((data: connection.HttpProxy) => {
 });
 ```
 
+## connection.onAppHttpProxy
+
+onAppHttpProxy(callback: Callback\<HttpProxy>): void
+
+订阅当前应用的HTTP代理变化。
+
+> **说明：**
+>
+> - 注册后立即回调当前应用的代理配置；未配置应用代理时返回空代理。
+> - 调用[setAppHttpProxy](#connectionsetapphttpproxy11)后，应用代理的地址、端口、旁路列表中任意一个发生变化时，触发回调。
+> - 可同时注册多个不同的回调函数。
+> - 回调只提供`host`、`port`和`exclusionList`，不提供代理用户名和密码。
+> - 重复注册同一个回调函数时，仅首次注册生效，且不会重复触发注册时的立即回调。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | 是 | 回调函数，返回当前应用代理信息。 |
+
+**示例：**
+
+ArkTS-Dyn示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const appProxyCallback = (proxy: connection.HttpProxy): void => {
+  // 根据当前应用代理更新应用逻辑。
+};
+
+connection.onAppHttpProxy(appProxyCallback);
+```
+
+ArkTS-Sta示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+function appProxyCallback(proxy: connection.HttpProxy): void {
+  // 根据当前应用代理更新应用逻辑。
+}
+
+connection.onAppHttpProxy(appProxyCallback);
+```
+
+## connection.offAppHttpProxy
+
+offAppHttpProxy(callback?: Callback\<HttpProxy>): void
+
+取消订阅当前应用的HTTP代理变化。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | 否 | 回调函数，可以指定传入[onAppHttpProxy](#connectiononapphttpproxy)中的callback对象，取消对应的订阅。不填该参数，或显式传入`undefined`时，取消当前应用注册的全部应用代理回调。 |
+
+**示例：**
+
+ArkTS-Dyn示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const appProxyCallback = (proxy: connection.HttpProxy): void => {
+  // 处理应用代理变化。
+};
+
+connection.onAppHttpProxy(appProxyCallback);
+connection.offAppHttpProxy(appProxyCallback); // 只取消该回调。
+// connection.offAppHttpProxy(); // 取消全部应用代理回调。
+```
+
+ArkTS-Sta示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+function appProxyCallback(proxy: connection.HttpProxy): void {
+  // 处理应用代理变化。
+}
+
+connection.onAppHttpProxy(appProxyCallback);
+connection.offAppHttpProxy(appProxyCallback); // 只取消该回调。
+// connection.offAppHttpProxy(); // 取消全部应用代理回调。
+```
+
+## connection.onDefaultHttpProxy
+
+onDefaultHttpProxy(callback: Callback\<HttpProxy>): void
+
+订阅当前默认HTTP代理的变化（应用级代理优先于全局代理，选择规则与[getDefaultHttpProxy](#connectiongetdefaulthttpproxy10)一致）。
+
+> **说明：**
+>
+> - 注册后立即回调当前有效代理；当前没有有效代理时返回空代理。如果注册时暂时无法查询代理，则本次不立即回调。
+> - 默认代理的地址、端口、旁路列表中任意一个发生变化时，触发回调。
+> - 可同时注册多个不同的回调函数。
+> - 回调只提供`host`、`port`和`exclusionList`，不提供代理用户名和密码。
+> - 重复注册同一个回调函数时，仅首次注册生效，且不会重复触发注册时的立即回调。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | 是 | 回调函数，返回当前有效默认代理信息。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed.The application does not have the permission required to call the API. |
+
+**示例：**
+
+ArkTS-Dyn示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const defaultProxyCallback = (proxy: connection.HttpProxy): void => {
+  // 根据当前有效代理更新应用逻辑。
+};
+
+connection.onDefaultHttpProxy(defaultProxyCallback);
+```
+
+ArkTS-Sta示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+function defaultProxyCallback(proxy: connection.HttpProxy): void {
+  // 根据当前有效代理更新应用逻辑。
+}
+
+connection.onDefaultHttpProxy(defaultProxyCallback);
+```
+
+## connection.offDefaultHttpProxy
+
+offDefaultHttpProxy(callback?: Callback\<HttpProxy>): void
+
+取消订阅当前应用的默认HTTP代理变化。
+
+> **说明：**
+>
+> 若因权限不足取消失败，原回调仍有效，可在获得权限后重试。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**需要权限**：ohos.permission.GET_NETWORK_INFO
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[HttpProxy](#httpproxy10)> | 否 | 回调函数，可以指定传入[onDefaultHttpProxy](#connectionondefaulthttpproxy)中的callback对象，取消对应的订阅。不填该参数，或显式传入`undefined`时，取消当前应用注册的全部默认代理回调。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed.The application does not have the permission required to call the API. |
+
+**示例：**
+
+ArkTS-Dyn示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+const defaultProxyCallback = (proxy: connection.HttpProxy): void => {
+  // 处理默认代理变化。
+};
+
+connection.onDefaultHttpProxy(defaultProxyCallback);
+connection.offDefaultHttpProxy(defaultProxyCallback); // 只取消该回调。
+// connection.offDefaultHttpProxy(); // 取消全部默认代理回调。
+```
+
+ArkTS-Sta示例：
+```ts
+import { connection } from '@kit.NetworkKit';
+
+function defaultProxyCallback(proxy: connection.HttpProxy): void {
+  // 处理默认代理变化。
+}
+
+connection.onDefaultHttpProxy(defaultProxyCallback);
+connection.offDefaultHttpProxy(defaultProxyCallback); // 只取消该回调。
+// connection.offDefaultHttpProxy(); // 取消全部默认代理回调。
+```
+
 ## connection.getAppNet<sup>9+</sup>
 
 getAppNet(callback: AsyncCallback\<NetHandle>): void
@@ -2131,6 +2355,8 @@ addCustomDnsRule(host: string, ip: Array\<string\>, callback: AsyncCallback\<voi
 >
 > 不需要时可调用[removeCustomDnsRule](#connectionremovecustomdnsrule11)删除某一条自定义规则或调用[clearCustomDnsRules](#connectionclearcustomdnsrules11)删除当前应用程序的所有的自定义DNS规则 。<br>
 > 调用本接口添加自定义DNS规则后可持续生效，无需重复添加同一条规则。不需要时可按照上述方法删除。
+>
+> **网络切换说明：** 当设备从Wi-Fi网络切换至蜂窝数据网络时，配置过自定义DNS规则的应用可能出现无法访问目标系统或服务的情况。此时可开启后关闭飞行模式，或调用[clearCustomDnsRules](#connectionclearcustomdnsrules11)清除当前应用程序的自定义DNS规则后重试。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -2538,12 +2764,12 @@ connection.clearCustomDnsRules().then(() => {
 
 setPacFileUrl(pacFileUrl: string): void
 
-设置PAC脚本（Proxy Auto-Configuration Script，代理自动配置脚本）的URL地址，并启动PAC代理能力，比如：http://127.0.0.1:21998/PacProxyScript.pac 。可通过调用[findProxyForUrl](#connectionfindproxyforurl20)解析URL地址来获取代理信息。
+设置PAC脚本（Proxy Auto-Configuration Script，代理自动配置脚本）的URL地址，并启动PAC代理能力，比如：`http://127.0.0.1:21998/PacProxyScript.pac`。可通过调用[findProxyForUrl](#connectionfindproxyforurl20)解析URL地址来获取代理信息。
 
 >**注意：**
 >
-> 1、本接口当前在PC/2in1<sup>20+</sup>、Phone<sup>23+</sup>、Tablet<sup>23+</sup>、TV<sup>23+</sup>设备上支持解析脚本并启用PAC代理能力，Wearable设备类型上只保存脚本地址，不会启用PAC代理能力。<br>
-> 2、该接口不会校验URL真实性，在启动PAC代理时，若URL有误，则启动代理失败，返回2100002错误码。
+> 1. 本接口当前在PC/2in1<sup>20+</sup>、Phone<sup>23+</sup>、Tablet<sup>23+</sup>、TV<sup>23+</sup>设备上支持解析脚本并启用PAC代理能力，Wearable设备类型上只保存脚本地址，不会启用PAC代理能力。<br>
+> 2. 该接口不会校验URL真实性，在启动PAC代理时，若URL有误，则启动代理失败，返回2100002错误码。
 
 **需要权限**：ohos.permission.SET_PAC_URL
 
@@ -2619,9 +2845,9 @@ findProxyForUrl(url: string): string
 
 > **说明：**
 >
-> 1、可通过 [setPacFileUrl](#connectionsetpacfileurl20) 或 [setPacUrl](#connectionsetpacurl15) 设置PAC脚本。<br>
-> 2、如果调用本接口前未设置PAC脚本，则返回空字符串。<br>
-> 3、由于[setPacFileUrl](#connectionsetpacfileurl20)接口支持PC/2in1<sup>20+</sup>、Phone<sup>23+</sup>、Tablet<sup>23+</sup>、TV<sup>23+</sup>设备解析脚本并启用PAC代理能力，因此本接口支持以上设备获取PAC代理信息。 Wearable设备调用本接口功能不生效，返回空字串。
+> 1. 可通过 [setPacFileUrl](#connectionsetpacfileurl20) 或 [setPacUrl](#connectionsetpacurl15) 设置PAC脚本。<br>
+> 2. 如果调用本接口前未设置PAC脚本，则返回空字符串。<br>
+> 3. 由于[setPacFileUrl](#connectionsetpacfileurl20)接口支持PC/2in1<sup>20+</sup>、Phone<sup>23+</sup>、Tablet<sup>23+</sup>、TV<sup>23+</sup>设备解析脚本并启用PAC代理能力，因此本接口支持以上设备获取PAC代理信息。 Wearable设备调用本接口功能不生效，返回空字串。
 
 **系统能力**：SystemCapability.Communication.NetManager.Core
 
@@ -2982,11 +3208,11 @@ import { connection } from '@kit.NetworkKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 connection.getIpNeighTable().then((data: connection.NetIpMacInfo[]) => {
-  if (data.length !== 0) {
-    console.info(`Succeeded to get ipAddress: ${JSON.stringify(data[0].ipAddress)}`);
-    console.info(`Succeeded to get iface: ${JSON.stringify(data[0].iface)}`);
-    console.info(`Succeeded to get macAddress: ${JSON.stringify(data[0].macAddress)}`);
-  }
+  data.forEach((info: connection.NetIpMacInfo) => {
+    console.info(`Succeeded to get ipAddress: ${JSON.stringify(info.ipAddress)}`);
+    console.info(`Succeeded to get iface: ${JSON.stringify(info.iface)}`);
+    console.info(`Succeeded to get macAddress: ${JSON.stringify(info.macAddress)}`);
+  });
 }).catch((error: BusinessError) => {
   console.error(`Failed to get ip neigh table. Code:${error.code}, message:${error.message}`);
 });
@@ -3173,7 +3399,7 @@ import { connection } from '@kit.NetworkKit';
 
 let result = connection.getDnsAscii("www.示例.com", connection.ConversionProcess.NO_CONFIGURATION);
 console.info("Succeeded to getDnsAscii: " + result);  // 预期结果：www.xn--fsq092h.com
-let result = connection.getDnsAscii("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
+result = connection.getDnsAscii("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
 console.info("Succeeded to getDnsAscii: " + result);  // 预期结果：www.example.com
 ```
 
@@ -3219,7 +3445,7 @@ import { connection } from '@kit.NetworkKit';
 
 let result = connection.getDnsUnicode("www.xn--fsq092h.com", connection.ConversionProcess.NO_CONFIGURATION);
 console.info("Succeeded to getDnsUnicode: " + result);  // 预期结果：www.示例.com
-let result = connection.getDnsUnicode("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
+result = connection.getDnsUnicode("www.example.com", connection.ConversionProcess.NO_CONFIGURATION);
 console.info("Succeeded to getDnsUnicode: " + result);  // 预期结果：www.example.com
 ```
 
@@ -3460,6 +3686,72 @@ connection.refreshGlobalHttpProxy().then((data: connection.HttpProxy) => {
 });
 ```
 
+## connection.renewDhcp
+
+renewDhcp(netHandle: NetHandle): void
+
+重新向DHCP服务器申请指定网络的IP地址。
+
+> **说明：**
+>
+> - 当前仅支持Wi-Fi和以太网网络，其他网络类型调用本接口返回错误码2100001。
+> - 当句柄对应的网络不存在或已断开时返回错误码2100003。
+> - 接口返回成功仅表示申请请求已下发，不代表IP地址更新已完成；IP地址的更新结果需通过监听网络状态变化（如[on('netAvailable')](#onnetavailable)）或重新调用[getConnectionProperties()](#connectiongetconnectionproperties)查询获取。
+> - 更新IP地址过程中终端会向DHCP服务器重新请求地址，服务器可能分配新的IP地址并导致该网络上已有连接中断，请勿在有长连接业务运行时调用本接口。
+> - 本接口同时触发IPv4地址更新；当网络已建立IPv6链路时同时触发IPv6地址更新。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**需要权限**：ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力**：SystemCapability.Communication.NetManager.Core
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| netHandle | [NetHandle](#nethandle) | 是 | 网络句柄。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[网络连接管理错误码](errorcode-net-connection.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 2100001 | Invalid parameter value. |
+| 2100002 | Failed to connect to the service. |
+| 2100003 | System internal error. |
+
+**示例：**
+
+```ts
+import { connection } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+try {
+  // 获取所有已激活的网络句柄
+  let netHandles: connection.NetHandle[] = connection.getAllNetsSync();
+  for (let netHandle of netHandles) {
+    // 查询网络能力，筛选出Wi-Fi或以太网网络
+    let capabilities = connection.getNetCapabilitiesSync(netHandle);
+    if (capabilities.bearerTypes.includes(connection.NetBearType.BEARER_WIFI) ||
+      capabilities.bearerTypes.includes(connection.NetBearType.BEARER_ETHERNET)) {
+      connection.renewDhcp(netHandle);
+      console.info('Succeeded to renewDhcp');
+      break;
+    }
+  }
+} catch (err) {
+  let error = err as BusinessError;
+  console.error(`Failed to renewDhcp. Code:${error.code}, message:${error.message}`);
+}
+```
+
 ## NetConnection
 
 网络连接对象类型。
@@ -3563,6 +3855,7 @@ unregister(callback: AsyncCallback\<void>): void
 
 | 错误码ID | 错误信息                          |
 | ------- | --------------------------------- |
+| 201     | Permission denied.</br>适用版本：8-11                 |
 | 401     | Parameter error.                  |
 | 2100002 | Failed to connect to the service. |
 | 2100003 | System internal error.            |
@@ -4167,7 +4460,7 @@ connection.getDefaultNet().then((netHandle: connection.NetHandle) => {
   if (socketType == "TCPSocket") {
     tcp.bind({address:"192.168.xxx.xxx",
               port:8080,
-              family:1} as socket.NetAddress, (error: BusinessError) => {
+              family:1} as socket.NetAddress, (error: Error) => {
       if (error) {
         console.error('Failed to bind');
         return;
@@ -4616,10 +4909,10 @@ TCP状态。
 | TCP_SYN_SENT    | 2  | 客户端发送SYN，等待服务端ACK+SYN（三次握手的第一步）。 |
 | TCP_SYN_RECV    | 3  | 服务端接收SYN并发送ACK+SYN，等待客户端ACK（三次握手的第二步）。 |
 | TCP_FIN_WAIT1   | 4  | 主动端发送FIN，等待对方ACK。 |
-| TCP_FIN_WAIT2   | 5  | 主动端接收自身FIN的ACK，等待对方发送FIN。 |
+| TCP_FIN_WAIT2   | 5  | 主动端接收FIN的ACK，等待对方ACK。 |
 | TCP_TIME_WAIT   | 6  | 主动端接收对方FIN并回复ACK，等待2倍最大报文段生存时间后彻底释放。 |
 | TCP_CLOSE       | 7  | 初始/关闭状态，无连接。 |
-| TCP_CLOSE_WAIT  | 8  | 被动端接收对方FIN并发送ACK，等待本地应用程序关闭连接。 |
+| TCP_CLOSE_WAIT  | 8  | 被动端接收FIN并发送ACK，等待对方FIN。 |
 | TCP_LAST_ACK    | 9  | 被动端发送FIN后，等待对方ACK。 |
 | TCP_LISTEN      | 10 | 服务端监听，等待客户端连接。 |
 | TCP_CLOSING     | 11 | 双方同时发送FIN，互相等待ACK。   |
@@ -4833,7 +5126,7 @@ wifiManager.addCandidateConfig(config,(error,networkId) => {
 | 名称    | 类型   | 只读|可选 |说明                      |
 | ------ | ------ | --- |---|------------------------- |
 | netHandle            | [NetHandle](#nethandle)               | 否 | 否   |网络句柄。 <br />**ArkTS-Dyn起始版本：** 11<br />**ArkTS-Sta起始版本：** 23  |
-| blocked              | boolean                               | 否 | 否   | 标识当前网络是否是堵塞状态。true：标识当前网络是堵塞状态；false：标识当前网络不是堵塞状态。<br />**ArkTS-Dyn起始版本：** 11<br />**ArkTS-Sta起始版本：** 23 |
+| blocked              | boolean                               | 否 | 否   | 标识当前网络是否是阻塞状态。true：标识当前网络是阻塞状态；false：标识当前网络不是阻塞状态。<br />**ArkTS-Dyn起始版本：** 11<br />**ArkTS-Sta起始版本：** 23 |
 
 ## ConnectionProperties
 

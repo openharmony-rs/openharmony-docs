@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource读取和编辑图片Exif信息，包括拍摄时间、方向、焦距、地理位置等属性，适用于图库、相机等需要获取或修正拍摄元数据的场景。"
+keywords: [Exif信息, 图片元数据, ImageSource, 拍摄参数, GPS信息, 旋转方向, 焦距, 光圈, PropertyKey]
+doctype: guide
+status: active
+---
+
 # 读取和编辑图片Exif信息
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -59,28 +67,28 @@ Exif信息的读取与编辑相关的API如下，详细介绍请参考[ImageSour
    <!-- @[get_exif](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ExifUtility.ets) -->   
    
    ``` TypeScript
-   // 获取指定key的Exif信息接口示例
+   // 获取指定key的Exif信息接口示例。
    async getExif(imageSourceApi: image.ImageSource | undefined, key: image.PropertyKey): Promise<string> {
      let info: string = '';
      if (imageSourceApi) {
        console.info('getExif: The imageSourceApi is not undefined.');
-       // 根据传入的key获取其Exif信息
+       // 根据传入的key获取其Exif信息。
        let options: image.ImagePropertyOptions = { index: 0, defaultValue: 'This key has no value!' };
        try {
          let data = await imageSourceApi.getImageProperty(key, options);
          info = `Succeeded in getting the ${key}'s value: ${data}.`;
          console.info(info);
-         return info; // 获取key值成功时返回获取到的key值
+         return info; // 获取key值成功时返回获取到的key值。
        } catch (error) {
          info =
            `Failed to get the value of the ${key} with error: ${error}.`;
          console.error(info);
-         return info; // 获取key值失败时返回错误信息
+         return info; // 获取key值失败时返回错误信息。
        }
      } else {
        info = 'getExif: The imageSourceApi is undefined.';
        console.info(info);
-       return info; // 如果 imageSourceApi 是 undefined，则直接返回信息
+       return info; // 如果 imageSourceApi 是 undefined，则直接返回信息。
      }
    }
    ```
@@ -90,33 +98,33 @@ Exif信息的读取与编辑相关的API如下，详细介绍请参考[ImageSour
    <!-- @[modify_exif](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/ImageArkTSSample/entry/src/main/ets/tools/ExifUtility.ets) -->   
    
    ``` TypeScript
-   // 修改指定key的Exif信息的接口示例
+   // 修改指定key的Exif信息的接口示例。
    async modifyExif(imageSourceApi: image.ImageSource | undefined, key: image.PropertyKey, value: string)
      : Promise<string> {
      let info: string = '';
      if (imageSourceApi) {
-       // 编辑EXIF信息
+       // 编辑Exif信息。
        try {
          await imageSourceApi.modifyImageProperty(key, value);
          try {
            let modifyValue = await imageSourceApi.getImageProperty(key)
            info = `The ${key}'s value is modified to ${modifyValue}.`
            console.info(info);
-           return info; // 获取key值成功时返回修改成功信息
+           return info; // 获取key值成功时返回修改成功信息。
          } catch (error) {
            console.error(`Failed to get the ${key}'s value with ${error}`);
            console.error(info);
-           return info; // 获取key值失败时返回错误信息
+           return info; // 获取key值失败时返回错误信息。
          }
        } catch (error) {
          info = `Failed to modify the ${key}'s value with ${error}`;
          console.error(info);
-         return info; // 修改key值失败时返回错误信息
+         return info; // 修改key值失败时返回错误信息。
        }
      } else {
        info = 'modifyExif: The imageSourceApi is undefined.';
        console.info(info);
-       return info; // 如果 imageSourceApi 是 undefined，直接返回信息
+       return info; // 如果 imageSourceApi 是 undefined，直接返回信息。
      }
    }
    ```

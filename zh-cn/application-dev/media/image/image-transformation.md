@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "PixelMap提供图像变换能力，支持对解码后的图片执行裁剪、缩放、平移、旋转、翻转及透明度设置，适用于图片编辑、美化等需要几何变换的开发场景。"
+keywords: [PixelMap, 图像变换, 裁剪, 缩放, 平移, 旋转, 翻转, 透明度, 图像信息]
+doctype: guide
+status: active
+---
+
 # 使用PixelMap完成图像变换
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
@@ -118,8 +126,7 @@
      <!-- @[pixelmap_translate_image](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Image/PixelMap/entry/src/main/ets/pages/Index.ets) -->
      
      ``` TypeScript
-     // 向下平移100。
-     // 向右平移100。
+     // 向右平移100像素并向下平移100像素。
      this.pixelMap.translate(100, 100).then(() => {
        // ...
      });

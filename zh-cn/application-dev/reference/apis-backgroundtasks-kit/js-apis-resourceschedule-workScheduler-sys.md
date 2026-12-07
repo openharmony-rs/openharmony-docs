@@ -12,6 +12,8 @@
 >  **说明：**
 > 
 > - 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
+>
+> - 当前页面仅包含本模块的系统接口，其他公开接口请参见[@ohos.resourceschedule.workScheduler (延迟任务调度)](js-apis-resourceschedule-workScheduler.md)。
 
 **ArkTS-Dyn起始版本：** 26.0.0
 
@@ -52,6 +54,8 @@ setExecFrequency(info: FrequencyInfo): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**需要权限：** ohos.permission.SET_WORK_SCHEDULER_PROPERTY
+
 **系统能力：** SystemCapability.ResourceSchedule.WorkScheduler
 
 **系统接口：** 此接口为系统接口。
@@ -68,8 +72,8 @@ setExecFrequency(info: FrequencyInfo): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9700003 | System service operation failed. |
 | 9700006 | Failed to check the execution frequency parameters. |
 
@@ -104,6 +108,8 @@ resetExecFrequency(uid: number): void
 
 **模型约束：** 此接口仅可在Stage模型下使用。
 
+**需要权限：** ohos.permission.SET_WORK_SCHEDULER_PROPERTY
+
 **系统能力：** SystemCapability.ResourceSchedule.WorkScheduler
 
 **系统接口：** 此接口为系统接口。
@@ -120,8 +126,8 @@ resetExecFrequency(uid: number): void
 
 | 错误码ID  | 错误信息             |
 | ---- | --------------------- |
-| 201 | Permission denied. |
-| 202 | Not System App. |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API. |
 | 9700003 | System service operation failed. |
 | 9700006 | Failed to check the execution frequency parameters. |
 

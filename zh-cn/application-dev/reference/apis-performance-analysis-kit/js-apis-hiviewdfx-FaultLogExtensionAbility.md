@@ -19,7 +19,9 @@
 > - 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > - 本模块接口从API version 21开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > - 本模块接口仅可在Stage模型下使用。
-> - 本模块设置了不允许调用的API名单，调用名单中的API将导致功能异常，详情请参见[附录](#附录)。
+
+## 约束限制
+为保障系统安全性和稳定性，防止FaultLogExtensionAbility滥用系统资源，系统对其能力进行管控，不支持部分模块的引用，详情请参考[附录](#附录)。
 
 ## 导入模块
 
@@ -132,7 +134,7 @@ FaultLogExtensionAbility回调。系统服务通知FaultLogExtensionAbility可�
   ```
 
 ## 附录
-本模块不允许调用的API名单如下。
+FaultLogExtensionAbility不支持以下模块的引用。
 | Kit名称 | 模块名称 |
 | ------- | ------- |
 | AVSession Kit | [@ohos.multimedia.avsession (媒体会话管理)](../apis-avsession-kit/arkts-apis-avsession.md) |
@@ -140,7 +142,7 @@ FaultLogExtensionAbility回调。系统服务通知FaultLogExtensionAbility可�
 | ArkUI | [@ohos.window (窗口)](../apis-arkui/arkts-apis-window.md) |
 | Audio Kit | [@ohos.multimedia.audio (音频管理)](../apis-audio-kit/arkts-apis-audio.md) |
 | Background Tasks Kit | [@ohos.backgroundTaskManager (后台任务管理)](../apis-backgroundtasks-kit/js-apis-backgroundTaskManager.md) |
-| Background Tasks Kit | [@ohos.reminderAgent (后台代理提醒)](..//apis-backgroundtasks-kit/js-apis-reminderAgent.md) |
+| Background Tasks Kit | [@ohos.reminderAgent (后台代理提醒)](../apis-backgroundtasks-kit/js-apis-reminderAgent.md) |
 | Background Tasks Kit | [@ohos.reminderAgentManager (后台代理提醒)](../apis-backgroundtasks-kit/js-apis-reminderAgentManager.md) |
 | Background Tasks Kit | [@ohos.resourceschedule.backgroundTaskManager (后台任务管理)](../apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundTaskManager.md) |
 | Basic Services Kit | [@ohos.power (系统电源管理)](../apis-basic-services-kit/js-apis-power.md) |

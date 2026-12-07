@@ -11,23 +11,23 @@
 >
 > 以下仅介绍本模块特有错误码，通用错误码请参考[通用错误码说明文档](../errorcode-universal.md)。
 
-## 501 无法调用接口
+## 501 资源被其他线程占用，访问被拒绝
 
 **错误信息**
 
-Resource unavailable.
+Access denied because the resource is occupied by another thread.
 
 **错误描述**
 
-无法调用接口。
+资源已被其他线程占用锁定，本次访问请求被拒绝。
 
 **可能原因**
 
-图片被跨线程传递，原对象无法调用接口。
+当前资源正在被其他线程使用，无法完成操作。
 
 **处理步骤**
 
-请检查图片并按指示操作重新解码。
+确保同一组件/资源只在一个线程中使用。
 
 ## 62980096 操作失败
 
@@ -51,7 +51,7 @@ The operation failed. Possible cause: 1.Image upload exception. 2. Decoding proc
 
 请检查图片并按指示操作重新解码。
 
-## 62980097 Pixelmap序列化传输失败
+## 62980097 PixelMap序列化传输失败
 
 **错误信息**
 
@@ -59,7 +59,7 @@ IPC error. Possible cause: 1.IPC communication failed. 2. Image upload exception
 
 **错误描述**
 
-Pixelmap序列化传输失败。
+PixelMap序列化传输失败。
 
 **可能原因**
 
@@ -193,7 +193,7 @@ The image data is not supported.
 
 **错误信息**
 
-Image initialization abnormal. This status code is thrown when an error occurs during the process of creating empty Pixelmap.
+Image initialization abnormal. This status code is thrown when an error occurs during the process of creating empty PixelMap.
 
 **错误描述**
 
@@ -296,12 +296,12 @@ Failed to crop the image.
 
 **可能原因**
 
-1. 裁剪参数设置错误。
+1. 裁剪参数设置错误。例如，当解码接口同时传入desiredSize参数和desiredRegion参数时，没有同时设置cropAndScaleStrategy参数。
 2. 图片数据错误。
 
 **处理步骤**
 
-请检查图片数据或修改正确的裁剪参数。
+请检查图片数据或修改正确的裁剪参数。如果解码接口同时传入desiredSize参数和desiredRegion参数，需要同时设置[cropAndScaleStrategy](arkts-apis-image-e.md#cropandscalestrategy18)参数，具体情况根据缩放与裁剪的先后顺序，按需设置。
 
 ## 62980110 图片源数据错误
 
@@ -492,7 +492,7 @@ Failed to encode the image.
 
 **错误信息**
 
-Add Pixelmap out of range.
+Add PixelMap out of range.
 
 **错误描述**
 
@@ -949,7 +949,7 @@ PixelMap设置内存标识符失败。
 
 **处理步骤**
 
-检查是否已释放Pixelmap实例。检查内存类型是否匹配。
+检查是否已释放PixelMap实例。检查内存类型是否匹配。
 
 ## 62980302 内存拷贝失败
 
@@ -1070,15 +1070,33 @@ PixelMap has been passed to another thread.
 
 **错误描述**
 
-PixelMap已被传递至另一个线程。
+PixelMap已被传递至另一个线程且被该线程占用，本次访问请求被拒绝。
 
 **可能原因**
 
-PixelMap对象已被传递至另一个线程，原线程的对象无法继续调用接口。
+PixelMap对象被传递至另一个线程后，其使用权转移至该线程，原线程无法继续对该对象进行操作。
 
 **处理步骤**
 
 不要在PixelMap对象被传递到另一个线程后仍在原线程调用该对象的接口。
+
+## 7600107 PixelMap NAPI操作失败
+
+**错误信息**
+
+PixelMap NAPI operation failed.
+
+**错误描述**
+
+PixelMap NAPI操作失败。
+
+**可能原因**
+
+获取调用信息、解析PixelMap对象或创建返回值时失败。
+
+**处理步骤**
+
+确认使用有效的PixelMap对象调用接口，仍失败时收集NAPI错误日志定位。
 
 ## 7600173 DMA内存不存在
 
@@ -1092,11 +1110,16 @@ DMA内存不存在。
 
 **可能原因**
 
-没有使用DMA内存解码HDR图片。
+当前操作要求PixelMap使用DMA内存，但传入的PixelMap未使用DMA内存。例如，对共享内存的PixelMap读写HDR元数据，或获取其底层NativeBuffer。
 
 **处理步骤**
 
-使用正确的内存分配类型。
+重新创建使用DMA内存的PixelMap，并使用新对象调用原接口。根据输入数据选择创建方式：
+
+- 解码图片：从API版本15开始，可调用[createPixelMapUsingAllocator](arkts-apis-image-ImageSource.md#createpixelmapusingallocator15)，将allocatorType设置为image.AllocatorType.DMA；C接口调用[OH_ImageSourceNative_CreatePixelmapUsingAllocator()](capi-image-source-native-h.md#oh_imagesourcenative_createpixelmapusingallocator)，将allocator设置为IMAGE_ALLOCATOR_TYPE_DMA。
+- 从像素数据创建：从API版本20开始，可调用[image.createPixelMapUsingAllocator](arkts-apis-image-f.md#imagecreatepixelmapusingallocator20)，将allocatorType设置为image.AllocatorType.DMA；C接口调用[OH_PixelmapNative_CreatePixelmapUsingAllocator()](capi-pixelmap-native-h.md#oh_pixelmapnative_createpixelmapusingallocator)，将allocator设置为IMAGE_ALLOCATOR_MODE_DMA。
+
+关于DMA内存的更多说明，请参见[图片解码内存优化(ArkTS)](../../media/image/image-allocator-type.md)和[图片解码内存优化(C/C++)](../../media/image/image-allocator-type-c.md)。
 
 ## 7600174 DMA操作失败
 
@@ -1354,6 +1377,60 @@ Data conversion failed.
 
 1. 如果传入了一个缓冲区，检查缓冲区的大小是否符合预期。
 2. 检查PixelMap的像素数据和元数据是否正常。
+
+## 7600307 锁定可回收PixelMap内存失败
+
+**错误信息**
+
+Failed to pin purgeable PixelMap memory.
+
+**错误描述**
+
+锁定可回收PixelMap内存失败。
+
+**可能原因**
+
+像素内容重建失败，或底层返回异常的pin状态。
+
+**处理步骤**
+
+停止访问像素数据，检查重建日志，必要时重新解码创建PixelMap。
+
+## 7600308 解除可回收PixelMap内存锁定失败
+
+**错误信息**
+
+Failed to unpin purgeable PixelMap memory.
+
+**错误描述**
+
+解除可回收PixelMap内存锁定失败。
+
+**可能原因**
+
+pin计数已为0，或底层返回异常的pin状态。
+
+**处理步骤**
+
+检查pin/unpin调用配对及并发关系，避免重复unpin。
+
+## 7600309 查询PixelMap的可回收内存关联状态失败
+
+**错误信息**
+
+Failed to query the purgeable association status of the PixelMap.
+
+**错误描述**
+
+查询PixelMap的可回收内存关联状态失败。
+
+**可能原因**
+
+底层返回小于-1的异常pin状态值。
+
+**处理步骤**
+
+收集异常状态值及底层日志定位，不要将查询失败视为未关联。
 
 ## 7600501 不支持的分配器模式
 

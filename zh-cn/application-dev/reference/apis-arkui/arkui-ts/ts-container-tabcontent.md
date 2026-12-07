@@ -182,6 +182,151 @@ attributeModifier(modifier: AttributeModifier\<TabContentAttribute> | AttributeM
 | -------- | -------------------------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------- |
 | modifier | [AttributeModifier](./ts-universal-attributes-attribute-modifier.md#attributemodifiert)\<TabContentAttribute> \| AttributeModifier\<CommonMethod> \| undefined | 是   | 在当前组件上，动态设置属性方法，支持使用if/else语法。<br/>取值为undefined时，按当前组件的属性方法默认值处理。<br/>CommonMethod：[通用属性](./ts-component-general-attributes.md)和[通用事件](./ts-component-general-events.md)。<br/>TabContentAttribute：当前组件的[属性](#属性)和[事件](#事件)。 |
 
+### sidebarSection
+
+ArkTS-Dyn: sidebarSection(value: Optional\<SidebarSection>)
+
+ArkTS-Sta: sidebarSection(value: SidebarSection \| undefined)
+
+设置该TabContent所属的侧边页签栏分组，用于将页签按标题归类的形式展示。未通过该接口设置时，该页签不属于任何分组。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | -------- | ---- | ----- |
+| value | ArkTS-Dyn: Optional\<[SidebarSection](#sidebarsection-1)> <br/>ArkTS-Sta: [SidebarSection](#sidebarsection-1) \| undefined | 是 | 侧边页签栏分组信息。<br/>设置undefined时，该页签不属于任何分组。 |
+
+**示例：**
+
+该示例通过[sidebarSection](#sidebarsection)属性，设置该TabContent所属的侧边页签栏分组，用于将页签按标题归类的形式展示。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct SectionExample {
+  build() {
+    Column() {
+      Tabs() {
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Pink)
+        // 请开发者将$r('app.media.startIcon')替换为实际的资源
+        }.tabBar({text:'text1', icon:$r('app.media.startIcon')}).sidebarSection({title: 'section1'})
+
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Green)
+        }.tabBar({text:'text2', icon:$r('app.media.startIcon')})
+
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Pink)
+        }.tabBar({text:'text3', icon:$r('app.media.startIcon')}).sidebarSection({title: 'section2', order:1})
+
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Green)
+        }.tabBar({text:'text4', icon:$r('app.media.startIcon')})
+        // 使用强调类型字体样式
+        .sidebarSection({title: 'section3', order:2, titleStyle:SidebarSectionTitleStyle.EMPHASIZED})
+
+        TabContent() {
+          Column().width('100%').height('100%').backgroundColor(Color.Pink)
+        }.tabBar({text:'text5', icon:$r('app.media.startIcon')})
+      }
+      .barStyle(TabBarStyle.SIDEBAR)
+      .height('100%')
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![tabContentSidebarSection](figures/sidebarSection.png)
+
+### keepAlive
+
+ArkTS-Dyn: keepAlive(keepAlive: Optional\<boolean\>)
+
+ArkTS-Sta: keepAlive(keepAlive: boolean \| undefined)
+
+标记该TabContent为不可回收状态。当配置了[Tabs.cachedMaxCount](ts-container-tabs.md#cachedmaxcount19)时，若该TabContent的keepAlive设置为true，即使其超出缓存范围，也不会被缓存机制销毁。未通过该接口设置时，标记该TabContent为可回收状态。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | ---- | ----- |
+| keepAlive | ArkTS-Dyn: Optional\<boolean\> <br/>ArkTS-Sta: boolean \| undefined | 是 | 是否将该TabContent保持为常驻不可回收状态。<br/>设置为true时该TabContent不会被缓存机制销毁，设置为false时会被缓存机制销毁。<br/>设置undefined时恢复默认值false。 |
+
+**示例：**
+
+该示例通过[keepAlive](#keepalive)属性，设置该TabContent为不可回收状态。
+
+```ts
+// xxx.ets
+@Entry
+@Component
+struct KeepAliveExample {
+  build() {
+    Tabs() {
+      TabContent() {
+        MyComponent({ color: '#00CB87' })
+      }.tabBar(SubTabBarStyle.of('green')).keepAlive(true) // 设置第一个页签内容页不受cachedMaxCount影响，页签切换时常驻不销毁
+
+      TabContent() {
+        MyComponent({ color: '#007DFF' })
+      }.tabBar(SubTabBarStyle.of('blue'))
+
+      TabContent() {
+        MyComponent({ color: '#FFBF00' })
+      }.tabBar(SubTabBarStyle.of('yellow'))
+
+      TabContent() {
+        MyComponent({ color: '#E67C92' })
+      }.tabBar(SubTabBarStyle.of('pink'))
+    }
+    .width(360)
+    .height(296)
+    .backgroundColor('#F1F3F5')
+    .cachedMaxCount(1, TabsCacheMode.CACHE_BOTH_SIDE) // 设置最多缓存3个子组件（当前页及两侧各1个）
+  }
+}
+
+@Component
+struct MyComponent {
+  private color: string = '';
+
+  aboutToAppear(): void {
+    console.info('aboutToAppear backgroundColor:' + this.color);
+  }
+
+  aboutToDisappear(): void {
+    console.info('aboutToDisappear backgroundColor:' + this.color);
+  }
+
+  build() {
+    Column()
+      .width('100%')
+      .height('100%')
+      .backgroundColor(this.color)
+  }
+}
+```
+
 ## TabBarOptions<sup>18+</sup>对象说明
 
 设置页签内的图片和文字内容。
@@ -204,6 +349,7 @@ attributeModifier(modifier: AttributeModifier\<TabContentAttribute> | AttributeM
 | -------- | -------- | --- | ----- | -------- |
 | icon<sup>7+</sup> | string \| [Resource](ts-types.md#resource) | 否 | 是 | 页签内的图片内容。未设置时不显示图片。如果icon采用svg格式图源，需删除svg图源内置的宽高属性。否则，icon大小将使用svg图源内置的宽高属性值。<br/>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。 <br/>**ArkTS-Dyn起始版本：** 7<br/>**ArkTS-Sta起始版本：** 23|
 | text<sup>7+</sup> | string \| [Resource](ts-types.md#resource) | 否 | 是 | 页签内的文字内容。未设置时不显示文字。<br/>**原子化服务API（仅ArkTS-Dyn）：** 从API version 11开始，该接口支持在原子化服务中使用。<br/>**ArkTS-Dyn起始版本：** 7<br/>**ArkTS-Sta起始版本：** 23 |
+| badge | [TabBarBadgeStyle](#tabbarbadgestyle) | 否 | 是 | 页签的信息标记样式。未设置时不显示信息标记。<br/>**起始版本：** 26.0.1<br/>**模型约束：** 此接口仅可在Stage模型下使用。<br/>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。 |
 
 ## SubTabBarStyle<sup>9+</sup>
 
@@ -1114,6 +1260,32 @@ iconStyle(style: TabBarIconStyle): BottomTabBarStyle
 | ------- | ------------------------------------------------------------ |
 | [BottomTabBarStyle](#bottomtabbarstyle9) | 返回BottomTabBarStyle对象本身。 |
 
+### badge
+
+badge(badgeStyle: TabBarBadgeStyle): BottomTabBarStyle
+
+设置底部页签的信息标记样式。未设置时不显示信息标记。
+
+**起始版本：** 26.0.1
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| badgeStyle | [TabBarBadgeStyle](#tabbarbadgestyle) | 是 | 底部页签的信息标记样式。 |
+
+**返回值：**
+
+| 类型    | 说明                                                         |
+| ------- | ------------------------------------------------------------ |
+| [BottomTabBarStyle](#bottomtabbarstyle9) | 返回BottomTabBarStyle对象本身，用于链式调用。 |
+
 ## TabBarSymbol<sup>12+</sup>对象说明
 
 页签内symbol图标样式对象。
@@ -1247,6 +1419,86 @@ set selected(selected: SymbolGlyphModifier | undefined)
 | -------------------- | ------------------------------------------ | ------------------ | ---- | ------------------------------------------------------------ |
 | unselectedColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 设置图标未选中时的颜色。<br/>默认值：#33182431 <br/>**说明：** <br/>仅对svg图源生效，设置后会替换svg图片的填充颜色。 |
 | selectedColor | [ResourceColor](ts-types.md#resourcecolor) | 否 | 是 | 设置图标选中时的颜色。<br/>默认值：#FF007DFF <br/>**说明：** <br/>仅对svg图源生效，设置后会替换svg图片的填充颜色。 |
+
+## TabBarBadgeStyle
+
+页签信息标记样式对象。
+
+**起始版本：** 26.0.1
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | --- | ----- | -------- |
+| value | [TabBarBadgeType](#tabbarbadgetype) | 否 | 是 | 信息标记内容。未设置或设置为undefined时，信息标记显示为直径为6vp的无内容圆点，相比正常显示内容的圆点偏小。类型为number时，当该值小于等于0且小于maxCount时不显示信息标记。 |
+| maxCount | number | 否 | 是 | 信息标记内容显示的最大数量。该属性只在value为number类型时生效，未设置时不限制最大数量，按实际value显示。当信息标记内容超过该数量时，仅显示maxCount+，如maxCount为99时，显示`99+`。<br>默认值：99<br>非整数时会舍去小数部分取整数部分，如5.5取5。 |
+
+## TabBarBadgeType
+
+ArkTS-Dyn: type TabBarBadgeType = number | ResourceStr
+
+ArkTS-Sta: type TabBarBadgeType = int | ResourceStr
+
+信息标记显示内容的联合类型。
+
+**起始版本：** 26.0.1
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 类型 | 说明 |
+| -------- | -------- |
+| ArkTS-Dyn: number <br/>ArkTS-Sta: int | 数字类型，用于显示数字内容的信息标记。 |
+| [ResourceStr](ts-types.md#resourcestr) | 文本类型，用于显示文本内容的信息标记。 |
+
+## SidebarSection
+
+侧边页签栏分组对象，用于将页签按标题归类展示。
+
+> **说明：**
+>
+> - 仅当barStyle为侧边页签栏样式时本属性生效。
+> - 不属于任何分组的页签显示在页签区域的最前端。
+> - 设置有效order的分组显示在未设置order的分组前面。设置相同order的分组之间、或未设置order的分组之间，按分组内首个页签在Tabs中的索引排序，索引越小越靠前。
+> - 标题区域被点击可以展开或收起分组内的页签。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 类型 | 只读 | 可选 | 说明 |
+| -------- | -------- | ---- | ---- | -------- |
+| title | [ResourceStr](ts-types.md#resourcestr) | 否 | 否 | 分组标题，文本显示在被分组页签的上方，设置相同标题的页签会归类到同一组。<br/>设置空字符串时，该页签不属于任何分组。 |
+| order | ArkTS-Dyn: number <br/>ArkTS-Sta: int | 否 | 是 | 分组的排序序号，序号越小排序越靠前。<br>取值范围：[0, 2^31-1]。<br>设置取值范围外的值时，order无效。 |
+| titleStyle | [SidebarSectionTitleStyle](#sidebarsectiontitlestyle) | 否 | 是 | 分组标题的字体样式。<br/>默认值：SidebarSectionTitleStyle.STANDARD |
+
+## SidebarSectionTitleStyle
+
+分组标题字体样式枚举。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+| 名称 | 值 | 说明 |
+| -------- | ----- | ------- |
+| STANDARD | 0 | 标准字体的标题样式。 |
+| EMPHASIZED | 1 | 强调字体的标题样式。字体会较大较粗。 |
 
 ## 事件
 
@@ -2839,3 +3091,59 @@ struct TabsIndicatorExample {
 ```
 
 ![tabContent12](figures/tabContent12.png)
+
+### 示例12（设置页签的信息标记内容）
+
+该示例通过[TabBarOptions](#tabbaroptions18对象说明)的badge属性和[BottomTabBarStyle](#bottomtabbarstyle9)的[badge](#badge)属性，设置页签的信息标记内容。
+
+从API版本26.0.1开始，[TabBarOptions](#tabbaroptions18对象说明)和[BottomTabBarStyle](#bottomtabbarstyle9)都新增了badge属性。
+
+```ts
+// xxx.ets
+import { SymbolGlyphModifier } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct Index {
+  @State symbolModifier1: SymbolGlyphModifier = new SymbolGlyphModifier($r('sys.symbol.ohos_wifi'));
+  @State symbolModifier2: SymbolGlyphModifier = new SymbolGlyphModifier($r('sys.symbol.ellipsis_bubble'));
+
+  build() {
+    Column({ space: 5 }) {
+      Column() {
+        Tabs({ barPosition: BarPosition.End }) {
+          TabContent() {
+            Column().width('100%').height('100%').backgroundColor(Color.Pink)
+          }.tabBar(new BottomTabBarStyle({
+            normal: this.symbolModifier1,
+          }, 'Pink').badge({ value: 1 })) // 设置信息标记的内容为普通数字类型
+
+          TabContent() {
+            Column().width('100%').height('100%').backgroundColor(Color.Orange)
+          }.tabBar(new BottomTabBarStyle({
+            normal: this.symbolModifier2,
+          }, 'Orange').badge({ value: 100, maxCount: 99 })) // 设置信息标记的内容和最大显示数量
+        }
+        .vertical(false)
+        .width('100%').height(200)
+
+        Tabs({ barPosition: BarPosition.End }) {
+          TabContent() {
+            Column().width('100%').height('100%').backgroundColor(Color.Pink)
+          // 设置信息标记的文本内容为文本
+          }.tabBar({ icon: $r('app.media.startIcon'), text: '111', badge: { value: 'Info' } })
+
+          TabContent() {
+            Column().width('100%').height('100%').backgroundColor(Color.Orange)
+          // 未设置信息标记内容，显示为无内容圆点
+          }.tabBar({ icon: $r('app.media.startIcon'), text: '111', badge: {} })
+        }
+        .vertical(false)
+        .width('100%').height(200)
+      }.width('100%')
+    }
+  }
+}
+```
+
+![tabContentBadge](figures/tabBarBadge.png)

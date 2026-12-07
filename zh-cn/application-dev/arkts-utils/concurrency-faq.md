@@ -1,3 +1,11 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "汇总并发开发的常见问题与排查指导：覆盖TaskPool任务不执行、任务执行慢、序列化失败的定位思路，Sendable对象instanceof判断失效、属性类型不一致与新增属性异常，以及Promise实现原理等问题。"
+keywords: [并发常见问题, TaskPool任务不执行, 任务执行慢排查, 序列化失败, instanceof判断, Sendable异常, Promise原理]
+doctype: faq
+status: active
+---
+
 # 并发常见问题
 <!--Kit: ArkTS-->
 <!--Subsystem: CommonLibrary-->
@@ -166,8 +174,8 @@
 
 **解决方案**
 
-1.分析其他任务执行耗时3s/5s是否合理；<br>
-2.调整taskA优先级。
+1. 分析其他任务执行耗时3s/5s是否合理；
+2. 调整taskA优先级。
 
 ### 排查方向：晚执行的TaskPool任务是串行任务或者依赖其他任务
 
@@ -210,7 +218,8 @@ TaskPool第一次执行任务慢，间隔几百毫秒，原因是子线程反序
 
 **解决方案**
 
-1.可拆分@Concurrent方法到单独的ets文件，减少模块初始化时间；2.使用延迟加载（[lazy import](arkts-lazy-import.md)）。
+1. 可拆分@Concurrent方法到单独的ets文件，减少模块初始化时间；
+2. 使用延迟加载（[lazy import](arkts-lazy-import.md)）。
 
 ## TaskPool序列化失败问题定位指导
 

@@ -1,7 +1,15 @@
+---
+kits: ["ArkTS Kit / 方舟编程语言"]
+description: "汇总Node-API开发中常见的基本功能问题，涵盖模块加载失败、异步任务保序、回调ArkTS、数据类型映射、napi_env多线程使用及线程安全函数执行异常等问题的排查与解决。"
+keywords: [Node-API, 模块加载失败, 线程安全函数, napi_call_threadsafe_function, 异步任务保序, napi_env, 回调ArkTS, napi_get_uv_event_loop]
+doctype: faq
+status: active
+---
+
 # 常见基本功能问题汇总
-<!--Kit: NDK-->
+<!--Kit: ArkTS-->
 <!--Subsystem: arkcompiler-->
-<!--Owner: @xliu-huanwei; @shilei123; @huanghello-->
+<!--Owner: @shilei123; @liudachuan3-->
 <!--Designer: @shilei123-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
@@ -81,7 +89,7 @@ extern "C" __attribute__((constructor)) void RegisterEntryModule()
 
 - 参考文档：  
 
-[如何在C++调用从ArkTS传递过来的function](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ndk-26)    
+[如何在C++调用从ArkTS传递过来的function](https://developer.huawei.com/consumer/cn/doc/doccenter-dev-faq/ndk-development-faq-0006)    
 
 ## 如何确保数据类型的正确映射与内存管理的安全性
 
@@ -216,11 +224,11 @@ napi_call_threadsafe_function执行顺序不符合预期
 
 原本期望的执行顺序是 a -> b -> c  
 
-posttask(a);  
-
-posttask(b);  
-
-posttask(c);  
+```cpp
+posttask(a);
+posttask(b);
+posttask(c);
+```
 
 但是实际的执行顺序是 b -> a -> c  
 
@@ -291,7 +299,7 @@ ArkTS侧import xxx from libxxx.so后，使用xxx报错显示undefined/not callab
 
 ## Node-API接口返回值不是napi_ok时如何排查定位
 
-Node-API接口正常执行后，会返回一个napi_ok的状态枚举值，若Node-API接口返回值不为napi_ok，可先参考[Node-API接口返回状态码介绍](napi_status_introduction.md)。
+Node-API接口正常执行后，会返回一个napi_ok的状态枚举值，若Node-API接口返回值不为napi_ok，可先参考[Node-API接口返回状态码介绍](napi-status-introduction.md)。
 
 以下是几个常见场景：
 
@@ -370,7 +378,7 @@ void FinalizeB(napi_env env, void* data, void* hint) {
 
 问题排查：  
 
-原因一：`napi_call_threadsafe_function`函数调用返回值不为`napi_ok`。请确认调用`napi_call_threadsafe_function`相关函数的返回值是否都是`napi_ok`，若不是，请根据[Node-API接口返回状态码介绍](napi_status_introduction.md)排查返回值非`napi_ok`的原因。  
+原因一：`napi_call_threadsafe_function`函数调用返回值不为`napi_ok`。请确认调用`napi_call_threadsafe_function`相关函数的返回值是否都是`napi_ok`，若不是，请根据[Node-API接口返回状态码介绍](napi-status-introduction.md)排查返回值非`napi_ok`的原因。  
 
 原因二：env所在的ArkTS线程被阻塞。`napi_call_threadsafe_function`函数的回调将执行在env所在的ArkTS线程上，若ArkTS线程被阻塞，则线程安全函数回调不会被执行。
 

@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "汇总Web页面白屏问题的定位与解决思路，从权限网络、DevTools报错、渲染布局、H5兼容性、内存与日志等方面给出排查步骤与修复方案。"
+keywords: [白屏, 问题定位, ohos.permission.INTERNET, onInterceptRequest, setPathAllowingUniversalAccess, setCustomUserAgent, setRenderProcessMode, 渲染模式, 跨域访问]
+doctype: guide
+status: active
+---
+
 # 定位与解决Web白屏问题
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -17,8 +25,8 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
 
 ## 检查权限和网络状态
 如果应用未开启联网或文件访问权限或者设备网络状态不佳，将导致Web组件加载失败或页面元素缺失，进而引起白屏。
-* 验证设备的网络状态，包括是否已连接网络，设备自带的浏览器能否正常访问网页等（在线页面场景）。
-* 确保应用已添加网络权限：ohos.permission.INTERNET（在线页面必需）。
+- 验证设备的网络状态，包括是否已连接网络，设备自带的浏览器能否正常访问网页等（在线页面场景）。
+- 确保应用已添加网络权限：ohos.permission.INTERNET（在线页面必需）。
 
     <!-- @[INTERNET](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/module.json5) -->
 
@@ -30,7 +38,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     ],
     ```
 
-* 开启相关权限：
+- 开启相关权限：
     | 名称   | 说明  |                       
     | ----   | -------------------------------- |
     | [domStorageAccess](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#domstorageaccess) | 设置是否开启文档对象模型存储接口（DOM Storage API）权限。若不开启，无法使用localStorage存储数据，任何调用localStorage的代码都将失效，依赖本地存储的功能会异常。 |
@@ -89,7 +97,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     ```
 
 
-* 修改[UserAgent](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setcustomuseragent10)后再观察页面是否恢复正常。
+- 修改[UserAgent](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setcustomuseragent10)后再观察页面是否恢复正常。
 
     ArkTS-Dyn示例：
     <!-- @[ChangeUserAgent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/ChangeUserAgent.ets) -->
@@ -172,10 +180,11 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
       以下结合示例说明如何使用HTTP或HTTPS等协议解决本地资源跨域访问失败的问题。其中，index.html和js/script.js文件置于工程的rawfile目录下。当使用resource协议访问index.html时，js/script.js文件因跨域而被拦截，无法加载。在示例中，使用https:\//www\.example.com/域名替换了原有的resource协议，同时利用onInterceptRequest接口替换资源，确保js/script.js文件可以成功加载，从而解决跨域拦截问题。
 
     ArkTS-Dyn示例：
-    ```ts
-    // main/ets/pages/Index.ets
+    <!-- @[CrossDomainIntercept](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/CrossDomainIntercept.ets) -->
+    
+    ``` TypeScript
     import { webview } from '@kit.ArkWeb';
-
+    
     @Entry
     @Component
     struct Index {
@@ -183,27 +192,27 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
       webviewController: webview.WebviewController = new webview.WebviewController();
       // 构造域名和本地文件的映射表
       schemeMap = new Map([
-        ["https://www.example.com/index.html", "index.html"],
-        ["https://www.example.com/js/script.js", "js/script.js"],
+        ['https://www.example.com/index.html', 'index.html'],
+        ['https://www.example.com/js/script.js', 'js/script.js'],
       ])
       // 构造本地文件和构造返回的格式mimeType
       mimeTypeMap = new Map([
-        ["index.html", 'text/html'],
-        ["js/script.js", "text/javascript"]
+        ['index.html', 'text/html'],
+        ['js/script.js', 'text/javascript']
       ])
-
+    
       build() {
         Row() {
           Column() {
-            // 针对本地index.html,使用HTTP或HTTPS协议代替file协议或者resource协议，并且构造一个属于自己的域名。
+            // 针对本地index.html，使用http或者https协议代替file协议或者resource协议，并且构造一个属于自己的域名。
             // 本例中构造www.example.com为例。
-            Web({ src: "https://www.example.com/index.html", controller: this.webviewController })
+            Web({ src: 'https://www.example.com/index.html', controller: this.webviewController })
               .javaScriptAccess(true)
               .fileAccess(true)
               .domStorageAccess(true)
               .geolocationAccess(true)
-              .width("100%")
-              .height("100%")
+              .width('100%')
+              .height('100%')
               .onInterceptRequest((event) => {
                 if (!event) {
                   return;
@@ -487,18 +496,17 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     | [onHttpErrorReceive](../reference/apis-arkweb/arkts-basic-components-web-events.md#onhttperrorreceive) | 服务器返回HTTP错误码，这类问题一般需要跟服务器进行联调。 | 
     | [onHttpAuthRequest](../reference/apis-arkweb/arkts-basic-components-web-events.md#onhttpauthrequest9) | 服务器返回407需要端侧提供用户名密码认证，如果不正确处理，可能会导致加载异常、白屏。 | 
     | [onClientAuthenticationRequest](../reference/apis-arkweb/arkts-basic-components-web-events.md#onclientauthenticationrequest9) | 服务器向端侧请求证书，如果不正确处理，会导致页面加载异常。 | 
-    | [onSslErrorEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onsslerrorevent12) | 证书错误，需要应用根据证书错误信息进行排查，是证书配错了？还是过期了。 | 
+    | [onSslErrorEvent](../reference/apis-arkweb/arkts-basic-components-web-events.md#onsslerrorevent12) | 证书错误，需应用根据证书错误信息排查，常见原因包括证书配置错误、证书过期或证书不受信任。 | 
 
 
 ## 复杂的布局与渲染模式导致白屏
 若页面使用了复杂布局或渲染模式，需注意其应用场景和约束条件，不当使用可能导致布局混乱或白屏。
 
-Web组件提供了两种渲染模式，能够根据不同的容器大小进行适配，从而满足使用场景中对容器尺寸的需求，详情见[Web组件渲染模式](web-render-mode.md)。在使用过程中需要注意以下几点：
-- 异步渲染模式下（renderMode: [RenderMode](../reference/apis-arkweb/arkts-basic-components-web-e.md#rendermode12).ASYNC_RENDER），Web组件的宽高不能超过7,680px（物理像素），超过会导致白屏。
+Web组件提供了两种渲染模式，能够根据不同的容器大小进行适配，从而满足使用场景中对容器尺寸的需求，详情见[Web组件渲染模式](web-render-mode.md)。在使用过程中需要注意：异步渲染模式下（renderMode: [RenderMode](../reference/apis-arkweb/arkts-basic-components-web-e.md#rendermode12).ASYNC_RENDER），Web组件的宽高不能超过7,680px（物理像素），超过会导致白屏。
 
 Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自适应页面内容布局](web-fit-content.md)，使用时也需要注意以下约束条件：
-- 配置同步渲染模式：`webSetting({renderingMode: WebRenderingMode.SYNCHRONOUS})`。
-- 关闭滚动效果：`webSetting({overScrollMode: OverScrollMode.NEVER})`。
+- 配置同步渲染模式：`Web({renderMode: RenderMode.SYNC_RENDER})`。
+- 关闭滚动效果：`.overScrollMode(OverScrollMode.NEVER)`。
 - 此模式下不支持动态调整组件高度，确保页面高度固定。
 - 避免在FIT_CONTENT模式下启用键盘避让属性RESIZE_CONTENT，以免导致布局失效。
 - CSS样式`height: <number> vh`和Web组件大小自适应页面布局存在计算冲突，请检查`height: <number> vh`是否是由body节点以内的第一个高度CSS样式。如以下结构，id为2的dom节点高度将为0，导致白屏。
@@ -516,7 +524,7 @@ Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自
     ```html
     <body>
       <div id = "1">
-        <div id = "2"><div style = "height: 20px"><div/></div>
+        <div id = "2"><div style = "height: 20px"></div></div>
         <div id = "3" style = "height: 20px">子dom</div>
       </div>
     </body>
@@ -533,20 +541,27 @@ Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自
 
 ## 处理H5代码兼容性
 兼容性问题处理不当也会导致页面白屏。
-* 特殊协议拦截。
-* 若H5页面调用tel:、mailto:等协议导致白屏，需通过onInterceptRequest拦截并调用系统拨号能力：
-   ```ts
-   .onInterceptRequest((event) => {
-       if (event.request.getRequestUrl().startsWith('tel:')) {
-           // 调用系统拨号能力
-           call.makeCall('123456');
-           let response = new WebResourceResponse();
-           response.setResponseCode(404);
-           return response; // 阻止默认行为
-       }
-       return null;  
-   })
-   ```
+- 特殊协议拦截。
+- 若H5页面调用tel:、mailto:等协议导致白屏，需通过onInterceptRequest拦截并调用系统拨号能力：
+<!-- @[InterceptTelScheme](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/InterceptTelScheme.ets) -->
+
+``` TypeScript
+.onInterceptRequest((event) => {
+  if (!event) {
+    return null;
+  }
+  // 拦截 tel: 协议，调用系统拨号能力，阻止 Web 默认行为导致白屏
+  if (event.request.getRequestUrl().startsWith('tel:')) {
+    this.makePhoneCall(event.request.getRequestUrl(), 'onInterceptRequest');
+    // 返回非空 WebResourceResponse 阻止 Web 组件继续加载该 URL，避免白屏
+    let response = new WebResourceResponse();
+    response.setResponseCode(404);
+    response.setReasonMessage('Not Found');
+    return response;
+  }
+  return null;
+})
+```
 ## 监控内存与生命周期
 内存达到阈值会导致渲染进程被终止，从而引发白屏现象；同样，渲染进程创建失败或非正常销毁也会导致白屏。可从日志中排查原因。检查Web组件是否与WebviewController正确绑定，或是否因WebviewController提前释放导致白屏。关注日志中与Render进程相关的信息：是否存在内存泄漏使渲染内存不足。关键字“MEMORY_PRESSURE_LEVEL_CRITICAL”表明内存已达到阈值，此情形下Web可能遭遇黑屏、花屏或闪屏等异常状况，需排查是否存在内存泄漏问题。Render进程是否成功启动或异常退出。
 
@@ -585,15 +600,22 @@ Web组件提供了自适应页面布局的能力，详情见[ Web组件大小自
 
 **问题：**
 
-用WebView加载H5在Phone上表现正常，但是在Tablet/PC/2in1上白屏。
+用WebView加载H5在Phone上表现正常，但是在Tablet/2in1上白屏。
 
 **原因：**
 
-Tablet/PC/2in1的WebView默认采用多进程加载，iframe默认使用子进程加载。主进程加载完成后，若子进程尚未加载完成，会导致白屏现象。
+Tablet/2in1的WebView默认采用多进程加载，iframe默认使用子进程加载。主进程加载完成后，若子进程尚未加载完成，会导致白屏现象。
 
 **解决方案：**
 
 通过[setRenderProcessMode](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#setrenderprocessmode12)设置WebView渲染模式为单进程加载。
-   ```ts
-   webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.SINGLE);
-   ```
+<!-- @[set_render_process_mode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/RenderAndCacheMode.ets) -->
+
+``` TypeScript
+// 设置渲染进程为单进程模式，解决 Tablet/PC/2in1 设备上多进程 iframe 加载白屏问题
+try {
+  webview.WebviewController.setRenderProcessMode(webview.RenderProcessMode.SINGLE);
+} catch (error) {
+  console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
+}
+```

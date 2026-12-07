@@ -1,12 +1,13 @@
 # AVSession Kit（音视频播控服务）
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
 
 - [AVSession Kit简介](avsession-overview.md)
+- [AVSession Kit指南配套示例代码](avsession-kit-samples.md)
 - 本地媒体会话<!--local-avsession-->
   - [本地媒体会话概述](local-avsession-overview.md)
   - [媒体会话提供方(ArkTS)](using-avsession-developer.md)

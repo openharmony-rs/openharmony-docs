@@ -261,7 +261,7 @@ function setinputs(): void {
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | ---- | ---- | ---- | ---- | ---- |
 | renderSortLayer | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 渲染图层id，数值越小，渲染顺序越靠前。取值范围[0, 63]，默认图层id为32。|
-| renderSortLayerOrder | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 同一渲染图层内，不同物体的渲染顺序，数值越小，越先渲染。取值范围[0, 255]，默认值为0。|
+| renderSortLayerOrder | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 是 | 同一渲染图层内，不同物体的渲染顺序，数值越小，越先渲染。取值范围[0, 255]，默认值为0。超出取值范围的值在存储时会按256取模。|
 
 ## PolygonMode<sup>23+</sup>
 
@@ -309,7 +309,7 @@ function setinputs(): void {
 | ---- | ---- | ---- | ---- | ---- |
 | image | [Image](#image) \| null | 否 | 否 | 基于物理渲染（PBR）属性纹理贴图，用于表达材质的纹理信息。|
 | factor | [Vec4](js-apis-inner-scene-types.md#vec4) | 否 | 否 | 基于物理渲染（PBR）属性因子，不同属性不同含义。|
-| sampler | [Sampler](#sampler20) | 否 | 是 | 纹理贴图采样器，默认使用放大、缩小和mipmap过滤模式为线性过滤（LINEAR），纹理贴图U、V、W方向的寻址模式为重复（REPEAT）。|
+| sampler | [Sampler](#sampler20) | 否 | 是 | 纹理贴图采样器，默认使用放大、缩小和mipmap过滤模式为线性过滤（LINEAR），纹理贴图U、V方向的寻址模式为重复（REPEAT）。|
 
 ## MetallicRoughnessMaterial<sup>20+</sup>
 
@@ -856,13 +856,13 @@ getPropertyValue(propertyName: string): Object | null | undefined
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| propertyName | string | 是 | 特定特效属性的名称。目前支持的字符串为：<br>-'exposure':该属性表示图像的曝光度。<br>-'vibrance': 该属性表示图像的自然饱和度。 |
+| propertyName | string | 是 | 特定特效属性的名称。目前支持的字符串为：<br>-'exposure'：该属性表示图像的曝光度。<br>-'vibrance'：该属性表示图像的自然饱和度。 |
 
 **返回值：**
 
 | 类型 | 说明 |
 | ---- | ---- |
-| Object \| null \| undefined | 特效属性值。若当前Effect类型下不存在与传入的propertyName匹配的属性，则获取失败，返回null；若propertyName对应的可选属性未设置，则返回undefined。 |
+| Object \| null \| undefined | 特效属性值。若当前Effect类型下不存在与传入的propertyName匹配的属性，则获取属性值失败，返回null；若propertyName对应的可选属性未设置，则返回undefined。 |
 
 **示例：**
 
@@ -902,7 +902,7 @@ setPropertyValue(propertyName: string, value: Object | undefined): boolean
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ---- | ---- | ---- | ---- |
-| propertyName | string | 是 | 特定特效属性的名称。目前支持的字符串为：<br>-'exposure':该属性表示图像的曝光度。<br>-'vibrance': 该属性表示图像的自然饱和度。 |
+| propertyName | string | 是 | 特定特效属性的名称。目前支持的字符串为：<br>-'exposure'：该属性表示图像的曝光度。<br>-'vibrance'：该属性表示图像的自然饱和度。 |
 | value | Object \| undefined | 是 | 要设置的特效属性值。<br>-'exposure'：value实际类型为number，推荐取值范围[-5, 5]。取值越大，图像越亮。<br>-'vibrance'：value实际类型为number，推荐取值范围 [-1, 1]。取值越大，图像颜色越鲜艳。 |
 
 **返回值：**

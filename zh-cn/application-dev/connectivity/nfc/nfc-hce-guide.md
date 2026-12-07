@@ -1,8 +1,15 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "讲解基于主机的卡模拟HCE开发，包括前台后台刷卡、AID注册、APDU数据收发，以及基于安全单元的OFFHOST卡模拟配置。"
+keywords: [HCE, 卡模拟, NFC刷卡, APDU, AID, 前台刷卡, 后台刷卡, OFFHOST, 安全单元]
+doctype: guide
+status: active
+---
 # HCE卡模拟开发指南
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @amunra03-->
+<!--Owner: @yh1719-->
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
@@ -20,7 +27,7 @@
 安全单元模拟NFC卡片，和NFC读卡器完成NFC刷卡业务。要模拟的卡片通过应用配置到安全单元中，当电子设备触碰到NFC读卡器时，数据不经过设备CPU处理，而是直接发送到安全单元，完成刷卡。
 
 ## HCE应用刷卡的约束条件
-1. 基于刷卡安全性考虑，不论HCE应用是前台方式还是后台方式刷卡，均不支持电子设备在灭屏或熄屏状态下的HCE刷卡操作。<br>
+1. 基于刷卡安全性考虑，不论HCE应用是前台方式还是后台方式刷卡，都要求电子设备处于亮屏解锁状态。<br>
 2. 电子设备必须具备NFC控制器芯片，才支持HCE刷卡能力。对于是否具有NFC安全单元芯片，没有约束要求。<br>
 3. HCE应用程序需要声明NFC卡模拟权限，具体见示例。<br>
 
@@ -50,12 +57,13 @@ HCE应用开发者根据业务需要，可以选择实现前台刷卡或者后�
 2. HCE应用的刷卡页面退出时，需要显式调用[stop](../../reference/apis-connectivity-kit/js-apis-cardEmulation.md#stop9)来释放动态注册的AID刷卡配置项。
 - HCE应用后台刷卡<br>
 1. 在配置文件module.json5中，需要静态声明NFC读卡器选择的应用ID（AID）。根据业务选择， 选择声明的AID是属于Payment类型，还是Other类型。
-2. 如果选择Payment类型，该HCE应用会在系统设置页面的NFC"默认付款应用"里出现。用户选择该HCE应用作为默认支付应用后，可实现后台无冲突刷卡功能。由于提供了默认支付应用的选项， 因此Payment类型的HCE应用，不会出现多个冲突的情况。
-3. 如果选择Other类型，该HCE应用不会出现在系统设置页面的NFC"默认付款应用"里，但是多个HCE应用如果都声明了相同的Other类型的AID时，会出现冲突的可能。
+2. 如果选择Payment类型，该HCE应用会在系统设置页面的NFC“默认付款应用”里出现。用户选择该HCE应用作为默认支付应用后，可实现后台无冲突刷卡功能。由于提供了默认支付应用的选项， 因此Payment类型的HCE应用，不会出现多个冲突的情况。
+3. 如果选择Other类型，该HCE应用不会出现在系统设置页面的NFC“默认付款应用”里，但是多个HCE应用如果都声明了相同的Other类型的AID时，会出现冲突的可能。
 4. HCE应用后台刷卡的实现，不需要调用接口start和stop。
 5. HCE应用后台刷卡建议使用单独专用的HceAbility实现，以减少[onCreate](../../reference/apis-ability-kit/js-apis-app-ability-uiAbility.md#oncreate)函数耗时。
 6. HceAbility的OnCreate函数中除了[hceService.on](../../reference/apis-connectivity-kit/js-apis-cardEmulation.md#on8)外，尽量减少其它操作。
 7. HceAbility的OnCreate函数中hceService.on要同步执行，不能异步执行，以免影响HCE通信时序。
+8. HCE后台刷卡只提供刷卡能力，不提供应用从后台拉起到前台能力。
 
 > **注意：**
 >
@@ -111,9 +119,8 @@ HCE应用开发者根据业务需要，可以选择实现前台刷卡或者后�
 
 ```ts
 import { cardEmulation, nfcController } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, AsyncCallback } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { AsyncCallback } from '@kit.BasicServicesKit';
 import { AbilityConstant, UIAbility, Want, bundleManager } from '@kit.AbilityKit';
 
 let hceElementName: bundleManager.ElementName;
@@ -254,9 +261,8 @@ export default class EntryAbility extends UIAbility {
 
 ```ts
 import { cardEmulation, nfcController } from '@kit.ConnectivityKit';
-import { BusinessError } from '@kit.BasicServicesKit';
+import { BusinessError, AsyncCallback } from '@kit.BasicServicesKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { AsyncCallback } from '@kit.BasicServicesKit';
 import { AbilityConstant, UIAbility, Want, bundleManager } from '@kit.AbilityKit';
 
 let hceElementName: bundleManager.ElementName;
@@ -368,3 +374,13 @@ export default class HceUIAbility extends UIAbility {
       }
     ]
 ```
+
+## 常见问题
+
+### HCE卡模拟对模拟卡的类型有什么约束
+
+无约束，HCE可模拟任意类型的卡。
+
+### 默认付款应用为什么会切换
+
+使用HCE刷卡时，需进入系统设置将默认付款应用设置为该HCE应用。部分应用（如华为钱包）切换到前台时会检测当前默认付款应用是否为本应用，若检测不一致，将弹窗提示用户是否将默认付款应用切换至本应用，用户点击确认后，应用会调用系统接口完成默认付款应用的切换。

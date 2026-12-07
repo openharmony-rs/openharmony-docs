@@ -216,7 +216,7 @@ ArkTS-Dyn: static fromHtml(html: string): Promise\<StyledString>
 
 ArkTS-Sta: static fromHtml(html: string): Promise\<StyledString | undefined>
 
-将HTML格式字符串转换成属性字符串，使用Promise异步回调，HTML标签将映射为对应的属性字符串样式（如加粗类标签映射为TextStyle、装饰类标签映射为DecorationStyle）。当前支持转换的HTML标签范围：\<p>、\<span>、\<img>、\<br>、\<strong>、\<b>、\<a>、\<i>、\<em>、\<s>、\<u>、\<del>、\<sup>、\<sub>、\<cite>、\<dfn>、\<small>、\<h1>、\<h2>、\<h3>、\<h4>、\<h5>、\<h6>、\<ol>、\<ul>、\<li>。支持将标签中的style属性样式转换成对应的属性字符串样式。
+将HTML格式字符串转换成属性字符串，使用Promise异步回调，HTML标签将映射为对应的属性字符串样式（如加粗类标签映射为TextStyle、装饰类标签映射为DecorationStyle）。支持的HTML标签范围详见下方表格，不同标签支持的起始API版本不同。
 
 使用方法参考[示例12（fromHtml和toHtml互相转换）](#示例12fromhtml和tohtml互相转换)和[示例18（fromHtml转换）](#示例18fromhtml转换)。
 
@@ -318,12 +318,13 @@ static toHtml(styledString: StyledString): string
 
 继承于[StyledString](#styledstring)类。
 
->  **以下接口异常入参处理统一说明：**
+> **说明：**
 >
-> 当start和length越界或者必填传入undefined时，会抛出异常；
+> 以下接口异常入参统一处理：
 >
-> 当styledKey和styledValue传入异常值或者两者对应关系不匹配时，会抛出异常。
+> - 当start和length越界或者必填传入undefined时，会抛出异常；
 >
+> - 当styledKey和styledValue传入异常值或者两者对应关系不匹配时，会抛出异常。
 
 ### constructor<sup>23+</sup>
 
@@ -719,8 +720,8 @@ TextShadowStyle | GestureStyle | ImageAttachment | ParagraphStyle | LineHeightSt
 
 | 名称  | 类型                              | 只读 | 可选 | 说明   |
 | ------- | --------------------------------- | ---- | ---- |--------------------------------- |
-| start | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 是 | 设置属性字符串样式的开始位置。<br>当start的值小于0或超出字符串长度时，按0处理。 |
-| length | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 是 | 设置属性字符串样式的长度。<br>当length的值小于0或超出字符串长度与start的差值时，按字符串长度与start的差值处理。 |
+| start | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 是 | 设置属性字符串样式的开始位置。<br>默认值：0<br>当start的值小于0或超出字符串长度时，按0处理。 |
+| length | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否   | 是 | 设置属性字符串样式的长度。<br>默认值：字符串长度与start的差值。<br>当length的值小于0或超出字符串长度与start的差值时，按字符串长度与start的差值处理。 |
 | styledKey | [StyledStringKey](#styledstringkey枚举说明) | 否   | 否 | 样式类型的枚举值。 |
 | styledValue | [StyledStringValue](#styledstringvalue) | 否   | 否   | 样式对象。 |
 
@@ -817,11 +818,11 @@ constructor(value?: TextStyleInterface)
 | ----------- | ----------------------------------- | ---- | ---- |---------------------------- |
 | fontColor   | [ResourceColor](ts-types.md#resourcecolor)                       | 否   | 是 | 字体颜色。<br>默认为主题色。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | fontFamily  | [ResourceStr](ts-types.md#resourcestr)                           | 否   | 是 | 文本字体。<br>默认为主题字体。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
-| fontSize    | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)    | 否   | 是 | 字体大小。<br>默认字体大小为16fp。<br>如果LengthMetrics的unit值是PERCENT，当前设置不生效，处理为16fp。<br>单位：[fp](ts-pixel-units.md#基本像素单位) <br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
+| fontSize    | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)    | 否   | 是 | 字体大小。<br>默认字体大小为16fp。<br>当LengthMetrics对象的unit属性为LengthUnit.PERCENT时，当前设置不生效，处理为16fp。<br>单位：[fp](ts-pixel-units.md#基本像素单位) <br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | fontWeight  | ArkTS-Dyn: number\| [FontWeight](ts-appendix-enums.md#fontweight) \| string<br>ArkTS-Sta: int\| [FontWeight](ts-appendix-enums.md#fontweight) \| string | 否   | 是 | 字体粗细。<br>number类型取值[100,&nbsp;900]，取值间隔为100，默认为400，取值越大，字体越粗。string类型仅支持number类型取值的字符串形式，例如"400"，以及"bold"、"bolder"、"lighter"、"regular"、"medium"，分别对应FontWeight中相应的枚举值。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | fontStyle   | [FontStyle](ts-appendix-enums.md#fontstyle)                      | 否   | 是 | 字体样式。<br>默认值：FontStyle.Normal<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | fontConfigs<sup>24+</sup> | [FontConfigs](ts-text-common.md#fontconfigs24对象说明)                      | 否   | 是 | 字体配置。默认值继承[FontConfigs](ts-text-common.md#fontconfigs24对象说明)。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 24开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 <br>**ArkTS-Dyn起始版本：** 24<br>**ArkTS-Sta起始版本：** 24 |
-| strokeWidth<sup>20+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)    | 否   | 是 | 文本描边宽度。如果LengthMetrics的unit值是PERCENT，当前设置不生效，处理为0。<br>设置值小于0时为实心字，大于0时为空心字。<br>默认值为0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 24 |
+| strokeWidth<sup>20+</sup> | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)    | 否   | 是 | 文本描边宽度。当LengthMetrics对象的unit属性为LengthUnit.PERCENT时，当前设置不生效，处理为0。<br>设置值小于0时为实心字，大于0时为空心字。<br>默认值为0。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 24 |
 | strokeColor<sup>20+</sup> | [ResourceColor](ts-types.md#resourcecolor)                       | 否   | 是 | 文本描边颜色。<br>默认值为字体颜色，设置异常值时取字体颜色。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 24 |
 | superscript<sup>20+</sup> | [SuperscriptStyle](ts-text-common.md#superscriptstyle20枚举说明)     | 否   | 是 | 文本上下角标。<br>默认值：SuperscriptStyle.NORMAL<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 20开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 20<br>**ArkTS-Sta起始版本：** 24 |
 | fontVariations | Array&lt;[FontVariation](../../apis-arkgraphics2d/js-apis-graphics-text.md#fontvariation)&gt; | 否 | 是 | 可变字体的属性。<br>默认值：undefined，表示未设置可变字体的属性。<br>fontVariations属性的优先级高于fontWeight。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.0开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 26.0.0 <br>**ArkTS-Sta起始版本：** 26.0.0 |
@@ -1011,7 +1012,7 @@ constructor(value: LengthMetrics)
 
 | 参数名  | 类型                              | 必填 | 说明   |
 | ------- | --------------------------------- | ---- | --------------------------------- |
-| value | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 文本基线偏移量设置项。如果LengthMetrics的unit值是PERCENT，该设置不生效。 |
+| value | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 文本基线偏移量设置项。当LengthMetrics对象的unit属性为LengthUnit.PERCENT时，该设置不生效。 |
 
 ## LetterSpacingStyle
 
@@ -1057,7 +1058,7 @@ constructor(value: LengthMetrics)
 
 | 参数名  | 类型                              | 必填 | 说明   |
 | ------- | --------------------------------- | ---- | --------------------------------- |
-| value | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 文本字符间距设置项。如果LengthMetrics的unit值是PERCENT，该设置不生效。 |
+| value | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 文本字符间距设置项。当LengthMetrics对象的unit属性为LengthUnit.PERCENT时，该设置不生效。 |
 
 ## LineHeightStyle
 
@@ -1098,7 +1099,7 @@ constructor(lineHeight: LengthMetrics)
 
 | 参数名  | 类型                              | 必填 | 说明   |
 | ------- | --------------------------------- | ---- | --------------------------------- |
-| lineHeight | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 文本行高设置项。如果LengthMetrics的unit值是PERCENT，当前设置不生效。LengthMetrics的value值大于0时，文本行高设置生效，否则文本行高自适应字体大小。 |
+| lineHeight | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | 是   | 文本行高设置项。当LengthMetrics对象的unit属性为LengthUnit.PERCENT时，当前设置不生效。LengthMetrics的value值大于0时，文本行高设置生效，否则文本行高自适应字体大小。 |
 
 ### constructor
 
@@ -1248,6 +1249,8 @@ ShadowOptions对象中不支持fill字段。
 | colorFilter<sup>15+</sup>  | [ColorFilterType](#colorfiltertype15) |  是  |  是  | 获取属性字符串的图片颜色滤镜效果。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 15开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 15<br>**ArkTS-Sta起始版本：** 23 |
 | supportSvg2<sup>22+</sup>  | boolean |  是  |  是  | 获取属性字符串是否开启[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)。<br>true：支持SVG解析新能力；false：保持原有SVG解析能力。<br>默认值：false<br> **原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 22<br>**ArkTS-Sta起始版本：** 24 |
 | resourceValue  | string |  是  |  是  | 获取属性字符串的图片资源路径。<br>**ArkTS模式：** 该接口仅适用于ArkTS-Sta。<br>**ArkTS-Sta起始版本：** 23 |
+| resizable  | [ResizableOptions](ts-basic-components-image.md#resizableoptions11) |  是  |  是  | 获取属性字符串的图片拉伸选项。<br>**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 26.0.1 |
+| imageTag  | string |  是  |  是  | 获取属性字符串的图片文本标签。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ### constructor
 
@@ -1367,6 +1370,8 @@ type ColorFilterType = ColorFilter | DrawingColorFilter
 | objectFit | [ImageFit](ts-appendix-enums.md#imagefit) | 否    | 是 | 设置图片的缩放类型，当前枚举类型不支持ImageFit.MATRIX。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。<br>默认值：ImageFit.Cover <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | layoutStyle | [ImageAttachmentLayoutStyle](#imageattachmentlayoutstyle对象说明) | 否    | 是 | 设置图片布局。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 12开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 12<br>**ArkTS-Sta起始版本：** 23 |
 | colorFilter<sup>15+</sup>  | [ColorFilterType](#colorfiltertype15) |  否   | 是 | 设置属性字符串的图片颜色滤镜效果。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 15开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 15<br>**ArkTS-Sta起始版本：** 23 |
+| resizable  | [ResizableOptions](ts-basic-components-image.md#resizableoptions11) | 否  | 是 | 设置属性字符串的图片拉伸选项。不传入时不进行拉伸。<br>**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 26.0.1 |
+| imageTag  | string |  否   | 是 | 设置属性字符串的图片文本标签。不传入时不设置图片文本标签。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## ImageAttachmentLayoutStyle对象说明
 
@@ -1404,6 +1409,8 @@ ResourceStr类型图片设置项。
 | colorFilter  | [ColorFilterType](#colorfiltertype15) |  否  | 是 | 设置属性字符串的图片颜色滤镜效果。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 15开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 15<br>**ArkTS-Sta起始版本：** 23 |
 | syncLoad  | boolean |  否  | 是 | 是否同步加载图片，默认是异步加载。同步加载时阻塞UI线程，不会显示占位图。<br>true：同步加载；false：异步加载。<br>默认值：false<br>**原子化服务API（仅ArkTS-Dyn）：** 从API version 15开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 15<br>**ArkTS-Sta起始版本：** 23 |
 | supportSvg2<sup>22+</sup>  | boolean |  否  |  是  | 控制是否开启[SVG标签解析能力增强功能](ts-image-svg2-capabilities.md)。<br>true：支持SVG解析新能力；false：保持原有SVG解析能力。<br>默认值：false<br> **原子化服务API（仅ArkTS-Dyn）：** 从API version 22开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 22<br>**ArkTS-Sta起始版本：** 24 |
+| resizable  | [ResizableOptions](ts-basic-components-image.md#resizableoptions11) |  否  |  是  | 设置属性字符串的图片拉伸选项。不传入时不进行拉伸。<br>**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**ArkTS-Dyn起始版本：** 26.0.1 |
+| imageTag  | string |  否  |  是  | 设置属性字符串的图片文本标签。不传入时不设置图片文本标签。<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。 <br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
 
 ## CustomSpan
 
@@ -1747,7 +1754,7 @@ abstract getLeadingMargin(): LengthMetrics
 
 | 名称           | 类型              | 只读   | 可选  | 说明     |
 | ------------ |---------------------| ---- | ---- | ------ |
-| textBackgroundStyle  |  [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明)  |  是  | 否 | 获取属性字符串的文本背景颜色。<br>默认值：<br>{<br> color: Color.Transparent,<br>  radius: 0<br>} |
+| textBackgroundStyle  |  [TextBackgroundStyle](ts-basic-components-span.md#textbackgroundstyle11对象说明)  |  是  | 否 | 获取属性字符串的文本背景样式。<br>默认值：<br>{<br> color: Color.Transparent,<br>  radius: 0,<br>  borderWidth: 0,<br>  borderColor: 跟随字体颜色<br>} <br/>从API版本26.1.0开始，新增borderWidth和borderColor属性。 |
 
 ### constructor<sup>14+</sup>
 
@@ -1951,15 +1958,15 @@ struct StyledStringProcessDemo {
             .onClick(() => {
               let styles = this.mutableStyledString1.getStyles(0, this.mutableStyledString1.length);
               if (styles.length == 2) {
-                for (let i = 0; i < styles.length; i++) {
-                  console.info('StyledString style object start:' + styles[i].start);
-                  console.info('StyledString style object length:' + styles[i].length);
-                  console.info('StyledString style object key:' + styles[i].styledKey);
-                  if (styles[i].styledKey === 0) {
-                    let fontAttr = styles[i].styledValue as TextStyle;
+                styles.forEach((style: SpanStyle) => {
+                  console.info('StyledString style object start:' + style.start);
+                  console.info('StyledString style object length:' + style.length);
+                  console.info('StyledString style object key:' + style.styledKey);
+                  if (style.styledKey === 0) {
+                    let fontAttr = style.styledValue as TextStyle;
                     console.info('StyledString fontColor:' + fontAttr.fontColor);
                   }
-                }
+                })
               }
               if (styles[0] !== undefined) {
                 this.mutableStyledString2.setStyle(styles[0]);
@@ -2078,7 +2085,9 @@ struct StyledStringBindEventsDemo {
 
 ### 示例3（设置文本样式）
 
-从API version 12开始，该示例通过[getStyles](#getstyles)、[setStyle](#setstyle)接口实现属性字符串查询和设置样式。
+该示例通过[getStyles](#getstyles)、[setStyle](#setstyle)接口实现属性字符串查询和设置样式；通过borderWidth和borderColor属性设置文本边框。
+
+从API version 12开始，新增[getStyles](#getstyles)、[setStyle](#setstyle)接口；从API版本26.1.0开始，[BackgroundColorStyle](#backgroundcolorstyle14)新增borderWidth和borderColor属性。
 
 ```ts
 // xxx.ets
@@ -2105,7 +2114,7 @@ struct StyledStringSetTextStyleDemo {
     superscript: SuperscriptStyle.SUBSCRIPT
   });
   // 创建多重TextStyle样式的对象mutableStyledString1
-  mutableStyledString1: MutableStyledString = new MutableStyledString('运动45分钟', [{
+  mutableStyledString1: MutableStyledString = new MutableStyledString('运动45分钟 Text Border', [{
     start: 0,
     length: 2,
     styledKey: StyledStringKey.FONT,
@@ -2115,6 +2124,11 @@ struct StyledStringSetTextStyleDemo {
     length: 2,
     styledKey: StyledStringKey.FONT,
     styledValue: this.fontStyleAttr2
+  }, {
+    start: 7,
+    length: 11,
+    styledKey: StyledStringKey.BACKGROUND_COLOR,
+    styledValue: new BackgroundColorStyle({ color: '#33007DFF', radius: 5, borderWidth: 2, borderColor: Color.Blue })
   }
   ]);
   // 创建有多种样式组合对象mutableStyledString2
@@ -2196,12 +2210,12 @@ struct StyledStringSetTextStyleDemo {
           .onClick(() => {
             let styles = this.mutableStyledString1.getStyles(0, this.mutableStyledString1.length);
             if (styles.length !== 0) {
-              for (let i = 0; i < styles.length; i++) {
-                console.info('mutableStyledString1 style object start:' + styles[i].start);
-                console.info('mutableStyledString1 style object length:' + styles[i].length);
-                console.info('mutableStyledString1 style object key:' + styles[i].styledKey);
-                if (styles[i].styledKey === 0) {
-                  let fontAttr = styles[i].styledValue as TextStyle;
+              styles.forEach((style: SpanStyle) => {
+                console.info('mutableStyledString1 style object start:' + style.start);
+                console.info('mutableStyledString1 style object length:' + style.length);
+                console.info('mutableStyledString1 style object key:' + style.styledKey);
+                if (style.styledKey === 0) {
+                  let fontAttr = style.styledValue as TextStyle;
                   console.info('mutableStyledString1 fontColor:' + fontAttr.fontColor);
                   console.info('mutableStyledString1 fontSize:' + fontAttr.fontSize);
                   console.info('mutableStyledString1 fontWeight:' + fontAttr.fontWeight);
@@ -2209,7 +2223,7 @@ struct StyledStringSetTextStyleDemo {
                   console.info('mutableStyledString1 fontFamily:' + fontAttr.fontFamily);
                   console.info('mutableStyledString1 superscript:' + fontAttr.superscript);
                 }
-              }
+              })
             }
           })
           .margin({ top: 10 })
@@ -2217,37 +2231,37 @@ struct StyledStringSetTextStyleDemo {
           .onClick(() => {
             let styles = this.mutableStyledString2.getStyles(0, this.mutableStyledString2.length);
             if (styles.length !== 0) {
-              for (let i = 0; i < styles.length; i++) {
-                console.info('mutableStyledString2 style object start:' + styles[i].start);
-                console.info('mutableStyledString2 style object length:' + styles[i].length);
-                console.info('mutableStyledString2 style object key:' + styles[i].styledKey);
-                if (styles[i].styledKey === 1) {
-                  let decoAttr = styles[i].styledValue as DecorationStyle;
+              styles.forEach((style: SpanStyle) => {
+                console.info('mutableStyledString2 style object start:' + style.start);
+                console.info('mutableStyledString2 style object length:' + style.length);
+                console.info('mutableStyledString2 style object key:' + style.styledKey);
+                if (style.styledKey === 1) {
+                  let decoAttr = style.styledValue as DecorationStyle;
                   console.info('mutableStyledString2 decoration type:' + decoAttr.type);
                   console.info('mutableStyledString2 decoration color:' + decoAttr.color);
                 }
-                if (styles[i].styledKey === 2) {
-                  let baselineAttr = styles[i].styledValue as BaselineOffsetStyle;
+                if (style.styledKey === 2) {
+                  let baselineAttr = style.styledValue as BaselineOffsetStyle;
                   console.info('mutableStyledString2 baselineOffset:' + baselineAttr.baselineOffset);
                 }
-                if (styles[i].styledKey === 3) {
-                  let letterAttr = styles[i].styledValue as LetterSpacingStyle;
+                if (style.styledKey === 3) {
+                  let letterAttr = style.styledValue as LetterSpacingStyle;
                   console.info('mutableStyledString2 letterSpacing:' + letterAttr.letterSpacing);
                 }
-                if (styles[i].styledKey === 4) {
-                  let textShadowAttr = styles[i].styledValue as TextShadowStyle;
+                if (style.styledKey === 4) {
+                  let textShadowAttr = style.styledValue as TextShadowStyle;
                   let shadowValues = textShadowAttr.textShadow;
                   if (shadowValues.length > 0) {
-                    for (let j = 0; j < shadowValues.length; j++) {
-                      console.info('mutableStyledString2 textShadow type:' + shadowValues[j].type);
-                      console.info('mutableStyledString2 textShadow radius:' + shadowValues[j].radius);
-                      console.info('mutableStyledString2 textShadow color:' + shadowValues[j].color);
-                      console.info('mutableStyledString2 textShadow offsetX:' + shadowValues[j].offsetX);
-                      console.info('mutableStyledString2 textShadow offsetY:' + shadowValues[j].offsetY);
-                    }
+                    shadowValues.forEach((shadow: ShadowOptions) => {
+                      console.info('mutableStyledString2 textShadow type:' + shadow.type);
+                      console.info('mutableStyledString2 textShadow radius:' + shadow.radius);
+                      console.info('mutableStyledString2 textShadow color:' + shadow.color);
+                      console.info('mutableStyledString2 textShadow offsetX:' + shadow.offsetX);
+                      console.info('mutableStyledString2 textShadow offsetY:' + shadow.offsetY);
+                    })
                   }
                 }
-              }
+              })
             }
           })
           .margin({ top: 10 })
@@ -2349,11 +2363,11 @@ struct StyledStringSetImageDemo {
         Button('Image之Get')
           .onClick(() => {
             let imageArray = this.mutableStr.getStyles(0, 1, StyledStringKey.IMAGE);
-            for (let i = 0; i < imageArray.length; ++i) {
-              console.info('mutableStr start ' + imageArray[i].start + ' length ' + imageArray[i].length + ' type ' +
-              imageArray[i].styledKey);
-              if (imageArray[i].styledKey === 300) {
-                let attachment = imageArray[i].styledValue as ImageAttachment;
+            imageArray.forEach((imageStyle: SpanStyle) => {
+              console.info('mutableStr start ' + imageStyle.start + ' length ' + imageStyle.length + ' type ' +
+                imageStyle.styledKey);
+              if (imageStyle.styledKey === 300) {
+                let attachment = imageStyle.styledValue as ImageAttachment;
                 this.imagePixelMap3 = attachment.value;
                 console.info('mutableStr value ' + JSON.stringify(attachment.value));
                 if (attachment.size !== undefined) {
@@ -2366,7 +2380,7 @@ struct StyledStringSetImageDemo {
                   console.info('mutableStr radius ' + JSON.stringify(radius));
                 }
               }
-            }
+            })
           })
         Image(this.imagePixelMap3).width(50).height(50)
         Button('Image之Append')
@@ -2527,29 +2541,6 @@ struct StyledStringSetLineheightParagraphstyleDemo {
           .borderWidth(1)
           .copyOption(CopyOptions.InApp)
           .draggable(true)
-
-        // 查询段落样式
-        Text()
-          .onClick(() => {
-            let styles = this.paragraphStyledString1.getStyles(0, this.paragraphStyledString1.length);
-            if (styles.length !== 0) {
-              for (let i = 0; i < styles.length; i++) {
-                console.info('paragraphStyledString1 style object start:' + styles[i].start);
-                console.info('paragraphStyledString1 style object length:' + styles[i].length);
-                console.info('paragraphStyledString1 style object key:' + styles[i].styledKey);
-                if (styles[i].styledKey === 200) {
-                  let paraAttr = styles[i].styledValue as ParagraphStyle;
-                  console.info('paragraphStyledString1 textAlign:' + paraAttr.textAlign);
-                  console.info('paragraphStyledString1 textIndent:' + paraAttr.textIndent);
-                  console.info('paragraphStyledString1 maxLines:' + paraAttr.maxLines);
-                  console.info('paragraphStyledString1 wordBreak:' + paraAttr.wordBreak);
-                  console.info('paragraphStyledString1 leadingMargin:' + paraAttr.leadingMargin);
-                  console.info('paragraphStyledString1 overflow:' + paraAttr.overflow);
-                }
-              }
-            }
-          })
-          .margin({ top: 10 })
       }
       .width('100%')
     }
@@ -3195,10 +3186,10 @@ struct StyledStringImageAttachmentInterfaceDemo {
   private async updateImageInfoStr() {
     this.message = 'Image info: \n';
     let imageArray = this.mutableStr.getStyles(0, this.mutableStr.length, StyledStringKey.IMAGE);
-    for (let i = 0; i < imageArray.length; ++i) {
+    imageArray.forEach((imageStyle: SpanStyle, i: number) => {
       this.message += (' Image ' + i + ':\n');
-      if (imageArray[i].styledKey === StyledStringKey.IMAGE) {
-        let attachment = imageArray[i].styledValue as ImageAttachment;
+      if (imageStyle.styledKey === StyledStringKey.IMAGE) {
+        let attachment = imageStyle.styledValue as ImageAttachment;
         if (attachment.size !== undefined) {
           let w: number = attachment.size.width as number;
           let h: number = attachment.size.height as number;
@@ -3210,7 +3201,7 @@ struct StyledStringImageAttachmentInterfaceDemo {
           this.message += ('    sizeInVp width = ' + w.toFixed(2) + ' \theight = ' + h.toFixed(2) + '\n\n');
         }
       }
-    }
+    })
   }
 
   private async getPixmapFromMedia(resource: Resource) {
@@ -3365,19 +3356,19 @@ struct leadingMarginSpanDemo {
             if (styles.length == 0) {
               return;
             }
-            for (let i = 0; i < styles.length; i++) {
-              console.info('getStyles style object start:' + styles[i].start);
-              console.info('getStyles style object length:' + styles[i].length);
-              console.info('getStyles style object key:' + styles[i].styledKey);
-              if (styles[i].styledKey === 200) {
-                let paraAttr = styles[i].styledValue as ParagraphStyle;
+            styles.forEach((style: SpanStyle) => {
+              console.info('getStyles style object start:' + style.start);
+              console.info('getStyles style object length:' + style.length);
+              console.info('getStyles style object key:' + style.styledKey);
+              if (style.styledKey === 200) {
+                let paraAttr = style.styledValue as ParagraphStyle;
                 console.info('getStyles leadingMarginSpan:' + paraAttr.leadingMarginSpan);
                 let leadingMarginSpanClass = paraAttr.leadingMarginSpan as MyLeadingMarginSpan;
                 if (leadingMarginSpanClass != null) {
                   console.info('getStyles leadingMarginSpan getText: ' + leadingMarginSpanClass.getText());
                 }
               }
-            }
+            })
           }).margin({ top: 10 })
       }
     }
@@ -4046,3 +4037,230 @@ struct TailIndentsExample {
 ```
 
 ![styledStringTailIndents](figures/styledStringTailIndents.png)
+
+### 示例22（设置图片拉伸）
+
+该示例通过设置[ImageAttachment](#imageattachmentinterface对象说明)中的resizable属性，分别使用slice和lattice选项对图片进行拉伸。
+
+从API版本26.0.1开始，ImageAttachment接口新增resizable属性。
+
+```ts
+import { drawing } from '@kit.ArkGraphics2D';
+
+@Entry
+@Component
+struct StyledStringResizablePage {
+  controller: TextController = new TextController();
+  private xDivs: Array<number> = [1, 2, 200];
+  private yDivs: Array<number> = [1, 2, 200];
+  private fXCount: number = 3;
+  private fYCount: number = 3;
+  private drawingLattice: DrawingLattice =
+    drawing.Lattice.createImageLattice(this.xDivs, this.yDivs, this.fXCount, this.fYCount);
+
+  build() {
+    Column({ space: 20 }) {
+      Text('StyledString resizable Demo')
+        .fontSize(25)
+        .fontWeight(FontWeight.Bold)
+ 
+      Text(undefined, { controller: this.controller })
+        .width('90%')
+        .margin({ top: 10 })
+        .fontSize(25)
+        .onAppear(() => {
+          let sliceStyledString: MutableStyledString = new MutableStyledString(new ImageAttachment({
+            resourceValue: $r('app.media.landscape'),
+            size: { width: 200, height: 200 },
+            resizable: {
+              slice: {
+                left: '200px',
+                top: '200px',
+                right: '20px',
+                bottom: '20px'
+              }
+            }
+          }));
+          let latticeStyledString: MutableStyledString = new MutableStyledString(new ImageAttachment({
+            resourceValue: $r('app.media.landscape'),
+            size: { width: 200, height: 200 },
+            resizable: {
+              lattice: this.drawingLattice
+            }
+          }));
+          let mutableStyledString: MutableStyledString = new MutableStyledString(new ImageAttachment({
+            resourceValue: $r('app.media.landscape'),
+            size: { width: 200, height: 200 },
+          }));
+          mutableStyledString.insertString(0, "原图\n")
+          mutableStyledString.insertString(mutableStyledString.length, "\n设置slice后\n")
+          mutableStyledString.appendStyledString(sliceStyledString);
+          mutableStyledString.insertString(mutableStyledString.length, "\n设置lattice后\n")
+          mutableStyledString.appendStyledString(latticeStyledString);
+          this.controller.setStyledString(mutableStyledString);
+        })
+    }
+    .width('100%')
+    .height('100%')
+    .padding(20)
+    .alignItems(HorizontalAlign.Center)
+  }
+}
+
+```
+
+![imageAttachmentResizable](figures/styledstring-resizable.png)
+
+### 示例23（获取图片文本标签）
+
+该示例通过[ImageAttachment](#imageattachment)的imageTag属性为表情图片设置图片文本标签，使用[getStyles](#getstyles)获取属性字符串中的图片样式。随后从图片样式中读取图片文本标签，将图片替换为“标签”形式的纯文本内容。
+
+从API版本26.1.0开始，[ImageAttachment](#imageattachment)、[ImageAttachmentInterface](#imageattachmentinterface对象说明)和[ResourceImageAttachmentOptions](#resourceimageattachmentoptions15)新增imageTag属性。
+
+ArkTS-Dyn示例：
+```ts
+// xxx.ets
+import { LengthMetrics } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct StyledStringImageTagDemo {
+  @State tagResult: string = '点击按钮获取图片文本标签';
+  plainText: string = '图片标签设置';
+  mutableStr: MutableStyledString = new MutableStyledString(this.plainText);
+  controller: TextController = new TextController();
+
+  aboutToAppear(): void {
+    // $r('app.media.startIcon')为统一占位资源，可替换为开发者所需的表情图片资源。
+    this.mutableStr.appendStyledString(new MutableStyledString(new ImageAttachment({
+      resourceValue: $r('app.media.startIcon'),
+      imageTag: '【微笑】',
+      size: { width: 30, height: 30 },
+      layoutStyle: { margin: LengthMetrics.vp(10) }
+    })));
+    this.mutableStr.appendStyledString(new MutableStyledString(new ImageAttachment({
+      resourceValue: $r('app.media.startIcon'),
+      imageTag: '【哭泣】',
+      size: { width: 30, height: 30 },
+      layoutStyle: { margin: LengthMetrics.vp(10) }
+    })));
+    this.mutableStr.appendStyledString(new MutableStyledString(new ImageAttachment({
+      resourceValue: $r('app.media.startIcon'),
+      imageTag: '【捂脸】',
+      size: { width: 30, height: 30 },
+      layoutStyle: { margin: LengthMetrics.vp(10) }
+    })));
+    this.controller.setStyledString(this.mutableStr);
+  }
+
+  build() {
+    Column() {
+      // 展示图片替换为文本标签后的纯文本内容
+      Text(this.tagResult)
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+        .padding(10)
+      // 展示纯文本加三个表情图片
+      Text(undefined, { controller: this.controller })
+        .fontSize(18)
+        .margin(10)
+
+      Button('getImageTag')
+        .margin(10)
+        .onClick(() => {
+          // 获取图片文本标签
+          let imageStyles = this.mutableStr.getStyles(0, this.mutableStr.length, StyledStringKey.IMAGE);
+          let tags = '';
+          imageStyles.forEach((imageStyle: SpanStyle) => {
+            let attachment = imageStyle.styledValue as ImageAttachment;
+            if (attachment.imageTag !== undefined) {
+              tags += attachment.imageTag;
+            }
+          })
+          this.tagResult = this.plainText + tags;
+        })
+    }
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+    .height('70%')
+  }
+}
+```
+
+ArkTS-Sta示例：
+```ts
+// xxx.ets
+import { $r, Entry, State, StyledStringKey, Text, TextController, Column, Component, Button,
+  FontWeight, FlexAlign, MutableStyledString, ImageAttachment, ClickEvent, LengthMetrics } from '@kit.ArkUI';
+
+@Entry
+@Component
+struct StyledStringImageTagDemo {
+  @State tagResult: string = '点击按钮获取图片文本标签';
+  plainText: string = '图片标签设置';
+  mutableStr: MutableStyledString = new MutableStyledString(this.plainText);
+  controller: TextController = new TextController();
+
+  aboutToAppear(): void {
+    // $r('app.media.startIcon')为统一占位资源，可替换为开发者所需的表情图片资源。
+    this.mutableStr.appendStyledString(new MutableStyledString(new ImageAttachment({
+      resourceValue: $r('app.media.startIcon'),
+      imageTag: '【微笑】',
+      size: { width: 30, height: 30 },
+      layoutStyle: { margin: LengthMetrics.vp(10) }
+    })));
+    this.mutableStr.appendStyledString(new MutableStyledString(new ImageAttachment({
+      resourceValue: $r('app.media.startIcon'),
+      imageTag: '【哭泣】',
+      size: { width: 30, height: 30 },
+      layoutStyle: { margin: LengthMetrics.vp(10) }
+    })));
+    this.mutableStr.appendStyledString(new MutableStyledString(new ImageAttachment({
+      resourceValue: $r('app.media.startIcon'),
+      imageTag: '【捂脸】',
+      size: { width: 30, height: 30 },
+      layoutStyle: { margin: LengthMetrics.vp(10) }
+    })));
+    this.controller.setStyledString(this.mutableStr);
+  }
+
+  build() {
+    Column() {
+      // 展示图片替换为文本标签后的纯文本内容
+      Text(this.tagResult)
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+        .padding(10)
+      // 展示纯文本加三个表情图片
+      Text(undefined, { controller: this.controller })
+        .fontSize(18)
+        .margin(10)
+
+      Button('getImageTag')
+        .margin(10)
+        .onClick((e: ClickEvent) => {
+          // 获取图片文本标签
+          let imageStyles = this.mutableStr.getStyles(0, this.mutableStr.length, StyledStringKey.IMAGE);
+          if (imageStyles === undefined || imageStyles.length === 0) {
+            this.tagResult = this.plainText;
+            return;
+          }
+          let tags = '';
+          for (let i = 0; i < imageStyles.length; i++) {
+            let attachment = imageStyles[i].styledValue as ImageAttachment;
+            if (attachment.imageTag !== undefined) {
+              tags += attachment.imageTag;
+            }
+          }
+          this.tagResult = this.plainText + tags;
+        })
+    }
+    .justifyContent(FlexAlign.Center)
+    .width('100%')
+    .height('70%')
+  }
+}
+```
+
+![imageAttachmentImageTag](figures/styledStringImageTag.gif)
+

@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit / 音频服务"]
+description: "指导C/C++开发者使用OHAudio的OH_AudioRenderer播放PCM音频，涵盖低时延模式、声道布局、Audio Vivid及播放状态管理。"
+keywords: [OHAudio, 音频播放, OH_AudioRenderer, 低时延播放, Audio Vivid, 声道布局]
+doctype: guide
+status: active
+---
 # 推荐使用OHAudio开发音频播放功能(C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -297,6 +304,40 @@ int32_t MyOnWriteDataWithMetadata_New(
     // 设置同时写入PCM数据和元数据的回调。
     OH_AudioStreamBuilder_SetWriteDataWithMetadataCallback(builder, metadataCallback, nullptr);
 ```
+
+### 等待音频数据场景的处理建议
+
+在音频播放过程中，应用可能因网络下载等待等原因暂时无法提供音频数据。从API版本26.1.0开始，应用可以调用[OH_AudioRenderer_Standby](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_standby)接口让音频流进入standby状态，暂停数据回调，避免空转。已写入系统的缓存数据会继续播放完毕。退出standby后，数据回调恢复。仅AUDIOSTREAM_USAGE_MUSIC、AUDIOSTREAM_USAGE_MOVIE、AUDIOSTREAM_USAGE_GAME、AUDIOSTREAM_USAGE_AUDIOBOOK类型的播放流支持standby。
+
+<!-- @[Render_Standby](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRendererSampleC/entry/src/main/cpp/renderer.cpp) --> 
+
+``` C++
+// 进入standby状态。仅在STATE_RUNNING状态下可调用。
+OH_AudioStream_Result result = OH_AudioRenderer_Standby(audioRenderer, true);
+if (result == AUDIOSTREAM_SUCCESS) {
+    // 数据回调已暂停，已写入的缓存继续播放。
+}
+
+// 退出standby状态。仅在standby状态下可调用。
+result = OH_AudioRenderer_Standby(audioRenderer, false);
+if (result == AUDIOSTREAM_SUCCESS) {
+    // 数据回调恢复。
+}
+```
+
+### 配置音频隐私类型
+
+音频隐私类型[OH_AudioStream_PrivacyType](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_privacytype)用于控制其他应用直接录制本应用播放的音频流（内录），以及音频随屏幕投射输出到远端设备。音频流[OH_AudioStream_Usage](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage)的用途也会影响上述行为。下文以使用OHAudio播放音频为例说明。
+
+从API版本12开始，可以调用[OH_AudioStreamBuilder_SetRendererPrivacy()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setrendererprivacy)设置隐私类型。需要在调用[OH_AudioStreamBuilder_GenerateRenderer()](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_generaterenderer)创建输出音频流实例前完成设置，并检查返回值是否为`AUDIOSTREAM_SUCCESS`。媒体类音频无需关注隐私类型，使用默认值`AUDIO_STREAM_PRIVACY_TYPE_PUBLIC`即可。在屏幕投射的游戏直播场景中，如需投射VoIP类音频，将该音频流的隐私类型设置为`AUDIO_STREAM_PRIVACY_TYPE_SHARED`。投射VoIP（Voice over IP，网络语音通话）类音频可能涉及通话内容等个人信息，开发者需要结合业务场景做好用户授权与隐私保护。`AUDIO_STREAM_PRIVACY_TYPE_PRIVATE`适用于需要禁止音频被其他应用录制或屏幕投射的场景。
+
+各隐私类型的录制与投射行为如下。
+
+| 隐私类型 | 是否可被其他应用录制 | 是否允许屏幕投射 | 说明 |
+| --- | --- | --- | --- |
+| AUDIO_STREAM_PRIVACY_TYPE_PUBLIC | 是 | 是 | 默认隐私类型。媒体类音频可以被其他应用录制，也可以被屏幕投射；出于隐私安全考虑，当前不允许应用录制其他应用的VoIP类音频流（如`AUDIOSTREAM_USAGE_VOICE_COMMUNICATION`、`AUDIOSTREAM_USAGE_VIDEO_COMMUNICATION`），这些VoIP类音频流也不会被屏幕投射。 |
+| AUDIO_STREAM_PRIVACY_TYPE_PRIVATE | 否 | 否 | 音频流不可以被其他应用录制或屏幕投射。 |
+| AUDIO_STREAM_PRIVACY_TYPE_SHARED | 媒体类音频：是<br>VoIP类音频：否 | 是 | 仅在屏幕投射的游戏直播场景中生效。媒体类音频可以被其他应用录制，也可以被屏幕投射；VoIP类音频可以被屏幕投射，但不可以被其他应用录制。<br>从API版本21开始支持。 |
 
 ### 相关实例
 

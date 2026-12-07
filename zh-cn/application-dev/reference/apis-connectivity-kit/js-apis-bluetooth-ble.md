@@ -7,7 +7,7 @@
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，支持发起BLE扫描、发送BLE广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的连接和传输数据。
+本模块提供了基于低功耗蓝牙（Bluetooth Low Energy，[BLE](../../connectivity/bluetooth/terminology.md#ble)）技术的蓝牙能力，支持发起BLE扫描、发送BLE广播报文、以及基于通用属性协议（Generic Attribute Profile，[GATT](../../connectivity/bluetooth/terminology.md#gatt)）的连接和传输数据。适用于智能穿戴设备、健康监测、物联网设备互联等低功耗短距离无线通信场景，有助于降低设备功耗、延长续航时间。
 
 > **说明：**
 > - 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
@@ -69,7 +69,7 @@ type BluetoothTransport = connection.BluetoothTransport
 
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
-| [connection.BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | 远程设备的传输类型。 |
+| [connection.BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport) | 远端设备的传输类型。 |
 
 
 ## ble.createGattServer
@@ -118,7 +118,7 @@ createGattClientDevice(deviceId: string): GattClientDevice
 
 | 参数名      | 类型     | 必填   | 说明                                   |
 | -------- | ------ | ---- | ------------------------------------ |
-| deviceId | string | 是    | 对端设备地址，&nbsp;例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 对端设备地址，&nbsp;例如："11:22:33:44:55:66"。 |
 
 **返回值**：
 
@@ -139,7 +139,7 @@ createGattClientDevice(deviceId: string): GattClientDevice
 
 ```js
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -154,6 +154,7 @@ createGattClientDevice(deviceId: string, setting: GattSetting): GattClientDevice
 - 通过该实例可以操作client端行为，如调用[connect](#connect)向对端设备发起连接，调用[getServices](#getservices)获取对端设备支持的所有服务能力。
 - 创建该实例所需要的设备地址表示server端设备。可以通过[ble.startBLEScan](#blestartblescan)或[BleScanner](#blescanner15)的[startScan](#startscan15)接口获取server端设备地址，且需保证server端设备的BLE广播是可连接的。
 - 通过[GattSetting](#gattsetting)设置连接的传输类型transport时，若不清楚设备的传输类型[BluetoothTransport](js-apis-bluetooth-connection.md#bluetoothtransport)，默认为[TRANSPORT_LE](js-apis-bluetooth-connection.md#bluetoothtransport)，但不能设置为[TRANSPORT_UNKNOWN](js-apis-bluetooth-connection.md#bluetoothtransport)（未知的设备传输方式），否则无法成功创建[GattClientDevice](#gattclientdevice)实例。
+- 若支持远端设备可用时自动连接，即GattSetting参数autoConnect设为true时，对端的[蓝牙设备地址类型](../../connectivity/bluetooth/bluetooth-overview.md#蓝牙设备地址类型)须为Public Address（公共设备地址）、Static Random Address（静态随机地址）或者是通过[connection.pairDevice](js-apis-bluetooth-connection.md#connectionpairdevice)配对后的Resolvable Private Address（可解析私有地址）。未配对的Resolvable Private Address（可解析私有地址）不支持远端设备可用时自动连接，调用connect也无法连接到对端设备。
 
 **起始版本**：26.0.0
 
@@ -167,14 +168,14 @@ createGattClientDevice(deviceId: string, setting: GattSetting): GattClientDevice
 
 | 参数名      | 类型     | 必填   | 说明                                   |
 | -------- | ------ | ---- | ------------------------------------ |
-| deviceId | string | 是    | 对端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId | string | 是    | 对端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 | setting  | [GattSetting](#gattsetting) | 是    | GATT连接设置。 |
 
 **返回值**：
 
 | 类型                                    | 说明                                   |
 | ------------------------------------- | ------------------------------------ |
-| [GattClientDevice](#gattclientdevice) | GATT客户端类，使用client端方法之前需要创建该类的实例进行操作。 |
+| [GattClientDevice](#gattclientdevice) | client端类，使用client端方法之前需要创建该类的实例进行操作。 |
 
 **错误码**：
 
@@ -193,7 +194,7 @@ try {
         autoConnect: true,
         transport: connection.BluetoothTransport.TRANSPORT_LE
     };
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX', setting);
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66', setting);
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
 }
@@ -207,9 +208,7 @@ getConnectedBLEDevices(): Array&lt;string&gt;
 获取和本机设备已连接GATT的BLE设备集合。
 - 建议给server端使用，client端使用返回的设备地址集合为空。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -253,9 +252,7 @@ getConnectedBLEDevices(profile: BleProfile): Array&lt;string&gt;
 - 若指定本机设备作为server端，则返回与本机设备连接的所有client端设备地址集合。
 - 若指定本机设备同时作为client端和server端，则返回与本机设备连接的所有client端和server端设备地址集合。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本21-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -271,7 +268,7 @@ getConnectedBLEDevices(profile: BleProfile): Array&lt;string&gt;
 
 | 类型                  | 说明                  |
 | ------------------- | ------------------- |
-| Array&lt;string&gt; | 返回和本机设备已建立GATT连接的BLE设备地址集合。<br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。<br>- 若和该设备地址配对成功后，该地址不会变更。<br>- 取消配对该设备或蓝牙关闭后，若重新获取，该虚拟地址会变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法 |
+| Array&lt;string&gt; | 返回和本机设备已建立GATT连接的BLE设备地址集合。<br>基于信息安全考虑，此处获取的设备地址为虚拟MAC地址。<br>- 若和该设备地址配对成功后，该地址不会变更。<br>- 取消配对该设备或蓝牙关闭后，若重新获取，该虚拟地址会变更。蓝牙子系统会根据该地址的实际使用情况决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。 |
 
 **错误码**：
 
@@ -317,8 +314,8 @@ startBLEScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): void
 
 | 参数名     | 类型                                     | 必填   | 说明                                  |
 | ------- | -------------------------------------- | ---- | ----------------------------------- |
-| filters | Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 表示扫描结果过滤策略集合，符合过滤条件的设备发现会保留。<br>-若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。 |
-| options | [ScanOptions](#scanoptions)            | 否    | 表示扫描的参数配置。                     |
+| filters | Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 表示扫描结果过滤策略集合，符合过滤条件的设备会被保留。<br>-若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。 |
+| options | [ScanOptions](#scanoptions)            | 否    | 表示扫描的参数配置。不填写时使用默认配置。                     |
 
 **错误码**：
 
@@ -343,12 +340,12 @@ function onReceiveEvent(data: Array<ble.ScanResult>) {
 try {
     ble.on("BLEDeviceFind", onReceiveEvent);
     let addressInfo : common.BluetoothAddress = {
-        address:"XX:XX:XX:XX:XX:XX",
+        address:"11:22:33:44:55:66",
         addressType:common.BluetoothAddressType.REAL,
         rawAddressType:common.BluetoothRawAddressType.PUBLIC
     }
     let scanFilter: ble.ScanFilter = {
-        deviceId:"XX:XX:XX:XX:XX:XX",
+        deviceId:"11:22:33:44:55:66",
         address:addressInfo, // 使用address时不需要重复设置deviceId
         name:"test",
         serviceUuid:"00001888-0000-1000-8000-00805f9b34fb"
@@ -432,7 +429,7 @@ startAdvertising(setting: AdvertiseSetting, advData: AdvertiseData, advResponse?
 | ----------- | ------------------------------------- | ---- | -------------- |
 | setting     | [AdvertiseSetting](#advertisesetting) | 是    | BLE广播的相关参数。    |
 | advData     | [AdvertiseData](#advertisedata)       | 是    | BLE广播报文内容。   |
-| advResponse | [AdvertiseData](#advertisedata)       | 否    | BLE扫描回复广播报文。 |
+| advResponse | [AdvertiseData](#advertisedata)       | 否    | BLE扫描回复广播报文。若不填写，则不携带扫描回复广播报文。 |
 
 **错误码**：
 
@@ -545,7 +542,7 @@ startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&l
 
 首次启动发送BLE广播报文。使用Callback异步回调。
 - 启动成功后，蓝牙子系统会分配相关资源，并使用Callback异步返回该广播的标识。
-- 若携带了发送广播持续时间，则一定时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising](#bleenableadvertising11)重新启动发送该广播。
+- 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising](#bleenableadvertising11)重新启动发送该广播。
 - 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
 - 当应用不再需要该广播时，需调用API version 11开始支持的[ble.stopAdvertising](#blestopadvertising11)完全停止该广播，不要与API version 10开始支持的[ble.stopAdvertising](#blestopadvertising)混用。
 
@@ -564,7 +561,7 @@ startAdvertising(advertisingParams: AdvertisingParams, callback: AsyncCallback&l
 | 参数名               | 类型                                    | 必填  | 说明                             |
 | ------------------- | --------------------------------------- | ----- | ------------------------------- |
 | advertisingParams   | [AdvertisingParams](#advertisingparams11) | 是    | 启动BLE广播的相关参数。           |
-| callback            | AsyncCallback&lt;number&gt;             | 是    | 广播ID标识，通过注册回调函数获取。 |
+| callback            | AsyncCallback&lt;number&gt;             | 是    | 回调函数。当广播启动成功，err为undefined，data为分配的广播ID标识；否则为错误对象。 |
 
 **错误码**：
 
@@ -651,7 +648,7 @@ startAdvertising(advertisingParams: AdvertisingParams): Promise&lt;number&gt;
 
 首次启动发送BLE广播报文。使用Promise异步回调。
 - 启动成功后，蓝牙子系统会分配相关资源，并使用Promise异步返回该广播的标识。
-- 若携带了发送广播持续时间，则一定时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising](#bleenableadvertising11)重新启动发送该广播。
+- 若携带了发送广播持续时间，则达到该持续时间后，广播会停止发送，但分配的广播资源还存在，可以通过[ble.enableAdvertising](#bleenableadvertising11)重新启动发送该广播。
 - 从API version 15开始，应用可多次调用，支持发起多路广播，每一路广播通过不同的ID标识管理。
 - 当应用不再需要该广播时，需调用API version 11开始支持的[ble.stopAdvertising](#blestopadvertising11-1)完全停止该广播，不要与API version 10开始支持的[ble.stopAdvertising](#blestopadvertising)混用。
 
@@ -773,7 +770,226 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams, callback: As
 | 参数名                    | 类型                                                 | 必填  | 说明                             |
 | ------------------------- | --------------------------------------------------- | ----- | ------------------------------- |
 | advertisingEnableParams   | [AdvertisingEnableParams](#advertisingenableparams11) | 是    | 临时启动BLE广播的相关参数。        |
-| callback                  | AsyncCallback&lt;void&gt;                           | 是    | 回调函数。                        |
+| callback                  | AsyncCallback&lt;void&gt;                           | 是    | 回调函数。当重新启动广播成功，err为undefined，否则为错误对象。                        |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------------- |
+|201     | Permission denied.                       |
+|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                     |
+|801     | Capability not supported.                |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900099 | Operation failed.                        |
+|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+
+**示例**：
+
+```js
+let manufactureValueBuffer = new Uint8Array(4);
+manufactureValueBuffer[0] = 1;
+manufactureValueBuffer[1] = 2;
+manufactureValueBuffer[2] = 3;
+manufactureValueBuffer[3] = 4;
+
+let serviceValueBuffer = new Uint8Array(4);
+serviceValueBuffer[0] = 4;
+serviceValueBuffer[1] = 6;
+serviceValueBuffer[2] = 7;
+serviceValueBuffer[3] = 8;
+console.info('manufactureValueBuffer = '+ JSON.stringify(manufactureValueBuffer));
+console.info('serviceValueBuffer = '+ JSON.stringify(serviceValueBuffer));
+try {
+    let setting: ble.AdvertiseSetting = {
+        interval:150,
+        txPower:0,
+        connectable:true,
+        isExtended:false
+    };
+    let manufactureDataUnit: ble.ManufactureData = {
+        manufactureId:4567,
+        manufactureValue:manufactureValueBuffer.buffer
+    };
+    let serviceDataUnit: ble.ServiceData = {
+        serviceUuid:"00001888-0000-1000-8000-00805f9b34fb",
+        serviceValue:serviceValueBuffer.buffer
+    };
+    let advData: ble.AdvertiseData = {
+        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
+        manufactureData:[manufactureDataUnit],
+        serviceData:[serviceDataUnit]
+    };
+    let advResponse: ble.AdvertiseData = {
+        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
+        manufactureData:[manufactureDataUnit],
+        serviceData:[serviceDataUnit]
+    };
+    let advertisingParams: ble.AdvertisingParams = {
+        advertisingSettings: setting,
+        advertisingData: advData,
+        advertisingResponse: advResponse,
+        duration: 0
+    }
+    let advHandle = 0xFF;
+    ble.startAdvertising(advertisingParams, (err, outAdvHandle) => {
+        if (err) {
+            return;
+        } else {
+            advHandle = outAdvHandle;
+            console.info("advHandle: " + advHandle);
+        }
+    });
+
+    let advertisingDisableParams: ble.AdvertisingDisableParams = {
+        advertisingId: advHandle
+    }
+    ble.disableAdvertising(advertisingDisableParams, (err) => {
+        if (err) {
+            return;
+        }
+    });
+} catch (err) {
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+}
+```
+
+
+## ble.enableAdvertising<sup>11+</sup>
+
+enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise&lt;void&gt;
+
+重新启动指定标识的BLE广播。使用Promise异步回调。
+- [AdvertisingEnableParams](#advertisingenableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
+- 若[ble.startAdvertising](#blestartadvertising11)首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
+- 通过[ble.disableAdvertising](#bledisableadvertising11)停止的广播，调用此接口可重新启动同一路BLE广播。
+- 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取启动广播结果。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数**：
+
+| 参数名                    | 类型                                                 | 必填  | 说明                             |
+| ------------------------- | --------------------------------------------------- | ----- | ------------------------------- |
+| advertisingEnableParams   | [AdvertisingEnableParams](#advertisingenableparams11) | 是    | 临时启动BLE广播的相关参数。        |
+
+**返回值**：
+
+| 类型                       | 说明          |
+| -------------------------- | ------------ |
+| Promise&lt;void&gt;      | Promise对象，无返回结果。    |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| ------- | -------------------------------------- |
+|201     | Permission denied.                       |
+|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                   |
+|801     | Capability not supported.                |
+|2900001 | Service stopped.                         |
+|2900003 | Bluetooth disabled.                 |
+|2900099 | Operation failed.                        |
+|2902055 | Invalid advertising id.<br>适用版本：20+                        |
+
+**示例**：
+
+```js
+let manufactureValueBuffer = new Uint8Array(4);
+manufactureValueBuffer[0] = 1;
+manufactureValueBuffer[1] = 2;
+manufactureValueBuffer[2] = 3;
+manufactureValueBuffer[3] = 4;
+
+let serviceValueBuffer = new Uint8Array(4);
+serviceValueBuffer[0] = 4;
+serviceValueBuffer[1] = 6;
+serviceValueBuffer[2] = 7;
+serviceValueBuffer[3] = 8;
+console.info('manufactureValueBuffer = '+ JSON.stringify(manufactureValueBuffer));
+console.info('serviceValueBuffer = '+ JSON.stringify(serviceValueBuffer));
+try {
+    let setting: ble.AdvertiseSetting = {
+        interval:150,
+        txPower:0,
+        connectable:true,
+        isExtended:false
+    };
+    let manufactureDataUnit: ble.ManufactureData = {
+        manufactureId:4567,
+        manufactureValue:manufactureValueBuffer.buffer
+    };
+    let serviceDataUnit: ble.ServiceData = {
+        serviceUuid:"00001888-0000-1000-8000-00805f9b34fb",
+        serviceValue:serviceValueBuffer.buffer
+    };
+    let advData: ble.AdvertiseData = {
+        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
+        manufactureData:[manufactureDataUnit],
+        serviceData:[serviceDataUnit]
+    };
+    let advResponse: ble.AdvertiseData = {
+        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
+        manufactureData:[manufactureDataUnit],
+        serviceData:[serviceDataUnit]
+    };
+    let advertisingParams: ble.AdvertisingParams = {
+        advertisingSettings: setting,
+        advertisingData: advData,
+        advertisingResponse: advResponse,
+        duration: 0
+    }
+    let advHandle = 0xFF;
+    ble.startAdvertising(advertisingParams, (err, outAdvHandle) => {
+        if (err) {
+            return;
+        } else {
+            advHandle = outAdvHandle;
+            console.info("advHandle: " + advHandle);
+        }
+    });
+
+    let advertisingDisableParams: ble.AdvertisingDisableParams = {
+        advertisingId: advHandle
+    }
+    ble.disableAdvertising(advertisingDisableParams)
+        .then(() => {
+            console.info("enable success");
+    });
+} catch (err) {
+    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
+}
+```
+
+
+## ble.disableAdvertising<sup>11+</sup>
+
+disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, callback: AsyncCallback&lt;void&gt;): void
+
+停止指定标识的BLE广播。使用Callback异步回调。
+- 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](#bleenableadvertising11)可重新启动此方法停止的广播。
+- [AdvertisingDisableParams](#advertisingdisableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
+- 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取停止广播结果。
+
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**模型约束**：此接口仅可在Stage模型下使用。
+
+**参数**：
+
+| 参数名                    | 类型                                                   | 必填  | 说明                             |
+| ------------------------- | ----------------------------------------------------- | ----- | ------------------------------- |
+| advertisingDisableParams  | [AdvertisingDisableParams](#advertisingdisableparams11) | 是    | 临时关闭BLE广播的相关参数。        |
+| callback                  | AsyncCallback&lt;void&gt;                             | 是    | 回调函数。当停止广播成功，err为undefined，否则为错误对象。                        |
 
 **错误码**：
 
@@ -863,15 +1079,14 @@ try {
 ```
 
 
-## ble.enableAdvertising<sup>11+</sup>
+## ble.disableAdvertising<sup>11+</sup>
 
-enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise&lt;void&gt;
+disableAdvertising(advertisingDisableParams: AdvertisingDisableParams): Promise&lt;void&gt;
 
-重新启动指定标识的BLE广播。使用Promise异步回调。
-- [AdvertisingEnableParams](#advertisingenableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
-- 若[ble.startAdvertising](#blestartadvertising11)首次启动广播时指定了广播持续时间，超时后广播自动停止，调用此接口可重新启动同一路BLE广播。
-- 通过[ble.disableAdvertising](#bledisableadvertising11)停止的广播，调用此接口可重新启动同一路BLE广播。
-- 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取启动广播结果。
+停止指定标识的BLE广播。使用Promise异步回调。
+- 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](#bleenableadvertising11)可重新启动此方法停止的广播。
+- [AdvertisingDisableParams](#advertisingdisableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
+- 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取停止广播结果。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -881,15 +1096,15 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise&lt;
 
 **参数**：
 
-| 参数名                    | 类型                                                 | 必填  | 说明                             |
-| ------------------------- | --------------------------------------------------- | ----- | ------------------------------- |
-| advertisingEnableParams   | [AdvertisingEnableParams](#advertisingenableparams11) | 是    | 临时启动BLE广播的相关参数。        |
+| 参数名                    | 类型                                                   | 必填  | 说明                             |
+| ------------------------- | ----------------------------------------------------- | ----- | ------------------------------- |
+| advertisingDisableParams  | [AdvertisingDisableParams](#advertisingdisableparams11) | 是    | 临时关闭BLE广播的相关参数。        |
 
 **返回值**：
 
 | 类型                       | 说明          |
 | -------------------------- | ------------ |
-| Promise&lt;void&gt;      | 回调函数。    |
+| Promise&lt;void&gt;        | Promise对象，无返回结果。    |
 
 **错误码**：
 
@@ -898,7 +1113,7 @@ enableAdvertising(advertisingEnableParams: AdvertisingEnableParams): Promise&lt;
 | 错误码ID | 错误信息 |
 | ------- | -------------------------------------- |
 |201     | Permission denied.                       |
-|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                   |
+|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                  |
 |801     | Capability not supported.                |
 |2900001 | Service stopped.                         |
 |2900003 | Bluetooth disabled.                 |
@@ -978,223 +1193,6 @@ try {
 ```
 
 
-## ble.disableAdvertising<sup>11+</sup>
-
-disableAdvertising(advertisingDisableParams: AdvertisingDisableParams, callback: AsyncCallback&lt;void&gt;): void
-
-停止指定标识的BLE广播。使用Callback异步回调。
-- 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](#bleenableadvertising11)可重新启动此方法停止的广播。
-- [AdvertisingDisableParams](#advertisingdisableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
-- 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取停止广播结果。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-**参数**：
-
-| 参数名                    | 类型                                                   | 必填  | 说明                             |
-| ------------------------- | ----------------------------------------------------- | ----- | ------------------------------- |
-| advertisingDisableParams  | [AdvertisingDisableParams](#advertisingdisableparams11) | 是    | 临时关闭BLE广播的相关参数。        |
-| callback                  | AsyncCallback&lt;void&gt;                             | 是    | 回调函数。                        |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| ------- | -------------------------------------- |
-|201     | Permission denied.                       |
-|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                     |
-|801     | Capability not supported.                |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
-
-**示例**：
-
-```js
-let manufactureValueBuffer = new Uint8Array(4);
-manufactureValueBuffer[0] = 1;
-manufactureValueBuffer[1] = 2;
-manufactureValueBuffer[2] = 3;
-manufactureValueBuffer[3] = 4;
-
-let serviceValueBuffer = new Uint8Array(4);
-serviceValueBuffer[0] = 4;
-serviceValueBuffer[1] = 6;
-serviceValueBuffer[2] = 7;
-serviceValueBuffer[3] = 8;
-console.info('manufactureValueBuffer = '+ JSON.stringify(manufactureValueBuffer));
-console.info('serviceValueBuffer = '+ JSON.stringify(serviceValueBuffer));
-try {
-    let setting: ble.AdvertiseSetting = {
-        interval:150,
-        txPower:0,
-        connectable:true,
-        isExtended:false
-    };
-    let manufactureDataUnit: ble.ManufactureData = {
-        manufactureId:4567,
-        manufactureValue:manufactureValueBuffer.buffer
-    };
-    let serviceDataUnit: ble.ServiceData = {
-        serviceUuid:"00001888-0000-1000-8000-00805f9b34fb",
-        serviceValue:serviceValueBuffer.buffer
-    };
-    let advData: ble.AdvertiseData = {
-        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
-        manufactureData:[manufactureDataUnit],
-        serviceData:[serviceDataUnit]
-    };
-    let advResponse: ble.AdvertiseData = {
-        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
-        manufactureData:[manufactureDataUnit],
-        serviceData:[serviceDataUnit]
-    };
-    let advertisingParams: ble.AdvertisingParams = {
-        advertisingSettings: setting,
-        advertisingData: advData,
-        advertisingResponse: advResponse,
-        duration: 0
-    }
-    let advHandle = 0xFF;
-    ble.startAdvertising(advertisingParams, (err, outAdvHandle) => {
-        if (err) {
-            return;
-        } else {
-            advHandle = outAdvHandle;
-            console.info("advHandle: " + advHandle);
-        }
-    });
-
-    let advertisingDisableParams: ble.AdvertisingDisableParams = {
-        advertisingId: advHandle
-    }
-    ble.disableAdvertising(advertisingDisableParams, (err) => {
-        if (err) {
-            return;
-        }
-    });
-} catch (err) {
-    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
-}
-```
-
-
-## ble.disableAdvertising<sup>11+</sup>
-
-disableAdvertising(advertisingDisableParams: AdvertisingDisableParams): Promise&lt;void&gt;
-
-停止指定标识的BLE广播。使用Promise异步回调。
-- 停止BLE广播，但不释放已申请的广播资源，调用[ble.enableAdvertising](#bleenableadvertising11)可重新启动此方法停止的广播。
-- [AdvertisingDisableParams](#advertisingdisableparams11)中advertisingId对应的广播资源已在[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。
-- 通过[ble.on('advertisingStateChange')](#bleonadvertisingstatechange11)回调获取停止广播结果。
-
-**需要权限**：ohos.permission.ACCESS_BLUETOOTH
-
-**系统能力**：SystemCapability.Communication.Bluetooth.Core
-
-**模型约束**：此接口仅可在Stage模型下使用。
-
-**参数**：
-
-| 参数名                    | 类型                                                   | 必填  | 说明                             |
-| ------------------------- | ----------------------------------------------------- | ----- | ------------------------------- |
-| advertisingDisableParams  | [AdvertisingDisableParams](#advertisingdisableparams11) | 是    | 临时关闭BLE广播的相关参数。        |
-
-**返回值**：
-
-| 类型                       | 说明          |
-| -------------------------- | ------------ |
-| Promise&lt;void&gt;        | 回调函数。    |
-
-**错误码**：
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
-
-| 错误码ID | 错误信息 |
-| ------- | -------------------------------------- |
-|201     | Permission denied.                       |
-|401     | Invalid parameter. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types.                  |
-|801     | Capability not supported.                |
-|2900001 | Service stopped.                         |
-|2900003 | Bluetooth disabled.                 |
-|2900099 | Operation failed.                        |
-|2902055 | Invalid advertising id.<br>适用版本：20+                        |
-
-**示例**：
-
-```js
-let manufactureValueBuffer = new Uint8Array(4);
-manufactureValueBuffer[0] = 1;
-manufactureValueBuffer[1] = 2;
-manufactureValueBuffer[2] = 3;
-manufactureValueBuffer[3] = 4;
-
-let serviceValueBuffer = new Uint8Array(4);
-serviceValueBuffer[0] = 4;
-serviceValueBuffer[1] = 6;
-serviceValueBuffer[2] = 7;
-serviceValueBuffer[3] = 8;
-console.info('manufactureValueBuffer = '+ JSON.stringify(manufactureValueBuffer));
-console.info('serviceValueBuffer = '+ JSON.stringify(serviceValueBuffer));
-try {
-    let setting: ble.AdvertiseSetting = {
-        interval:150,
-        txPower:0,
-        connectable:true,
-        isExtended:false
-    };
-    let manufactureDataUnit: ble.ManufactureData = {
-        manufactureId:4567,
-        manufactureValue:manufactureValueBuffer.buffer
-    };
-    let serviceDataUnit: ble.ServiceData = {
-        serviceUuid:"00001888-0000-1000-8000-00805f9b34fb",
-        serviceValue:serviceValueBuffer.buffer
-    };
-    let advData: ble.AdvertiseData = {
-        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
-        manufactureData:[manufactureDataUnit],
-        serviceData:[serviceDataUnit]
-    };
-    let advResponse: ble.AdvertiseData = {
-        serviceUuids:["00001888-0000-1000-8000-00805f9b34fb"],
-        manufactureData:[manufactureDataUnit],
-        serviceData:[serviceDataUnit]
-    };
-    let advertisingParams: ble.AdvertisingParams = {
-        advertisingSettings: setting,
-        advertisingData: advData,
-        advertisingResponse: advResponse,
-        duration: 0
-    }
-    let advHandle = 0xFF;
-    ble.startAdvertising(advertisingParams, (err, outAdvHandle) => {
-        if (err) {
-            return;
-        } else {
-            advHandle = outAdvHandle;
-            console.info("advHandle: " + advHandle);
-        }
-    });
-
-    let advertisingDisableParams: ble.AdvertisingDisableParams = {
-        advertisingId: advHandle
-    }
-    ble.disableAdvertising(advertisingDisableParams)
-        .then(() => {
-            console.info("enable success");
-    });
-} catch (err) {
-    console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
-}
-```
-
 ## ble.stopAdvertising<sup>11+</sup>
 
 stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): void
@@ -1216,7 +1214,7 @@ stopAdvertising(advertisingId: number, callback: AsyncCallback&lt;void&gt;): voi
 | 参数名                    | 类型                          | 必填  | 说明                         |
 | ------------------------- | ---------------------------- | ----- | --------------------------- |
 | advertisingId             | number                       | 是    | 需要停止的广播ID标识。        |
-| callback                  | AsyncCallback&lt;void&gt;    | 是    | 回调函数。                   |
+| callback                  | AsyncCallback&lt;void&gt;    | 是    | 回调函数。当完全停止广播成功，err为undefined，否则为错误对象。                   |
 
 **错误码**：
 
@@ -1326,7 +1324,7 @@ stopAdvertising(advertisingId: number): Promise&lt;void&gt;
 
 | 类型                       | 说明          |
 | -------------------------- | ------------ |
-| Promise&lt;void&gt;        | 回调函数。    |
+| Promise&lt;void&gt;        | Promise对象，无返回结果。    |
 
 **错误码**：
 
@@ -1506,9 +1504,7 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;Array&lt;ScanResult&gt;&gt;): vo
 
 订阅BLE设备扫描结果上报事件。使用Callback异步回调。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1679,7 +1675,7 @@ try {
 
 removeService(serviceUuid: string): void
 
-删除Server端已添加的服务。
+删除server端已添加的服务。
 - 该服务曾通过[addService](#addservice)添加。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -1726,7 +1722,7 @@ try {
 
 removeAllServices(): void
 
-删除Server端所有服务。
+删除server端所有服务。
 
 **起始版本**：26.0.0
 
@@ -1914,8 +1910,9 @@ connect(deviceId: string, autoConnect?: boolean): void
 调用方充当GATT客户端，发起和远端BLE设备连接，通过参数autoConnect设置是否直接连接到远端设备或者在远端设备可用时自动重连。
 
 - 若要实现在远端设备可用时自动重连（即[autoConnect](#gattsetting)为true），需保证client端[createGattClientDevice](#blecreategattclientdevice-1)发起连接，并设置[autoConnect](#gattsetting)为true。
-- server端可通过订阅[on('BLEConnectionStateChange')](#onbleconnectionstatechange)事件感知连接状态。
+- server端可通过订阅[on('connectionStateChange')](#onconnectionstatechange)事件感知连接状态。
 - 当server端想要断开连接时，可主动调用[disconnect](#disconnect)。
+- 调用该接口进行直接连接（[autoConnect](#gattsetting)为false）时，若连接未成功建立，最多等待30秒后会返回超时失败。
 
 **起始版本**：26.0.0
 
@@ -1931,7 +1928,7 @@ connect(deviceId: string, autoConnect?: boolean): void
 
 | 参数名         | 类型     | 必填   | 说明                                       |
 | ----------- | ------ | ---- | ---------------------------------------- |
-| deviceId  | string | 是    | 对端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId  | string | 是    | 对端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 | autoConnect | boolean | 否 | 是否直接连接到远端设备或者在远端设备可用时自动连接。true表示在远端设备可用时自动连接，false表示直接连接到远端设备。默认值为false。 |
 
 **错误码**：
@@ -1951,7 +1948,7 @@ connect(deviceId: string, autoConnect?: boolean): void
 ```js
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+    let deviceId: string = '11:22:33:44:55:66';
     let autoConnect: boolean = true;
     gattServer.connect(deviceId, autoConnect);
 } catch (err) {
@@ -1966,7 +1963,7 @@ disconnect(deviceId: string): void
 
 调用方充当GATT客户端，主动发起与远端设备断连，或停止正在进行的连接。
 
-可通过订阅[on('BLEConnectionStateChange')](#onbleconnectionstatechange)事件来感知连接状态。
+可通过订阅[on('connectionStateChange')](#onconnectionstatechange)事件来感知连接状态。
 
 **起始版本**：26.0.0
 
@@ -1982,7 +1979,7 @@ disconnect(deviceId: string): void
 
 | 参数名         | 类型     | 必填   | 说明                                       |
 | ----------- | ------ | ---- | ---------------------------------------- |
-| deviceId  | string | 是    | 对端设备的MAC地址，例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId  | string | 是    | 对端设备的MAC地址，例如："11:22:33:44:55:66"。 |
 
 **错误码**：
 
@@ -2001,7 +1998,7 @@ disconnect(deviceId: string): void
 ```js
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+    let deviceId: string = '11:22:33:44:55:66';
     gattServer.disconnect(deviceId);
 } catch (err) {
     console.error(`errCode: ${err.code}, errMessage: ${err.message}`);
@@ -2032,7 +2029,7 @@ server端发送特征值变化通知或者指示给client端。使用Callback异
 
 | 参数名                  | 类型                                       | 必填   | 说明                                      |
 | -------------------- | ---------------------------------------- | ---- | --------------------------------------- |
-| deviceId             | string                                   | 是    | 接收通知的client设备地址。例如：“XX:XX:XX:XX:XX:XX”。 |
+| deviceId             | string                                   | 是    | 接收通知的client设备地址。例如：“11:22:33:44:55:66”。 |
 | notifyCharacteristic | [NotifyCharacteristic](#notifycharacteristic) | 是    | 通知给client的特征值数据对象。                               |
 | callback | AsyncCallback&lt;void&gt;  | 是    | 回调函数。当通知成功，err为undefined，否则为错误对象。 |
 
@@ -2062,7 +2059,7 @@ let notifyCharacter: ble.NotifyCharacteristic = {
 };
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    gattServer.notifyCharacteristicChanged('XX:XX:XX:XX:XX:XX', notifyCharacter, (err: BusinessError) => {
+    gattServer.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacter, (err: BusinessError) => {
         if (err) {
             console.error('notifyCharacteristicChanged callback failed');
         } else {
@@ -2079,11 +2076,12 @@ try {
 
 notifyCharacteristicChanged(deviceId: string, notifyCharacteristic: NotifyCharacteristic): Promise&lt;void&gt;
 
-server端发送特征值变化通知或者指示给对端设备。使用Promise异步回调。
+server端发送特征值变化通知或者指示给client端。使用Promise异步回调。
 
 - 建议该特征值的Client Characteristic Configuration描述符notification（通知）或indication（指示）能力已被使能。
 - 蓝牙标准协议规定Client Characteristic Configuration描述符的数据内容长度为2字节，bit0和bit1分别表示notification（通知）和indication（指示）能力是否使能，例如bit0 = 1表示notification enabled。
 - 该特征值数据内容变化时调用。
+- [notifyCharacteristic](#notifycharacteristic)入参的characteristicValue数据长度默认限制为（MTU-3）字节，MTU大小可从订阅的回调[on('BLEMtuChange')](#onblemtuchange)获取。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2097,7 +2095,7 @@ server端发送特征值变化通知或者指示给对端设备。使用Promise�
 
 | 参数名                  | 类型                                       | 必填   | 说明                                      |
 | -------------------- | ---------------------------------------- | ---- | --------------------------------------- |
-| deviceId             | string                                   | 是    | 接收通知的client设备地址。例如：“XX:XX:XX:XX:XX:XX”。 |
+| deviceId             | string                                   | 是    | 接收通知的client设备地址。例如：“11:22:33:44:55:66”。 |
 | notifyCharacteristic | [NotifyCharacteristic](#notifycharacteristic) | 是    | 通知给client的特征值数据对象。                               |
 
 **返回值**：
@@ -2132,7 +2130,7 @@ let notifyCharacter: ble.NotifyCharacteristic = {
 };
 try {
     let gattServer: ble.GattServer = ble.createGattServer();
-    gattServer.notifyCharacteristicChanged('XX:XX:XX:XX:XX:XX', notifyCharacter).then(() => {
+    gattServer.notifyCharacteristicChanged('11:22:33:44:55:66', notifyCharacter).then(() => {
         console.info('notifyCharacteristicChanged promise successful');
     });
 } catch (err) {
@@ -2190,7 +2188,7 @@ let arrayBufferCCC = new ArrayBuffer(8);
 let cccValue = new Uint8Array(arrayBufferCCC);
 cccValue[0] = 1;
 let serverResponse: ble.ServerResponse = {
-    deviceId: 'XX:XX:XX:XX:XX:XX',
+    deviceId: '11:22:33:44:55:66',
     transId: 0,
     status: 0,
     offset: 0,
@@ -2211,9 +2209,7 @@ on(type: 'characteristicRead', callback: Callback&lt;CharacteristicReadRequest&g
 
 server端订阅client的特征值读请求事件，server端收到该事件后需要调用[sendResponse](#sendresponse)接口回复client。使用Callback异步回调。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2314,9 +2310,7 @@ on(type: 'characteristicWrite', callback: Callback&lt;CharacteristicWriteRequest
 
 server端订阅client的特征值写请求事件，server端收到该事件后需要根据[CharacteristicWriteRequest](#characteristicwriterequest)中的needRsp决定是否调用[sendResponse](#sendresponse)接口回复client。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2420,9 +2414,7 @@ on(type: 'descriptorRead', callback: Callback&lt;DescriptorReadRequest&gt;): voi
 
 server端订阅client的描述符读请求事件，server端收到该事件后需要调用[sendResponse](#sendresponse)接口回复client。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2523,9 +2515,7 @@ on(type: 'descriptorWrite', callback: Callback&lt;DescriptorWriteRequest&gt;): v
 
 server端订阅client的描述符写请求事件，server端收到该事件后需要根据[DescriptorWriteRequest](#descriptorwriterequest)里的needRsp决定是否调用[sendResponse](#sendresponse)接口回复client。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2629,9 +2619,7 @@ on(type: 'connectionStateChange', callback: Callback&lt;BLEConnectionChangeState
 
 server端订阅GATT profile协议的连接状态变化事件。使用Callback异步回调。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本10-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -2734,7 +2722,7 @@ server端订阅MTU（最大传输单元）大小变更事件。使用Callback异
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| type     | string                                   | 是    | 事件回调类型，支持的事件为'BLEMtuChange'，表示MTU状态变化事件。<br>当收到了client端发起了MTU协商请求时，触发该事件。 |
+| type     | string                                   | 是    | 事件回调类型，支持的事件为'BLEMtuChange'，表示MTU状态变化事件。<br>当收到client端发起的MTU协商请求时，触发该事件。 |
 | callback | Callback&lt;number&gt; | 是    | 指定订阅的回调函数，会携带协商后的MTU大小。单位：Byte。 |
 
 **错误码**：
@@ -2819,7 +2807,7 @@ getConnectedState(deviceId: string): ProfileConnectionState
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string | 是    | 要查询连接状态的对端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId     | string | 是    | 要查询连接状态的对端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 
 **返回值**：
 
@@ -2844,7 +2832,7 @@ getConnectedState(deviceId: string): ProfileConnectionState
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
 let gattServer: ble.GattServer = ble.createGattServer();
-let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+let deviceId: string = '11:22:33:44:55:66';
 try {
     let result: ble.ProfileConnectionState = gattServer.getConnectedState(deviceId);
 } catch (err) {
@@ -2871,7 +2859,7 @@ readPhy(deviceId: string): Promise&lt;PhyValue&gt;
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string | 是    | 需要传输数据的client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId     | string | 是    | 需要读取物理通道类型的client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 
 **返回值**：
 
@@ -2895,7 +2883,7 @@ readPhy(deviceId: string): Promise&lt;PhyValue&gt;
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
-let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+let deviceId: string = '11:22:33:44:55:66';
 try {
     gattServer.readPhy(deviceId).then((phyValue:ble.PhyValue) => {
         console.info(`txPhy: ${phyValue.txPhy}, rxPhy: ${phyValue.rxPhy}`);
@@ -2913,6 +2901,7 @@ server端设置和指定设备连接链路的物理通道类型。使用Promise�
 
 - 需先由client端发起连接，并等待连接成功后，再调用该方法。
 - 本端server调用setPhy设置和指定设备连接链路的物理通道类型后，底层会根据对端设备能力，协商出本端和对端设备均支持的物理通道类型作为最终结果。例如本端支持并设置[BLE_PHY_2M](#blephy23)，但对端设备仅支持[BLE_PHY_1M](#blephy23)，则最终设置的结果仍为[BLE_PHY_1M](#blephy23)。
+- 协商后的最终物理通道类型可通过订阅[onBlePhyUpdate](#onblephyupdate23)事件获取。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -2924,7 +2913,7 @@ server端设置和指定设备连接链路的物理通道类型。使用Promise�
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-| deviceId     | string | 是    | 需要传输数据的client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId     | string | 是    | 需要设置物理通道类型的client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 | phyValue     | [PhyValue](#phyvalue23) | 是    | 连接链路的物理通道类型配置参数。 |
 
 **返回值**：
@@ -2949,7 +2938,7 @@ server端设置和指定设备连接链路的物理通道类型。使用Promise�
 
 ```js
 let gattServer: ble.GattServer = ble.createGattServer();
-let deviceId: string = 'XX:XX:XX:XX:XX:XX';
+let deviceId: string = '11:22:33:44:55:66';
 try {
     let phyValue:ble.PhyValue = {
         txPhy: ble.BlePhy.BLE_PHY_1M,
@@ -3059,6 +3048,7 @@ client端主动发起和server蓝牙设备的GATT协议连接。
 
 - 远端设备地址已通过[createGattClientDevice](#blecreategattclientdevice)方法中的deviceId参数指定。
 - client可通过订阅[on('BLEConnectionStateChange')](#onbleconnectionstatechange)事件来感知连接是否成功。
+- 调用该接口进行直接连接时，若连接未成功建立，最多等待30秒后会返回超时失败。直接连接的场景包括：<br>1. 通过[createGattClientDevice](#blecreategattclientdevice)方法创建实例后，调用此接口。<br>2. 从API版本26.0.0开始，通过[createGattClientDevice](#blecreategattclientdevice-1)方法创建实例时，将[GattSetting](#gattsetting)参数中的autoConnect设为false，再调用此接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -3085,7 +3075,7 @@ client端主动发起和server蓝牙设备的GATT协议连接。
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3099,7 +3089,7 @@ disconnect(): void
 
 client断开与远端蓝牙低功耗设备的连接。
 
-- client可通过订阅[on('BLEConnectionStateChange')](#onbleconnectionstatechange)事件来感知连接是否成功。
+- client可通过订阅[on('BLEConnectionStateChange')](#onbleconnectionstatechange)事件来感知断连是否成功。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -3126,7 +3116,7 @@ client断开与远端蓝牙低功耗设备的连接。
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.disconnect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3165,7 +3155,7 @@ close(): void
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.close();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3178,6 +3168,8 @@ try {
 getDeviceName(callback: AsyncCallback&lt;string&gt;): void
 
 client获取server端设备名称。使用Callback异步回调。
+
+需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -3223,6 +3215,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 }
 // callback
 try {
+    gattClient.on('BLEConnectionStateChange', ConnectStateChanged);
     gattClient.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3234,7 +3227,9 @@ try {
 
 getDeviceName(): Promise&lt;string&gt;
 
-client获取远端蓝牙低功耗设备的名称。使用Promise异步回调。
+client获取server端设备名称。使用Promise异步回调。
+
+需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -3293,7 +3288,8 @@ getServices(callback: AsyncCallback&lt;Array&lt;GattService&gt;&gt;): void
 
 client获取server端支持的所有服务能力，即服务发现流程。使用Callback异步回调。
 
-应用调用该方法后，才能调用其他读写特征值、描述符等其他方法，且需确保server支持的服务能力中包含需要操作的特征值或描述符。包含接口如下所示：
+- 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
+- 应用调用该方法后，才能调用其他读写特征值、描述符等其他方法，且需确保server支持的服务能力中包含需要操作的特征值或描述符。包含接口如下所示：
 
 - [readCharacteristicValue](#readcharacteristicvalue)
 - [readDescriptorValue](#readdescriptorvalue)
@@ -3355,6 +3351,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
 }
 
 try {
+    device.on('BLEConnectionStateChange', ConnectStateChanged);
     device.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3366,7 +3363,9 @@ try {
 
 getServices(): Promise&lt;Array&lt;GattService&gt;&gt;
 
-client端获取蓝牙低功耗设备的所有服务，即服务发现。使用Promise异步回调。
+client端获取server端支持的所有服务能力，即服务发现流程。使用Promise异步回调。
+
+需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -3411,9 +3410,77 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
     }
 }
 try {
+    device.on('BLEConnectionStateChange', ConnectStateChanged);
     device.connect();
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
+
+### refreshServices
+
+refreshServices(): Promise&lt;void&gt;
+
+client端刷新已连接server端设备的服务信息。使用Promise异步回调。
+
+- 调用本接口后会清空client端缓存的server端服务信息，并异步重新执行服务发现。刷新请求下发成功后，重新发现将异步进行。可通过[getServices](#getservices)方法获取刷新后的服务列表。
+- 需先调用[connect](#connect)方法，待GATT profile连接成功后方可使用；建议已通过[getServices](#getservices)方法获取过服务信息后再调用本接口。
+- 调用本接口会重新触发服务发现，属于耗时操作，建议在服务发现失败后尝试恢复等场景调用。比如：设备MTU异常导致服务发现失败场景；server端添加或删除服务时，client端未感知场景等。
+
+
+**起始版本**： 26.1.0
+
+**模型约束**： 此接口仅可在Stage模型下使用。
+
+**需要权限**： ohos.permission.ACCESS_BLUETOOTH
+
+**系统能力**： SystemCapability.Communication.Bluetooth.Core
+
+**返回值**：
+
+| 类型                                       | 说明                          |
+| ---------------------------------------- | --------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | ---------------------------- |
+|201 | Permission denied.                 |
+|801 | Capability not supported.          |
+|2900099 | Operation failed.                        |
+|2901003 | The connection is not established.                        |
+
+**示例**：
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
+// 订阅连接状态：GATT连接成功后刷新服务信息，并获取刷新后的服务列表
+let connectStateChanged = (state: ble.BLEConnectionChangeState) => {
+    if (state.state === constant.ProfileConnectionState.STATE_CONNECTED) {
+        device.refreshServices().then(() => {
+            console.info('Succeeded in refreshing services.');
+            device.getServices().then((services: Array<ble.GattService>) => {
+                console.info(`Succeeded in getting services, services is ${JSON.stringify(services)}`);
+            }).catch((err: BusinessError) => {
+                console.error(`Failed to get services. Code is ${err.code}, message is ${err.message}`);
+            });
+        }).catch((err: BusinessError) => {
+            console.error(`Failed to refresh services. Code is ${err.code}, message is ${err.message}`);
+        });
+    }
+};
+device.on('BLEConnectionStateChange', connectStateChanged);
+try {
+    device.connect();
+} catch (error) {
+    const err: BusinessError = error as BusinessError;
+    console.error(`Failed to connect. Code is ${err.code}, message is ${err.message}`);
 }
 ```
 
@@ -3491,7 +3558,7 @@ characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
 characteristicValue: bufferCCC, descriptors:descriptors};
 
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic, readCcc);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3566,7 +3633,7 @@ characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
 characteristicValue: bufferCCC, descriptors:descriptors};
 
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readCharacteristicValue(characteristic);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3638,7 +3705,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor, readDesc);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3706,7 +3773,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.readDescriptorValue(descriptor);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3784,7 +3851,7 @@ function writeCharacteristicValueCallBack(code: BusinessError) {
     console.info('bluetooth writeCharacteristicValue success');
 }
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic, ble.GattWriteType.WRITE, writeCharacteristicValueCallBack);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3861,7 +3928,7 @@ let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-80
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB',
   characteristicValue: bufferCCC, descriptors:descriptors};
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeCharacteristicValue(characteristic, ble.GattWriteType.WRITE);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -3927,7 +3994,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor, (err: BusinessError) => {
         if (err) {
             console.error('writeDescriptorValue callback failed');
@@ -4004,7 +4071,7 @@ let descriptor: ble.BLEDescriptor = {
     descriptorValue: bufferDesc
 };
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.writeDescriptorValue(descriptor).then(() => {
         console.info('writeDescriptorValue promise success');
     });
@@ -4054,7 +4121,7 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // callback
 try {
-    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
     gattClient.connect();
     let rssi = gattClient.getRssiValue((err: BusinessError, data: number)=> {
         console.info('rssi err ' + JSON.stringify(err));
@@ -4106,7 +4173,7 @@ client端获取GATT连接链路信号强度 (Received Signal Strength Indication
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 // promise
 try {
-    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("XX:XX:XX:XX:XX:XX");
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice("11:22:33:44:55:66");
     gattClient.getRssiValue().then((data: number) => {
         console.info('rssi' + JSON.stringify(data));
     })
@@ -4122,6 +4189,7 @@ setBLEMtuSize(mtu: number): void
 
 client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。<br>
 - 需先调用[connect](#connect)方法，等GATT profile连接成功后才能使用。<br>
+- 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。<br>
 - 通过[on('BLEMtuChange')](#onblemtuchange-1)，订阅MTU协商结果。<br>
 - 如果未协商，MTU大小默认为23字节。
 
@@ -4156,7 +4224,7 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setBLEMtuSize(128);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4168,8 +4236,9 @@ try {
 
 setBLEMtu(mtu: number): Promise&lt;number&gt;
 
-client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。<br>
+client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu)（最大传输单元）大小。与[setBLEMtuSize](#setblemtusize)相比，本接口直接通过Promise返回实际协商成功的MTU结果，无需额外订阅[on('BLEMtuChange')](#onblemtuchange-1)事件获取协商结果。<br>
 - 需先调用[connect](#connect-1)方法，等GATT profile连接成功后才能使用。<br>
+- 应用调用该接口后，本端设备会向对端设备发起MTU协商请求。
 - 需保证入参符合取值范围，不在取值范围内会直接返回异常。<br>
 - 如果未协商，MTU大小默认为23字节。
 
@@ -4213,7 +4282,7 @@ client端同server端协商[MTU](../../connectivity/bluetooth/terminology.md#mtu
 
 ```js
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setBLEMtu(128).then(outMtuSize => {
         console.info('实际设置的mtu：' + outMtuSize);
     });
@@ -4283,7 +4352,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.setCharacteristicChangeNotification(characteristic, false, (err: BusinessError) => {
         if (err) {
             console.error('notifyCharacteristicChanged callback failed');
@@ -4363,7 +4432,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-  let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+  let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeNotification(characteristic, false);
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4432,7 +4501,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-  let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+  let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeIndication(characteristic, false, (err: BusinessError) => {
     if (err) {
       console.error('notifyCharacteristicChanged callback failed');
@@ -4512,7 +4581,7 @@ let arrayBufferC = new ArrayBuffer(8);
 let characteristic: ble.BLECharacteristic = {serviceUuid: '00001810-0000-1000-8000-00805F9B34FB',
   characteristicUuid: '00001820-0000-1000-8000-00805F9B34FB', characteristicValue: arrayBufferC, descriptors:descriptors};
 try {
-  let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+  let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
   device.setCharacteristicChangeIndication(characteristic, false);
 } catch (err) {
   console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4563,7 +4632,7 @@ function CharacteristicChange(characteristicChangeReq: ble.BLECharacteristic) {
     let value: Uint8Array = new Uint8Array(characteristicChangeReq.characteristicValue);
 }
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLECharacteristicChange', CharacteristicChange);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4607,7 +4676,7 @@ client端取消订阅server端特征值变化事件。
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLECharacteristicChange');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4655,7 +4724,7 @@ function ConnectStateChanged(state: ble.BLEConnectionChangeState) {
     let connectState: ble.ProfileConnectionState = state.state;
 }
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.on('BLEConnectionStateChange', ConnectStateChanged);
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4699,7 +4768,7 @@ client端取消订阅GATT profile协议的连接状态变化事件。
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEConnectionStateChange');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4743,7 +4812,7 @@ client端订阅MTU（最大传输单元）大小变更事件。使用Callback异
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     gattClient.on('BLEMtuChange', (mtu: number) => {
       console.info('BLEMtuChange, mtu: ' + mtu);
     });
@@ -4789,7 +4858,7 @@ client端取消订阅MTU（最大传输单元）大小变更事件。
 ```js
 import { AsyncCallback, BusinessError } from '@kit.BasicServicesKit';
 try {
-    let device: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+    let device: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
     device.off('BLEMtuChange');
 } catch (err) {
     console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
@@ -4835,7 +4904,7 @@ function ServiceChangedEvent() : void {
     console.info("service has changed.");
 }
 
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 // 需预先调用connect接口先连上server端设备
 try {
     gattClient.on('serviceChange', ServiceChangedEvent);
@@ -4882,7 +4951,7 @@ function ServiceChangedEvent() : void {
     console.info("service has changed.");
 }
 
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 // 需预先调用connect接口先连上server端设备
 try {
     gattClient.off('serviceChange', ServiceChangedEvent);
@@ -4926,7 +4995,7 @@ getConnectedState(): ProfileConnectionState
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     let result: ble.ProfileConnectionState = gattClient.getConnectedState();
 } catch (err) {
@@ -4977,7 +5046,7 @@ updateConnectionParam(param: ConnectionParam): Promise&lt;void&gt;
 
 ```js
 import { BusinessError } from '@kit.BasicServicesKit';
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.updateConnectionParam(ble.ConnectionParam.LOW_POWER);
 } catch (err) {
@@ -5020,7 +5089,7 @@ readPhy(): Promise&lt;PhyValue&gt;
 **示例**：
 
 ```js
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.readPhy().then((phyValue:ble.PhyValue) => {
         console.info(`txPhy: ${phyValue.txPhy}, rxPhy: ${phyValue.rxPhy}`);
@@ -5038,6 +5107,7 @@ client端设置连接链路的物理通道类型。使用Promise异步回调。
 
 - 需先调用[connect](#connect)方法发起连接，并等待连接成功后，再调用该方法。
 - 本端client调用setPhy设置物理通道类型后，底层会根据对端设备能力，协商出本端和对端设备均支持的物理通道类型作为最终结果。例如本端支持并设置[BLE_PHY_2M](#blephy23)，但对端设备仅支持[BLE_PHY_1M](#blephy23)，则最终设置的结果仍为[BLE_PHY_1M](#blephy23)。
+- 协商后的最终物理通道类型可通过订阅[onBlePhyUpdate](#onblephyupdate23-1)事件获取。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
@@ -5072,7 +5142,7 @@ client端设置连接链路的物理通道类型。使用Promise异步回调。
 **示例**：
 
 ```js
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     let phyValue: ble.PhyValue = {
         txPhy: ble.BlePhy.BLE_PHY_1M,
@@ -5104,7 +5174,7 @@ onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
@@ -5117,7 +5187,7 @@ onBlePhyUpdate(callback: Callback&lt;PhyValue&gt;): void
 function BlePhyCallback(data:ble.PhyValue) {
     console.info(`txPhy: ${data.txPhy}, rxPhy: ${data.rxPhy}`);
 }
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.onBlePhyUpdate(BlePhyCallback);
 } catch (err) {
@@ -5145,7 +5215,7 @@ offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 
 **错误码**：
 
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息 |
 | -------- | ---------------------------- |
@@ -5158,7 +5228,7 @@ offBlePhyUpdate(callback?: Callback&lt;PhyValue&gt;): void
 function BlePhyCallback(data:ble.PhyValue) {
     console.info(`txPhy: ${data.txPhy}, rxPhy: ${data.rxPhy}`);
 }
-let gattClient: ble.GattClientDevice = ble.createGattClientDevice('XX:XX:XX:XX:XX:XX');
+let gattClient: ble.GattClientDevice = ble.createGattClientDevice('11:22:33:44:55:66');
 try {
     gattClient.offBlePhyUpdate(BlePhyCallback);
 } catch (err) {
@@ -5172,7 +5242,7 @@ createBleScanner(): BleScanner
 
 创建一个[BleScanner](#blescanner15)实例对象，可用于发起或停止BLE扫描等流程。
 
-**原子化服务API**: 从API version 15开始，该接口支持在原子化服务中使用。
+**原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
@@ -5222,7 +5292,7 @@ startScan(filters: Array&lt;ScanFilter&gt;, options?: ScanOptions): Promise&lt;v
 | 参数名     | 类型                                     | 必填   | 说明                                  |
 | ------- | -------------------------------------- | ---- | ----------------------------------- |
 | filters | Array&lt;[ScanFilter](#scanfilter)&gt; | 是    | 扫描BLE广播的过滤条件集合，符合过滤条件的设备会被上报。<br>- 若该参数设置为null，将扫描所有可发现的周边BLE设备，但是不建议使用此方式，可能扫描到非预期设备，并增加功耗。<br>- 围栏模式下（[ScanReportMode](#scanreportmode15)设置为FENCE_SENSITIVITY_LOW或FENCE_SENSITIVITY_HIGH时），该参数不可设置为null，需传入非空过滤器。<br>- 过滤器资源为所有应用共享，建议单个应用使用过滤器数量不超过3个，否则过滤器资源占满将导致开启扫描失败，返回2900009错误码。 |
-| options | [ScanOptions](#scanoptions)            | 否    | 扫描的配置参数。                     |
+| options | [ScanOptions](#scanoptions)            | 否    | 扫描的配置参数。不填写时使用默认配置。                     |
 
 **返回值**：
 
@@ -5257,7 +5327,7 @@ function onReceiveEvent(scanReport: ble.ScanReport) {
 try {
     bleScanner.on("BLEDeviceFind", onReceiveEvent);
     let scanFilter: ble.ScanFilter = {
-            deviceId:"XX:XX:XX:XX:XX:XX",
+            deviceId:"11:22:33:44:55:66",
             name:"test",
             serviceUuid:"00001888-0000-1000-8000-00805f9b34fb"
         };
@@ -5328,9 +5398,7 @@ on(type: 'BLEDeviceFind', callback: Callback&lt;ScanReport&gt;): void
 
 订阅BLE设备扫描结果上报事件。使用Callback异步回调。
 
-**需要权限**：
-- API版本26.0.0+：ohos.permission.ACCESS_BLUETOOTH 或 (ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.GET_BLUETOOTH_PEERS_MAC)
-- API版本15-24：ohos.permission.ACCESS_BLUETOOTH
+**需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。
 
@@ -5437,7 +5505,7 @@ GATT服务结构定义，可包含多个特征值[BLECharacteristic](#blecharact
 | serviceUuid     | string                                   | 否 | 否    | 服务UUID，标识一个GATT服务。例如：00001888-0000-1000-8000-00805f9b34fb。 |
 | isPrimary       | boolean                                  | 否 | 否    | 是否是主服务。true表示是主服务，false表示是次要服务。                |
 | characteristics | Array&lt;[BLECharacteristic](#blecharacteristic)&gt; | 否 | 否    | 当前服务包含的特征值列表。                             |
-| includeServices | Array&lt;[GattService](#gattservice)&gt; | 否 | 是    | 当前服务依赖的其它服务。                             |
+| includeServices | Array&lt;[GattService](#gattservice)&gt; | 否 | 是    | 当前服务依赖的其它服务。若不设置此参数，则默认不依赖其它服务。                             |
 
 
 
@@ -5455,9 +5523,9 @@ GATT特征值结构定义，是服务[GattService](#gattservice)的核心数据�
 | characteristicUuid  | string                  | 否 | 否    | 特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | characteristicValue | ArrayBuffer                              | 否 | 否    | 特征值的数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                      |
 | descriptors         | Array&lt;[BLEDescriptor](#bledescriptor)&gt; | 否 | 否    | 特征值包含的描述符列表。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                |
-| properties  | [GattProperties](#gattproperties) | 否 | 是     | 特征值支持的属性。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。     |
-| characteristicValueHandle<sup>18+</sup> | number                           | 否    | 是    | 特征值的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID特征值时，可以通过此句柄区分不同的特征值。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。                      |
-| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20)   | 否    | 是    | 特征值读写操作需要的权限。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。                  |
+| properties  | [GattProperties](#gattproperties) | 否 | 是     | 特征值支持的属性。若不设置此参数，则使用默认属性值。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。     |
+| characteristicValueHandle<sup>18+</sup> | number                           | 否    | 是    | 特征值的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID特征值时，可以通过此句柄区分不同的特征值。若不设置此参数，则内容为undefined。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。                      |
+| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20)   | 否    | 是    | 特征值读写操作需要的权限。若不设置此参数，则使用默认权限值。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。                  |
 
 
 ## BLEDescriptor
@@ -5474,8 +5542,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 | characteristicUuid | string      | 否 | 否    | 描述符所属的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | descriptorUuid     | string      | 否 | 否    | 描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | descriptorValue    | ArrayBuffer | 否 | 否    | 描述符的数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。                              |
-| descriptorHandle<sup>18+</sup> | number        | 否    | 是    | 描述符的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID描述符时，可以通过此句柄区分不同的描述符。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。                      |
-| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20)       | 否    | 是    | 描述符读写操作需要的权限。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。                  |
+| descriptorHandle<sup>18+</sup> | number        | 否    | 是    | 描述符的唯一标识句柄。当server端BLE蓝牙设备提供了多个相同UUID描述符时，可以通过此句柄区分不同的描述符。若不设置此参数，则内容为undefined。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。                      |
+| permissions<sup>20+</sup> | [GattPermissions](#gattpermissions20)       | 否    | 是    | 描述符读写操作需要的权限。若不设置此参数，则使用默认权限值。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。                  |
 
 
 ## NotifyCharacteristic
@@ -5508,7 +5576,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                 | 类型   | 只读 | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 | transId            | number | 否 | 否    | client端读请求的标识符，server端回复时需填写相同的transId。       |
 | offset             | number | 否 | 否    | client端读数据的偏移值。例如：k表示从第k个字节开始读。<br>server端回复响应时需填写相同的offset。 |
 | characteristicUuid | string | 否 | 否    | client端需要读取的特征值UUID。例如：00002a11-0000-1000-8000-00805f9b34fb。 |
@@ -5527,7 +5595,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                 | 类型   | 只读 | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 | transId            | number | 否 | 否    | client端写请求的标识符，server端回复时需填写相同的transId。       |
 | offset             | number | 否 | 否    | client端写数据的偏移值。例如：k表示从第k个字节开始写。<br>server端回复时需填写相同的offset。 |
 | isPrepared             | boolean | 否 | 否    | 收到client端写请求后，是否立即回复。<br>true表示稍后回复，false表示立即回复。 |
@@ -5549,7 +5617,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                 | 类型   | 只读 | 可选   | 说明                                       |
 | ------------------ | ------ | ---- | ---- | ---------------------------------------- |
-| deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId           | string | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 | transId            | number | 否 | 否    | client端读请求的标识符，server端回复时需填写相同的transId。       |
 | offset             | number | 否 | 否    | client端读数据的偏移值。例如：k表示从第k个字节开始读。<br>server端回复响应时需填写相同的offset。 |
 | descriptorUuid     | string | 否 | 否    | client端需要读取的描述符UUID。例如：00002902-0000-1000-8000-00805f9b34fb。 |
@@ -5569,7 +5637,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                 | 类型        | 只读 | 可选   | 说明                                       |
 | ------------------ | ----------- | ---- | ---- | ---------------------------------------- |
-| deviceId           | string      | 否 | 否    | client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。 |
+| deviceId           | string      | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。 |
 | transId            | number      | 否 | 否    | client端写请求的标识符，server端回复时需填写相同的transId。       |
 | offset             | number      | 否 | 否    | client端写数据的偏移值。例如：k表示从第k个字节开始写。<br>server端回复时需填写相同的offset。 |
 | isPrepared         | boolean     | 否 | 否    | 收到client端写请求后，是否立即回复。<br>true表示稍后回复，false表示立即回复。                             |
@@ -5592,7 +5660,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称       | 类型        | 只读 | 可选   | 说明                                     |
 | -------- | ----------- | ---- |  ---- | -------------------------------------- |
-| deviceId | string      | 否 | 否    | client端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。       |
+| deviceId | string      | 否 | 否    | client端蓝牙设备地址。例如："11:22:33:44:55:66"。       |
 | transId  | number      | 否 | 否    | 收到client端请求的标识符，与订阅client端读或者写请求事件携带的transId保持一致。        |
 | status   | number      | 否 | 否    | 响应的状态，设置为0即可，表示正常。                   |
 | offset   | number      | 否 | 否    | client端读或者写请求的数据偏移值，与订阅client端读或者写请求事件携带的offset保持一致。 |
@@ -5609,7 +5677,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称     | 类型                                          | 只读 | 可选 | 说明                                          |
 | -------- | ------------------------------------------------- | ---- | ---- | --------------------------------------------- |
-| deviceId | string                                            | 否 | 否   | 对端蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
+| deviceId | string                                            | 否 | 否   | 对端蓝牙设备地址。例如："11:22:33:44:55:66"。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | state    | [ProfileConnectionState](js-apis-bluetooth-constant.md#profileconnectionstate) | 否 | 否   | GATT profile连接状态。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | reason<sup>20+</sup>    | [GattDisconnectReason](#gattdisconnectreason20) | 否 | 是   | GATT链路断连原因，仅在连接状态为 [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate) 时提供，其他连接状态下断连原因默认为undefined。<br> **原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。|
 | reasonMessage    | string | 否 | 是   | GATT链路断连原因，仅在连接状态为 [STATE_DISCONNECTED](js-apis-bluetooth-constant.md#profileconnectionstate) 时提供，其他连接状态下断连原因默认为undefined。例如：本端主动断开连接时，返回：0X16_LOCAL_HOST。 **起始版本**：26.0.0 <br> **原子化服务API**：从API版本26.0.0开始，该接口支持在原子化服务中使用。|
@@ -5626,8 +5694,8 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 <!--Table: auto; auto; 10%; 10%; 60%-->
 | 名称       | 类型        | 只读 | 可选   | 说明                                 |
 | -------- | ----------- | ---- | ---- | ---------------------------------- |
-| deviceId | string      | 否 | 否    | 扫描到的蓝牙设备地址。例如："XX:XX:XX:XX:XX:XX"。<br>基于信息安全考虑，若应用开启扫描时没有在[ScanFilter](#scanfilter)中配置[实际MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)，则此处获取的设备地址为[虚拟MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)。<br>- 若和该设备地址配对成功后，该地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。|
-| address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 扫描到的蓝牙设备地址信息，包括地址与地址类型。|
+| deviceId | string      | 否 | 否    | 扫描到的蓝牙设备地址。例如："11:22:33:44:55:66"。<br>基于信息安全考虑，若应用开启扫描时没有在[ScanFilter](#scanfilter)中配置[实际MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)，则此处获取的设备地址为[虚拟MAC地址](./js-apis-bluetooth-common.md#bluetoothaddresstype)。<br>- 若和该设备地址配对成功后，该地址不会变更。<br>- 若该设备重启蓝牙开关，重新获取到的虚拟地址会立即变更。<br>- 若取消配对，蓝牙子系统会根据该地址的实际使用情况，决策后续变更时机；若其他应用正在使用该地址，则不会立刻变更。<br>- 若要持久化保存该地址，可使用[access.addPersistentDeviceId](js-apis-bluetooth-access.md#accessaddpersistentdeviceid16)方法。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。|
+| address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 扫描到的蓝牙设备地址信息，包括地址与地址类型。若不设置此参数，则内容为undefined。|
 | rssi     | number      | 否 | 否    | 扫描到的设备信号强度，单位：dBm。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | data     | ArrayBuffer | 否 | 否    | 扫描到的设备发送的原始未解析的广播报文内容。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | deviceName | string | 否 | 否    | 扫描到的设备名称，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x09。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
@@ -5636,7 +5704,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 | manufacturerDataMap<sup>22+</sup>  | Map\<number, Uint8Array> | 否 | 是    | 扫描到的设备制造商数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0xFF。若广播报文中携带设备制造商数据，则该字段有值，否则内容为undefined。<br>- Map的key表示制造商ID，value表示对应制造商数据的具体内容。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。  |
 | serviceDataMap<sup>22+</sup>  | Map\<string, Uint8Array> | 否 | 是    | 扫描到的设备服务数据集合，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x16。若广播报文中携带设备服务数据，则该字段有值，否则内容为undefined。<br>- Map的key表示服务UUID，value表示对应UUID服务的具体内容。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
 | serviceUuids<sup>22+</sup>  | string[] | 否 | 是    | 扫描到的设备服务UUID集合，从原始数据data字段中解析而来，在蓝牙协议中，16-bit UUID的广播数据类型为0x03，32-bit UUID类型为0x05，128-bit UUID类型为0x07。若广播报文中携带设备服务UUID，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
-| txPowerLevel<sup>22+</sup>  | number | 否 | 是    | 扫描到的设备广播发送功率，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x0A。若广播报文中携带设备广播发送功率，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
+| txPowerLevel<sup>22+</sup>  | number | 否 | 是    | 扫描到的设备广播发送功率，单位：dBm，从原始数据data字段中解析而来，在蓝牙协议中广播数据类型为0x0A。若广播报文中携带设备广播发送功率，则该字段有值，否则内容为undefined。<br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。   |
 | advertisingDataMap<sup>22+</sup>  | Map\<number, Uint8Array> | 否 | 是    | 扫描到的设备广播数据集，从原始数据data字段中解析而来。<br>- Map的key表示广播数据类型，value表示对应数据类型的具体内容，如advertisingDataMap字段中key为0x0A的对应value含义为txPowerLevel值。<br>- 若广播报文中携带任意广播数据内容，则该字段有值，否则内容为undefined。 <br>**原子化服务API**：从API version 22开始，该接口支持在原子化服务中使用。    |
 
 
@@ -5674,7 +5742,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 | serviceData     | Array&lt;[ServiceData](#servicedata)&gt; | 否 | 否    | 要携带的服务数据内容。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。               |
 | includeDeviceName | boolean     | 否 | 是    | 是否携带本机的设备名称作为广播名称。<br>true表示携带，false表示不携带，默认值为false。<br>若应用需要自定义广播名称，可通过advertiseName进行设置。本参数不可与advertiseName同时使用。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。        |
 | includeTxPower<sup>18+</sup> | boolean     | 否    | 是    | 是否携带广播发送功率。<br>true表示携带广播发送功率，false表示不携带广播发送功率，默认值为false。<br>携带该值后，广播报文长度将多占用3个字节。<br>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。      |
-| advertiseName<sup>23+</sup> | string     | 否    | 是    | 要携带的自定义广播名称。<br>不可与includeDeviceName同时使用。<br>**需要权限**：[ohos.permission.MANAGE_BLUETOOTH_ADVERTISER_NAME](../../security/AccessToken/restricted-permissions.md#ohospermissionmanage_bluetooth_advertiser_name)<br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。      |
+| advertiseName<sup>23+</sup> | string     | 否    | 是    | 要携带的自定义广播名称。若不设置此参数，则默认不携带自定义广播名称。<br>不可与includeDeviceName同时使用。<br>**需要权限**：[ohos.permission.MANAGE_BLUETOOTH_ADVERTISER_NAME](../../security/AccessToken/restricted-permissions.md#ohospermissionmanage_bluetooth_advertiser_name)<br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。      |
 
 ## AdvertisingParams<sup>11+</sup>
 
@@ -5690,7 +5758,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 | ------------------- | ------------------------------- | ----- | ----- | ------------------------ |
 | advertisingSettings<sup>11+</sup> | [AdvertiseSetting](#advertisesetting) | 否 | 否    | 广播的发送参数。    |
 | advertisingData<sup>11+</sup>    | [AdvertiseData](#advertisedata) | 否 | 否    | 需要发送的广播报文数据内容。      |
-| advertisingResponse<sup>11+</sup> | [AdvertiseData](#advertisedata) | 否 | 是    | 回复扫描请求的广播报文数据内容。 |
+| advertisingResponse<sup>11+</sup> | [AdvertiseData](#advertisedata) | 否 | 是    | 回复扫描请求的广播报文数据内容。若不填写，则不携带扫描回复广播报文。在扩展广播模式下（isExtended为true时），与connectable不能共存：connectable为true时本参数需为空，connectable为false时本参数不能为空。 |
 | duration<sup>11+</sup>    | number   | 否 | 是    | 发送广播的持续时间。取值范围：[1, 65535]，单位：10ms。<br>如果未指定此参数或者将其设置为0，则会持续发送广播。    |
 
 ## AdvertisingEnableParams<sup>11+</sup>
@@ -5703,7 +5771,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                | 类型                   | 只读 | 可选  | 说明                      |
 | ------------------- | --------------------- | ----- | ----- | ------------------------ |
-| advertisingId       | number                | 否 | 否    | 需要启动的广播标识。     |
+| advertisingId       | number                | 否 | 否    | 需要启动的广播标识。该值由[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。     |
 | duration            | number                | 否 | 是    | 发送广播的持续时间。取值范围：[1, 65535]，单位：10ms。<br>如果未指定此参数或者将其设置为0，则会持续发送广播。   |
 
 ## AdvertisingDisableParams<sup>11+</sup>
@@ -5716,7 +5784,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 
 | 名称                | 类型                   | 只读 | 可选  | 说明                      |
 | ------------------- | --------------------- | ----- | ----- | ------------------------ |
-| advertisingId       | number                | 否 | 否    | 需要停止的广播标识。     |
+| advertisingId       | number                | 否 | 否    | 需要停止的广播标识。该值由[ble.startAdvertising](#blestartadvertising11)首次启动广播时分配。     |
 
 ## AdvertisingStateChangeInfo<sup>11+</sup>
 
@@ -5774,7 +5842,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 <!--Table: 19%; 13%; 8%; 8%; 52%-->
 | 名称                                     | 类型    | 只读 | 可选  | 说明                                                         |
 | ------------------------------------------ | -------- | ---- | ---- | ------------------------------------------------------------ |
-| deviceId                                 | string      | 否 | 是    | 过滤该BLE设备地址的广播报文。例如："XX:XX:XX:XX:XX:XX"。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。  |
+| deviceId                                 | string      | 否 | 是    | 过滤该BLE设备地址的广播报文。例如："11:22:33:44:55:66"。若同时设置了address参数，则以address参数为准，deviceId不生效。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。  |
 | address<sup>23+</sup> | [BluetoothAddress](js-apis-bluetooth-common.md#bluetoothaddress) | 否 | 是 | 过滤该BLE设备地址和地址类型的广播报文。<br>与deviceId相比，本参数支持同时指定BLE设备地址和地址类型来对BLE广播报文进行过滤。<br>若deviceId与本参数同时指定，本参数生效，deviceId不生效。|
 | name                                     | string      | 否 | 是    | 过滤该BLE设备名称的广播报文。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。    |
 | serviceUuid                              | string      | 否 | 是    | 过滤包含该服务UUID的广播报文，serviceUuid通常在外围设备的广播报文中携带，表示外围设备支持的服务UUID。例如：00001888-0000-1000-8000-00805f9b34fb。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
@@ -5786,7 +5854,7 @@ GATT描述符结构定义，是特征值[BLECharacteristic](#blecharacteristic)�
 | manufactureId               | number      | 否 | 是     | 过滤包含该制造商标识符的广播报文。例如：0x0006。 <br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | manufactureData             | ArrayBuffer | 否 | 是     | 搭配manufactureId过滤器使用，过滤包含该制造商数据的广播报文。例如：[0x1F,0x2F,0x3F]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | manufactureDataMask         | ArrayBuffer | 否 | 是     | 搭配manufactureData过滤器使用，可设置过滤部分制造商数据。例如：[0xFF,0xFF,0xFF]。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
-| rssiThreshold<sup>23+</sup>    | number      | 否 | 是     | 过滤信号强度大于或等于该信号强度门限值的广播报文，蓝牙协议上规定可设置范围为[-128, 127]，建议设置[-90, 127]范围内的门限值。 <br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。 |
+| rssiThreshold<sup>23+</sup>    | number      | 否 | 是     | 过滤信号强度大于或等于该信号强度门限值的广播报文，蓝牙协议上规定可设置范围为[-128, 127]，单位：dBm，建议设置[-90, 127]范围内的门限值。 <br>**原子化服务API**：从API version 23开始，该接口支持在原子化服务中使用。 |
 
 
 ## ScanOptions
@@ -5826,7 +5894,7 @@ BLE扫描的配置参数。
 | indicate | boolean   | 否 | 是    | 该特征值是否支持向对端设备指示特征值内容。<br>true表示支持，对端设备需要回复确认，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 12开始，该接口支持在原子化服务中使用。 |
 | broadcast<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否支持作为广播内容由server端发送。<br>true表示支持，server端可将特征值内容以[ServiceData](#servicedata)类型在广播报文中携带，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
 | authenticatedSignedWrite<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否支持签名写入操作，通过对写入内容进行签名校验替代加密流程。<br>true表示支持，且该特征值权限[GattPermissions](#gattpermissions20)中的writeSigned或writeSignedMitm需设置为true，否则该属性不生效，false表示不支持。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
-| extendedProperties<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否存在扩展属性。<br>true表示存在扩展属性，false表示不存在。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
+| extendedProperties<sup>20+</sup> | boolean   | 否 | 是    | 该特征值是否存在扩展属性。<br>true表示存在扩展属性；false表示不存在扩展属性。默认值为false。<br>**原子化服务API**：从API version 20开始，该接口支持在原子化服务中使用。 |
 
 
 ## GattPermissions<sup>20+</sup>
@@ -5972,7 +6040,7 @@ BLE扫描的配置参数。
 | --------  | ---- | ------------------------------ |
 | ON_FOUND  | 1    | 扫描到符合过滤条件的BLE广播报文时，触发上报，可搭配常规和围栏上报模式使用。 <br> **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用。      |
 | ON_LOST | 2    | 当不再扫描到符合过滤条件的BLE广播报文时，触发上报，只搭配围栏上报模式使用。 <br> **原子化服务API**：从API version 15开始，该接口支持在原子化服务中使用    |
-| ON_BATCH<sup>19+</sup> | 3    | 扫描到符合过滤条件的BLE广播报文时，以[ScanOptions](#scanoptions)中的interval字段为周期触发上报。 <br> **原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用    |
+| ON_BATCH<sup>19+</sup> | 3    | 扫描到符合过滤条件的BLE广播报文时，以[ScanOptions](#scanoptions)中的interval字段为周期触发上报，只搭配批量上报模式（[BATCH](#scanreportmode15)）使用。 <br> **原子化服务API**：从API version 19开始，该接口支持在原子化服务中使用    |
 
 ## GattDisconnectReason<sup>20+</sup>
 

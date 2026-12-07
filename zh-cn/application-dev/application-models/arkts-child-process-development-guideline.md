@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "指导开发者通过ArkTS API创建子进程以隔离耗时任务，对比三种子进程创建方式的接口选型与能力差异，并提供完整开发示例。"
+keywords: [ArkTS子进程, childProcessManager, startChildProcess, startArkChildProcess, startNativeChildProcess, ChildProcess, 进程隔离, 多任务处理]
+doctype: guide
+status: active
+---
+
 # 子进程开发指导（ArkTS）
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -16,7 +24,7 @@
 
 ## 子进程创建方式选择
 
-| 对比项 | [创建基础ArkTS子进程](#创建基础arkts子进程) | [创建支持参数传递的ArkTS子进程](#创建支持参数传递的arkts子进程)| [创建支持参数传递的Native子进程](#创建支持参数传递的native子进程) |
+| 对比项 | 创建基础ArkTS子进程 | 创建支持参数传递的ArkTS子进程 | 创建支持参数传递的Native子进程 |
 | --- | --- | --- | --- |
 | 涉及接口 | [startChildProcess](../reference/apis-ability-kit/js-apis-app-ability-childProcessManager.md#childprocessmanagerstartchildprocess) | [startArkChildProcess](../reference/apis-ability-kit/js-apis-app-ability-childProcessManager.md#childprocessmanagerstartarkchildprocess12)<sup>12+</sup> | [startNativeChildProcess](../reference/apis-ability-kit/js-apis-app-ability-childProcessManager.md#childprocessmanagerstartnativechildprocess13)<sup>13+</sup> |
 | 适用场景 | 适用于无需传参的轻量ArkTS后台任务，如本地日志归档、配置解析、启动期数据预处理等。| 适用于需要传参或长时运行的ArkTS任务，如接收文件fd进行文档或图片解析、依据参数执行长时数据加工等。| 适用于高性能C/C++计算或复用现有Native库，如音视频编解码、图像处理、计算密集型任务等。|
@@ -71,6 +79,7 @@
     
     ``` TypeScript
     import { childProcessManager } from '@kit.AbilityKit';
+    // ...
     import { BusinessError } from '@kit.BasicServicesKit';
     import DemoProcessNoArg from '../process/DemoProcessNoArg';
     // ...
@@ -117,6 +126,7 @@
     
     ``` TypeScript
     import { childProcessManager } from '@kit.AbilityKit';
+    // ...
     import { BusinessError } from '@kit.BasicServicesKit';
     import DemoProcessNoArg from '../process/DemoProcessNoArg';
     // ...
@@ -195,11 +205,11 @@
     
     ``` TypeScript
     import { childProcessManager } from '@kit.AbilityKit';
+    import { common, ChildProcessArgs, ChildProcessOptions } from '@kit.AbilityKit';
     import { BusinessError } from '@kit.BasicServicesKit';
     // ...
     import DemoProcessArg from  '../process/DemoProcessArg';
     import { fileIo } from '@kit.CoreFileKit';
-    import { common, ChildProcessArgs, ChildProcessOptions } from '@kit.AbilityKit';
     @Entry
     @Component
     struct Index {
@@ -230,7 +240,7 @@
                   let options: ChildProcessOptions = {
                     isolationMode: false
                   };
-                  childProcessManager.startArkChildProcess("module1/ets/process/DemoProcess.ets", args, options)
+                  childProcessManager.startArkChildProcess("module1/ets/process/DemoProcessArg.ets", args, options)
                     .then((pid) => {
                       console.info(`startArkChildProcess success, pid: ${pid}`);
                     })

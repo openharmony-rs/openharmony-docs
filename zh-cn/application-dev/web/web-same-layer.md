@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍ArkWeb同层渲染架构，讲解通过embed/object标签与NodeController构建同层组件并处理生命周期与输入事件，适用于地图、输入框等场景。"
+keywords: [同层渲染, embed标签, object标签, enableNativeEmbedMode, registerNativeEmbedRule, onNativeEmbedLifecycleChange, NodeController, BuilderNode, arkwebnativestyle]
+doctype: guide
+status: active
+---
+
 # 同层渲染
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -72,9 +80,9 @@ ArkWeb同层渲染特性主要提供两种能力：同层标签生命周期和�
 
 **同层标签支持的css属性：** 
 
-display，position，z-index，visibility，opacity, background-color，background-image，width，height，padding，padding-left，padding-top，padding-right，padding-bottom，margin，margin-left，margin-top，margin-right，margin-bottom，border-width，border-style，border-color，border-left-width，border-left-style，border-left-color，border-top-width，border-top-style，border-top-color，border-right-width，border-right-style，border-right-color，border-bottom-width，border-bottom-style，border-bottom-color，border-left，border-right，border-top，border-bottom，border，border-top-left-radius，border-top-right-radius，border-bottom-left-radius，border-bottom-right-radius，border-radius，transition，transform（仅支持translate/scale，scale对应参数只支持大于等于0的值）
+display，position，z-index，visibility，opacity, background-color，background-image，width，height，padding，padding-left，padding-top，padding-right，padding-bottom，margin，margin-left，margin-top，margin-right，margin-bottom，border-width，border-style，border-color，border-left-width，border-left-style，border-left-color，border-top-width，border-top-style，border-top-color，border-right-width，border-right-style，border-right-color，border-bottom-width，border-bottom-style，border-bottom-color，border-left，border-right，border-top，border-bottom，border，border-top-left-radius，border-top-right-radius，border-bottom-left-radius，border-bottom-right-radius，border-radius，transition，transform（支持translate/scale，scale对应参数只支持大于等于0的值。从API版本26.1.0开始，可通过[nativeEmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#nativeembedoptions16)将[EmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#embedoptions16)中的supportTransformRotateAndSkew设为true，支持transform中的rotate和skew属性）
 
- 除上面支持的css属性范围，其他的css属性均不保证符合预期，比如transform属性中的rotate，skew等。
+ 除上面支持的css属性范围，其他的css属性均不保证符合预期。
 
 **同层标签的生命周期管理：** 
 当同层标签生命周期变化时触发[onNativeEmbedLifecycleChange()](../reference/apis-arkweb/arkts-basic-components-web-events.md#onnativeembedlifecyclechange11)回调。
@@ -124,18 +132,18 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 
   **图2** 未使用Stack包裹，TextInput的位置错位
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput1.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput1.png)
 
   **图3** 使用Stack包裹，TextInput的位置正常
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-textinput2.png)
+  ![web-same-layer-develop](figures/web-same-layer-textinput2.png)
 
 ## Web页面中同层渲染输入框
 在Web页面中，可以使用ArkUI系统的TextInput组件进行同层渲染。此处利用同层渲染展示三个输入框，渲染效果图如下：
 
 **图4** 同层渲染输入框
 
-  ![web-same-layer-develop](figures/web-same-layer-develop-input.png)
+  ![web-same-layer-develop](figures/web-same-layer-input.png)
 
 1. 在Web页面中标记需要同层渲染的HTML标签。
 
@@ -822,12 +830,11 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 应用侧代码。
 
   ArkTS-Dyn示例：
-  <!-- @[set_web_peer_render](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  <!-- @[set_web_peer_render](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) --> 
   
   ``` TypeScript
   import { webview } from '@kit.ArkWeb';
-  import { UIContext } from '@kit.ArkUI';
-  import { NodeController, BuilderNode, NodeRenderType, FrameNode } from '@kit.ArkUI';
+  import { UIContext, NodeController, BuilderNode, NodeRenderType, FrameNode } from '@kit.ArkUI';
   
   @Observed
   declare class Params{
@@ -963,7 +970,7 @@ display，position，z-index，visibility，opacity, background-color，backgrou
             }, (embedId: string) => embedId)
             // Web组件加载本地test2.html页面。
             Web({src: $rawfile('test2.html'), controller: this.browserTabController})
-            // 注册同层标签为'object'，类型为'test'前缀
+              // 注册同层标签为'object'，类型为'test'前缀
               .registerNativeEmbedRule('object', 'test')
               // 配置同层渲染开关开启。
               .enableNativeEmbedMode(true)
@@ -2050,12 +2057,11 @@ display，position，z-index，visibility，opacity, background-color，backgrou
 - 应用侧代码：
 
 ArkTS-Dyn示例：
-<!-- @[native_embed_overlay](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/NativeEmbedOverlay.ets) -->
+<!-- @[native_embed_overlay](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/NativeEmbedOverlay.ets) --> 
 
 ``` TypeScript
 import { webview } from '@kit.ArkWeb';
-import { UIContext } from '@kit.ArkUI';
-import { NodeController, BuilderNode, NodeRenderType, FrameNode } from '@kit.ArkUI';
+import { UIContext, NodeController, BuilderNode, NodeRenderType, FrameNode } from '@kit.ArkUI';
 
 @Observed
 declare class Params{
@@ -2594,11 +2600,11 @@ struct Page{
   
   未设置arkwebnativestyle的display属性：
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay1.png)
+  ![web-same-layer](figures/web-same-layer-overlay1.png)
 
   设置arkwebnativestyle的display属性：
 
-  ![web-same-layer](figures/web-same-layer-nativeEmbedOverlay2.png)
+  ![web-same-layer](figures/web-same-layer-overlay2.png)
 
 ## 同层渲染纹理贴图对齐方式
 
@@ -2617,8 +2623,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   ```ts
     // 创建NodeController
     import { webview } from '@kit.ArkWeb';
-    import { UIContext } from '@kit.ArkUI';
-    import { NodeController, BuilderNode, NodeRenderType, FrameNode } from '@kit.ArkUI';
+    import { UIContext, NodeController, BuilderNode, NodeRenderType, FrameNode } from '@kit.ArkUI';
 
     @Observed
     declare class Params{
@@ -2704,7 +2709,7 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
     @Component
     struct ImageComponent {
       @Prop params: Params
-      private imageOne: Resource = $rawfile('demo.PNG');
+      private imageOne: Resource = $rawfile('demo.png');
       @State src: Resource = this.imageOne
 
       build() {
@@ -3030,43 +3035,64 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
   ```
  
 ## 常见问题
-### 同层渲染组件被拉伸该如何解决？
+### 同层渲染组件被拉伸的解决方法
 
 - 组件高度过大
-  
+
   受GPU限制，同层标签存在8000px的高度限制，如果H5中同层标签高度过高，会存在组件被拉伸的情况，这时需要将同层标签的高度设为8000px以下。
+
+- transform rotate/skew变换导致
+
+  同层标签应用CSS transform中的rotate/skew变换后，画面会出现拉伸变形，从API版本26.1.0开始，可通过[nativeEmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#nativeembedoptions16)将[EmbedOptions](../reference/apis-arkweb/arkts-basic-components-web-i.md#embedoptions16)中的supportTransformRotateAndSkew设为true解决。
 
 - 自定义组件宽高未指定为同层渲染标签的宽高
 
   自定义的同层渲染组件宽高需要与同层标签的宽高保持一致，示例如下：
-  ```ts
-    @Component
-    struct TextInputComponent {
-      @Prop params: Params
-      @State bkColor: Color = Color.White
-
-      build() {
-        Column() {
-          TextInput({text: '', placeholder: 'please input your word...'})
-            .fontColor(Color.Black)
-        }
-        // 自定义组件中的最外层容器组件宽高应该为同层标签的宽高。
-        .width(this.params.width)
-        .height(this.params.height)
+  <!-- @[text_input_component](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  
+  ``` TypeScript
+  @Component
+  struct TextInputComponent {
+    @Prop params: Params;
+    @State bkColor: Color = Color.White;
+  
+    build() {
+      Column() {
+        TextInput({text: '', placeholder: 'please input your word...'})
+          .placeholderColor(Color.Gray)
+          .id(this.params?.elementId)
+          .placeholderFont({size: 13, weight: 400})
+          .caretColor(Color.Gray)
+          .fontSize(14)
+          .fontColor(Color.Black)
       }
+      // 自定义组件中的最外层容器组件宽高应该为同层标签的宽高。
+      .width(this.params.width)
+      .height(this.params.height)
     }
+  }
+  
+  // @Builder中为动态组件的具体组件内容。
+  @Builder
+  function textInputBuilder(params:Params) {
+    TextInputComponent({params: params})
+      .backgroundColor(Color.White)
+  }
   ```
 
-### 如何将同层渲染组件捕获到的事件透传到Web前端？
+### 将同层渲染组件捕获到的事件透传到Web前端的方法
 同层渲染手势事件通过[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)设置手势事件消费结果，可以选择系统组件侧或ArkWeb侧消费手势事件。如果要实现系统组件侧和ArkWeb侧同时消费手势事件，可以在[setGestureEventResult()](../reference/apis-arkweb/arkts-basic-components-web-EventResult.md#setgestureeventresult14)中将stopPropagation设置为false，即系统组件侧消费的同时可以将手势事件向上冒泡给ArkWeb。
 
-### 同层渲染页面显示该插件不支持该如何解决？
+### 同层渲染页面显示该插件不支持的解决方法
 
 - 同层渲染开关[enableNativeEmbedMode](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#enablenativeembedmode11)未开启
 
   使用同层渲染技术需要显式开启同层渲染开关
-  ```ts
-  Web({ src: $rawfile("text.html"), controller: this.controller })
+  <!-- @[enable_native_embedmode](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+  
+  ``` TypeScript
+  Web({src: $rawfile('test2.html'), controller: this.browserTabController})
+  // ...
     // 配置同层渲染开关开启。
     .enableNativeEmbedMode(true)
   ```
@@ -3075,9 +3101,11 @@ ArkWeb同层渲染场景下的私有属性`arkwebnativestyle`，仅在开启同�
 
   如果使用&lt;embed&gt;标签，需要显式书写embed，并且type类型以"native/"开头；如果使用&lt;object&gt;标签，需要注册&lt;object&gt;标签及type类型。
 
-### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位该如何解决？
+### 涉及界面交互的ArkUI组件（如TextInput等）光标与输入框错位的解决方法
 首先，需使用Stack包裹同层组件容器和BuilderNode。其次，同层组件容器NodeContainer应与同层标签的位置绑定。示例如下：
-```ts
+<!-- @[same_layer_and_same_tag_bundle](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/UseSameLayerRender/entry/src/main/ets/pages/RenderTxtBoxSameLayer_two.ets) -->
+ 
+``` TypeScript
 ForEach(this.componentIdArr, (componentId: string) => {
   NodeContainer(this.nodeControllerMap.get(componentId))
     // 同层组件容器应与同层标签的宽高和位置绑定。

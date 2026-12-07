@@ -27,6 +27,8 @@ import { logLibrary } from '@kit.PerformanceAnalysisKit';
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
 
+**系统接口：** 此接口为系统接口。
+
 **ArkTS-Dyn起始版本：** 10
 
 **ArkTS-Sta起始版本：** 23
@@ -48,6 +50,8 @@ list(logType: string): LogEntry[]
 **需要权限：** ohos.permission.READ_HIVIEW_SYSTEM
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
+
+**系统接口：** 此接口为系统接口。
 
 **ArkTS-Dyn起始版本：** 10
 
@@ -116,6 +120,8 @@ copy(logType: string, logName: string, dest: string): Promise&lt;void&gt;
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
 
+**系统接口：** 此接口为系统接口。
+
 **ArkTS-Dyn起始版本：** 10
 
 **ArkTS-Sta起始版本：** 23
@@ -143,7 +149,7 @@ copy(logType: string, logName: string, dest: string): Promise&lt;void&gt;
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
 | 401 | Invalid argument. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
-| 21300001 | Source file does not exists.  |
+| 21300001 | Source file does not exist.  |
 
 **示例：**
 
@@ -200,6 +206,8 @@ copy(logType: string, logName: string, dest: string, callback: AsyncCallback&lt;
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
 
+**系统接口：** 此接口为系统接口。
+
 **ArkTS-Dyn起始版本：** 10
 
 **ArkTS-Sta起始版本：** 23
@@ -222,7 +230,7 @@ copy(logType: string, logName: string, dest: string, callback: AsyncCallback&lt;
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
 | 401 | Invalid argument. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
-| 21300001 | Source file does not exists.  |
+| 21300001 | Source file does not exist.  |
 
 **示例：**
 
@@ -277,6 +285,8 @@ move(logType: string, logName: string, dest: string): Promise&lt;void&gt;
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
 
+**系统接口：** 此接口为系统接口。
+
 **ArkTS-Dyn起始版本：** 10
 
 **ArkTS-Sta起始版本：** 23
@@ -304,7 +314,7 @@ move(logType: string, logName: string, dest: string): Promise&lt;void&gt;
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
 | 401 | Invalid argument. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
-| 21300001 | Source file does not exists.  |
+| 21300001 | Source file does not exist.  |
 
 **示例：**
 
@@ -361,6 +371,8 @@ move(logType: string, logName: string, dest: string, callback: AsyncCallback&lt;
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
 
+**系统接口：** 此接口为系统接口。
+
 **ArkTS-Dyn起始版本：** 10
 
 **ArkTS-Sta起始版本：** 23
@@ -383,7 +395,7 @@ move(logType: string, logName: string, dest: string, callback: AsyncCallback&lt;
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
 | 401 | Invalid argument. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
-| 21300001 | Source file does not exists.  |
+| 21300001 | Source file does not exist.  |
 
 **示例：**
 
@@ -438,6 +450,8 @@ remove(logType: string, logName: string): void
 
 **系统能力：** SystemCapability.HiviewDFX.Hiview.LogLibrary
 
+**系统接口：** 此接口为系统接口。
+
 **ArkTS-Dyn起始版本：** 10
 
 **ArkTS-Sta起始版本：** 23
@@ -458,7 +472,7 @@ remove(logType: string, logName: string): void
 | 201 | Permission denied. |
 | 202 | Permission denied, non-system app called system api. |
 | 401 | Invalid argument. Possible causes:<br>1. Mandatory parameters are left unspecified.<br>2. Incorrect parameter types.<br>3. Parameter verification failed. |
-| 21300001 | Source file does not exists.  |
+| 21300001 | Source file does not exist.  |
 
 **示例：**
 
