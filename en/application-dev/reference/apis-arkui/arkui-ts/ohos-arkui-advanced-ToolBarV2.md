@@ -918,7 +918,7 @@ Elastic resize mode of a toolbar zone, used to configure the resize policy of th
 | START_PREFERRED | 2 | When both sides allow elastic resize, the start side is preferred. |
 | END_PREFERRED | 3 | When both sides allow elastic resize, the end side is preferred. |
 
-## ToolBarV2ResizeOptions
+## ToolBarV2ResizeConfigsOptions
 
 Constructor parameters for the toolbar elastic resize configuration, used to construct a **ToolBarV2ResizeConfigs** instance.
 
@@ -968,7 +968,7 @@ Elastic resize configuration of toolbar zones. The resize modes of the leading, 
 
 ### constructor
 
-constructor(options?: ToolBarV2ResizeOptions)
+constructor(options?: ToolBarV2ResizeConfigsOptions)
 
 Constructs a **ToolBarV2ResizeConfigs** instance.
 
@@ -986,7 +986,7 @@ Constructs a **ToolBarV2ResizeConfigs** instance.
 
 | Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
-| options | [ToolBarV2ResizeOptions](#toolbarv2resizeoptions) | No | Constructor parameters for the toolbar elastic resize configuration. Default value: undefined, which means the default value of each property is used when this parameter is not passed. |
+| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | No | Constructor parameters for the toolbar elastic resize configuration. Default value: undefined, which means the default value of each property is used when this parameter is not passed. |
 
 ## AdvancedToolBarV2Modifier
 
