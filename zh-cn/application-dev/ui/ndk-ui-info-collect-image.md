@@ -148,7 +148,7 @@ ArkUI_ContextHandle GetContext(napi_env env, napi_value value)
    节点ID只在节点存在期间有效，示例在每次采集前重新读取，不缓存。[getFrameNodeById](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#getframenodebyid12)返回空表示该标识当前没有对应节点，此时应放弃本次采集，不要用无效值提交请求。
 
    <!-- @[ndk_image_node_id](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/ImagePage.ets) -->
-
+   
    ``` TypeScript
    private nodeId(componentId: string): number {
      const node: FrameNode | null = this.getUIContext().getFrameNodeById(componentId);

@@ -47,7 +47,7 @@ ArkTS与Native桥接及构建配置见[接入ArkTS页面](ndk-access-the-arkts-p
    以下代码块中的ThrowError、GetContext、ContextCache、JsonOwner、SAMPLE_DOMAIN、SAMPLE_TAG，均为示例工程自行实现的辅助函数、类型或常量。
 
    <!-- @[ui_agent_get_page_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/cpp/napi_init.cpp) -->
-
+   
    ``` C++
    napi_value GetPageText(napi_env env, napi_callback_info info)
    {
@@ -63,7 +63,7 @@ ArkTS与Native桥接及构建配置见[接入ArkTS页面](ndk-access-the-arkts-p
            return ThrowError(env, code != ARKUI_ERROR_CODE_NO_ERROR ? code : ARKUI_ERROR_CODE_UI_CONTEXT_INVALID,
                "Cannot obtain the native UI context.");
        }
-
+   
        // 在UI线程的ArkUI事件中同步调用，不能从工作线程或异步任务中调用。
        OH_ArkUI_NativeModule_UIJsonWrapper *pageText = nullptr;
        code = OH_ArkUI_NativeModule_UIAgentGetPageText(context, &pageText);
@@ -91,7 +91,7 @@ ArkTS与Native桥接及构建配置见[接入ArkTS页面](ndk-access-the-arkts-p
    在ArkTS侧解析返回的JSON字符串：
 
    <!-- @[ui_page_text_parse](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UIAgentGetPageText/Library/src/main/ets/PageText.ets) -->
-
+   
    ``` TypeScript
    export interface PageTextItem {
      // 原生节点ID；它与ArkTS组件的.id('sampleText')不同。
@@ -100,12 +100,12 @@ ArkTS与Native桥接及构建配置见[接入ArkTS页面](ndk-access-the-arkts-p
      rect: number[];
      content: string;
    }
-
+   
    export interface PageTextResult {
      schemaVersion: number;
      texts: PageTextItem[];
    }
-
+   
    /** 解析原生页面文本API返回的带版本JSON。 */
    export function parsePageText(json: string): PageTextResult {
      const result: PageTextResult = JSON.parse(json) as PageTextResult;
