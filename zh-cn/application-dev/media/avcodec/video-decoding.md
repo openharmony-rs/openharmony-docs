@@ -648,8 +648,8 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     - attr：帧数据的配置信息，包含输入尺寸（size）、偏移量（offset）、时间戳（pts）、缓冲区标记（flags），获取方式可以参考[音视频解封装](./audio-video-demuxer.md)“步骤-9：开始解封装，循环获取sample”。flags的类别，请参考[OH_AVCodecBufferFlags](../../reference/apis-avcodec-kit/capi-native-avbuffer-info-h.md#oh_avcodecbufferflags)。
 
     <!-- @[decoder_input_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
-
-    ```c++
+    
+    ``` C++
     std::shared_ptr<CodecBufferInfo> bufferInfo = videoDecContext_->inputBufferQueue.Dequeue();
     std::shared_lock<std::shared_mutex> codecLock(videoDecContext_->codecMutex);
     /**
@@ -702,11 +702,10 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     - render：true表示送显，false表示只释放不送显。
 
     <!-- @[decoder_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
-
-    ```c++
+    
+    ``` C++
     // 获取输出buffer。
     std::shared_ptr<CodecBufferInfo> bufferInfo = videoDecContext_->outputBufferQueue.Dequeue();
-    std::shared_lock<std::shared_mutex> codecLock(videoDecContext_->codecMutex);
     // 开发者可根据业务需要，对输出数据进行送显/保存/释放处理。
     ```
 
@@ -852,14 +851,21 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
 16. 调用OH_VideoDecoder_Destroy()销毁解码器实例，释放资源。
 
     <!-- @[player_release](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/core/PlayerRelease.cpp)-->
-
-    ```c++
-    void Player::ReleaseVideoDecoder()
+    
+    ``` C++
+    void Player::ReleaseVideoDecoder(bool trackCleanup)
     {
         OHNativeWindow *decoderWindow = decoderWindowLease_.GetWindow();
+        const bool reclaimed = videoDecContext_ != nullptr && videoDecContext_->isReclaimed.load();
+        if (videoDecContext_ != nullptr) {
+            videoDecContext_->isDestroyed = true;
+        }
         if (videoDecoder_ != nullptr) {
             // ...
-            videoDecoder_->Release();
+            if (trackCleanup) {
+                cleanupProgress_.Enter("codec.video.destroy");
+            }
+            RecordCleanup("video.decoder.destroy", videoDecoder_->Release());
             videoDecoder_.reset();
         }
         if (sampleInfo_.video.window == decoderWindow) {
@@ -1237,8 +1243,8 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     与Surface模式相同，此处不再赘述。
 
     <!-- @[decoder_input_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
-
-    ```c++
+    
+    ``` C++
     std::shared_ptr<CodecBufferInfo> bufferInfo = videoDecContext_->inputBufferQueue.Dequeue();
     std::shared_lock<std::shared_mutex> codecLock(videoDecContext_->codecMutex);
     /**
@@ -1289,11 +1295,10 @@ target_link_libraries(sample PUBLIC libnative_media_vdec.so)
     - bufferAddr：回调buffer对应的地址，可以通过[OH_AVBuffer_GetAddr](../../reference/apis-avcodec-kit/capi-native-avbuffer-h.md#oh_avbuffer_getaddr)接口获取回调buffer的虚拟地址。
 
     <!-- @[decoder_output_buffer](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp)-->
-
-    ```c++
+    
+    ``` C++
     // 获取输出buffer。
     std::shared_ptr<CodecBufferInfo> bufferInfo = videoDecContext_->outputBufferQueue.Dequeue();
-    std::shared_lock<std::shared_mutex> codecLock(videoDecContext_->codecMutex);
     // 开发者可根据业务需要，对输出数据进行送显/保存/释放处理。
     ```
 
