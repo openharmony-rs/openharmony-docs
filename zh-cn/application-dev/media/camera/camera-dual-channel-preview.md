@@ -115,7 +115,7 @@
    }
    ```
 
-   通过 [image.Component](../../reference/apis-image-kit/arkts-apis-image-i.md#component9) 解析图片buffer数据参考：
+   通过[image.Component](../../reference/apis-image-kit/arkts-apis-image-i.md#component9)解析图片buffer数据参考：
 
    > **注意：**
    >

@@ -268,8 +268,8 @@
        longitude: 0,
        altitude: 0
      };
-     if (captureLocation != undefined) {
-       captureLocationDefault = captureLocation;
+     if (captureLocation == undefined) {
+       captureLocation = captureLocationDefault;
      }
      let settings: camera.PhotoCaptureSetting = {
        quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,  // 设置图片质量高。
@@ -428,8 +428,8 @@
   
   ``` TypeScript
   // 监听拍照开始。
-  photoOutput.on('captureStartWithInfo', (err: BusinessError, captureStartInfo: camera.CaptureStartInfo): void => {
-    Logger.info(TAG, `photoOutputCallBack captureStartWithInfo success: ${JSON.stringify(captureStartInfo)}`);
+  photoOutput.on('captureStart', (err: BusinessError, captureStartInfo: camera.CaptureStartInfo): void => {
+    Logger.info(TAG, `photoOutputCallBack captureStart success: ${JSON.stringify(captureStartInfo)}`);
   });
   ```
 
