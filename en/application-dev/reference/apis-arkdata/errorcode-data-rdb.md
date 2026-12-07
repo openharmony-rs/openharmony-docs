@@ -5,7 +5,7 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=9683a883586b7a960ffdae0a98b13e23ad99c498 translatedAt=2026-09-15T11:38:09.564Z pushedAt=2026-09-16T07:50:15.708Z -->
+<!-- md-trans-meta sourceCommit=9beee821206b52cfcbffa3d9e6aba336352dba82 translatedAt=2026-12-01T01:32:49.780Z pushedAt=2026-12-04T08:49:48.845Z nl=1 -->
 
 > **NOTE**
 >
@@ -584,12 +584,32 @@ This error code is reported if the database operation violates the constraint ru
 
 **Possible Causes**
 
-1. The data write operation violates the constraints on the database integrity.
-2. See SQLITE_CONSTRAINT.
+When data is written or updated by calling APIs such as [insert](arkts-apis-data-relationalStore-RdbStore.md#insert), [update](arkts-apis-data-relationalStore-RdbStore.md#update), [batchInsert](arkts-apis-data-relationalStore-RdbStore.md#batchinsert), or [executeSql](arkts-apis-data-relationalStore-RdbStore.md#executesql), the data violates the integrity constraint of the database. Common scenarios include:
+
+1. **NOT NULL** constraint conflict: a NULL value is inserted into or updated to a column declared as NOT NULL.
+2. **UNIQUE** constraint conflict: a value that duplicates existing data is inserted into or updated to a column declared as UNIQUE.
+3. **PRIMARY KEY** constraint conflict: a value that duplicates existing data is inserted into a primary key column. For an auto-increment primary key column using `INTEGER PRIMARY KEY AUTOINCREMENT`, this conflict is also triggered if an existing value is explicitly specified for insertion.
+4. **CHECK** constraint conflict: the inserted or updated value does not satisfy the CHECK condition defined on the column. For example, if `CHECK(age > 0)` is defined on a column, this error is reported when a negative `age` is inserted.
+5. **FOREIGN KEY** constraint conflict: the inserted or updated data references a foreign key value that does not exist in the parent table, or a foreign key reference exists in the child table when data in the parent table is deleted or updated.
+6. See the related error scenarios of **SQLITE_CONSTRAINT**.
 
 **Solution**
 
-Check whether the data to be inserted or updated violates the constraints.
+1. Confirm whether there is a log print ending with `constraint failed` around the time the problem occurred. This log usually indicates the specific constraint type and the involved table name and column name.
+   - Yes: Go to the corresponding step based on the constraint type indicated in the log.
+   - No: Go to step 2.
+2. Troubleshoot the NOT NULL constraint conflict: Check the data passed to [insert](arkts-apis-data-relationalStore-RdbStore.md#insert) or [update](arkts-apis-data-relationalStore-RdbStore.md#update) in the business code, and confirm whether the column declared as NOT NULL is omitted or assigned NULL.
+   - Yes: Ensure that the NOT NULL column has a valid non-NULL value, then execute the write.
+   - No: Proceed to the next step.
+3. Troubleshoot unique constraint and primary key constraint conflicts: Check whether the value of the UNIQUE column or primary key column in the data to be written duplicates the existing data in the table. For an auto-increment primary key column of `INTEGER PRIMARY KEY AUTOINCREMENT`, confirm whether an existing value is explicitly specified.
+   - Yes: Use a different value, or delete the conflicting existing data first and then write. For an auto-increment primary key column, it is recommended not to explicitly specify the primary key value during insertion, and let the database assign it automatically.
+   - No: Proceed to the next step.
+4. Troubleshoot check constraint conflicts: Check whether the value to be written satisfies the CHECK condition expression in the table definition.
+   - Yes: Adjust the value to one that satisfies the CHECK condition.
+   - No: Proceed to the next step.
+5. Troubleshoot foreign key constraint conflicts: Confirm that the inserted foreign key value exists in the parent table; when deleting or updating data in the parent table, confirm whether any child table data still references the row.
+   - Yes: First insert the corresponding data into the parent table, or first handle the referencing data in the child table (delete or update the child table reference), and then operate on the parent table.
+   - No: Check whether a constraint conflict exists in the trigger in the SQL statement, and adjust the trigger logic or data.
 
 ## 14800033 SQLite: Data Types Mismatch
 

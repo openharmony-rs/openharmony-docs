@@ -5,10 +5,10 @@
 <!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=81165a532e10b3d1517ed6f395ac6f3808130ce3 translatedAt=2026-09-15T10:36:03.878Z pushedAt=2026-09-16T07:50:15.658Z -->
+<!-- md-trans-meta sourceCommit=681425e0f7793aea3550e6c6aa7bfb23a1b8e8ff translatedAt=2026-12-01T01:14:07.701Z pushedAt=2026-12-04T08:49:48.787Z nl=1 -->
 
 ```c
-typedef struct {...} OH_Cursor
+typedef struct OH_Cursor {...} OH_Cursor
 ```
 
 ## Overview

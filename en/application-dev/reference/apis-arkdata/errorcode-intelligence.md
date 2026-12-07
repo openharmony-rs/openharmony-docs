@@ -5,8 +5,9 @@
 <!--Designer: @cuile44; @fysun17; @AnruiWang-->
 <!--Tester: @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=fae04e78fd8904ef3ffb66b71d408ca039141566 translatedAt=2026-12-01T01:32:36.716Z pushedAt=2026-12-04T08:49:48.839Z nl=1 -->
 
-> NOTE
+> **NOTE**
 >
 > This topic describes only module-specific error codes. For details about universal error codes, see [Universal Error Codes](../errorcode-universal.md).
 

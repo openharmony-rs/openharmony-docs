@@ -1,21 +1,22 @@
 # SwipeRefresher
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @fengluochenai-->
-<!--Designer: @YanSanzo-->
+<!--Owner: @song-song-song-->
+<!--Designer: @fenglinbailu-->
 <!--Tester: @ybhou1993-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=da592bfca4d7f6cca14fde552dddf38596520f69 translatedAt=2026-12-01T02:06:11.724Z pushedAt=2026-12-04T08:49:48.921Z nl=1 -->
 
 
 The swipe refresher is a component used to obtain and load content, typically with a pull-down gesture.
 
 > **NOTE**
 >
-> - This component and its child components are supported since API version 10. Updates will be marked with a superscript to indicate their earliest API version.
+> - This component and its child components are supported since API version 10. In later versions, new content is marked with a superscript to indicate the version in which it was initially introduced.
 >
-> - This component can be used only in the stage model.
+> - The interfaces of this module can be used only in the stage model.
 >
-> - If the **SwipeRefresher** component has [universal attributes](ts-component-general-attributes.md) and [universal events](ts-component-general-events.md) configured, the compiler toolchain automatically generates an additional \_\_Common\_\_ node and mounts the universal attributes and universal events on this node rather than the **SwipeRefresher** component itself. As a result, the configured universal attributes and universal events may fail to take effect or behave as intended. For this reason, avoid using universal attributes and events with the **SwipeRefresher** component.
+> - If **SwipeRefresher** sets [common attributes](ts-component-general-attributes.md) or [common events](ts-component-general-events.md), the compilation toolchain additionally generates a node named \_\_Common\_\_ and mounts the common attributes or common events on \_\_Common\_\_ instead of directly applying them to **SwipeRefresher** itself. This may cause the common attributes or common events set by the developer to fail to take effect or behave unexpectedly. Therefore, it is not recommended to set common attributes and common events for **SwipeRefresher**.
 
 
 ## Modules to Import
@@ -24,16 +25,15 @@ The swipe refresher is a component used to obtain and load content, typically wi
 import { SwipeRefresher } from '@kit.ArkUI';
 ```
 
-
 ## Child Components
 
 Not supported
 
 ## SwipeRefresher
 
-SwipeRefresher ({content?: ResourceStr, isLoading: boolean})
+SwipeRefresher({content?: ResourceStr, isLoading: boolean})
 
-Implements the pull-down refresh feature. When a user pulls down the page, it triggers a content loading operation, fetching new content from the data source and dynamically displaying it on the page.
+Implements the pull-down refresh function. When a user pulls down the page, it triggers a content loading operation, fetching new content from the data source and dynamically displaying it on the page.
 
 **Decorator**: @Component
 
@@ -46,10 +46,7 @@ Implements the pull-down refresh feature. When a user pulls down the page, it tr
 | Name| Type| Mandatory| Decorator| Description                                                                |
 | -------- | -------- | -------- | -------- |--------------------------------------------------------------------|
 | content | [ResourceStr](ts-types.md#resourcestr) | No| @Prop | Text displayed when the content is loaded.<br>The default value is an empty string.<br>**NOTE**<br>If the text length exceeds the column width, it will be truncated. The Resource type is supported since API version 20.  |
-| isLoading | boolean | Yes| \@Prop | Whether content is being loaded.<br> **true**: yes<br>**false**: no|
-
-## Events
-The [universal events](ts-component-general-events.md) are not supported.
+| isLoading | boolean | Yes | \@Prop | Whether the component is currently loading.<br> **true**: loading.<br> **false**: not loading. |
 
 ## Example
 This example demonstrates how setting the **content** parameter to empty or non-empty strings and toggling the **isLoading** parameter between **true** and **false** affects the loading effect.
@@ -78,4 +75,4 @@ struct Index {
 }
 ```
 
-
+![Snipaste_2023-07-24_11-35-40](figures/Snipaste_2023-07-24_11-35-40.gif)

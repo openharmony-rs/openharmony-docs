@@ -5,11 +5,11 @@
 <!--Designer: @lvcong_oh-->
 <!--Tester: @chenwan188; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=315af7fbe1ff3251dfebf4c4e58304dd13ed2f09 translatedAt=2026-09-15T11:50:19.005Z pushedAt=2026-09-16T07:50:15.717Z -->
+<!-- md-trans-meta sourceCommit=e00ab5c2b57f579cb4867b19fcf9a14ff798f125 translatedAt=2026-12-01T01:33:48.061Z pushedAt=2026-12-04T08:49:48.843Z nl=1 -->
 
 The **DataShareExtensionAbility** module provides data share services based on the ExtensionAbility.
 
->**NOTE**
+>**NOTE** 
 >
 > - The initial APIs of this module are supported since API version 9. Newly added APIs will be marked with a superscript to indicate their earliest API version.
 >
@@ -191,11 +191,9 @@ export default class DataShareExtAbility extends DataShareExtensionAbility {
     let recordOps : Record<string, Array<dataShare.UpdateOperation>> = operations;
     let results : Record<string, Array<number>> = {};
     let entries = Object.entries(recordOps);
-    for (let i = 0; i < entries.length; i++) {
-      let key = entries[i][0];
-      let values = entries[i][1];
+    entries.forEach(([key, values]) => {
       let result : number[] = [];
-      for (const value of values) {
+      values.forEach((value) => {
         rdbStore.update(TBL_NAME, value.values, value.predicates).then(async (rows) => {
           console.info('Update row count is ' + rows);
           result.push(rows);
@@ -203,9 +201,9 @@ export default class DataShareExtAbility extends DataShareExtensionAbility {
           console.error(`Failed to Update. Code: ${err.code}, message: ${err.message}`);
           result.push(-1)
         });
-      }
+      });
       results[key] = result;
-    }
+    });
     callback(null, results);
   }
 };

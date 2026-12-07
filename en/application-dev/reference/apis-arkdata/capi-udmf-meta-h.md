@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2afc0c253cc946d5c204ef91acf6c6d48c174c28 translatedAt=2026-09-15T11:23:48.946Z pushedAt=2026-09-16T07:50:15.700Z -->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:16:42.127Z pushedAt=2026-12-04T08:49:48.807Z nl=1 -->
 
 ## Overview
 
@@ -159,7 +159,7 @@ Declares the unified data types.
 | UDMF_META_POSTSCRIPT_PFB_FONT "com.adobe.postscript-pfb-font" | PostScript Font Binary font format.<br>This type belongs to **FONT**.<br>**Since**: 12|
 | UDMF_META_POSTSCRIPT_PFA_FONT "com.adobe.postscript-pfa-font" | Adobe Type 1 font format.<br>This type belongs to **FONT**.<br>**Since**: 12|
 | UDMF_META_OPENHARMONY_HDOC "openharmony.hdoc"                | Memo format defined for the system.<br>This type belongs to **COMPOSITE_OBJECT**.<br>**Since**: 12|
-| UDMF_META_OPENHARMONY_HINOTE "openharmony.hinote"            | Note format defined for the system.<br>This type belongs to **COMPOSITE_OBJECT**.        |
+| UDMF_META_OPENHARMONY_HINOTE "openharmony.hinote"            | Note data type defined for the system.<br>This type belongs to **COMPOSITE_OBJECT**.<br>**Since:** 12         |
 | UDMF_META_OPENHARMONY_STYLED_STRING "openharmony.styled-string" | Style string type defined for the system.<br>This type belongs to **COMPOSITE_OBJECT**.<br>**Since**: 12|
 | UDMF_META_OPENHARMONY_WANT "openharmony.want"                | Want defined for the system.<br>This type belongs to **OBJECT**.<br>**Since**: 12 |
 | UDMF_META_GENERAL_FILE_URI "general.file-uri"                | File address type.<br>This type belongs to **TEXT**.<br>**Since**: 13         |

@@ -1,12 +1,13 @@
 # Property Animation (animation)
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @CCFFWW-->
-<!--Designer: @CCFFWW-->
+<!--Owner: @hehongyang3-->
+<!--Designer: @hehongyang3-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=e29294c28dca53e5cb83ba6fc7a9c2bf8dc27e4e translatedAt=2026-12-01T02:16:52.938Z pushedAt=2026-12-04T08:49:48.937Z nl=1 -->
 
-With property animations, you can animate changes to certain component properties, such as [width](ts-universal-attributes-size.md#width), [height](ts-universal-attributes-size.md#height), [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [opacity](ts-universal-attributes-opacity.md#opacity), [scale](ts-universal-attributes-transformation.md#scale), [rotate](ts-universal-attributes-transformation.md#rotate) and [translate](ts-universal-attributes-transformation.md#translate). In an animation that involves layout (for example, width and height) changes, a component's content (such as text and [canvas](ts-components-canvas-canvas.md) content) is changed straight to the final state. To enable the content to change with the width and height during the animation process, you can use the [renderFit](ts-universal-attributes-renderfit.md#renderfit) attribute.
+When certain universal attributes of a component change, if no animation is set, the attribute values will jump directly to the target values. Attribute animation can be used to achieve a gradient transition effect, making UI changes more natural and smooth. Supported attributes include [width](ts-universal-attributes-size.md#width), [height](ts-universal-attributes-size.md#height), [backgroundColor](ts-universal-attributes-background.md#backgroundcolor), [opacity](ts-universal-attributes-opacity.md#opacity), [scale](ts-universal-attributes-transformation.md#scale), [rotate](ts-universal-attributes-transformation.md#rotate), [translate](ts-universal-attributes-transformation.md#translate), and others. For animations of attributes that change the layout (such as width and height), the content usually jumps directly to the final state, for example, text or content in [Canvas](ts-components-canvas-canvas.md). If you want the content to follow the width and height changes, you can use the [renderFit](ts-universal-attributes-renderfit.md#renderfit) attribute for configuration.
 
 > **NOTE**
 >
@@ -16,13 +17,14 @@ With property animations, you can animate changes to certain component propertie
 
 animation(value:AnimateParam): T
 
-Sets a property animation for the component.
+Sets a property animation for the component. When the universal attributes of the component change, the attribute change process is gradually transitioned based on the configuration in the **AnimateParam** parameter.
 
 > **NOTE**
 >
->  - When a single page contains a large number of components with animations, use [renderGroup](ts-universal-attributes-image-effect.md#rendergroup10) to minimize frame freezing and improve animation performance. For best practices, see [Animation Usage Guide – Using RenderGroup](https://developer.huawei.com/consumer/en/doc/best-practices/bpta-fair-use-animation#section1223162922415).
+> - When dozens or more components with animation effects exist on a single page, the [renderGroup](ts-universal-attributes-image-effect.md#rendergroup10) method can be used to resolve the lag issue and improve animation performance. For best practices, see [Using renderGroup](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/arkts-animation-usage-guide#using-rendergroup) in Optimizing Animation Performance.
 >
->  - This API cannot be called within [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier).
+> - This API does not support being called in [attributeModifier](ts-universal-attributes-attribute-modifier.md#attributemodifier). Calling **animation** in **attributeModifier** will not produce an animation effect. To implement property change animation in **attributeModifier**, use [explicit animation](ts-explicit-animation.md) (animateTo) instead.
+> - It takes effect only for some universal properties (including **width**, **height**, **backgroundColor**, **opacity**, **scale**, **rotate**, **translate**, and so on). For animations that change layout-related properties (such as width and height), the component content (such as text or content in **Canvas**) usually jumps directly to the final state. To make the content transition smoothly as the width and height change, configure the [renderFit](ts-universal-attributes-renderfit.md#renderfit) property accordingly. It is recommended to set **renderFit** to a value such as **RenderFit.CENTER** or **RenderFit.TOP_LEFT** so that the content changes synchronously with the component size during the animation process.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -33,15 +35,15 @@ Sets a property animation for the component.
 **Parameters**
 | Name  | Type                               | Mandatory| Description                                   |
 | ----- | --------------------------------- | ---- | ------------------------------------- |
-| value | [AnimateParam](ts-explicit-animation.md#animateparam) | Yes   | Animation settings.                          |
+| value | [AnimateParam](ts-explicit-animation.md#animateparam) | Yes | Animation effect parameters. For details about the value range and meaning of each attribute, see [AnimateParam](ts-explicit-animation.md#animateparam). |
 
 **Return value**
 
 | Type| Description|
 | -------- | -------- |
-| T | Current component.|
+| T | Current component, used for chained calls. |
 
-Property animations only affect attributes that are specified before the **animation** API and do not affect properties of the component constructor.
+A property animation takes effect only on the attributes written before **animation**, producing a gradual transition effect. Attribute changes written after animation do not have a gradual animation effect but jump directly to the target value. Attributes of the component constructor (such as the **space** parameter of the **Column** constructor and the **initialIndex** parameter of the **List** constructor, which are passed in when the component is constructed) do not support animation effects. The animation takes effect only on attributes set through attribute methods (such as **.width()**, **.height()**, and **.backgroundColor()**).
 
 ```ts
 @Entry
@@ -72,6 +74,7 @@ struct AnimationExample {
         .margin(30)
         .width(this.widthSize) // Only effective if specified before the animation API.
         .height(this.heightSize) // Only effective if specified before the animation API.
+        // Configure an ease-out curve for the button size change, and play it three times.
         .animation({
           duration: 2000,
           curve: Curve.EaseOut,
@@ -127,6 +130,7 @@ struct AttrAnimationExample {
         })
         .margin(50)
         .rotate({ angle: this.rotateAngle })
+        // Configure a damping curve for the rotation angle change, start after a 500 ms delay, and play alternately in an infinite loop.
         .animation({
           duration: 1200,
           curve: Curve.Friction,

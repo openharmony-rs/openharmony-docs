@@ -6,7 +6,7 @@
 <!--Designer: @mgce1-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=67e03cb5f2694f739f98a438811ea6f4514e5238 translatedAt=2026-09-21T02:33:43.177Z pushedAt=2026-09-22T01:29:30.390Z -->
+<!-- md-trans-meta sourceCommit=0eadc7145d55448866af7053a7ca91be41222d24 translatedAt=2026-12-01T02:32:10.943Z pushedAt=2026-12-07T03:29:02.312Z nl=1 -->
 
 ## Overview
 
@@ -54,6 +54,7 @@ Defines the structs of the HiDebug module.
 | [HiDebug_CrashObjType](#hidebug_crashobjtype) | HiDebug_CrashObjType | Enumerates the data types of debugging information.|
 | [OH_HiDebug_ResourceType](#oh_hidebug_resourcetype) | OH_HiDebug_ResourceType | Enumerates the resource profiling types.|
 | [OH_HiDebug_MemListenerType](#oh_hidebug_memlistenertype) | OH_HiDebug_MemListenerType | Enumerates the memory listener callback types. Developers handle related logic based on the callback type. |
+| [OH_HiDebug_ProfilerStackTraceMode](#oh_hidebug_profilerstacktracemode) | OH_HiDebug_ProfilerStackTraceMode | Enumerates the call stack tracing modes. |
 
 ### Macros
 
@@ -137,14 +138,17 @@ Enumerates the error codes. They are used as the return status identifier for ea
 | HIDEBUG_RES_PROF_PERMISSION_DENIED = 11400420 | Insufficient resource profiling permission. The target process for resource profiling can only be the process that calls this API.<br>**Since**: 24|
 | HIDEBUG_RES_PROF_ALREADY_STARTED = 11400421 | Resource profiling is repeatedly started.<br>**Since**: 24|
 | HIDEBUG_RES_PROF_NOT_STARTED = 11400422 | Failed to stop resource profiling because it is not started.<br>**Since**: 24|
-| HIDEBUG_RES_PROF_PROCESS_OVERLIMIT = 11400423 | The number of resource profiling processes exceeds 4.<br>**Since**: 24|
+| HIDEBUG_RES_PROF_PROCESS_OVERLIMIT = 11400423 | The number of parallel processes for resource collection exceeds the limit. A maximum of 4 different applications can collect resources in parallel on the device, and a maximum of 2 processes can collect resources in parallel within an application.<br>**Since:** 24 |
 | HIDEBUG_RES_PROF_CONFLICT = 11400424 | Resource profiling conflicts with CLI tools or system collection tasks.<br>**Since**: 24|
 | HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION = 11400425 | Resource profiling automatically stopped due to the duration limit.<br>**Since**: 24|
-| HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED = 11400426 | The daily quota for resource profiling exceeded 10 times.<br>**Since**: 24|
-| HIDEBUG_RES_PROF_CPU_OVERLOADED = 11400427 | The system CPU is overloaded, with the CPU usage exceeding 70%.<br>**Since**: 24|
-| HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL = 11400428 | The available memory space is less than 15%.<br>**Since**: 24|
-| HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL = 11400429 | The available storage space is less than 15%.<br>**Since**: 24|
+| HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED = 11400426 | The daily quota for resource collection is exceeded. A maximum of 4 collections are allowed per day on the device, and a maximum of 2 collections are allowed per day per application.<br>**Since:** 24 |
+| HIDEBUG_RES_PROF_CPU_OVERLOADED = 11400427 | The CPU occupation rate of the device system exceeds 70%.<br>**Since:** 24 |
+| HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL = 11400428 | The available memory of the device system is less than 2GB.<br>**Since:** 24 |
+| HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL = 11400429 | The available storage space of the device system is less than the storage threshold, which is the greater of 3% of the total storage capacity and 15GB.<br>**Since:** 24 |
 | HIDEBUG_RES_PROF_FAILURE = 11400430 | Failed to start or stop resource profiling.<br>**Since**: 24|
+| HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_NESTING_DEPTH = 11400431 | The maximum asynchronous nesting depth parameter for resource collection is invalid.<br>**Since:** 26.0.1 |
+| HIDEBUG_RES_PROF_INVALID_MAX_ASYNC_TASK_STACK_DEPTH = 11400432 | The maximum asynchronous task stack depth parameter for resource collection is invalid.<br>**Since:** 26.0.1 |
+| HIDEBUG_RES_PROF_INVALID_STACK_TRACE_MODE = 11400433 | Invalid call stack tracing mode.<br>**Since:** 26.0.1 |
 
 ### HiDebug_TraceFlag
 
@@ -220,6 +224,9 @@ Enumerates the resource profiling types.
 | OH_RES_TYPE_NATIVE | Native memory.<br>**Since**: 24|
 | OH_RES_TYPE_GPU | GPU memory.<br>**Since**: 24|
 | OH_RES_TYPE_GLOBAL_HANDLE | Global handle.<br>**Since**: 24|
+| OH_RES_TYPE_DMA | DMA memory.<br>**Since:** 26.0.1 |
+| OH_RES_TYPE_ASHMEM | Anonymous shared memory.<br>**Since:** 26.0.1 |
+| OH_RES_TYPE_COMPOSITE_HEAP | Composite heap.<br>**Since:** 26.0.1 |
 
 ### OH_HiDebug_MemListenerType
 
@@ -238,6 +245,23 @@ Enumerates the memory listener callback types. Developers handle related logic b
 | OH_HIDEBUG_DO_NOTHING = 0 | No specific operation is performed. Only a notification callback is performed.<br>**Since:** 26.0.0|
 | OH_HIDEBUG_RUNNING_GC = 1 | Perform garbage collection (GC).<br>**Since:** 26.0.0|
 | OH_HIDEBUG_DUMP_SNAPSHOT = 2 | Export memory snapshot.<br>**Since:** 26.0.0|
+
+### OH_HiDebug_ProfilerStackTraceMode
+
+```c
+enum OH_HiDebug_ProfilerStackTraceMode
+```
+
+**Description**
+
+Enumerates the call stack tracing modes.
+
+**Since:** 26.0.1
+
+| Name | Description |
+| -- | -- |
+| OH_HIDEBUG_STACK_TRACE_KEEP_ALL = 0 | Keeps all call stack tracing, including the destroyed ones.<br>**Since:** 26.0.1 |
+| OH_HIDEBUG_STACK_TRACE_DISCARD_DESTROYED = 1 | Discards the destroyed call stack tracing.<br>**Since:** 26.0.1 |
 
 ## Macro Description
 

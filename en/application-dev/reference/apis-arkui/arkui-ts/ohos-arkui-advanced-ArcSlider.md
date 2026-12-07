@@ -5,12 +5,14 @@
 <!--Designer: @liyi0309-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=34139b640e7f5cff7ecd77a979f553b6821e37f2 translatedAt=2026-12-01T01:45:15.754Z pushedAt=2026-12-04T08:49:48.881Z nl=1 -->
 
 The **ArcSlider** component is designed for circular screens on wearables to quickly adjust settings, such as the volume and brightness.
 
 >  **NOTE**
 >
->  This component is supported since API version 18. Updates will be marked with a superscript to indicate their earliest API version.
+>  - This component is supported since API version 18. Updates will be marked with a superscript to indicate their earliest API version.
+>  - This component can be used on phones, PCs, 2-in-1 devices, tablets, TVs, and wearables. In API version 22 and earlier versions, a compilation warning will be reported when this component is used on phones, PCs, 2-in-1 devices, tablets, and TVs, but the component can still run properly.
 
 ## Modules to Import
 
@@ -45,7 +47,7 @@ The [universal events](ts-component-general-events.md) are not supported.
 
 ArcSlider({ options: ArcSliderOptions })
 
-Creates an **ArcSlider** instance. The input parameter is the configuration for the arc slider.
+Creates an **ArcSlider** instance. The input parameter is the arc slider configuration options.
 
 **Decorator**: @Component
 
@@ -53,7 +55,7 @@ Creates an **ArcSlider** instance. The input parameter is the configuration for 
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Circle
 
-**Parameters**
+**Parameters** 
 
 | Name   | Type                                 | Mandatory| Description                                                        |
 | ------- | ------------------------------------- | ---- | ------------------------------------------------------------ |
@@ -77,9 +79,9 @@ Defines the properties of the arc slider.
 | layoutOptions | [ArcSliderLayoutOptions](#arcsliderlayoutoptions) | No| Yes| Layout of the arc slider.<br>Default value: default values of all properties of [ArcSliderLayoutOptions](#arcsliderlayoutoptions)<br>**Decorator**: @Trace|
 | styleOptions | [ArcSliderStyleOptions](#arcsliderstyleoptions) | No| Yes| Style of the arc slider.<br>Default value: default values of all properties of [ArcSliderStyleOptions](#arcsliderstyleoptions)<br>**Decorator**: @Trace|
 | digitalCrownSensitivity | [CrownSensitivity](ts-appendix-enums.md#crownsensitivity18) | No| Yes| Sensitivity to the digital crown rotation.<br>Default value: **CrownSensitivity.MEDIUM**<br>**Decorator**: @Trace|
-| onTouch | [ArcSliderTouchHandler](#arcslidertouchhandler) | No| Yes| Callback invoked to notify the application when the arc slider is touched.<br>Default value: If this parameter is not provided, no callback will be invoked.<br>**Decorator**: @Trace|
-| onChange | [ArcSliderChangeHandler](#arcsliderchangehandler) | No| Yes| Callback invoked to notify the application when the progress value of the arc slider changes.<br>Default value: If this parameter is not provided, no callback will be invoked.<br>**Decorator**: @Trace|
-| onEnlarge | [ArcSliderEnlargeHandler](#arcsliderenlargehandler) | No| Yes| Callback invoked to notify the application when the arc slider is enlarged or reduced.<br>Default value: If this parameter is not provided, no callback will be invoked.<br>**Decorator**: @Trace|
+| onTouch | [ArcSliderTouchHandler](#arcslidertouchhandler) | No | Yes | Callback triggered when the arc slider is touched.<br/>Default value: No callback if not passed.<br/>**Decorator:** @Trace |
+| onChange | [ArcSliderChangeHandler](#arcsliderchangehandler) | No | Yes | Callback triggered when the progress value of the arc slider changes.<br/>Default value: No callback if not passed.<br/>**Decorator:** @Trace |
+| onEnlarge | [ArcSliderEnlargeHandler](#arcsliderenlargehandler) | No | Yes | Callback triggered when the arc slider zooms in or out.<br/>Default value: No callback if not passed.<br/>**Decorator:** @Trace |
 
 ### constructor
 
@@ -95,7 +97,7 @@ A constructor used to create an **ArcSliderOptions** instance.
 
 | Name | Type                                                        | Mandatory| Description                        |
 | ------- | ------------------------------------------------------------ | ---- | ---------------------------- |
-| options | [ArcSliderOptionsConstructorOptions](#arcslideroptionsconstructoroptions) | No  | Constructor information for **ArcSliderOptions**.|
+| options | [ArcSliderOptionsConstructorOptions](#arcslideroptionsconstructoroptions) | No | Constructor information of **ArcSliderOptions**. When it is not passed in, each sub-attribute of **ArcSliderOptions** takes its default value. |
 
 ## ArcSliderValueOptions
 
@@ -113,7 +115,7 @@ Defines the value of the arc slider.
 | ----- | ------ | ---- | ---------- | ------------------------------------------------------------ |
 | progress | number | No  | Yes    | Current progress.<br>Default value: same as the value of **min**.<br>**Decorator**: @Trace|
 | min   | number | No  | Yes    | Minimum value.<br>Default value: **0**.<br>**Decorator**: @Trace           |
-| max   | number | No  | Yes    | Maximum value.<br>Default value: **100**<br>**NOTE**<br>If the value of **min** is greater than or equal to that of **max**, **min** is set to **0** and **max** **100**.<br>If the value is not within the [min, max] range, the value of **min** or **max** is used, whichever is closer.<br>**Decorator**: @Trace|
+| max   | number | No   | Yes     | Maximum value.<br />Default value: **100**<br />**NOTE**<br/>When an abnormal situation occurs where **min** >= **max**, **min** takes the default value **0** and **max** takes the default value **100**.<br/>When **progress** is not within the range of [min, max], the nearest boundary value is taken: if **progress** is less than **min**, **min** is taken; if **progress** is greater than **max**, **max** is taken.<br/>**Decorator:** @Trace |
 
 ### constructor
 
@@ -129,7 +131,7 @@ A constructor used to create an **ArcSliderValueOptions** instance.
 
 | Name | Type                                                        | Mandatory| Description                             |
 | ------- | ------------------------------------------------------------ | ---- | --------------------------------- |
-| options | [ArcSliderValueOptionsConstructorOptions](#arcslidervalueoptionsconstructoroptions) | No  | Constructor information for **ArcSliderValueOptions**.|
+| options | [ArcSliderValueOptionsConstructorOptions](#arcslidervalueoptionsconstructoroptions) | No | Construction information of **ArcSliderValueOptions**. When not passed in, each sub-attribute of **ArcSliderValueOptions** takes its default value. |
 
 ## ArcSliderLayoutOptions
 
@@ -145,7 +147,7 @@ Defines the layout of the arc slider.
 
 | Name    | Type                                   | Read-Only| Optional| Description                                                        |
 | -------- | --------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| reverse  | boolean                                 | No  | Yes  | Whether the value range of the arc slider is reversed. **false**: top-to-bottom sliding.<br>**true** (default): bottom-to-top sliding.<br>**Decorator**: @Trace|
+| reverse  | boolean                                 | No   | Yes   | Whether to reverse the sliding direction of the arc slider. The value **false** means sliding from top to bottom.<br />Default value: **true**, meaning sliding from bottom to top.<br/>**Decorator:** @Trace |
 | position | [ArcSliderPosition](#arcsliderposition) | No  | Yes  | Position of the arc slider on the screen.<br>Default value: **ArcSliderPosition.RIGHT**<br>**Decorator**: @Trace|
 
 ### constructor
@@ -162,7 +164,7 @@ A constructor used to create an **ArcSliderLayoutOptions** instance.
 
 | Name | Type                                                        | Mandatory| Description                              |
 | ------- | ------------------------------------------------------------ | ---- | ---------------------------------- |
-| options | [ArcSliderLayoutOptionsConstructorOptions](#arcsliderlayoutoptionsconstructoroptions) | No  | Construction information for **ArcSliderLayoutOptions**.|
+| options | [ArcSliderLayoutOptionsConstructorOptions](#arcsliderlayoutoptionsconstructoroptions) | No | Construction information of **ArcSliderLayoutOptions**. When not passed in, each sub-attribute of **ArcSliderLayoutOptions** takes its default value. |
 
 ## ArcSliderStyleOptions
 
@@ -182,7 +184,7 @@ Defines the style of the arc slider.
 | activeTrackThickness | number | No  | Yes  | Stroke width of the arc slider when it is in an enlarged state, in vp.<br>Default value: **24**<br>Value range: [24, 36]. If the value is invalid, the default value is used.<br>**Decorator**: @Trace|
 | trackColor           | string | No  | Yes  | Background color of the stroke.<br>Default value: **#33FFFFFF**<br>**Decorator**: @Trace|
 | selectedColor        | string | No  | Yes  | Highlight color of the stroke.<br>Default value: **#FF5EA1FF**<br>**Decorator**: @Trace|
-| trackBlur            | number | No  | Yes  | Blur effect applied to the stroke background, in vp.<br>Default value: **20**<br>If a value less than 0 is set, the default is used.<br>**Decorator**: @Trace|
+| trackBlur            | number | No   | Yes   | Stroke background blur value, in vp.<br />Default value: **20**<br/>Value range: [0, +∞). If the value is invalid, the default value is used.<br/>**Decorator:** @Trace |
 
 ### constructor
 
@@ -198,7 +200,7 @@ A constructor used to create an **ArcSliderStyleOptions** instance.
 
 | Name | Type                                                        | Mandatory| Description                             |
 | ------- | ------------------------------------------------------------ | ---- | --------------------------------- |
-| options | [ArcSliderStyleOptionsConstructorOptions](#arcsliderstyleoptionsconstructoroptions) | No  | Constructor information for **ArcSliderStyleOptions**.|
+| options | [ArcSliderStyleOptionsConstructorOptions](#arcsliderstyleoptionsconstructoroptions) | No | Construction information of **ArcSliderStyleOptions**. When not passed in, each sub-attribute of **ArcSliderStyleOptions** takes its default value. |
 
 ## ArcSliderPosition
 
@@ -217,7 +219,7 @@ Defines the position of the arc slider on the screen.
 
 type ArcSliderTouchHandler = (event: TouchEvent) => void
 
-Defines the callback invoked to notify the application when the arc slider is touched.
+Triggered when the arc slider is touched.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -233,7 +235,7 @@ Defines the callback invoked to notify the application when the arc slider is to
 
 type ArcSliderChangeHandler = (progress: number) => void
 
-Defines the callback invoked to notify the application when the progress value of the arc slider changes.
+Triggered when the progress value of the arc slider changes.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -249,7 +251,7 @@ Defines the callback invoked to notify the application when the progress value o
 
 type ArcSliderEnlargeHandler = (isEnlarged: boolean) => void
 
-Defines the callback invoked to notify the application when the arc slider is enlarged or reduced.
+Triggered when the arc slider is enlarged or shrunk.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -275,9 +277,9 @@ Defines the constructor information for **ArcSliderOptions**.
 | layoutOptions           | [ArcSliderLayoutOptions](#arcsliderlayoutoptions)           | No  | Yes  | Layout of the arc slider.<br>Default value: default values of all properties of [ArcSliderLayoutOptions](#arcsliderlayoutoptions)|
 | styleOptions            | [ArcSliderStyleOptions](#arcsliderstyleoptions)             | No  | Yes  | Style of the arc slider.<br>Default value: default values of all properties of [ArcSliderStyleOptions](#arcsliderstyleoptions)|
 | digitalCrownSensitivity | [CrownSensitivity](ts-appendix-enums.md#crownsensitivity18) | No  | Yes  | Sensitivity to the digital crown rotation.<br>Default value: **CrownSensitivity.MEDIUM**  |
-| onTouch                 | [ArcSliderTouchHandler](#arcslidertouchhandler)             | No  | Yes  | Callback invoked to notify the application when the arc slider is touched.<br>Default value: If this parameter is not provided, no callback will be invoked.|
-| onChange                | [ArcSliderChangeHandler](#arcsliderchangehandler)           | No  | Yes  | Callback invoked to notify the application when the progress value of the arc slider changes.<br>Default value: If this parameter is not provided, no callback will be invoked.|
-| onEnlarge               | [ArcSliderEnlargeHandler](#arcsliderenlargehandler)         | No  | Yes  | Callback invoked to notify the application when the arc slider is enlarged or reduced.<br>Default value: If this parameter is not provided, no callback will be invoked.|
+| onTouch                 | [ArcSliderTouchHandler](#arcslidertouchhandler)             | No   | Yes   | Callback triggered when the arc slider is touched.<br/>Default value: No callback if not passed. |
+| onChange                | [ArcSliderChangeHandler](#arcsliderchangehandler)           | No   | Yes   | Callback triggered when the progress value of the arc slider changes.<br/>Default value: No callback if not passed. |
+| onEnlarge               | [ArcSliderEnlargeHandler](#arcsliderenlargehandler)         | No   | Yes   | Callback triggered when the arc slider is zoomed in or out.<br/>Default value: No callback if not passed. |
 
 ## ArcSliderValueOptionsConstructorOptions
 
@@ -291,11 +293,11 @@ Defines the constructor information for **ArcSliderValueOptions**.
 | ----- | ------ | ---- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | progress | number | No  | Yes | Current progress.<br>Default value: same as the value of **min**.          |
 | min   | number | No  | Yes | Minimum value.<br>Default value: **0**.                                 |
-| max   | number | No  | Yes | Maximum value.<br>Default value: **100**<br>**NOTE**<br>If the value of **min** is greater than or equal to that of **max**, **min** is set to **0** and **max** **100**.<br>If the value is not within the [min, max] range, the value of **min** or **max** is used, whichever is closer.|
+| max   | number | No   | Yes  | Maximum value.<br />Default value: **100**<br />**NOTE**<br/>When an abnormal situation occurs where **min** >= **max**, **min** takes the default value **0** and **max** takes the default value **100**.<br/>When **progress** is not within the [min, max] range, the nearest boundary value is taken: if **progress** is less than **min**, **min** is taken; if **progress** is greater than **max**, **max** is taken. |
 
 ## ArcSliderLayoutOptionsConstructorOptions
 
-Defines the construction information for **ArcSliderLayoutValueOptions**.
+Defines the construction information of **ArcSliderLayoutOptions**.
 
 **Atomic service API**: This API can be used in atomic services since API version 18.
 
@@ -303,7 +305,7 @@ Defines the construction information for **ArcSliderLayoutValueOptions**.
 
 | Name    | Type                                   | Read-Only| Optional| Description                                                        |
 | -------- | --------------------------------------- | ---- | ---- | ------------------------------------------------------------ |
-| reverse  | boolean                                 | No  | Yes  | Whether the value range of the arc slider is reversed.<br>Default value: **true** (swipe from bottom to top)|
+| reverse  | boolean                                 | No   | Yes   | Sliding direction of the arc slider. The value **false** indicates sliding from top to bottom.<br />Default value: **true**, indicating sliding from bottom to top |
 | position | [ArcSliderPosition](#arcsliderposition) | No  | Yes  | Position of the arc slider on the screen.<br>Default value: **ArcSliderPosition.RIGHT**|
 
 ## ArcSliderStyleOptionsConstructorOptions
@@ -320,7 +322,7 @@ Defines the constructor information for **ArcSliderStyleOptions**.
 | activeTrackThickness | number | No  | Yes  | Stroke width of the arc slider when it is in an enlarged state, in vp.<br>Default value: **24**<br>Value range: [24, 36]. If the value is invalid, the default value is used.|
 | trackColor           | string | No  | Yes  | Background color of the stroke.<br>Default value: **#33FFFFFF**                     |
 | selectedColor        | string | No  | Yes  | Highlight color of the stroke.<br>Default value: **#FF5EA1FF**                     |
-| trackBlur            | number | No  | Yes  | Blur effect applied to the stroke background, in vp.<br>Default value: **20**<br>If a value less than 0 is set, the default is used.|
+| trackBlur            | number | No   | Yes   | Stroke background blur value, in vp.<br />Default value: **20**<br/>Value range: [0, +∞), abnormal values are handled as default values. |
 
 ## Example
 
@@ -364,24 +366,30 @@ struct ArcSliderExample {
   valueOptions: ArcSliderValueOptions = new ArcSliderValueOptions(this.valueOptionsConstructorOptions);
   layoutOptions: ArcSliderLayoutOptions = new ArcSliderLayoutOptions(this.layoutOptionsConstructorOptions);
   styleOptions: ArcSliderStyleOptions = new ArcSliderStyleOptions(this.styleOptionsConstructorOptions);
+  // Configure the complete ArcSlider options: value, layout, style, crown sensitivity, and touch/change/zoom-in event callbacks.
   arcSliderOptionsConstructorOptions: ArcSliderOptionsConstructorOptions = {
     valueOptions: this.valueOptions,
     layoutOptions: this.layoutOptions,
     styleOptions: this.styleOptions,
-    digitalCrownSensitivity:CrownSensitivity.LOW,
+    digitalCrownSensitivity: CrownSensitivity.LOW,
     onTouch: (event: TouchEvent) => {
+      // ...
     },
     onChange: (progress: number) => {
+      // ...
     },
     onEnlarge: (isEnlarged: boolean) => {
+      // ...
     }
   };
   arcSliderOptions: ArcSliderOptions = new ArcSliderOptions(this.arcSliderOptionsConstructorOptions);
 
   build() {
     Column() {
-      ArcSlider({ options: this.arcSliderOptions })}
-      .width('100%')
+      // Create the ArcSlider component and pass in the configuration options.
+      ArcSlider({ options: this.arcSliderOptions })
+    }
+    .width('100%')
   }
 }
 ```

@@ -1,22 +1,25 @@
 # FoldSplitContainer
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @fenglinbailu-->
-<!--Designer: @lanshouren-->
+<!--Owner: @fenglinbailu; @song-song-song-->
+<!--Designer: @fenglinbailu-->
 <!--Tester: @liuli0427-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=814c7cb9af37d443e12a84b71f28815df508c584 translatedAt=2026-07-29T03:02:24.994Z pushedAt=2026-08-04T02:46:54.356Z -->
+<!-- md-trans-meta sourceCommit=da592bfca4d7f6cca14fde552dddf38596520f69 translatedAt=2026-12-01T01:56:41.759Z pushedAt=2026-12-04T08:49:48.899Z nl=1 -->
+
 
 The **FoldSplitContainer** component implements split-screen layout, providing region control for two-panel and three-panel layouts on foldable screens in the expanded state (device fully unfolded), hover state (device half-folded), and folded state (device fully folded). It is suitable for responsive layout adaptation scenarios in foldable screen apps, helping developers implement intelligent split-panel layouts across multiple screen states and improving user experience. For details about fold status, see [display.FoldStatus](../js-apis-display.md#foldstatus10).
 
+
 > **NOTE**
 >
-> - This component is supported since API version 12. Updates will be marked with a superscript to indicate their earliest API version.
+> - This component is supported since API version 12. New APIs added in later versions are marked with a superscript to indicate their initial version.
 >
 > - The APIs of this module can be used only in the stage model.
 >
-> - When the window width is less than or equal to 600 vp, the split-screen layout is used by default. When the window width is greater than 600 vp, an expanded area can be supported in addition to the top-bottom split. When the window width is greater than 600 vp and the device is in landscape half-folded state, the hover state layout can be triggered. In the hover state layout, the crease area is avoided and the expanded area cannot cross the crease area. In the hover state, you can set not to display the expanded area. For details, see [Examples](#examples).
+> - When the window width is less than or equal to 600 vp, the component defaults to two-pane layout. When the window width is greater than 600 vp, an extension area can be supported in addition to the upper and lower panes. When the window width is greater than 600 vp, hover state layout can be triggered in half-fold landscape mode. In hover state layout, avoidance of the fold crease area is added, and the extension area cannot extend throughout the fold crease area. In the hover state, the extension area can be set not to be displayed. For details, see [Examples](#examples).
+>
+> - If [universal attributes](ts-component-general-attributes.md) or [universal events](ts-component-general-events.md) are set for **FoldSplitContainer**, the compilation toolchain additionally generates a node named \_\_Common\_\_ and mounts the universal attributes or universal events on \_\_Common\_\_ instead of directly applying them to **FoldSplitContainer** itself. This may cause the universal attributes or universal events set by the developer to fail to take effect or to behave unexpectedly. Therefore, it is not recommended to set universal attributes and universal events for **FoldSplitContainer**.
 
 ## Modules to Import
 
@@ -107,7 +110,7 @@ Defines an event handler for hover state changes.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |

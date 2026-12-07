@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=2afc0c253cc946d5c204ef91acf6c6d48c174c28 translatedAt=2026-09-15T13:52:38.004Z pushedAt=2026-09-16T07:50:15.756Z -->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:38:26.952Z pushedAt=2026-12-04T08:49:48.857Z nl=1 -->
 
 A uniform data type (UTD) is a specification used in the Unified Data Management Framework (UDMF) to identify and describe data types, supporting cross-application data exchange. This module provides capabilities to register and unregister UTDs.
 

@@ -2,9 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @jcwen-->
-<!--Designer: @junathuawei1; @zph000-->
+<!--Designer: @xuexuexuehc-->
 <!--Tester: @lj_liujing; @yippo; @logic42-->
 <!--Adviser: @ge-yafang-->
+<!-- md-trans-meta sourceCommit=d92e24eb4c0dc856d7d28c1028e05b77d433889d translatedAt=2026-12-01T01:16:09.444Z pushedAt=2026-12-04T08:49:48.801Z nl=1 -->
 
 ## Overview
 
@@ -71,3 +72,4 @@ Enumerates the status codes returned when data is obtained asynchronously.
 | UDMF_DATA_NOT_FOUND     | No data is obtained.        |
 | UDMF_SYNC_FAILED        | An error occurs during data synchronization.|
 | UDMF_COPY_FILE_FAILED   | Failed to copy the file.|
+

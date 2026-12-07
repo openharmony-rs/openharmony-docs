@@ -6,7 +6,7 @@
 <!--Designer: @autojuan-->
 <!--Tester: @tinygreyy-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=0a95cd1273144a621a30581e6795a956395abedc translatedAt=2026-08-26T06:21:48.150Z pushedAt=2026-08-26T09:20:29.337Z -->
+<!-- md-trans-meta sourceCommit=c0407badd54cfeed064ddf6ffc93ef462c3dd3c4 translatedAt=2026-12-01T02:12:07.783Z pushedAt=2026-12-04T08:49:48.927Z nl=1 -->
 
 The **InterstitialDialogAction** component is a dialog box used in atomic services to temporarily display information that requires user attention or actions to be taken while maintaining the current context. Users can trigger corresponding callback actions by clicking different areas of the dialog box.
 
@@ -141,7 +141,6 @@ Sets the distance between the popup and the bottom in different scenario modes, 
 In this example, color values are assigned to the title and subtitle using two different parameter types; the close button is set to dark color; the title is set above the subtitle; and the distance type is set to the distance used when there is no menu bar.
 
 <!--code_no_check-->
-
 ```ts
 // ../entryability/EntryAbility
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -168,7 +167,7 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    // Main window is created, set main page for this ability
+    // Main window creation. Set the main page for this capability.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     windowStage.loadContent('pages/Index', (err) => {
@@ -205,24 +204,22 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageDestroy(): void {
-    // Main window is destroyed, release UI related resources
+    // Main window destruction. Release UI-related resources.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
   }
 
   onForeground(): void {
-    // Ability has brought to foreground
+    // Ability returns to foreground.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   }
 
   onBackground(): void {
-    // Ability has back to background
+    // Ability returns to background.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
   }
 }
 ```
-
 <!--code_no_check-->
-
 ```ts
 // Index.ets
 import { getDialogUIContext } from '../entryability/EntryAbility';
@@ -271,7 +268,6 @@ struct Index {
 In this example, color values are assigned to the title and subtitle using two different parameter types; the close button is set to light color; the title is set below the subtitle; and the distance type is set to the distance used when there is a menu bar.
 
 <!--code_no_check-->
-
 ```ts
 // ../entryability/EntryAbility
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
@@ -298,7 +294,7 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageCreate(windowStage: window.WindowStage): void {
-    // Main window is created, set main page for this ability
+    // Main window creation. Set the main page for this capability.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     windowStage.loadContent('pages/Index', (err) => {
@@ -335,24 +331,22 @@ export default class EntryAbility extends UIAbility {
   }
 
   onWindowStageDestroy(): void {
-    // Main window is destroyed, release UI related resources
+    // Main window destruction. Release UI-related resources.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
   }
 
   onForeground(): void {
-    // Ability has brought to foreground
+    // Ability returns to foreground.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onForeground');
   }
 
   onBackground(): void {
-    // Ability has back to background
+    // Ability returns to background.
     hilog.info(0x0000, 'testTag', '%{public}s', 'Ability onBackground');
   }
 }
 ```
-
 <!--code_no_check-->
-
 ```ts
 // Index.ets
 import { getDialogUIContext } from '../entryability/EntryAbility';
