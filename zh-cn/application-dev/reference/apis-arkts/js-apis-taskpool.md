@@ -566,7 +566,7 @@ executeDelayed(delayTime: number, task: Task, priority?: Priority): Promise\<Obj
 
 | 参数名       | 类型          | 必填 | 说明                 |
 | ----------- | ------------- | ---- | -------------------- |
-| delayTime   | number        | 是   | 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值），超过上限时溢出为负数，会导致报错10200028。  |
+| delayTime   | number        | 是   | 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值）。  |
 | task        | [Task](#task) | 是   | 需要延时执行的任务。 |
 | priority    | [Priority](#priority)       | 否   | 延时执行的任务的优先级，该参数默认值为taskpool.Priority.MEDIUM。 |
 
@@ -626,7 +626,7 @@ executeDelayed任务的类型校验与GenericsTask的构造类型相关联，参
 
 | 参数名       | 类型          | 必填 | 说明                 |
 | ----------- | ------------- | ---- | -------------------- |
-| delayTime   | number        | 是   | 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值），超过上限时溢出为负数，会导致报错10200028。  |
+| delayTime   | number        | 是   | 延时时间。单位：ms。delayTime值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值）。  |
 | task        | [GenericsTask](#genericstask13)\<A, R> | 是   | 需要延时执行的泛型任务。 |
 | priority    | [Priority](#priority)       | 否   | 延时执行的任务的优先级，默认值为taskpool.Priority.MEDIUM。 |
 
@@ -688,7 +688,7 @@ executePeriodically(period: number, task: Task, priority?: Priority): void
 
 | 参数名       | 类型          | 必填  | 说明                 |
 | -----------  | ------------- | ----- | -------------------- |
-| period       | number        | 是    | 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值），超过上限时溢出为负数，会导致报错10200028。  |
+| period       | number        | 是    | 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值）。  |
 | task         | [Task](#task) | 是    | 需要周期执行的任务。 |
 | priority     | [Priority](#priority) | 否   | 周期执行的任务的优先级，该参数默认值为taskpool.Priority.MEDIUM。 |
 
@@ -764,7 +764,7 @@ executePeriodically任务的类型校验与GenericsTask的构造类型相关联�
 
 | 参数名       | 类型          | 必填  | 说明                 |
 | -----------  | ------------- | ----- | -------------------- |
-| period       | number        | 是    | 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值），超过上限时溢出为负数，会导致报错10200028。  |
+| period       | number        | 是    | 周期时长。单位：ms。period值必须要大于等于0。取值范围为[0, 2147483647]（即int32最大值）。  |
 | task         | [GenericsTask](#genericstask13)\<A, R> | 是    | 需要周期执行的泛型任务。 |
 | priority     | [Priority](#priority) | 否   | 周期执行的任务的优先级，该参数默认值为taskpool.Priority.MEDIUM。 |
 
