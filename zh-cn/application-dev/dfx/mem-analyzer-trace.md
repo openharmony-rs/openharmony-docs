@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`trace`是mem-analyzer工具的子命令（别名`tr`），用于分析OpenHarmony设备侧采集的htrace内存日志文件，帮助开发者分析定位内存泄漏问题。
+`trace`是[mem-analyzer工具](mem-analyzer-overview.md)的子命令（别名`tr`），用于分析OpenHarmony设备侧采集的htrace内存日志文件，帮助开发者分析定位内存泄漏问题。
 
 `trace`子命令的主要功能是解析htrace内存日志文件，提取调用栈信息，得到每个函数的内存占用情况，然后按函数进行聚合，识别出热点函数，生成上游调用者和下游被调用者等可视化分析报告。支持分析的资源类别见[参数列表](#参数列表)中`-c`参数。
 
@@ -58,7 +58,7 @@ trace子命令支持的参数及其功能如下：
 
 ## 使用示例
 
-当应用发生资源泄漏时，可通过[hiprofiler](hiprofiler.md#抓取指定进程native堆内存调用栈数据)抓取记录分配调用栈的htrace文件，然后使用`trace`子命令分析，得到包含Top函数的HTML分析报告来分析定位可疑泄漏点。
+当应用发生资源泄漏时，可通过[hiprofiler](hiprofiler.md#抓取指定进程native堆内存调用栈数据)抓取记录分配调用栈的htrace文件，或使用mem-analyzer的[profiler子命令](mem-analyzer-profiler.md)一键采集，然后使用`trace`子命令分析，得到包含Top函数的HTML分析报告来分析定位可疑泄漏点。
 
 ### 分析nativeheap内存
 

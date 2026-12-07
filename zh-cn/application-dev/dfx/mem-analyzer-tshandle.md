@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`tshandle`是mem-analyzer工具的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。跨语言内存日志同时记录native侧调用栈与ArkTS堆对象信息，其中ArkTS句柄指native侧通过NAPI（Node-API）机制持有ArkTS对象的引用，分为两类：
+`tshandle`是[mem-analyzer工具](mem-analyzer-overview.md)的子命令（别名`th`），用于分析OpenHarmony设备侧采集的跨语言内存日志文件（即三合一维测日志，ZIP格式），帮助开发者分析定位ArkTS句柄内存泄漏问题。跨语言内存日志同时记录native侧调用栈与ArkTS堆对象信息，其中ArkTS句柄指native侧通过NAPI（Node-API）机制持有ArkTS对象的引用，分为两类：
 
 - **GlobalHandle**：全局引用，对应通过NAPI接口（如`napi_create_reference`）创建的[napi_ref](../napi/use-napi-life-cycle.md#napi_ref)，需手动释放。
 - **LocalHandle**：局部引用，对应通过NAPI接口（如`napi_create_object`）创建的[napi_value](../napi/napi-data-types-interfaces.md#napi_value)。
@@ -61,7 +61,7 @@ tshandle子命令支持的参数及其功能如下：
 
 ## 使用示例
 
-当应用发生ArkTS句柄内存泄漏（如GlobalHandle未释放导致对象无法回收）时，可通过[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取记录句柄分配调用栈的跨语言内存日志文件，然后使用`tshandle`子命令分析，得到包含Top对象的HTML分析报告来分析定位可疑泄漏点。
+当应用发生ArkTS句柄内存泄漏（如GlobalHandle未释放导致对象无法回收）时，可通过[hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取记录句柄分配调用栈的跨语言内存日志文件，或使用mem-analyzer的[profiler子命令](mem-analyzer-profiler.md)一键采集，然后使用`tshandle`子命令分析，得到包含Top对象的HTML分析报告来分析定位可疑泄漏点。
 
 ### 分析句柄内存
 
