@@ -34,7 +34,7 @@ let numbers: number[] = [1, 2, 3, 4, 5];
 let strings: string[] = ['a', 'b', 'c'];
 let booleans: boolean[] = [true, false, true];
 
-// 使用泛型Array
+// 使用泛型 Array
 let numbers2: Array<number> = [1, 2, 3];
 let strings2: Array<string> = ['hello', 'world'];
 
@@ -46,7 +46,7 @@ let empty2: string[] = [];
 let mixed: (number | string)[] = [1, 'two', 3, 'four'];
 let nullable: (number | null)[] = [1, null, 3];
 
-// 使用扩展运算符创建
+// 使用展开运算符创建
 let original: number[] = [1, 2, 3];
 let copy: number[] = [...original];
 let extended: number[] = [...original, 4, 5];

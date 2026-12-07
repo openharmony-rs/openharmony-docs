@@ -120,7 +120,6 @@ ArkTS提供了多种原生错误类型，每种类型对应特定的错误场景
 ``` TypeScript
 // TypeError: 类型错误
 function typeErrorExample(): void {
-  let num: number = 10;
   throw new TypeError('期望字符串，但得到数字');
 }
 
@@ -1122,7 +1121,7 @@ class ApiClient {
 
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
-        let result: string = await this.mockRequest(url);
+        let result: string = await this.requestWithTimeout(url);
         return result;
       } catch (error) {
         lastError = error as Error;
@@ -1135,6 +1134,20 @@ class ApiClient {
     }
 
     throw new Error(`请求失败: ${lastError?.message}`);
+  }
+
+  // 超时控制：请求在timeout毫秒内未完成则抛出超时错误，超时按请求失败处理并参与重试
+  private requestWithTimeout(url: string): Promise<string> {
+    return new Promise<string>((resolve: (value: string) => void, reject: (reason: Error) => void): void => {
+      let timerId: number = setTimeout(() => reject(new Error(`请求超时（${this.timeout}ms）`)), this.timeout);
+      this.mockRequest(url).then((result: string): void => {
+        clearTimeout(timerId);
+        resolve(result);
+      }, (error: Error): void => {
+        clearTimeout(timerId);
+        reject(error);
+      });
+    });
   }
 
   private delay(ms: number): Promise<void> {

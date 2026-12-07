@@ -686,7 +686,7 @@ class Product implements Serializable {
   }
 }
 
-// 约束泛型参数必须实现Serializable接口
+// 约束类型参数必须实现Serializable接口
 function saveToStorage<T extends Serializable>(entity: T): void {
   let serialized = entity.serialize();
   console.info(`Saving: ${serialized}`);
@@ -715,7 +715,7 @@ interface HasName {
   name: string;
 }
 
-// 约束泛型参数必须包含id属性
+// 约束类型参数必须包含id属性
 function findById<T extends HasId>(items: T[], id: number): T | null {
   for (let item of items) {
     if (item.id === id) {
@@ -725,7 +725,7 @@ function findById<T extends HasId>(items: T[], id: number): T | null {
   return null;
 }
 
-// 约束泛型参数必须包含name属性
+// 约束类型参数必须包含name属性
 function findByName<T extends HasName>(items: T[], name: string): T | null {
   for (let item of items) {
     if (item.name === name) {

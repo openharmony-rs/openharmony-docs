@@ -243,7 +243,7 @@ function getStatusLabelEnum(status: OrderStatus): string {
   }
 }
 
-// 反例：使用魔术数值
+// 反例：使用魔术数字
 function getErrorCode(code: number): string {
   if (code === 404) {
     return 'Not Found';

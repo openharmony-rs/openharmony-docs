@@ -201,7 +201,7 @@ function paramsGreet(name: string, title?: string): string {
 paramsGreet('Alice');           // "Hello, Alice"
 paramsGreet('Alice', 'Dr.');    // "Hello, Dr. Alice"
 
-// 可选参数必须在必需参数之后
+// 可选参数必须在必选参数之后
 function buildMessage(
   content: string,
   prefix?: string,

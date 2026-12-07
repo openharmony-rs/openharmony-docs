@@ -617,14 +617,14 @@ console.info(`${prS4}`);  // 'ababab'
 <!-- @[string_regex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkTS/Start/LearningArkTs/ArkTSFullLanguageGuide/entry/src/main/ets/pages/Strings.ets) -->
 
 ``` TypeScript
-// match：匹配正则（/quick/表示匹配子串'quick'）
+// match：匹配正则（/quick/表示匹配子字符串'quick'）
 let regexText: string = 'The quick brown fox';
 let matches: RegExpMatchArray | null = regexText.match(/quick/);
 
-// search：查找匹配位置（/brown/表示查找子串'brown'首次出现的位置）
+// search：查找匹配位置（/brown/表示查找子字符串'brown'首次出现的位置）
 let regexPos: number = regexText.search(/brown/);  // 10
 
-// replace：正则替换（/fox/表示将被替换的子串'fox'）
+// replace：正则替换（/fox/表示将被替换的子字符串'fox'）
 let regexReplaced: string = regexText.replace(/fox/, 'cat');  // 'The quick brown cat'
 
 // split：正则分割（/\d/表示以单个数字为分隔符）
@@ -715,7 +715,7 @@ if (unicodeCode !== undefined) {
 let unicodeChar: string = String.fromCodePoint(128516);
 console.info(`${unicodeChar}`);  // '😄'
 
-// 按Unicode码点遍历（而非UTF-16编码单元）
+// 按Unicode码点遍历（而非UTF-16代码单元）
 let unicodeText2: string = 'a🎉b';
 for (let uc of unicodeText2) {
   console.info(`${uc}`);  // 依次输出: a, 🎉, b

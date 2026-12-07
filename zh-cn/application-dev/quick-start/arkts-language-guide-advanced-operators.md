@@ -368,7 +368,7 @@ function greet(greeting: string, ...names: string[]): string {
   return `${greeting}, ${names.join(', ')}!`;
 }
 
-console.info(`${greet('Hello', 'Alice', 'Bob', 'Charlie')}`);  // 'Hello, Alice, Bob, Charlie!'
+console.info(`${greet('Hello', 'Alice', 'Bob', 'Charlie')}`);  // Hello, Alice, Bob, Charlie!
 
 // 数组解构剩余元素的限制与替代写法
 let arr: number[] = [1, 2, 3, 4, 5];
