@@ -102,6 +102,7 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
            .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
        };
    
+   
        OH_VideoEncInfo videoEncInfo = {
            .videoCodec = OH_H264,
            .videoBitrate = 2000000,
