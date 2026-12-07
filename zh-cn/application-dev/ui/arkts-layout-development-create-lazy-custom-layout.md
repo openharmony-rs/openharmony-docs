@@ -148,6 +148,8 @@ export class LazyColumnLayoutAlgorithm extends LazyCustomLayoutAlgorithm {
 
 ArkTS-Dyn示例：
 
+<!-- @[lazy_custom_layout_algorithm_update_padding_convert](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ScrollableComponent/entry/src/main/ets/pages/lazyCustomLayout/LazyColumnLayoutAlgorithm.ets) -->
+
 ``` TypeScript
 private updatePadding(self: FrameNode, constraint: LayoutConstraint): void {
   const padding = self.getUserConfigPadding();
@@ -185,6 +187,8 @@ private convertToPx(lengthMetrics: LengthMetrics | undefined, referenceSize?: nu
 ```
 
 ArkTS-Sta示例：
+
+<!-- @[lazy_custom_layout_algorithm_update_padding_convert](https://gitcode.com/openharmony/applications_app_samples/blob/OpenHarmony_feature_sta_20260331/code/DocsSample/ArkUISample-Sta/ScrollableComponent/entry/src/main/ets/pages/lazyCustomLayout/LazyColumnLayoutAlgorithm.ets) -->
 
 ``` TypeScript
 private updatePadding(self: FrameNode, constraint: LayoutConstraint): void {
