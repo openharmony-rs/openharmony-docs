@@ -7,10 +7,11 @@ status: active
 ---
 
 # 在build-profile.json5中配置arkOptions
+
 <!--Kit: ArkTS-->
 <!--Subsystem: ArkCompiler-->
 <!--Owner: @jokerxd-liu-->
-<!--Designer: @huyunhui1; @liyancheng-->
+<!--Designer: @huyunhui1; @liyancheng; @zmw1-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
 <!--Adviser: @k1ngqaquuu-->
 
