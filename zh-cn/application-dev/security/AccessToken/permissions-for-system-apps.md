@@ -2275,6 +2275,34 @@
 
 **起始版本**：26.0.1
 
+## ohos.permission.vehicle.ACCESS_DFT_LOG
+ 
+允许系统应用读取车机日志服务、蓝牙、稳定性、升级等日志目录。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
+## ohos.permission.vehicle.CAR_LOG_SERVICE
+ 
+允许系统应用发送指令以获取日志。
+ 
+**权限级别**：system_basic
+ 
+**授权方式**：系统授权（system_grant）
+ 
+**是否支持证书授权**：true
+ 
+**支持设备**：Car
+ 
+**起始版本**：26.0.1
+
 ## ohos.permission.ASSIST_DEVICE_UPDATE
 
 允许拉起升级服务对其他设备做辅助、协同升级。
