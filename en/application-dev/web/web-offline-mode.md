@@ -1,7 +1,7 @@
 # Using Offline Web Components
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
-<!--Owner: @wang-yanhan-->
+<!--Owner: @lollipopolive-->
 <!--Designer: @qianlf-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
