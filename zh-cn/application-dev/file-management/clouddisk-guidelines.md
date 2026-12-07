@@ -248,16 +248,8 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
         napi_create_array_with_length(env, 0, &emptyArray);
         return emptyArray;
     }
-    if (count == 0) {
-        // 无同步根时返回空数组，避免JS侧判空逻辑复杂化
-        // count为0时网盘服务同样分配了0长度数组，仍需释放
-        delete[] syncFolders;
-        napi_value emptyArray;
-        napi_create_array_with_length(env, 0, &emptyArray);
-        return emptyArray;
-    }
 
-    // 创建JS数组，并把每个C结构体转换为JS对象放入数组
+    // 创建JS数组，并把每个C结构体转换为JS对象放入数组（count为0时自然得到空数组）
     napi_value jsArray;
     napi_create_array_with_length(env, count, &jsArray);
     for (size_t i = 0; i < count; i++) {
@@ -266,6 +258,7 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     }
 
     // 使用完毕后释放网盘服务分配的内存：先释放每个元素内部的字符串，再释放数组本身
+    // （count为0时接口同样分配了0长度数组，delete[]一并覆盖该情形）
     for (size_t i = 0; i < count; i++) {
         delete[] syncFolders[i].path.value;
         delete[] syncFolders[i].displayNameInfo.customAlias;
