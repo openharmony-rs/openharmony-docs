@@ -1087,6 +1087,7 @@ This permission is applicable only to network connection or identification, not 
 
 **Since**: 22
 
+<!--Del-->
 ## ohos.permission.atomicService.MANAGE_AGING
 
 Allows an atomic service to request differentiated aging policies.
@@ -1100,6 +1101,7 @@ Allows an atomic service to request differentiated aging policies.
 **Supported devices**: phones | PCs/2-in-1 devices | tablets
 
 **Since**: 23
+<!--DelEnd-->
 
 ## ohos.permission.ACCESS_USER_FULL_DISK
 
