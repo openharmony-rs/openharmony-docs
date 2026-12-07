@@ -12,8 +12,8 @@
 mem-analyzer工具是OpenHarmony资源泄漏日志抓取与分析的命令行工具，用于帮助开发者分析内存泄漏等问题。
 
 整体包含两大类功能：
-- **采集**：通过profiler子命令连接OpenHarmony设备（需安装[hdc](hdc.md)工具），实时抓取目标进程的内存数据。
-- **分析**：根据输入文件类型自动选择对应模块进行解析与可视化，包括ArkTS堆快照分析、native内存日志分析和跨语言内存日志分析。
+- **内存日志采集**：通过profiler子命令连接OpenHarmony设备（需安装[hdc](hdc.md)工具），实时抓取目标进程的内存数据。
+- **内存日志分析**：根据输入文件类型，工具自动进行解析与分析，支持的日志类型包括ArkTS堆快照、native内存日志和跨语言内存日志。也支持用户手动选择工具内的分析模块进行分析。
 
 **命令总览**
 
@@ -71,7 +71,7 @@ mem-analyzer工具的子命令及其功能如下：
 
 ## 使用示例
 
-### 真机演示
+### 采集设备内存数据
 
 以分析native内存为例，演示使用mem-analyzer工具抓取native内存日志并自动分析TOP函数与调用链，生成可视化的HTML分析报告：
 
@@ -81,7 +81,7 @@ mem-analyzer工具的子命令及其功能如下：
 
 设备连接后，执行`mem-analyzer profiler -c nativeheap -o com.example.app`开始采集native内存数据（不指定`-t`时默认采集120秒）；操作目标应用复现内存问题后按`Ctrl+C`提前结束采集，工具会保存已采集的数据；指定`-o`时工具在采集结束后自动生成HTML分析报告并在浏览器打开，展示TOP函数与调用链。
 
-### 采集设备内存数据
+示例命令如下：
 
 ```bash
 # 采集nativeheap堆分配栈60秒，自动生成HTML报告并打开
@@ -97,18 +97,27 @@ mem-analyzer profiler -c snapshot -o com.example.app
 
 ```bash
 # 自动检测文件类型并分析（不指定子命令）
-mem-analyzer profile.htrace
+mem-analyzer native.htrace
+
+# 自动检测并分析跨语言内存日志ZIP包（不指定子命令）
+mem-analyzer handle_data.zip
+
+# 自动检测并分析ArkTS堆快照（不指定子命令）
+mem-analyzer snapshot.rawheap
 ```
 
-工具支持在不指定子命令的情况下自动检测文件类型进行分析，支持的文件类型如下：
+工具支持在不指定子命令的情况下自动检测文件类型进行分析。例如，输入`.htrace`类型文件，自动使用`trace`子命令进行处理。详细支持的文件类型如下：
 
 | 扩展名 | 对应子命令 | 说明 |
 |---|---|---|
-| `.htrace` | `trace` | [hiprofiler](hiprofiler.md)采集的原生调用栈trace文件。 |
-| `.zip` | `tshandle` | 跨语言内存日志ZIP包，包含调用栈trace、堆快照rawheap、地址映射文件。 |
-| `.rawheap` | `jsleak` | 原始堆快照rawheap文件。 |
+| `.htrace` | `trace` | [hiprofiler](hiprofiler.md)抓取或[profiler子命令](mem-analyzer-profiler.md)采集的原生调用栈htrace文件。 |
+| `.zip` | `tshandle` | [hiprofiler](hiprofiler.md#抓取指定进程三合一维测日志)抓取或[profiler子命令](mem-analyzer-profiler.md)采集的跨语言内存日志ZIP包（即三合一维测日志），包含调用栈trace、堆快照rawheap、地址映射文件。 |
+| `.rawheap` | `jsleak` | [hidumper](hidumper.md#查询虚拟机堆内存)的`--mem-jsheap`命令导出或[profiler子命令](mem-analyzer-profiler.md)采集的ArkTS堆快照rawheap文件。 |
 
 **使用分析子命令**
+
+工具还支持用户指定子命令和更丰富的控制参数进行分析。此时，工具不再检查扩展名，默认输入的文件为上述表中对应的类型。例如，使用`trace`时，默认输入的文件是htrace文件，即使其扩展名非`.htrace`。
+
 ```bash
 # 分析nativeheap，生成HTML报告
 mem-analyzer trace -c nativeheap -f html native.htrace
@@ -167,7 +176,7 @@ xattr -rd com.apple.quarantine ./
 >
 > 针对单个二进制的授权是永久的；每次重新下载后需重新执行此命令。
 
-### macOS上运行mem-analyzer时提示trace文件解析失败
+### macOS上运行mem-analyzer时提示htrace文件解析失败
 
 **问题现象**
 
