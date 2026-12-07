@@ -8711,6 +8711,8 @@
 **支持设备**：Phone | Tablet
  
 **起始版本**：26.0.0
+
+**变更信息**：从API版本26.0.1 开始，增加支持在平板上申请。
  
 ## ohos.permission.TV_ACCESSORY_MANAGE
 
