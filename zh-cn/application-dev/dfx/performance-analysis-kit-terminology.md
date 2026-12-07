@@ -39,6 +39,10 @@ nolog版本是指在系统中关闭了日志记录功能的系统版本。这种
 
 ASan（Address Sanitizer）为内存地址消毒器，用于检测非法地址访问。
 
+### Call Stack；调用栈
+
+记录线程执行到当前现场（如崩溃、冻屏等）的函数调用顺序。具体说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)和[JS混合栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
+
 ### CPP Crash；CPP代码崩溃
 
 进程C++代码未处理posix崩溃异常信号时导致的异常退出，其中异常信号包含如下：
@@ -73,11 +77,6 @@ TSan（Thread Sanitizer）是一个检测数据竞争的工具。
 ### UBSan
 
 UBSan（Undefined Behavior Sanitizer）可以检测代码中出现的未定义行为，帮助用户清除未定义行为引起运行时的错误。
-
-### Call Stack；调用栈
-
-记录线程执行到当前现场（如崩溃、冻屏等）的函数调用顺序。具体说明请参见[调用栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)和[JS混合栈帧内容说明](cppcrash-guidelines.md#一般故障场景日志规格)。
-
 
 ## 性能
 
