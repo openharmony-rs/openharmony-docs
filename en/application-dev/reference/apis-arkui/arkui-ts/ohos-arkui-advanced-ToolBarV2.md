@@ -758,7 +758,7 @@ When toolbar space is insufficient, the title width is compressed first; when sp
 
 constructor(options?: ToolBarV2TitleOptions)
 
-Constructor of **ToolbarV2TitleConfigs**.
+Constructor of **ToolBarV2TitleConfigs**.
 
 **Since:** 26.1.0
 
@@ -898,6 +898,95 @@ Defines the style of the overflow menu of an advanced toolbar. The overflow menu
 | radius               | [Dimension](ts-types.md#dimension10) \| [BorderRadiuses](ts-types.md#borderradiuses9) | No   | Yes   | Corner radius of the overflow menu.<br />Default value: **16vp**.                                                                                                      |
 | menuItemDivider      | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | No   | Yes   | Divider style between menu items in the overflow menu.<br />Default value: { strokeWidth: 0.5vp, startMargin: 0, endMargin: 0, color: $r('sys.color.comp_divider') }.     |
 | menuItemGroupDivider | [DividerStyleOptions](ts-types.md#dividerstyleoptions12)                               | No   | Yes   | Divider style of the menu item group in the overflow menu. When this attribute is set and there are collapsed items with a **groupID**, the overflow menu items are rendered by group (**MenuItemGroup**) based on the **groupID** of the toolbar child items, and this style applies to the top and bottom dividers of each group. When it is not set or there are no collapsed items with a **groupID**, the menu items are displayed in a flat layout without group dividers.<br />Default value: not set, and group dividers are not displayed.                                                                |
+
+## ToolBarV2ResizeMode
+
+Elastic resize mode of a toolbar zone, used to configure the resize policy of the leading, main, and trailing zones when the available space changes.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name | Value | Description |
+| ---- | -- | ---- |
+| NONE | 0 | Elastic resize is disabled. |
+| ENABLED | 1 | All resizable sides of the zone are enabled for elastic resize. |
+| START_PREFERRED | 2 | When both sides allow elastic resize, the start side is preferred. |
+| END_PREFERRED | 3 | When both sides allow elastic resize, the end side is preferred. |
+
+## ToolBarV2ResizeConfigsOptions
+
+Constructor parameters for the toolbar elastic resize configuration, used to construct a **ToolBarV2ResizeConfigs** instance.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | No | Yes | Resize configuration of the leading zone.<br/>Default value: ToolBarV2ResizeMode.NONE.<br/>Invalid values are treated as the default value. |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | No | Yes | Resize configuration of the main zone.<br/>Default value: ToolBarV2ResizeMode.NONE.<br/>Invalid values are treated as the default value. |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | No | Yes | Resize configuration of the trailing zone.<br/>Default value: ToolBarV2ResizeMode.NONE.<br/>Invalid values are treated as the default value. |
+
+## ToolBarV2ResizeConfigs
+
+Elastic resize configuration of toolbar zones. The resize modes of the leading, main, and trailing zones can be set separately.
+
+**Since:** 26.1.0
+
+**Decorator**: @ObservedV2
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+### Attributes
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| leading | [ToolBarV2ResizeMode](#toolbarv2resizemode) | No | Yes | Resize configuration of the leading zone.<br/>Default value: ToolBarV2ResizeMode.NONE.<br/>Invalid values are treated as the default value.<br/>**Decorator**: @Trace |
+| main | [ToolBarV2ResizeMode](#toolbarv2resizemode) | No | Yes | Resize configuration of the main zone.<br/>Default value: ToolBarV2ResizeMode.NONE.<br/>Invalid values are treated as the default value.<br/>**Decorator**: @Trace |
+| trailing | [ToolBarV2ResizeMode](#toolbarv2resizemode) | No | Yes | Resize configuration of the trailing zone.<br/>Default value: ToolBarV2ResizeMode.NONE.<br/>Invalid values are treated as the default value.<br/>**Decorator**: @Trace |
+
+### constructor
+
+constructor(options?: ToolBarV2ResizeConfigsOptions)
+
+Constructs a **ToolBarV2ResizeConfigs** instance.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | No | Constructor parameters for the toolbar elastic resize configuration. Default value: undefined, which means the default value of each property is used when this parameter is not passed. |
 
 ## AdvancedToolBarV2Modifier
 
@@ -1063,6 +1152,38 @@ Sets the toolbar style configuration. This API can control the background, paddi
 | Type                                                     | Description                                       |
 | -------------------------------------------------------- | ------------------------------------------------ |
 | [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | Modifier object, which can be used for chained calls to other methods. |
+
+### resizeConfigs
+
+resizeConfigs(configs: ToolBarV2ResizeConfigs): AdvancedToolBarV2Modifier
+
+Sets the elastic resize configuration of toolbar zones.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Device behavior differences**: On wearables, calling this API results in a runtime exception indicating that the API is undefined. On other devices, the API works correctly.
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| configs | [ToolBarV2ResizeConfigs](#toolbarv2resizeconfigs) | Yes | Elastic resize configuration object. |
+
+**Return value**
+
+| Type | Description |
+| ---- | ---- |
+| [AdvancedToolBarV2Modifier](#advancedtoolbarv2modifier) | This advanced modifier. |
+
+**Example**
+
+See the example of the [AdvancedToolBarV2Item](#advancedtoolbarv2item) API.
 
 ## ToolBarV2PaddingOptions
 

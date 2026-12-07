@@ -16,9 +16,9 @@
 
 **起始版本：** 26.1.0
 
-## ToolbarV2StyleOptions
+## ToolBarV2StyleOptions
 
-用于构建[ToolbarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs)对象。本页仅说明其中的系统接口字段，其他公开字段参见[ToolbarV2StyleOptions](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleoptions)。
+用于构建[ToolBarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs)对象。本页仅说明其中的系统接口字段，其他公开字段参见[ToolBarV2StyleOptions](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleoptions)。
 
 **起始版本：** 26.1.0
 
@@ -33,9 +33,9 @@
 | systemBackgroundMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)  | 否   | 是   | 工具栏背景材质。设置系统样式材质效果，会影响工具栏的backgroundColor、borderColor、borderWidth、shadow等视觉属性。设置后，borderColor和borderWidth不生效。<br />默认值：undefined。<br />值为undefined时，不设置系统材质效果。 |
 | systemMaterialStyle | [ToolBarV2MaterialStyle](#toolbarv2materialstyle) | 否   | 是   | 工具栏简化系统材质样式。设置后会影响工具栏的backgroundColor、borderColor、borderWidth等视觉属性，borderColor和borderWidth不生效。<br />默认值：undefined。<br />值为undefined时，不设置系统材质样式。同时设置systemBackgroundMaterial和systemMaterialStyle时，systemBackgroundMaterial优先生效。 |
 
-## ToolbarV2StyleConfigs
+## ToolBarV2StyleConfigs
 
-工具栏样式配置。本页仅说明其中的系统接口字段，其他公开字段参见[ToolbarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs)。
+工具栏样式配置。本页仅说明其中的系统接口字段，其他公开字段参见[ToolBarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs)。
 
 **起始版本：** 26.1.0
 
