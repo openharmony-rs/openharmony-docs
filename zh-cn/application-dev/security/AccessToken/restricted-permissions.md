@@ -1092,6 +1092,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 
 **起始版本**：22
 
+<!--Del-->
 ## ohos.permission.atomicService.MANAGE_AGING
 
 允许原子化服务申请差异化的老化策略。
@@ -1105,6 +1106,7 @@ USB串口DDK API可用于开发以下类型的外设扩展驱动：
 **支持设备**: Phone | PC/2in1 | Tablet
 
 **起始版本**: 23
+<!--DelEnd-->
 
 ## ohos.permission.ACCESS_USER_FULL_DISK
 
