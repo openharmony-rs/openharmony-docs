@@ -2,7 +2,7 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @Lyuxin-->
 <!--Adviser: @zhang_yixin13-->
 
