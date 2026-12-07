@@ -917,7 +917,7 @@ ToolBarV2TitleStyle的构造函数。
 | START_PREFERRED | 2 | 两侧都允许弹性伸缩时，优先使用起始侧。 |
 | END_PREFERRED | 3 | 两侧都允许弹性伸缩时，优先使用结束侧。 |
 
-## ToolBarV2ResizeConfigsOptions
+## ToolBarV2ResizeOptions
 
 工具栏弹性伸缩配置构造参数，用于构造ToolBarV2ResizeConfigs实例。
 
@@ -963,7 +963,7 @@ ToolBarV2TitleStyle的构造函数。
 
 ### constructor
 
-constructor(options?: ToolBarV2ResizeConfigsOptions)
+constructor(options?: ToolBarV2ResizeOptions)
 
 构造ToolBarV2ResizeConfigs实例。
 
@@ -979,7 +979,7 @@ constructor(options?: ToolBarV2ResizeConfigsOptions)
 
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
-| options | [ToolBarV2ResizeConfigsOptions](#toolbarv2resizeconfigsoptions) | 否 | 工具栏弹性伸缩配置构造参数。默认值：undefined，即不传入时使用各属性默认值。 |
+| options | [ToolBarV2ResizeOptions](#toolbarv2resizeoptions) | 否 | 工具栏弹性伸缩配置构造参数。默认值：undefined，即不传入时使用各属性默认值。 |
 
 ## AdvancedToolBarV2Modifier
 
