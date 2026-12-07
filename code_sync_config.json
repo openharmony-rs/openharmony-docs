@@ -46375,6 +46375,11 @@
 						"end_line":772,
 						"name":"StopPlaybackCapture",
 						"start_line":745
+					},
+					{
+						"end_line":920,
+						"name":"RequestPlaybackCaptureStart",
+						"start_line":917
 					}
 				]
 			}
