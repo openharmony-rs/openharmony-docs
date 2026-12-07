@@ -54,7 +54,7 @@ For administrator permission management, you can delegate device policy configur
 |disabled_hdc_remote|[restrictions.setDisallowedPolicy](../reference/apis-mdm-kit/js-apis-enterprise-restrictions.md#restrictionssetdisallowedpolicy24): Passes [FeatureForDevice.HDC_REMOTE](../reference/apis-mdm-kit/js-apis-enterprise-restrictions.md#featurefordevice24) to the feature parameter to disable/enable the capability of debugging other devices through HDC.<br>[restrictions.getDisallowedPolicy](../reference/apis-mdm-kit/js-apis-enterprise-restrictions.md#restrictionsgetdisallowedpolicy24): Passes [FeatureForDevice.HDC_REMOTE](../reference/apis-mdm-kit/js-apis-enterprise-restrictions.md#featurefordevice24) to the feature parameter to query whether the capability of debugging other devices through HDC is disabled.|
 
 ## Requirements for Default Application Types
-When setting a default application through [bundleManager.setDefaultApplication](../reference/apis-mdm-kit/js-apis-enterprise-bundleManager.md#bundlemanagersetdefaultapplication), the application must be able to open data of the corresponding type. Otherwise, it cannot be set as the default for that type. The system determines eligibility based on the `skills` configuration in the application's ability. The requirements for each type are as follows.
+When setting a default application through bundleManager.setDefaultApplication, the application must be able to open data of the corresponding type. Otherwise, it cannot be set as the default for that type. The system determines eligibility based on the `skills` configuration in the application's ability. The requirements for each type are as follows.
 
 | Name | Requirements |
 | --- | --- |
