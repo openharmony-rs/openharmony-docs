@@ -453,7 +453,7 @@ interface AvoidAreaInsets {
          }
          ```
 
-         旋转场景下，避让区边衬会随窗口方向变化，开发者可注册[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
+         旋转场景下，避让区边衬会随窗口方向变化，开发者可注册onAvoidAreaInsetsChange()监听变化，在回调中一次性获取最新的窗口尺寸和避让区边衬重新布局。
 
          <!--@[RotationAdaptation_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
    
