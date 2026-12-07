@@ -211,11 +211,11 @@ interface AvoidAreaInsets {
 
 系统提供三种布局避让方案，开发者可根据实际场景选择：
 
-- **基于AvoidArea实现精确避让**：基于AvoidArea只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精准避让的场景，比如避让挖孔区域。
+- **[基于AvoidArea实现精确避让](#基于avoidarea实现精确避让)**：基于AvoidArea只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精准避让的场景，比如避让挖孔区域。
 
-- **基于@Env实现响应式避让**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
+- **[基于@Env实现响应式避让](#基于env实现响应式避让)**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
 
-- **基于AvoidAreaInsets实现聚合避让**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
+- **[基于AvoidAreaInsets实现聚合避让](#基于avoidareainsets实现聚合避让)**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
 
 ### 基于AvoidArea实现精确避让
 
