@@ -226,7 +226,7 @@ static napi_value DeactiveSyncFolder(napi_env env, napi_callback_info info)
 
 > **注意：**
 >
-> 接口返回的同步根数组及其内部字符串由网盘服务分配，使用完毕后需自行释放：先逐元素释放`path.value`与`displayNameInfo.customAlias`（delete[]），再释放数组本身（delete[]）；count为0时同样需要释放返回的数组指针。
+> 接口返回的同步根数组及其内部字符串由网盘服务分配，使用完毕后需自行释放：先逐元素delete[]释放`path.value`与`displayNameInfo.customAlias`，再delete[]释放数组本身；count为0时同样需要释放返回的数组指针。
 
 <!-- @[get_sync_folders](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
@@ -244,7 +244,7 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     }
     if (ret != CLOUD_DISK_OK || count == 0) {
         // 无同步根时返回空数组，避免JS侧判空逻辑复杂化
-        // （count为0时网盘服务同样分配了数组内存，仍需释放）
+        // count为0时网盘服务同样分配了数组内存，仍需释放
         delete[] syncFolders;
         napi_value emptyArray;
         napi_create_array_with_length(env, 0, &emptyArray);
@@ -357,7 +357,7 @@ static napi_value UpdateDisplayName(napi_env env, napi_callback_info info)
 
        // 回调数据由网盘服务分配且回调返回后不再回收，需在回调内用完即释放：
        // 1) 释放每条变更内部的字符串；2) 释放变更数据数组；3) 释放同步根路径字符串
-       // （数组形参带const修饰，释放时需去除const；delete[]空指针是安全的）
+       // 数组形参带const修饰，释放时需去除const；delete[]空指针是安全的
        for (size_t i = 0; i < length; ++i) {
            delete[] changeDatas[i].fileId.value;
            delete[] changeDatas[i].parentFileId.value;
