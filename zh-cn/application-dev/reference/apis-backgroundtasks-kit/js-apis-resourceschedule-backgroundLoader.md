@@ -155,6 +155,16 @@ import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
+// 定义ReplyParcelable返回类型
+class ReplyParcelable implements rpc.Parcelable {
+  marshalling(dataOut: rpc.MessageSequence): boolean {
+    return true;
+  }
+  unmarshalling(dataIn: rpc.MessageSequence): boolean {
+    return true;
+  }
+}
+
 export default class TestAppMainUIAbility extends UIAbility {
   private loadLogic() {
     // 应用后台加载逻辑，如刷新资讯、获取消息和视频缓存
@@ -312,6 +322,16 @@ import { UIAbility, AbilityConstant, Want } from '@kit.AbilityKit';
 import { backgroundLoader } from '@kit.BackgroundTasksKit';
 import { rpc } from '@kit.IPCKit';
 import { BusinessError } from '@kit.BasicServicesKit';
+
+// 定义ReplyParcelable返回类型
+class ReplyParcelable implements rpc.Parcelable {
+  marshalling(dataOut: rpc.MessageSequence): boolean {
+    return true;
+  }
+  unmarshalling(dataIn: rpc.MessageSequence): boolean {
+    return true;
+  }
+}
 
 export default class TestAppMainUIAbility extends UIAbility {
   private loadLogic() {
