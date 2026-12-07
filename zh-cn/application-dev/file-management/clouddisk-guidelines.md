@@ -242,9 +242,15 @@ static napi_value GetAllSyncFolder(napi_env env, napi_callback_info info)
     } else {
         LOGI("OH_CloudDisk_GetSyncFolders success, count: %{public}zu.", count);
     }
-    if (ret != CLOUD_DISK_OK || count == 0) {
+    if (ret != CLOUD_DISK_OK) {
+        // 查询失败：接口未分配内存（输出参保持nullptr），无需释放
+        napi_value emptyArray;
+        napi_create_array_with_length(env, 0, &emptyArray);
+        return emptyArray;
+    }
+    if (count == 0) {
         // 无同步根时返回空数组，避免JS侧判空逻辑复杂化
-        // count为0时网盘服务同样分配了数组内存，仍需释放
+        // count为0时网盘服务同样分配了0长度数组，仍需释放
         delete[] syncFolders;
         napi_value emptyArray;
         napi_create_array_with_length(env, 0, &emptyArray);
