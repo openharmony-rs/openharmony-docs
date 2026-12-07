@@ -543,7 +543,7 @@ TaskStopInfo结构体中的错误码枚举定义。
 | EXECUTE_ERROR  | 4    | 任务执行异常。  |
 
 
-## 完整示例代码
+<a id="完整示例代码">完整示例代码</a>
 
 ArkTS-Dyn示例：
 
