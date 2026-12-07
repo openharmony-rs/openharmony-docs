@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=da22e74e72ca7d4ec9dd803b8515d667bf202b62 translatedAt=2026-12-03T12:09:34.881Z pushedAt=2026-12-07T02:30:30.857Z nl=1 -->
+<!-- md-trans-meta sourceCommit=da22e74e72ca7d4ec9dd803b8515d667bf202b62 translatedAt=2026-12-03T12:09:34.881Z pushedAt=2026-12-07T05:52:13.873Z nl=1 -->
 
 The **formInfo** module provides types and enums related to the widget information and state.
 
@@ -40,7 +40,7 @@ Defines the widget information.
 | isStandbyAdapted<sup>23+</sup> | boolean  | Yes   | Yes    | Whether a widget has been adapted to the landscape standby mode.<br>- **true**: The widget has been adapted to the landscape standby mode.<br>- **false**: The widget has not been adapted to the landscape standby mode.<br>**Model restriction**: This API can be used only in the stage model.|
 | isPrivacySensitive<sup>23+</sup> | boolean  | Yes   | Yes    | Whether a widget is privacy-sensitive.<br>- **true**: The widget is privacy-sensitive.<br>- **false**: The widget is not privacy-sensitive.<br>**Model restriction**: This API can be used only in the stage model.|
 | isFontScaleFollowSystem | boolean  | No   | Yes    | Whether the widget font scales with the system settings. The default value is **true**.<br>-&nbsp;**true**: yes<br>-&nbsp;**false**: no<br>**Model restriction**: This API can be used only in the stage model.<br>**Since**: 26.0.0|
-| enableTint | boolean  | Yes    | Yes     | Whether the card enables coloring.<br/>-&nbsp;**true**: enabled.<br/>-&nbsp;**false**: not enabled.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Since:** 26.1.0 |
+| enableTint | boolean  | Yes    | Yes     | Whether the widget coloring is enabled.<br/>-&nbsp;**true**: enabled.<br/>-&nbsp;**false**: not enabled.<br/>**Model restriction:** This API can be used only in the stage model.<br/>**Since:** 26.1.0 |
 
 ##  FormParam
 
@@ -639,7 +639,7 @@ Result of cross-device widget publishing.
 
 ## FormColorInfo
 
-Describes the form color information.
+Describes the widget color information.
 
 **Since:** 26.1.0
 
@@ -651,5 +651,5 @@ Describes the form color information.
 
 | Name | Type | Read-Only | Optional | Description |
 | ---- | ---- | ---- | ---- | ---- |
-| color | string | No | No | Color value used for form coloring, in the format of '#RRGGBB' or '#AARRGGBB', for example, '#FF0000'. |
+| color | string | No | No | Color value used for widget coloring, in the format of '#RRGGBB' or '#AARRGGBB', for example, '#FF0000'. |
 | position | number | No | No | Position of the color value in the gradient, with a value range of [0, 1]. |

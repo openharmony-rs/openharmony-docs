@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=da22e74e72ca7d4ec9dd803b8515d667bf202b62 translatedAt=2026-12-03T12:09:47.807Z pushedAt=2026-12-07T02:28:43.247Z nl=1 -->
+<!-- md-trans-meta sourceCommit=da22e74e72ca7d4ec9dd803b8515d667bf202b62 translatedAt=2026-12-03T12:09:47.807Z pushedAt=2026-12-07T05:51:28.281Z nl=1 -->
 
 The formHost module provides the capabilities of form host related APIs, including deleting, releasing, requesting updates, obtaining card information, and querying status of forms installed under the same user of the form host.
 
@@ -4005,7 +4005,7 @@ try {
 
 onGetVisibleFormRect(callback: formInfo.GetFormRectInfoCallback): void
 
-Subscribes to the request visible form location and size event.
+Subscribes to the request visible widget location and size event.
 
 **Since:** 26.0.1
 
@@ -4112,7 +4112,7 @@ try {
 
 updateFormsColorInfo(formIds: Array&lt;string&gt;, colorInfo?: Array&lt;formInfo.FormColorInfo&gt;): Promise&lt;number&gt;
 
-Updates the color information of specified forms in batches. This API uses a promise to return the result.
+Updates the color information of specified widgets in batches. This API uses a promise to return the result.
 
 **Since:** 26.1.0
 
@@ -4128,8 +4128,8 @@ Updates the color information of specified forms in batches. This API uses a pro
 
 | Name | Type | Mandatory | Description |
 | ------ | ---- | ---- | ---- |
-| formIds | Array&lt;string&gt; | Yes | List of form IDs to update. A maximum of 80 card IDs can be updated in a single call. |
-| colorInfo | Array&lt;[formInfo.FormColorInfo](js-apis-app-form-formInfo-sys.md#formcolorinfo)&gt; | No | Form color information. If this parameter is left empty or the array length is 0, form coloring is canceled. |
+| formIds | Array&lt;string&gt; | Yes | List of widget IDs to update. A maximum of 80 widget IDs can be updated in a single call. |
+| colorInfo | Array&lt;[formInfo.FormColorInfo](js-apis-app-form-formInfo-sys.md#formcolorinfo)&gt; | No | Widget color information. If this parameter is left empty or the array length is 0, widget coloring is canceled. |
 
 **Return value**
 
