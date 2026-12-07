@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=3d88c7ae24e860f42daeed81a30fca056541e740 translatedAt=2026-11-03T07:51:08.458Z pushedAt=2026-11-03T07:51:08.458Z -->
+<!-- md-trans-meta sourceCommit=194c32c9600be375249b1b1fdce08370070d8615 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 For details about the development guidelines of scene-based widgets, see [Developing a Scene-based Widget](arkts-ui-liveform-sceneanimation-development.md). For system applications, scene-based widgets provide two extended capabilities: gesture suspension configuration and long-term widget activation.
 
@@ -196,7 +196,7 @@ The following table lists the key APIs for a scene-based widget.
           console.info(`data: ${JSON.stringify(data)}, status: ${status}`);
           await that.handleFormStatus(status);
         } catch (e) {
-          console.info(`sth wrong when handleMessage, code: ${e.code}, message: ${e.message}`);
+          console.error(`sth wrong when handleMessage, code: ${e.code}, message: ${e.message}`);
         }
       }
 
@@ -476,11 +476,11 @@ The following table lists the key APIs for a scene-based widget.
           formProvider.activateSceneAnimation(formId).then(() => {
             console.info('activateSceneAnimation succeed');
           }).catch((error: BusinessError) => {
-            console.info(`activateSceneAnimation catch error` +
+            console.error(`activateSceneAnimation catch error` +
               `, code: ${error.code}, message: ${error.message}`);
           })
         } catch (e) {
-          console.info(`activateSceneAnimation call requestOverflow catch error` +
+          console.error(`activateSceneAnimation call catch error` +
             `, code: ${e.code}, message: ${e.message}`);
         }
       }

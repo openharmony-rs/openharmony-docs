@@ -22,3 +22,4 @@
 | 子进程 | [KillChildProcess](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Ability/KillChildProcess) | C/C++ | 使用OH_Ability_KillChildProcess接口杀死子进程，演示父进程根据pid终止子进程的方法。 |
 | 子进程 | [NativeChildProcessExit](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Ability/NativeChildProcessExit) | C/C++ | 使用回调函数监听子进程退出，演示获取Native子进程异常退出信息的方法。 |
 | 子进程 | [NativeChildProcessIpc](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/Ability/NativeChildProcessIpc) | C/C++ | 使用Native子进程接口创建支持IPC通信的子进程，演示父子进程间IPC通道的建立。 |
+| 应用Skill开发 | [ArktsSkillDevelopmentGuide](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/bmsSample/ArktsSkillDevelopmentGuide) | ArkTS | 使用Skill描述文件与ArkTS脚本开放应用能力，演示音乐播放Skill的完整开发流程。 |

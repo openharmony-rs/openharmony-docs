@@ -5,7 +5,7 @@
 <!--Designer: @KejiePeng-->
 <!--Tester: @LiTongguan2026-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=5284e30f06236fe06b1ce39618ec19c1d67b8d4a translatedAt=2026-10-19T01:31:51.486Z pushedAt=2026-10-19T10:19:42.804Z -->
+<!-- md-trans-meta sourceCommit=37785d753b3f7bcb0db02c3174343c890cb811c5 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 
@@ -29,8 +29,6 @@ In this scenario, the following text style attributes are involved. For details,
    ``` TypeScript
    let canvas = context.canvas;
    ```
-   <!-- -->
-
 2. Initialize the text style. Here, set the font color to red and the font size to 100 px.
 
    <!-- @[arkts_drawing_simple_text_create_text_style](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->
@@ -49,8 +47,6 @@ In this scenario, the following text style attributes are involved. For details,
      fontSize: 100
    };
    ```
-   <!-- -->
-
 3. Initialize the paragraph style.
 
    <!-- @[arkts_drawing_simple_text_create_paragraph_style](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->
@@ -60,8 +56,6 @@ In this scenario, the following text style attributes are involved. For details,
      textStyle: myTextStyle,
    };
    ```
-   <!-- -->
-
 4. Initialize the paragraph object and add text.
 
    <!-- @[arkts_drawing_simple_text_builder_add_text](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->
@@ -74,8 +68,6 @@ In this scenario, the following text style attributes are involved. For details,
    // Add text.
    paragraphBuilder.addText("Hello World");
    ```
-   <!-- -->
-
 5. Layout the paragraph and draw the text.
 
    <!-- @[arkts_drawing_simple_text_layout_paint](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/TextEngine/SimpleTextDrawing/entry/src/main/ets/pages/Index.ets) -->

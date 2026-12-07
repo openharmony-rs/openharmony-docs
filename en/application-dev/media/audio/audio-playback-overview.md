@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces Audio Kit playback APIs such as OHAudio, AudioRenderer, and AudioHaptic and their use cases to help select a playback solution for your requirements."
+keywords: [audio playback, OHAudio, AudioRenderer, AudioHaptic, playback API selection, background playback, short sound playback]
+doctype: guide
+status: active
+---
 # Audio Playback Development
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=4a6423166cec7f4a80883cd681b0b752ac39bc94 translatedAt=2026-09-18T02:28:36.866Z pushedAt=2026-09-18T08:21:33.579Z -->
+<!-- md-trans-meta sourceCommit=30f20e767cae5693b91003940db900826c784daf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 ## Selecting an Audio Playback Development Mode
 

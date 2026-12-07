@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=bc6aac85f6d7d89b8604736e9b9c2d5c9f73ec44 translatedAt=2026-11-03T04:39:50.511Z pushedAt=2026-11-04T03:11:47.071Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9e68045694d6ed035388c32c55062988677a8d93 translatedAt=2026-11-30T12:50:40.000Z pushedAt=2026-12-03T08:24:44.953Z nl=1 -->
 
 This module provides audio-haptic collaboration capabilities, including precise synchronized playback of audio and vibration resources, two playback modes (normal latency and low latency), audio/haptics mute control, and volume adjustment. When developers need to enhance user perception in scenarios such as incoming call notifications, message reminders, and game sound effects, they can use the APIs of this module to perform audio-haptic collaborative playback, effectively improving users' perception of notifications and reminders.
 
@@ -266,9 +266,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 **Example**
 
 ```ts
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let id = 0; // Obtain the ID via the registerSource or registerSourceFromFd method.
+let id = 0; // Obtain the ID using the registerSource or registerSourceFromFd method.
 
 let latencyMode: audioHaptic.AudioLatencyMode = audioHaptic.AudioLatencyMode.AUDIO_LATENCY_MODE_FAST;
 
@@ -303,9 +301,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 ```ts
 import { audio } from '@kit.AudioKit';
-import { BusinessError } from '@kit.BasicServicesKit';
 
-let id = 0; // Obtain it through the registerSource or registerSourceFromFd method.
+let id = 0; // Obtain the ID using the registerSource or registerSourceFromFd method.
 
 let usage: audio.StreamUsage = audio.StreamUsage.STREAM_USAGE_NOTIFICATION;
 

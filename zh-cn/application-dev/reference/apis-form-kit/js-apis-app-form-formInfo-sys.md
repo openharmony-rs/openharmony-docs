@@ -119,7 +119,7 @@ import { formInfo } from '@kit.FormKit';
 | 名称        | 类型                 | 只读    | 可选    | 说明                                                         |
 | ----------- | ------------------- | ------- | ------ | ------------------------------------------------------------ |
 | bundleName<sup>12+</sup>    | string    | 否    |是    | 选填，仅保留含bundleName与提供值相符的卡片信息，未填写时则不通过bundleName进行过滤。<br>**系统接口：** 此接口为系统接口。  |
-| supportedDimensions<sup>12+</sup> | Array&lt;number&gt; | 否    |是    | 选填，仅保留含supportedDimensions提供值相符的卡片信息，未填写时则不通过supportedDimensions进行过滤。<br>**系统接口：** 此接口为系统接口。<br>**说明：** 最大长度为9，数值取值范围[1, 9]的整数的数组，数值5从API version 9开始支持，从API version 20开始废弃。<br>具体规格参考 [formInfo.FormDimension](js-apis-app-form-formInfo.md#formdimension)。  |
+| supportedDimensions<sup>12+</sup> | Array&lt;number&gt; | 否    |是    | 选填，仅保留含supportedDimensions提供值相符的卡片信息，未填写时则不通过supportedDimensions进行过滤。<br>**系统接口：** 此接口为系统接口。<br>**说明：** 最大长度为11，数值取值范围[1, 11]的整数的数组，数值5从API版本9开始支持，从API版本20开始废弃。数值10和11从API版本26.1.0开始支持。<br>具体规格参考 [formInfo.FormDimension](js-apis-app-form-formInfo.md#formdimension)。  |
 | supportedShapes<sup>12+</sup>  | Array&lt;number&gt; | 否    |是    | 选填，仅保留含supportedShapes提供值相符的卡片信息，未填写时则不通过supportedShapes进行过滤。<br>**系统接口：** 此接口为系统接口。<br>**说明：** 只有1和2两个值。1代表方形，2代表圆形。   |
 
 ## FormLocation<sup>12+</sup>

@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use SoundPlayer to play system sound effects, such as photo capture and video recording tones, including loading sound effects, controlling playback, and releasing resources."
+keywords: [SoundPlayer, system sound effect, notification tone, photo capture sound, video recording sound]
+doctype: guide
+status: active
+---
 # Using SoundPlayer for System Sound Effect Playback
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @huyue57-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1e4156e6fa9c5a67fe74c6d5a9de9ef3ff1309e8 translatedAt=2026-09-18T04:17:03.819Z pushedAt=2026-09-18T10:33:49.253Z -->
+<!-- md-trans-meta sourceCommit=4d2fd13ae25d5c3e7eb7b7d529e6252c6b6db7cf translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Starting from API version 23, system sound effect playback is supported.
 

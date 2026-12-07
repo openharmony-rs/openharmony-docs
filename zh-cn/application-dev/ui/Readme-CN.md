@@ -23,7 +23,7 @@
         - [\@Reusable装饰器：V1组件复用](state-management/arkts-reusable.md)   
         - [\@ReusableV2装饰器：V2组件复用](state-management/arkts-new-reusableV2.md) 
         - [全局复用：集中化的组件回收与复用](state-management/arkts-global-reuse-pool.md)<!--RP7--><!--RP7End-->
-      - [自定义组件异步加载](state-management/arkts-custom-component-async-load.md)
+      - [自定义组件异步加载](state-management/arkts-custom-components-async-load.md)
       - 自定义组件冻结<!--arkts-component-freeze-->
         - [自定义组件冻结（V1）](state-management/arkts-custom-components-freeze.md)
         - [自定义组件冻结（V2）](state-management/arkts-custom-components-freezeV2.md)<!--RP8--><!--RP8End-->
@@ -77,13 +77,14 @@
       - 管理应用拥有的状态<!--arkts-v2-manage-application-state-->
         - [AppStorageV2: 应用全局UI状态存储](state-management/arkts-new-appstoragev2.md)
         - [PersistenceV2: 持久化存储UI状态](state-management/arkts-new-persistencev2.md)
+    - 可恢复状态存储<!--arkts-state-management-recoverable-->
+      - [RecoverableStorage：自动恢复UI状态](state-management/arkts-new-recoverablestorage.md)
     - 辅助接口<!--arkts-state-management-uiutils-->
       - [getTarget接口：获取状态管理框架代理前的原始对象](state-management/arkts-new-getTarget.md)
       - [makeObserved接口：将非观察数据变为可观察数据](state-management/arkts-new-makeObserved.md)
       - [canBeObserved接口：判断对象是否可被观察](state-management/arkts-new-canBeObserved.md)
       - [addMonitor/clearMonitor接口：动态添加/取消监听](state-management/arkts-new-addMonitor-clearMonitor.md)
       - [applySync/flushUpdates/flushUIUpdates接口：同步刷新](state-management/arkts-new-applySync-flushUpdates-flushUIUpdates.md)
-      - [RecoverableStorage: 可恢复的UI状态存储](state-management/arkts-new-recoverablestorage.md)
     - 语法糖<!--arkts-state-management-syntactic-sugar-->
       - [$$语法：系统组件双向同步](state-management/arkts-two-way-sync.md)
       - [!!语法：双向绑定](state-management/arkts-new-binding.md)
@@ -130,15 +131,15 @@
     - [Router切换Navigation](arkts-router-to-navigation.md)
   - 组件布局<!--arkts-layout-development-->
     - [布局概述](arkts-layout-development-overview.md)
-    - 构建布局<!--arkts-build-layout-->
-      - [线性布局 (Row/Column)](arkts-layout-development-linear.md)
-      - [层叠布局 (Stack)](arkts-layout-development-stack-layout.md)
-      - [弹性布局 (Flex)](arkts-layout-development-flex-layout.md)
-      - [相对布局 (RelativeContainer)](arkts-layout-development-relative-layout.md)
-      - [栅格布局 (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
-      - [动态布局 (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
-      - [容器断点 (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1-->
-      - [选项卡 (Tabs)](arkts-navigation-tabs.md)<!--RP1End-->
+    - [线性布局 (Row/Column)](arkts-layout-development-linear.md)
+    - [层叠布局 (Stack)](arkts-layout-development-stack-layout.md)
+    - [弹性布局 (Flex)](arkts-layout-development-flex-layout.md)
+    - [相对布局 (RelativeContainer)](arkts-layout-development-relative-layout.md)
+    - [栅格布局 (GridRow/GridCol)](arkts-layout-development-grid-layout.md)
+    - [动态布局 (DynamicLayout)](arkts-layout-development-dynamiclayout.md)
+    - [容器断点 (ContainerReader)](arkts-layout-development-container-reader.md)<!--RP1-->
+    - [选项卡 (Tabs)](arkts-navigation-tabs.md)<!--RP1End-->
+    - [安全区域延伸](arkts-layout-development-safearea-expand.md)
   - 列表与网格<!--arkts-list-and-grid-->
     - [列表与网格概述](arkts-list-grid-development-overview.md)
     - [创建列表 (List)](arkts-layout-development-create-list.md)
@@ -342,8 +343,10 @@
     - [UI信息采集和交互注入概述](ndk-ui-info-overview.md)
     - [UI信息数据格式说明](ndk-ui-info-data-structure.md)
     - [采集控件树信息](ndk-ui-info-collect-tree.md)
-    - [采集图文信息](ndk-ui-info-collect-text-image.md)
+    - [采集图片信息](ndk-ui-info-collect-image.md)
+    - [采集文本信息](ndk-ui-info-collect-text.md)
     - [注入控件命令](ndk-ui-command-injection.md)
+    - [注入交互命令](ndk-ui-event-injection.md)
     - [监听页面变化事件](ndk-ui-content-change-event.md)
     - [监听全局手势](ndk-sense-gestures-and-events.md)
     - [UI结构化数据映射附录](ndk-ui-appendix.md)

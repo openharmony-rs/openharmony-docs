@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Troubleshoot silent recording by checking permissions, running state, data callbacks, and file writes, and locate muting policy, audio source selection, and device routing issues."
+keywords: [silent recording, recording start failure, no recording data, abnormal recording data]
+doctype: faq
+status: active
+---
+
 # Troubleshooting Silent Recording Issues
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=93cdb76d1e3bc731eeb9701d2f9fb7b6f3f333d7 translatedAt=2026-09-18T02:36:58.110Z pushedAt=2026-09-18T08:44:40.338Z -->
+<!-- md-trans-meta sourceCommit=aac6fd5b3eacde257a8ff906d9107759a55769e2 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 When implementing audio recording, you may encounter issues such as recording startup failure, no recording data callback, or silent recording files. This document describes common symptoms of the silent recording issue, relevant background knowledge, and troubleshooting methods, along with reference code examples and a troubleshooting process.
 
@@ -146,7 +154,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
 
    ``` TypeScript
    import { BusinessError } from '@kit.BasicServicesKit';
-   import { fileIo as fs } from '@kit.CoreFileKit';
+   import { fileIo } from '@kit.CoreFileKit';
    import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit';
    
    // ...
@@ -160,7 +168,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
      pendingRecordingWrite = Promise.resolve();
      let path = context.cacheDir;
      let filePath = path + '/S16LE_2_48000.pcm';
-     recordingFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+     recordingFile = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
      onReadData = (buffer: ArrayBuffer) => {
        let recordingBuffer = buffer.slice(0);
        let writeOffset = writtenBytes;
@@ -170,7 +178,7 @@ Follow the sequence below to troubleshoot step by step. At each step, first conf
          length: recordingBuffer.byteLength
        }
        pendingRecordingWrite = pendingRecordingWrite.then(async () => {
-         await fs.write(recordingFile.fd, recordingBuffer, options);
+         await fileIo.write(recordingFile.fd, recordingBuffer, options);
        }).catch((error: BusinessError) => {
          console.error(`${TAG}: Write recording data failed, code: ${error.code}, message: ${error.message}`);
        });

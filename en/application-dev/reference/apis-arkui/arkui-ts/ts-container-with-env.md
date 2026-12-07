@@ -114,14 +114,17 @@ struct WithEnvExample1 {
           .onClick(() => {
             this.fontScale = 0.5;
           })
+          .width('30%')
         Button('Normal 1.0x')
           .onClick(() => {
             this.fontScale = 1.0;
           })
+          .width('30%')
         Button('Zoom in 1.5x')
           .onClick(() => {
             this.fontScale = 1.5;
           })
+          .width('30%')
       }
 
       WithEnv() {
@@ -143,7 +146,7 @@ struct WithEnvExample1 {
 }
 ```
 
-<!--Del-->![textFontScaleEnv] (figures/textFontScaleEnv.png)<!--DelEnd-->
+![textFontScaleEnv](figures/textFontScaleEnv.png)
 
 ### Example 2: Setting Local Layout Direction
 
@@ -195,4 +198,3 @@ struct WithEnvExample2 {
 ```
 
 ![](figures/WithEnv_DemoWithDirection.gif)
-<!--no_check-->

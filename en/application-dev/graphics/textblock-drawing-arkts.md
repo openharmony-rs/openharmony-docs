@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to draw TextBlobs and individual characters, apply text stroke and gradient effects, and use theme fonts and font fallback."
+keywords: [TextBlob, text stroke, text gradient, theme font, single-character drawing, font feature, font fallback, glyph conversion, text width measurement]
+doctype: guide
+status: active
+---
+
 # Drawing TextBlobs (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=bf5ca26b34dcc9d24248c2e964e66757af125da0 translatedAt=2026-10-19T01:37:33.924Z pushedAt=2026-10-19T10:44:09.720Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

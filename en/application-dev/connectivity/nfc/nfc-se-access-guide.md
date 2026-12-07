@@ -1,3 +1,10 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to use OMAPI to access an eSE or SIM secure element on a device, including creating a service, selecting a Reader, opening a session and logical channel, sending and receiving APDUs, and releasing resources."
+keywords: [secure element, SE, OMAPI, eSE, SIM, logical channel, APDU, access control]
+doctype: guide
+status: active
+---
 # SE Access Development
 
 <!--Kit: Connectivity Kit-->
@@ -6,7 +13,7 @@
 <!--Designer: @wenxiaolin-->
 <!--Tester: @zs_111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=fb683f019c942b7ee1feffd8c72d462c7f16cdd9 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=b5faa334ad4cc49814ebf91d0b4eaa50b63b0de8 translatedAt=2026-12-02T06:48:36.149Z nl=2 -->
 
 ## Introduction
 An electronic device may have one or more secure elements (SEs), such as the embedded SE (eSE) and SIM card. Access control for SEs is implemented in accordance with the Global Platform Access Control (GPAC) specification.

@@ -1,10 +1,11 @@
 # JavaScript Service Widget UI Components<!--arkui-card-comp-->
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:33:30.606Z pushedAt=2026-12-02T10:28:07.241Z nl=1 -->
 
 - Framework Overview<!--card-comp-framework-overview-->
   - [File Organization](js-service-widget-file.md)

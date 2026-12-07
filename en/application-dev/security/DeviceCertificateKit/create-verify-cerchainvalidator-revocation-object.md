@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=9fca4748e6758305b5cd265dfe627a1972198ec1 translatedAt=2026-11-20T03:39:03.336Z pushedAt=2026-11-20T06:09:51.254Z nl=1 -->
+<!-- md-trans-meta sourceCommit=82de189628454883209843d781c5adb3b0a7e7dd translatedAt=2026-11-28T01:00:32.370Z pushedAt=2026-11-28T01:26:17.087Z nl=1 -->
 
 ## Checking the Revocation Status of Local Certificate Chain with Only Leaf Certificate Checked
 
@@ -27,7 +27,7 @@ The revocation status check of the local certificate chain supports checking onl
 
 5. Construct the [cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11) parameter object for certificate chain verification.
 
-6. Call [cert.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
+6. Call [x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
 
 Example:
 
@@ -143,11 +143,11 @@ Starting from API version 22, you can check the revocation status of intermediat
 
 4. Construct the [cert.CertChainValidationParameters](../../reference/apis-device-certificate-kit/js-apis-cert.md#certchainvalidationparameters11) certificate chain verification parameters.
 
-5. Call [cert.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
+5. Call [x509CertChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
 
 > **NOTE**
 >
-> The sample code provided in this development guide must be executed with the network configured.
+> The sample code provided in this development guide must be executed with the network configured. Declare the **ohos.permission.INTERNET** permission. For details, see [Declaring Permissions](../../security/AccessToken/declare-permissions.md).
 
 Example:
 
@@ -226,6 +226,7 @@ async function doTestCaCheck() {
     console.error(`x509CertChain validate failed: errCode: ${e.code}, message: ${e.message}`);
   }
 }
+
 ```
 
 
@@ -246,7 +247,7 @@ Starting from API version 23, you can ignore the network unreachable exception d
 
 4. Construct the `cert.CertChainValidationParameters` certificate chain validation parameters and set `revocationCheckParam` to `RevocationCheckOptions.REVOCATION_CHECK_OPTION_IGNORE_NETWORK_ERROR` to ignore the network unreachable case.
 
-5. Call [cert.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
+5. Call [certChain.validate](../../reference/apis-device-certificate-kit/js-apis-cert.md#validate11) and pass the certificate chain verification parameters to verify the certificate chain.
 
 Example:
 
@@ -318,4 +319,5 @@ async function validateCRL() {
     console.error(`X509CertChain validate failed: errCode: ${e.code}, message: ${e.message}`);
   }
 }
+
 ```

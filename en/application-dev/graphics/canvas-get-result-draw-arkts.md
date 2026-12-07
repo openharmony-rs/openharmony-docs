@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to obtain a canvas through RenderNode or create an offscreen canvas from a PixelMap, and display the drawing results on screen."
+keywords: [Canvas, canvas creation, offscreen drawing, on-screen display, custom drawing]
+doctype: guide
+status: active
+---
+
 # Obtaining a Canvas and Displaying Drawing Results (ArkTS)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=9f1fe0bbde2944cf4a26bea4ef46c5e14988f7b7 translatedAt=2026-11-03T04:40:21.047Z pushedAt=2026-11-03T04:40:21.047Z nl=2 -->
+<!-- md-trans-meta sourceCommit=a1046c0416d3d48c8e7a9a4b4496db536d4bda06 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
 
 
 ## Overview
@@ -167,6 +175,7 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
    import { UIContext, NodeController, FrameNode, RenderNode, DrawContext} from '@kit.ArkUI';
    import { image } from '@kit.ImageKit';
    import { taskpool } from '@kit.ArkTS';
+   import { BusinessError } from '@kit.BasicServicesKit';
    import { drawing } from '@kit.ArkGraphics2D';
    ```
 
@@ -231,6 +240,8 @@ Obtain the canvas that can be directly displayed through [RenderNode](../referen
        taskpool.execute(task).then((pixel:Object)=>{
          this.myRenderNode.setPixelMap(pixel as image.PixelMap);
          this.myRenderNode.invalidate();
+       }).catch((err:BusinessError)=>{
+         console.error(`Failed to create pixelMap. Code is ${err.code}, message is ${err.message}`);
        })
      }
    

@@ -42,7 +42,7 @@ import { insightIntent } from '@kit.AbilityKit';
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
 | code | number | 否 | 否 | 意图执行返回的错误码，由开发者定义。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
-| result | Record<string, Object> | 否 | 是 | 意图执行返回的结果，通常会包含需要返回给系统入口的数据。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
+| result | Record\<string, Object> | 否 | 是 | 意图执行返回的结果，通常会包含需要返回给系统入口的数据。<br/>**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。 |
 | uris<sup>18+</sup> | Array&lt;string&gt; | 否 | 是 | 意图执行返回的URI列表。该字段需要与flags字段配合使用，根据URI列表将flags字段的相应权限授权给系统入口。<br/>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。 |
 | flags<sup>18+</sup> | number | 否 | 是 | 意图执行返回给系统入口的URI列表的授权权限。<br/>**原子化服务API**：从API version 18开始，该接口支持在原子化服务中使用。 <br/>**说明：**<br/>该参数仅支持FLAG_AUTH_READ_URI_PERMISSION、FLAG_AUTH_WRITE_URI_PERMISSION、FLAG_AUTH_READ_URI_PERMISSION\|FLAG_AUTH_WRITE_URI_PERMISSION。权限介绍见[Flags](js-apis-app-ability-wantConstant.md#flags)。 |
 
@@ -114,6 +114,43 @@ import { insightIntent } from '@kit.AbilityKit';
 | callerTokenId | string | 否 | 否 | 表示调用方的Token ID。 |
 | callerUid | number | 否 | 否 | 表示调用方的UID。<br>该值应为整数。 |
 
+## CancelReason
+
+意图执行取消原因的枚举，由调用方与实现方共享。实现方可通过意图执行基类执行入口传入的取消信号注册监听器，以接收具体的取消原因。
+
+**起始版本**：26.1.0
+
+**模型约束**：此枚举仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+| 名称 | 值 | 说明 |
+| -------- | -------- | -------- |
+| USER_CANCELLED | 0 | 执行由用户取消，例如用户在系统入口UI上取消，或经调用方（如智能助手）代表用户取消。 |
+| SYSTEM | 1 | 系统取消执行，例如由于超时、资源或策略约束。 |
+
+## CancelListenerCallback
+
+type CancelListenerCallback = (reason: CancelReason) => void
+
+定义意图执行的取消监听器回调，通过[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)注册。
+
+**起始版本**：26.1.0
+
+**模型约束**：此类型仅可在Stage模型下使用。
+
+**系统能力**：SystemCapability.Ability.AbilityRuntime.Core
+
+**原子化服务API**：从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| -------- | -------- | -------- | -------- |
+| reason | [CancelReason](#cancelreason) | 是 | 取消执行的原因，用于差异化清理（如USER_CANCELLED回滚未完成的工作、SYSTEM释放占用的资源）。 |
+
 ## QueryType
 
 意图实体的查询方式。
@@ -150,7 +187,7 @@ import { insightIntent } from '@kit.AbilityKit';
 
 ## AppIntentEntity
 
-支持查询应用内数据的意图实体定义，继承自[IntentEntity](#intententity20)。用于定义应用需要开放的信息对象。
+支持查询应用内数据的意图实体定义，实现了[IntentEntity](#intententity20)接口。用于定义应用需要开放的信息对象。
 
 开发者通过继承该类来定义可查询的意图实体，继承类需使用[@InsightIntentEntity](./js-apis-app-ability-InsightIntentDecorator.md#insightintententity)装饰。
 

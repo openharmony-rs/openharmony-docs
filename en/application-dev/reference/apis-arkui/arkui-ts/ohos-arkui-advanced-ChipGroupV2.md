@@ -5,7 +5,7 @@
 <!--Designer: @fenglinbailu-->
 <!--Tester: @weixin_45530366-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=667150c701d96df1dfdd0322f92fec9e3a7d842c translatedAt=2026-11-03T01:23:01.301Z pushedAt=2026-11-13T01:05:59.844Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f991cc231b7eb33fd502039f50e26510c1a52183 translatedAt=2026-11-26T12:20:38.034Z pushedAt=2026-11-27T09:24:32.942Z nl=1 -->
 
 The **ChipGroupV2** component provides a chip group container that supports single or multiple selection, custom styles and spacing, and custom suffix content. It is suitable for scenarios such as file or resource content categorization, tag selection, and filtering, helping you quickly build visually appealing and interactive chip group UIs.
 
@@ -545,7 +545,7 @@ Defines the configuration type of the suffix symbol icon.
 
 This example implements the effect of [ChipGroupV2](#chipgroupv2-1) without the rightmost custom component by not setting the **suffix** parameter.
 
-Since API version 26.2.0, the **onItemsChange** attribute is added to [ChipGroupV2](#chipgroupv2-1).
+Since API version 26.1.0, the **onItemsChange** attribute is added to [ChipGroupV2](#chipgroupv2-1).
 
 ```ts
 import { ChipV2Size, ChipGroupV2, ChipGroupV2Items, ChipGroupV2ItemStyle, ChipGroupV2Space, ChipGroupV2Padding, ColorMetrics } from '@kit.ArkUI';
@@ -625,7 +625,7 @@ This example implements the rightmost custom component effect of [ChipGroupV2](#
 
 Since API version 26.0.0, **ChipGroupV2** supports the **suffix** attribute.
 
-Since API version 26.2.0, the **onItemsChange** attribute is added to [ChipGroupV2](#chipgroupv2-1).
+Since API version 26.1.0, the **onItemsChange** attribute is added to [ChipGroupV2](#chipgroupv2-1).
 
 ```ts
 import { ChipV2Size, ChipGroupV2, ChipGroupV2Items, ChipGroupV2IconGroupSuffix, ChipGroupV2ItemStyle, ChipGroupV2Space, ChipGroupV2Padding, ColorMetrics, LengthMetrics } from '@kit.ArkUI';
@@ -728,7 +728,7 @@ This example uses [SymbolGlyphModifier](ts-universal-attributes-attribute-symbol
 
 Since API version 26.0.0, **ChipGroupV2IconGroupSuffix** and **ChipGroupV2** are added.
 
-Since API version 26.2.0, the **onItemsChange** attribute is added to [ChipGroupV2](#chipgroupv2-1).
+Since API version 26.1.0, the **onItemsChange** attribute is added to [ChipGroupV2](#chipgroupv2-1).
 
 ```ts
 import { ChipV2Size, ChipGroupV2, ChipGroupV2Items, ChipGroupV2IconGroupSuffix, SymbolGlyphModifier, ChipGroupV2ItemStyle, ChipGroupV2Space, ChipGroupV2Padding, ColorMetrics } from '@kit.ArkUI';

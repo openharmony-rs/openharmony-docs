@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces audio focus and its working mechanism, and describes how to request and release focus with appropriate audio types and handle focus interruption events."
+keywords: [audio focus, focus preemption, audio interruption, concurrent playback, focus event, what is audio focus, short sound playback, silent playback, InterruptEvent]
+doctype: guide
+status: active
+---
 # Introduction to Audio Focus
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=fc674a3c105191583062dae50202bbeca65c2f07 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7161883bc44bec55a53ddb9be1d5cad56383de4b translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 ## Audio Focus Overview
 
@@ -299,11 +306,12 @@ async toggleStreamB() { // Toggle the playback state of stream B.
     }
   } else { // Stream B is not playing, and the user wants to start it.
     if (this.appControl && this.currentMode === InterruptMode.SHARE_MODE && 
-    this.streamAPlaying) { // Stream A is playing. Pause stream A.
+      this.streamAPlaying) { // Stream A is playing. Pause stream A.
       await this.streamA.pausePlay(); // Pause stream A proactively so that it can be resumed later, instead of letting the system stop it and make it unrecoverable.
       this.streamAPausedByApp = true; // Mark stream A as paused by the application. After stream B stops, stream A must resume automatically.
-      this.promptAction.showToast({ message: $r('app.string.app_control_stream_a_pause'),
-       duration: TOAST_DURATION });
+      this.promptAction.showToast({ 
+        message: $r('app.string.app_control_stream_a_pause'),
+        duration: TOAST_DURATION });
     }
     await this.streamB.startPlay(); // Start the audio output of stream B.
   }

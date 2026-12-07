@@ -346,6 +346,9 @@ enum Image_ErrorCode
 | IMAGE_INIT_FAILED = 7600304 |  初始化失败。<br>**起始版本：** 22 |
 | IMAGE_CREATE_PIXELMAP_FAILED = 7600305 |  创建PixelMap失败。<br>**起始版本：** 22 |
 | IMAGE_DATA_CONVERSION_FAILED = 7600306 |  数据转换失败。<br>**起始版本：** 26.0.0 |
+| IMAGE_PURGEABLE_PIN_FAILED = 7600307 | 对PixelMap的可回收内存（purgeable memory）执行Pin操作失败。<br>**起始版本：** 26.1.0 |
+| IMAGE_PURGEABLE_UNPIN_FAILED = 7600308 | 对PixelMap的可回收内存（purgeable memory）执行Unpin操作失败。<br>**起始版本：** 26.1.0 |
+| IMAGE_PURGEABLE_QUERY_FAILED = 7600309 | 查询PixelMap的可回收内存（purgeable memory）关联状态失败。<br>**起始版本：** 26.1.0 |
 | IMAGE_ALLOCATOR_MODE_UNSUPPORTED = 7600501 |  不支持的内存分配器类型。例如，使用共享内存创建hdr图像。<br> DMA内存支持hdr元数据。<br>**起始版本：** 20 |
 | IMAGE_UNKNOWN_ERROR = 7600901 | 未知错误。 |
 | IMAGE_BAD_SOURCE = 7700101 | 解码数据源异常。 |
@@ -513,7 +516,7 @@ Image_ErrorCode OH_PictureMetadata_SetBlobData(OH_PictureMetadata *metadata, uin
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：执行成功。</li><br>         <li>IMAGE_INVALID_PARAMETER：metadata或blob为空指针、blobSize为0。</li><br>         <li>IMAGE_UNSUPPORTED_METADATA：不支持的元数据类型。</li><br>         <li>IMAGE_UNSUPPORTED_OPERATION：未能设置二进制数据。</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>IMAGE_INVALID_PARAMETER：metadata或blob为空指针、blobSize为0。<br>IMAGE_UNSUPPORTED_METADATA：不支持的元数据类型。<br>IMAGE_UNSUPPORTED_OPERATION：未能设置二进制数据。 |
 
 ### OH_PictureMetadata_GetBlobDataSize()
 
@@ -538,7 +541,7 @@ Image_ErrorCode OH_PictureMetadata_GetBlobDataSize(OH_PictureMetadata *metadata,
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：执行成功。</li><br>         <li>IMAGE_INVALID_PARAMETER：metadata或blobSize为空指针。</li><br>         <li>IMAGE_UNSUPPORTED_METADATA：不支持的元数据类型。</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>IMAGE_INVALID_PARAMETER：metadata或blobSize为空指针。<br>IMAGE_UNSUPPORTED_METADATA：不支持的元数据类型。 |
 
 ### OH_PictureMetadata_GetBlobData()
 
@@ -564,7 +567,7 @@ Image_ErrorCode OH_PictureMetadata_GetBlobData(OH_PictureMetadata *metadata, uin
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：执行成功。</li><br>         <li>IMAGE_INVALID_PARAMETER：metadata或blob为空指针、blobSize为0或小于要求。</li><br>         <li>IMAGE_UNSUPPORTED_METADATA：不支持的元数据类型。</li><br>         <li>IMAGE_UNSUPPORTED_OPERATION：无法获取二进制数据。</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>IMAGE_INVALID_PARAMETER：metadata或blob为空指针、blobSize为0或小于要求。<br>IMAGE_UNSUPPORTED_METADATA：不支持的元数据类型。<br>IMAGE_UNSUPPORTED_OPERATION：无法获取二进制数据。 |
 
 ### OH_PictureMetadata_GetPropertyWithNull()
 
@@ -653,7 +656,7 @@ Image_ErrorCode OH_PictureMetadata_GetMetadataByType(OH_PictureMetadata **metada
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：执行成功。</li><br>         <li>202：非系统应用程序调用该接口则返回此错误码。</li><br>         <li>IMAGE_INVALID_PARAMETER：metadatas或metadata为空指针、数组长度为0。</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>202：非系统应用程序调用该接口则返回此错误码。<br>IMAGE_INVALID_PARAMETER：metadatas或metadata为空指针、数组长度为0。 |
 
 ### OH_PictureMetadatas_Release()
 
@@ -680,7 +683,7 @@ Image_ErrorCode OH_PictureMetadatas_Release(OH_PictureMetadata **metadatas, uint
 
 | 类型 | 说明 |
 | -- | -- |
-| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | <ul><br>         <li>IMAGE_SUCCESS：执行成功。</li><br>         <li>202：非系统应用程序调用该接口则返回此错误码。</li><br>         <li>IMAGE_INVALID_PARAMETER：metadatas为空指针、数组长度为0。</li><br>         </ul> |
+| [Image_ErrorCode](capi-image-common-h.md#image_errorcode) | IMAGE_SUCCESS：执行成功。<br>202：非系统应用程序调用该接口则返回此错误码。<br>IMAGE_INVALID_PARAMETER：metadatas为空指针、数组长度为0。 |
 <!--DelEnd-->
 
 ### OH_PictureMetadata_Clone()

@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=3d88c7ae24e860f42daeed81a30fca056541e740 translatedAt=2026-11-03T08:37:12.927Z pushedAt=2026-11-03T08:37:12.927Z -->
+<!-- md-trans-meta sourceCommit=f56153998c1cf8f5be06302939d09e416697a2bd translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 The stage model is supported since API version 9. It is the mainstream model with a long evolution plan. This model is object-oriented and provides open application components as classes. You can derive application components for capability expansion.
 
@@ -77,7 +77,7 @@ To create a widget in the stage model, you need to implement the lifecycle callb
 2. Implement FormExtension lifecycle callbacks in **JsCardFormAbility.ets**.
 
    <!-- @[JSForm_JsCardFormAbility_FormExtensionAbility](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) --> 
-
+   
    ``` TypeScript
    // entry/src/main/ets/jscardformability/JsCardFormAbility.ets
    const TAG: string = 'JsCardFormAbility';
@@ -150,18 +150,22 @@ To create a widget in the stage model, you need to implement the lifecycle callb
        };
        let formData: formBindingData.FormBindingData = formBindingData.createFormBindingData(obj);
        formProvider.updateForm(formId, formData).catch((error: BusinessError) => {
-         hilog.info(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
+         hilog.error(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
        });
      }
    
      onFormEvent(formId: string, message: string): void {
        // If the widget supports event triggering, override this method and implement the trigger.
        hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent');
-       // Obtain the detail parameter passed in the message event.
-       let msg: Record<string, string> = JSON.parse(message);
-       if (msg.detail === 'message detail') {
-         // Implement the service logic.
-         hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+       try {
+         // Obtain the detail parameter passed in the message event.
+         let msg: Record<string, string> = JSON.parse(message);
+         if (msg.detail === 'message detail') {
+           // Implement the service logic.
+           hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+         }
+       } catch (err) {
+         hilog.error(DOMAIN_NUMBER, TAG, `onFormEvent catch error, code: ${err.code}, message: ${err.message}`);
        }
      }
    
@@ -367,7 +371,7 @@ Data of a temporary widget will be deleted on the Widget Manager if the widget f
 When an application initiates a scheduled or periodic update, the application obtains the latest data and calls **updateForm()** to update the widget.
 
 For details about how to import the code, see [Creating a FormExtensionAbility Instance](#creating-a-formextensionability-instance).
-<!-- @[JSForm_JsCardFormAbility_onUpdateForm](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) -->
+<!-- @[JSForm_JsCardFormAbility_onUpdateForm](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) --> 
 
 ``` TypeScript
 // entry/src/main/ets/jscardformability/JsCardFormAbility.ets
@@ -387,7 +391,7 @@ export default class JsCardFormAbility extends FormExtensionAbility {
     };
     let formData: formBindingData.FormBindingData = formBindingData.createFormBindingData(obj);
     formProvider.updateForm(formId, formData).catch((error: BusinessError) => {
-      hilog.info(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
+      hilog.error(DOMAIN_NUMBER, TAG, 'updateForm, error:' + JSON.stringify(error));
     });
   }
 
@@ -670,8 +674,8 @@ To update the widget content to the course information of Mr. Li on July 18, you
 
 - Receive the **message** event in FormExtensionAbility and obtain the parameters. For details about how to import the code, see [Creating a FormExtensionAbility Instance](#creating-a-formextensionability-instance).
 
-    <!-- @[JSForm_JsCardFormAbility_onFormEvent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) -->
-
+    <!-- @[JSForm_JsCardFormAbility_onFormEvent](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/JSForm/entry/src/main/ets/jscardformability/JsCardFormAbility.ets) --> 
+    
     ``` TypeScript
     // entry/src/main/ets/jscardformability/JsCardFormAbility.ets
     const TAG: string = 'JsCardFormAbility';
@@ -684,11 +688,15 @@ To update the widget content to the course information of Mr. Li on July 18, you
       onFormEvent(formId: string, message: string): void {
         // If the widget supports event triggering, override this method and implement the trigger.
         hilog.info(DOMAIN_NUMBER, TAG, 'onFormEvent');
-        // Obtain the detail parameter passed in the message event.
-        let msg: Record<string, string> = JSON.parse(message);
-        if (msg.detail === 'message detail') {
-          // Implement the service logic.
-          hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+        try {
+          // Obtain the detail parameter passed in the message event.
+          let msg: Record<string, string> = JSON.parse(message);
+          if (msg.detail === 'message detail') {
+            // Implement the service logic.
+            hilog.info(DOMAIN_NUMBER, TAG, 'message info:' + msg.detail);
+          }
+        } catch (err) {
+          hilog.error(DOMAIN_NUMBER, TAG, `onFormEvent catch error, code: ${err.code}, message: ${err.message}`);
         }
       }
     

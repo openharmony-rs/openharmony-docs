@@ -364,7 +364,7 @@ registerSessionEvent(sessionId: number) {
           abilityConnectionManager.sendImage(this.sessionId, pixelMap)
         });
       } else {
-        hilog.info(0x0000, 'testTag', 'imageSourceApi is undefined');
+        hilog.error(0x0000, 'testTag', 'imageSourceApi is undefined');
       }
     })
   } catch (error) {
@@ -404,7 +404,7 @@ registerSessionEvent(sessionId: number) {
 
   hilog.info(0x0000, 'testTag', 'disconnectRemoteAbility begin');
   if (this.sessionId == -1) {
-    hilog.info(0x0000, 'testTag', 'Invalid session ID.');
+    hilog.error(0x0000, 'testTag', 'Invalid session ID.');
   return;
   }
   abilityConnectionManager.disconnect(this.sessionId);

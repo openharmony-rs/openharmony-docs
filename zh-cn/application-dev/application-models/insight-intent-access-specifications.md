@@ -520,7 +520,7 @@ status: active
 
 在餐厅预订或排队系统中获取可用的用餐桌号，支持按用餐人数和餐桌类型进行筛选，帮助用户快速找到合适的就餐位置。
 
-**意图名称**：GetDinningNumber
+**意图名称**：GetDiningNumber
 
 **起始版本**：1.0.1
 
@@ -542,7 +542,7 @@ status: active
 
 在餐厅系统中预订指定日期和时间的用餐桌位，支持按人数、桌型、日期时间段等多维度筛选，满足个性化用餐需求。
 
-**意图名称**：ReserveDinningTable
+**意图名称**：ReserveDiningTable
 
 **起始版本**：1.0.1
 
@@ -771,7 +771,7 @@ status: active
 | company | string |否  | 缴费服务提供方。                                                                             | "国家电网" |
 | city | string |否  | 缴费所在城市。                                                                              | "南京市" |
 | address | string |否  | 详细居住地址。                                                                              | "深圳龙岗区****栋501室" |
-| belongingAccount | string |是  | 用户华为账号唯一标识。                                                                          | - |
+| belongingAccount | string |是  | 用户账号唯一标识。                                                                          | - |
 
 **返回值**：
 

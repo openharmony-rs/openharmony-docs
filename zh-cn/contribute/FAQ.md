@@ -7,7 +7,7 @@ OS\(操作系统\)开发时，经常会遇到多个代码仓的修改具有编�
 
 1. 在此次提交的任意一个代码仓上创建Issue。
 
-2. 将多个需要同时构建、同时合入的PR关联上述Issue，具体操作请参考码云帮助中心：[https://gitee.com/help/articles/4142](https://gitee.com/help/articles/4142)。
+2. 将多个需要同时构建、同时合入的PR关联上述Issue，具体操作请参考AtomGit帮助中心：[https://docs.atomgit.com/docs/help/home/org_project/pullrequests/pr-related-issue/](https://docs.atomgit.com/docs/help/home/org_project/pullrequests/pr-related-issue/)。
 
 3. 触发构建\(详见触发构建的操作帮助\)后，构建中心会识别关联了同一Issue的PR，同时下载构建，并在代码审核通过后，同时进行合并入代码库。
 
@@ -80,11 +80,11 @@ OS\(操作系统\)开发时，经常会遇到多个代码仓的修改具有编�
 
 ## 回退提交<a name="section479422315253"></a>
 
-请参考码云帮助中心：[https://gitee.com/help/articles/4195](https://gitee.com/help/articles/4195)
+请参考AtomGit帮助中心：[https://docs.atomgit.com/docs/help/home/org_project/pullrequests/pr-revert/](https://docs.atomgit.com/docs/help/home/org_project/pullrequests/pr-revert/)
 
 ## 处理冲突<a name="section94417232274"></a>
 
-请参考码云帮助中心：[https://gitee.com/help/articles/4194](https://gitee.com/help/articles/4194)
+请参考AtomGit帮助中心：[https://docs.atomgit.com/docs/help/home/org_project/pullrequests/pr-sovle-conflict/](https://docs.atomgit.com/docs/help/home/org_project/pullrequests/pr-sovle-conflict/)
 
 ## 门禁检测问题处理
 

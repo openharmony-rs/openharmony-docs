@@ -9,7 +9,7 @@
 
 ## 概述
 
-从API版本26.1.0开始，应用可以采集控件树信息，读取UI实例中的节点层级、节点ID和属性。应用可根据采集结果定位目标节点，或按需获取组件的交互信息、无障碍信息及高阶属性。
+从API版本26.1.0开始，应用可以采集控件树信息，读取UI实例中的节点层级、节点ID和属性。应用可根据采集结果定位目标节点，或按需获取组件的交互信息、无障碍信息及高级属性。采集时可按需开启纯布局过滤和遮挡过滤，减少结果中的节点。
 
 > **说明：**
 >
@@ -25,6 +25,7 @@
 - 本接口只采集应用进程内的树形结构，如果应用使用了[Web](../reference/apis-arkweb/arkts-basic-components-web.md)<!--Del-->、[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)跨进程组件<!--DelEnd-->或[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)，其内部内容不会采集。
 - 字段未出现时，不应直接视为取值为false或0，应按附录[控件树采集结果的字段解析](ndk-ui-appendix.md#控件树采集结果的字段解析)中该字段的输出条件判断语义。
 - 异步返回方式不会消除UI线程上的采集开销。控件树过于复杂的场景下进行采集可能严重影响应用正常业务或内存占用。避免高频调用采集接口。
+- 遮挡过滤只在可见树请求上生效。对全量树请求开启遮挡过滤会失败并保持原有配置。
 
 ## 接口说明
 
@@ -49,11 +50,11 @@
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterPureLayoutNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilterpurelayoutnodes)             | 设置是否过滤纯布局节点。       |
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes)                 | 设置是否过滤被完全遮挡的节点。 |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)     | 设置遮挡方不透明度阈值。       |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)     | 设置遮挡不透明度阈值。         |
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetInteractionInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetinteractioninfo)                         | 设置是否采集交互信息。         |
 | [OH_ArkUI_NativeModule_UIAgentTreeRequestSetAccessibilityInfo](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetaccessibilityinfo)                     | 设置是否采集无障碍信息。       |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)         | 设置是否采集高阶视觉属性。     |
-| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | 设置是否采集高阶功能属性。     |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectVisualProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectvisualproperties)         | 设置是否采集高级视觉属性。     |
+| [OH_ArkUI_NativeModule_UIAgentTreeRequestSetCollectFunctionalProperties](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetcollectfunctionalproperties) | 设置是否采集高级功能属性。     |
 
 各开关相互独立，不会自动开启其他属性组；属性开关对应的字段组明细见附录[控件树采集结果的字段解析](ndk-ui-appendix.md#控件树采集结果的字段解析)。遮挡不透明度阈值的取值范围、默认值和生效条件以[OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)接口声明为准。采集只读取控件的配置和状态，不会因此触发快捷键、执行布局或调用事件回调。
 
@@ -84,9 +85,88 @@
 - **回调与状态**：配置[onDragStart](../reference/apis-arkui/arkui-ts/ts-universal-events-drag-drop.md#ondragstart)、[onAppear](../reference/apis-arkui/arkui-ts/ts-universal-events-show-hide.md#onappear)、[onAreaChange](../reference/apis-arkui/arkui-ts/ts-universal-component-area-change-event.md#onareachange)、[onSizeChange](../reference/apis-arkui/arkui-ts/ts-universal-component-size-change-event.md#onsizechange)等回调，或通过[enabled](../reference/apis-arkui/arkui-ts/ts-universal-attributes-enable.md#enabled)显式禁用节点。
 - **显示与位置**：布局容器自身需要呈现外观或位置时，也可能保留。例如，非透明的[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)、[border](../reference/apis-arkui/arkui-ts/ts-universal-attributes-border.md#border)等配置能使节点保留。位置与尺寸属性的设置情况不参与判定，详见[常见问题](#常见问题)。
 
+### 判定遮挡过滤
+
+采集控件树时，可以通过配置遮挡过滤，将被上层内容完全遮挡的节点从结果树中省略。
+
+> **说明：**
+>
+> 被省略的节点只代表能确定被遮挡的部分。需要判断用户实际看到的内容时，应结合全量树和业务状态；需要完整结构时关闭遮挡过滤并使用全量树。开启遮挡过滤会增加计算量，界面越复杂越明显，建议只在需要缩减结果体积时开启。
+
+- 配置遮挡过滤。
+
+  配置遮挡过滤的步骤如下，具体示例请参考[创建并配置请求](#创建并配置请求)。
+
+  1. 创建可见树请求：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestCreate](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestcreate)，树类型传[OH_ARKUI_NATIVE_MODULE_UI_AGENT_TREE_VISIBLE](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreetype)。
+  2. 开启遮挡过滤：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetfilteroccludednodes)，enabled传true，表示从返回的UI树中过滤被完全遮挡的节点。
+  3. 设置阈值：调用[OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold](../reference/apis-arkui/capi-ui-info-collection-h.md#oh_arkui_nativemodule_uiagenttreerequestsetocclusionopacitythreshold)，取值范围为[0.0, 1.0]。
+
+  阈值调低后，更多半透明节点能作为遮挡方；目标仍需被完全覆盖才会从结果中省略。
+
+- 遮挡过滤判定规则。
+
+  1. 按绘制顺序遍历可见树，记录每个节点的有效可见区域（节点相对窗口的矩形范围，遮挡方的区域还会按祖先裁剪和窗口边界收敛）和最终不透明度。
+  2. 最终不透明度达到阈值的节点才能作为遮挡方参与判断，该值由祖先不透明度逐层相乘的结果与自身[backgroundColor](../reference/apis-arkui/arkui-ts/ts-universal-attributes-background.md#backgroundcolor)共同决定。
+  3. 自上而下累积遮挡区域，判定对象限于能确定完整填充的叶子节点，只有其有效可见区域被完全覆盖时才判定为被遮挡。
+  4. 被遮挡的节点从结果树中省略。
+
+- 遮挡过滤典型场景。
+
+  以下场景中，遮挡方的区域能完整盖住目标、不透明度达到阈值时，节点会从结果中省略。
+
+  | 场景 | 省略原因 |
+  | --- | --- |
+  | 不透明的纯色区域完整覆盖目标 | 全屏蒙层、纯色底板等遮挡方的不透明区域完整包含目标的有效可见区域。 |
+  | 多个不透明区域无缝拼接 | 相邻卡片、列表项之间没有缝隙，拼接出的区域完整覆盖目标。 |
+  | 半透明遮挡方达到阈值 | 遮挡方的最终不透明度为0.6且阈值设为0.5时，其区域可参与遮挡判断。 |
+  | 同层级后绘制的兄弟节点完整覆盖 | 叠放容器中，绘制顺序在后且不透明的兄弟节点完整覆盖先绘制的节点。 |
+
+- 节点保留策略。
+
+  遮挡判断所需的信息无法确定时，节点保留在采集结果中。
+
+  **覆盖判断不成立**：遮挡方的形状、位置或目标的绘制范围无法用矩形完整表达。
+
+  | 场景 | 保留原因 |
+  | --- | --- |
+  | 遮挡方只覆盖目标的一部分，或两者边缘仅相接 | 区域并集未完全覆盖目标的有效可见区域。 |
+  | 遮挡方带圆角、圆形、异形或遮罩裁剪 | 圆角缺口无法用矩形表示，按矩形近似会把目标误判为被遮挡。 |
+  | 遮挡方带旋转或3D透视变换 | 变换后的实际覆盖区域无法用矩形表达。 |
+  | 遮挡方与目标之间存在缝隙 | 覆盖判断不填充缝隙，目标被缝隙露出的部分仍需保留。 |
+  | 目标带溢出内容、阴影或外发光 | 阴影和外发光会超出目标区域，无法确定实际覆盖范围。 |
+  | 目标自身带旋转或透视变换 | 无法精确确定目标区域，通常会保留。 |
+  | 目标的绘制范围无法确定为自身边界 | 未通过[clip](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md#clip12)把绘制裁剪到边界内时，无法确定实际绘制范围；文本、图片和按钮这类节点即使被不透明蒙层完全覆盖，也会保留。 |
+  | 覆盖关系仅体现为层级顺序或zIndex高低 | 覆盖判断只依据矩形区域，不按层级顺序或zIndex推算，目标保留。 |
+
+  **不透明性无法确定**：遮挡方或目标的绘制内容无法确定为完整的不透明填充，不能作为遮挡方。
+
+  | 场景 | 保留原因 |
+  | --- | --- |
+  | 遮挡效果来自文字、图标或图片自身内容 | 字形间隙、透明像素和留白使填充不完整。 |
+  | 渐变、模糊、混合、遮罩、前景图或背景图作为遮挡方 | 填充效果无法确定为单一不透明矩形。 |
+  | 遮挡方自身或祖先的不透明度低于阈值 | 最终不透明度不足，不能作为遮挡方。 |
+  | 遮挡方带边框、外边框或阴影 | 绘制效果超出背景色区域，覆盖范围无法收敛到矩形区域。 |
+  | 动画或转场进行中 | 区域和不透明度处于变化中，快照不能作为证据。 |
+  | 目标自身带前景、遮罩或图形效果 | 目标不能确定为完整填充，不参与判定。 |
+  | 容器节点作为目标 | 可见性由子节点内容决定，无法确定自身完整填充。 |
+
+  **外部内容或超出判定范围**：内容由组件自身或独立进程绘制，目标本身不具备可判定的绘制区域，或不位于本次采集的窗口内。
+
+  | 场景 | 保留原因 |
+  | --- | --- |
+  | [Web](../reference/apis-arkweb/arkts-basic-components-web.md)、[XComponent](../reference/apis-arkui/arkui-ts/ts-basic-components-xcomponent.md)、[Video](../reference/apis-arkui/arkui-ts/ts-media-components-video.md)、[EmbeddedComponent](../reference/apis-arkui/arkui-ts/ts-container-embedded-component.md)<!--Del-->、[Form](../reference/apis-arkui/arkui-ts/ts-basic-components-formcomponent-sys.md)、[Plugin](../reference/apis-arkui/arkui-ts/ts-basic-components-plugincomponent-sys.md)、[UIExtensionComponent](../reference/apis-arkui/arkui-ts/ts-container-ui-extension-component-sys.md)<!--DelEnd-->作为遮挡方 | 内容由组件自身或独立进程绘制，采集读不到内部绘制内容，无法确定其不透明区域。 |
+  | 其他窗口的弹层、子窗口、系统浮窗、软键盘 | 不在本次采集的窗口内，不参与遮挡过滤；本窗口内的弹层参与判定。 |
+  | 弹窗组件：[CustomDialog](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md)、[AlertDialog](../reference/apis-arkui/arkui-ts/ts-methods-alert-dialog-box.md)、[ActionSheet](../reference/apis-arkui/arkui-ts/ts-methods-action-sheet.md) | 蒙层多为半透明、面板多为圆角且含子节点，无法判断目标是否一定被完全遮挡。 |
+  | 菜单与提示组件：[Menu](../reference/apis-arkui/arkui-ts/ts-basic-components-menu.md)、[Toast](../reference/apis-arkui/arkts-apis-uicontext-promptaction.md#showtoast) | 宿主窗口多带透明容器，无法判断目标是否一定被完全遮挡。 |
+  | 弹层接口：[bindPopup](../reference/apis-arkui/arkui-ts/ts-universal-attributes-popup.md#bindpopup)、[bindMenu](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindmenu)、[bindContextMenu](../reference/apis-arkui/arkui-ts/ts-universal-attributes-menu.md#bindcontextmenu8)、[bindSheet](../reference/apis-arkui/arkui-ts/ts-universal-attributes-sheet-transition.md#bindsheet)、[bindContentCover](../reference/apis-arkui/arkui-ts/ts-universal-attributes-modal-transition.md#bindcontentcover) | 蒙层或宿主容器为透明，无法判断目标是否一定被完全遮挡。 |
+  | 无障碍焦点框、overlay或自定义绘制阶段 | 属于额外绘制阶段，不作为遮挡方。 |
+  | 语法节点作为目标 | 不对应具体绘制，不具备可判定的区域。 |
+  | 绘制顺序无法确定，或节点与实际绘制未同步 | 快照不完整，无法给出结论。 |
+  | 节点数量、层级深度或遮挡区域复杂程度超出计算上限 | 无法完成判定，本次采集不从结果中省略任何节点。 |
+
 ### 节点输出示例
 
-同一节点可以同时具有默认信息、交互信息、无障碍信息和两个高阶属性组。字段是否出现以实际返回为准，不能凭schemaVersion推断某个可选属性一定存在，解析时按实际类型和完整路径检查。视觉和功能字段分别直接写入advanced.visual和advanced.functional。详细字段、值类型和说明分别见附录中的[高阶视觉字段](ndk-ui-appendix.md#高阶视觉字段)和[高阶功能字段](ndk-ui-appendix.md#高阶功能字段)。以下为Text节点的局部格式示意，省略其余字段；数值仅用于说明类型，不是固定采集结果。
+同一节点可以同时具有默认信息、交互信息、无障碍信息和两个高级属性组。字段是否出现以实际返回为准，不能凭schemaVersion推断某个可选属性一定存在，解析时按实际类型和完整路径检查。视觉和功能字段分别直接写入advanced.visual和advanced.functional。详细字段、值类型和说明分别见附录中的[高级视觉字段](ndk-ui-appendix.md#高级视觉字段)和[高级功能字段](ndk-ui-appendix.md#高级功能字段)。以下为Text节点的局部格式示意，省略其余字段；数值仅用于说明类型，不是固定采集结果。
 
 ```json
 {
@@ -133,7 +213,7 @@
 
 树采集使用`<arkui/ui_info_collection.h>`，JSON对象使用`<arkui/ui_json_wrapper.h>`。请求结果的构造、读取及销毁规则见[UI信息数据格式说明](ndk-ui-info-data-structure.md)。
 
-示例的采集目标包含普通输入框和隐藏节点。应用通过当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)取得[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)，并从UI线程事件调用采集。树中的整数节点ID与组件通过.id()设置的字符串标识不同，业务定位时需区分两者。
+示例的采集目标包含普通输入框、隐藏节点，以及两组被完全覆盖的演示节点：一组被不透明的层覆盖，另一组被不透明度0.5的层覆盖。应用通过当前页面的[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)取得[ArkUI_ContextHandle](../reference/apis-arkui/capi-arkui-nativemodule-arkui-context8h.md)，并从UI线程事件调用采集。树中的整数节点ID与组件通过.id()设置的字符串标识不同，业务定位时需区分两者。
 
 ### 管理上下文生命周期
 
@@ -149,18 +229,47 @@
 
 ### 创建并配置请求
 
-示例的CreateRequest根据页面选项创建全量树或可见树请求，并分别设置五个开关。
+示例的CreateRequest根据页面选项创建全量树或可见树请求，设置纯布局过滤、交互信息、无障碍信息、高级视觉和高级功能五个开关；遮挡过滤和遮挡不透明度阈值只在可见树请求下下发。
 
 <!-- @[ui_tree_create_request](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
+// 遮挡过滤及其不透明度阈值只支持可见树请求：对全量树调用会返回
+// ARKUI_ERROR_CODE_ATTRIBUTE_OR_EVENT_NOT_SUPPORTED，因此两项配置都放在可见树分支内。
+bool ApplyOcclusion(napi_env env, OH_ArkUI_NativeModule_UIAgentTreeRequest* request,
+    bool visible, bool occluded, double threshold)
+{
+    if (!visible) {
+        if (occluded) {
+            napi_throw_error(env, nullptr, "Occlusion filtering requires a visible-tree request");
+            return false;
+        }
+        return true;
+    }
+    // 阈值在遮挡过滤关闭时不参与判定，但仍随请求一起下发。
+    auto code = OH_ArkUI_NativeModule_UIAgentTreeRequestSetFilterOccludedNodes(request, occluded);
+    if (code == ARKUI_ERROR_CODE_NO_ERROR) {
+        code = OH_ArkUI_NativeModule_UIAgentTreeRequestSetOcclusionOpacityThreshold(request,
+            static_cast<float>(threshold));
+    }
+    if (code != ARKUI_ERROR_CODE_NO_ERROR) {
+        Throw(env, "tree occlusion option", code);
+        return false;
+    }
+    return true;
+}
+
 Request CreateRequest(napi_env env, napi_value options)
 {
     Request request(nullptr, OH_ArkUI_NativeModule_UIAgentTreeRequestDestroy);
     bool visible = false;
+    bool occluded = false;
+    double threshold = 1.0;
     std::array<bool, TREE_OPTION_COUNT> flags {};
     const char* names[] = {"filterLayout", "interaction", "accessibility", "visual", "functional"};
-    if (!ReadBool(env, options, "visibleOnly", visible)) {
+    if (!ReadBool(env, options, "visibleOnly", visible) ||
+        !ReadBool(env, options, "filterOccluded", occluded) ||
+        !ReadThreshold(env, options, "occlusionThreshold", threshold)) {
         return request;
     }
     for (size_t index = 0; index < flags.size(); ++index) {
@@ -189,25 +298,28 @@ Request CreateRequest(napi_env env, napi_value options)
         if (code != ARKUI_ERROR_CODE_NO_ERROR) {
             Throw(env, "tree option", code);
             request.reset();
-            break;
+            return request;
         }
+    }
+    if (!ApplyOcclusion(env, request.get(), visible, occluded, threshold)) {
+        request.reset();
     }
     return request;
 }
 ```
 
-创建请求时只需设置本次采集需要的选项；纯布局节点的完整判定与层级变化见[纯布局节点判定](#纯布局节点判定)。示例仅演示五个采集开关，未包含遮挡过滤和遮挡不透明度阈值；这两个选项需按接口说明单独配置。
+创建请求时只需设置本次采集需要的选项；纯布局节点的完整判定与层级变化见[纯布局节点判定](#纯布局节点判定)，遮挡过滤的判定规则见[判定遮挡过滤](#判定遮挡过滤)。遮挡过滤及其不透明度阈值只支持可见树请求，示例将两项配置都放在可见树分支内：阈值在遮挡过滤关闭时不参与判定，但仍随请求一起下发。
 
 ### 同步采集并读取结果
 
-同一文件中的CollectTree检查Context和请求后调用同步接口，将结果复制为ArkTS字符串并销毁JSONWrapper。JsonString的读取规则见[读取JSONWrapper内容](ndk-ui-info-data-structure.md#读取jsonwrapper内容)。
+同一文件中的CollectTree检查Context和请求后调用同步接口，将结果复制为ArkTS字符串并销毁JSONWrapper。JsonString的读取规则见[读取JSONWrapper对象内容](ndk-ui-info-data-structure.md#读取jsonwrapper对象内容)。
 
 <!-- @[ui_tree_sync](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
 napi_value CollectTree(napi_env env, napi_callback_info info)
 {
-    napi_value args[2];
+    napi_value args[TREE_ARG_COUNT];
     if (!Arguments(env, info, TREE_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -240,7 +352,7 @@ CollectTreeAsync仍从目标UI线程提交，返回示例自行封装的Promise�
 ``` C++
 napi_value CollectTreeAsync(napi_env env, napi_callback_info info)
 {
-    napi_value args[2];
+    napi_value args[TREE_ARG_COUNT];
     if (!Arguments(env, info, TREE_ARG_COUNT, args)) {
         return nullptr;
     }
@@ -289,7 +401,7 @@ void OnTree(ArkUI_ContextHandle context, uint64_t requestId, ArkUI_ErrorCode cod
         if (value) {
             napi_resolve_deferred(job->owner->env, job->deferred, value);
         } else {
-            Reject(job, "JSON bridge", -1);
+            Reject(job, "JSON bridge", BRIDGE_ERROR);
         }
     }
     napi_close_handle_scope(job->owner->env, scope);
@@ -321,7 +433,7 @@ export interface TreeEnvelope {
 
 ``` TypeScript
 export function parseTree(value: string): TreeEnvelope {
-  const tree = JSON.parse(value) as TreeEnvelope;
+  const tree: TreeEnvelope = JSON.parse(value) as TreeEnvelope;
   if (tree.schemaVersion !== 1) {
     throw new Error('Unsupported tree schema');
   }
@@ -334,7 +446,7 @@ export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | un
   }
   const nodes: TreeNode[] = [tree.treeInfo];
   while (nodes.length > 0) {
-    const node = nodes.pop();
+    const node: TreeNode | undefined = nodes.pop();
     if (node === undefined) {
       continue;
     }
@@ -351,7 +463,7 @@ export function findNode(tree: TreeEnvelope, componentId: string): TreeNode | un
 }
 ```
 
-TreePage中的collect方法传入六个选项，选择同步或异步路径，再显示解析后的目标。页面状态、导入和生命周期函数在同一文件中；active用于防止结果更新已退出的页面，不取消框架请求。
+TreePage中的collect方法传入八个选项，选择同步或异步路径，再按标识查找目标节点并更新状态。页面状态、导入和生命周期函数在同一文件中；active用于防止结果更新已退出的页面，不取消框架请求。
 
 <!-- @[ui_tree_page_collect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection/entry/src/main/ets/pages/TreePage.ets) -->
 
@@ -361,19 +473,22 @@ private async collect(asynchronous: boolean): Promise<void> {
   this.busy = true;
   const options: TreeOptions = {
     visibleOnly: this.visibleOnly, filterLayout: this.filterLayout,
+    filterOccluded: this.filterOccluded, occlusionThreshold: this.occlusionThreshold,
     interaction: this.interaction, accessibility: this.accessibility,
     visual: this.visual, functional: this.functional
   };
   try {
-    const context = this.getUIContext();
-    const value = asynchronous ? await nativeUi.collectTreeAsync(context, options) :
-      nativeUi.collectTree(context, options);
+    const context: UIContext = this.getUIContext();
+    const value: string = asynchronous ? await collectTreeAsync(context, options) : collectTree(context, options);
     if (!this.active) { return; }
-    const tree = parseTree(value);
-    const target = findNode(tree, 'treeTarget');
-    const hidden = findNode(tree, 'hiddenTarget');
+    const tree: TreeEnvelope = parseTree(value);
+    const target: TreeNode | undefined = findNode(tree, 'treeTarget');
+    const hidden: TreeNode | undefined = findNode(tree, 'hiddenTarget');
+    const occluded: TreeNode | undefined = findNode(tree, 'occludedTarget');
+    const faint: TreeNode | undefined = findNode(tree, 'occludedFaintTarget');
     this.status = `schema=${tree.schemaVersion}; target=${target !== undefined}; ` +
-      `hidden=${hidden !== undefined}; nodes=${countNodes(tree)}`;
+      `hidden=${hidden !== undefined}; occluded=${occluded !== undefined}; ` +
+      `faint=${faint !== undefined}; nodes=${countNodes(tree)}`;
     this.result = target === undefined ? value.slice(0, OUTPUT_LIMIT) :
       JSON.stringify(target, null, 2).slice(0, OUTPUT_LIMIT);
   } catch (error) {
@@ -397,7 +512,7 @@ private async collect(asynchronous: boolean): Promise<void> {
 | 树类型或输出参数无效 | 使用声明的全量树/可见树枚举，并提供有效输出存储。 |
 | 请求对象无法分配     | 减少资源占用后重试，不要在循环中反复重试。        |
 
-示例演示的五个开关函数只需判断配置是否成功。遮挡过滤和遮挡不透明度阈值函数还需检查树类型和阈值范围：
+示例把遮挡配置放在可见树分支内下发，不会对全量树调用这两个接口。其余五个开关函数只需判断配置是否成功；应用直接配置遮挡过滤和遮挡不透明度阈值时，还需检查树类型和阈值范围：
 
 | 配置场景             | 建议处理                         |
 | ---------------------- | ---------------------------------- |
@@ -429,11 +544,19 @@ private async collect(asynchronous: boolean): Promise<void> {
 
 ## 常见问题
 
-以下问题覆盖采集结果结构、字段解析和异步回调的常见疑问，帮助区分过滤结果与调用失败。
+以下问题覆盖采集结果结构、过滤规则、字段解析和异步回调的常见疑问，帮助区分过滤结果与调用失败。
 
 ### 为什么返回的节点数少于页面中声明的组件数
 
-采集结果受树类型、节点是否已经创建、纯布局过滤、遮挡过滤及内容边界组件影响。先使用全量树并关闭纯布局过滤检查结构，再逐项开启选项比较差异；可见树开启遮挡过滤后，被完全遮挡的节点也会从结果中移除。不要假设采集会创建尚未实例化的懒加载内容。
+采集结果受树类型、节点是否已经创建、纯布局过滤、遮挡过滤及内容边界组件影响。先使用全量树并关闭纯布局过滤检查结构，再逐项开启选项比较差异；可见树开启遮挡过滤后，被完全遮挡的节点也会从结果中省略。不要假设采集会创建尚未实例化的懒加载内容。
+
+### 调低遮挡不透明度阈值后采集结果树节点没有变多
+
+阈值只决定哪些节点能作为遮挡方参与判断。目标节点仍要能确定自身完整填充，并且有效可见区域被遮挡方完全覆盖，这两个条件都不随阈值变化。多数节点无法确定完整填充，因此调低阈值通常不会让更多节点被省略，只影响哪些半透明内容能作为遮挡方。
+
+### 容器被完全覆盖后仍包含在采集结果
+
+容器不参与遮挡过滤，判定只针对能确定完整填充的叶子节点。容器被完全覆盖时，它内部可判定的叶子节点会从结果中省略，容器本身仍保留。
 
 ### 为什么不能仅凭属性设置或当前位置判断节点是否被省略
 
@@ -454,7 +577,7 @@ private async collect(asynchronous: boolean): Promise<void> {
 - **advanced对象未输出**：视觉和功能开关均关闭时，组件节点不输出advanced对象；开关开启后，语法节点（不对应具体组件，如JsView节点、Span、ForEach等），以及内容边界组件（Web<!--Del-->、UIExtensionComponent<!--DelEnd-->、XComponent等）的节点仍不输出advanced；其余组件节点始终输出。
 - **属性组为空对象**：开启的属性组没有可采集字段时，组对象为`{}`，不代表采集失败。
 - **字段未输出**，常见原因包括：
-  - 开关未开启：交互信息、无障碍信息、高阶视觉、高阶功能开关分别控制各自的字段组。
+  - 开关未开启：交互信息、无障碍信息、高级视觉、高级功能开关分别控制各自的字段组。
   - 字段不属于该组件：各字段表按组件列出适用字段，如scrollAxis仅适用于Swiper。
   - 属性未设置：组件未设置对应属性时，相关字段不输出，如compid、backgroundColor。
   - 特定输出条件：如active、visible仅在对应状态为false时输出，未出现即表示相反状态；opacity仅在已设置且不等于1.0时输出。
@@ -473,4 +596,4 @@ private async collect(asynchronous: boolean): Promise<void> {
 
 ### 如何处理结果过大
 
-收到[ARKUI_ERROR_CODE_RESULT_TOO_LARGE](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，按业务需要选择可见树、关闭不需要的高阶属性、启用纯布局过滤，或在可见树请求上开启遮挡过滤。接口不提供分页，不应连续重试相同的大请求。
+收到[ARKUI_ERROR_CODE_RESULT_TOO_LARGE](../reference/apis-arkui/capi-arkui-nativemodule-arkui-error-code-h.md#arkui_errorcode)时，按业务需要选择可见树、关闭不需要的高级属性、启用纯布局过滤，或在可见树请求上开启遮挡过滤。接口不提供分页，不应连续重试相同的大请求。

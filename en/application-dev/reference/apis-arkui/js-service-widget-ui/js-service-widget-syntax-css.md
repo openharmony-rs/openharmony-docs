@@ -1,28 +1,28 @@
 # CSS
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=5bbfe5193070d1bb494df8b3014fa71bd8a34c8d translatedAt=2026-07-31T01:15:33.999Z pushedAt=2026-07-31T12:04:26.619Z -->
+<!-- md-trans-meta sourceCommit=3b17ae247298f1cf952b1cbdcb60f1ff0e80beac translatedAt=2026-11-30T12:33:08.667Z pushedAt=2026-12-02T10:27:44.092Z nl=1 -->
 
 Cascading Style Sheets (CSS) is a language used to describe the HML page structure. All HML components have default styles. You can customize styles for these components using CSS to design various pages.
+
 
 ## Size Unit
 
 1. Logical px set by **\<length>**:
-
    1. The default logical width of a service widget is 150 px. The page will be scaled to fit the actual width of the screen. For example, on a screen with the actual width of 300 physical px, 100 px is rendered on 200 physical px, with the size doubled from 150 px to 300 px.
-
    2. If you set **autoDesignWidth** to **true**, the logical pixels are scaled based on the screen density. For example, if the screen density is 3x, 100 px will be rendered on 300 physical px. This approach is recommended when your application needs to adapt to multiple devices.
 
 2. Percentage set by **\<percentage>**: The component size is represented by its percentage of the parent component size. For example, if the width **\<percentage>** of a component is set to **50%**, the width of the component is half of its parent component's width.
 
+
 ## Style Import
 
 CSS files can be imported using the **\@import** statement. This facilitates module management and code reuse.
+
 
 ## Style Declaration
 
@@ -36,6 +36,7 @@ The **.css** file with the same name as the **.hml** file in each page directory
      <text style="color: red">Hello World</text>
    </div>
    ```
+
 
    ```css
    /* index.css */
@@ -53,6 +54,7 @@ The **.css** file with the same name as the **.hml** file in each page directory
    }
    ```
 
+
    ```css
    /* index.css */
    @import '../../common/style.css';
@@ -60,6 +62,7 @@ The **.css** file with the same name as the **.hml** file in each page directory
      justify-content: center;
    }
    ```
+
 
 ## Selectors
 
@@ -72,6 +75,7 @@ A CSS selector is used to select elements for which styles need to be added to. 
 
 Example
 
+
 ```html
 <!-- Pagelayoutexample.hml -->
 <div id="containerId" class="container">
@@ -81,6 +85,7 @@ Example
   </div>
 </div>
 ```
+
 
 ```css
 /* Pagestyleexample.css */
@@ -93,6 +98,7 @@ Example
   font-size: 20px;
 }
 ```
+
 
 ## Selector Specificity
 

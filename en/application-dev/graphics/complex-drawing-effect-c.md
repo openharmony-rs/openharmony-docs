@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes how to configure blend modes, path effects, shaders, and filters to create drawing effects such as compositing, dashed lines, gradients, and blurring."
+keywords: [blend mode, dash effect, linear gradient, radial gradient, sweep gradient, color filter, image filter, mask filter]
+doctype: guide
+status: active
+---
+
 # Complex Drawing Effects (C/C++)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7439d3babf47266895594fc2897be69b794cd762 translatedAt=2026-10-19T01:18:30.108Z pushedAt=2026-10-19T06:24:35.112Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 You can use a brush or a pen to implement complex drawing effects in addition to the basic fill color, stroke color, and style settings. The following lists some major effects:
 

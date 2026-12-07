@@ -419,7 +419,7 @@ onWillInsightIntentExecute(callback: InsightIntentExecutionCallBack): void
       icon: $r('app.media.app_icon'), // $r表示本地图标，需要在资源目录中定义
       llmDescription: 'Get weather of a location',
       // 声明执行该意图所需的权限，实际校验由意图提供方在意图执行逻辑中完成
-      permissions: ['ohos.permission.GET_WEATHER'],
+      permissions: ['ohos.permission.READ_WEATHER_DATA'],
       parameters: {
         'type': 'object',
         'title': 'Weather Schema',
@@ -446,7 +446,7 @@ onWillInsightIntentExecute(callback: InsightIntentExecutionCallBack): void
       let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
       const tokenID: number = Number(callerInfo.callerTokenId);
       const grantStatus: abilityAccessCtrl.GrantStatus =
-        atManager.checkAccessTokenSync(tokenID, 'ohos.permission.GET_WEATHER');
+        atManager.checkAccessTokenSync(tokenID, 'ohos.permission.READ_WEATHER_DATA');
       if (grantStatus !== abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED) {
         console.error('caller is not allowed to execute this intent');
         throw new Error('caller is not allowed to execute this intent');

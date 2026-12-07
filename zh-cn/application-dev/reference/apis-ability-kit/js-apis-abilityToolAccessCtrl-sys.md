@@ -688,7 +688,7 @@ abilityToolAccessCtrl.revokeTaskIdentity(taskId).then(() => {
 
 | 名称 | 类型 | 只读 | 可选 | 说明 |
 | -------- | -------- | -------- | -------- | -------- |
-| challenge | string | 否 | 是 | 防重放挑战值，用于防止重放攻击。合法的challenge由[generateControlledDevicePackage](#abilitytoolaccessctrlgeneratecontrolleddevicepackage)接口获取。<br>默认值：空字符串。 |
+| challenge | string | 否 | 是 | 防重放挑战值，用于防止重放攻击。合法的challenge由[generateControlledDevicePackage()](#abilitytoolaccessctrlgeneratecontrolleddevicepackage)接口获取。<br>默认值：空字符串。 |
 | remoteControlTicket | string | 否 | 是 | 可信设备的远程控制凭证，用于远程控制场景同账号下可信设备的身份验证。<br>默认值：空字符串。 |
 | controlledDeviceName | string | 否 | 是 | 被控设备的设备名称。<br>默认值：空字符串。 |
 | controllerDeviceName | string | 否 | 是 | 主控设备的设备名称。<br>默认值：空字符串。 |
@@ -727,7 +727,7 @@ abilityToolAccessCtrl.revokeTaskIdentity(taskId).then(() => {
 | remoteInfo | [RemoteInfo](#remoteinfo) | 否 | 是 | 远端设备信息。用于远程授权场景，包含设备角色、设备ID、华为账号ID等远程设备相关信息。<br>**起始版本：** 26.0.1 |
 | callerTokenId | number | 否 | 是 | 调用方进程的tokenId。当需要为其他进程查询或授权时，可指定目标进程的tokenId。<br>如果未传入该参数，默认获取调用方进程的tokenId。|
 | domainId | string | 否 | 是 | 域标识。<br>如果未传入该参数，则默认获取调用方当前的域标识。|
-| taskIdentity | [TaskIdentity](#taskidentity) | 否 | 是 | 任务标识，用于智能体命令的任务身份验证。可通过[generateTaskIdentity](#abilitytoolaccessctrlgeneratetaskidentity)获取。<br>默认值：空。<br>**起始版本：** 26.1.0 |
+| taskIdentity | [TaskIdentity](#taskidentity) | 否 | 是 | 任务标识，用于智能体命令的任务身份验证。可通过[generateTaskIdentity()](#abilitytoolaccessctrlgeneratetaskidentity)获取。<br>默认值：空。<br>**起始版本：** 26.1.0 |
 
 ## RemoteInfo
 

@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Defines core NearLink development terms, including Asynchronous Connection-Oriented Bidirectional (ACB) links, Client Property Configuration Descriptor (CPCD), Coordinated Devices Set Management (CDSM), and SparkLink Service Access Protocol (SSAP), and explains their roles."
+keywords: ["NearLink terminology", "ACB", "CPCD", "CDSM", "SSAP", "asynchronous bidirectional links"]
+doctype: glossary
+status: active
+---
+
 # NearLink Glossary
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=764c173d55ee046731be114ef2b885ad6cab525a translatedAt=2026-09-29T10:58:16.776Z pushedAt=2026-09-30T06:48:35.025Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## A
 

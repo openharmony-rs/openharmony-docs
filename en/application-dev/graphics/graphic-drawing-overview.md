@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Describes the custom graphics drawing process, how to display drawing results through RenderNode or XComponent, and the relationship between Drawing and the Canvas component."
+keywords: [custom drawing, canvas operation, drawing effect, primitive drawing, Canvas component, Native Drawing]
+doctype: guide
+status: active
+---
+
 # Overview of Graphics Drawing and Display
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=4e8c8649f5f2efb4d6a6d42fbee5df7e42731663 translatedAt=2026-10-19T01:25:40.580Z pushedAt=2026-10-19T09:50:50.294Z -->
+<!-- md-trans-meta sourceCommit=fc7d2f026ff86f1509c5a5c41099f1cf892e6818 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 ## Overview
 

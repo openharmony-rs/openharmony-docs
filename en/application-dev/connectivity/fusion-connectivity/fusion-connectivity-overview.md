@@ -1,12 +1,20 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes the purpose and layered architecture of the converged short-range communication service and the responsibilities of PartnerAgent modules at the application, framework, and system service layers, including partner device registration management, Extension startup, and service lifecycle control."
+keywords: ["converged short-range communication", "PartnerAgent", "partnerAgent-sys", "PartnerAgentExtensionAbility", "partner device registration management", "media control", "call control", "health monitoring", "proxy notifications"]
+doctype: guide
+status: active
+---
+
 # Converged Short-Range Service Development
 
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
-<!--Owner: @guoxiadi-->
+<!--Owner: @enjoy_sunshine-->
 <!--Designer: @tangjia15-->
 <!--Tester: @wangfeng517-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=594cb2daa5d54479176c519a387035077314b6f8 translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=2 -->
 
 ## Overview
 

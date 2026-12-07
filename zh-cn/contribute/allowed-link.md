@@ -29,3 +29,4 @@
 | docs/zh-cn/application-dev/reference/apis-connectivity-kit/js-apis-nfcController.md | [canIUse("SystemCapability.Communication.NFC.Core")](../common/syscap-ndk-8h.md#caniuse) | Connectivity Kit | Nfc | 是 | 2026-08-20 |
 | docs/zh-cn/application-dev/reference/apis-connectivity-kit/js-apis-nfcTag.md.md | [canIUse("SystemCapability.Communication.NFC.Core")](../common/syscap-ndk-8h.md#caniuse) | Connectivity Kit | Nfc | 是 | 2026-08-20 |
 | docs/zh-cn/application-dev/reference/apis-kernel-enhance-kit/capi-purgeable-memory-h.md | [OH_PurgeableMemory](capi-memory-purgmem.md) | Kernel Enhance Kit | 内核 | 是 | 2026-11-24 |
+| docs/zh-cn/application-dev/reference/apis-mdm-kit/js-apis-enterprise-networkManager.md | [域名过滤规则](#networkmanageradddomainfilterrule) | MDM Kit | Customization | 是 | 2026-12-01 |

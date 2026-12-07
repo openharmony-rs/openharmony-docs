@@ -2,10 +2,10 @@
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @gcw_gyH0B0hP-->
-<!--Designer: @ccfriend-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chen-gong1-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=f4977260c807335c1e0a783b79728c13a0a94735 translatedAt=2026-09-01T12:38:51.536Z pushedAt=2026-09-07T04:39:43.414Z -->
+<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-11-30T12:56:56.038Z pushedAt=2026-12-03T08:32:33.023Z nl=1 -->
 
 The audio template provides data interaction capabilities. This method allows media apps to access the audio template controller, which displays pages in a unified manner and responds to operation instructions.
 

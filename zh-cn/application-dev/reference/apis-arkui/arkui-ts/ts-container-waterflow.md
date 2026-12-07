@@ -7,7 +7,7 @@
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
 
-瀑布流容器，由“行”和“列”分割的单元格所组成，通过容器自身的排列规则，将不同大小的“项目”自上而下，如瀑布般紧密布局。支持多列布局、分组混合布局、懒加载、自动计算列数和边缘渐隐等功能，适用于图片画廊、商品展示、内容信息流等需要展示不同尺寸内容的场景。
+瀑布流容器，由“行”和“列”分割的单元格所组成，通过容器自身的排列规则，将不同大小的“项目”自上而下，如瀑布般紧密布局。支持多列布局、分组混合布局、设置头部尾部组件、吸顶吸底、懒加载、自动计算列数和边缘渐隐等功能，适用于图片画廊、商品展示、内容信息流等需要展示不同尺寸内容的场景。
 
 
 > **说明：**
@@ -67,8 +67,8 @@ WaterFlow(options?: WaterFlowOptions)
 
 | 名称     | 类型                                        | 只读 | 可选 | 说明                                     |
 | ---------- | ----------------------------------------------- | ------ | -- | -------------------------------------------- |
-| footer |  [CustomBuilder](ts-types.md#custombuilder8) | 否   | 是 | 设置WaterFlow尾部组件，用于在瀑布流末尾显示自定义内容（如加载提示、底部标识等）。不设置时不显示尾部组件。<br/>**说明：** <br/>1. 使用方法参见[示例1](#示例1使用基本瀑布流)。<br/>2. 同时设置footer和footerContent时，以footerContent设置的组件为准。<br/>3. 使用分组混合布局时不支持单独设置footer，可以使用最后一个分组作为尾部组件。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
-| footerContent<sup>18+</sup> | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 是 | 设置WaterFlow尾部组件。<br/>该参数的优先级高于参数footer，即同时设置footer和footerContent时，以footerContent设置的组件为准；未设置footerContent时，footer参数仍可设置尾部组件。使用分组混合布局时不支持单独设置尾部组件，可以使用最后一个分组作为尾部组件。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| footer |  [CustomBuilder](ts-types.md#custombuilder8) | 否   | 是 | 设置WaterFlow尾部组件，用于在瀑布流末尾显示自定义内容（如加载提示、底部标识等）。不设置时不显示尾部组件。<br/>**说明：** <br/>1. 使用方法参见[示例1](#示例1使用基本瀑布流)。<br/>2. 同时设置footer和footerContent时，以footerContent设置的组件为准。<br/>3. 使用分组混合布局时不支持单独设置footer，可以使用最后一个分组作为尾部组件。<br/>4. 从API版本26.1.0开始，也可以通过[footer](#footer)属性设置尾部组件；footer属性优先级高于本参数，同时设置时以footer属性设置的尾部组件为准。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| footerContent<sup>18+</sup> | [ComponentContent](../js-apis-arkui-ComponentContent.md) | 否 | 是 | 设置WaterFlow尾部组件。<br/>该参数的优先级高于参数footer，即同时设置footer和footerContent时，以footerContent设置的组件为准；未设置footerContent时，footer参数仍可设置尾部组件。从API版本26.1.0开始，footer属性优先级高于本参数，同时设置时以footer属性设置的尾部组件为准。使用分组混合布局时不支持单独设置尾部组件，可以使用最后一个分组作为尾部组件。<br/>**原子化服务API：** 从API version 18开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | scroller | [Scroller](ts-container-scroll.md#scroller) | 否   | 是 | 可滚动组件的控制器，与可滚动组件绑定。不设置时不绑定外部控制器，组件自行管理滚动行为。<br/>**说明：** <br/>1. 不允许和其他滚动类组件，如：[ArcList](ts-container-arclist.md)、[List](ts-container-list.md)、[Grid](ts-container-grid.md)、[Scroll](ts-container-scroll.md)和[WaterFlow](ts-container-waterflow.md)绑定同一个滚动控制对象。<br/>2. 使用[SLIDING_WINDOW](#waterflowlayoutmode12枚举说明)布局模式时，scroller的[currentOffset](ts-container-scroll.md#currentoffset)或[offset](ts-container-scroll.md#offset23)接口返回的总偏移量在触发跳转或数据更新后不准确，回滑到顶部时会重新校准。<br/>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
 | sections<sup>12+</sup> |  [WaterFlowSections](#waterflowsections12) | 否   | 是 | 设置FlowItem分组，实现同一个瀑布流组件内部各分组使用不同列数混合布局。适用于需要在不同区域使用不同列数布局的场景。不设置时使用统一列数布局。<br/>**说明：** <br/>1. 使用分组混合布局时会忽略[columnsTemplate](#columnstemplate)和[rowsTemplate](#rowstemplate)属性。<br/>2. 使用分组混合布局时不支持单独设置footer，可以使用最后一个分组作为尾部组件。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。  |
 | layoutMode<sup>12+</sup> |[WaterFlowLayoutMode](#waterflowlayoutmode12枚举说明) | 否 | 是 | 设置WaterFlow的布局模式，根据使用场景选择更切合的模式。ALWAYS_TOP_DOWN适用于固定列数场景；SLIDING_WINDOW适用于动态列数、大数据量、屏幕旋转等场景。<br/>**说明：** <br/>默认值：[ALWAYS_TOP_DOWN](#waterflowlayoutmode12枚举说明)。<br/>**原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
@@ -631,6 +631,86 @@ scrollPlaceholder(provider?: PlaceholderProvider)
 | 参数名 | 类型 | 必填 | 说明 |
 | ------ | ---- | ---- | ---- |
 | provider | [PlaceholderProvider](#placeholderprovider) | 否   | 瀑布流子组件的占位提供者，返回undefined表示该瀑布流子组件不需要占位；返回的id为空、未注册时，使用系统默认占位，且滚动不中断。未设置此属性时，关闭滚动占位，WaterFlow保持既有行为，并且不会影响[syncLoad](#syncload20)的行为。 |
+
+### header
+
+header(builder: CustomBuilder | ComponentContent | undefined)
+
+设置WaterFlow组件的头部组件。头部组件显示在瀑布流主轴起始位置，计入瀑布流内容总大小和可滚动范围。头部组件大小变化时，内容总大小和可滚动范围会相应更新。使用方法参见[示例14（设置头部尾部组件及吸顶吸底）](#示例14设置头部尾部组件及吸顶吸底)。
+
+> **说明：**
+>
+> 目前仅支持纵向瀑布流，即[layoutDirection](#layoutdirection)设置为FlexDirection.Column（默认值）或FlexDirection.ColumnReverse时生效；横向布局（FlexDirection.Row或FlexDirection.RowReverse）时，头部组件不显示。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| builder | [CustomBuilder](ts-types.md#custombuilder8) \| [ComponentContent](../js-apis-arkui-ComponentContent.md) \| undefined | 是 | 头部组件构造函数。<br/>默认值：undefined，不显示头部组件。<br/>取值为undefined时，不设置头部组件，如果已有头部组件，也会被移除。 |
+
+### footer
+
+footer(builder: CustomBuilder | ComponentContent | undefined)
+
+设置WaterFlow组件的尾部组件。尾部组件显示在瀑布流主轴末尾位置，计入瀑布流内容总大小和可滚动范围。尾部组件大小变化时，内容总大小和可滚动范围会相应更新。使用方法参见[示例14（设置头部尾部组件及吸顶吸底）](#示例14设置头部尾部组件及吸顶吸底)。
+
+本属性优先级高于[WaterFlowOptions对象说明](#waterflowoptions对象说明)中的footer和footerContent：同时设置时，以本属性设置的尾部组件为准，通过footer和footerContent设置的尾部组件不生效。
+
+> **说明：**
+>
+> - 目前仅支持纵向瀑布流，即[layoutDirection](#layoutdirection)设置为FlexDirection.Column（默认值）或FlexDirection.ColumnReverse时生效；横向布局（FlexDirection.Row或FlexDirection.RowReverse）时，通过本属性设置的尾部组件不显示。
+>
+> - [WaterFlowOptions对象说明](#waterflowoptions对象说明)中的footer和footerContent不受上述方向限制，横向瀑布流中设置的尾部组件仍可显示；若同时设置了本属性，则本属性优先级更高，footer和footerContent不生效，此时横向瀑布流中尾部组件不显示。
+>
+> - 使用分组混合布局时，也可以通过本属性设置尾部组件。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| builder | [CustomBuilder](ts-types.md#custombuilder8) \| [ComponentContent](../js-apis-arkui-ComponentContent.md) \| undefined | 是 | 尾部组件构造函数。<br/>默认值：undefined，不显示尾部组件。<br/>取值为undefined时，不设置尾部组件，如果已有尾部组件，也会被移除。 |
+
+### sticky
+
+sticky(style: StickyStyle)
+
+设置滚动过程中，通过[header](#header)设置的头部是否吸附在滚动父容器视口的起始位置，以及通过[footer](#footer)设置的尾部是否吸附在滚动父容器视口的末尾位置。仅在已设置头部或尾部组件时，本属性才生效。使用方法参见[示例14（设置头部尾部组件及吸顶吸底）](#示例14设置头部尾部组件及吸顶吸底)。
+
+> **说明：**
+>
+> - 吸附相对于WaterFlow向上查找到的第一个滚动父容器生效，该滚动父容器须为[Scroll](ts-container-scroll.md)、[List](ts-container-list.md)、可滚动的[Grid](ts-container-grid.md)或[WaterFlow](ts-container-waterflow.md)等合法的纵向滚动容器；中间的非滚动容器（如Column）不影响查找，若向上查找到的第一个滚动容器为其他类型（非法），本属性不生效。
+>
+> - 通过[WaterFlowOptions对象说明](#waterflowoptions对象说明)中的footer或footerContent设置的尾部组件不受本属性影响，不参与吸底。
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| style | [StickyStyle](ts-container-list.md#stickystyle9枚举说明) | 是 | 头部组件和尾部组件的吸附模式。可设置为StickyStyle.Header（头部组件吸顶）、StickyStyle.Footer（尾部组件吸底）或StickyStyle.BOTH（同时支持头部组件吸顶和尾部组件吸底），设置StickyStyle.BOTH与设置StickyStyle.Header \| StickyStyle.Footer效果相同。<br/>默认值：StickyStyle.None，不启用吸附效果。 |
 
 ## PlaceholderProvider
 
@@ -2443,3 +2523,108 @@ struct WaterFlowPlaceholderExample {
   }
 }
 ```
+
+### 示例14（设置头部尾部组件及吸顶吸底）
+
+该示例在[示例1（使用基本瀑布流）](#示例1使用基本瀑布流)的基础上，通过[header](#header)和[footer](#footer)属性为WaterFlow设置头部和尾部组件，并将WaterFlow嵌套在纵向滚动的[Scroll](ts-container-scroll.md)中，通过[sticky](#sticky)设置头部吸顶、尾部吸底：滚动过程中，header设置的头部组件吸附在Scroll视口的起始位置，footer设置的尾部组件吸附在Scroll视口的末尾位置。
+
+从API版本26.1.0开始，WaterFlow组件新增header、footer和sticky属性。
+
+WaterFlowDataSource说明及完整代码参考[示例1（使用基本瀑布流）](#示例1使用基本瀑布流)。
+
+<!--code_no_check-->
+```ts
+// xxx.ets
+import { WaterFlowDataSource } from './WaterFlowDataSource';
+
+@Entry
+@Component
+struct WaterFlowStickyExample {
+  @State colors: number[] = [0xC3D2E0, 0x9DB4CB, 0x7C96AD, 0x5E7A99, 0xD3DEE8, 0xA9BECE];
+  dataSource: WaterFlowDataSource = new WaterFlowDataSource();
+  private itemHeightArray: number[] = [];
+
+  // 计算FlowItem高度
+  // FlowItem的高度由随机数生成，每次运行渲染效果存在差异，与下方动图可能不一致
+  getSize() {
+    let ret = Math.floor(Math.random() * 180);
+    return (ret > 80 ? ret : 80);
+  }
+
+  // 设置FlowItem的高度数组
+  setItemSizeArray() {
+    for (let i = 0; i < 100; i++) {
+      this.itemHeightArray.push(this.getSize());
+    }
+  }
+
+  // 组件生命周期：在组件即将出现时初始化尺寸数组
+  aboutToAppear() {
+    this.setItemSizeArray();
+  }
+
+  // 构建头部组件
+  @Builder
+  HeaderBuilder() {
+    Row() {
+      Text('头部标题')
+        .fontSize(18)
+        .fontWeight(FontWeight.Bold)
+    }
+    .width('100%')
+    .height(50)
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor(0xDCDCDC)
+  }
+
+  // 构建尾部组件
+  @Builder
+  FooterBuilder() {
+    Row() {
+      Text('已经到底了')
+        .fontSize(16)
+    }
+    .width('100%')
+    .height(40)
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor(0xDCDCDC)
+  }
+
+  build() {
+    Column() {
+      // WaterFlow嵌套在纵向滚动的Scroll中，sticky的吸附相对于Scroll的视口生效
+      Scroll() {
+        WaterFlow() {
+          LazyForEach(this.dataSource, (item: number) => {
+            FlowItem() {
+              Column() {
+                Text('N' + item).fontSize(12).height('16')
+              }
+            }
+            .width('100%')
+            .height(this.itemHeightArray[item % 100])
+            .backgroundColor(this.colors[item % this.colors.length])
+          }, (item: number) => item.toString())
+        }
+        .columnsTemplate('1fr 1fr')    // 设置2列等宽布局
+        .columnsGap(10)
+        .rowsGap(5)
+        .backgroundColor(0xFAEEE0)
+        .width('100%')
+        // 设置头部组件
+        .header(this.HeaderBuilder)
+        // 设置尾部组件
+        .footer(this.FooterBuilder)
+        // 设置头部吸附在Scroll视口起始位置、尾部吸附在Scroll视口末尾位置
+        .sticky(StickyStyle.BOTH)
+      }
+      .width('100%')
+      .layoutWeight(1)
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+![waterFlow_stickyHeaderFooter](figures/waterFlow_stickyHeaderFooter.gif)

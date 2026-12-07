@@ -5,7 +5,7 @@
 <!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-10-28T11:24:06.254Z pushedAt=2026-10-28T12:15:40.122Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e332c666a85c6d05213b8e9f2c0aec0129df85ef translatedAt=2026-11-26T12:02:44.849Z pushedAt=2026-11-27T09:24:32.923Z nl=1 -->
 
 This module provides the capabilities for managing notification extensions, including opening the notification extension subscription settings page, subscribing to and unsubscribing from notification extensions, and obtaining and setting the [notification authorization](../../notification/notification-glossary.md#notification-authorization) status.
 
@@ -350,7 +350,7 @@ Obtains the icons of the applications that are allowed to access device notifica
 
 | Name | Type | Mandatory | Description |
 | -------- | ------------------------ | ---- |--------------------|
-| bundleName | string | Yes | Bundle name of the application whose icon is to be queried. |
+| bundleName | string | Yes | Bundle name. |
 
 **Return value**
 
@@ -400,7 +400,7 @@ Disables the device notification access for a specified application in this appl
 
 | Name | Type | Mandatory | Description |
 | -------- | ------------------------ | ---- |--------------------|
-| bundle | [GrantedBundleInfo](js-apis-inner-notification-notificationCommonDef.md#grantedbundleinfo22) | Yes | Bundle information of the application that is to be disallowed to access device notifications. |
+| bundle | [GrantedBundleInfo](js-apis-inner-notification-notificationCommonDef.md#grantedbundleinfo22) | Yes | Bundle information of authorized applications. |
 
 **Return value**
 
@@ -414,8 +414,8 @@ For details about the following error codes, see [Universal Error Codes](../erro
 
 | ID | Error Message                            |
 | -------- | ----------------------------------- |
-| 201      | Permission denied.     |
-| 801      | Capability not supported. |
+| 201      | Permission verification failed. The application does not have the permission required to call the API.     |
+| 801      | Capability not supported. Possible causes: <br>1. The hardware does not support the capability.<br>2. The chip does not support the capability.<br>3. A dependent service feature is not supported. |
 | 1600001  | Internal error. Possible cause: 1.IPC communication failed. 2.Memory operation error. 3.Database operation failed. |
 | 1600003  | Failed to connect to the service. |
 | 1600022  | The specified bundle is invalid. |

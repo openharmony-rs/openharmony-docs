@@ -88,7 +88,7 @@
 | window | 用于定义与显示窗口相关的配置。<br/>**说明：**<br/>该字段仅对JS卡片生效。 | 对象 | 可缺省，缺省值参考[window标签](#window标签)表格。 |
 | isDefault | 表示该卡片是否为默认卡片(在卡片中心内希望优先展示的卡片)，每个应用有且只有一个默认卡片。<br/>-&nbsp;true：默认卡片。<br/>-&nbsp;false：非默认卡片。<br/>**说明：**<br/> 应用上架时每个应用只允许配置一张默认卡片。| 布尔值 | 否 |
 | colorMode<sup>(deprecated)</sup> | 表示卡片的主题样式，取值范围如下：<br/>-&nbsp;auto：跟随系统的颜色模式值选取主题。<br/>-&nbsp;dark：深色主题。<br/>-&nbsp;light：浅色主题。<br/>**说明：**<br/>1. 从API version 12开始支持该配置项，从API version 20开始废弃该配置项，卡片主题样式统一跟随系统的颜色模式。<br/>2. 该字段仅对JS卡片生效。 | 字符串 | 可缺省，缺省值为“auto”。 |
-| supportDimensions | 表示卡片支持的外观规格，取值范围：<!--RP5--><!--RP5End--><br/>-&nbsp;1&nbsp;\*&nbsp;2：表示1行2列的二宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;2：表示2行2列的四宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;4：表示2行4列的八宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;3：表示2行3列的六宫格。<br/>-&nbsp;3&nbsp;\*&nbsp;3：表示3行3列的九宫格。<br/>-&nbsp;4&nbsp;\*&nbsp;4：表示4行4列的十六宫格。<br/>-&nbsp;6&nbsp;\*&nbsp;4：表示6行4列的二十四宫格。<br>**说明**：具体设备支持情况参考[supportDimensions字段与设备支持关系表](#supportdimensions字段与设备支持关系表)。 | 字符串数组 | 否 |
+| supportDimensions | 表示卡片支持的外观规格，取值范围：<!--RP5--><!--RP5End--><br/>-&nbsp;1&nbsp;\*&nbsp;2：表示1行2列的二宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;2：表示2行2列的四宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;4：表示2行4列的八宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;3：表示2行3列的六宫格。<br/>-&nbsp;3&nbsp;\*&nbsp;3：表示3行3列的九宫格。<br/>-&nbsp;4&nbsp;\*&nbsp;4：表示4行4列的十六宫格。<br/>-&nbsp;6&nbsp;\*&nbsp;4：表示6行4列的二十四宫格。<br/>-&nbsp;2&nbsp;\*&nbsp;1：表示2行1列的二宫格。<br/>-&nbsp;4&nbsp;\*&nbsp;2：表示4行2列的八宫格。<br>**说明**：&nbsp;2&nbsp;\*&nbsp;1和&nbsp;4&nbsp;\*&nbsp;2从API版本26.1.0开始支持。具体设备支持情况参考[supportDimensions字段与设备支持关系表](#supportdimensions字段与设备支持关系表)。 | 字符串数组 | 否 |
 | defaultDimension | 表示卡片的默认尺寸，取值必须在该卡片supportDimensions配置的列表中。 | 字符串 | 否 |
 | updateEnabled | 表示卡片是否支持周期性刷新（包含定时刷新和定点刷新），取值范围：<br/>-&nbsp;true：表示支持周期性刷新，可以在定时刷新（updateDuration）和定点刷新（scheduledUpdateTime）两种方式任选其一，当两者同时配置时，定时刷新优先生效。<br/>-&nbsp;false：表示不支持周期性刷新。 | 布尔类型 | 否 |
 | scheduledUpdateTime | 表示卡片的[定点刷新](./arkts-ui-widget-passive-refresh.md#卡片定点刷新)的时刻，采用24小时制，精确到分钟，例如："10:30"。<br/>**说明：**<br/>updateDuration参数优先级高于scheduledUpdateTime，两者同时配置时，以updateDuration配置的刷新时间为准。 | 字符串 | 可缺省，缺省值为“0:0”，缺省时不进行定点刷新。 |
@@ -115,6 +115,7 @@
 | [standby](#standby标签) | 待机屏保显示页面卡片扩展字段。<br/>**说明：**<br/>从API version 23开始，支持该字段。依赖系统实现待机屏保应用。 | 对象 | 可缺省，属性缺省值见[standby标签](#standby标签)。 |
 | isColorModeRefreshEnabled | 表示卡片是否使能深浅色模式切换触发刷新。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br/>**说明：**<br/>从API版本26.1.0开始，支持该字段。 | 布尔类型 | 可缺省，缺省值为false。 |
 | enableTint | 表示卡片是否使能赋色。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br/>**说明：**<br/>从API版本26.1.0开始，支持该字段，功能仅系统应用支持。 | 布尔类型 | 可缺省，缺省值为true。 |
+| enableReminderAgentRefresh | 表示卡片是否使能代理提醒触发刷新。<br/>-&nbsp;true：使能。<br/>-&nbsp;false：不使能。<br/>**说明：**<br/>从API版本26.1.0开始，支持该字段。 | 布尔类型 | 可缺省，缺省值为false。 |
 
 ### supportDeviceTypes标签
 
@@ -280,3 +281,9 @@
 |"6*4"|是（部分机型）|是|是|是（部分机型）|否|否|否|
 |"2*3"|否|否|否|否|否|否|是|
 |"3*3"|否|否|否|否|否|否|是|
+|"2*1"|是|是|是|是|是|是|是|
+|"4*2"|是|是|是|是|是|是|否|
+
+> **说明：**
+>
+> "2\*1"和"4\*2"从API版本26.1.0开始支持。

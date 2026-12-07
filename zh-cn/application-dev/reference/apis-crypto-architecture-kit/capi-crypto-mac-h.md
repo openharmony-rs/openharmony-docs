@@ -39,11 +39,11 @@
 
 | 名称 | 描述 |
 | -- | -- |
-| [OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)](#oh_cryptomac_create) | 根据给定的算法名称创建MAC上下文。<br> 注意：创建的资源必须通过[OH_CryptoMac_Destroy](capi-crypto-mac-h.md#oh_cryptomac_destroy)销毁。  |
+| [OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)](#oh_cryptomac_create) | 根据给定的算法名称创建MAC上下文。<br> 注意：创建的资源必须通过[OH_CryptoMac_Destroy()](capi-crypto-mac-h.md#oh_cryptomac_destroy)销毁。  |
 | [OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType type, const Crypto_DataBlob *value)](#oh_cryptomac_setparam) | 设置MAC上下文的指定参数。 |
 | [OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *key)](#oh_cryptomac_init) | 使用对称密钥初始化MAC上下文。 |
 | [OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *in)](#oh_cryptomac_update) | 更新MAC数据。 |
-| [OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out)](#oh_cryptomac_final) | 结束MAC操作。<br> 注意：使用完成后必须通过[OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。 |
+| [OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out)](#oh_cryptomac_final) | 结束MAC操作。<br> 注意：使用完成后必须通过[OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。 |
 | [OH_Crypto_ErrCode OH_CryptoMac_GetLength(OH_CryptoMac *ctx, uint32_t *length)](#oh_cryptomac_getlength) | 获取MAC结果的长度。 |
 | [void OH_CryptoMac_Destroy(OH_CryptoMac *ctx)](#oh_cryptomac_destroy) | 销毁MAC上下文。 |
 
@@ -63,8 +63,8 @@ enum CryptoMac_ParamType
 
 | 枚举项 | 描述 |
 | -- | -- |
-| CRYPTO_MAC_DIGEST_NAME_STR = 0 | HMAC的消息摘要算法名称，通过[OH_CryptoMac_SetParam](capi-crypto-mac-h.md#oh_cryptomac_setparam)设置。取值："SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"、"SM3"、"MD5"。从API版本26.0.0开始支持"SHA3-256"、"SHA3-384"、"SHA3-512"。<br>**起始版本：** 20 |
-| CRYPTO_MAC_CIPHER_NAME_STR = 1 | CMAC的对称加密算法名称，通过[OH_CryptoMac_SetParam](capi-crypto-mac-h.md#oh_cryptomac_setparam)设置。取值："AES128"、"AES256"。<br>**起始版本：** 20 |
+| CRYPTO_MAC_DIGEST_NAME_STR = 0 | HMAC的消息摘要算法名称，通过[OH_CryptoMac_SetParam()](capi-crypto-mac-h.md#oh_cryptomac_setparam)设置。取值："SHA1"、"SHA224"、"SHA256"、"SHA384"、"SHA512"、"SM3"、"MD5"。从API版本26.0.0开始支持"SHA3-256"、"SHA3-384"、"SHA3-512"。<br>**起始版本：** 20 |
+| CRYPTO_MAC_CIPHER_NAME_STR = 1 | CMAC的对称加密算法名称，通过[OH_CryptoMac_SetParam()](capi-crypto-mac-h.md#oh_cryptomac_setparam)设置。取值："AES128"、"AES256"。<br>**起始版本：** 20 |
 
 
 ## 函数说明
@@ -79,7 +79,7 @@ OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)
 
 根据给定的算法名称创建MAC上下文。
 
-注意：创建的资源必须通过[OH_CryptoMac_Destroy](capi-crypto-mac-h.md#oh_cryptomac_destroy)销毁。
+注意：创建的资源必须通过[OH_CryptoMac_Destroy()](capi-crypto-mac-h.md#oh_cryptomac_destroy)销毁。
 
 **起始版本：** 20
 
@@ -98,7 +98,7 @@ OH_Crypto_ErrCode OH_CryptoMac_Create(const char *algoName, OH_CryptoMac **ctx)
 
 **参考：**
 
-[OH_CryptoMac_SetParam](capi-crypto-mac-h.md#oh_cryptomac_setparam) 设置MAC上下文的指定参数。
+[OH_CryptoMac_SetParam()](capi-crypto-mac-h.md#oh_cryptomac_setparam) 设置MAC上下文的指定参数。
 
 
 ### OH_CryptoMac_SetParam()
@@ -129,7 +129,7 @@ OH_Crypto_ErrCode OH_CryptoMac_SetParam(OH_CryptoMac *ctx, CryptoMac_ParamType t
 
 **参考：**
 
-[OH_CryptoMac_Init](capi-crypto-mac-h.md#oh_cryptomac_init) 使用对称密钥初始化MAC上下文。
+[OH_CryptoMac_Init()](capi-crypto-mac-h.md#oh_cryptomac_init) 使用对称密钥初始化MAC上下文。
 
 
 ### OH_CryptoMac_Init()
@@ -159,7 +159,7 @@ OH_Crypto_ErrCode OH_CryptoMac_Init(OH_CryptoMac *ctx, const OH_CryptoSymKey *ke
 
 **参考：**
 
-[OH_CryptoMac_Update](capi-crypto-mac-h.md#oh_cryptomac_update) 更新MAC数据。
+[OH_CryptoMac_Update()](capi-crypto-mac-h.md#oh_cryptomac_update) 更新MAC数据。
 
 
 ### OH_CryptoMac_Update()
@@ -189,7 +189,7 @@ OH_Crypto_ErrCode OH_CryptoMac_Update(OH_CryptoMac *ctx, const Crypto_DataBlob *
 
 **参考：**
 
-[OH_CryptoMac_Final](capi-crypto-mac-h.md#oh_cryptomac_final) 结束MAC操作。
+[OH_CryptoMac_Final()](capi-crypto-mac-h.md#oh_cryptomac_final) 结束MAC操作。
 
 
 ### OH_CryptoMac_Final()
@@ -202,7 +202,7 @@ OH_Crypto_ErrCode OH_CryptoMac_Final(OH_CryptoMac *ctx, Crypto_DataBlob *out)
 
 结束MAC操作。
 
-注意：使用完成后必须通过[OH_Crypto_FreeDataBlob](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。
+注意：使用完成后必须通过[OH_Crypto_FreeDataBlob()](capi-crypto-common-h.md#oh_crypto_freedatablob)释放out内存。
 
 **起始版本：** 20
 

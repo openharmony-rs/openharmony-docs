@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Introduces how to use Crashpad to collect crash information from the Web rendering process, explains how dmp files are generated after a crash and how to obtain the sandbox directory, and the steps to parse dmp files to locate the crash cause and call stack."
+keywords: [Crashpad, rendering process crash, dmp file, onRenderExited, onRenderProcessNotResponding]
+doctype: guide
+status: active
+---
+
 # Using Crashpad to Collect Web Component Crash Information
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,9 +13,9 @@
 <!--Designer: @gzweioh-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=b6353e70a3c634b7c8238e5645f262bfb7a24811 translatedAt=2026-11-03T03:05:24.517Z pushedAt=2026-11-03T03:09:33.034Z nl=1 -->
+<!-- md-trans-meta sourceCommit=602ca68aa8050d3d8f505fe89a3cbd1b0173d03c translatedAt=2026-11-27T08:10:48.828Z pushedAt=2026-11-28T02:42:54.023Z nl=1 -->
 
-The Web component supports using Crashpad to record process crash information. Crashpad is a process crash information processing tool provided by the Chromium engine. After a process (Web rendering process) crash caused by the app using the Web component occurs, Crashpad writes a dmp file to the app main process sandbox directory. This file is in binary format with the dmp suffix, and records the cause of the process crash, thread information, register information, and so on. The app can use this file to analyze crash issues related to Web component processes. The Web component supports the [onRenderExited](../reference/apis-arkweb/arkts-basic-components-web-events.md#onrenderexited9) and [onRenderProcessNotResponding](../reference/apis-arkweb/arkts-basic-components-web-events.md#onrenderprocessnotresponding12) APIs starting from API version 9 and API version 12, respectively. You can use these Web APIs to detect rendering process exits and rendering process unresponsiveness, and add app processing logic in these APIs.
+The Web component supports using Crashpad to record process crash information. Crashpad is a process crash information processing tool provided by the Chromium engine. After a process (Web rendering process) crash caused by the app using the Web component occurs, Crashpad writes a dmp file to the application's main process sandbox directory. This file is in binary format with the dmp suffix, and records the cause of the process crash, thread information, register information, and so on. The app can use this file to analyze crash issues related to Web component processes. The Web component supports the [onRenderExited](../reference/apis-arkweb/arkts-basic-components-web-events.md#onrenderexited9) and [onRenderProcessNotResponding](../reference/apis-arkweb/arkts-basic-components-web-events.md#onrenderprocessnotresponding12) APIs starting from API version 9 and API version 12, respectively. You can use these Web APIs to detect rendering process exits and rendering process unresponsiveness, and add app processing logic in these APIs.
 
 Procedure:
 

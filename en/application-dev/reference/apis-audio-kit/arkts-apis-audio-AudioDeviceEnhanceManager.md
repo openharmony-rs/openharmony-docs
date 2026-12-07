@@ -5,6 +5,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
+<!-- md-trans-meta sourceCommit=236c164149d9f190aad5a44fdff706eb288520a6 translatedAt=2026-11-30T12:34:13.895Z pushedAt=2026-12-02T10:47:58.483Z nl=1 -->
 
 The audio device enhancement management feature is used for application-level audio device selection and stream-level audio device selection.
 
@@ -21,6 +22,42 @@ Before using the APIs of AudioDeviceEnhanceManager, you need to obtain an AudioD
 ```ts
 import { audio } from '@kit.AudioKit';
 ```
+
+## SoundCardType
+
+Enumerates the sound card types.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Core
+
+| Name | Value | Description |
+| :--- | :--- | :--- |
+| ONBOARD | 0 | Onboard sound card. |
+| USB | 1 | USB sound card. |
+
+## SoundCardInfo
+
+Describes the sound card information.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.Multimedia.Audio.Core
+
+| Name | Type | Read-Only | Optional | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| name | string | No | No | Sound card name. The value contains a maximum of 256 bytes. |
+| vendor | string | No | No | Sound card vendor. The value contains a maximum of 128 bytes. |
+| model | string | No | No | Sound card model. The value contains a maximum of 128 bytes. |
+| busAddress | string | No | No | Sound card bus address. The value contains a maximum of 256 bytes. |
+| driver | string | No | No | Sound card driver. The value contains a maximum of 128 bytes. |
+| cardId | string | No | Yes | Sound card ID. The ID of the onboard sound card is used by default. The value contains a maximum of 128 bytes. |
+| cardType | [SoundCardType](#soundcardtype) | No | Yes | Sound card type. The default is the onboard sound card type. |
+
 
 ## isEnhancedRoutingSupported()
 
@@ -245,6 +282,57 @@ audio.createAudioRenderer(audioRendererOptions).then((data) => {
   });
 }).catch((err: BusinessError) => {
   console.error(`AudioFrameworkRenderLog: AudioRenderer Created : ERROR : ${err}`);
+});
+```
+
+## getSoundCardInfoList()
+
+getSoundCardInfoList(): Promise\<Array\<SoundCardInfo\>\>
+
+Obtains the sound card information list, including the onboard sound card and USB sound card. This API uses a promise to return the result.
+
+> **NOTE**
+>
+> - The application needs to obtain all sound card information on the device, including the onboard sound card and USB sound card, for asset management and monitoring.
+> - This API can only be used on PCs/2-in-1 devices. If this API is called on a non-PC/2-in-1 device, error code 801 is returned.
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**Required permissions:** ohos.permission.GET_AUDIO_ADAPTER_INFO
+
+**System capability**: SystemCapability.Multimedia.Audio.DeviceEnhance
+
+**Return value**
+
+| Type | Description |
+| ------------------- | ------------------------------ |
+| Promise\<Array\<[SoundCardInfo](#soundcardinfo)\>\> | Promise used to return the sound card information list. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md).
+
+| ID | Error Message |
+| ------- | -------------------------------------------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 801 | The current device model does not support this function. |
+
+**Example**:
+
+```ts
+import { audio } from '@kit.AudioKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let audioManager = audio.getAudioManager();
+let deviceEnhanceManager = audioManager.getDeviceEnhanceManager();
+
+deviceEnhanceManager.getSoundCardInfoList().then((soundCardInfoList: Array<audio.SoundCardInfo>) => {
+  console.info(`Successfully obtained sound card info list: ${JSON.stringify(soundCardInfoList, null, 2)}`);
+})
+.catch((err: BusinessError) => {
+  console.error(`Failed to get sound card info list. Code: ${err.code}, Message: ${err.message}`);
 });
 ```
 

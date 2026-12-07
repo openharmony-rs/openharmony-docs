@@ -31,7 +31,9 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
 
 ### 规格限制
 
-- 应用集成AppServiceExtensionAbility组件需要申请ACL权限（ohos.permission.SUPPORT_APP_SERVICE_EXTENSION）。该ACL权限当前只对企业普通应用开放申请。
+- 集成AppServiceExtensionAbility组件的应用需要获授ACL权限（具体方式请参考[权限申请指导](../security/AccessToken/declare-permissions.md)）：
+  - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION_ADVANCED](../security/AccessToken/permissions-for-mdm-apps.md#ohospermissionsupport_app_service_extension_advanced)**（推荐）：仅向MDM应用开放。
+  - **[ohos.permission.SUPPORT_APP_SERVICE_EXTENSION](../security/AccessToken/permissions-for-enterprise-apps.md#ohospermissionsupport_app_service_extension)**：从API 版本26.1.0起已停止开放申请；此前已获授该权限的应用，仍可继续在PC/2in1设备上正常使用。
 
 - 针对AppServiceExtensionAbility接口调用限制，详情请参考 [@ohos.app.ability.AppServiceExtensionAbility (应用后台服务扩展组件)](../reference/apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md) 的约束限制。
 

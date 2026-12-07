@@ -6,7 +6,7 @@
 <!--Designer: @w00373942-->
 <!--Tester: @dong-dongzhen-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=30ff403ace182f0de0060bb4c7a6927c49cd76ac translatedAt=2026-11-03T07:13:41.907Z pushedAt=2026-11-03T07:13:41.907Z -->
+<!-- md-trans-meta sourceCommit=a6d408810bff36c93c0f8322dfb125060e0b8f99 translatedAt=2026-11-30T10:46:51.814Z nl=2 -->
 
 ## When to Use
 
@@ -55,13 +55,17 @@ To implement a driver, create a DriverExtensionAbility in the DevEco Studio proj
      // Receive a message from the application and return the processing result to the client.
      onRemoteMessageRequest(code: number, data: rpc.MessageSequence, reply: rpc.MessageSequence,
        option: rpc.MessageOption) {
-       if (code === REQUEST_CODE) {
-         // Receive the data sent from the application.
-         // When the application calls data.writeString() multiple times to write data, the driver can receive the corresponding data by calling data.readString() for multiple times.
-         let optFir: string = data.readString();
-         // The driver returns the data processing result to the application.
-         // In the example, "Hello" is received and "Hello World" is returned to the application.
-         reply.writeString(optFir + ` World`);
+       try {
+         if (code === REQUEST_CODE) {
+           // Receive the data sent from the application.
+           // When the application calls data.writeString() multiple times to write data, the driver can receive the corresponding data by calling data.readString() for multiple times.
+           let optFir: string = data.readString();
+           // The driver returns the data processing result to the application.
+           // In the example, "Hello" is received and "Hello World" is returned to the application.
+           reply.writeString(optFir + ` World`);
+         }
+       } catch (err) {
+          console.info('testTag', `onRemoteMessageRequest error code is: ${err.code} with info: ${err.message}`);
        }
        return true;
      }

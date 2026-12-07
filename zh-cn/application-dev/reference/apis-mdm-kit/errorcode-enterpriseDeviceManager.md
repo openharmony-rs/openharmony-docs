@@ -1479,3 +1479,96 @@ allowableDuration取值超出允许范围。
 **处理步骤**
 
 请检查allowableDuration取值，需大于0且小于等于86400000毫秒。
+
+## 9201059 动态USB管控能力未启用
+
+**错误信息**
+
+Failed to set the state because dynamic USB control is not enabled.
+
+**错误描述**
+
+设备管理应用在未启用动态USB管控的情况下调用依赖该能力的接口时，会产生此错误码。
+
+**可能原因**
+
+动态USB管控能力未启用。
+
+**处理步骤**
+
+先通过[setUsbInterceptEnable](js-apis-enterprise-usbManager.md#usbmanagersetusbinterceptenable)接口启用USB拦截（开启动态USB管控），再调用依赖该能力的接口。
+
+## 9201065 DNS缓存不存在
+
+**错误信息**
+
+DNS cache does not exist.
+
+**错误描述**
+
+当清空指定网络的DNS缓存，而该网络当前没有可清除的DNS缓存时，会产生此错误码。
+
+**可能原因**
+
+1. 该网络尚未发生过域名解析，DNS缓存为空。
+2. 该网络的DNS缓存已被清除，重复调用清除接口时无缓存可清。
+
+**处理步骤**
+
+1. 该错误不影响网络正常访问，调用方可忽略。
+2. 检查传入的netId是否为当前有效网络的ID，netId可以通过获取[NetHandle](../apis-network-kit/js-apis-net-connection.md#nethandle)对象中的netId字段来获得。
+
+## 9201066 系统实况窗通知不允许移除
+
+**错误信息**
+
+The system Live View cannot be deleted.
+
+**错误描述**
+
+调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知为系统实况窗类型，受管控删除通道保护，不允许移除。
+
+**可能原因**
+
+传入的hashcode指向系统实况窗类型的通知。
+
+**处理步骤**
+
+系统实况窗类型的通知由系统管理，不支持通过本接口移除。
+
+## 9201067 仅用户可删的通知不允许移除
+
+**错误信息**
+
+Only the user can delete this notification.
+
+**错误描述**
+
+调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，目标通知被标记为仅用户可删，受管控删除通道保护，不允许移除。
+
+**可能原因**
+
+通知的发布方将该通知标记为仅允许用户删除。
+
+**处理步骤**
+
+该通知只能由用户手动清除，不支持通过本接口移除。
+
+## 9201068 通知不存在或已失效
+
+**错误信息**
+
+The notification does not exist.
+
+**错误描述**
+
+调用[applicationManager.removeNotification](./js-apis-enterprise-applicationManager.md#applicationmanagerremovenotification)删除通知时，指定hashcode对应的通知不存在或已失效。
+
+**可能原因**
+
+1. 该通知已被用户或其他应用清除。
+2. 传入的hashcode不是通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调获取的有效标识符。
+
+**处理步骤**
+
+确认hashcode取自最近的[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调。该通知可能已被清除，无需重复删除。

@@ -6,7 +6,7 @@
 <!--Tester: @lpw_work-->
 <!--Adviser: @zhang_yixin13-->
 
-本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络、查询共享路径信息等。适用于企业IT管理员对设备网络进行集中管理和安全管控，帮助企业实现网络访问策略统一管理、防止网络攻击和数据泄露、降低网络管理成本。
+本模块提供设备网络管理能力，包括查询设备IP地址、MAC地址信息、管理网络接口状态、配置网络全局代理、管理防火墙规则和域名过滤规则、控制移动数据网络、管理APN配置、配置以太网网络、查询共享路径信息、清空指定网络的DNS缓存等。适用于企业IT管理员对设备网络进行集中管理和安全管控，帮助企业实现网络访问策略统一管理、防止网络攻击和数据泄露、降低网络管理成本。
 
 > **说明：**
 >
@@ -1543,6 +1543,56 @@ try {
   console.info('Succeeded in setting ethernet config.');
 } catch (err) {
   console.error(`Failed to set ethernet config. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## networkManager.clearDnsCache
+
+clearDnsCache(netId: number): void
+
+清空当前用户指定网络Id的DNS缓存。适用于企业域名管控策略调整后需要新策略立即生效的场景，例如变更[域名过滤规则](#networkmanageradddomainfilterrule)名单。缓存清空后，访问网络时需要再次进行域名解析，可能出现轻微延迟现象。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NETWORK
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名 | 类型   | 必填 | 说明                                                         |
+| ------ | ------ | ---- | ------------------------------------------------------------ |
+| netId  | number | 是   | 待清空DNS缓存的网络的NetHandle.netId，取值范围：大于等于0。<br>NetHandle可以通过[getDefaultNetSync](../apis-network-kit/js-apis-net-connection.md#connectiongetdefaultnetsync9)或[getAllNetsSync](../apis-network-kit/js-apis-net-connection.md#connectiongetallnetssync10)接口获取。|
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200012  | Parameter verification failed. |
+| 9200016  | Service timeout. |
+| 9201065  | DNS cache does not exist. |
+
+**示例：**
+
+```ts
+import { networkManager } from '@kit.MDMKit';
+import { connection } from '@kit.NetworkKit';
+
+// 需确保设备处于网络连接状态，且已申请ohos.permission.GET_NETWORK_INFO权限
+let netHandle: connection.NetHandle = connection.getDefaultNetSync();
+
+try {
+  networkManager.clearDnsCache(netHandle.netId);
+  console.info('Succeeded in clearing DNS cache.');
+} catch (err) {
+  console.error(`Failed to clear DNS cache. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

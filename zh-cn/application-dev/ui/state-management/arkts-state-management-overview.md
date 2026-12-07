@@ -182,3 +182,7 @@ ArkUI状态管理V1提供了多种装饰器，通过使用这些装饰器，状�
 | animateTo | 部分场景不支持 | 当前某些场景下，在状态管理V2中使用animateTo动画，会产生异常效果，详见：[在状态管理V2中使用animateTo动画效果异常](./arkts-new-local.md#在状态管理v2中使用animateto动画效果异常)。 |
 
 有关V1向V2的迁移可参考[迁移指导](./arkts-v1-v2-migration.md)，<!--RP3-->有关V1与V2的混用可参考[状态管理V1和V2混用场景](./arkts-v1-v2-mixusage-before-api-version.md)<!--RP3End-->。
+
+## 可恢复状态存储
+
+为了在应用被资源管控终止（如低内存）或因JS_ERROR、APP_FREEZE异常退出后恢复页面中的状态变量，开发者可以使用[RecoverableStorage：自动恢复UI状态](./arkts-new-recoverablestorage.md)。它与应用已有的恢复能力配合：系统负责恢复页面栈等UI结构，RecoverableStorage负责保存与恢复所声明的状态变量，且不依赖状态管理版本，V1、V2的状态变量均可使用。与PersistentStorage、PersistenceV2等持久化能力的区别在于，其值仅在系统恢复重启时读回，手动启动应用时返回默认值。

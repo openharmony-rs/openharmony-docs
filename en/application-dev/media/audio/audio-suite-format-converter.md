@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Provides standalone PCM audio format conversion since API version 26.0.0, including sample rate, channel layout, and sample format (bit depth) conversion for audio-only transcoding, with complete streaming data processing steps and constraints."
+keywords: [OHAudioSuite, audio format conversion, sample rate conversion, channel layout conversion, sample format conversion, bit depth conversion, OH_AudioConverter, OH_AudioConverter_Process, audio-only transcoding]
+doctype: guide
+status: active
+---
+
 # Audio Format Conversion (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=3cf80c1b48e5c1e01dde005074a0b3835e7ffa20 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 26.0.0, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides Pulse Code Modulation (PCM) audio format conversion capabilities. In scenarios such as pure audio transcoding, you can use the format conversion APIs to convert PCM audio data from one format to another, including conversion of sample rate, channel layout, and sample format (bit depth).
 

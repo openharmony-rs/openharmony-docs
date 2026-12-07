@@ -1669,7 +1669,7 @@ onClientAuthenticationRequest(callback: Callback\<OnClientAuthenticationEvent\>)
 | ------ | ------ | ---- | --------------------- |
 | callback  | Callback\<[OnClientAuthenticationEvent](./arkts-basic-components-web-i.md#onclientauthenticationevent12)\> | 是 | 当需要用户提供的SSL客户端证书时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 安装私有凭证以实现双向认证。
 
@@ -1962,7 +1962,7 @@ onVerifyPin(callback: OnVerifyPinCallback)
 | ------ | ------ | ---- | --------------------- |
 | callback  | [OnVerifyPinCallback](./arkts-basic-components-web-t.md#onverifypincallback22) | 是 | 当需要用户进行PIN码认证时触发的回调。  |
 
-  **示例：**
+**示例：**
 
 ```ts
 // xxx.ets

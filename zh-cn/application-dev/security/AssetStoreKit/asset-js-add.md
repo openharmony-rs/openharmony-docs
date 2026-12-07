@@ -9,7 +9,7 @@
 
 ## 接口介绍
 
-开发者可以查阅API文档，获取关键资产新增接口的详细说明：异步接口[add(attributes: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetadd)、同步接口[addSync(attributes: AssetMap)](../../reference/apis-asset-store-kit/js-apis-asset.md#assetaddsync12)。
+开发者可以查阅API文档，获取关键资产新增接口的详细说明：异步接口[add()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetadd)、同步接口[addSync()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetaddsync12)。
 
 在新增关键资产时，关键资产属性的内容（AssetMap）参数如下表所示：
 

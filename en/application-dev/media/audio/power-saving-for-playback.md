@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Describes how low-power audio playback coordinates software and hardware by increasing renderer buffers and writing audio data in batches to let the main processor sleep longer, including supported devices, stream types, buffer specifications, and fallback rules."
+keywords: [low-power audio playback, low-power audio renderer, audio renderer buffer, audio data period, screen-off playback, audio playback progress detection, music and audiobook scenarios, how to reduce audio playback power consumption, high power consumption during screen-off playback, how to detect audio playback completion]
+doctype: guide
+status: active
+---
+
 # Low-Power Audio Playback
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T03:33:58.908Z pushedAt=2026-09-18T10:17:36.376Z -->
+<!-- md-trans-meta sourceCommit=1ba94e1326c9fc44ab5e7cd297c361d8dcd6f281 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 Starting from API version 11, low-power audio playback is available.
 
@@ -33,7 +41,7 @@ During the data cycle, when data is quickly requested to fill the buffer, playba
 
 ### Precautions
 
-1. For stream types using [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [AUDIOSTREAM_USAGE_MUSIC](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage), or [AUDIOSTREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage), the low-power renderer is used by default.
+1. For stream types using [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [STREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage), [AUDIOSTREAM_USAGE_MUSIC](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage), or [AUDIOSTREAM_USAGE_AUDIOBOOK](../../reference/apis-audio-kit/capi-native-audiostream-base-h.md#oh_audiostream_usage), the low-power renderer is used by default. However, low-power mode buffers a large amount of audio data within the audio system. For scenarios that generate audio data in real time, you can disable this mode to avoid having to accommodate its special buffering behavior. Call [OH_AudioStreamBuilder_SetOffloadAllowed](../../reference/apis-audio-kit/capi-native-audiostreambuilder-h.md#oh_audiostreambuilder_setoffloadallowed) to disable this mode.
 
 2. Low-power renderer buffer: up to 1000 ms in screen-on scenarios; up to 10000 ms in screen-off scenarios. The main processor is woken up when the buffer data is consumed, triggering the app to deliver data. The data delivery cycle matches the buffer size.
 
@@ -54,3 +62,5 @@ During the data cycle, when data is quickly requested to fill the buffer, playba
     > - After the app calls [flush](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#flush11) or [OH_AudioRenderer_Flush()](../../reference/apis-audio-kit/capi-native-audiorenderer-h.md#oh_audiorenderer_flush), the amount of played data is reset to 0.
     > - The amount of played data is always less than the amount of written data. Due to the system frame length and latency mechanism, the amount of played data does not equal the amount of written data.
     > - After writing data, obtain the timestamp. If the timestamp remains unchanged for two cycles, playback is complete. Alternatively, calculate the remaining playback duration based on the configured playback speed. If the corresponding duration has elapsed, playback is complete. (For example, let the total amount of written data be p<sub>1</sub>, the timestamp obtained after writing be p<sub>2</sub>, the configured playback speed be α where α>0, and the audio sampling rate be f<sub>s</sub> where f<sub>s</sub>>0. The remaining playable duration is t. Formula: ![formula_not_played_data_length](figures/formula_not_played_data_length.png))
+
+<!--no_check-->

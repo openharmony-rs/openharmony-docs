@@ -5,7 +5,7 @@
 <!--Designer: @cx983299475-->
 <!--Tester: @mahailong123456-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=3bef641539163230930467cf43754c9df02e807a translatedAt=2026-11-03T07:51:08.458Z pushedAt=2026-11-03T07:51:08.458Z -->
+<!-- md-trans-meta sourceCommit=0c7585112c485243ecb41680f69c385cecd3a2a8 translatedAt=2026-12-03T00:59:11.224Z nl=2 -->
 
 ArkTS widgets provide widget page editing capabilities, allowing users to customize widget content, for example, editing a contact widget, modifying the contacts displayed in a widget, and editing a weather widget.
 
@@ -762,7 +762,7 @@ The following example implements the following functions: long press on a widget
 
 3. Add the FormEditIndex.ets file to implement the full-screen editing page layout, and call [updateForm](../reference/apis-form-kit/js-apis-app-form-formProvider.md#formproviderupdateform) to refresh the information of the widget being edited.
    <!-- @[FormEditUIAbility_FormEditIndex](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Form/FormEditUIAbility/entry/src/main/ets/pages/FormEditIndex.ets) -->
-
+   
    ``` TypeScript
    // entry/src/main/ets/pages/FormEditIndex.ets
    import { formBindingData, formProvider } from '@kit.FormKit';
@@ -795,7 +795,7 @@ The following example implements the following functions: long press on a widget
        try {
          formProvider.updateForm(formId, obj, (error: BusinessError) => {
            if (error) {
-             console.error(TAG, `callback error, code: ${error.code}, message: ${error.message})`);
+             console.error(TAG, `callback error, code: ${error.code}, message: ${error.message}`);
              return;
            }
            console.info(TAG, `formProvider updateForm success`);

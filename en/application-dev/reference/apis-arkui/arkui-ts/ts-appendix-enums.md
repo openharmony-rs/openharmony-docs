@@ -6,7 +6,7 @@
 <!--Designer: @piggyguy; @s10021109; @hehongyang3-->
 <!--Tester: @fredyuan912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=df3e5e9df90d71f820cb188be6b068a9042c944e translatedAt=2026-11-03T01:49:37.145Z pushedAt=2026-11-13T01:05:59.906Z nl=1 -->
+<!-- md-trans-meta sourceCommit=0a45eb71ca7475bb798ae65d1d730c87ed044673 translatedAt=2026-11-26T12:17:45.767Z pushedAt=2026-11-27T09:24:32.938Z nl=1 -->
 
 This document summarizes the public enums in ArkUI development, for developers to look up the meanings and applicable scenarios of enum values.
 
@@ -503,6 +503,8 @@ Defines the sliding effect of the scrollable container.
 
 Sets the position of ellipsis.
 
+**Widget capability:** This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -570,6 +572,19 @@ Enumerates the input method function keys.
 | DPAD_DOWN<sup>12+</sup> | 15 | Down arrow key on the keyboard.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | DPAD_LEFT<sup>12+</sup> | 16 | Left arrow key on the keyboard.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | DPAD_RIGHT<sup>12+</sup> | 17 | Right arrow key on the keyboard.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| CAPS_LOCK | 18 | CapsLock key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| SCROLL_LOCK | 19 | ScrollLock key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| PAUSE_BREAK | 20 | Pause/Break key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| NUM_LOCK | 21 | NumLock key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| INSERT | 22 | Insert key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| DELETE | 23 | Delete key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| HOME | 24 | Home key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| END | 25 | End key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| PAGE_UP | 26 | PageUp key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| PAGE_DOWN | 27 | PageDown key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| ENTER | 28 | Enter key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+| BACKSPACE | 29 | Backspace key on the keyboard.<br/>**Since:** 26.1.0 <br/>**Atomic service API:** Since API version 26.1.0, this API is supported in atomic services.|
+
 
 ## FillMode
 
@@ -1131,10 +1146,10 @@ Sets the action type of a mouse operation.
 | Press   |   1   | The mouse button is pressed.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | Release |   2   | The mouse button is released.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | Move    |   3   | The mouse cursor moves.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
-| Hover   |   4   | The mouse pointer is hovered on an element.<br>Note: This value has no effect.<br>**Atomic service API**: This API can be used in atomic services since API version 11.  |
+| Hover   |   -   | Mouse hover.<br/>**Note:** This enum value is invalid.<br/>**Atomic service API:** Since API version 11, this API is supported in atomic services.   |
 | ENTER_WINDOW<sup>23+</sup>   |   4   | The mouse pointer moves into the window.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 23.  |
 | LEAVE_WINDOW<sup>23+</sup>   |   5   | The mouse pointer moves out of the window.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 23.  |
-| CANCEL<sup>18+</sup>  |  13  | The mouse button action is canceled. It is triggered in the following scenarios:<br>1. Component focus loss: This action is triggered when a currently focused component loses focus due to a system event (such as pop-up interruption or app switching).<br>2. Event interruption: During a mouse operation, if a higher-priority event occurs (such as a system-level gesture or forced event stream recycling), causing the current mouse operation to be forcibly terminated.<br>3. Abnormal state exit: In scenarios such as component destruction or abnormal rendering environment, unfinished mouse events are marked as canceled.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
+| CANCEL<sup>18+</sup>  |  13  | The mouse button action is canceled. It is triggered in the following scenarios:<br>1. Component focus loss: This action is triggered when a currently focused component loses focus due to a system event (such as pop-up interruption or app switching).<br>2. Event interruption: During a mouse operation, if a higher-priority event occurs (such as a system-level gesture or forced event stream recycling), the current mouse operation is forcibly terminated.<br>3. Abnormal state exit: In scenarios such as component destruction or abnormal rendering environment, unfinished mouse events are marked as canceled.<br>**Model restriction**: This API can be used only in the stage model.<br>**Atomic service API**: This API can be used in atomic services since API version 18.|
 
 ## ModifierKey<sup>10+</sup>
 
@@ -1469,6 +1484,25 @@ Sets the animation type.
 | Static   | The target page element remains in a fixed position, with configurable opacity animation.<br>Currently, this effect only takes effect when configured for redirection to the target page.|
 | Exchange | The source page element moves to the position of the target page element and scales accordingly.                 |
 
+## TouchPadEventPhase
+
+Enumerates the phases of a touchpad event.
+
+**Since:** 26.1.0
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+| Name   | Value | Description                        |
+| ------ | ----- | ---------------------------------- |
+| BEGIN  | 0     | The touch point starts to make contact. |
+| MOVE   | 1     | The touch point moves.             |
+| END    | 2     | The touch point ends contact.      |
+| CANCEL | 3     | The touch point event is canceled. |
+
 ## TouchType
 
 Sets the trigger status type of a touch operation.
@@ -1747,6 +1781,8 @@ The following table lists default width breakpoint thresholds for typical device
 
 Sets the word break rule.
 
+**Widget capability:** This API can be used in ArkTS widgets since API version 26.1.0.
+
 **Model restriction**: This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
@@ -1839,6 +1875,7 @@ Defines the immersive strategy for the safe area.
 | AVOID_WINDOW_CONTROLS | 6 | In the [freeform window](../../../windowmanager/window-terminology.md#freeform-window) state, when the window title bar is hidden through the [setWindowDecorVisible](../arkts-apis-window-Window.md#setwindowdecorvisible11) API, this strategy is set to avoid the three window buttons, that is, the maximize/restore, minimize, and close buttons in the upper right corner of the window. |
 | BIND_SHEET_EXPAND_SAFE_AREA | 7 | Expands the title area of [bindSheet](ts-universal-attributes-sheet-transition.md#bindsheet) as the safe area of the content area. After this strategy is applied through [UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy), the default value of [SheetOptions](ts-universal-attributes-sheet-transition.md#sheetoptions).titleBarHoverMode of **bindSheet** is [SheetTitleBarHoverMode.SAFE_AREA_PADDING](ts-universal-attributes-sheet-transition.md#sheettitlebarhovermode). |
 | NAVIGATION_EXPAND_SAFE_AREA | 8 | Expands the title bar and toolbar of the **Navigation**/**NavDestination** component as the safe area of the content area. If the title bar or toolbar style is explicitly set on the **Navigation**/**NavDestination** component, the explicit setting takes precedence over this configuration. |
+| TABS_EXPAND_SAFE_AREA | 9 | Extends the **TabBar** of the **Tabs** component to the safe area of the content area. After this strategy is applied through [UIContext.applyDefaultImmersiveStrategy](../arkts-apis-uicontext-uicontext.md#applydefaultimmersivestrategy), a **Tabs** component for which [barOverlap](ts-container-tabs.md) is not explicitly set uses the [BarOverlapMode.SAFE_AREA_PADDING](ts-container-tabs.md) mode by default. |
 
 ## ShadowClipMode
 
@@ -1856,3 +1893,21 @@ Enumerates the clipping mode when the shadow is not filled.
 | ------ | ---- | ---------- |
 | DEFAULT_SHAPE | 0 | Clips the shadow based on the default shape (priority order: [shadowShape](ts-universal-attributes-image-effect.md#shadowshape) > [clipShape](ts-universal-attributes-sharp-clipping.md#clipshape12) > component boundary). |
 | BOUNDS_SHAPE | 1 | Clips the shadow based on the component boundary. |
+
+## AgentControlMode
+
+Enumerates the input control modes for events generated by the agent, which are used for the [agentControlMode](ts-universal-attributes-agent-control-mode.md#agentcontrolmode) attribute.
+
+**Since:** 26.1.0
+
+**Atomic service API:** This API can be used in atomic services since API version 26.1.0.
+
+**System capability**: SystemCapability.ArkUI.ArkUI.Full
+
+**Model restriction**: This API can be used only in the stage model.
+
+| Name | Value | Description |
+| -------- | -------- | -------- |
+| ALLOW | 0 | Allows input operations generated by the agent without user confirmation. |
+| DENY | 1 | Prevents input operations generated by the agent. |
+<!--no_check-->

@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Use OHAudio C APIs to configure PCM capture and callbacks, control recording streams, and configure low latency, ear monitoring effects, and muting strategies."
+keywords: [OHAudio, recording data callback, low-latency recording, ear monitoring effect capture, mute interruption mode, recording stream mute hint, echo cancellation]
+doctype: guide
+status: active
+---
+
 # (Recommended) Using OHAudio for Audio Recording (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=fddad89e05987dcca3a716df75048e2f1e3a656b translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d480eee3223e1f9d7e25ebd69962c15303a2b92b translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 OHAudio is a set of C APIs introduced in API version 10. These APIs are normalized in design and support both common and low-latency audio channels. They support the PCM format only. They are suitable for applications that implement audio input at the native layer.
 
@@ -320,3 +328,8 @@ Starting from API version 12, using [OH_AudioCapturer_Callbacks](../../reference
   ```
 <!--RP1-->
 <!--RP1End-->
+
+## Related Resources
+
+- [Low-Latency Audio Recording (C/C++)](audio-fast-recording.md)
+- [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md)

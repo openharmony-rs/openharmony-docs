@@ -6,7 +6,7 @@
 <!--Designer: @wangxiayang-->
 <!--Tester: @lianxuanself; @laonie666; @panny060-->
 <!--Adviser: @fang-jinxu-->
-<!-- md-trans-meta sourceCommit=abf2a2ad23feadfebd96c7ab0d1acff0a6ea58dd translatedAt=2026-11-03T12:47:30.238Z pushedAt=2026-11-03T12:47:30.238Z -->
+<!-- md-trans-meta sourceCommit=369cfd87d8055df3ba6337ec7d0b273602badcbb translatedAt=2026-12-02T08:05:55.852Z nl=2 -->
 
 - [About This Kit](kernel-enhance-overview.md)
 

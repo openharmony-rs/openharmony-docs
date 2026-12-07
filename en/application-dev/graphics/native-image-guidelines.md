@@ -13,7 +13,7 @@ status: active
 <!--Designer: @conan13234-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=f6a29bb7b5e04ec485b4b13e6a2eda953b1edd57 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=2 -->
+<!-- md-trans-meta sourceCommit=9a4ed873394a6c48278b0971caecf1ac93303f32 translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
 
 
 ## Overview
@@ -231,6 +231,8 @@ libnative_buffer.so
 
 
 2. Create an **OH_NativeImage** instance.
+
+    The created **nativeImage_** is an **OH_NativeImage** instance and is passed to [OH_NativeImage_AcquireNativeWindow()](../reference/apis-arkgraphics2d/capi-native-image-h.md#oh_nativeimage_acquirenativewindow).
     <!-- @[nativeimage_create](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/render_engine.cpp) -->
     
     ``` C++
@@ -240,6 +242,8 @@ libnative_buffer.so
     ```
 
 3. Obtain the **OHNativeWindow** instance that functions as the producer.
+    
+    Pass **image** to obtain the producer-side **OHNativeWindow** instance. **image** is an **OH_NativeImage** instance created by [OH_NativeImage_Create()](../reference/apis-arkgraphics2d/capi-native-image-h.md#oh_nativeimage_create).
     <!-- @[nativeimage_acquire_nativewindow](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/NdkNativeImage/entry/src/main/cpp/render/native_render.cpp) -->
     
     ``` C++

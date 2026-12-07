@@ -14,7 +14,7 @@
 
 > **说明：**
 >
-> 从API version 9开始支持。
+> 从API version 8开始支持。
 >
 > 从API version 9开始，该装饰器支持在ArkTS卡片中使用。
 >

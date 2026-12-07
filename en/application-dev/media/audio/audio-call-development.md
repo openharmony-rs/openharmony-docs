@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Configure VoIP playback and capture stream types, use system 3A algorithms to improve call quality, and request microphone permission."
+keywords: [VoIP, AudioRenderer, AudioCapturer, STREAM_USAGE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_COMMUNICATION, acoustic echo cancellation, noise suppression, automatic gain control, microphone permission]
+doctype: guide
+status: active
+---
+
 # Developing Audio Call
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=f9904cb259de43a2fe3e83c5ab8fb7dfa50a986e translatedAt=2026-10-22T02:39:11.586Z pushedAt=2026-10-22T03:32:54.480Z nl=1 -->
+<!-- md-trans-meta sourceCommit=74b37b41124dbd82e9c2e47ad96a788c47e487f2 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 During an audio call, the app needs to simultaneously perform audio output (playing the peer voice) and audio input (recording the local voice). You can use AudioRenderer for audio output and AudioCapturer for audio input, and leverage the 3A algorithms (acoustic echo cancellation, noise suppression, and automatic gain control) provided since API version 8 to improve call quality.
 

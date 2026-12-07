@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "Image Kit（图片处理服务）提供图片解码、编码、编辑、元数据处理和图片接收等能力，支持HEIF、JPEG、PNG等主流格式及HDR图片编解码，帮助开发者高效完成图片全流程处理。"
+keywords: [Image Kit, 图片处理服务, 图片解码, 图片编码, 图片编辑, 图片元数据, HDR图片, PixelMap, Picture]
+doctype: guide
+status: active
+---
+
 # Image Kit简介
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

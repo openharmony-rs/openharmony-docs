@@ -5,7 +5,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2f048574760430d162470deb54e893c3857962e1 translatedAt=2026-11-03T04:00:57.788Z pushedAt=2026-11-04T03:11:46.962Z nl=1 -->
+<!-- md-trans-meta sourceCommit=4f94e2f5fb91570f200ee7dc91d72ef40b2559ce translatedAt=2026-11-30T12:41:36.241Z pushedAt=2026-12-03T07:45:14.600Z nl=1 -->
 
 ## Overview
 
@@ -71,7 +71,10 @@ OH_AudioStream_Result OH_AudioCapturer_Release(OH_AudioCapturer* capturer)
 
 Releases an audio capturer.
 
-**Required permissions**: ohos.permission.MICROPHONE
+**Required permissions**: 
+
+- API version 26.0.1+: N/A
+- API versions 10-26.0.1: ohos.permission.MICROPHONE
 
 **Since**: 10
 
@@ -125,7 +128,10 @@ OH_AudioStream_Result OH_AudioCapturer_Pause(OH_AudioCapturer* capturer)
 
 Pauses the input audio stream. If you need to resume recording after pausing, it is recommended to use this API.
 
-**Required permissions**: ohos.permission.MICROPHONE
+**Required permissions**: 
+
+- API version 26.0.1+: N/A
+- API versions 10-26.0.1: ohos.permission.MICROPHONE
 
 **Since**: 10
 
@@ -152,7 +158,10 @@ OH_AudioStream_Result OH_AudioCapturer_Stop(OH_AudioCapturer* capturer)
 
 Stops the audio capturer. If you need to completely end recording, it is recommended to use this API.
 
-**Required permissions**: ohos.permission.MICROPHONE
+**Required permissions**: 
+
+- API version 26.0.1+: N/A
+- API versions 10-26.0.1: ohos.permission.MICROPHONE
 
 **Since**: 10
 
@@ -505,7 +514,7 @@ Reports the mute state of the current recording stream from the app to the syste
 
 | Type | Description |
 | -- | -- |
-| OH_AudioStream_Result | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: **capturer** is nullptr.<br>         **AUDIOSTREAM_ERROR_ILLEGAL_STATE**: The operation state is abnormal. The recording stream is not in the running state.<br>         **AUDIOSTREAM_ERROR_SYSTEM**: System exception, for example, the system service exits unexpectedly. |
+| OH_AudioStream_Result | **AUDIOSTREAM_SUCCESS**: The function is executed successfully.<br>         **AUDIOSTREAM_ERROR_INVALID_PARAM**: The **capturer** parameter is nullptr.<br>         **AUDIOSTREAM_ERROR_ILLEGAL_STATE**: The operation state is abnormal, and the recording stream is not in the running state. |
 
 ### OH_AudioCapturer_GetOverflowCount()
 
