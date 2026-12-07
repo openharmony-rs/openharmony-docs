@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource将JPEG、PNG、HEIF等格式图片解码为PixelMap，支持设置输出像素格式、尺寸等解码参数，适用于图片显示和处理场景。"
+keywords: [ImageSource, 图片解码, PixelMap, 解码像素格式, JPEG, PNG, HEIF, AVIF, 专业相机格式]
+doctype: guide
+status: active
+---
+
 # 使用ImageSource完成图片解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

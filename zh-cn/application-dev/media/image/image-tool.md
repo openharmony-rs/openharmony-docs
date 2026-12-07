@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用ImageSource读取和编辑图片Exif信息，包括拍摄时间、方向、焦距、地理位置等属性，适用于图库、相机等需要获取或修正拍摄元数据的场景。"
+keywords: [Exif信息, 图片元数据, ImageSource, 拍摄参数, GPS信息, 旋转方向, 焦距, 光圈, PropertyKey]
+doctype: guide
+status: active
+---
+
 # 读取和编辑图片Exif信息
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

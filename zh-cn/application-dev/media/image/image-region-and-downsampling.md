@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍ArkTS下图片区域解码与下采样解码功能，通过desiredRegion指定局部解码、desiredSize控制输出尺寸，降低大图处理的内存占用和解码耗时。"
+keywords: [区域解码, 下采样解码, desiredRegion, desiredSize, 大图预览, 局部解码, 采样率, 内存优化]
+doctype: guide
+status: active
+---
+
 # 图片区域解码与下采样(ArkTS)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->
