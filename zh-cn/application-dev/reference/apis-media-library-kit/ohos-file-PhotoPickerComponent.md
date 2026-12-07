@@ -958,23 +958,6 @@ Picker上次退出时现场的信息。
 | mimeType | string | 否   | 是 | 媒体文件类型。 |
 | photoSubType | [photoAccessHelper.PhotoSubtype](arkts-apis-photoAccessHelper-e.md#photosubtype12)  | 否   | 是 | 图片资源的子类型。|
 
-## UnselectableItemInfo
- 
-被点击的不可选中的图片详情。
- 
-**起始版本：** 26.0.1
- 
-**模型约束：** 此接口仅可在Stage模型下使用。
- 
-**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。
- 
-**系统能力：** SystemCapability.FileManagement.PhotoAccessHelper.Core
- 
-| 名称 | 类型                                             | 只读 | 可选 | 说明      |
-| ---- | ------------------------------------------------ | ---- | ---- |---------|
-| mimeType | string | 否   | 是 | 媒体文件类型。 |
-| photoSubType | [photoAccessHelper.PhotoSubtype](arkts-apis-photoAccessHelper-e.md#photosubtype12)  | 否   | 是 | 图片资源的子类型。|
-
 ## DataType
 
 枚举，PickerController向picker组件发送数据的数据类型。
