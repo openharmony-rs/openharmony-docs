@@ -2275,6 +2275,34 @@ You must request [ohos.permission.vehicle.CAR_CONTROL](#ohospermissionvehiclecar
 
 **Valid since**: 26.0.1
 
+## ohos.permission.vehicle.ACCESS_DFT_LOG
+ 
+Allows a system application to read directory logs of the vehicle log service, Bluetooth, system stability, and system upgrades.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Since**: 26.0.1
+
+## ohos.permission.vehicle.CAR_LOG_SERVICE
+ 
+Allows a system application to send commands to collect logs.
+ 
+**Permission level**: system_basic
+ 
+**Authorization mode**: system_grant
+ 
+**Certificate-based authorization**: true
+ 
+**Supported devices**: cars
+ 
+**Since**: 26.0.1
+
 ## ohos.permission.ASSIST_DEVICE_UPDATE
 
 Allows an application to start the upgrade service to perform assisted or collaborative update for other devices.
