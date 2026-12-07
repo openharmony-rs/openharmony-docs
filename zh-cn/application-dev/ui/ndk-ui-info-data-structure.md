@@ -37,7 +37,7 @@ JSONWrapper保存UTF-8编码的JSON文本，应用通过接口访问数据。JSO
 输入应为语法合法、可解析为有效JSON对象的字符串；其内容字段由具体场景的协议定义，字段名称、必填性与取值随场景而异，详细结构见对应的业务开发指南。
 
 - 命令相关：[注入控件命令](ndk-ui-command-injection.md)、[注入交互命令](ndk-ui-event-injection.md)
-- 采集结果：[采集控件树信息](ndk-ui-info-collect-tree.md)、[采集图文信息](ndk-ui-info-collect-text-image.md)
+- 采集结果：[采集控件树信息](ndk-ui-info-collect-tree.md)、[采集文本信息](ndk-ui-info-collect-text.md)
 - 监听数据：[监听全局手势](ndk-sense-gestures-and-events.md)、[监听页面变化事件](ndk-ui-content-change-event.md)
 
 构造与解析遵循相同的公共逻辑：构造命令时按场景协议组织业务字段；解析采集结果或监听数据时先校验schemaVersion取值，再按场景协议解析剩余业务字段。下面提供注入控件命令的一个典型示例，完整工程见[UI信息采集和交互注入示例工程](https://gitcode.com/openharmony/applications_app_samples/tree/master/code/DocsSample/ArkUISample/UiInfoCollectionAndInjection)。
