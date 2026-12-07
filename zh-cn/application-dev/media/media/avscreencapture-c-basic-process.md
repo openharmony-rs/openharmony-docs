@@ -67,13 +67,13 @@ AVScreenCapture提供录屏存文件和录屏取码流两套接口，能够输�
 
 当点击“录制”按钮时，关键过程如下：
 
-1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
+1. 创建AVScreenCapture实例对象（[OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)）。
 2. 配置录屏参数，包括音视频采集参数、录制文件参数（recorderInfo）和数据类型（dataType = OH_CAPTURE_FILE），并设置状态回调和错误回调。
-3. 调用OH_AVScreenCapture_Init()初始化实例。
-4. 调用OH_AVScreenCapture_StartScreenRecording()开始屏幕录制，系统内部完成编码封装并写入文件。
+3. 调用[OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)初始化实例。
+4. 调用[OH_AVScreenCapture_StartScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreenrecording)开始屏幕录制，系统内部完成编码封装并写入文件。
 5. 录制完成后，通过recorderInfo中配置的文件路径获取录屏文件。
 
-当点击“停止”按钮时，调用OH_AVScreenCapture_StopScreenRecording()停止录制，随后调用OH_AVScreenCapture_Release()释放资源。
+当点击“停止”按钮时，调用[OH_AVScreenCapture_StopScreenRecording()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreenrecording)停止录制，随后调用[OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放资源。
 
 ### 依赖导入
 
@@ -227,13 +227,13 @@ result = OH_AVScreenCapture_Release(g_avCapture);
 
 当开始录制时，关键过程如下：
 
-1. 创建AVScreenCapture实例对象（OH_AVScreenCapture_Create）。
-2. 配置录屏参数，包括音视频采集参数、数据类型（dataType = OH_ORIGINAL_STREAM），设置数据回调（OnBufferAvailable）、状态回调（OnStateChange）、错误回调（OnError）和屏幕ID回调（OnDisplaySelected）。
-3. 调用OH_AVScreenCapture_Init()初始化实例。
-4. 启动录屏：Buffer模式调用OH_AVScreenCapture_StartScreenCapture()。Surface模式需先传入视频编码器输入Surface获取的OHNativeWindow，再调用OH_AVScreenCapture_StartScreenCaptureWithSurface()。
-5. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过OnBufferAvailable回调获取。
+1. 创建AVScreenCapture实例对象（[OH_AVScreenCapture_Create()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_create)）。
+2. 配置录屏参数，包括音视频采集参数、数据类型（dataType = OH_ORIGINAL_STREAM），设置数据回调[OH_AVScreenCapture_OnBufferAvailable()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable)、状态回调[OH_AVScreenCapture_OnStateChange()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onstatechange)、错误回调（[OH_AVScreenCapture_OnError()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onerror)）和屏幕ID回调（[OH_AVScreenCapture_OnDisplaySelected()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_ondisplayselected)）。
+3. 调用[OH_AVScreenCapture_Init()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_init)初始化实例。
+4. 启动录屏：Buffer模式调用[OH_AVScreenCapture_StartScreenCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapture)。Surface模式需先传入视频编码器输入Surface获取的OHNativeWindow，再调用[OH_AVScreenCapture_StartScreenCaptureWithSurface()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_startscreencapturewithsurface)。
+5. 在OnBufferAvailable回调中获取并处理音视频原始码流数据。Surface模式下视频数据通过Surface直接送入视频编码器，音频仍通过[OH_AVScreenCapture_OnBufferAvailable()](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_avscreencapture_onbufferavailable)回调获取。
 
-当停止录制时，调用OH_AVScreenCapture_StopScreenCapture()停止录屏，随后调用OH_AVScreenCapture_Release()释放资源。
+当停止录制时，调用[OH_AVScreenCapture_StopScreenCapture()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_stopscreencapture)停止录屏，随后调用[OH_AVScreenCapture_Release()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_release)释放资源。
 
 ### 依赖导入
 
