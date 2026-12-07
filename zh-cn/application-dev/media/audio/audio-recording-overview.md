@@ -38,7 +38,7 @@ status: active
 - 录制需要在前台启动，启动后可以退后台。在后台启动录制将会失败。
 - 应用录制音频时需要使用合适的录制流类型，请参考[选择合适的录制流类型](using-right-sourcetype-for-recording.md)。
 - 如果需要判断麦克风是否被占用，请参考[判断麦克风是否被占用](audio-recording-stream-management.md#判断麦克风是否被占用)。
-- 如果开发者需要实现屏幕录制功能，可参考[使用AVScreenCaptureRecorder录屏写文件(ArkTS)](../media/using-avscreencapture-ArkTs.md)和[AVScreenCapture录屏基础流程](../media/avscreencapture-c-basic-process.md)。
+- 如果开发者需要实现屏幕录制功能，可参考[使用AVScreenCaptureRecorder录屏写文件(ArkTS)](../media/using-avscreencapture-ArkTs.md)和[AVScreenCapture录屏基础流程(C/C++)](../media/avscreencapture-c-basic-process.md)。
 
 
 
