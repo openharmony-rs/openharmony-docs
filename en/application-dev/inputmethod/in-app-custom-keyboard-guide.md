@@ -9,7 +9,7 @@
 
 ## When to Use
 
-Since API version 26.1.0, regular stage model applications can call [registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime) to register an in-app proxy input method. The application renders keyboard components in its own UI. After an editor box is bound to the proxy, the application obtains a text client through a callback and inserts the content corresponding to key presses into the editor box. The proxy applies to editor boxes in the same process with matching input types.
+Since API version 26.1.0, regular stage model applications can call registerInAppProxyIme to register an in-app proxy input method. The application renders keyboard components in its own UI. After an editor box is bound to the proxy, the application obtains a text client through a callback and inserts the content corresponding to key presses into the editor box. The proxy applies to editor boxes in the same process with matching input types.
 
 This capability is suitable for applications that need to provide their own input UI, such as secure input (banking password keyboards), game input (custom game controllers), and domain-specific input (formula editors and symbol panels).
 
@@ -18,17 +18,17 @@ To provide an input method that other applications can use, see [Implementing an
 ## Constraints
 
 - The device must support the `SystemCapability.MiscServices.InputMethodFramework` system capability.
-- In-app proxy input methods are available only to regular stage model applications. An input method extension cannot register an in-app proxy or obtain proxy-related objects. Otherwise, error code [12800028](../reference/apis-ime-kit/errorcode-inputmethod-framework.md#12800028-input-method-extension-not-allowed-to-call-this-api) is returned.
+- In-app proxy input methods are available only to regular stage model applications. An input method extension cannot register an in-app proxy or obtain proxy-related objects. Otherwise, error code 12800028 is returned.
 
 ## How to Develop
 
-First subscribe to the required callbacks through [ProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxyinputmethodability) and [ProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboarddelegate). Then call [registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime) to register the proxy when the application gains focus. For registration options, see [RegisterOptions](../reference/apis-ime-kit/js-apis-inputmethodengine.md#registeroptions). An editor box may trigger binding immediately after registration, so complete the subscriptions first.
+First subscribe to the required callbacks through ProxyInputMethodAbility and ProxyKeyboardDelegate. Then call registerInAppProxyIme to register the proxy when the application gains focus. For registration options, see RegisterOptions. An editor box may trigger binding immediately after registration, so complete the subscriptions first.
 
 You are advised to register the proxy when the application starts for the first time and a window focus event is received, and unregister it when the application exits. If you register the proxy each time the page gains focus and unregister it when the page loses focus, registration may occur after the editor box is bound. As a result, the system keyboard may appear before switching to the custom keyboard.
 
 When the `onInputStart` callback is received, use the text client and keyboard controller provided by that callback. When a passive unregistration notification is received, clear the local session references. If the application currently has focus and still needs the proxy, re-register it immediately. Otherwise, register it when the application regains focus.
 
-While the custom keyboard is in use, explicitly calling [unregisterInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineunregisterinappproxyime) unbinds the custom keyboard from the editor box. If the editor box still needs an input method, the system keyboard is displayed.
+While the custom keyboard is in use, explicitly calling unregisterInAppProxyIme unbinds the custom keyboard from the editor box. If the editor box still needs an input method, the system keyboard is displayed.
 
 Create a regular stage model project using the Empty Ability template in DevEco Studio. Then create a session management class, render the keyboard page, and configure page routing.
 
@@ -58,13 +58,13 @@ entry/src/main/
 
 Create `InAppKeyboardSession.ets` to manage proxy input method subscriptions, registration, callback handling, and cleanup.
 
-Subscribe to callbacks before calling [registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime) to register the proxy. An editor box may bind immediately after registration. Without prior subscriptions, you may miss callbacks for binding, keyboard display, or cursor changes, causing text operations to fail or preventing the custom keyboard from appearing.
+Subscribe to callbacks before calling registerInAppProxyIme to register the proxy. An editor box may bind immediately after registration. Without prior subscriptions, you may miss callbacks for binding, keyboard display, or cursor changes, causing text operations to fail or preventing the custom keyboard from appearing.
 
 This example uses `PATTERN_TEXT` to proxy only regular text editor boxes.
 
-- Call [getProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodenginegetproxyinputmethodability) and [getProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodenginegetproxykeyboarddelegate) to obtain instances, and check whether they are `null`.
-- Subscribe to callbacks of [ProxyInputMethodAbility](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxyinputmethodability) and [ProxyKeyboardDelegate](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboarddelegate) before registering the proxy. In the `onInputStart` callback, save references to the [ProxyTextInputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxytextinputclient) and [ProxyKeyboardController](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxykeyboardcontroller) instances.
-- Provide the `register`, `unregister`, and `dispose` methods. The `register` method calls [registerInAppProxyIme](../reference/apis-ime-kit/js-apis-inputmethodengine.md#inputmethodengineregisterinappproxyime) to register the proxy. The `unregister` method unregisters only the proxy for manual deactivation and retains subscriptions. The `dispose` method unregisters the proxy and unsubscribes from all callbacks when the application exits.
+- Call getProxyInputMethodAbility and getProxyKeyboardDelegate to obtain instances, and check whether they are `null`.
+- Subscribe to callbacks of ProxyInputMethodAbility and ProxyKeyboardDelegate before registering the proxy. In the `onInputStart` callback, save references to the ProxyTextInputClient and ProxyKeyboardController instances.
+- Provide the `register`, `unregister`, and `dispose` methods. The `register` method calls registerInAppProxyIme to register the proxy. The `unregister` method unregisters only the proxy for manual deactivation and retains subscriptions. The `dispose` method unregisters the proxy and unsubscribes from all callbacks when the application exits.
 - When the `onUnregister` passive unregistration notification is received, set the `ProxyTextInputClient` and `ProxyKeyboardController` instances to `null` to avoid using invalid instances. If the application currently has focus and still needs the proxy, re-register it immediately. Otherwise, register it when the application regains focus.
 
 <!-- @[manage_agent_sessions](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/InAppCustomKeyboard/entry/src/main/ets/keyboard/InAppKeyboardSession.ets) -->
@@ -307,8 +307,8 @@ The page needs to perform the following operations.
 1. When the page is displayed, call the `register` method of `session` to register the proxy, and listen for window focus events (`WindowEventType.WINDOW_ACTIVE`) to handle subsequent focus changes. When the application exits (`aboutToDisappear`) or the page is explicitly closed, call `dispose` to unregister the proxy and perform cleanup.
 2. Show the keyboard components when the `onKeyboardShow` callback is received, and hide them when the `onKeyboardHide` callback is received.
 3. Make the keyboard components non-focusable to prevent clicks from causing the editor box to lose focus and unbind from the proxy.
-4. Call methods such as `insertText` and `deleteForward` of [ProxyTextInputClient](../reference/apis-ime-kit/js-apis-inputmethodengine.md#proxytextinputclient) to manipulate text in the editor box. Handle exceptions for all asynchronous calls.
-5. When the user taps the hide button, hide the keyboard components first, and then call [hideSelf](../reference/apis-ime-kit/js-apis-inputmethodengine.md#hideself) to notify the framework and editor box.
+4. Call methods such as `insertText` and `deleteForward` of ProxyTextInputClient to manipulate text in the editor box. Handle exceptions for all asynchronous calls.
+5. When the user taps the hide button, hide the keyboard components first, and then call hideSelf to notify the framework and editor box.
 
 <!-- @[draw_keyboard](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/InAppCustomKeyboard/entry/src/main/ets/pages/Index.ets) -->
 
