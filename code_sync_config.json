@@ -62690,7 +62690,7 @@
 						"start_line":39
 					},
 					{
-						"end_line":90,
+						"end_line":89,
 						"name":"built_in_error_types",
 						"start_line":64
 					},
@@ -62790,9 +62790,9 @@
 						"start_line":719
 					},
 					{
-						"end_line":1071,
+						"end_line":1084,
 						"name":"api_client_with_retry",
-						"start_line":1001
+						"start_line":1000
 					},
 					{
 						"end_line":867,
@@ -63140,9 +63140,9 @@
 						"start_line":571
 					},
 					{
-						"end_line":651,
+						"end_line":655,
 						"name":"generic_constraint_property",
-						"start_line":608
+						"start_line":612
 					},
 					{
 						"end_line":697,
@@ -63280,9 +63280,9 @@
 						"start_line":100
 					},
 					{
-						"end_line":91,
+						"end_line":65,
 						"name":"ts_generic_constraint_serializable",
-						"start_line":44
+						"start_line":18
 					},
 					{
 						"end_line":98,
@@ -64774,14 +64774,14 @@
 						"start_line":463
 					},
 					{
-						"end_line":490,
+						"end_line":497,
 						"name":"string_regex",
-						"start_line":470
+						"start_line":477
 					},
 					{
-						"end_line":587,
+						"end_line":559,
 						"name":"unicode_handling",
-						"start_line":572
+						"start_line":544
 					},
 					{
 						"end_line":604,
