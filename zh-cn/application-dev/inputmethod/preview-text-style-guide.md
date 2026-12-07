@@ -61,8 +61,8 @@
    方法先检查输入连接和发送状态，再构造范围与样式并异步发送。发送期间busy用于阻止重复操作，finally中恢复该状态；调用失败时显示错误码。
 
    <!-- @[preview_style_js_send](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/InputMethod/PreviewTextStyleJS/entry/src/main/ets/keyboard/PreviewSender.ets) -->
-
-   ```typescript
+   
+   ``` TypeScript
    async send(): Promise<void> {
      const client = this.client;
      if (client === undefined || this.busy) {
@@ -75,7 +75,7 @@
        underlineStyle: inputMethodEngine.UnderlineStyle.WAVY,
        underlineColor: 0x00FF0000
      };
-     // 省略underlineColor使用编辑框主题色；显式传入0表示黑色。
+     // 省略underlineColor由编辑框处理，默认跟随光标颜色；显式传入0表示黑色。
      try {
        await client.setPreviewTextWithStyle(this.previewText, range, style);
        this.status($r('app.string.preview_displayed'));
