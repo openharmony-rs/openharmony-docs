@@ -49,4 +49,3 @@
 - [Glossary](window-terminology.md)
 - [Window Development FAQs](window-faqs.md)
 - [Common Log Issues and Troubleshooting in Window Development](window-log-faqs.md)
-- [ohos-window CLI Tool](window-cli.md)
