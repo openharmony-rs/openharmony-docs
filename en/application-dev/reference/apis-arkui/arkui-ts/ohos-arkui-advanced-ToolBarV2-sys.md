@@ -17,9 +17,9 @@ A toolbar is used to display operation options for the content on the current pa
 
 **Since:** 26.1.0
 
-## ToolBarV2StyleOptions
+## ToolbarV2StyleOptions
 
-Used to construct a [ToolBarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs) object. This page only describes the system API fields. For details about other public fields, see [ToolBarV2StyleOptions](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleoptions).
+Used to construct a [ToolbarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs) object. This page only describes the system API fields. For details about other public fields, see [ToolbarV2StyleOptions](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleoptions).
 
 **Since:** 26.1.0
 
@@ -34,9 +34,9 @@ Used to construct a [ToolBarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#too
 | systemBackgroundMaterial | [uiMaterial.Material](../arkts-apis-uimaterial.md#material)  | No   | Yes   | Toolbar background material. Setting the system style material effect affects the toolbar's backgroundColor, borderColor, borderWidth, shadow, and other visual attributes. After setting, borderColor and borderWidth do not take effect.<br />Default value: undefined.<br />When the value is undefined, the system material effect is not set. |
 | systemMaterialStyle | [ToolBarV2MaterialStyle](#toolbarv2materialstyle) | No   | Yes   | System material style of the toolbar. After setting, it affects the toolbar's backgroundColor, borderColor, borderWidth, and other visual attributes, and borderColor and borderWidth do not take effect.<br />Default value: undefined.<br />When the value is undefined, the system material style is not set. When systemBackgroundMaterial and systemMaterialStyle are set simultaneously, systemBackgroundMaterial takes precedence. |
 
-## ToolBarV2StyleConfigs
+## ToolbarV2StyleConfigs
 
-Toolbar style configuration. This page only describes the system API fields. For details about other public fields, see [ToolBarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs).
+Toolbar style configuration. This page only describes the system API fields. For details about other public fields, see [ToolbarV2StyleConfigs](ohos-arkui-advanced-ToolBarV2.md#toolbarv2styleconfigs).
 
 **Since:** 26.1.0
 
