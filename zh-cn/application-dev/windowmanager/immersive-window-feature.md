@@ -211,7 +211,7 @@ interface AvoidAreaInsets {
 
 系统提供三种布局避让方案，开发者可根据实际场景选择：
 
-- [基于AvoidArea实现精确避让](#基于avoidarea实现精确避让)：基于AvoidArea只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精确避让的场景，比如避让挖孔区域。
+- [基于AvoidArea实现精确避让](#基于avoidarea实现精确避让)：基于AvoidArea只监听需要避让的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精确避让的场景，比如避让挖孔区域。
 
 - [基于AvoidAreaInsets实现聚合避让](#基于avoidareainsets实现聚合避让)：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
 
@@ -250,7 +250,7 @@ interface AvoidAreaInsets {
                AppStorage.setOrCreate('mainWindow', this.mainWindow);
                await this.mainWindow.setWindowLayoutFullScreen(true);
                this.initSafeArea(this.mainWindow);
-               // 精确避让方案：按需只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
+               // 只监听挖孔避让区，回调携带类型和该类型的完整AvoidArea，可精确感知避让区的位置与尺寸
                this.mainWindow.on('avoidAreaChange', (option) => {
                  if (option.type === window.AvoidAreaType.TYPE_CUTOUT) {
                    AppStorage.setOrCreate('cutoutAvoidArea', option.area);
@@ -264,7 +264,7 @@ interface AvoidAreaInsets {
    
            private initSafeArea(win: window.Window): void {
              try {
-               // 按需只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
+               // 只获取挖孔避让区，返回完整AvoidArea，保留位置与尺寸
                AppStorage.setOrCreate('cutoutAvoidArea', win.getWindowAvoidArea(window.AvoidAreaType.TYPE_CUTOUT));
              } catch (err) {
                hilog.error(DOMAIN, '[Sample_ImmersiveLayout]', 'Failed to init safe area. Code: %{public}d, message: %{public}s', err.code, err.message);
