@@ -1039,6 +1039,8 @@ startContinuousTask(context: Context, request: ContinuousTaskRequest): Promise&l
 | 9800006 | Notification verification failed for a continuous task. |
 | 9800007 | Continuous task storage failed. |
 | 9800008 | The requested continuous task is not supported on this device type. |
+
+**示例：**
  
 ArkTS-Dyn示例：
 
