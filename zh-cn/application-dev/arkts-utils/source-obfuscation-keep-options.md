@@ -103,8 +103,8 @@ lastName
       
       // 直接导出MyClass08
       export class MyClass08 {
-        exampleName: 'jack'
-        exampleAge: 100
+        exampleName = 'jack';
+        exampleAge = 100;
       }
       ```
 
@@ -144,7 +144,7 @@ lastName
     
     class JsonTest {
       prop1: string = '';
-      prop2: number = 0
+      prop2: number = 0;
     }
     
     let obj = new JsonTest();
