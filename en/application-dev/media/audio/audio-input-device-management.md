@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces audio input device management: use AudioRoutingManager to query input device information and monitor device connection state changes, and learn about supported audio input device types."
+keywords: [audio input device, AudioRoutingManager, getDevices, deviceChange, microphone, Bluetooth headset, wired headset, NearLink device, recording device]
+doctype: guide
+status: active
+---
 # Querying and Listening for Audio Input Devices
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=95c06ec106bca4ef3b4b8302be17a41d4d2cd428 translatedAt=2026-09-18T01:50:04.588Z pushedAt=2026-09-18T06:44:17.349Z -->
+<!-- md-trans-meta sourceCommit=abdddb89a28a71f6d33328cb2509a43082149ff8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 You can use APIs to manage audio input devices, including querying audio input device information and listening for device connection state changes. For details about the APIs, see [AudioRoutingManager](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md).
 
@@ -122,3 +129,9 @@ async function getRoutingManager() {
 }
 ```
 <!--DelEnd-->
+
+## Related Topics
+
+- [Switching Audio Input Devices](audio-input-device-switcher.md)
+- [Querying and Listening for Audio Output Devices](audio-output-device-management.md)
+- [Choosing the Right Recording Stream Type](using-right-sourcetype-for-recording.md)

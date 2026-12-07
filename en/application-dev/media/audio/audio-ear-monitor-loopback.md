@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use AudioLoopback to implement low-latency audio loopback through a system-built low-latency data path, with volume, reverb, equalizer, and status monitoring support."
+keywords: [audio loopback, low-latency audio loopback, AudioLoopback, audio monitoring, reverb, equalizer, monitoring volume, karaoke]
+doctype: guide
+status: active
+---
 # Implementing Low-Latency Audio Loopback
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1af64dada7ddd09be810445cecd08d5d8277f5a6 translatedAt=2026-09-18T01:42:28.401Z pushedAt=2026-09-18T10:37:03.970Z -->
+<!-- md-trans-meta sourceCommit=ba1ccd24c18a5654f337023e8b4a85cd26b343c8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Low-latency audio loopback is supported since API version 20.
 
@@ -19,7 +26,7 @@ The input/output device is automatically selected by the system. If the current 
 
 ## Prerequisites
 
-- Currently, low-latency audio loopback is supported through wired earphones and certain NearLink earphones. When a wired earphone is connected, audio is captured and played back by the earphone. When a NearLink earphone is connected, audio is captured by the phone and played back by the earphone.
+- Currently, low-latency audio loopback is supported through certain wired earphones and certain NearLink earphones. After connecting the earphones, call [getSupportedDevicePairs](../../reference/apis-audio-kit/arkts-apis-audio-AudioLoopback.md#getsupporteddevicepairs) to check support (use [getStatus](../../reference/apis-audio-kit/arkts-apis-audio-AudioLoopback.md#getstatus20) before API version 26.0.0). When a wired earphone is connected, audio is captured and played back by the earphone. When a NearLink earphone is connected, audio is captured by the phone and played back by the earphone.
 
 - Low-power renderers and low-latency renderers cannot be used concurrently in API version 20. To enable a renderer, you are advised to use [STREAM_USAGE_UNKNOWN](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage). If [STREAM_USAGE_MUSIC](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) is used, the system creates a normal renderer.
 
@@ -349,7 +356,6 @@ import { audio } from '@kit.AudioKit'; // Import the audio module.
 import { BusinessError } from '@kit.BasicServicesKit'; // Import BusinessError.
 import { common, abilityAccessCtrl, PermissionRequestResult } from '@kit.AbilityKit'; // Import UIAbilityContext.
 
-const TAG = 'AudioLoopbackDemo';
 let mode: audio.AudioLoopbackMode = audio.AudioLoopbackMode.HARDWARE;
 let audioLoopback: audio.AudioLoopback | undefined = undefined;
 let currentReverbPreset: audio.AudioLoopbackReverbPreset = audio.AudioLoopbackReverbPreset.THEATER;

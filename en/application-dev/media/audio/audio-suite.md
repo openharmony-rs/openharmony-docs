@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces the OHAudioSuite audio creation architecture, its engine, pipeline, and node concepts, offline editing and real-time preview modes, reverse driving mechanism, and node count and arrangement rules."
+keywords: [OHAudioSuite, audio creation, offline editing, real-time preview, IsNodeTypeSupported, OH_AudioNode_Type]
+doctype: guide
+status: active
+---
+
 # Audio Creation Overview (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=efdc6a6056235cd3aa9a7162f9e2331d94abb117 translatedAt=2026-09-18T03:19:08.642Z pushedAt=2026-09-18T10:10:21.967Z -->
+<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Starting from API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) is provided for audio creation. OHAudioSuite is a professional audio effects processing interface designed to help you efficiently build audio creation applications. It offers high-quality, low-latency, intelligent audio processing capabilities, and integrates a variety of audio effects such as noise reduction, equalization, and vocal separation. You can easily integrate these features into your application based on specific use cases.
 

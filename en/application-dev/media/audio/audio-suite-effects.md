@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Details parameter specifications, preset effects, and configuration methods for OHAudioSuite effect nodes such as equalizers, noise reduction, source separation, mixing, voice changing, and speed and pitch adjustment in offline editing and real-time preview pipelines."
+keywords: [OHAudioSuite, audio effects, equalizer, noise reduction, source separation, mixing, voice changing, speed and pitch adjustment, preset effects]
+doctype: guide
+status: active
+---
+
 # Audio Effects (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=d9d760905c0c2b985a89f8de206fa099e14f74c4 translatedAt=2026-10-22T03:42:02.029Z pushedAt=2026-10-22T07:23:52.294Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Since API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides various audio effect nodes. You can select appropriate effect nodes to process audio based on your service requirements.
 

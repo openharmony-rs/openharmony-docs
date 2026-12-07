@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Troubleshoot silent audio playback step by step, including instance creation failures, non-running states, abnormal data transfer, and volume settings."
+keywords: [silent audio playback, abnormal audio data, abnormal audio volume, audio creation errors, audio concurrency management]
+doctype: faq
+status: active
+---
 # Troubleshooting Silent Playback Issues
 
  <!--Kit: Audio Kit-->
@@ -6,7 +13,7 @@
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
  <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T02:23:33.801Z pushedAt=2026-09-18T10:39:19.036Z -->
+<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 When implementing audio playback, you may encounter issues such as failure to create or start a playback instance, or silent playback. This document describes common symptoms, related background knowledge, and troubleshooting methods for silent playback scenarios, and provides sample code and troubleshooting procedures.
 

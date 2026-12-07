@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Query and monitor audio playback stream states in real time to detect state changes and adapt accordingly."
+keywords: [playback stream management, playback state, AudioStreamManager, audioRendererChange, audio stream monitoring]
+doctype: guide
+status: active
+---
 # Audio Playback Stream Management
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T02:33:58.492Z pushedAt=2026-09-18T08:34:24.457Z -->
+<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 An audio playback application must notice audio stream state changes and perform corresponding operations. For example, when detecting that an audio stream is being played or paused, the application must change the UI display of the **Play** button.
 

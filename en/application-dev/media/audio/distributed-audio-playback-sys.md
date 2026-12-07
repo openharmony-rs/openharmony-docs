@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "System applications can use distributed audio playback to route all audio or specified audio streams to remote devices on the same network, enabling cross-device audio continuation."
+keywords: [distributed audio playback, audio routing, remote device, audio continuation, selectOutputDevice, selectOutputDeviceByFilter, AudioRoutingManager]
+doctype: guide
+status: active
+---
+
 # Distributed Audio Playback (for System Applications Only)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5b3ab60fe000eb4bad70440a3e7f30019a2671f9 translatedAt=2026-09-18T03:27:07.564Z pushedAt=2026-09-18T10:12:17.075Z -->
+<!-- md-trans-meta sourceCommit=369ac82f80cde8d071f458b3447e887e20b5456d translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 With distributed audio playback, users can cast audio to a remote device, enabling audio to flow between different devices in the network.
 

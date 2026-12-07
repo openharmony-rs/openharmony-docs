@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces system performance capabilities such as low latency, low power consumption, audio workgroups, and audio timestamps, and describes audio performance troubleshooting with DevEco Profiler and HiSmartPerf."
+keywords: [audio performance, low latency, low power consumption, audio workgroup, audio timestamp, performance optimization, DevEco Profiler, HiSmartPerf, performance logs]
+doctype: guide
+status: active
+---
 # Enhancing Audio Performance Experience
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=665be589d79a3180083d96aee62f545380893b81 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ddfeaa8c0674aa948b164773567219b6bdd55665 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 During the use of various terminal devices, users have different core performance requirements, such as smoothness, response speed, and power saving, for audio-related features in different scenarios. Typical scenarios include:
 

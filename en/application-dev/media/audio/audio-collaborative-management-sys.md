@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Introduces collaborative audio management for system applications: use AudioCollaborativeManager to query system support and set and query the enabled state for specific devices, and request the required permission."
+keywords: [collaborative audio, AudioCollaborativeManager, collaborative audio capability query, enabling collaborative audio, collaborative audio enabled state query, how to enable collaborative audio]
+doctype: guide
+status: active
+---
+
 # Collaborative Audio Management (for System Applications Only)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5f9e806871621611605b568487a9f725a7d1bd04 translatedAt=2026-09-18T01:39:06.972Z pushedAt=2026-09-18T10:36:10.233Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 Starting from API version 20, collaborative audio management is available to system applications. This includes checking whether the feature is supported, and controlling its state (such as turning it on or off for specific devices).
 

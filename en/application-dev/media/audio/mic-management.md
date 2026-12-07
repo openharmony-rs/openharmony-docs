@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Query the microphone mute status before recording and subscribe to status changes to identify cases where silent data is continuously written during recording."
+keywords: [microphone mute, microphone mute status query, microphone mute status monitoring, isMicrophoneMute]
+doctype: guide
+status: active
+---
+
 # Managing Microphone Mute Status
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2682872f0f2f8e756a94a4840ecbd41e2087deeb translatedAt=2026-09-18T03:32:52.286Z pushedAt=2026-09-18T10:16:34.518Z -->
+<!-- md-trans-meta sourceCommit=74b37b41124dbd82e9c2e47ad96a788c47e487f2 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 The microphone is used to record audio data. To deliver an optimal recording effect, you are advised to query the microphone state before starting recording and listen for state changes during recording.
 
