@@ -364,6 +364,10 @@ interface AvoidAreaInsets {
 
 ### 基于AvoidAreaInsets实现聚合避让
 
+> **说明：**
+> 
+> 从API版本26.1.0开始，支持基于AvoidAreaInsets实现聚合避让。
+
    1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。
 
    2. 通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。常见的触发避让区边衬回调的场景与精确避让方案一致。
