@@ -93,7 +93,7 @@
 | [OH_AVErrCode OH_VideoDecoder_QueryOutputBuffer(struct OH_AVCodec *codec, uint32_t *index, int64_t timeoutUs)](#oh_videodecoder_queryoutputbuffer) | 查询下一个可用输出缓冲区的索引。<br> 通过[OH_VideoDecoder_GetOutputBuffer](#oh_videodecoder_getoutputbuffer)接口获取的缓冲区实例可以通过执行以下操作来显示或释放解码帧：<br> 1. 通过[OH_VideoDecoder_FreeOutputBuffer](#oh_videodecoder_freeoutputbuffer)接口将处理后的输出缓冲区返回到解码器。<br> 2. 通过[OH_VideoDecoder_RenderOutputBuffer](#oh_videodecoder_renderoutputbuffer)在输出surface上渲染。<br> 3. 通过[OH_VideoDecoder_RenderOutputBufferAtTime](#oh_videodecoder_renderoutputbufferattime)在指定时间内完成输出surface上渲染。<br> 需要注意的是，上述操作仅在同步模式下支持。 |
 | [OH_AVBuffer *OH_VideoDecoder_GetOutputBuffer(struct OH_AVCodec *codec, uint32_t index)](#oh_videodecoder_getoutputbuffer) | 获取可用输出缓冲区的实例。需要注意的是，此接口仅适用于同步模式。 |
 | [typedef void (*OH_AVCodecOnReclaim)(OH_AVCodec *codec, void *userData)](#oh_avcodeconreclaim) | 当OH_AVCodec实例因系统资源压力（如硬件解码资源不足、内存占用过高，影响系统体验）被系统回收时，触发该回收回调函数。调用该回调后，仅[OH_VideoDecoder_Destroy](#oh_videodecoder_destroy)可以正常调用，其余接口均返回AV_ERR_RECLAIM。用户收到回调后，需要及时释放业务对象。如需继续解码，请重新创建解码实例。 |
-| [OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData)](#oh_videodecoder_registerreclaimcallback) | 注册视频解码资源回收回调函数，用于在解码实例被系统回收时通知应用。必须在[OH_VideoDecoder_Prepare](#oh_videodecoder_prepare)之前完成注册。注册成功后不允许重复注册，但在调用[OH_VideoDecoder_Reset](#oh_videodecoder_reset)成功后允许重新注册。仅注册了回收回调的实例才会被纳入回收候选范围，并在被回收后通过回调通知应用。 |
+| [OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCodecOnReclaim onReclaim, void *userData)](#oh_videodecoder_registerreclaimcallback) | 注册视频解码实例的资源回收回调，当实例被系统回收时向应用发送通知。必须在[OH_VideoDecoder_Prepare](#oh_videodecoder_prepare)之前完成注册。注册成功后不允许重复注册，但在调用[OH_VideoDecoder_Reset](#oh_videodecoder_reset)成功后允许重新注册。仅注册了回收回调的实例才会被纳入回收候选范围，并在被回收后通过回调通知应用。 |
 
 ## 函数说明
 
@@ -880,7 +880,7 @@ OH_AVErrCode OH_VideoDecoder_RegisterReclaimCallback(OH_AVCodec *codec, OH_AVCod
 
 **描述**
 
-注册视频解码资源回收回调函数，用于在解码实例被系统回收时通知应用。必须在[OH_VideoDecoder_Prepare](#oh_videodecoder_prepare)之前完成注册。注册成功后不允许重复注册，但在调用[OH_VideoDecoder_Reset](#oh_videodecoder_reset)成功后允许重新注册。仅注册了回收回调的实例才会被纳入回收候选范围，并在被回收后通过回调通知应用。
+注册视频解码实例的资源回收回调，当实例被系统回收时向应用发送通知。必须在[OH_VideoDecoder_Prepare](#oh_videodecoder_prepare)之前完成注册。注册成功后不允许重复注册，但在调用[OH_VideoDecoder_Reset](#oh_videodecoder_reset)成功后允许重新注册。仅注册了回收回调的实例才会被纳入回收候选范围，并在被回收后通过回调通知应用。
 
 **起始版本：** 26.1.0
 
