@@ -149,9 +149,9 @@ mem-analyzer jsleak -b baseline.heapsnapshot -m tc target.heapsnapshot
 
 ![jsleak单快照ArkUI组件/ArkTS对象泄漏分析报告](figures/mem_analyzer_jsleak_single_leak.png)
 
-带有jsleaklist文件的快照整体如下图所示：
+带有jsleaklist文件的快照整体效果如下图所示：
 
-![jsleak快照window组件+leaklist文件/ArkTS对象泄漏分析报告](figures/mem_analyzer_jsleak_with_hash.png)
+![jsleak单快照ArkUI组件/ArkTS对象泄漏分析报告/带leaklist](figures/mem_analyzer_jsleak_with_hash.png)
 
 明细表每行可点击“详情”展开引用链信息（如上图详情列表下方所示）。引用链是一条从GC根出发、经由中间对象、指向目标对象的链条，其中A->B表示A引用（持有）B。沿引用链排查持有该对象的代码位置，即可定位泄漏原因。
 
