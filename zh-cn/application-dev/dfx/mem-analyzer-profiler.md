@@ -117,7 +117,7 @@ profiler子命令支持的参数及其功能如下：
 
 ### 生成分析报告
 
-指定`-o`时，采集完成后工具会根据采集类型自动调用对应的分析子命令生成HTML报告并在默认浏览器打开，详见[分析报告说明](#分析报告说明)。
+指定`-o`时，采集完成后工具会根据采集类型自动调用对应的分析子命令生成HTML报告并在默认浏览器打开。分析子命令由采集类型自动确定，不支持指定分析子命令或解析模式等分析参数，如需自定义分析，请对会话目录中的采集文件单独执行对应分析子命令，详见[分析报告说明](#分析报告说明)。
 
 ## 使用示例
 
@@ -135,7 +135,7 @@ mem-analyzer profiler --list-apps
 
 ### 采集native堆内存并自动生成分析报告
 
-当应用发生native内存泄漏时，可使用profiler子命令采集native堆内存（默认采集类型），指定`-o`在采集完成后自动生成HTML分析报告。示例命令如下：
+当应用发生native内存泄漏时，可使用profiler子命令采集native堆内存（默认采集类型），通过`-t`指定采集时长（单位秒，默认120），指定`-o`在采集完成后自动生成HTML分析报告。示例命令如下：
 
 ```bash
 mem-analyzer profiler -t 60 -o com.example.app
@@ -156,7 +156,7 @@ mem-analyzer profiler -t 60 -o com.example.app
 连接2台及以上设备时，必须通过`--device`参数指定目标设备序列号（取值为`hdc list targets`的输出）。示例命令如下：
 
 ```bash
-mem-analyzer profiler --device 33Z0224A22021343 -c nativeheap -t 60 com.example.app
+mem-analyzer profiler --device <设备序列号> -c nativeheap -t 60 com.example.app
 ```
 
 显式指定`--device`时，会话目录之上会额外增加一层以设备序列号命名的目录，便于多设备并行采集时区分结果，目录结构见[输出目录结构](#输出目录结构)。
@@ -199,7 +199,7 @@ mem-analyzer profiler -c snapshot -t 300 -o com.example.app
 mem-analyzer profiler -c nativeleaks -o com.example.app
 ```
 
-采集完成后生成htrace采集文件及`memleak-native-orphansnapshot-*.txt`泄漏快照文件；指定`-o`时自动调用trace子命令，以`-l`传入泄漏快照生成带泄漏过滤的分析报告，仅统计与可疑泄漏地址关联的调用链。
+采集完成后生成htrace采集文件及`memleak-native-orphansnapshot-*.txt`泄漏快照文件；指定`-o`时自动调用trace子命令，并将泄漏快照以trace的`-l`参数自动传入（无需在profiler命令行指定），生成带泄漏过滤的分析报告，仅统计与可疑泄漏地址关联的调用链。
 
 ### 采集ArkTS句柄分配
 
