@@ -21,7 +21,7 @@
 
 - [隐藏系统界面元素实现沉浸式效果](#隐藏系统界面元素实现沉浸式效果)：主要通过隐藏系统界面元素，使应用内容布满整个窗口显示区域。
 
-- [适配沉浸式布局实现沉浸式效果](#适配沉浸式布局实现沉浸式效果)：主要通过将窗口设置为[沉浸式布局](#沉浸式布局)，使应用内容拓展到整个窗口显示区域，并通过[应用布局避让](#应用布局避让)避免重要组件与系统界面元素重叠。
+- [沉浸式布局下，避让实现沉浸式效果](#沉浸式布局下避让实现沉浸式效果)：主要通过将窗口设置为[沉浸式布局](#沉浸式布局)，使应用内容拓展到整个窗口显示区域，并通过[应用布局避让](#应用布局避让)避免重要组件与系统界面元素重叠。
 
 - 组件安全区方案：使用ArkUI组件[安全区域](../reference/apis-arkui/arkui-ts/ts-universal-attributes-expand-safe-area.md)能力，将部分组件拓展到安全区域外部。该方案下，界面元素仅做绘制延伸，无法单独布局到状态栏和导航区域，针对需要单独布局UI元素到系统界面元素区域的场景，建议使用上述两种方案。
 
@@ -211,11 +211,11 @@ interface AvoidAreaInsets {
 
 系统提供三种布局避让方案，开发者可根据实际场景选择：
 
-- **[基于AvoidArea实现精确避让](#基于avoidarea实现精确避让)**：基于AvoidArea只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精准避让的场景，比如避让挖孔区域。
+- [基于AvoidArea实现精确避让](#基于avoidarea实现精确避让)：基于AvoidArea只监听需要的避让区域类型，利用Rect的位置字段精确计算四个方向的padding，可精确感知避让区的位置与尺寸。适用于需要精准避让的场景，比如避让挖孔区域。
 
-- **[基于@Env实现响应式避让](#基于env实现响应式避让)**：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
+- [基于@Env实现响应式避让](#基于env实现响应式避让)：使用ArkUI响应式环境变量装饰器[@Env](../reference/apis-arkui/arkui-ts/ts-env-system-property.md)获取并监听当前窗口的避让区域信息。当避让区域因横竖屏切换、系统栏显隐、窗口形态变化等发生变化时，@Env变量会自动更新并触发相关组件刷新，从而实现沉浸式布局的动态适配。适用于声明式UI的避让区域响应式获取场景。
 
-- **[基于AvoidAreaInsets实现聚合避让](#基于avoidareainsets实现聚合避让)**：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
+- [基于AvoidAreaInsets实现聚合避让](#基于avoidareainsets实现聚合避让)：基于AvoidAreaInsets获取四个方向需要避让的距离，直接用于padding或margin等布局避让。适用于需要直接获取当前窗口四个方向避让距离、无需自行计算的通用布局场景。
 
 ### 基于AvoidArea实现精确避让
 
@@ -406,7 +406,7 @@ interface AvoidAreaInsets {
    }
    ```
 
-   3. 与精确避让方案不同，避让区边衬返回的各方向值已经是需要避让的距离，无需分别处理各类型避让区域。获取避让区边衬后，在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
+   3. 获取避让区边衬后，避让区边衬返回的各方向值已经是需要避让的距离，可直接在布局中通过padding避让顶部、底部和左右区域，示例代码如下：
 
    <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/pages/Index.ets)-->
    
