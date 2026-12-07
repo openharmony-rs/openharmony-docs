@@ -99,13 +99,13 @@ A traditional telephony service provided by mobile carriers. The related APIs ar
 
 An intermediate layer between the operating system kernel and hardware drivers, which abstracts away vendor-specific implementations and provides standardized hardware operation interfaces to upper layers.
 
-### Hardware Driver Foundation (HDF)
-
-A unified driver framework provided by the system for managing and standardizing the development, deployment, and operation of hardware drivers.
-
 ### Hardware Device Interface (HDI)
 
 A standardized interface provided by the HAL to upper layers. The audio service interacts with different types of audio hardware by calling the audio HDI to implement playback and recording functions.
+
+### Hardware Driver Foundation (HDF)
+
+A unified driver framework provided by the system for managing and standardizing the development, deployment, and operation of hardware drivers.
 
 ## L
 
