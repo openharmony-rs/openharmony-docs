@@ -20,7 +20,7 @@ status: active
 本开发指导以指定窗口录屏为例，介绍如何使用AVScreenCapture的C API实现精准窗口捕获。该方案聚焦特定窗口内容，避免全屏干扰，适用于教学演示、在线课程、会议记录及特定内容采集等场景。
 
 - 方式一（推荐）：使用屏幕捕获Picker列表弹窗，选择期望录屏的窗口。使用[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)设置是否弹出屏幕捕获Picker。从API version 20开始，支持在PC/2in1设备上设置弹出屏幕捕获Picker；从API version 23开始，支持在Phone/Tablet设备上设置弹出屏幕捕获Picker。
-- 方式二：录屏某个指定窗口，需要设置指定窗口ID。该场景下，启动录屏后，会按照对应策略弹出屏幕捕获Picker列表弹窗或者隐私提示弹窗。详细场景请参考[弹窗模式说明](/avscreencapture-c-basic-process.md#弹窗模式说明)。
+- 方式二：录屏某个指定窗口，需要设置指定窗口ID。该场景下，启动录屏后，会按照对应策略弹出屏幕捕获Picker列表弹窗或者隐私提示弹窗。详细场景请参考[弹窗模式说明](./avscreencapture-c-basic-process.md#弹窗模式说明)。
 
 ## 申请权限
 
@@ -147,6 +147,9 @@ target_link_libraries(entry PUBLIC libnative_avscreen_capture.so libability_runt
 
    方式二：需传入期望录制的窗口ID进行录屏。
    
+   - **过滤本应用窗口**：通过[getWindowProperties()](../../reference/apis-arkui/arkts-apis-window-Window.md#getwindowproperties9)拿到窗口ID；在组件内也可用`this.getUIContext().getWindowId()`获取当前窗口ID。
+   - **过滤其他应用窗口**：通过[getVisibleWindowInfo()](../../reference/apis-arkui/arkts-apis-window-f.md#windowgetvisiblewindowinfo18)可以获取其他前台窗口ID。
+
    <!-- @[screenCapture_withWindow_forID](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/ScreenCapture/ScreenCaptureSample/entry/src/main/cpp/napi_init.cpp) --> 
    
    ``` C++
