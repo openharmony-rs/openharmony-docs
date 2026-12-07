@@ -105,7 +105,7 @@ struct Index {
       console.info(`testTag onRequestSuccess name` + name);
     },
     onRequestFailure: (name: string, failureCode: AbilityStartFailureCode, failureMessage: string) => {
-      console.info(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
+      console.error(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
         failureMessage);
     }
   };
@@ -125,7 +125,6 @@ struct Index {
         .type(ButtonType.Capsule)
         .offset({ x: 0, y: 60 })
         .width('80%')
-        .type(ButtonType.Capsule)
         .margin({ top: 10 })
         .onClick(() => {
           let wantParam: Record<string, Object> = {
@@ -153,7 +152,7 @@ import { Entry, Column, Button, ButtonType, Row, Component, State } from '@kit.A
 
 class MyAbilityStartCallback implements common.AbilityStartCallback {
   onError(code: int, name: string, message: string): void {
-    console.info(`startAbilityByType Error:` + "code:" + code + "name:" + name + "message:" + message);
+    console.error(`startAbilityByType Error:` + "code:" + code + "name:" + name + "message:" + message);
   }
 
   onResult?: (abilityResult: common.AbilityResult) => void = (parameter: common.AbilityResult) => {
@@ -165,8 +164,8 @@ class MyAbilityStartCallback implements common.AbilityStartCallback {
     },
 
     onRequestFailure: (name: string, failureCode: AbilityStartFailureCode, failureMessage: string): void => {
-      console.info(`CompletionHandlerForAbilityStartCallback onRequestFailure:` + name);
-      console.info(`CompletionHandlerForAbilityStartCallback failureCode:` + failureCode + `failureMessage:` +
+      console.error(`CompletionHandlerForAbilityStartCallback onRequestFailure:` + name);
+      console.error(`CompletionHandlerForAbilityStartCallback failureCode:` + failureCode + `failureMessage:` +
         failureMessage);
     }
   }
@@ -182,7 +181,7 @@ struct Index {
       console.info(`testTag onRequestSuccess name` + name);
     },
     onRequestFailure: (name: string, failureCode: AbilityStartFailureCode, failureMessage: string) => {
-      console.info(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
+      console.error(`testTag onRequestFailure name: ` + name + `, failureCode:` + failureCode + `, failureMessage:` +
         failureMessage);
     }
   };
@@ -193,7 +192,6 @@ struct Index {
         .type(ButtonType.Capsule)
         .offset({ x: 0, y: 60 })
         .width('80%')
-        .type(ButtonType.Capsule)
         .onClick(() => {
           this.startAbilityByTypeFun();
         })

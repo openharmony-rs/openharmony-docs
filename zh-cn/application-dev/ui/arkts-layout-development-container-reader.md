@@ -9,11 +9,7 @@
 
 容器断点组件[ContainerReader](../reference/apis-arkui/arkui-ts/ts-container-containerreader.md)是ArkUI提供的一种响应式布局解决方案，从API版本26.0.0开始，允许开发者基于容器尺寸而非窗口尺寸实现自适应布局。与传统的窗口断点相比，容器断点提供了更细粒度的布局控制能力，使得组件能够在不同的容器尺寸下呈现不同的布局效果。
 
-ContainerReader在实际开发中常用于[Flex](../reference/apis-arkui/arkui-ts/ts-container-flex.md)、[Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)或[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)容器内部、[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)以及[自定义组件](state-management/arkts-create-custom-components.md)内部场景，提供实时尺寸获取、断点值获取和自定义断点阈值核心功能。
-
-## 能力范围
-
-ContainerReader提供以下关键能力。
+ContainerReader在实际开发中常用于[Flex](../reference/apis-arkui/arkui-ts/ts-container-flex.md)、[Row](../reference/apis-arkui/arkui-ts/ts-container-row.md)或[Column](../reference/apis-arkui/arkui-ts/ts-container-column.md)容器内部、[Navigation](../reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md)以及[自定义组件](state-management/arkts-create-custom-components.md)内部场景，提供以下关键能力：
 
 - **容器级尺寸感知**：基于组件自身实际尺寸确定断点值，而非窗口尺寸。适用于组件级响应式布局、嵌套布局场景和可复用组件开发。
 - **双向绑定实时获取**：通过状态变量实时获取容器尺寸和断点信息。

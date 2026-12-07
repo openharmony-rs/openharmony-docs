@@ -346,7 +346,13 @@
   - 导航与切换<!--navigation-and-switching-->
     - [Indicator](arkui-ts/ts-swiper-components-indicator.md)
     - [Navigation](arkui-ts/ts-basic-components-navigation.md)
+    <!--Del-->
+    - [Navigation (系统接口)](arkui-ts/ts-basic-components-navigation-sys.md)
+    <!--DelEnd-->
     - [NavDestination](arkui-ts/ts-basic-components-navdestination.md)
+    <!--Del-->
+    - [NavDestination (系统接口)](arkui-ts/ts-basic-components-navdestination-sys.md)
+    <!--DelEnd-->
     - [MultiNavigation](arkui-ts/ohos-arkui-advanced-MultiNavigation.md)
     - [Tabs](arkui-ts/ts-container-tabs.md)
     - [TabContent](arkui-ts/ts-container-tabcontent.md)
@@ -356,6 +362,9 @@
     <!--DelEnd-->
   - 按钮与选择<!--buttons-and-selections-->
     - [Button](arkui-ts/ts-basic-components-button.md)
+    <!--Del-->
+    - [Button (系统接口)](arkui-ts/ts-basic-components-button-sys.md)
+    <!--DelEnd-->
     - [ExtendableButton (可扩展的Button)](arkui-ts/ts-basic-components-extendablebutton.md)
     - [Toggle](arkui-ts/ts-basic-components-toggle.md)
     - [ExtendableToggle (可扩展的Toggle)](arkui-ts/ts-basic-components-extendabletoggle.md)
@@ -395,8 +404,10 @@
     - [文本组件公共接口](arkui-ts/ts-text-common.md)
     <!--Del-->
     - [文本组件公共接口 (系统接口)](arkui-ts/ts-text-common-sys.md)
+    - [Text (系统接口)](arkui-ts/ts-basic-components-text-sys.md)
     - [TextInput (系统接口)](arkui-ts/ts-basic-components-textinput-sys.md)
     - [TextArea (系统接口)](arkui-ts/ts-basic-components-textarea-sys.md)
+    - [SymbolGlyph (系统接口)](arkui-ts/ts-basic-components-symbolGlyph-sys.md)
     - [属性字符串 (系统接口)](arkui-ts/ts-universal-styled-string-sys.md)
     - [RichEditor (系统接口)](arkui-ts/ts-basic-components-richeditor-sys.md)
     <!--DelEnd-->

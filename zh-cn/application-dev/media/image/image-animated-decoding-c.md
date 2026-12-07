@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API解码GIF、WebP等动图资源，获取帧数、帧延迟时间，支持全量解码或逐帧解码获取PixelMap，适用于Native层动图播放和处理场景。"
+keywords: [动图解码, Image_NativeModule, GIF, WebP, 帧延迟, 逐帧解码, 全量解码, PixelMap, 动图帧数]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成动图解码
 
 <!--Kit: Image Kit-->

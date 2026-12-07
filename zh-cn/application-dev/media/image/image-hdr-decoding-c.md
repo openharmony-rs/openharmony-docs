@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API解码HDR图片，支持PixelMap和Picture两种解码路径获取HDR/SDR结果，并可获取GainMap增益图合成HDR图，适用于Native层高动态范围图片处理。"
+keywords: [HDR解码, Image_NativeModule, 高动态范围, SDR, GainMap, Picture, HDR合成, 动态范围, JPEG]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成HDR图片解码
 
 <!--Kit: Image Kit-->

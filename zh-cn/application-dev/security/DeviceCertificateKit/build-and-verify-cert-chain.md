@@ -18,7 +18,7 @@
 
 2. 基于已有的证书数据，创建待校验[X509Cert](../../reference/apis-device-certificate-kit/js-apis-cert.md#x509cert)证书对象。
 
-3. 调用[cert.createCertChainValidator](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator)接口创建证书链校验器对象。
+3. 调用[cert.createCertChainValidator()](../../reference/apis-device-certificate-kit/js-apis-cert.md#certcreatecertchainvalidator)接口创建证书链校验器对象。
 
 4. 创建[CertValidationParams](../../reference/apis-device-certificate-kit/js-apis-cert.md#certvalidationparams)校验参数对象。
 

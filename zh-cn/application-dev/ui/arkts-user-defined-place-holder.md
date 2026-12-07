@@ -12,7 +12,7 @@ ArkUI提供了系统组件[NodeContainer](../../application-dev/reference/apis-a
 
 [NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)是用来占位的系统组件，主要用于自定义节点以及自定义节点树的显示，支持组件的通用属性，对通用属性的处理请参考默认左上角对齐的[Stack](../reference/apis-arkui/arkui-ts/ts-container-stack.md)组件。
 
-[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)提供了一系列生命周期回调，通过[makeNode](../reference/apis-arkui/js-apis-arkui-nodeController.md#makenode)回调返回一个[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)节点树的根节点。将[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)节点树挂载到对应的[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)下。同时提供了[aboutToAppear](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttoappear)、[aboutToDisappear](../reference/apis-arkui/arkui-ts/ts-custom-component-lifecycle.md#abouttodisappear)、[aboutToResize](../reference/apis-arkui/js-apis-arkui-nodeController.md#abouttoresize)、[onTouchEvent](../reference/apis-arkui/js-apis-arkui-nodeController.md#ontouchevent)四个回调方法用于监听对应的[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)的状态，以及[rebuild](../reference/apis-arkui/js-apis-arkui-nodeController.md#rebuild)方法用于主动触发[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)重新回调[makeNode](../reference/apis-arkui/js-apis-arkui-nodeController.md#makenode)以更新子节点。
+[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)提供了一系列生命周期回调，通过[makeNode](../reference/apis-arkui/js-apis-arkui-nodeController.md#makenode)回调返回一个[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)节点树的根节点。将[FrameNode](../reference/apis-arkui/js-apis-arkui-frameNode.md)节点树挂载到对应的[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)下。同时提供了[aboutToAppear](../reference/apis-arkui/js-apis-arkui-nodeController.md#abouttoappear)、[aboutToDisappear](../reference/apis-arkui/js-apis-arkui-nodeController.md#abouttodisappear)、[aboutToResize](../reference/apis-arkui/js-apis-arkui-nodeController.md#abouttoresize)、[onTouchEvent](../reference/apis-arkui/js-apis-arkui-nodeController.md#ontouchevent)四个回调方法用于监听对应的[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)的状态，以及[rebuild](../reference/apis-arkui/js-apis-arkui-nodeController.md#rebuild)方法用于主动触发[NodeContainer](../reference/apis-arkui/arkui-ts/ts-basic-components-nodecontainer.md)重新回调[makeNode](../reference/apis-arkui/js-apis-arkui-nodeController.md#makenode)以更新子节点。
 
 每个生命周期的回调的具体含义参考[NodeController](../reference/apis-arkui/js-apis-arkui-nodeController.md)的接口文档说明。
 
@@ -83,12 +83,11 @@ export function getOrCreateNode(uiContext: UIContext): BuilderNode<[Params]> | n
 <!-- @[place_holder_custom_node](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkTSUserPlaceHolder/entry/src/main/ets/pages/CustomNode.ets) -->
 
 ``` TypeScript
-// Index.ets
 import { FrameNode, NodeController, Size, UIContext } from '@kit.ArkUI';
 import { getOrCreateNode } from './Common';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 
-const DOMAIN = 0xF811
+const DOMAIN = 0xF811;
 const TAG = '[Sample_ArkTSUserPlaceHolder]';
 
 class MyNodeController extends NodeController {
@@ -312,10 +311,10 @@ ArkTS-Dyn示例：
 import { FrameNode, NodeContent, NodeController, typeNode, UIContext } from '@kit.ArkUI';
 
 class NodeContentCtrl {
-  public content: NodeContent
+  public content: NodeContent;
   public textNode: Array<typeNode.Text> = [];
-  public uiContext: UIContext
-  public width: number
+  public uiContext: UIContext;
+  public width: number;
 
   constructor(uiContext: UIContext) {
     this.content = new NodeContent();

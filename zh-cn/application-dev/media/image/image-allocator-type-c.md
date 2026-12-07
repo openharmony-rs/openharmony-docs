@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍C/C++图片解码的内存分配类型（SHARE_MEMORY和DMA_ALLOC）及像素格式选择策略，通过DMA零拷贝减少纹理上传开销，优化Native层大图显示性能。"
+keywords: [内存分配类型, DMA_ALLOC, SHARE_MEMORY, 内存优化, 零拷贝, stride, 像素格式, CreatePixelmapUsingAllocator]
+doctype: guide
+status: active
+---
+
 # 图片解码内存优化(C/C++)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

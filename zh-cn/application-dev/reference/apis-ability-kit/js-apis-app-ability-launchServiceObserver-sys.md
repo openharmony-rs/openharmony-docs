@@ -33,6 +33,8 @@ onLaunchServiceRegisteredChanged(stateDataList: Array&lt;LaunchServiceStateData&
 
 当LaunchService的注册状态发生变化（注册或解注册）时调用。
 
+**模型约束**：此接口仅可在Stage模型下使用。
+
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 
 **ArkTS-Dyn起始版本：** 26.1.0
@@ -52,6 +54,8 @@ onLaunchServiceRegisteredChanged(stateDataList: Array&lt;LaunchServiceStateData&
 onLaunchServiceProcessStateChanged(processStateData: LaunchServiceProcessStateData): void
 
 在LaunchService进程状态改变时调用，包括进程启动和停止事件。
+
+**模型约束**：此接口仅可在Stage模型下使用。
 
 **系统能力**：SystemCapability.Ability.AbilityRuntime.Core
 

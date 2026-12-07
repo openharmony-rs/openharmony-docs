@@ -238,6 +238,76 @@ clipShape(value: CircleShape | EllipseShape | PathShape | RectShape | undefined)
 | ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
 | value  | [CircleShape](../js-apis-arkui-shape.md#circleshape) \| [EllipseShape](../js-apis-arkui-shape.md#ellipseshape) \| [PathShape](../js-apis-arkui-shape.md#pathshape) \| [RectShape](../js-apis-arkui-shape.md#rectshape) \| undefined | 是   | 参数为相应类型的组件，按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。<br/>**说明：** 裁剪不会导致被裁剪区域无法响应绑定的手势事件。<br/>当value的值为undefined时，会重置为当前值。 |
 
+## clipShape
+
+clipShape(shape: Optional\<CircleShape | EllipseShape | PathShape | RectShape | AnimatableRectShape>): T
+
+按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。与[clipShape<sup>18+</sup>](#clipshape18)相比，新增了对[AnimatableRectShape](../js-apis-arkui-shape.md#animatablerectshape)类型的支持。在[animateTo](../arkts-apis-uicontext-uicontext.md#animateto)或[animation](ts-animatorproperty.md#animation)闭包内将shape更新为不同的AnimatableRectShape对象，可实现宽度高度和圆角的过渡动画；直接更新已有对象参数不会产生过渡动画。
+
+> **说明：**  
+>
+> - 仅支持两个不同的AnimatableRectShape对象之间切换做过渡动画。AnimatableRectShape对象与其他形状对象切换，或一个AnimatableRectShape对象内参数更新，不支持做过渡动画。
+>
+> - 不同的形状支持的属性范围不同，路径是一种形状，除此之外还有椭圆、矩形等形状。
+>
+> - 路径的形状不支持设置宽度和高度。具体形状支持的属性参考具体[形状](../js-apis-arkui-shape.md)的文档。
+>
+> - 形状中的[fill](../js-apis-arkui-shape.md#fill)属性对clipShape接口不生效。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型                                                         | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| shape  | [Optional](ts-universal-attributes-custom-property.md#optionalt)\<[CircleShape](#circleshape12)&nbsp;\|&nbsp;[EllipseShape](#ellipseshape12)&nbsp;\|&nbsp;[PathShape](#pathshape12)&nbsp;\|&nbsp;[RectShape](#rectshape12)&nbsp;\|&nbsp;[AnimatableRectShape](#animatablerectshape)> | 是   | 参数为相应类型的组件，按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。<br>**说明：** <br>裁剪不会导致被裁剪区域无法响应绑定的手势事件。<br>当shape的值为undefined时，恢复为不添加指定形状的裁剪。 |
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| T | 返回当前组件，用于链式调用。 |
+
+## clipShape
+
+clipShape(value: AnimatableRectShape | undefined): this
+
+按指定的形状（形状中可包含位置信息）对当前组件进行裁剪。与[clipShape<sup>23+</sup>](#clipshape23)相比，新增了对[AnimatableRectShape](../js-apis-arkui-shape.md#animatablerectshape)类型的支持。在[animateTo](../arkts-apis-uicontext-uicontext.md#animateto)或[animation](ts-animatorproperty.md#animation)闭包内将shape更新为不同的AnimatableRectShape对象，可实现宽度高度和圆角的过渡动画；直接更新已有对象参数不会产生过渡动画。
+
+> **说明：**  
+>
+> - 仅支持两个不同的AnimatableRectShape对象之间切换做过渡动画。AnimatableRectShape对象与其他形状对象切换，或一个AnimatableRectShape对象内参数更新，不支持做过渡动画。
+>
+> - 形状中的[fill](../js-apis-arkui-shape.md#fill)属性对clipShape接口不生效。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Sta。
+
+**ArkTS-Sta起始版本：** 26.1.0
+
+**参数：**
+
+| 参数名 | 类型                                                         | 必填 | 说明                                                         |
+| ------ | ------------------------------------------------------------ | ---- | ------------------------------------------------------------ |
+| value  | [AnimatableRectShape](../js-apis-arkui-shape.md#animatablerectshape) \| undefined | 是   | 参数为AnimatableRectShape类型的组件，按指定的形状对当前组件进行裁剪。<br>**说明：** <br>裁剪不会导致被裁剪区域无法响应绑定的手势事件。<br>当value的值为undefined时，恢复为不添加指定形状的裁剪。 |
+
+**返回值：**
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| this | 返回当前组件，用于链式调用。 |
+
 ## CircleShape<sup>12+</sup>
 
 type CircleShape = import('../api/@ohos.arkui.shape').CircleShape
@@ -325,6 +395,26 @@ type RectShape = import('../api/@ohos.arkui.shape').RectShape
 | 类型   | 说明                     |
 | ------ | ------------------------ |
 | import('../api/@ohos.arkui.shape').[RectShape](../js-apis-arkui-shape.md#rectshape) | 矩形形状。 |
+
+## AnimatableRectShape
+
+type AnimatableRectShape = import('../api/@ohos.arkui.shape').AnimatableRectShape
+
+导入AnimatableRectShape类型对象。
+
+**原子化服务API（仅ArkTS-Dyn）：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统能力：** SystemCapability.ArkUI.ArkUI.Full
+
+**ArkTS模式：** 该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本：** 26.1.0
+
+| 类型   | 说明                     |
+| ------ | ------------------------ |
+| import('../api/@ohos.arkui.shape').[AnimatableRectShape](../js-apis-arkui-shape.md#animatablerectshape) | 支持动画的矩形形状。 |
 
 ## mask<sup>12+</sup>
 

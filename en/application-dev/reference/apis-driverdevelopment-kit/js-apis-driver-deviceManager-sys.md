@@ -49,7 +49,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID   | Error Message                                                                 |
 |----------|-----------------------------------------------------------------------|
-| 201      | The permission check failed.                                          |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
 | 26300001 | ExternalDeviceManager service exception.                              |
 
@@ -100,7 +100,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID   | Error Message                                                                 |
 |----------|-----------------------------------------------------------------------|
-| 201      | The permission check failed.                                          |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
 | 202      | Permission denied. A non-system application cannot call a system API. |
 | 26300001 | ExternalDeviceManager service exception.                              |
 

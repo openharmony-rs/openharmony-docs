@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍图片旋转角度（Exif Orientation）的含义及读取方法，解答旋转角度为空、Exif数据丢失等常见问题，说明编码时保存Exif数据的配置方式。"
+keywords: [旋转角度, Exif Orientation, 图片方向, Exif数据丢失, needsPackProperties, 旋转信息, 图片显示方向]
+doctype: faq
+status: active
+---
+
 # 如何获取图片的旋转角度信息
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

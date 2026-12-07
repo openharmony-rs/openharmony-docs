@@ -1,4 +1,4 @@
-# 鼠标光标开发指导
+# 设置鼠标光标
 
 <!--Kit: Input Kit-->
 <!--Subsystem: MultimodalInput-->

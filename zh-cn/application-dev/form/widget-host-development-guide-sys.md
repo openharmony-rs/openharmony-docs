@@ -91,6 +91,8 @@ struct formHostSample {
     '4*4',
     '1*1',
     '6*4',
+    '2*1',
+    '4*2',
   ]
   // 模拟卡片尺寸。
   static FORM_SIZE = [
@@ -100,6 +102,8 @@ struct formHostSample {
     [240, 240], // 4*4
     [60, 60], // 1*1
     [240, 360],// 6*4
+    [60, 120], // 2*1
+    [120, 240], // 4*2
   ]
   // 请将$r('app.string.Host')替换为实际资源文件，在本示例中该资源文件的value值为"卡片使用方"
   @State message: Resource | string = $r('app.string.Host');
@@ -571,6 +575,8 @@ struct formHostSample {
     '4*4',
     '1*1',
     '6*4',
+    '2*1',
+    '4*2',
   ]
   // 模拟卡片尺寸。
   static FORM_SIZE : number[][]= [
@@ -580,6 +586,8 @@ struct formHostSample {
     [240, 240], // 4*4
     [60, 60], // 1*1
     [240, 360],// 6*4
+    [60, 120], // 2*1
+    [120, 240], // 4*2
   ]
   // 请将$r('app.string.Host')替换为实际资源文件，在本示例中该资源文件的value值为"卡片使用方"
   @State message: Resource | string = $r('app.string.Host');
