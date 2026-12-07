@@ -484,7 +484,7 @@ Defines tensor types.<br>Tensors are usually used to set the input, output, and 
 | OH_NN_CROP_OFFSET = 130 | Used when the tensor is used as the **offset** parameter of the Crop operator. <br>**Since**: 12 |
 | OH_NN_DETECTION_POST_PROCESS_INPUT_SIZE = 131 | Used when the tensor is used as the **inputSize** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
 | OH_NN_DETECTION_POST_PROCESS_SCALE = 132 | Used when the tensor is used as the **scale** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
-| OH_NN_DETECTION_POST_PROCESS_NMS_IOU_THRESHOLD = 133 | Used when the tensor is used as the **nmsIouThreshold** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
+| OH_NN_DETECTION_POST_PROCESS_NMS_IOU_THRESHOLD = 133 | Used when the tensor is used as the **nmsIoUThreshold** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
 | OH_NN_DETECTION_POST_PROCESS_NMS_SCORE_THRESHOLD = 134 | Used when the tensor is used as the **nmsScoreThreshold** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
 | OH_NN_DETECTION_POST_PROCESS_MAX_DETECTIONS = 135 | Used when the tensor is used as the **maxDetections** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
 | OH_NN_DETECTION_POST_PROCESS_DETECTIONS_PER_CLASS = 136 | Used when the tensor is used as the **perClass** parameter of the DetectionPostProcess operator. <br>**Since**: 12 |
