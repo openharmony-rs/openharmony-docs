@@ -424,7 +424,7 @@ PageIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | pagePath           | string        | 否          | 否   | 表示与意图绑定的页面路径，该页面需要是一个实际存在的文件。 |
 | navigationId       | string        | 否        | 是   | 表示与意图绑定的[Navigation](../apis-arkui/arkui-ts/ts-basic-components-navigation.md#navigation24)的id属性。 |
 | navDestinationName | string         | 否       | 是   | 表示与意图绑定[navDestination](../apis-arkui/arkui-ts/ts-basic-components-navigation.md#navdestination10)的名称。 |
-| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
+| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentPage
 
@@ -590,8 +590,8 @@ export class ClassForFuncDemo {
 
 | 名称               | 类型         | 只读       | 可选 | 说明                                                         |
 | ------------------ | -------------| --------- | ---- | ------------------------------------------------------------ |
-| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
-| cancellable        | boolean        | 否       | 是   | 声明当前意图是否支持取消执行，默认值为false。设置为true时，意图接入系统取消机制，支持由调用方主动取消，或因超时、资源受限由系统触发取消。此时，若目标静态方法的最后一个参数为[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)类型，框架会自动将其识别为可取消感知方法：该尾参不纳入意图参数Schema，框架在每次执行时自动注入上下文实例，方法内可通过注册[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)或轮询[isCancelled](./js-apis-app-ability-insightIntentExecutor.md#iscancelled)获取取消状态。未设置或设置为false时，意图不支持取消，框架也不会注入上下文实例。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
+| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| cancellable        | boolean        | 否       | 是   | 声明当前意图是否支持取消执行，默认值为false。设置为true时，意图接入系统取消机制，支持由调用方主动取消，或因超时、资源受限由系统触发取消。此时，若目标静态方法的最后一个参数为[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)类型，框架会自动将其识别为可取消感知方法：该尾参不纳入意图参数Schema，框架在每次执行时自动注入上下文实例，方法内可通过注册[setOnCancelListener](./js-apis-app-ability-insightIntentExecutor.md#setoncancellistener)或轮询[isCancelled](./js-apis-app-ability-insightIntentExecutor.md#iscancelled)获取取消状态。未设置或设置为false时，意图不支持取消，框架也不会注入上下文实例。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentFunction
 
@@ -793,8 +793,8 @@ EntryIntentDecoratorInfo继承自[IntentDecoratorInfo](#intentdecoratorinfo)，�
 | ------------------ | -------------| --------- | ---- | ------------------------------------------------------------ |
 | abilityName        | string       | 否        | 否   | 表示与意图绑定的Ability名称。                                  |
 | executeMode        | [insightIntent.ExecuteMode](./js-apis-app-ability-insightIntent.md#executemode)[]| 否        | 否   | 表示意图调用执行模式。即拉起绑定的Ability时支持的执行模式。 |
-| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
-| cancellable        | boolean        | 否       | 是   | 声明当前意图是否支持取消执行，默认值为false。设置为**true**时，意图接入系统取消机制，支持由调用方（通过CancellationSignal）或系统（如超时、资源受限）触发取消。框架在每次执行时，会调用子类带[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)参数的onExecute重载方法并传入上下文实例。未设置或设置为**false**时，意图不支持取消，框架直接调用无参的onExecute入口方法。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
+| permissions        | string[]       | 否       | 是   | 调用该意图所需的权限列表，为可选字段。该字段仅用于调用方查询或参考。系统不会自动校验这些权限。权限校验必须由意图提供方（服务端）实现。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
+| cancellable        | boolean        | 否       | 是   | 声明当前意图是否支持取消执行，默认值为false。设置为**true**时，意图接入系统取消机制，支持由调用方（通过CancellationSignal）或系统（如超时、资源受限）触发取消。框架在每次执行时，会调用子类带[InsightIntentExecutionContext](./js-apis-app-ability-insightIntentExecutor.md#insightintentexecutioncontext)参数的onExecute重载方法并传入上下文实例。未设置或设置为**false**时，意图不支持取消，框架直接调用无参的onExecute入口方法。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**原子化服务API（仅ArkTS-Dyn）**：从API版本26.1.0开始，该接口支持在原子化服务中使用。 |
 
 ## @InsightIntentEntry
 
