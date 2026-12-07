@@ -6,7 +6,7 @@
 <!--Designer: @autojuan-->
 <!--Tester: @tinygreyy-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=ba3300945086a377d35fe64d207cc7bba5ee1dc3 translatedAt=2026-12-01T02:14:57.885Z pushedAt=2026-12-04T08:49:48.935Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ba3300945086a377d35fe64d207cc7bba5ee1dc3 translatedAt=2026-12-01T02:14:57.885Z pushedAt=2026-12-07T03:28:50.999Z nl=1 -->
 
 When the target [NavDestination](ts-basic-components-navdestination.md) resides in a different hsp subpackage that is not depended on by the main package, the initial launch of the atomic service only downloads and installs the main package. In this case, you need to use **NavPushPathHelper** to first download and install the corresponding hsp subpackage, and then push the page information of the specified [NavDestination](ts-basic-components-navdestination.md) onto the stack or replace the current top-of-stack page, so that [Navigation](ts-basic-components-navigation.md) supports dynamically loading the hsp subpackage before navigation.
 
@@ -350,7 +350,7 @@ Checks for the target subpackage and, if it is not present, initiates a download
 | ---- | ----------------------------- | ---- | -------------------- |
 | moduleName | string | Yes   | Module name of the package where the [NavDestination](ts-basic-components-navdestination.md) page is located.|
 | info | [NavPathInfo](ts-basic-components-navigation.md#navpathinfo10) | Yes    | Parameter information of the new top page. |
-| animated | boolean | No    | Whether transition animation is supported.<br>Default value: **true**.<br>**true**: support transition animation.<br>**false**: transition animation not supported. |
+| animated | boolean | No    | Whether to support transition animation.<br>Default value: **true**.<br>**true**: support transition animation.<br>**false**: transition animation is not supported. |
 
 **Return value**
 

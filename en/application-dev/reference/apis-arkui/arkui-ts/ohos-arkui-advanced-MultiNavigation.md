@@ -699,7 +699,7 @@ Represents the function used by the **MultiNavigation** component to load naviga
 | Name| Type| Mandatory| Description|
 | --------------- | ------ |------ |------ |
 |name | string |Yes| ID of the navigation destination page.|
-| param | object | No | Parameter passed when a page is created during navigation navigation. Default effect: No callback if not passed. |
+| param | object | No | Parameter passed when a page is created during navigation. Default effect: No callback if not passed. |
 
 ## OnNavigationModeChangeCallback
 

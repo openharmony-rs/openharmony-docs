@@ -5,7 +5,7 @@
 <!--Designer: @StevenLai1994-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=35e244b8d12e8a1c9056429054822612a5b198be translatedAt=2026-09-21T02:58:47.271Z pushedAt=2026-09-22T01:29:30.420Z -->
+<!-- md-trans-meta sourceCommit=3bd46a1d3614ecae7d45fa7b3b78285ce9f7a1da translatedAt=2026-12-01T02:34:26.282Z pushedAt=2026-12-07T03:29:17.566Z nl=1 -->
 
 This module implements the delayed fault notification feature.
 
@@ -126,7 +126,7 @@ Called to subscribe to and process fault events when the system service notifies
 | ArkUI | [@ohos.window (Window)](../apis-arkui/arkts-apis-window.md)|
 | Audio Kit | [@ohos.multimedia.audio (Audio Management)](../apis-audio-kit/arkts-apis-audio.md) |
 | Background Tasks Kit | [@ohos.backgroundTaskManager (Background Task Management)](../apis-backgroundtasks-kit/js-apis-backgroundTaskManager.md) |
-| Background Tasks Kit | [@ohos.reminderAgent (reminderAgent)](..//apis-backgroundtasks-kit/js-apis-reminderAgent.md) |
+| Background Tasks Kit | [@ohos.reminderAgent (Agent-powered Reminder)](../apis-backgroundtasks-kit/js-apis-reminderAgent.md) |
 | Background Tasks Kit | [@ohos.reminderAgentManager (Agent-Powered Reminders)](../apis-backgroundtasks-kit/js-apis-reminderAgentManager.md) |
 | Background Tasks Kit | [@ohos.resourceschedule.backgroundTaskManager (Background Task Management)](../apis-backgroundtasks-kit/js-apis-resourceschedule-backgroundTaskManager.md) |
 | Basic Services Kit | [@ohos.power (System Power Management)](../apis-basic-services-kit/js-apis-power.md) |

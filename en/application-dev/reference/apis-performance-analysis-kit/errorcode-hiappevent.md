@@ -6,7 +6,7 @@
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=9592faf19ea4c7cae04b17ae5443971c6b571565 translatedAt=2026-09-21T02:37:44.494Z pushedAt=2026-09-22T01:29:30.395Z -->
+<!-- md-trans-meta sourceCommit=cd8d7c80e214eec0c28814e8db1d37ffcbef77fe translatedAt=2026-12-01T02:31:16.746Z pushedAt=2026-12-07T03:29:05.410Z nl=1 -->
 
 > **NOTE**
 >
@@ -336,3 +336,21 @@ When the **hiAppEvent** API is called to set the input parameter, the system ign
 **Solution**
 
 Input a parameter value that meets the specifications.
+
+## 11106001 Failed to Register the external_log Log Manager
+
+**Error Message**
+
+State error. Possible causes: 1. Log manager already registered.
+
+**Description**
+
+Before the **external_log** log manager is registered, the **external_log** log manager has been registered by other services in the application.
+
+**Possible Causes**
+
+The external_log log manager has been registered.
+
+**Solution**
+
+Call the query interface first to check whether the **external_log** log manager has been registered. If it has been registered, there is no need to register it again. If it has not been registered, try to register it again.

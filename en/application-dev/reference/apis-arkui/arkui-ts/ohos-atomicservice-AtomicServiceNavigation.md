@@ -6,7 +6,7 @@
 <!--Designer: @autojuan-->
 <!--Tester: @tinygreyy-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=b04ea83a58fdae0ebd0ea425c6795af6886b3ec9 translatedAt=2026-12-01T02:10:46.895Z pushedAt=2026-12-04T08:49:48.929Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b04ea83a58fdae0ebd0ea425c6795af6886b3ec9 translatedAt=2026-12-01T02:10:46.895Z pushedAt=2026-12-07T03:28:44.468Z nl=1 -->
 
 This component is used as the root container of a page. By default, it includes a title bar and a content area. In the content area, the home page displays navigation content by default, while non-home pages display the child components of [NavDestination](ts-basic-components-navdestination.md). The home page and non-home pages are switched through routing.
 
@@ -60,7 +60,7 @@ AtomicServiceNavigation({
 | navPathStack | [NavPathStack](ts-basic-components-navigation.md#navpathstack10) | No| @State | Information about the navigation stack. The default value is **new NavPathStack()**.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | navigationContent | Callback\<void\> | No| @BuilderParam | Content of the navigation container. The default value is undefined, indicating that no content is displayed.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | title | [ResourceStr](ts-types.md#resourcestr) | No|@Prop | Page title. The default value is an empty string. Title text will be hidden when the **titleBarType** field of **titleOptions** is set to **[TitleBarType](#titlebartype18).ROUND_ICON** or **[TitleBarType](#titlebartype18).SQUARED_ICON** and **titleIcon** is configured.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| titleOptions | [TitleOptions](#titleoptions) | No| @Prop | Title bar options. The default value is **{ isBlurEnabled: true }**. Title text will be hidden when the **titleBarType** field of **titleBarType** is set to [TitleBarType](#titlebartype18).ROUND_ICON or [TitleBarType](#titlebartype18).SQUARED_ICON and **titleIcon** is configured.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
+| titleOptions | [TitleOptions](#titleoptions) | No| @Prop | Title bar options. The default value is **{ isBlurEnabled: true }**. Title text will be hidden when the **titleBarType** field is set to [TitleBarType](#titlebartype18).ROUND_ICON or [TitleBarType](#titlebartype18).SQUARED_ICON and **titleIcon** is configured.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | gradientBackground<sup>18+</sup> | [GradientBackground](#gradientbackground18) | No | @Prop | Gradient background options. For the default value of each field, see [GradientBackground](#gradientbackground18).<br>**Atomic service API:** This API can be used in atomic services since API version 18. |
 | hideTitleBar | boolean | No| @Prop | Whether to hide the title bar. The default value is **false**.<br>The value **true** means to hide the title bar, and **false** means the opposite.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
 | navBarWidth | [Length](ts-types.md#length)| No| @Prop | Width of the navigation bar. The default value is **240vp**.<br>This property takes effect only when the component is in split-column mode.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|

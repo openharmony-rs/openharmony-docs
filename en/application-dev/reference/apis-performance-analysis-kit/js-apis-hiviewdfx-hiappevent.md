@@ -6,6 +6,7 @@
 <!--Designer: @jiangwenhao-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
+<!-- md-trans-meta sourceCommit=93f542c16e7901591f289a784304235eaca85c79 translatedAt=2026-12-01T02:36:11.835Z pushedAt=2026-12-07T03:29:20.589Z nl=1 -->
 
 This module provides application logging and event subscription capabilities, including event storage, event subscription, event clearance, and logging configuration. HiAppEvent records the events triggered during application running in [AppEventInfo](#appeventinfo), and classifies the events into system events and application events.
 
@@ -284,7 +285,7 @@ Sets event configuration. This method uses a promise to return the result. In th
 
  > **NOTE**
  >
- > Since API version 26.0.0, all settings of this API are supported by [configEventPolicy](#hiappeventconfigeventpolicy22). You are advised to use [configEventPolicy](#hiappeventconfigeventpolicy22).
+ > Since API version 26.0.0, all settings of this API are supported by **configEventPolicy**. You are advised to use [configEventPolicy](#hiappeventconfigeventpolicy22).
 
 **Atomic service API**: This API can be used in atomic services since API version 15.
 
@@ -391,7 +392,7 @@ Defines parameters for a **Watcher** object. This API is used to configure and m
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name            | Type                                               |  Read Only | Optional| Description                                                        |
+| Name            | Type                                               |  Read-Only | Optional| Description                                                        |
 | ---------------- | ----------------------------------------------------|------ | ---- | ------------------------------------------------------------ |
 | name             | string                                              |  No  | No  | Unique name of a watcher. The value contains a maximum of 32 characters, including digits (0 to 9), letters (a to z), and underscore (_). It must start with a letter and end with a digit or letter. For example, **testName1** and **crash_Watcher**.                            |
 | triggerCondition | [TriggerCondition](#triggercondition)               |  No  | Yes  | Subscription callback triggering condition. This parameter takes effect only when it is passed together with **onTrigger**. If this parameter is not set, the **onTrigger** callback is not triggered by default.          |
@@ -411,7 +412,7 @@ Defines the triggering condition parameters of the **onTrigger** callback of a [
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name   | Type  | Read Only| Optional| Description                                  |
+| Name   | Type  | Read-Only| Optional| Description                                  |
 | ------- | ------ | ---- | ---- | -------------------------------------- |
 | row     | number | No| Yes  | Total number of events that trigger callback. The value is a positive integer. The default value is 0, indicating that no callback is triggered. If this parameter is set to a negative value, the default value is used.            |
 | size    | number | No| Yes  | Total size of events that trigger callback. The value is a positive integer, in bytes. The default value is 0, indicating that no callback is triggered. If this parameter is set to a negative value, the default value is used.|
@@ -426,7 +427,7 @@ Defines parameters of subscription filtering conditions of a [Watcher](#watcher)
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type                     | Read Only| Optional| Description                    |
+| Name      | Type                     | Read-Only| Optional| Description                    |
 | ---------- | ------------------------- | ---- | ---- | ------------------------ |
 | domain     | string                    | No| No  | Event domain, which can be the system event domain (**hiAppEvent.domain.OS**) or the event domain of the custom event information ([AppEventInfo](#appeventinfo)) passed through the [Write](#hiappeventwrite-1) API.    |
 | eventTypes | [EventType](#eventtype)[] | No| Yes  | Event types. If this parameter is not set, events are not filtered by default.|
@@ -580,7 +581,7 @@ Defines parameters of the event information.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name     | Type                   | Read Only| Optional| Description                                                        |
+| Name     | Type                   | Read-Only| Optional| Description                                                        |
 | --------- | ----------------------- | ---- | ---- | ------------------------------------------------------------ |
 | domain    | string                  | No| No  | Event domain. The value is a string of up to 32 characters, including digits (0 to 9), letters (a to z), and underscores (\_). It must start with a letter and cannot end with an underscore (\_).|
 | name      | string                  | No| No  | Event name. The value is string that contains a maximum of 48 characters, including digits (0 to 9), letters (a to z), underscore (_), and dollar sign (`$`). It must start with a letter or dollar sign (`$`) and end with a digit or letter.|
@@ -594,7 +595,7 @@ Defines parameters of an **AppEventPackage** object. This API is used to obtain 
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name     | Type    | Read Only| Optional| Description                          |
+| Name     | Type    | Read-Only| Optional| Description                          |
 | --------- | -------- | ---- | ---- | ------------------------------ |
 | packageId | number   | No| No  | Event package ID, which is named from **0** in ascending order.<br>**Atomic service API**: This parameter can be used in atomic services since API version 11.   |
 | row       | number   | No| No  | Number of events in the event package.<br>**Atomic service API**: This parameter can be used in atomic services since API version 11.            |
@@ -611,7 +612,7 @@ Defines parameters of the event group returned by the subscription. This API can
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name         | Type                           | Read Only| Optional | Description         |
+| Name         | Type                           | Read-Only| Optional | Description         |
 | ------------- | ------------------------------- | ---- | ---- | ------------- |
 | name          | string                          | No| No  | Event name.    |
 | appEventInfos | Array<[AppEventInfo](#appeventinfo)> | No| No  | Event object group.|
@@ -754,7 +755,7 @@ hiAppEvent.write({
 
 addProcessor(processor: Processor): number
 
-Adds the configuration information of the data processor, such as the event name received by it.  
+Adds the configuration information of the data processor, such as the event name received by it.
 
 This is a synchronous API and involves time-consuming operations. To ensure performance, you are advised to use the asynchronous API [addProcessorFromConfig](#hiappeventaddprocessorfromconfig20) or use a child thread.
 
@@ -1122,7 +1123,7 @@ Provides configuration options for application event logging.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type   | Read Only| Optional| Description                                                        |
+| Name      | Type   | Read-Only| Optional| Description                                                        |
 | ---------- | ------- | ---- | ---- | ------------------------------------------------------------ |
 | disable    | boolean | No| Yes  | Whether to enable the event logging function. The default value is **false**. If this parameter is set to **true**, the logging function is disabled. Otherwise, the logging function is enabled.|
 | maxStorage | string  | No| Yes  | Quota for the directory that stores event logging files. The default value is **10M**. It is recommended that the quota be less than or equal to 10 MB. Otherwise, the API efficiency may be affected.<br>If the directory size exceeds the specified quota when application event logging is performed, event logging files in the directory will be cleared one by one based on the generation time to ensure that directory size does not exceed the quota.<br>The quota value must meet the following requirements:<br>- The quota value consists of only digits and a unit (including b\|k\|kb\|m\|mb\|g\|gb\|t\|tb, which are case-insensitive).<br>- The quota value must start with a digit. You can determine whether to pass the unit. If the unit is left empty, **b** (that is, byte) is used by default.|
@@ -1134,7 +1135,7 @@ Defines the system event configuration policy, which is set by calling [configEv
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type   | Read Only| Optional| Description                                        |
+| Name      | Type   | Read-Only| Optional| Description                                        |
 | ---------- | ------- | ---- | ---- | ------------------------------------------ |
 | mainThreadJankPolicy | [MainThreadJankPolicy](#mainthreadjankpolicy22) | No| Yes  | Configuration policy for the main thread jank event.<br>**Atomic service API**: This API can be used in atomic services since API version 22.|
 | cpuUsageHighPolicy | [CpuUsageHighPolicy](#cpuusagehighpolicy22) | No| Yes  | Configuration policy for the high CPU usage event.<br>**Atomic service API**: This API can be used in atomic services since API version 22.|
@@ -1153,7 +1154,7 @@ Defines the configuration policy for the main thread jank event.
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
 <!--Table: auto; auto; 10%; 10%; auto-->
-| Name      | Type   | Read Only| Optional| Description                                        |
+| Name      | Type   | Read-Only| Optional| Description                                        |
 | ---------- | ------- | ---- | ---- | ------------------------------------------ |
 | logType | number | No| Yes| Type of logs to collect. Default value: **0**<br>**logType = 0**: The default values of other parameters are used. When the main thread experiences two consecutive timeouts between 150 ms and 450 ms, a call stack capture is triggered. When the timeout exceeds 450 ms, a trace capture is triggered.<br>**logType=1**: Only the call stack is captured, and the threshold for triggering the detection is customized.<br>**logType=2**: Only traces are captured.<br>**NOTE**<br> - When **logType** is set to **0**, you only need to set **autoStopSampling**. Default values are used for other parameters.<br> - When **logType** is set to **2**, other parameters do not take effect and do not need to be set.|
 | ignoreStartupTime | number | No| Yes| Mainthread jank event detection time ignored during application startup, in seconds. The default value is **10**, and the minimum value is **3**.|
@@ -1174,7 +1175,7 @@ Defines the configuration policy for the high CPU usage event.
  
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
  
-| Name      | Type   | Read Only| Optional| Description    |
+| Name      | Type   | Read-Only| Optional| Description    |
 | ---------- | ------- | ---- | ---- | ------------- |
 | foregroundLoadThreshold    | number | No| Yes  | High CPU usage threshold of the application foreground, in percentage. The value range is **[1, 100]**. The default value is **30**. If the value is not within the threshold range, the default value **30** is used.<br>**Note**: It is recommended that the value be less than **30**.|
 | backgroundLoadThreshold | number  | No| Yes  | High CPU usage threshold of the application background, in percentage. The value range is **[1, 100]**. The default value is **10**. If the value is not within the threshold range, the default value **10** is used.<br>**Note**: It is recommended that the value be less than **10**.|
@@ -1188,12 +1189,13 @@ Defines the crash event configuration policy.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type   | Read Only| Optional| Description    |
+| Name      | Type   | Read-Only| Optional| Description    |
 | ---------- | ------- | ---- | ---- | ------------- |
 | pageSwitchLogEnable    | boolean | No| Yes  | Whether to enable the page switching log for crash events.<br>**true**: yes.<br>**false**: no.<br>The default value is **false**.<br>Note: The enabling behavior of an application takes effect only in its current lifecycle. In the same lifecycle, the enabling status of the last successful call is used. After the application restarts, you need to set the enabling status again.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
 | extendPcLrPrinting    | boolean | No| Yes  | Whether to print the memory values before and after the PC and LR registers in crash logs.<br>The value **true** means to print the memory values of 248 bytes before and 256 bytes after the PC and LR on 64-bit system, or 124 bytes before and 128 bytes after on 32-bit systems.<br>The value **false** means to print the memory values of 16 bytes before and 232 bytes after the PC and LR on 64-bit system, or 8 bytes before and 116 bytes after on 32-bit systems.<br>The default value is **false**.<br>**Since**: 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
 | logFileCutoffSzBytes    | number | No| Yes  | Truncation size for crash logs. The value ranges from 0 to 5242880, in bytes. The default value is 0, indicating that crash logs are not truncated.<br>**Since**: 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
 | simplifyVmaPrinting    | boolean | No| Yes  | Whether to print the mapping information of all virtual memory areas (VMAs) in the crash log, that is, the **Maps** field in the crash log.<br>The value **true** means to print only the VMA mapping information of the addresses in the crash log to reduce the log size.<br>The value **false** means to print all VMA mapping information.<br>The default value is **false**.<br>**Since**: 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| collectMinidump | boolean | No | Yes | Whether to enable [minidump](../../dfx/performance-analysis-kit-terminology.md#minidump). The default value is **false**.<!--RP5--><br/>**true**: In [Params Field Description](../../dfx/hiappevent-watcher-crash-events.md#params), the upper limit of the total size of generated and existing fault log files determined by the **log_over_limit** field is adjusted to 35 MB.<br/>false: The upper limit of the total size of generated and existing fault log files determined by the **log_over_limit** field is restored to 5 MB.<!--RP5End--><br/>**Note**: This configuration item is a persistent configuration. Its value remains unchanged until the application resets it.<br/>**Since**: 26.0.0<br/>**Atomic service API**: Since API version 26.0.0, this API is supported in atomic services.
 
 ## AppFreezePolicy<sup>24+</sup>
 
@@ -1203,7 +1205,7 @@ Defines the application freeze event configuration policy.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type   | Read Only| Optional| Description    |
+| Name      | Type   | Read-Only| Optional| Description    |
 | ---------- | ------- | ---- | ---- | ------------- |
 | pageSwitchLogEnable    | boolean | No| Yes  | Whether to enable the page switching log for application freeze events.<br>**true**: yes.<br>**false**: no.<br>The default value is **false**.<br>Note: The enabling behavior of an application takes effect only in its current lifecycle. In the same lifecycle, the enabling status of the last successful call is used. After the application restarts, you need to set the enabling status again.|
 
@@ -1213,10 +1215,11 @@ Defines the resource leak event configuration policy.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type   | Read Only| Optional| Description    |
+| Name      | Type   | Read-Only| Optional| Description    |
 | ---------- | ------- | ---- | ---- | ------------- |
 | pageSwitchLogEnable    | boolean | No| Yes  | Whether to enable the page switching log for resource leak events.<br>**true**: yes.<br>**false**: no.<br>The default value is **false**.<br>Note: The enabling behavior of an application takes effect only in its current lifecycle. In the same lifecycle, the enabling status of the last successful call is used. After the application restarts, you need to set the enabling status again.<br>**Atomic service API**: This API can be used in atomic services since API version 24.|
 | jsHeapLogtype    | string | No| Yes  | Heap snapshot transfer specifications.<br>**event**: No heap snapshot is transferred when an OOM error occurs.<br>**event_rawheap**: The system generates and transfers a heap snapshot when an OOM error occurs.<br>**NOTE**<br>- Only the preceding two values are supported. If other values are passed in, the method fails to be called and takes no effect.<br>- If the parameter value is **event_rawheap**, the heap snapshot file may fail to be generated. This is because the application may exit in advance due to a freeze event triggered by a performance problem.<br>-The enabling behavior of an application takes effect only in its current lifecycle. In the same lifecycle, the enabling status of the last successful call is used. After the application restarts, you need to set the enabling status again.<br>**Since**: 26.0.0<br>**Atomic service API**: This API can be used in atomic services since API version 26.0.0.|
+| useRefinedLogFileName | boolean | No | Yes | Whether to enable the refined event log file name switch.<br/>**true**: Enables the refined event log file name switch.<br/>**false**: Disables the refined event log file name switch.<br/>Default value: **false**.<br/>**Since**: 26.0.0<br/>**Atomic service API**: Since API version 26.0.0, this API is supported in atomic services. |
 
 ## AddressSanitizerPolicy<sup>24+</sup>
 
@@ -1226,7 +1229,7 @@ Defines the address sanitizer event configuration policy.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name      | Type   | Read Only| Optional| Description    |
+| Name      | Type   | Read-Only| Optional| Description    |
 | ---------- | ------- | ---- | ---- | ------------- |
 | pageSwitchLogEnable    | boolean | No| Yes  | Whether to enable the page switching log for address sanitizer events.<br>**true**: yes.<br>**false**: no.<br>The default value is **false**.<br>Note: The enabling behavior of an application takes effect only in its current lifecycle. In the same lifecycle, the enabling status of the last successful call is used. After the application restarts, you need to set the enabling status again.|
 
@@ -1236,7 +1239,7 @@ Defines a data processor for reporting and managing events. You can customize pr
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name               | Type                    | Read Only| Optional| Description                                                                                                       |
+| Name               | Type                    | Read-Only| Optional| Description                                                                                                       |
 | ------------------- | ----------------------- | ---- | ---- | ---------------------------------------------------------------------------------------------------------- |
 | name                | string                  | No| No  | Name of a data processor. The value is string that contains a maximum of 256 characters, including digits (0 to 9), letters (a to z), underscore (_), and dollar sign ($). It must not start with a digit.<br>**Atomic service API**: This parameter can be used in atomic services since API version 11.                                                                                          |
 | debugMode           | boolean                 | No| Yes  | Whether to enable the debug mode. The default value is **false**. The value **true** means to enable the debugging mode, and the value **false** means the opposite.<br>**Atomic service API**: This parameter can be used in atomic services since API version 11.                                   |
@@ -1262,7 +1265,7 @@ Defines the event configuration for the data processor to report.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name        | Type   | Read Only| Optional| Description                                                         |
+| Name        | Type   | Read-Only| Optional| Description                                                         |
 | ----------- | ------- | ---- | ---- | ------------------------------------------------------------ |
 | domain      | string  | No| Yes  | Event domain. The value is a string that contains a maximum of 32 characters, including digits (0 to 9), letters (a to z), and underscore (\_). It must start with a letter and cannot end with an underscore (\_). The default value is an empty string.|
 | name        | string  | No| Yes  | Event name. The value is string that contains a maximum of 48 characters, including digits (0 to 9), letters (a to z), underscore (_), and dollar sign (`$`). It must start with a letter or dollar sign (`$`) and end with a digit or letter. The default value is an empty string.|
@@ -1313,7 +1316,7 @@ Provides domain name constants.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name| Type  | Read Only  | Description      |
+| Name| Type  | Read-Only  | Description      |
 | ---  | ------ | ------ | ---------- |
 | OS   | string | Yes| System domain.|
 
@@ -1326,7 +1329,7 @@ Provides event name constants, including system event name constants and applica
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name                     | Type  | Read Only  | Description                |
+| Name                     | Type  | Read-Only  | Description                |
 | ------------------------- | ------ | ------ | -------------------- |
 | USER_LOGIN                | string | Yes| User login event. This is a reserved application event name constant.<br>**Atomic service API**: This parameter can be used in atomic services since API version 11.      |
 | USER_LOGOUT               | string | Yes| User logout event. This is a reserved application event name constant.<br>**Atomic service API**: This parameter can be used in atomic services since API version 11.      |
@@ -1356,8 +1359,591 @@ Provides parameter name constants.
 
 **System capability**: SystemCapability.HiviewDFX.HiAppEvent
 
-| Name                           | Type  | Read Only  | Description              |
+| Name                           | Type  | Read-Only  | Description              |
 | ------------------------------- | ------ | ------ | ------------------ |
 | USER_ID                         | string | Yes| Custom user ID.    |
 | DISTRIBUTED_SERVICE_NAME        | string | Yes| Distributed service name.  |
 | DISTRIBUTED_SERVICE_INSTANCE_ID | string | Yes| Distributed service instance ID.|
+
+## ExternalLogManager
+
+Provides the **external_log** log manager class, which is used to manage the **external_log** of the current application.
+
+The **external_log** is obtained from the system event information subscribed to by the [addWatcher](#hiappeventaddwatcher) API, and indicates the fault log file path of the system event.
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+### onCapacityReached
+
+onCapacityReached(container: ExternalLogContainer): void
+
+This function is called back when the capacity of an **external_log** directory in the application sandbox reaches the threshold. It is used to manage the **external_log** contained in the given **external_log** container.
+
+For the current specification of the **external_log** directory, see [specification](../../dfx/external-log.md#log-specifications). For the threshold of each directory, see [threshold](../../dfx/external-log.md#constraints).
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                         |
+| ------ | ------ | ---- | -------------------------------------------- |
+| container   | [ExternalLogContainer](#externallogcontainer) | Yes   | **external_log** container class, which contains all **external_log** information of the current application. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    hilog.info(0x0000, 'testTag', `[MyLogManager] capacity reaches the threshold`);
+  }
+};
+```
+
+## ExternalLogContainer
+
+The **external_log** container, which contains all **external_log** information of the current application and supports obtaining the **external_log** of a specific in-application specification.
+
+**Since:** 26.0.1
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+### getAllLogs
+
+getAllLogs(): Set&lt;ExternalLogWrapper&gt;
+
+Obtains the file information of all **external_log** in the current application.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| [Set&lt;ExternalLogWrapper&gt;](#externallogwrapper) | Set of **external_log** log information wrapper classes. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain details of all log information.
+    let allLogs: Set<hiAppEvent.ExternalLogWrapper> = container.getAllLogs();
+  }
+};
+```
+
+### getAllLogFiles
+
+getAllLogFiles(): Set&lt;string&gt;
+
+Obtains the log file paths of all **external_log** files in the current application.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of all **external_log** log file path strings in the current application. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of all external_log log files.
+    let allFiles: Set<string> = container.getAllLogFiles();
+  }
+};
+```
+
+### getLogFilesOfSysEvent
+
+getLogFilesOfSysEvent(event: string): Set&lt;string&gt;
+
+Obtains the **external_log** log file paths of the specified event type in the current application.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | type   | Mandatory | Description                                         |
+| ------ | ------ | ---- | -------------------------------------------- |
+| event  | string | Yes   | Event type, for example, "APP_CRASH". |
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of **external_log** log file path strings of the specified type in the current application. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of external_log log files of the specified event type.
+    let crashFiles: Set<string> = container.getLogFilesOfSysEvent('APP_CRASH');
+  }
+};
+```
+
+### getLogFilesGeneratedAfter
+
+getLogFilesGeneratedAfter(timePoint: number): Set&lt;string&gt;
+
+Obtains the paths of **external_log** log files generated in the current application after the specified time.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------ | ---- | -------------------------------------------- |
+| timePoint | number | Yes | Timestamp accurate to milliseconds. |
+
+**Return value**
+
+| Type | Description |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of **external_log** log file path strings generated in the current application after the specified time. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of external_log log files generated after the specified time.
+    let timePoint = Date.now() - 60 * 60 * 1000; // Current timestamp minus 1 hour.
+    let files: Set<string> = container.getLogFilesGeneratedAfter(timePoint);
+  }
+};
+```
+
+### getLogFilesGeneratedBefore
+
+getLogFilesGeneratedBefore(timePoint: number): Set&lt;string&gt;
+
+Obtains the paths of the **external_log** log files generated before the specified time in the current application.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                         |
+| ------ | ------ | ---- | -------------------------------------------- |
+| timePoint | number | Yes   | Timestamp accurate to milliseconds. |
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of log file path strings of the **external_log** log files generated before the specified time in the current application. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of external_log log files generated before the specified time.
+    let timePoint = Date.now() - 60 * 60 * 1000; // Current timestamp minus 1 hour.
+    let files: Set<string> = container.getLogFilesGeneratedBefore(timePoint);
+  }
+};
+```
+
+### getLogFilesLargerThan
+
+getLogFilesLargerThan(sizeKb: number): Set&lt;string&gt;
+
+Obtains the paths of **external_log** log files in the application that are greater than the specified size.
+
+**Since**: 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ------ | ---- | -------------------------------------------- |
+| sizeKb | number | Yes | File size, in KB. |
+
+**Return value**
+
+| Type | Description |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of **external_log** log file path strings in the application that are greater than the specified size. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of external_log log files greater than the specified size.
+    let files: Set<string> = container.getLogFilesLargerThan(100);
+  }
+};
+```
+
+### getLogFilesSmallerThan
+
+getLogFilesSmallerThan(sizeKb: number): Set&lt;string&gt;
+
+Obtains the paths of the **external_log** log files smaller than the specified size in the current application.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                         |
+| ------ | ------ | ---- | -------------------------------------------- |
+| sizeKb | number | Yes   | File size, in KB. |
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of paths of the **external_log** log files smaller than the specified size in the current application. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of external_log log files smaller than the specified size.
+    let files: Set<string> = container.getLogFilesSmallerThan(100);
+  }
+};
+```
+
+### getLogNumber
+
+getLogNumber(): number
+
+Obtains the quantity of log files in the in-application **external_log** directory.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| number | Quantity of log files in the in-application **external_log** directory. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain the quantity of log files in the external_log directory.
+    let num: number = container.getLogNumber();
+  }
+};
+```
+
+### getFirstGeneratedLogFiles
+
+getFirstGeneratedLogFiles(num: number): Set&lt;string&gt;
+
+Obtains the paths of the earliest generated **external_log** log files of a given quantity in the current application.
+
+**Since**: 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type   | Mandatory | Description                                         |
+| ------ | ------ | ---- | -------------------------------------------- |
+| num | number | Yes   | Quantity of the earliest generated files. |
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| Set&lt;string&gt; | Set of paths of the earliest generated **external_log** log files of a given quantity in the current application. |
+
+**Example**
+
+```ts
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain paths of the earliest 6 external_log log files.
+    let files: Set<string> = container.getFirstGeneratedLogFiles(6);
+  }
+};
+```
+
+## ExternalLogWrapper
+
+Defines a wrapper class for **external_log** that records the path, generation time, event type, and file size information of the in-application **external_log** log file.
+
+**Since**: 26.0.1
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+### getFilePath
+
+getFilePath(): string
+
+Obtains the **external_log** log file path.
+
+**Since**: 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| string | Path of the **external_log** log file in the current application. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain details of all log information.
+    let allLogs: Set<hiAppEvent.ExternalLogWrapper> = container.getAllLogs();
+    for (const log of Array.from(allLogs)) {
+      hilog.info(0x0000, 'hiAppEvent', `[MyLogManager] file: ${log.getFilePath()}`);
+    }
+  }
+};
+```
+
+### getGenerationTime
+
+getGenerationTime(): number
+
+Obtains the generation time of the current in-application **external_log** log file.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| number | Generation time of the **external_log** log file. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain details of all log information.
+    let allLogs: Set<hiAppEvent.ExternalLogWrapper> = container.getAllLogs();
+    for (const log of Array.from(allLogs)) {
+      hilog.info(0x0000, 'hiAppEvent', `[MyLogManager] time: ${log.getGenerationTime()}`);
+    }
+  }
+};
+```
+
+### getSizeInKb
+
+getSizeInKb(): number
+
+Obtains the size of the current in-application **external_log** log file, in KB.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| number | Size of the **external_log** log file, in KB. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain details of all log information.
+    let allLogs: Set<hiAppEvent.ExternalLogWrapper> = container.getAllLogs();
+    for (const log of Array.from(allLogs)) {
+      hilog.info(0x0000, 'hiAppEvent', `[MyLogManager] size: ${log.getSizeInKb()}KB,`);
+    }
+  }
+};
+```
+
+### getSysEvent
+
+getSysEvent(): string
+
+Obtains the event type of the in-application **external_log** log file.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| string | Event type of the **external_log** log file. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+    // Obtain details of all log information.
+    let allLogs: Set<hiAppEvent.ExternalLogWrapper> = container.getAllLogs();
+    for (const log of Array.from(allLogs)) {
+      hilog.info(0x0000, 'hiAppEvent', `[MyLogManager] event: ${log.getSysEvent()}`);
+    }
+  }
+};
+```
+
+## hiAppEvent.registerExternalLogManager
+
+registerExternalLogManager(logMngr: ExternalLogManager): void
+
+Registers the manager of **external_log** log files. Registration is allowed only once; repeated registration after a successful registration returns failure.
+
+Registration is not persisted. When the application starts, the previous registration state is not inherited, and re-registration is required.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Parameters**
+
+| Name | Type                          | Mandatory | Description           |
+| ------ | ---------------------------- | ---- | -------------- |
+| logMngr | [ExternalLogManager](#externallogmanager)  | Yes   | Manager class of **external_log** logs. |
+
+**Error codes**
+
+For details about the error codes, see [Application Event Logging Error Codes](errorcode-hiappevent.md).
+
+| ID | Error Message                         |
+| -------- | -------------------------------- |
+| 11106001 | State error. Possible causes: 1. Log manager already registered. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Define the ExternalLogManager implementation.
+let myLogManager: hiAppEvent.ExternalLogManager = {
+  onCapacityReached(container: hiAppEvent.ExternalLogContainer): void {
+  }
+};
+
+// Register the manager. When the external_log directory reaches the threshold, the onCapacityReached callback is invoked.
+try {
+  hiAppEvent.registerExternalLogManager(myLogManager);
+  hilog.info(0x0000, 'hiAppEvent', '[App] ExternalLogManager registration succeeded');
+} catch (e) {
+  hilog.info(0x0000, 'hiAppEvent', `[App] registration failed: ${e.code}, ${e.message}`);
+}
+```
+
+## hiAppEvent.isExternalLogManagerRegistered
+
+isExternalLogManagerRegistered(): boolean
+
+Checks whether the **external_log** log file manager is registered.
+
+**Since:** 26.0.1
+
+**Atomic service API:** This API can be used in atomic services since API version 26.0.1.
+
+**System capability**: SystemCapability.HiviewDFX.HiAppEvent
+
+**Return value**
+
+| Type                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------ |
+| boolean | **true** if registered; **false** otherwise. |
+
+**Example**
+
+```ts
+import { hilog } from '@kit.PerformanceAnalysisKit';
+
+// Check whether registration is complete.
+let registered: boolean = hiAppEvent.isExternalLogManagerRegistered();
+hilog.info(0x0000, 'hiAppEvent', `[App] registered: ${registered}`);
+```
