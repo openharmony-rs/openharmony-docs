@@ -1,10 +1,3 @@
----
-kits: ["Connectivity Kit / 短距通信服务"]
-description: "讲解基于主机的卡模拟HCE开发，包括前台后台刷卡、AID注册、APDU数据收发，以及基于安全单元的OFFHOST卡模拟配置。"
-keywords: [HCE, 卡模拟, NFC刷卡, APDU, AID, 前台刷卡, 后台刷卡, OFFHOST, 安全单元]
-doctype: guide
-status: active
----
 # HCE卡模拟开发指南
 
 <!--Kit: Connectivity Kit-->
