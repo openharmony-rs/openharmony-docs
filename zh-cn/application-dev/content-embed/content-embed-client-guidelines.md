@@ -9,7 +9,7 @@
 
 ## 场景介绍
 
-[OH_ContentEmbed](../reference/apis-content-embed-kit/capi-contentembed.md)内容嵌入模块提供对象编辑框架与技术，支持应用间文档嵌入与协同编辑。
+从API版本24开始，Content Embed Kit提供对象编辑框架与技术，支持应用间文档嵌入与协同编辑。
 
 OE客户端应用指嵌入其他文档的应用，通过调用OE框架层[content_embed_proxy.h](../reference/apis-content-embed-kit/capi-content-embed-proxy-h.md)提供的接口实现嵌入外部文档、展示文档快照，以及按需启动OE服务端应用编辑文档的功能。
 
