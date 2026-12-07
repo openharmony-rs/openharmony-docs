@@ -16,7 +16,7 @@ status: active
 
 屏幕录制（Screen Capture）是Media Kit提供的核心能力之一，用于采集设备屏幕、窗口等视频源数据以及设备内录、麦克风等音频源数据，并将采集到的音视频以**文件**或**原始码流**的形式输出，满足屏幕录制分享、会议共享、在线教育等多样化场景需求。
 
-录屏模块与窗口管理（ArkUI）、图形（ArkGraphics 2D）、屏幕管理（ArkUI）等模块协同完成整个音视频采集流程。
+录屏模块与[窗口管理](../../windowmanager/Readme-CN.md)、[ArkGraphics 2D（方舟2D图形服务）](../../graphics/Readme-CN.md)、[屏幕管理](../../displaymanager/Readme-CN.md)等模块协同完成整个音视频采集流程。
 
 ## 能力总览
 
@@ -81,7 +81,7 @@ Media Kit提供C API录屏接口AVScreenCapture（OH_AVScreenCapture），面向
 - audioSource：音频源，OH_MIC（麦克风）或OH_ALL_PLAYBACK（内录）。
 
 音频输出规格（OH_AudioEncInfo）：
-- audioBitrate：音频比特率，建议128000；若内容以语音为主（不含音乐、游戏音效）可降低为96000或48000。
+- audioBitrate：音频比特率，建议128000bit/s；若内容以语音为主（不含音乐、游戏音效）可降低为96000bit/s或48000bit/s。
 - audioCodecformat：音频编码格式，如OH_AAC_LC。
 
 ## 输出方式
