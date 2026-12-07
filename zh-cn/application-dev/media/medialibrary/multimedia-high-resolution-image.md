@@ -289,7 +289,7 @@ function isHighPixelImage(fd: number): boolean {
 target_link_libraries(entry PUBLIC libimage_source.so)
 ```
 
-<!-- @[CMakeLists.txt](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp) --> 
+<!-- @[check_high_resolution_image.cpp](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/MediaLibraryKit/HighResolutionImageCppSample/entry/src/main/cpp/check_high_resolution_image.cpp) --> 
 
 ```cpp
 #include <cstdint>
