@@ -37,13 +37,12 @@ The requested operation is not supported by the current XComponent.
 
 **错误描述**
 
-当前XComponent不支持所请求的操作，方法调用失败。
+当前系统不支持所请求的操作，方法调用失败。
 
 **可能原因**
 
-调用XComponent相关方法时，当前XComponent不支持该操作。例如调用[OH_ArkUI_XComponent_ReportNodePath](capi-native-interface-xcomponent-h.md#oh_arkui_xcomponent_reportnodepath)接口时，当前XComponent不支持节点路径上报。
+该能力是否支持由系统侧配置决定，仅部分设备支持所请求的操作。同一个应用在不同设备上的支持情况可能不同。
 
 **处理步骤**
 
-1. 确认当前XComponent是否支持所请求的操作。
-2. 若不支持，请更换为支持该操作的XComponent类型后再调用相关接口。
+1. 所请求的操作为非必须操作，当前系统不支持，无需上报。

@@ -2325,7 +2325,7 @@ int32_t OH_ArkUI_XComponent_ReportNodePath(OH_NativeXComponent* component, const
 **描述：**
 
 
-上报XComponent组件的组件节点路径信息。
+上报嵌入在 XComponent 中的三方框架的内部节点路径信息。
 
 **起始版本：** 26.1.0
 
