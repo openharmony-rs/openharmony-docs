@@ -317,22 +317,22 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
 - 使用[connectAppServiceExtensionAbility()](../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md#connectappserviceextensionability20)建立与后台服务的连接。示例中的context的获取方式请参见[获取UIAbility的上下文信息](uiability-usage.md#获取uiability的上下文信息)。
 
   <!-- @[app_ext_service_three_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Ability/AppServiceExtensionAbility/entry/src/main/ets/pages/ConnectAppServiceExt.ets) -->
-
+  
   ``` TypeScript
   import { common, Want } from '@kit.AbilityKit';
   import { rpc } from '@kit.IPCKit';
   import { hilog } from '@kit.PerformanceAnalysisKit';
-
+  
   const TAG: string = '[ConnectAppServiceExt]';
   const DOMAIN_NUMBER: number = 0xFF00;
-
+  
   let connectionId: number;
   let want: Want = {
     deviceId: '',
     bundleName: 'com.samples.appserviceextensionability',
     abilityName: 'MyAppServiceExtAbility'
   };
-
+  
   let options: common.ConnectOptions = {
     onConnect(elementName, remote: rpc.IRemoteObject): void {
       hilog.info(DOMAIN_NUMBER, TAG, 'onConnect callback');
@@ -346,22 +346,22 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
       hilog.info(DOMAIN_NUMBER, TAG, 'onDisconnect callback');
     },
     onFailed(code: number): void {
-      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback', JSON.stringify(code));
+      hilog.error(DOMAIN_NUMBER, TAG, 'onFailed callback, code: %{public}d', code);
     }
   };
-
+  
   @Entry
   @Component
   struct ConnectAppServiceExt {
     build() {
       Column() {
-      // ···
+        // ...
         List({ initialIndex: 0 }) {
           ListItem() {
             Row() {
-              // ···
+              // ...
             }
-          // ···
+            // ...
             .onClick(() => {
               let context = this.getUIContext().getHostContext() as common.UIAbilityContext; // UIAbilityContext
               // 建立连接后返回的Id需要保存下来，在解绑服务时需要作为参数传入
@@ -373,14 +373,14 @@ AppServiceExtensionAbility组件当前仅支持2in1设备。
               hilog.info(DOMAIN_NUMBER, TAG, `connectionId is : ${connectionId}`);
             })
           }
-
-          // ···
+  
+          // ...
         }
-
-      // ···
+  
+        // ...
       }
-
-      // ···
+  
+      // ...
     }
   }
   ```
