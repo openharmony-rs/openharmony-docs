@@ -218,7 +218,7 @@ hdc shell "bm dump -n com.example.myapplication | grep appProvisionType"
 
 | 参数名称 | 参数说明 | 开始支持的版本 | 
 | -------- | -------- | -------- |
-| LIBUV_SEND | 通过第三方库libuv接口调用产生的异步栈。 | 24 |
+| LIBUV_SEND | 通过三方库libuv接口调用产生的异步栈。 | 24 |
 | FFRT_POOL | 通过FFRT内置线程池产生的异步栈。 | 24 |
 | FFRT_QUEUE | 通过FFRT内置队列产生的异步栈。 | 24 |
 | EVENTHANDLER | 通过OpenHarmony Event Handler产生的异步栈。 | 24 |
