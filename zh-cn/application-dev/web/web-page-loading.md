@@ -200,7 +200,7 @@ Web页面加载失败问题复杂多样，本文详细列举常见问题的排�
     @Entry
     @Component
     struct WebComponent {
-      controller: WebviewController = new webview.WebviewController();
+      controller: webview.WebviewController = new webview.WebviewController();
       uiContext: UIContext = this.getUIContext();
     
       build() {

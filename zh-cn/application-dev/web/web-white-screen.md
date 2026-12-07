@@ -242,7 +242,7 @@ Web页面出现白屏的原因众多，本文列举了若干常见白屏问题�
     @Entry
     @Component
     struct WebComponent {
-      controller: WebviewController = new webview.WebviewController();
+      controller: webview.WebviewController = new webview.WebviewController();
       uiContext: UIContext = this.getUIContext();
     
       build() {
