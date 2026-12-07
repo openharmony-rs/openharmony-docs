@@ -69329,19 +69329,19 @@
 						"start_line":301
 					},
 					{
-						"end_line":348,
+						"end_line":340,
 						"name":"SampleCallback::OnCodecFormatChange",
-						"start_line":316
+						"start_line":307
 					},
 					{
-						"end_line":367,
+						"end_line":356,
 						"name":"SampleCallback::OnNeedInputBuffer",
-						"start_line":353
+						"start_line":342
 					},
 					{
-						"end_line":385,
+						"end_line":397,
 						"name":"SampleCallback::OnNewOutputBuffer",
-						"start_line":359
+						"start_line":378
 					}
 				]
 			},
@@ -69359,9 +69359,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/audio/AudioOutputPump.cpp",
 				"functions":[
 					{
-						"end_line":141,
+						"end_line":155,
 						"name":"AudioOutputPump::ProcessAsyncOutput",
-						"start_line":120
+						"start_line":130
 					}
 				]
 			},
@@ -69471,14 +69471,14 @@
 						"start_line":301
 					},
 					{
-						"end_line":367,
+						"end_line":356,
 						"name":"SampleCallback::OnNeedInputBuffer",
-						"start_line":353
+						"start_line":342
 					},
 					{
-						"end_line":385,
+						"end_line":397,
 						"name":"SampleCallback::OnNewOutputBuffer",
-						"start_line":359
+						"start_line":378
 					}
 				]
 			},
@@ -69689,9 +69689,9 @@
 						"start_line":173
 					},
 					{
-						"end_line":227,
+						"end_line":234,
 						"name":"AudioDecoder::GetOutputBuffer",
-						"start_line":193
+						"start_line":197
 					},
 					{
 						"end_line":253,
@@ -69754,9 +69754,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/audio/AudioOutputPump.cpp",
 				"functions":[
 					{
-						"end_line":174,
+						"end_line":196,
 						"name":"AudioOutputPump::ProcessSyncOutput",
-						"start_line":143
+						"start_line":157
 					}
 				]
 			},
@@ -71515,14 +71515,14 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp",
 				"functions":[
 					{
-						"end_line":89,
+						"end_line":87,
 						"name":"decoder_sync_input_buffer",
-						"start_line":41
+						"start_line":39
 					},
 					{
-						"end_line":478,
+						"end_line":482,
 						"name":"decoder_sync_output_buffer",
-						"start_line":446
+						"start_line":447
 					}
 				]
 			},
@@ -71534,9 +71534,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/core/PlayerRelease.cpp",
 				"functions":[
 					{
-						"end_line":119,
+						"end_line":165,
 						"name":"player_release",
-						"start_line":87
+						"start_line":129
 					}
 				]
 			}
@@ -71644,14 +71644,14 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/output/video/PlayerVideoOutput.cpp",
 				"functions":[
 					{
-						"end_line":149,
+						"end_line":147,
 						"name":"decoder_input_buffer",
-						"start_line":97
+						"start_line":95
 					},
 					{
-						"end_line":440,
+						"end_line":498,
 						"name":"decoder_output_buffer",
-						"start_line":435
+						"start_line":494
 					}
 				]
 			},
@@ -71669,9 +71669,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Media/AVCodec/AVCodec/entry/src/main/cpp/sample/player/core/PlayerRelease.cpp",
 				"functions":[
 					{
-						"end_line":119,
+						"end_line":165,
 						"name":"player_release",
-						"start_line":87
+						"start_line":129
 					}
 				]
 			},
