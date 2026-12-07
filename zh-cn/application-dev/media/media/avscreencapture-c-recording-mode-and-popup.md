@@ -15,7 +15,7 @@ status: active
 <!--Tester: @xdlinc-->
 <!--Adviser: @w_Machine_cc-->
 
-从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式，分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。同时系统提供弹窗模式，包含屏幕捕获Picker和隐私保护弹窗两类弹窗。推荐优先使用屏幕捕获Picker让用户选择录屏模式，开发者无需手动指定。是否弹出屏幕捕获Picker可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制，详细说明见[弹窗模式说明](#弹窗模式说明)。
+从API版本10开始，可以通过[OH_CaptureMode](../../reference/apis-media-kit/capi-native-avscreen-capture-base-h.md#oh_capturemode)设置不同的录屏模式。系统提供三种录屏模式，分别为：[录制指定屏幕](#录制指定屏幕)、[录制主屏幕](#录制主屏幕)和[录制指定窗口](#录制指定窗口)。同时系统提供弹窗模式，包含屏幕捕获Picker和隐私保护弹窗两类弹窗。推荐优先使用屏幕捕获Picker让用户选择录制目标，是否弹出屏幕捕获Picker可通过[OH_AVScreenCapture_StrategyForPickerPopUp()](../../reference/apis-media-kit/capi-native-avscreen-capture-h.md#oh_avscreencapture_strategyforpickerpopup)控制，详细说明见[弹窗模式说明](#弹窗模式说明)。
 
 ## 弹窗模式说明
 
