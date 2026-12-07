@@ -2,10 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @andeszhang-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
-<!-- md-trans-meta sourceCommit=78f85b66cc5fc42d50e25c207f47a6006c136e0a translatedAt=2026-09-02T07:30:58.229Z pushedAt=2026-09-05T11:20:52.148Z -->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:21:00.242Z pushedAt=2026-12-07T01:01:26.384Z nl=1 -->
 
 ```c
 typedef struct Sensor_SubscriptionAttribute Sensor_SubscriptionAttribute
