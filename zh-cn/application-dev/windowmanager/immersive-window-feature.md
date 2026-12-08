@@ -373,18 +373,18 @@ interface AvoidAreaInsets {
    2. 通过[getAvoidAreaInsets()](../reference/apis-arkui/arkts-apis-window-Window.md#getavoidareainsets)获取当前窗口的避让区边衬，使用[onAvoidAreaInsetsChange()](../reference/apis-arkui/arkts-apis-window-Window.md#onavoidareainsetschange)监听避让区边衬的动态变化。常见的触发避让区边衬回调的场景与精确避让方案一致。
 
          <!--@[ImmersiveLayoutInsets_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutInsets/entry/src/main/ets/entryability/EntryAbility.ets)-->
-   
+         
          ``` TypeScript
          import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
          import { hilog } from '@kit.PerformanceAnalysisKit';
          import { window } from '@kit.ArkUI';
-   
+         
          const DOMAIN = 0xF811;
-   
+         
          export default class EntryAbility extends UIAbility {
            private mainWindow?: window.Window;
            // ...
-   
+         
            private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
              try {
                this.mainWindow = windowStage.getMainWindowSync();
@@ -399,7 +399,7 @@ interface AvoidAreaInsets {
                  'Failed to initialize avoid area insets listener. Code: %{public}d, message: %{public}s', err.code, err.message);
              }
            }
-   
+         
            private updateAvoidAreaInsets(win: window.Window): void {
              const insets: window.AvoidAreaInsets = win.getAvoidAreaInsets();
              AppStorage.setOrCreate('topAvoidHeight', insets.top);
