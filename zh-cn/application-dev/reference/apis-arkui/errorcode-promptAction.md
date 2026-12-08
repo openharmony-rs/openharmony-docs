@@ -126,11 +126,11 @@ The dialog cannot be opened due to node mount failure.
 
 **可能原因**
 
-弹出框内容节点挂载失败，无法挂载到节点树上正常渲染显示。
+当前页面存在系统弹出窗口，拦截弹出框内容节点挂载，无法挂载到节点树上正常渲染显示。
 
 **处理步骤**
 
-1. 请确认弹出框内容能够正常渲染显示。
+1. 等待用户关闭系统弹出窗口后重新尝试打开弹出框。
 
 2. 当[DialogBaseOptions](js-apis-dialog.md#dialogbaseoptions)中的levelMode设置为LevelMode.EMBEDDED时，请确认levelUniqueId对应的页面节点已挂载到节点树上后再调用[present](arkts-apis-uicontext-dialogpresenter.md#present)接口。
 
