@@ -1,4 +1,4 @@
-# 使用HiLog打印日志（ArkTS）
+# 使用hilog打印日志（ArkTS）
 
 <!--Kit: Performance Analysis Kit-->
 <!--Subsystem: HiviewDFX-->
@@ -10,12 +10,12 @@
 在应用开发过程中，可在关键代码处输出日志信息。在运行应用后，通过查看日志信息来分析应用执行情况（如应用是否正常运行、代码运行时序、运行逻辑分支是否正常等）。
 
 
-系统提供不同的API供开发者调用并输出日志信息，即HiLog与Console。两个API在使用时略有差异，本文重点介绍HiLog的用法，Console的具体用法可查看API参考[Console](../reference/common/js-apis-logs.md)。
+系统提供不同的API供开发者调用并输出日志信息，即hilog与Console。两个API在使用时略有差异，本文重点介绍hilog的用法，Console的具体用法可查看API参考[Console](../reference/common/js-apis-logs.md)。
 
 
 ## 接口说明
 
-HiLog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提供了对应的方法输出不同级别的日志，接口如下表所示，具体说明可查阅[@ohos.hilog](../reference/apis-performance-analysis-kit/js-apis-hilog.md)。
+hilog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提供了对应的方法输出不同级别的日志，接口如下表所示，具体说明可查阅[@ohos.hilog](../reference/apis-performance-analysis-kit/js-apis-hilog.md)。
 
 | 接口名 | 功能描述 | 
 | -------- | -------- |
@@ -170,7 +170,7 @@ HiLog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
              .height('5%')
              // 按钮绑定onClick事件，点击时打印日志，注意release hap包默认无法打印debug级别日志
              .onClick(() => {
-               // 设置日志输出类型SHARE_SANDBOX_WITH_CONSOLE，同时输出公有沙箱和控制台
+              // 设置日志输出类型，可选择不同的日志输出方式，此处设为SHARE_SANDBOX_WITH_CONSOLE表示同时输出公有沙箱和控制台
                hilog.setOutputType(hilog.OutputType.SHARE_SANDBOX_WITH_CONSOLE);
                let lastType = hilog.getOutputType();
                hilog.info(0xFF00, 'testTag', 'current log type:%{public}d', lastType);
@@ -300,9 +300,9 @@ HiLog中定义了DEBUG、INFO、WARN、ERROR、FATAL五种日志级别，并提�
 
    选择当前的设备及进程，日志级别选择Debug，搜索内容设置为“testTag”。此时窗口仅显示符合条件的日志。
 
-   ArkTS-Dyn：点击HiLogArkTS按钮，查看HiLog日志。
+   ArkTS-Dyn：点击HiLogArkTS按钮，查看hilog日志。
    
-   ArkTS-Sta：点击HiLogArkTS Static按钮，查看HiLog日志。
+   ArkTS-Sta：点击HiLogArkTS Static按钮，查看hilog日志。
 
    <!--RP3-->
    打印日志结果为：
