@@ -346,7 +346,7 @@ export class AVScreenCaptureDemo {
   }
 
   async startRecording(context: Context): Promise<void> {
-    this.createAVScreenCapture();
+    await this.createAVScreenCapture();
     if (!this.screenCapture) {
       return;
     }
