@@ -37036,11 +37036,6 @@
 						"start_line":111
 					},
 					{
-						"end_line":127,
-						"name":"driver_scsi_step2",
-						"start_line":125
-					},
-					{
 						"end_line":144,
 						"name":"driver_scsi_step3",
 						"start_line":142
@@ -37104,6 +37099,21 @@
 						"end_line":969,
 						"name":"driver_scsi_step15",
 						"start_line":967
+					},
+					{
+						"end_line":124,
+						"name":"driver_scsi_step2_1",
+						"start_line":118
+					},
+					{
+						"end_line":144,
+						"name":"driver_scsi_step2_2",
+						"start_line":126
+					},
+					{
+						"end_line":152,
+						"name":"driver_scsi_step2_3",
+						"start_line":150
 					}
 				]
 			}
