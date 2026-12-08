@@ -5,9 +5,10 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:02:06.961Z pushedAt=2026-09-03T09:04:52.948Z -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 - [About This Kit](avsession-overview.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)
 - Local AVSession<!--local-avsession-->
   - [Local AVSession Overview](local-avsession-overview.md)
   - [AVSession Provider (ArkTS)](using-avsession-developer.md)

@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how to use AVCastPicker and AVInputCastPicker to switch call output and input devices, using either the default style or a custom style."
+keywords: [call device switching, AVCastPicker, AVInputCastPicker, voice_call, call output devices, call input devices, custom style for cast pickers, default style, device switching listener]
+doctype: guide
+status: active
+---
+
 # Switching Call Devices Using Components
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=7b7ce24fb31cb3851ac22e30e3f9e338297f48bf translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 ## Switching Call Output Devices
 
@@ -455,3 +463,9 @@ You can customize a style by setting the **customPicker** parameter of the [AVIn
    ```
 
 2. Implement the call feature. For details, see [Developing Audio Call](../audio/audio-call-development.md).
+
+## Related Topics
+
+- [Accessing AVSession](avsession-access-scene.md)
+- [About This Kit](avsession-overview.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "Lists the audio/video encoding, decoding, muxing, and demuxing formats supported by AVCodec Kit, including MIME types such as H.264, H.265, AAC, and MP3 and container formats such as mp4 and flv, to help you select suitable formats for different platform capabilities."
-keywords: [format support, MIME types, video codec formats, audio codec formats, container formats, demuxing formats, H.264, AAC, mp4]
+keywords: [supported formats, MIME types, video decoding formats, video encoding formats, audio decoding formats, audio encoding formats, muxing formats, demuxing formats]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=75a2c3e9f72396952a89950f3f36a78407fa2619 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e5d04f0ae612d919908ac9b0c7febb5b1536c602 translatedAt=2026-12-07T07:36:38.424Z nl=1 -->
 
 The capabilities for encoding and decoding audio and video, as well as for multiplexing and demultiplexing file formats, vary across different platforms in terms of functionality and specifications. You can obtain the supported capabilities and specifications by following the instructions provided in [Obtaining Supported Codecs](obtain-supported-codecs.md).
 
@@ -25,13 +25,14 @@ Currently, the following decoding capabilities are supported:
 | Video Decoding Type      | MIME Type for Video Decoding Format  |
 | --------------------- | ---------------- |
 | MSVIDEO1<sup>22+</sup>| [OH_AVCODEC_MIMETYPE_VIDEO_MSVIDEO1](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| WMV1 <br>**Since**: 26.1.0| [OH_AVCODEC_MIMETYPE_VIDEO_WMV1](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
 | WMV3<sup>22+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_WMV3](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
 | MJPEG<sup>22+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_MJPEG](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
-| MPEG2 | [OH_AVCODEC_MIMETYPE_VIDEO_MPEG2](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
-| MPEG4 | [OH_AVCODEC_MIMETYPE_VIDEO_MPEG4](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
-| H.263 | [OH_AVCODEC_MIMETYPE_VIDEO_H263](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
-| AVC(H.264) | [OH_AVCODEC_MIMETYPE_VIDEO_AVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
-| HEVC(H.265) | [OH_AVCODEC_MIMETYPE_VIDEO_HEVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| MPEG2<sup>17+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_MPEG2](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| MPEG4 Part 2<sup>17+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_MPEG4_PART2](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| H.263<sup>17+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_H263](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| AVC(H.264)<sup>9+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_AVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| HEVC(H.265)<sup>10+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_HEVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
 | AV1<sup>23+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_AV1](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
 | VP9<sup>23+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_VP9](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
 | VP8<sup>23+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_VP8](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
@@ -56,8 +57,8 @@ For details about the development guide, see [Asynchronous Mode Video Decoding](
 Currently, the following encoding capabilities are supported:
 | Video Encoding Type      | MIME Type for Video Encoding Format   |
 | --------------------- | ---------------- |
-| HEVC(H.265) | [OH_AVCODEC_MIMETYPE_VIDEO_HEVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
-| AVC(H.264) | [OH_AVCODEC_MIMETYPE_VIDEO_AVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| HEVC(H.265)<sup>10+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_HEVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
+| AVC(H.264)<sup>9+</sup> | [OH_AVCODEC_MIMETYPE_VIDEO_AVC](../../reference/apis-avcodec-kit/capi-native-avcodec-base-h.md#variables)|
 
 If the system does not support the required encoding capability, the encoder instance fails to be created.
 
@@ -129,7 +130,7 @@ The following formats are supported:
 | Audio/Video    | 3gp<sup>22+</sup>                        |Video track: H.263, AVC (H.264), MPEG4<br>Audio track: AAC, AMR (amrnb and amrwb)|
 | Audio/Video    | 3g2<sup>22+</sup>                        |Video track: H.263, AVC (H.264), MPEG4<br>Audio track: AAC, AMR (amrnb and amrwb)|
 | Audio/Video    | m4v<sup>22+</sup>                        |<!--RP12-->Video track: AVC (H.264), MPEG4<!--RP12End--><br>Audio track: AAC, ALAC, AC3|
-| Audio/Video    | wmv<sup>22+</sup>                        |Video track: AVC (H.264), WMV3<br>Audio track: WMAV1, WMAV2, WMAPRO|
+| Audio/Video    | wmv<sup>22+</sup>                        |Video track: AVC (H.264), WMV3, and WMV1 (supported since API version 26.1.0)<br>Audio track: WMAV1, WMAV2, WMAPRO|
 | Audio/Video    | rm<sup>23+</sup>, rmvb<sup>23+</sup>                       |Video track: RV30, RV40<br>Audio track: AAC, AC3, COOK|
 | Audio      | m4a                        |<!--RP9-->Audio track: AAC, ALAC<sup>22+</sup><!--RP9End-->|
 | Audio      | aac                        |Audio track: AAC|
@@ -157,8 +158,8 @@ Currently, the following muxer capabilities are supported:
 | -------- | --------------------- | ---------------- | -------------- |
 | mp4      | AVC (H.264)<!--RP11--><!--RP11End-->    | AAC, MPEG (MP3) | jpg, png, bmp |
 | m4a      | -                     | AAC              | jpg, png, bmp |
-| mp3      | -                     | MPEG (MP3)      | jpg             |
 | amr      | -                     | AMR (AMR-NB and AMR-WB)| -             |
+| mp3      | -                     | MPEG (MP3)      | jpg             |
 | wav      | -                     | G711mu (PCM-mu-law), RAW (PCM)| -             |
 | aac      | -                     | AAC               | -             |
 | flac     | -                     | Flac              | jpg, png, bmp |

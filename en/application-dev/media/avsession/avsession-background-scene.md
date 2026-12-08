@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "Describes how to keep audio and video playing in the background, including starting the player, integrating with AVSession, requesting a continuous task, listening for foreground and background state changes, and configuring the background playback mode."
+keywords: [background playback, continuous task, background playback mode, setBackgroundPlayMode, background playback management]
+doctype: guide
+status: active
+---
+
 # Background Playback
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-09-03T09:01:19.926Z pushedAt=2026-09-03T09:04:52.941Z -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 In real-world application scenarios, most audio and video applications require background playback. This guide describes in detail how to implement long-duration background playback.
 
@@ -154,5 +162,11 @@ The development steps for background playback of an audio and video application 
  ```
 
  <!--RP1--><!--RP1End-->
+
+## Related Topics
+
+- [Accessing AVSession](avsession-access-scene.md)
+- [About This Kit](avsession-overview.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)
 
 <!--no_check-->

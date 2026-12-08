@@ -1,7 +1,7 @@
 ---
 kits: ["AVCodec Kit / Audio and Video Codec Services"]
 description: "AVCodec Kit provides basic capabilities for audio/video encoding and decoding and media muxing and demuxing, with hardware acceleration and zero-copy data transfer within the system. It provides C APIs only for media apps such as players, recorders, and video calling apps."
-keywords: [AVCodec Kit, audio/video encoding and decoding, media muxing, media demuxing, hardware encoding and decoding, zero copy, AVBuffer, AVFormat, C API]
+keywords: [AVCodec Kit, audio/video encoding and decoding, muxing, demuxing, hardware encoding and decoding, zero copy, AVBuffer, AVFormat]
 doctype: guide
 status: active
 ---
@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee; @baotianhao-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=6136f6dd5a04d5bfa1dcf3ad8147be28b4eccbe6 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dac5861979057982c1a5f8b66ea870eee87a2f03 translatedAt=2026-12-07T06:23:44.094Z nl=1 -->
 
 Audio and Video Codec (AVCodec) Kit provides atomic capabilities in the media system, including audio and video encoding/decoding, media file multiplexing and demultiplexing, and media data input.
 
