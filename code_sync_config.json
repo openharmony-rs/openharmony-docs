@@ -72383,9 +72383,9 @@
 						"start_line":344
 					},
 					{
-						"end_line":578,
+						"end_line":586,
 						"name":"ukey_sign_cpp",
-						"start_line":513
+						"start_line":521
 					}
 				]
 			},
@@ -72503,7 +72503,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/ets/pages/QueryAuthState.ets",
 				"functions":[
 					{
-						"end_line":57,
+						"end_line":58,
 						"name":"query_auth_state_arkts",
 						"start_line":16
 					}
@@ -72513,7 +72513,7 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp",
 				"functions":[
 					{
-						"end_line":270,
+						"end_line":278,
 						"name":"query_auth_state_cpp",
 						"start_line":235
 					}
@@ -72548,9 +72548,9 @@
 				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/Security/UniversalKeystoreKit/UkeyExtension/entry/src/main/cpp/napi_init.cpp",
 				"functions":[
 					{
-						"end_line":578,
+						"end_line":586,
 						"name":"ukey_sign_cpp",
-						"start_line":513
+						"start_line":521
 					}
 				]
 			}
