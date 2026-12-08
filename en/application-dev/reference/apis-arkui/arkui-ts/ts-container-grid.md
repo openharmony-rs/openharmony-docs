@@ -6,7 +6,7 @@
 <!--Designer: @guozejun-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=4685623e91e80dd8186549490c380e0c864f9bea translatedAt=2026-11-17T03:57:22.622Z pushedAt=2026-11-19T08:20:04.863Z nl=1 -->
+<!-- md-trans-meta sourceCommit=129616e2812108b39a1f05590f441af0e0a4a334 translatedAt=2026-12-08T07:01:43.976Z pushedAt=2026-12-08T07:07:58.402Z nl=1 -->
 
 The **Grid** component consists of cells formed by rows and columns. You can specify the cells where items are located to form various layouts.
 
@@ -51,7 +51,7 @@ Grid(scroller?: Scroller, layoutOptions?: GridLayoutOptions)
 
 Creates a **Grid** component.
 
-When using onMove to implement drag sorting, it is not recommended to add data in the onMove callback. The start index and target index reported by onMove are based on the data source at the time the drag starts. The framework completes the placement and layout inference on the premise that the same batch of data only undergoes order changes. If data entries are added in the callback, the application-side indexes will be inconsistent with the framework's internal drag order, which may cause incorrect sorting results or anomalous placement animations. If data does need to be added, it is recommended to do so after the drag process ends and the onMove callback finishes executing. For general constraints on modifying the data source, see [onMove](./ts-universal-attributes-drag-sorting.md#onmove).
+**Atomic service API**: This API can be used in atomic services since API version 11.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
@@ -372,7 +372,7 @@ After caching is set, **cachedCount** grid rows/columns are preloaded on both si
 | Name| Type  | Mandatory| Description                                  |
 | ------ | ------ | ---- | -------------------------------------- |
 | count  | number | Yes  | Number of grid items to be cached (preloaded).<br>Default value: the number of rows visible on the screen for vertical scrolling, or the number of columns visible on the screen for horizontal scrolling. The maximum value is 16.<br>Value range: [0, +∞).<br>Values less than 0 are treated as **1**.<br>When the count value is updated using the state variable, the **Grid** component does not trigger a layout update. The number of cached nodes is updated only during the next layout.|
-| show  | boolean | Yes  | Whether to display the preloaded nodes. If this parameter is set to **true**, the preloaded **GridItem** is displayed. If this parameter is set to **false**, the preloaded **GridItem** is not displayed.<br> Default value: **false**|
+| show  | boolean | Yes   | Whether the preloaded **GridItem** needs to be displayed. When set to **true**, the preloaded **GridItem** is displayed; when set to **false**, the preloaded **GridItem** is not displayed. <br/> Default value: **false**<br/>When **show** is set to **true**, after the first row completely passes the bottom of the visible area (that is, the first row completely moves out of the visible area), **Grid** displays one additional row beyond the preload count. |
 
 
 ### editMode<sup>8+</sup>
