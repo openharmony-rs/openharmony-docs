@@ -18,6 +18,10 @@
 
 开发者自定义的文本输入控件，通过集成[InputMethodController](../reference/apis-ime-kit/js-apis-inputmethod.md#inputmethodcontroller)实现与输入法的绑定。
 
+### Candidate Panel；候选词态
+
+输入法面板显示用户输入候选词的状态类型，对应@ohos.inputMethod.Panel模块中的FLAG_CANDIDATE。@ohos.inputMethodEngine模块中对应名称为FLAG_CANDIDATE。
+
 ## D
 
 ### Dark ImmersiveMode；深色沉浸模式
@@ -44,15 +48,15 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 输入法面板可浮动移动的状态类型。对应@ohos.inputMethod.Panel模块中的FLAG_FLOATING。@ohos.inputMethodEngine模块中对应名称为FLG_FLOATING。
 
-### Candidate Panel；候选词态
-
-输入法面板显示用户输入候选词的状态类型，对应@ohos.inputMethod.Panel模块中的FLAG_CANDIDATE。@ohos.inputMethodEngine模块中对应名称为FLAG_CANDIDATE。
-
 ### Full Access Mode；完整访问模式
 
 输入法应用的完整访问模式，提供完整的输入法功能。
 
 ## I
+
+### IME command tool；IME命令工具
+
+使用IME命令管理输入法，包括查询输入法、启用/禁用输入法、切换输入法访问模式、切换当前输入法。
 
 ### IME Kit；输入法开发服务
 
@@ -73,10 +77,6 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 ### InputMethodSubtype；输入法子类型
 
 输入法的不同输入模式或语言，如中文键盘、英文键盘。
-
-### IME command tool；IME命令工具
-
-使用IME命令管理输入法，包括查询输入法、启用/禁用输入法、切换输入法访问模式、切换当前输入法。
 
 ## K
 
