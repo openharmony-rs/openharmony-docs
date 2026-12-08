@@ -18,7 +18,7 @@ typedef struct OH_CloudDisk_OperationTypeArray {...} OH_CloudDisk_OperationTypeA
 
 **起始版本：** 26.1.0
 
-**相关模块：** [CloudDisk](capi-core-file-kit-clouddisk.md)
+**相关模块：** [CloudDisk](capi-clouddisk.md)
 
 **所在头文件：** [oh_cloud_disk_manager.h](capi-oh-cloud-disk-manager-h.md)
 
