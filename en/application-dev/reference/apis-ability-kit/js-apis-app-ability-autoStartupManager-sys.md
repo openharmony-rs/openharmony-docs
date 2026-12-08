@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zhu-feimo; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=e107334ec6d2e49b0378c8a907c11c7d62c7f3f8 translatedAt=2026-12-07T03:03:23.940Z pushedAt=2026-12-07T03:41:47.788Z nl=1 -->
 
 The autoStartupManager module provides APIs to listen for auto-startup status changes of application components. You can use the APIs to get updates on these changes.
 
@@ -34,7 +35,6 @@ Registers a callback to listen for auto-startup status changes of an application
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -89,7 +89,6 @@ Unregisters the callback used to listen for auto-startup status changes of an ap
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -144,7 +143,6 @@ Sets an application component to automatically start upon system boot. This API 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -203,7 +201,6 @@ Sets an application component to automatically start upon system boot. This API 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -265,7 +262,6 @@ Cancels the auto-startup setting for an application component. This API uses an 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -324,7 +320,6 @@ Cancels the auto-startup setting for an application component. This API uses a p
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -379,14 +374,13 @@ try {
 
 queryAllAutoStartupApplications(callback: AsyncCallback\<Array\<AutoStartupInfo\>\>): void
 
-Obtains information about all auto-startup application components. This API uses an asynchronous callback to return the result.
+Queries the information about all auto-start application components. This API uses an asynchronous callback to return the result.
 
 **Required permissions**: ohos.permission.MANAGE_APP_BOOT
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -394,7 +388,7 @@ Obtains information about all auto-startup application components. This API uses
 
 | Name       | Type                                      | Mandatory  | Description            |
 | --------- | ---------------------------------------- | ---- | -------------- |
-| callback  | AsyncCallback\<Array\<[AutoStartupInfo](js-apis-inner-application-autoStartupInfo-sys.md)\>\> | Yes   | Callback used to return the result. If the information is obtained, **err** is **undefined** and **data** is **Array\<[AutoStartupInfo](js-apis-inner-application-autoStartupInfo-sys.md)\>**; otherwise, **err** is an error object.     |
+| callback  | AsyncCallback\<Array\<[AutoStartupInfo](js-apis-inner-application-autoStartupInfo-sys.md)\>\> | Yes    | Callback function. When the query of all auto-start application component information succeeds, err is undefined and data is the obtained Array\<[AutoStartupInfo](js-apis-inner-application-autoStartupInfo-sys.md)\>; otherwise it is an error object.      |
 
 **Error codes**
 
@@ -432,14 +426,13 @@ try {
 
  queryAllAutoStartupApplications(): Promise\<Array\<AutoStartupInfo\>\>
 
-Obtains information about all auto-startup application components. This API uses a promise to return the result.
+Queries the information about all auto-start application components. This API uses a promise to return the result.
 
 **Required permissions**: ohos.permission.MANAGE_APP_BOOT
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
 **Device behavior differences**
-- Starting from API version 21, this API can be properly called only on phones, 2-in-1 devices, tablets, and wearables. On other devices, it returns the error code 16000050.
 - Starting from API version 18, this API can be properly called on 2-in-1 devices and wearables. If it is called on other device types, error code 16000050 is returned.
 - For versions earlier than API version 18, this API can be properly called only on 2-in-1 devices. If it is called on other device types, error code 16000050 is returned.
 
@@ -447,7 +440,7 @@ Obtains information about all auto-startup application components. This API uses
 
 | Type                           | Description                                                        |
 | ------------------------------- | ------------------------------------------------------------ |
-| Promise\<Array\<[AutoStartupInfo](js-apis-inner-application-autoStartupInfo-sys.md)\>\> | Promise used to return the information obtained.|
+| Promise\<Array\<[AutoStartupInfo](js-apis-inner-application-autoStartupInfo-sys.md)\>\> | Promise object used to return the information about all auto-start application components. |
 
 **Error codes**
 

@@ -5,6 +5,7 @@
 <!--Designer: @gsxiaowen-->
 <!--Tester: @zhaodengqi-->
 <!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=44b27c94394f6a9dd41b96479ddd8acdc7040a82 translatedAt=2026-12-07T04:33:50.078Z pushedAt=2026-12-07T08:14:13.648Z nl=1 -->
 
 The module defines the parameters required for registering a listener. It can be used as an input parameter in [registerMissionListener](js-apis-distributedMissionManager-sys.md#distributedmissionmanagerregistermissionlistener).
 
@@ -23,6 +24,10 @@ import { distributedMissionManager } from '@kit.AbilityKit';
 ```
 
 ## Attributes
+
+**Device behavior difference:** This API does not take effect on Wearable devices that do not support distributed services.
+
+**Required permissions**: ohos.permission.MANAGE_MISSIONS
 
 **System API**: This is a system API.
 

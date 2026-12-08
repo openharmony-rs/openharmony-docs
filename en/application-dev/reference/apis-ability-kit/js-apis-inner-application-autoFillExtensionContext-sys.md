@@ -4,15 +4,16 @@
 <!--Subsystem: Ability-->
 <!--Owner: @hanchen45; @Luobniz21-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=6220cd4e91cf6679984142cec02ee693a831956f translatedAt=2026-12-07T04:28:53.068Z pushedAt=2026-12-07T07:50:47.047Z nl=1 -->
 
 The AutoFillExtensionContext module provides the context environment for the AutoFillExtensionAbility. It inherits from [ExtensionContext](js-apis-inner-application-extensionContext.md).
 
 > **NOTE**
 >
-> The initial APIs of this module are supported since API version 11. Newly added APIs will be marked with a superscript to indicate their earliest API version. 
-> The APIs of this module can be used only in the stage model. 
+> The initial APIs of this module are supported since API version 11. Newly added APIs will be marked with a superscript to indicate their earliest API version.  
+> The APIs of this module can be used only in the stage model.  
 > The APIs provided by this module are system APIs.
 
 ## Usage
@@ -35,7 +36,7 @@ class MyAutoFillExtensionAbility extends AutoFillExtensionAbility {
 
 reloadInModal(customData: CustomData): Promise\<void>
 
-Starts a modal page. This API uses a promise to return the result.
+Reloads the modal page. This API uses a promise to return the result.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.AbilityCore
 
@@ -140,7 +141,7 @@ struct AccountPage {
                 })
               }
             }
-          })
+          });
         }
         // ...
       }

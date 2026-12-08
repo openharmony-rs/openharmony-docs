@@ -6,11 +6,17 @@
 <!--Designer: @ccllee1-->
 <!--Tester: @lixueqing513-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=0dd5abdb86dc8faf6072b7e90ffea179b52ea3b4 translatedAt=2026-08-13T13:22:36.052Z pushedAt=2026-08-17T07:23:27.146Z -->
+<!-- md-trans-meta sourceCommit=27415df324fbfef3fba7ae1b59fc2bc2dafaaa17 translatedAt=2026-12-07T04:53:14.748Z pushedAt=2026-12-07T08:29:53.262Z nl=1 -->
 
 View data information for autofill.
 
 **Since**: 26.0.0
+
+## Modules to Import
+
+```ts
+import { autoFillManager } from '@kit.AbilityKit';
+```
 
 ## ViewData
 

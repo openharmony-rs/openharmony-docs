@@ -3,16 +3,17 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=5b5c8c53025a3325cca30785dd91b54558d445fc translatedAt=2026-12-07T03:55:04.402Z pushedAt=2026-12-07T06:37:15.945Z nl=1 -->
 
 The CustomizeData module provides custom metadata.
 
 > **NOTE**
 > 
-> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with a superscript to indicate their earliest API version.
+> The initial APIs of this module are supported since API version 7. Newly added APIs will be marked with the superscript to indicate their earliest API version.
 > 
-> The APIs of this module have been deprecated since API version 9. You are advised to use [Metadata](js-apis-bundleManager-metadata.md) instead.
+> This module is no longer maintained since API version 9. You are advised to use [Metadata](js-apis-bundleManager-metadata.md) instead.
 
 ## CustomizeData<sup>(deprecated)</sup>
 

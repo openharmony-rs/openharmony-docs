@@ -3,8 +3,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @SKY2001-->
 <!--Designer: @yzkp-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=78b37dc80cedb621e1e10520010742ca19e07207 translatedAt=2026-12-07T04:36:35.151Z pushedAt=2026-12-07T08:16:41.688Z nl=1 -->
 
 The module defines the process information. The information can be obtained through [getRunningProcessInformation](js-apis-app-ability-appManager.md#appmanagergetrunningprocessinformation) of appManager.
 
@@ -29,8 +30,9 @@ import { appManager } from '@kit.AbilityKit';
 | processName | string | No| No| Process name.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | bundleNames | Array&lt;string&gt; | No| No| Names of all running bundles in the process.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
 | state<sup>10+</sup> | [appManager.ProcessState](js-apis-app-ability-appManager.md#processstate10)| No| No| Running status of the process.<br>**Atomic service API**: This API can be used in atomic services since API version 11.|
-| bundleType<sup>12+</sup> | [bundleManager.BundleType](js-apis-bundleManager.md#bundletype) | No| No| Type of the bundle running in the process.<br>**Atomic service API**: This API can be used in atomic services since API version 12.|
-| appCloneIndex<sup>12+</sup> | number   | No  | Yes  | Index of an application clone.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| bundleType<sup>12+</sup> | [bundleManager.BundleType](js-apis-bundleManager.md#bundletype) | No | No | Type of the bundle running in the current process.<br>**Atomic service API**: This API is supported in atomic services since API version 12. |
+| appCloneIndex<sup>12+</sup> | number   | No   | Yes   | App clone index, which is used to identify different cloned app instances. The value **0** indicates the main app, and a positive integer indicates the index of the corresponding cloned instance.<br>**Atomic service API**: This API is supported in atomic services since API version 12.  |
+| isPreload | boolean   | No   | Yes   | Whether the process is preloaded. The value is **true** if the process is preloaded and has not been used by any component startup request; otherwise, the value is **false**.<br>**Model restriction:** This API can be used only in the stage model.<br>**Atomic service API**: This API is supported in atomic services since API version 26.0.0.<br>**Since:** 26.0.0  |
 
 **Example**
 

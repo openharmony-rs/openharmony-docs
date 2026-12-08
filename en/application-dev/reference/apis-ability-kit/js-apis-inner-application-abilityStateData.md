@@ -4,8 +4,10 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zhu-feimo-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=b0722d228f6782bfce272f876b0739f8e5e56015 translatedAt=2026-12-07T04:27:26.215Z pushedAt=2026-12-07T07:48:47.748Z nl=2 -->
+
 The AbilityStateData module defines a struct for ability state information. Once a lifecycle change listener is registered using [on](js-apis-app-ability-appManager.md#appmanageronapplicationstate14), you can obtain an instance of this struct from the input parameter of the **onAbilityStateChanged** callback of [ApplicationStateObserver](js-apis-inner-application-applicationStateObserver.md).
 
 > **NOTE**
@@ -38,54 +40,55 @@ import { appManager } from '@kit.AbilityKit';
 
 ### UIAbility States
 
-| Value  | State                      | Description                  |
-| ---- | -------------------------- | ---------------------- |
-| 0    | ABILITY_STATE_CREATE       | The UIAbility is being created.     |
-| 1    | ABILITY_STATE_READY        | The UIAbility has been created.     |
-| 2    | ABILITY_STATE_FOREGROUND   | The UIAbility is running in the foreground.       |
-| 3    | ABILITY_STATE_FOCUS        | The UIAbility has gained focus.       |
-| 4    | ABILITY_STATE_BACKGROUND   | The UIAbility is running in the background.       |
-| 5    | ABILITY_STATE_TERMINATED   | The UIAbility is terminated.       |
+| Value | Description |
+| ---- | ---------------------- |
+| 0    | The UIAbility is being created. |
+| 1    | The UIAbility has been created. |
+| 2    | The UIAbility is in the foreground. |
+| 3    | The UIAbility has gained focus. |
+| 4    | The UIAbility is in the background. |
+| 5    | The UIAbility has been destroyed. |
 
 ### ExtensionAbility States
-| Value  | State   | Description                 |
-| ---- | -------------------------- | ---------------------- |
-| 0    | EXTENSION_STATE_CREATE     | The ExtensionAbility is being created. |
-| 1    | EXTENSION_STATE_READY      | The ExtensionAbility has been created. |
-| 2    | EXTENSION_STATE_CONNECTED  | The ExtensionAbility is connected to the client.|
-| 3    | EXTENSION_STATE_DISCONNECTED | The ExtensionAbility is disconnected from the client.|
-| 4    | EXTENSION_STATE_TERMINATED  | The ExtensionAbility is terminated. |
+| Value | Description |
+| ---- | ---------------------- |
+| 0    | The ExtensionAbility is being created. |
+| 1    | The ExtensionAbility has been created. |
+| 2    | The ExtensionAbility has established a connection with the client. |
+| 3    | The ExtensionAbility is disconnected from the client. |
+| 4    | The ExtensionAbility is normally destroyed because all clients are disconnected. |
+| 5    | The ExtensionAbility has been destroyed. This covers normal destruction (including that triggered by disconnection of all clients) and abnormal destruction (for example, the process where it resides is killed). |
 
 ### UIExtensionAbility States
 
-| Value  | State                      | Description                  |
-| ---- | -------------------------- | ---------------------- |
-| 0    | ABILITY_STATE_CREATE       | The UIExtensionAbility is being created.     |
-| 1    | ABILITY_STATE_READY        | The UIExtensionAbility has been created.     |
-| 2    | ABILITY_STATE_FOREGROUND   | The UIExtensionAbility is running in the foreground.       |
-| 4    | ABILITY_STATE_BACKGROUND   | The UIExtensionAbility is running in the background.       |
-| 5    | ABILITY_STATE_TERMINATED   | The UIExtensionAbility is terminated.       |
+| Value | Description |
+| ---- | ---------------------- |
+| 0    | The UIExtensionAbility is being created. |
+| 1    | The UIExtensionAbility has been created. |
+| 2    | The UIExtensionAbility is in the foreground. |
+| 4    | The UIExtensionAbility is in the background. |
+| 5    | The UIExtensionAbility has been destroyed. |
 
 ### Ability States
 
-| Value  | State                      | Description                  |
-| ---- | -------------------------- | ---------------------- |
-| 0    | ABILITY_STATE_CREATE       | The ability is being created.     |
-| 1    | ABILITY_STATE_READY        | The ability has been created.     |
-| 2    | ABILITY_STATE_FOREGROUND   | The ability is running in the foreground.       |
-| 3    | ABILITY_STATE_FOCUS        | The ability has gained focus.      |
-| 4    | ABILITY_STATE_BACKGROUND   | The ability is running in the background.       |
-| 5    | ABILITY_STATE_TERMINATED   | The ability is terminated.       |
-| 7    | ABILITY_STATE_CONNECTED    | The background service is connected to the client.|
-| 8    | ABILITY_STATE_DISCONNECTED | The background service is disconnected from the client.|
+| Value | Description |
+| ---- | ---------------------- |
+| 0    | The ability is being created. |
+| 1    | The ability has been created. |
+| 2    | The ability is in the foreground. |
+| 3    | The ability has gained focus. |
+| 4    | The ability is in the background. |
+| 5    | The ability has been destroyed. |
+| 7    | The background service is connected by the client. |
+| 8    | The background service is disconnected from the client. |
 
 ### Ability Types
 
-| Value  | State   | Description                 |
-| ---- | ------- | --------------------- |
-| 0    | UNKNOWN | Unknown type. (System error.)             |
-| 1    | PAGE    | Ability that provides the UI, that is, [UIAbility](js-apis-app-ability-uiAbility.md). |
-| 2    | SERVICE | Ability that provides the background service. (FA model.)|
-| 3    | DATA | Ability that provides the data service. (FA model.)              |
-| 4    | FORM    | Ability that provides the widget service. (FA model.)   |
-| 5    | EXTENSION | Ability that provides the extension service. (stage model.) |
+| Value | Description |
+| ---- | --------------------- |
+| 0    | Unknown type. (System error) |
+| 1    | Ability of the UI type, that is, [UIAbility](js-apis-app-ability-uiAbility.md). |
+| 2    | Ability of the background service type. (FA model) |
+| 3    | Ability of the data type. (FA model) |
+| 4    | Ability of the widget type. (FA model) |
+| 5    | Ability of the extension type. (Stage model) |

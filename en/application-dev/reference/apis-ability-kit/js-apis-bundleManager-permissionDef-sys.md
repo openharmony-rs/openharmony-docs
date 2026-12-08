@@ -3,8 +3,9 @@
 <!--Subsystem: BundleManager-->
 <!--Owner: @wanghang904-->
 <!--Designer: @hanfeng6-->
-<!--Tester: @kongjing2-->
-<!--Adviser: @Brilliantry_Rui-->
+<!--Tester: @memghaiyang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=74dbad5c7db60e1e7acbdd97ecfcb9536c7d7b13 translatedAt=2026-12-07T04:09:19.654Z pushedAt=2026-12-07T07:20:55.560Z nl=1 -->
 
 The module provides permission details defined in the [module.json5](../../quick-start/module-configuration-file.md) file. The information can be obtained using [bundleManager.getPermissionDef](js-apis-bundleManager-sys.md#bundlemanagergetpermissiondef).
 
@@ -26,9 +27,9 @@ import { bundleManager } from '@kit.AbilityKit';
  
 **System API**: This is a system API.
 
-| Name          | Type  | Read-Only| Optional| Description          |
+| Name           | Type   | Read-Only | Optional | Description           |
 | -------------- | ------ | ---- | ---- | -------------- |
-| permissionName | string | Yes  | No  | Name of the permission.  |
-| grantMode      | number | Yes  | No  | [Grant mode of the permission](../../security/AccessToken/app-permission-mgmt-overview.md#authorization-mode). The value **0** means user authorization, and **1** means system authorization.|
-| labelId        | number | Yes  | No  | ID of the permission label.  |
-| descriptionId  | number | Yes  | No  | ID of the permission description.  |
+| permissionName | string | Yes  | No   | Permission name.   |
+| grantMode      | number | Yes  | No   | [Grant mode of the permission](../../security/AccessToken/app-permission-mgmt-overview.md#authorization-mode). The value **0** means user authorization, and **1** means system authorization. |
+| labelId        | number | Yes  | No   | Resource ID of the permission label, used to display the permission name.   |
+| descriptionId  | number | Yes  | No   | Resource ID of the permission description.   |
