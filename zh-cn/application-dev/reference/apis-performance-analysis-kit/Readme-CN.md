@@ -10,7 +10,7 @@
 - ArkTS API<!--performance-analysis-arkts-->
   - [@ohos.hichecker (检测模式)](js-apis-hichecker.md)
   - [@ohos.hidebug (Debug调试)](js-apis-hidebug.md)
-  - [@ohos.hilog (HiLog日志打印)](js-apis-hilog.md)
+  - [@ohos.hilog (hilog日志打印)](js-apis-hilog.md)
   - [@ohos.hiTraceChain (分布式跟踪)](js-apis-hitracechain.md)
   - [@ohos.hiTraceMeter (性能打点)](js-apis-hitracemeter.md)
   - [@ohos.hiviewdfx.FaultLogExtensionAbility (故障延迟通知)](js-apis-hiviewdfx-FaultLogExtensionAbility.md)
