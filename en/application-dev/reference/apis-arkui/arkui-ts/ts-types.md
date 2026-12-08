@@ -1,12 +1,11 @@
 # Basic Types
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @yihao-lin-->
+<!--Owner: @zhou-chaobo-->
 <!--Designer: @piggyguy-->
 <!--Tester: @songyanhong-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=e78000786b6066ce7916b5b0601f1bca3cb44a49 translatedAt=2026-08-17T10:24:59.558Z pushedAt=2026-08-17T12:02:24.585Z -->
+<!-- md-trans-meta sourceCommit=144f253de0bd68f2ac9913ee8e31f60049c83103 translatedAt=2026-12-08T07:01:52.857Z pushedAt=2026-12-08T07:07:58.405Z nl=1 -->
 
 >**NOTE**
 >
@@ -78,6 +77,8 @@ Defines the unit of a length attribute.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
+**Model restriction:** This API can be used only in the stage model.
+
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
 | Type                    | Description                                     |
@@ -90,9 +91,9 @@ type LengthMetrics = import('../api/arkui/Graphics').LengthMetrics
 
 Defines a length attribute.
 
-**Widget capability**: This API can be used in ArkTS widgets since API version 12.
-
 **Atomic service API**: This API can be used in atomic services since API version 12.
+
+**Model restriction:** This API can be used only in the stage model.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -109,6 +110,8 @@ Defines a mixed color.
 **Widget capability**: This API can be used in ArkTS widgets since API version 12.
 
 **Atomic service API**: This API can be used in atomic services since API version 12.
+
+**Model restriction:** This API can be used only in the stage model.
 
 **System capability:** SystemCapability.ArkUI.ArkUI.Full
 
@@ -135,7 +138,7 @@ Defines the types that can be used by input parameters of the string type.
 
 ## Padding
 
-type Padding = { top: Length; right: Length; bottom: Length; left: Length; }
+type Padding = { top?: Length; right?: Length; bottom?: Length; left?: Length; }
 
 Defines the paddings in different directions of a component.
 
@@ -213,7 +216,7 @@ To reference this object, at least one parameter must be passed.
 
 ## EdgeWidths<sup>9+</sup>
 
-type EdgeWidths = { top: Length; right: Length; bottom: Length; left: Length; }
+type EdgeWidths = { top?: Length; right?: Length; bottom?: Length; left?: Length; }
 
 Defines component edge widths for absolute directions.
 
@@ -273,7 +276,7 @@ To reference this object, at least one parameter must be passed.
 
 ## BorderRadiuses<sup>9+</sup>
 
-type BorderRadiuses = { topLeft: Length; topRight: Length; bottomLeft: Length; bottomRight: Length; }
+type BorderRadiuses = { topLeft?: Length; topRight?: Length; bottomLeft?: Length; bottomRight?: Length; }
 
 Defines the corner radius of a component's border.
 
@@ -315,7 +318,7 @@ To reference this object, at least one parameter must be passed.
 
 ## EdgeColors<sup>9+</sup>
 
-type EdgeColors = { top: ResourceColor; right: ResourceColor; bottom: ResourceColor; left: ResourceColor; }
+type EdgeColors = { top?: ResourceColor; right?: ResourceColor; bottom?: ResourceColor; left?: ResourceColor; }
 
 Defines the edge colors of a component.
 
@@ -357,7 +360,7 @@ To reference this object, at least one parameter must be passed.
 
 ## EdgeStyles<sup>9+</sup>
 
-type EdgeStyles = { top: BorderStyle; right: BorderStyle; bottom: BorderStyle; left: BorderStyle; }
+type EdgeStyles = { top?: BorderStyle; right?: BorderStyle; bottom?: BorderStyle; left?: BorderStyle; }
 
 Defines the edge styles of a component.
 
@@ -426,6 +429,7 @@ Defines the maximum and minimum lengths of a component.
 | --------- | ----------------- | ---- | -------- |
 | minLength | [Length](#length) | Yes | Minimum length of the component. |
 | maxLength | [Length](#length) | Yes | Maximum length of the component. |
+
 
 ## Font
 
@@ -565,6 +569,7 @@ Defines the width and height of a component during layout.
 | width  | [Length](#length) | No|Yes  | Width of the component.|
 | height | [Length](#length) | No|Yes  | Height of the component.|
 
+
 ## BorderOptions
 
 Defines border information.
@@ -608,6 +613,7 @@ Constructor of ColorFilter, which creates a color filter with a 4\*5 matrix.
 | ---- | ---- | ---- | ---- |
 | value | number[] | Yes   | Value of the 4\*5 color matrix. [m\*n] is the matrix value at row m and column n. The matrix is row-major. |
 
+
 ## CustomBuilder<sup>8+</sup>
 
 Defines a custom UI content builder for component attribute methods.
@@ -630,7 +636,7 @@ Defines a custom UI content builder. Compared with **CustomBuilder**, this API s
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
-**Parameters**
+**Parameters** 
 
 | Name| Type| Mandatory| Description|
 | ----------- | -------- | ---- | ---------------------------------------- |
@@ -692,6 +698,8 @@ To reference this object, at least one parameter must be passed.
 **Atomic service API**: This API can be used in atomic services since API version 12.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 11.
+
+**Model restriction:** This API can be used only in the stage model.
 
 | Name    | Type                        | Read-Only| Optional  | Description     |
 | ------ | ---------------------------- | -- | -- | ------- |
@@ -910,19 +918,17 @@ Defines the callback with parameters.
 
 Defines divider information.
 
-**Atomic service API**: This API can be used in atomic services since API version 12.
-
 **Model restriction:** This API can be used only in the stage model.
 
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 | Name    | Type                                     | Read-Only| Optional| Description             |
 | ------ | --------------------------------------- |---| -------- |-----------------|
-| strokeWidth  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)  | No | Yes | Width of the divider line.         |
-| color  | [ResourceColor](#resourcecolor) | No | Yes| Color of the divider.        |
-| startMargin | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | No  | Yes | Distance between the divider and the start edge of the menu. |
-| endMargin  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)| No  | Yes | Distance between the divider and the end edge of the menu. |
-| mode<sup>19+</sup>  | [DividerMode](ts-appendix-enums.md#dividermode19)| No  | Yes | Sets the divider mode. |
+| strokeWidth  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)  | No | Yes | Width of the stroke.<br>**Atomic service API**: This API can be used in atomic services since API version 12.         |
+| color  | [ResourceColor](#resourcecolor) | No  | Yes | Color of the stroke.<br>**Atomic service API**: This API can be used in atomic services since API version 12.         |
+| startMargin | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12) | No  | Yes | Distance between the stroke and the start edge of the menu side.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| endMargin  | [LengthMetrics](../js-apis-arkui-graphics.md#lengthmetrics12)| No  | Yes | Distance between the stroke and the end edge of the menu side.<br>**Atomic service API**: This API can be used in atomic services since API version 12. |
+| mode<sup>19+</sup>  | [DividerMode](ts-appendix-enums.md#dividermode19)| No  | Yes | Divider mode.<br>**Atomic service API**: This API can be used in atomic services since API version 19. |
 
 ## ChainWeightOptions<sup>14+</sup>
 
@@ -941,7 +947,7 @@ Defines the layout weight of a component in a chain.
 
 ## Configuration
 
- Defines the color mode and font scale.
+Defines the color mode and font scale.
 
 **Widget capability**: This API can be used in ArkTS widgets since API version 9.
 
@@ -1102,7 +1108,6 @@ Defines optional parameters for accessibility operations of a component, which i
 **System capability**: SystemCapability.ArkUI.ArkUI.Full
 
 <!--Table: 15%; 10%; 10%; 10%; 55%-->
-
 | Name                  | Type   | Read-Only| Optional| Description                                                        |
 | ---------------------- | ------- | ---- | ---- | ------------------------------------------------------------ |
 | scrollStep | number | No| Yes  | Operation step count for an accessibility scroll action triggered by an accessibility gesture. The default value is determined by the component.<br>This setting does not take effect on unsupported components.<br>Currently, the [Slider](ts-basic-components-slider.md) component is supported. This API triggers sliding for the **Slider** component through swipe gestures after the component gains focus. Scrolling distance: scrollStep * [step](ts-basic-components-slider.md#slideroptions). Value range: [1, ([max](ts-basic-components-slider.md#slideroptions) - [min](ts-basic-components-slider.md#slideroptions))/[step](ts-basic-components-slider.md#slideroptions)]. The default value is **1**. Out-of-range values fall back to **1**. For non-integer values within the valid range, the value is rounded down to the nearest integer.<br>|
