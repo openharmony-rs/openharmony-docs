@@ -1,4 +1,4 @@
-# ohos-window CLI工具
+# 窗口管理命令（ohos-window）
 <!--Kit: ArkUI-->
 <!--Subsystem: Window-->
 <!--Owner: @JUGaaab-->
