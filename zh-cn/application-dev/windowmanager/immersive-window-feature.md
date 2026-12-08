@@ -600,3 +600,7 @@ interface AvoidAreaInsets {
            }
          }
          ```
+
+## 相关资源
+
+- [窗口沉浸式适配Skill](https://matrix.openharmony.cn/#/skillSquare/details?id=6ae959c96165890296d71d69)
