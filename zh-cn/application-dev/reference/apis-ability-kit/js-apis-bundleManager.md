@@ -1699,7 +1699,7 @@ getLaunchWantForBundleSync(bundleName: string, userId?: number): Want
 
 根据给定的包名和用户ID，获取用于启动应用程序的Want参数。适用于需要程序化启动指定应用的场景，例如在企业设备管理工具中批量启动应用、或在跨用户环境中拉起其他用户下的应用。
 
-**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED；当查询其他用户下的应用信息且调用方为三方应用时，还需要申请ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS
+**需要权限：** ohos.permission.GET_BUNDLE_INFO_PRIVILEGED 或 (ohos.permission.GET_BUNDLE_INFO_PRIVILEGED 和 ohos.permission.INTERACT_ACROSS_LOCAL_ACCOUNTS)
 
  - 获取用于启动当前用户下的应用程序所需的Want参数时，需要申请权限ohos.permission.GET_BUNDLE_INFO_PRIVILEGED。
 
