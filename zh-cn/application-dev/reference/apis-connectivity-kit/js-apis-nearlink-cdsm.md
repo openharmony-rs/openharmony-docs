@@ -188,7 +188,7 @@ try {
 
 offCdsmInfoChange(callback?: Callback&lt;CdsmInfo&gt;): void
 
-取消订阅远端设备合作设备集合信息变化事件。使用callback异步回调。
+取消订阅远端设备合作设备集合信息变化事件。
 
 **起始版本：** 26.0.0
 

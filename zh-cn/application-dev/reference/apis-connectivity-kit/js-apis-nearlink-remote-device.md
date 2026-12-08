@@ -190,7 +190,7 @@ import { remoteDevice } from '@kit.ConnectivityKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let onPairingStateEvent:(data: remoteDevice.PairingStateParam) => void = (data: remoteDevice.PairingStateParam) => {
-  console.info('onPairingStateChange addr: ' + data.address + 'state:' + data.state);
+  console.info('onPairingStateChange addr: ' + data.address + ',state: ' + data.state);
 };
 try {
   remoteDevice.onPairingStateChange(onPairingStateEvent);
@@ -440,7 +440,7 @@ try {
 
 startPairing(): Promise&lt;void&gt;
 
-发起与远端设备的配对。使用Promise异步回调。发起配对后，将依据本端与远端设备的输入输出能力标识（即设备是否具备显示、键盘输入等能力）弹出不同类型的弹窗，需使用者进一步确认。
+发起与远端设备的配对。使用Promise异步回调。发起配对后，将依据本端设备与远端设备的输入输出能力标识（即设备是否具备显示、键盘输入等能力）弹出不同类型的弹窗，需用户进一步确认。
 
 **起始版本：** 26.0.0
 
@@ -829,7 +829,7 @@ try {
 | CONNECTION_REMOTE_DISCONNECT | 3 | 表示远端设备主动断连。 |
 | CONNECTION_FAIL_ACB_CONNECTION | 4 | 表示ACB连接失败（可能因为远端设备关闭、设备距离过远）。 |
 | CONNECTION_FAIL_SERVICE_DISCOVERY | 5 | 表示服务发现失败（可能服务发现超时）。 |
-| CONNECTION_FAIL_NO_AVAILABLE_SERVICE | 6 | 表示没有可连接/可用的profile。 |
+| CONNECTION_FAIL_NO_AVAILABLE_SERVICE | 6 | 表示没有可连接/可用的服务。 |
 | CONNECTION_FAIL_CONNECTION_NUM_LIMITED | 7 | 表示连接数超出限制。 |
 
 
