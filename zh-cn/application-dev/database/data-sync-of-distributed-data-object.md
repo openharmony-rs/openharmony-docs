@@ -338,7 +338,7 @@ export default class EntryAbility extends UIAbility {
       hilog.info(DOMAIN, TAG, `status change, sessionId:  ${sessionId}`);
       hilog.info(DOMAIN, TAG, `status change, networkId:  ${networkId}`);
       if (status === 'restored') { // 收到'restored'的状态通知表示已恢复发起端保存的数据
-        hilog.info(DOMAIN, TAG, `title: ${dataObject['title']}, text: ${dataObject['text']}`);
+        hilog.info(DOMAIN, TAG, `object restored`);
         AppStorage.setOrCreate('mainTitle', dataObject['mainTitle']);
         AppStorage.setOrCreate('textContent', dataObject['textContent']);
         AppStorage.setOrCreate('imageUriArray', dataObject['imageUriArray']);
