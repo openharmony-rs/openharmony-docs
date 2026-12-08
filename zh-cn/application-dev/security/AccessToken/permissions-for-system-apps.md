@@ -9298,6 +9298,20 @@
 
 **起始版本**：26.1.0
 
+## ohos.permission.ACCESS_CLOUD_DISK_INFO
+
+允许系统文件管理类应用通过网盘管理服务获取应用注册的同步根目录。
+
+**权限级别**：system_basic
+
+**授权方式**：系统授权（system_grant）
+
+**是否支持证书授权**：true
+
+**支持设备**：General
+
+**起始版本**：21
+
 ## ohos.permission.vehicle.FACTORYRESET_WRITE_CONFIG
 
 允许应用将车辆恢复出厂设置。
