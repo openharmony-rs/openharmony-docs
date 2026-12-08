@@ -606,9 +606,9 @@ static napi_value SetFileSyncStates(napi_env env, napi_callback_info info)
 <!-- @[get_file_sync_states](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/CloudDisk/entry/src/main/cpp/napi_init.cpp) -->
 
 ``` C++
-// 释放内存：入参转换的NAPI侧数组、网盘服务返回的查询结果与入参路径字符串
+// 释放内存：入参转换的NAPI侧数组与网盘服务返回的查询结果
 static void ReleaseGetFileSyncStatesMemory(CloudDisk_PathInfo* paths, size_t arraySize,
-                                           CloudDisk_ResultList* resultLists, size_t resultCount, char* path)
+                                           CloudDisk_ResultList* resultLists, size_t resultCount)
 {
     // 释放转换过程中申请的内存
     if (paths != nullptr) {
@@ -624,7 +624,6 @@ static void ReleaseGetFileSyncStatesMemory(CloudDisk_PathInfo* paths, size_t arr
         }
         delete[] resultLists;
     }
-    delete[] path;
 }
 
 static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
@@ -665,9 +664,10 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         LOGI("OH_CloudDisk_GetFileSyncStates success, resultCount: %{public}zu.", resultCount);
     }
 
-    // 失败或无结果时返回null（入参转换内存仍需释放）
+    delete[] path;
+
+    // 失败或无结果时返回null
     if (ret != CLOUD_DISK_OK || resultCount == 0 || !resultLists) {
-        ReleaseGetFileSyncStatesMemory(paths, arraySize, resultLists, resultCount, path);
         napi_value nullVal;
         napi_get_null(env, &nullVal);
         return nullVal;
@@ -680,8 +680,8 @@ static napi_value GetFileSyncStates(napi_env env, napi_callback_info info)
         napi_value resultValue = ParseNapiResultList(env, &resultLists[i]);
         napi_set_element(env, jsArray, i, resultValue);
     }
-    // 释放内存：查询结果、入参转换数组与入参路径字符串
-    ReleaseGetFileSyncStatesMemory(paths, arraySize, resultLists, resultCount, path);
+    // 释放内存：查询结果与入参转换数组
+    ReleaseGetFileSyncStatesMemory(paths, arraySize, resultLists, resultCount);
 
     return jsArray;
 }
