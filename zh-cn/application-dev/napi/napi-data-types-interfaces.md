@@ -179,6 +179,10 @@ napi_microtask_scope是OpenHarmony Node-API组件扩展能力，用于限制微�
 
 **提示：** `napi_strong_ref`与`napi_ref`相比，具有更高的创建效率，但支持的功能受限（如：不支持强弱引用转换等）。
 
+**napi_callsite_info（扩展能力）**
+
+调用点信息句柄，用于缓存属性访问的对象结构信息以加速后续属性读写。每个不同的调用点应创建独立的`napi_callsite_info`句柄，同一句柄可跨多次调用复用，但不可跨线程使用。
+
 **napi_sendable_ref（扩展能力）**
 
 指向`napi_value`，允许调用者管理Sendable ArkTS对象的生命周期，并支持跨ArkTS线程操作`napi_sendable_ref`。
@@ -267,7 +271,7 @@ typedef enum {
 
 ### 线程安全任务优先级
 
-napi提供了线程安全任务的优先级，底层任务队列中的任务会根据其优先级被依次执行, 优先级的定义如下：
+napi提供了线程安全任务的优先级，底层任务队列中的任务会根据其优先级被依次执行，优先级的定义如下：
 
 ```c
 typedef enum {
@@ -586,6 +590,10 @@ Node-API接口在Node.js提供的原生模块基础上扩展，目前支持部�
 | napi_delete_strong_sendable_reference | 删除Sendable强引用。 |
 | napi_get_strong_sendable_reference_value | 根据Sendable强引用获取其关联的ArkTS对象值。 |
 | napi_throw_business_error | 抛出一个带文本信息的ArkTS Error，其错误对象的code属性类型为number。 |
+| napi_create_callsite_info | 创建调用点信息句柄，用于缓存属性访问信息。 |
+| napi_delete_callsite_info | 删除调用点信息句柄，释放关联的缓存资源。 |
+| napi_get_property_with_callsite_info | 使用调用点信息快速获取对象属性值。 |
+| napi_set_property_with_callsite_info | 使用调用点信息快速设置对象属性值。 |
 | napi_get_global_handle_count | 遍历并获取global handle数量。 |
 | napi_open_microtask_scope | 打开微任务作用域，限制微任务的执行。 |
 | napi_close_microtask_scope | 关闭微任务作用域，并同步执行作用域打开期间累积的微任务。 |
@@ -915,6 +923,40 @@ napi_status napi_get_strong_sendable_reference_value(napi_env env,
 napi_status napi_throw_business_error(napi_env env,
                                       int32_t errorCode,
                                       const char* msg);
+```
+
+**napi_create_callsite_info**
+
+```c
+napi_status napi_create_callsite_info(napi_env env, napi_callsite_info* result);
+```
+
+**napi_delete_callsite_info**
+
+```c
+napi_status napi_delete_callsite_info(napi_env env, napi_callsite_info info);
+```
+
+**napi_get_property_with_callsite_info**
+
+```c
+napi_status napi_get_property_with_callsite_info(napi_env env,
+                                                 napi_value object,
+                                                 napi_value key,
+                                                 napi_callsite_info info,
+                                                 napi_value* result,
+                                                 bool* hit);
+```
+
+**napi_set_property_with_callsite_info**
+
+```c
+napi_status napi_set_property_with_callsite_info(napi_env env,
+                                                 napi_value object,
+                                                 napi_value key,
+                                                 napi_value value,
+                                                 napi_callsite_info info,
+                                                 bool* hit);
 ```
 
 **napi_get_global_handle_count**
