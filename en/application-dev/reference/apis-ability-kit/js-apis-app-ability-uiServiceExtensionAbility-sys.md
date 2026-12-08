@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c; @xuzhihao666-->
 <!--Designer: @xhz-sz-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=650803b1fa576dbf2144b7c991efd4398d52b615 translatedAt=2026-12-07T03:30:33.160Z pushedAt=2026-12-08T11:56:14.695Z nl=1 -->
 
 UIServiceExtensionAbility provides extended capabilities related to the floating window component. It inherits from [ExtensionAbility](js-apis-app-ability-extensionAbility.md). It is mainly used to provide services with UIs for third-party applications.
 
@@ -42,7 +43,7 @@ import { UIServiceExtensionAbility } from '@kit.AbilityKit';
 
 onCreate(want: Want): void
 
-Called to initialize the service logic.
+[UIServiceExtensionContext](js-apis-inner-application-uiserviceExtensionContext-sys.md) lifecycle creation callback, used to execute initial business logic operations.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
@@ -92,7 +93,7 @@ import { UIServiceExtensionAbility, Want} from '@kit.AbilityKit';
 
 class UIServiceExt extends UIServiceExtensionAbility {
   onRequest(want: Want, startId: number) {
-    console.info('onRequest, want:' + want.abilityName + ', startId:' + startId);
+    console.info(`onRequest, want: ${want.abilityName}, startId: ${startId}`);
   }
 }
 ```
@@ -123,7 +124,7 @@ import { UIServiceExtensionAbility, Want, common} from '@kit.AbilityKit';
 
 class UIServiceExt extends UIServiceExtensionAbility {
   onConnect(want: Want, proxy: common.UIServiceHostProxy){
-    console.info('onConnect, want:' + want.abilityName + '');
+    console.info(`onConnect, want: ${want.abilityName}`);
   }
 }
 ```
@@ -153,7 +154,7 @@ import { UIServiceExtensionAbility, Want, common } from '@kit.AbilityKit';
 
 class UIServiceExt extends UIServiceExtensionAbility {
   onDisconnect(want: Want, proxy: common.UIServiceHostProxy) {
-    console.info('onDisconnect, want: ${want.abilityName}');
+    console.info(`onDisconnect, want: ${want.abilityName}`);
   }
 }
 ```
@@ -163,7 +164,7 @@ class UIServiceExt extends UIServiceExtensionAbility {
 
 onWindowWillCreate(config: window.ExtensionWindowConfig): void
 
-Called when a window will be created for the [UIServiceExtensionAbility](js-apis-app-ability-uiServiceExtensionAbility-sys.md). Through **window.ExtensionWindowConfig** in the callback, the foreground application sends the parameters for creating the window to the [UIServiceExtensionAbility](js-apis-app-ability-uiServiceExtensionAbility-sys.md).
+Called before the window of the [UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md) is created. The foreground application passes the window creation parameters back to the [UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md) service through window.ExtensionWindowConfig.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
@@ -192,7 +193,7 @@ class UIServiceExt extends UIServiceExtensionAbility {
 
 onWindowDidCreate(window: window.Window): void
 
-Called when a window is created for the [UIServiceExtensionAbility](js-apis-app-ability-uiServiceExtensionAbility-sys.md). Through this callback, the [UIServiceExtensionAbility](js-apis-app-ability-uiServiceExtensionAbility-sys.md) passes the created window object to the foreground application.
+Called after the [UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md) is created. After the [UIServiceExtension](js-apis-app-ability-uiServiceExtensionAbility-sys.md) service successfully creates the window, it passes the created window object to the foreground application through the [onWindowDidCreate](#onwindowdidcreate) callback.
 
 **System capability**: SystemCapability.Ability.AbilityRuntime.Core
 
@@ -267,3 +268,4 @@ class ServiceExt extends UIServiceExtensionAbility {
   }
 }
 ```
+

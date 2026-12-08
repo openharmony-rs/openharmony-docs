@@ -2,10 +2,11 @@
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
-<!--Owner: @yuhong35-->
+<!--Owner: @liusu23-->
 <!--Designer: @xukeke-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @hid12719688-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=d04b5651199f699f2b92195a9c339d1d07346f85 translatedAt=2026-12-07T03:32:04.996Z pushedAt=2026-12-08T12:00:34.509Z nl=1 -->
 
 The module provides capabilities for vertical panel management. Currently, it only supports launching the vertical panel for application selection.
 
@@ -27,9 +28,8 @@ import { verticalPanelManager } from '@kit.AbilityKit';
 
 startVerticalPanel(context: common.UIAbilityContext, wantParam: Record\<string, Object>, panelConfig: PanelConfig, panelStartCallback: PanelStartCallback): Promise\<void>
 
-Launches a vertical panel for selecting a target application to start. This API must be called when the caller (source application) is running in the foreground. This API uses a promise to return the result.
-
-As shown in the figure below, the source application ([sourceAppInfo](#panelconfig)), which is currently displayed on the screen, calls **startVerticalPanel** via an intermediary application (the launcher application) to launch the vertical panel. After the user manually selects the target application, the source and target applications automatically enter a split-screen layout.
+When an application is running in the foreground, developers can launch the vertical domain application panel through this API to select the target application to start. This API uses a promise to return the result.<br>
+As shown in the figure below, the source application ([sourceAppInfo](#panelconfig)), which is currently displayed on the screen, calls **startVerticalPanel** via an intermediary application (the launcher application) to bring up the application selection dialog box. After the user manually selects the target application, the source application and the target application are automatically displayed in split-screen mode.
 
 ![app-startverticalpanel-procedure](../figures/image-verticalpanelmanager-startverticalpanel.png)
 
@@ -48,9 +48,9 @@ As shown in the figure below, the source application ([sourceAppInfo](#panelconf
 
 **Return value**
 
-| Name| Description|
+| Type | Description |
 | -------- |  -------- |
-| Promise\<void> | Promise that returns no value.|
+| Promise\<void> | Promise that returns no value. |
 
 **Error codes**
 
@@ -60,7 +60,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | -------- | -------- |
 | 202 | The application is not a system application. |
 | 16000050 | Failed to connect to the system service or system server handle failed. |
-| 16000135 | The main window of this ability of this context does not exits. |
+| 16000135 | The main window of this ability of this context does not exist. |
 
 **Example**
 
@@ -118,7 +118,7 @@ struct Index {
     // Param[3] PanelStartCallback
     let callback: verticalPanelManager.PanelStartCallback = {
       onError: (code: number, name: string, message: string): void => {
-        console.info(`startVerticalPanel onError code ${code} name: ${name} message: ${message}`);
+        console.error(`startVerticalPanel onError code ${code} name: ${name} message: ${message}`);
       },
       onResult: (result: common.AbilityResult): void => {
         console.info(`startVerticalPanel onResult result ${JSON.stringify(result)}`);
@@ -132,10 +132,10 @@ struct Index {
           console.info(`call startVerticalPanel end`);
         })
         .catch((error: BusinessError) => {
-          console.error(`call startVerticalPanel promise catch error : ${error}`);
+          console.error(`call startVerticalPanel promise catch error. Code: ${error.code}, message: ${error.message}`);
         });
     } catch (error) {
-      console.error(`call startVerticalPanel catch error : ${error}`);
+      console.error(`call startVerticalPanel catch error. Code: ${error.code}, message: ${error.message}`);
     }
   }
 }
@@ -152,7 +152,7 @@ Describes the configuration parameters of the vertical panel.
 | type | [VerticalType](#verticaltype) | No| No| Type of the vertical panel.|
 | sourceAppInfo | Record<string, string> | No| No| Information about the source application, including its bundle name, module name, ability name, window ID, and screen mode. When a target application is selected and started from the vertical panel, it automatically forms a split-screen layout with the source application.|
 
-## VerticalType 
+## VerticalType
 
 Enumerates the types of vertical panels that can be launched.
 
@@ -196,11 +196,13 @@ type OnErrorFn = (code: number, name: string, message: string) => void
 **Example**
 
 ```ts
+import { common, verticalPanelManager } from '@kit.AbilityKit';
+
 let callback: verticalPanelManager.PanelStartCallback = {
   onError: (code: number, name: string, message: string): void => {
-    console.info(`startVerticalPanel onError code ${code} name: ${name} message: ${message}`);
+    console.error(`startVerticalPanel onError code ${code} name: ${name} message: ${message}`);
   },
-  onResult: (result: common.AbilityResult):void => {
+  onResult: (result: common.AbilityResult): void => {
     console.info(`startVerticalPanel onResult result ${JSON.stringify(result)}`);
   },
 }
@@ -223,11 +225,13 @@ type OnResultFn = (parameter: AbilityResult) => void
 **Example**
 
 ```ts
+import { common, verticalPanelManager } from '@kit.AbilityKit';
+
 let callback: verticalPanelManager.PanelStartCallback = {
   onError: (code: number, name: string, message: string): void => {
-    console.info(`startVerticalPanel onError code ${code} name: ${name} message: ${message}`);
+    console.error(`startVerticalPanel onError code ${code} name: ${name} message: ${message}`);
   },
-  onResult: (result: common.AbilityResult):void => {
+  onResult: (result: common.AbilityResult): void => {
     console.info(`startVerticalPanel onResult result ${JSON.stringify(result)}`);
   },
 }
@@ -245,4 +249,4 @@ let callback: verticalPanelManager.PanelStartCallback = {
 | SOURCE_APP_MODULE_NAME | string | 'moduleName' | Constant string **moduleName**, which indicates the module name of the source application. It can be used as a key in [sourceAppInfo](#panelconfig).|
 | SOURCE_APP_ABILITY_NAME | string | 'abilityName' | Constant string **abilityName**, which indicates the ability name of the source application. It can be used as a key in [sourceAppInfo](#panelconfig).|
 | SOURCE_APP_WINDOW_ID | string | 'windowId' | Constant string **windowId**, which indicates the window ID of the source application. It can be used as a key in [sourceAppInfo](#panelconfig).|
-| SOURCE_APP_SCREEN_MODE | string | 'screenMode' | Constant string **screenMode**, which indicates the screen mode of the source application. Currently, the vertical panel can be launched successfully only when the value is **1**. It can be used as a key in [sourceAppInfo](#panelconfig).|
+| SOURCE_APP_SCREEN_MODE | string | 'screenMode' | Constant string **screenMode**, which indicates the screen mode of the source application. Currently, the vertical domain application panel can be launched successfully only when the value is **1**. It can be used as a key in [sourceAppInfo](#panelconfig). |

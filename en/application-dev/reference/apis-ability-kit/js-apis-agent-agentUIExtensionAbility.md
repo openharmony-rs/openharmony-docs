@@ -1,4 +1,4 @@
-# @ohos.app.ability.AgentUIExtensionAbility (UI-Enabled Agent Extension Component)
+# @ohos.app.agent.AgentUIExtensionAbility (UI-based Agent Extension Component)
 
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -6,13 +6,13 @@
 <!--Designer: @li-weifeng2024-->
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=e01350d88b673bbd3dab4c76e0fbd0aea5a52870 translatedAt=2026-08-13T13:21:19.319Z pushedAt=2026-08-14T08:28:39.276Z -->
+<!-- md-trans-meta sourceCommit=74f3464c7ef1e27ca2f01f452c50ecb77790f261 translatedAt=2026-12-07T02:53:18.386Z pushedAt=2026-12-08T09:13:41.421Z nl=1 -->
 
-AgentUIExtensionAbility inherits from [UIExtensionAbility](js-apis-app-ability-uiExtensionAbility.md) and provides developers with the capability to display the on-device Agent UI.
+AgentUIExtensionAbility inherits from [ohos.app.ability.UIExtensionAbility (UI-based ExtensionAbility Component)](js-apis-app-ability-uiExtensionAbility.md) and provides developers with access to the device side Agent UI display capability.
 
-[AgentExtensionAbility](./js-apis-app-agent-agentExtensionAbility.md) provides the agent extension capability. AgentUIExtensionAbility must run in the same process as AgentExtensionAbility and does not support running independently.
+[ohos.app.agent.AgentExtensionAbility (Agent Extension Component)](./js-apis-app-agent-agentExtensionAbility.md) provides the agent extension capability. AgentUIExtensionAbility must run in the same process as AgentExtensionAbility and does not support running independently.
 
-For details about the inheritance relationships of various abilities, see [Inheritance Relationship](./js-apis-app-ability-ability.md#ability-inheritance-relationship).
+For details about the inheritance relationship of each ability, see [Inheritance Relationship of Ability](./js-apis-app-ability-ability.md#ability-inheritance-relationship).
 
 > **NOTE**
 >
@@ -25,7 +25,6 @@ For details about the inheritance relationships of various abilities, see [Inher
 ## Constraints
 
 - A caller can start a maximum of five AgentUIExtensionAbility instances from the same provider at the same time.
-
 - Neither the windows nor the ArkUI components in AgentUIExtensionAbility are allowed to create subwindows, nor are they supported for display in subwindows.
 
 ## Modules to Import
@@ -36,6 +35,8 @@ import { AgentUIExtensionAbility } from '@kit.AbilityKit';
 
 ## AgentUIExtensionAbility
 
-AgentUIExtensionAbility inherits from [UIExtensionAbility](js-apis-app-ability-uiExtensionAbility.md) and provides developers with the capability to display on-device Agent UI. For example, when an Agent developer wants to display the result returned by the Agent in another app, they can integrate AgentUIExtensionAbility to provide the capability of displaying an embedded pop-up window.
+AgentUIExtensionAbility inherits from [ohos.app.ability.UIExtensionAbility (UI-based ExtensionAbility Component)](js-apis-app-ability-uiExtensionAbility.md) and provides developers with access to the device side Agent UI display capability. For example, when an Agent developer wants to display the result returned by the Agent in another app, they can integrate AgentUIExtensionAbility to provide the capability of displaying an embedded pop-up window.
 
 **System capability:** SystemCapability.Ability.AgentRuntime.Core
+
+**Atomic service API**: This API can be used in atomic services since API version 24.

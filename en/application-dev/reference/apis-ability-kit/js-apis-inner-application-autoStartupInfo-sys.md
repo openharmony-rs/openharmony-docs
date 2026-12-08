@@ -3,8 +3,10 @@
 <!--Subsystem: Ability-->
 <!--Owner: @dsz2025-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=a25f23f63f302873dc43f20e41915285e52f064b translatedAt=2026-12-07T04:30:14.184Z pushedAt=2026-12-08T12:24:04.677Z nl=2 -->
+
 The module defines information about the application component that automatically starts upon system boot.
 
 > **NOTE**

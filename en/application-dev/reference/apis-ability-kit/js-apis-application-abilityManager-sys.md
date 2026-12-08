@@ -4,14 +4,15 @@
 <!--Subsystem: Ability-->
 <!--Owner: @dsz2025-->
 <!--Designer: @ccllee1-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=249c9154cca3bfd8d247bc281ba57ee999bfbe43 translatedAt=2026-12-07T03:43:48.790Z pushedAt=2026-12-08T12:06:39.664Z nl=1 -->
 
 The AbilityManager module provides APIs for obtaining, adding, and modifying ability running information and state information.
 
 > **NOTE**
 >
-> The APIs of this module are supported since API version 8 and deprecated since API version 9. You are advised to use [@ohos.app.ability.abilityManager](js-apis-app-ability-abilityManager-sys.md) instead. Newly added APIs will be marked with a superscript to indicate their earliest API version. 
+> The APIs of this module are supported since API version 8 and deprecated since API version 9. You are advised to use [@ohos.app.ability.abilityManager](js-apis-app-ability-abilityManager-sys.md) instead. Newly added APIs will be marked with a superscript to indicate their earliest API version.  
 > The APIs of this module are system APIs and cannot be called by third-party applications.
 
 ## Modules to Import
@@ -40,7 +41,7 @@ Enumerates the ability states.
 
 updateConfiguration(config: Configuration, callback: AsyncCallback\<void>): void
 
-Updates the configuration. This API uses an asynchronous callback to return the result.
+Updates the configuration by passing in the configuration items to be modified. This API uses an asynchronous callback to return the result.
 
 **Permission required**: ohos.permission.UPDATE_CONFIGURATION
 
@@ -51,13 +52,14 @@ Updates the configuration. This API uses an asynchronous callback to return the 
 | Name       | Type                                      | Mandatory  | Description            |
 | --------- | ---------------------------------------- | ---- | -------------- |
 | config    | [Configuration](js-apis-application-configuration.md)   | Yes   | New configuration.|
-| callback  | AsyncCallback\<void>                   | Yes   | Callback used to return the result. If the configuration is updated, **err** is undefined; otherwise, **err** is an error object.     |
+| callback  | AsyncCallback\<void>                   | Yes    | Callback invoked when the configuration is updated. If the update succeeds, err is undefined; otherwise, err is an error object.      |
 
 **Example**
 
 ```ts
 import abilityManager from '@ohos.application.abilityManager';
 import { Configuration } from '@ohos.application.Configuration';
+import { BusinessError } from '@ohos.base';
 
 let config: Configuration = {
   language: 'chinese' 
@@ -72,7 +74,7 @@ abilityManager.updateConfiguration(config, () => {
 
 updateConfiguration(config: Configuration): Promise\<void>
 
-Updates the configuration. This API uses a promise to return the result.
+Updates the configuration by passing in the configuration items to be modified. This API uses a promise to return the result.
 
 **Permission required**: ohos.permission.UPDATE_CONFIGURATION
 

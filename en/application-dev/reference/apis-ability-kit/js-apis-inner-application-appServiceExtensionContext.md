@@ -1,10 +1,11 @@
 # AppServiceExtensionContext (ExtensionAbility Context for Application Background Services)
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
-<!--Owner: @yewei0794-->
+<!--Owner: @xialiangwei-->
 <!--Designer: @jsjzju-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=b33c416f2dabc1fc4149b71a7ef553e301b3c3cc translatedAt=2026-12-07T04:28:35.604Z pushedAt=2026-12-08T12:22:22.379Z nl=1 -->
 
 The AppServiceExtensionContext module provides the context environment for the [AppServiceExtensionAbility](../apis-ability-kit/js-apis-app-ability-appServiceExtensionAbility.md). It inherits from [ExtensionContext](js-apis-inner-application-extensionContext.md).
 
@@ -177,8 +178,8 @@ const TAG: string = '[AppServiceExtensionAbility]';
 export default class AppServiceExtension extends AppServiceExtensionAbility {
   connection: number = 0;
 
-  onCreate(localWant: Want) {
-    let want: Want = {
+  onCreate(want: Want) {
+    let wantInfo: Want = {
       bundleName: 'com.example.myapp',
       abilityName: 'MyAbility'
     };
@@ -197,7 +198,7 @@ export default class AppServiceExtension extends AppServiceExtensionAbility {
 
 
     try {
-      this.connection = this.context.connectServiceExtensionAbility(want, callback);
+      this.connection = this.context.connectServiceExtensionAbility(wantInfo, callback);
     } catch (paramError) {
       commRemote = null;
       // Process input parameter errors.
@@ -232,7 +233,7 @@ Disconnects this AppServiceExtensionAbility from a ServiceExtensionAbility. This
 
 | Name| Type| Mandatory| Description|
 | -------- | -------- | -------- | -------- |
-| connection | number | Yes| Connection ID returned by [connectServiceExtensionAbility](#connectserviceextensionability).|
+| connection | number | Yes | Connection ID returned by [connectServiceExtensionAbility](#connectserviceextensionability). |
 
 **Return value**
 

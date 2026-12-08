@@ -6,7 +6,7 @@
 <!--Designer: @linshuqing; @hehehe-li-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=770bd4ac52fd8abe00521a11eac44381dda0dea5 translatedAt=2026-10-09T10:39:00.076Z pushedAt=2026-10-10T08:54:44.682Z -->
+<!-- md-trans-meta sourceCommit=f96c4f9a48ffd3eee7be9c0f95d43dab25df0fb7 translatedAt=2026-12-07T02:27:01.594Z pushedAt=2026-12-08T06:41:08.430Z nl=1 -->
 
 > **NOTE**
 >
@@ -24,18 +24,21 @@ The input parameter is incorrect.
 
 **Possible Causes**
 
-1. The value of **tokenId** is **0**.
-2. The permission name is empty or exceeds 256 characters.
-3. The **flag** value in the permission authorization or revocation request is invalid.
-4. The parameters specified for registering a listener are incorrect.
-5. The specified context does not belong to the current application.
-6. The requested permissions do not belong to the same permission group.
-7. The requested permissions include permissions that are not declared by the application.
-8. The type of the requested global switch is invalid.
-9. The specified permission is not [a user_grant permission](../../security/AccessToken/permissions-for-all-user.md).
-10. The number of array members exceeds 1024 or all members are invalid.
-11. The start time and end time of the permission usage record to be viewed are invalid.
-12. The specified permission is not declared in the application.
+- The value of **tokenId** is **0**.
+- The permission name is empty or exceeds 256 characters.
+- The **flag** value in the permission authorization or revocation request is invalid.
+- The parameters specified for registering a listener are incorrect.
+- The specified context does not belong to the current application.
+- The requested permissions do not belong to the same permission group.
+- The requested permissions include permissions that are not declared by the application.
+- The type of the requested global switch is invalid.
+- The specified permission is not [a user_grant permission](../../security/AccessToken/permissions-for-all-user.md).
+- The number of array members exceeds 1024 or all members are invalid.
+- The start time and end time of the permission usage record to be viewed are invalid.
+- The specified permission is not declared in the application.
+<!--Del-->
+- The specified sub-identity profile identifier is not an integer greater than 0, does not exist, or does not belong to the current user.
+<!--DelEnd-->
 
 **Solution**
 
@@ -60,6 +63,8 @@ This error code is returned when the specified tokenId does not exist or the cor
 **Solution**
 
 Check the input parameter and confirm that the **tokenId** is the identity of the target application.
+
+<!--DelEnd-->
 
 <!--Del-->
 ## 12100003 Permission Not Exist
@@ -95,8 +100,12 @@ This error code is returned when the APIs are not called in the required pairing
 
 **Possible Causes**
 
-1. The current API is repeatedly called with the same input parameters before the pairing relationship is released.
-2. One of the listener APIs that must be used in pairs is independently called.
+- The current API is repeatedly called with the same input parameters before the pairing relationship is released.
+- One of the listener APIs that must be used in pairs is independently called.
+<!--Del-->
+- When the permission usage record switch status of the current user is queried, the interface for setting the permission usage record switch status of the current user is not called together.
+- When the permission dialog switch status of the current user is queried, the interface for setting the permission dialog switch status of the current user is not called together.
+<!--DelEnd-->
 
 **Solution**
 
@@ -105,12 +114,18 @@ Check whether the current API is used with its matching API:
 - The listener registration API and the listener unregistration API must be used together: after the listener registration API is called, the listener registration API cannot be called again with the same input parameters before the corresponding listener unregistration API is called; the listener unregistration API can be called only after the corresponding listener registration API is called.
 <!--Del-->
 - The API for starting recording and the API for stopping recording must be used together: after the API for starting recording is called, the API for starting recording cannot be called again with the same input parameters before the corresponding API for stopping recording is called; the API for stopping recording can be called only after the corresponding API for starting recording is called.
+- The interface for querying the permission usage record switch status of the current user and the interface for setting the permission usage record switch status of the current user must be used together.
+- The interface for querying the permission dialog switch status of the current user and the interface for setting the permission dialog switch status of the current user must be used together.
 <!--DelEnd-->
 
 Related APIs:
 <!--Del-->
 - Start using a permission: [privacyManager.startUsingPermission](js-apis-privacyManager-sys.md#privacymanagerstartusingpermission)
 - Stop using a permission: [privacyManager.stopUsingPermission](js-apis-privacyManager-sys.md#privacymanagerstopusingpermission)
+- Setting the permission usage record switch status of the current user: [privacyManager.setPermissionUsedRecordToggleStatus](js-apis-privacyManager-sys.md#privacymanagersetpermissionusedrecordtogglestatus18)
+- Querying the permission usage record switch status of the current user: [privacyManager.getPermissionUsedRecordToggleStatus](js-apis-privacyManager-sys.md#privacymanagergetpermissionusedrecordtogglestatus18)
+- Setting the permission dialog switch status of the current user: [setPermissionRequestToggleStatus](js-apis-abilityAccessCtrl-sys.md#setpermissionrequesttogglestatus12)
+- Querying the permission dialog switch status of the current user: [getPermissionRequestToggleStatus](js-apis-abilityAccessCtrl-sys.md#getpermissionrequesttogglestatus12)
 - Subscribe to the permission usage state change event: [privacyManager.on](js-apis-privacyManager-sys.md#privacymanageron)
 - Unsubscribe from the permission usage state change event: [privacyManager.off](js-apis-privacyManager-sys.md#privacymanageroff)
 <!--DelEnd-->
@@ -137,25 +152,29 @@ The number of registered listeners exceeds the system limit of 200.
 Release unused listeners in a timely manner.
 
 <!--Del-->
-## 12100006 Permission Granting or Revocation Not Supported
+## 12100006 Operation Not Allowed
 
 **Error Message**
 
-The specified application does not support the permissions granted or ungranted as specified.
+Operation not allowed.
 
 **Description**
 
-The specified application cannot be granted or revoked the specified permission.
+This error code is returned when the called operation does not meet the execution conditions of the current scenario.
 
 **Possible Causes**
 
-1. The specified **tokenId** is the identity of a remote device. Distributed granting and revocation are not yet supported.
-2. The specified **tokenId** belongs to a sandbox application, which is not allowed to request the specified permission.
+1. In the scenario of granting, revoking authorization, or querying permission flags, the input tokenId is the identity identifier of a remote device, or the specified application is a sandbox application that does not support this operation.
+2. In the scenario of setting the permission dialog switch for the current user, the switch status of this permission has been set through the API of the specified sub-identity profile.
+3. In the scenario of setting the permission dialog switch for the specified sub-identity profile, the switch status of this permission has been set through the API of the current user.
+4. In the scenario of setting the permission usage record switch for the current user, the switch status has been set through the API of the specified sub-identity profile.
+5. In the scenario of setting the permission usage record switch for the specified sub-identity profile, the switch status has been set through the API of the current user.
+
 
 **Solution**
 
-1. Check whether the method of obtaining the **tokenId** is correct.
-2. Check whether the sandbox application works in restrictive mode. Most permissions cannot be granted to a sandbox application in restrictive mode.
+1. In the scenario of granting, revoking authorization, or querying permission flags, confirm that the tokenId indicates a local application and that the target application is not a restricted sandbox application.
+2. In the scenario of setting the permission dialog switch or the permission usage record switch, use the API that matches the current switch status, or clear the switch status set through the other API first.
 <!--DelEnd-->
 
 ## 12100007 System Service Not Working Properly

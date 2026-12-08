@@ -4,8 +4,9 @@
 <!--Subsystem: Ability-->
 <!--Owner: @zexin_c-->
 <!--Designer: @li-weifeng2024-->
-<!--Tester: @lixueqing513-->
-<!--Adviser: @huipeizi-->
+<!--Tester: @liangchengguang-->
+<!--Adviser: @HelloCrease-->
+<!-- md-trans-meta sourceCommit=39c91f6014aebaf032e76cba1dba0db7318cd7f0 translatedAt=2026-12-07T03:07:14.547Z pushedAt=2026-12-08T11:43:22.454Z nl=1 -->
 
 The module provides pure type definitions for common capabilities within Ability Kit, including various context objects, callback interfaces, and data structures. It exports type declarations only and does not include any implementation logic or executable code.
 
@@ -343,6 +344,118 @@ Defines the context environment for the [LiveFormExtensionAbility](../apis-form-
 | --- | --- |
 | [_LiveFormExtensionContext.default](../apis-form-kit/js-apis-application-LiveFormExtensionContext.md) | Default context of the LiveFormExtensionAbility.|
 
+## AgentCard<sup>24+</sup>
+
+type AgentCard = _AgentCard
+
+[AgentCard](../apis-ability-kit/js-apis-inner-application-AgentCard.md) is equivalent to the "business card" of an Agent, used to describe the capabilities and skills of the Agent. It is configured by the developer in the agent_config.json configuration file of the Agent.
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentCard](../apis-ability-kit/js-apis-inner-application-AgentCard.md) | The "business card" of an Agent, used to describe the capabilities and skills of the Agent. |
+
+## AgentProvider<sup>24+</sup>
+
+type AgentProvider = _AgentProvider
+
+[AgentProvider](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentprovider) indicates the service provider of an Agent.
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentProvider](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentprovider) | Service provider of an Agent. |
+
+## AgentCapabilities<sup>24+</sup>
+
+type AgentCapabilities = _AgentCapabilities
+
+[AgentCapabilities](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentcapabilities) defines the optional capabilities supported by an Agent.
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentCapabilities](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentcapabilities) | Defines the optional capabilities supported by an agent. |
+
+## AgentSkill<sup>24+</sup>
+
+type AgentSkill = _AgentSkill
+
+[AgentSkill](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentskill) indicates the different capabilities or functions that an Agent can perform.
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentSkill](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentskill) | Represents the different capabilities or functions that an agent can perform. |
+
+## AgentAppInfo<sup>24+</sup>
+
+type AgentAppInfo = _AgentAppInfo
+
+[AgentAppInfo](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentappinfo) indicates the application information of the agent to which the Agent belongs.
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentAppInfo](../apis-ability-kit/js-apis-inner-application-AgentCard.md#agentappinfo) | Application information of the agent to which the Agent belongs. |
+
+## AgentHostProxy<sup>24+</sup>
+
+type AgentHostProxy = _AgentHostProxy
+
+[AgentHostProxy](../apis-ability-kit/js-apis-inner-application-agentHostProxy.md) is used to send data or security authentication requests from the [AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md) server to the client.
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentHostProxy](../apis-ability-kit/js-apis-inner-application-agentHostProxy.md) | Used to send data or security authentication requests from the [AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md) server to the client. |
+
+## AgentExtensionContext<sup>24+</sup>
+
+type AgentExtensionContext = _AgentExtensionContext
+
+[AgentExtensionContext](../apis-ability-kit/js-apis-inner-application-agentExtensionContext.md) is the context of [AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md), and inherits from [ExtensionContext](js-apis-inner-application-extensionContext.md).
+
+**Atomic service API**: This API can be used in atomic services since API version 24.
+
+**System capability**: SystemCapability.Ability.AgentRuntime.Core
+
+**Model restriction:** This API can be used only in the stage model.
+
+| Type | Description |
+| --- | --- |
+| [_AgentExtensionContext](../apis-ability-kit/js-apis-inner-application-agentExtensionContext.md) | The context of [AgentExtensionAbility](js-apis-app-agent-agentExtensionAbility.md), which inherits from [ExtensionContext](js-apis-inner-application-extensionContext.md). |
+
 **Example**
 
 ```ts
@@ -369,4 +482,11 @@ let uiServiceExtensionConnectCallback : common.UIServiceExtensionConnectCallback
 let appServiceExtensionContext : common.AppServiceExtensionContext;
 let formEditExtensionContext : common.FormEditExtensionContext;
 let liveFormExtensionContext : common.LiveFormExtensionContext;
+let agentCard: common.AgentCard;
+let agentProvider: common.AgentProvider;
+let agentCapabilities: common.AgentCapabilities;
+let agentSkill: common.AgentSkill;
+let agentAppInfo: common.AgentAppInfo;
+let agentHostProxy: common.AgentHostProxy;
+let agentExtensionContext: common.AgentExtensionContext;
 ```
