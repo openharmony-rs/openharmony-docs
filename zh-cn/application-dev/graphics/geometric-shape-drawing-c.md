@@ -1,3 +1,10 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "基于Drawing的画笔、画刷和路径接口，在Native画布上绘制点、圆弧、圆、矩形、圆角矩形等基础图元，并通过路径与区域组合出自定义复合图形。"
+keywords: [画笔, 画刷, 绘制点, 绘制圆弧, 绘制圆, 绘制路径, 绘制区域, 绘制矩形, 绘制圆角矩形]
+doctype: guide
+status: active
+---
 # 几何形状绘制（C/C++）
 <!--Kit: ArkGraphics 2D-->
 <!--Subsystem: Graphic-->

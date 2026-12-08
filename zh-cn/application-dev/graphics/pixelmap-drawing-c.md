@@ -1,3 +1,10 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍使用像素数据创建PixelMap的方法，以及如何通过Canvas将选定的图像区域绘制到画布的指定位置。"
+keywords: [位图绘制, PixelMap, 像素格式, 截取区域, 采样选项, Canvas]
+doctype: guide
+status: active
+---
 # 图片绘制（C/C++）
 
 <!--Kit: ArkGraphics 2D-->

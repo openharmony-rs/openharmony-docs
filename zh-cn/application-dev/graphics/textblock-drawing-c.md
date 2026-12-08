@@ -1,3 +1,10 @@
+---
+kits: ["ArkGraphics 2D / 方舟2D图形服务"]
+description: "介绍字块和单字的绘制方法，并说明如何实现文字描边与渐变效果，以及在字体回退时转换字形和测量文本宽度。"
+keywords: [字块绘制, TextBlob, 文字描边, 文字渐变, 主题字体, 单字绘制, 字体回退, 字形转换]
+doctype: guide
+status: active
+---
 # 字块绘制（C/C++）
 
 <!--Kit: ArkGraphics 2D-->
