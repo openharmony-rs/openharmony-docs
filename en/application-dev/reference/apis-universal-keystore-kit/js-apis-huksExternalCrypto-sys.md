@@ -6,7 +6,7 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=5bd017d03428df4464b0d3fb0f371a4e39ba2096 translatedAt=2026-11-03T06:37:42.536Z pushedAt=2026-11-03T12:08:25.645Z nl=1 -->
+<!-- md-trans-meta sourceCommit=468ab5f7accdccdf343564eec4f81dc91e1f23aa translatedAt=2026-11-23T08:21:53.937Z pushedAt=2026-11-27T02:49:40.787Z nl=1 -->
 
 Provides the capabilities such as registration and deregistration of external key management extension, PIN authentication, and acquisition of authentication state.
 
@@ -52,7 +52,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 | ID| Error Message     |
 | -------- | ------------- |
 | 202 | The caller is not a system application and is not allowed to use system applications. |
-| 801 | api is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | the UKey driver operation failed. |
 | 12000011 | queried entity does not exist. |

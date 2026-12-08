@@ -1,12 +1,11 @@
 # preview_output.h
-
 <!--Kit: Camera Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @qano-->
 <!--Designer: @leo_ysl-->
 <!--Tester: @xchaosioda-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=0733e78bfc70b2294390ca2e490b16a13e0e2a7a translatedAt=2026-08-20T09:37:41.085Z pushedAt=2026-08-21T06:50:43.259Z -->
+<!-- md-trans-meta sourceCommit=33d94c458573d697c28b12610103d776c9ec7d5b translatedAt=2026-12-03T11:24:12.082Z pushedAt=2026-12-04T04:55:25.151Z nl=1 -->
 
 ## Overview
 
@@ -119,6 +118,7 @@ Defines the callback defined in the [PreviewOutput_Callbacks](capi-oh-camera-pre
 **See also**
 
 [CAMERA_SERVICE_FATAL_ERROR](capi-camera-h.md#camera_errorcode)
+
 
 ### OH_PreviewOutput_RegisterCallback()
 
@@ -518,7 +518,7 @@ Enables preview bandwidth compression.<br> This function must be called prior to
 
 | Type| Description|
 | -- | -- |
-| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>     **CAMERA_OPERATION_NOT_ALLOWED**: The operation is not allowed.<br>    **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SESSION_NOT_CONFIG**: The camera session is not configured.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal.|
+| [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>     **CAMERA_OPERATION_NOT_ALLOWED**: The operation is not allowed.<br>    **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.<br>         **CAMERA_SESSION_NOT_CONFIG**: The camera session is not configured.<br>         **CAMERA_SERVICE_FATAL_ERROR**: The camera service is abnormal. |
 
 ### OH_PreviewOutput_AddDeferredSurface()
 
@@ -544,6 +544,7 @@ Adds a surface for delayed preview.
 | Type| Description|
 | -- | -- |
 | [Camera_ErrorCode](capi-camera-h.md#camera_errorcode) | **CAMERA_OK**: The operation is successful.<br>         **CAMERA_INVALID_ARGUMENT**: A parameter is missing or the parameter type is incorrect.|
+
 
 ### OH_PreviewOutput_IsLogViewAssistSupported()
 

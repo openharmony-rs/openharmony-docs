@@ -2,9 +2,10 @@
 <!--Kit: Sensor Service Kit-->
 <!--Subsystem: Sensors-->
 <!--Owner: @dilligencer-->
-<!--Designer: @LiuChao-->
+<!--Designer: @butterls-->
 <!--Tester: @zhaofangyuan-->
 <!--Adviser: @hu-zhiqiong-->
+<!-- md-trans-meta sourceCommit=cc1ac1a8be74b658ceeb5fd670db6be81ba34f15 translatedAt=2026-12-04T10:23:24.822Z pushedAt=2026-12-07T01:13:36.715Z nl=1 -->
 
 The **@system.sensor** module is a sensor data subscription module for lite wearables. It provides the data subscription and subscription cancellation capabilities for the acceleration, compass, distance, ambient light, pedometer, barometric pressure, heart rate, device wearing status, device orientation, and gyroscope sensors.
 
@@ -1268,7 +1269,7 @@ Sets the parameters for subscribing to the acceleration sensor, including the ca
 | success  | [AccelerometerResponse](#accelerometerresponse) | No  | No  | Callback function invoked when the acceleration sensor data changes. The callback parameter is an **AccelerometerResponse** object.                        |
 | fail     | Function                                        | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.                                    |
 
-## AccelerometerResponse 
+## AccelerometerResponse
 
 Callback invoked when the acceleration sensor data changes. The callback returns the acceleration data of the device on the x, y, and z axes.
 
@@ -1293,7 +1294,7 @@ Sets the parameters for subscribing to the compass sensor, including the callbac
 | success | [CompassResponse](#compassresponse) | No  | No  | Callback invoked when the compass sensor data changes. The callback parameter is a **CompassResponse** object.|
 | fail    | Function                            | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.      |
 
-## CompassResponse 
+## CompassResponse
 
 Callback function response object after the compass data changes, including the degree of the direction that the device faces.
 
@@ -1316,7 +1317,7 @@ Sets the parameters for subscribing to the distance sensor, including the callba
 | success | [ProximityResponse](#proximityresponse) | No  | No  | Callback function invoked when the proximity sensor data changes. The callback parameter is a **ProximityResponse** object.|
 | fail    | Function                                | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.          |
 
-## ProximityResponse 
+## ProximityResponse
 
 Callback function response object after the proximity sensor data changes, including the distance between a visible object and the device screen.
 
@@ -1341,7 +1342,7 @@ Sets the parameters for subscribing to the ambient light sensor, including the c
 | success | [LightResponse](#lightresponse) | No  | No  | Callback function invoked when the ambient light sensor data changes. The callback parameter is a **LightResponse** object.|
 | fail    | Function                        | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.      |
 
-## LightResponse 
+## LightResponse
 
 Callback invoked when the ambient light sensor data changes. The response object contains the ambient light intensity data.
 
@@ -1366,7 +1367,7 @@ Sets the parameters for subscribing to the step counter sensor, including the ca
 | success | [StepCounterResponse](#stepcounterresponse) | No  | No  | Callback function invoked when the step counter sensor data changes. The callback parameter is a **StepCounterResponse** object.|
 | fail    | Function                                    | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.        |
 
-## StepCounterResponse 
+## StepCounterResponse
 
 Defines a response object of the callback function invoked when the step counter sensor data changes, including the accumulated step count recorded after the step counter sensor is restarted.
 
@@ -1389,7 +1390,7 @@ Configures the parameters for subscribing to the barometric pressure sensor, inc
 | success | [BarometerResponse](#barometerresponse) | No  | No  | Callback invoked when the barometric pressure sensor data changes. The callback parameter is a **BarometerResponse** object.|
 | fail    | Function                                | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.        |
 
-## BarometerResponse 
+## BarometerResponse
 
 Defines a response object of the callback function after the barometric pressure sensor data is changed, including the atmospheric pressure value.
 
@@ -1403,7 +1404,7 @@ Defines a response object of the callback function after the barometric pressure
 
 Configures the parameters for subscribing to the heart rate sensor, including the callback function. The callback frequency of heart rate data is fixed at 5 seconds per time and cannot be configured using the interval parameter.
 
-**Required permissions**: ohos.permission.READ_HEALTH_DATA
+**Required permissions**: ohos.permission.READ_HEALTH_DATA 
 
 **System capability**: SystemCapability.Sensors.Sensor.Lite
 
@@ -1412,11 +1413,11 @@ Configures the parameters for subscribing to the heart rate sensor, including th
 | success | [HeartRateResponse](#heartrateresponse) | No  | No  | Callback invoked when the heart rate sensor data changes. The callback parameter is a **HeartRateResponse** object. The callback frequency is fixed at 5 seconds.|
 | fail    | Function                                | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.                       |
 
-## HeartRateResponse 
+## HeartRateResponse
 
 Defines a response object of the callback function after the heart rate sensor data is changed, including the heart rate value.
 
-**Required permissions**: ohos.permission.READ_HEALTH_DATA
+**Required permissions**: ohos.permission.READ_HEALTH_DATA 
 
 **System capability**: SystemCapability.Sensors.Sensor.Lite
 
@@ -1435,7 +1436,7 @@ Sets the parameters for subscribing to the device wearing status, including the 
 | success | [OnBodyStateResponse](#onbodystateresponse) | No  | No  | Callback invoked when the wearing state of the device that houses the sensor is successfully obtained. The callback parameter is an **OnBodyStateResponse** object.|
 | fail    | Function                                    | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.  |
 
-## OnBodyStateResponse 
+## OnBodyStateResponse
 
 Defines a response object of the device wearing status, including the data indicating whether the device is worn.
 
@@ -1471,7 +1472,7 @@ Sets the parameters for subscribing to the device orientation sensor, including 
 | success  | [DeviceOrientationResponse](#deviceorientationresponse6) | No  | No  | Callback invoked when the device orientation sensor data changes. The callback parameter is a **DeviceOrientationResponse** object.                  |
 | fail     | Function                                                 | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.                                    |
 
-## DeviceOrientationResponse<sup>6+</sup> 
+## DeviceOrientationResponse<sup>6+</sup>
 
 Defines a response object of the callback function after the device orientation sensor data changes, including the three rotation angles of the device.
 
@@ -1485,7 +1486,7 @@ Defines a response object of the callback function after the device orientation 
 | beta  | number | No  | No  | Rotation angle around the X axis when the Y/Z axis of the device coincides with the Y/Z axis of the earth. in degrees. The value range is [-180, 180].|
 | gamma | number | No  | No  | Rotation angle around the Y axis when the X/Z axis of the device coincides with the X/Z axis of the earth. in degrees. The value range is [-90, 90].|
 
-## SubscribeGyroscopeOptions<sup>6+</sup> 
+## SubscribeGyroscopeOptions<sup>6+</sup>
 
 Defines the parameters for subscribing to the gyroscope sensor, including the callback frequency and callback function.
 
@@ -1499,7 +1500,7 @@ Defines the parameters for subscribing to the gyroscope sensor, including the ca
 | success  | [GyroscopeResponse](#gyroscoperesponse6) | No  | No  | Callback invoked when the gyroscope sensor data changes. The callback parameter is a **GyroscopeResponse** object.                          |
 | fail     | Function                                 | No  | Yes  | Callback invoked when an API call fails. The callback parameters are **data** of the string type and **code** of the number type, where **data** indicates the error information and **code** indicates the error code. If this parameter is not specified, no callback notification is sent when the API call fails.                                    |
 
-## GyroscopeResponse<sup>6+</sup> 
+## GyroscopeResponse<sup>6+</sup>
 
 Defines a response object of the callback function after the gyroscope sensor data changes, including the rotational velocity data of the device on the x, y, and z axes.
 

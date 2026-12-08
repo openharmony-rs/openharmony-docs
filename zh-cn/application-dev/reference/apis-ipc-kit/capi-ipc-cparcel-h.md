@@ -2,7 +2,7 @@
 <!--Kit: IPC Kit-->
 <!--Subsystem: Communication-->
 <!--Owner: @xdx19211@luodonghui0157-->
-<!--Designer: @zhaopeng_gitee-->
+<!--Designer: @hwzhangchuang-->
 <!--Tester: @maxiaorong-->
 <!--Adviser: @zhang_yixin13-->
 
@@ -126,6 +126,8 @@ OHIPCParcel* OH_IPCParcel_Create(void)
 **系统能力：** SystemCapability.Communication.IPC.Core
 
 **起始版本：** 12
+
+**资源释放：** [OH_IPCParcel_Destroy](#oh_ipcparcel_destroy)
 
 **返回：**
 

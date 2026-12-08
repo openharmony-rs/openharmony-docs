@@ -2,10 +2,10 @@
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
 <!--Owner: @baijidong-->
-<!--Designer: @widecode; @htt1997; @dboy190-->
-<!--Tester: @yippo; @logic42-->
+<!--Designer: @htt1997-->
+<!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=7cd5022ac58423b9f224604e9f7f30b3f2ecf58f translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=1 -->
+<!-- md-trans-meta sourceCommit=8a716c124ca8c1ede0868c378664d997ce7c8201 translatedAt=2026-11-30T09:20:08.209Z nl=1 -->
 
 ## When to Use
 
@@ -439,6 +439,9 @@ The following example contains only the code snippet for the restore process. Th
             }
             hilog.error(DOMAIN, 'BackupAndRestore', JSON.stringify(err));
           }
+        }).catch((err: Error) => {
+          let e = err as BusinessError;
+          hilog.error(DOMAIN, 'BackupAndRestore', `Failed to query. Code:${e.code}, message:${e.message}`);
         })
     }
     ```

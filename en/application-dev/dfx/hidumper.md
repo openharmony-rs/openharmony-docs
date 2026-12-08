@@ -6,7 +6,7 @@
 <!--Designer: @milkbread123-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=1c14c32eed43fa494a88e3f2a95fcdc30bea868c translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d270460c2b0f543d1cb8e926f4c71f356d7fde4f translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 hidumper is a command line tool used to export system information. It can analyze the usage of system resources such as CPU, memory, and storage, query the running status of system services, and locate resource usage exceptions and communication problems.
 
@@ -33,7 +33,7 @@ For FAQs about hidumper, see [FAQs](#faqs).
 | [-ls](#querying-system-service-list)| Lists the running system capabilities.|
 | [-c](#querying-system-information)| Obtains the detailed information about all system information clusters, including device information, kernel information, and environment variables.|
 | [-c [base system]](#querying-system-information)| Obtains details about a specified information cluster, which can be **base** or **system**.|
-| [-s](#obtaining-system-service-details)| Obtains the detailed information about all system capabilities.|
+| [-s](#obtaining-system-service-details)| Obtains the detailed information about all system capabilities.<br/>Since API version 26.1.0, **-s** and its command combinations support filtering output with **grep**.|
 | [-s [SA0 SA1]](#obtaining-system-service-details)| Obtains the detailed information about one or more system capabilities. Multiple system capability names are separated by spaces. You can run **-ls** to query the system capability name.|
 | [-s [SA] -a ["option"]](#obtaining-capabilities-of-a-specified-system-service)| Executes a specific option of a system capability.<br>**SA**: system capability name.<br>**option**: options supported by the system capability. You can run **-s [SA] -a ["-h"]** to obtain all options supported by a system capability.|
 | [-e](#obtaining-system-fault-logs)| Obtains fault logs. For details about the log specifications, see [CppCrash](cppcrash-guidelines.md#log-specifications), [JSCrash](jscrash-guidelines.md#log-specifications), and [AppFreeze](appfreeze-guidelines.md#log-specifications).|
@@ -47,13 +47,13 @@ For FAQs about hidumper, see [FAQs](#faqs).
 | [--cpuusage [pid]](#querying-process-cpu-usage)| Obtains the CPU usage by process and category. If a PID is specified, the CPU usage of the specified PID is displayed. The value range is (0, Number of CPU cores].|
 | [--cpufreq](#querying-cpu-frequency)| Obtains the actual CPU frequency of each core, in kHz.|
 | [--mem [--prune]](#querying-device-memory)| Obtains the total memory usage. If **--prune** is specified, only simplified memory usage is exported.<br>Note: The **--prune** parameter is supported since API version 20.|
-| <!--RP11-->[--mem pid [--show-ashmem] [--show-dmabuf] [--show-arktsheap]](#querying-process-memory) | Obtains the memory usage of the specified process.<br />**--show-ashmem** also prints detailed ashmem usage.<br />**--show-dmabuf** also prints DMA memory usage details.<br />**--show-arktsheap** also prints ArkTS heap usage for the process's main thread.<br />**Note:**<br />Starting from API version 20, **--show-ashmem** and **--show-dmabuf** for application processes are supported.<br/>Starting from API version 23, **--show-dmabuf** for system service processes is supported.<br/>Starting from API version 26.0.1, **--show-arktsheap** for system service processes is supported.<!--RP11End--> |
+| <!--RP11-->[--mem pid [--show-ashmem] [--show-dmabuf] [--show-arktsheap] [--show-leakthread]](#querying-process-memory) | Obtains the memory usage of the specified process.<br />**--show-ashmem** also prints detailed ashmem usage.<br />**--show-dmabuf** also prints DMA memory usage details.<br />**--show-arktsheap** also prints ArkTS heap usage for the process's main thread.<br />**--show-leakthread** also prints thread stack leak information for the application process.<br />**Note:**<br />Starting from API version 20, **--show-ashmem** and **--show-dmabuf** for application processes are supported.<br/>Starting from API version 23, **--show-dmabuf** for system service processes is supported.<br/>Starting from API version 26.0.1, **--show-arktsheap** for system service processes is supported.<br/>Since API version 26.1.0, **--show-leakthread** is supported for application processes.<!--RP11End--> |
 | [--zip](#compressing-exported-information)| Saves the command output to a compressed file in ZIP format in **/data/log/hidumper**.|
 | [--ipc [pid]/-a --start-stat/stat/--stop-stat](#obtaining-ipc-information)| Collects IPC information of a process in a specified period. If **-a** is used, IPC information of all processes is collected. **--start-stat** starts the IPC information collection. **--stat** obtains the IPC information. **--stop-stat** stops the IPC information collection.|
 | [--mem-smaps pid [-v]](#querying-process-memory)| Obtains the memory usage of a specified process from **/proc/pid/smaps**. **-v** is used to specify more details about the process. (This command is available only for [applications of the debug version](performance-analysis-kit-terminology.md#applications-of-the-debug-version).)<br>Note: This parameter is supported since API version 20.|
 | [--mem-jsheap pid [-T tid] [--gc] [--leakobj] [--raw] [--clean] [--single]](#querying-vm-heap-memory) | pid is a mandatory parameter. Triggers GC and heap memory snapshot export for the JS thread of an ArkTS app. File naming format: <!--RP1-->jsheap-ProcessID-JSThreadID-Timestamp<!--RP1End-->. The file content is a JS heap snapshot in JSON structure.<br>When thread tid is specified, triggers GC and heap memory snapshot export only for that thread.<br>When --gc is specified, triggers only GC without exporting a snapshot.<br>When --leakobj is specified, the app enables leak detection to obtain a list of leaked objects.<br>When --raw is specified, the heap snapshot is exported in rawheap format.<br>When --clean is specified, triggers cleanup of nodeId information after snapshot export.<br>When --single is specified, exports one snapshot per process, supports only rawheap format, and must be used with the --raw command.<br>**Note:**<br>When using this command, the app must be in the foreground bright screen state.<br>Since API version 19, supports the --raw parameter.<br>Since API version 24, supports the --clean parameter.<br>Since API version 26.0.0, supports the --single parameter.<br>Since API version 26.0.0, [release version apps](performance-analysis-kit-terminology.md#applications-of-the-release-version) support this command, but must also meet the [profileable tag](../quick-start/app-configuration-file.md#tags-in-the-configuration-file), enterprise-type [appDistributionType](../reference/apis-ability-kit/js-apis-bundleManager-applicationInfo.md#applicationinfo-1), and developer mode enabled. |
 | <!--DelRow-->[--mem-cjheap pid [--gc]](#querying-vm-heap-memory) | pid is a mandatory parameter. Triggers GC and heap memory snapshot export for a Cangjie app. If --gc is specified, triggers only GC without snapshot export.<br>**Note:**<br>When using this command, the app must be in the foreground bright screen state.<br>Since API version 20, supports this parameter. |
-| <!--RP13-->[--mem-heap pid ARG [--leakobj]](#querying-vm-heap-memory) | Exports memory snapshot information of the specified type. ARG specifies the snapshot type. Currently supports --native and --kotlin types.<br>When --leakobj is specified, triggers only printing of suspected memory leak points without snapshot export, and is used only with the --native parameter.<br>**Note:**<br>When using this command, the app must be in the foreground bright screen state.<br>Since API version 26.0.0, supports the --leakobj parameter and --kotlin type snapshot export.<!--RP13End--> |
+| <!--RP13-->[--mem-heap pid ARG \[--leakobj\]\[--gc\]](#querying-vm-heap-memory) | Exports memory snapshot information of the specified type. ARG specifies the snapshot type. Currently supports --native and --kotlin types.<br>When --leakobj is specified, triggers only printing of suspected memory leak points without snapshot export, and is used only with the --native type.<br>When **--gc** is specified, only GC is triggered for the application process; no snapshot is exported. Use it only with the **--kotlin** type.<br>**Note:**<br>When using this command, the app must be in the foreground bright screen state.<br>Since API version 26.0.0, supports the --leakobj parameter and --kotlin type snapshot export.<br>Since API version 26.1.0, **--gc** is supported for the **--kotlin** type. On OpenHarmony, it is supported only on 64-bit development boards.<!--RP13End--> |
 
 ## Querying Memory Information
 
@@ -366,6 +366,85 @@ Field description:
 | thread name | Name of the main thread in the specified process. |
 | arkts_heap(KB) | ArkTS heap size of the main thread in the specified process. |
 
+Use **hidumper --mem pid --show-leakthread** to obtain thread stack leak information for the specified application process. Export is supported only for [applications of the debug version](performance-analysis-kit-terminology.md#applications-of-the-debug-version). A thread stack leak occurs when a thread exits but its stack is not released, for example, when the thread is neither joined nor detached.
+
+Example:
+
+```shell
+$ hidumper --mem 14329 --show-leakthread
+
+-------------------------------[memory]-------------------------------
+
+                             Pss         Shared         Shared        Private        Private           Swap        SwapPss           Heap           Heap           Heap
+                           Total          Clean          Dirty          Clean          Dirty          Total          Total           Size          Alloc           Free
+                          ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )         ( kB )
+                 ------------------------------------------------------------------------------------------------------------------------------------------------------
+               GL              0              0              0              0              0              0              0              0              0              0
+            Graph          10800              0              0              0          10800              0              0              0              0              0
+      ark ts heap           3446              0           9276              0           1764              0              0              0              0              0
+arkts-static heap             37              0            232              0              0              0              0              0              0              0
+            guard              0              0              0              0              0              0              0              0              0              0
+      native heap          21887              0          25616              0          17632              0              0              0              0              0
+             .hap             48              8              0             44              0              0              0              0              0              0
+   AnonPage other            992              4           3844              0            500              0              0              0              0              0
+            stack            464              0              0              0            464              0              0              0              0              0
+              .so          21552          89344          14112           4232            516              0              0              0              0              0
+              dev             12              0            244             12              0              0              0              0              0              0
+             .ttf            429            244              0            348              0              0              0              0              0              0
+   FilePage other            426           1652              4              4              4              0              0              0              0              0
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+            Total          60093          91252          53328           4640          31680              0              0              0              0              0
+
+native heap:
+           heap:           524              0            464              0            404              0              0              0              0              0
+       brk heap:         19685              0          22892              0          15920              0              0              0              0              0
+      mmap heap:          1678              0           2260              0           1308              0              0              0              0              0
+
+Purgeable:
+        PurgSum:0 kB
+        PurgPin:0 kB
+
+DMA:
+            Dma:10800 kB
+
+leakthread:
+total thread count: 38, leak thread stack count: 1
+tid:11819
+#00 pc 000064d0 /data/storage/el1/bundle/libs/arm/libentry.so
+#01 pc 0007d218 /lib/ld-musl-arm.so.1
+#02 pc 0011687c /lib/ld-musl-arm.so.1
+#03 pc 0011697c /lib/ld-musl-arm.so.1
+#04 pc 00115378 /lib/ld-musl-arm.so.1
+#05 pc 0010c3ec /lib/ld-musl-arm.so.1
+#06 pc 000ffdc8 /lib/ld-musl-arm.so.1
+#07 pc 00100dd4 /lib/ld-musl-arm.so.1
+#08 pc 00103608 /lib/ld-musl-arm.so.1
+```
+Field description:
+
+| Field | Description |
+| -------- | -------- |
+| total thread count | Total number of currently live threads in the process with the specified PID. |
+| leak thread stack count | Number of leaked thread stacks in the process with the specified PID. |
+| tid | ID of the exited thread whose stack has leaked. |
+
+> **NOTE**
+>
+> 1. Only thread stacks with mappings named [anon:stack:NNN] can be detected. Thread stacks with other mapping names cannot be detected.
+>
+> 2. Accuracy limitations:
+>    1. The pc values are obtained through heuristic scanning. Values in stack memory that fall within executable memory mappings are identified as pc values. False positives may occur if other pointers stored on the stack happen to point into executable regions.
+>
+>    2. Stack contents may be overwritten. If stack memory is reused or cleared after a thread exits, valid pc values cannot be extracted.
+>
+>    3. At most 64 frames are displayed for each leaked thread stack. Only part of a deeper call chain is displayed.
+>
+>    4. At most 10 leaked thread stacks are output. If more than 10 exist, only the first 10 are processed.
+>
+>    5. Function arguments are unavailable. Only return addresses (pc) can be resolved.
+>
+>    6. The stack hierarchy does not necessarily represent the actual function call relationships.
+
 Run the **hidumper --mem-smaps pid** command to obtain the detailed memory usage of a specified process. This command aggregates values for identical memory segments.
 
 Example:
@@ -626,6 +705,14 @@ Run the **hidumper --mem-jsheap pid [-T tid] [--gc] [--leakobj] [--raw] [--clean
   kotlinheap-65097-1775640819058
   ```
   <!--RP17End-->
+
+- Use **hidumper --mem-heap pid --kotlin --gc** to trigger Kotlin heap GC for the specified application. This command generates no files and produces no output on success.
+
+  Example:
+
+  ```shell
+  $ hidumper --mem-heap 65097 --kotlin --gc  -> 65097 is the target application PID
+  ```
 
 <!--Del-->
 - Run the **hidumper --mem-cjheap pid** command to obtain the VM heap memory of a specified Cangjie process. The file name format is **cjheap-Process ID-Timestamp**.

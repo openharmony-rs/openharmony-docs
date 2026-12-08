@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-11-03T03:29:51.115Z pushedAt=2026-11-03T06:14:24.585Z nl=1 -->
+<!-- md-trans-meta sourceCommit=b9a677c030eea58d8ea0a14946a75d5572565f04 translatedAt=2026-12-03T10:52:28.320Z pushedAt=2026-12-03T12:19:19.252Z nl=1 -->
 
 The **reminderAgentManager** module provides APIs related to agent-powered reminders. When your application is frozen or exits, the application's scheduled notification capability will be taken over by a system service running in the background. You can use the APIs to create scheduled reminders for countdown timers, calendar events, and alarm clocks. For details, see [Agent-powered Reminder](../../task-management/agent-powered-reminder.md).
 
@@ -876,6 +876,8 @@ reminderAgentManager.cancelReminderOnDisplay(reminderId).then(() => {
 subscribeReminderState(callback: Callback\<Array\<ReminderState>>): Promise\<void>
 
 Subscribes to agent-powered reminder state changes. This API uses a promise to return the result.
+
+Starting from API version 26.1.0, if the application is suspended or exits, the system saves the user's processing result of the agent reminder notification. When the application starts, it can obtain these historical agent reminder processing results using this API. In addition, when the widget process refresh triggers the [onUpdateForm](../apis-form-kit/js-apis-app-form-formExtensionAbility.md#formextensionabilityonupdateform) callback and the **wantParams** parameter of the callback carries the **`has_reminder_agent_refresh_data`** field, the historical processing results can also be obtained using this API. The historical processing results are delivered only once, and the application needs to synchronize data across different processes within the application.
 
 **Required permissions**: ohos.permission.PUBLISH_AGENT_REMINDER
 

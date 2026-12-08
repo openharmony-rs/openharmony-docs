@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍ArkTS图片解码的内存分配类型（SHARE_MEMORY和DMA_ALLOC）及像素格式选择策略，通过DMA零拷贝降低纹理上传耗时和内存占用，优化大图显示性能。"
+keywords: [内存分配类型, DMA_ALLOC, SHARE_MEMORY, 内存优化, 零拷贝, stride, 像素格式, YUV, 纹理上传]
+doctype: guide
+status: active
+---
+
 # 图片解码内存优化(ArkTS)
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

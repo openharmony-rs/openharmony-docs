@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Use an OHAudioSuite real-time preview pipeline and call RenderFrame in the OH_AudioRenderer playback callback to process audio during playback and apply effects such as equalization in real time."
+keywords: [OHAudioSuite, real-time preview, equalizer, effect node, equalizer preset effects, AUDIOSUITE_PIPELINE_REALTIME_MODE]
+doctype: guide
+status: active
+---
+
 # Real-Time Preview (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e812e2f650df60f459bb698f92b59b9ff87c786a translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9b30acb1553337856e8cbd9bff0d1ecb0eafcdc8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 22, [OHAudioSuite](../../reference/apis-audio-kit/capi-ohaudiosuite.md) provides the real-time preview capability for audio creation (API version 22 supports only the equalizer effect, while API version 23 and later support other effects). For example, you can use the preset sound effects in the equalizer to change the style of music.
 

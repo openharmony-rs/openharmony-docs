@@ -1,11 +1,19 @@
+---
+kits: ["Audio Kit"]
+description: "Describes how to use AudioSpatializationManager to query device support for spatial audio rendering, obtain the spatial audio switch status of the current output device, and subscribe to changes for spatial audio playback of sources such as Audio Vivid."
+keywords: [spatial audio, Audio Vivid, AudioSpatializationManager, spatial audio capability query, spatial audio switch status, spatial audio switch change subscription, how to check earphone spatial audio support]
+doctype: guide
+status: active
+---
+
 # Spatial Audio Capability Query and Status Subscription
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
 <!--Owner: @tom_guo-->
-<!--Designer: @trytocalm-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ca430fb94d667e9cbd86ab1fa26f48e1029970c6 translatedAt=2026-09-18T03:35:18.356Z pushedAt=2026-09-18T10:18:09.646Z -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-12-03T08:40:27.355Z nl=2 -->
 
 Starting from API version 18, you can query the spatial audio capabilities and  subscribe to their status changes.
 

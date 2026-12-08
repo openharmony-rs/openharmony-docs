@@ -1569,12 +1569,13 @@ localServer.off('error');
 | caPath<sup>11+</sup> | string |  否  |  是  | 如果设置了此参数，系统将使用用户指定路径的CA证书，(开发者需保证该路径下CA证书的可访问性)，否则将使用系统预设CA证书，系统预设CA证书位置：/etc/ssl/certs/cacert.pem。证书路径为沙箱映射路径（开发者可通过UIAbilityContext提供的能力获取应用沙箱路径）。目前仅支持格式为pem的文本证书。 |
 | clientCert<sup>11+</sup> | [ClientCert](#clientcert11) |   否  |  是   | 支持传输客户端证书。 |
 | proxy<sup>12+</sup> | [ProxyConfiguration](#proxyconfiguration12) |  否  | 是 | 通信过程中的代理信息，默认使用系统网络代理。 |
-| protocol<sup>12+</sup> | string |  否  | 是 | 自定义Sec-WebSocket-Protocol字段，默认为""。              |
+| protocol<sup>12+</sup> | string |  否  | 是 | 自定义Sec-WebSocket-Protocol字段，默认为空字符串。              |
 | skipServerCertVerification<sup>20+</sup> | boolean | 否 | 是 | 是否跳过服务器证书验证。true表示跳过服务器证书验证，false表示不跳过服务器证书验证。默认为false。 |
 | pingInterval<sup>21+</sup> | number | 否 | 是 | 自定义[心跳检测](../../network/websocket-connection.md#场景介绍)时间，默认为30s。每pingInterval周期会发起心跳检测，设置为0则表示关闭心跳检测。最大值：30000s，最小值：0s。 |
 | pongTimeout<sup>21+</sup> | number | 否 | 是 | 自定义发起心跳检测后，超时断开时间，默认为30s。发起心跳检测后若pongTimeout时间未响应则断开连接。最大值：30000s，最小值：0s。pongTimeout须小于等于pingInterval。|
 | minSupportTlsProtocol | [TlsProtocol](#tlsprotocol) | 否 | 是 | 自定义支持的最低TLS协议版本。例如：设置该参数为TLS_V_1_1，则客户端可支持TLS协议版本有TLS1.1、TLS1.2、TLS1.3。<br/>**起始版本：** 26.0.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
 | supportOriginPort | boolean | 否 | 是 | Origin是WebSocket握手请求中的HTTP请求头字段，用于标识请求来源，服务端可据此进行来源校验。该参数用于控制Origin字段是否携带自定义端口号。默认值为false。设置为true时：<br/>- 调用[connect](#connect)接口后，若其第一个参数url中指定的协议为ws，且显式指定的端口号不是80，则Origin字段中会携带对应的端口；其他情况不携带端口号。<br/>- 调用[connect](#connect)接口后，若其第一个参数url中指定的协议为wss，且显式指定的端口号不是443，则Origin字段中会携带对应的端口号；其他情况不携带端口号。<br/>设置为false时，Origin字段不会携带端口号。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| serverName | string | 否 | 是 | WSS（通过TLS加密的WebSocket连接）建连场景下，TLS握手时的SNI（Server Name Indication）服务名称，仅支持域名，用于IP直连场景下显式指定SNI，供服务端选择相应的证书。<br/>- 设置后，TLS握手使用该参数作为SNI，握手请求Host头的主机名也使用该域名。Host头沿用原有端口规则。header中自定义的Host头将被删除，其他请求头保留。<br/>- 未设置时，SNI与Host头均使用[url](#connect-2)中的主机名（即域名或IP的部分，不含端口）。<br/>- 本参数在调用[WebSocket.connect()](#connect-2)时读取并生效。连接建立后修改该参数不影响当前连接。若要使修改生效，需关闭当前连接后重新调用WebSocket.connect()。<br/>- 仅对加密的WSS连接生效，明文WebSocket连接忽略该参数。<br/>- 取值非法（如IP地址、非法域名、超过127字节）时忽略该参数，按未设置处理。最大长度为127字节。默认值为undefined。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## ClientCert<sup>11+</sup>
 
@@ -1612,7 +1613,7 @@ type ProxyConfiguration = 'system' | 'no-proxy' | HttpProxy
 | 名称 | 类型   | 只读 |可选| 说明                                                         |
 | ------ | ------ | ---- | -----|------------------------------------------------------- |
 | code   | number | 否   |是 |错误码，关闭WebSocket连接时的可选参数，可根据实际情况来填。传入值必须为正整数，取值范围为[1000,1015]。如果未指定错误码或传入值不在上述范围内，code将会被设置为默认值1000。 |
-| reason | string | 否   | 是|原因值，关闭WebSocket连接时的可选参数，可根据实际情况来填。如果未指定原因值，则原因值将会被设置为默认值"CLOSE_NORMAL"。 |
+| reason | string | 否   | 是|原因值，关闭WebSocket连接时的可选参数，可根据实际情况来填。如果未指定原因值，则原因值将会被设置为默认值`CLOSE_NORMAL`。 |
 
 ## CloseResult<sup>10+</sup>
 
@@ -1673,7 +1674,7 @@ type HttpProxy = connection.HttpProxy
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                                         |
 | ---------- | ------ | ---- | ---- | ----------------------------------------------------- |
-| serverIP   | string | 否   | 是   |  服务端监听特定ip地址，默认是"0.0.0.0"。 |
+| serverIP   | string | 否   | 是   |  服务端监听特定ip地址，默认是`0.0.0.0`。 |
 | serverPort | number | 否   | 否   | 服务端监听的端口号。                   |
 | serverCert | [ServerCert](#servercert19) | 否  | 是   | 指定服务端证书的信息，包括服务端证书文件路径和服务端证书的私钥文件路径。 |
 | protocol   | string | 否   | 是   | 自定义协议。 |
@@ -1757,5 +1758,5 @@ WebSocket连接成功后的详细信息。
 | 名称 | 类型   | 只读 | 可选 | 说明                                                         |
 | ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
 | status | number | 否 | 否 | 服务器返回的状态码。例如：101表示建链成功并升级为websocket协议。 |
-| message | string | 否 | 否 | 服务器返回的状态信息。与status字段对应，例如：status=101时，该字段返回"Switching Protocols"。 |
+| message | string | 否 | 否 | 服务器返回的状态信息。与status字段对应，例如：status=101时，该字段返回`Switching Protocols`。 |
 | protocol | string | 否 | 是 | 服务器返回的协商后的协议。 |

@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit"]
+description: "Summarizes methods for locating webpage loading failure issues, covering permission and network status checks, local resource cross-origin handling, error callback investigation, User-Agent adaptation, and analysis and resolution of Cookie-related issues."
+keywords: [webpage loading failure, troubleshooting, cross-origin, CORS, onInterceptRequest, setPathAllowingUniversalAccess, onErrorReceive, UserAgent, Cookie]
+doctype: guide
+status: active
+---
+
 # Locating Web Page Loading Issues
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -5,7 +13,7 @@
 <!--Designer: @xuefuzhang-->
 <!--Tester: @ghiker-->
 <!--Adviser: @HelloShuo-->
-<!-- md-trans-meta sourceCommit=939254bc3f45b3b1a8e176556c718e336d265976 translatedAt=2026-11-12T04:45:31.203Z pushedAt=2026-11-12T08:29:33.989Z nl=1 -->
+<!-- md-trans-meta sourceCommit=fbf2b56d21e7fb83d43a3f70e53f52367eff8464 translatedAt=2026-11-27T08:24:25.534Z pushedAt=2026-11-28T02:46:34.172Z nl=1 -->
 
 Web page loading failures can be caused by various factors. This topic lists troubleshooting methods for common issues to help you quickly locate the cause.
 
@@ -70,7 +78,7 @@ Cross-origin errors and Service Worker request failures generally report ERR_FAI
 
       The following example shows how to use protocols such as HTTP or HTTPS to resolve the failure to access local resources across origins. In this example, the index.html and js/script.js files are placed in the rawfile directory of the project. When index.html is accessed through the resource protocol, the js/script.js file is blocked due to cross-origin restrictions and cannot be loaded. In the example, the original resource protocol is replaced with the https:\//www\.example.com/ domain name, and the onInterceptRequest API is used to replace resources, ensuring that the js/script.js file can be loaded successfully and thereby resolving the cross-origin blocking issue.
 
-    <!-- @[CrossDomainIntercept](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/CrossDomainIntercept.ets) -->
+    <!-- @[CrossDomainIntercept](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/WebWriteScreenIssue/entry/src/main/ets/pages/CrossDomainIntercept.ets) -->    
     
     ``` TypeScript
     import { webview } from '@kit.ArkWeb';
@@ -94,7 +102,7 @@ Cross-origin errors and Service Worker request failures generally report ERR_FAI
       build() {
         Row() {
           Column() {
-            // For the local index.html, use the http or https protocol instead of the file or resource protocol, and construct a domain name of your own.
+            // For the local index.html, use the HTTP or HTTPS protocol instead of the file or resource protocol, and construct a custom domain name.
             // In this example, www.example.com is constructed as an example.
             Web({ src: 'https://www.example.com/index.html', controller: this.webviewController })
               .javaScriptAccess(true)
@@ -315,7 +323,7 @@ If a web page fails to load, use DevTools to switch the User-Agent to Android or
              let userAgent = this.controller.getUserAgent() + this.customUserAgent;
              this.controller.setCustomUserAgent(userAgent);
            } catch (error) {
-             console.error(`ErrorCode: ${(error as BusinessError).code},  Message: ${(error as BusinessError).message}`);
+             console.error(`ErrorCode: ${(error as BusinessError).code}, Message: ${(error as BusinessError).message}`);
            }
          })
      }

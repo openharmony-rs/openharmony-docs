@@ -130,3 +130,9 @@ symbol-version是libc在**动态链接-符号重定位**阶段的符号检索机
 | 21   | SIGTTIN   |  后台读终端       | 44   | MUSL_SIGNAL_MEMCHECK (SIGRTMIN + 9)         | 系统自留                  |
 | 22   | SIGTTOU   |  后台写终端       | 45   | MUSL_SIGNAL_FDTRACK (SIGRTMIN + 10)         | 系统自留                  |
 | 23   | SIGURG    |  套接字有紧急数据  |   -  |                          -                  |                 -        |
+
+## 线程私有数据
+
+原生C++模块可以使用musl libc提供的`pthread_key_create()`创建线程私有数据键（key），通过同一个key为不同线程关联独立的计数器、缓存或上下文。
+
+对于用途固定、由模块管理的每线程状态，可评估使用C++ `thread_local`，减少业务显式申请的key。适用条件、迁移步骤和调测验证方法见[使用thread_local管理线程私有数据](./thread-private-data.md)。

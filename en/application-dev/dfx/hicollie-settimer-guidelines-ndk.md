@@ -6,7 +6,7 @@
 <!--Designer: @peterhuangyu-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=380302020c3e797188855ad9895a83c0437ababa translatedAt=2026-11-03T13:00:53.698Z pushedAt=2026-11-03T13:00:53.698Z nl=1 -->
+<!-- md-trans-meta sourceCommit=dae07bc72ee4ef27b045faec3285bdaeab66aab3 translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 ## Overview
 
@@ -136,7 +136,7 @@ The following demonstrates how to add a button in the app and click the button t
 
    Add a button on the **Index** page to trigger the **TestHiCollieTimerNdk** method.
 
-   <!-- @[hicollie_timer_ndk_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) --> 
+   <!-- @[hicollie_timer_interface_Button](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/pages/Index.ets) --> 
    
    ``` TypeScript
    // Add a tap event to trigger the TestHiCollieTimerNdk method.

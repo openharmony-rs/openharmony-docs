@@ -1,3 +1,12 @@
+---
+kits: ["Connectivity Kit / 短距通信服务"]
+description: "介绍BLE扫描与BLE广播的开发步骤，用于发现周边BLE设备或让本机被其他设备发现。"
+keywords: [BLE扫描, BLE广播, createBleScanner, startScan, startAdvertising, enableAdvertising, BLEDeviceFind, 广播报文解析, 可连接广播]
+doctype: guide
+status: active
+
+---
+
 # 查找设备
 
 <!--Kit: Connectivity Kit-->
@@ -14,6 +23,10 @@
 
 ### 申请蓝牙权限
 需要申请权限ohos.permission.ACCESS_BLUETOOTH。如何配置和申请权限，请参考[声明权限](../../security/AccessToken/declare-permissions.md)和[向用户申请授权](../../security/AccessToken/request-user-authorization.md)。
+
+### 查询是否支持蓝牙
+
+调用[isBluetoothSupported](../../reference/apis-connectivity-kit/js-apis-bluetooth-access.md#accessisbluetoothsupported)接口查询该设备是否支持蓝牙，支持后再进行后续步骤；不支持时，请勿使用相关接口。
 
 ### 导入所需API模块
 导入ble和错误码模块。

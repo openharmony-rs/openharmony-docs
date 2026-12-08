@@ -48,6 +48,10 @@ FormComponent(value: FormInfo)
 | --------- | ------------------------------- | ---- | ----------------------------------------------------------------------- |
 | value        | [FormInfo](#forminfo12)                 | 是   | 卡片信息。   |
 
+> **说明：**
+>
+> - 使用该组件可以创建一个卡片实例，通过formId标识。不再使用的卡片实例，需要调用[formHost.deleteForm](../../apis-form-kit/js-apis-app-form-formHost-sys.md#formhostdeleteform)接口主动删除，否则将常驻内存。
+
 ## FormInfo<sup>12+</sup>
 
 卡片信息。
@@ -133,6 +137,8 @@ FormComponent(value: FormInfo)
 | DIMENSION_6_4<sup>12+</sup> | 7 | 6*4 卡片 |
 | DIMENSION_2_3<sup>18+</sup> | 8 | 2*3 卡片为穿戴设备使用 |
 | DIMENSION_3_3<sup>18+</sup> | 9 | 3*3 卡片为穿戴设备使用 |
+| DIMENSION_2_1 | 10 | 2*1 卡片。<br>**起始版本：** 26.1.0 |
+| DIMENSION_4_2 | 11 | 4*2 卡片。<br>**起始版本：** 26.1.0 |
 
 ## FormRenderingMode<sup>11+</sup>
 

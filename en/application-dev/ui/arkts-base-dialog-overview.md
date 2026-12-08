@@ -5,7 +5,7 @@
 <!--Designer: @houguobiao-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=ccd5c8f94395aba51910aa4ddb2c3c20944fff03 translatedAt=2026-11-03T08:15:20.141Z pushedAt=2026-11-03T08:26:10.688Z nl=1 -->
+<!-- md-trans-meta sourceCommit=bf39578708056c9bc4c22ef7aa2e9140c072647d translatedAt=2026-11-28T06:10:26.308Z pushedAt=2026-11-30T11:06:07.517Z nl=1 -->
 
 A dialog is a modal window that temporarily displays information requiring user attention or pending operations while maintaining the current context. A dialog does not need to be bound to any component, and its content typically consists of multiple components such as text, lists, input boxes, and images to achieve the desired layout. ArkUI currently provides two categories of dialog components: **custom** and **fixed style**.
 
@@ -28,7 +28,7 @@ A dialog is a modal window that temporarily displays information requiring user 
 | [Dialog controller](arkts-dialog-controller.md)| Used to bind the [DialogController](../reference/apis-arkui/js-apis-promptAction.md#dialogcontroller18) using the **controller** parameter, available since API version 18.|
 | [Dialog focus policy](arkts-dialog-focusable.md)| Used to control dialog focus acquisition using the [focusable](../reference/apis-arkui/js-apis-promptAction.md#basedialogoptions11) parameter, available since API version 19.|
 | [Dialog mask control](arkts-dialog-mask.md)| Used to customize the dialog mask by setting parameters such as **maskColor** and **maskRect**.|
-| [Popup Migration Guide](arkui-dialog-migration-guide.md) | Starting from API version 26.0.1, you can replace the legacy APIs ([CustomDialogController](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontroller), [showAlertDialog](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#showalertdialog), etc.) with the new APIs of [@ohos.arkui.dialog (Popup)](../reference/apis-arkui/js-apis-dialog.md) to implement a unified popup programming model and error code return capability. |
+| [Popup Migration Guide](arkui-dialog-migration-guide.md) | Starting from API version 26.0.1, you can replace the legacy APIs ([CustomDialogController](../reference/apis-arkui/arkui-ts/ts-methods-custom-dialog-box.md#customdialogcontroller), [showAlertDialog](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md#showalertdialog), etc.) with the new APIs of [@ohos.arkui.dialog (Popup)](../reference/apis-arkui/js-apis-dialog.md) to implement a unified dialog programming model and error code return capability. |
 
 ## Constraints
 

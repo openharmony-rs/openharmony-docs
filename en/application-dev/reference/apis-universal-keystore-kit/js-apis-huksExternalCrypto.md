@@ -6,7 +6,7 @@
 <!--Designer: @HighLowWorld-->
 <!--Tester: @wxy1234564846-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=fdebbe94ffd8da4cb8470255ad43c21bb0276ecb translatedAt=2026-11-03T06:41:38.181Z pushedAt=2026-11-03T12:08:25.650Z nl=1 -->
+<!-- md-trans-meta sourceCommit=468ab5f7accdccdf343564eec4f81dc91e1f23aa translatedAt=2026-11-23T08:25:07.779Z pushedAt=2026-11-27T02:49:40.792Z nl=1 -->
 
 This module provides capabilities such as registration and deregistration of external key management extensions, PIN authentication, and obtaining the authentication status.
 
@@ -122,7 +122,7 @@ To use a custom PIN dialog box, you need to register the **UIAbility** when regi
 | Name  | Type | Mandatory| Description |
 | -------- | ------- | ---- | -------|
 | providerName | string | Yes  | Provider name. The value contains a maximum of 128 bytes. It is recommended that the value contain the vendor information, be globally unique, and not contain sensitive data such as personal contact information.<br>A maximum of 10 providers can be registered.|
-| params  | Array<[HuksExternalCryptoParam](#huksexternalcryptoparam)> | Yes | Parameters to be passed during the operation. The mandatory tag is [HUKS_EXT_CRYPTO_TAG_ABILITY_NAME](#huksexternalcryptotag), indicating the ability name. Set this parameter based on the actual service requirements.<br>Since API version 26.0.0, the [HUKS_EXT_CRYPTO_TAG_ABILITY_INFO](#huksexternalcryptotag) tag is optional, which is used to transfer the UIAbility name and package name of the custom PIN authentication dialog box in a JSON list.|
+| params  | Array<[HuksExternalCryptoParam](#huksexternalcryptoparam)> | Yes | Parameters to be passed during the operation. The mandatory tag is [HUKS_EXT_CRYPTO_TAG_ABILITY_NAME](#huksexternalcryptotag), indicating the ability name. Set this parameter based on the actual service requirements.<br>Since API version 26.0.0, the [HUKS_EXT_CRYPTO_TAG_ABILITY_INFO](#huksexternalcryptotag) tag is optional, which is used to transfer the UIAbility name and bundle name of the custom PIN authentication dialog box in a JSON list.|
 
 **Return value**
 
@@ -136,8 +136,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 201 | check permission failed. |
-| 801 | api is not supported. |
+| 201 | Permission verification failed: call the registerProvider API, missing Permission: ohos.permission.CRYPTO_EXTENSION_REGISTER. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000002 | the ability name param is missing. |
 | 12000005 | IPC communication failed. |
 | 12000014 | memory is insufficient. |
@@ -201,8 +201,8 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 201 | check permission failed. |
-| 801 | api is not supported. |
+| 201 | Permission verification failed: call the unregisterProvider API, missing Permission: ohos.permission.CRYPTO_EXTENSION_REGISTER. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000011 | the provider is not found. |
 | 12000012 | Device environment or input parameter is abnormal. This may happen for several reasons, such as the model already being unloaded. |
@@ -262,7 +262,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | api is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | the UKey driver operation failed. |
 | 12000011 | queried entity does not exist. This may happen because the resource ID has not been opened. |
@@ -331,7 +331,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | API is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | If the UKey driver operation failed. Possible causes: 1. Error reported when the provider accesses the SKF interface of UKey. |
 | 12000011 | If the cached resource ID is not found. |
@@ -404,7 +404,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | API is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | Failed to call the UKey driver interface. Please check the UKey connection and driver status. |
 | 12000011 | The cached resource ID not found. |
@@ -451,7 +451,7 @@ Obtains the resource ID of the key extension capability. This API uses a promise
 | Name  | Type | Mandatory| Description |
 | -------- | ------- | ---- | ----------|
 | providerName | string | Yes  | Provider name, which is recommended to contain the vendor information and must be globally unique. The maximum length is 128 bytes.|
-| params | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | Yes | Attribute parameters required for obtaining the resource ID. Mandatory TAGs include: [HUKS_EXT_CRYPTO_TAG_ABILITY_NAME](#huksexternalcryptotag), [HUKS_EXT_CRYPTO_TAG_BUNDLE_NAME](#huksexternalcryptotag), and [HUKS_EXT_CRYPTO_TAG_RESOURCE_INFO](#huksexternalcryptotag). Passing [HUKS_EXT_CRYPTO_TAG_UID](#huksexternalcryptotag) by a non-system application is an invalid parameter.<br>Since API version 26.0.1, an optional TAG [HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag) is added, which is used to customize the timeout wait time of the asynchronous interface. If not passed, the default value of 3 seconds is used. |
+| params | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | Yes | Attribute parameters required for obtaining the resource ID. Mandatory TAGs include: [HUKS_EXT_CRYPTO_TAG_ABILITY_NAME](#huksexternalcryptotag), [HUKS_EXT_CRYPTO_TAG_BUNDLE_NAME](#huksexternalcryptotag), and [HUKS_EXT_CRYPTO_TAG_RESOURCE_INFO](#huksexternalcryptotag). Passing [HUKS_EXT_CRYPTO_TAG_UID](#huksexternalcryptotag) by a non-system application is an invalid parameter.<br>Since API version 26.0.1, an optional TAG [HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag) is added, which is used to customize the timeout wait time of the asynchronous API. If not passed, the default value of 3 seconds is used. |
 
 **Return value**
 
@@ -465,7 +465,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | API is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000002 | The ability name, bundle name parameter or resource information is missing. |
 | 12000005 | IPC communication failed. |
 | 12000011 | The provider is not found. |
@@ -550,7 +550,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | API is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | Failed to call the UKey driver interface. Please check the UKey connection and driver status. |
 | 12000011 | The cached resource ID is not found. This may happen because the resource ID has not been opened. |
@@ -601,7 +601,7 @@ This API calls [onClearUkeyPinAuthState](js-apis-CryptoExtensionAbility.md#oncle
 | Name  | Type | Mandatory| Description |
 | -------- | ------- | ---- | ----------|
 | resourceId | string | Yes  | Resource ID. You can obtain the key URI as the resource ID from [openAuthorizeDialog](../apis-device-certificate-kit/js-apis-certManagerDialog.md#certificatemanagerdialogopenauthorizedialog22) or obtain the resource ID of the external key management extension through [getResourceId](#huksexternalcryptogetresourceid).|
-| params | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | No   | Input parameters to be passed to [CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md). If not passed, no additional parameters are passed to the Extension Ability.<br>Since API version 26.0.1, an optional TAG [HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag) is added to customize the timeout wait time of the asynchronous interface. If not passed, the default value of 3 seconds is used. |
+| params | [HuksExternalCryptoParam](#huksexternalcryptoparam)[] | No   | Input parameters to be passed to [CryptoExtensionAbility](js-apis-CryptoExtensionAbility.md). If not passed, no additional parameters are passed to the Extension Ability.<br>Since API version 26.0.1, an optional TAG [HUKS_EXT_CRYPTO_TAG_TIMEOUT](#huksexternalcryptotag) is added to customize the timeout wait time of the asynchronous API. If not passed, the default value of 3 seconds is used. |
 
 **Return value**
 
@@ -615,7 +615,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | API is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | Failed to call the UKey driver interface. Please check the UKey connection and driver status. |
 | 12000012 | Device environment or input parameters are abnormal. This error may occur if the process function is not found, or due to other issues. |
@@ -676,7 +676,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID| Error Message     |
 | -------- | ------------- |
-| 801 | API is not supported. |
+| 801 | Capability not supported. Possible causes: 1. The hardware does not support the capability. 2. The chip does not support the capability. 3. A dependent service feature is not supported. |
 | 12000005 | IPC communication failed. |
 | 12000006 | Failed to call the UKey driver interface. Please check the UKey connection and driver status. |
 | 12000011 | The cached resource ID not found. |
@@ -768,4 +768,3 @@ async function testFunction() : Promise<void>
   }
 }
 ```
-<!--no_check-->

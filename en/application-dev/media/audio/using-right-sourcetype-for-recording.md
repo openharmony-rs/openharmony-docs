@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Select SourceType for speech recognition, calls, live streaming, and other purposes to match audio focus, input devices, and processing strategies."
+keywords: [SourceType, speech recognition, VoIP, live streaming recording, recording focus strategy, recording input device selection, echo cancellation, low-latency recording]
+doctype: guide
+status: active
+---
+
 # Choosing the Right Recording Stream Type
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @weixin_41398971-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=578060f8655ef0371fd6de1e6ded2de4b0bb5d49 translatedAt=2026-10-22T03:47:46.175Z pushedAt=2026-10-22T07:37:38.117Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d480eee3223e1f9d7e25ebd69962c15303a2b92b translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 The recording stream type is defined by [SourceType](../../reference/apis-audio-kit/arkts-apis-audio-e.md#sourcetype8), which identifies the usage scenario of the recording stream to the system. The system uses it for the [audio focus strategy](audio-playback-concurrency.md#audio-focus-strategy) and [audio channel configuration](audio-performance.md#understanding-the-system-audio-channel). Certain types also correspond to specific audio recording processing scenarios.
 
@@ -59,3 +67,7 @@ You can call [isFastRecordingSupported](../../reference/apis-audio-kit/arkts-api
 >
 > - Support for audio channels depends on the device's hardware capabilities and system configuration, and varies by device.
 > - The result returned by the query API only indicates whether the system supports the corresponding audio channel under the specified parameters. The channel actually used must also be determined in combination with the system's current running state and resource configuration.
+
+## Related Resources
+
+- [Recording Concurrency Strategy Description](audio-recording-concurrency.md)

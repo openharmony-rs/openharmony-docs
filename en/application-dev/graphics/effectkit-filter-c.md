@@ -1,3 +1,11 @@
+---
+kits: ["ArkGraphics 2D"]
+description: "Use the OH_Filter APIs to apply blur, brighten, grayscale, and invert effects to offline images for image processing and visual enhancement at the native layer."
+keywords: [OH_Filter, filter, blur effect, brighten effect, grayscale effect, invert effect, OH_PixelmapNative]
+doctype: guide
+status: active
+---
+
 # Adding Image Effects (C/C++)
 
 <!--Kit: ArkGraphics 2D-->
@@ -6,7 +14,7 @@
 <!--Designer: @chensiyi_CE-->
 <!--Tester: @yhl0101-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=ba1b6704bf7552d9b6a8a06ca0cf38b43a773032 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7623360db4201f07525b18cb67ff3364ba769a6e translatedAt=2026-12-03T02:18:13.579Z nl=1 -->
 
 ## When to Use
 

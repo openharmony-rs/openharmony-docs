@@ -1,3 +1,11 @@
+---
+kits: ["Connectivity Kit"]
+description: "Describes how to establish NearLink connections through port channels and send and receive data for high-volume scenarios such as large file transfers."
+keywords: ["NearLink data transfer", "port channels", "createPort", "dataTransfer.connect", "writeData", "onReadData", "send queue congestion", "logical links", "link encryption"]
+doctype: guide
+status: active
+---
+
 # Transferring Data over NearLink
 <!--Kit: Connectivity Kit-->
 <!--Subsystem: Communication-->
@@ -5,7 +13,7 @@
 <!--Designer: @lilong32; @CCCZKing-->
 <!--Tester: @zhangjiaji111-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=b0496895a7bfb2583dccb5b6cde02296fbec733b translatedAt=2026-09-29T10:56:49.398Z pushedAt=2026-09-30T06:12:44.713Z -->
+<!-- md-trans-meta sourceCommit=4716bb1ddb72aeb64dedb9a56aadd8dbe3851e39 translatedAt=2026-11-30T08:56:54.610Z nl=1 -->
 
 Provides NearLink data transfer capabilities such as port channel establishment and data sending/receiving. A device can act as both the data sender and the data receiver at the same time.
 
@@ -86,7 +94,7 @@ For the complete API description and sample code for transferring data over Near
     }
     ```
 
-5. Subscribe to port channel data receive events. When the event is no longer needed, call [offReadData()](../../reference/apis-connectivity-kit/js-apis-nearlink-data-transfer-api.md#datatransferoffreaddata) to unsubscribe.
+5. Subscribe to port channel data receiving events. When the event is no longer needed, call [offReadData()](../../reference/apis-connectivity-kit/js-apis-nearlink-data-transfer-api.md#datatransferoffreaddata) to unsubscribe.
 
     <!-- @[datatransfer_on_read_data](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/DataTransferPage.ets) -->
     
@@ -102,7 +110,7 @@ For the complete API description and sample code for transferring data over Near
     }
     ```
 
-6. Connect to the remote device to establish a port channel. Here, `chosenDeviceAddr` is the device address selected from the results of the [NearLink scan](nearlink-device-discovery-guide.md#initiating-a-nearlink-scan), and the UUID must be consistent with the one registered in step 3.
+6. Connect the remote device and establish a port channel. Here, `chosenDeviceAddr` is the device address selected from the results of [initiating a NearLink scan](nearlink-device-discovery-guide.md#initiating-a-nearlink-scan), and the UUID must be consistent with the one registered in step 3. The `frameType` in the connection parameters specifies the frame type, and the default value is `FRAME_TYPE_1`. For details, see [NearLink FAQs > What Is a Frame Type](nearlink-faq-guide.md#what-is-a-frame-type).
 
     <!-- @[datatransfer_connect](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ConnectivityKit/NearLink/entry/src/main/ets/nearlink/pages/DataTransferPage.ets) -->
     

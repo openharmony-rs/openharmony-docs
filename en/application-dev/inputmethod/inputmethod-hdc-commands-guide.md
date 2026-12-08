@@ -5,7 +5,7 @@
 <!--Designer: @zhaolinglan-->
 <!--Tester: @murphy84-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=6036c6e8fc50c26cc4c13106c23fcc7ac6fe9cc1 translatedAt=2026-11-03T08:26:27.517Z pushedAt=2026-11-03T08:26:27.517Z nl=1 -->
+<!-- md-trans-meta sourceCommit=7d7c71898185063fadbefd7341f5f93062e652bb translatedAt=2026-12-03T06:44:54.368Z nl=1 -->
 
 The IME tool lets you manage system input method applications in developer mode, including enabling, disabling, and switching input methods.
 
@@ -17,7 +17,6 @@ The IME tool lets you manage system input method applications in developer mode,
 **Environment requirements**<br/>
 
 Before using this tool, obtain the hdc tool and run **hdc shell**.
-
 
 **How to Use**<br>
 
@@ -40,7 +39,7 @@ hdc shell ime [option] [parameter]
 
    ```shell
     # Input: Use an hdc command to enable an input method.
-    # Processing: Check if it is an hdc shell command, and call the corresponding system API for managing input methods.
+    # Processing: Check if it is an hdc shell command, and call the API for enabling the input method.
     # Output: The effect is equivalent to a direct API call.
     # Basic access mode
     hdc shell ime -e com.xxx.yyy 

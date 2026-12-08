@@ -322,7 +322,7 @@ nm_register_func对应的函数需要加上修饰符static，防止与其他二�
 一个so文件只能注册一个模块，即通过napi_module_register注册的模块。禁止在同一个so文件中注册多个不同模块，否则框架加载这个so时可能匹配到错误的模块，引发非预期行为。
 
 **错误示例**
-以下代码为二进制so文件的名为nativerender时的错误示例
+以下代码是二进制so文件名为nativerender时的错误示例
 
 ```cpp
 EXTERN_C_START
@@ -529,8 +529,8 @@ napi_object_freeze等同于Object.freeze语义，freeze后对象的所有属性�
 
 [Native侧子线程与UI主线程通信](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/native_subthread-to-uimain);
 
-[如何在Native侧C++子线程直接调用ArkTS接口，不用通过ArkTS侧触发回调](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs-V5/faqs-ndk-8-V5);
+[如何在Native侧C++子线程直接调用ArkTS接口，不用通过ArkTS侧触发回调](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ndk-8);
 
-[napi_env、napi_value实例是否可以跨worker线程共享](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs-V5/faqs-ndk-55-V5);
+[napi_env、napi_value实例是否可以跨worker线程共享](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ndk-55);
 
-[Native如何创建子线程，有什么约束，与主线程如何通信](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs-V5/faqs-ndk-68-V5).
+[Native如何创建子线程，有什么约束，与主线程如何通信](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ndk-68).

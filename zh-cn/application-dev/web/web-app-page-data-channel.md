@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍通过消息端口实现应用侧与前端页面双向收发消息的通信方法，涵盖端口创建与发送、回调注册、关闭时机及数据类型约束。"
+keywords: [ArkWeb, createWebMessagePorts, postMessage, WebMessagePort, 消息端口, 数据通道, onMessageEvent, 双向通信]
+doctype: guide
+status: active
+---
+
 # 建立应用侧与前端页面数据通道
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -172,8 +180,8 @@
 
 ## 常见问题
 
-### 为什么H5向应用侧发送消息接收不到？
-检查传递的数据类型是否正确，WebMessage支持的数据类型有string和ArrayBuffer。  
+### H5向应用侧发送消息接收不到
+检查传递的数据类型是否正确，WebMessage支持的数据类型有string和ArrayBuffer。
 
 如果想要传递对象类型则需要将对象类型通过JSON.stringify方法转换为string类型再进行传递。示例如下：
 
@@ -188,5 +196,5 @@
   }
 ```
 
-### onControllerAttached与javaScriptOnDocumentStart的执行顺序是什么？
+### onControllerAttached与javaScriptOnDocumentStart的执行顺序
 [javaScriptOnDocumentStart](../reference/apis-arkweb/arkts-basic-components-web-attributes.md#javascriptondocumentstart11)在[onControllerAttached](../reference/apis-arkweb/arkts-basic-components-web-events.md#oncontrollerattached10)之后执行。 

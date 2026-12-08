@@ -1442,7 +1442,7 @@ export struct CustomDialogNewInterface {
 
 **迁移后示例（新接口）：**
 
-<!-- @[dialog_presenter_class_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/common/DialogPresenterClassNew.ts) -->
+<!-- @[dialog_presenter_class_new](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkuiDialogMigrationSample/entry/src/main/ets/common/DialogPresenterClassNew.ts) --> 
 
 ``` TypeScript
 // DialogPresenterClassNew.ets
@@ -1474,11 +1474,11 @@ export class DialogPresenterClassNew {
     if (DialogPresenterClassNew.contentNode !== null) {
       DialogPresenterClassNew.ctx.getDialogPresenter()?.present(this.contentNode, DialogPresenterClassNew.options)
         .then((result: DialogResult) => {
-          hilog.info(DOMAIN, 'testTag', 'testTag', 'OpenCustomDialog complete.');
+          hilog.info(DOMAIN, 'testTag', 'OpenCustomDialog complete.');
         }).catch((error: BusinessError) => {
         let message = (error as BusinessError).message;
         let code = (error as BusinessError).code;
-        hilog.error(DOMAIN, 'testTag', 'testTag', `OpenCustomDialog args error code is ${code}, message is ${message}`);
+        hilog.error(DOMAIN, 'testTag', `OpenCustomDialog args error code is ${code}, message is ${message}`);
       });
     }
   }
@@ -1488,12 +1488,12 @@ export class DialogPresenterClassNew {
     if (DialogPresenterClassNew.contentNode !== null) {
       DialogPresenterClassNew.ctx.getDialogPresenter()?.dismiss(this.contentNode)
         .then(() => {
-          hilog.info(DOMAIN, 'testTag', 'testTag', 'CloseCustomDialog complete.');
+          hilog.info(DOMAIN, 'testTag', 'CloseCustomDialog complete.');
         })
         .catch((error: BusinessError) => {
           let message = (error as BusinessError).message;
           let code = (error as BusinessError).code;
-          hilog.error(DOMAIN, 'testTag', 'testTag', `CloseCustomDialog args error code is ${code}, message is ${message}`);
+          hilog.error(DOMAIN, 'testTag', `CloseCustomDialog args error code is ${code}, message is ${message}`);
         });
     }
   }
@@ -1503,12 +1503,12 @@ export class DialogPresenterClassNew {
     if (DialogPresenterClassNew.contentNode !== null) {
       DialogPresenterClassNew.ctx.getDialogPresenter()?.update(this.contentNode, options)
         .then(() => {
-          hilog.info(DOMAIN, 'testTag', 'testTag', 'UpdateCustomDialog complete.');
+          hilog.info(DOMAIN, 'testTag', 'UpdateCustomDialog complete.');
         })
         .catch((error: BusinessError) => {
           let message = (error as BusinessError).message;
           let code = (error as BusinessError).code;
-          hilog.error(DOMAIN, 'testTag', 'testTag', `UpdateCustomDialog args error code is ${code}, message is ${message}`);
+          hilog.error(DOMAIN, 'testTag', `UpdateCustomDialog args error code is ${code}, message is ${message}`);
         });
     }
   }

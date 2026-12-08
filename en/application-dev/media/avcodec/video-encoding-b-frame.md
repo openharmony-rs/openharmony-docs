@@ -14,7 +14,7 @@ status: active
 <!--Designer: @dpy2650--->
 <!--Tester: @cyakee-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=908020b331b2d0fc8a0193a96bfbc54ad6afbbd3 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=20dd16e4c8bf8122ab82f5fb31fbfc205cf490e8 translatedAt=2026-12-07T07:40:04.951Z nl=1 -->
 
 B-frame video encoding is supported from API version 20.
 
@@ -59,49 +59,53 @@ For details about basic encoding functionality, see [Asynchronous Video Encoding
 
 1. When creating an encoder instance, check whether the video encoder supports B-frame encoding.
 
-    ```c++
-    // 1.1 Obtain the video encoder capability instance. The following uses H.265 as an example.
-    OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
-    if (cap != nullptr) {
-        OH_LOG_INFO("Get codec Capability success!");
-        // 1.2 Check whether B-frame encoding is supported.
-        bool isSupported = OH_AVCapability_IsFeatureSupported(cap, VIDEO_ENCODER_B_FRAME);
-        int32_t supportedMaxBFrameCount = 0;
-        if (isSupported) {
-            OH_LOG_INFO("Feature VIDEO_ENCODER_B_FRAME is Supported!");
-            // 1.3 Query the maximum number of B-frames that can be supported.
-            OH_AVFormat *property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_B_FRAME);
-            OH_AVFormat_GetIntValue(property, OH_MD_KEY_VIDEO_ENCODER_MAX_B_FRAMES, &supportedMaxBFrameCount);
-            OH_LOG_INFO("Get supportedMaxBFrameCount,value is %{public}d!", supportedMaxBFrameCount);
-            // 1.4 Destroy the temporary AVFormat.
-            OH_AVFormat_Destroy(property);
-        } else {
-            OH_LOG_ERROR("Feature VIDEO_ENCODER_B_FRAME is not Supported!");
-        }
-    } else {
-        OH_LOG_ERROR("codec Capability is null!");
-    }
-    ```
-
-    If B-frame encoding is supported, you can enable it.
+   <!-- @[bframe_feature_check](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/BFrameQuery.cpp) -->
+   
+   ``` c++
+   // 1.1 Obtain the video encoder capability instance. The following uses H.265 as an example.
+   OH_AVCapability *cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
+   if (cap != nullptr) {
+       OH_LOG_INFO("Get codec Capability success!");
+       // 1.2 Check whether B-frame encoding is supported.
+       bool isSupported = OH_AVCapability_IsFeatureSupported(cap, VIDEO_ENCODER_B_FRAME);
+       int32_t supportedMaxBFrameCount = 0;
+       if (isSupported) {
+           OH_LOG_INFO("Feature VIDEO_ENCODER_B_FRAME is Supported!");
+           // 1.3 Query the maximum number of B-frames that can be supported.
+           OH_AVFormat *property = OH_AVCapability_GetFeatureProperties(cap, VIDEO_ENCODER_B_FRAME);
+           OH_AVFormat_GetIntValue(property, OH_MD_KEY_VIDEO_ENCODER_MAX_B_FRAMES, &supportedMaxBFrameCount);
+           OH_LOG_INFO("Get supportedMaxBFrameCount,value is %{public}d!", supportedMaxBFrameCount);
+           // 1.4 Destroy the temporary AVFormat.
+           OH_AVFormat_Destroy(property);
+       } else {
+           OH_LOG_ERROR("Feature VIDEO_ENCODER_B_FRAME is not Supported!");
+       }
+   } else {
+       OH_LOG_ERROR("codec Capability is null!");
+   }
+   ```
+   
+   If B-frame encoding is supported, you can enable it.
 
 2. Configure B-frame encoding during the configuration phase.
 
-    ```c++
-    // 2.1 Create a temporary AVFormat used for configuration.
-    OH_AVFormat *format = OH_AVFormat_Create();
-    // 2.2 Fill in the key-value pair of the parameter used to enable the feature.
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME, 1);
-    // 2.3 Set parameters.
-    int32_t ret = OH_VideoEncoder_Configure(videoEnc, format);
-    if (ret != AV_ERR_OK) {
-        // Handle exceptions.
-    }
-    // 2.4 Destroy the temporary AVFormat after the configuration is complete.
-    OH_AVFormat_Destroy(format);
-    ```
-
-    >**NOTE**
-    > - Enabling B-frame encoding is weakly checked during the configure phase. If the parameter configuration is incorrect or the encoder does not support the feature, **AV_ERR_OK** is returned, with a warning message printed. Check whether the feature is truly enabled based on the encoded stream and runtime logs.
-    > - When B-frame encoding is enabled, the actual B-frame structure and number of B-frames in the encoded stream depend on the platform's capabilities.
-    >
+   <!-- @[bframe_configure](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/AVCodec/CodecCapabilitySample/entry/src/main/cpp/capability/BFrameQuery.cpp) -->
+   
+   ``` c++
+   // 2.1 Create a temporary AVFormat used for configuration.
+   OH_AVFormat *format = OH_AVFormat_Create();
+   // 2.2 Fill in the key-value pair of the parameter used to enable the feature.
+   OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_ENABLE_B_FRAME, 1);
+   // 2.3 Set parameters.
+   int32_t ret = OH_VideoEncoder_Configure(videoEnc, format);
+   if (ret != AV_ERR_OK) {
+       // Handle exceptions.
+   }
+   // 2.4 Destroy the temporary AVFormat after the configuration is complete.
+   OH_AVFormat_Destroy(format);
+   ```
+   
+   >**NOTE**
+   > - Enabling B-frame encoding is weakly checked during the configure phase. If the parameter configuration is incorrect or the encoder does not support the feature, **AV_ERR_OK** is returned, with a warning message printed. Check whether the feature is truly enabled based on the encoded stream and runtime logs.
+   > - When B-frame encoding is enabled, the actual B-frame structure and number of B-frames in the encoded stream depend on the platform's capabilities.
+   >

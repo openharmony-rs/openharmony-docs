@@ -1,11 +1,11 @@
 # native_midi_base.h
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=95cf2173728c090a7b1a03298d8b54813e64c777 translatedAt=2026-11-03T04:12:38.005Z pushedAt=2026-11-04T03:11:46.970Z nl=1 -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:45:32.971Z pushedAt=2026-12-03T07:58:45.538Z nl=1 -->
 
 ## Overview
 

@@ -1,3 +1,11 @@
+---
+kits: ["AVSession Kit"]
+description: "<!--RP3--><!--RP3End-->"
+keywords: [<!--RP4--><!--RP4End-->]
+doctype: guide
+status: active
+---
+
 # Accessing AVSession
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=b1acb0dca4a3242b149eeb4c654cc6238b3e180e translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3d10137c19a53e577884faede78d97347735e776 translatedAt=2026-12-07T08:21:25.090Z nl=1 -->
 
 When implementing audio and video features, media applications also need to integrate with AVSession Kit. Based on typical use cases, this document describes how to integrate with AVSession for media display and control, providing developers with adaptation guidance.
 
@@ -924,3 +932,10 @@ After an application correctly accesses AVSession, it can listen for Bluetooth a
 > 2. Choose either method for integration. Method 1 is recommended.
 
 <!--RP2--><!--RP2End-->
+
+## Related Topics
+
+- [Background Playback](avsession-background-scene.md)
+- [AVSession Provider (ArkTS)](using-avsession-developer.md)
+- [Integrating the Lyrics Component](avsession-desktop-lyrics.md)
+- [Samples for AVSession Kit Guides](avsession-kit-samples.md)

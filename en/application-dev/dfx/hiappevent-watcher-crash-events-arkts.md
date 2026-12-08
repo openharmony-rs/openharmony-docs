@@ -5,7 +5,7 @@
 <!--Designer: @Maplestory91-->
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-10-31T06:41:24.028Z pushedAt=2026-10-31T07:39:08.000Z nl=1 -->
+<!-- md-trans-meta sourceCommit=9bb9f275be5a40e90bc842b0112d1599ca226f0a translatedAt=2026-12-02T02:19:33.675Z nl=1 -->
 
 ## Overview
 
@@ -42,7 +42,7 @@ The following describes how to subscribe to the crash event triggered by a butto
 2. Edit the **entry > src > main > ets > entryability > EntryAbility.ets** file in the project, and set the [custom crash event parameters](hiappevent-watcher-crash-events.md#customizing-crash-event-parameters) and crash log [custom specification settings](hiappevent-watcher-crash-events.md#customizing-crash-log-specifications) in the `onCreate` function. The sample code is as follows:
 
 
-    <!-- @[Crash_ArkTS_Add_Event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) --> 
+    <!-- @[Crash_ArkTS_Add_Event](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/PerformanceAnalysisKit/HiAppEvent/EventSub/entry/src/main/ets/entryability/EntryAbility.ets) -->
     
     ``` TypeScript
     // Build custom parameters for the crash event.
@@ -75,7 +75,7 @@ The following describes how to subscribe to the crash event triggered by a butto
       let crashEventPolicy : hiAppEvent.EventPolicy = {
         "appCrashPolicy": { // Crash event configuration policy.
           "pageSwitchLogEnable": true, // Starting from API version 24, page switch logging is supported.
-          "collectMinidump": true // Support enabling minidump from API version 26.0.0.
+          "collectMinidump": true, // Support enabling minidump from API version 26.0.0.
           "publishOnNextLaunch": true // Starting from API version 26.1.0, callbacks can be configured for delivery only after restart.
         }
       };

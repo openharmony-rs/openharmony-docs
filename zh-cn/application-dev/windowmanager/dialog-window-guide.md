@@ -52,17 +52,14 @@
        return;
      }
      console.info('Succeeded in moving the window.');
-     if (!dialogWindowClass) {
-       console.error('dialogWindowClass is null');
+   });
+
+   dialogWindowClass.resize(500, 500, (err) => {
+     if (err?.code) {
+       console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
        return;
      }
-     dialogWindowClass.resize(500, 500, (err) => {
-       if (err?.code) {
-         console.error(`Failed to change the window size. Cause code: ${err.code}, message: ${err.message}`);
-         return;
-       }
-       console.info('Succeeded in changing the window size.');
-     });
+     console.info('Succeeded in changing the window size.');
    });
    ```
 
@@ -98,7 +95,7 @@
    <!-- @[destroy_dialog_window](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/AuxiliaryWindowSample/entry/src/main/ets/pages/DialogWindow.ets) -->  
    
    ``` TypeScript
-   // 4.销毁模态窗口。当不再需要模态窗口时，可根据具体实现逻辑，使用destroyWindow对其进行销毁。
+   // 4.销毁模态窗口。当不再需要模态窗口时，可根据具体实现逻辑，使用destroyWindow()对其进行销毁。
    dialogWindowClass.destroyWindow((err: BusinessError) => {
      let errCode: number = err.code;
      if (errCode) {

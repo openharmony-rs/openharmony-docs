@@ -1,3 +1,11 @@
+---
+kits: ["Ability Kit / 程序框架服务"]
+description: "应用快启机制通过复用启动初始化结果跳过可复用流程，显著缩短冷启动时延，适合启动耗时较高、资源模块加载占比较大的应用。"
+keywords: [应用快启, 启动加速, HyperSnap, 快启初始化, setHyperSnapEnabled, onAboutToCreateAbility, 冷启动优化, 快启风险操作]
+doctype: guide
+status: active
+---
+
 # 应用快启
 <!--Kit: Ability Kit-->
 <!--Subsystem: Ability-->
@@ -36,7 +44,6 @@
 ## 约束限制
 * 当前仅支持手机设备。
 * 在开发者模式下，使用debug签名的应用不受系统侧管控限制，开发者可自主进行快启特性的接入、调试与本地测试。
-<!--RP1--><!--RP1End-->
 * 从API版本24开始，应用配置快启并调用[setHyperSnapEnabled()](../reference/apis-ability-kit/js-apis-app-ability-hyperSnapManager.md#hypersnapmanagersethypersnapenabled)接口，仅表示应用声明并开启了快启能力。系统最终会结合用户使用习惯、资源可用性及系统策略，自主决定是否触发快启以及具体的快启时机，开发者无法对此进行人工干预。
 
 ## 实现原理

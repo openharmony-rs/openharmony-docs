@@ -1,3 +1,11 @@
+---
+kits: ["Audio Kit"]
+description: "Use OpenSL ES recording and buffer queue examples for existing applications. OHAudio is recommended for new development."
+keywords: [OpenSL ES, OHAudio, recording buffer queue, CreateAudioRecorder, SetRecordState]
+doctype: guide
+status: not_recommended
+---
+
 # Using OpenSL ES for Audio Recording (C/C++)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +13,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=e277884332d5908f94bb407856ab25b3b62d56fa translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=ceddcec605a193419941fa271d354aa1a516ecae translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 OpenSL ES, short for Open Sound Library for Embedded Systems, is an embedded, cross-platform audio processing library that is free of charge. It provides high-performance and low-latency APIs for you to develop applications running on embedded mobile multimedia devices. OpenHarmony has implemented certain native APIs based on [OpenSL ES](https://www.khronos.org/opensles/) 1.0.1 API specifications developed by the [Khronos Group](https://www.khronos.org/). You can use these APIs through &lt;OpenSLES.h&gt; and &lt;OpenSLES_OpenHarmony.h&gt;.
 

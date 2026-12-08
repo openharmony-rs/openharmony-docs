@@ -1,3 +1,11 @@
+---
+kits: ["Media Library Kit / 媒体文件管理服务"]
+description: "介绍动态照片资源的访问与管理能力，包括使用安全控件保存动态照片、通过Picker或应用沙箱获取MovingPhoto对象、读取动态照片的图片和视频内容。"
+keywords: [动态照片, MovingPhoto, 保存动态照片, requestMovingPhoto, loadMovingPhoto, 获取动态照片对象, requestContent, 读取动态照片资源, 动态照片播放]
+doctype: guide
+status: active
+---
+
 # 访问和管理动态照片资源
 <!--Kit: Media Library Kit-->
 <!--Subsystem: Multimedia-->
@@ -14,6 +22,8 @@
 - [获取动态照片对象（MovingPhoto）](#获取动态照片对象)
 - [使用MovingPhotoView播放动态照片](movingphotoview-guidelines.md)
 - [读取动态照片资源](#读取动态照片资源)
+
+除图片和视频分别保存的双文件形式外，动态照片还可以将图片和视频封装为单个文件，即合一动态照片，便于传输、备份和处理，详情请参考[使用合一动态照片](photoAccessHelper-singlefile-movingphoto.md)。
 
 拍摄动态照片的能力由Camera Kit提供，可参考[动态照片拍摄(ArkTS)](../camera/camera-moving-photo.md)。
 

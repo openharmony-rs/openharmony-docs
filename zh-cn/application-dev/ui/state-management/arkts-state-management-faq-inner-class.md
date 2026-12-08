@@ -1,7 +1,7 @@
 # 数据对象状态管理常见问题
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @zany_pink-->
+<!--Owner: @zhangboren-->
 <!--Designer: @zhangboren-->
 <!--Tester: @zhangwenhan12-->
 <!--Adviser: @zhang_yixin13-->
@@ -1244,7 +1244,7 @@ struct Page {
 
 ![properly-use-state-management-to-develop-5](figures/properly-use-state-management-to-develop-5.gif)
 
-上述代码维护了一个ChildList类型的数据源，点击"X"按钮删除一些数据后再点击Recover进行恢复ChildList，发现再次点击"X"按钮进行删除时，UI并没有刷新，同时也没有打印出“CompList ChildList change”的日志。
+上述代码维护了一个ChildList类型的数据源，点击“X”按钮删除一些数据后再点击Recover进行恢复ChildList，发现再次点击“X”按钮进行删除时，UI并没有刷新，同时也没有打印出“CompList ChildList change”的日志。
 
 代码中对数据源childList重新赋值时，是通过Ancestor对象的方法loadData。
 
@@ -1270,7 +1270,7 @@ public loadData() {
 ```
 
 
-但是由于这里的childList实际上是被@State装饰了，根据当前状态管理的观测能力，尽管右边赋值的是一个Child[]类型的数据，它并没有被@Observed装饰，这里的childList却依然具备了被观测的能力，所以能够正常地触发UI的刷新。当去掉childList的@State的装饰器后，不去重置数据源，也无法通过点击"X"按钮触发刷新。
+但是由于这里的childList实际上是被@State装饰了，根据当前状态管理的观测能力，尽管右边赋值的是一个Child[]类型的数据，它并没有被@Observed装饰，这里的childList却依然具备了被观测的能力，所以能够正常地触发UI的刷新。当去掉childList的@State的装饰器后，不去重置数据源，也无法通过点击“X”按钮触发刷新。
 
 因此，需要将具有观测能力的类对象绑定组件，来确保当改变这些类对象的内容时，UI能够正常地刷新。
 

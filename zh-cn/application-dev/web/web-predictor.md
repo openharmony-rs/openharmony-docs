@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍加速Web页面访问的方法，包括域名级预解析预连接、页面预加载、POST请求预获取、JavaScript预编译生成缓存及离线资源注入。"
+keywords: [页面加载加速, 预连接, prepareForPageLoad, prefetchPage, prefetchResource, clearPrefetchedResource, precompileJavaScript, injectOfflineResources, 编译缓存]
+doctype: guide
+status: active
+---
+
 # 加速Web页面的访问
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -14,7 +22,7 @@
 
 此方法可以针对域名级进行优化，通过[prepareForPageLoad()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prepareforpageload10)来预解析或者预连接将要加载的页面。该方式仅对url进行DNS解析以及建立tcp连接，但不会获取主资源子资源。
 
-  在下面的示例中，在Web组件的onAppear中对要加载的页面进行预连接。
+在下面的示例中，在Web组件的onAppear中对要加载的页面进行预连接。
 
 <!-- @[previously_connect_in_onAppear_to_pages_being_loaded](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry1/src/main/ets/pages/Index.ets) -->    
 
@@ -41,7 +49,7 @@ struct WebComponent {
 
 也可以通过[initializeWebEngine()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#initializewebengine)来提前初始化内核，然后在初始化内核后调用[prepareForPageLoad()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prepareforpageload10)对即将要加载的页面进行预解析、预连接。这种方式适合提前对首页进行预解析、预连接。
 
-  在下面的示例中，Ability的onCreate中提前初始化Web内核并对首页进行预连接。
+在下面的示例中，Ability的onCreate中提前初始化Web内核并对首页进行预连接。
 
 <!-- @[initialize_kernel_in_onCreate_and_pre_connect_to_homepage](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry1/src/main/ets/entryability/EntryAbility.ets) -->
 
@@ -67,7 +75,7 @@ export default class EntryAbility extends UIAbility {
 
 ## 预加载
 
-此方法可针对资源级进行优化。如果能够预测到Web组件将要加载的页面或者即将要跳转的页面。可以通过[prefetchPage()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prefetchpage10)来预加载即将要加载的页面。
+此方法可针对资源级进行优化。如果能够预测到Web组件将要加载的页面或者即将要跳转的页面，可以通过[prefetchPage()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prefetchpage10)来预加载即将要加载的页面。
 
 预加载会提前下载页面所需的资源，包括主资源子资源，避免阻塞页面渲染。但不会执行网页JavaScript代码。预加载是WebviewController的实例方法，需要一个已经关联好Web组件的WebviewController实例。
 
@@ -99,7 +107,7 @@ struct WebComponent {
 
 此方法可以针对请求级进行优化。可以通过[prefetchResource()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prefetchresource12)预获取将要加载页面中的POST请求。在页面加载结束时，可以通过[clearPrefetchedResource()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#clearprefetchedresource12)清除后续不再使用的预获取资源缓存。
 
-  以下示例，在Web组件onAppear中，对要加载页面中的POST请求进行预获取。在onPageEnd中，可以清除预获取的POST请求缓存。
+以下示例，在Web组件onAppear中，对要加载页面中的POST请求进行预获取。在onPageEnd中，可以清除预获取的POST请求缓存。
 
 <!-- @[prefetch_post_request_on_page_end_clear_cache](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/pages/PrefetchingAPOSTRequest_one.ets) -->    
 
@@ -139,7 +147,7 @@ struct WebComponent {
 
 如果能够预测到Web组件将要加载页面或者即将要跳转页面中的POST请求。可以通过[prefetchResource()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prefetchresource12)预获取即将要加载页面的POST请求。
 
-  以下示例，在onPageEnd中，触发预获取一个要访问页面的POST请求。
+以下示例，在onPageEnd中，触发预获取一个要访问页面的POST请求。
 
 <!-- @[on_page_end_trigger_prefetch_post_request_access_page](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/pages/PrefetchingAPOSTRequest_two.ets) -->
 
@@ -175,7 +183,7 @@ struct WebComponent {
 
 也可以通过[initializeWebEngine()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#initializewebengine)提前初始化内核，然后在初始化内核后调用[prefetchResource()](../reference/apis-arkweb/arkts-apis-webview-WebviewController.md#prefetchresource12)预获取将要加载页面中的POST请求。这种方式适合提前预获取首页的POST请求。
 
-  以下示例，在Ability的onCreate中，提前初始化Web内核并预获取首页的POST请求。
+以下示例，在Ability的onCreate中，提前初始化Web内核并预获取首页的POST请求。
 
 <!-- @[initialize_kernel_in_onCreate_and_pre_fetch_post_request](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry2/src/main/ets/entryability/EntryAbility.ets) -->
 
@@ -217,7 +225,7 @@ export default class EntryAbility extends UIAbility {
 
 1. 首先，在EntryAbility中将[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)存到[localStorage](../ui/state-management/arkts-localstorage.md)中。
 
-   <!-- @[save_the_uiContext_to_localstorage_in_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/entryability/EntryAbility.ets) -->
+   <!-- @[save_the_uiContext_to_localstorage_in_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry3/src/main/ets/entryability/EntryAbility.ets) -->    
    
    ``` TypeScript
    // EntryAbility.ets
@@ -230,7 +238,6 @@ export default class EntryAbility extends UIAbility {
    export default class EntryAbility extends UIAbility {
      storage: LocalStorage = localStorage;
      // ...
-     // ...
      onWindowStageCreate(windowStage: window.WindowStage) {
        windowStage.loadContent('pages/Index', this.storage, (err, data) => {
          if (err.code) {
@@ -241,8 +248,6 @@ export default class EntryAbility extends UIAbility {
        });
      }
    
-     // ...
-     // ...
      // ...
    }
    ```
@@ -449,7 +454,7 @@ export default class EntryAbility extends UIAbility {
 
 1. 首先，在EntryAbility中将[UIContext](../reference/apis-arkui/arkts-apis-uicontext-uicontext.md)存到[localStorage](../ui/state-management/arkts-localstorage.md)中。
 
-   <!-- @[save_uiContext_to_localstorage_in_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/entryability/EntryAbility.ets) -->
+   <!-- @[save_uiContext_to_localstorage_in_entry_ability](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkWeb/ManageWebPageLoadBrowse/AcceleratePageAccess/entry4/src/main/ets/entryability/EntryAbility.ets) -->    
    
    ``` TypeScript
    // EntryAbility.ets
@@ -462,8 +467,6 @@ export default class EntryAbility extends UIAbility {
    export default class EntryAbility extends UIAbility {
      storage: LocalStorage = localStorage;
      // ...
-   
-     // ...
      onWindowStageCreate(windowStage: window.WindowStage) {
        windowStage.loadContent('pages/Index', this.storage, (err, data) => {
          if (err.code) {
@@ -473,8 +476,6 @@ export default class EntryAbility extends UIAbility {
          this.storage.setOrCreate<UIContext>('uiContext', windowStage.getMainWindowSync().getUIContext());
        });
      }
-     // ...
-     // ...
      // ...
    }
    ```

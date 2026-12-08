@@ -1,11 +1,11 @@
 # OH_MIDIEvent
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=23ddce89bf6a29740e5683ee1ae6eaa084b7009c translatedAt=2026-11-03T04:31:38.910Z pushedAt=2026-11-04T03:11:47.054Z nl=1 -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:49:52.585Z pushedAt=2026-12-03T08:18:10.516Z nl=1 -->
 
 ```c
 typedef struct {...} OH_MIDIEvent

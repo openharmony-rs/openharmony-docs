@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=049952087e96be170b63f07370c78b601dbc0c63 translatedAt=2026-11-02T07:51:58.704Z pushedAt=2026-11-02T11:48:43.072Z nl=1 -->
+<!-- md-trans-meta sourceCommit=3ed06ec8de1d13336bc5f76eb0558064c6262937 translatedAt=2026-11-28T00:49:41.264Z pushedAt=2026-11-28T02:39:34.658Z nl=1 -->
 
 ## Overview
 
@@ -28,7 +28,7 @@ When the scheduling conditions are met or the task scheduling ends, the system c
 
 - **Quantity limit**: An application can request a maximum of 10 deferred tasks at the same time.
 
-- **Execution frequency limit**: The system performs hierarchical control over deferred tasks based on the active application group in the <!--RP1-->[device usage statistics](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-deviceUsageStatistics-sys.md)<!--RP1End-->, limiting the execution frequency of deferred task scheduling. <!--Del-->Applications that request the WORK_SCHEDULER resource through the energy efficiency resource API are placed in the energy efficiency resource exemption group.<!--DelEnd-->
+- **Execution frequency limit**: The system performs hierarchical control over deferred tasks based on <!--RP1-->the active application group in the [device usage statistics](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-deviceUsageStatistics-sys.md)<!--RP1End-->, limiting the execution frequency of deferred task scheduling. <!--Del-->Applications that request the WORK_SCHEDULER resource through the energy efficiency resource API are placed in the energy efficiency resource exemption group.<!--DelEnd-->
 
   **Table 1** Application activity groups   
   | Group| Deferred Task Execution Frequency|
@@ -57,7 +57,7 @@ The table below lists the APIs used for developing deferred tasks. For details a
 | -------- | -------- |
 | [startWork(work: WorkInfo): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerstartwork) | Start a deferred task.|
 | [stopWork(work: WorkInfo, needCancel?: boolean): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerstopwork) | Cancel the deferred task.|
-| [getWorkStatus(workId: number, callback: AsyncCallback&lt;WorkInfo&gt;): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulergetworkstatus) | Obtains the information about a deferred task. This API uses an asynchronous callback to return the result.|
+| [getWorkStatus(workId: number, callback : AsyncCallback\<WorkInfo>): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulergetworkstatus) | Obtains the information about a deferred task. This API uses an asynchronous callback to return the result. |
 | [getWorkStatus(workId: number): Promise&lt;WorkInfo&gt;](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulergetworkstatus-1) | Obtains the information about a deferred task. This API uses a promise to return the result.|
 | [obtainAllWorks(callback: AsyncCallback&lt;Array&lt;WorkInfo&gt;&gt;): void](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerobtainallworks10) | Obtains all the deferred tasks. This API uses an asynchronous callback to return the result.|
 | [obtainAllWorks(): Promise&lt;Array&lt;WorkInfo&gt;&gt;](../reference/apis-backgroundtasks-kit/js-apis-resourceschedule-workScheduler.md#workschedulerobtainallworks)  | Obtains all the deferred tasks. This API uses a promise to return the result.|
@@ -192,7 +192,7 @@ The development of deferred task scheduling consists of two steps: implementing 
    ```
 
 ### Verifying Deferred Task Scheduling
-Check whether the **onWorkStart** and **onWorkStop** methods of WorkSchedulerExtensionAbility are correctly implemented and can be successfully called.
+Verify that the deferred task `WorkSchedulerExtensionAbility` callback methods `onWorkStart` and `onWorkStop` are implemented correctly and can be successfully called back.
 
    After the deferred task is requested, its callback can be triggered only when the required conditions are met. To quickly perform the verification, trigger the callback manually using the following [hidumper](../dfx/hidumper.md) command.
    

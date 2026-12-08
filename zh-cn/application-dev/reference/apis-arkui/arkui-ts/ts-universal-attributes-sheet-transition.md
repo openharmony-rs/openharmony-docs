@@ -1,8 +1,8 @@
 # 半模态转场
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
-<!--Owner: @hehongyang3-->
-<!--Designer: @hehongyang3-->
+<!--Owner: @sun-xinyan-->
+<!--Designer: @yylong-->
 <!--Tester: @lxl007-->
 <!--Adviser: @Brilliantry_Rui-->
 
@@ -108,6 +108,7 @@ bindSheet(isShow: boolean, builder: CustomBuilder, options?: SheetOptions): T
 | titleBarHoverMode | [SheetTitleBarHoverMode](#sheettitlebarhovermode) | 否 | 是 |标题栏悬浮模式。仅当标题栏存在时生效。<br>默认值：SheetTitleBarHoverMode.STANDARD<br>**起始版本：** 26.0.1<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | scrollBarState | [BarState](ts-appendix-enums.md#barstate) | 否 | 是 |半模态内容区Scroll滚动条的显示状态。<br>默认值：BarState.Off<br>**起始版本：** 26.0.1<br>**原子化服务API：** 从API版本26.0.1开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 | adaptToHandedness | [HandednessFollowMode](#handednessfollowmode) | 否 | 是 |半模态如何适配握持习惯。<br>默认值：HandednessFollowMode.NONE，不适配握持习惯。<br>**说明：**<br>该属性仅在[preferType](#sheetoptions)设置为[SheetType.CENTER](#sheettype11枚举说明)（居中弹窗）时生效，其他弹窗样式下该属性不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| colorFilterEffect | [ColorFilter](ts-types.md#colorfilter9) | 否 | 是 |为半模态页面添加颜色滤镜效果。颜色滤镜通过4x5颜色矩阵对组件像素进行颜色变换，可用于实现护眼模式、色温调节等视觉效果。<br>**说明：**<br>未设置或设置为undefined时，不生效。<br>**起始版本：** 26.1.0<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。<br>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## SheetSize枚举说明
 

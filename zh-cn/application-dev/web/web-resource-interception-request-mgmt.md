@@ -1,3 +1,11 @@
+---
+kits: ["ArkWeb Kit / 方舟Web"]
+description: "介绍使用onInterceptRequest拦截页面请求并构造自定义响应的方法，包括本地资源响应，以及为JavaScript资源生成CodeCache加速执行。"
+keywords: [onInterceptRequest, WebResourceResponse, 自定义响应, 资源拦截, CodeCache, ResponseDataID, setResponseData, setResponseMimeType]
+doctype: guide
+status: active
+---
+
 # 自定义页面请求响应
 <!--Kit: ArkWeb-->
 <!--Subsystem: Web-->
@@ -77,7 +85,7 @@ Web网页上发起资源加载请求，应用层收到资源请求信息。应�
 
 - 被拦截后的页面
 
-  ![输入图片说明](figures/web-resource-interception-request-1.PNG)
+  ![被拦截后的页面](figures/web-resource-interception-request-1.PNG)
 
 为自定义的JavaScript请求响应生成CodeCache：自定义请求响应的资源类型如果是JavaScript脚本，可以在响应头中添加“ResponseDataID”字段，Web内核读取到该字段后会为该JS资源生成CodeCache，加速JS执行，并且ResponseData如果有更新时必须更新该字段。不添加“ResponseDataID”字段的情况下默认不生成CodeCache。
 
@@ -174,4 +182,4 @@ Web网页上发起资源加载请求，应用层收到资源请求信息。应�
 
 - 被拦截后的页面
 
-  ![输入图片说明](figures/web-resource-interception-request-2.PNG)
+  ![被拦截后的页面](figures/web-resource-interception-request-2.PNG)

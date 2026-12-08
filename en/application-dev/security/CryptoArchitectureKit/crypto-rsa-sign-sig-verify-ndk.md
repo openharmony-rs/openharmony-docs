@@ -6,7 +6,7 @@
 <!--Designer: @lanming-->
 <!--Tester: @PAFT-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=f125faebecb74e0ac91596bf752ffa6043e4b775 translatedAt=2026-11-13T12:35:53.825Z pushedAt=2026-11-16T02:06:53.451Z nl=1 -->
+<!-- md-trans-meta sourceCommit=e61650a32250c5f2f8b697a0e19a452be5ed7040 translatedAt=2026-11-28T00:58:27.683Z pushedAt=2026-11-28T01:25:20.900Z nl=1 -->
 
 For the corresponding algorithm specifications, see [Signing and Signature Verification Algorithm Specifications: RSA](crypto-sign-sig-verify-overview.md#rsa).
 
@@ -300,6 +300,9 @@ OH_Crypto_ErrCode DoTestRsaSignatureRecover()
     }
     Crypto_DataBlob rawSignData = {.data = nullptr, .len = 0};
     ret = OH_CryptoVerify_Recover(verify, (Crypto_DataBlob *)&signBlob, &rawSignData);
+    if (rawSignData.data != nullptr) {
+        OH_Crypto_FreeDataBlob(&rawSignData);
+    }
     CleanupRsaRecoverResources(keyCtx, keyPair, verify);
     return ret;
 }

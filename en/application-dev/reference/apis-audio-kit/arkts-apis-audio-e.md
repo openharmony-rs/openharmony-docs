@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=5e99ec0c11f9a0e307fd0291f8ef63d9fe4d1860 translatedAt=2026-11-03T03:42:20.526Z pushedAt=2026-11-04T03:11:46.931Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5c2d6b59cf823fa5e295c4e60b19b444cab3c800 translatedAt=2026-12-07T02:24:30.664Z pushedAt=2026-12-07T02:41:41.002Z nl=1 -->
 
 > **NOTE**
 >
@@ -157,7 +157,7 @@ Enumerates the audio ring modes.
 | Name               |  Value   | Description      |
 | ------------------- | ------ | ---------- |
 | RINGER_MODE_SILENT  | 0      | Silent mode.|
-| RINGER_MODE_VIBRATE | 1      | Vibration mode.|
+| RINGER_MODE_VIBRATE | 1      | Vibration mode. |
 | RINGER_MODE_NORMAL  | 2      | Normal mode.|
 
 ## AudioSampleFormat<sup>8+</sup>
@@ -458,15 +458,15 @@ Enumerates the audio volume modes.
 
 ## AudioPrivacyType<sup>10+</sup>
 
-Enumerates whether an audio stream can be recorded by other applications.
+Enumerates the privacy types of an audio stream, indicating whether the audio stream can be recorded by other applications and whether it can be projected through screen projection.
 
 **System capability**: SystemCapability.Multimedia.Audio.PlaybackCapture
 
 | Name                | Value  | Description                            |
 | -------------------- | ---- | -------------------------------- |
-| PRIVACY_TYPE_PUBLIC  | 0    | The audio stream can be recorded or screen-projected by other applications and is not privacy-related.|
+| PRIVACY_TYPE_PUBLIC | 0 | The audio stream can be recorded by other applications or screen projected and does not include privacy-type streams. It is the default value. Media audio (such as [STREAM_USAGE_MUSIC](#streamusage), [STREAM_USAGE_MOVIE](#streamusage), [STREAM_USAGE_GAME](#streamusage), and [STREAM_USAGE_AUDIOBOOK](#streamusage)) can be recorded by other applications and can also be screen projected. For privacy and security considerations, applications are currently not allowed to record the VoIP audio streams of other applications (such as [STREAM_USAGE_VOICE_COMMUNICATION](#streamusage) and [STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)), and these VoIP audio streams will not be screen projected. |
 | PRIVACY_TYPE_PRIVATE | 1    | The audio stream cannot be recorded or screen-projected by other applications.|
-| PRIVACY_TYPE_SHARED<sup>21+</sup>  | 2    | The audio stream can be recorded or screen-projected by other applications and is privacy-related.<br> For example, if the privacy policy is **PRIVACY_TYPE_PUBLIC**, audio streams of the [STREAM_USAGE_VOICE_COMMUNICATION](#streamusage) type cannot be recorded or screen-projected by other applications.<br> However, if the privacy policy is **PRIVACY_TYPE_SHARED**, these audio streams can be recorded or screen-projected by other applications.|
+| PRIVACY_TYPE_SHARED<sup>21+</sup> | 2 | The audio stream can be screen projected and includes privacy-type streams. It takes effect only in the game live streaming scenario of screen projection. Media audio can be recorded by other applications and can also be screen projected. VoIP audio (such as [STREAM_USAGE_VOICE_COMMUNICATION](#streamusage) and [STREAM_USAGE_VIDEO_COMMUNICATION](#streamusage)) can be screen projected but cannot be recorded by other applications. |
 
 ## ChannelBlendMode<sup>11+</sup>
 
@@ -541,7 +541,7 @@ Enumerates the types of audio streams captured.
 | SOURCE_TYPE_MIC                              | 0      | Mic source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
 | SOURCE_TYPE_VOICE_RECOGNITION<sup>9+</sup>   | 1      | Voice recognition source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core |
 | SOURCE_TYPE_PLAYBACK_CAPTURE<sup>(deprecated)</sup>   | 2 | Internal audio recording source.<br>**System capability**: SystemCapability.Multimedia.Audio.PlaybackCapture<br> This API is supported since API version 10 and deprecated since API version 12. You are advised to use [AVScreenCapture](../apis-media-kit/capi-avscreencapture.md) instead. |
-| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | Audio source for voice call scenarios. When recording is started with this stream type, the 3A algorithms are triggered and enabled.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
+| SOURCE_TYPE_VOICE_COMMUNICATION              | 7      | Audio source of the voice call scenario.<br/> Before API version 23, the 3A algorithm cannot be enabled by starting recording separately; the 3A algorithm is enabled only when playback of the [StreamUsage](#streamusage).STREAM_USAGE_VOICE_COMMUNICATION or [StreamUsage](#streamusage).STREAM_USAGE_VIDEO_COMMUNICATION type is used simultaneously. Since API version 23, the 3A algorithm is also enabled when recording of this type is started separately.<br/>**System capability:** SystemCapability.Multimedia.Audio.Core  |
 | SOURCE_TYPE_VOICE_MESSAGE<sup>12+</sup>      | 10     | Voice message source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
 | SOURCE_TYPE_CAMCORDER<sup>13+</sup>          | 13     | Video recording source.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|
 | SOURCE_TYPE_UNPROCESSED<sup>14+</sup>     | 14 |  Audio source for raw microphone recording, where the system does not perform any algorithm processing.<br>**System capability**: SystemCapability.Multimedia.Audio.Core|

@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Implement audio output device routing switches for media and call streams, set default output devices, force switching with connected peripherals, and handle PC/2-in-1 scenarios using AVCastPicker and routing APIs."
+keywords: [output device switching, AVCastPicker, setDefaultOutputDevice, setMediaOutputDevice, AudioDeviceEnhanceManager, earpiece, speaker, speaker playback, Bluetooth headset, wired headset, call device, PC/2in1, media playback]
+doctype: guide
+status: active
+---
 # Switching Audio Output Devices
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=2a52505c1ae7ab65042b3429d94aefccf312646c translatedAt=2026-09-18T02:03:13.849Z pushedAt=2026-09-18T07:30:55.267Z -->
+<!-- md-trans-meta sourceCommit=11c336dabcaf9bcc19fbd2fb15c84da588750798 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 When an app outputs audio, the system automatically matches the corresponding output device based on the audio stream type. If the system output device does not meet the app's requirements, the app can implement audio output device routing switch through `AVCastPicker` or `setDefaultOutputDevice`. When an external audio device (such as a Bluetooth headset or a wired headset) is connected, the app can also force media output to switch to the speaker through `setMediaOutputDevice`.
 
@@ -16,7 +23,11 @@ The code snippets in the following steps are fragments. You can obtain the [comp
 ## When to Use
 
 1. If an app needs to provide a visual and interactive entry for switching audio output devices, you can use the `AVCastPicker` component. Simply place this component in the layout, and the system automatically detects the list of currently available audio output devices. The user can then tap to complete the routing switch.
-2. Apps have different requirements for the default output device in different scenarios. For example, voice message streams are typically played through the speaker by default so that users can listen directly. However, in certain private scenarios, an app may want to set voice messages to play through the earpiece by default to protect user privacy. In such cases, you can use the `setDefaultOutputDevice` API to flexibly change the default output device for voice messages to meet specific business requirements.
+2. Typical speaker/earpiece switching scenarios:
+   - **Private voice message playback**: Voice message streams (`STREAM_USAGE_VOICE_MESSAGE`) play through the speaker by default for convenient listening. In privacy-sensitive settings such as meetings or public places, the application may prefer the earpiece to protect user privacy. Call `setDefaultOutputDevice` to set the default output device to the earpiece (`EARPIECE`).
+   - **Earpiece/speaker switching during VoIP calls**: During VoIP calls (`STREAM_USAGE_VOICE_COMMUNICATION`), users can switch between the earpiece and speaker. Call `setDefaultOutputDevice` to set the default output device for the call stream. To switch temporarily during a call, call `setDefaultOutputDevice` again with the new target device.
+   - **Speaker playback during video calls**: Users generally prefer speaker playback for video calls (`STREAM_USAGE_VIDEO_COMMUNICATION`). Set the default output device to the speaker (`SPEAKER`) so that video call audio plays through it when no peripheral is connected.
+   - **Fallback playback after peripheral disconnection**: After a default output device is set, the system automatically switches audio back to it when a peripheral such as a Bluetooth or wired headset disconnects. The application does not need to switch devices explicitly.
 3. When an external device such as a Bluetooth headset or a wired headset is connected, the system plays audio from the external device by default. However, in some scenarios, the app expects to force media audio to switch to the speaker even when an external device is connected (for example, playing real-time translation to the other party). Starting from API version 26.0.0, you can call the `setMediaOutputDevice` API to force the media output device to switch to the speaker by setting the parameter to `audio.DeviceType.SPEAKER` when an external device is connected. To restore the system default routing, call the `setMediaOutputDevice` API again and set the parameter to `audio.DeviceType.DEFAULT`.
 
 ## Switching Output Device Routing for Media Streams
@@ -68,7 +79,7 @@ Starting from API version 12, apps can use the [setDefaultOutputDevice](../../re
    > - This API has a lower priority than [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager. If [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#setdefaultoutputdevice20) of AudioSessionManager has been used to set the default audio output device, the settings made via this API does not take effect.
 
    <!-- @[audioRenderer_setDefaultOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceSwitcher.ets) -->  
-
+   
    ``` TypeScript
    import { audio } from '@kit.AudioKit';
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -103,7 +114,7 @@ Starting from API version 20, after activating an [AudioSession](../audio/audio-
    > AudioSessionManager operates at the application level. Therefore, calling this API to set the default audio output device takes effect for all applicable audio streams within the current application and overrides the default audio output device settings made via [setDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#setdefaultoutputdevice12) of AudioRenderer.
 
    <!-- @[audioSessionManager_setDefaultOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceSwitcher.ets) -->  
-
+   
    ``` TypeScript
    import { audio } from '@kit.AudioKit';
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -175,7 +186,7 @@ Supported device types:
 | DEFAULT | 1000 | System default device. Clears the forced switch and restores the system default routing policy. |
 
    <!-- @[audioSessionManager_setMediaOutputDevice](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioRoutingAndVolumeSample/entry/src/main/ets/pages/AudioOutputDeviceSwitcher.ets) -->
-
+   
    ``` TypeScript
    import { audio } from '@kit.AudioKit';
    import { BusinessError } from '@kit.BasicServicesKit';
@@ -474,3 +485,42 @@ C/C++ example:
       // ...
   }
   ```
+
+## Speaker/Earpiece Switching FAQs
+
+### Default Output Device Setting Does Not Take Effect
+
+If the actual playback device does not change after calling `setDefaultOutputDevice` to select the speaker or earpiece, check the following common causes:
+
+- **Unsupported stream type**:
+  - **Possible cause**: `setDefaultOutputDevice` takes effect only for three [StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) values: `STREAM_USAGE_VOICE_MESSAGE`, `STREAM_USAGE_VOICE_COMMUNICATION`, and `STREAM_USAGE_VIDEO_COMMUNICATION`. It has no effect on ordinary media playback streams such as music or video.
+  - **Solution**: Create the audio stream with one of the three supported stream types, then call this API.
+- **Peripheral still connected**:
+  - **Possible cause**: When a peripheral such as a Bluetooth or wired headset is connected, the system prefers it for playback. The default output device setting takes effect only when no peripheral is connected.
+  - **Solution**: Disconnect the peripheral to allow the system to fall back to the configured default output device. To force speaker playback while a peripheral is connected, see [Forcing Media Output Device Switching When an External Device Is Connected](#forcing-media-output-device-switching-when-an-external-device-is-connected).
+- **Application-level setting overrides stream-level setting**:
+  - **Possible cause**: If both `AudioSessionManager.setDefaultOutputDevice` and `AudioRenderer.setDefaultOutputDevice` are used, the AudioSessionManager application-level setting overrides the stream-level setting. The AudioRenderer stream-level setting does not take effect.
+  - **Solution**: Check whether both application-level and stream-level defaults are configured, confirm their priorities in [Setting the Default Output Device](#setting-the-default-output-device), and remove one as needed.
+- **No earpiece**:
+  - **Possible cause**: On devices without an earpiece (`EARPIECE`), such as TVs and some tablets, selecting the earpiece has no effect. The system continues playback through the speaker or another available device.
+  - **Solution**: Call [getDevicesSync](../../reference/apis-audio-kit/arkts-apis-audio-AudioRoutingManager.md#getdevicessync10) first to check whether an earpiece is supported. If not, select the speaker or another available device.
+
+### Unable to Switch to the Earpiece or Speaker During a Call
+
+**Possible cause**: The audio stream [StreamUsage](../../reference/apis-audio-kit/arkts-apis-audio-e.md#streamusage) for the current call is neither `STREAM_USAGE_VOICE_COMMUNICATION` nor `STREAM_USAGE_VIDEO_COMMUNICATION`.
+
+**Solution**: If the call uses another stream type, such as a media stream, change it to one of the preceding types or use another switching method.
+
+### Audio Plays Through a Peripheral Connected After Setting the Default Output Device
+
+The system prefers a newly connected peripheral for playback. The default output device takes effect only after the peripheral disconnects, respecting the user's explicit choice to connect it. This behavior is expected.
+
+### Unsure Whether the Default Output Device Has Taken Effect
+
+Call [AudioSessionManager.getDefaultOutputDevice](../../reference/apis-audio-kit/arkts-apis-audio-AudioSessionManager.md#getdefaultoutputdevice20) to query the default output device type set through `setDefaultOutputDevice`. Alternatively, listen for [CurrentOutputDeviceChangedEvent](../../reference/apis-audio-kit/arkts-apis-audio-i.md#currentoutputdevicechangedevent20) to obtain the actual current output device and confirm whether switching has taken effect.
+
+## Related Topics
+
+- [Querying and Listening for Audio Output Devices](audio-output-device-management.md)
+- [Switching Audio Input Devices](audio-input-device-switcher.md)
+- [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)

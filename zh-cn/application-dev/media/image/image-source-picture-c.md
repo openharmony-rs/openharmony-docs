@@ -1,3 +1,11 @@
+---
+kits: ["Image Kit / 图片处理服务"]
+description: "介绍如何使用Image_NativeModule的C API将图片解码为Picture多图对象，支持获取主图、增益图并合成HDR图，适用于Native层HDR图片处理和HEIF专业格式解码场景。"
+keywords: [Image_NativeModule, C API多图解码, Picture, HDR图片, GAINMAP, 辅助图, HEIF, PictureNative]
+doctype: guide
+status: active
+---
+
 # 使用Image_NativeModule完成多图对象解码
 <!--Kit: Image Kit-->
 <!--Subsystem: Multimedia-->

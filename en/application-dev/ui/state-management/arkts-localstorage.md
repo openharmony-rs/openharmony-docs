@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=ad6e19148a2e0fc0380b16e183aef2ad5ce1d4ae translatedAt=2026-11-03T06:33:00.269Z pushedAt=2026-11-03T07:54:17.274Z nl=1 -->
+<!-- md-trans-meta sourceCommit=483168b94fb3168415e100d3f4b27be616e09f1d translatedAt=2026-11-28T07:04:42.143Z pushedAt=2026-11-30T08:45:34.665Z nl=1 -->
 
 
 LocalStorage provides storage for the page-level UI state. The parameters of the LocalStorage type accepted through the \@Entry decorator share the same LocalStorage instance on the page. LocalStorage supports status sharing among multiple pages in a [UIAbility](../../application-models/uiability-overview.md) instance.
@@ -390,7 +390,7 @@ let linkToPropA: SubscribedAbstractProperty<number> = storageOne.link('PropA');
 @Entry(storageOne)
 @Component
 struct ParentTwo {
-  // @LocalStorageLink('PropA') creates two-way synchronized data for 'PropA' in the ParentTwo custom component, with an initial value of 47, because "PropA" was already set to 47 when LocalStorage was constructed.
+  // @LocalStorageLink('PropA') creates two-way synchronized data for 'PropA' in the ParentTwo custom component, with an initial value of 47, because 47 was already set for "PropA" when constructing LocalStorage.
   @LocalStorageLink('PropA') storageLink: number = 1;
 
   build() {
@@ -646,7 +646,7 @@ struct PageFiveShareChange {
 }
 ```
 
-When using **Navigation**, create a **route_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **PageFiveShareChange**. Then, add **"routerMap": "$profile: route_map"** to the **module.json5** file.
+When using **Navigation**, create a **router_map.json** file as shown below in the **src/main/resources/base/profile** directory, replacing the value of **pageSourceFile** with the actual path to **PageFiveShareChange**. Then, add **"routerMap": "$profile: router_map"** to the **module.json5** file.
 ```json
 {
   "routerMap": [

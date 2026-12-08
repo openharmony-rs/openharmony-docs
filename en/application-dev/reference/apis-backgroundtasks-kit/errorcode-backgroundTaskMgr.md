@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=7022635a724f7ef8479873d99f91a0cb7d21f85a translatedAt=2026-11-03T03:25:33.954Z pushedAt=2026-11-04T01:01:03.750Z nl=1 -->
+<!-- md-trans-meta sourceCommit=795e18ef9341194415c8ce239ec3df71edbcb5e1 translatedAt=2026-12-03T10:49:29.847Z pushedAt=2026-12-03T12:16:35.362Z nl=1 -->
 
 > **NOTE**
 >
@@ -121,9 +121,9 @@ This error code is reported when continuous task verification fails.
 
 **Solution**
 
-1. Check the application code.
-2. Check whether the application has the system permissions.
-3. Check the value of **backgroundModes**.
+1. Check the application code and logs to determine whether a duplicate request operation exists.
+2. Check the application code and logs to determine whether a duplicate cancellation operation exists.
+3. Check whether **backgroundModes** includes the continuous task type, and whether it is configured in the UIAbility configuration item to which the requested continuous task belongs.
 4. Check the type of the device where the app is located.
 5. Check whether the main type and subtype of the continuous task are configured.
 6. Check whether the main type and subtype of the continuous task are of the same length or whether their types match.

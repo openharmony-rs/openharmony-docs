@@ -6,7 +6,7 @@
 <!--Designer: @wanyanglan-->
 <!--Tester: @nobuggers-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=b97bbcb0e110a51170b961b11d1f4dbe26e0e8c1 translatedAt=2026-10-19T01:31:01.117Z pushedAt=2026-10-19T10:19:34.201Z -->
+<!-- md-trans-meta sourceCommit=5f3541cae27f7d070ab4e5dde766c37dec841a84 translatedAt=2026-12-03T02:18:13.579Z nl=2 -->
 
 A pixel map is a data structure used to store and represent images in memory. It is an uncompressed collection of pixels. Images in formats such as JPEG or PNG are compressed, which are different from pixel maps. If you need to draw JPEG or PNG images on the screen, decode them into the pixel map format first. For details about image decoding, see [Introduction to Image Kit](../media/image/image-overview.md).
 
@@ -90,6 +90,10 @@ You can create a **PixelMap** instance using multiple APIs. The following uses *
    Use **OH_Drawing_CanvasDrawPixelMapRect()** to draw the pixel map. The function takes five parameters: (1) canvas; (2) **PixelMap** object; (3) cropping area of the pixels in the pixel map; (4) area displayed on the canvas; (5) sampling option object.
 
    The sampling option object (**OH_Drawing_SamplingOptions**) indicates the specific method of sampling from the original pixel data (that is, the pixel map) to generate new pixel values. For details, see [drawing_sampling_options.h](../reference/apis-arkgraphics2d/capi-drawing-sampling-options-h.md).
+
+   > **NOTE**
+   >
+   > When drawing a PixelMap using Canvas APIs, only PixelMaps in the following pixel formats are supported: **PIXEL_FORMAT_RGB_565**, **PIXEL_FORMAT_RGBA_8888**, **PIXEL_FORMAT_BGRA_8888**, **PIXEL_FORMAT_ALPHA_8**, **PIXEL_FORMAT_RGBA_F16**, and **PIXEL_FORMAT_RGBA_1010102**.
 
    <!-- @[ndk_graphics_draw_image_to_canvas](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkGraphics2D/Drawing/NDKGraphicsDraw/entry/src/main/cpp/samples/sample_graphics.cpp) -->
    

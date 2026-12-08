@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Explains causes and troubleshooting steps for streamVolumeChange callback registration errors, callbacks not triggered, and ineffective off calls."
+keywords: [volume callback, streamVolumeChange, callback not triggered, registration error, ineffective off call, volume not responding, volume changes not detected, AudioVolumeManager, volume monitoring]
+doctype: guide
+status: active
+---
 # Troubleshooting Volume Change Callback Issues
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @songshenke-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ea4476ea9af04ed93f71f60a679bb01129d68719 translatedAt=2026-09-18T04:22:13.076Z pushedAt=2026-09-18T09:18:27.419Z -->
+<!-- md-trans-meta sourceCommit=abdddb89a28a71f6d33328cb2509a43082149ff8 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 When implementing volume change listening, you may encounter issues such as errors when registering a callback, the callback never being triggered, or the callback continuing to trigger after it is canceled. This document describes common issues related to the [on('streamVolumeChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#onstreamvolumechange20)/[off('streamVolumeChange')](../../reference/apis-audio-kit/arkts-apis-audio-AudioVolumeManager.md#offstreamvolumechange20) callback APIs, including the relevant background knowledge, issue symptoms, and locating methods, and provides a directly comparable locating process to help you quickly troubleshoot and resolve issues.
 
@@ -104,3 +111,10 @@ Troubleshoot the issue in the following order. At each step, first check the obs
 
    - Instance consistency of `on`/`off`: If `on` is registered on instance A and `off` is called on instance B, the cancellation does not take effect and the callback still triggers. During troubleshooting, confirm whether the instance references saved by the service are consistent.
    - Multiple-instance scenario: If multiple `AudioVolumeManager` instances are created in the same application, ensure that each instance manages its callbacks independently and avoid mixing `on` and `off` across instances.
+
+## Related Topics
+
+- [Audio Playback Development](audio-playback-overview.md)
+- [Using AudioRenderer for Audio Playback (ArkTS)](using-audiorenderer-for-playback.md)
+- [Choosing the Right Playback Stream Type](using-right-streamusage-for-playback.md)
+- [Volume Management](volume-management.md)

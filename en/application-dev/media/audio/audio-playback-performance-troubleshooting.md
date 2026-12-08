@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Troubleshoot audio playback stuttering, noise, and distortion, including parameter mismatches, abnormal audio sources, and high system load."
+keywords: [playback stuttering, playback noise, playback distortion, playback errors, abnormal audio source file]
+doctype: faq
+status: active
+---
 # Troubleshooting Audio Playback Stuttering and Noise Issues
  <!--Kit: Audio Kit-->
  <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
  <!--Designer: @magekkkk-->
  <!--Tester: @Filger-->
  <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=c36c28945696e4e51a7cd220b9ca90518d2530d1 translatedAt=2026-09-18T02:29:57.583Z pushedAt=2026-09-18T10:46:49.081Z -->
+<!-- md-trans-meta sourceCommit=affac1104cd2eeece3a0b09c717a3ace6a9ecfb5 translatedAt=2026-12-03T08:47:25.495Z nl=2 -->
 
 When implementing audio playback functionality, you may encounter issues such as stuttering, noise, and audio distortion. This topic describes common causes of playback stuttering and noise, along with troubleshooting methods, and provides reference code examples and a troubleshooting process. 
 

@@ -5,7 +5,7 @@
 <!--Designer: @jay-liusong-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=9b204311b02838d3b443e1dcf8162ba6601db362 translatedAt=2026-11-03T04:01:21.876Z pushedAt=2026-11-04T03:11:46.964Z nl=1 -->
+<!-- md-trans-meta sourceCommit=f7cc06300e943b154b90a701b1b2bcb878a71f2b translatedAt=2026-11-30T12:41:01.175Z pushedAt=2026-12-03T07:44:19.476Z nl=1 -->
 
 ## Overview
 
@@ -290,7 +290,7 @@ Obtains the processed audio data from the pipeline (for single-output effect nod
 | void* audioData | Pointer to the address for writing the obtained audio data.|
 | int32_t requestFrameSize | Byte size of the memory allocated for **audioData**. The value must be greater than 0.|
 | int32_t* responseSize | Pointer to the size of the audio data written to **audioData** by the pipeline. The value cannot be greater than **requestFrameSize**. The unit is bytes.|
-| bool* finishedFlag | Pointer to the flag indicating whether the current pipeline has completed rendering.|
+| bool* finishedFlag | Pointer to the parameter indicating whether the current pipeline has completed rendering. The value **true** indicates that all data processing is completed and the application should not call this API again. The value **false** indicates that data processing is not completed. |
 
 **Returns**
 

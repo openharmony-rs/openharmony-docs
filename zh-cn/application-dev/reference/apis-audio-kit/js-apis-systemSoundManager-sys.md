@@ -97,6 +97,7 @@ import { systemSoundManager } from '@kit.AudioKit';
 | ERROR_TOO_MANY_FILES         | 20700005 | 文件个数超过限制错误。     |
 | ERROR_INSUFFICIENT_ROM       | 20700006 | ROM空间不足错误。     |
 | ERROR_INVALID_PARAM          | 20700007 | 参数非法错误。     |
+| ERROR_IO_ERROR               | 20700008 | I/O错误。 <br> **适用版本：** 26.1.0+     |
 
 ## ToneCustomizedType<sup>12+</sup>
 
@@ -2422,6 +2423,58 @@ systemSoundManagerInstance.openToneHaptics(context, hapticsUri).then((value: num
   console.info('Succeeded in doing openToneHaptics.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to openToneHaptics. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+### factoryReset
+
+factoryReset(): Promise&lt;void&gt;
+
+一键还原所有铃声和振动设置为出厂默认值，并删除自定义音频铃音（保留视频铃声）。
+
+还原范围包括：来电铃声、短信/通知提示音、闹钟铃声的当前选中URI，以及铃音振动设置。还原后各项恢复为出厂预置默认值，同时删除铃音库中通过[addCustomizedTone](#addcustomizedtone12)添加的自定义音频铃声，但保留视频铃声。
+
+> **说明：**
+>
+> - 还原过程在服务端原子执行，任一步骤失败将回滚已修改项并以错误码返回。
+
+**需要权限：** ohos.permission.WRITE_RINGTONE
+
+**起始版本：** 26.1.0
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**系统接口：** 此接口为系统接口。
+
+**系统能力：** SystemCapability.Multimedia.SystemSound.Core
+  
+  **返回值：**
+
+| 类型                | 说明                            |
+| ------------------- | ------------------------------- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
+
+**错误码：**
+
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和 [SystemSoundError](#systemsounderror20)。
+
+| 错误码ID | 错误信息              |
+| -------- | --------------------- |
+| 201 |Permission verification failed. The application does not have the permission required to call the API.|
+| 202 |Permission verification failed. A non-system application calls a system API.|
+| 20700003 |Unsupported operation.|
+| 20700008 |I/O error. |
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
+systemSoundManagerInstance.factoryReset().then(() => {
+  console.info('Succeeded in doing factoryReset.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to factoryReset. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 

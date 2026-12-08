@@ -1,12 +1,11 @@
 # Accessibility
-
 <!--Kit: ArkUI-->
 <!--Subsystem: ArkUI-->
 <!--Owner: @wangyinhua-->
 <!--Designer: @dutie123-->
 <!--Tester: @fredyuan0912-->
 <!--Adviser: @Brilliantry_Rui-->
-<!-- md-trans-meta sourceCommit=09eef3e0299192143afd37f4d1adb4b82c5dc737 translatedAt=2026-08-20T09:32:44.429Z pushedAt=2026-08-21T02:05:25.914Z -->
+<!-- md-trans-meta sourceCommit=33898b66eb6c0bf66810bb0d90faa36b55a4ad07 translatedAt=2026-11-30T12:31:11.312Z pushedAt=2026-12-02T10:25:48.123Z nl=1 -->
 
 You can set accessibility attributes and events for components, such as the accessibility group, accessibility text, accessibility description, and accessibility importance. In addition, events dispatched by the accessibility service can be received, enabling custom accessibility interactions. This is suitable for scenarios where screen reader and other accessibility features need to be provided for service widgets, helping visually impaired users and other special groups clearly understand the currently selected component and the consequences of operations, and improving the accessibility and reachability of the app.
 
@@ -24,7 +23,7 @@ You can set accessibility attributes and events for components, such as the acce
 | accessibilityimportance | string | auto | Accessibility importance, which is used to decide whether a component can be identified by the accessibility service. The value can be **auto**, **yes**, **no**, or **no-hide-descendants**. **auto**: The system automatically determines whether the component can be identified by the accessibility service based on the component type. **yes**: The current component can be identified by the accessibility service. **no**: The current component cannot be identified by the accessibility service. **no-hide-descendants**: The accessibility service ignores the current component and all its child components. |
 
 - accessibilitygroup
-
+  
   ```html
   <div accessibilitygroup="true">
     <text>text1</text>
@@ -33,27 +32,29 @@ You can set accessibility attributes and events for components, such as the acce
   ```
 
 - accessibilitytext
-
+  
   ```html
   <image src="common/image/barrierfree.jpg" accessibilitytext=" This is a landscape image. "></image>
   ```
 
 - accessibilitydescription
-
+  
   ```html
-  <!-- showDialog is a custom event processing function, which must be defined in the .js file. -->
+  <!-- **showDialog** is a custom event name. It must be declared in the **actions** field of the widget JSON configuration file. -->
   <button accessibilitydescription="Click to open a dialog box." onclick="showDialog">Show dialog</button>
   ```
 
 - accessibilityimportance
 
-By default (when **accessibilityimportance** is set to **auto**), the container and text components without interactive semantics, such as **div** and **text**, are not selected by the accessibility service. To select a component that is unselected by default, add **accessibilityimportance="yes"** to the component. The following example shows that when **accessibilityimportance** is set to **no-hide-descendants**, the current component and its child components are ignored by the accessibility service:
+  By default (when **accessibilityimportance** is set to **auto**), the container and text components without interactive semantics, such as **div** and **text**, are not selected by the accessibility service. To select a component that is unselected by default, add **accessibilityimportance="yes"** to the component. The following example shows that when **accessibilityimportance** is set to **no-hide-descendants**, the current component and its child components are ignored by the accessibility service:
 
+  
   ```html
   <div accessibilityimportance="no-hide-descendants">
     <text>text</text>
   </div>
   ```
+
 
 ## Accessibility Events
 
@@ -66,4 +67,4 @@ By default (when **accessibilityimportance** is set to **auto**), the container 
 | Name| Type| Description|
 | -------- | -------- | -------- |
 | eventType | number | Event type.<br/>-&nbsp;**0**: custom&nbsp;event<br/>-&nbsp;**1**: accessibility&nbsp;focus<br/>-&nbsp;**2**: clear&nbsp;accessibility&nbsp;focus<br/>For custom events dispatched by the accessibility system, the **eventType** value is **0**. For focused events dispatched by the accessibility system, the **eventType** value is **1**. For unfocused events dispatched by the accessibility system, the **eventType** value is **2**. |
-| param | Object | Parameter object to be passed when the accessibility app sends a custom event. The parameter content depends on the specific service scenario of the custom event and may contain service data fields related to the event. |
+| param | Object | Parameter object to be passed when the accessibility service sends a custom event. The parameter content depends on the specific service scenario of the custom event and may contain service data fields related to the event. |

@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Implement audio input device routing switches, including recording with Bluetooth or NearLink devices, selecting any recording device, and switching on PCs/2-in-1 devices; query switching capabilities and switch devices."
+keywords: [input device switching, Bluetooth recording, NearLink recording, AudioSessionManager, setBluetoothAndNearlinkPreferredRecordCategory, selectMediaInputDevice, AudioDeviceEnhanceManager, PC/2in1, application level, audio stream level, switching microphones]
+doctype: guide
+status: active
+---
 # Switching Audio Input Devices
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @zhanganxiang1-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=35dafaadbdd99b98cc2c4c5a8c1d0e4c1ab76160 translatedAt=2026-10-22T02:39:11.487Z pushedAt=2026-10-22T03:39:40.619Z nl=1 -->
+<!-- md-trans-meta sourceCommit=abdddb89a28a71f6d33328cb2509a43082149ff8 translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 Starting from API version 21, support for switching audio input device routes is available.
 
@@ -403,3 +410,9 @@ C/C++ example:
       // ...
   }
   ```
+
+## Related Topics
+
+- [Querying and Listening for Audio Input Devices](audio-input-device-management.md)
+- [Switching Audio Output Devices](audio-output-device-switcher.md)
+- [Troubleshooting Silent Recording Issues](audio-recording-no-audio-troubleshooting.md)

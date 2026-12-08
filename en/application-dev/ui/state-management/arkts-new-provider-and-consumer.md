@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=2348ec05ef98b768ce1767324aeb24767349c321 translatedAt=2026-11-12T03:30:23.048Z pushedAt=2026-11-12T09:09:35.370Z nl=1 -->
+<!-- md-trans-meta sourceCommit=a38a73b5f1763cefaf367bae01bf31f6619032ae translatedAt=2026-11-28T07:07:35.025Z pushedAt=2026-11-30T10:40:53.457Z nl=1 -->
 
 [\@Provider](../../reference/apis-arkui/arkui-ts/ts-state-management-provider.md#provider) and [\@Consumer](../../reference/apis-arkui/arkui-ts/ts-state-management-consumer.md#consumer) are used for two-way synchronization of data across component levels, freeing you from the constraints of the component hierarchy.
 
@@ -47,7 +47,7 @@ If you are not familiar with \@Provide and \@Consume in state management V1, you
 | \@Consume(r)         |Must be locally initialized. When no \@Provider is found, the local default value is used.| Before API version 20, @Consume does not allow local initialization. When the corresponding \@Provide is not found, an exception is thrown. Starting from API version 20, @Consume supports setting a default value. If no default value is set and the corresponding \@Provide is not found, an exception is thrown. |
 | Supported Types           | Supports function. | Does not support function. |
 | Observation capability           | Can only observe changes to the data itself. To observe nested scenarios, cooperate with [\@Trace](arkts-new-observedV2-and-trace.md). | Observes first-layer changes. To observe nested scenarios, cooperate with [\@Observed and \@ObjectLink](arkts-observed-and-objectlink.md). |
-| alias and property name         | alias is the unique matching key. When omitted, alias defaults to the property name. | Both alias and the property name serve as keys. alias is matched first; if no match is found, the property name can be matched.|
+| alias and attribute name         | alias is the unique matching key. When omitted, **alias** defaults to the attribute name. | Both alias and the attribute name serve as keys. alias is matched first; if no match is found, the attribute name can be matched.|
 | \@Provide(r) initialize from the parent component      | Not allowed. | Allowed.|
 | \@Provide(r) supports overloading  | Enabled by default, meaning \@Provider can have duplicate names, and \@Consumer performs an upward lookup for the nearest \@Provider. | Disabled by default, meaning duplicate \@Provide names are not allowed on the component tree. To enable overloading, configure allowOverride.|
 
@@ -58,10 +58,10 @@ If you are not familiar with \@Provide and \@Consume in state management V1, you
 
 `@Provider(aliasName?: string) varName : varType = initValue`
 
-| \@Provider Property Decorator| Description                                                 |
+| Feature | Description                                                 |
 | ------------------ | ----------------------------------------------------- |
 | Parameters        | **aliasName?: string**: alias. The default value is the attribute name.|
-| Supported Type          | Member variables in the custom component.<br> Property types include number, string, boolean, class, [Array](#decorating-variables-of-the-array-type), [Date](#decorating-variables-of-the-date-type), [Map](#decorating-variables-of-the-map-type), and [Set](#decorating-variables-of-the-set-type). [Arrow functions](#decorating-callback-by-using-provider-and-consumer-and-facilitating-behavior-abstraction-between-components).|
+| Supported Types | member variable in a custom component. The property type can be types such as number, string, boolean, class, [Array](#decorating-variables-of-the-array-type), [Date](#decorating-variables-of-the-date-type), [Map](#decorating-variables-of-the-map-type), and [Set](#decorating-variables-of-the-set-type). It supports decorating arrow functions. For reference, see [Decorating Callback by Using @Provider and @Consumer and Facilitating Behavior Abstraction Between Components](#decorating-callback-by-using-provider-and-consumer-and-facilitating-behavior-abstraction-between-components). |
 | Initialization from the parent component     | Forbidden.|
 | Local initialization        | Required.|
 | Observation capability        | Be equivalent to \@Trace. Changes are synchronized to the corresponding \@Consumer.|
@@ -70,7 +70,7 @@ If you are not familiar with \@Provide and \@Consume in state management V1, you
 
 `@Consumer(aliasName?: string) varName : varType = initValue`
 
-| \@Consumer Property Decorator| Description                                                        |
+| Feature | Description                                                        |
 | --------------------- | ------------------------------------------------------------ |
 | Parameters           | **aliasName?: string**: alias. The default value is the attribute name. The nearest \@Provider is searched upwards.   |
 | Supported type         | Member variables in the custom component.<br> Property types include number, string, boolean, class, Array, Date, Map, and Set.<br> Arrow function.|
@@ -91,7 +91,7 @@ The following three examples clearly describe how \@Provider and \@Consumer use 
 ```ts
 @ComponentV2
 struct Parent {
-  // The aliasName is not defined. Use the property name "str" as the aliasName.
+  // The aliasName is not defined. Use the attribute name "str" as the aliasName.
   @Provider() str: string = 'hello';
 }
 
@@ -126,7 +126,7 @@ struct Parent {
 
 @ComponentV2
 struct Child {
-  // The aliasName is not defined. Use the property name "str" as the aliasName.
+  // The aliasName is not defined. Use the attribute name "str" as the aliasName.
   // The corresponding @Provider is not found, use the local value "world".
   @Consumer() str: string = 'world';
 }

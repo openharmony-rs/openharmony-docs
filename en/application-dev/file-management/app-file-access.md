@@ -5,7 +5,7 @@
 <!--Designer: @Hun_Dun-->
 <!--Tester: @zsyztt; @yue-ye2; @juxiaopang-->
 <!--Adviser: @jinqiuheng-->
-<!-- md-trans-meta sourceCommit=6c0893247bd78c129e32a38e52ccc47805b1914a translatedAt=2026-11-03T13:00:53.698Z pushedAt=2026-11-03T13:00:53.698Z nl=1 -->
+<!-- md-trans-meta sourceCommit=43b33a08f3ef9ff76bf9e40abd1b0727b6c6f270 translatedAt=2026-12-02T08:46:03.603Z nl=1 -->
 
 This topic describes how to enable an application to view, create, read, write, delete, move, or copy an application file and obtain file information.
 
@@ -53,16 +53,6 @@ The following walks you through how to perform common file operations.
 
 The following example demonstrates how to create a file, read data from it, and write data to it.
 
-```ts
-// pages/xxx.ets
-import { fileIo, ReadOptions } from '@kit.CoreFileKit';
-import { common } from '@kit.AbilityKit';
-import { buffer } from '@kit.ArkTS';
-
-// Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-
-```
 <!--@[create_and_read_File](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/FileApiFileSample/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
@@ -106,15 +96,6 @@ function createFile(context: common.UIAbilityContext): void {
 
 The following example demonstrates how to read data from a file and copy it to another file.
 
-```ts
-// pages/xxx.ets
-import { fileIo, ReadOptions, WriteOptions } from '@kit.CoreFileKit';
-import { common } from '@kit.AbilityKit';
-
-// Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-
-```
 <!--@[read_write_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/FileApiFileSample/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
@@ -176,15 +157,6 @@ function readWriteFile(context: common.UIAbilityContext): void {
 
 The following sample code shows how to use stream APIs to read the content of **test.txt** and write it to **destFile.txt**.
 
-```ts
-// pages/xxx.ets
-import { fileIo, ReadOptions } from '@kit.CoreFileKit';
-import { common } from '@kit.AbilityKit';
-
-// Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-
-```
 <!--@[read_write_file_with_stream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/FileApiFileSample/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
@@ -243,14 +215,6 @@ async function readWriteFileWithStream(context: common.UIAbilityContext): Promis
 
 The following example demonstrates how to list files that meet the specified conditions.
 
-```ts
-import { fileIo, Filter, ListFileOptions } from '@kit.CoreFileKit';
-import { common } from '@kit.AbilityKit';
-
-// Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-
-```
 <!--@[get_list_file](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/FileApiFileSample/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
@@ -282,15 +246,6 @@ function getListFile(context: common.UIAbilityContext): void {
 
 The following example demonstrates how to use readable and writable streams.
 
-```ts
-// pages/xxx.ets
-import { fileIo } from '@kit.CoreFileKit';
-import { common } from '@kit.AbilityKit';
-
-// Obtain the context from the component and ensure that the return value of this.getUIContext().getHostContext() is UIAbilityContext.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-
-```
 <!--@[copy_file_with_readable](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/FileApiFileSample/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript
@@ -370,16 +325,6 @@ function copyFileWithData(context: common.UIAbilityContext): void {
 
 A hash stream is a data transmission and storage technology that can convert data of any length into a hash value of a fixed length to verify data integrity and consistency. The following code shows how to use the file hash processing API [ohos.file.hash](../reference/apis-core-file-kit/js-apis-file-hash.md) to process file hash streams.
 
-```ts
-// pages/xxx.ets
-import { fileIo, hash } from '@kit.CoreFileKit';
-import { common } from '@kit.AbilityKit';
-
-// Obtain the application file path. The context should be obtained in the component.
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-
-
-```
 <!--@[hash_file_with_stream](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/CoreFile/FileApiFileSample/entry/src/main/ets/pages/Index.ets)-->
 
 ``` TypeScript

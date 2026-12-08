@@ -6,7 +6,7 @@
 <!--Designer: @linshuqing; @hehehe-li-->
 <!--Tester: @leiyuqian-->
 <!--Adviser: @zengyawen-->
-<!-- md-trans-meta sourceCommit=fab51ae1607c595d71580c37f7e5c8c6efddfc33 translatedAt=2026-10-30T08:55:35.869Z pushedAt=2026-10-30T08:57:21.230Z nl=1 -->
+
 
 ## Usage Guidelines
 
@@ -165,6 +165,8 @@
 - [ohos.permission.HOOK_INPUT_EVENT](restricted-permissions.md#ohospermissionhook_input_event)
  
 - [ohos.permission.INPUT_RECORDING](restricted-permissions.md#ohospermissioninput_recording)
+
+- [ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION](restricted-permissions.md#ohospermissionoperate_text_across_application)
 
 ## Files<sup>(deprecated)</sup>
 

@@ -6,7 +6,7 @@
 <!--Designer: @zhouben25-->
 <!--Tester: @leetestnady-->
 <!--Adviser: @HelloCrease-->
-<!-- md-trans-meta sourceCommit=90c584b519a94e004e725c08133277003ce9030e translatedAt=2026-11-03T03:29:01.507Z pushedAt=2026-11-03T06:42:52.073Z nl=1 -->
+<!-- md-trans-meta sourceCommit=5931095d80b89922c326e3d3f3bd1c382a1d52cc translatedAt=2026-12-03T10:53:14.284Z pushedAt=2026-12-03T12:19:30.202Z nl=1 -->
 
 This module supports the registration, unregistration, query, and completion notification of background loading tasks. During development, if you need to preload app data to improve the app startup speed, you can call the APIs provided by this module to register a background loading task. The system intelligently schedules and executes the task during idle periods by taking into account factors such as the current memory usage, remaining battery level, and device temperature. For the development guide, see [Deferred Task (ArkTS)](../../task-management/work-scheduler.md).
 
@@ -59,7 +59,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskInfo failed. |
 
@@ -116,7 +116,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskInfo failed. |
 
@@ -178,7 +178,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskId failed. |
 
@@ -223,7 +223,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 
 | ID  | Error Message             |
 | ---- | --------------------- |
-| 201 | No permission. |
+| 201 | Permission denied. |
 | 9700003 | System service operation failed. |
 | 9700004 | Check on taskInfo failed. |
 

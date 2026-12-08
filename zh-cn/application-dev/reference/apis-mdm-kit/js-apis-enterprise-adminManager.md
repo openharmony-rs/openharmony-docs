@@ -425,7 +425,7 @@ startAdminProvision(admin: Want, type: AdminType, context: common.Context, param
 | admin | [Want](../apis-ability-kit/js-apis-app-ability-want.md) | 是    | 企业设备管理扩展组件。Want中必须包含企业设备管理扩展能力的abilityName和所在应用的bundleName。 |
 | type  | [AdminType](#admintype15)             | 是    | 激活的设备管理应用类型，仅支持ADMIN_TYPE_BYOD类型。  |
 | context  | [common.Context](../apis-ability-kit/js-apis-app-ability-common.md#context) | 是 | 管理应用的上下文信息。 |
-| parameters  | Record\<string, string> | 是 | 自定义参数信息，其中Key值必须包含："activateId"，可以包含"customizedInfo"、"localDeactivationPolicy"。<br/>- activateId：项目激活ID。<br/>- customizedInfo：企业自定义信息。<br/>- localDeactivationPolicy：本地延迟取消激活时间（单位：小时），端侧传入时长要小于等于云侧配置时长，否则会激活失败并提示为无效的激活参数，实际生效以端侧传入时长为准，从API version 22开始支持。 |
+| parameters  | Record\<string, string> | 是 | 自定义参数信息，其中Key值必须包含："activateId"，可以包含"customizedInfo"、"localDeactivationPolicy"。<br/>- activateId：项目激活ID。<br/>- customizedInfo：企业自定义信息。<br/>- localDeactivationPolicy：本地延迟解除激活时间（单位：小时），端侧传入时长要小于等于云侧配置时长，否则会激活失败并提示为无效的激活参数，实际生效以端侧传入时长为准，从API version 22开始支持。 |
 
 **错误码**：
 
@@ -729,7 +729,7 @@ subscribeSmsEvent(): void
 > **说明：**
 >
 > 重复调用本接口订阅短信事件不会报错，重复订阅仅生效一次。
-> 设备管理应用被取消激活后，其短信事件订阅自动失效。
+> 设备管理应用被解除激活后，其短信事件订阅自动失效。
 > 设备重启后订阅仍然保留，无需重新订阅。
 > 多个设备管理应用各自独立订阅，互不影响。
 >
@@ -809,6 +809,94 @@ try {
   console.info('Succeeded in unsubscribing SMS event.');
 } catch (err) {
   console.error(`Failed to unsubscribe SMS event. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## adminManager.subscribeNotificationEvent
+
+subscribeNotificationEvent(): void
+
+订阅通知到达事件。调用成功后，当通知到达时，已订阅的设备管理应用将通过[EnterpriseAdminExtensionAbility.onNotificationReceived](./js-apis-EnterpriseAdminExtensionAbility.md#onnotificationreceived)回调接收到通知信息。可通过[unsubscribeNotificationEvent](#adminmanagerunsubscribenotificationevent)取消订阅。
+
+> **说明：**
+>
+> 1. 重复调用本接口订阅通知到达事件不会报错，重复订阅仅生效一次。
+>
+> 2. 设备管理应用被解除激活后，其通知到达事件订阅自动失效。
+>
+> 3. 设备重启后订阅仍然保留，无需重新订阅。
+>
+> 4. 多个设备管理应用各自独立订阅，互不影响。
+>
+> 5. 实况窗通知每次内容更新都会再次触发回调，本接口不做去重。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+
+try {
+  adminManager.subscribeNotificationEvent();
+  console.info('Succeeded in subscribing notification event.');
+} catch (err) {
+  console.error(`Failed to subscribe notification event. Code: ${err.code}, message: ${err.message}`);
+}
+```
+
+## adminManager.unsubscribeNotificationEvent
+
+unsubscribeNotificationEvent(): void
+
+取消订阅通知到达事件。调用成功后，设备管理应用将不再收到通知到达事件。未订阅时直接调用本接口不会报错。
+
+**起始版本：** 26.1.0
+
+**需要权限：** ohos.permission.ENTERPRISE_MANAGE_NOTIFICATION
+
+**系统能力：** SystemCapability.Customization.EnterpriseDeviceManager
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**错误码**：
+
+以下错误码的详细介绍请参见[企业设备管理错误码](errorcode-enterpriseDeviceManager.md)和[通用错误码](../errorcode-universal.md)。
+
+| 错误码ID | 错误信息                                                     |
+| -------- | ------------------------------------------------------------ |
+| 201      | Permission verification failed. The application does not have the permission required to call the API. |
+| 9200001  | The application is not an administrator application of the device. |
+| 9200002  | The administrator application does not have permission to manage the device. |
+| 9200016  | Service timeout.                                             |
+
+**示例：**
+
+```ts
+import { adminManager } from '@kit.MDMKit';
+
+try {
+  adminManager.unsubscribeNotificationEvent();
+  console.info('Succeeded in unsubscribing notification event.');
+} catch (err) {
+  console.error(`Failed to unsubscribe notification event. Code: ${err.code}, message: ${err.message}`);
 }
 ```
 

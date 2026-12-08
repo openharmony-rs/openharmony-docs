@@ -1,11 +1,11 @@
 # OH_MIDIDeviceStruct
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @owen_creeper-->
-<!--Designer: @trytocalm-->
+<!--Owner: @tom_guo-->
+<!--Designer: @owen_creeper-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1921c8e6e7890c2fb18f9ddb830a4261dd424757 translatedAt=2026-11-03T04:31:12.332Z pushedAt=2026-11-04T03:11:47.053Z nl=1 -->
+<!-- md-trans-meta sourceCommit=06480aef798dfc436dfd11c0d7c9298fec86aca4 translatedAt=2026-11-30T12:49:39.389Z pushedAt=2026-12-03T08:18:06.844Z nl=1 -->
 
 ```c
 typedef struct OH_MIDIDeviceStruct OH_MIDIDevice

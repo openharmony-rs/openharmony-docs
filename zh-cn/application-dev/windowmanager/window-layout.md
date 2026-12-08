@@ -96,7 +96,7 @@ const TAG = 'IndexPage';
         })
         .catch((err: Error) => {
           const businessError = err as BusinessError;
-          this.resultText = `设置比例限制失败: ${JSON.stringify(businessError)}`;
+          this.resultText = `设置比例限制失败： ${JSON.stringify(businessError)}`;
           hilog.error(DOMAIN, TAG, `set aspect ratio failed: ${JSON.stringify(businessError)}`);
         });
     } else {

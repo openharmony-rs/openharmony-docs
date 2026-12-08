@@ -1,11 +1,11 @@
 # Persisting Vector Store Data (ArkTS)
 <!--Kit: ArkData-->
 <!--Subsystem: DistributedDataManager-->
-<!--Owner: @htt1997-->
-<!--Designer: @widecode-->
+<!--Owner: @baijidong-->
+<!--Designer: @htt1997-->
 <!--Tester: @logic42-->
 <!--Adviser: @ge-yafang-->
-<!-- md-trans-meta sourceCommit=8172efdc94c065e1de022814d66012668129fd88 translatedAt=2026-11-03T04:30:46.252Z pushedAt=2026-11-03T04:30:46.252Z nl=1 -->
+<!-- md-trans-meta sourceCommit=aee2af1dff0ab9da089b9aa4a3dd58b6ac115348 translatedAt=2026-11-30T09:20:08.209Z nl=1 -->
 
 ## When to Use
 
@@ -27,7 +27,7 @@ Since API version 18, data in vector stores can be persisted.
 
 - Once an application is uninstalled, related database files and temporary files are automatically deleted from the device.
 
-- ArkTS supports basic data types such as number, string, binary, and boolean, and the special data type ValueType.
+- ArkTS supports basic data types such as number, string, binary, and boolean, and the special data type [ValueType](../reference/apis-arkdata/arkts-apis-data-relationalStore-t.md#valuetype).
 
 - To ensure successful data access, limit the size of a data record to 2 MB. If a single data record exceeds the size limit, the data record may fail to be read even if it is successfully inserted.
 
@@ -171,7 +171,7 @@ For details about more APIs and their usage, see [@ohos.data.relationalStore (RD
        store = await relationalStore.getRdbStore(context, STORE_CONFIG);
        // Create a table. floatvector (2) indicates that repr is 2-dimensional.
        const SQL_CREATE_TABLE = 'CREATE TABLE IF NOT EXISTS test (id INTEGER PRIMARY KEY, repr floatvector(2));';
-       // The second parameter indicates that transaction is not enabled. The third parameter undefined indicates that parameter binding is not used.
+       // The second parameter indicates that no explicit transaction is enabled. The third parameter, undefined, indicates that parameter binding is not used.
        await store!.execute(SQL_CREATE_TABLE, 0, undefined);
      } catch(err) {
        console.error(`Get RdbStore failed, code is ${err.code}, message is ${err.message}`);

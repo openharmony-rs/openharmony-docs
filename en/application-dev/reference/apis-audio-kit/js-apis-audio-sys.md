@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=97bccf1837a4c2ede0cc52eb981054cc67f580f1 translatedAt=2026-11-03T04:44:20.569Z pushedAt=2026-11-04T03:11:47.080Z nl=1 -->
+<!-- md-trans-meta sourceCommit=cd2c8403e95f3dbcd829079db6f58a4c923d3237 translatedAt=2026-12-07T02:27:15.878Z pushedAt=2026-12-07T03:43:46.831Z nl=1 -->
 
 The module provides basic audio management capabilities, including audio volume and audio device management, and audio data collection and rendering.
 
@@ -406,6 +406,25 @@ Describes the event received by the application when the volume is changed.
 | volumeGroupId | number                           | No| No| Volume group ID. It can be used as an input parameter of **getGroupManager**.|
 | networkId  | string                              | No| No| Network ID.|
 | percentage<sup>23+</sup> | number | No| Yes| Volume percentage. The value range is [0, 100].|
+
+## VolumeLimitExceededEvent
+
+Describes the notification event when the volume exceeds the threshold. After receiving the notification, the application must send a confirmation result through `confirmVolumeLimitExceeded` before continuing to adjust the volume.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+| Name | Type | Read-Only | Optional | Description |
+| ---- | ---- | ---- | ---- | ---- |
+| uid | number | No | No | UID of the process that triggers the volume limit exceeded event. |
+| volumeType | [AudioVolumeType](#audiovolumetype) | No | No | Current volume type. |
+| currentVolume | number | No | No | Current volume level. The value range is between the values obtained by **getMinSystemVolume()** and **getMaxSystemVolume().** |
+| volumeThreshold | number | No | No | Volume threshold of the current volume type. The value range is between the values obtained by **getMinSystemVolume()** and **getMaxSystemVolume()**. |
 
 ## ConnectType<sup>9+</sup>
 
@@ -1857,6 +1876,175 @@ audioVolumeManager.onVolumePercentageChange(volumePercentageChangeCallback);
 audioVolumeManager.offVolumePercentageChange(volumePercentageChangeCallback);
 ```
 
+### onVolumeLimitExceeded
+
+onVolumeLimitExceeded(callback: Callback\<VolumeLimitExceededEvent>): void
+
+Listens for whether the current volume exceeds the volume limit.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[VolumeLimitExceededEvent](#volumelimitexceededevent)> | Yes | Callback used to return the volume limit event. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**Example**:
+
+```ts
+audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
+  console.info(`UID: ${event.uid}`);
+  console.info(`Volume type: ${event.volumeType}`);
+  console.info(`Current volume: ${event.currentVolume}`);
+  console.info(`Volume threshold: ${event.volumeThreshold}`);
+});
+```
+
+### offVolumeLimitExceeded
+
+offVolumeLimitExceeded(callback?: Callback\<VolumeLimitExceededEvent>): void
+
+Cancels listening for whether the current volume exceeds the volume limit.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| callback | Callback\<[VolumeLimitExceededEvent](#volumelimitexceededevent)> | No | Callback used to return the volume limit event. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+
+**Example**:
+
+```ts
+let volumeLimitExceededCallback = (event: audio.VolumeLimitExceededEvent) => {
+  console.info(`UID: ${event.uid}`);
+  console.info(`Volume type: ${event.volumeType}`);
+  console.info(`Current volume: ${event.currentVolume}`);
+  console.info(`Volume threshold: ${event.volumeThreshold}`);
+};
+
+audioVolumeManager.onVolumeLimitExceeded(volumeLimitExceededCallback);
+audioVolumeManager.offVolumeLimitExceeded(volumeLimitExceededCallback);
+
+// Cancel listeners for this event.
+audioVolumeManager.offVolumeLimitExceeded();
+```
+
+### confirmVolumeLimitExceeded
+
+confirmVolumeLimitExceeded(volumeType: AudioVolumeType, result: boolean): void
+
+Confirms the volume adjustment result that exceeds the volume limit.
+
+**Since:** 26.0.1
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API**: This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Parameters**
+
+| Name | Type | Mandatory | Description |
+| ------ | ---- | ---- | ---- |
+| volumeType | [AudioVolumeType](#audiovolumetype) | Yes | Audio volume type. Different volume types have different thresholds. **volumeType** identifies the threshold of the current volume type. |
+| result | boolean | Yes | Whether the volume adjustment exceeds the volume limit. The value **true** indicates that the threshold is exceeded, and **false** indicates that it is not. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 202 | Not system App. |
+| 6800101 | Parameter verification failed. |
+| 6800301 | System error. |
+
+**Example**:
+
+```ts
+audioVolumeManager.onVolumeLimitExceeded((event: audio.VolumeLimitExceededEvent) => {
+  audioVolumeManager.confirmVolumeLimitExceeded(event.volumeType, true);
+});
+```
+
+### factoryResetVolumeParameters
+
+factoryResetVolumeParameters(): Promise&lt;void&gt;
+
+Restores all volume settings to the factory default values. This API uses a Promise to return the result.
+
+**Required permissions:** ohos.permission.MANAGE_AUDIO_CONFIG
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Multimedia.Audio.Volume
+
+**Return value**
+
+| Type                | Description                          |
+| ------------------- | ----------------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the error codes, see [Universal Error Codes](../errorcode-universal.md) and [Audio Error Codes](errorcode-audio.md).
+
+| ID | Error Message |
+| -------- | -------- |
+| 201 | Permission verification failed. The application does not have the permission required to call the API. |
+| 202 | Permission verification failed. A non-system application calls a system API.|
+| 6800301 | Crash or blocking occurs in system process. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+audioVolumeManager.factoryResetVolumeParameters().then(() => {
+  console.info('Succeeded in resetting volume parameters.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to reset volume parameters Code: ${err.code}, message: ${err.message}`);
+});
+```
+
 ## AudioVolumeGroupManager<sup>9+</sup>
 
 Manages the volume of an audio group. Before calling any API in AudioVolumeGroupManager, you must use [getVolumeGroupManager](arkts-apis-audio-AudioVolumeManager.md#getvolumegroupmanager9) to obtain an AudioVolumeGroupManager instance.
@@ -2506,7 +2694,7 @@ For details about the error codes, see [Universal Error Codes](../errorcode-univ
 import { BusinessError } from '@kit.BasicServicesKit';
 
 try {
-  let propertyArray: Array<audio.AudioEffectProperty> = audioStreamManager.getSupportedAudioEffectProperty();
+  let propertyArray: Array<audio.AudioEffectProperty> = audioEffectManager.getSupportedAudioEffectProperty();
   console.info(`The effect modes are: ${propertyArray}`);
 } catch (err) {
   let error = err as BusinessError;
@@ -2859,7 +3047,7 @@ Obtains information about the built-in sound card of the current audio device, i
 
 | Type| Description|
 | ------------------- | ------------------------------ |
-| Promise\<[SoundCardInfo](#soundcardinfo)\> | Promise used to return the built-in sound card information.|
+| Promise\<[SoundCardInfo](arkts-apis-audio-AudioDeviceEnhanceManager.md#soundcardinfo)\> | Promise used to return the built-in sound card information. |
 
 **Error codes**
 
@@ -3621,26 +3809,6 @@ try {
   console.error(`Failed to unsubscribe download status change. Code: ${error.code}, message: ${error.message}`);
 }
 ```
-
-## SoundCardInfo
-
-Describes the sound card information.
-
-**Since:** 26.0.0
-
-**System API**: This is a system API.
-
-**Model restriction**: This API can be used only in the stage model.
-
-**System capability**: SystemCapability.Multimedia.Audio.Core
-
-| Name| Type| Read-Only| Optional| Description|
-| :--- | :--- | :--- | :--- | :--- |
-| name | string | No | No | Sound card name. |
-| vendor | string | No | No | Sound card vendor. |
-| model | string | No | No | Sound card model. |
-| busAddress | string | No | No | Sound card bus address. |
-| driver | string | No | No | Sound card driver information. |
 
 ## AudioRoutingManager<sup>9+</sup>
 
@@ -6040,7 +6208,7 @@ audioSpatializationManager.off('headTrackingEnabledChangeForAnyDevice');
 // For the same event, if the callback parameter passed to the off API is the same as that passed to the on API, the off API cancels the subscription registered with the specified callback parameter.
 let headTrackingEnabledChangeForAnyDeviceCallback = (audioSpatialEnabledStateForDevice: audio.AudioSpatialEnabledStateForDevice) => {
   console.info(`deviceDescriptor: ${audioSpatialEnabledStateForDevice.deviceDescriptor}`);
-  console.info(`isSpatializationEnabled: ${audioSpatialEnabledStateForDevice.enabled}`);
+  console.info(`isHeadTrackingEnabled: ${audioSpatialEnabledStateForDevice.enabled}`);
 };
 
 audioSpatializationManager.on('headTrackingEnabledChangeForAnyDevice', headTrackingEnabledChangeForAnyDeviceCallback);

@@ -9,7 +9,7 @@
 
 ## 接口介绍
 
-从版本26.0.0开始，系统提供异步接口[batchRemove](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchremove)以便开发者批量删除关键资产。
+从版本26.0.0开始，系统提供异步接口[batchRemove()](../../reference/apis-asset-store-kit/js-apis-asset.md#assetbatchremove)以便开发者批量删除关键资产。
 
 在批量删除关键资产时，关键资产属性的内容（AssetMap）参数如下表所示：
 

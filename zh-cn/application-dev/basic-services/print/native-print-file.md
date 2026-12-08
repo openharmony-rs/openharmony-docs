@@ -281,6 +281,8 @@ napi_value NativeConnectPrinter(napi_env env, napi_callback_info info)
 }
 ```
 
+代码中的 `ERROR_GENERIC` 为完整 Sample 在 `napi_init.cpp` 中定义的本地常量，取值为 [Print_ErrorCode](../../reference/apis-basic-services-kit/capi-ohprint-h.md#print_errorcode) 中的 `PRINT_ERROR_GENERIC_FAILURE`。
+
 步骤4：ArkTS侧分别处理`DISCOVERED`、`LOST`、`CONNECTING`和`CONNECTED`事件，只有收到`CONNECTED`事件后才将打印机设为当前打印机。
 
 <!-- @[print_native_discovery_ets](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/ets/pages/Index.ets) -->
@@ -754,7 +756,7 @@ napi_value NativeStartPrintWithJobStateCallback(napi_env env, napi_callback_info
 
 ## 导出NAPI接口
 
-在模块初始化函数中导出打印服务生命周期、监听、发现、连接、查询、属性操作和三种打印接口。
+在模块初始化函数中导出打印服务生命周期、监听、发现、连接、查询、属性操作和四个打印入口。四个打印入口中，`nativeStartPrintJobWithDefaultSettings`不对应独立的C API，而是通过`OH_Print_QueryPrinterList()`和`OH_Print_QueryPrinterInfo()`查询打印机默认打印属性，据此构造`Print_PrintJob`并复用`OH_Print_StartPrintJob()`下发任务。
 
 <!-- @[print_native_napi_exports](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/print/NativePrintFile/entry/src/main/cpp/napi_init.cpp) -->
 

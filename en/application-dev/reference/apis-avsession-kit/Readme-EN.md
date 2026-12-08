@@ -1,11 +1,11 @@
 # AVSession Kit
 <!--Kit: AVSession Kit-->
 <!--Subsystem: Multimedia-->
-<!--Owner: @ccfriend; @devil_red-->
-<!--Designer: @ccfriend-->
+<!--Owner: @gcw_7KSyM10J; @devil_red-->
+<!--Designer: @gcw_7KSyM10J-->
 <!--Tester: @chenmingxi1_huawei-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=1efa7ed78f9305d7acad45c3901120ab8db7a7d4 translatedAt=2026-09-01T13:14:43.407Z pushedAt=2026-09-07T10:36:38.941Z -->
+<!-- md-trans-meta sourceCommit=6db95933f92c36be892f64316b822565946ecf49 translatedAt=2026-12-03T10:48:57.955Z pushedAt=2026-12-03T12:14:24.680Z nl=1 -->
 
 - ArkTS APIs<!--avsession-arkts-->
   - @ohos.multimedia.avsession (AVSession Management)<!--js-apis-avsession-->

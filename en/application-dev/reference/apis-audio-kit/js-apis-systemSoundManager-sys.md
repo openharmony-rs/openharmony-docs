@@ -5,7 +5,7 @@
 <!--Designer: @magekkkk-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=daefa119b292efd58a4a0d6a5121804b0c99c0a5 translatedAt=2026-11-03T04:44:59.716Z pushedAt=2026-11-04T03:11:47.073Z nl=1 -->
+<!-- md-trans-meta sourceCommit=540a7abe87b7fb4efe2c11686eb55b648579eb56 translatedAt=2026-12-07T02:28:26.478Z pushedAt=2026-12-07T03:44:38.586Z nl=1 -->
 
 The systemSoundManager module provides basic capabilities for managing system sounds, including setting and obtaining ringtones and obtaining a player to play the ringtones.
 
@@ -98,6 +98,7 @@ Enumerates the types of errors available for system sounds.
 | ERROR_TOO_MANY_FILES         | 20700005 | File count exceeds the upper limit.    |
 | ERROR_INSUFFICIENT_ROM       | 20700006 | Insufficient ROM space.    |
 | ERROR_INVALID_PARAM          | 20700007 | Invalid parameter.    |
+| ERROR_IO_ERROR               | 20700008 | I/O error. <br> **Applicable versions:** 26.1.0+     |
 
 ## ToneCustomizedType<sup>12+</sup>
 
@@ -109,8 +110,8 @@ Enumerates the tone customization types.
 
 | Name                        | Value  | Description        |
 | ----------------------------|-----|------------|
-| PRE_INSTALLED<sup>12+</sup> | 0   | Preinstalled tone.|
-| CUSTOMIZED<sup>12+</sup>    | 1   | Custom tone.|
+| PRE_INSTALLED<sup> | 0   | Pre-installed ringtone. |
+| CUSTOMIZED<sup>    | 1   | Custom ringtone. |
 
 ## ToneAttrs<sup>12+</sup>
 
@@ -503,6 +504,7 @@ Enumerates the haptics types for different tones.
 | TEXT_MESSAGE_ESIM_CARD_0 | 22 | Vibration of the text message notification tone of eSIM card 1.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
 | TEXT_MESSAGE_ESIM_CARD_1 | 23 | Vibration of the text message notification tone of eSIM card 2.<br>**Since:** 26.0.0<br>**Model restriction:** This API can be used only in the stage model. |
 | NOTIFICATION            | 40 | Haptic feedback for notification tone.|
+| ALARM            | 41 | Vibration of the alarm.<br>**Since:** 26.0.1<br>**Model restriction:** This API can be used only in the stage model. |
 
 ## ToneHapticsMode<sup>14+</sup>
 
@@ -2422,6 +2424,58 @@ systemSoundManagerInstance.openToneHaptics(context, hapticsUri).then((value: num
   console.info('Succeeded in doing openToneHaptics.');
 }).catch((err: BusinessError) => {
   console.error(`Failed to openToneHaptics. Code: ${err.code}, message: ${err.message}`);
+});
+```
+
+### factoryReset
+
+factoryReset(): Promise&lt;void&gt;
+
+Restores all ringtone and vibration settings to factory default values with one tap, and deletes custom audio ringtones (video ringtones are retained).
+
+The restoration scope includes the currently selected URIs of the incoming call ringtone, SMS/notification tone, and alarm clock ringtone, as well as the ringtone vibration settings. After restoration, each item is restored to the factory preset default value. Custom audio ringtones added to the ringtone library through [addCustomizedTone](#addcustomizedtone12) are deleted, but video ringtones are retained.
+
+> **NOTE**
+>
+> - The restoration process is executed atomically on the server. If any step fails, the modified items are rolled back and an error code is returned.
+
+**Required permissions**: ohos.permission.WRITE_RINGTONE
+
+**Since:** 26.1.0
+
+**Model restriction**: This API can be used only in the stage model.
+
+**System API:** This is a system API.
+
+**System capability**: SystemCapability.Multimedia.SystemSound.Core
+  
+  **Return value**
+
+| Type                | Description                            |
+| ------------------- | ------------------------------- |
+| Promise&lt;void&gt; | Promise that returns no value. |
+
+**Error codes**
+
+For details about the following error codes, see [Universal Error Codes](../errorcode-universal.md) and [SystemSoundError](#systemsounderror20).
+
+| ID | Error Message              |
+| -------- | --------------------- |
+| 201 |Permission verification failed. The application does not have the permission required to call the API.|
+| 202 |Permission verification failed. A non-system application calls a system API.|
+| 20700003 |Unsupported operation.|
+| 20700008 |I/O error. |
+
+**Example**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let systemSoundManagerInstance: systemSoundManager.SystemSoundManager = systemSoundManager.getSystemSoundManager();
+systemSoundManagerInstance.factoryReset().then(() => {
+  console.info('Succeeded in doing factoryReset.');
+}).catch((err: BusinessError) => {
+  console.error(`Failed to factoryReset. Code: ${err.code}, message: ${err.message}`);
 });
 ```
 

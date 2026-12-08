@@ -1,3 +1,10 @@
+---
+kits: ["Audio Kit"]
+description: "Use AudioSessionManager in ArkTS to manage audio sessions, customize focus strategies, and monitor session states for short videos, live streaming, gaming, and VoIP."
+keywords: [audio session, custom focus strategy, session strategy, session activation, focus development, AudioSession, ConcurrencyMode]
+doctype: guide
+status: active
+---
 # Audio Session Management (ArkTS)
 <!--Kit: Audio Kit-->
 <!--Subsystem: Multimedia-->
@@ -5,7 +12,7 @@
 <!--Designer: @hao-liangfei-->
 <!--Tester: @Filger-->
 <!--Adviser: @w_Machine_cc-->
-<!-- md-trans-meta sourceCommit=ac146a1e03ec96eb1dcc427eda3cb3ea9647de80 translatedAt=2026-11-02T02:33:31.187Z pushedAt=2026-11-02T02:33:31.187Z nl=1 -->
+<!-- md-trans-meta sourceCommit=d0492e135d62c5dd140aecacde5f4bf9458a51ae translatedAt=2026-12-03T08:47:25.495Z nl=1 -->
 
 In the scenario where multiple audio streams are concurrently playing, the system has preset a default [audio focus strategy](audio-playback-concurrency.md#audio-focus-strategy) for unified audio focus management across all audio streams (including playback and recording).
 
@@ -103,6 +110,10 @@ The audio session deactivation event (AudioSessionDeactivatedEvent) contains the
 1. App focus preempted (DEACTIVATED_LOWER_PRIORITY): When all audio streams of the app have their focus preempted by other apps, the AudioSession is deactivated at the same time.
 
 2. Timeout (DEACTIVATED_TIMEOUT): If the AudioSession is in the activated state but the app has no audio stream running, the AudioSession will be deactivated after a specified period due to timeout.
+
+> **NOTE**
+> 
+> The audio session deactivation event (`AudioSessionDeactivatedEvent`) only notifies the application that the audio session has been deactivated; it does not indicate the interruption state of an individual audio stream. To listen for stream interruptions, use [on('audioInterrupt')](../../reference/apis-audio-kit/arkts-apis-audio-AudioRenderer.md#onaudiointerrupt9) for playback streams or [on('audioInterrupt')](../../reference/apis-audio-kit/arkts-apis-audio-AudioCapturer.md#onaudiointerrupt10) for recording streams.
 
 ### How to Develop
 

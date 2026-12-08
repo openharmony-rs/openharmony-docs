@@ -5,7 +5,7 @@
 <!--Designer: @zhangboren-->
 <!--Tester: @TerryTsao-->
 <!--Adviser: @zhang_yixin13-->
-<!-- md-trans-meta sourceCommit=37a41c7e4764d3e7f831e1f47fc28c3acf56e6c1 translatedAt=2026-10-28T03:54:43.242Z pushedAt=2026-10-28T07:19:54.829Z nl=1 -->
+<!-- md-trans-meta sourceCommit=c2995cc27c02007a4012f748a844959cf3fe8f84 translatedAt=2026-11-28T06:58:59.426Z pushedAt=2026-11-30T09:17:33.919Z nl=1 -->
 
 ArkUI provides a lightweight UI element reuse mechanism, [\@Builder](../../reference/apis-arkui/arkui-ts/ts-universal-builder-dynamic.md#builder), whose internal UI structure is fixed and only performs data transfer with the caller. You can abstract reusable UI elements into functions and call them in the **build** function.
 
@@ -152,6 +152,11 @@ struct BuilderPlaceholderList {
     this.data = list;
   }
 
+  aboutToDisappear(): void {
+    this.getUIContext().getPlaceholderRegister()
+      .unregister('itemPlaceholder');
+  }
+
   build() {
     Column({ space: 5 }) {
       List({ space: 10 }) {
@@ -189,17 +194,17 @@ How to use:
 
 - When `isPlaceholder` is set to `true`, the \@Builder is a placeholder builder function. The placeholder builder function must be a global, parameterless function that performs only static rendering independent of state variables, and cannot register gestures or business callbacks.
 
-- The default value of `isPlaceholder` is `false`. When set to `false`, the \@Builder is equivalent to a \@Builder without an incoming configuration; `@Builder()` and `@Builder({})` are likewise equivalent to a \@Builder without an incoming configuration.
+- When `isPlaceholder` is set to `false`, this `\@Builder` is equivalent to a `\@Builder` with no configuration items passed in.
 
-The \@Builder with an incoming configuration is subject to the following constraints:
+The following restrictions apply to a `\@Builder` with configuration items passed in:
 
-- The \@Builder with an incoming configuration supports only decorating global functions. Using the \@Builder decorator with arguments on a member method or member variable of a custom component causes a compilation error: `The '@Builder' decorator can only pass arguments when decorating a global function`, with error code [10905131](../../reference/apis-arkui/errorcode-arkui-compile.md#10905131-exception-in-verifying-the-builder-decorator-usage-location).
+- A `\@Builder` with configuration items passed in supports decorating only global functions. Using a `\@Builder` decorator with arguments on a member method or member variable of a custom component causes a compilation error: `Only global functions decorated with @Builder support parameter passing.`, and the error code is [10905131](../../reference/apis-arkui/errorcode-arkui-compile.md#10905131-exception-in-verifying-the-builder-decorator-usage-location).
 
-- When the argument passed to the global \@Builder decorator is not a single object literal, a compilation error occurs: `The '@Builder' decorator only supports passing a single object literal`, with error code [10905132](../../reference/apis-arkui/errorcode-arkui-compile.md#10905132-exception-in-verifying-builder-decorator-arguments).
+- When the argument passed to a global `\@Builder` decorator is not a single object literal, a compilation error is reported: `The @Builder decorator supports passing only object literals.`, and the error code is [10905132](../../reference/apis-arkui/errorcode-arkui-compile.md#10905132-exception-in-verifying-builder-decorator-arguments).
 
-- If the key of `isPlaceholder` is misspelled or its value is not an explicit boolean literal (such as a variable, enum value, undefined, or null), a compilation error is reported: `The 'isPlaceholder' option of the '@Builder' decorator only supports passing true/false`, and the error code is [10905133](../../reference/apis-arkui/errorcode-arkui-compile.md#10905133-exception-in-verifying-isplaceholder-of-builder).
+- If the key of `isPlaceholder` is misspelled, or its value is not an explicit boolean literal (such as a variable, an enum value, undefined, or null), a compilation error is reported: `The 'isPlaceholder' option of the @Builder decorator only supports passing boolean literal.`, and the error code is [10905133](../../reference/apis-arkui/errorcode-arkui-compile.md#10905133-exception-in-verifying-isplaceholder-of-builder).
 
-- If `isPlaceholder` is set to `true` and the function declares parameters, a compilation error is reported: `The '@Builder' function cannot have parameters when it serves as a placeholder`, and the error code is [10905134](../../reference/apis-arkui/errorcode-arkui-compile.md#10905134-exception-in-verifying-placeholder-builder-function-parameters).
+- If `isPlaceholder` is set to `true` and the function declares parameters, a compilation error is reported: `An @Builder function with placeholder capabilities does not support parameter passing.`, and the error code is [10905134](../../reference/apis-arkui/errorcode-arkui-compile.md#10905134-exception-in-verifying-placeholder-builder-function-parameters).
 
 
 ## Parameter Passing Rules
@@ -331,13 +336,13 @@ struct ParameterValue {
 
 ## Constraints
 
-1. \@If [MutableBinding](../../reference/apis-arkui/js-apis-stateManagement.md#mutablebindingt20) is not used in a function decorated by Builder, the parameter value cannot be modified. The modification does not trigger UI update. If [passing parameters by reference](#by-reference-parameter-passing) and only one parameter is passed, modifying the internal attributes of the parameter will throw a runtime error. You can use MutableBinding to modify parameter values in the function decorated by \@Builder. For details, see [Changing the Input Parameters in the @Builder Decorated Function](#changing-the-input-parameters-in-the-builder-decorated-function).
+1. If [MutableBinding](../../reference/apis-arkui/js-apis-stateManagement.md#mutablebindingt20) is not used in a function decorated by \@Builder, the parameter value cannot be modified. The modification does not trigger UI update. If [passing parameters by reference](#by-reference-parameter-passing) and only one parameter is passed, modifying the internal attributes of the parameter will throw a runtime error. You can use MutableBinding to modify parameter values in the function decorated by \@Builder. For details, see [Changing the Input Parameters in the @Builder Decorated Function](#changing-the-input-parameters-in-the-builder-decorated-function).
 
 2. When an @Builder passes a parameter by reference, dynamic UI rendering can be triggered. Refer to [By-Reference Parameter Passing](#by-reference-parameter-passing).
 
 3. If an @Builder receives two or more parameters and does not [pass parameters by callback](#passing-parameters-by-callback), dynamic UI rendering will not be triggered. For details, see [Multiple Parameters in @Builder](#multiple-parameters-in-builder).
 
-4. If the parameters passed to \@Builder contain both value passing and reference passing, dynamic UI rendering will not be triggered. For details, see [Multiple Parameters in @Builder](#multiple-parameters-in-builder).
+4. If the parameters passed into @Builder contain both pass-by-value and pass-by-reference, dynamic UI re-rendering will not be triggered. For details, see [Multiple Parameters in @Builder](#multiple-parameters-in-builder).
 
 5. Modifying properties of a parameter inside an @Builder function is not allowed; doing so will cause a runtime error. Starting from API version 23, error code [140109](../../reference/apis-arkui/errorcode-stateManagement.md#140109-builder-triggers-invalid-parameter-settings) will be returned. For an example, see [Changing the Input Parameters in the @Builder Decorated Function](#changing-the-input-parameters-in-the-builder-decorated-function).
 
@@ -561,7 +566,7 @@ Example effect:
 
 When the parameter type is [CustomBuilder](../../reference/apis-arkui/arkui-ts/ts-types.md#custombuilder8), the defined `@Builder` function can be passed. `CustomBuilder` is actually of the `(() => any)` or `void` type, and `@Builder` is also of the `Function` type. Therefore, a specific effect can be implemented by passing `@Builder`.
 
-When the global @Builder function is transferred as the **CustomBuilder** type, the **this** context needs to be bound. You can directly call the global @Builder function. The compilation tool chain automatically generates the code bound to the this context.
+When the global @Builder function is transferred as the **CustomBuilder** type, the **this** context needs to be bound. You can directly call the global @Builder function. The compilation toolchain automatically generates the code bound to the this context.
 
 <!-- @[using_function_decorated_with_builder_as_custom_builder](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/BuilderComponent/entry/src/main/ets/pages/AsCustomBuilder.ets) -->
 
@@ -1794,37 +1799,37 @@ function builderWithTwoParams2(param1: Binding<GlobalTmp2>, param2: MutableBindi
     Text(`strValue: ${param1.value.strValue}`)
     Button(`num: ${param2.value}`)
       .onClick(() => {
-      param2.value += 1; // The value attribute of the MutableBinding parameter is modified.
-        })
-      }
+        param2.value += 1; // The value attribute of the MutableBinding parameter is modified.
+      })
+  }
   .borderWidth(1)
   .padding(5)
-  }
+}
 
 @Entry
 @ComponentV2
 struct MakeBindingTest2 {
-@Local GlobalTmp2: GlobalTmp2 = new GlobalTmp2();
+  @Local GlobalTmp2: GlobalTmp2 = new GlobalTmp2();
   @Local num: number = 0;
-  
-build() {
-  Column({space: 5}) {
-    Text(`${this.GlobalTmp2.strValue}`)
+
+  build() {
+    Column({space: 5}) {
+      Text(`${this.GlobalTmp2.strValue}`)
       // Correct usage: Pass SetterCallback when constructing MutableBinding.
       builderWithTwoParams2(UIUtils.makeBinding(() => this.GlobalTmp2),
-      UIUtils.makeBinding<number>(() => this.num,
-        val => {
-          this.num = val;
-            }))
-          Button('Update Values').onClick(() => {
-      // Tap the button to update the value of the state variable.
+        UIUtils.makeBinding<number>(() => this.num,
+          val => {
+            this.num = val;
+          }))
+      Button('Update Values').onClick(() => {
+        // Tap the button to update the value of the state variable.
         this.GlobalTmp2.strValue = 'Hello World 2025';
         this.num = 1;
-        })
-      }
-    .width('100%')
+      })
     }
+    .width('100%')
   }
+}
 ```
 
 Example effect:
@@ -2077,5 +2082,3 @@ struct Child2 {
 Example effect:
 
 ![arkts-builder-faq-watch-builder.gif](./figures/arkts-builder-faq-watch-builder.gif)
-
-<!--no_check-->
