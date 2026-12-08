@@ -6,7 +6,7 @@
 <!--Tester: @liangchengguang-->
 <!--Adviser: @HelloCrease-->
 
-本模块提供与系统命令行工具（CLI）的交互能力，可以查询工具信息、执行CLI命令。
+本模块提供与系统命令行工具（CLI）的交互能力，可以执行CLI命令，以及注册、注销CliHook（CLI工具和命令执行拦截Hook接口）。
 
 **起始版本：** 26.0.0
 
@@ -40,11 +40,11 @@ import { cliManager } from '@kit.AbilityKit';
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。<br>**说明**：从API版本26.0.1开始支持。 |
 | policy | string | 否 | 安全策略，参数格式为JSON字符串。该策略字符串由系统服务解析，用于对命令执行施加额外的安全约束。<br>**说明**：从API版本26.0.1开始支持。 |
-| taskId | string | 否 | 表示任务ID，用于将CLI工具调用归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的工具进程将纳入该任务管控；若使用ohos-arkTSScript技能命令，则根据技能形态将目标应用进程或脚本进程纳入管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用按原有流程执行。当CLI会话退出或关联进程终止后，相关进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**ArkTS-Dyn起始版本：** 26.1.0<br>**ArkTS-Sta起始版本：** 26.1.0 |
+| taskId | string | 否 | 表示任务ID，用于将CLI工具调用归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的工具进程将纳入该任务管控；若使用ohos-arkTSScript技能命令，则根据技能形态将目标应用进程或脚本进程纳入管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用按原有流程执行。当CLI会话退出或关联进程终止后，相关进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
 
 ## ExecCmdOptions
 
-执行Shell命令的可选参数。在公开接口[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)的基础上，新增以下系统接口字段。
+执行CLI命令字符串或Shell命令的可选参数。在公开接口[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)的基础上，新增以下系统接口字段。
 
 **起始版本：** 26.0.1
 
@@ -59,6 +59,9 @@ import { cliManager } from '@kit.AbilityKit';
 | toolCallId | string | 否 | 表示工具调用的唯一标识符，由Agent分配。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
 | dmSessionId | string | 否 | 表示对话管理器（DM）的会话ID，用于唯一标识Agent会话。取值由字母、数字、'_'和'-'组成，最大长度为256。 |
 | subjectId | string | 否 | Agent所代表实体的唯一标识符。默认值：空字符串。字符串长度不能超过8192字节，超出时抛出错误码401。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
+| isShellCommand | boolean | 否 | 指示命令是否作为shell命令执行。默认值：true。 |
+| challenge | string | 否 | 从访问令牌管理器获取的唯一标识符。默认值：""。 |
+| taskId | string | 否 | 表示任务ID，用于将命令执行归因至指定任务。取值为调用[startTask](js-apis-app-agent-taskManager-sys.md#taskmanagerstarttask)接口创建任务时传入的ID，长度为1~256个字符。当调用方为任务创建者（含任务内进程）、任务处于存活状态且通过归属校验时，CLI直接创建的命令进程将纳入该任务管控。若归属不匹配、任务不存在或已结束，则跳过任务归因，本次调用仍按原有流程执行。当CLI会话退出或命令进程终止后，该进程将自动从任务中清理。若未传入该参数，则不进行任务归因。<br>**ArkTS-Dyn起始版本：** 26.1.0 |
 
 ## CancellationSignal
 
@@ -76,176 +79,6 @@ import { cliManager } from '@kit.AbilityKit';
 | -------- | -------- | -------- |
 | SIGINT | 2 | 中断信号。当未指定信号时，[cancelSession](#climanagercancelsession)默认发送该信号。 |
 | SIGTERM | 15 | 终止信号。 |
-
-## cliManager.queryToolSummaries
-
-queryToolSummaries(): Promise\<Array\<ToolSummary>>
-
-查询所有CLI工具的摘要信息。摘要信息仅包含名称、版本和描述字段，使用Promise异步回调。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**系统接口：** 此接口为系统接口。
-
-**需要权限：** ohos.permission.QUERY_CLI_TOOL
-
-**系统能力：** SystemCapability.Ability.AgentRuntime.Core
-
-**返回值：**
-
-| 类型                               | 说明                       |
-| ---------------------------------- | -------------------------- |
-| Promise\<Array\<[ToolSummary](js-apis-inner-application-ToolInfo.md#toolsummary)>> | Promise对象，返回工具摘要信息列表。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 202      | Permission verification failed. A non-system application calls a system API.<br>适用版本：26.0.0 |
-| 35600050 | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
-
-**示例：**
-
-```ts
-import { cliManager } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-  // 查询所有CLI工具的摘要信息
-  cliManager.queryToolSummaries().then((toolSummaries) => {
-    hilog.info(0x0000, 'CliManager', 'queryToolSummaries success, count: %{public}d', toolSummaries.length);
-    for (const summary of toolSummaries) {
-      hilog.info(0x0000, 'CliManager', 'Tool name: %{public}s, version: %{public}s', summary.name, summary.version);
-    }
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000, 'CliManager', 'queryToolSummaries failed, code: %{public}d, message: %{public}s',
-      error.code, error.message);
-  });
-} catch (error) {
-  hilog.error(0x0000, 'CliManager', 'queryToolSummaries failed, error: %{public}s', JSON.stringify(error));
-}
-```
-
-## cliManager.queryTools
-
-queryTools(): Promise\<Array\<ToolInfo\>\>
-
-查询所有CLI工具的详细信息，使用Promise异步回调。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**系统接口：** 此接口为系统接口。
-
-**需要权限：** ohos.permission.QUERY_CLI_TOOL
-
-**系统能力：** SystemCapability.Ability.AgentRuntime.Core
-
-**返回值：**
-
-| 类型                               | 说明                       |
-| ---------------------------------- | -------------------------- |
-| Promise\<Array\<[ToolInfo](js-apis-inner-application-ToolInfo.md#toolinfo)\>\> | Promise对象，返回工具详细信息列表。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 202      | Permission verification failed. A non-system application calls a system API.<br>适用版本：26.0.0 |
-| 35600050 | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
-
-**示例：**
-
-```ts
-import { cliManager } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-try {
-  // 查询所有CLI工具的详细信息
-  cliManager.queryTools().then((toolInfos) => {
-    hilog.info(0x0000, 'CliManager', 'queryTools success, count: %{public}d', toolInfos.length);
-    for (const toolInfo of toolInfos) {
-      hilog.info(0x0000, 'CliManager', 'Tool name: %{public}s, version: %{public}s', toolInfo.name, toolInfo.version);
-    }
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000, 'CliManager', 'queryTools failed, code: %{public}d, message: %{public}s',
-      error.code, error.message);
-  });
-} catch (error) {
-  hilog.error(0x0000, 'CliManager', 'queryTools failed, error: %{public}s', JSON.stringify(error));
-}
-```
-
-## cliManager.getToolInfoByName
-
-getToolInfoByName(toolName: string): Promise\<ToolInfo\>
-
-根据工具名称获取单个工具的详细信息，使用Promise异步回调。
-
-**起始版本：** 26.0.0
-
-**模型约束：** 此接口仅可在Stage模型下使用。
-
-**系统接口：** 此接口为系统接口。
-
-**需要权限：** ohos.permission.QUERY_CLI_TOOL
-
-**系统能力：** SystemCapability.Ability.AgentRuntime.Core
-
-**参数：**
-
-| 参数名   | 类型   | 必填 | 说明               |
-| -------- | ------ | ---- | ------------------ |
-| toolName | string | 是   | 目标工具的名称。 |
-
-**返回值：**
-
-| 类型                                         | 说明                               |
-| -------------------------------------------- | ---------------------------------- |
-| Promise\<[ToolInfo](js-apis-inner-application-ToolInfo.md#toolinfo)> | Promise对象，返回工具的详细信息。 |
-
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[元能力子系统错误码](errorcode-ability.md)。
-
-| 错误码ID | 错误信息                                                     |
-| -------- | ------------------------------------------------------------ |
-| 201      | Permission verification failed. The application does not have the permission required to call the API. |
-| 202      | Permission verification failed. A non-system application calls a system API.<br>适用版本：26.0.0 |
-| 35600030 | No tool with the specified name exists.                      |
-| 35600050 | System Error. 1. Connect to system service failed; 2. System service failed to communicate with dependency module. |
-
-**示例：**
-
-```ts
-import { cliManager } from '@kit.AbilityKit';
-import { hilog } from '@kit.PerformanceAnalysisKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-
-let toolName = 'example_tool';
-try {
-  // 根据工具名称获取工具的详细信息
-  cliManager.getToolInfoByName(toolName).then((toolInfo) => {
-    hilog.info(0x0000, 'CliManager', 'getToolInfoByName success, name: %{public}s', toolInfo.name);
-  }).catch((error: BusinessError) => {
-    hilog.error(0x0000, 'CliManager', 'getToolInfoByName failed, code: %{public}d, message: %{public}s',
-      error.code, error.message);
-  });
-} catch (error) {
-  hilog.error(0x0000, 'CliManager', 'getToolInfoByName failed, error: %{public}s', JSON.stringify(error));
-}
-```
 
 ## cliManager.execTool
 execTool(toolName: string, subCommand: string, args: Record\<string, Object\>, challenge: string, execOptions?: ExecOptions): Promise\<CliSessionInfo\>
@@ -430,7 +263,7 @@ CLI工具执行参数，用于拦截Hook。包含工具名称、子命令、参�
 
 ## ExecCmdParam
 
-Shell命令执行参数，用于拦截Hook。包含命令字符串和执行选项。
+命令执行参数，用于拦截Hook。包含命令字符串和执行选项。
 
 **起始版本：** 26.0.1
 
@@ -442,7 +275,7 @@ Shell命令执行参数，用于拦截Hook。包含命令字符串和执行选�
 
 | 名称           | 类型 | 必填 | 说明 |
 | -------------- | ---- | --- | ------------------ |
-| cmd            | string | 是 | 要执行的Shell命令。 |
+| cmd            | string | 是 | 要执行的命令，可为Shell命令或CLI命令字符串。 |
 | execCmdOptions | [ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions) | 否 | 命令执行选项。<br/>默认值：详见[ExecCmdOptions](js-apis-app-cli-cliManager.md#execcmdoptions)的具体属性默认值。 |
 
 ## ExecResultWrap
