@@ -532,7 +532,7 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function getPictureXMPMetadata(picture: image.Picture) {
   try {
-    //获取Picture对象中的XMP元数据。
+    // 获取Picture对象中的XMP元数据。
     let xmpMetadata: image.XMPMetadata | undefined = await picture.getXMPMetadata();
     if (xmpMetadata === undefined) {
       console.info('The picture has no XMP metadata.');
@@ -581,10 +581,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
 
 async function setPictureXMPMetadata(picture: image.Picture) {
   try {
-    //创建一个空的XMP元数据实例。
+    // 创建一个空的XMP元数据实例。
     let xmpMetadata: image.XMPMetadata = image.XMPMetadata.createInstance();
     await xmpMetadata.setValue(`${image.XMP_BASIC.prefix}:title`, image.XMPTagType.STRING, 'My Title');
-    //设置XMP元数据到Picture对象中，为后续编码准备数据。
+    // 设置XMP元数据到Picture对象中，为后续编码准备数据。
     await picture.setXMPMetadata(xmpMetadata);
     console.info('Succeeded in setting picture XMP metadata.');
   } catch (error) {
