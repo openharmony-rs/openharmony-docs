@@ -44,7 +44,7 @@ Extension能力的上下文环境，提供销毁自身（destroy）、和拉起�
 
 输入法面板可浮动移动的状态类型。对应@ohos.inputMethod.Panel模块中的FLAG_FLOATING。@ohos.inputMethodEngine模块中对应名称为FLG_FLOATING。
 
-### Cadidate Panel; 候选词态
+### Candidate Panel; 候选词态
 
 输入法面板显示用户输入候选词的状态类型，对应@ohos.inputMethod.Panel模块中的FLAG_CANDIDATE。@ohos.inputMethodEngine模块中对应名称为FLAG_CANDIDATE。
 
