@@ -383,19 +383,21 @@ audioCapturer {
 <!-- @[print_loopback_info](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/Media/Audio/AudioCaptureSampleJS/entry/src/main/ets/pages/AudioLoopbackDebugInfo.ets) --> 
 
 ``` TypeScript
-// audioLoopback为已创建的AudioLoopback实例。
 // 获取调试管理器。
 let debugManager = audio.getAudioManager().getDebuggingManager();
 
 // 输出到hilog日志。
+// audioLoopback为已创建的AudioLoopback实例。
 debugManager.printLoopbackInfo(audioLoopback, -1);
 
 // 输出到文件。
-let context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-let filePath = context.filesDir + '/audio_loopback_debug.txt';
-let file = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-debugManager.printLoopbackInfo(audioLoopback, file.fd);
-fs.closeSync(file);
+let filePath = getContext().filesDir + '/audio_loopback_debug.txt';
+let file = fileio.openSync(filePath, fileio.OpenMode.READ_WRITE | fileio.OpenMode.CREATE);
+try {
+  debugManager.printLoopbackInfo(audioLoopback, file.fd);
+} finally {
+  fileio.closeSync(file);
+}
 ```
 
 **输出示例：**
