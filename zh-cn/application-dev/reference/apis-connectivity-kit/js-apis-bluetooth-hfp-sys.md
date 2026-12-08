@@ -11,6 +11,7 @@ hfp模块提供了访问蓝牙呼叫接口的方法，支持蓝牙免提通话�
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.bluetooth.hfp (蓝牙hfp模块)](js-apis-bluetooth-hfp.md)。
 
@@ -45,6 +46,10 @@ connect(deviceId: string): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
 
 **参数**：
 
@@ -94,6 +99,10 @@ disconnect(deviceId: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：10
+
+**ArkTS-Sta起始版本**：23
+
 **参数**：
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -135,11 +144,13 @@ try {
 - 使用该类的接口前，需通过[createHfpHfProfile](js-apis-bluetooth-hfp.md#hfpcreatehfphfprofile)接口构造该类的实例。
 - 和该实例角色相对应的是[HFP AG](../../connectivity/bluetooth/terminology.md#hfp-ag)角色。
 
-**起始版本**： 26.0.0
-
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 
 ### connect
@@ -150,8 +161,6 @@ connect(deviceId: string): void
 
 需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)接口注册回调，感知设备的HFP Profile的连接状态变化。
 
-**起始版本**： 26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -159,6 +168,10 @@ connect(deviceId: string): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -191,7 +204,6 @@ try {
 }
 ```
 
-
 ### disconnect
 
 disconnect(deviceId: string): void
@@ -200,8 +212,6 @@ disconnect(deviceId: string): void
 
 需要通过[BaseProfile.on('connectionStateChange')](js-apis-bluetooth-baseProfile.md#baseprofileonconnectionstatechange)接口注册回调，感知设备的HFP Profile的连接状态变化。
 
-**起始版本**： 26.0.0
-
 **系统接口**：此接口为系统接口。
 
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH
@@ -209,6 +219,10 @@ disconnect(deviceId: string): void
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：26.0.0
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数：**
 

@@ -11,6 +11,7 @@ access模块提供了打开蓝牙、关闭蓝牙和获取蓝牙状态等方法�
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.bluetooth.access (蓝牙access模块)](js-apis-bluetooth-access.md)。
 
@@ -33,6 +34,10 @@ factoryReset(callback: AsyncCallback&lt;void&gt;): void
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -81,6 +86,10 @@ factoryReset(): Promise&lt;void&gt;
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **返回值：**
 
 | 类型                              | 说明              |
@@ -125,6 +134,10 @@ getLocalAddress(): string
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 **返回值：**
 
 | 类型      | 说明                |
@@ -166,6 +179,10 @@ restrictBluetooth(): Promise&lt;void&gt;
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：12
+
+**ArkTS-Sta起始版本**：23
 
 **返回值：**
 
@@ -212,6 +229,10 @@ notifyDialogResult(notifyDialogResultParams: NotifyDialogResultParams): Promise&
 **需要权限**：ohos.permission.ACCESS_BLUETOOTH 和 ohos.permission.MANAGE_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：23
 
 **参数：**
 
@@ -261,6 +282,10 @@ try {
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：20
+
+**ArkTS-Sta起始版本**：23
+
 | 名称        | 类型                    | 只读   | 可选   | 说明                                     |
 | ------------------- | ----------------------- | ---- | ---- | -------------------------------------- |
 |   dialogType     | [DialogType](#dialogtype20)      | 否    | 否    | 表示对话框的类型。 |
@@ -277,5 +302,5 @@ try {
 
 | 名称                    | 值  | 说明                 |
 | --------------------- | ---- | ------------------ |
-| BLUETOOTH_SWITCH      | 0    | 蓝牙开关对话框。          |
-| BLUETOOTH_UNPAIR      | 1    | 蓝牙取消配对对话框。<br>**起始版本**： 26.1.0 |
+| BLUETOOTH_SWITCH      | 0    | 蓝牙开关对话框。<br>**ArkTS-Dyn起始版本**：20<br>**ArkTS-Sta起始版本**：23          |
+| BLUETOOTH_UNPAIR      | 1    | 蓝牙取消配对对话框。<br>**起始版本**： 26.1.0<br>**ArkTS-Dyn起始版本**：26.1.0<br>**ArkTS-Sta起始版本**：26.1.0 |

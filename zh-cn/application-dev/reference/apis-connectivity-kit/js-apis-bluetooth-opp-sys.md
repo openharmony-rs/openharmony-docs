@@ -33,6 +33,10 @@ createOppServerProfile(): OppServerProfile
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **返回值**：
 
 | 类型                            | 说明         |
@@ -81,6 +85,10 @@ sendFile(deviceId: string, fileHolds: Array&lt;FileHolder&gt;): Promise&lt;void&
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -147,7 +155,9 @@ try {
 
 ### setIncomingFileConfirmation
 
-setIncomingFileConfirmation(accept: boolean, fileFd: number): Promise&lt;void&gt;
+ArkTS-Dyn: setIncomingFileConfirmation(accept: boolean, fileFd: number): Promise&lt;void&gt;
+
+ArkTS-Sta: setIncomingFileConfirmation(accept: boolean, fileFd: int): Promise&lt;void&gt;
 
 蓝牙接收文件。使用Promise异步回调。
 
@@ -158,6 +168,10 @@ setIncomingFileConfirmation(accept: boolean, fileFd: number): Promise&lt;void&gt
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -227,6 +241,12 @@ on(type: 'transferStateChange', callback: Callback&lt;OppTransferInformation&gt;
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onTransferStateChange](#ontransferstatechange-1)。
+
+**ArkTS-Dyn起始版本**：16
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
@@ -272,6 +292,65 @@ try {
 }
 ```
 
+### onTransferStateChange
+
+onTransferStateChange(callback: Callback&lt;OppTransferInformation&gt;): void
+
+订阅蓝牙文件传输的进度和状态变化。使用callback异步回调。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('transferStateChange')](#ontransferstatechange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;OppTransferInformation&gt; | 是 | 回调函数，返回文件传输状态变化信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 202 | Non-system applications are not allowed to use system APIs. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 801 | Capability not supported. |
+| 2900001 | Service stopped. |
+| 2900003 | Bluetooth disabled. |
+| 2900004 | Profile not supported. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { opp } from '@kit.ConnectivityKit';
+// 创建fileHolders
+try {
+    let oppProfile = opp.createOppServerProfile();
+    oppProfile.onTransferStateChange((data: opp.OppTransferInformation) => {
+        if (data.status == opp.TransferStatus.PENDING) {
+          console.info("[opp_js] waiting to transfer : " + data.remoteDeviceName);
+        } else if (data.status == opp.TransferStatus.RUNNING){
+          console.info("[opp_js] running data.currentBytes " + data.currentBytes + " data.totalBytes" + data.totalBytes);
+        } else if (data.status == opp.TransferStatus.FINISH){
+          console.info("[opp_js] transfer finished, result is " + data.result);
+        }
+      });
+} catch (err) {
+      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ### off('transferStateChange')
 
 off(type: 'transferStateChange', callback?: Callback&lt;OppTransferInformation&gt;): void
@@ -286,13 +365,18 @@ off(type: 'transferStateChange', callback?: Callback&lt;OppTransferInformation&g
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offTransferStateChange](#offtransferstatechange-1)。
+
+**ArkTS-Dyn起始版本**：16
+
 **参数**：
 
 | 参数名      | 类型                                       | 必填   | 说明                                       |
 | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
 | type     | string                                   | 是    | 事件回调类型，支持的事件为'transferStateChange'，调用off('transferStateChange')后，停止接收文件传输进度和状态变化事件。 |
 | callback | Callback&lt;[OppTransferInformation](#opptransferinformation)&gt; | 否    | 指定取消订阅的回调函数通知。<br>若传参，则需与[on('transferStateChange')](#ontransferstatechange)中的回调函数一致；若无传参，则取消订阅该type对应的所有回调函数通知。                  |
-
 
 **错误码**：
 
@@ -324,6 +408,57 @@ try {
 }
 ```
 
+### offTransferStateChange
+
+offTransferStateChange(callback?: Callback&lt;OppTransferInformation&gt;): void
+
+取消订阅蓝牙文件传输的进度和状态变化事件。使用callback异步回调。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('transferStateChange')](#offtransferstatechange)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;OppTransferInformation&gt; | 否 | 回调函数，与[onTransferStateChange](#ontransferstatechange-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 202 | Non-system applications are not allowed to use system APIs. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 801 | Capability not supported. |
+| 2900001 | Service stopped. |
+| 2900003 | Bluetooth disabled. |
+| 2900004 | Profile not supported. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { opp } from '@kit.ConnectivityKit';
+// 创建fileHolders
+try {
+    let oppProfile = opp.createOppServerProfile();
+    oppProfile.offTransferStateChange();
+} catch (err) {
+      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ### on('receiveIncomingFile')
 
 on(type: 'receiveIncomingFile', callback: Callback&lt;OppTransferInformation&gt;): void
@@ -337,6 +472,12 @@ on(type: 'receiveIncomingFile', callback: Callback&lt;OppTransferInformation&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[onReceiveIncomingFile](#onreceiveincomingfile-1)。
+
+**ArkTS-Dyn起始版本**：16
 
 **参数**：
 
@@ -383,6 +524,65 @@ try {
 }
 ```
 
+### onReceiveIncomingFile
+
+onReceiveIncomingFile(callback: Callback&lt;OppTransferInformation&gt;): void
+
+订阅蓝牙文件传输事件以接收文件。使用callback异步回调。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[on('receiveIncomingFile')](#onreceiveincomingfile)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;OppTransferInformation&gt; | 是 | 回调函数，返回接收文件请求信息。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 202 | Non-system applications are not allowed to use system APIs. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 801 | Capability not supported. |
+| 2900001 | Service stopped. |
+| 2900003 | Bluetooth disabled. |
+| 2900004 | Profile not supported. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { opp } from '@kit.ConnectivityKit';
+// 创建fileHolders
+try {
+    let oppProfile = opp.createOppServerProfile();
+    oppProfile.onReceiveIncomingFile((data: opp.OppTransferInformation) => {
+        if (data.status == opp.TransferStatus.PENDING) {
+          console.info("[opp_js] received file waiting to confirm : " + data.remoteDeviceName);
+        } else if (data.status == opp.TransferStatus.RUNNING){
+          console.info("[opp_js] running data.currentBytes " + data.currentBytes + " data.totalBytes" + data.totalBytes);
+        } else if (data.status == opp.TransferStatus.FINISH){
+          console.info("[opp_js] transfer finished, result is " + data.result);
+        }
+      });
+} catch (err) {
+      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ### off('receiveIncomingFile')
 
 off(type: 'receiveIncomingFile', callback?: Callback&lt;OppTransferInformation&gt;): void
@@ -396,6 +596,12 @@ off(type: 'receiveIncomingFile', callback?: Callback&lt;OppTransferInformation&g
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**相关接口**：该接口对应的ArkTS-Sta接口是[offReceiveIncomingFile](#offreceiveincomingfile-1)。
+
+**ArkTS-Dyn起始版本**：16
 
 **参数**：
 
@@ -433,6 +639,56 @@ try {
 }
 ```
 
+### offReceiveIncomingFile
+
+offReceiveIncomingFile(callback?: Callback&lt;OppTransferInformation&gt;): void
+
+取消订阅蓝牙文件传输完成的事件。使用callback异步回调。
+
+**系统接口**：此接口为系统接口。
+
+**系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Sta。
+
+**相关接口**：该接口对应的ArkTS-Dyn接口是[off('receiveIncomingFile')](#offreceiveincomingfile)。
+
+**ArkTS-Sta起始版本**：26.1.0
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ------ | ---- | ---- | ---- |
+| callback | Callback&lt;OppTransferInformation&gt; | 否 | 回调函数，与[onReceiveIncomingFile](#onreceiveincomingfile-1)中注册的回调函数一致。<br>该参数为可选参数，若不填写，则取消订阅该事件的所有回调函数。 |
+
+**错误码**：
+
+以下错误码的详细介绍请参见[通用错误码说明文档](../errorcode-universal.md)和[蓝牙服务子系统错误码](errorcode-bluetoothManager.md)。
+
+| 错误码ID | 错误信息 |
+| -------- | -------- |
+| 201 | Permission denied. |
+| 202 | Non-system applications are not allowed to use system APIs. |
+| 203 | This function is prohibited by enterprise management policies. |
+| 801 | Capability not supported. |
+| 2900001 | Service stopped. |
+| 2900003 | Bluetooth disabled. |
+| 2900004 | Profile not supported. |
+
+**示例：**
+
+```js
+import { BusinessError } from '@kit.BasicServicesKit';
+import { opp } from '@kit.ConnectivityKit';
+// 创建fileHolders
+try {
+    let oppProfile = opp.createOppServerProfile();
+    oppProfile.offReceiveIncomingFile();
+} catch (err) {
+      console.error('errCode: ' + (err as BusinessError).code + ', errMessage: ' + (err as BusinessError).message);
+}
+```
+
 ### cancelTransfer
 
 cancelTransfer(): Promise&lt;void&gt;
@@ -446,6 +702,10 @@ cancelTransfer(): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **返回值**：
 
@@ -498,6 +758,10 @@ getCurrentTransferInformation(): Promise&lt;[OppTransferInformation](#opptransfe
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 **返回值**：
 
 | 类型                                       | 说明                         |
@@ -548,6 +812,10 @@ setLastReceivedFileUri(uri: string): Promise&lt;void&gt;
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
 **模型约束**：此接口仅可在Stage模型下使用。
+
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
 
 **参数**：
 
@@ -601,11 +869,15 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称              | 类型                                     | 只读   | 可选   | 说明                                       |
 | --------------- | ---------------------------------------- | ---- | ---- | ---------------------------------------- |
 | filePath     | string                                   | 否    | 否    | 待传输文件的URI，例如：file://media/Photo/1/IMG_1739266559_000/test.jpg 。 |
-| fileSize       | number                                  | 否    | 否    | 待传输文件的大小，以字节为单位。          |
-| fileFd | number | 否    | 否    | 待传输文件的已打开的文件描述符（传输过程中需要保持打开直到传输完成）。                                    |
+| fileSize | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 否 | 待传输文件的大小，以字节为单位。 |
+| fileFd | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 待传输文件的已打开的文件描述符（传输过程中需要保持打开直到传输完成）。 |
 
 ## OppTransferInformation
 
@@ -617,6 +889,10 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称              | 类型                                     | 只读   | 可选   | 说明                                       |
 | --------------- | ---------------------------------------- | ---- | ---- | ---------------------------------------- |
 | filePath     | string                                   | 否    | 否    | 待传输文件的URI，例如：file://media/Photo/1/IMG_1739266559_000/test.jpg 。 |
@@ -625,10 +901,10 @@ try {
 | direction | [DirectionType](#directiontype) | 否    | 否    | 传输方向。                |
 | status | [TransferStatus](#transferstatus) | 否    | 否    | 传输状态。                |
 | result | [TransferResult](#transferresult) | 否    | 否    | 传输结果。                |
-| currentBytes | number | 否    | 否    | 当前传输的字节数。                |
-| totalBytes | number | 否    | 否    | 需要传输的总字节数。                |
-| currentCount | number | 否    | 否    | 本次传输当前文件序列。                |
-| totalCount | number | 否    | 否    | 本次传输总传输的文件个数。                |
+| currentBytes | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 否 | 当前传输的字节数。 |
+| totalBytes | ArkTS-Dyn: number<br>ArkTS-Sta: long | 否 | 否 | 需要传输的总字节数。 |
+| currentCount | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 本次传输当前文件序列。 |
+| totalCount | ArkTS-Dyn: number<br>ArkTS-Sta: int | 否 | 否 | 本次传输总传输的文件个数。 |
 
 ## DirectionType
 
@@ -640,10 +916,14 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称                    | 值  | 说明           |
 | --------------------- | ---- | ------------ |
-| OUTBOUND   | 0    | 表示本文件是发送方向。 |
-| INBOUND    | 1    | 表示本文件是接收方向。      |
+| OUTBOUND | 0 | 表示本文件是发送方向。 |
+| INBOUND | 1 | 表示本文件是接收方向。 |
 
 ## TransferStatus
 
@@ -655,11 +935,15 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称                    | 值  | 说明           |
 | --------------------- | ---- | ------------ |
-| PENDING   | 0    | 表示等待传输。 |
-| RUNNING    | 1    | 表示正在传输。      |
-| FINISH | 2    | 表示传输完成。     |
+| PENDING | 0 | 表示等待传输。 |
+| RUNNING | 1 | 表示正在传输。 |
+| FINISH | 2 | 表示传输完成。 |
 
 ## TransferResult
 
@@ -671,13 +955,17 @@ try {
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
+**ArkTS-Dyn起始版本**：16
+
+**ArkTS-Sta起始版本**：26.1.0
+
 | 名称                    | 值  | 说明           |
 | --------------------- | ---- | ------------ |
-| SUCCESS   | 0    | 表示传输成功。 |
-| ERROR_UNSUPPORTED_TYPE    | 1    | 表示传输文件类型不支持。      |
-| ERROR_BAD_REQUEST | 2    | 表示对端设备不能处理该请求。     |
-| ERROR_NOT_ACCEPTABLE   | 3    | 表示对端设备拒绝接收该文件。 |
-| ERROR_CANCELED    | 4    | 表示对端设备取消正在传输的该文件。      |
-| ERROR_CONNECTION_FAILED | 5    | 表示对端设备失去连接。     |
-| ERROR_TRANSFER_FAILED   | 6    | 表示传输过程中发生错误。 |
-| ERROR_UNKNOWN    | 7    | 表示发生未知错误。      |
+| SUCCESS | 0 | 表示传输成功。 |
+| ERROR_UNSUPPORTED_TYPE | 1 | 表示传输文件类型不支持。 |
+| ERROR_BAD_REQUEST | 2 | 表示对端设备不能处理该请求。 |
+| ERROR_NOT_ACCEPTABLE | 3 | 表示对端设备拒绝接收该文件。 |
+| ERROR_CANCELED | 4 | 表示对端设备取消正在传输的该文件。 |
+| ERROR_CONNECTION_FAILED | 5 | 表示对端设备失去连接。 |
+| ERROR_TRANSFER_FAILED | 6 | 表示传输过程中发生错误。 |
+| ERROR_UNKNOWN | 7 | 表示发生未知错误。 |

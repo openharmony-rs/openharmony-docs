@@ -40,6 +40,10 @@ cancelPairedDevice(deviceId: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名      | 类型     | 必填   | 说明                                    |
@@ -87,6 +91,10 @@ connect(device: string): void
 **需要权限**：ohos.permission.DISCOVER_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -137,6 +145,10 @@ disconnect(device: string): void
 **需要权限**：ohos.permission.DISCOVER_BLUETOOTH
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **参数：**
 
@@ -189,6 +201,10 @@ disconnect(device: string): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -238,6 +254,10 @@ setTethering(enable: boolean): void
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
+
 **参数：**
 
 | 参数名    | 类型     | 必填   | 说明      |
@@ -285,6 +305,10 @@ isTetheringOn(): boolean
 **系统接口**：此接口为系统接口。
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
+
+**ArkTS模式**：该接口仅适用于ArkTS-Dyn。
+
+**ArkTS-Dyn起始版本**：9
 
 **返回值：**
 

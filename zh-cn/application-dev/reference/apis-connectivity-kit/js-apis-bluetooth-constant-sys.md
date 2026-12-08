@@ -11,6 +11,7 @@ constant模块提供了蓝牙中常量的定义，包括访问权限等枚举常
 
 > **说明：**
 >
+> 本模块同时支持ArkTS-Dyn、ArkTS-Sta。
 > 本模块首批接口从API version 10开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 > 当前页面仅包含本模块的系统接口，其他公开接口参见[@ohos.bluetooth.constant (蓝牙constant模块)](js-apis-bluetooth-constant.md)。
 
@@ -28,8 +29,12 @@ import { constant } from '@kit.ConnectivityKit';
 
 **系统能力**：SystemCapability.Communication.Bluetooth.Core
 
+**ArkTS-Dyn起始版本**：11
+
+**ArkTS-Sta起始版本**：23
+
 | 名称                 | 值  | 说明     |
 | ------------------ | ---- | ------ |
-| UNKNOWN | 0    | 未知。<br/>此接口为系统接口。  |
-| ALLOWED | 1    | 允许。<br/>此接口为系统接口。  |
-| REJECTED | 2    | 拒绝。<br/>此接口为系统接口。 |
+| UNKNOWN | 0 | 未知。<br/>此接口为系统接口。 |
+| ALLOWED | 1 | 允许。<br/>此接口为系统接口。 |
+| REJECTED | 2 | 拒绝。<br/>此接口为系统接口。 |
