@@ -4247,90 +4247,103 @@ setAbilityInstanceInfo(label: string, icon: image.PixelMap): Promise&lt;void&gt;
 | 16000011 | The context does not exist.                                                         |
 | 16000050 | Internal error.                                                                     |
 
-**示例**：
+**示例：**
 
-ArkTS-Dyn示例：
+1. 为获得更佳的Dock栏图标显示效果，建议在[module.json5配置文件](../../quick-start/module-configuration-file.md)中目标UIAbility的abilities标签下配置`skipIconTransition` metadata。
 
-```ts
-import { UIAbility } from '@kit.AbilityKit';
-import { image } from '@kit.ImageKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { window } from '@kit.ArkUI';
-
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    windowStage.loadContent('pages/Index', async (err, data) => {
-      if (err.code) {
-        console.error(`loadContent failed, code is ${err.code}`);
-        return;
+    ```json
+    "metadata": [
+      {
+        "name": "skipIconTransition",
+        "value": "true"
       }
+    ]
+    ```
 
-      let newLabel: string = 'instance label';
-      let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
-      let bufferArr = new Uint8Array(color);
-      for (let i = 0; i < bufferArr.length; i += 4) {
-        bufferArr[i] = 255;
-        bufferArr[i+1] = 0;
-        bufferArr[i+2] = 122;
-        bufferArr[i+3] = 255;
+2. 设置当前UIAbility实例的图标和标签信息。
+
+    ArkTS-Dyn示例：
+
+    ```ts
+    import { UIAbility } from '@kit.AbilityKit';
+    import { image } from '@kit.ImageKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
+    import { window } from '@kit.ArkUI';
+
+    export default class EntryAbility extends UIAbility {
+      onWindowStageCreate(windowStage: window.WindowStage): void {
+        windowStage.loadContent('pages/Index', async (err, data) => {
+          if (err.code) {
+            console.error(`loadContent failed, code is ${err.code}`);
+            return;
+          }
+
+          let newLabel: string = 'instance label';
+          let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
+          let bufferArr = new Uint8Array(color);
+          for (let i = 0; i < bufferArr.length; i += 4) {
+            bufferArr[i] = 255;
+            bufferArr[i+1] = 0;
+            bufferArr[i+2] = 122;
+            bufferArr[i+3] = 255;
+          }
+          let opts: image.InitializationOptions = {
+            editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
+          };
+          let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
+          // 设置UIAbility实例的图标和标签信息
+          try {
+            this.context.setAbilityInstanceInfo(newLabel, imagePixelMap)
+              .then(() => {
+                console.info('setAbilityInstanceInfo success');
+              }).catch((err: BusinessError) => {
+                console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
+              });
+          } catch (paramError) {
+            let code = (paramError as BusinessError).code;
+            let message = (paramError as BusinessError).message;
+            console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+          }
+        });
       }
-      let opts: image.InitializationOptions = {
-        editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
-      };
-      let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
-      // 设置UIAbility实例的图标和标签信息
-      try {
-        this.context.setAbilityInstanceInfo(newLabel, imagePixelMap)
-          .then(() => {
-            console.info('setAbilityInstanceInfo success');
-          }).catch((err: BusinessError) => {
+    }
+    ```
+
+    ArkTS-Sta示例：
+
+    ```ts
+    'use static'
+    import { UIAbility } from '@kit.AbilityKit';
+    import { image } from '@kit.ImageKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
+    import { window } from '@kit.ArkUI';
+
+    export default class EntryAbility extends UIAbility {
+      onWindowStageCreate(windowStage: window.WindowStage): void {
+        windowStage.loadContent('pages/Index', async (err, data): void => {
+          if (err) {
+            console.error(`loadContent failed, code is ${err.code}`);
+          }
+
+          let newLabel: string = 'instance label';
+          let color = new ArrayBuffer(0);
+          let imagePixelMap: image.PixelMap = await image.createPixelMap(color, {
+            size: {
+              height: 100,
+              width: 100
+            }
+          });
+          this.context.setAbilityInstanceInfo(newLabel, imagePixelMap)
+            .then(() => {
+              console.info('setAbilityInstanceInfo success');
+            }).catch((error) => {
+            let err = error as BusinessError;
             console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
           });
-      } catch (paramError) {
-        let code = (paramError as BusinessError).code;
-        let message = (paramError as BusinessError).message;
-        console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+        });
       }
-    });
-  }
-}
-```
-
-ArkTS-Sta示例：
-
-```ts
-'use static'
-import { UIAbility } from '@kit.AbilityKit';
-import { image } from '@kit.ImageKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { window } from '@kit.ArkUI';
-
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    windowStage.loadContent('pages/Index', async (err, data): void => {
-      if (err) {
-        console.error(`loadContent failed, code is ${err.code}`);
-      }
-
-      let newLabel: string = 'instance label';
-      let color = new ArrayBuffer(0);
-      let imagePixelMap: image.PixelMap = await image.createPixelMap(color, {
-        size: {
-          height: 100,
-          width: 100
-        }
-      });
-      this.context.setAbilityInstanceInfo(newLabel, imagePixelMap)
-        .then(() => {
-          console.info('setAbilityInstanceInfo success');
-        }).catch((error) => {
-        let err = error as BusinessError;
-        console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
-      });
-    });
-  }
-}
-```
+    }
+    ```
 
 ### setAbilityInstanceInfo
 
@@ -4371,104 +4384,117 @@ setAbilityInstanceInfo(label: string, icon: image.PixelMap, groupId: string): Pr
 | 16000011 | The context does not exist. |
 | 16000050 | Window operations encountered failures. |
 
-**示例**：
+**示例：**
 
-ArkTS-Dyn示例：
+1. 为获得更佳的Dock栏图标显示效果，建议在[module.json5配置文件](../../quick-start/module-configuration-file.md)中目标UIAbility的abilities标签下配置`skipIconTransition` metadata。
 
-```ts
-import { UIAbility } from '@kit.AbilityKit';
-import { image } from '@kit.ImageKit';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { window } from '@kit.ArkUI';
-
-export default class EntryAbility extends UIAbility {
-  onWindowStageCreate(windowStage: window.WindowStage): void {
-    windowStage.loadContent('pages/Index', async (err, data) => {
-      if (err.code) {
-        console.error(`loadContent failed, code is ${err.code}`);
-        return;
+    ```json
+    "metadata": [
+      {
+        "name": "skipIconTransition",
+        "value": "true"
       }
+    ]
+    ```
 
-      let newLabel: string = 'instance label';
-      let groupId: string = 'group label';
-      let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
-      let bufferArr = new Uint8Array(color);
-      for (let i = 0; i < bufferArr.length; i += 4) {
-        bufferArr[i] = 255;
-        bufferArr[i+1] = 0;
-        bufferArr[i+2] = 122;
-        bufferArr[i+3] = 255;
-      }
-      let opts: image.InitializationOptions = {
-        editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
-      };
-      let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
-      // 设置UIAbility实例的图标、标签和图标聚合标签信息
-      try {
-        this.context.setAbilityInstanceInfo(newLabel, imagePixelMap, groupId)
-          .then(() => {
-            console.info('setAbilityInstanceInfo success');
-          }).catch((err: BusinessError) => {
-            console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
-          });
-      } catch (paramError) {
-        let code = (paramError as BusinessError).code;
-        let message = (paramError as BusinessError).message;
-        console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
-      }
-    });
-  }
-}
-```
+2. 设置当前UIAbility实例的图标、标签和图标聚合标签信息。
 
-ArkTS-Sta示例：
+    ArkTS-Dyn示例：
 
-```ts
-'use static'
-import UIAbility from '@ohos.app.ability.UIAbility';
-import AbilityConstant from '@ohos.app.ability.AbilityConstant';
-import Want from '@ohos.app.ability.Want';
-import { BusinessError } from '@ohos.base';
-import hilog from '@ohos.hilog';
-import { image } from '@kit.ImageKit';
+    ```ts
+    import { UIAbility } from '@kit.AbilityKit';
+    import { image } from '@kit.ImageKit';
+    import { BusinessError } from '@kit.BasicServicesKit';
+    import { window } from '@kit.ArkUI';
 
-export default class EntryAbility extends UIAbility {
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    hilog.info(0x0000, 'testTag', 'EntryAbility onCreate');
-    let newLabel: string = 'instance label';
-    let groupId: string = 'group label';
-    let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
-    let bufferArr = new Uint8Array(color);
-    for (let i = 0; i < bufferArr.length; i += 4) {
-      bufferArr[i] = 255;
-      bufferArr[i + 1] = 0;
-      bufferArr[i + 2] = 122;
-      bufferArr[i + 3] = 255;
-    }
-    let opts: image.InitializationOptions = {
-      editable: true,
-      pixelFormat: image.PixelMapFormat.RGBA_8888,
-      size: { height: 512, width: 512 }
-    };
-    image.createPixelMap(color, opts)
-      .then((imagePixelMap: image.PixelMap): void => {
-        try {
+    export default class EntryAbility extends UIAbility {
+      onWindowStageCreate(windowStage: window.WindowStage): void {
+        windowStage.loadContent('pages/Index', async (err, data) => {
+          if (err.code) {
+            console.error(`loadContent failed, code is ${err.code}`);
+            return;
+          }
+
+          let newLabel: string = 'instance label';
+          let groupId: string = 'group label';
+          let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
+          let bufferArr = new Uint8Array(color);
+          for (let i = 0; i < bufferArr.length; i += 4) {
+            bufferArr[i] = 255;
+            bufferArr[i+1] = 0;
+            bufferArr[i+2] = 122;
+            bufferArr[i+3] = 255;
+          }
+          let opts: image.InitializationOptions = {
+            editable: true, pixelFormat: image.PixelMapFormat.RGBA_8888, size: { height: 512, width: 512 }
+          };
+          let imagePixelMap: image.PixelMap = await image.createPixelMap(color, opts);
           // 设置UIAbility实例的图标、标签和图标聚合标签信息
-          this.context.setAbilityInstanceInfo(newLabel, imagePixelMap, groupId)
-            .then(() => {
-              console.info('setAbilityInstanceInfo success');
-            }).catch((err: Error): void => {
-              console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
-            })
-        } catch (paramError) {
-          let code = (paramError as BusinessError).code;
-          let message = (paramError as BusinessError).message;
-          console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+          try {
+            this.context.setAbilityInstanceInfo(newLabel, imagePixelMap, groupId)
+              .then(() => {
+                console.info('setAbilityInstanceInfo success');
+              }).catch((err: BusinessError) => {
+                console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
+              });
+          } catch (paramError) {
+            let code = (paramError as BusinessError).code;
+            let message = (paramError as BusinessError).message;
+            console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+          }
+        });
+      }
+    }
+    ```
+
+    ArkTS-Sta示例：
+
+    ```ts
+    'use static'
+    import UIAbility from '@ohos.app.ability.UIAbility';
+    import AbilityConstant from '@ohos.app.ability.AbilityConstant';
+    import Want from '@ohos.app.ability.Want';
+    import { BusinessError } from '@ohos.base';
+    import hilog from '@ohos.hilog';
+    import { image } from '@kit.ImageKit';
+
+    export default class EntryAbility extends UIAbility {
+      onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
+        hilog.info(0x0000, 'testTag', 'EntryAbility onCreate');
+        let newLabel: string = 'instance label';
+        let groupId: string = 'group label';
+        let color = new ArrayBuffer(512 * 512 * 4); // 创建一个ArrayBuffer对象，用于存储图像像素。该对象的大小为（height * width * 4）字节。
+        let bufferArr = new Uint8Array(color);
+        for (let i = 0; i < bufferArr.length; i += 4) {
+          bufferArr[i] = 255;
+          bufferArr[i + 1] = 0;
+          bufferArr[i + 2] = 122;
+          bufferArr[i + 3] = 255;
         }
-      });
-  }
-}
-```
+        let opts: image.InitializationOptions = {
+          editable: true,
+          pixelFormat: image.PixelMapFormat.RGBA_8888,
+          size: { height: 512, width: 512 }
+        };
+        image.createPixelMap(color, opts)
+          .then((imagePixelMap: image.PixelMap): void => {
+            try {
+              // 设置UIAbility实例的图标、标签和图标聚合标签信息
+              this.context.setAbilityInstanceInfo(newLabel, imagePixelMap, groupId)
+                .then(() => {
+                  console.info('setAbilityInstanceInfo success');
+                }).catch((err: Error): void => {
+                  console.error(`setAbilityInstanceInfo failed, code is ${err.code}, message is ${err.message}`);
+                })
+            } catch (paramError) {
+              let code = (paramError as BusinessError).code;
+              let message = (paramError as BusinessError).message;
+              console.error(`setAbilityInstanceInfo failed, code is ${code}, message is ${message}`);
+            }
+          });
+      }
+    }
+    ```
 
 ### revokeDelegator<sup>17+</sup>
 
