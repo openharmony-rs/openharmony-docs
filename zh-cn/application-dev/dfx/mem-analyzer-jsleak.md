@@ -7,7 +7,7 @@
 <!--Tester: @gcw_KuLfPSbe-->
 <!--Adviser: @jinqiuheng-->
 
-`jsleak`是mem-analyzer工具的子命令（别名`jl`），用于分析ArkTS虚拟机堆快照（`.heapsnapshot`/`.rawheap`），帮助开发者定位ArkUI组件与ArkTS对象的内存泄漏。jsleak可独立分析任意堆快照，也可结合[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)泄漏检测，分析用户感兴趣的ArkTS对象。
+`jsleak`是mem-analyzer工具的子命令（别名`jl`），用于分析ArkTS虚拟机堆快照（`.heapsnapshot`/`.rawheap`），帮助开发者定位ArkUI组件与ArkTS对象的内存泄漏。jsleak可独立分析任意堆快照，也可结合[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md)泄漏检测，分析用户感兴趣的自定义ArkTS对象。
 
 jsleak完整功能如下：
 
@@ -149,6 +149,10 @@ mem-analyzer jsleak -b baseline.heapsnapshot -m tc target.heapsnapshot
 
 ![jsleak单快照ArkUI组件/ArkTS对象泄漏分析报告](figures/mem_analyzer_jsleak_single_leak.png)
 
+带有jsleaklist文件的快照整体效果如下图所示：
+
+![jsleak单快照ArkUI组件/ArkTS对象泄漏分析报告/带leaklist](figures/mem_analyzer_jsleak_with_hash.png)
+
 明细表每行可点击“详情”展开引用链信息（如上图详情列表下方所示）。引用链是一条从GC根出发、经由中间对象、指向目标对象的链条，其中A->B表示A引用（持有）B。沿引用链排查持有该对象的代码位置，即可定位泄漏原因。
 
 引用链中的对象名称经过展开处理，便于关联到业务代码：
@@ -163,10 +167,11 @@ mem-analyzer jsleak -b baseline.heapsnapshot -m tc target.heapsnapshot
 | 组件类型 | 标记属性 |
 | --- | --- |
 | BuilderNode、FrameNode、RenderNode、XComponent | `_isDisposed` |
-| Ability | `isDestroyed` |
+| Ability、Window | `isDestroyed` |
 | 自定义组件Component | `isDeleting_` |
+| 自定义ArkTS对象 | `__ohosDfxJsLeakMarker` |
 
-此外，非ArkUI组件的自定义对象若恰好包含上述同名属性（如`isDestroyed`值为`true`），也会被筛选出来，类型显示为Others；通过jsLeakWatcher注册监控的自定义对象，类型显示为jsleakwatcher。
+此外，非ArkUI组件的自定义对象若恰好包含上述同名属性（如`isDestroyed`值为`true`），也会被筛选出来，类型显示为Others；通过[jsLeakWatcher](../reference/apis-performance-analysis-kit/js-apis-jsleakwatcher.md#jsleakwatchermarklifecycleended)注册监控的自定义对象，类型显示为jsleakwatcher。
 
 **“快照最短引用链分析报告”标签页**：明细表列出最短引用链Top N（条数由`-n`控制），按累计内存从大到小排序，效果如下图所示：
 
