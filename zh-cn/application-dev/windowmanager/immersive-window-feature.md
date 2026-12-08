@@ -505,18 +505,18 @@ interface AvoidAreaInsets {
    1. 调用[setWindowLayoutFullScreen()](../reference/apis-arkui/arkts-apis-window-Window.md#setwindowlayoutfullscreen9)接口设置窗口进入沉浸式布局。示例代码如下：
 
          <!--@[ImmersiveLayoutEnv_start](https://gitcode.com/openharmony/applications_app_samples/blob/master/code/DocsSample/ArkUISample/ArkUIWindowSamples/ImmersiveLayoutEnv/entry/src/main/ets/entryability/EntryAbility.ets)-->
-
+         
          ``` TypeScript
          import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.AbilityKit';
          import { hilog } from '@kit.PerformanceAnalysisKit';
          import { window } from '@kit.ArkUI';
-
+         
          const DOMAIN = 0xF811;
-
+         
          export default class EntryAbility extends UIAbility {
            private mainWindow?: window.Window;
            // ...
-
+         
            private async initializeMainWindow(windowStage: window.WindowStage): Promise<void> {
              try {
                this.mainWindow = windowStage.getMainWindowSync();
