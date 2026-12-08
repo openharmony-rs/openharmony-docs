@@ -68891,26 +68891,31 @@
 						"end_line":44,
 						"name":"backgroundLoader_register_callee",
 						"start_line":35
-					},
+					}
+				]
+			},
+			{
+				"file_name":"openharmony/applications_app_samples/master/code/DocsSample/BackGroundTasksKit/BackgroundLoader/entry/src/main/ets/feature/BackgroundLoaderFeature.ets",
+				"functions":[
 					{
-						"end_line":183,
+						"end_line":115,
 						"name":"backgroundLoader_registerTask",
-						"start_line":169
+						"start_line":101
 					},
 					{
-						"end_line":210,
+						"end_line":142,
 						"name":"backgroundLoader_unregisterTask",
-						"start_line":196
+						"start_line":128
 					},
 					{
-						"end_line":260,
+						"end_line":192,
 						"name":"backgroundLoader_getTaskInfo",
-						"start_line":249
+						"start_line":181
 					},
 					{
-						"end_line":237,
+						"end_line":169,
 						"name":"backgroundLoader_finishTask",
-						"start_line":223
+						"start_line":155
 					}
 				]
 			}
